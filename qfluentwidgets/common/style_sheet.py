@@ -161,10 +161,26 @@ class FluentStyleSheet(StyleSheetBase, Enum):
     COLOR_PALETTE = "color_palette"
     CIRCLE_COLOR_PICKER = "circle_color_picker"
     SCREEN_COLOR_PICKER = "screen_color_picker"
+    CHAT = "chat"
 
     def path(self, theme=Theme.AUTO):
         theme = qconfig.theme if theme == Theme.AUTO else theme
         return f":/qss/qss/{theme.value.lower()}/{self.value}.qss"
+
+    def content(self, theme=Theme.AUTO):
+        """优先从 qrc 读取；未编译进 resource 时回退到包内文件系统路径"""
+        theme = qconfig.theme if theme == Theme.AUTO else theme
+        qrcPath = self.path(theme)
+        qrcFile = QFile(qrcPath)
+        if qrcFile.exists():
+            return getStyleSheetFromFile(qrcPath)
+
+        from pathlib import Path
+        fsPath = (Path(__file__).resolve().parent.parent / "_rc" / "qss" /
+                  theme.value.lower() / f"{self.value}.qss")
+        if fsPath.exists():
+            return getStyleSheetFromFile(str(fsPath))
+        return ""
 
 
 class StyleSheetFile(StyleSheetBase):
@@ -297,8 +313,10 @@ class StyleSheetCompose(StyleSheetBase):
 
 def getStyleSheetFromFile(file: Union[str, QFile]):
     """ get style sheet from qss file """
-    f = QFile(file)
-    f.open(QFile.ReadOnly)
+    f = QFile(file) if not isinstance(file, QFile) else file
+    if not f.open(QFile.ReadOnly):
+        return ""
+
     qss = str(f.readAll(), encoding='utf-8')
     f.close()
     return qss

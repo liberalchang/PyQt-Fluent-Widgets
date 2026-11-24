@@ -48,14 +48,17 @@ def getFont(fontSize=14, weight=QFont.Normal):
     Parameters
     ----------
     fontSize: int
-        font pixel size
+        逻辑字号（按 96 DPI 下的 px 语义传入，内部转为 pointSize）。
+        使用 pointSize 而非 pixelSize，避免 pointSize()==-1 时
+        Qt/样式回写 setPointSize(-1) 产生告警。
 
     weight: `QFont.Weight`
         font weight
     """
     font = QFont()
     font.setFamilies(qconfig.get(qconfig.fontFamilies))
-    font.setPixelSize(fontSize)
+    # 96 DPI 下 1px ≈ 0.75pt；保证 pointSize > 0
+    font.setPointSizeF(max(1.0, float(fontSize) * 72.0 / 96.0))
     font.setWeight(weight)
     return font
 
@@ -66,5 +69,12 @@ def fontStyleSheet(font: QFont):
     for family in font.families():
         families.append(f"'{family}'")
 
-    qss = f"font: {font.pixelSize()}px {','.join(families)}"
+    # 优先 pixelSize；若为 -1（pointSize 字体）则用 pointSize pt
+    px = font.pixelSize()
+    if px > 0:
+        sizePart = f"{px}px"
+    else:
+        sizePart = f"{max(1, font.pointSize())}pt"
+
+    qss = f"font: {sizePart} {','.join(families)}"
     return qss

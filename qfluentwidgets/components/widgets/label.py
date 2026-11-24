@@ -448,7 +448,9 @@ class AvatarWidget(ImageLabel):
 
     def setRadius(self, radius: int):
         self._radius = radius
-        setFont(self, radius)
+        # 头像字母用 pointSize，避免 pixel 字体 pointSize()==-1 触发 Qt 告警
+        font = getFont(max(8, round(radius * 0.75)))
+        self.setFont(font)
         self.setFixedSize(2*radius, 2*radius)
         self.update()
 
@@ -458,7 +460,7 @@ class AvatarWidget(ImageLabel):
 
     def setBackgroundColor(self, light: QColor, dark: QColor):
         self.lightBackgroundColor = QColor(light)
-        self.darkBackgroundColor = QColor(light)
+        self.darkBackgroundColor = QColor(dark)
         self.update()
 
     def paintEvent(self, e):

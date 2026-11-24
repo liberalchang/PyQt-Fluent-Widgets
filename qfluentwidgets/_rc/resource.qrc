@@ -7,6 +7,7 @@
     <file>qss/light/button.qss</file>
     <file>qss/light/calendar_picker.qss</file>
     <file>qss/light/card_widget.qss</file>
+    <file>qss/light/chat.qss</file>
     <file>qss/light/check_box.qss</file>
     <file>qss/light/color_dialog.qss</file>
     <file>qss/light/combo_box.qss</file>
@@ -46,6 +47,7 @@
     <file>qss/dark/button.qss</file>
     <file>qss/dark/calendar_picker.qss</file>
     <file>qss/dark/card_widget.qss</file>
+    <file>qss/dark/chat.qss</file>
     <file>qss/dark/check_box.qss</file>
     <file>qss/dark/color_dialog.qss</file>
     <file>qss/dark/combo_box.qss</file>

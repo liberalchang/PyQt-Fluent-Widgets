@@ -16,6 +16,19 @@ setuptools.setup(
     license="GPLv3",
     url="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
     packages=setuptools.find_packages(),
+    package_data={
+        "qfluentwidgets.components.chat_web": [
+            "web/*.html",
+            "web/*.css",
+            "web/*.js",
+            "web/vendor/*.js",
+            "web/vendor/*.css",
+            "web/vendor/katex/*.js",
+            "web/vendor/katex/*.css",
+            "web/vendor/katex/fonts/*",
+        ],
+    },
+    include_package_data=True,
     install_requires=[
         "PySide6",
         "PySideSix-Frameless-Window>=0.8.0",

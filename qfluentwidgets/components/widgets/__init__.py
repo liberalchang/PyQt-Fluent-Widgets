@@ -46,3 +46,5 @@ from .flyout import FlyoutView, FlyoutViewBase, Flyout, FlyoutAnimationType, Fly
 from .tab_view import TabBar, TabItem, TabCloseButtonDisplayMode, TabWidget  # noqa: F401
 from .pips_pager import PipsPager, VerticalPipsPager, HorizontalPipsPager, PipsScrollButtonDisplayMode  # noqa: F401
 from .separator import HorizontalSeparator, VerticalSeparator  # noqa: F401
+from .chat import (ChatRole, CodeBlockWidget, ChatTimestampLabel, ChatBubble,  # noqa: F401
+                   ChatMessageActionBar, ChatMessageWidget, ChatConversationView)

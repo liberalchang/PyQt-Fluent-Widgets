@@ -1,0 +1,54 @@
+ChatConversationView {
+    background-color: rgb(243, 243, 243);
+    border: none;
+}
+
+ChatConversationView QWidget#chatViewport {
+    background-color: transparent;
+}
+
+ChatTimestampLabel {
+    background: transparent;
+    padding: 8px 0;
+}
+
+CodeBlockWidget {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgba(0, 0, 0, 14);
+    border-radius: 8px;
+}
+
+CodeBlockWidget #codeHeader {
+    background-color: rgb(248, 248, 248);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 10);
+}
+
+CodeBlockWidget #languageLabel {
+    background: transparent;
+}
+
+CodeBlockWidget #codeEdit {
+    background-color: transparent;
+    border: none;
+    color: rgb(32, 32, 32);
+    selection-background-color: rgba(0, 120, 212, 60);
+    padding: 8px 12px;
+}
+
+ChatMessageActionBar {
+    background: transparent;
+}
+
+ChatMessageActionBar TransparentToolButton {
+    border-radius: 4px;
+}
+
+ChatMessageActionBar TransparentToolButton:hover {
+    background-color: rgba(0, 0, 0, 9);
+}
+
+ChatMessageActionBar TransparentToolButton#deleteButton:hover {
+    background-color: rgba(196, 43, 28, 18);
+}
