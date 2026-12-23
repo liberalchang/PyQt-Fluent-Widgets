@@ -27,16 +27,17 @@
   var PAGE_MAP = Object.create(null);
   PAGES.forEach(function (p) { PAGE_MAP[p.id] = p; });
 
-  // Legacy merged anchor aliases -> canonical class anchor on the same page
+  // Legacy merged anchor aliases -> canonical section/widget anchor on the same page
   var ANCHOR_ALIASES = Object.create(null);
   PAGES.forEach(function (p) {
     var scan = function (list) {
-      (list || []).forEach(function (w) {
-        (w.aliases || []).forEach(function (oldId) {
-          ANCHOR_ALIASES[p.id + '/' + oldId] = w.id;
+      (list || []).forEach(function (item) {
+        (item.aliases || []).forEach(function (oldId) {
+          ANCHOR_ALIASES[p.id + '/' + oldId] = item.id;
         });
       });
     };
+    scan(p.sections);
     scan(p.widgets);
     (p.widgetGroups || []).forEach(function (g) { scan(g.widgets); });
   });
@@ -207,6 +208,8 @@
   var lockedAnchorId = '';
   var lockedScrollY = 0;
   var userInteractedSinceLock = false;
+  var currentRouteKey = '';
+  var currentRenderSeq = 0;
 
   function loadCollapsedGroups() {
     try {
@@ -269,7 +272,10 @@
     return Array.prototype.slice.call(
       container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
     ).filter(function (el) {
-      return !el.hidden && el.offsetParent !== null;
+      if (el.hidden) return false;
+      var style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+      return el.getClientRects().length > 0;
     });
   }
 
@@ -642,19 +648,28 @@
     }
 
     docArticle.innerHTML = html;
+    currentRenderSeq += 1;
+    var boundSeq = currentRenderSeq;
+    var boundRouteKey = currentRouteKey;
 
-    // Guarded image-load re-alignment ONLY while explicit lock holds & user hasn't scrolled away
+    // Guarded image-load re-alignment ONLY for explicit anchor routes while user hasn't scrolled away
     docArticle.querySelectorAll('img').forEach(function (img) {
       if (!img.complete) {
         img.addEventListener('load', function () {
-          if (lockedAnchorId && !userInteractedSinceLock) {
-            var el = findArticleAnchor(lockedAnchorId);
-            if (el) {
-              var y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
-              window.scrollTo({ top: y, behavior: 'auto' });
-              lockedScrollY = window.scrollY;
-              setActiveOutline(lockedAnchorId);
-            }
+          if (
+            boundSeq !== currentRenderSeq ||
+            boundRouteKey !== currentRouteKey ||
+            !lockedAnchorId ||
+            userInteractedSinceLock
+          ) {
+            return;
+          }
+          var el = findArticleAnchor(lockedAnchorId);
+          if (el) {
+            var y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
+            window.scrollTo({ top: y, behavior: 'auto' });
+            lockedScrollY = window.scrollY;
+            setActiveOutline(lockedAnchorId);
           }
         }, { once: true });
       }
@@ -859,17 +874,21 @@
     // Resolve legacy merged anchor aliases transparently
     var requestedAnchor = route.anchorId;
     var canonicalAnchor = requestedAnchor ? (ANCHOR_ALIASES[page.id + '/' + requestedAnchor] || requestedAnchor) : '';
+    currentRouteKey = page.id + '/' + canonicalAnchor;
 
     var pageChanged = page.id !== currentPageId || !docArticle.querySelector('h1');
     currentPageId = page.id;
     document.title = page.title + ' | ' + META.title;
 
-    // Determine whether anchor exists inside current page after render
+    // Reset lock immediately on route switch so stale loads from prior pages can never fire
+    lockedAnchorId = '';
+    lockedScrollY = 0;
+    userInteractedSinceLock = false;
+
     if (pageChanged) {
       renderSidebar();
       renderPage(page, '');
     } else {
-      // Remove previous anchor-warn banner if any
       var prevWarn = docArticle.querySelector('.anchor-warn');
       if (prevWarn) prevWarn.remove();
     }
@@ -877,7 +896,6 @@
     if (canonicalAnchor) {
       var target = findArticleAnchor(canonicalAnchor);
       if (!target) {
-        // Explicit recoverable warning for unknown or out-of-article anchors!
         lockedAnchorId = '';
         userInteractedSinceLock = true;
         renderPage(page, requestedAnchor);
@@ -899,10 +917,11 @@
       scrollTarget();
       if (pageChanged) window.requestAnimationFrame(scrollTarget);
     } else {
-      lockedAnchorId = currentOutlineItems.length ? currentOutlineItems[0].id : '';
+      // No-anchor page route: keep scrollY=0 with NO anchor lock, highlight first item only
+      lockedAnchorId = '';
+      lockedScrollY = 0;
       userInteractedSinceLock = false;
       window.scrollTo({ top: 0, behavior: 'auto' });
-      lockedScrollY = 0;
       if (currentOutlineItems.length) setActiveOutline(currentOutlineItems[0].id);
       header.classList.toggle('is-scrolled', window.scrollY > 8);
     }
@@ -990,6 +1009,7 @@
     lastFocusedEl = document.activeElement;
     searchModal.hidden = false;
     document.body.classList.add('is-locked');
+    setInert(skipBtn, true);
     setInert(header, true);
     setInert(layoutEl, true);
     renderSearchResults(searchInput.value);
@@ -999,6 +1019,7 @@
   function closeSearch(restoreFocus) {
     if (searchModal.hidden) return;
     searchModal.hidden = true;
+    setInert(skipBtn, false);
     setInert(header, false);
     setInert(layoutEl, false);
     document.body.classList.remove('is-locked');
@@ -1027,6 +1048,7 @@
     sidebarScrim.hidden = false;
     mobileMenuBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('is-locked');
+    setInert(skipBtn, true);
     setInert(docMain, true);
     setInert(outlineAside, true);
     window.requestAnimationFrame(function () {
@@ -1040,6 +1062,7 @@
     sidebar.classList.remove('is-open');
     sidebarScrim.hidden = true;
     mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    setInert(skipBtn, false);
     setInert(docMain, false);
     setInert(outlineAside, false);
     if (searchModal.hidden && lightbox.hidden) document.body.classList.remove('is-locked');
@@ -1083,6 +1106,7 @@
     lightboxCaption.textContent = caption || '';
     lightbox.hidden = false;
     document.body.classList.add('is-locked');
+    setInert(skipBtn, true);
     setInert(header, true);
     setInert(layoutEl, true);
     lightboxClose.focus();
@@ -1092,6 +1116,7 @@
     if (lightbox.hidden) return;
     lightbox.hidden = true;
     lightboxImg.src = '';
+    setInert(skipBtn, false);
     setInert(header, false);
     setInert(layoutEl, false);
     if (searchModal.hidden && !sidebar.classList.contains('is-open')) document.body.classList.remove('is-locked');
@@ -1128,6 +1153,14 @@
       var expanded = mobileOutlineToggle.getAttribute('aria-expanded') === 'true';
       mobileOutlineToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
       mobileOutlinePanel.hidden = expanded;
+      if (!expanded) {
+        // Scroll ONLY the outline panel itself so active item is immediately visible without moving main body
+        var activeLink = mobileOutlinePanel.querySelector('a.is-active');
+        if (activeLink) {
+          var targetScroll = activeLink.offsetTop - Math.round((mobileOutlinePanel.clientHeight - activeLink.offsetHeight) / 2);
+          mobileOutlinePanel.scrollTop = Math.max(0, targetScroll);
+        }
+      }
     });
   }
 

@@ -774,8 +774,8 @@ kbd {
 .preview-stage.is-gallery .preview-btn img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  background: var(--bg-surface);
 }
 
 .preview-fig figcaption {
@@ -1601,7 +1601,11 @@ td {
   }
 
   .mobile-outline-panel {
-    margin-top: 8px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 2px);
+    z-index: 65;
     padding: 10px 14px;
     max-height: 55vh;
     overflow-y: auto;

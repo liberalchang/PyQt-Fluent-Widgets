@@ -116,9 +116,9 @@ For day-to-day work prefer editable install: `pip install -e .`. To build sdist 
 .venv\Scripts\activate
 pip install -U build wheel twine
 python -m build --sdist --wheel
-$whl = (Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl | Select-Object -First 1).FullName
-if (-not $whl) { throw "No built wheel found" }
-pip install $whl numpy
+$wheels = @(Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
+if ($wheels.Count -ne 1) { throw "Expected a unique wheel, found $($wheels.Count); clean dist\ and retry" }
+pip install $wheels[0].FullName numpy
 ```
 
 Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md`](docs/build_whl.md).

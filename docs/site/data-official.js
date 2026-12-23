@@ -240,6 +240,7 @@ filt.setChecked(True)`
           {
             id: 'DropDownPushButton',
             name: 'DropDownPushButton',
+            aliases: ['PrimaryDropDownPushButton', 'TransparentDropDownPushButton'],
             origin: 'official',
             images: [{ src: 'assets/btn-dropdown.png', alt: 'DropDown 按钮全变体预览', caption: '从左至右：DropDownPushButton / Primary / Transparent / DropDownToolButton / PrimaryDropDownToolButton' }],
             summary: '点击按钮任意位置即弹出关联 `RoundMenu`。同族提供 `PrimaryDropDownPushButton` 与 `TransparentDropDownPushButton`。',
@@ -260,6 +261,7 @@ dd.setMenu(menu)`
           {
             id: 'DropDownToolButton',
             name: 'DropDownToolButton',
+            aliases: ['PrimaryDropDownToolButton', 'TransparentDropDownToolButton'],
             origin: 'official',
             images: [{ src: 'assets/btn-dropdown.png', alt: 'DropDownToolButton 图标下拉按钮', caption: '共用 DropDown 图：右二与最右为 ToolButton 变体' }],
             summary: '纯图标下拉按钮。同族提供 `PrimaryDropDownToolButton` 与 `TransparentDropDownToolButton`。',
@@ -277,6 +279,7 @@ btn.setMenu(menu)`
           {
             id: 'SplitPushButton',
             name: 'SplitPushButton',
+            aliases: ['PrimarySplitPushButton'],
             origin: 'official',
             images: [{ src: 'assets/btn-split.png', alt: 'Split 拆分按钮全变体预览', caption: '从左至右：SplitPushButton / PrimarySplitPushButton / SplitToolButton / PrimarySplitToolButton' }],
             summary: '左侧主区域直接执行默认动作，右侧箭头展开浮层或菜单（`setFlyout()`）。另有主色变体 `PrimarySplitPushButton`。',
@@ -297,6 +300,7 @@ split.setFlyout(menu)`
           {
             id: 'SplitToolButton',
             name: 'SplitToolButton',
+            aliases: ['PrimarySplitToolButton'],
             origin: 'official',
             images: [{ src: 'assets/btn-split.png', alt: 'SplitToolButton 图标拆分按钮', caption: '共用 Split 图：右侧两个为 SplitToolButton / PrimarySplitToolButton' }],
             summary: '纯图标拆分按钮，另有主色强调变体 `PrimarySplitToolButton`。',
@@ -521,6 +525,7 @@ slider.setToolTipDelay(80)`
       {
         id: 'SpinBox',
         name: 'SpinBox / DoubleSpinBox / Compact 系列',
+        aliases: ['DoubleSpinBox', 'CompactSpinBox', 'CompactDoubleSpinBox', 'DateEdit', 'TimeEdit', 'DateTimeEdit', 'CompactDateEdit', 'CompactTimeEdit', 'CompactDateTimeEdit'],
         origin: 'official',
         images: [{ src: 'assets/sliders-preview.png', alt: 'SpinBox 数值微调框预览', caption: '共用图：下排为 SpinBox / DoubleSpinBox / CompactSpinBox' }],
         summary: '包含 `SpinBox`、`DoubleSpinBox`、`DateEdit`、`TimeEdit`、`DateTimeEdit` 及对应紧凑变体 `CompactSpinBox`、`CompactDoubleSpinBox`、`CompactDateEdit`、`CompactTimeEdit`、`CompactDateTimeEdit`。',
@@ -552,6 +557,7 @@ compact = CompactSpinBox()`
       {
         id: 'LineEdit',
         name: 'LineEdit / SearchLineEdit / PasswordLineEdit',
+        aliases: ['SearchLineEdit', 'PasswordLineEdit'],
         origin: 'official',
         images: [{ src: 'assets/official-inputs-text.png', alt: 'LineEdit / SearchLineEdit / PasswordLineEdit 预览', caption: '左：LineEdit / 中：SearchLineEdit / 右：PasswordLineEdit' }],
         summary: '`LineEdit` 带底部主题焦点条与清除按钮；`SearchLineEdit` 内置搜索图标与 `searchSignal(str)`；`PasswordLineEdit` 内置明密文切换。',
@@ -574,7 +580,9 @@ pwd = PasswordLineEdit()`
       {
         id: 'TextEdit',
         name: 'TextEdit / PlainTextEdit / TextBrowser',
+        aliases: ['PlainTextEdit', 'TextBrowser'],
         origin: 'official',
+        images: [{ src: 'assets/text-edit-preview.png', alt: 'TextEdit / PlainTextEdit / TextBrowser 预览', caption: '左：TextEdit（富文本）/ 中：PlainTextEdit（纯文本）/ 右：TextBrowser（只读浏览）' }],
         summary: '多行富文本、纯文本与只读浏览框，统一 Fluent 边框、焦点高亮与平滑滚动条。',
         api: {
           importPath: 'from qfluentwidgets import TextEdit, PlainTextEdit, TextBrowser'
@@ -619,6 +627,7 @@ dist.setText("2.40")`
       {
         id: 'Labels',
         name: 'DisplayLabel / TitleLabel / BodyLabel / HyperlinkLabel',
+        aliases: ['DisplayLabel', 'LargeTitleLabel', 'TitleLabel', 'SubtitleLabel', 'StrongBodyLabel', 'BodyLabel', 'CaptionLabel', 'HyperlinkLabel'],
         origin: 'official',
         images: [{ src: 'assets/official-labels-icons.png', alt: '排版标签与三套图标预览', caption: '上排为各字阶标签；下排对比 FluentIcon / AntDesignIcon / DrawIcon' }],
         summary: '完整字阶：`DisplayLabel`、`LargeTitleLabel`、`TitleLabel`、`SubtitleLabel`、`StrongBodyLabel`、`BodyLabel`、`CaptionLabel` 与 `HyperlinkLabel`（底层基类 `FluentLabelBase`）。',
@@ -636,8 +645,12 @@ cap = CaptionLabel("1.11.3.post1")`
       {
         id: 'IconWidget',
         name: 'IconWidget / AvatarWidget / ImageLabel',
+        aliases: ['AvatarWidget', 'ImageLabel'],
         origin: 'official',
-        images: [{ src: 'assets/official-labels-icons.png', alt: 'IconWidget 渲染图标效果', caption: '共用图：下排均由 IconWidget 渲染' }],
+        images: [
+          { src: 'assets/avatar-image-preview.png', alt: 'AvatarWidget 与 ImageLabel 真实预览', caption: '左：文字与渐变 AvatarWidget；右：圆角 ImageLabel' },
+          { src: 'assets/official-labels-icons.png', alt: 'IconWidget 渲染三套图标预览', caption: '下排均由 IconWidget 渲染' }
+        ],
         summary: '`IconWidget` 自动渲染 `FluentIcon`、`AntDesignIcon` 或 `DrawIcon`；`AvatarWidget` 显示圆形头像；`ImageLabel` 支持圆角图片缩放。',
         api: {
           importPath: 'from qfluentwidgets import IconWidget, AvatarWidget, ImageLabel, FluentIcon',
@@ -665,6 +678,7 @@ avatar = AvatarWidget()`
       {
         id: 'CardWidget',
         name: 'CardWidget / ElevatedCardWidget / HeaderCardWidget',
+        aliases: ['ElevatedCardWidget', 'SimpleCardWidget', 'HeaderCardWidget', 'CardGroupWidget', 'GroupHeaderCardWidget'],
         origin: 'official',
         images: [{ src: 'assets/official-cards.png', alt: '三种卡片控件预览', caption: '左：CardWidget / 中：ElevatedCardWidget / 右：HeaderCardWidget' }],
         summary: '`CardWidget` 为基础圆角面片；`ElevatedCardWidget` 悬停微抬升阴影；`HeaderCardWidget` 自带标题栏与分割线。同族还包含 `SimpleCardWidget`、`CardGroupWidget`、`GroupHeaderCardWidget`。',
@@ -682,7 +696,9 @@ card.viewLayout.addWidget(BodyLabel("服务正常"))`
       {
         id: 'FlowLayout',
         name: 'FlowLayout / AdaptiveFlowLayout / ExpandLayout / Separator',
+        aliases: ['AdaptiveFlowLayout', 'ExpandLayout', 'HorizontalSeparator', 'VerticalSeparator'],
         origin: 'official',
+        images: [{ src: 'assets/flow-layout-preview.png', alt: 'FlowLayout 自动折行与 HorizontalSeparator 预览', caption: 'FlowLayout 多行折行布局与 HorizontalSeparator 分割线' }],
         summary: '`FlowLayout` 自动折行；`AdaptiveFlowLayout` 自动拉伸行内宽度铺满容器；`ExpandLayout` 配合展开设置卡动态伸缩；`HorizontalSeparator` / `VerticalSeparator` 提供细分割线。',
         api: {
           importPath: 'from qfluentwidgets import FlowLayout, AdaptiveFlowLayout, ExpandLayout, HorizontalSeparator, VerticalSeparator'
@@ -711,6 +727,7 @@ for i in range(6):
       {
         id: 'FluentWindow',
         name: 'FluentWindow / MSFluentWindow / SplitFluentWindow',
+        aliases: ['MSFluentWindow', 'SplitFluentWindow'],
         origin: 'official',
         images: [{ src: 'assets/acrylic-nav.png', alt: '侧边亚克力导航窗口实拍', caption: '侧边导航 FluentWindow 亚克力效果参考（非顶部水平导航）' }],
         summary: '`FluentWindow` 为标准可展开侧栏主窗口；`MSFluentWindow` 采用 Store 风格紧凑常驻导航栏；`SplitFluentWindow` 将侧栏延伸至标题栏顶部。二开版增加 `showReturnButton=True` 与 `setMenuBar()`。',
@@ -748,6 +765,7 @@ if __name__ == "__main__":
         id: 'SplashScreen',
         name: 'SplashScreen',
         origin: 'official',
+        images: [{ src: 'assets/splash-screen-preview.png', alt: 'SplashScreen 启动页真实渲染预览', caption: 'SplashScreen 宿主窗口启动过渡页' }],
         summary: '应用冷启动过渡页，初始化完成后调用 `finish()` 淡出。QML 动效启动页见 `HybridSplashScreen`。',
         api: {
           importPath: 'from qfluentwidgets import SplashScreen, FluentIcon',
@@ -778,6 +796,7 @@ splash.finish()`
       {
         id: 'NavigationInterface',
         name: 'NavigationInterface / NavigationBar / NavigationPanel',
+        aliases: ['NavigationBar', 'NavigationPanel'],
         origin: 'official',
         images: [{ src: 'assets/windows-nav-preview.png', alt: 'NavigationBar 与 NavigationInterface 真实预览', caption: '左：紧凑 NavigationBar / 右：展开态 NavigationInterface（含 NavigationPanel）' }],
         summary: '`NavigationInterface` 与 `NavigationPanel` 是 `FluentWindow` 内部使用的可展开侧栏导航组件；`NavigationBar` 为 Store 风格紧凑竖向图标导航栏。',
@@ -798,6 +817,7 @@ nav.addItem("overview", FluentIcon.HOME, "Overview")`
       {
         id: 'Pivot',
         name: 'Pivot / SegmentedWidget',
+        aliases: ['SegmentedWidget', 'SegmentedToolWidget', 'SegmentedToggleToolWidget'],
         origin: 'official',
         images: [{ src: 'assets/official-navigation.png', alt: 'Pivot 与 SegmentedWidget 预览', caption: '上：Pivot 下划线导航 / 中：SegmentedWidget 分段器（下排为 TabBar / PipsPager）' }],
         summary: '`Pivot` 为下划线式轻量导航；`SegmentedWidget` 为带滑块胶囊分段选择器（另有图标版 `SegmentedToolWidget`、`SegmentedToggleToolWidget`）。',
@@ -823,7 +843,7 @@ seg.setCurrentItem("week")`
         id: 'BreadcrumbBar',
         name: 'BreadcrumbBar',
         origin: 'official',
-        images: [{ src: 'assets/official-navigation.png', alt: '导航组件预览', caption: 'BreadcrumbBar 与 Pivot / SegmentedWidget 同属页内导航体系' }],
+        images: [{ src: 'assets/breadcrumb-preview.png', alt: 'BreadcrumbBar 真实面包屑预览', caption: 'BreadcrumbBar：Workspace > Docs > Widgets > BreadcrumbBar' }],
         summary: '层级路径面包屑，空间不足时自动折叠前置节点。',
         api: {
           importPath: 'from qfluentwidgets import BreadcrumbBar',
@@ -874,6 +894,7 @@ InfoBar.success(
       {
         id: 'InfoBadge',
         name: 'InfoBadge / DotInfoBadge / IconInfoBadge',
+        aliases: ['DotInfoBadge', 'IconInfoBadge'],
         origin: 'official',
         images: [{ src: 'assets/official-feedback.png', alt: 'InfoBadge 与 DotInfoBadge 预览', caption: '共用反馈图：NEW / 12 / 3 为 InfoBadge，蓝点为 DotInfoBadge' }],
         summary: '展示未读计数、状态标签或圆点提醒，可通过 `InfoBadge.make(...)` 贴合目标控件边角。',
@@ -920,7 +941,7 @@ tip.show()`
       {
         id: 'ToolTipFilter',
         name: 'ToolTipFilter / TeachingTip / Flyout',
-        aliases: ['FlyoutView', 'TeachingTipView'],
+        aliases: ['FlyoutView', 'TeachingTipView', 'TeachingTip', 'PopupTeachingTip', 'Flyout'],
         origin: 'official',
         images: [{ src: 'assets/flyout-menu-preview.png', alt: 'FlyoutView 与 StateToolTip 预览', caption: '左：FlyoutView 自定义内容浮层；右：StateToolTip' }],
         summary: '`ToolTipFilter` 通过事件过滤器启用 Fluent 悬停提示；`TeachingTip` / `PopupTeachingTip`（内容视图 `TeachingTipView`）带指向箭头；`Flyout`（内容视图 `FlyoutView`）适合轻量自定义交互面板。',
@@ -954,7 +975,9 @@ sys.exit(app.exec())`
       {
         id: 'RoundMenu',
         name: 'RoundMenu / CheckableMenu / SystemTrayMenu',
+        aliases: ['CheckableMenu', 'SystemTrayMenu', 'CheckableSystemTrayMenu', 'LineEditMenu'],
         origin: 'official',
+        images: [{ src: 'assets/round-menu-preview.png', alt: 'RoundMenu 展开圆角菜单预览', caption: 'RoundMenu：带图标、分割线与柔和阴影的圆角菜单' }],
         summary: '带圆角、阴影与入场动画的菜单，另含 `CheckableSystemTrayMenu` 与输入框右键菜单 `LineEditMenu`（`DWMMenu` 为 Windows 内部基类）。',
         api: {
           importPath: 'from qfluentwidgets import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon'
@@ -982,6 +1005,7 @@ menu.addAction(Action(FluentIcon.PASTE, "粘贴"))`
       {
         id: 'ProgressBar',
         name: 'ProgressBar / IndeterminateProgressBar',
+        aliases: ['IndeterminateProgressBar'],
         origin: 'official',
         images: [{ src: 'assets/progress-preview.png', alt: '进度条与环形进度预览', caption: '上：ProgressBar / IndeterminateProgressBar；下：ProgressRing / IndeterminateProgressRing' }],
         summary: '线性进度条，支持 `pause()`、`resume()`、`error()` 语义状态切换。',
@@ -998,6 +1022,7 @@ loading = IndeterminateProgressBar()`
       {
         id: 'ProgressRing',
         name: 'ProgressRing / IndeterminateProgressRing',
+        aliases: ['IndeterminateProgressRing'],
         origin: 'official',
         images: [{ src: 'assets/progress-preview.png', alt: 'ProgressRing 与加载环预览', caption: '共用进度图：下排为 ProgressRing（72%）与 IndeterminateProgressRing' }],
         summary: '环形进度指示器，`ProgressRing` 支持 `setTextVisible(True)` 显示百分比文本。',
@@ -1028,6 +1053,7 @@ spinner = IndeterminateProgressRing()`
       {
         id: 'ListAndTree',
         name: 'ListWidget / ListView / TreeWidget / TreeView',
+        aliases: ['ListWidget', 'ListView', 'TreeWidget', 'TreeView', 'CycleListWidget'],
         origin: 'official',
         images: [{ src: 'assets/official-data-views.png', alt: '列表、树与表格预览', caption: '左：ListWidget / 中：TreeWidget / 右：TableWidget' }],
         summary: '内置选中指示竖条、悬停底色与圆角行高亮；时间滚轮底层列表 `CycleListWidget` 也可直接复用。',
@@ -1045,6 +1071,7 @@ lw.addItem(QListWidgetItem("ComboBox"))`
       {
         id: 'TableWidget',
         name: 'TableWidget / TableView',
+        aliases: ['TableView'],
         origin: 'official',
         images: [{ src: 'assets/official-data-views.png', alt: 'TableWidget 预览', caption: '共用数据视图图：右侧为标准 TableWidget' }],
         summary: '基础 Fluent 表格。若需要按列智能排序（含文件大小/时间），请使用下方 `SortableTableWidget`。',
@@ -1065,6 +1092,7 @@ tbl.setItem(0, 1, QTableWidgetItem("26"))`
       {
         id: 'SortableTableWidget',
         name: 'SortableTableWidget / SortableTableView',
+        aliases: ['SortableTableView', 'SortableHeaderView'],
         origin: 'enhanced',
         images: [{ src: 'assets/sortable-table.png', alt: 'SortableTableWidget 智能排序表格实拍', caption: 'SortableTableWidget 三态表头排序与文件大小/日期适配' }],
         summary: '二开新增的可排序表格组件，配合 `SortableHeaderView`、`make_table_sortable()`、`get_file_sort_key()`、`create_file_sort_adapter()` 实现升序 → 降序 → 恢复原序的三态表头排序。',
@@ -1104,6 +1132,7 @@ table.saveOriginalData()`
       {
         id: 'TabBar',
         name: 'TabBar / TabWidget',
+        aliases: ['TabWidget'],
         origin: 'official',
         images: [{ src: 'assets/tabs-scroll-preview.png', alt: 'TabBar / PipsPager / SmoothScrollArea 预览', caption: '上：TabBar；左下：PipsPager；右下：SmoothScrollArea' }],
         summary: '类似浏览器风格的可拖拽、可关闭标签栏与组合容器。',
@@ -1120,6 +1149,7 @@ tabs.addTab("t2", "性能", icon=FluentIcon.SPEED_HIGH)`
       {
         id: 'SmoothScrollArea',
         name: 'ScrollArea / SingleDirectionScrollArea / SmoothScrollArea',
+        aliases: ['ScrollArea', 'SingleDirectionScrollArea'],
         origin: 'official',
         images: [{ src: 'assets/tabs-scroll-preview.png', alt: 'SmoothScrollArea 滚动容器预览', caption: '共用图：右下为 SmoothScrollArea' }],
         summary: '`ScrollArea` 为透明底色 Fluent 滚动容器；`SingleDirectionScrollArea` 支持锁定单轴滚动；`SmoothScrollArea` 提供滚轮平滑阻尼。',
@@ -1134,8 +1164,9 @@ scroll = SmoothScrollArea()`
       {
         id: 'FlipAndPager',
         name: 'FlipView / PipsPager / TransitionStackedWidget',
+        aliases: ['FlipView', 'HorizontalFlipView', 'VerticalFlipView', 'PipsPager', 'HorizontalPipsPager', 'VerticalPipsPager', 'PopUpAniStackedWidget', 'OpacityAniStackedWidget', 'TransitionStackedWidget', 'EntranceTransitionStackedWidget', 'DrillInTransitionStackedWidget'],
         origin: 'official',
-        images: [{ src: 'assets/tabs-scroll-preview.png', alt: 'PipsPager 翻页点预览', caption: '共用图：左下圆点为 PipsPager' }],
+        images: [{ src: 'assets/flip-pager-preview.png', alt: 'HorizontalFlipView 与 PipsPager 组合预览', caption: '上：HorizontalFlipView 图片轮播；下：PipsPager 页码点指示（堆栈动画切换容器为无固定外观的页面容器）' }],
         summary: '轮播支持 `FlipView` / `HorizontalFlipView` / `VerticalFlipView`；翻页指示支持 `PipsPager` / `HorizontalPipsPager` / `VerticalPipsPager`；切换动画堆栈含 `PopUpAniStackedWidget`、`OpacityAniStackedWidget`、`TransitionStackedWidget`、`EntranceTransitionStackedWidget`、`DrillInTransitionStackedWidget`。',
         api: {
           importPath: 'from qfluentwidgets import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget'
@@ -1162,6 +1193,7 @@ pager.setCurrentIndex(2)`
       {
         id: 'CalendarPicker',
         name: 'CalendarPicker / FastCalendarPicker',
+        aliases: ['FastCalendarPicker'],
         origin: 'official',
         images: [{ src: 'assets/official-datetime.png', alt: '日期时间控件组合预览', caption: '上：CalendarPicker / TimePicker；下：DatePicker / ZhDatePicker' }],
         summary: '点击弹出月历视图；`FastCalendarPicker` 优化大跨度年份快速跳转。',
@@ -1179,6 +1211,7 @@ cp.setDate(QDate(2026, 12, 23))`
       {
         id: 'DatePicker',
         name: 'DatePicker / ZhDatePicker / TimePicker / AMTimePicker',
+        aliases: ['ZhDatePicker', 'TimePicker', 'AMTimePicker'],
         origin: 'official',
         images: [{ src: 'assets/official-datetime.png', alt: '滚轮日期时间选择器预览', caption: '共用日期时间图' }],
         summary: '滚轮式日期/时间选择器，`ZhDatePicker` 使用年月日中文列序，`AMTimePicker` 提供 12 小时制选择。',
@@ -1209,6 +1242,7 @@ tp.setTime(QTime(14, 30))`
       {
         id: 'MessageBox',
         name: 'MessageBox / Dialog / MessageDialog / MessageBoxBase',
+        aliases: ['Dialog', 'MessageDialog', 'MessageBoxBase'],
         origin: 'official',
         images: [{ src: 'assets/dialogs-preview.png', alt: 'MessageBoxBase 表单对话框预览', caption: 'RenameDialog（继承 MessageBoxBase）表单外观预览' }],
         summary: '`MessageBox` 在父窗口内弹出带遮罩提示框；`Dialog` 为独立无边框弹窗；`MessageDialog` 为简化消息框；自定义表单请继承 `MessageBoxBase`。注意 `MessageBoxBase` 构造时必须传入有效的 `parent`（内部调用 `parent.width()`）。',
@@ -1245,7 +1279,12 @@ if __name__ == "__main__":
       {
         id: 'FolderListDialog',
         name: 'FolderListDialog / ColorDialog',
+        aliases: ['ColorDialog'],
         origin: 'official',
+        images: [
+          { src: 'assets/folder-list-dialog-preview.png', alt: 'FolderListDialog 目录管理对话框预览', caption: 'FolderListDialog：目录白名单列表管理弹窗' },
+          { src: 'assets/folder-color-dialog-preview.png', alt: 'ColorDialog 取色对话框预览', caption: 'ColorDialog：HSV 色盘与 RGB/HEX 取色对话框' }
+        ],
         summary: '`FolderListDialog` 管理目录列表；`ColorDialog` 提供 HSV 色盘、RGB/HEX 输入与透明通道调节（同样需传入有效父窗口）。',
         api: {
           importPath: 'from qfluentwidgets import FolderListDialog, ColorDialog',
@@ -1274,6 +1313,7 @@ dlg.colorChanged.connect(lambda c: print(c.name()))`
       {
         id: 'SettingCardGroup',
         name: 'SettingCardGroup / SettingCard 系列',
+        aliases: ['SettingCard', 'SwitchSettingCard', 'ComboBoxSettingCard', 'RangeSettingCard', 'PushSettingCard', 'PrimaryPushSettingCard', 'HyperlinkCard', 'ColorSettingCard', 'CustomColorSettingCard', 'OptionsSettingCard', 'FolderListSettingCard', 'ExpandSettingCard', 'ExpandGroupSettingCard', 'SimpleExpandGroupSettingCard'],
         origin: 'official',
         images: [{ src: 'assets/official-settings.png', alt: '设置卡片组真实渲染预览', caption: 'SettingCardGroup + Switch / ComboBox / Range SettingCard' }],
         summary: '完整家族包括：`SettingCard`、`SwitchSettingCard`、`ComboBoxSettingCard`、`RangeSettingCard`、`PushSettingCard`、`PrimaryPushSettingCard`、`HyperlinkCard`、`ColorSettingCard`、`CustomColorSettingCard`、`OptionsSettingCard`、`FolderListSettingCard`、`ExpandSettingCard`、`ExpandGroupSettingCard`、`SimpleExpandGroupSettingCard`。',
@@ -1308,6 +1348,7 @@ group.addSettingCard(auto_check)`
       {
         id: 'Acrylic',
         name: 'AcrylicMenu / AcrylicLineEdit / AcrylicComboBox / AcrylicLabel',
+        aliases: ['AcrylicMenu', 'AcrylicLineEdit', 'AcrylicSearchLineEdit', 'AcrylicComboBox', 'AcrylicEditableComboBox', 'AcrylicFlyout', 'AcrylicToolTip', 'AcrylicLabel'],
         origin: 'official',
         extraDep: 'AcrylicLabel 需 [full]',
         images: [{ src: 'assets/material-media-preview.png', alt: '亚克力输入与多媒体控制条预览', caption: '上：AcrylicLineEdit / AcrylicComboBox；下：SimpleMediaPlayBar' }],
@@ -1326,6 +1367,7 @@ menu.addAction(Action(FluentIcon.SYNC, "刷新"))`
       {
         id: 'Multimedia',
         name: 'MediaPlayer / StandardMediaPlayBar / SimpleMediaPlayBar / VideoWidget',
+        aliases: ['MediaPlayer', 'StandardMediaPlayBar', 'SimpleMediaPlayBar', 'VideoWidget'],
         origin: 'official',
         images: [{ src: 'assets/material-media-preview.png', alt: 'SimpleMediaPlayBar 预览', caption: '共用图：下方为 SimpleMediaPlayBar 播放控制条' }],
         summary: '基于 `QtMultimedia` 的音频与视频播放组件。',

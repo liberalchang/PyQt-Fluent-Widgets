@@ -381,7 +381,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         table: {
           headers: ['类别', '代表类名 / 符号', '文档处理方式'],
           rows: [
-            ['面向用户的可视控件', '按钮全系列、输入、导航、反馈、数据视图、弹窗、设置卡、Vispy、ECharts、Chat、ToolPanel 等', '提供独立类名锚点、预览图、API 规格与可用代码'],
+            ['面向用户的可视控件', '按钮全系列、输入、导航、反馈、数据视图、弹窗、设置卡、Vispy、ECharts、Chat、ToolPanel 等', '提供类名直达锚点/别名、对应预览图（同族变体共用已标注组合图）、API 规格与示例'],
             ['内部辅助子控件 / 基类', '`BreadcrumbItem`、`PivotItem`、`SegmentedItem`、`TabItem`、`CircleColorItem`、`FluentTitleBarButton`、`FluentLabelBase`、`MaskDialogBase`、`SplitWidgetBase`、`ToggleButton`、`CommandButton`、`MoreToolsButton`、`LineEditButton`、`NavigationWidget`、`NavigationTreeWidgetBase`、`DragOnlySplitterHandle`、`FluentSplitterHandle`、`CollapseButton`、`PickerBase`、`PickerPanel`、`DatePickerBase`', '不单独作为独立页凑数；仅在父组件说明中提及'],
             ['非视觉 / 枚举 / 管理 API', '`qconfig`、`Router`、`Theme`、`FluentTranslator`、`ChartManager`、`WEBENGINE_AVAILABLE`、`VISPY_AVAILABLE`、`DockPosition`、`ChatRole`', '在对应功能页给出签名与完整用法']
           ]
@@ -389,6 +389,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
       },
       {
         id: 'runtime-boundaries',
+        aliases: ['preview-coverage'],
         heading: '当前验证边界',
         bullets: [
           '所有静态预览图均为当前源码真实渲染截图；按钮主要变体、顶部导航、抽屉窗口、原生与 WebEngine 流式对话、命令栏/工具面板 View 封装均已配对应预览图。',

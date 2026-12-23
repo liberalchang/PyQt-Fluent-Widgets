@@ -116,9 +116,9 @@ build_docs.bat
 .venv\Scripts\activate
 pip install -U build wheel twine
 python -m build --sdist --wheel
-$whl = (Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl | Select-Object -First 1).FullName
-if (-not $whl) { throw "未找到构建产物 wheel" }
-pip install $whl numpy
+$wheels = @(Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
+if ($wheels.Count -ne 1) { throw "期望唯一 wheel，实际找到 $($wheels.Count) 个，请清理 dist\ 后重试" }
+pip install $wheels[0].FullName numpy
 ```
 
 完整步骤（版本号、验证、TestPyPI / PyPI 上传、清理）见 [`docs/build_whl.md`](docs/build_whl.md)。

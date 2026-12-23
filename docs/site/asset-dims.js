@@ -3,6 +3,14 @@ window.ASSET_DIMS = {
     1822,
     1051
   ],
+  "assets/avatar-image-preview.png": [
+    520,
+    154
+  ],
+  "assets/breadcrumb-preview.png": [
+    580,
+    108
+  ],
   "assets/btn-dropdown.png": [
     680,
     74
@@ -95,9 +103,25 @@ window.ASSET_DIMS = {
     1497,
     998
   ],
+  "assets/flip-pager-preview.png": [
+    500,
+    212
+  ],
+  "assets/flow-layout-preview.png": [
+    520,
+    178
+  ],
   "assets/flyout-menu-preview.png": [
     680,
     180
+  ],
+  "assets/folder-color-dialog-preview.png": [
+    488,
+    660
+  ],
+  "assets/folder-list-dialog-preview.png": [
+    350,
+    378
   ],
   "assets/hybrid-splash.png": [
     960,
@@ -159,6 +183,10 @@ window.ASSET_DIMS = {
     620,
     134
   ],
+  "assets/round-menu-preview.png": [
+    340,
+    199
+  ],
   "assets/screen-color-picker.png": [
     571,
     86
@@ -171,6 +199,10 @@ window.ASSET_DIMS = {
     1504,
     1097
   ],
+  "assets/splash-screen-preview.png": [
+    520,
+    290
+  ],
   "assets/splitter.png": [
     1426,
     1126
@@ -178,6 +210,10 @@ window.ASSET_DIMS = {
   "assets/tabs-scroll-preview.png": [
     620,
     160
+  ],
+  "assets/text-edit-preview.png": [
+    720,
+    152
   ],
   "assets/tool-panel-views.png": [
     580,

@@ -94,6 +94,7 @@ sys.exit(app.exec())`
       {
         id: 'DrawerWindow',
         name: 'DrawerWindow / Drawer',
+        aliases: ['Drawer'],
         origin: 'custom',
         images: [{ src: 'assets/drawer-window.png', alt: 'DrawerWindow 右侧滑出抽屉真实预览', caption: 'DrawerWindow 右侧抽屉开启状态' }],
         summary: '`DrawerWindow` 内置 `left_drawer`、`right_drawer`、`top_drawer`、`bottom_drawer` 四个 `Drawer` 实例及点击遮罩自动关闭逻辑。',
@@ -135,7 +136,11 @@ sys.exit(app.exec())`
     importHint: 'from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen',
     origin: 'custom',
     extraDep: '非顶层导出 / 需 QtQuick',
-    lead: '结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页），在保留 Widgets 生态的同时提升过渡流畅度。',
+    lead: '结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。`1.11.3.post1` 的 `hybrid/__init__.py` 未自动导入 `resource_qml`，创建控件前需显式导入 `from qfluentwidgets.hybrid import resource_qml`。',
+    callout: {
+      type: 'warn',
+      text: '边界说明：当前 `1.11.3.post1` 在同一进程中先创建 `FluentHybridWindow` 再创建 `HybridSplashScreen` 可能触发 QML 初始化顺序错误（`Splash.qml`），请分别独立运行或按需验证。'
+    },
     widgets: [
       {
         id: 'FluentHybridWindow',
@@ -144,40 +149,51 @@ sys.exit(app.exec())`
         images: [{ src: 'assets/hybrid-window.gif', alt: 'QML Hybrid 窗口动效预览', caption: 'FluentHybridWindow 动效预览（754 KB 轻量化 GIF）' }],
         summary: '继承 `FluentWindowBase`，通过 `qfluentwidgets.hybrid` 内置 QML 壳层与通信桥渲染导航动效。',
         api: {
-          importPath: 'from qfluentwidgets.hybrid import FluentHybridWindow',
+          importPath: 'from qfluentwidgets.hybrid import FluentHybridWindow, resource_qml',
           signature: 'FluentHybridWindow(parent=None)',
           methods: '`addSubInterface(...)`、`toggleSidebar()`'
         },
-        codeKind: 'snippet',
-        code: `from PySide6.QtWidgets import QWidget
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from qfluentwidgets.hybrid import resource_qml  # noqa: F401 - 注册 :/qml 资源
 from qfluentwidgets.hybrid import FluentHybridWindow
 from qfluentwidgets import FluentIcon
 
+app = QApplication(sys.argv)
 win = FluentHybridWindow()
+win.resize(960, 620)
 home_page = QWidget(win)
 home_page.setObjectName("homePage")
 win.addSubInterface(home_page, FluentIcon.HOME, "首页")
-win.show()`
+win.show()
+sys.exit(app.exec())`
       },
       {
         id: 'HybridSplashScreen',
         name: 'HybridSplashScreen (别名 QmlSplashScreen)',
+        aliases: ['QmlSplashScreen'],
         origin: 'custom',
         images: [{ src: 'assets/hybrid-splash.png', alt: 'HybridSplashScreen 启动页预览', caption: 'QML 动态启动页静态预览' }],
         summary: 'QML 实现的带渐变与过渡动画启动页，支持亮暗色、图标颜色、标题与描述文案配置。',
         api: {
-          importPath: 'from qfluentwidgets.hybrid import HybridSplashScreen, QmlSplashScreen',
+          importPath: 'from qfluentwidgets.hybrid import HybridSplashScreen, QmlSplashScreen, resource_qml',
           signature: 'HybridSplashScreen(parent=None)',
           methods: '`setIcon(icon)`、`setTitle(text)`、`setDescription(text)`、`setIconColor(color)`、`setDark(bool)`、`showFor(ms)`'
         },
-        codeKind: 'snippet',
-        code: `from qfluentwidgets.hybrid import HybridSplashScreen
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication
+from qfluentwidgets.hybrid import resource_qml  # noqa: F401 - 注册 :/qml 资源
+from qfluentwidgets.hybrid import HybridSplashScreen
 
+app = QApplication(sys.argv)
 splash = HybridSplashScreen()
 splash.setTitle("Desktop Studio")
 splash.setDescription("正在初始化工作区...")
 splash.setDark(True)
-splash.showFor(1800)`
+splash.showFor(1800)
+sys.exit(app.exec())`
       }
     ]
   },
@@ -247,6 +263,7 @@ drag_only.addWidget(QTextEdit("下部日志"))`
       {
         id: 'MenuBar',
         name: 'MenuBar / MenuBarItem',
+        aliases: ['MenuBarItem'],
         origin: 'custom',
         images: [{ src: 'assets/menu-bar.png', alt: 'MenuBar 菜单栏示例预览', caption: 'Fluent 风格应用菜单栏' }],
         summary: '替代原生 `QMenuBar`，统一亮暗色背景与圆角弹出菜单（配合 `RoundMenu` / `CheckableMenu`）。',
@@ -280,6 +297,7 @@ bar.addMenu("文件", file_menu)`
       {
         id: 'CommandBar',
         name: 'CommandBar / CommandBarView',
+        aliases: ['CommandBarView'],
         origin: 'official',
         images: [{ src: 'assets/command-bar.png', alt: 'CommandBar 水平与垂直命令栏实拍', caption: '官方 CommandBar 与二开 VerticalCommandBar' }],
         summary: '标准 Fluent 水平动作栏及其 `FlyoutViewBase` 封装（子项 `CommandButton` 为内部辅助类）。',
@@ -521,7 +539,7 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)`
     importHint: 'from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget',
     origin: 'custom',
     extraDep: '需安装 [full]',
-    lead: '基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法**不接收首位字符串 ID**，而是自动生成并返回 `visual_id` / `primitive_id`。',
+    lead: '基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 `visual_id` / `primitive_id`。',
     widgets: [
       {
         id: 'VispyWidget2D',
@@ -697,7 +715,7 @@ unregister_chart("sales")`
     importHint: 'from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE',
     origin: 'custom',
     extraDep: '非顶层导出 / 需 QtWebEngine',
-    lead: '基于 `QWebEngineView` + `marked` + `highlight.js` + `KaTeX` 构建的 AI 流式对话组件。注意 `setTheme(dark: bool, accent: str=None)` 第一个参数为**布尔值**，而非字符串 `"dark"` / `"light"`。',
+    lead: '基于 `QWebEngineView` + `marked` + `highlight.js` + `KaTeX` 构建的 AI 流式对话组件。注意 `setTheme(dark: bool, accent: str=None)` 第一个参数为布尔值，而非字符串 `"dark"` / `"light"`。',
     callout: {
       type: 'info',
       text: '打包提示：`setup.py` 已将 `chat_web/web/**` 静态资源加入 `package_data`。构建 wheel 时请使用 `python -m build --sdist --wheel` 以避开 Windows 长路径限制。'
@@ -793,6 +811,7 @@ cv.addMessage(
       {
         id: 'ChatMessageWidget',
         name: 'ChatMessageWidget / CodeBlockWidget / ChatBubble',
+        aliases: ['CodeBlockWidget', 'ChatBubble', 'ChatMessageActionBar', 'ChatTimestampLabel'],
         origin: 'custom',
         images: [{ src: 'assets/chat-native.png', alt: 'ChatMessageWidget 与 CodeBlockWidget 预览', caption: '共用原生对话图：气泡与内置 Python 代码块即由此组组件构成' }],
         summary: '单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。',
@@ -824,6 +843,7 @@ block.copied.connect(lambda code: print("copied chars:", len(code)))`
       {
         id: 'AntDesignIcon',
         name: 'AntDesignIcon / DrawIcon',
+        aliases: ['DrawIcon'],
         origin: 'custom',
         images: [{ src: 'assets/official-labels-icons.png', alt: 'FluentIcon / AntDesignIcon / DrawIcon 实拍对比', caption: '下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon' }],
         summary: '均继承自 `FluentIconBase`，可直接传入任意按钮、菜单、导航项与 `IconWidget`，自动随亮暗色切换 SVG 着色。',
