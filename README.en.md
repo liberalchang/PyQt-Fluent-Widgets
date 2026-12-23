@@ -7,11 +7,11 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 >
 > Active branch: https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6
 >
-> Docs site URL (live after merging to `PySide6` and enabling GitHub Pages Actions): https://liberalchang.github.io/PyQt-Fluent-Widgets/
+> Documentation site: https://liberalchang.github.io/PyQt-Fluent-Widgets/
 >
 > Legacy Gitee archive: https://gitee.com/liberalchang/pyside6-fluent-widgets
 
-[简体中文](README.md) | [English](README.en.md) | [Docs (pending deploy)](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
+[简体中文](README.md) | [English](README.en.md) | [Docs](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
 
 ## Features
 
@@ -22,7 +22,7 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 - **QML Hybrid**: splash screen and hybrid FluentWindow
 - **Extra widgets**: sortable table, responsive/movable command bar, tool panel, splitters, color pickers, top navigation, drawer window, menu bar, labeled line edit, tooltip slider, and more
 
-See the full widget guide and examples in [`docs/site/`](docs/site/) (hosted at [liberalchang.github.io/PyQt-Fluent-Widgets](https://liberalchang.github.io/PyQt-Fluent-Widgets/) once GitHub Pages is enabled).
+See the full widget guide and examples on the [documentation site](https://liberalchang.github.io/PyQt-Fluent-Widgets/) (source in [`docs/site/`](docs/site/)).
 
 ## Install
 

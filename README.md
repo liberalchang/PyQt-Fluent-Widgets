@@ -7,11 +7,11 @@
 >
 > 当前维护地址：https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6
 >
-> 文档站地址（启用 GitHub Pages Actions 并合入 `PySide6` 分支后上线）：https://liberalchang.github.io/PyQt-Fluent-Widgets/
+> 在线文档：https://liberalchang.github.io/PyQt-Fluent-Widgets/
 >
 > Gitee 旧地址仅作存档：https://gitee.com/liberalchang/pyside6-fluent-widgets
 
-[简体中文](README.md) | [English](README.en.md) | [文档站（待上线）](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
+[简体中文](README.md) | [English](README.en.md) | [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
 
 ## 特性
 
@@ -22,7 +22,7 @@
 - **QML Hybrid**：启动窗口与混合 FluentWindow 实现
 - **扩展控件**：可排序表格、响应式/可停靠命令栏、工具面板、分割器、颜色选择器、顶部导航、抽屉窗口、菜单栏、带标签输入框、带提示滑动条等
 
-完整控件说明与使用示例见仓库内 [`docs/site/`](docs/site/)（Pages 上线后访问 [liberalchang.github.io/PyQt-Fluent-Widgets](https://liberalchang.github.io/PyQt-Fluent-Widgets/)）。
+完整控件说明与使用示例见 [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)（源码位于 [`docs/site/`](docs/site/)）。
 
 ## 安装
 

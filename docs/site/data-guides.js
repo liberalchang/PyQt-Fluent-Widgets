@@ -61,7 +61,7 @@ window.DOCS_GUIDES = [
           headers: ['用途', '地址或说明'],
           rows: [
             ['维护仓库（PySide6）', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6'],
-            ['文档站目标地址（启用 Pages 后上线）', 'https://liberalchang.github.io/PyQt-Fluent-Widgets/'],
+            ['在线文档站（GitHub Pages）', 'https://liberalchang.github.io/PyQt-Fluent-Widgets/'],
             ['PyPI 页面', 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/'],
             ['官方上游仓库', 'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6'],
             ['Gitee 旧存档', '已停止维护，仅作历史存档']
