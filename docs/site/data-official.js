@@ -7,7 +7,7 @@ window.DOCS_OFFICIAL = [
     module: 'qfluentwidgets.components.widgets.button',
     importHint: 'from qfluentwidgets import PushButton, PrimaryPushButton, ...',
     origin: 'official',
-    lead: '提供 26 个官方导出按钮类，覆盖标准、主强调、透明、超链接、切换开关、胶囊、下拉与拆分按钮。下表与条目仅收录当前仓库源码实际存在的类。',
+    lead: '提供全部面向用户的按钮变体（对应 `button.py` 的 26 个导出，其中 `ToggleButton` 与 `SplitWidgetBase` 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。',
     widgetGroups: [
       {
         title: '普通按钮',
@@ -16,38 +16,35 @@ window.DOCS_OFFICIAL = [
             id: 'PushButton',
             name: 'PushButton',
             origin: 'official',
-            images: [{ src: 'assets/official-buttons-basic.png', alt: '基础按钮系列真实 Qt 渲染预览', caption: 'PushButton / ToolButton / Primary / Transparent / Hyperlink 预览' }],
-            summary: '用于显示文本（可选前置图标）的标准 Fluent 按钮，接口兼容 `QPushButton`，适合工具区与表单次要操作。',
-            difference: '相比 `PrimaryPushButton` 视觉权重更低，适合「取消」「重置」等非主操作；纯图标场景请使用 `ToolButton`。',
+            images: [{ src: 'assets/btn-push.png', alt: 'PushButton 文字与带图标样式', caption: 'PushButton：无图标 / 带图标' }],
+            summary: '用于显示文本（可选前置图标）的标准 Fluent 按钮，接口兼容 `QPushButton`。',
+            difference: '相比 `PrimaryPushButton` 视觉权重更低，适合次要操作；纯图标场景请使用 `ToolButton`。',
             api: {
               importPath: 'from qfluentwidgets import PushButton, FluentIcon',
               signature: 'PushButton(icon, text, parent=None) | PushButton(text, parent=None)',
               methods: '`setIcon(icon)`、`setText(text)`、`setIconSize(size)`',
               signals: '继承 `QPushButton.clicked`',
-              scenes: '对话框次要按钮、列表项操作按钮'
+              scenes: '对话框次要按钮、表单辅助操作'
             },
-            examples: [
-              {
-                label: '不带图标与带图标的按钮',
-                code: `from qfluentwidgets import PushButton, FluentIcon
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import PushButton, FluentIcon
 
-btn_text = PushButton("Standard")
+btn_text = PushButton("Standard push button")
 btn_icon = PushButton(FluentIcon.FOLDER, "With icon")`
-              }
-            ]
           },
           {
             id: 'ToolButton',
             name: 'ToolButton',
             origin: 'official',
+            images: [{ src: 'assets/btn-tool.png', alt: 'ToolButton 纯图标按钮', caption: 'ToolButton：纯图标紧凑按钮' }],
             summary: '仅显示图标的紧凑型按钮，适合工具栏、卡片右上角或表格操作列。',
-            difference: '默认不展示文字，宽高更小；若需突出显示关键图标动作请用 `PrimaryToolButton`。',
+            difference: '默认不显示文字，宽高更小；突出核心动作请改用 `PrimaryToolButton`。',
             api: {
               importPath: 'from qfluentwidgets import ToolButton, FluentIcon',
               signature: 'ToolButton(icon, parent=None)',
-              methods: '`setIcon(icon)`、`setIconSize(QSize)`',
-              scenes: '设置、关闭、更多操作等图标入口'
+              methods: '`setIcon(icon)`、`setIconSize(QSize)`'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import ToolButton, FluentIcon
 
 btn = ToolButton(FluentIcon.SETTING)`
@@ -56,60 +53,62 @@ btn = ToolButton(FluentIcon.SETTING)`
             id: 'PrimaryPushButton',
             name: 'PrimaryPushButton',
             origin: 'official',
-            summary: '使用主题强调色填充的主操作按钮，自动跟随 `setThemeColor()` 变化。',
-            difference: '一个视图区域通常只放置 1 个主操作按钮（如「保存」「提交」「立即运行」），其余动作使用 `PushButton` 或 `TransparentPushButton`。',
+            images: [{ src: 'assets/btn-primary-push.png', alt: 'PrimaryPushButton 主题强调色按钮', caption: 'PrimaryPushButton：强调色主操作按钮' }],
+            summary: '使用主题强调色填充的主操作按钮，自动跟随 `setThemeColor()` 联动。',
+            difference: '同一操作区通常只放 1 个主按钮，用于引导核心操作（提交、保存、运行）。',
             api: {
               importPath: 'from qfluentwidgets import PrimaryPushButton, FluentIcon',
-              signature: 'PrimaryPushButton(icon, text, parent=None) | PrimaryPushButton(text, parent=None)',
-              scenes: '表单提交、弹窗确认、主 CTA'
+              signature: 'PrimaryPushButton(icon, text, parent=None) | PrimaryPushButton(text, parent=None)'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import PrimaryPushButton, FluentIcon
 
-btn = PrimaryPushButton(FluentIcon.UPDATE, "检查更新")`
+btn = PrimaryPushButton(FluentIcon.UPDATE, "Accent button with icon")`
           },
           {
             id: 'PrimaryToolButton',
             name: 'PrimaryToolButton',
             origin: 'official',
-            summary: '带主题强调色背景的纯图标按钮，使用方式与 `QToolButton` 一致。',
-            difference: '比 `ToolButton` 更具焦点权重，常用于发送消息、开始执行等图标型主动作。',
+            images: [{ src: 'assets/btn-primary-tool.png', alt: 'PrimaryToolButton 强调色纯图标按钮', caption: 'PrimaryToolButton：强调色纯图标按钮' }],
+            summary: '只用于显示图标的强调色按钮，使用方式与 `QToolButton` 相同，当你想突出某项图标操作时使用。',
             api: {
               importPath: 'from qfluentwidgets import PrimaryToolButton, FluentIcon',
-              signature: 'PrimaryToolButton(icon, parent=None)',
-              scenes: '发送按钮、启动按钮'
+              signature: 'PrimaryToolButton(icon, parent=None)'
             },
+            codeKind: 'snippet',
             code: `from PySide6.QtGui import QIcon
 from qfluentwidgets import PrimaryToolButton, FluentIcon
 
-PrimaryToolButton(FluentIcon.SEND)
-PrimaryToolButton(QIcon("/path/to/icon.png"))`
+b1 = PrimaryToolButton(FluentIcon.SETTING)
+b2 = PrimaryToolButton(QIcon("/path/to/icon.png"))`
           },
           {
             id: 'TransparentPushButton',
             name: 'TransparentPushButton',
             origin: 'official',
-            summary: '默认无边框无底色、悬停时浮现柔和背景的文本/图标按钮。',
-            difference: '在工具条或卡片底部比 `PushButton` 更轻盈，减少视觉噪声。',
+            images: [{ src: 'assets/btn-transparent-push.png', alt: 'TransparentPushButton 透明按钮', caption: 'TransparentPushButton：无边框透明按钮' }],
+            summary: '默认无边框无底色、悬停时浮现柔和背景的文本/图标按钮，使用方式与 `QPushButton` 相同。',
             api: {
               importPath: 'from qfluentwidgets import TransparentPushButton, FluentIcon',
-              signature: 'TransparentPushButton(icon, text, parent=None) | TransparentPushButton(text, parent=None)',
-              scenes: '辅助导航、轻量操作栏'
+              signature: 'TransparentPushButton(icon, text, parent=None) | TransparentPushButton(text, parent=None)'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import TransparentPushButton, FluentIcon
 
-TransparentPushButton("Transparent")
-TransparentPushButton(FluentIcon.BOOK_SHELF, "查看文档")`
+b1 = TransparentPushButton("Transparent push button")
+b2 = TransparentPushButton(FluentIcon.BOOK_SHELF, "Transparent with icon")`
           },
           {
             id: 'TransparentToolButton',
             name: 'TransparentToolButton',
             origin: 'official',
-            summary: '透明背景的纯图标按钮，广泛用于标题栏、工具栏与消息操作条。',
+            images: [{ src: 'assets/btn-transparent-tool.png', alt: 'TransparentToolButton 透明纯图标按钮', caption: 'TransparentToolButton：标题栏与操作条常用' }],
+            summary: '透明背景的纯图标按钮，广泛用于标题栏、消息操作栏与轻量工具条。',
             api: {
               importPath: 'from qfluentwidgets import TransparentToolButton, FluentIcon',
-              signature: 'TransparentToolButton(icon, parent=None)',
-              scenes: '更多菜单、复制图标按钮'
+              signature: 'TransparentToolButton(icon, parent=None)'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import TransparentToolButton, FluentIcon
 
 more_btn = TransparentToolButton(FluentIcon.MORE)`
@@ -118,18 +117,20 @@ more_btn = TransparentToolButton(FluentIcon.MORE)`
             id: 'HyperlinkButton',
             name: 'HyperlinkButton',
             origin: 'official',
-            summary: '强调色文字超链接按钮，点击后默认通过系统浏览器打开目标 URL。',
+            images: [{ src: 'assets/btn-hyperlink.png', alt: 'HyperlinkButton 超链接按钮', caption: 'HyperlinkButton：文字 / 带图标超链接按钮' }],
+            summary: '强调色文字超链接按钮，点击后默认用系统浏览器打开目标 URL。',
             difference: '内嵌于正文行内时推荐使用 `HyperlinkLabel`；独立动作区使用 `HyperlinkButton`。',
             api: {
               importPath: 'from qfluentwidgets import HyperlinkButton, FluentIcon',
               signature: 'HyperlinkButton(url: str, text: str, parent=None, icon=None)',
               methods: '`setUrl(url)`、`getUrl()`'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import HyperlinkButton, FluentIcon
 
 link = HyperlinkButton(
-    "https://liberalchang.github.io/PyQt-Fluent-Widgets/",
-    "在线文档",
+    "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
+    "GitHub 仓库",
     icon=FluentIcon.LINK
 )`
           }
@@ -140,38 +141,96 @@ link = HyperlinkButton(
         widgets: [
           {
             id: 'TogglePushButton',
-            name: 'TogglePushButton / ToggleToolButton',
+            name: 'TogglePushButton',
             origin: 'official',
-            images: [{ src: 'assets/official-buttons-toggle.png', alt: '切换与胶囊按钮预览', caption: 'TogglePushButton / TransparentToggle / PillPushButton / PillToolButton' }],
-            summary: '可保持按下/选中状态的切换按钮（继承 `ToggleButton`），选中态以主题强调色呈现；透明变体为 `TransparentTogglePushButton` 与 `TransparentToggleToolButton`。',
-            difference: '与 `SwitchButton` 相比更适合工具栏状态（如「置顶」「加粗」「筛选模式」）；纯圆形标签切换请选 `PillPushButton`。',
+            images: [{ src: 'assets/btn-toggle.png', alt: 'Toggle 切换按钮系列', caption: '含 TogglePushButton / ToggleToolButton / TransparentToggle 变体' }],
+            summary: '可保持按下/选中状态的切换按钮，选中态以主题强调色呈现。',
             api: {
-              importPath: 'from qfluentwidgets import TogglePushButton, ToggleToolButton, TransparentTogglePushButton, TransparentToggleToolButton',
-              signature: 'TogglePushButton(icon, text, parent=None)',
+              importPath: 'from qfluentwidgets import TogglePushButton, FluentIcon',
               methods: '`setChecked(bool)`、`isChecked()`',
               signals: '`toggled(bool)`、`clicked(bool)`'
             },
-            code: `from qfluentwidgets import TogglePushButton, ToggleToolButton, FluentIcon
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import TogglePushButton, FluentIcon
 
-pin = TogglePushButton(FluentIcon.PIN, "置顶窗口")
-pin.setChecked(True)
-fav = ToggleToolButton(FluentIcon.HEART)`
+pin = TogglePushButton(FluentIcon.SEND, "Checked")
+pin.setChecked(True)`
+          },
+          {
+            id: 'ToggleToolButton',
+            name: 'ToggleToolButton',
+            origin: 'official',
+            images: [{ src: 'assets/btn-toggle.png', alt: 'ToggleToolButton 选中状态预览', caption: '共用 Toggle 系列图：左 3 心形为 ToggleToolButton' }],
+            summary: '纯图标切换按钮，适合收藏、静音、锁定等布尔工具状态。',
+            api: {
+              importPath: 'from qfluentwidgets import ToggleToolButton, FluentIcon',
+              signals: '`toggled(bool)`'
+            },
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import ToggleToolButton, FluentIcon
+
+fav = ToggleToolButton(FluentIcon.HEART)
+fav.setChecked(True)`
+          },
+          {
+            id: 'TransparentTogglePushButton',
+            name: 'TransparentTogglePushButton',
+            origin: 'official',
+            images: [{ src: 'assets/btn-toggle.png', alt: 'TransparentTogglePushButton 透明切换按钮', caption: '共用 Toggle 系列图：左 4 Pin 为 TransparentTogglePushButton' }],
+            summary: '未选中时完全透明、选中后高亮的文本/图标切换按钮。',
+            api: {
+              importPath: 'from qfluentwidgets import TransparentTogglePushButton, FluentIcon'
+            },
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import TransparentTogglePushButton, FluentIcon
+
+btn = TransparentTogglePushButton(FluentIcon.PIN, "Pin")
+btn.setChecked(True)`
+          },
+          {
+            id: 'TransparentToggleToolButton',
+            name: 'TransparentToggleToolButton',
+            origin: 'official',
+            images: [{ src: 'assets/btn-toggle.png', alt: 'TransparentToggleToolButton 预览', caption: '共用 Toggle 系列图：最右 Flag 为 TransparentToggleToolButton' }],
+            summary: '透明背景的纯图标切换按钮，适合编辑器或画布轻量工具栏。',
+            api: {
+              importPath: 'from qfluentwidgets import TransparentToggleToolButton, FluentIcon'
+            },
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import TransparentToggleToolButton, FluentIcon
+
+flag = TransparentToggleToolButton(FluentIcon.FLAG)
+flag.setChecked(True)`
           },
           {
             id: 'PillPushButton',
-            name: 'PillPushButton / PillToolButton',
+            name: 'PillPushButton',
             origin: 'official',
-            summary: '完全圆角（胶囊形）的切换按钮，适合筛选标签、分类 Chip 与多选状态栏。',
+            images: [{ src: 'assets/btn-pill.png', alt: 'PillPushButton 与 PillToolButton 胶囊按钮', caption: 'PillPushButton（选中 / 未选中）与 PillToolButton' }],
+            summary: '完全圆角（胶囊形）切换按钮，适合筛选标签与 Chip 组。',
             api: {
-              importPath: 'from qfluentwidgets import PillPushButton, PillToolButton, FluentIcon',
-              signature: 'PillPushButton(icon, text, parent=None)',
-              methods: '`setChecked(bool)`、`isChecked()`'
+              importPath: 'from qfluentwidgets import PillPushButton, FluentIcon'
             },
-            code: `from qfluentwidgets import PillPushButton, PillToolButton, FluentIcon
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import PillPushButton, FluentIcon
 
-tag = PillPushButton(FluentIcon.TAG, "PySide6")
-tag.setChecked(True)
-filt = PillToolButton(FluentIcon.FILTER)`
+tag = PillPushButton(FluentIcon.TAG, "Pill active")
+tag.setChecked(True)`
+          },
+          {
+            id: 'PillToolButton',
+            name: 'PillToolButton',
+            origin: 'official',
+            images: [{ src: 'assets/btn-pill.png', alt: 'PillToolButton 胶囊图标按钮', caption: '共用 Pill 系列图：右侧筛选图标为 PillToolButton' }],
+            summary: '圆形胶囊图标切换按钮。',
+            api: {
+              importPath: 'from qfluentwidgets import PillToolButton, FluentIcon'
+            },
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import PillToolButton, FluentIcon
+
+filt = PillToolButton(FluentIcon.FILTER)
+filt.setChecked(True)`
           }
         ]
       },
@@ -180,34 +239,53 @@ filt = PillToolButton(FluentIcon.FILTER)`
         widgets: [
           {
             id: 'DropDownPushButton',
-            name: 'DropDownPushButton / PrimaryDropDownPushButton',
+            name: 'DropDownPushButton',
             origin: 'official',
-            images: [{ src: 'assets/official-buttons-menu.png', alt: '下拉、拆分与单选按钮预览', caption: 'DropDown / Split / Primary 变体与 RadioButton' }],
-            summary: '点击按钮任意位置即弹出关联 `RoundMenu`。同族提供 `DropDownToolButton`、`PrimaryDropDownToolButton`、`TransparentDropDownPushButton` 与 `TransparentDropDownToolButton`。',
-            difference: '点击整个按钮都打开菜单；若希望左半区直接执行默认动作、右半区箭头才展开菜单，请改用 `SplitPushButton`。',
+            images: [{ src: 'assets/btn-dropdown.png', alt: 'DropDown 按钮全变体预览', caption: '从左至右：DropDownPushButton / Primary / Transparent / DropDownToolButton / PrimaryDropDownToolButton' }],
+            summary: '点击按钮任意位置即弹出关联 `RoundMenu`。同族提供 `PrimaryDropDownPushButton` 与 `TransparentDropDownPushButton`。',
             api: {
-              importPath: 'from qfluentwidgets import DropDownPushButton, PrimaryDropDownPushButton, RoundMenu, Action',
+              importPath: 'from qfluentwidgets import DropDownPushButton, PrimaryDropDownPushButton, TransparentDropDownPushButton, RoundMenu, Action, FluentIcon',
               methods: '`setMenu(menu)`、`menu()`'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import DropDownPushButton, RoundMenu, Action, FluentIcon
 
 menu = RoundMenu()
-menu.addAction(Action(FluentIcon.SEND, "发送"))
-menu.addAction(Action(FluentIcon.SAVE, "保存"))
+menu.addAction(Action(FluentIcon.SEND, "Send"))
+menu.addAction(Action(FluentIcon.SAVE, "Save"))
 
-dd = DropDownPushButton(FluentIcon.MAIL, "更多操作")
+dd = DropDownPushButton(FluentIcon.MAIL, "DropDown")
 dd.setMenu(menu)`
           },
           {
-            id: 'SplitPushButton',
-            name: 'SplitPushButton / PrimarySplitPushButton',
+            id: 'DropDownToolButton',
+            name: 'DropDownToolButton',
             origin: 'official',
-            summary: '左侧主按钮触发默认命令，右侧独立箭头展开浮层或菜单（`setFlyout()`）。另有图标版 `SplitToolButton` 与 `PrimarySplitToolButton`。',
+            images: [{ src: 'assets/btn-dropdown.png', alt: 'DropDownToolButton 图标下拉按钮', caption: '共用 DropDown 图：右二与最右为 ToolButton 变体' }],
+            summary: '纯图标下拉按钮。同族提供 `PrimaryDropDownToolButton` 与 `TransparentDropDownToolButton`。',
             api: {
-              importPath: 'from qfluentwidgets import SplitPushButton, PrimarySplitPushButton',
+              importPath: 'from qfluentwidgets import DropDownToolButton, PrimaryDropDownToolButton, TransparentDropDownToolButton, RoundMenu, Action, FluentIcon'
+            },
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import DropDownToolButton, RoundMenu, Action, FluentIcon
+
+menu = RoundMenu()
+menu.addAction(Action(FluentIcon.SETTING, "选项"))
+btn = DropDownToolButton(FluentIcon.SETTING)
+btn.setMenu(menu)`
+          },
+          {
+            id: 'SplitPushButton',
+            name: 'SplitPushButton',
+            origin: 'official',
+            images: [{ src: 'assets/btn-split.png', alt: 'Split 拆分按钮全变体预览', caption: '从左至右：SplitPushButton / PrimarySplitPushButton / SplitToolButton / PrimarySplitToolButton' }],
+            summary: '左侧主区域直接执行默认动作，右侧箭头展开浮层或菜单（`setFlyout()`）。另有主色变体 `PrimarySplitPushButton`。',
+            api: {
+              importPath: 'from qfluentwidgets import SplitPushButton, PrimarySplitPushButton, RoundMenu, Action, FluentIcon',
               methods: '`setFlyout(flyout_or_menu)`',
               signals: '`clicked()`（左侧主区域）'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import PrimarySplitPushButton, RoundMenu, Action, FluentIcon
 
 menu = RoundMenu()
@@ -217,19 +295,38 @@ split = PrimarySplitPushButton(FluentIcon.SAVE, "保存")
 split.setFlyout(menu)`
           },
           {
+            id: 'SplitToolButton',
+            name: 'SplitToolButton',
+            origin: 'official',
+            images: [{ src: 'assets/btn-split.png', alt: 'SplitToolButton 图标拆分按钮', caption: '共用 Split 图：右侧两个为 SplitToolButton / PrimarySplitToolButton' }],
+            summary: '纯图标拆分按钮，另有主色强调变体 `PrimarySplitToolButton`。',
+            api: {
+              importPath: 'from qfluentwidgets import SplitToolButton, PrimarySplitToolButton'
+            },
+            codeKind: 'snippet',
+            code: `from qfluentwidgets import SplitToolButton, RoundMenu, Action, FluentIcon
+
+menu = RoundMenu()
+menu.addAction(Action(FluentIcon.EDIT, "重命名"))
+sp = SplitToolButton(FluentIcon.EDIT)
+sp.setFlyout(menu)`
+          },
+          {
             id: 'RadioButton',
             name: 'RadioButton',
             origin: 'official',
+            images: [{ src: 'assets/btn-radio.png', alt: 'RadioButton 互斥单选按钮预览', caption: 'RadioButton：同一容器内互斥单选' }],
             summary: '互斥单选按钮，同一父容器（或同一 `QButtonGroup`）内仅允许选中一项。',
             api: {
               importPath: 'from qfluentwidgets import RadioButton',
               signature: 'RadioButton(text: str="", parent=None)',
               signals: '`toggled(bool)`'
             },
+            codeKind: 'snippet',
             code: `from qfluentwidgets import RadioButton
 
-r1 = RadioButton("浅色模式")
-r2 = RadioButton("深色模式")
+r1 = RadioButton("Option A")
+r2 = RadioButton("Option B")
 r1.setChecked(True)`
           }
         ]
@@ -245,12 +342,12 @@ r1.setChecked(True)`
     module: 'qfluentwidgets.components.widgets.{check_box, switch_button}',
     origin: 'official',
     lead: '涵盖三态复选框 `CheckBox` 与带滑动指示动画的 `SwitchButton`。',
-    images: [{ src: 'assets/official-inputs-basic.png', alt: '复选框、开关、下拉与滑块预览', caption: 'CheckBox / SwitchButton / ComboBox / EditableComboBox / Slider / SpinBox' }],
     widgets: [
       {
         id: 'CheckBox',
         name: 'CheckBox',
         origin: 'official',
+        images: [{ src: 'assets/official-inputs-basic.png', alt: 'CheckBox 与 SwitchButton 组合预览', caption: '左侧两个为 CheckBox（Checked / Tristate），紧邻为 SwitchButton' }],
         summary: 'Fluent 风格复选框，支持两态与三态（`Qt.PartiallyChecked`）。',
         api: {
           importPath: 'from qfluentwidgets import CheckBox',
@@ -258,6 +355,7 @@ r1.setChecked(True)`
           methods: '`setTristate(bool)`、`setCheckState(Qt.CheckState)`、`isChecked()`',
           signals: '`stateChanged(int)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import Qt
 from qfluentwidgets import CheckBox
 
@@ -269,14 +367,16 @@ cb.setCheckState(Qt.PartiallyChecked)`
         id: 'SwitchButton',
         name: 'SwitchButton',
         origin: 'official',
+        images: [{ src: 'assets/official-inputs-basic.png', alt: 'SwitchButton 开关预览', caption: '共用输入组合图：中间开关为 SwitchButton' }],
         summary: '适合立即生效的布尔开关，配合 `IndicatorPosition.LEFT/RIGHT` 调整圆点位置。',
-        difference: '相比 `CheckBox`，`SwitchButton` 语义是「立即切换功能启停」，常用于设置项；表单提交前勾选请用 `CheckBox`。',
+        difference: '相比 `CheckBox`，`SwitchButton` 语义是立即启停某功能；表单提交前勾选请用 `CheckBox`。',
         api: {
           importPath: 'from qfluentwidgets import SwitchButton, IndicatorPosition',
           signature: 'SwitchButton(text="Off", parent=None, indicatorPos=IndicatorPosition.LEFT)',
           methods: '`setChecked(bool)`、`setOnText(str)`、`setOffText(str)`',
           signals: '`checkedChanged(bool)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import SwitchButton, IndicatorPosition
 
 sw = SwitchButton(indicatorPos=IndicatorPosition.RIGHT)
@@ -298,18 +398,32 @@ sw.setChecked(True)`
     widgets: [
       {
         id: 'ComboBox',
-        name: 'ComboBox / EditableComboBox',
+        name: 'ComboBox',
         origin: 'official',
-        summary: '`ComboBox` 展示圆角下拉菜单，支持图标项与 `userData` 绑定；`EditableComboBox` 在此基础上允许用户输入过滤或自定义值。',
+        images: [{ src: 'assets/combos-preview.png', alt: '三种下拉框并排预览', caption: '左：ComboBox / 中：EditableComboBox / 右：ModelComboBox' }],
+        summary: '圆角下拉菜单选择框，支持图标项与 `userData` 数据绑定。',
         api: {
-          importPath: 'from qfluentwidgets import ComboBox, EditableComboBox',
+          importPath: 'from qfluentwidgets import ComboBox',
           methods: '`addItem(text, icon=None, userData=None)`、`addItems(list)`、`setCurrentIndex(i)`、`currentData()`',
           signals: '`currentIndexChanged(int)`、`currentTextChanged(str)`'
         },
-        code: `from qfluentwidgets import ComboBox, EditableComboBox
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import ComboBox
 
 combo = ComboBox()
-combo.addItems(["浅色", "深色", "跟随系统"])
+combo.addItems(["Light", "Dark", "Auto"])`
+      },
+      {
+        id: 'EditableComboBox',
+        name: 'EditableComboBox',
+        origin: 'official',
+        images: [{ src: 'assets/combos-preview.png', alt: 'EditableComboBox 预览', caption: '共用下拉框图：中间为 EditableComboBox' }],
+        summary: '允许用户在下拉框中直接输入自定义值或筛选已有项。',
+        api: {
+          importPath: 'from qfluentwidgets import EditableComboBox'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import EditableComboBox
 
 edit_combo = EditableComboBox()
 edit_combo.addItems(["PySide6", "Qt 6.12"])
@@ -317,14 +431,16 @@ edit_combo.setPlaceholderText("选择或输入")`
       },
       {
         id: 'ModelComboBox',
-        name: 'ModelComboBox / EditableModelComboBox',
+        name: 'ModelComboBox',
+        aliases: ['EditableModelComboBox'],
         origin: 'official',
-        summary: '绑定 `QAbstractItemModel` 的下拉选择框，适合动态数据源或大数据量下拉场景。',
+        images: [{ src: 'assets/combos-preview.png', alt: 'ModelComboBox 预览', caption: '共用下拉框图：右侧为 ModelComboBox' }],
+        summary: '绑定 `QAbstractItemModel` 的下拉框（另有可编辑变体 `EditableModelComboBox`），适合动态模型数据源。',
         api: {
           importPath: 'from qfluentwidgets import ModelComboBox, EditableModelComboBox',
-          methods: '`setModel(model)`、`setCurrentIndex(int)`',
-          scenes: '数据库字典项、实时更新的设备列表'
+          methods: '`setModel(model)`、`setCurrentIndex(int)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import QStringListModel
 from qfluentwidgets import ModelComboBox
 
@@ -342,12 +458,13 @@ combo.setModel(model)`
     topGroup: 'official',
     module: 'qfluentwidgets.components.widgets.{slider, spin_box}',
     origin: 'enhanced',
-    lead: '官方提供 `Slider` 与全套 `SpinBox` 家族；二开版在此基础上补充了点击直达的 `ClickableSlider` 与拖动悬浮提示的 `ToolTipSlider`。',
+    lead: '官方提供 `Slider` 与全套 `SpinBox` 家族；二开版补充点击直达的 `ClickableSlider` 与拖动悬浮提示的 `ToolTipSlider`。',
     widgets: [
       {
         id: 'Slider',
         name: 'Slider',
         origin: 'official',
+        images: [{ src: 'assets/sliders-preview.png', alt: 'Slider / ClickableSlider / SpinBox 预览', caption: '上排：Slider、ClickableSlider；下排：SpinBox、DoubleSpinBox、CompactSpinBox' }],
         summary: 'Fluent 风格水平/垂直滑动条，支持 `setThemeColor()` 定制进度色，内置 `clicked(int)` 信号。',
         api: {
           importPath: 'from qfluentwidgets import Slider',
@@ -355,6 +472,7 @@ combo.setModel(model)`
           methods: '`setRange(min, max)`、`setValue(val)`、`setThemeColor(color)`',
           signals: '`valueChanged(int)`、`clicked(int)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import Qt
 from qfluentwidgets import Slider
 
@@ -363,18 +481,35 @@ s.setRange(0, 100)
 s.setValue(60)`
       },
       {
-        id: 'ToolTipSlider',
-        name: 'ClickableSlider / ToolTipSlider',
+        id: 'ClickableSlider',
+        name: 'ClickableSlider',
         origin: 'enhanced',
-        images: [{ src: 'assets/tooltip-slider.png', alt: '带提示滑动条效果预览', caption: 'ToolTipSlider 实时数值气泡' }],
-        summary: '`ClickableSlider` 继承原生 `QSlider` 并支持点击轨道直接跳转到目标值；`ToolTipSlider` 继承 `Slider`，在按住或拖动时自动显示格式化数值气泡。',
-        difference: '原生 `QSlider` 点击轨道只步进一页；`ClickableSlider` 保留极简原生外观但支持直达；`ToolTipSlider` 拥有 Fluent 样式和动态提示气泡。',
+        images: [{ src: 'assets/sliders-preview.png', alt: 'ClickableSlider 预览', caption: '共用图：上排右为 ClickableSlider（极简原生外观 + 点击直达）' }],
+        summary: '继承原生 `QSlider`，点击轨道任意位置即可直接跳转数值，同时发出 `clicked(int)`。',
         api: {
-          importPath: 'from qfluentwidgets import ClickableSlider, ToolTipSlider',
-          signature: 'ToolTipSlider(orientation=Qt.Horizontal, parent=None)',
-          methods: '`setToolTipFormat(fmt)`（如 `"{value}%"`）、`setToolTipDelay(ms)`',
-          signals: '`ClickableSlider.clicked(int)`、`valueChanged(int)`'
+          importPath: 'from qfluentwidgets import ClickableSlider',
+          signals: '`clicked(int)`、`valueChanged(int)`'
         },
+        codeKind: 'snippet',
+        code: `from PySide6.QtCore import Qt
+from qfluentwidgets import ClickableSlider
+
+cs = ClickableSlider(Qt.Horizontal)
+cs.setRange(0, 100)
+cs.setValue(45)`
+      },
+      {
+        id: 'ToolTipSlider',
+        name: 'ToolTipSlider',
+        origin: 'enhanced',
+        images: [{ src: 'assets/tooltip-slider.png', alt: 'ToolTipSlider 拖动数值提示实拍', caption: 'ToolTipSlider：拖动时实时显示格式化气泡' }],
+        summary: '继承 Fluent `Slider`，按住或拖动时自动弹出格式化数值气泡。',
+        api: {
+          importPath: 'from qfluentwidgets import ToolTipSlider',
+          signature: 'ToolTipSlider(orientation=Qt.Horizontal, parent=None)',
+          methods: '`setToolTipFormat(fmt)`（如 `"{value}%"`）、`setToolTipDelay(ms)`'
+        },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import Qt
 from qfluentwidgets import ToolTipSlider
 
@@ -387,12 +522,13 @@ slider.setToolTipDelay(80)`
         id: 'SpinBox',
         name: 'SpinBox / DoubleSpinBox / Compact 系列',
         origin: 'official',
-        summary: '数值与日期时间微调框，提供 `SpinBox`、`DoubleSpinBox`、`DateEdit`、`TimeEdit`、`DateTimeEdit` 及其紧凑型 `Compact*` 变体。',
-        difference: '标准型将加减按钮置右且宽度较大；空间受限的工具栏或属性表推荐使用 `CompactSpinBox` / `CompactDoubleSpinBox`。',
+        images: [{ src: 'assets/sliders-preview.png', alt: 'SpinBox 数值微调框预览', caption: '共用图：下排为 SpinBox / DoubleSpinBox / CompactSpinBox' }],
+        summary: '包含 `SpinBox`、`DoubleSpinBox`、`DateEdit`、`TimeEdit`、`DateTimeEdit` 及对应紧凑变体 `CompactSpinBox`、`CompactDoubleSpinBox`、`CompactDateEdit`、`CompactTimeEdit`、`CompactDateTimeEdit`。',
+        difference: '紧凑型将上下箭头收窄叠放，适合属性表与窄列工具条。',
         api: {
-          importPath: 'from qfluentwidgets import SpinBox, DoubleSpinBox, CompactSpinBox, CompactDoubleSpinBox',
-          methods: '`setRange(min, max)`、`setSingleStep(step)`、`setSuffix(str)`'
+          importPath: 'from qfluentwidgets import SpinBox, DoubleSpinBox, CompactSpinBox, CompactDoubleSpinBox, DateEdit, TimeEdit, DateTimeEdit, CompactDateEdit, CompactTimeEdit, CompactDateTimeEdit'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import SpinBox, DoubleSpinBox, CompactSpinBox
 
 n = SpinBox()
@@ -411,19 +547,19 @@ compact = CompactSpinBox()`
     topGroup: 'official',
     module: 'qfluentwidgets.components.widgets.{line_edit, label_line_edit}',
     origin: 'enhanced',
-    lead: '覆盖单行输入、搜索框、密码框、多行编辑，以及二开增强的前后缀标签输入框 `LabelLineEdit`。',
-    images: [{ src: 'assets/official-inputs-text.png', alt: '文本输入系列预览', caption: 'LineEdit / SearchLineEdit / PasswordLineEdit' }],
+    lead: '覆盖单行输入、搜索框、密码框、多行编辑（`TextEdit`、`PlainTextEdit`、`TextBrowser`）以及二开 `LabelLineEdit`。',
     widgets: [
       {
         id: 'LineEdit',
         name: 'LineEdit / SearchLineEdit / PasswordLineEdit',
         origin: 'official',
-        summary: '`LineEdit` 带底部主题色焦点条与可选清除按钮；`SearchLineEdit` 内置搜索触发按钮与 `searchSignal(str)`；`PasswordLineEdit` 内置显隐切换图标。多行输入请使用 `TextEdit`、`PlainTextEdit`、`TextBrowser`。',
+        images: [{ src: 'assets/official-inputs-text.png', alt: 'LineEdit / SearchLineEdit / PasswordLineEdit 预览', caption: '左：LineEdit / 中：SearchLineEdit / 右：PasswordLineEdit' }],
+        summary: '`LineEdit` 带底部主题焦点条与清除按钮；`SearchLineEdit` 内置搜索图标与 `searchSignal(str)`；`PasswordLineEdit` 内置明密文切换。',
         api: {
           importPath: 'from qfluentwidgets import LineEdit, SearchLineEdit, PasswordLineEdit',
-          methods: '`setClearButtonEnabled(bool)`、`setPlaceholderText(str)`',
           signals: '`SearchLineEdit.searchSignal(str)`、`clearSignal()`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import LineEdit, SearchLineEdit, PasswordLineEdit
 
 edit = LineEdit()
@@ -436,17 +572,33 @@ search.searchSignal.connect(lambda q: print("search:", q))
 pwd = PasswordLineEdit()`
       },
       {
+        id: 'TextEdit',
+        name: 'TextEdit / PlainTextEdit / TextBrowser',
+        origin: 'official',
+        summary: '多行富文本、纯文本与只读浏览框，统一 Fluent 边框、焦点高亮与平滑滚动条。',
+        api: {
+          importPath: 'from qfluentwidgets import TextEdit, PlainTextEdit, TextBrowser'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import TextEdit, PlainTextEdit, TextBrowser
+
+te = TextEdit()
+te.setPlaceholderText("支持富文本编辑")
+pte = PlainTextEdit()
+browser = TextBrowser()`
+      },
+      {
         id: 'LabelLineEdit',
         name: 'LabelLineEdit',
         origin: 'enhanced',
-        images: [{ src: 'assets/label-line-edit.png', alt: '带标签输入框预览', caption: 'LabelLineEdit 前后缀标签样式' }],
-        summary: '二开新增的内联前缀/后缀标签输入框（继承 `LineEdit`），无需外部额外拼装 `QHBoxLayout + QLabel`。',
+        images: [{ src: 'assets/label-line-edit.png', alt: 'LabelLineEdit 前后缀标签输入框实拍', caption: 'LabelLineEdit：内联前缀 / 后缀标签' }],
+        summary: '二开新增的内联前缀/后缀标签输入框（继承 `LineEdit`），无需手写外层布局。',
         api: {
           importPath: 'from qfluentwidgets import LabelLineEdit',
           signature: 'LabelLineEdit(parent=None, prefix: str=None, suffix: str=None)',
-          methods: '`setLabel(text, ...)`、`setPrefix(prefix)`、`setSuffix(suffix)`',
-          scenes: '工程参数输入（如「距离 | 12.5 | m」、「超时 | 500 | ms」）'
+          methods: '`setLabel(...)`、`setPrefix(prefix)`、`setSuffix(suffix)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import LabelLineEdit
 
 dist = LabelLineEdit(prefix="距离", suffix="m")
@@ -462,37 +614,41 @@ dist.setText("2.40")`
     topGroup: 'official',
     module: 'qfluentwidgets.components.widgets.{label, icon_widget}',
     origin: 'official',
-    lead: '提供符合 Windows 11 字阶规范的排版标签、图片/头像标签及主题自适应图标控件。',
-    images: [{ src: 'assets/official-labels-icons.png', alt: '字阶标签与三套图标预览', caption: '排版标签 + FluentIcon / AntDesignIcon / DrawIcon 实拍' }],
+    lead: '提供 Windows 11 字阶规范的排版标签、头像与图片标签及主题自适应图标控件。',
     widgets: [
       {
         id: 'Labels',
-        name: 'FluentLabel 排版标签家族',
+        name: 'DisplayLabel / TitleLabel / BodyLabel / HyperlinkLabel',
         origin: 'official',
-        summary: '内置 `DisplayLabel`、`LargeTitleLabel`、`TitleLabel`、`SubtitleLabel`、`StrongBodyLabel`、`BodyLabel`、`CaptionLabel` 与 `HyperlinkLabel`，自动适配亮暗色对比度。',
+        images: [{ src: 'assets/official-labels-icons.png', alt: '排版标签与三套图标预览', caption: '上排为各字阶标签；下排对比 FluentIcon / AntDesignIcon / DrawIcon' }],
+        summary: '完整字阶：`DisplayLabel`、`LargeTitleLabel`、`TitleLabel`、`SubtitleLabel`、`StrongBodyLabel`、`BodyLabel`、`CaptionLabel` 与 `HyperlinkLabel`（底层基类 `FluentLabelBase`）。',
         api: {
-          importPath: 'from qfluentwidgets import TitleLabel, SubtitleLabel, StrongBodyLabel, BodyLabel, CaptionLabel, HyperlinkLabel',
-          scenes: '统一应用字阶层次，避免到处硬编码字体大小与颜色'
+          importPath: 'from qfluentwidgets import DisplayLabel, LargeTitleLabel, TitleLabel, SubtitleLabel, StrongBodyLabel, BodyLabel, CaptionLabel, HyperlinkLabel'
         },
-        code: `from qfluentwidgets import TitleLabel, BodyLabel, CaptionLabel
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import TitleLabel, SubtitleLabel, BodyLabel, CaptionLabel
 
 title = TitleLabel("系统配置")
+sub = SubtitleLabel("外观")
 body = BodyLabel("所有修改在保存后生效")
-cap = CaptionLabel("当前版本 1.11.3.post1")`
+cap = CaptionLabel("1.11.3.post1")`
       },
       {
         id: 'IconWidget',
         name: 'IconWidget / AvatarWidget / ImageLabel',
         origin: 'official',
-        summary: '`IconWidget` 自动渲染任意 `FluentIcon`、`AntDesignIcon` 或 `DrawIcon`；`AvatarWidget` 显示圆形头像；`ImageLabel` 支持圆角图片缩放。',
+        images: [{ src: 'assets/official-labels-icons.png', alt: 'IconWidget 渲染图标效果', caption: '共用图：下排均由 IconWidget 渲染' }],
+        summary: '`IconWidget` 自动渲染 `FluentIcon`、`AntDesignIcon` 或 `DrawIcon`；`AvatarWidget` 显示圆形头像；`ImageLabel` 支持圆角图片缩放。',
         api: {
           importPath: 'from qfluentwidgets import IconWidget, AvatarWidget, ImageLabel, FluentIcon',
           signature: 'IconWidget(icon, parent=None)'
         },
-        code: `from qfluentwidgets import IconWidget, FluentIcon
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import IconWidget, AvatarWidget, FluentIcon
 
 icon = IconWidget(FluentIcon.GITHUB)
-icon.setFixedSize(20, 20)`
+icon.setFixedSize(20, 20)
+avatar = AvatarWidget()`
       }
     ]
   },
@@ -504,18 +660,19 @@ icon.setFixedSize(20, 20)`
     topGroup: 'official',
     module: 'qfluentwidgets.components.widgets.card_widget / components.layout',
     origin: 'official',
-    lead: '涵盖三层卡片容器、自动换行流式布局（含 v1.11.2 合入的 `AdaptiveFlowLayout`）、折叠高度布局与分割线。',
-    images: [{ src: 'assets/official-cards.png', alt: '三种卡片控件预览', caption: 'CardWidget / ElevatedCardWidget / HeaderCardWidget' }],
+    lead: '涵盖三层卡片、分组卡片、流式/自适应布局与分割线。',
     widgets: [
       {
         id: 'CardWidget',
         name: 'CardWidget / ElevatedCardWidget / HeaderCardWidget',
         origin: 'official',
-        summary: '`CardWidget` 为基础圆角面片；`ElevatedCardWidget` 支持悬停微抬升阴影反馈；`HeaderCardWidget` 内置顶部标题栏与分割线（另有 `SimpleCardWidget`、`CardGroupWidget`、`GroupHeaderCardWidget`）。',
+        images: [{ src: 'assets/official-cards.png', alt: '三种卡片控件预览', caption: '左：CardWidget / 中：ElevatedCardWidget / 右：HeaderCardWidget' }],
+        summary: '`CardWidget` 为基础圆角面片；`ElevatedCardWidget` 悬停微抬升阴影；`HeaderCardWidget` 自带标题栏与分割线。同族还包含 `SimpleCardWidget`、`CardGroupWidget`、`GroupHeaderCardWidget`。',
         api: {
-          importPath: 'from qfluentwidgets import CardWidget, ElevatedCardWidget, HeaderCardWidget',
+          importPath: 'from qfluentwidgets import CardWidget, ElevatedCardWidget, SimpleCardWidget, HeaderCardWidget, CardGroupWidget, GroupHeaderCardWidget',
           methods: '`HeaderCardWidget.setTitle(title)`、`card.viewLayout.addWidget(w)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import HeaderCardWidget, BodyLabel
 
 card = HeaderCardWidget()
@@ -524,13 +681,13 @@ card.viewLayout.addWidget(BodyLabel("服务正常"))`
       },
       {
         id: 'FlowLayout',
-        name: 'FlowLayout / AdaptiveFlowLayout / ExpandLayout',
+        name: 'FlowLayout / AdaptiveFlowLayout / ExpandLayout / Separator',
         origin: 'official',
-        summary: '`FlowLayout` 实现随窗口宽度自动折行；`AdaptiveFlowLayout` 自动拉伸每行项目填满容器宽度；`ExpandLayout` 配合展开设置卡动态调整高度；`HorizontalSeparator` / `VerticalSeparator` 提供细分割线。',
+        summary: '`FlowLayout` 自动折行；`AdaptiveFlowLayout` 自动拉伸行内宽度铺满容器；`ExpandLayout` 配合展开设置卡动态伸缩；`HorizontalSeparator` / `VerticalSeparator` 提供细分割线。',
         api: {
-          importPath: 'from qfluentwidgets import FlowLayout, AdaptiveFlowLayout, ExpandLayout, HorizontalSeparator',
-          methods: '`setHorizontalSpacing(px)`、`setVerticalSpacing(px)`、`setAnimation(...)`'
+          importPath: 'from qfluentwidgets import FlowLayout, AdaptiveFlowLayout, ExpandLayout, HorizontalSeparator, VerticalSeparator'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import AdaptiveFlowLayout, PushButton
 
 flow = AdaptiveFlowLayout()
@@ -549,46 +706,61 @@ for i in range(6):
     topGroup: 'official',
     module: 'qfluentwidgets.window.{fluent_window, splash_screen}',
     origin: 'official',
-    lead: '提供 WinUI 3 风格的侧边导航主窗口框架与冷启动页；二开新增 `TopNavigationFluentWindow` 与 `DrawerWindow` 详见左侧独立页面。',
+    lead: '提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。',
     widgets: [
       {
         id: 'FluentWindow',
         name: 'FluentWindow / MSFluentWindow / SplitFluentWindow',
         origin: 'official',
-        summary: '`FluentWindow` 为标准可展开侧栏主窗口；`MSFluentWindow` 采用 Microsoft Store 风格紧凑常驻导航栏；`SplitFluentWindow` 将侧栏延伸至标题栏顶部。',
-        difference: '注意 `FluentWindow` 二开增加了 `showReturnButton=True` 与 `setMenuBar()` 方法，可在标题栏直接嵌入 `MenuBar`。',
+        images: [{ src: 'assets/acrylic-nav.png', alt: '侧边亚克力导航窗口实拍', caption: '侧边导航 FluentWindow 亚克力效果参考（非顶部水平导航）' }],
+        summary: '`FluentWindow` 为标准可展开侧栏主窗口；`MSFluentWindow` 采用 Store 风格紧凑常驻导航栏；`SplitFluentWindow` 将侧栏延伸至标题栏顶部。二开版增加 `showReturnButton=True` 与 `setMenuBar()`。',
         api: {
-          importPath: 'from qfluentwidgets import FluentWindow, MSFluentWindow, SplitFluentWindow, FluentIcon',
+          importPath: 'from qfluentwidgets import FluentWindow, MSFluentWindow, SplitFluentWindow, FluentIcon, NavigationItemPosition',
           signature: 'FluentWindow(parent=None, showReturnButton=True)',
           methods: '`addSubInterface(widget, icon, text, position=...)`、`removeInterface(widget)`、`switchTo(widget)`、`setMenuBar(menuBar)`'
         },
-        code: `from qfluentwidgets import FluentWindow, FluentIcon, NavigationItemPosition
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from qfluentwidgets import FluentWindow, FluentIcon, NavigationItemPosition
 
 class MainWin(FluentWindow):
     def __init__(self):
         super().__init__(showReturnButton=True)
+        self.resize(900, 600)
+        home_page = QWidget(self)
+        home_page.setObjectName("homePage")
+        settings_page = QWidget(self)
+        settings_page.setObjectName("settingsPage")
         self.addSubInterface(home_page, FluentIcon.HOME, "首页")
         self.addSubInterface(
             settings_page, FluentIcon.SETTING, "设置",
             position=NavigationItemPosition.BOTTOM
-        )`
+        )
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    win = MainWin()
+    win.show()
+    sys.exit(app.exec())`
       },
       {
         id: 'SplashScreen',
         name: 'SplashScreen',
         origin: 'official',
-        summary: '应用冷启动过渡页，初始化完成后调用 `finish()` 淡出。若需要 QML 动效启动页请查阅 `HybridSplashScreen`。',
+        summary: '应用冷启动过渡页，初始化完成后调用 `finish()` 淡出。QML 动效启动页见 `HybridSplashScreen`。',
         api: {
           importPath: 'from qfluentwidgets import SplashScreen, FluentIcon',
           signature: 'SplashScreen(icon, parent=None, enableShadow=True)',
           methods: '`setIconSize(QSize)`、`finish()`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import QSize
 from qfluentwidgets import SplashScreen, FluentIcon
 
-splash = SplashScreen(FluentIcon.APPLICATION, self)
+# window 为已创建的 FluentWindow 实例
+splash = SplashScreen(FluentIcon.APPLICATION, window)
 splash.setIconSize(QSize(96, 96))
-# ...加载数据后...
 splash.finish()`
       }
     ]
@@ -601,19 +773,40 @@ splash.finish()`
     topGroup: 'official',
     module: 'qfluentwidgets.components.navigation',
     origin: 'official',
-    lead: '提供页面内切换标签、分段选择器与路径面包屑。',
-    images: [{ src: 'assets/official-navigation.png', alt: '导航控件预览', caption: 'Pivot / SegmentedWidget / TabBar / PipsPager' }],
+    lead: '涵盖侧边导航核心（`NavigationInterface`、`NavigationBar`、`NavigationPanel`）以及页内 `Pivot`、`SegmentedWidget` 与 `BreadcrumbBar`。',
     widgets: [
+      {
+        id: 'NavigationInterface',
+        name: 'NavigationInterface / NavigationBar / NavigationPanel',
+        origin: 'official',
+        images: [{ src: 'assets/windows-nav-preview.png', alt: 'NavigationBar 与 NavigationInterface 真实预览', caption: '左：紧凑 NavigationBar / 右：展开态 NavigationInterface（含 NavigationPanel）' }],
+        summary: '`NavigationInterface` 与 `NavigationPanel` 是 `FluentWindow` 内部使用的可展开侧栏导航组件；`NavigationBar` 为 Store 风格紧凑竖向图标导航栏。',
+        api: {
+          importPath: 'from qfluentwidgets import NavigationInterface, NavigationBar, NavigationPanel, NavigationItemPosition, FluentIcon'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import NavigationInterface, NavigationBar, NavigationItemPosition, FluentIcon
+
+bar = NavigationBar()
+bar.addItem("home", FluentIcon.HOME, "Home")
+bar.addItem("cfg", FluentIcon.SETTING, "Settings", position=NavigationItemPosition.BOTTOM)
+bar.setCurrentItem("home")
+
+nav = NavigationInterface(showMenuButton=True, showReturnButton=True)
+nav.addItem("overview", FluentIcon.HOME, "Overview")`
+      },
       {
         id: 'Pivot',
         name: 'Pivot / SegmentedWidget',
         origin: 'official',
-        summary: '`Pivot` 为下划线式轻量页内导航栏；`SegmentedWidget` 为带底框滑块的胶囊分段选择器（另有 `SegmentedToolWidget`、`SegmentedToggleToolWidget`）。',
+        images: [{ src: 'assets/official-navigation.png', alt: 'Pivot 与 SegmentedWidget 预览', caption: '上：Pivot 下划线导航 / 中：SegmentedWidget 分段器（下排为 TabBar / PipsPager）' }],
+        summary: '`Pivot` 为下划线式轻量导航；`SegmentedWidget` 为带滑块胶囊分段选择器（另有图标版 `SegmentedToolWidget`、`SegmentedToggleToolWidget`）。',
         api: {
-          importPath: 'from qfluentwidgets import Pivot, SegmentedWidget',
+          importPath: 'from qfluentwidgets import Pivot, SegmentedWidget, SegmentedToolWidget, SegmentedToggleToolWidget',
           methods: '`addItem(routeKey, text, onClick=None, icon=None)`、`setCurrentItem(routeKey)`',
           signals: '`currentItemChanged(str)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import Pivot, SegmentedWidget
 
 pivot = Pivot()
@@ -630,12 +823,14 @@ seg.setCurrentItem("week")`
         id: 'BreadcrumbBar',
         name: 'BreadcrumbBar',
         origin: 'official',
-        summary: '层级路径面包屑，当空间不足时自动折叠前置节点。',
+        images: [{ src: 'assets/official-navigation.png', alt: '导航组件预览', caption: 'BreadcrumbBar 与 Pivot / SegmentedWidget 同属页内导航体系' }],
+        summary: '层级路径面包屑，空间不足时自动折叠前置节点。',
         api: {
           importPath: 'from qfluentwidgets import BreadcrumbBar',
           methods: '`addItem(routeKey, text)`、`setCurrentItem(routeKey)`、`clear()`',
           signals: '`currentItemChanged(str)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import BreadcrumbBar
 
 bc = BreadcrumbBar()
@@ -654,19 +849,20 @@ bc.currentItemChanged.connect(lambda key: print("jump:", key))`
     module: 'qfluentwidgets.components.widgets.{info_bar, info_badge, state_tool_tip}',
     origin: 'official',
     lead: '覆盖非阻塞通知消息条、数字/红点徽标与后台任务状态浮窗。',
-    images: [{ src: 'assets/official-feedback.png', alt: '消息条、徽标与进度预览', caption: 'InfoBar / InfoBadge / DotInfoBadge / ProgressBar / ProgressRing' }],
     widgets: [
       {
         id: 'InfoBar',
         name: 'InfoBar',
         origin: 'official',
+        images: [{ src: 'assets/official-feedback.png', alt: 'InfoBar 消息条与徽标预览', caption: '上方两条为 InfoBar（Success / Warning），左下为 InfoBadge / DotInfoBadge' }],
         summary: '提供 `info`、`success`、`warning`、`error` 四个便捷类方法，支持自动消失、手动关闭与 6 个停靠方位（`InfoBarPosition`）。嵌入普通布局时使用 `position=InfoBarPosition.NONE`。',
         api: {
-          importPath: 'from qfluentwidgets import InfoBar, InfoBarPosition',
-          methods: '`InfoBar.success(title, content, orient=..., isClosable=True, position=..., duration=2000, parent=win)`'
+          importPath: 'from qfluentwidgets import InfoBar, InfoBarPosition'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import InfoBar, InfoBarPosition
 
+# window 为有效的父级 QWidget
 InfoBar.success(
     title="保存成功",
     content="配置已写入本地文件",
@@ -679,11 +875,12 @@ InfoBar.success(
         id: 'InfoBadge',
         name: 'InfoBadge / DotInfoBadge / IconInfoBadge',
         origin: 'official',
-        summary: '用于展示未读计数、状态标签或圆点提醒，可通过 `InfoBadge.make(...)` 贴合目标控件边角。',
+        images: [{ src: 'assets/official-feedback.png', alt: 'InfoBadge 与 DotInfoBadge 预览', caption: '共用反馈图：NEW / 12 / 3 为 InfoBadge，蓝点为 DotInfoBadge' }],
+        summary: '展示未读计数、状态标签或圆点提醒，可通过 `InfoBadge.make(...)` 贴合目标控件边角。',
         api: {
-          importPath: 'from qfluentwidgets import InfoBadge, DotInfoBadge, IconInfoBadge',
-          methods: '`success()`、`attension()`、`warning()`、`error()`、`info()`、`custom()`'
+          importPath: 'from qfluentwidgets import InfoBadge, DotInfoBadge, IconInfoBadge'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import InfoBadge, DotInfoBadge
 
 badge = InfoBadge.error("3")
@@ -693,14 +890,17 @@ dot = DotInfoBadge.info()`
         id: 'StateToolTip',
         name: 'StateToolTip',
         origin: 'official',
+        images: [{ src: 'assets/flyout-menu-preview.png', alt: 'StateToolTip 实拍预览', caption: '右侧为 StateToolTip 正在导出状态浮窗' }],
         summary: '悬浮在窗口角落展示耗时后台任务状态，完成后调用 `setState(True)` 自动切换勾选并退出。',
         api: {
           importPath: 'from qfluentwidgets import StateToolTip',
           signature: 'StateToolTip(title, content, parent=None)',
           methods: '`setTitle(t)`、`setContent(c)`、`setState(isDone)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import StateToolTip
 
+# window 为有效的父级 QWidget
 tip = StateToolTip("正在导出", "请稍候...", parent=window)
 tip.move(tip.getSuitablePos())
 tip.show()`
@@ -715,41 +915,54 @@ tip.show()`
     topGroup: 'official',
     module: 'qfluentwidgets.components.widgets.{tool_tip, teaching_tip, flyout, menu}',
     origin: 'official',
-    lead: '涵盖悬停提示过滤器、带箭头引导气泡、轻量浮窗与圆角右键菜单。',
+    lead: '涵盖悬停提示过滤器、带箭头引导气泡（`TeachingTip`、`TeachingTipView`、`PopupTeachingTip`）、轻量浮窗（`Flyout`、`FlyoutView`）与圆角菜单家族。',
     widgets: [
       {
         id: 'ToolTipFilter',
         name: 'ToolTipFilter / TeachingTip / Flyout',
+        aliases: ['FlyoutView', 'TeachingTipView'],
         origin: 'official',
-        summary: '`ToolTipFilter` 通过事件过滤器为任意 Qt 控件启用 Fluent 悬浮提示；`TeachingTip` 带指向箭头适合新手引导；`Flyout` 适合承载自定义轻量交互面板。',
+        images: [{ src: 'assets/flyout-menu-preview.png', alt: 'FlyoutView 与 StateToolTip 预览', caption: '左：FlyoutView 自定义内容浮层；右：StateToolTip' }],
+        summary: '`ToolTipFilter` 通过事件过滤器启用 Fluent 悬停提示；`TeachingTip` / `PopupTeachingTip`（内容视图 `TeachingTipView`）带指向箭头；`Flyout`（内容视图 `FlyoutView`）适合轻量自定义交互面板。',
         api: {
-          importPath: 'from qfluentwidgets import ToolTipFilter, ToolTipPosition, TeachingTip, Flyout',
-          methods: '`widget.installEventFilter(ToolTipFilter(widget, showDelay=300, position=ToolTipPosition.TOP))`'
+          importPath: 'from qfluentwidgets import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon'
         },
-        code: `from qfluentwidgets import ToolTipFilter, ToolTipPosition, Flyout, FluentIcon
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from qfluentwidgets import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon
 
+app = QApplication(sys.argv)
+window = QWidget()
+window.resize(420, 260)
+btn = PushButton("点击提示", window)
 btn.setToolTip("打开高级设置")
 btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP))
 
-Flyout.create(
+layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create(
     icon=FluentIcon.INFO,
     title="提示",
     content="已自动保存草稿",
     target=btn,
     parent=window
-)`
+))
+window.show()
+sys.exit(app.exec())`
       },
       {
         id: 'RoundMenu',
         name: 'RoundMenu / CheckableMenu / SystemTrayMenu',
         origin: 'official',
-        summary: '带圆角、阴影与入场动画的菜单，支持图标、快捷键、子菜单、勾选状态与托盘场景。',
+        summary: '带圆角、阴影与入场动画的菜单，另含 `CheckableSystemTrayMenu` 与输入框右键菜单 `LineEditMenu`（`DWMMenu` 为 Windows 内部基类）。',
         api: {
-          importPath: 'from qfluentwidgets import RoundMenu, CheckableMenu, Action, FluentIcon',
-          methods: '`addAction(action)`、`addSubMenu(menu)`、`exec(pos)`'
+          importPath: 'from qfluentwidgets import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import RoundMenu, Action, FluentIcon
 
+# window 为父级 QWidget
 menu = RoundMenu(parent=window)
 menu.addAction(Action(FluentIcon.COPY, "复制"))
 menu.addAction(Action(FluentIcon.PASTE, "粘贴"))`
@@ -770,11 +983,12 @@ menu.addAction(Action(FluentIcon.PASTE, "粘贴"))`
         id: 'ProgressBar',
         name: 'ProgressBar / IndeterminateProgressBar',
         origin: 'official',
-        summary: '线性进度条，支持 `pause()`、`resume()`、`error()` 语义色切换。',
+        images: [{ src: 'assets/progress-preview.png', alt: '进度条与环形进度预览', caption: '上：ProgressBar / IndeterminateProgressBar；下：ProgressRing / IndeterminateProgressRing' }],
+        summary: '线性进度条，支持 `pause()`、`resume()`、`error()` 语义状态切换。',
         api: {
-          importPath: 'from qfluentwidgets import ProgressBar, IndeterminateProgressBar',
-          methods: '`setRange(min, max)`、`setValue(val)`、`setCustomBarColor(light, dark)`'
+          importPath: 'from qfluentwidgets import ProgressBar, IndeterminateProgressBar'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import ProgressBar, IndeterminateProgressBar
 
 bar = ProgressBar()
@@ -785,18 +999,18 @@ loading = IndeterminateProgressBar()`
         id: 'ProgressRing',
         name: 'ProgressRing / IndeterminateProgressRing',
         origin: 'official',
-        summary: '环形进度指示器，`ProgressRing` 支持 `setTextVisible(True)` 显示百分比。',
+        images: [{ src: 'assets/progress-preview.png', alt: 'ProgressRing 与加载环预览', caption: '共用进度图：下排为 ProgressRing（72%）与 IndeterminateProgressRing' }],
+        summary: '环形进度指示器，`ProgressRing` 支持 `setTextVisible(True)` 显示百分比文本。',
         api: {
-          importPath: 'from qfluentwidgets import ProgressRing, IndeterminateProgressRing',
-          methods: '`setValue(v)`、`setStrokeWidth(px)`、`setTextVisible(bool)`'
+          importPath: 'from qfluentwidgets import ProgressRing, IndeterminateProgressRing'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import ProgressRing, IndeterminateProgressRing
 
 ring = ProgressRing()
 ring.setValue(72)
 ring.setTextVisible(True)
 ring.setFixedSize(64, 64)
-
 spinner = IndeterminateProgressRing()`
       }
     ]
@@ -807,20 +1021,20 @@ spinner = IndeterminateProgressRing()`
     title: '列表、树与表格',
     category: '数据视图与滚动',
     topGroup: 'official',
-    module: 'qfluentwidgets.components.widgets.{list_view, tree_view, table_view}',
+    module: 'qfluentwidgets.components.widgets.{list_view, tree_view, table_view, cycle_list_widget}',
     origin: 'enhanced',
-    lead: '统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版额外在 `table_view.py` 中新增了完整的三态智能排序表格方案。',
-    images: [{ src: 'assets/official-data-views.png', alt: '列表、树、表格预览', caption: 'ListWidget / TreeWidget / TableWidget' }],
+    lead: '统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。',
     widgets: [
       {
         id: 'ListAndTree',
         name: 'ListWidget / ListView / TreeWidget / TreeView',
         origin: 'official',
-        summary: '内置选中指示竖条、悬停底色与圆角行高亮，与 Qt 原生 API 完全一致。',
+        images: [{ src: 'assets/official-data-views.png', alt: '列表、树与表格预览', caption: '左：ListWidget / 中：TreeWidget / 右：TableWidget' }],
+        summary: '内置选中指示竖条、悬停底色与圆角行高亮；时间滚轮底层列表 `CycleListWidget` 也可直接复用。',
         api: {
-          importPath: 'from qfluentwidgets import ListWidget, ListView, TreeWidget, TreeView',
-          scenes: '文件浏览器、导航树、候选项列表'
+          importPath: 'from qfluentwidgets import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtWidgets import QListWidgetItem
 from qfluentwidgets import ListWidget
 
@@ -832,11 +1046,12 @@ lw.addItem(QListWidgetItem("ComboBox"))`
         id: 'TableWidget',
         name: 'TableWidget / TableView',
         origin: 'official',
-        summary: '基础 Fluent 表格，支持边框圆角开关与右键选中行。需要按列智能排序（含文件大小/时间）请使用下方 `SortableTableWidget`。',
+        images: [{ src: 'assets/official-data-views.png', alt: 'TableWidget 预览', caption: '共用数据视图图：右侧为标准 TableWidget' }],
+        summary: '基础 Fluent 表格。若需要按列智能排序（含文件大小/时间），请使用下方 `SortableTableWidget`。',
         api: {
-          importPath: 'from qfluentwidgets import TableWidget, TableView',
-          methods: '`setBorderVisible(bool)`、`setBorderRadius(px)`、`setSelectRightClickedRow(bool)`'
+          importPath: 'from qfluentwidgets import TableWidget, TableView'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtWidgets import QTableWidgetItem
 from qfluentwidgets import TableWidget
 
@@ -851,16 +1066,16 @@ tbl.setItem(0, 1, QTableWidgetItem("26"))`
         id: 'SortableTableWidget',
         name: 'SortableTableWidget / SortableTableView',
         origin: 'enhanced',
-        images: [{ src: 'assets/sortable-table.png', alt: '可排序表格实拍预览', caption: 'SortableTableWidget 三态表头排序与文件大小/日期适配' }],
+        images: [{ src: 'assets/sortable-table.png', alt: 'SortableTableWidget 智能排序表格实拍', caption: 'SortableTableWidget 三态表头排序与文件大小/日期适配' }],
         summary: '二开新增的可排序表格组件，配合 `SortableHeaderView`、`make_table_sortable()`、`get_file_sort_key()`、`create_file_sort_adapter()` 实现升序 → 降序 → 恢复原序的三态表头排序。',
-        difference: '相比 `TableWidget`，内置原数据快照、排序指示箭头及自定义排序键适配，避免直接调用 Qt `sortItems()` 导致 `10 KB` 排在 `2 KB` 前面。',
         api: {
-          importPath: 'from qfluentwidgets import SortableTableWidget, SortableTableView, make_table_sortable, get_file_sort_key',
+          importPath: 'from qfluentwidgets import SortableTableWidget, SortableTableView, SortableHeaderView, make_table_sortable, get_file_sort_key',
           methods: '`setSortKeyFunction(fn)`、`getSortColumn()`、`getSortOrder()`、`saveOriginalData()`',
           signals: '`SortableHeaderView.sortRequested(int, object)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtWidgets import QTableWidgetItem
-from qfluentwidgets import SortableTableWidget, make_table_sortable
+from qfluentwidgets import SortableTableWidget
 
 table = SortableTableWidget()
 table.setColumnCount(3)
@@ -890,12 +1105,12 @@ table.saveOriginalData()`
         id: 'TabBar',
         name: 'TabBar / TabWidget',
         origin: 'official',
-        summary: '类似浏览器风格的可拖拽、可关闭标签栏与组合视图。',
+        images: [{ src: 'assets/tabs-scroll-preview.png', alt: 'TabBar / PipsPager / SmoothScrollArea 预览', caption: '上：TabBar；左下：PipsPager；右下：SmoothScrollArea' }],
+        summary: '类似浏览器风格的可拖拽、可关闭标签栏与组合容器。',
         api: {
-          importPath: 'from qfluentwidgets import TabBar, TabWidget, TabCloseButtonDisplayMode',
-          methods: '`addTab(routeKey, text, icon=None)`、`setMovable(bool)`、`setAddButtonVisible(bool)`',
-          signals: '`tabCloseRequested(int)`、`tabAddRequested()`'
+          importPath: 'from qfluentwidgets import TabBar, TabWidget, TabCloseButtonDisplayMode'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import TabBar, FluentIcon
 
 tabs = TabBar()
@@ -904,15 +1119,30 @@ tabs.addTab("t2", "性能", icon=FluentIcon.SPEED_HIGH)`
       },
       {
         id: 'SmoothScrollArea',
-        name: 'SmoothScrollArea / FlipView / PipsPager / TransitionStackedWidget',
+        name: 'ScrollArea / SingleDirectionScrollArea / SmoothScrollArea',
         origin: 'official',
-        summary: '`SmoothScrollArea` 提供平滑滚轮阻尼；`FlipView` 用于图片翻页轮播；`PipsPager` 为圆点翻页指示器；`PopUpAniStackedWidget` / `OpacityAniStackedWidget` / `TransitionStackedWidget` 用于带过渡动画的页面切换。',
+        images: [{ src: 'assets/tabs-scroll-preview.png', alt: 'SmoothScrollArea 滚动容器预览', caption: '共用图：右下为 SmoothScrollArea' }],
+        summary: '`ScrollArea` 为透明底色 Fluent 滚动容器；`SingleDirectionScrollArea` 支持锁定单轴滚动；`SmoothScrollArea` 提供滚轮平滑阻尼。',
         api: {
-          importPath: 'from qfluentwidgets import SmoothScrollArea, HorizontalFlipView, PipsPager, PopUpAniStackedWidget'
+          importPath: 'from qfluentwidgets import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea'
         },
-        code: `from qfluentwidgets import SmoothScrollArea, PipsPager
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import SmoothScrollArea
 
-scroll = SmoothScrollArea()
+scroll = SmoothScrollArea()`
+      },
+      {
+        id: 'FlipAndPager',
+        name: 'FlipView / PipsPager / TransitionStackedWidget',
+        origin: 'official',
+        images: [{ src: 'assets/tabs-scroll-preview.png', alt: 'PipsPager 翻页点预览', caption: '共用图：左下圆点为 PipsPager' }],
+        summary: '轮播支持 `FlipView` / `HorizontalFlipView` / `VerticalFlipView`；翻页指示支持 `PipsPager` / `HorizontalPipsPager` / `VerticalPipsPager`；切换动画堆栈含 `PopUpAniStackedWidget`、`OpacityAniStackedWidget`、`TransitionStackedWidget`、`EntranceTransitionStackedWidget`、`DrillInTransitionStackedWidget`。',
+        api: {
+          importPath: 'from qfluentwidgets import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import PipsPager
+
 pager = PipsPager()
 pager.setPageNumber(6)
 pager.setCurrentIndex(2)`
@@ -928,18 +1158,18 @@ pager.setCurrentIndex(2)`
     module: 'qfluentwidgets.components.date_time',
     origin: 'official',
     lead: '提供下拉日历选择器以及中英文滚轮式日期/时间选择器。',
-    images: [{ src: 'assets/official-datetime.png', alt: '日期时间控件预览', caption: 'CalendarPicker / TimePicker / DatePicker / ZhDatePicker' }],
     widgets: [
       {
         id: 'CalendarPicker',
         name: 'CalendarPicker / FastCalendarPicker',
         origin: 'official',
+        images: [{ src: 'assets/official-datetime.png', alt: '日期时间控件组合预览', caption: '上：CalendarPicker / TimePicker；下：DatePicker / ZhDatePicker' }],
         summary: '点击弹出月历视图；`FastCalendarPicker` 优化大跨度年份快速跳转。',
         api: {
           importPath: 'from qfluentwidgets import CalendarPicker, FastCalendarPicker',
-          methods: '`setDate(QDate)`、`getDate()`、`setDateFormat(fmt)`',
           signals: '`dateChanged(QDate)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import QDate
 from qfluentwidgets import CalendarPicker
 
@@ -950,11 +1180,12 @@ cp.setDate(QDate(2026, 12, 23))`
         id: 'DatePicker',
         name: 'DatePicker / ZhDatePicker / TimePicker / AMTimePicker',
         origin: 'official',
+        images: [{ src: 'assets/official-datetime.png', alt: '滚轮日期时间选择器预览', caption: '共用日期时间图' }],
         summary: '滚轮式日期/时间选择器，`ZhDatePicker` 使用年月日中文列序，`AMTimePicker` 提供 12 小时制选择。',
         api: {
-          importPath: 'from qfluentwidgets import DatePicker, ZhDatePicker, TimePicker, AMTimePicker',
-          methods: '`setDate(QDate)`、`setTime(QTime)`'
+          importPath: 'from qfluentwidgets import DatePicker, ZhDatePicker, TimePicker, AMTimePicker'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import QDate, QTime
 from qfluentwidgets import ZhDatePicker, TimePicker
 
@@ -973,21 +1204,25 @@ tp.setTime(QTime(14, 30))`
     topGroup: 'official',
     module: 'qfluentwidgets.components.dialog_box',
     origin: 'official',
-    lead: '基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（`CircleColorPicker`、`ScreenColorPicker` 等）详见「扩展颜色选择器」页面。',
+    lead: '基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（`CircleColorPicker`、`ScreenColorPicker` 等）详见左侧「扩展颜色选择器」。',
     widgets: [
       {
         id: 'MessageBox',
-        name: 'MessageBox / Dialog / MessageBoxBase',
+        name: 'MessageBox / Dialog / MessageDialog / MessageBoxBase',
         origin: 'official',
-        summary: '`MessageBox` 在父窗口内弹出带遮罩提示框；`Dialog` 为独立无边框窗口弹窗；自定义表单对话框请继承 `MessageBoxBase` 并向 `self.viewLayout` 添加控件。',
+        images: [{ src: 'assets/dialogs-preview.png', alt: 'MessageBoxBase 表单对话框预览', caption: 'RenameDialog（继承 MessageBoxBase）表单外观预览' }],
+        summary: '`MessageBox` 在父窗口内弹出带遮罩提示框；`Dialog` 为独立无边框弹窗；`MessageDialog` 为简化消息框；自定义表单请继承 `MessageBoxBase`。注意 `MessageBoxBase` 构造时必须传入有效的 `parent`（内部调用 `parent.width()`）。',
         api: {
-          importPath: 'from qfluentwidgets import MessageBox, Dialog, MessageBoxBase, SubtitleLabel, LineEdit',
-          methods: '`validate()`（重写做表单校验）、`exec()`、`widget.setMinimumWidth(px)`'
+          importPath: 'from qfluentwidgets import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit',
+          methods: '`validate()`、`exec()`、`widget.setMinimumWidth(px)`'
         },
-        code: `from qfluentwidgets import MessageBoxBase, SubtitleLabel, LineEdit
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from qfluentwidgets import MessageBoxBase, SubtitleLabel, LineEdit
 
 class RenameDialog(MessageBoxBase):
-    def __init__(self, parent=None):
+    def __init__(self, parent):
         super().__init__(parent)
         self.titleLabel = SubtitleLabel("重命名项目", self)
         self.nameEdit = LineEdit(self)
@@ -997,20 +1232,30 @@ class RenameDialog(MessageBoxBase):
         self.widget.setMinimumWidth(360)
 
     def validate(self):
-        return bool(self.nameEdit.text().strip())`
+        return bool(self.nameEdit.text().strip())
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.resize(640, 480)
+    window.show()
+    dlg = RenameDialog(window)
+    print("accepted:", dlg.exec())`
       },
       {
         id: 'FolderListDialog',
         name: 'FolderListDialog / ColorDialog',
         origin: 'official',
-        summary: '`FolderListDialog` 管理目录白名单列表；`ColorDialog` 提供 HSV 色盘、RGB/HEX 输入与透明通道调节。',
+        summary: '`FolderListDialog` 管理目录列表；`ColorDialog` 提供 HSV 色盘、RGB/HEX 输入与透明通道调节（同样需传入有效父窗口）。',
         api: {
           importPath: 'from qfluentwidgets import FolderListDialog, ColorDialog',
           signals: '`ColorDialog.colorChanged(QColor)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtGui import QColor
 from qfluentwidgets import ColorDialog
 
+# window 为有效的父级 QWidget
 dlg = ColorDialog(QColor("#009faa"), "选择主题色", window, enableAlpha=False)
 dlg.colorChanged.connect(lambda c: print(c.name()))`
       }
@@ -1025,20 +1270,19 @@ dlg.colorChanged.connect(lambda c: print(c.name()))`
     module: 'qfluentwidgets.components.settings',
     origin: 'official',
     lead: '面向软件设置页面的开箱即用卡片组，支持直接绑定 `qconfig` 实现自动持久化。',
-    images: [{ src: 'assets/official-settings.png', alt: '设置卡片组实拍预览', caption: 'SettingCardGroup + Switch / ComboBox / Range SettingCard' }],
     widgets: [
       {
         id: 'SettingCardGroup',
         name: 'SettingCardGroup / SettingCard 系列',
         origin: 'official',
-        summary: '内置 `SwitchSettingCard`、`ComboBoxSettingCard`、`RangeSettingCard`、`PushSettingCard`、`PrimaryPushSettingCard`、`HyperlinkCard`、`ColorSettingCard`、`ExpandSettingCard`、`OptionsSettingCard`、`FolderListSettingCard`、`CustomColorSettingCard`。',
+        images: [{ src: 'assets/official-settings.png', alt: '设置卡片组真实渲染预览', caption: 'SettingCardGroup + Switch / ComboBox / Range SettingCard' }],
+        summary: '完整家族包括：`SettingCard`、`SwitchSettingCard`、`ComboBoxSettingCard`、`RangeSettingCard`、`PushSettingCard`、`PrimaryPushSettingCard`、`HyperlinkCard`、`ColorSettingCard`、`CustomColorSettingCard`、`OptionsSettingCard`、`FolderListSettingCard`、`ExpandSettingCard`、`ExpandGroupSettingCard`、`SimpleExpandGroupSettingCard`。',
         api: {
-          importPath: 'from qfluentwidgets import SettingCardGroup, SwitchSettingCard, ComboBoxSettingCard, RangeSettingCard, FluentIcon',
+          importPath: 'from qfluentwidgets import SettingCardGroup, SettingCard, SwitchSettingCard, ComboBoxSettingCard, RangeSettingCard, PushSettingCard, PrimaryPushSettingCard, HyperlinkCard, ColorSettingCard, CustomColorSettingCard, OptionsSettingCard, FolderListSettingCard, ExpandSettingCard, ExpandGroupSettingCard, SimpleExpandGroupSettingCard, FluentIcon',
           methods: '`group.addSettingCard(card)`、`group.addSettingCards(cards)`'
         },
-        code: `from qfluentwidgets import (
-    SettingCardGroup, SwitchSettingCard, FluentIcon
-)
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import SettingCardGroup, SwitchSettingCard, FluentIcon
 
 group = SettingCardGroup("常规")
 auto_check = SwitchSettingCard(
@@ -1058,36 +1302,42 @@ group.addSettingCard(auto_check)`
     topGroup: 'official',
     module: 'qfluentwidgets.components.material / qfluentwidgets.multimedia',
     origin: 'official',
-    extraDep: '部分需 [full]',
-    lead: '以上两个子包默认不在顶层 `qfluentwidgets` 自动导出，请按需从子包导入。',
+    extraDep: '非顶层导出 / 部分需 [full]',
+    lead: '这两个子包默认不在顶层 `qfluentwidgets` 自动导出，请显式从子包导入。',
     widgets: [
       {
         id: 'Acrylic',
-        name: 'AcrylicMenu / AcrylicFlyout / AcrylicLabel',
+        name: 'AcrylicMenu / AcrylicLineEdit / AcrylicComboBox / AcrylicLabel',
         origin: 'official',
         extraDep: 'AcrylicLabel 需 [full]',
-        summary: '提供半透明磨砂材质的菜单、输入框、下拉框、浮层与提示。注意 `AcrylicLabel` 位于 `qfluentwidgets.components.widgets.acrylic_label`，依赖 `scipy`、`pillow`、`colorthief`。',
+        images: [{ src: 'assets/material-media-preview.png', alt: '亚克力输入与多媒体控制条预览', caption: '上：AcrylicLineEdit / AcrylicComboBox；下：SimpleMediaPlayBar' }],
+        summary: '`components.material` 提供 `AcrylicMenu`、`AcrylicLineEdit`、`AcrylicSearchLineEdit`、`AcrylicComboBox`、`AcrylicEditableComboBox`、`AcrylicFlyout`、`AcrylicToolTip` 等。`AcrylicLabel` 位于 `qfluentwidgets.components.widgets.acrylic_label`，依赖 `scipy`/`pillow`/`colorthief`。',
         api: {
-          importPath: 'from qfluentwidgets.components.material import AcrylicMenu, AcrylicLineEdit, AcrylicComboBox, AcrylicFlyout'
+          importPath: 'from qfluentwidgets.components.material import AcrylicMenu, AcrylicLineEdit, AcrylicSearchLineEdit, AcrylicComboBox, AcrylicEditableComboBox, AcrylicFlyout, AcrylicToolTip'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets.components.material import AcrylicMenu
 from qfluentwidgets import Action, FluentIcon
 
+# window 为父级 QWidget
 menu = AcrylicMenu(parent=window)
 menu.addAction(Action(FluentIcon.SYNC, "刷新"))`
       },
       {
         id: 'Multimedia',
-        name: 'MediaPlayer / StandardMediaPlayBar / VideoWidget',
+        name: 'MediaPlayer / StandardMediaPlayBar / SimpleMediaPlayBar / VideoWidget',
         origin: 'official',
-        summary: '基于 QtMultimedia 的视频与音频播放控制条组件（另有简化版 `SimpleMediaPlayBar`）。',
+        images: [{ src: 'assets/material-media-preview.png', alt: 'SimpleMediaPlayBar 预览', caption: '共用图：下方为 SimpleMediaPlayBar 播放控制条' }],
+        summary: '基于 `QtMultimedia` 的音频与视频播放组件。',
         api: {
-          importPath: 'from qfluentwidgets.multimedia import VideoWidget, StandardMediaPlayBar, SimpleMediaPlayBar'
+          importPath: 'from qfluentwidgets.multimedia import MediaPlayer, VideoWidget, StandardMediaPlayBar, SimpleMediaPlayBar'
         },
-        code: `from qfluentwidgets.multimedia import VideoWidget, StandardMediaPlayBar
+        codeKind: 'snippet',
+        code: `from qfluentwidgets.multimedia import VideoWidget, StandardMediaPlayBar, SimpleMediaPlayBar
 
 video = VideoWidget()
-bar = StandardMediaPlayBar()`
+bar_std = StandardMediaPlayBar()
+bar_simple = SimpleMediaPlayBar()`
       }
     ]
   },
@@ -1099,7 +1349,7 @@ bar = StandardMediaPlayBar()`
     topGroup: 'official',
     module: 'qfluentwidgets.common',
     origin: 'official',
-    lead: '提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译。',
+    lead: '提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。',
     widgets: [
       {
         id: 'ThemeAndConfig',
@@ -1109,14 +1359,15 @@ bar = StandardMediaPlayBar()`
         api: {
           importPath: 'from qfluentwidgets import setTheme, toggleTheme, setThemeColor, Theme, SystemThemeListener, FluentTranslator, qconfig, qrouter'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import (
     setTheme, setThemeColor, Theme,
     SystemThemeListener, FluentTranslator
 )
 
+# app 为 QApplication，window 为主窗口实例
 setTheme(Theme.AUTO)
 setThemeColor("#009faa")
-
 translator = FluentTranslator()
 app.installTranslator(translator)
 

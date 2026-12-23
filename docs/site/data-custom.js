@@ -7,52 +7,76 @@ window.DOCS_CUSTOM = [
     module: 'qfluentwidgets.window.fluent_window / components.navigation.top_navigation_bar',
     importHint: 'from qfluentwidgets import TopNavigationFluentWindow, TopNavigationBar',
     origin: 'custom',
-    lead: '在官方侧边导航之外新增水平顶部导航方案，支持响应式宽度折叠与返回按钮，适合功能模块扁平、希望释放横向空间的数据与工具应用。',
+    lead: '在官方侧边导航之外新增水平顶部导航方案，支持响应式双阈值宽度折叠（`hideWidth` / `showWidth`）与返回按钮。',
     widgets: [
       {
         id: 'TopNavigationFluentWindow',
         name: 'TopNavigationFluentWindow',
         origin: 'custom',
         images: [
-          { src: 'assets/top-navigation.png', alt: '完整顶部导航窗口示例', caption: 'TopNavigationFluentWindow 完整窗口效果' },
-          { src: 'assets/acrylic-nav.png', alt: '亚克力导航窗口示例', caption: '亚克力导航窗口效果参考' }
+          { src: 'assets/top-navigation.png', alt: '完整顶部导航窗口实拍', caption: 'TopNavigationFluentWindow 完整水平导航窗口效果' }
         ],
-        summary: '继承 `FluentWindowBase` 的水平导航主窗口，将导航项布置在顶部标题栏下方，可动态配置响应式折叠阈值。',
-        difference: '相比 `FluentWindow`（左侧竖栏），横向内容区更宽，适合宽表格、绘图画布与仪表盘。',
+        summary: '继承 `FluentWindowBase` 的水平导航主窗口，将导航项置于标题栏下方，适合希望释放横向空间的数据与工具应用。',
+        difference: '相比左侧竖栏 `FluentWindow`，横向工作区更宽；注意 `setResponsiveWidth(hideWidth, showWidth)` 必须传入两个宽度阈值（迟滞防抖）。',
         api: {
           importPath: 'from qfluentwidgets import TopNavigationFluentWindow, FluentIcon',
           signature: 'TopNavigationFluentWindow(parent=None, showReturnButton=False)',
-          methods: '`addSubInterface(...)`、`removeInterface(...)`、`setResponsiveWidth(width)`',
-          scenes: '监控大屏、图表平台、IDE 精简工作台'
+          methods: '`addSubInterface(...)`、`removeInterface(...)`、`setResponsiveWidth(hideWidth, showWidth)`'
         },
-        code: `from qfluentwidgets import TopNavigationFluentWindow, FluentIcon
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from qfluentwidgets import TopNavigationFluentWindow, FluentIcon
 
 class TopWindow(TopNavigationFluentWindow):
     def __init__(self):
         super().__init__(showReturnButton=False)
-        self.setResponsiveWidth(820)
+        self.resize(960, 620)
+        self.setResponsiveWidth(820, 900)
+
+        home_page = QWidget(self)
+        home_page.setObjectName("homePage")
+        chart_page = QWidget(self)
+        chart_page.setObjectName("chartPage")
+        log_page = QWidget(self)
+        log_page.setObjectName("logPage")
+
         self.addSubInterface(home_page, FluentIcon.HOME, "概览")
         self.addSubInterface(chart_page, FluentIcon.PIE_SINGLE, "图表")
-        self.addSubInterface(log_page, FluentIcon.DOCUMENT, "日志")`
+        self.addSubInterface(log_page, FluentIcon.DOCUMENT, "日志")
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    win = TopWindow()
+    win.show()
+    sys.exit(app.exec())`
       },
       {
         id: 'TopNavigationBar',
         name: 'TopNavigationBar',
+        aliases: ['TopNavigationBarPushButton'],
         origin: 'custom',
-        images: [{ src: 'assets/top-nav-bar.png', alt: 'TopNavigationBar 真实 Qt 渲染预览', caption: 'TopNavigationBar 组件预览' }],
-        summary: '可独立嵌入任意 `QWidget` 的水平导航栏组件（配套 `TopNavigationBarPushButton`），支持图标/文字显隐切换、自定义选中色与 `QStackedWidget` 绑定。',
+        images: [{ src: 'assets/top-nav-bar.png', alt: 'TopNavigationBar 真实 Qt 渲染预览', caption: 'TopNavigationBar 独立水平导航栏组件' }],
+        summary: '可独立嵌入任意 `QWidget` 的水平导航栏组件（子项 `TopNavigationBarPushButton`），支持图标/文字显隐切换、自定义选中色与 `QStackedWidget` 绑定。',
         api: {
           importPath: 'from qfluentwidgets import TopNavigationBar, FluentIcon',
           signature: 'TopNavigationBar(parent=None, showReturnButton=False)',
-          methods: '`addItem(...)`、`addWidget(...)`、`insertItem(...)`、`removeWidget(...)`、`setCurrentItem(key)`、`setTextVisible(bool)`、`setSelectedColor(color)`、`setResponsiveWidth(w)`、`setReturnButtonVisible(bool)`、`setStackedWidget(sw)`'
+          methods: '`addItem(...)`、`addWidget(...)`、`insertItem(...)`、`removeWidget(...)`、`setCurrentItem(key)`、`setTextVisible(bool)`、`setSelectedColor(color)`、`setResponsiveWidth(hideWidth, showWidth)`、`setReturnButtonVisible(bool)`、`setStackedWidget(sw)`'
         },
-        code: `from qfluentwidgets import TopNavigationBar, FluentIcon
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication
+from qfluentwidgets import TopNavigationBar, FluentIcon
 
+app = QApplication(sys.argv)
 bar = TopNavigationBar(showReturnButton=True)
 bar.addItem("home", FluentIcon.HOME, "Overview")
 bar.addItem("widgets", FluentIcon.APPLICATION, "Widgets")
 bar.setCurrentItem("widgets")
-bar.setResponsiveWidth(760)`
+bar.setResponsiveWidth(760, 840)
+bar.resize(900, 56)
+bar.show()
+sys.exit(app.exec())`
       }
     ]
   },
@@ -74,23 +98,30 @@ bar.setResponsiveWidth(760)`
         images: [{ src: 'assets/drawer-window.png', alt: 'DrawerWindow 右侧滑出抽屉真实预览', caption: 'DrawerWindow 右侧抽屉开启状态' }],
         summary: '`DrawerWindow` 内置 `left_drawer`、`right_drawer`、`top_drawer`、`bottom_drawer` 四个 `Drawer` 实例及点击遮罩自动关闭逻辑。',
         api: {
-          importPath: 'from qfluentwidgets import DrawerWindow, Drawer',
+          importPath: 'from qfluentwidgets import DrawerWindow, Drawer, BodyLabel',
           signature: 'DrawerWindow(parent=None)',
-          methods: '`set_central_widget(widget)`、`show_drawer(direction: str, size: int=300, title: str=None)`、`hide_all_drawers()`；内容通过 `window.<dir>_drawer.content_layout` 添加',
-          scenes: '侧边属性检查器、高级筛选抽屉、底部日志面板'
+          methods: '`set_central_widget(widget)`、`show_drawer(direction: str, size: int=300, title: str=None)`、`hide_all_drawers()`；内容添加至 `window.<dir>_drawer.content_layout`'
         },
         notes: [
-          '注意参数顺序：`show_drawer(direction, size=300, title=None)` 中 `size` 在 `title` 之前，传入标题时建议显式写关键字参数 `title="..."`。'
+          '参数顺序：`show_drawer(direction, size=300, title=None)` 中 `size` 在 `title` 之前，建议显式使用关键字参数。'
         ],
-        code: `from qfluentwidgets import DrawerWindow, BodyLabel
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from qfluentwidgets import DrawerWindow, BodyLabel
 
+app = QApplication(sys.argv)
 win = DrawerWindow()
 win.resize(960, 640)
+
+main_content = QWidget(win)
+QVBoxLayout(main_content).addWidget(BodyLabel("主工作区内容", main_content))
 win.set_central_widget(main_content)
 
-# 向右侧抽屉内容布局添加控件
 win.right_drawer.content_layout.addWidget(BodyLabel("属性配置区"))
-win.show_drawer("right", size=320, title="属性面板")`
+win.show()
+win.show_drawer("right", size=320, title="属性面板")
+sys.exit(app.exec())`
       }
     ]
   },
@@ -104,23 +135,27 @@ win.show_drawer("right", size=320, title="属性面板")`
     importHint: 'from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen',
     origin: 'custom',
     extraDep: '非顶层导出 / 需 QtQuick',
-    lead: '结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页），在保留 Widgets 生态的同时提升动效流畅度。',
+    lead: '结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页），在保留 Widgets 生态的同时提升过渡流畅度。',
     widgets: [
       {
         id: 'FluentHybridWindow',
         name: 'FluentHybridWindow',
         origin: 'custom',
         images: [{ src: 'assets/hybrid-window.gif', alt: 'QML Hybrid 窗口动效预览', caption: 'FluentHybridWindow 动效预览（754 KB 轻量化 GIF）' }],
-        summary: '继承 `FluentWindowBase`，通过 `qfluentwidgets.hybrid` 内置的 QML 壳层与通信桥渲染导航动效。',
+        summary: '继承 `FluentWindowBase`，通过 `qfluentwidgets.hybrid` 内置 QML 壳层与通信桥渲染导航动效。',
         api: {
           importPath: 'from qfluentwidgets.hybrid import FluentHybridWindow',
           signature: 'FluentHybridWindow(parent=None)',
           methods: '`addSubInterface(...)`、`toggleSidebar()`'
         },
-        code: `from qfluentwidgets.hybrid import FluentHybridWindow
+        codeKind: 'snippet',
+        code: `from PySide6.QtWidgets import QWidget
+from qfluentwidgets.hybrid import FluentHybridWindow
 from qfluentwidgets import FluentIcon
 
 win = FluentHybridWindow()
+home_page = QWidget(win)
+home_page.setObjectName("homePage")
 win.addSubInterface(home_page, FluentIcon.HOME, "首页")
 win.show()`
       },
@@ -135,6 +170,7 @@ win.show()`
           signature: 'HybridSplashScreen(parent=None)',
           methods: '`setIcon(icon)`、`setTitle(text)`、`setDescription(text)`、`setIconColor(color)`、`setDark(bool)`、`showFor(ms)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets.hybrid import HybridSplashScreen
 
 splash = HybridSplashScreen()
@@ -154,27 +190,42 @@ splash.showFor(1800)`
     module: 'qfluentwidgets.components.layout.splitter',
     importHint: 'from qfluentwidgets import FluentSplitter, DragOnlySplitter',
     origin: 'custom',
-    lead: '扩展原生 `QSplitter`，提供带折叠按钮的 `FluentSplitter` 与极简仅拖拽 `DragOnlySplitter`。',
+    lead: '扩展原生 `QSplitter`，提供带折叠按钮的 `FluentSplitter` 与极简仅拖拽 `DragOnlySplitter`（手柄类 `FluentSplitterHandle` / `DragOnlySplitterHandle` / `CollapseButton` 为内部子件）。',
     widgets: [
       {
         id: 'FluentSplitter',
-        name: 'FluentSplitter / DragOnlySplitter',
+        name: 'FluentSplitter',
         origin: 'custom',
-        images: [{ src: 'assets/splitter.png', alt: '分割器控件示例预览', caption: 'FluentSplitter（含折叠手柄）与 DragOnlySplitter' }],
-        summary: '`FluentSplitter` 使用 `FluentSplitterHandle` 与 `CollapseButton` 支持一键收起/展开相邻面板；`DragOnlySplitter` 移除折叠按钮，提供清爽的拖拽分割线。',
-        difference: '需要可折叠侧栏/底部控制台选 `FluentSplitter`；只希望调整画布或分栏比例且避免误点折叠时选 `DragOnlySplitter`。',
+        images: [{ src: 'assets/splitter.png', alt: 'FluentSplitter 与 DragOnlySplitter 实拍预览', caption: '带一键折叠按钮的 FluentSplitter 与极简 DragOnlySplitter' }],
+        summary: '使用带 `CollapseButton` 的分割手柄支持一键收起/展开相邻面板。',
+        difference: '需要可折叠侧栏/底部控制台选 `FluentSplitter`；只调整分栏比例且防误点折叠时选 `DragOnlySplitter`。',
         api: {
-          importPath: 'from qfluentwidgets import FluentSplitter, DragOnlySplitter',
-          signature: 'FluentSplitter(orientation=Qt.Horizontal, parent=None) | DragOnlySplitter(orientation=Qt.Horizontal, parent=None)',
-          methods: '兼容 `QSplitter`：`addWidget()`、`setSizes()`、`setOrientation()`'
+          importPath: 'from qfluentwidgets import FluentSplitter',
+          signature: 'FluentSplitter(orientation=Qt.Horizontal, parent=None)'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTextEdit
-from qfluentwidgets import FluentSplitter, DragOnlySplitter
+from qfluentwidgets import FluentSplitter
 
 splitter = FluentSplitter(Qt.Horizontal)
 splitter.addWidget(QTextEdit("左侧导航"))
-splitter.addWidget(QTextEdit("主工作区"))
+splitter.addWidget(QTextEdit("主工作区"))`
+      },
+      {
+        id: 'DragOnlySplitter',
+        name: 'DragOnlySplitter',
+        origin: 'custom',
+        images: [{ src: 'assets/splitter.png', alt: 'DragOnlySplitter 分割器预览', caption: '共用分割器图：无折叠按钮的仅拖拽分割线' }],
+        summary: '移除折叠按钮，保留纯净的拖拽调整分栏尺寸体验。',
+        api: {
+          importPath: 'from qfluentwidgets import DragOnlySplitter',
+          signature: 'DragOnlySplitter(orientation=Qt.Horizontal, parent=None)'
+        },
+        codeKind: 'snippet',
+        code: `from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QTextEdit
+from qfluentwidgets import DragOnlySplitter
 
 drag_only = DragOnlySplitter(Qt.Vertical)
 drag_only.addWidget(QTextEdit("上部视图"))
@@ -204,6 +255,7 @@ drag_only.addWidget(QTextEdit("下部日志"))`
           signature: 'MenuBar(parent=None)',
           methods: '`addMenu(text, menu)`、`addCheckableMenu(...)`、`insertMenu(...)`、`removeMenu(...)`、`menus()`、`menuItemAt(i)`、`clear()`、`count()`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import MenuBar, RoundMenu, Action, FluentIcon
 
 bar = MenuBar()
@@ -217,30 +269,49 @@ bar.addMenu("文件", file_menu)`
 
   {
     id: 'command-bar',
-    title: '命令栏（增强）',
+    title: '命令栏（官方与增强）',
     category: '窗口与导航',
     topGroup: 'custom',
     module: 'qfluentwidgets.components.widgets.{command_bar, command_bar_views}',
-    importHint: 'from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition',
+    importHint: 'from qfluentwidgets import CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition',
     origin: 'enhanced',
-    lead: '在官方水平 `CommandBar` 基础上新增垂直、响应式自动溢出与四边拖拽停靠能力，并提供对应的 Flyout View 封装。',
+    lead: '包含官方水平 `CommandBar` / `CommandBarView`，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。',
     widgets: [
       {
-        id: 'EnhancedCommandBars',
+        id: 'CommandBar',
+        name: 'CommandBar / CommandBarView',
+        origin: 'official',
+        images: [{ src: 'assets/command-bar.png', alt: 'CommandBar 水平与垂直命令栏实拍', caption: '官方 CommandBar 与二开 VerticalCommandBar' }],
+        summary: '标准 Fluent 水平动作栏及其 `FlyoutViewBase` 封装（子项 `CommandButton` 为内部辅助类）。',
+        api: {
+          importPath: 'from qfluentwidgets import CommandBar, CommandBarView, Action, FluentIcon',
+          methods: '`addAction(action)`、`addHiddenAction(action)`、`addSeparator()`、`setToolButtonStyle(...)`'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import CommandBar, Action, FluentIcon
+
+bar = CommandBar()
+bar.addAction(Action(FluentIcon.ADD, "新建"))
+bar.addAction(Action(FluentIcon.SAVE, "保存"))`
+      },
+      {
+        id: 'VerticalCommandBar',
         name: 'VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar',
+        aliases: ['EnhancedCommandBars', 'ResponsiveCommandBar', 'MovableCommandBar'],
         origin: 'enhanced',
         images: [
-          { src: 'assets/command-bar.png', alt: '水平与垂直命令栏预览', caption: '水平与垂直命令栏' },
-          { src: 'assets/command-bar-movable.png', alt: '可拖拽停靠命令栏预览', caption: 'MovableCommandBar 四边停靠' }
+          { src: 'assets/command-bar.png', alt: '水平与垂直命令栏预览', caption: 'VerticalCommandBar 与 ResponsiveCommandBar' },
+          { src: 'assets/command-bar-movable.png', alt: 'MovableCommandBar 四边拖拽停靠预览', caption: 'MovableCommandBar 四边停靠' }
         ],
-        summary: '`VerticalCommandBar` 适合侧边工具列；`ResponsiveCommandBar` 在空间不足时自动将溢出动作收纳到「更多」菜单；`MovableCommandBar` 支持拖拽停靠至父容器四边（配合 `DockPosition` 枚举）。',
+        summary: '`VerticalCommandBar` 适合侧边动作列；`ResponsiveCommandBar` 在宽度不足时自动把溢出动作收纳进「更多」菜单；`MovableCommandBar` 支持拖拽停靠至父容器四边（配合 `DockPosition` 枚举）。',
         api: {
-          importPath: 'from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition',
-          methods: '`setResponsive(bool)`、`isResponsive()`、`setDockPosition(DockPosition)`、`dockPosition()`、`addAction(action)`、`addHiddenAction(action)`'
+          importPath: 'from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon',
+          methods: '`setResponsive(bool)`、`isResponsive()`、`setDockPosition(DockPosition)`、`dockPosition()`'
         },
         notes: [
-          '注意源码现状：`CommandBar` 基类间距设置方法存在历史拼写 `setSpaing()`，使用 View 封装类时已提供标准命名 `setSpacing()`。'
+          '源码注意：`CommandBar` 基类间距方法存在历史拼写 `setSpaing()`；使用 View 封装类时为标准命名 `setSpacing()`。'
         ],
+        codeKind: 'snippet',
         code: `from qfluentwidgets import MovableCommandBar, DockPosition, Action, FluentIcon
 
 cmd = MovableCommandBar()
@@ -251,22 +322,46 @@ cmd.addAction(Action(FluentIcon.EDIT, "编辑"))
 cmd.addAction(Action(FluentIcon.DELETE, "删除"))`
       },
       {
-        id: 'CommandBarViews',
+        id: 'VerticalCommandBarView',
         name: 'VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView',
+        aliases: ['CommandBarViews', 'ResponsiveCommandBarView', 'MovableCommandBarView'],
         origin: 'custom',
         extraDep: '非顶层导出',
-        summary: '继承 `FlyoutViewBase` 的命令栏视图封装，适合直接传入 `Flyout.make(...)` 使用，未在顶层 `qfluentwidgets` 自动导出。',
+        images: [{ src: 'assets/command-bar-views.png', alt: '三种 CommandBarView 真实 Qt 渲染预览', caption: '左：VerticalCommandBarView；右上：ResponsiveCommandBarView；右下：MovableCommandBarView' }],
+        summary: '继承 `FlyoutViewBase` 的命令栏视图封装，未在顶层 `qfluentwidgets` 自动导出。可直接挂载到布局或传入 `Flyout.make(view, target=btn, parent=window)`。',
         api: {
           importPath: 'from qfluentwidgets.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView',
           methods: '`setButtonTight(bool)`、`setSpacing(int)`、`resizeToSuitableWidth()` / `resizeToSuitableHeight()`'
         },
-        code: `from qfluentwidgets.components.widgets.command_bar_views import ResponsiveCommandBarView
-from qfluentwidgets import Action, FluentIcon
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from qfluentwidgets import Action, FluentIcon, DockPosition
+from qfluentwidgets.components.widgets.command_bar_views import (
+    VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+)
 
-view = ResponsiveCommandBarView()
-view.setResponsive(True)
-view.addAction(Action(FluentIcon.COPY, "复制"))
-view.resizeToSuitableWidth()`
+app = QApplication(sys.argv)
+win = QWidget()
+layout = QHBoxLayout(win)
+
+v_view = VerticalCommandBarView()
+v_view.addAction(Action(FluentIcon.ADD, "Add"))
+layout.addWidget(v_view)
+
+r_view = ResponsiveCommandBarView()
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, "Copy"))
+layout.addWidget(r_view)
+
+m_view = MovableCommandBarView()
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, "Move"))
+layout.addWidget(m_view)
+
+win.resize(520, 140)
+win.show()
+sys.exit(app.exec())`
       }
     ]
   },
@@ -285,15 +380,16 @@ view.resizeToSuitableWidth()`
         id: 'VerticalToolPanel',
         name: 'VerticalToolPanel',
         origin: 'custom',
-        images: [{ src: 'assets/tool-panel.png', alt: '垂直工具面板示例预览', caption: 'VerticalToolPanel 工具切换效果' }],
+        images: [{ src: 'assets/tool-panel.png', alt: 'VerticalToolPanel 工具面板实拍', caption: 'VerticalToolPanel 工具切换效果' }],
         summary: '基于 `ToolPanel` 与 `ToolPanelButton`（支持 `subOptionChanged` 子工具切换），适合放置画笔、矩形、测距、放大等互斥工具。',
         api: {
-          importPath: 'from qfluentwidgets import VerticalToolPanel',
+          importPath: 'from qfluentwidgets import VerticalToolPanel, DrawIcon',
           signature: 'VerticalToolPanel(parent=None)',
-          methods: '`addTool(data: dict)`、`addTools(list)`、`setTools(list)`、`currentTool()`、`setCurrentTool(btn)`、`clearTools()`、`setOrientation(orient)`',
+          methods: '`addTool(data: dict)`、`addTools(list)`、`setTools(list)`、`currentTool()`、`setCurrentTool(btn)`、`clearTools()`',
           signals: '`toolClicked(ToolPanelButton)`、`toolChanged(ToolPanelButton)`'
         },
-        code: `from qfluentwidgets import VerticalToolPanel, FluentIcon, DrawIcon
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import VerticalToolPanel, DrawIcon
 
 panel = VerticalToolPanel()
 panel.addTools([
@@ -304,19 +400,44 @@ panel.addTools([
 panel.toolChanged.connect(lambda btn: print("active tool:", btn.toolData()))`
       },
       {
-        id: 'ToolPanelViews',
-        name: 'ToolPanel View 封装家族',
+        id: 'VerticalToolPanelView',
+        name: 'VerticalToolPanelView / HorizontalToolPanelView / Scrollable / Responsive',
+        aliases: ['ToolPanelViews', 'HorizontalToolPanelView', 'ScrollableToolPanelView', 'ResponsiveToolPanelView'],
         origin: 'custom',
         extraDep: '非顶层导出',
-        summary: '提供 `VerticalToolPanelView`、`HorizontalToolPanelView`（均继承 `FlyoutViewBase`）、`ScrollableToolPanelView` 与 `ResponsiveToolPanelView`（空间不足自动启用滚动条）。',
+        images: [{ src: 'assets/tool-panel-views.png', alt: 'ToolPanel View 封装家族真实预览', caption: '左：VerticalToolPanelView；右上：HorizontalToolPanelView；右下：ResponsiveToolPanelView' }],
+        summary: '分别面向 Flyout 垂直/水平挂载、固定视口滚动（`ScrollableToolPanelView`）以及空间不足自动切换滚动（`ResponsiveToolPanelView`）。',
         api: {
           importPath: 'from qfluentwidgets.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView'
         },
-        code: `from PySide6.QtCore import Qt
-from qfluentwidgets.components.widgets.tool_panel_views import ResponsiveToolPanelView
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from qfluentwidgets import DrawIcon
+from qfluentwidgets.components.widgets.tool_panel_views import (
+    VerticalToolPanelView, HorizontalToolPanelView,
+    ScrollableToolPanelView, ResponsiveToolPanelView
+)
 
-panel_view = ResponsiveToolPanelView(orientation=Qt.Vertical)
-panel_view.setButtonTight(True)`
+tools = [
+    {"icon": DrawIcon.CURSOR, "text": "选择", "id": "select"},
+    {"icon": DrawIcon.LINE, "text": "直线", "id": "line"},
+]
+
+app = QApplication(sys.argv)
+win = QWidget()
+lay = QHBoxLayout(win)
+for v in [
+    VerticalToolPanelView(),
+    HorizontalToolPanelView(),
+    ScrollableToolPanelView(Qt.Vertical),
+    ResponsiveToolPanelView(Qt.Horizontal),
+]:
+    v.addTools(tools)
+    lay.addWidget(v)
+win.show()
+sys.exit(app.exec())`
       }
     ]
   },
@@ -330,12 +451,12 @@ panel_view.setButtonTight(True)`
     importHint: 'from qfluentwidgets import CircleColorPicker, ScreenColorPicker, ColorPalette, DropDownColorPalette, ColorButton',
     origin: 'custom',
     lead: '在官方 `ColorDialog` 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。',
-    images: [{ src: 'assets/color-picker.png', alt: '扩展颜色选择器集合预览', caption: '圆形色板、下拉色板与一体化颜色按钮' }],
     widgets: [
       {
         id: 'CircleColorPicker',
         name: 'CircleColorPicker',
         origin: 'custom',
+        images: [{ src: 'assets/color-picker.png', alt: '圆形预设色板与颜色按钮预览', caption: '顶部圆点列为 CircleColorPicker，下方为 DropDownColorPalette 与 ColorButton' }],
         summary: '横向排列的圆形预设色块组件，支持右键移除、追加自定义颜色及实时选中反馈。',
         api: {
           importPath: 'from qfluentwidgets import CircleColorPicker',
@@ -343,6 +464,7 @@ panel_view.setButtonTight(True)`
           methods: '`setColors(list)`、`setColor(color)`、`color()`、`addColor(color)`、`removeColor(color)`',
           signals: '`colorChanged(QColor)`、`addColorClicked()`、`colorRemoved(QColor)`、`colorAdded(QColor)`、`colorsChanged(list)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import CircleColorPicker
 
 picker = CircleColorPicker(colors=["#009faa", "#0f6cbd", "#107c10", "#d83b01"])
@@ -352,35 +474,39 @@ picker.colorChanged.connect(lambda c: print("selected:", c.name()))`
         id: 'ScreenColorPicker',
         name: 'ScreenColorPicker',
         origin: 'custom',
-        summary: '全屏放大镜式像素吸色器（基于 `ScreenColorPickerOverlay`），支持滚轮缩放倍率、鼠标取色与 Esc 取消。',
+        images: [{ src: 'assets/screen-color-picker.png', alt: 'ScreenColorPicker 触发按钮与 HEX 显示预览', caption: 'ScreenColorPicker 控件外观；点击吸色按钮后弹出全屏放大镜采样叠层' }],
+        summary: '包含颜色预览、HEX 输入与吸色触发按钮，调用 `startPicking()` 或点击按钮启动全屏像素采样（支持滚轮缩放与 `Esc` 取消）。',
         api: {
           importPath: 'from qfluentwidgets import ScreenColorPicker',
           signature: 'ScreenColorPicker(color=Qt.white, parent=None)',
           methods: '`startPicking()`、`setColor(color)`',
           signals: '`colorChanged(QColor)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import ScreenColorPicker
 
 eyedropper = ScreenColorPicker()
 eyedropper.colorChanged.connect(lambda c: print("picked:", c.name()))
-eyedropper.startPicking()`
+# 调用 eyedropper.startPicking() 进入全屏吸色模式`
       },
       {
-        id: 'ColorPaletteAndButtons',
-        name: 'ColorPalette / DropDownColorPalette / ColorButton 家族',
+        id: 'ColorButton',
+        name: 'ColorButton / ColorPalette / DropDownColorPalette',
+        aliases: ['ColorPaletteAndButtons', 'ColorPalette', 'DropDownColorPalette', 'ColorDialogButton', 'CircleColorButton', 'ScreenColorButton'],
         origin: 'custom',
-        summary: '`ColorPalette` 为类似 Office 的主题色与标准色浮层网格；`DropDownColorPalette` 是其下拉按钮封装；`ColorButton` 集成吸色、色板、预设圆点与 `ColorDialog`（另有专注单一入口的 `ColorDialogButton`、`CircleColorButton`、`ScreenColorButton`）。',
+        images: [{ src: 'assets/color-picker.png', alt: 'ColorPalette 与 ColorButton 家族预览', caption: '集成吸色、主题色板、预设圆点与 ColorDialog 的一体化颜色按钮' }],
+        summary: '`ColorPalette` 为主题色与标准色浮层网格；`DropDownColorPalette` 为其下拉按钮封装；`ColorButton` 集成全部入口，另有单一模式 `ColorDialogButton`、`CircleColorButton`、`ScreenColorButton`。',
         api: {
           importPath: 'from qfluentwidgets import ColorPalette, DropDownColorPalette, ColorButton, ColorDialogButton, CircleColorButton, ScreenColorButton',
           signature: 'ColorButton(color, title, parent=None, icon=None, showPreview=True, customColors=None)',
           signals: '`colorChanged(QColor)` / `colorSelected(QColor)`'
         },
+        codeKind: 'snippet',
         code: `from PySide6.QtGui import QColor
 from qfluentwidgets import ColorButton, DropDownColorPalette, FluentIcon
 
 btn = ColorButton(QColor("#009faa"), "描边颜色")
 btn.colorChanged.connect(lambda c: print(c.name()))
-
 dd_palette = DropDownColorPalette(FluentIcon.PALETTE)`
       }
     ]
@@ -395,28 +521,29 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)`
     importHint: 'from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget',
     origin: 'custom',
     extraDep: '需安装 [full]',
-    lead: '基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式 CAD/矢量图元编辑框架，已由 `qfluentwidgets` 顶层导出（导入安全，缺失依赖时提供 `VISPY_AVAILABLE` 标记）。',
+    lead: '基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法**不接收首位字符串 ID**，而是自动生成并返回 `visual_id` / `primitive_id`。',
     widgets: [
       {
         id: 'VispyWidget2D',
         name: 'VispyWidget2D',
         origin: 'custom',
         extraDep: '需 [full]',
-        images: [{ src: 'assets/vispy-2d.png', alt: 'Vispy 2D 绘图场景预览', caption: 'VispyWidget2D 曲线、散点与图形叠加' }],
-        summary: '封装 2D 网格、缩放平移相机与常见图元管理接口，适合波形监测、轨迹回放与二维标注。',
+        images: [{ src: 'assets/vispy-2d.png', alt: 'VispyWidget2D 曲线与散点实拍', caption: 'VispyWidget2D 曲线、散点与图形叠加' }],
+        summary: '封装 2D 网格、缩放平移相机与常见图元管理接口。',
         api: {
           importPath: 'from qfluentwidgets import VispyWidget2D, VISPY_AVAILABLE',
           signature: 'VispyWidget2D(parent=None)',
-          methods: '`set_theme(theme)`、`add_line(...)`、`add_markers(...)`、`add_rectangle(...)`、`add_ellipse(...)`、`add_polygon(...)`、`add_image(...)`、`add_text(...)`、`remove_visual(id)`、`update_visual(...)`、`set_visible(id, bool)`、`clear_all()`、`auto_range()`',
+          methods: '`set_theme(is_dark: bool)`、`add_line(pos, color="white", width=1.0) -> str`、`add_markers(pos, colors="white", sizes=5.0, symbol="o") -> str`、`add_rectangle`、`add_ellipse`、`add_polygon`、`add_image`、`add_text`、`remove_visual(id)`、`update_visual(id, ...)`、`clear_all()`、`auto_range()`',
           signals: '`visualAdded(str)`、`visualRemoved(str)`'
         },
+        codeKind: 'snippet',
         code: `import numpy as np
 from qfluentwidgets import VispyWidget2D, VISPY_AVAILABLE
 
 if VISPY_AVAILABLE:
     w2d = VispyWidget2D()
     x = np.linspace(0, 10, 200)
-    w2d.add_line("sin", np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0))
+    line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0))
     w2d.auto_range()`
       },
       {
@@ -424,46 +551,51 @@ if VISPY_AVAILABLE:
         name: 'VispyWidget3D',
         origin: 'custom',
         extraDep: '需 [full]',
-        images: [{ src: 'assets/vispy-3d.png', alt: 'Vispy 3D 绘图场景预览', caption: 'VispyWidget3D 点云与 3D 坐标系' }],
-        summary: '封装 3D 相机（默认 `turntable`）与点云、网格、曲面、体渲染能力，适合点云查看与传感器仿真可视化。',
+        images: [{ src: 'assets/vispy-3d.png', alt: 'VispyWidget3D 点云与坐标系实拍', caption: 'VispyWidget3D 点云与 3D 坐标系' }],
+        summary: '封装 3D 相机（默认 `turntable`）与点云、网格、曲面、体渲染能力。注意参数名为 `sizes`（复数）。',
         api: {
           importPath: 'from qfluentwidgets import VispyWidget3D',
           signature: 'VispyWidget3D(parent=None, camera_mode: str="turntable")',
-          methods: '`add_points(...)`、`add_line3d(...)`、`add_mesh(...)`、`add_surface(...)`、`add_volume(...)`、`add_axes(...)`、`add_gridlines(...)`、`add_text3d(...)`、`set_view(...)`、`auto_range()`',
+          methods: '`add_points(xyz, colors="white", sizes=5.0, symbol="disc") -> str`、`add_line3d`、`add_mesh`、`add_surface`、`add_volume`、`add_axes`、`add_gridlines`、`add_text3d`、`set_view`、`auto_range()`',
           signals: '`visualAdded(str)`、`visualRemoved(str)`'
         },
+        codeKind: 'snippet',
         code: `import numpy as np
-from qfluentwidgets import VispyWidget3D
+from qfluentwidgets import VispyWidget3D, VISPY_AVAILABLE
 
-w3d = VispyWidget3D(camera_mode="turntable")
-pts = np.random.normal(size=(800, 3))
-w3d.add_points("cloud", pts, size=4)
-w3d.add_axes()
-w3d.auto_range()`
+if VISPY_AVAILABLE:
+    w3d = VispyWidget3D(camera_mode="turntable")
+    pts = np.random.normal(size=(800, 3))
+    pts_id = w3d.add_points(pts, sizes=4)
+    w3d.add_axes()
+    w3d.auto_range()`
       },
       {
         id: 'InteractiveDrawingWidget',
         name: 'DrawingView / InteractiveDrawingWidget',
+        aliases: ['DrawingView'],
         origin: 'custom',
         extraDep: '需 [full]',
-        images: [{ src: 'assets/vispy-drawing.png', alt: '交互式几何绘图画布预览', caption: 'InteractiveDrawingWidget 图元绘制与编辑' }],
-        summary: '`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算与贝塞尔/圆弧/多边形图元管理）；`DrawingView` 在其外层封装了属性配置面板（`ConfigPanel`）。',
+        images: [{ src: 'assets/vispy-drawing.png', alt: 'InteractiveDrawingWidget 交互式绘图画布实拍', caption: 'InteractiveDrawingWidget 图元绘制与编辑' }],
+        summary: '`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算与几何图元编辑）；`DrawingView` 在其外层封装了属性配置面板。',
         api: {
           importPath: 'from qfluentwidgets import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager',
           signature: 'InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)',
-          methods: '`addLine`、`addBezierCurve`、`addArc`、`addCircle`、`addRectangle`、`addPolygon`、`addMarkers`、`addImage`、`addImageFromFile`、`removePrimitive`、`updatePrimitive`、`getPrimitiveData`、`clearAll`',
+          methods: '`addLine`、`addBezierCurve`、`addArc`、`addCircle(center, radius, style=None) -> str`、`addRectangle(pos, size, style=None) -> str`、`addPolygon`、`addMarkers`、`addImage`、`removePrimitive`、`updatePrimitive`、`clearAll`',
           signals: '`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`'
         },
-        code: `from qfluentwidgets import InteractiveDrawingWidget
+        codeKind: 'snippet',
+        code: `from qfluentwidgets import InteractiveDrawingWidget, VISPY_AVAILABLE
 
-canvas = InteractiveDrawingWidget(
-    scale_factor=1.0,
-    origin_offset=(0.0, 0.0),
-    grid_size=100.0,
-    grid_spacing=10.0
-)
-canvas.addCircle("c1", center=(0, 0), radius=15)
-canvas.primitiveMoved.connect(lambda ids, dx, dy: print("moved:", ids, dx, dy))`
+if VISPY_AVAILABLE:
+    canvas = InteractiveDrawingWidget(
+        scale_factor=1.0,
+        origin_offset=(0.0, 0.0),
+        grid_size=100.0,
+        grid_spacing=10.0
+    )
+    circle_id = canvas.addCircle(center=(0, 0), radius=15)
+    canvas.primitiveMoved.connect(lambda ids, dx, dy: print("moved:", ids, dx, dy))`
       }
     ]
   },
@@ -477,49 +609,81 @@ canvas.primitiveMoved.connect(lambda ids, dx, dy: print("moved:", ids, dx, dy))`
     importHint: 'from qfluentwidgets.components.charts import EChartsWidget, register_chart',
     origin: 'custom',
     extraDep: '非顶层导出 / 需 QtWebEngine',
-    lead: '基于 `FramelessWebEngineView` 封装 ECharts 容器、全局图表管理器与 10+ 类图表预设函数。',
+    lead: '基于 `FramelessWebEngineView` 封装 ECharts 容器、全局图表管理器与 10+ 类图表预设。Windows 下创建 `EChartsWidget` 必须传入有效的 `QWidget` 父对象（底层会访问 `parent.window()`）。',
     widgets: [
       {
         id: 'EChartsWidget',
         name: 'EChartsWidget / EChartsWidgetStrict',
+        aliases: ['EChartsWidgetStrict'],
         origin: 'custom',
         extraDep: '需 QtWebEngine',
-        images: [
-          { src: 'assets/echarts-dynamic.png', alt: 'ECharts 动态时序折线图预览', caption: 'EChartsWidget 动态数据推送' },
-          { src: 'assets/echarts-view.png', alt: 'ChartManager 预设图表预览', caption: 'ChartManager 多图管理与预设' }
-        ],
-        summary: '`EChartsWidget` 提供内置右键菜单、点击事件桥接与增量推送；需要更严格资源/关闭生命周期控制时可使用 `qfluentwidgets.components.charts.echarts_widget_strict.EChartsWidgetStrict`。',
+        images: [{ src: 'assets/echarts-dynamic.png', alt: 'EChartsWidget 动态折线图实拍', caption: 'EChartsWidget 动态时序更新' }],
+        summary: '`EChartsWidget` 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 `echarts_widget_strict.EChartsWidgetStrict`。',
         api: {
           importPath: 'from qfluentwidgets.components.charts import EChartsWidget',
-          signature: 'EChartsWidget(parent=None)',
+          signature: 'EChartsWidget(parent=None)  # Windows 下须传有效 QWidget 父对象',
           methods: '`setOption(option)`、`pushData(data)`、`contextMenuEvent(event)`',
           signals: '`chartClicked(dict)`、`pageReloaded()`'
         },
-        code: `from qfluentwidgets.components.charts import EChartsWidget, register_chart
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from qfluentwidgets.components.charts import EChartsWidget
 from qfluentwidgets.components.charts.presets import basic_line_chart
 
-chart = EChartsWidget()
+app = QApplication(sys.argv)
+host = QWidget()
+host.resize(860, 520)
+layout = QVBoxLayout(host)
+
+chart = EChartsWidget(host)
 option = basic_line_chart(
     x_data=["周一", "周二", "周三", "周四", "周五"],
     y_data=[120, 200, 150, 260, 190],
     title="访问趋势"
 )
 chart.setOption(option)
-register_chart("traffic", chart, option)
-chart.chartClicked.connect(lambda info: print("clicked:", info))`
+chart.chartClicked.connect(lambda info: print("clicked:", info))
+layout.addWidget(chart)
+
+host.show()
+sys.exit(app.exec())`
       },
       {
         id: 'ChartManager',
         name: 'ChartManager 与 presets 预设库',
         origin: 'custom',
-        summary: '提供 `register_chart`、`update_chart`、`reload_chart`、`reload_all_charts`、`get_chart_config`、`unregister_chart`、`get_registered_charts` 管理多图生命周期。`presets` 子模块包含折线、柱状、环形/饼图、散点、SVG/地理地图、K 线、雷达、树图/矩形树图/旭日图、仪表盘、3D 与 `managed_*` 增强预设。',
+        images: [{ src: 'assets/echarts-view.png', alt: 'ChartManager 多图管理与预设实拍', caption: 'ChartManager 注册管理与多图预设接口' }],
+        summary: '集中管理多个 `EChartsWidget` 的配置注册、热更新、重载与注销；`presets` 子模块内置折线、柱状、环形/饼图、散点、地图、K 线、雷达、树状、仪表盘、3D 与 `managed_*` 预设。',
         api: {
-          importPath: 'from qfluentwidgets.components.charts import ChartManager, get_chart_manager, register_chart, update_chart',
+          importPath: 'from qfluentwidgets.components.charts import ChartManager, get_chart_manager, register_chart, update_chart, reload_chart, reload_all_charts, get_chart_config, unregister_chart, get_registered_charts',
           signals: '`ChartManager.chartReloaded()`、`dataUpdated(dict)`'
         },
-        code: `from qfluentwidgets.components.charts.presets import (
-    basic_bar_chart, donut_chart, basic_gauge_chart, managed_basic_line_chart
-)`
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from qfluentwidgets.components.charts import (
+    EChartsWidget, register_chart, update_chart,
+    reload_chart, get_chart_config, get_registered_charts, unregister_chart
+)
+from qfluentwidgets.components.charts.presets import basic_bar_chart
+
+app = QApplication(sys.argv)
+host = QWidget()
+layout = QVBoxLayout(host)
+chart = EChartsWidget(host)
+layout.addWidget(chart)
+
+opt = basic_bar_chart(x_data=["A", "B", "C"], y_data=[10, 25, 18], title="初始")
+chart.setOption(opt)
+register_chart("sales", chart, opt)
+print("registered:", get_registered_charts())
+
+new_opt = basic_bar_chart(x_data=["A", "B", "C"], y_data=[14, 30, 22], title="更新")
+update_chart("sales", new_opt)
+print("saved title:", get_chart_config("sales").get("title"))
+reload_chart("sales")
+unregister_chart("sales")`
       }
     ]
   },
@@ -533,7 +697,7 @@ chart.chartClicked.connect(lambda info: print("clicked:", info))`
     importHint: 'from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE',
     origin: 'custom',
     extraDep: '非顶层导出 / 需 QtWebEngine',
-    lead: '基于 `QWebEngineView` + `marked` + `highlight.js` + `KaTeX` 构建的 AI 流式对话组件，支持离线打包静态前端资源与主题联动。',
+    lead: '基于 `QWebEngineView` + `marked` + `highlight.js` + `KaTeX` 构建的 AI 流式对话组件。注意 `setTheme(dark: bool, accent: str=None)` 第一个参数为**布尔值**，而非字符串 `"dark"` / `"light"`。',
     callout: {
       type: 'info',
       text: '打包提示：`setup.py` 已将 `chat_web/web/**` 静态资源加入 `package_data`。构建 wheel 时请使用 `python -m build --sdist --wheel` 以避开 Windows 长路径限制。'
@@ -544,26 +708,44 @@ chart.chartClicked.connect(lambda info: print("clicked:", info))`
         name: 'StreamingChatView',
         origin: 'custom',
         extraDep: '需 QtWebEngine',
-        summary: '面向 LLM 流式回复场景的高质量对话视图，导出 `WEBENGINE_AVAILABLE` 布尔标记供运行时安全降级至原生 `ChatConversationView`。',
-        difference: '相比纯 Qt `ChatConversationView`，`StreamingChatView` 原生支持完整 Markdown、表格、LaTeX/KaTeX 数学公式、多语言代码高亮与流式增量 append；代价是需要 `QtWebEngine` 依赖与更高内存占用。',
+        images: [{ src: 'assets/chat-streaming.png', alt: 'StreamingChatView 真实 WebEngine 离屏渲染预览', caption: 'StreamingChatView 暗色主题、Markdown 与代码块实拍（QtWebEngine 离屏渲染）' }],
+        summary: '面向 LLM 流式回复的高质量对话视图，导出 `WEBENGINE_AVAILABLE` 布尔标记供无 WebEngine 环境自动降级至 `ChatConversationView`。',
+        difference: '原生支持完整 Markdown、表格、LaTeX/KaTeX 公式与多语言高亮；代价是需要 `QtWebEngine` 依赖与更高内存占用。',
         api: {
           importPath: 'from qfluentwidgets.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE',
           signature: 'StreamingChatView(parent=None)',
-          methods: '`setTheme(theme)`、`appendMessage(role, content)`、`beginStream(role)`、`appendStream(msg_id, chunk)`、`endStream(msg_id)`、`removeMessage(msg_id)`、`clear()`、`scrollToBottom()`',
+          methods: '`setTheme(dark: bool, accent: str=None)`、`appendMessage(role, content_md, msg_id=None, show_actions=False) -> str`、`beginStream(role="assistant", msg_id=None, show_actions=False) -> str`、`appendStream(msg_id, chunk)`、`endStream(msg_id)`、`removeMessage(msg_id)`、`clear()`、`scrollToBottom()`',
           signals: '`copyRequested(str, str)`、`actionRequested(str, str)`、`pageReady()`、`scrollStateChanged(bool)`'
         },
-        code: `from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE
+        codeKind: 'standalone',
+        code: `import sys
+from PySide6.QtWidgets import QApplication
+from qfluentwidgets import ChatConversationView, ChatRole
+from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE
+
+app = QApplication(sys.argv)
 
 if WEBENGINE_AVAILABLE:
     chat = StreamingChatView()
-    chat.setTheme("dark")
-    chat.appendMessage("user", "解释一下 PySide6 的信号槽")
+    chat.resize(760, 420)
 
-    msg_id = chat.beginStream("assistant")
-    chat.appendStream(msg_id, "**信号槽**用于对象间解耦通信：\\n\\n")
-    chat.appendStream(msg_id, "\`\`\`python\\nbtn.clicked.connect(handler)\\n\`\`\`")
-    chat.endStream(msg_id)
-    chat.copyRequested.connect(lambda mid, text: print("copied:", len(text)))`
+    def start_demo():
+        chat.setTheme(True, "#1bc7d4")  # dark: bool，切勿传 "light" 字符串
+        chat.appendMessage("user", "解释一下 PySide6 的信号槽")
+        msg_id = chat.beginStream("assistant")
+        chat.appendStream(msg_id, "**信号槽**用于对象间解耦通信：\\n\\n")
+        chat.appendStream(msg_id, "\`\`\`python\\nbtn.clicked.connect(handler)\\n\`\`\`")
+        chat.endStream(msg_id)
+
+    chat.pageReady.connect(start_demo)
+    chat.copyRequested.connect(lambda mid, text: print("copied:", len(text)))
+    chat.show()
+else:
+    fallback = ChatConversationView()
+    fallback.addMessage(ChatRole.USER, "已自动降级为纯 Qt 原生对话")
+    fallback.show()
+
+sys.exit(app.exec())`
       }
     ]
   },
@@ -577,20 +759,21 @@ if WEBENGINE_AVAILABLE:
     importHint: 'from qfluentwidgets import ChatConversationView, ChatMessageWidget, ChatRole',
     origin: 'custom',
     lead: '无需 WebEngine、零额外第三方依赖的纯 Qt Fluent 2 风格对话气泡与会话视图，已由顶层 `qfluentwidgets` 直接导出。',
-    images: [{ src: 'assets/chat-native.png', alt: '原生 ChatConversationView 真实 Qt 渲染预览', caption: 'ChatConversationView 气泡、时间戳、代码高亮与操作栏预览' }],
     widgets: [
       {
         id: 'ChatConversationView',
         name: 'ChatConversationView',
         origin: 'custom',
+        images: [{ src: 'assets/chat-native.png', alt: '原生 ChatConversationView 真实 Qt 渲染预览', caption: 'ChatConversationView 气泡、时间戳、代码高亮与操作栏' }],
         summary: '继承 `SmoothScrollArea` 的会话容器，内置时间戳标签、自动滚动到底部与消息列表管理。',
-        difference: '轻量、启动瞬时完成、无需 `QtWebEngine`；适合日志对话、工单回复或无 WebEngine 部署环境的离线桌面端。',
+        difference: '启动瞬时完成、无需 `QtWebEngine`；适合日志对话、工单回复或轻量化桌面端。',
         api: {
           importPath: 'from qfluentwidgets import ChatConversationView, ChatRole',
           signature: 'ChatConversationView(parent=None)',
           methods: '`addTimestamp(text)`、`addMessage(role, text_or_segments="", avatar=None, show_actions=False)`、`messages()`、`clear()`',
           signals: '`messageAdded(ChatMessageWidget)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import ChatConversationView, ChatRole
 
 cv = ChatConversationView()
@@ -611,13 +794,15 @@ cv.addMessage(
         id: 'ChatMessageWidget',
         name: 'ChatMessageWidget / CodeBlockWidget / ChatBubble',
         origin: 'custom',
-        summary: '单条消息组件与内置轻量 Python 高亮代码块，搭配 `ChatMessageActionBar` 提供复制、编辑、删除三个交互信号。',
+        images: [{ src: 'assets/chat-native.png', alt: 'ChatMessageWidget 与 CodeBlockWidget 预览', caption: '共用原生对话图：气泡与内置 Python 代码块即由此组组件构成' }],
+        summary: '单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。',
         api: {
           importPath: 'from qfluentwidgets import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel',
           signature: 'ChatMessageWidget(role=ChatRole.USER, text_or_segments="", avatar=None, show_actions=False, parent=None)',
           methods: '`role()`、`segments()`、`plainText()`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode()`',
           signals: '`copyClicked()`、`editClicked()`、`deleteClicked()`；`CodeBlockWidget.copied(str)`'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import CodeBlockWidget
 
 block = CodeBlockWidget(language="python", code="print('hello fluent')")
@@ -634,18 +819,19 @@ block.copied.connect(lambda code: print("copied chars:", len(code)))`
     module: 'qfluentwidgets.common.icon',
     importHint: 'from qfluentwidgets import AntDesignIcon, DrawIcon',
     origin: 'custom',
-    lead: '在官方 `FluentIcon` 之外新增两套主题自适应 SVG 图标枚举：包含 600 个常用图标的 `AntDesignIcon`，以及 9 个绘图专用图标的 `DrawIcon`。',
-    images: [{ src: 'assets/official-labels-icons.png', alt: '三套图标对比预览', caption: 'FluentIcon / AntDesignIcon / DrawIcon 实拍对比' }],
+    lead: '在官方 `FluentIcon` 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 `AntDesignIcon`，以及 9 个绘图专用图标的 `DrawIcon`。',
     widgets: [
       {
         id: 'AntDesignIcon',
         name: 'AntDesignIcon / DrawIcon',
         origin: 'custom',
+        images: [{ src: 'assets/official-labels-icons.png', alt: 'FluentIcon / AntDesignIcon / DrawIcon 实拍对比', caption: '下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon' }],
         summary: '均继承自 `FluentIconBase`，可直接传入任意按钮、菜单、导航项与 `IconWidget`，自动随亮暗色切换 SVG 着色。',
         api: {
-          importPath: 'from qfluentwidgets import AntDesignIcon, DrawIcon, ToolButton',
-          methods: '`AntDesignIcon` 共 600 个枚举（注意名称如 `ZOOMIN` 而非 `ZOOM_IN`，且无 `GITHUB`——GitHub 图标请用 `FluentIcon.GITHUB`）。`DrawIcon` 全部 9 个成员：`CIRCLE`、`CURSOR`、`CURVE`、`ELLIPSE`、`LINE`、`MOVE`、`POINT`、`POLYGON`、`RECTANGLE`。'
+          importPath: 'from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton',
+          methods: '`AntDesignIcon` 共 600 个枚举（名称如 `ZOOMIN` 而非 `ZOOM_IN`，且无 `GITHUB`——GitHub 图标请用 `FluentIcon.GITHUB`）。`DrawIcon` 全部 9 个成员：`CIRCLE`、`CURSOR`、`CURVE`、`ELLIPSE`、`LINE`、`MOVE`、`POINT`、`POLYGON`、`RECTANGLE`。'
         },
+        codeKind: 'snippet',
         code: `from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton
 
 zoom_btn = ToolButton(AntDesignIcon.ZOOMIN)

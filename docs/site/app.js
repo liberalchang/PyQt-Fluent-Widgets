@@ -3,6 +3,10 @@
 
   var HEADER_OFFSET = 76; // 60px header + 16px breathing room
 
+  function getHeaderOffset() {
+    return window.innerWidth <= 1239 ? 128 : HEADER_OFFSET;
+  }
+
   var META = {
     title: 'QFluentWidgets',
     fullName: 'PySide6-Fluent-Widgets-Liber',
@@ -12,13 +16,30 @@
     pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/'
   };
 
+  var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);
+
   var PAGES = []
     .concat(window.DOCS_GUIDES || [])
     .concat(window.DOCS_OFFICIAL || [])
     .concat(window.DOCS_CUSTOM || []);
 
-  var PAGE_MAP = {};
+  // Null-prototype maps prevent prototype keys (constructor / __proto__ / toString) from resolving!
+  var PAGE_MAP = Object.create(null);
   PAGES.forEach(function (p) { PAGE_MAP[p.id] = p; });
+
+  // Legacy merged anchor aliases -> canonical class anchor on the same page
+  var ANCHOR_ALIASES = Object.create(null);
+  PAGES.forEach(function (p) {
+    var scan = function (list) {
+      (list || []).forEach(function (w) {
+        (w.aliases || []).forEach(function (oldId) {
+          ANCHOR_ALIASES[p.id + '/' + oldId] = w.id;
+        });
+      });
+    };
+    scan(p.widgets);
+    (p.widgetGroups || []).forEach(function (g) { scan(g.widgets); });
+  });
 
   var NAV_GROUPS = [
     {
@@ -42,7 +63,7 @@
         { pageId: 'combos', label: '下拉框' },
         { pageId: 'sliders', label: '滑动条与数值', tag: 'enhanced' },
         { pageId: 'text-inputs', label: '文本与标签输入', tag: 'enhanced' },
-        { pageId: 'labels-icons', label: '标签与图标', tag: 'enhanced' }
+        { pageId: 'labels-icons', label: '标签与图标' }
       ]
     },
     {
@@ -136,7 +157,6 @@
     }
   ];
 
-  // Ordered flat page list for prev/next pagination
   var ORDERED_PAGE_IDS = [];
   NAV_GROUPS.forEach(function (g) {
     g.items.forEach(function (item) {
@@ -146,6 +166,7 @@
 
   // DOM refs
   var header = document.getElementById('site-header');
+  var layoutEl = document.querySelector('.layout');
   var sidebar = document.getElementById('sidebar');
   var sidebarContent = document.getElementById('sidebar-content');
   var sidebarScrim = document.getElementById('sidebar-scrim');
@@ -157,10 +178,12 @@
   var docArticle = document.getElementById('doc-article');
   var docFooter = document.getElementById('doc-footer');
   var outlineNav = document.getElementById('outline-nav');
+  var outlineAside = document.querySelector('.outline');
   var themeToggle = document.getElementById('theme-toggle');
   var skipBtn = document.getElementById('skip-to-content');
   var searchTrigger = document.getElementById('search-trigger');
   var searchModal = document.getElementById('search-modal');
+  var searchDialog = searchModal ? searchModal.querySelector('.search-dialog') : null;
   var searchInput = document.getElementById('search-input');
   var searchResults = document.getElementById('search-results');
   var lightbox = document.getElementById('lightbox');
@@ -170,7 +193,6 @@
   var toastEl = document.getElementById('toast');
 
   var currentPageId = '';
-  var currentAnchorId = '';
   var currentOutlineItems = [];
   var scrollRaf = 0;
   var toastTimer = 0;
@@ -179,10 +201,20 @@
   var currentSearchHits = [];
   var collapsedGroups = loadCollapsedGroups();
 
+  // Explicit navigation anchor lock: prevents bottom-of-page heuristic from overriding
+  // explicit deep-link/click highlights (e.g. #/about/repos at 1440x900 or 1920x1080)
+  // AND enables guarded image-load re-alignment while user hasn't scrolled away.
+  var lockedAnchorId = '';
+  var lockedScrollY = 0;
+  var userInteractedSinceLock = false;
+
   function loadCollapsedGroups() {
     try {
       var raw = sessionStorage.getItem('qfw-collapsed-groups');
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
     } catch (e) {}
     return {};
   }
@@ -203,9 +235,17 @@
   }
 
   function formatInlineCode(text) {
-    // Allow safe backtick inline code markers -> <code>...</code>
-    var safe = escapeHtml(text);
-    return safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+    // Split on backtick spans first so URLs inside inline <code> are not auto-linked
+    var parts = String(text == null ? '' : text).split(/(`[^`]+`)/g);
+    return parts.map(function (part) {
+      if (part.length >= 2 && part.charAt(0) === '`' && part.charAt(part.length - 1) === '`') {
+        return '<code>' + escapeHtml(part.slice(1, -1)) + '</code>';
+      }
+      var safe = escapeHtml(part);
+      return safe.replace(/https?:\/\/[^\s<>"'，。；：、（）)]+/g, function (url) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>';
+      });
+    }).join('');
   }
 
   function showToast(msg) {
@@ -216,9 +256,45 @@
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 1800);
   }
 
-  /* Lightweight syntax highlighter for Python / Shell / PowerShell */
+  /* Focus trap & inert helpers */
+  function setInert(el, state) {
+    if (!el) return;
+    if ('inert' in el) el.inert = !!state;
+    if (state) el.setAttribute('aria-hidden', 'true');
+    else el.removeAttribute('aria-hidden');
+  }
+
+  function getFocusable(container) {
+    if (!container) return [];
+    return Array.prototype.slice.call(
+      container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return !el.hidden && el.offsetParent !== null;
+    });
+  }
+
+  function trapTab(e, container) {
+    if (e.key !== 'Tab') return;
+    var items = getFocusable(container);
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  /* Lightweight syntax highlighter */
   var PY_KW = /^(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|self)$/;
-  var SH_KW = /^(?:cd|git|python|pip|build|twine|mkdir|rm|ls|echo|set|export|if|then|fi|for|do|done)$/;
+  var SH_KW = /^(?:cd|git|python|pip|build|twine|mkdir|rm|ls|echo|set|export|if|then|fi|for|do|done|throw|Get-Item|Get-ChildItem|Select-Object)$/;
 
   function highlightLine(line, lang) {
     if (!line) return '';
@@ -246,24 +322,16 @@
       } else if (isPy && m[5] !== undefined) {
         var word = m[5];
         var nextCh = line.charAt(re.lastIndex);
-        if (PY_KW.test(word)) {
-          out += '<span class="tok-kw">' + escapeHtml(word) + '</span>';
-        } else if (/^[A-Z][A-Za-z0-9_]*$/.test(word)) {
-          out += '<span class="tok-cls">' + escapeHtml(word) + '</span>';
-        } else if (nextCh === '(') {
-          out += '<span class="tok-fn">' + escapeHtml(word) + '</span>';
-        } else {
-          out += escapeHtml(word);
-        }
+        if (PY_KW.test(word)) out += '<span class="tok-kw">' + escapeHtml(word) + '</span>';
+        else if (/^[A-Z][A-Za-z0-9_]*$/.test(word)) out += '<span class="tok-cls">' + escapeHtml(word) + '</span>';
+        else if (nextCh === '(') out += '<span class="tok-fn">' + escapeHtml(word) + '</span>';
+        else out += escapeHtml(word);
       } else if (isSh && m[3] !== undefined) {
         out += '<span class="tok-dec">' + escapeHtml(m[3]) + '</span>';
       } else if (isSh && m[4] !== undefined) {
         var shw = m[4];
-        if (SH_KW.test(shw)) {
-          out += '<span class="tok-kw">' + escapeHtml(shw) + '</span>';
-        } else {
-          out += escapeHtml(shw);
-        }
+        if (SH_KW.test(shw)) out += '<span class="tok-kw">' + escapeHtml(shw) + '</span>';
+        else out += escapeHtml(shw);
       }
       last = re.lastIndex;
     }
@@ -274,6 +342,7 @@
   function renderCodeBlock(block) {
     var lang = (block.lang || 'python').toLowerCase();
     var title = block.title || '';
+    var kindLabel = block.kind === 'standalone' ? '可独立运行' : (block.kind === 'snippet' ? '用法片段' : '');
     var rawCode = String(block.code || '').replace(/\r\n/g, '\n').replace(/\n$/, '');
     var lines = rawCode.split('\n');
     var codeHtml = lines.map(function (ln, idx) {
@@ -290,6 +359,7 @@
         '<div class="code-head">' +
           '<div class="code-head-left">' +
             '<span class="code-lang-pill">' + escapeHtml(lang) + '</span>' +
+            (kindLabel ? '<span class="code-kind-pill">' + escapeHtml(kindLabel) + '</span>' : '') +
             (title ? '<span>' + escapeHtml(title) + '</span>' : '') +
           '</div>' +
           '<button class="copy-btn" type="button" data-copy aria-label="复制代码">' +
@@ -320,10 +390,12 @@
     if (!images || !images.length) return '';
     var galleryCls = images.length > 1 ? ' is-gallery' : '';
     var figs = images.map(function (img) {
+      var dims = ASSET_DIMS[img.src] || (img.width && img.height ? [img.width, img.height] : null);
+      var dimAttrs = dims ? ' width="' + dims[0] + '" height="' + dims[1] + '"' : '';
       return (
         '<figure class="preview-fig">' +
           '<button class="preview-btn" type="button" data-zoom-src="' + escapeHtml(img.src) + '" data-zoom-caption="' + escapeHtml(img.caption || img.alt || '') + '">' +
-            '<img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || img.caption || '') + '" decoding="async">' +
+            '<img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.alt || img.caption || '') + '"' + dimAttrs + ' decoding="async">' +
           '</button>' +
           (img.caption ? '<figcaption>' + escapeHtml(img.caption) + '</figcaption>' : '') +
         '</figure>'
@@ -388,13 +460,8 @@
       html += renderImages(w.images);
     }
 
-    if (w.summary) {
-      html += '<p>' + formatInlineCode(w.summary) + '</p>';
-    }
-
-    if (w.difference) {
-      html += '<p><strong>与相近控件差异：</strong>' + formatInlineCode(w.difference) + '</p>';
-    }
+    if (w.summary) html += '<p>' + formatInlineCode(w.summary) + '</p>';
+    if (w.difference) html += '<p><strong>与相近控件差异：</strong>' + formatInlineCode(w.difference) + '</p>';
 
     if (w.api) {
       var rows = [];
@@ -417,10 +484,10 @@
     if (w.examples && w.examples.length) {
       w.examples.forEach(function (ex) {
         if (ex.label) html += '<h3>' + escapeHtml(ex.label) + '</h3>';
-        html += renderCodeBlock({ title: ex.title || w.name, lang: ex.lang || 'python', code: ex.code });
+        html += renderCodeBlock({ title: ex.title || w.name, lang: ex.lang || 'python', kind: ex.kind, code: ex.code });
       });
     } else if (w.code) {
-      html += renderCodeBlock({ title: w.codeTitle || 'Python 示例', lang: 'python', code: w.code });
+      html += renderCodeBlock({ title: w.codeTitle || 'Python 示例', lang: 'python', kind: w.codeKind, code: w.code });
     }
 
     html += '</section>';
@@ -434,22 +501,14 @@
     html += '<a class="anchor-link" href="#/' + escapeHtml(page.id) + '/' + escapeHtml(sec.id) + '" data-copy-anchor aria-label="定位到 ' + escapeHtml(sec.heading) + '">' + anchorIconSvg() + '</a>';
     html += '</div>';
 
-    if (sec.paragraphs) {
-      sec.paragraphs.forEach(function (p) { html += '<p>' + formatInlineCode(p) + '</p>'; });
-    }
+    if (sec.paragraphs) sec.paragraphs.forEach(function (p) { html += '<p>' + formatInlineCode(p) + '</p>'; });
     if (sec.callout) html += renderCallout(sec.callout);
     if (sec.switcher) html += renderSwitcher(sec.switcher);
-    if (sec.paragraphsAfter) {
-      sec.paragraphsAfter.forEach(function (p) { html += '<p>' + formatInlineCode(p) + '</p>'; });
-    }
+    if (sec.paragraphsAfter) sec.paragraphsAfter.forEach(function (p) { html += '<p>' + formatInlineCode(p) + '</p>'; });
     if (sec.images) html += renderImages(sec.images);
-    if (sec.bullets) {
-      html += '<ul>' + sec.bullets.map(function (b) { return '<li>' + formatInlineCode(b) + '</li>'; }).join('') + '</ul>';
-    }
+    if (sec.bullets) html += '<ul>' + sec.bullets.map(function (b) { return '<li>' + formatInlineCode(b) + '</li>'; }).join('') + '</ul>';
     if (sec.table) html += renderTable(sec.table);
-    if (sec.codeBlocks) {
-      sec.codeBlocks.forEach(function (cb) { html += renderCodeBlock(cb); });
-    }
+    if (sec.codeBlocks) sec.codeBlocks.forEach(function (cb) { html += renderCodeBlock(cb); });
     html += '</section>';
     return html;
   }
@@ -457,15 +516,9 @@
   function renderSidebar() {
     var activeGroupId = '';
     NAV_GROUPS.forEach(function (g) {
-      if (g.items.some(function (it) { return it.pageId === currentPageId; })) {
-        activeGroupId = g.id;
-      }
+      if (g.items.some(function (it) { return it.pageId === currentPageId; })) activeGroupId = g.id;
     });
-
-    // Always expand group containing current page
-    if (activeGroupId && collapsedGroups[activeGroupId]) {
-      collapsedGroups[activeGroupId] = false;
-    }
+    if (activeGroupId && collapsedGroups[activeGroupId]) collapsedGroups[activeGroupId] = false;
 
     var chevronSvg = '<svg class="nav-group-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 
@@ -495,7 +548,6 @@
       );
     }).join('');
 
-    // Top nav active state
     var topGroup = 'guide';
     if (currentPageId === 'quick-start' || currentPageId === 'source-install') topGroup = 'install';
     else if (PAGE_MAP[currentPageId]) topGroup = PAGE_MAP[currentPageId].topGroup || 'guide';
@@ -506,9 +558,18 @@
     });
   }
 
-  function renderPage(page) {
+  function renderPage(page, missingAnchor) {
     var html = '';
     currentOutlineItems = [];
+
+    if (missingAnchor) {
+      html += (
+        '<div class="anchor-warn" role="alert">' +
+          '<span>未在本页找到锚点 <code>' + escapeHtml(missingAnchor) + '</code>，已显示当前页面顶部。</span>' +
+          '<a href="#/' + escapeHtml(page.id) + '">清除无效锚点</a>' +
+        '</div>'
+      );
+    }
 
     if (page.isHome) {
       html += '<div class="hero-panel">';
@@ -568,7 +629,7 @@
         if (wg.title) html += '<div class="group-banner">' + escapeHtml(wg.title) + '</div>';
         wg.widgets.forEach(function (w) {
           html += renderWidgetEntry(page, w);
-          currentOutlineItems.push({ id: w.id, label: w.name, group: wg.title || '' });
+          currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: wg.title || '' });
         });
       });
     }
@@ -576,11 +637,28 @@
     if (page.widgets) {
       page.widgets.forEach(function (w) {
         html += renderWidgetEntry(page, w);
-        currentOutlineItems.push({ id: w.id, label: w.name, group: '' });
+        currentOutlineItems.push({ id: w.id, label: w.outlineLabel || w.name, group: '' });
       });
     }
 
     docArticle.innerHTML = html;
+
+    // Guarded image-load re-alignment ONLY while explicit lock holds & user hasn't scrolled away
+    docArticle.querySelectorAll('img').forEach(function (img) {
+      if (!img.complete) {
+        img.addEventListener('load', function () {
+          if (lockedAnchorId && !userInteractedSinceLock) {
+            var el = findArticleAnchor(lockedAnchorId);
+            if (el) {
+              var y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
+              window.scrollTo({ top: y, behavior: 'auto' });
+              lockedScrollY = window.scrollY;
+              setActiveOutline(lockedAnchorId);
+            }
+          }
+        }, { once: true });
+      }
+    });
 
     // Bind switchers
     if (page.sections) {
@@ -619,14 +697,16 @@
     renderFooter(page);
   }
 
-  function renderNotFound(rawHash) {
+  function renderNotFound(rawHash, reason) {
     currentOutlineItems = [];
+    lockedAnchorId = '';
     outlineNav.innerHTML = '';
     mobileOutlinePanel.innerHTML = '';
     docArticle.innerHTML =
       '<div class="not-found-box">' +
         '<h1>未找到页面</h1>' +
-        '<p>路由 <code>' + escapeHtml(rawHash) + '</code> 不存在或已迁移。</p>' +
+        '<p>' + escapeHtml(reason || '请求的地址不存在或已迁移。') + '</p>' +
+        '<p>路由：<code>' + escapeHtml(rawHash) + '</code></p>' +
         '<div class="hero-actions" style="justify-content:center">' +
           '<a class="btn-primary" href="#/about">返回简介首页</a>' +
           '<button class="btn-secondary" type="button" data-open-search>打开全局搜索</button>' +
@@ -660,11 +740,15 @@
   }
 
   function setActiveOutline(anchorId) {
-    currentAnchorId = anchorId;
     document.querySelectorAll('[data-outline-id]').forEach(function (a) {
       var active = a.getAttribute('data-outline-id') === anchorId;
       a.classList.toggle('is-active', active);
     });
+  }
+
+  function releaseLock() {
+    lockedAnchorId = '';
+    userInteractedSinceLock = true;
   }
 
   function updateScrollSpy() {
@@ -672,32 +756,36 @@
     header.classList.toggle('is-scrolled', window.scrollY > 8);
     if (!currentOutlineItems.length) return;
 
+    // Respect explicit deep-link/click selection while user hasn't scrolled away
+    if (lockedAnchorId && !userInteractedSinceLock) {
+      if (Math.abs(window.scrollY - lockedScrollY) <= 6) {
+        setActiveOutline(lockedAnchorId);
+        return;
+      }
+      releaseLock();
+    }
+
     var docH = document.documentElement.scrollHeight;
     var winH = window.innerHeight;
-    var nearBottom = window.scrollY + winH >= docH - 28;
+    var nearBottom = userInteractedSinceLock && (window.scrollY + winH >= docH - 24);
     if (nearBottom) {
       setActiveOutline(currentOutlineItems[currentOutlineItems.length - 1].id);
       return;
     }
 
-    var threshold = HEADER_OFFSET + 36;
+    var threshold = getHeaderOffset() + 36;
     var chosen = currentOutlineItems[0].id;
     for (var i = 0; i < currentOutlineItems.length; i++) {
-      var el = document.getElementById(currentOutlineItems[i].id);
+      var el = findArticleAnchor(currentOutlineItems[i].id);
       if (!el) continue;
-      if (el.getBoundingClientRect().top <= threshold) {
-        chosen = currentOutlineItems[i].id;
-      } else {
-        break;
-      }
+      if (el.getBoundingClientRect().top <= threshold) chosen = currentOutlineItems[i].id;
+      else break;
     }
     setActiveOutline(chosen);
   }
 
   function onScroll() {
-    if (!scrollRaf) {
-      scrollRaf = window.requestAnimationFrame(updateScrollSpy);
-    }
+    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollSpy);
   }
 
   function renderFooter(page) {
@@ -716,80 +804,107 @@
     docFooter.innerHTML = pager;
   }
 
-  function scrollToElement(el, smooth) {
-    var top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET);
-    window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
-  }
-
-  function scrollToAnchor(anchorId, smooth) {
-    var target = document.getElementById(anchorId);
-    if (!target) return false;
-    setActiveOutline(anchorId);
-    scrollToElement(target, smooth);
-    return true;
+  function findArticleAnchor(anchorId) {
+    if (!anchorId) return null;
+    var el = document.getElementById(anchorId);
+    if (!el || !docArticle.contains(el)) return null;
+    return el;
   }
 
   function parseRoute(hashStr) {
     var raw = String(hashStr || '');
     if (!raw || raw === '#' || raw === '#/') {
-      return { isRoute: true, pageId: 'about', anchorId: '', raw: raw };
+      return { ok: true, pageId: 'about', anchorId: '', raw: raw };
     }
     if (raw.indexOf('#/') !== 0) {
-      return { isRoute: false, pageId: '', anchorId: '', raw: raw };
+      return { ok: false, raw: raw, reason: '地址格式不受支持，请使用 #/页面 或 #/页面/控件类名。' };
     }
-    var parts = raw.slice(2).split('/').filter(Boolean);
-    var pageId = decodeURIComponent(parts[0] || 'about');
-    var anchorId = parts[1] ? decodeURIComponent(parts[1]) : '';
-    return { isRoute: true, pageId: pageId, anchorId: anchorId, raw: raw };
+    var trimmed = raw.slice(2);
+    var rawParts = trimmed.split('/').filter(function (s) { return s.length > 0; });
+    if (rawParts.length > 2) {
+      return { ok: false, raw: raw, reason: '路径层级过深，请使用 #/页面 或 #/页面/控件类名。' };
+    }
+    var pageId, anchorId = '';
+    try {
+      pageId = decodeURIComponent(rawParts[0] || 'about');
+      if (rawParts[1]) anchorId = decodeURIComponent(rawParts[1]);
+    } catch (e) {
+      return { ok: false, raw: raw, reason: '路由包含无效的 URL 编码字符。' };
+    }
+    return { ok: true, pageId: pageId, anchorId: anchorId, raw: raw };
   }
 
-  function applyRoute(hashStr, isSameHashClick) {
+  function applyRoute(hashStr) {
     var route = parseRoute(hashStr);
-    if (!route.isRoute) {
-      // Never hijack non-route fragment hashes
-      return;
-    }
-
-    var page = PAGE_MAP[route.pageId];
     closeDrawer();
     closeMobileOutline();
 
-    if (!page) {
+    if (!route.ok) {
       currentPageId = '';
       renderSidebar();
-      renderNotFound(route.raw);
+      renderNotFound(route.raw, route.reason);
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
-    var pageChanged = page.id !== currentPageId || !docArticle.innerHTML;
+    var page = PAGE_MAP[route.pageId];
+    if (!page) {
+      currentPageId = '';
+      renderSidebar();
+      renderNotFound(route.raw, '未找到对应文档页面。');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    // Resolve legacy merged anchor aliases transparently
+    var requestedAnchor = route.anchorId;
+    var canonicalAnchor = requestedAnchor ? (ANCHOR_ALIASES[page.id + '/' + requestedAnchor] || requestedAnchor) : '';
+
+    var pageChanged = page.id !== currentPageId || !docArticle.querySelector('h1');
     currentPageId = page.id;
     document.title = page.title + ' | ' + META.title;
 
+    // Determine whether anchor exists inside current page after render
     if (pageChanged) {
       renderSidebar();
-      renderPage(page);
+      renderPage(page, '');
+    } else {
+      // Remove previous anchor-warn banner if any
+      var prevWarn = docArticle.querySelector('.anchor-warn');
+      if (prevWarn) prevWarn.remove();
     }
 
-    // Re-sync scroll deterministically after DOM paint
-    var doScroll = function () {
-      if (route.anchorId) {
-        if (!scrollToAnchor(route.anchorId, false)) {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-          updateScrollSpy();
-        }
-      } else {
+    if (canonicalAnchor) {
+      var target = findArticleAnchor(canonicalAnchor);
+      if (!target) {
+        // Explicit recoverable warning for unknown or out-of-article anchors!
+        lockedAnchorId = '';
+        userInteractedSinceLock = true;
+        renderPage(page, requestedAnchor);
         window.scrollTo({ top: 0, behavior: 'auto' });
         if (currentOutlineItems.length) setActiveOutline(currentOutlineItems[0].id);
-        header.classList.toggle('is-scrolled', window.scrollY > 8);
+        return;
       }
-    };
 
-    if (pageChanged) {
-      doScroll();
-      window.requestAnimationFrame(doScroll);
+      var scrollTarget = function () {
+        var el = findArticleAnchor(canonicalAnchor);
+        if (!el) return;
+        var y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
+        lockedAnchorId = canonicalAnchor;
+        userInteractedSinceLock = false;
+        window.scrollTo({ top: y, behavior: 'auto' });
+        lockedScrollY = window.scrollY;
+        setActiveOutline(canonicalAnchor);
+      };
+      scrollTarget();
+      if (pageChanged) window.requestAnimationFrame(scrollTarget);
     } else {
-      doScroll();
+      lockedAnchorId = currentOutlineItems.length ? currentOutlineItems[0].id : '';
+      userInteractedSinceLock = false;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      lockedScrollY = 0;
+      if (currentOutlineItems.length) setActiveOutline(currentOutlineItems[0].id);
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
     }
   }
 
@@ -799,7 +914,7 @@
     SEARCH_INDEX.push({
       title: page.title,
       pageTitle: page.category || '文档',
-      desc: page.lead || '',
+      desc: (page.lead || '').replace(/`/g, ''),
       href: '#/' + page.id,
       keywords: (page.title + ' ' + (page.module || '') + ' ' + (page.lead || '') + ' ' + (page.keywords || '')).toLowerCase()
     });
@@ -808,7 +923,7 @@
         SEARCH_INDEX.push({
           title: sec.heading,
           pageTitle: page.title,
-          desc: (sec.paragraphs && sec.paragraphs[0]) || '',
+          desc: ((sec.paragraphs && sec.paragraphs[0]) || '').replace(/`/g, ''),
           href: '#/' + page.id + '/' + sec.id,
           keywords: (sec.heading + ' ' + page.title + ' ' + ((sec.paragraphs && sec.paragraphs.join(' ')) || '')).toLowerCase()
         });
@@ -820,7 +935,7 @@
         SEARCH_INDEX.push({
           title: w.name,
           pageTitle: page.title,
-          desc: w.summary || '',
+          desc: (w.summary || '').replace(/`/g, ''),
           href: '#/' + page.id + '/' + w.id,
           keywords: (w.name + ' ' + page.title + ' ' + (w.summary || '') + ' ' + extra + ' ' + (w.keywords || '')).toLowerCase()
         });
@@ -865,7 +980,7 @@
             '<span class="search-hit-title">' + escapeHtml(h.title) + '</span>' +
             '<span class="search-hit-page">' + escapeHtml(h.pageTitle) + '</span>' +
           '</div>' +
-          (h.desc ? '<div class="search-hit-desc">' + escapeHtml(h.desc.replace(/`/g, '')) + '</div>' : '') +
+          (h.desc ? '<div class="search-hit-desc">' + escapeHtml(h.desc) + '</div>' : '') +
         '</a>'
       );
     }).join('');
@@ -875,18 +990,22 @@
     lastFocusedEl = document.activeElement;
     searchModal.hidden = false;
     document.body.classList.add('is-locked');
+    setInert(header, true);
+    setInert(layoutEl, true);
     renderSearchResults(searchInput.value);
     window.requestAnimationFrame(function () { searchInput.focus(); searchInput.select(); });
   }
 
-  function closeSearch() {
+  function closeSearch(restoreFocus) {
     if (searchModal.hidden) return;
     searchModal.hidden = true;
+    setInert(header, false);
+    setInert(layoutEl, false);
     document.body.classList.remove('is-locked');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    if (restoreFocus !== false && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
-      lastFocusedEl = null;
     }
+    lastFocusedEl = null;
   }
 
   function updateSearchSelection(nextIdx) {
@@ -908,16 +1027,26 @@
     sidebarScrim.hidden = false;
     mobileMenuBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('is-locked');
+    setInert(docMain, true);
+    setInert(outlineAside, true);
+    window.requestAnimationFrame(function () {
+      var items = getFocusable(sidebar);
+      if (items.length) items[0].focus();
+    });
   }
 
-  function closeDrawer() {
+  function closeDrawer(restoreFocus) {
     if (!sidebar.classList.contains('is-open')) return;
     sidebar.classList.remove('is-open');
     sidebarScrim.hidden = true;
     mobileMenuBtn.setAttribute('aria-expanded', 'false');
-    if (searchModal.hidden && lightbox.hidden) {
-      document.body.classList.remove('is-locked');
+    setInert(docMain, false);
+    setInert(outlineAside, false);
+    if (searchModal.hidden && lightbox.hidden) document.body.classList.remove('is-locked');
+    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
     }
+    lastFocusedEl = null;
   }
 
   function closeMobileOutline() {
@@ -954,6 +1083,8 @@
     lightboxCaption.textContent = caption || '';
     lightbox.hidden = false;
     document.body.classList.add('is-locked');
+    setInert(header, true);
+    setInert(layoutEl, true);
     lightboxClose.focus();
   }
 
@@ -961,27 +1092,36 @@
     if (lightbox.hidden) return;
     lightbox.hidden = true;
     lightboxImg.src = '';
-    if (searchModal.hidden && !sidebar.classList.contains('is-open')) {
-      document.body.classList.remove('is-locked');
-    }
+    setInert(header, false);
+    setInert(layoutEl, false);
+    if (searchModal.hidden && !sidebar.classList.contains('is-open')) document.body.classList.remove('is-locked');
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
       lastFocusedEl = null;
     }
   }
 
-  /* Event Listeners */
+  /* Detect genuine user scroll input to release explicit anchor lock */
+  window.addEventListener('wheel', releaseLock, { passive: true });
+  window.addEventListener('touchmove', releaseLock, { passive: true });
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].indexOf(e.key) !== -1 &&
+        searchModal.hidden && lightbox.hidden && document.activeElement.tagName !== 'INPUT') {
+      releaseLock();
+    }
+  });
+
   skipBtn.addEventListener('click', function () {
     docMain.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
 
   mobileMenuBtn.addEventListener('click', function () {
-    if (sidebar.classList.contains('is-open')) closeDrawer();
+    if (sidebar.classList.contains('is-open')) closeDrawer(true);
     else openDrawer();
   });
 
-  sidebarScrim.addEventListener('click', closeDrawer);
+  sidebarScrim.addEventListener('click', function () { closeDrawer(true); });
 
   if (mobileOutlineToggle) {
     mobileOutlineToggle.addEventListener('click', function () {
@@ -1000,10 +1140,7 @@
   searchTrigger.addEventListener('click', openSearch);
   mobileSearchBtn.addEventListener('click', openSearch);
 
-  searchInput.addEventListener('input', function () {
-    renderSearchResults(searchInput.value);
-  });
-
+  searchInput.addEventListener('input', function () { renderSearchResults(searchInput.value); });
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -1014,19 +1151,16 @@
     } else if (e.key === 'Enter' && currentSearchHits[searchSelectedIdx]) {
       e.preventDefault();
       var href = currentSearchHits[searchSelectedIdx].href;
-      closeSearch();
-      if (window.location.hash === href) applyRoute(href, true);
+      closeSearch(false);
+      if (window.location.hash === href) applyRoute(href);
       else window.location.hash = href;
     }
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('hashchange', function () {
-    applyRoute(window.location.hash, false);
-  });
+  window.addEventListener('hashchange', function () { applyRoute(window.location.hash); });
 
   document.addEventListener('click', function (e) {
-    // Collapsible sidebar group toggle
     var grpBtn = e.target.closest('[data-toggle-group]');
     if (grpBtn) {
       var gid = grpBtn.getAttribute('data-toggle-group');
@@ -1039,27 +1173,20 @@
       return;
     }
 
-    // Search open/close
-    if (e.target.closest('[data-open-search]')) {
-      openSearch();
-      return;
-    }
-    if (e.target.closest('[data-search-close]')) {
-      closeSearch();
-      return;
-    }
-    if (e.target.closest('.search-hit')) {
-      var hitLink = e.target.closest('.search-hit');
+    if (e.target.closest('[data-open-search]')) { openSearch(); return; }
+    if (e.target.closest('[data-search-close]')) { closeSearch(true); return; }
+
+    var hitLink = e.target.closest('.search-hit');
+    if (hitLink) {
       var targetHref = hitLink.getAttribute('href');
-      closeSearch();
+      closeSearch(false);
       if (window.location.hash === targetHref) {
         e.preventDefault();
-        applyRoute(targetHref, true);
+        applyRoute(targetHref);
       }
       return;
     }
 
-    // Copy code button
     var copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
       var block = copyBtn.closest('.code-block');
@@ -1078,24 +1205,17 @@
       return;
     }
 
-    // Copy anchor link & re-scroll
     var anchorBtn = e.target.closest('[data-copy-anchor]');
     if (anchorBtn) {
       e.preventDefault();
       var aHref = anchorBtn.getAttribute('href');
       var fullUrl = window.location.href.split('#')[0] + aHref;
-      if (window.location.hash === aHref) {
-        applyRoute(aHref, true);
-      } else {
-        window.location.hash = aHref;
-      }
-      copyText(fullUrl, function () {
-        showToast('已复制控件链接');
-      });
+      if (window.location.hash === aHref) applyRoute(aHref);
+      else window.location.hash = aHref;
+      copyText(fullUrl, function () { showToast('已复制控件链接'); });
       return;
     }
 
-    // Lightbox open / close
     var zoomBtn = e.target.closest('[data-zoom-src]');
     if (zoomBtn) {
       openLightbox(zoomBtn.getAttribute('data-zoom-src'), zoomBtn.getAttribute('data-zoom-caption'));
@@ -1106,33 +1226,39 @@
       return;
     }
 
-    // Internal hash link re-click handling (fixes same-hash no-op bug!)
     var hashLink = e.target.closest('a[href^="#/"]');
     if (hashLink && !hashLink.hasAttribute('target')) {
       var href = hashLink.getAttribute('href');
       if (href === window.location.hash) {
         e.preventDefault();
-        applyRoute(href, true);
+        applyRoute(href);
       }
     }
   });
 
   document.addEventListener('keydown', function (e) {
-    // Ctrl+K or Cmd+K global search
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (searchModal.hidden) openSearch();
-      else closeSearch();
+    if (!searchModal.hidden) {
+      trapTab(e, searchDialog);
+      if (e.key === 'Escape') { e.preventDefault(); closeSearch(true); }
       return;
     }
-    if (e.key === 'Escape') {
-      if (!lightbox.hidden) closeLightbox();
-      else if (!searchModal.hidden) closeSearch();
-      else if (sidebar.classList.contains('is-open')) closeDrawer();
-      else closeMobileOutline();
+    if (!lightbox.hidden) {
+      trapTab(e, lightbox);
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      return;
     }
+    if (sidebar.classList.contains('is-open')) {
+      trapTab(e, sidebar);
+      if (e.key === 'Escape') { e.preventDefault(); closeDrawer(true); }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.key === 'Escape') closeMobileOutline();
   });
 
-  // Boot
-  applyRoute(window.location.hash || '#/about', false);
+  applyRoute(window.location.hash || '#/about');
 })();

@@ -7,11 +7,11 @@
 >
 > 当前维护地址：https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6
 >
-> 在线文档：https://liberalchang.github.io/PyQt-Fluent-Widgets/
+> 文档站地址（启用 GitHub Pages Actions 并合入 `PySide6` 分支后上线）：https://liberalchang.github.io/PyQt-Fluent-Widgets/
 >
 > Gitee 旧地址仅作存档：https://gitee.com/liberalchang/pyside6-fluent-widgets
 
-[简体中文](README.md) | [English](README.en.md) | [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
+[简体中文](README.md) | [English](README.en.md) | [文档站（待上线）](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
 
 ## 特性
 
@@ -22,7 +22,7 @@
 - **QML Hybrid**：启动窗口与混合 FluentWindow 实现
 - **扩展控件**：可排序表格、响应式/可停靠命令栏、工具面板、分割器、颜色选择器、顶部导航、抽屉窗口、菜单栏、带标签输入框、带提示滑动条等
 
-完整控件说明与使用示例见 [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)。
+完整控件说明与使用示例见仓库内 [`docs/site/`](docs/site/)（Pages 上线后访问 [liberalchang.github.io/PyQt-Fluent-Widgets](https://liberalchang.github.io/PyQt-Fluent-Widgets/)）。
 
 ## 安装
 
@@ -30,10 +30,10 @@
 
 ### 方式一：PyPI 安装
 
-精简版：
+精简版（当前 `1.11.3.post1` 在导入 `qfluentwidgets` 时会加载 `components.vispy`，因此新环境需同时补装 `numpy`）：
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/
 ```
 
 完整版（含 vispy / numpy / PyOpenGL / scipy / pillow / colorthief 等）：
@@ -59,14 +59,15 @@ pip install -e .
 # pip install -e ".[full]"
 ```
 
-也可以在本地构建 wheel 后安装：
+也可以在本地构建 wheel 后安装（Windows PowerShell 不会展开 `pip` 参数中的 `*`，请先解析唯一 wheel 文件名后再安装）：
 
-```shell
+```powershell
 pip install -U build wheel
 python -m build --sdist --wheel
-pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post1-py3-none-any.whl).FullName
+pip install $whl numpy
 # 完整版：
-# pip install "dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl[full]"
+# pip install "${whl}[full]"
 ```
 
 > [!WARNING]
@@ -111,11 +112,13 @@ build_docs.bat
 
 开发期优先可编辑安装：`pip install -e .`。需要分发 wheel / 源码包时：
 
-```shell
+```powershell
 .venv\Scripts\activate
 pip install -U build wheel twine
 python -m build --sdist --wheel
-pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+$whl = (Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl | Select-Object -First 1).FullName
+if (-not $whl) { throw "未找到构建产物 wheel" }
+pip install $whl numpy
 ```
 
 完整步骤（版本号、验证、TestPyPI / PyPI 上传、清理）见 [`docs/build_whl.md`](docs/build_whl.md)。

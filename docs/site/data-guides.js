@@ -5,7 +5,7 @@ window.DOCS_GUIDES = [
     category: '快速入门',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Widgets-Liber` 是基于上游 `PyQt-Fluent-Widgets` 的 `PySide6` 分支维护的二次开发组件库。在完整保留官方 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序表格、增强命令栏、工具面板、分割器与扩展颜色选择器。',
+    lead: '`PySide6-Fluent-Widgets-Liber` 是基于上游 `PyQt-Fluent-Widgets` 的 `PySide6` 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序表格、增强命令栏、工具面板、分割器与扩展颜色选择器。',
     stats: [
       { num: '1.11.3.post1', label: 'PEP 440 当前版本' },
       { num: '103', label: '上游共享 .py 模块' },
@@ -14,30 +14,30 @@ window.DOCS_GUIDES = [
     ],
     callout: {
       type: 'warn',
-      text: '分发包名使用 `PySide6-Fluent-Widgets-Liber` 以区分官方 PyPI 包，但 Python 导入包名仍为 `qfluentwidgets`。切勿与官方 `PySide6-Fluent-Widgets` 或其他 Qt 绑定版本混装在同一环境中。'
+      text: '分发包名使用 `PySide6-Fluent-Widgets-Liber` 以区分官方 PyPI 包，Python 导入包名仍为 `qfluentwidgets`。切勿与官方 `PySide6-Fluent-Widgets` 混装；另外当前 `1.11.3.post1` 导入顶层包时会加载 `components.vispy`，新环境精简安装需补装 `numpy`。'
     },
     overviewItems: [
       {
         title: '快速使用',
-        desc: '通过 PyPI 安装精简版或 `[full]` 完整版，运行最小 `FluentWindow` 示例并配置主题与扩展图标。',
+        desc: '通过 PyPI 安装精简版（附 `numpy`）或 `[full]` 完整版，运行最小 `FluentWindow` 示例并核对子包导入路径。',
         href: '#/quick-start',
         linkText: '进入快速使用'
       },
       {
         title: '源码安装',
-        desc: '使用 Python 3.11+ 与项目根目录 `.venv` 进行可编辑安装，构建本地 wheel 并避开 Windows 长路径限制。',
+        desc: '使用 Python 3.11+ 与项目根目录 `.venv` 可编辑安装，安全构建与安装本地 wheel 并避开 Windows 长路径限制。',
         href: '#/source-install',
         linkText: '查看源码安装'
       },
       {
         title: '官方控件',
-        desc: '按分类逐控件查阅按钮、输入、卡片布局、窗口导航、反馈浮层、数据视图、日期时间、弹窗与设置卡片。',
+        desc: '逐控件查阅按钮变体、输入、卡片布局、窗口导航、反馈浮层、数据视图、日期时间、弹窗与设置卡片。',
         href: '#/buttons',
         linkText: '浏览官方控件'
       },
       {
         title: '二开控件',
-        desc: '查阅 Vispy、ECharts、`StreamingChatView`、`ChatConversationView`、`DrawerWindow`、`FluentSplitter` 等真实签名与预览图。',
+        desc: '查阅 Vispy、ECharts、`ChartManager`、`StreamingChatView`、`ChatConversationView`、`CommandBarViews` 与 `ToolPanelViews`。',
         href: '#/vispy',
         linkText: '浏览二开控件'
       }
@@ -61,7 +61,7 @@ window.DOCS_GUIDES = [
           headers: ['用途', '地址或说明'],
           rows: [
             ['维护仓库（PySide6）', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6'],
-            ['在线文档站', 'https://liberalchang.github.io/PyQt-Fluent-Widgets/'],
+            ['文档站目标地址（启用 Pages 后上线）', 'https://liberalchang.github.io/PyQt-Fluent-Widgets/'],
             ['PyPI 页面', 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/'],
             ['官方上游仓库', 'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6'],
             ['Gitee 旧存档', '已停止维护，仅作历史存档']
@@ -84,13 +84,13 @@ window.DOCS_GUIDES = [
     title: '快速使用',
     category: '快速入门',
     topGroup: 'install',
-    lead: '两步即可接入 `PySide6-Fluent-Widgets-Liber`：通过 PyPI 安装对应依赖版本，然后从 `qfluentwidgets`（或对应子包）导入控件。',
+    lead: '两步接入 `PySide6-Fluent-Widgets-Liber`：安装对应依赖，然后从 `qfluentwidgets` 或对应子包导入控件。',
     sections: [
       {
         id: 'pypi-install',
         heading: '通过 PyPI 安装',
         paragraphs: [
-          '常规 Fluent 界面选择精简版即可；需要 `AcrylicLabel` 亚克力模糊或 `VispyWidget2D` / `VispyWidget3D` 绘图时请安装 `[full]`。'
+          '当前已发布的 `1.11.3.post1` 在 `qfluentwidgets/__init__.py` 导入链中会直接加载 `components.vispy.vispy_canvas`（顶层 `import numpy`）。因此新环境精简安装需同时安装 `numpy`；如需 `AcrylicLabel` 或 `Vispy` 完整 2D/3D 绘图，请安装 `[full]`。'
         ],
         switcher: {
           id: 'install-edition',
@@ -98,10 +98,10 @@ window.DOCS_GUIDES = [
           options: [
             {
               key: 'lite',
-              label: '精简版',
+              label: '精简版（含 numpy）',
               lang: 'shell',
-              note: '依赖：`PySide6`、`PySideSix-Frameless-Window>=0.8.0`、`darkdetect`。',
-              code: 'pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/'
+              note: '基础依赖：`PySide6`、`PySideSix-Frameless-Window>=0.8.0`、`darkdetect`；当前版本还需补装 `numpy`。',
+              code: 'pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/'
             },
             {
               key: 'full',
@@ -119,9 +119,9 @@ window.DOCS_GUIDES = [
       },
       {
         id: 'import-rules',
-        heading: '重要导入路径约定',
+        heading: '导入路径约定',
         paragraphs: [
-          '并非所有二开子包都被顶层 `qfluentwidgets/__init__.py` 自动导出。以下子包需显式导入，避免因可选依赖缺失影响基础启动速度：'
+          '以下二开或可选依赖子包未在顶层 `qfluentwidgets/__init__.py` 自动导出，请按表显式导入：'
         ],
         table: {
           headers: ['模块或能力', '是否顶层导出', '推荐导入路径'],
@@ -129,8 +129,9 @@ window.DOCS_GUIDES = [
             ['官方通用控件、窗口、`Vispy`、`ChatConversationView`', '是', '`from qfluentwidgets import ...`'],
             ['流式对话（WebEngine）', '否', '`from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE`'],
             ['ECharts 图表与管理', '否', '`from qfluentwidgets.components.charts import EChartsWidget, register_chart`'],
+            ['ECharts 严格生命周期容器', '否', '`from qfluentwidgets.components.charts.echarts_widget_strict import EChartsWidgetStrict`'],
             ['QML Hybrid 混合窗口', '否', '`from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen`'],
-            ['命令栏 / 工具面板 View 封装', '否', '`qfluentwidgets.components.widgets.{command_bar_views,tool_panel_views}`'],
+            ['命令栏 / 工具面板 View 封装', '否', '`qfluentwidgets.components.widgets.command_bar_views` / `tool_panel_views`'],
             ['亚克力标签 `AcrylicLabel`', '否', '`from qfluentwidgets.components.widgets.acrylic_label import AcrylicLabel`'],
             ['亚克力材质 / 多媒体', '否', '`qfluentwidgets.components.material` / `qfluentwidgets.multimedia`']
           ]
@@ -140,11 +141,12 @@ window.DOCS_GUIDES = [
         id: 'minimal-app',
         heading: '最小窗口示例',
         paragraphs: [
-          '以下代码创建一个带侧栏导航、主题切换与 `InfoBar` 反馈的 `FluentWindow`：'
+          '以下为完整可独立运行示例：创建带侧栏导航、主题切换与 `InfoBar` 反馈的 `FluentWindow`。'
         ],
         codeBlocks: [
           {
             lang: 'python',
+            kind: 'standalone',
             title: 'app.py',
             code: `import sys
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
@@ -195,10 +197,11 @@ if __name__ == "__main__":
         id: 'faq',
         heading: '常见问题排查',
         bullets: [
-          '提示找不到二开控件：确认执行环境加载的是 `PySide6-Fluent-Widgets-Liber`（`pip show PySide6-Fluent-Widgets-Liber` 与 `python -c "import qfluentwidgets as q; print(q.__version__, q.__file__)"`）。',
+          '新环境 `import qfluentwidgets` 报 `ModuleNotFoundError: No module named numpy`：当前 `1.11.3.post1` 基础元数据未声明 `numpy`，请执行 `pip install numpy` 或改用 `[full]`。',
+          '提示找不到二开控件：确认加载的是 `PySide6-Fluent-Widgets-Liber`（`python -c "import qfluentwidgets as q; print(q.__version__, q.__file__)"`）。',
           '内置文案仍为英文：为 `QApplication` 安装 `FluentTranslator()`。',
           '`StreamingChatView` 或 `EChartsWidget` 缺少 WebEngine：确保已安装包含 `QtWebEngine` 的 PySide6 发行包。',
-          '`VispyWidget2D` / `VispyWidget3D` 不可用：执行 `pip install "PySide6-Fluent-Widgets-Liber[full]"` 补齐 `vispy`、`numpy`、`PyOpenGL`。'
+          '`VispyWidget2D` / `VispyWidget3D` 提示不可用：执行 `pip install "PySide6-Fluent-Widgets-Liber[full]"` 补齐 `vispy` 与 `PyOpenGL`。'
         ]
       }
     ]
@@ -209,7 +212,7 @@ if __name__ == "__main__":
     title: '源码安装',
     category: '快速入门',
     topGroup: 'install',
-    lead: '需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 `.venv` 进行安装。',
+    lead: '需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 `.venv`。',
     sections: [
       {
         id: 'clone-venv',
@@ -242,7 +245,7 @@ pip install -r requirements.txt`
               key: 'lite',
               label: '精简可编辑',
               lang: 'shell',
-              note: '日常 UI 开发、调试及文档编写推荐。',
+              note: '前提：已安装 `requirements.txt`（会拉入 `scipy`/`numpy`）；否则请补装 `numpy`。',
               code: 'pip install -e .'
             },
             {
@@ -268,17 +271,24 @@ pip install -r requirements.txt`
       {
         id: 'wheel',
         heading: '构建本地 Wheel',
+        paragraphs: [
+          'Windows PowerShell 不会替 `pip` 展开字面量通配符 `*`。以下脚本先校验存在唯一 wheel 文件，再卸载旧包并安装新包，避免卸载后安装失败：'
+        ],
         codeBlocks: [
           {
-            lang: 'shell',
-            title: 'PEP 517 打包与本地安装',
+            lang: 'powershell',
+            title: 'PEP 517 打包与安全安装（PowerShell）',
             code: `pip install -U build wheel twine
 python -m build --sdist --wheel
 
+$wheels = @(Get-ChildItem dist\\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
+if ($wheels.Count -ne 1) { throw "期望唯一 wheel，实际找到 $($wheels.Count) 个" }
+$whl = $wheels[0].FullName
+
 pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber
-pip install dist\\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+pip install $whl numpy
 # 如需完整依赖：
-# pip install "dist\\pyside6_fluent_widgets_liber-*-py3-none-any.whl[full]"`
+# pip install "\${whl}[full]"`
           }
         ],
         callout: {
@@ -332,44 +342,59 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     title: '差异与覆盖清单',
     category: '快速入门',
     topGroup: 'guide',
-    lead: '本页记录当前分支相对 `upstream/PySide6`（`d6f5a01` / v1.11.3）的精确模块统计，以及文档站实际覆盖范围与已知缺口。',
+    lead: '本页记录当前分支相对 `upstream/PySide6`（`d6f5a01` / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。',
     sections: [
       {
         id: 'module-diff',
-        heading: '相对上游模块统计（实际核对）',
+        heading: '相对上游模块统计',
         table: {
           headers: ['统计项', '数值', '说明'],
           rows: [
             ['上游 `.py` 文件数（`upstream/PySide6` `d6f5a01`）', '103', '含 `__init__.py` 与 `_rc/resource.py`'],
             ['当前分支 `.py` 文件数（`HEAD`）', '159', '删除 0 个上游文件'],
             ['共享 `.py` 模块', '103', '其中 85 个有修改、18 个保持原样'],
-            ['二开新增 `.py` 模块', '56', '覆盖 `charts`、`chat_web`、`chat.py`、`vispy`、`hybrid`、`splitter` 等']
+            ['二开新增 `.py` 模块', '56', '完整分布见下表']
           ]
         }
       },
       {
         id: 'added-groups',
-        heading: '56 个新增模块分布',
+        heading: '56 个新增模块精确分布',
         table: {
           headers: ['模块路径', '新增文件数', '核心内容'],
           rows: [
-            ['`qfluentwidgets/components/charts/` + `common/chart_resource.py`', '18', '`EChartsWidget`、`EChartsWidgetStrict`、`ChartManager` 及预设库'],
-            ['`qfluentwidgets/components/vispy/`', '14', '`VispyWidget2D/3D`、`DrawingView`、`InteractiveDrawingWidget`'],
+            ['`qfluentwidgets/components/charts/` + `charts/presets/` + `common/chart_resource.py`', '18', '4 + 13 + 1：`EChartsWidget`、`EChartsWidgetStrict`、`ChartManager` 与预设库'],
+            ['`qfluentwidgets/components/vispy/` + `vispy/drawing/`', '14', '5 + 9：`VispyWidget2D/3D`、`DrawingView`、`InteractiveDrawingWidget`'],
             ['`qfluentwidgets/hybrid/`', '8', '`FluentHybridWindow`、`HybridSplashScreen` 与 QML 桥接'],
-            ['`qfluentwidgets/components/dialog_box/`', '4', '`CircleColorPicker`、`ColorPalette`、`ColorButton`、`ScreenColorPicker`'],
-            ['`qfluentwidgets/components/widgets/`', '5', '`chat.py`、`command_bar_views.py`、`label_line_edit.py`、`menu_bar.py`、`tool_panel*.py`'],
-            ['`qfluentwidgets/components/chat_web/`', '3', '`StreamingChatView`、`ChatBridge`（Markdown / 高亮 / KaTeX）'],
-            ['`components/layout/`、`components/navigation/`、`window/`', '3', '`splitter.py`、`top_navigation_bar.py`、`drawer_window.py`']
+            ['`qfluentwidgets/components/widgets/`', '6', '`chat.py`、`command_bar_views.py`、`label_line_edit.py`、`menu_bar.py`、`tool_panel.py`、`tool_panel_views.py`'],
+            ['`qfluentwidgets/components/dialog_box/`', '4', '`circle_color_picker.py`、`color_palette.py`、`color_picker_button.py`、`screen_color_picker.py`'],
+            ['`qfluentwidgets/components/chat_web/`', '3', '`__init__.py`、`chat_bridge.py`、`streaming_chat_view.py`'],
+            ['`qfluentwidgets/components/layout/`', '1', '`splitter.py`'],
+            ['`qfluentwidgets/components/navigation/`', '1', '`top_navigation_bar.py`'],
+            ['`qfluentwidgets/window/`', '1', '`drawer_window.py`']
           ]
         }
       },
       {
-        id: 'preview-coverage',
-        heading: '文档预览图覆盖与限制',
+        id: 'coverage-policy',
+        heading: '控件收录与例外说明',
+        table: {
+          headers: ['类别', '代表类名 / 符号', '文档处理方式'],
+          rows: [
+            ['面向用户的可视控件', '按钮全系列、输入、导航、反馈、数据视图、弹窗、设置卡、Vispy、ECharts、Chat、ToolPanel 等', '提供独立类名锚点、预览图、API 规格与可用代码'],
+            ['内部辅助子控件 / 基类', '`BreadcrumbItem`、`PivotItem`、`SegmentedItem`、`TabItem`、`CircleColorItem`、`FluentTitleBarButton`、`FluentLabelBase`、`MaskDialogBase`、`SplitWidgetBase`、`ToggleButton`、`CommandButton`、`MoreToolsButton`、`LineEditButton`、`NavigationWidget`、`NavigationTreeWidgetBase`、`DragOnlySplitterHandle`、`FluentSplitterHandle`、`CollapseButton`、`PickerBase`、`PickerPanel`、`DatePickerBase`', '不单独作为独立页凑数；仅在父组件说明中提及'],
+            ['非视觉 / 枚举 / 管理 API', '`qconfig`、`Router`、`Theme`、`FluentTranslator`、`ChartManager`、`WEBENGINE_AVAILABLE`、`VISPY_AVAILABLE`、`DockPosition`、`ChatRole`', '在对应功能页给出签名与完整用法']
+          ]
+        }
+      },
+      {
+        id: 'runtime-boundaries',
+        heading: '当前验证边界',
         bullets: [
-          '继承原草稿 18 张 ASCII 命名实拍图/动图（Vispy、ECharts、TopNavigation、AcrylicNav、Hybrid、Splitter、MenuBar、CommandBar、ToolPanel、SortableTable、LabelLineEdit、ToolTipSlider、ColorPicker），未引入 40 MB 大型启动 GIF。',
-          '本次通过 `QT_QPA_PLATFORM=offscreen` + 系统字体加载生成 15 张真实 Qt 控件预览图，覆盖按钮、输入、卡片、反馈与进度、导航、数据视图、日期时间、设置卡片、标签与扩展图标、`ChatConversationView`、`TopNavigationBar`、`DrawerWindow`。',
-          '已知限制：`StreamingChatView` 依赖 `QtWebEngine` 页面渲染，`EChartsWidget` 与 `VispyWidget*` 依赖 WebEngine / OpenGL（当前 `.venv` 未安装 `vispy`），本次未在无头环境重新抓取这些模块的截图。'
+          '所有静态预览图均为当前源码真实渲染截图；按钮主要变体、顶部导航、抽屉窗口、原生与 WebEngine 流式对话、命令栏/工具面板 View 封装均已配对应预览图。',
+          '部分运行在可选依赖上的示例受环境边界限制：`VispyWidget2D/3D` 与 `InteractiveDrawingWidget` 的真实 OpenGL 渲染需用户安装 `[full]` 后在支持 GPU/OpenGL 的桌面环境验证。',
+          '`EChartsWidget` 需要 `QtWebEngine`，实例化时必须传入有效的 `QWidget` 父对象；Windows 桌面与离屏最终图表交互绘制建议结合 `tests/echarts_test.py` 验证。',
+          '`ScreenColorPicker` 预览展示触发控件外观，点击后进入全屏放大镜吸色叠层（支持滚轮缩放与 `Esc` 取消），需在真实桌面环境体验。'
         ]
       }
     ]

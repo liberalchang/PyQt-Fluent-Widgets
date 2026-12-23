@@ -7,11 +7,11 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 >
 > Active branch: https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6
 >
-> Documentation site: https://liberalchang.github.io/PyQt-Fluent-Widgets/
+> Docs site URL (live after merging to `PySide6` and enabling GitHub Pages Actions): https://liberalchang.github.io/PyQt-Fluent-Widgets/
 >
 > Legacy Gitee archive: https://gitee.com/liberalchang/pyside6-fluent-widgets
 
-[简体中文](README.md) | [English](README.en.md) | [Docs](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
+[简体中文](README.md) | [English](README.en.md) | [Docs (pending deploy)](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
 
 ## Features
 
@@ -22,7 +22,7 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 - **QML Hybrid**: splash screen and hybrid FluentWindow
 - **Extra widgets**: sortable table, responsive/movable command bar, tool panel, splitters, color pickers, top navigation, drawer window, menu bar, labeled line edit, tooltip slider, and more
 
-See the full widget guide and examples on the [documentation site](https://liberalchang.github.io/PyQt-Fluent-Widgets/).
+See the full widget guide and examples in [`docs/site/`](docs/site/) (hosted at [liberalchang.github.io/PyQt-Fluent-Widgets](https://liberalchang.github.io/PyQt-Fluent-Widgets/) once GitHub Pages is enabled).
 
 ## Install
 
@@ -30,10 +30,10 @@ You can install from **PyPI** or from **local source**.
 
 ### Option 1: Install from PyPI
 
-Lite:
+Lite (`1.11.3.post1` imports `components.vispy` at top level, so a clean environment also needs `numpy`):
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/
 ```
 
 Full (vispy / numpy / PyOpenGL / scipy / pillow / colorthief, etc.):
@@ -59,14 +59,15 @@ pip install -e .
 # pip install -e ".[full]"
 ```
 
-Or build and install a local wheel:
+Or build and install a local wheel (Windows PowerShell does not expand `*` for `pip`, so resolve the exact wheel path first):
 
-```shell
+```powershell
 pip install -U build wheel
 python -m build --sdist --wheel
-pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post1-py3-none-any.whl).FullName
+pip install $whl numpy
 # Full extras:
-# pip install "dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl[full]"
+# pip install "${whl}[full]"
 ```
 
 > [!WARNING]
@@ -111,11 +112,13 @@ More notes: [`docs/README.md`](docs/README.md). Upstream docs: [qfluentwidgets.c
 
 For day-to-day work prefer editable install: `pip install -e .`. To build sdist / wheel:
 
-```shell
+```powershell
 .venv\Scripts\activate
 pip install -U build wheel twine
 python -m build --sdist --wheel
-pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+$whl = (Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl | Select-Object -First 1).FullName
+if (-not $whl) { throw "No built wheel found" }
+pip install $whl numpy
 ```
 
 Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md`](docs/build_whl.md).
