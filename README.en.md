@@ -3,19 +3,26 @@
 A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets), for building Fluent Design desktop UIs quickly. Published under the distribution name `PySide6-Fluent-Widgets-Liber` to distinguish from the official package (the Python import name remains `qfluentwidgets`).
 
 > [!IMPORTANT]
-> **This project has moved to GitHub. The Gitee mirror is no longer maintained.**  
-> Active branch: https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6  
+> **This project has moved to GitHub. The Gitee mirror is no longer maintained.**
+>
+> Active branch: https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6
+>
+> Documentation site: https://liberalchang.github.io/PyQt-Fluent-Widgets/
+>
 > Legacy Gitee archive: https://gitee.com/liberalchang/pyside6-fluent-widgets
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | [Docs](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
 
 ## Features
 
 - Extended from the official PySide6 branch (`1.11.3.post1`, aligned with upstream `1.11.3`)
-- **Vispy**: 2D/3D plotting, camera & coordinates, Mica / maximized window support
-- **ECharts**: dynamic charts, time series, combined charts, and View APIs
-- **QML Hybrid**: splash / quick windows and a QML FluentWindow
-- Extra widgets: sortable table, command bar, tool panel, splitter, color pickers, top navigation, and more
+- **Vispy**: 2D/3D plotting, camera & coordinates, and interactive drawing canvas
+- **ECharts**: dynamic charts, time series, presets, and View manager APIs
+- **Chat**: `StreamingChatView` (WebEngine / Markdown / KaTeX) and native `ChatConversationView`
+- **QML Hybrid**: splash screen and hybrid FluentWindow
+- **Extra widgets**: sortable table, responsive/movable command bar, tool panel, splitters, color pickers, top navigation, drawer window, menu bar, labeled line edit, tooltip slider, and more
+
+See the full widget guide and examples on the [documentation site](https://liberalchang.github.io/PyQt-Fluent-Widgets/).
 
 ## Install
 
@@ -112,20 +119,6 @@ pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
 ```
 
 Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md`](docs/build_whl.md).
-
-## Preview
-
-| Module | Preview |
-| --- | --- |
-| Vispy 2D / 3D | ![2D](docs/image/2D绘图场景.png) ![3D](docs/image/3D绘图场景.png) |
-| Vispy interactive | ![interactive](docs/image/vispy鼠标交互绘图场景.png) |
-| ECharts | ![dynamic](docs/image/echarts图表动态更新示例.png) ![view](docs/image/echarts图表view接口.png) |
-| Sortable table | ![table](docs/image/排序表格.png) |
-| Acrylic / top nav | ![acrylic](docs/image/亚克力导航窗口示例.png) ![top nav](docs/image/完整顶部导航窗口示例.png) |
-| Command bar | ![bar](docs/image/水平垂直命令栏.png) ![dock](docs/image/拖拽停靠命令栏.png) |
-| Menu / splitter / tool panel | ![menu](docs/image/菜单栏.png) ![splitter](docs/image/分割器.png) ![panel](docs/image/工具面板.png) |
-| Inputs & color | ![label](docs/image/带标签输入框.png) ![slider](docs/image/带提示滑动条.png) ![color](docs/image/颜色选择器.png) |
-| QML splash / FluentWindow | ![splash](docs/image/动态效果的qml启动窗口.gif) ![window](docs/image/FluentWindow的qml实现.gif) |
 
 ## Issue reporting
 

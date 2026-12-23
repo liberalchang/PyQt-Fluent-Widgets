@@ -3,19 +3,26 @@
 基于 [PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets) 的 **PySide6** 分支二次开发版本，面向桌面应用快速构建 Fluent Design 风格界面。为与官方 PyPI 包区分，分发包名使用 `PySide6-Fluent-Widgets-Liber`（Python 导入名仍为 `qfluentwidgets`）。
 
 > [!IMPORTANT]
-> **仓库已迁移至 GitHub，Gitee 不再维护。**  
-> 当前维护地址：https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6  
+> **仓库已迁移至 GitHub，Gitee 不再维护。**
+>
+> 当前维护地址：https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6
+>
+> 在线文档：https://liberalchang.github.io/PyQt-Fluent-Widgets/
+>
 > Gitee 旧地址仅作存档：https://gitee.com/liberalchang/pyside6-fluent-widgets
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)
 
 ## 特性
 
 - 基于官方 PySide6 分支扩展，当前版本 `1.11.3.post1`（对齐官方 `1.11.3`）
-- **Vispy**：2D/3D 绘图、相机与坐标转换，兼容云母（Mica）与最大化窗口
-- **ECharts**：动态图表、时序更新、组合图与 View 接口
-- **QML Hybrid**：启动窗口、快捷窗口，以及 FluentWindow 的 QML 实现
-- 其它二次开发：可排序表格、命令栏、工具面板、分割器、颜色选择器、顶部导航等
+- **Vispy**：2D/3D 绘图、相机与坐标转换、交互式绘图框架
+- **ECharts**：动态图表、时序更新、预设库与 View 管理接口
+- **流式对话**：`StreamingChatView`（WebEngine / Markdown / KaTeX）与原生 `ChatConversationView`
+- **QML Hybrid**：启动窗口与混合 FluentWindow 实现
+- **扩展控件**：可排序表格、响应式/可停靠命令栏、工具面板、分割器、颜色选择器、顶部导航、抽屉窗口、菜单栏、带标签输入框、带提示滑动条等
+
+完整控件说明与使用示例见 [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)。
 
 ## 安装
 
@@ -112,20 +119,6 @@ pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
 ```
 
 完整步骤（版本号、验证、TestPyPI / PyPI 上传、清理）见 [`docs/build_whl.md`](docs/build_whl.md)。
-
-## 预览
-
-| 模块 | 预览 |
-| --- | --- |
-| Vispy 2D / 3D | ![2D](docs/image/2D绘图场景.png) ![3D](docs/image/3D绘图场景.png) |
-| Vispy 交互绘图 | ![交互](docs/image/vispy鼠标交互绘图场景.png) |
-| ECharts | ![动态](docs/image/echarts图表动态更新示例.png) ![View](docs/image/echarts图表view接口.png) |
-| 排序表格 | ![表格](docs/image/排序表格.png) |
-| 亚克力 / 顶部导航 | ![亚克力](docs/image/亚克力导航窗口示例.png) ![顶部导航](docs/image/完整顶部导航窗口示例.png) |
-| 命令栏 | ![命令栏](docs/image/水平垂直命令栏.png) ![停靠](docs/image/拖拽停靠命令栏.png) |
-| 菜单栏 / 分割器 / 工具面板 | ![菜单](docs/image/菜单栏.png) ![分割器](docs/image/分割器.png) ![工具面板](docs/image/工具面板.png) |
-| 输入与取色 | ![标签输入](docs/image/带标签输入框.png) ![滑条](docs/image/带提示滑动条.png) ![取色](docs/image/颜色选择器.png) |
-| QML 启动 / FluentWindow | ![启动](docs/image/动态效果的qml启动窗口.gif) ![窗口](docs/image/FluentWindow的qml实现.gif) |
 
 ## 问题反馈
 
