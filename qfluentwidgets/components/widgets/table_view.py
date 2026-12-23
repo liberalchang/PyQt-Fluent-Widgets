@@ -1,10 +1,24 @@
 # coding: utf-8
-from typing import List, Callable
+from contextlib import contextmanager
+from typing import List, Callable, Optional
 from datetime import datetime
 
-from PySide6.QtCore import Qt, QMargins, QModelIndex, Property, QRectF, Signal
+from PySide6.QtCore import (
+    Qt,
+    QMargins,
+    QModelIndex,
+    Property,
+    QRectF,
+    Signal,
+    QAbstractItemModel,
+    QItemSelectionModel,
+    QItemSelection,
+    QSortFilterProxyModel,
+    QTimer,
+)
 from PySide6.QtGui import QHelpEvent, QPainter, QColor, QKeyEvent, QPalette, QBrush
 from PySide6.QtWidgets import (
+    QAbstractItemDelegate,
     QAbstractItemView,
     QStyledItemDelegate,
     QApplication,
@@ -400,14 +414,14 @@ class SortableHeaderView(QHeaderView):
         super().__init__(orientation, parent)
         self._sort_column = -1
         self._sort_order = Qt.AscendingOrder
+        self._tri_state_enabled = True
         self.setSectionsClickable(True)
         self.sectionClicked.connect(self._on_section_clicked)
 
         # 启用排序指示器 - 使用Qt内置机制
-        # 延迟调用，确保在QSS加载后生效
-        from PySide6.QtCore import QTimer
-
-        QTimer.singleShot(0, lambda: self.setSortIndicatorShown(True))
+        # 延迟调用，确保在QSS加载后生效，并绑定到 self 防止销毁后触发
+        self.setSortIndicatorShown(True)
+        QTimer.singleShot(0, self, lambda: self.setSortIndicatorShown(True))
 
         # 设置初始排序指示器状态（无排序）
         super().setSortIndicator(-1, Qt.AscendingOrder)
@@ -415,14 +429,22 @@ class SortableHeaderView(QHeaderView):
         # 设置对象名称以便QSS样式应用
         self.setObjectName("SortableHeaderView")
 
+    def setTriStateEnabled(self, enabled: bool):
+        """设置是否启用三态排序（降序 -> 升序 -> 无排序）"""
+        self._tri_state_enabled = bool(enabled)
+
+    def isTriStateEnabled(self) -> bool:
+        """获取是否启用三态排序"""
+        return self._tri_state_enabled
+
     def _on_section_clicked(self, logical_index: int):
         """表头点击事件"""
         if logical_index == self._sort_column:
-            # 同一列，循环切换排序顺序：降序 -> 升序 -> 无排序
+            # 同一列，循环切换排序顺序
             if self._sort_order == Qt.DescendingOrder:
                 new_order = Qt.AscendingOrder
             elif self._sort_order == Qt.AscendingOrder:
-                new_order = None  # 无排序状态
+                new_order = None if self._tri_state_enabled else Qt.DescendingOrder
             else:
                 new_order = Qt.DescendingOrder
         else:
@@ -437,11 +459,14 @@ class SortableHeaderView(QHeaderView):
 
     def setSortIndicator(self, column: int, order):
         """设置排序指示器"""
-        self._sort_column = column
-        self._sort_order = order if order is not None else Qt.AscendingOrder
-        super().setSortIndicator(
-            column, order if order is not None else Qt.AscendingOrder
-        )
+        if column < 0 or order is None:
+            self._sort_column = -1
+            self._sort_order = Qt.AscendingOrder
+            super().setSortIndicator(-1, Qt.AscendingOrder)
+        else:
+            self._sort_column = column
+            self._sort_order = order
+            super().setSortIndicator(column, order)
         self.viewport().update()  # 重绘表头
 
     def getSortColumn(self) -> int:
@@ -481,15 +506,34 @@ class SortableTableMixin:
         """处理排序请求"""
         if order is None:
             # 无排序状态，恢复原始顺序
+            if not self.canRestoreOriginalOrder():
+                self._sort_column = column
+                self._sort_order = Qt.DescendingOrder
+                self._sort_data()
+                return
             self._restore_original_order()
         else:
             self._sort_column = column
             self._sort_order = order
             self._sort_data()
 
+    def canRestoreOriginalOrder(self) -> bool:
+        """是否支持恢复到原始/源顺序"""
+        return True
+
+    def _restore_original_order(self):
+        """恢复原始顺序 - 子类需要实现"""
+        raise NotImplementedError("子类必须实现 _restore_original_order 方法")
+
     def setSortKeyFunction(self, column: int, key_func: Callable):
         """设置列的自定义排序键函数"""
-        self._sort_key_functions[column] = key_func
+        if key_func is None:
+            self._sort_key_functions.pop(column, None)
+        else:
+            self._sort_key_functions[column] = key_func
+        self._sort_cache.pop(column, None)
+        self._cache_version.pop(column, None)
+        self._data_version += 1
 
     def _get_sort_key(self, row_data: dict, column: int):
         """获取排序键"""
@@ -579,44 +623,149 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
     """可排序的表格控件"""
 
     def __init__(self, parent=None):
+        self._next_row_id = 0
+        self._row_ids: List[int] = []
+        self._original_row_ids: List[int] = []
+        self._row_data = {}  # 保留属性以兼容旧代码
+        self._is_rearranging = False
+        self._batch_depth = 0
+        self._batch_dirty = False
+        self._batch_prev_updates_enabled = True
         super().__init__(parent)
-        self._row_data = {}  # 存储每行的原始数据
 
-    def setRowCount(self, rows: int):
-        """设置行数"""
-        super().setRowCount(rows)
-        # 更新行数据字典
-        current_rows = self._row_data.copy()
-        self._row_data = {}
-        for row in range(rows):
-            if row in current_rows:
-                self._row_data[row] = current_rows[row]
-            else:
-                self._row_data[row] = {}
+        model = self.model()
+        if model is not None:
+            model.dataChanged.connect(self._on_model_data_changed)
+            model.rowsInserted.connect(self._on_model_rows_inserted)
+            model.rowsRemoved.connect(self._on_model_rows_removed)
+            model.columnsInserted.connect(self._on_model_columns_changed)
+            model.columnsRemoved.connect(self._on_model_columns_changed)
+            model.modelReset.connect(self._on_model_reset)
+
+    def _allocate_row_ids(self, count: int) -> List[int]:
+        if count <= 0:
+            return []
+        start = self._next_row_id
+        self._next_row_id += count
+        return list(range(start, self._next_row_id))
+
+    def _sync_row_ids(self):
+        """确保行标识列表与当前行数一致"""
+        rc = self.rowCount()
+        cur = len(self._row_ids)
+        if cur < rc:
+            new_ids = self._allocate_row_ids(rc - cur)
+            self._row_ids.extend(new_ids)
+            self._original_row_ids.extend(new_ids)
+        elif cur > rc:
+            removed = set(self._row_ids[rc:])
+            self._row_ids = self._row_ids[:rc]
+            self._original_row_ids = [rid for rid in self._original_row_ids if rid not in removed]
+
+    def rowId(self, row: int) -> Optional[int]:
+        """获取指定当前视觉行的稳定行标识"""
+        self._sync_row_ids()
+        if 0 <= row < len(self._row_ids):
+            return self._row_ids[row]
+        return None
+
+    def _mark_data_dirty(self):
+        if self._is_rearranging:
+            return
+        if self._batch_depth > 0:
+            self._batch_dirty = True
+            return
+        if self._sort_cache or self._cache_version:
+            self._invalidate_data_cache()
+            self._data_version += 1
+
+    def _on_model_data_changed(self, topLeft, bottomRight, roles=None):
+        self._mark_data_dirty()
+
+    def _on_model_columns_changed(self, parent, first, last):
+        if parent.isValid():
+            return
+        self._mark_data_dirty()
+
+    def _on_model_rows_inserted(self, parent, first: int, last: int):
+        if parent.isValid() or self._is_rearranging:
+            return
+        count = last - first + 1
+        if count <= 0:
+            return
+        new_ids = self._allocate_row_ids(count)
+        insert_pos = max(0, min(first, len(self._row_ids)))
+        self._row_ids[insert_pos:insert_pos] = new_ids
+        if self._sort_column < 0:
+            orig_pos = max(0, min(first, len(self._original_row_ids)))
+            self._original_row_ids[orig_pos:orig_pos] = new_ids
+        else:
+            self._original_row_ids.extend(new_ids)
+        self._mark_data_dirty()
+
+    def _on_model_rows_removed(self, parent, first: int, last: int):
+        if parent.isValid() or self._is_rearranging:
+            return
+        if first < 0 or first >= len(self._row_ids):
+            self._sync_row_ids()
+            self._mark_data_dirty()
+            return
+        end = min(last + 1, len(self._row_ids))
+        removed_ids = set(self._row_ids[first:end])
+        del self._row_ids[first:end]
+        self._original_row_ids = [rid for rid in self._original_row_ids if rid not in removed_ids]
+        self._mark_data_dirty()
+
+    def _on_model_reset(self):
+        if self._is_rearranging:
+            return
+        rc = self.rowCount()
+        new_ids = self._allocate_row_ids(rc)
+        self._row_ids = list(new_ids)
+        self._original_row_ids = list(new_ids)
+        self._mark_data_dirty()
+
+    def beginBatchUpdate(self):
+        """开始批量更新，期间延后缓存失效与重绘"""
+        if self._batch_depth == 0:
+            self._batch_prev_updates_enabled = self.updatesEnabled()
+            self._batch_dirty = False
+            self.setUpdatesEnabled(False)
+        self._batch_depth += 1
+
+    def endBatchUpdate(self):
+        """结束批量更新并统一失效缓存与刷新视图"""
+        if self._batch_depth <= 0:
+            return
+        self._batch_depth -= 1
+        if self._batch_depth == 0:
+            if self._batch_dirty:
+                self._batch_dirty = False
+                self._data_version += 1
+                self._invalidate_data_cache()
+            self.setUpdatesEnabled(self._batch_prev_updates_enabled)
+            if self._batch_prev_updates_enabled:
+                self.viewport().update()
+
+    @contextmanager
+    def batchUpdate(self):
+        """批量更新上下文管理器"""
+        self.beginBatchUpdate()
+        try:
+            yield self
+        finally:
+            self.endBatchUpdate()
 
     def setItem(self, row: int, column: int, item: QTableWidgetItem):
-        """设置表格项"""
+        """设置表格项（不再全表扫描）"""
         super().setItem(row, column, item)
-        # 更新行数据
-        if row not in self._row_data:
-            self._row_data[row] = {}
-        self._row_data[row][column] = item.text()
+        self._mark_data_dirty()
 
-        # 存储额外的排序信息
-        if column == 0:  # 名称列
-            # 检查是否为目录（这里简化处理，实际可能需要更复杂的逻辑）
-            name = item.text()
-            is_dir = name.endswith("/") or "." not in name
-            self._row_data[row]["_is_dir"] = is_dir
-
-        # 只有在非排序重排时才增加版本号和清除缓存
-        if not hasattr(self, "_is_rearranging") or not self._is_rearranging:
-            self._data_version += 1
-            # 只有数据变化（增加/删除）才清除缓存，排序不清除缓存
-            self._invalidate_data_cache()
-
-            # 自动保存原始数据（数据变化时）
-            self._save_original_data()
+    def takeItem(self, row: int, column: int):
+        item = super().takeItem(row, column)
+        if item is not None:
+            self._mark_data_dirty()
+        return item
 
     def _invalidate_data_cache(self):
         """清除数据缓存（数据变化时）"""
@@ -624,19 +773,16 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
         self._cache_version.clear()
 
     def _invalidate_sort_cache(self):
-        """清除排序缓存（可选，一般不调用）"""
+        """清除排序缓存"""
         self._sort_cache.clear()
         self._cache_version.clear()
 
     def _get_cached_sort_order(self, column: int):
-        """获取缓存的排序结果 - 基于原始数据的下标映射"""
+        """获取缓存的排序结果 - 基于稳定行标识"""
         if column not in self._sort_cache:
             return None
-
-        # 检查原始数据是否存在
-        if self._original_data is None:
+        if self._cache_version.get(column) != self._data_version:
             return None
-
         return self._sort_cache[column]
 
     def _cache_sort_order(
@@ -646,42 +792,53 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
         ascending_order: list,
         descending_order: list,
     ):
-        """缓存排序结果 - 基于原始数据的下标映射"""
-        # 只有在原始数据状态下才缓存
-        if self._original_data is None:
-            return
-
+        """缓存排序结果 - 基于稳定行标识"""
         self._sort_cache[column] = {
-            "unsorted": unsorted_order,  # 原始顺序下标
-            "ascending": ascending_order,  # 升序顺序下标
-            "descending": descending_order,  # 降序顺序下标
+            "unsorted": unsorted_order,  # 原始顺序行标识
+            "ascending": ascending_order,  # 升序行标识
+            "descending": descending_order,  # 降序行标识
         }
         self._cache_version[column] = self._data_version
 
+    def _build_row_data(self, row: int, column: int) -> dict:
+        """按需从当前活动 QTableWidgetItem 构建排序数据字典"""
+        if column in self._sort_key_functions:
+            row_data = {}
+            for col in range(self.columnCount()):
+                item = self.item(row, col)
+                row_data[col] = item.text() if item is not None else ""
+            item0 = self.item(row, 0)
+            name0 = item0.text() if item0 is not None else ""
+            row_data["_is_dir"] = bool(name0) and (name0.endswith("/") or "." not in name0)
+            return row_data
+
+        item = self.item(row, column)
+        text = item.text() if item is not None else ""
+        if column == 0:
+            is_dir = bool(text) and (text.endswith("/") or "." not in text)
+            return {0: text, "_is_dir": is_dir}
+        return {column: text}
+
     def _compute_sort_orders(self, column: int):
-        """计算并缓存所有排序顺序 - 基于原始数据的下标映射"""
-        # 基于原始数据计算排序
-        if self._original_data is None:
-            return [], [], []
+        """计算并缓存所有排序顺序 - 基于稳定行标识"""
+        self._sync_row_ids()
+        rid_to_row = {rid: row for row, rid in enumerate(self._row_ids)}
 
-        # 获取原始数据的排序键
+        # 基于原始顺序遍历以保证稳定排序一致
+        unsorted_order = [rid for rid in self._original_row_ids if rid in rid_to_row]
+
         sort_keys = []
-        for row_idx, row_data in self._original_data.items():
+        for rid in unsorted_order:
+            row = rid_to_row[rid]
+            row_data = self._build_row_data(row, column)
             sort_key = self._get_sort_key(row_data, column)
-            sort_keys.append((row_idx, sort_key))
+            sort_keys.append((rid, sort_key))
 
-        # 按排序键排序（升序）
         sorted_ascending = sorted(sort_keys, key=lambda x: x[1])
+        sorted_descending = sorted(sort_keys, key=lambda x: x[1], reverse=True)
         ascending_order = [item[0] for item in sorted_ascending]
+        descending_order = [item[0] for item in sorted_descending]
 
-        # 降序就是升序的反转
-        descending_order = ascending_order[::-1]
-
-        # 未排序顺序就是原始顺序
-        unsorted_order = list(self._original_data.keys())
-        unsorted_order.sort()  # 确保顺序一致
-
-        # 缓存结果 - 基于原始数据的下标映射
         self._cache_sort_order(
             column, unsorted_order, ascending_order, descending_order
         )
@@ -689,49 +846,43 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
         return unsorted_order, ascending_order, descending_order
 
     def _save_original_data(self):
-        self._original_data = {}
-        for row in range(self.rowCount()):
-            if self.item(row, 0):  # 只保存有数据的行
-                self._original_data[row] = {}
-                for col in range(self.columnCount()):
-                    if self.item(row, col):
-                        self._original_data[row][col] = self.item(row, col).text()
-                # 复制其他属性
-                if row in self._row_data:
-                    for key, value in self._row_data[row].items():
-                        if not isinstance(key, int):  # 跳过列数据
-                            self._original_data[row][key] = value
+        """将当前视觉行顺序记为原始顺序"""
+        self._commit_active_editor()
+        self._sync_row_ids()
+        self._original_row_ids = list(self._row_ids)
+        self._invalidate_data_cache()
 
     def saveOriginalData(self):
-        """手动保存原始数据"""
+        """手动保存原始顺序"""
         self._save_original_data()
 
-    def _restore_original_order(self):
-        """恢复原始顺序"""
-        if self._original_data is None:
+    def _commit_active_editor(self):
+        """在重排前提交并关闭当前活动编辑器，避免编辑内容丢失"""
+        if self.state() != QAbstractItemView.EditingState:
             return
+        curr = self.currentIndex()
+        editor = self.indexWidget(curr) if curr.isValid() else None
+        if editor is None:
+            fw = QApplication.focusWidget()
+            if fw is not None and self.viewport().isAncestorOf(fw):
+                editor = fw
+        if editor is not None:
+            self.commitData(editor)
+            self.closeEditor(editor, QAbstractItemDelegate.NoHint)
+
+    def _restore_original_order(self):
+        """恢复原始顺序，完整保留所有 QTableWidgetItem、稀疏行与状态"""
+        self._commit_active_editor()
+        self._sync_row_ids()
 
         # 重置排序状态
         self._sort_column = -1
         self._sort_order = Qt.AscendingOrder
 
-        # 清空表格
-        self.clearContents()
-        self.setRowCount(len(self._original_data))
-
-        # 按原始顺序恢复数据
-        new_row_data = {}
-        for row, data in self._original_data.items():
-            for col, text in data.items():
-                if isinstance(col, int):  # 只处理列数据
-                    item = QTableWidgetItem(text)
-                    # 直接设置项目，不调用setItem避免递归
-                    super().setItem(row, col, item)
-
-            # 复制行数据
-            new_row_data[row] = data.copy()
-
-        self._row_data = new_row_data
+        row_id_set = set(self._row_ids)
+        target_ids = [rid for rid in self._original_row_ids if rid in row_id_set]
+        if target_ids != self._row_ids:
+            self._rearrange_rows_by_ids(target_ids)
 
         # 更新表头排序指示器
         if hasattr(self, "horizontalHeader"):
@@ -743,6 +894,9 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
         """高性能排序表格数据"""
         if self._sort_column < 0:
             return
+
+        # 在读取缓存和计算排序键前提交当前活动编辑，确保按新值排序
+        self._commit_active_editor()
 
         # 尝试从缓存获取排序结果
         cached_order = self._get_cached_sort_order(self._sort_column)
@@ -756,55 +910,154 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
                 self._compute_sort_orders(self._sort_column)
             )
 
-        # 根据排序顺序选择对应的行顺序
         if self._sort_order == Qt.AscendingOrder:
-            sorted_rows = ascending_order
+            target_ids = ascending_order
         elif self._sort_order == Qt.DescendingOrder:
-            sorted_rows = descending_order
+            target_ids = descending_order
         else:
-            sorted_rows = unsorted_order
+            target_ids = unsorted_order
 
-        # 高效数据重排
-        self._rearrange_data_fast(sorted_rows)
+        self._rearrange_rows_by_ids(target_ids)
 
-        # 更新表头排序指示器
         if hasattr(self, "horizontalHeader"):
             header = self.horizontalHeader()
             if isinstance(header, SortableHeaderView):
                 header.setSortIndicator(self._sort_column, self._sort_order)
 
-    def _rearrange_data_fast(self, sorted_rows: list):
-        """高效数据重排 - 基于原始数据的下标映射"""
-        # 标记正在重排，避免清除缓存
+    def _rearrange_rows_by_ids(self, target_ids: List[int]):
+        """按稳定行标识原地重排完整行（保留 Item 实例、角色、图标、勾选、选中、cellWidget、持久索引与稀疏行）"""
+        self._sync_row_ids()
+        if not target_ids or target_ids == self._row_ids:
+            return
+
+        self._commit_active_editor()
+
+        row_count = self.rowCount()
+        col_count = self.columnCount()
+        if len(target_ids) != row_count:
+            # 防御性补齐缺失行，避免丢行
+            target_set = set(target_ids)
+            target_ids = list(target_ids) + [
+                rid for rid in self._row_ids if rid not in target_set
+            ]
+
+        sel_model = self.selectionModel()
+        selected_cells = []
+        current_cell = None
+        if sel_model is not None:
+            for idx in sel_model.selectedIndexes():
+                if 0 <= idx.row() < row_count:
+                    selected_cells.append((self._row_ids[idx.row()], idx.column()))
+            curr = sel_model.currentIndex()
+            if curr.isValid() and 0 <= curr.row() < row_count:
+                current_cell = (self._row_ids[curr.row()], curr.column())
+
+        model = self.model()
+        # 计算行号映射（旧视觉行 -> 新视觉行）
+        rid_to_new_row = {rid: new_row for new_row, rid in enumerate(target_ids)}
+        old_row_to_new_row = [rid_to_new_row[rid] for rid in self._row_ids]
+
         self._is_rearranging = True
+        prev_updates = self.updatesEnabled()
+        self.setUpdatesEnabled(False)
+        prev_sel_blocked = sel_model.blockSignals(True) if sel_model is not None else False
+        prev_model_blocked = False
+        try:
+            # 发出 layoutAboutToBeChanged，使 QPersistentModelIndex 与内部 cellWidget 映射可随行重映射
+            if model is not None:
+                model.layoutAboutToBeChanged.emit()
+                prev_model_blocked = model.blockSignals(True)
 
-        # 基于原始数据构建排序后的数据
-        sorted_data = []
-        for row_idx in sorted_rows:
-            if row_idx in self._original_data:
-                sorted_data.append(self._original_data[row_idx])
+            # 提取每行真实 QTableWidgetItem、垂直表头项、行高、隐藏状态
+            taken_items = {}
+            vheaders = {}
+            row_heights = {}
+            row_hidden = {}
+            vheader_view = self.verticalHeader()
+            default_height = vheader_view.defaultSectionSize() if vheader_view is not None else None
 
-        # 清空表格并重新设置行数
-        self.clearContents()
-        self.setRowCount(len(sorted_data))
+            for row, rid in enumerate(self._row_ids):
+                items_for_row = []
+                for col in range(col_count):
+                    item = super().takeItem(row, col)
+                    if item is not None:
+                        items_for_row.append((col, item))
+                if items_for_row:
+                    taken_items[rid] = items_for_row
 
-        # 按新顺序放回数据
-        new_row_data = {}
+                vh_item = self.takeVerticalHeaderItem(row)
+                if vh_item is not None:
+                    vheaders[rid] = vh_item
 
-        for new_row, row_data in enumerate(sorted_data):
-            for col in range(self.columnCount()):
-                if col in row_data:
-                    item = QTableWidgetItem(row_data[col])
-                    # 直接设置项目，不调用setItem避免递归
+                if default_height is not None:
+                    rh = self.rowHeight(row)
+                    if rh != default_height:
+                        row_heights[rid] = rh
+                if self.isRowHidden(row):
+                    row_hidden[rid] = True
+
+            # 按目标行标识原样放回（保持 sparse rows 中 None 单元格不变）
+            for new_row, rid in enumerate(target_ids):
+                for col, item in taken_items.get(rid, ()):
                     super().setItem(new_row, col, item)
+                if rid in vheaders:
+                    self.setVerticalHeaderItem(new_row, vheaders[rid])
+                if rid in row_heights:
+                    self.setRowHeight(new_row, row_heights[rid])
+                elif default_height is not None:
+                    self.setRowHeight(new_row, default_height)
+                self.setRowHidden(new_row, row_hidden.get(rid, False))
 
-            # 创建新的行数据
-            new_row_data[new_row] = row_data.copy()
+            self._row_ids = list(target_ids)
 
-        self._row_data = new_row_data
+            # 重映射所有 QPersistentModelIndex（同步移动 cellWidget 绑定与外部持久索引）
+            if model is not None:
+                model.blockSignals(prev_model_blocked)
+                persistent_indexes = model.persistentIndexList()
+                if persistent_indexes:
+                    new_indexes = []
+                    for pidx in persistent_indexes:
+                        if pidx.isValid() and not pidx.parent().isValid() and 0 <= pidx.row() < row_count:
+                            new_indexes.append(
+                                model.index(old_row_to_new_row[pidx.row()], pidx.column(), pidx.parent())
+                            )
+                        else:
+                            new_indexes.append(pidx)
+                    model.changePersistentIndexList(persistent_indexes, new_indexes)
 
-        # 结束重排标记
-        self._is_rearranging = False
+            # 恢复选中与当前单元格
+            if sel_model is not None:
+                sel_model.clearSelection()
+                if current_cell is not None and current_cell[0] in rid_to_new_row:
+                    new_curr_idx = model.index(
+                        rid_to_new_row[current_cell[0]], current_cell[1]
+                    )
+                    sel_model.setCurrentIndex(new_curr_idx, QItemSelectionModel.NoUpdate)
+                if selected_cells:
+                    selection = QItemSelection()
+                    for rid, col in selected_cells:
+                        new_r = rid_to_new_row.get(rid)
+                        if new_r is not None:
+                            idx = model.index(new_r, col)
+                            selection.select(idx, idx)
+                    sel_model.select(selection, QItemSelectionModel.Select)
+        finally:
+            if model is not None:
+                model.blockSignals(prev_model_blocked)
+            if sel_model is not None:
+                sel_model.blockSignals(prev_sel_blocked)
+            self._is_rearranging = False
+            self.setUpdatesEnabled(prev_updates)
+
+        if model is not None:
+            model.layoutChanged.emit()
+        self.updateSelectedRows()
+        if prev_updates:
+            self.viewport().update()
+
+    def _rearrange_data_fast(self, sorted_rows: list):
+        """兼容旧内部方法名，按稳定行标识原地重排"""
+        self._rearrange_rows_by_ids(sorted_rows)
 
 
 class TableView(TableBase, QTableView):
@@ -830,6 +1083,52 @@ class SortableTableView(SortableTableMixin, TableView):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._update_header_tri_state()
+
+    def canRestoreOriginalOrder(self) -> bool:
+        """仅对支持 sort(-1) 恢复源顺序的代理模型开放三态排序"""
+        return isinstance(self.model(), QSortFilterProxyModel)
+
+    def _update_header_tri_state(self):
+        if hasattr(self, "horizontalHeader"):
+            header = self.horizontalHeader()
+            if isinstance(header, SortableHeaderView):
+                header.setTriStateEnabled(self.canRestoreOriginalOrder())
+
+    def setModel(self, model):
+        super().setModel(model)
+        self._sort_column = -1
+        self._sort_order = Qt.AscendingOrder
+        if hasattr(self, "horizontalHeader"):
+            header = self.horizontalHeader()
+            if isinstance(header, SortableHeaderView):
+                header.setTriStateEnabled(self.canRestoreOriginalOrder())
+                header.setSortIndicator(-1, Qt.AscendingOrder)
+
+    def _restore_original_order(self) -> bool:
+        """恢复代理模型的源顺序；不可恢复的模型返回 False"""
+        model = self.model()
+        if model is None:
+            self._sort_column = -1
+            self._sort_order = Qt.AscendingOrder
+            if hasattr(self, "horizontalHeader"):
+                header = self.horizontalHeader()
+                if isinstance(header, SortableHeaderView):
+                    header.setSortIndicator(-1, Qt.AscendingOrder)
+            return False
+
+        if not self.canRestoreOriginalOrder():
+            return False
+
+        model.sort(-1, Qt.AscendingOrder)
+        self._sort_column = -1
+        self._sort_order = Qt.AscendingOrder
+
+        if hasattr(self, "horizontalHeader"):
+            header = self.horizontalHeader()
+            if isinstance(header, SortableHeaderView):
+                header.setSortIndicator(-1, Qt.AscendingOrder)
+        return True
 
     def _sort_data(self):
         """排序模型数据"""

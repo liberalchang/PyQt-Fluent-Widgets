@@ -37,6 +37,8 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
         self._acrylicOpacity = 0.5
         self._lightBackgroundColor = QColor(240, 244, 249)
         self._darkBackgroundColor = QColor(32, 32, 32)
+        self._titleLabelBgColor = None
+        self._titleLabelTextColor = None
         super().__init__(parent=parent)
 
         # enable window effect based on config
@@ -230,10 +232,26 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
             # 立即恢复原尺寸
             self.resize(current_size)
 
+    def _updateTitleLabelStyle(self):
+        """ compose and apply title label style sheet from stored properties """
+        if not hasattr(self, 'titleBar') or not hasattr(self.titleBar, 'titleLabel'):
+            return
+
+        rules = []
+        if self._titleLabelBgColor is not None:
+            rules.append(
+                f"background-color: {self._titleLabelBgColor.name(QColor.HexArgb)}; "
+                f"padding: 0 4px; border-radius: 4px;"
+            )
+        if self._titleLabelTextColor is not None:
+            rules.append(f"color: {self._titleLabelTextColor.name(QColor.HexArgb)};")
+
+        self.titleBar.titleLabel.setStyleSheet(" ".join(rules))
+
     def setWindowTitleBarColor(self, color: Union[QColor, str]):
         """ set title label background color """
-        c = QColor(color)
-        self.titleBar.titleLabel.setStyleSheet(f"background-color: {c.name(QColor.HexArgb)}; padding: 0 4px; border-radius: 4px;")
+        self._titleLabelBgColor = QColor(color) if color is not None else None
+        self._updateTitleLabelStyle()
 
     # def setTitleBarBackgroundColor(self, color: Union[QColor, str]):
     #     """ set title bar background color """
@@ -242,8 +260,8 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
 
     def setWindowTitleColor(self, color: Union[QColor, str]):
         """ set title text color """
-        c = QColor(color)
-        self.titleBar.titleLabel.setStyleSheet(f"color: {c.name(QColor.HexArgb)}")
+        self._titleLabelTextColor = QColor(color) if color is not None else None
+        self._updateTitleLabelStyle()
 
     def setWindowBorderColor(self, color: Union[QColor, str]):
         """ set window border color """
@@ -317,6 +335,8 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
             titleBar.minBtn.hide()
             titleBar.maxBtn.hide()
             titleBar.closeBtn.hide()
+
+        self._updateTitleLabelStyle()
 
 
 class FluentWindowBase(FluentWidget):

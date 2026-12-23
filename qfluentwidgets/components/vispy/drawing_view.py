@@ -5,7 +5,9 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget
 from PySide6.QtCore import Qt, Signal, QEvent
 from PySide6.QtGui import QColor, QPainter
 
+from ...common.config import Theme, qconfig
 from ...common.icon import FluentIcon, DrawIcon
+from ...common.style_sheet import StyleSheetBase, setStyleSheet, isDarkTheme
 
 from ...components.widgets.label import CaptionLabel
 from ...components.widgets.spin_box import DoubleSpinBox
@@ -15,6 +17,64 @@ from ...components.dialog_box.color_dialog import ColorDialog
 
 from .drawing import InteractiveDrawingWidget, InteractionMode, StyleData
 from ...components.widgets import VerticalToolPanel
+
+
+class _DrawingConfigStyleSheet(StyleSheetBase):
+    """配置面板与分隔线主题样式表"""
+
+    def path(self, theme=Theme.AUTO):
+        return ""
+
+    def content(self, theme=Theme.AUTO):
+        theme = qconfig.theme if theme == Theme.AUTO else theme
+        if theme == Theme.DARK:
+            return """
+                ConfigPanel {
+                    background-color: rgba(39, 39, 39, 0.92);
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                }
+                ConfigPanel:disabled {
+                    background-color: rgba(32, 32, 32, 0.9);
+                }
+                QFrame#drawingSeparator {
+                    border: 1px solid rgba(255, 255, 255, 0.15);
+                }
+                ConfigPanel QWidget:focus {
+                    border: 1px solid --ThemeColorPrimary;
+                }
+            """
+        return """
+            ConfigPanel {
+                background-color: rgba(255, 255, 255, 0.9);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            }
+            ConfigPanel:disabled {
+                background-color: rgba(245, 245, 245, 0.9);
+            }
+            QFrame#drawingSeparator {
+                border: 1px solid rgba(0, 0, 0, 0.1);
+            }
+            ConfigPanel QWidget:focus {
+                border: 1px solid --ThemeColorPrimary;
+            }
+        """
+
+
+class _DrawingSeparatorStyleSheet(StyleSheetBase):
+    """独立属性组分隔线主题样式表"""
+
+    def path(self, theme=Theme.AUTO):
+        return ""
+
+    def content(self, theme=Theme.AUTO):
+        theme = qconfig.theme if theme == Theme.AUTO else theme
+        if theme == Theme.DARK:
+            return "QFrame#drawingSeparator { border: 1px solid rgba(255, 255, 255, 0.15); }"
+        return "QFrame#drawingSeparator { border: 1px solid rgba(0, 0, 0, 0.1); }"
+
+
+_drawing_config_style_sheet = _DrawingConfigStyleSheet()
+_drawing_separator_style_sheet = _DrawingSeparatorStyleSheet()
 
 class ColorPickerButton(PushButton):
     """颜色选择按钮"""
@@ -73,10 +133,11 @@ class PropertyGroup(QWidget):
         
     def addSeparator(self):
         line = QFrame(self)
+        line.setObjectName("drawingSeparator")
         line.setFrameShape(QFrame.VLine)
         line.setFrameShadow(QFrame.Sunken)
         line.setFixedHeight(16)
-        line.setStyleSheet("QFrame{border: 1px solid rgba(0,0,0,0.1);}")
+        setStyleSheet(line, _drawing_separator_style_sheet)
         self.layout.addWidget(line)
 
 class ConfigPanel(QWidget):
@@ -87,7 +148,8 @@ class ConfigPanel(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFixedHeight(50)
-        self.setStyleSheet("ConfigPanel{background-color: rgba(255, 255, 255, 0.9); border-bottom: 1px solid rgba(0,0,0,0.1);}")
+        self.setAttribute(Qt.WA_StyledBackground, True)
+        setStyleSheet(self, _drawing_config_style_sheet)
         
         self.layout = QHBoxLayout(self)
         self.layout.setContentsMargins(16, 0, 16, 0)
@@ -250,10 +312,11 @@ class ConfigPanel(QWidget):
         
     def _addSep(self, layout):
         line = QFrame()
+        line.setObjectName("drawingSeparator")
         line.setFrameShape(QFrame.VLine)
         line.setFrameShadow(QFrame.Sunken)
         line.setFixedHeight(16)
-        line.setStyleSheet("QFrame{border: 1px solid rgba(0,0,0,0.1);}")
+        setStyleSheet(line, _drawing_separator_style_sheet)
         layout.addWidget(line)
         
     def setStyleData(self, style: StyleData):
@@ -404,10 +467,19 @@ class DrawingView(QWidget):
         self._initTools()
         self._connectSignals()
         self._initStyle()
+        self._applyTheme()
+        qconfig.themeChangedFinished.connect(self._onThemeChanged)
         
         # 默认选中第一个工具
         if self.toolPanel.toolButtons:
             self.toolPanel.toolButtons[0].click()
+
+    def _onThemeChanged(self):
+        self._applyTheme()
+
+    def _applyTheme(self):
+        if hasattr(self.drawingWidget, 'set_theme'):
+            self.drawingWidget.set_theme(isDarkTheme())
             
     def eventFilter(self, obj, e):
         is_target = (obj is self.drawingWidget)
