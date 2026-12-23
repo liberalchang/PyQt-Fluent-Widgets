@@ -112,6 +112,33 @@ class PopUpAniStackedWidget(QStackedWidget):
     def setAnimationEnabled(self, isEnabled: bool):
         """set whether the pop animation is enabled"""
         self.isAnimationEnabled = isEnabled
+        if not isEnabled:
+            self.finishAnimation()
+
+    def finishAnimation(self):
+        """Stop any active transition animation and snap immediately to the target page."""
+        if self._ani is None:
+            return
+        ani = self._ani
+        target_index = self._nextIndex
+        self._ani = None
+        self._nextIndex = None
+        try:
+            ani.finished.disconnect(self.__onAniFinished)
+        except (RuntimeError, TypeError):
+            pass
+        ani.stop()
+        # Reset widget offset introduced by animation
+        target_obj = ani.targetObject()
+        if isinstance(target_obj, QWidget):
+            target_obj.move(target_obj.x(), 0)
+        if target_index is not None and 0 <= target_index < self.count():
+            super().setCurrentIndex(target_index)
+            w = self.widget(target_index)
+            if w is not None:
+                w.move(w.x(), 0)
+                w.show()
+        self.aniFinished.emit()
 
     def setCurrentIndex(self, index: int, needPopOut: bool = False, showNextWidgetDirectly: bool = True,
                         duration: int = 250, easingCurve=QEasingCurve.OutQuad):
@@ -137,15 +164,24 @@ class PopUpAniStackedWidget(QStackedWidget):
         if index < 0 or index >= self.count():
             raise Exception(f'The index `{index}` is illegal')
 
-        if index == self.currentIndex():
+        if index == self.currentIndex() and self._ani is None:
             return
 
-        if not self.isAnimationEnabled:
+        if not self.isAnimationEnabled or duration <= 0:
+            if self._ani is not None:
+                self._nextIndex = index
+                self.finishAnimation()
+                return
+            w = self.widget(index)
+            if w is not None:
+                w.move(w.x(), 0)
             return super().setCurrentIndex(index)
 
         if self._ani and self._ani.state() == QAbstractAnimation.Running:
-            self._ani.stop()
-            self.__onAniFinished()
+            self.finishAnimation()
+
+        if index == self.currentIndex():
+            return
 
         # get the index of widget to be displayed
         self._nextIndex = index
@@ -208,8 +244,23 @@ class PopUpAniStackedWidget(QStackedWidget):
 
     def __onAniFinished(self):
         """ animation finished slot """
-        self._ani.finished.disconnect()
-        super().setCurrentIndex(self._nextIndex)
+        ani = self._ani
+        target_index = self._nextIndex
+        self._ani = None
+        self._nextIndex = None
+        if ani is not None:
+            try:
+                ani.finished.disconnect(self.__onAniFinished)
+            except (RuntimeError, TypeError):
+                pass
+            target_obj = ani.targetObject()
+            if isinstance(target_obj, QWidget):
+                target_obj.move(target_obj.x(), 0)
+        if target_index is not None and 0 <= target_index < self.count():
+            super().setCurrentIndex(target_index)
+            w = self.widget(target_index)
+            if w is not None:
+                w.move(w.x(), 0)
         self.aniFinished.emit()
 
 
