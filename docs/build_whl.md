@@ -17,18 +17,20 @@ pip install -r requirements.txt
 
 | 文件 | 字段 |
 | --- | --- |
-| `setup.py` | `version=` |
+| `setup.py` | `name=`（固定为 `PySide6-Fluent-Widgets-Liber`）、`version=` |
 | `qfluentwidgets/__init__.py` | `__version__` |
 
-当前约定示例：`1.11.3-liber.1`（与官方对齐主版本，后缀标识二次开发）。
+当前约定示例：`1.11.3.post1`（符合 PEP 440 且可发布至 PyPI；表示基于官方 `1.11.3` 的二次开发修订）。
+
+> 注意：PyPI 不接受 `1.11.3-liber.1`（非标准）或 `1.11.3+liber.1`（local version）。
 
 ## 3. 构建分发包
 
 推荐使用 `build`（PEP 517）：
 
 ```shell
-# 在项目根目录
-python -m build
+# 在项目根目录（Windows 下建议带 --sdist --wheel，避免 build-via-sdist 触发 KaTeX 字体路径过长）
+python -m build --sdist --wheel
 ```
 
 等价的旧写法（仍可用）：
@@ -39,22 +41,22 @@ python setup.py sdist bdist_wheel
 
 成功后 `dist/` 下会有：
 
-- `PySide6_Fluent_Widgets-<version>.tar.gz`（源码包 sdist）
-- `PySide6_Fluent_Widgets-<version>-py3-none-any.whl`（wheel）
+- `pyside6_fluent_widgets_liber-<version>.tar.gz`（源码包 sdist）
+- `pyside6_fluent_widgets_liber-<version>-py3-none-any.whl`（wheel）
 
 ## 4. 本地安装验证
 
 从刚打好的包安装（不要用已安装的 editable 混测时，可先卸载）：
 
 ```shell
-pip uninstall -y PySide6-Fluent-Widgets
-pip install dist\PySide6_Fluent_Widgets-*-py3-none-any.whl
+pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber
+pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
 ```
 
 完整版 extras：
 
 ```shell
-pip install "dist\PySide6_Fluent_Widgets-*-py3-none-any.whl[full]"
+pip install "dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl[full]"
 ```
 
 开发期也可直接可编辑安装，无需每次打包：
@@ -90,11 +92,11 @@ twine upload --repository testpypi dist\*
 
 ```shell
 rmdir /s /q build dist
-rmdir /s /q PySide6_Fluent_Widgets.egg-info
+rmdir /s /q PySide6_Fluent_Widgets_Liber.egg-info
 ```
 
 PowerShell：
 
 ```powershell
-Remove-Item -Recurse -Force build, dist, PySide6_Fluent_Widgets.egg-info -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force build, dist, *.egg-info -ErrorAction SilentlyContinue
 ```

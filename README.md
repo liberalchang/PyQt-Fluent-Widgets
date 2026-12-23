@@ -1,6 +1,6 @@
-# PySide6-Fluent-Widgets
+# PySide6-Fluent-Widgets-Liber
 
-基于 [PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets) 的 **PySide6** 分支二次开发版本，面向桌面应用快速构建 Fluent Design 风格界面。
+基于 [PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets) 的 **PySide6** 分支二次开发版本，面向桌面应用快速构建 Fluent Design 风格界面。为与官方 PyPI 包区分，分发包名使用 `PySide6-Fluent-Widgets-Liber`（Python 导入名仍为 `qfluentwidgets`）。
 
 > [!IMPORTANT]
 > **仓库已迁移至 GitHub，Gitee 不再维护。**  
@@ -11,7 +11,7 @@
 
 ## 特性
 
-- 基于官方 PySide6 分支扩展，版本对齐 `1.11.3-liber.1`
+- 基于官方 PySide6 分支扩展，当前版本 `1.11.3.post1`（对齐官方 `1.11.3`）
 - **Vispy**：2D/3D 绘图、相机与坐标转换，兼容云母（Mica）与最大化窗口
 - **ECharts**：动态图表、时序更新、组合图与 View 接口
 - **QML Hybrid**：启动窗口、快捷窗口，以及 FluentWindow 的 QML 实现
@@ -19,20 +19,51 @@
 
 ## 安装
 
+支持 **PyPI 安装** 和 **本地源码安装** 两种方式。
+
+### 方式一：PyPI 安装
+
 精简版：
 
 ```shell
-pip install PySide6-Fluent-Widgets -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 
-完整版（含 vispy / numpy / PyOpenGL 等）：
+完整版（含 vispy / numpy / PyOpenGL / scipy / pillow / colorthief 等）：
 
 ```shell
-pip install "PySide6-Fluent-Widgets[full]" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]" -i https://pypi.org/simple/
+```
+
+### 方式二：本地源码安装
+
+拉取源码后使用项目根目录 `.venv`（不再使用 conda）：
+
+```shell
+git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+cd PyQt-Fluent-Widgets
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip
+pip install -r requirements.txt
+# 精简版可编辑安装（推荐开发期使用）
+pip install -e .
+# 如需完整依赖（vispy / numpy / PyOpenGL 等）
+# pip install -e ".[full]"
+```
+
+也可以在本地构建 wheel 后安装：
+
+```shell
+pip install -U build wheel
+python -m build --sdist --wheel
+pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+# 完整版：
+# pip install "dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl[full]"
 ```
 
 > [!WARNING]
-> 不要同时安装 PyQt-Fluent-Widgets、PyQt6-Fluent-Widgets、PySide2-Fluent-Widgets 和 PySide6-Fluent-Widgets，它们的包名均为 `qfluentwidgets`。
+> 不要同时安装 `PyQt-Fluent-Widgets`、`PyQt6-Fluent-Widgets`、`PySide2-Fluent-Widgets`、官方 `PySide6-Fluent-Widgets` 与本包 `PySide6-Fluent-Widgets-Liber`，它们的导入包名均为 `qfluentwidgets`。
 
 ## 本地开发
 
@@ -76,8 +107,8 @@ build_docs.bat
 ```shell
 .venv\Scripts\activate
 pip install -U build wheel twine
-python -m build
-pip install dist\PySide6_Fluent_Widgets-*-py3-none-any.whl
+python -m build --sdist --wheel
+pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
 ```
 
 完整步骤（版本号、验证、TestPyPI / PyPI 上传、清理）见 [`docs/build_whl.md`](docs/build_whl.md)。
@@ -101,7 +132,7 @@ pip install dist\PySide6_Fluent_Widgets-*-py3-none-any.whl
 二次开发相关问题，请先查阅文档与上游说明。若确认为本库 bug，请将以下信息发至 [changxianglong@outlook.com](mailto:changxianglong@outlook.com)：
 
 - 操作系统信息
-- 组件库版本（`1.11.3-liber.1` 等）
+- 组件库版本（`1.11.3.post1` 等）
 - 最小复现代码
 - 复现步骤
 

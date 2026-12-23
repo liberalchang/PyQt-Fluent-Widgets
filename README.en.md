@@ -1,6 +1,6 @@
-# PySide6-Fluent-Widgets
+# PySide6-Fluent-Widgets-Liber
 
-A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets), for building Fluent Design desktop UIs quickly.
+A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets), for building Fluent Design desktop UIs quickly. Published under the distribution name `PySide6-Fluent-Widgets-Liber` to distinguish from the official package (the Python import name remains `qfluentwidgets`).
 
 > [!IMPORTANT]
 > **This project has moved to GitHub. The Gitee mirror is no longer maintained.**  
@@ -11,7 +11,7 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 
 ## Features
 
-- Extended from the official PySide6 branch (`1.11.3-liber.1`)
+- Extended from the official PySide6 branch (`1.11.3.post1`, aligned with upstream `1.11.3`)
 - **Vispy**: 2D/3D plotting, camera & coordinates, Mica / maximized window support
 - **ECharts**: dynamic charts, time series, combined charts, and View APIs
 - **QML Hybrid**: splash / quick windows and a QML FluentWindow
@@ -19,20 +19,51 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 
 ## Install
 
+You can install from **PyPI** or from **local source**.
+
+### Option 1: Install from PyPI
+
 Lite:
 
 ```shell
-pip install PySide6-Fluent-Widgets -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 
-Full (vispy / numpy / PyOpenGL, etc.):
+Full (vispy / numpy / PyOpenGL / scipy / pillow / colorthief, etc.):
 
 ```shell
-pip install "PySide6-Fluent-Widgets[full]" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]" -i https://pypi.org/simple/
+```
+
+### Option 2: Install from local source
+
+Clone the repository and use a project-root `.venv` (conda is not used):
+
+```shell
+git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+cd PyQt-Fluent-Widgets
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip
+pip install -r requirements.txt
+# Editable install (recommended for development)
+pip install -e .
+# With optional full dependencies:
+# pip install -e ".[full]"
+```
+
+Or build and install a local wheel:
+
+```shell
+pip install -U build wheel
+python -m build --sdist --wheel
+pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
+# Full extras:
+# pip install "dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl[full]"
 ```
 
 > [!WARNING]
-> Do not install PyQt-Fluent-Widgets, PyQt6-Fluent-Widgets, PySide2-Fluent-Widgets, and PySide6-Fluent-Widgets together — they share the package name `qfluentwidgets`.
+> Do not install `PyQt-Fluent-Widgets`, `PyQt6-Fluent-Widgets`, `PySide2-Fluent-Widgets`, official `PySide6-Fluent-Widgets`, and `PySide6-Fluent-Widgets-Liber` together — they all share the import name `qfluentwidgets`.
 
 ## Local development
 
@@ -76,8 +107,8 @@ For day-to-day work prefer editable install: `pip install -e .`. To build sdist 
 ```shell
 .venv\Scripts\activate
 pip install -U build wheel twine
-python -m build
-pip install dist\PySide6_Fluent_Widgets-*-py3-none-any.whl
+python -m build --sdist --wheel
+pip install dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl
 ```
 
 Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md`](docs/build_whl.md).
@@ -101,7 +132,7 @@ Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md
 For bugs in this fork, email [changxianglong@outlook.com](mailto:changxianglong@outlook.com) with:
 
 - OS information
-- Library version (e.g. `1.11.3-liber.1`)
+- Library version (e.g. `1.11.3.post1`)
 - Minimal reproducible code
 - Steps to reproduce
 

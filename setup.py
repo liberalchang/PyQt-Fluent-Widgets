@@ -5,12 +5,12 @@ with open('README.md', encoding='utf-8') as f:
     long_description = f.read()
 
 setuptools.setup(
-    name="PySide6-Fluent-Widgets",
-    version="1.11.3-liber.1",
+    name="PySide6-Fluent-Widgets-Liber",
+    version="1.11.3.post1",
     keywords="pyside6 fluent widgets",
     author="liber",
     author_email="changxianglong@outlook.com",
-    description="A fluent design widgets library based on PySide6",
+    description="A fluent design widgets library based on PySide6 (liber fork)",
     long_description=long_description,
     long_description_content_type='text/markdown',
     license="GPLv3",

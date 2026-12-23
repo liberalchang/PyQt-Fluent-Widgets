@@ -2,10 +2,10 @@
   <img width="18%" align="center" src="https://raw.githubusercontent.com/zhiyiYo/PyQt-Fluent-Widgets/master/docs/source/_static/logo.png" alt="logo">
 </p>
   <h1 align="center">
-  PySide6-Fluent-Widgets
+  PySide6-Fluent-Widgets-Liber
 </h1>
 <p align="center">
-  基于 PySide6 的 Fluent Design 风格组件库
+  基于 PySide6 的 Fluent Design 风格组件库（二开分支，导入名仍为 <code>qfluentwidgets</code>）
 </p>
 
 
@@ -26,13 +26,27 @@
 
 
 ## 安装📥
+### 方式一：PyPI 安装
 安装轻量版 (亚克力组件不可用)：
 ```shell
-pip install PySide6-Fluent-Widgets -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 安装完整版：
 ```shell
-pip install "PySide6-Fluent-Widgets[full]" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]" -i https://pypi.org/simple/
+```
+
+### 方式二：本地源码安装
+```shell
+git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+cd PyQt-Fluent-Widgets
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip
+pip install -r requirements.txt
+pip install -e .
+# 完整版：
+# pip install -e ".[full]"
 ```
 
 
@@ -41,7 +55,7 @@ pip install "PySide6-Fluent-Widgets[full]" -i https://pypi.org/simple/
 C++ QFluentWidgets 组件库非开源，可从 [发行页面](https://github.com/zhiyiYo/PyQt-Fluent-Widgets/releases) 下载体验编译好的示例程序 `C++_QFluentWidgets.zip`，价格见 [官网](https://qfluentwidgets.com/zh/price)。
 
 > [!Warning]
-> 请勿同时安装 PyQt-Fluent-Widgets、PyQt6-Fluent-Widgets、PySide2-Fluent-Widgets 和 PySide6-Fluent-Widgets，因为他们的包名都是 `qfluentwidgets`
+> 请勿同时安装 PyQt-Fluent-Widgets、PyQt6-Fluent-Widgets、PySide2-Fluent-Widgets、官方 PySide6-Fluent-Widgets 和 PySide6-Fluent-Widgets-Liber，因为他们的包名都是 `qfluentwidgets`
 
 
 ## 运行示例▶️

@@ -1,5 +1,5 @@
 """
-PySide6-Fluent-Widgets
+PySide6-Fluent-Widgets-Liber
 ======================
 A fluent design widgets library based on PySide6.
 
@@ -12,7 +12,7 @@ Examples are available at https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/Py
 :license: GPLv3 for non-commercial project, see README for more details.
 """
 
-__version__ = "1.11.3-liber.1"
+__version__ = "1.11.3.post1"
 __author__ = "zhiyiYo"
 
 from .components import *
