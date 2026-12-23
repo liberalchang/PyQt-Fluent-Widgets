@@ -15,7 +15,36 @@ Examples are available at https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/Py
 __version__ = "1.11.3.post1"
 __author__ = "zhiyiYo"
 
-from .components import *
+import importlib as _importlib
+
+from . import components as _components
+for _name in _components._BASE_EXPORTS:
+    globals()[_name] = getattr(_components, _name)
+del _name
+
 from .common import *
 from .window import *
 from ._rc import resource
+
+_VISPY_EXPORTS = _components._VISPY_EXPORTS
+
+_BASE_EXPORTS = tuple(
+    name for name in list(globals().keys())
+    if not name.startswith('_')
+)
+
+__all__ = list(_BASE_EXPORTS) + (
+    ['vispy'] + list(_VISPY_EXPORTS) if _components._has_optional_numpy() else []
+)
+
+
+def __getattr__(name: str):
+    if name == 'vispy':
+        return _importlib.import_module('.components.vispy', __name__)
+    if name in _VISPY_EXPORTS:
+        return getattr(_components, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted(set(globals()) | {'vispy'} | set(_VISPY_EXPORTS))

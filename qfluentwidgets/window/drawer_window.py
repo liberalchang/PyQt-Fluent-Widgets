@@ -1,8 +1,101 @@
 # coding:utf-8
-from PySide6.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QEvent
+from PySide6.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QEvent, QAbstractAnimation
 from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QLabel, QPushButton, QHBoxLayout
 
-from ..common.style_sheet import isDarkTheme
+from ..common.config import Theme, qconfig
+from ..common.style_sheet import StyleSheetBase, setStyleSheet
+
+
+class _DrawerStyleSheet(StyleSheetBase):
+    """抽屉公共样式表，自动响应浅深主题、强调色与禁用态"""
+
+    def path(self, theme=Theme.AUTO):
+        return ""
+
+    def content(self, theme=Theme.AUTO):
+        theme = qconfig.theme if theme == Theme.AUTO else theme
+        if theme == Theme.DARK:
+            return """
+                Drawer {
+                    background: #2c2c2c;
+                    border: 1px solid #3d3d3d;
+                    border-radius: 0px;
+                }
+                Drawer:disabled {
+                    background: #232323;
+                    border: 1px solid #333333;
+                }
+                Drawer QLabel#drawerTitleLabel {
+                    font-weight: bold;
+                    font-size: 16px;
+                    color: #ffffff;
+                }
+                Drawer QLabel#drawerTitleLabel:disabled {
+                    color: rgba(255, 255, 255, 0.36);
+                }
+                Drawer QPushButton#drawerCloseButton {
+                    border: none;
+                    font-size: 20px;
+                    border-radius: 4px;
+                    color: #ffffff;
+                    background: transparent;
+                }
+                Drawer QPushButton#drawerCloseButton:hover {
+                    background: #3e3e3e;
+                }
+                Drawer QPushButton#drawerCloseButton:pressed {
+                    background: #4e4e4e;
+                }
+                Drawer QPushButton#drawerCloseButton:focus {
+                    border: 1px solid --ThemeColorPrimary;
+                }
+                Drawer QPushButton#drawerCloseButton:disabled {
+                    color: rgba(255, 255, 255, 0.36);
+                    background: transparent;
+                }
+            """
+        return """
+            Drawer {
+                background: #ffffff;
+                border: 1px solid #e5e5e5;
+                border-radius: 0px;
+            }
+            Drawer:disabled {
+                background: #f5f5f5;
+                border: 1px solid #e0e0e0;
+            }
+            Drawer QLabel#drawerTitleLabel {
+                font-weight: bold;
+                font-size: 16px;
+                color: #000000;
+            }
+            Drawer QLabel#drawerTitleLabel:disabled {
+                color: rgba(0, 0, 0, 0.36);
+            }
+            Drawer QPushButton#drawerCloseButton {
+                border: none;
+                font-size: 20px;
+                border-radius: 4px;
+                color: #000000;
+                background: transparent;
+            }
+            Drawer QPushButton#drawerCloseButton:hover {
+                background: #e5e5e5;
+            }
+            Drawer QPushButton#drawerCloseButton:pressed {
+                background: #cccccc;
+            }
+            Drawer QPushButton#drawerCloseButton:focus {
+                border: 1px solid --ThemeColorPrimary;
+            }
+            Drawer QPushButton#drawerCloseButton:disabled {
+                color: rgba(0, 0, 0, 0.36);
+                background: transparent;
+            }
+        """
+
+
+_drawer_style_sheet = _DrawerStyleSheet()
 
 
 class Drawer(QFrame):
@@ -16,6 +109,9 @@ class Drawer(QFrame):
         self.parent_container = parent_container
         self.direction = direction  # left, right, top, bottom
         self.is_visible = False
+        self._drawer_size = 300
+        self.anim = None
+        self._anim_mode = None  # "show" | "hide" | None
         
         # 公共内容布局
         self.content_layout = QVBoxLayout()
@@ -23,12 +119,12 @@ class Drawer(QFrame):
         
         # 初始化 UI
         self._init_ui()
+        if self.parent_container is not None:
+            self.parent_container.installEventFilter(self)
         
     def _init_ui(self):
-        # 基础样式
-        self.setStyleSheet("Drawer { background: white; border: 1px solid #e5e5e5; border-radius: 0px; }")
-        if isDarkTheme():
-            self.setStyleSheet("Drawer { background: #2c2c2c; border: 1px solid #333333; border-radius: 0px; }")
+        # 接入公共样式管理器，主题/强调色变化时自动更新现有实例
+        setStyleSheet(self, _drawer_style_sheet)
             
         self.main_layout = QVBoxLayout(self)
         self.main_layout.setContentsMargins(0, 0, 0, 0)
@@ -39,22 +135,12 @@ class Drawer(QFrame):
         self.title_bar_layout.setContentsMargins(16, 8, 16, 8)
         
         self.title_label = QLabel(self.title_bar)
-        self.title_label.setStyleSheet("font-weight: bold; font-size: 16px;")
+        self.title_label.setObjectName("drawerTitleLabel")
         
         self.close_btn = QPushButton("×", self.title_bar)
+        self.close_btn.setObjectName("drawerCloseButton")
         self.close_btn.setFixedSize(32, 32)
         self.close_btn.setCursor(Qt.PointingHandCursor)
-        self.close_btn.setStyleSheet("""
-            QPushButton { border: none; font-size: 20px; border-radius: 4px; }
-            QPushButton:hover { background: #e5e5e5; }
-            QPushButton:pressed { background: #cccccc; }
-        """)
-        if isDarkTheme():
-            self.close_btn.setStyleSheet("""
-                QPushButton { border: none; font-size: 20px; border-radius: 4px; color: white; }
-                QPushButton:hover { background: #3e3e3e; }
-                QPushButton:pressed { background: #4e4e4e; }
-            """)
             
         self.close_btn.clicked.connect(self.hide_drawer)
         
@@ -73,36 +159,67 @@ class Drawer(QFrame):
         # 初始隐藏状态
         self.hide()
 
+    def eventFilter(self, obj, event):
+        if obj is self.parent_container and event.type() == QEvent.Resize:
+            self.update_geometry()
+        return super().eventFilter(obj, event)
+
     def set_title(self, title: str):
         self.title_label.setText(title)
+
+    def _apply_size_constraints(self, size: int):
+        """只固定滑动方向尺寸，另一方向跟随父容器"""
+        self._drawer_size = size
+        if self.direction in ("left", "right"):
+            self.setMinimumHeight(0)
+            self.setMaximumHeight(16777215)
+            self.setFixedWidth(size)
+        else:
+            self.setMinimumWidth(0)
+            self.setMaximumWidth(16777215)
+            self.setFixedHeight(size)
+
+    def _stop_animation(self):
+        if self.anim is not None:
+            try:
+                self.anim.finished.disconnect()
+            except (RuntimeError, TypeError):
+                pass
+            self.anim.stop()
+            self.anim = None
+        self._anim_mode = None
 
     def _get_initial_rect(self):
         """ 根据方向获取初始隐藏位置 """
         container_rect = self.parent_container.rect()
-        w, h = self.width(), self.height()
-        
         if self.direction == "left":
+            w = self._drawer_size
             return QRect(-w, 0, w, container_rect.height())
         elif self.direction == "right":
+            w = self._drawer_size
             return QRect(container_rect.width(), 0, w, container_rect.height())
         elif self.direction == "top":
+            h = self._drawer_size
             return QRect(0, -h, container_rect.width(), h)
         elif self.direction == "bottom":
+            h = self._drawer_size
             return QRect(0, container_rect.height(), container_rect.width(), h)
         return QRect()
 
     def _get_target_rect(self):
         """ 根据方向获取显示位置 """
         container_rect = self.parent_container.rect()
-        w, h = self.width(), self.height()
-        
         if self.direction == "left":
+            w = self._drawer_size
             return QRect(0, 0, w, container_rect.height())
         elif self.direction == "right":
+            w = self._drawer_size
             return QRect(container_rect.width() - w, 0, w, container_rect.height())
         elif self.direction == "top":
+            h = self._drawer_size
             return QRect(0, 0, container_rect.width(), h)
         elif self.direction == "bottom":
+            h = self._drawer_size
             return QRect(0, container_rect.height() - h, container_rect.width(), h)
         return QRect()
 
@@ -114,26 +231,25 @@ class Drawer(QFrame):
         if self.is_visible:
             return
             
+        self._stop_animation()
         self.is_visible = True
         self.raise_()
         
-        # 根据方向设置大小
-        if self.direction in ["left", "right"]:
-            self.setFixedWidth(size)
-            self.setFixedHeight(self.parent_container.height())
-        else:
-            self.setFixedWidth(self.parent_container.width())
-            self.setFixedHeight(size)
+        # 只固定滑动方向尺寸，另一方向跟随容器
+        self._apply_size_constraints(size)
             
         # 设置初始位置并显示
         self.setGeometry(self._get_initial_rect())
         self.show()
         
         # 动画
-        self.anim = QPropertyAnimation(self, b"geometry")
+        self._anim_mode = "show"
+        self.anim = QPropertyAnimation(self, b"geometry", self)
         self.anim.setDuration(250)
         self.anim.setEasingCurve(QEasingCurve.OutQuart)
+        self.anim.setStartValue(self._get_initial_rect())
         self.anim.setEndValue(self._get_target_rect())
+        self.anim.finished.connect(self._on_show_finished)
         self.anim.start()
 
     def hide_drawer(self):
@@ -141,11 +257,14 @@ class Drawer(QFrame):
         if not self.is_visible:
             return
             
+        self._stop_animation()
         self.is_visible = False
         
-        self.anim = QPropertyAnimation(self, b"geometry")
+        self._anim_mode = "hide"
+        self.anim = QPropertyAnimation(self, b"geometry", self)
         self.anim.setDuration(250)
         self.anim.setEasingCurve(QEasingCurve.InQuart)
+        self.anim.setStartValue(self.geometry())
         self.anim.setEndValue(self._get_initial_rect())
         self.anim.finished.connect(self._on_hide_finished)
         self.anim.start()
@@ -154,12 +273,57 @@ class Drawer(QFrame):
         if isinstance(self.parent_container, DrawerWindow):
             self.parent_container._on_drawer_closed(self)
 
+    def _on_show_finished(self):
+        self._anim_mode = None
+        if self.is_visible:
+            self.setGeometry(self._get_target_rect())
+
     def _on_hide_finished(self):
-        self.hide()
+        self._anim_mode = None
+        if not self.is_visible:
+            self.hide()
         
     def update_geometry(self):
-        """ 父容器调整大小时更新几何形状 """
-        if self.is_visible:
+        """ 父容器调整大小时更新几何形状（支持动画中缩放） """
+        container_rect = self.parent_container.rect()
+        anim_running = (
+            self.anim is not None
+            and self.anim.state() == QAbstractAnimation.Running
+        )
+        if anim_running and self._anim_mode == "show" and self.is_visible:
+            target = self._get_target_rect()
+            initial = self._get_initial_rect()
+            self.anim.setStartValue(initial)
+            self.anim.setEndValue(target)
+            cur = self.geometry()
+            if self.direction in ("left", "right"):
+                cur.setY(0)
+                cur.setHeight(container_rect.height())
+                if self.direction == "right":
+                    # 保持动画相对进度的同时跟随容器右边缘
+                    progress = self._drawer_size - (container_rect.width() - cur.x())
+                    cur.moveLeft(min(container_rect.width(), max(target.x(), container_rect.width() - max(0, progress))))
+            else:
+                cur.setX(0)
+                cur.setWidth(container_rect.width())
+                if self.direction == "bottom":
+                    progress = self._drawer_size - (container_rect.height() - cur.y())
+                    cur.moveTop(min(container_rect.height(), max(target.y(), container_rect.height() - max(0, progress))))
+            self.setGeometry(cur)
+        elif anim_running and self._anim_mode == "hide" and not self.is_visible:
+            initial = self._get_initial_rect()
+            target = self._get_target_rect()
+            self.anim.setStartValue(target)
+            self.anim.setEndValue(initial)
+            cur = self.geometry()
+            if self.direction in ("left", "right"):
+                cur.setY(0)
+                cur.setHeight(container_rect.height())
+            else:
+                cur.setX(0)
+                cur.setWidth(container_rect.width())
+            self.setGeometry(cur)
+        elif self.is_visible:
             self.setGeometry(self._get_target_rect())
 
 

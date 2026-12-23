@@ -1,9 +1,10 @@
 # coding:utf-8
 from typing import Union
+import weakref
 
 from PySide6.QtCore import Qt, QRect, QRectF, QPoint, QEvent
-from PySide6.QtGui import QFont, QPainter, QColor, QIcon
-from PySide6.QtWidgets import QWidget, QHBoxLayout
+from PySide6.QtGui import QFont, QPainter, QColor, QIcon, QPen, QAccessible
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QAccessibleWidget
 
 from ...common.config import isDarkTheme
 from ...common.font import setFont
@@ -18,18 +19,103 @@ from .navigation_widget import NavigationPushButton, NavigationWidget, Navigatio
 from .navigation_panel import RouteKeyError, NavigationItemPosition
 
 
+class _TopNavigationBarButtonAccessible(QAccessibleWidget):
+    """Accessible interface for TopNavigationBarPushButton."""
+
+    def __init__(self, widget: 'TopNavigationBarPushButton'):
+        role = QAccessible.Role.PageTab if widget.isSelectable else QAccessible.Role.Button
+        super().__init__(widget, role)
+
+    def text(self, t: QAccessible.Text) -> str:
+        widget = self.object()
+        if t == QAccessible.Text.Name and widget is not None:
+            return widget.accessibleName() or widget.text()
+        return super().text(t)
+
+    def state(self) -> QAccessible.State:
+        st = super().state()
+        widget = self.object()
+        if widget is not None:
+            st.focusable = widget.focusPolicy() != Qt.NoFocus
+            st.focused = widget.hasFocus()
+            st.selectable = bool(widget.isSelectable)
+            st.selected = bool(widget.isSelected)
+            st.disabled = not widget.isEnabled()
+        return st
+
+
+class _TopNavigationBarAccessible(QAccessibleWidget):
+    """Accessible interface for TopNavigationBar."""
+
+    def __init__(self, widget: 'TopNavigationBar'):
+        super().__init__(widget, QAccessible.Role.PageTabList)
+
+
+def _top_navigation_accessible_factory(classname: str, obj):
+    if isinstance(obj, TopNavigationBarPushButton):
+        return _TopNavigationBarButtonAccessible(obj)
+    if isinstance(obj, TopNavigationBar):
+        return _TopNavigationBarAccessible(obj)
+    return None
+
+
+_ACCESSIBLE_FACTORY_INSTALLED = False
+
+
+def _ensure_accessible_factory():
+    global _ACCESSIBLE_FACTORY_INSTALLED
+    if not _ACCESSIBLE_FACTORY_INSTALLED:
+        QAccessible.installFactory(_top_navigation_accessible_factory)
+        _ACCESSIBLE_FACTORY_INSTALLED = True
+
+
+class TopNavigationToolTipFilter(ToolTipFilter):
+    """Show tooltip in icon-only mode or when a custom tooltip is explicitly set."""
+
+    def _canShowToolTip(self) -> bool:
+        parent = self.parent()
+        if not parent:
+            return False
+        if isinstance(parent, TopNavigationBarPushButton):
+            return (not parent.isTextVisible()) or parent._hasExplicitToolTip
+        return super()._canShowToolTip()
+
+
 class TopNavigationBarPushButton(NavigationPushButton):
     """ Top navigation bar push button (horizontal layout) """
 
     def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, selectedIcon=None, parent=None):
+        _ensure_accessible_factory()
         super().__init__(icon, text, isSelectable, parent)
         self._selectedIcon = selectedIcon
         self._isTextVisible = True
+        self._hasExplicitToolTip = False
+        self._hasExplicitAccessibleName = False
+        self._navBarRef = None
         self.lightSelectedColor = QColor()
         self.darkSelectedColor = QColor()
 
+        self.setFocusPolicy(Qt.StrongFocus)
+        super().setAccessibleName(text)
+        super().setToolTip(text)
+        self.installEventFilter(TopNavigationToolTipFilter(self, 700))
+
         self._updateSize()
         setFont(self, 12)
+
+    def _setNavBar(self, navBar: 'TopNavigationBar'):
+        self._navBarRef = weakref.ref(navBar) if navBar is not None else None
+
+    def _navBar(self):
+        return self._navBarRef() if self._navBarRef is not None else None
+
+    def setAccessibleName(self, name: str):
+        self._hasExplicitAccessibleName = bool(name)
+        super().setAccessibleName(name)
+
+    def setToolTip(self, tip: str):
+        self._hasExplicitToolTip = bool(tip)
+        super().setToolTip(tip)
 
     def setSelectedColor(self, light, dark):
         self.lightSelectedColor = QColor(light)
@@ -52,6 +138,11 @@ class TopNavigationBarPushButton(NavigationPushButton):
             return
 
         self._isTextVisible = isVisible
+        # Keep accessible name and tooltip in icon-only mode
+        if not self._hasExplicitAccessibleName:
+            super().setAccessibleName(self.text())
+        if not isVisible and not self.toolTip():
+            super().setToolTip(self.text())
         self._updateSize()
         self.update()
 
@@ -75,6 +166,50 @@ class TopNavigationBarPushButton(NavigationPushButton):
         x = (self.width() - width) / 2
         return QRectF(x, self.height() - 3, width, 3)
 
+    def focusInEvent(self, e):
+        super().focusInEvent(e)
+        navBar = self._navBar()
+        if navBar is not None:
+            navBar._setActiveFocusStop(self)
+        self.update()
+
+    def focusOutEvent(self, e):
+        super().focusOutEvent(e)
+        self.update()
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() == QEvent.EnabledChange:
+            navBar = self._navBar()
+            if navBar is not None:
+                navBar._updateFocusStops()
+
+    def hideEvent(self, e):
+        super().hideEvent(e)
+        navBar = self._navBar()
+        if navBar is not None:
+            navBar._updateFocusStops()
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        navBar = self._navBar()
+        if navBar is not None:
+            navBar._updateFocusStops()
+
+    def keyPressEvent(self, e):
+        key = e.key()
+        if key in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
+            if self.isEnabled():
+                self.click()
+            e.accept()
+            return
+        if key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Home, Qt.Key_End):
+            navBar = self._navBar()
+            if navBar is not None and navBar._handleArrowKey(self, key):
+                e.accept()
+                return
+        super().keyPressEvent(e)
+
     def paintEvent(self, e):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing |
@@ -84,6 +219,17 @@ class TopNavigationBarPushButton(NavigationPushButton):
         self._drawBackground(painter)
         self._drawIcon(painter)
         self._drawText(painter)
+        self._drawFocusRect(painter)
+
+    def _drawFocusRect(self, painter: QPainter):
+        if not self.hasFocus():
+            return
+        painter.save()
+        color = autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor)
+        painter.setPen(QPen(color, 2))
+        painter.setBrush(Qt.NoBrush)
+        painter.drawRoundedRect(QRectF(self.rect()).adjusted(2, 2, -2, -2), 5, 5)
+        painter.restore()
 
     def _drawBackground(self, painter: QPainter):
         if self.isSelected or self.isAboutSelected:
@@ -146,6 +292,10 @@ class TopNavigationBarPushButton(NavigationPushButton):
 
     def setText(self, text: str):
         super().setText(text)
+        if not self._hasExplicitAccessibleName:
+            super().setAccessibleName(text)
+        if not self._hasExplicitToolTip:
+            super().setToolTip(text)
         if self._isTextVisible:
             self._updateSize()
 
@@ -163,6 +313,7 @@ class TopNavigationBar(QWidget):
         showReturnButton: bool
             whether to show return button
         """
+        _ensure_accessible_factory()
         super().__init__(parent=parent)
         self.indicator = NavigationIndicator(self)
         self._isIndicatorAnimationEnabled = True
@@ -201,13 +352,17 @@ class TopNavigationBar(QWidget):
         self.returnButton.clicked.connect(self.history.pop)
         self.history.emptyChanged.connect(self.returnButton.setDisabled)
         
-        # Add tooltip
+        # Add tooltip & accessibility metadata
         self.returnButton.installEventFilter(ToolTipFilter(self.returnButton, 1000))
         self.returnButton.setToolTip(self.tr('Back'))
+        self.returnButton.setAccessibleName(self.tr('Back'))
+        self.returnButton.setFocusPolicy(Qt.StrongFocus)
 
         self.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.scrollArea.verticalScrollBar().setEnabled(False)
+        self.scrollArea.setFocusPolicy(Qt.NoFocus)
+        self.scrollWidget.setFocusPolicy(Qt.NoFocus)
         self.scrollArea.setWidget(self.scrollWidget)
         self.scrollArea.setWidgetResizable(True)
 
@@ -330,6 +485,7 @@ class TopNavigationBar(QWidget):
         w = TopNavigationBarPushButton(icon, text, selectable, selectedIcon, self)
         w.setSelectedColor(self.lightSelectedColor, self.darkSelectedColor)
         w.setTextVisible(self._isTextVisible)
+        w._setNavBar(self)
         self.insertWidget(index, routeKey, w, onClick, position)
         return w
 
@@ -359,6 +515,7 @@ class TopNavigationBar(QWidget):
 
         self._registerWidget(routeKey, widget, onClick)
         self._insertWidgetToLayout(index, widget, position)
+        self._updateFocusStops()
 
     def _registerWidget(self, routeKey: str, widget: NavigationWidget, onClick):
         """ Register widget """
@@ -385,6 +542,74 @@ class TopNavigationBar(QWidget):
 
         widget.show()
 
+    def _orderedFocusableButtons(self):
+        """Return enabled navigation buttons in visual left-to-right order."""
+        ordered = []
+        for layout in (self.leftLayout, self.scrollLayout, self.rightLayout):
+            for i in range(layout.count()):
+                w = layout.itemAt(i).widget()
+                if isinstance(w, TopNavigationBarPushButton) and w.isEnabled() and not w.isHidden():
+                    ordered.append(w)
+        return ordered
+
+    def _setActiveFocusStop(self, activeBtn: TopNavigationBarPushButton):
+        """Use roving tab stop: StrongFocus on active item, ClickFocus on siblings."""
+        if activeBtn is not None and (not activeBtn.isEnabled() or activeBtn.isHidden()):
+            activeBtn = None
+
+        for btn in self.buttons():
+            if not btn.isEnabled():
+                btn.setFocusPolicy(Qt.ClickFocus)
+                continue
+            btn.setFocusPolicy(Qt.StrongFocus if btn is activeBtn else Qt.ClickFocus)
+
+        if activeBtn is not None:
+            self.setFocusProxy(activeBtn)
+            self.setFocusPolicy(Qt.StrongFocus)
+        else:
+            self.setFocusProxy(None)
+            self.setFocusPolicy(Qt.NoFocus)
+
+    def _updateFocusStops(self):
+        ordered = self._orderedFocusableButtons()
+        if not ordered:
+            self._setActiveFocusStop(None)
+            return
+
+        # Keep current focus stop if still reachable; otherwise prefer current item, then first reachable
+        current_proxy = self.focusProxy()
+        current_item = self.currentItem()
+        if isinstance(current_proxy, TopNavigationBarPushButton) and current_proxy in ordered:
+            active = current_proxy
+        elif current_item in ordered:
+            active = current_item
+        else:
+            active = ordered[0]
+        self._setActiveFocusStop(active)
+
+    def _handleArrowKey(self, currentBtn: TopNavigationBarPushButton, key: int) -> bool:
+        ordered = self._orderedFocusableButtons()
+        if not ordered or currentBtn not in ordered:
+            return False
+
+        idx = ordered.index(currentBtn)
+        if key == Qt.Key_Left:
+            target = ordered[(idx - 1) % len(ordered)]
+        elif key == Qt.Key_Right:
+            target = ordered[(idx + 1) % len(ordered)]
+        elif key == Qt.Key_Home:
+            target = ordered[0]
+        elif key == Qt.Key_End:
+            target = ordered[-1]
+        else:
+            return False
+
+        self._setActiveFocusStop(target)
+        target.setFocus(Qt.OtherFocusReason)
+        if self.scrollWidget.isAncestorOf(target):
+            self.scrollArea.ensureWidgetVisible(target)
+        return True
+
     def removeWidget(self, routeKey: str):
         """ Remove widget
 
@@ -397,8 +622,14 @@ class TopNavigationBar(QWidget):
             return
 
         widget = self.items.pop(routeKey)
+        if isinstance(widget, TopNavigationBarPushButton):
+            widget._setNavBar(None)
+        if self._currentRouteKey == routeKey:
+            self._currentRouteKey = None
+        widget.setParent(None)
         widget.deleteLater()
         self.history.remove(routeKey)
+        self._updateFocusStops()
 
     def currentItem(self):
         return self.widget(self._currentRouteKey) if self._currentRouteKey else None
@@ -427,7 +658,7 @@ class TopNavigationBar(QWidget):
         if not self.isIndicatorAnimationEnabled() or prevItem is None:
             for k, widget in self.items.items():
                 widget.setSelected(k == routeKey)
-
+            self._updateFocusStops()
             return
 
         # Calculate the start and final geometry for animation
@@ -438,6 +669,7 @@ class TopNavigationBar(QWidget):
         # Start animation
         prevItem.setSelected(False)
         newItem.setAboutSelected(True)
+        self._updateFocusStops()
         self.indicator.raise_()
         self.indicator.setIndicatorColor(newItem.lightIndicatorColor, newItem.darkIndicatorColor)
         self.indicator.startAnimation(preIndicatorRect, newIndicatorRect)

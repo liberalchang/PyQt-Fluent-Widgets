@@ -73,6 +73,9 @@ class CommandButton(TransparentToggleToolButton):
         self.update()
 
     def setAction(self, action: QAction):
+        if self._action is not None:
+            self.detachAction()
+
         self._action = action
         self._onActionChanged()
 
@@ -80,10 +83,30 @@ class CommandButton(TransparentToggleToolButton):
         action.toggled.connect(self.setChecked)
         action.changed.connect(self._onActionChanged)
 
-        self.installEventFilter(CommandToolTipFilter(self, 700))
+        if not getattr(self, '_toolTipFilterInstalled', False):
+            self.installEventFilter(CommandToolTipFilter(self, 700))
+            self._toolTipFilterInstalled = True
+
+    def detachAction(self):
+        """Disconnect current action signals so removed buttons cannot fire or be updated."""
+        action = self._action
+        if action is None:
+            return
+        self._action = None
+        for sig, slot in (
+            (self.clicked, action.trigger),
+            (action.toggled, self.setChecked),
+            (action.changed, self._onActionChanged),
+        ):
+            try:
+                sig.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
 
     def _onActionChanged(self):
         action = self.action()
+        if action is None:
+            return
         self.setIcon(action.icon())
         self.setText(action.text())
         self.setToolTip(action.toolTip())
@@ -269,12 +292,16 @@ class CommandBar(QFrame):
         """ Get command bar orientation """
         return self._orientation
 
-    def setSpaing(self, spacing: int):
+    def setSpacing(self, spacing: int):
         if spacing == self._spacing:
             return
 
         self._spacing = spacing
         self.updateGeometry()
+
+    def setSpaing(self, spacing: int):
+        """Deprecated alias for setSpacing, kept for backward compatibility."""
+        self.setSpacing(spacing)
 
     def spacing(self):
         return self._spacing
@@ -305,8 +332,8 @@ class CommandBar(QFrame):
             return
 
         self._hiddenActions.append(action)
-        self.updateGeometry()
         super().addAction(action)
+        self.updateGeometry()
 
     def addHiddenActions(self, actions: List[QAction]):
         """ add hidden action """
@@ -314,10 +341,15 @@ class CommandBar(QFrame):
             self.addHiddenAction(action)
 
     def insertAction(self, before: QAction, action: QAction):
-        if before not in self.actions():
+        if before not in self.actions() or action in self.actions():
             return
 
-        index = self.actions().index(before)
+        index = -1
+        for i, w in enumerate(self._widgets):
+            if isinstance(w, CommandButton) and w.action() is before:
+                index = i
+                break
+
         button = self._createButton(action)
         self._insertWidgetToLayout(index, button)
         super().insertAction(before, action)
@@ -342,10 +374,18 @@ class CommandBar(QFrame):
         for w in self.commandButtons:
             if w.action() is action:
                 self._widgets.remove(w)
+                if w in self._hiddenWidgets:
+                    self._hiddenWidgets.remove(w)
+                w.detachAction()
                 w.hide()
+                w.setParent(None)
                 w.deleteLater()
                 break
 
+        if action in self._hiddenActions:
+            self._hiddenActions.remove(action)
+
+        super().removeAction(action)
         self.updateGeometry()
 
     def removeWidget(self, widget: QWidget):
@@ -353,11 +393,15 @@ class CommandBar(QFrame):
             return
 
         self._widgets.remove(widget)
+        if widget in self._hiddenWidgets:
+            self._hiddenWidgets.remove(widget)
         self.updateGeometry()
 
     def removeHiddenAction(self, action: QAction):
         if action in self._hiddenActions:
             self._hiddenActions.remove(action)
+            super().removeAction(action)
+            self.updateGeometry()
 
     def setToolButtonStyle(self, style: Qt.ToolButtonStyle):
         """ set the style of tool button """
@@ -488,16 +532,18 @@ class CommandBar(QFrame):
             # 如果是 MovableCommandBar 且有拖动区域，增加拖动区域宽度
             if hasattr(self, '_dragHandleRect') and self._dragHandleRect.width() > 8:
                 w += self._dragHandleRect.width()
-            
+
+            visibleCount = len(self._widgets)
             for index, widget in enumerate(self._widgets):
                 w += widget.width()
                 if index > 0:
                     w += self.spacing()
 
                 if w > self.width():
+                    visibleCount = index
                     break
 
-            return self._widgets[:index]
+            return self._widgets[:visibleCount]
         else:
             # Vertical orientation
             if self.suitableHeight() <= self.height():
@@ -507,16 +553,18 @@ class CommandBar(QFrame):
             # 如果是 MovableCommandBar 且有拖动区域，增加拖动区域高度
             if hasattr(self, '_dragHandleRect') and self._dragHandleRect.height() > 8:
                 h += self._dragHandleRect.height()
-            
+
+            visibleCount = len(self._widgets)
             for index, widget in enumerate(self._widgets):
                 h += widget.height()
                 if index > 0:
                     h += self.spacing()
 
                 if h > self.height():
+                    visibleCount = index
                     break
 
-            return self._widgets[:index]
+            return self._widgets[:visibleCount]
 
     def suitableWidth(self):
         widths = [w.width() for w in self._widgets]
@@ -694,8 +742,12 @@ class CommandBarView(FlyoutViewBase):
     def addWidget(self, widget: QWidget):
         self.bar.addWidget(widget)
 
+    def setSpacing(self, spacing: int):
+        self.bar.setSpacing(spacing)
+
     def setSpaing(self, spacing: int):
-        self.bar.setSpaing(spacing)
+        """Deprecated alias for setSpacing, kept for backward compatibility."""
+        self.setSpacing(spacing)
 
     def spacing(self):
         return self.bar.spacing()
@@ -728,7 +780,7 @@ class CommandBarView(FlyoutViewBase):
         self.bar.removeWidget(widget)
 
     def removeHiddenAction(self, action: QAction):
-        self.bar.removeAction(action)
+        self.bar.removeHiddenAction(action)
 
     def setToolButtonStyle(self, style: Qt.ToolButtonStyle):
         self.bar.setToolButtonStyle(style)
