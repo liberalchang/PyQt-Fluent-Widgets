@@ -124,10 +124,20 @@ class Router(QObject):
         self.history = [list(g)[0] for k, g in groupby(self.history, lambda i: i.routeKey)]
         self.emptyChanged.emit(not bool(self.history))
 
-        for stacked, history in self.stackHistories.items():
-            w = stacked.findChild(QWidget, routeKey)
+        dead = []
+        for stacked, history in list(self.stackHistories.items()):
+            try:
+                w = stacked.findChild(QWidget, routeKey)
+            except RuntimeError:
+                dead.append(stacked)
+                continue
             if w:
-                return history.remove(routeKey)
+                history.remove(routeKey)
+                break
+        for stacked in dead:
+            self.stackHistories.pop(stacked, None)
+            self.history = [i for i in self.history if i.stacked is not stacked]
+        self.emptyChanged.emit(not bool(self.history))
 
 
 qrouter = Router()

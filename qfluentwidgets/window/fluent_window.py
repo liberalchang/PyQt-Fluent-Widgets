@@ -215,8 +215,8 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
             # 云母特效需要多次尝试和尺寸变化触发
             self.setMicaEffectEnabled(True)
             from PySide6.QtCore import QTimer
-            QTimer.singleShot(100, lambda: self.setMicaEffectEnabled(True))
-            QTimer.singleShot(300, self._triggerSizeChange)
+            QTimer.singleShot(100, self, lambda: self.setMicaEffectEnabled(True))
+            QTimer.singleShot(300, self, self._triggerSizeChange)
             # QTimer.singleShot(500, lambda: self.setMicaEffectEnabled(True))
         elif self._isAcrylicEnabled:
             # 亚克力特效通常一次就能生效
@@ -826,7 +826,7 @@ class TopNavigationFluentWindow(FluentWindowBase):
         self.setTitleBar(FluentTitleBar(self))
 
         from ..components.navigation import TopNavigationBar
-        self.navigationBar = TopNavigationBar(self, showReturnButton=False)
+        self.navigationBar = TopNavigationBar(self, showReturnButton=showReturnButton)
         self.navigationInterface = self.navigationBar  # For compatibility with base class
         
         self.vBoxLayout = QVBoxLayout()

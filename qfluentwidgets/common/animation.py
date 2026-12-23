@@ -569,8 +569,14 @@ class ScaleSlideAnimation(QObject):
         self.slideAniGroup.finished.connect(self.finished)
         self.crossAniGroup.finished.connect(self.finished)
 
-    def startAnimation(self, endRect: QRectF, useCrossFade=False):
+    def startAnimation(self, endRect: QRectF, useCrossFade=False, duration: int = None):
         self.stopAnimation()
+
+        if duration is not None and duration <= 0:
+            self.setGeometry(endRect)
+            self.valueChanged.emit(QRectF(endRect))
+            self.finished.emit()
+            return
 
         startRect = QRectF(self.geometry)
 
@@ -587,15 +593,15 @@ class ScaleSlideAnimation(QObject):
             end = endRect.y()
 
         if sameLevel and not useCrossFade:
-            self._startSlideAnimation(startRect, endRect, start, end, dim)
+            self._startSlideAnimation(startRect, endRect, start, end, dim, duration=duration)
         else:
-            self._startCrossFadeAnimation(startRect, endRect)
+            self._startCrossFadeAnimation(startRect, endRect, duration=duration)
 
     def stopAnimation(self):
         self.slideAniGroup.stop()
         self.crossAniGroup.stop()
 
-    def _startSlideAnimation(self, startRect, endRect, from_, to, dimension):
+    def _startSlideAnimation(self, startRect, endRect, from_, to, dimension, duration: int = None):
         """ Animate the indicator using WinUI 3 squash and stretch logic
 
         Key algorithm:
@@ -603,13 +609,18 @@ class ScaleSlideAnimation(QObject):
         2. At 33% progress, the indicator stretches to cover the distance between two items
         """
         self.currentAni = self.slideAniGroup
-        self.slidePosAni1.setDuration(200)
-        self.slidePosAni2.setDuration(400)
+        if duration is None:
+            d1, d2 = 200, 400
+        else:
+            d1 = max(1, duration // 3)
+            d2 = max(1, duration - d1)
+        self.slidePosAni1.setDuration(d1)
+        self.slidePosAni2.setDuration(d2)
         self.slidePosAni1.setEasingCurve(FluentAnimation.createBezierCurve(0.9, 0.1, 1, 0.2))
         self.slidePosAni2.setEasingCurve(FluentAnimation.createBezierCurve(0.1, 0.9, 0.2, 1.0))
 
-        self.slideLengthAni1.setDuration(200)
-        self.slideLengthAni2.setDuration(400)
+        self.slideLengthAni1.setDuration(d1)
+        self.slideLengthAni2.setDuration(d2)
         self.slideLengthAni1.setEasingCurve(FluentAnimation.createBezierCurve(0.9, 0.1, 1, 0.2))
         self.slideLengthAni2.setEasingCurve(FluentAnimation.createBezierCurve(0.1, 0.9, 0.2, 1.0))
 
@@ -649,7 +660,7 @@ class ScaleSlideAnimation(QObject):
 
         self.slideAniGroup.start()
 
-    def _startCrossFadeAnimation(self, startRect, endRect):
+    def _startCrossFadeAnimation(self, startRect, endRect, duration: int = None):
         self.currentAni = self.crossAniGroup
         self.setGeometry(endRect)
 
@@ -668,12 +679,13 @@ class ScaleSlideAnimation(QObject):
 
         self.setGeometry(startGeo)
 
-        self.crossLenAni.setDuration(600)
+        d = 600 if duration is None else max(1, duration)
+        self.crossLenAni.setDuration(d)
         self.crossLenAni.setStartValue(0)
         self.crossLenAni.setEndValue(dim)
         self.crossLenAni.setEasingCurve(QEasingCurve.OutQuint)
 
-        self.crossPosAni.setDuration(600)
+        self.crossPosAni.setDuration(d)
         self.crossPosAni.setStartValue(startGeo.topLeft())
         self.crossPosAni.setEndValue(endRect.topLeft())
         self.crossPosAni.setEasingCurve(QEasingCurve.OutQuint)

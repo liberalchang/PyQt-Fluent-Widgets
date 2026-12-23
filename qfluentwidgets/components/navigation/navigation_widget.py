@@ -1053,7 +1053,7 @@ class NavigationIndicator(QWidget):
         self.scaleSlideAni.valueChanged.connect(lambda g: self.setGeometry(g.toRect()))
         self.scaleSlideAni.finished.connect(self.aniFinished)
 
-    def startAnimation(self, startRect: QRectF, endRect: QRectF, useCrossFade=False):
+    def startAnimation(self, startRect: QRectF, endRect: QRectF, useCrossFade=False, duration: int = None):
         """ Start indicator animation
 
         Parameters
@@ -1063,12 +1063,23 @@ class NavigationIndicator(QWidget):
 
         useCrossFade: bool
             whether to use cross fade animation
+
+        duration: int | None
+            animation duration in milliseconds; <= 0 jumps straight to end state
         """
+        if duration is not None and duration <= 0:
+            self.scaleSlideAni.stopAnimation()
+            self.scaleSlideAni.setGeometry(endRect)
+            self.setGeometry(endRect.toRect())
+            self.hide()
+            self.aniFinished.emit()
+            return
+
         self.setGeometry(startRect.toRect())
         self.show()
 
         self.scaleSlideAni.setGeometry(startRect)
-        self.scaleSlideAni.startAnimation(endRect, useCrossFade)
+        self.scaleSlideAni.startAnimation(endRect, useCrossFade, duration=duration)
 
     def stopAnimation(self):
         """ Stop animation """

@@ -17,6 +17,7 @@ from ...common.style_sheet import FluentStyleSheet, themeColor
 from ...common.screen import getCurrentScreenGeometry
 from ...common.font import getFont
 from ...common.config import isDarkTheme
+from ...common.design_tokens import MotionToken, motionDuration, widgetReducedMotion
 from .scroll_bar import SmoothScrollDelegate
 from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
 
@@ -773,6 +774,9 @@ class RoundMenu(QMenu):
         #if self.isVisible():
         #    aniType = MenuAnimationType.NONE
 
+        if not ani or widgetReducedMotion(self) or motionDuration(MotionToken.MENU, widget=self) <= 0:
+            aniType = MenuAnimationType.NONE
+
         self.aniManager = MenuAnimationManager.make(self, aniType)
         self.aniManager.exec(pos)
 
@@ -823,7 +827,7 @@ class MenuAnimationManager(QObject):
         self.menu = menu
         self.ani = QPropertyAnimation(menu, b'pos', menu)
 
-        self.ani.setDuration(250)
+        self.ani.setDuration(motionDuration(MotionToken.MENU, widget=menu))
         self.ani.setEasingCurve(QEasingCurve.OutQuad)
         self.ani.valueChanged.connect(self._onValueChanged)
         self.ani.valueChanged.connect(self._updateMenuViewport)
@@ -959,15 +963,20 @@ class FadeInDropDownMenuAnimationManager(MenuAnimationManager):
 
     def exec(self, pos):
         pos = self._endPosition(pos)
+        duration = motionDuration(MotionToken.MENU, widget=self.menu)
+        if duration <= 0:
+            self.menu.setWindowOpacity(1)
+            self.menu.move(pos)
+            return
 
         self.opacityAni.setStartValue(0)
         self.opacityAni.setEndValue(1)
-        self.opacityAni.setDuration(150)
+        self.opacityAni.setDuration(duration)
         self.opacityAni.setEasingCurve(QEasingCurve.OutQuad)
 
         self.ani.setStartValue(pos-QPoint(0, 8))
         self.ani.setEndValue(pos)
-        self.ani.setDuration(150)
+        self.ani.setDuration(duration)
         self.ani.setEasingCurve(QEasingCurve.OutQuad)
 
         self.aniGroup.start()
@@ -998,15 +1007,20 @@ class FadeInPullUpMenuAnimationManager(MenuAnimationManager):
 
     def exec(self, pos):
         pos = self._endPosition(pos)
+        duration = motionDuration(MotionToken.MENU, widget=self.menu)
+        if duration <= 0:
+            self.menu.setWindowOpacity(1)
+            self.menu.move(pos)
+            return
 
         self.opacityAni.setStartValue(0)
         self.opacityAni.setEndValue(1)
-        self.opacityAni.setDuration(150)
+        self.opacityAni.setDuration(duration)
         self.opacityAni.setEasingCurve(QEasingCurve.OutQuad)
 
         self.ani.setStartValue(pos+QPoint(0, 8))
         self.ani.setEndValue(pos)
-        self.ani.setDuration(200)
+        self.ani.setDuration(duration)
         self.ani.setEasingCurve(QEasingCurve.OutQuad)
         self.aniGroup.start()
 

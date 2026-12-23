@@ -1,97 +1,89 @@
 # coding:utf-8
+import weakref
+
 from PySide6.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QEvent, QAbstractAnimation
-from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QLabel, QPushButton, QHBoxLayout
+from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QApplication
 
 from ..common.config import Theme, qconfig
-from ..common.style_sheet import StyleSheetBase, setStyleSheet
+from ..common.design_tokens import (
+    MotionToken,
+    SemanticColor,
+    colorToQss,
+    designMetric,
+    designTokens,
+    motionDuration,
+    semanticColor,
+)
+from ..common.style_sheet import StyleSheetBase, getStyleSheet, setStyleSheet
 
 
 class _DrawerStyleSheet(StyleSheetBase):
-    """抽屉公共样式表，自动响应浅深主题、强调色与禁用态"""
+    """抽屉公共样式表，自动响应浅深主题、语义色、密度、局部覆盖与禁用态"""
+
+    def __init__(self, widget=None):
+        super().__init__()
+        self._widget_ref = weakref.ref(widget) if widget is not None else None
 
     def path(self, theme=Theme.AUTO):
         return ""
 
     def content(self, theme=Theme.AUTO):
         theme = qconfig.theme if theme == Theme.AUTO else theme
-        if theme == Theme.DARK:
-            return """
-                Drawer {
-                    background: #2c2c2c;
-                    border: 1px solid #3d3d3d;
-                    border-radius: 0px;
-                }
-                Drawer:disabled {
-                    background: #232323;
-                    border: 1px solid #333333;
-                }
-                Drawer QLabel#drawerTitleLabel {
-                    font-weight: bold;
-                    font-size: 16px;
-                    color: #ffffff;
-                }
-                Drawer QLabel#drawerTitleLabel:disabled {
-                    color: rgba(255, 255, 255, 0.36);
-                }
-                Drawer QPushButton#drawerCloseButton {
-                    border: none;
-                    font-size: 20px;
-                    border-radius: 4px;
-                    color: #ffffff;
-                    background: transparent;
-                }
-                Drawer QPushButton#drawerCloseButton:hover {
-                    background: #3e3e3e;
-                }
-                Drawer QPushButton#drawerCloseButton:pressed {
-                    background: #4e4e4e;
-                }
-                Drawer QPushButton#drawerCloseButton:focus {
-                    border: 1px solid --ThemeColorPrimary;
-                }
-                Drawer QPushButton#drawerCloseButton:disabled {
-                    color: rgba(255, 255, 255, 0.36);
-                    background: transparent;
-                }
-            """
-        return """
-            Drawer {
-                background: #ffffff;
-                border: 1px solid #e5e5e5;
-                border-radius: 0px;
-            }
-            Drawer:disabled {
-                background: #f5f5f5;
-                border: 1px solid #e0e0e0;
-            }
-            Drawer QLabel#drawerTitleLabel {
+        w = self._widget_ref() if self._widget_ref is not None else None
+
+        bg = colorToQss(semanticColor(SemanticColor.BG_SURFACE, theme=theme, widget=w))
+        bg_disabled = colorToQss(semanticColor(SemanticColor.BG_DISABLED, theme=theme, widget=w))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, theme=theme, widget=w))
+        border_disabled = colorToQss(semanticColor(SemanticColor.BORDER_DISABLED, theme=theme, widget=w))
+        text = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, theme=theme, widget=w))
+        text_disabled = colorToQss(semanticColor(SemanticColor.TEXT_DISABLED, theme=theme, widget=w))
+        hover_bg = colorToQss(semanticColor(SemanticColor.BG_HOVER, theme=theme, widget=w))
+        pressed_bg = colorToQss(semanticColor(SemanticColor.BG_PRESSED, theme=theme, widget=w))
+        focus_ring = colorToQss(semanticColor(SemanticColor.FOCUS_RING, theme=theme, widget=w))
+
+        radius = designMetric("drawerBorderRadius", widget=w, default=0)
+        btn_radius = designMetric("controlRadius", widget=w, default=4)
+        title_font_size = designMetric("drawerTitleFontSize", widget=w, default=16)
+        focus_width = designMetric("focusRingWidth", widget=w, default=2)
+
+        return f"""
+            Drawer {{
+                background: {bg};
+                border: 1px solid {border};
+                border-radius: {radius}px;
+            }}
+            Drawer:disabled {{
+                background: {bg_disabled};
+                border: 1px solid {border_disabled};
+            }}
+            Drawer QLabel#drawerTitleLabel {{
                 font-weight: bold;
-                font-size: 16px;
-                color: #000000;
-            }
-            Drawer QLabel#drawerTitleLabel:disabled {
-                color: rgba(0, 0, 0, 0.36);
-            }
-            Drawer QPushButton#drawerCloseButton {
+                font-size: {title_font_size}px;
+                color: {text};
+            }}
+            Drawer QLabel#drawerTitleLabel:disabled {{
+                color: {text_disabled};
+            }}
+            Drawer QPushButton#drawerCloseButton {{
                 border: none;
                 font-size: 20px;
-                border-radius: 4px;
-                color: #000000;
+                border-radius: {btn_radius}px;
+                color: {text};
                 background: transparent;
-            }
-            Drawer QPushButton#drawerCloseButton:hover {
-                background: #e5e5e5;
-            }
-            Drawer QPushButton#drawerCloseButton:pressed {
-                background: #cccccc;
-            }
-            Drawer QPushButton#drawerCloseButton:focus {
-                border: 1px solid --ThemeColorPrimary;
-            }
-            Drawer QPushButton#drawerCloseButton:disabled {
-                color: rgba(0, 0, 0, 0.36);
+            }}
+            Drawer QPushButton#drawerCloseButton:hover {{
+                background: {hover_bg};
+            }}
+            Drawer QPushButton#drawerCloseButton:pressed {{
+                background: {pressed_bg};
+            }}
+            Drawer QPushButton#drawerCloseButton:focus {{
+                border: {focus_width}px solid {focus_ring};
+            }}
+            Drawer QPushButton#drawerCloseButton:disabled {{
+                color: {text_disabled};
                 background: transparent;
-            }
+            }}
         """
 
 
@@ -112,6 +104,8 @@ class Drawer(QFrame):
         self._drawer_size = 300
         self.anim = None
         self._anim_mode = None  # "show" | "hide" | None
+        self._previous_focus_ref = None
+        self._drawer_style_sheet = _DrawerStyleSheet(self)
         
         # 公共内容布局
         self.content_layout = QVBoxLayout()
@@ -121,10 +115,11 @@ class Drawer(QFrame):
         self._init_ui()
         if self.parent_container is not None:
             self.parent_container.installEventFilter(self)
+        designTokens.subscribe(self, self._on_design_tokens_changed)
         
     def _init_ui(self):
-        # 接入公共样式管理器，主题/强调色变化时自动更新现有实例
-        setStyleSheet(self, _drawer_style_sheet)
+        # 接入公共样式管理器，主题/强调色/语义色/密度/局部覆盖变化时自动更新现有实例
+        setStyleSheet(self, self._drawer_style_sheet)
             
         self.main_layout = QVBoxLayout(self)
         self.main_layout.setContentsMargins(0, 0, 0, 0)
@@ -132,15 +127,16 @@ class Drawer(QFrame):
         # 标题栏（可选，可隐藏或自定义）
         self.title_bar = QFrame(self)
         self.title_bar_layout = QHBoxLayout(self.title_bar)
-        self.title_bar_layout.setContentsMargins(16, 8, 16, 8)
         
         self.title_label = QLabel(self.title_bar)
         self.title_label.setObjectName("drawerTitleLabel")
         
         self.close_btn = QPushButton("×", self.title_bar)
         self.close_btn.setObjectName("drawerCloseButton")
-        self.close_btn.setFixedSize(32, 32)
         self.close_btn.setCursor(Qt.PointingHandCursor)
+        self.close_btn.setFocusPolicy(Qt.StrongFocus)
+        self.close_btn.setAccessibleName(self.tr("Close"))
+        self.close_btn.setToolTip(self.tr("Close"))
             
         self.close_btn.clicked.connect(self.hide_drawer)
         
@@ -155,17 +151,119 @@ class Drawer(QFrame):
         self.content_widget = QWidget(self)
         self.content_widget.setLayout(self.content_layout)
         self.main_layout.addWidget(self.content_widget)
+
+        self._apply_design_tokens()
         
         # 初始隐藏状态
         self.hide()
+
+    def _on_design_tokens_changed(self):
+        self._apply_design_tokens()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.ParentChange and hasattr(self, 'title_bar_layout'):
+            self._apply_design_tokens()
+
+    def _apply_design_tokens(self):
+        mx = designMetric("drawerTitleMarginX", widget=self, default=16)
+        my = designMetric("drawerTitleMarginY", widget=self, default=8)
+        btn_size = designMetric("drawerCloseButtonSize", widget=self, default=32)
+
+        self.title_bar_layout.setContentsMargins(mx, my, mx, my)
+        self.close_btn.setFixedSize(btn_size, btn_size)
+        self.setStyleSheet(getStyleSheet(self._drawer_style_sheet))
+
+        # 若切换为减少动效时仍在动画中，立即进入正确终态
+        if self.anim is not None and self.anim.state() == QAbstractAnimation.Running:
+            if motionDuration(MotionToken.DRAWER, widget=self) <= 0:
+                mode = self._anim_mode
+                self._stop_animation()
+                if mode == "show" and self.is_visible:
+                    self.setGeometry(self._get_target_rect())
+                    self.show()
+                elif mode == "hide" and not self.is_visible:
+                    self.setGeometry(self._get_initial_rect())
+                    self.hide()
 
     def eventFilter(self, obj, event):
         if obj is self.parent_container and event.type() == QEvent.Resize:
             self.update_geometry()
         return super().eventFilter(obj, event)
 
+    def _focusable_descendants(self):
+        """Return enabled, visible, tab-focusable widgets inside this drawer."""
+        result = []
+        for child in self.findChildren(QWidget):
+            if not child.isEnabled() or not child.isVisibleTo(self):
+                continue
+            if int(child.focusPolicy()) & int(Qt.TabFocus):
+                result.append(child)
+        # Prefer content widgets before close button? Keep close button reachable
+        content_widgets = [w for w in result if self.content_widget.isAncestorOf(w)]
+        other_widgets = [w for w in result if not self.content_widget.isAncestorOf(w)]
+        return content_widgets + other_widgets
+
+    def _capture_previous_focus(self, override_ref=None):
+        if override_ref is not None:
+            self._previous_focus_ref = override_ref
+            return
+        focus_widget = QApplication.focusWidget()
+        if focus_widget is None or focus_widget is self or self.isAncestorOf(focus_widget):
+            return
+        self._previous_focus_ref = weakref.ref(focus_widget)
+
+    def _focus_initial_widget(self):
+        candidates = self._focusable_descendants()
+        if candidates:
+            candidates[0].setFocus(Qt.OtherFocusReason)
+        elif self.isEnabled() and self.close_btn.isEnabled() and not self.close_btn.isHidden():
+            self.close_btn.setFocus(Qt.OtherFocusReason)
+
+    def _restore_previous_focus(self):
+        ref = self._previous_focus_ref
+        self._previous_focus_ref = None
+        if ref is None:
+            return
+        prev = ref()
+        if prev is None:
+            return
+        try:
+            if (
+                prev is not self
+                and not self.isAncestorOf(prev)
+                and prev.isEnabled()
+                and prev.isVisible()
+                and prev.window() is self.window()
+            ):
+                prev.setFocus(Qt.OtherFocusReason)
+        except RuntimeError:
+            pass
+
+    def focusNextPrevChild(self, next: bool) -> bool:
+        if self.is_visible:
+            candidates = self._focusable_descendants()
+            if candidates:
+                cur = QApplication.focusWidget()
+                if cur in candidates:
+                    idx = candidates.index(cur)
+                    target = candidates[(idx + (1 if next else -1)) % len(candidates)]
+                else:
+                    target = candidates[0] if next else candidates[-1]
+                target.setFocus(Qt.TabFocusReason if next else Qt.BacktabFocusReason)
+                return True
+        return super().focusNextPrevChild(next)
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape and self.is_visible and self.isEnabled():
+            self.hide_drawer()
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
     def set_title(self, title: str):
         self.title_label.setText(title)
+        self.setAccessibleName(title)
 
     def _apply_size_constraints(self, size: int):
         """只固定滑动方向尺寸，另一方向跟随父容器"""
@@ -223,7 +321,7 @@ class Drawer(QFrame):
             return QRect(0, container_rect.height() - h, container_rect.width(), h)
         return QRect()
 
-    def show_drawer(self, size: int = 300):
+    def show_drawer(self, size: int = 300, _previous_focus_ref=None):
         """ 显示抽屉
         
         :param size: 宽度（左右抽屉）或高度（顶底抽屉）
@@ -231,38 +329,59 @@ class Drawer(QFrame):
         if self.is_visible:
             return
             
+        self._capture_previous_focus(_previous_focus_ref)
         self._stop_animation()
         self.is_visible = True
         self.raise_()
         
         # 只固定滑动方向尺寸，另一方向跟随容器
         self._apply_size_constraints(size)
+
+        duration = motionDuration(MotionToken.DRAWER, widget=self)
+        if duration <= 0:
+            self.setGeometry(self._get_target_rect())
+            self.show()
+            self._focus_initial_widget()
+            return
             
         # 设置初始位置并显示
         self.setGeometry(self._get_initial_rect())
         self.show()
+        self._focus_initial_widget()
         
         # 动画
         self._anim_mode = "show"
         self.anim = QPropertyAnimation(self, b"geometry", self)
-        self.anim.setDuration(250)
+        self.anim.setDuration(duration)
         self.anim.setEasingCurve(QEasingCurve.OutQuart)
         self.anim.setStartValue(self._get_initial_rect())
         self.anim.setEndValue(self._get_target_rect())
         self.anim.finished.connect(self._on_show_finished)
         self.anim.start()
 
-    def hide_drawer(self):
+    def hide_drawer(self, _restore_focus: bool = True):
         """ 隐藏抽屉 """
         if not self.is_visible:
             return
             
         self._stop_animation()
         self.is_visible = False
+
+        duration = motionDuration(MotionToken.DRAWER, widget=self)
+        if duration <= 0:
+            self.setGeometry(self._get_initial_rect())
+            self.hide()
+            if isinstance(self.parent_container, DrawerWindow):
+                self.parent_container._on_drawer_closed(self)
+            if _restore_focus:
+                self._restore_previous_focus()
+            else:
+                self._previous_focus_ref = None
+            return
         
         self._anim_mode = "hide"
         self.anim = QPropertyAnimation(self, b"geometry", self)
-        self.anim.setDuration(250)
+        self.anim.setDuration(duration)
         self.anim.setEasingCurve(QEasingCurve.InQuart)
         self.anim.setStartValue(self.geometry())
         self.anim.setEndValue(self._get_initial_rect())
@@ -272,6 +391,11 @@ class Drawer(QFrame):
         # 通知父容器隐藏遮罩
         if isinstance(self.parent_container, DrawerWindow):
             self.parent_container._on_drawer_closed(self)
+
+        if _restore_focus:
+            self._restore_previous_focus()
+        else:
+            self._previous_focus_ref = None
 
     def _on_show_finished(self):
         self._anim_mode = None
@@ -348,18 +472,38 @@ class DrawerWindow(QWidget):
         
         # 遮罩层
         self.mask = QFrame(self)
-        self.mask.setStyleSheet("background: rgba(0, 0, 0, 0.3);")
         self.mask.hide()
         self.mask.installEventFilter(self)
+        self._apply_mask_style()
         
         # 记录当前激活的抽屉
         self.active_drawer = None
+        designTokens.subscribe(self, self._apply_mask_style)
+
+    def _apply_mask_style(self):
+        mask_bg = colorToQss(semanticColor(SemanticColor.BG_MASK, widget=self.mask))
+        self.mask.setStyleSheet(f"background: {mask_bg};")
 
     def eventFilter(self, obj, event):
         if obj == self.mask and event.type() == QEvent.MouseButtonPress:
             self.hide_all_drawers()
             return True
+        if obj == self.mask and event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
+            self.hide_all_drawers()
+            return True
         return super().eventFilter(obj, event)
+
+    def keyPressEvent(self, event):
+        if (
+            event.key() == Qt.Key_Escape
+            and self.active_drawer is not None
+            and self.active_drawer.is_visible
+            and self.active_drawer.isEnabled()
+        ):
+            self.active_drawer.hide_drawer()
+            event.accept()
+            return
+        super().keyPressEvent(event)
         
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -376,9 +520,11 @@ class DrawerWindow(QWidget):
         :param size: 抽屉尺寸（宽或高）
         :param title: 抽屉标题
         """
-        # 如果方向不同，关闭当前激活的抽屉
+        inherited_focus_ref = None
+        # 如果方向不同，关闭当前激活的抽屉并保留最初的触发焦点
         if self.active_drawer and self.active_drawer.direction != direction:
-            self.active_drawer.hide_drawer()
+            inherited_focus_ref = self.active_drawer._previous_focus_ref
+            self.active_drawer.hide_drawer(_restore_focus=False)
             
         drawer = None
         if direction == "left":
@@ -397,16 +543,17 @@ class DrawerWindow(QWidget):
                 
             self.mask.raise_()
             self.mask.show()
-            drawer.show_drawer(size)
+            drawer.show_drawer(size, _previous_focus_ref=inherited_focus_ref)
 
     def hide_all_drawers(self):
         if self.active_drawer:
             self.active_drawer.hide_drawer()
 
     def _on_drawer_closed(self, drawer):
-        # 抽屉关闭时隐藏遮罩
-        self.mask.hide()
-        self.active_drawer = None
+        # 仅在当前激活抽屉关闭时隐藏遮罩，避免切换抽屉时跨实例干扰
+        if self.active_drawer is drawer:
+            self.mask.hide()
+            self.active_drawer = None
 
     def set_central_widget(self, widget: QWidget):
         """ 设置中心内容组件 """

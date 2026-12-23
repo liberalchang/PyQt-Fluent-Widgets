@@ -7,7 +7,15 @@ from PySide6.QtGui import QFont, QPainter, QColor, QIcon, QPen, QAccessible
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QAccessibleWidget
 
 from ...common.config import isDarkTheme
-from ...common.font import setFont
+from ...common.design_tokens import (
+    MotionToken,
+    SemanticColor,
+    designMetric,
+    designTokens,
+    motionDuration,
+    semanticColor,
+)
+from ...common.font import getFont, setFont
 from ...common.color import autoFallbackThemeColor
 from ...common.icon import drawIcon, FluentIconBase, toQIcon
 from ...common.icon import FluentIcon as FIF
@@ -77,7 +85,7 @@ class TopNavigationToolTipFilter(ToolTipFilter):
         if not parent:
             return False
         if isinstance(parent, TopNavigationBarPushButton):
-            return (not parent.isTextVisible()) or parent._hasExplicitToolTip
+            return (not parent.isTextVisible()) or parent._hasExplicitToolTip or parent._isTextElided
         return super()._canShowToolTip()
 
 
@@ -91,6 +99,10 @@ class TopNavigationBarPushButton(NavigationPushButton):
         self._isTextVisible = True
         self._hasExplicitToolTip = False
         self._hasExplicitAccessibleName = False
+        self._hasExplicitFont = False
+        self._hasExplicitSelectedColor = False
+        self._isTextElided = False
+        self._itemStyle = "card"
         self._navBarRef = None
         self.lightSelectedColor = QColor()
         self.darkSelectedColor = QColor()
@@ -100,8 +112,55 @@ class TopNavigationBarPushButton(NavigationPushButton):
         super().setToolTip(text)
         self.installEventFilter(TopNavigationToolTipFilter(self, 700))
 
+        self._applyDesignTokens()
+        designTokens.subscribe(self, self._onDesignTokensChanged)
+
+    def _onDesignTokensChanged(self):
+        self._applyDesignTokens()
+
+    def _applyDesignTokens(self):
+        if not self._hasExplicitFont:
+            fontSize = designMetric("navFontSize", widget=self, default=12)
+            super().setFont(getFont(fontSize))
         self._updateSize()
-        setFont(self, 12)
+        self.update()
+
+    def setFont(self, font: QFont):
+        if not hasattr(self, '_isTextVisible'):
+            super().setFont(font)
+            return
+        self._hasExplicitFont = True
+        super().setFont(font)
+        self._updateSize()
+        self.update()
+
+    def setItemStyle(self, style: str):
+        if style not in ("card", "light"):
+            raise ValueError(f"Unsupported item style: {style!r}, expected 'card' or 'light'")
+        if self._itemStyle == style:
+            return
+        self._itemStyle = style
+        self.update()
+
+    def itemStyle(self) -> str:
+        return self._itemStyle
+
+    def _effectiveSelectedColor(self) -> QColor:
+        explicit = self.darkSelectedColor if isDarkTheme() else self.lightSelectedColor
+        if self._hasExplicitSelectedColor and explicit.isValid():
+            return explicit
+        return semanticColor(SemanticColor.ACCENT, widget=self)
+
+    def _effectiveFocusColor(self) -> QColor:
+        # Respect explicit local/global FOCUS_RING override first, then button selected color, else theme focus ring
+        explicit = self.darkSelectedColor if isDarkTheme() else self.lightSelectedColor
+        default_focus = SemanticColor.FOCUS_RING.color()
+        resolved_focus = semanticColor(SemanticColor.FOCUS_RING, widget=self)
+        if resolved_focus != default_focus:
+            return resolved_focus
+        if self._hasExplicitSelectedColor and explicit.isValid():
+            return explicit
+        return resolved_focus
 
     def _setNavBar(self, navBar: 'TopNavigationBar'):
         self._navBarRef = weakref.ref(navBar) if navBar is not None else None
@@ -120,6 +179,9 @@ class TopNavigationBarPushButton(NavigationPushButton):
     def setSelectedColor(self, light, dark):
         self.lightSelectedColor = QColor(light)
         self.darkSelectedColor = QColor(dark)
+        self._hasExplicitSelectedColor = (
+            self.lightSelectedColor.isValid() or self.darkSelectedColor.isValid()
+        )
         self.update()
 
     def selectedIcon(self):
@@ -150,21 +212,30 @@ class TopNavigationBarPushButton(NavigationPushButton):
         return self._isTextVisible
 
     def _updateSize(self):
-        """ Update button size based on text visibility """
+        """ Update button size based on text visibility and density tokens """
+        height = designMetric("navItemHeight", widget=self, default=48)
         if self._isTextVisible:
-            # Calculate width based on text length
-            textWidth = self.fontMetrics().boundingRect(self.text()).width()
-            width = max(80, min(150, 48 + textWidth + 20))
-            self.setFixedSize(width, 48)
+            iconPadL = designMetric("navIconPaddingLeft", widget=self, default=16)
+            iconSize = designMetric("navIconSize", widget=self, default=20)
+            gap = designMetric("navIconTextGap", widget=self, default=8)
+            textPadR = designMetric("navTextPaddingRight", widget=self, default=16)
+            minW = designMetric("navItemMinWidth", widget=self, default=80)
+            maxW = designMetric("navItemMaxWidth", widget=self, default=240)
+            textWidth = self.fontMetrics().horizontalAdvance(self.text())
+            width = max(minW, min(maxW, iconPadL + iconSize + gap + textWidth + textPadR))
+            self.setFixedSize(width, height)
+            self._isTextElided = (iconPadL + iconSize + gap + textWidth + textPadR) > width
         else:
-            # Icon only mode
-            self.setFixedSize(60, 48)
+            iconOnlyW = designMetric("navIconOnlyWidth", widget=self, default=60)
+            self.setFixedSize(iconOnlyW, height)
+            self._isTextElided = False
 
     def indicatorRect(self):
         """ Get the indicator geometry (bottom center) """
+        indH = designMetric("navIndicatorHeight", widget=self, default=3)
         width = int(self.width() * 0.6)
         x = (self.width() - width) / 2
-        return QRectF(x, self.height() - 3, width, 3)
+        return QRectF(x, self.height() - indH, width, indH)
 
     def focusInEvent(self, e):
         super().focusInEvent(e)
@@ -179,7 +250,9 @@ class TopNavigationBarPushButton(NavigationPushButton):
 
     def changeEvent(self, e):
         super().changeEvent(e)
-        if e.type() == QEvent.EnabledChange:
+        if e.type() == QEvent.ParentChange and hasattr(self, '_isTextVisible'):
+            self._applyDesignTokens()
+        elif e.type() == QEvent.EnabledChange:
             navBar = self._navBar()
             if navBar is not None:
                 navBar._updateFocusStops()
@@ -225,30 +298,45 @@ class TopNavigationBarPushButton(NavigationPushButton):
         if not self.hasFocus():
             return
         painter.save()
-        color = autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor)
-        painter.setPen(QPen(color, 2))
+        color = self._effectiveFocusColor()
+        ringW = designMetric("focusRingWidth", widget=self, default=2)
+        radius = designMetric("navItemRadius", widget=self, default=5)
+        painter.setPen(QPen(color, ringW))
         painter.setBrush(Qt.NoBrush)
-        painter.drawRoundedRect(QRectF(self.rect()).adjusted(2, 2, -2, -2), 5, 5)
+        inset = max(1.0, ringW / 2.0 + 0.5)
+        painter.drawRoundedRect(QRectF(self.rect()).adjusted(inset, inset, -inset, -inset), radius, radius)
         painter.restore()
 
     def _drawBackground(self, painter: QPainter):
+        radius = designMetric("navItemRadius", widget=self, default=5)
         if self.isSelected or self.isAboutSelected:
-            painter.setBrush(QColor(255, 255, 255, 42) if isDarkTheme() else Qt.white)
-            painter.drawRoundedRect(self.rect(), 5, 5)
+            if self._itemStyle == "light":
+                if self.isPressed or self.isEnter:
+                    bg = semanticColor(
+                        SemanticColor.BG_HOVER if self.isEnter else SemanticColor.BG_PRESSED,
+                        widget=self,
+                    )
+                    painter.setBrush(bg)
+                    painter.drawRoundedRect(self.rect(), radius, radius)
+            else:
+                painter.setBrush(semanticColor(SemanticColor.BG_SELECTED, widget=self))
+                painter.drawRoundedRect(self.rect(), radius, radius)
 
             # Draw indicator at bottom
             if not self.isAboutSelected:
-                painter.setBrush(autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor))
-                if not self.isPressed:
-                    painter.drawRoundedRect(self.indicatorRect(), 1.5, 1.5)
-                else:
-                    rect = self.indicatorRect()
-                    painter.drawRoundedRect(rect.adjusted(0, 2, 0, 0), 1.5, 1.5)
+                indH = designMetric("navIndicatorHeight", widget=self, default=3)
+                painter.setBrush(self._effectiveSelectedColor())
+                indRect = self.indicatorRect()
+                if self.isPressed:
+                    indRect = indRect.adjusted(0, min(2, indH - 1), 0, 0)
+                painter.drawRoundedRect(indRect, indH / 2.0, indH / 2.0)
         elif self.isPressed or self.isEnter:
-            c = 255 if isDarkTheme() else 0
-            alpha = 9 if self.isEnter else 6
-            painter.setBrush(QColor(c, c, c, alpha))
-            painter.drawRoundedRect(self.rect(), 5, 5)
+            bg = semanticColor(
+                SemanticColor.BG_HOVER if self.isEnter else SemanticColor.BG_PRESSED,
+                widget=self,
+            )
+            painter.setBrush(bg)
+            painter.drawRoundedRect(self.rect(), radius, radius)
 
     def _drawIcon(self, painter: QPainter):
         if (self.isPressed or not self.isEnter) and not (self.isSelected or self.isAboutSelected):
@@ -256,19 +344,20 @@ class TopNavigationBarPushButton(NavigationPushButton):
         if not self.isEnabled():
             painter.setOpacity(0.4)
 
+        iconSize = designMetric("navIconSize", widget=self, default=20)
         # Icon position: left side, vertically centered
         if self._isTextVisible:
-            iconX = 16
+            iconX = designMetric("navIconPaddingLeft", widget=self, default=16)
         else:
-            iconX = (self.width() - 20) / 2
+            iconX = (self.width() - iconSize) / 2
 
-        iconY = (self.height() - 20) / 2
-        rect = QRectF(iconX, iconY, 20, 20)
+        iconY = (self.height() - iconSize) / 2
+        rect = QRectF(iconX, iconY, iconSize, iconSize)
 
         selectedIcon = self._selectedIcon or self._icon
 
         if isinstance(selectedIcon, FluentIconBase) and (self.isSelected or self.isAboutSelected):
-            color = autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor)
+            color = self._effectiveSelectedColor()
             selectedIcon.render(painter, rect, fill=color.name())
         elif self.isSelected or self.isAboutSelected:
             drawIcon(selectedIcon, painter, rect)
@@ -279,16 +368,30 @@ class TopNavigationBarPushButton(NavigationPushButton):
         if not self._isTextVisible:
             return
 
-        if self.isSelected or self.isAboutSelected:
-            painter.setPen(autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor))
+        if not self.isEnabled():
+            painter.setPen(semanticColor(SemanticColor.TEXT_DISABLED, widget=self))
+        elif self.isSelected or self.isAboutSelected:
+            painter.setPen(self._effectiveSelectedColor())
         else:
-            painter.setPen(Qt.white if isDarkTheme() else Qt.black)
+            painter.setPen(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
 
         painter.setFont(self.font())
-        # Text position: right of icon
-        textX = 44
-        rect = QRect(textX, 0, self.width() - textX, self.height())
-        painter.drawText(rect, Qt.AlignLeft | Qt.AlignVCenter, self.text())
+        iconPadL = designMetric("navIconPaddingLeft", widget=self, default=16)
+        iconSize = designMetric("navIconSize", widget=self, default=20)
+        gap = designMetric("navIconTextGap", widget=self, default=8)
+        textPadR = designMetric("navTextPaddingRight", widget=self, default=16)
+        textX = iconPadL + iconSize + gap
+        availW = max(0, self.width() - textX - max(4, textPadR // 2))
+        rect = QRect(textX, 0, availW, self.height())
+        fm = painter.fontMetrics()
+        raw_text = self.text()
+        if fm.horizontalAdvance(raw_text) > availW:
+            draw_text = fm.elidedText(raw_text, Qt.ElideRight, availW)
+            self._isTextElided = True
+        else:
+            draw_text = raw_text
+            self._isTextElided = False
+        painter.drawText(rect, Qt.AlignLeft | Qt.AlignVCenter, draw_text)
 
     def setText(self, text: str):
         super().setText(text)
@@ -321,6 +424,8 @@ class TopNavigationBar(QWidget):
         self._textShowWidth = 1200
         self._isTextVisible = True
         self._isReturnButtonVisible = showReturnButton
+        self._itemStyle = "card"
+        self._hasExplicitSelectedColor = False
 
         self.lightSelectedColor = QColor()
         self.darkSelectedColor = QColor()
@@ -340,9 +445,10 @@ class TopNavigationBar(QWidget):
         self._stackedWidget = None  # Reference to external stacked widget
 
         self.__initWidget()
+        designTokens.subscribe(self, self._onDesignTokensChanged)
 
     def __initWidget(self):
-        self.setFixedHeight(56)
+        self.setFixedHeight(designMetric("navBarHeight", widget=self, default=56))
         self.setAttribute(Qt.WA_StyledBackground)
         self.window().installEventFilter(self)
 
@@ -370,8 +476,51 @@ class TopNavigationBar(QWidget):
         FluentStyleSheet.NAVIGATION_INTERFACE.apply(self)
         FluentStyleSheet.NAVIGATION_INTERFACE.apply(self.scrollWidget)
         self.__initLayout()
+        self._applyDesignTokens()
 
         self.indicator.aniFinished.connect(self._onIndicatorAniFinished)
+
+    def _onDesignTokensChanged(self):
+        self._applyDesignTokens()
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() == QEvent.ParentChange and hasattr(self, 'scrollArea'):
+            self._applyDesignTokens()
+
+    def _applyDesignTokens(self):
+        navBarHeight = designMetric("navBarHeight", widget=self, default=56)
+        itemGap = designMetric("navItemGap", widget=self, default=4)
+        itemHeight = designMetric("navItemHeight", widget=self, default=48)
+        retW = designMetric("navReturnButtonWidth", widget=self, default=40)
+
+        self.setFixedHeight(navBarHeight)
+        self.hBoxLayout.setSpacing(itemGap)
+        self.leftLayout.setSpacing(itemGap)
+        self.rightLayout.setSpacing(itemGap)
+        self.scrollLayout.setSpacing(itemGap)
+        self.returnButton.setFixedSize(retW, max(28, itemHeight - 4))
+
+        for btn in self.buttons():
+            btn._applyDesignTokens()
+
+        if self.indicator.isVisible() or self.indicator.scaleSlideAni.state():
+            if not self.isIndicatorAnimationEnabled() or motionDuration(MotionToken.INDICATOR, widget=self) <= 0:
+                self._stopIndicatorAnimation()
+
+        self._updateFocusStops()
+        self.update()
+
+    def setItemStyle(self, style: str):
+        """Set navigation button visual style: 'card' (default) or 'light'."""
+        if style not in ("card", "light"):
+            raise ValueError(f"Unsupported item style: {style!r}, expected 'card' or 'light'")
+        self._itemStyle = style
+        for btn in self.buttons():
+            btn.setItemStyle(style)
+
+    def itemStyle(self) -> str:
+        return self._itemStyle
 
     def __initLayout(self):
         self.hBoxLayout.setContentsMargins(5, 0, 5, 0)
@@ -483,7 +632,9 @@ class TopNavigationBar(QWidget):
             return
 
         w = TopNavigationBarPushButton(icon, text, selectable, selectedIcon, self)
-        w.setSelectedColor(self.lightSelectedColor, self.darkSelectedColor)
+        w.setItemStyle(self._itemStyle)
+        if self._hasExplicitSelectedColor:
+            w.setSelectedColor(self.lightSelectedColor, self.darkSelectedColor)
         w.setTextVisible(self._isTextVisible)
         w._setNavBar(self)
         self.insertWidget(index, routeKey, w, onClick, position)
@@ -622,6 +773,10 @@ class TopNavigationBar(QWidget):
             return
 
         widget = self.items.pop(routeKey)
+        try:
+            widget.clicked.disconnect(self._onWidgetClicked)
+        except (RuntimeError, TypeError):
+            pass
         if isinstance(widget, TopNavigationBarPushButton):
             widget._setNavBar(None)
         if self._currentRouteKey == routeKey:
@@ -654,9 +809,11 @@ class TopNavigationBar(QWidget):
         if self._stackedWidget:
             self.history.push(self._stackedWidget, routeKey)
 
-        # Early return if indicator is not enabled or previous selected item is None
-        if not self.isIndicatorAnimationEnabled() or prevItem is None:
+        # Early return if indicator animation is disabled, reduced motion is on, or previous selected item is None
+        duration = motionDuration(MotionToken.INDICATOR, widget=self)
+        if not self.isIndicatorAnimationEnabled() or duration <= 0 or prevItem is None:
             for k, widget in self.items.items():
+                widget.setAboutSelected(False)
                 widget.setSelected(k == routeKey)
             self._updateFocusStops()
             return
@@ -671,8 +828,12 @@ class TopNavigationBar(QWidget):
         newItem.setAboutSelected(True)
         self._updateFocusStops()
         self.indicator.raise_()
-        self.indicator.setIndicatorColor(newItem.lightIndicatorColor, newItem.darkIndicatorColor)
-        self.indicator.startAnimation(preIndicatorRect, newIndicatorRect)
+        if isinstance(newItem, TopNavigationBarPushButton):
+            indColor = newItem._effectiveSelectedColor()
+            self.indicator.setIndicatorColor(indColor, indColor)
+        else:
+            self.indicator.setIndicatorColor(newItem.lightIndicatorColor, newItem.darkIndicatorColor)
+        self.indicator.startAnimation(preIndicatorRect, newIndicatorRect, duration=duration)
 
     def setFont(self, font: QFont):
         """ Set the font of navigation item """
@@ -697,6 +858,9 @@ class TopNavigationBar(QWidget):
         """ Set the selected color of all items """
         self.lightSelectedColor = QColor(light)
         self.darkSelectedColor = QColor(dark)
+        self._hasExplicitSelectedColor = (
+            self.lightSelectedColor.isValid() or self.darkSelectedColor.isValid()
+        )
         for button in self.buttons():
             button.setSelectedColor(self.lightSelectedColor, self.darkSelectedColor)
 
@@ -759,10 +923,12 @@ class TopNavigationBar(QWidget):
 
     def setIndicatorAnimationEnabled(self, isEnabled: bool):
         self._isIndicatorAnimationEnabled = isEnabled
+        if not isEnabled:
+            self._stopIndicatorAnimation()
 
     def _onWidgetClicked(self):
         widget = self.sender()  # type: NavigationWidget
-        if widget.isSelectable:
+        if widget is not None and widget.isEnabled() and widget.isSelectable:
             self.setCurrentItem(widget.property('routeKey'))
 
     def _getIndicatorRect(self, item: NavigationWidget):
@@ -774,9 +940,6 @@ class TopNavigationBar(QWidget):
         return rect.translated(pos)
 
     def _stopIndicatorAnimation(self):
-        if not self.isIndicatorAnimationEnabled():
-            return
-
         self.indicator.stopAnimation()
         self._onIndicatorAniFinished()
 

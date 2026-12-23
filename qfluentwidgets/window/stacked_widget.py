@@ -2,6 +2,7 @@
 from PySide6.QtCore import Qt, Signal, QEasingCurve
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QAbstractScrollArea
 
+from ..common.design_tokens import MotionToken, designTokens, motionDuration
 from ..components.widgets.stacked_widget import PopUpAniStackedWidget
 
 
@@ -21,6 +22,11 @@ class StackedWidget(QFrame):
 
         self.view.currentChanged.connect(self.currentChanged)
         self.setAttribute(Qt.WA_StyledBackground)
+        designTokens.subscribe(self, self._onDesignTokensChanged)
+
+    def _onDesignTokensChanged(self):
+        if motionDuration(MotionToken.PAGE, widget=self) <= 0 and self.view._ani is not None:
+            self.view.finishAnimation()
 
     def isAnimationEnabled(self) -> bool:
         return self.view.isAnimationEnabled
@@ -44,11 +50,12 @@ class StackedWidget(QFrame):
         if isinstance(widget, QAbstractScrollArea):
             widget.verticalScrollBar().setValue(0)
 
+        duration = motionDuration(MotionToken.PAGE, widget=self)
         if not popOut:
-            self.view.setCurrentWidget(widget, duration=300)
+            self.view.setCurrentWidget(widget, duration=duration)
         else:
             self.view.setCurrentWidget(
-                widget, True, False, 300, QEasingCurve.Type.InQuad)
+                widget, True, False, duration, QEasingCurve.Type.InQuad)
 
     def setCurrentIndex(self, index, popOut=True):
         self.setCurrentWidget(self.view.widget(index), popOut)
