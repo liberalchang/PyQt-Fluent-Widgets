@@ -591,16 +591,26 @@ measure.add_point((3, 4, 0))
         "module": "qfluentwidgets.components.charts",
         "importPath": "from qfluentwidgets.components.charts import EChartsWidget, ChartManager",
         "signature": "EChartsWidget(parent=None) / ChartManager()",
-        "methods": "setOption(opt), register_chart(id, chart), unregister_chart(id), reload_chart(id)",
-        "signals": "chartClicked(dict), pageReloaded()",
+        "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
+        "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)",
         "previewFactory": "echarts_chart",
         "screenshot": "assets/liber/echarts-chart.png",
         "keywords": "charts echarts webengine chartmanager 图表 可视化",
-        "code": """from qfluentwidgets.components.charts import EChartsWidget, ChartManager
+        "code": """# 需要可选依赖：PySide6-WebEngine 与 numpy
+from qfluentwidgets.components.charts import EChartsWidget, ChartManager
+
+config = {
+    "title": {"text": "示例柱状图"},
+    "tooltip": {"trigger": "axis"},
+    "xAxis": {"type": "category", "data": ["M3", "M4", "M5", "M6", "M7", "M8", "M9"]},
+    "yAxis": {"type": "value"},
+    "series": [{"name": "用例数", "type": "bar", "data": [52, 70, 90, 103, 118, 122, 134]}],
+}
 
 manager = ChartManager()
 chart = EChartsWidget()
-manager.register_chart("demo", chart)
+manager.register_chart("demo", chart, config)
+chart.setOption(config)
 """,
     },
     # ---------------- AI ----------------
