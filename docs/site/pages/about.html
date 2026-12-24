@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目简介 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets 的 PySide6 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 项目简介, 快速入门">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/about.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="项目简介 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets 的 PySide6 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/about.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="项目简介 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets 的 PySide6 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"项目简介 | PySide6-Fluent-Widgets-Liber 文档","description":"PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets 的 PySide6 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/about.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/about">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/about">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html" aria-current="page" class="is-active">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">快速入门</p>
+      <h1>项目简介</h1>
+      <p><code>PySide6-Fluent-Widgets-Liber</code> 是基于上游 <code>PyQt-Fluent-Widgets</code> 的 <code>PySide6</code> 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序表格、增强命令栏、工具面板、分割器与扩展颜色选择器。</p>
+      <blockquote class="seo-callout">分发包名使用 <code>PySide6-Fluent-Widgets-Liber</code> 以区分官方 PyPI 包，Python 导入包名仍为 <code>qfluentwidgets</code>。切勿与官方 <code>PySide6-Fluent-Widgets</code> 混装；另外当前 <code>1.11.3.post1</code> 导入顶层包时会加载 <code>components.vispy</code>，新环境精简安装需补装 <code>numpy</code>。</blockquote>
+      <section id="highlights" class="seo-section">
+<h2>核心能力</h2>
+<ul><li>统一 Fluent Design 视觉与主题体系：内置 <code>Theme.LIGHT</code>、<code>Theme.DARK</code> 与 <code>Theme.AUTO</code>，一行 <code>setTheme()</code> 与 <code>setThemeColor()</code> 切换。</li><li>工程可视化扩展：<code>VispyWidget2D</code>、<code>VispyWidget3D</code>、<code>InteractiveDrawingWidget</code> 与 <code>EChartsWidget</code>（含 <code>ChartManager</code> 及 10+ 类预设图表）。</li><li>双栈聊天组件：WebEngine 驱动的 <code>StreamingChatView</code>（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 <code>ChatConversationView</code>。</li><li>窗口与布局增强：<code>TopNavigationFluentWindow</code>、<code>DrawerWindow</code>、<code>FluentHybridWindow</code>、<code>FluentSplitter</code>、<code>DragOnlySplitter</code>、<code>MenuBar</code>。</li><li>高频交互升级：<code>SortableTableWidget</code>、<code>MovableCommandBar</code>、<code>ResponsiveCommandBar</code>、<code>VerticalToolPanel</code>、<code>LabelLineEdit</code>、<code>ToolTipSlider</code>。</li></ul>
+</section>
+      <section id="repos" class="seo-section">
+<h2>仓库与资源</h2>
+<div class="table-wrap"><table><thead><tr><th>用途</th><th>地址或说明</th></tr></thead><tbody><tr><td>维护仓库（PySide6）</td><td>https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6</td></tr><tr><td>在线文档站（GitHub Pages）</td><td>https://liberalchang.github.io/PyQt-Fluent-Widgets/</td></tr><tr><td>PyPI 页面</td><td>https://pypi.org/project/PySide6-Fluent-Widgets-Liber/</td></tr><tr><td>官方上游仓库</td><td>https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6</td></tr><tr><td>Gitee 旧存档</td><td>已停止维护，仅作历史存档</td></tr></tbody></table></div>
+</section>
+      <section id="license" class="seo-section">
+<h2>许可证与问题反馈</h2>
+<p>非商业用途遵循 GPLv3 许可证；商用授权请参考上游 QFluentWidgets 说明。上游版权归 zhiyiYo，本仓库二次开发部分由 liber 维护。</p>
+<p>反馈二开问题时，请附上操作系统、包版本（如 <code>1.11.3.post1</code>）、最小复现代码与步骤，联系 <code>changxianglong@outlook.com</code> 或提交 GitHub Issue。</p>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div></div>
+        <div><a href="./quick-start.html">下一页：快速使用</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

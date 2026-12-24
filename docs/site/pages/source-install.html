@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>源码安装 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 源码安装, 快速入门">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/source-install.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="源码安装 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/source-install.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="源码安装 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"源码安装 | PySide6-Fluent-Widgets-Liber 文档","description":"需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/source-install.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/source-install">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/source-install">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html" aria-current="page" class="is-active">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">快速入门</p>
+      <h1>源码安装</h1>
+      <p>需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 <code>.venv</code>。</p>
+      <section id="clone-venv" class="seo-section">
+<h2>克隆仓库与创建 .venv</h2>
+<p>项目维护分支为 <code>PySide6</code>，推荐 Python 3.11+。本项目不再使用 conda，统一使用 <code>.venv</code>。</p>
+<p class="seo-muted">准备开发虚拟环境</p>
+<pre class="seo-code"><code>git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+cd PyQt-Fluent-Widgets
+
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip setuptools wheel
+pip install -r requirements.txt</code></pre>
+</section>
+      <section id="editable" class="seo-section">
+<h2>可编辑安装</h2>
+<h3>精简可编辑</h3>
+<p>前提：已安装 <code>requirements.txt</code>（会拉入 <code>scipy</code>/<code>numpy</code>）；否则请补装 <code>numpy</code>。</p>
+<pre class="seo-code"><code>pip install -e .</code></pre>
+<h3>完整可编辑 [full]</h3>
+<p>同步安装 <code>vispy</code>、<code>numpy</code>、<code>scipy</code>、<code>pillow</code>、<code>colorthief</code> 与 <code>PyOpenGL</code>。</p>
+<pre class="seo-code"><code>pip install -e &quot;.[full]&quot;</code></pre>
+<p class="seo-muted">核对安装来源与版本</p>
+<pre class="seo-code"><code>python -c &quot;import qfluentwidgets as q; print(q.__version__, q.__file__)&quot;</code></pre>
+<p>安装后建议在仓库外目录运行一次导入检查，确认实际生效的包路径与版本号：</p>
+</section>
+      <section id="wheel" class="seo-section">
+<h2>构建本地 Wheel</h2>
+<p>Windows PowerShell 不会替 <code>pip</code> 展开字面量通配符 <code>*</code>。以下脚本先校验存在唯一 wheel 文件，再卸载旧包并安装新包，避免卸载后安装失败：</p>
+<blockquote class="seo-callout">Windows 长路径提示：<code>qfluentwidgets/components/chat_web/web/vendor/katex/fonts/</code> 下包含较长文件名。直接运行 <code>python -m build</code> 在临时解压 sdist 时可能触发 WinError 206，建议始终显式加上 <code>--sdist --wheel</code>。</blockquote>
+<p class="seo-muted">PEP 517 打包与安全安装（PowerShell）</p>
+<pre class="seo-code"><code>pip install -U build wheel twine
+python -m build --sdist --wheel
+
+$wheels = @(Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
+if ($wheels.Count -ne 1) { throw &quot;期望唯一 wheel，实际找到 $($wheels.Count) 个&quot; }
+$whl = $wheels[0].FullName
+
+pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber
+pip install $whl numpy
+# 如需完整依赖：
+# pip install &quot;${whl}[full]&quot;</code></pre>
+</section>
+      <section id="examples" class="seo-section">
+<h2>运行示例与验证脚本</h2>
+<p class="seo-muted">运行 Gallery 与二开示例</p>
+<pre class="seo-code"><code>.venv\Scripts\activate
+# 官方 Gallery 示例
+cd examples\gallery
+python demo.py
+
+# 二开测试示例（详见 tests/TESTS_SUMMARY.md）
+cd ..\..
+python tests\test_sortable_table.py
+python tests\test_color_pickers.py
+python tests\test_command_bar_advanced.py</code></pre>
+</section>
+      <section id="publish" class="seo-section">
+<h2>发版校验与上传 PyPI</h2>
+<p>发版前需同步更新 <code>setup.py</code> 与 <code>qfluentwidgets/__init__.py</code> 中的 PEP 440 版本号（如 <code>1.11.3.post1</code>），并通过 <code>twine check --strict</code>：</p>
+<p class="seo-muted">校验并上传</p>
+<pre class="seo-code"><code>.\.venv\Scripts\twine.exe check --strict dist\*
+
+$env:TWINE_USERNAME = &quot;__token__&quot;
+$env:TWINE_PASSWORD = &quot;&lt;你的-PyPI-Token&gt;&quot;
+.\.venv\Scripts\twine.exe upload dist\*</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./quick-start.html">上一页：快速使用</a></div>
+        <div><a href="./differences.html">下一页：差异与覆盖清单</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

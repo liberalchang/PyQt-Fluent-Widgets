@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vispy 2D/3D 与交互绘图 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 visual_id / primitive_id。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, Vispy 2D/3D 与交互绘图, 图表与绘图, VispyWidget2D, VispyWidget3D, DrawingView / InteractiveDrawingWidget">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/vispy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="Vispy 2D/3D 与交互绘图 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 visual_id / primitive_id。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/vispy.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vispy 2D/3D 与交互绘图 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 visual_id / primitive_id。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Vispy 2D/3D 与交互绘图 | PySide6-Fluent-Widgets-Liber 文档","description":"基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 visual_id / primitive_id。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/vispy.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/vispy">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/vispy">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html" aria-current="page" class="is-active">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">图表与绘图</p>
+      <h1>Vispy 2D/3D 与交互绘图</h1>
+      <p>基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 <code>visual_id</code> / <code>primitive_id</code>。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.vispy</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget</code></pre>
+      <section id="VispyWidget2D" class="seo-widget">
+<h3>VispyWidget2D</h3>
+<p>封装 2D 网格、缩放平移相机与常见图元管理接口。</p>
+<div class="seo-images">
+<figure><img src="../assets/vispy-2d.png" alt="VispyWidget2D 曲线与散点实拍" loading="lazy">
+<figcaption>VispyWidget2D 曲线、散点与图形叠加</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VispyWidget2D, VISPY_AVAILABLE</code></td></tr><tr><th>构造签名</th><td><code>VispyWidget2D(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>set_theme(is_dark: bool)</code>、<code>add_line(pos, color=&quot;white&quot;, width=1.0) -&gt; str</code>、<code>add_markers(pos, colors=&quot;white&quot;, sizes=5.0, symbol=&quot;o&quot;) -&gt; str</code>、<code>add_rectangle</code>、<code>add_ellipse</code>、<code>add_polygon</code>、<code>add_image</code>、<code>add_text</code>、<code>remove_visual(id)</code>、<code>update_visual(id, ...)</code>、<code>clear_all()</code>、<code>auto_range()</code></td></tr><tr><th>常用信号</th><td><code>visualAdded(str)</code>、<code>visualRemoved(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import numpy as np
+from qfluentwidgets import VispyWidget2D, VISPY_AVAILABLE
+
+if VISPY_AVAILABLE:
+    w2d = VispyWidget2D()
+    x = np.linspace(0, 10, 200)
+    line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0))
+    w2d.auto_range()</code></pre>
+</section>
+      <section id="VispyWidget3D" class="seo-widget">
+<h3>VispyWidget3D</h3>
+<p>封装 3D 相机（默认 <code>turntable</code>）与点云、网格、曲面、体渲染能力。注意参数名为 <code>sizes</code>（复数）。</p>
+<div class="seo-images">
+<figure><img src="../assets/vispy-3d.png" alt="VispyWidget3D 点云与坐标系实拍" loading="lazy">
+<figcaption>VispyWidget3D 点云与 3D 坐标系</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VispyWidget3D</code></td></tr><tr><th>构造签名</th><td><code>VispyWidget3D(parent=None, camera_mode: str=&quot;turntable&quot;)</code></td></tr><tr><th>常用方法</th><td><code>add_points(xyz, colors=&quot;white&quot;, sizes=5.0, symbol=&quot;disc&quot;) -&gt; str</code>、<code>add_line3d</code>、<code>add_mesh</code>、<code>add_surface</code>、<code>add_volume</code>、<code>add_axes</code>、<code>add_gridlines</code>、<code>add_text3d</code>、<code>set_view</code>、<code>auto_range()</code></td></tr><tr><th>常用信号</th><td><code>visualAdded(str)</code>、<code>visualRemoved(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import numpy as np
+from qfluentwidgets import VispyWidget3D, VISPY_AVAILABLE
+
+if VISPY_AVAILABLE:
+    w3d = VispyWidget3D(camera_mode=&quot;turntable&quot;)
+    pts = np.random.normal(size=(800, 3))
+    pts_id = w3d.add_points(pts, sizes=4)
+    w3d.add_axes()
+    w3d.auto_range()</code></pre>
+</section>
+      <section id="InteractiveDrawingWidget" class="seo-widget">
+<h3>DrawingView / InteractiveDrawingWidget</h3>
+<p><code>InteractiveDrawingWidget</code> 是完整交互画布（含图层、选择、坐标换算与几何图元编辑）；<code>DrawingView</code> 在其外层封装了属性配置面板。</p>
+<div class="seo-images">
+<figure><img src="../assets/vispy-drawing.png" alt="InteractiveDrawingWidget 交互式绘图画布实拍" loading="lazy">
+<figcaption>InteractiveDrawingWidget 图元绘制与编辑</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager</code></td></tr><tr><th>构造签名</th><td><code>InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)</code></td></tr><tr><th>常用方法</th><td><code>addLine</code>、<code>addBezierCurve</code>、<code>addArc</code>、<code>addCircle(center, radius, style=None) -&gt; str</code>、<code>addRectangle(pos, size, style=None) -&gt; str</code>、<code>addPolygon</code>、<code>addMarkers</code>、<code>addImage</code>、<code>removePrimitive</code>、<code>updatePrimitive</code>、<code>clearAll</code></td></tr><tr><th>常用信号</th><td><code>primitiveAdded(str)</code>、<code>primitiveRemoved(str)</code>、<code>selectionChanged(list)</code>、<code>interactionModeChanged(InteractionMode)</code>、<code>primitiveMoved(list, float, float)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import InteractiveDrawingWidget, VISPY_AVAILABLE
+
+if VISPY_AVAILABLE:
+    canvas = InteractiveDrawingWidget(
+        scale_factor=1.0,
+        origin_offset=(0.0, 0.0),
+        grid_size=100.0,
+        grid_spacing=10.0
+    )
+    circle_id = canvas.addCircle(center=(0, 0), radius=15)
+    canvas.primitiveMoved.connect(lambda ids, dx, dy: print(&quot;moved:&quot;, ids, dx, dy))</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./color-pickers.html">上一页：扩展颜色选择器</a></div>
+        <div><a href="./echarts.html">下一页：ECharts 图表</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

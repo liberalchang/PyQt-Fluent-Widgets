@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>导航组件 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 导航组件, 窗口与导航, NavigationInterface / NavigationBar / NavigationPanel, Pivot / SegmentedWidget, BreadcrumbBar">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="导航组件 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="导航组件 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航组件 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/navigation-widgets">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/navigation-widgets">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html" aria-current="page" class="is-active">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">窗口与导航</p>
+      <h1>导航组件</h1>
+      <p>涵盖侧边导航核心（<code>NavigationInterface</code>、<code>NavigationBar</code>、<code>NavigationPanel</code>）以及页内 <code>Pivot</code>、<code>SegmentedWidget</code> 与 <code>BreadcrumbBar</code>。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.navigation</code></p>
+      <section id="NavigationInterface" class="seo-widget">
+<h3>NavigationInterface / NavigationBar / NavigationPanel</h3>
+<p><code>NavigationInterface</code> 与 <code>NavigationPanel</code> 是 <code>FluentWindow</code> 内部使用的可展开侧栏导航组件；<code>NavigationBar</code> 为 Store 风格紧凑竖向图标导航栏。</p>
+<div class="seo-images">
+<figure><img src="../assets/windows-nav-preview.png" alt="NavigationBar 与 NavigationInterface 真实预览" loading="lazy">
+<figcaption>左：紧凑 NavigationBar / 右：展开态 NavigationInterface（含 NavigationPanel）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationInterface, NavigationBar, NavigationPanel, NavigationItemPosition, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationInterface, NavigationBar, NavigationItemPosition, FluentIcon
+
+bar = NavigationBar()
+bar.addItem(&quot;home&quot;, FluentIcon.HOME, &quot;Home&quot;)
+bar.addItem(&quot;cfg&quot;, FluentIcon.SETTING, &quot;Settings&quot;, position=NavigationItemPosition.BOTTOM)
+bar.setCurrentItem(&quot;home&quot;)
+
+nav = NavigationInterface(showMenuButton=True, showReturnButton=True)
+nav.addItem(&quot;overview&quot;, FluentIcon.HOME, &quot;Overview&quot;)</code></pre>
+</section>
+      <section id="Pivot" class="seo-widget">
+<h3>Pivot / SegmentedWidget</h3>
+<p><code>Pivot</code> 为下划线式轻量导航；<code>SegmentedWidget</code> 为带滑块胶囊分段选择器（另有图标版 <code>SegmentedToolWidget</code>、<code>SegmentedToggleToolWidget</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-navigation.png" alt="Pivot 与 SegmentedWidget 预览" loading="lazy">
+<figcaption>上：Pivot 下划线导航 / 中：SegmentedWidget 分段器（下排为 TabBar / PipsPager）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import Pivot, SegmentedWidget, SegmentedToolWidget, SegmentedToggleToolWidget</code></td></tr><tr><th>常用方法</th><td><code>addItem(routeKey, text, onClick=None, icon=None)</code>、<code>setCurrentItem(routeKey)</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import Pivot, SegmentedWidget
+
+pivot = Pivot()
+pivot.addItem(&quot;overview&quot;, &quot;概览&quot;)
+pivot.addItem(&quot;api&quot;, &quot;API&quot;)
+pivot.setCurrentItem(&quot;overview&quot;)
+
+seg = SegmentedWidget()
+seg.addItem(&quot;day&quot;, &quot;按天&quot;)
+seg.addItem(&quot;week&quot;, &quot;按周&quot;)
+seg.setCurrentItem(&quot;week&quot;)</code></pre>
+</section>
+      <section id="BreadcrumbBar" class="seo-widget">
+<h3>BreadcrumbBar</h3>
+<p>层级路径面包屑，空间不足时自动折叠前置节点。</p>
+<div class="seo-images">
+<figure><img src="../assets/breadcrumb-preview.png" alt="BreadcrumbBar 真实面包屑预览" loading="lazy">
+<figcaption>BreadcrumbBar：Workspace &gt; Docs &gt; Widgets &gt; BreadcrumbBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import BreadcrumbBar</code></td></tr><tr><th>常用方法</th><td><code>addItem(routeKey, text)</code>、<code>setCurrentItem(routeKey)</code>、<code>clear()</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import BreadcrumbBar
+
+bc = BreadcrumbBar()
+bc.addItem(&quot;root&quot;, &quot;工作区&quot;)
+bc.addItem(&quot;docs&quot;, &quot;文档&quot;)
+bc.currentItemChanged.connect(lambda key: print(&quot;jump:&quot;, key))</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./windows.html">上一页：Fluent 窗口</a></div>
+        <div><a href="./feedback.html">下一页：消息条与徽标</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

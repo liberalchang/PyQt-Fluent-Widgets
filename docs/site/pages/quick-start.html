@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速使用 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 快速使用, 快速入门">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/quick-start.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="快速使用 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/quick-start.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="快速使用 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"快速使用 | PySide6-Fluent-Widgets-Liber 文档","description":"两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/quick-start.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/quick-start">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/quick-start">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html" aria-current="page" class="is-active">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">快速入门</p>
+      <h1>快速使用</h1>
+      <p>两步接入 <code>PySide6-Fluent-Widgets-Liber</code>：安装对应依赖，然后从 <code>qfluentwidgets</code> 或对应子包导入控件。</p>
+      <section id="pypi-install" class="seo-section">
+<h2>通过 PyPI 安装</h2>
+<p>当前已发布的 <code>1.11.3.post1</code> 在 <code>qfluentwidgets/__init__.py</code> 导入链中会直接加载 <code>components.vispy.vispy_canvas</code>（顶层 <code>import numpy</code>）。因此新环境精简安装需同时安装 <code>numpy</code>；如需 <code>AcrylicLabel</code> 或 <code>Vispy</code> 完整 2D/3D 绘图，请安装 <code>[full]</code>。</p>
+<blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Widgets</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Widgets</code> 再安装本包。</blockquote>
+<h3>精简版（含 numpy）</h3>
+<p>基础依赖：<code>PySide6</code>、<code>PySideSix-Frameless-Window&gt;=0.8.0</code>、<code>darkdetect</code>；当前版本还需补装 <code>numpy</code>。</p>
+<pre class="seo-code"><code>pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/</code></pre>
+<h3>完整版 [full]</h3>
+<p>额外依赖：<code>scipy</code>、<code>pillow</code>、<code>colorthief</code>、<code>PySide6-Addons</code>、<code>vispy&gt;=0.9.0</code>、<code>numpy&gt;=1.20.0</code>、<code>PyOpenGL&gt;=3.1.0</code>。</p>
+<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot; -i https://pypi.org/simple/</code></pre>
+</section>
+      <section id="import-rules" class="seo-section">
+<h2>导入路径约定</h2>
+<p>以下二开或可选依赖子包未在顶层 <code>qfluentwidgets/__init__.py</code> 自动导出，请按表显式导入：</p>
+<div class="table-wrap"><table><thead><tr><th>模块或能力</th><th>是否顶层导出</th><th>推荐导入路径</th></tr></thead><tbody><tr><td>官方通用控件、窗口、<code>Vispy</code>、<code>ChatConversationView</code></td><td>是</td><td><code>from qfluentwidgets import ...</code></td></tr><tr><td>流式对话（WebEngine）</td><td>否</td><td><code>from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE</code></td></tr><tr><td>ECharts 图表与管理</td><td>否</td><td><code>from qfluentwidgets.components.charts import EChartsWidget, register_chart</code></td></tr><tr><td>ECharts 严格生命周期容器</td><td>否</td><td><code>from qfluentwidgets.components.charts.echarts_widget_strict import EChartsWidgetStrict</code></td></tr><tr><td>QML Hybrid 混合窗口</td><td>否</td><td><code>from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen</code></td></tr><tr><td>命令栏 / 工具面板 View 封装</td><td>否</td><td><code>qfluentwidgets.components.widgets.command_bar_views</code> / <code>tool_panel_views</code></td></tr><tr><td>亚克力标签 <code>AcrylicLabel</code></td><td>否</td><td><code>from qfluentwidgets.components.widgets.acrylic_label import AcrylicLabel</code></td></tr><tr><td>亚克力材质 / 多媒体</td><td>否</td><td><code>qfluentwidgets.components.material</code> / <code>qfluentwidgets.multimedia</code></td></tr></tbody></table></div>
+</section>
+      <section id="minimal-app" class="seo-section">
+<h2>最小窗口示例</h2>
+<p>以下为完整可独立运行示例：创建带侧栏导航、主题切换与 <code>InfoBar</code> 反馈的 <code>FluentWindow</code>。</p>
+<p class="seo-muted">app.py</p>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from qfluentwidgets import (
+    FluentWindow, FluentIcon, PrimaryPushButton,
+    SubtitleLabel, Theme, setTheme, setThemeColor, toggleTheme, InfoBar
+)
+
+
+class HomePage(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent=parent)
+        self.setObjectName(&quot;homePage&quot;)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(36, 36, 36, 36)
+        layout.setSpacing(14)
+        layout.addWidget(SubtitleLabel(&quot;欢迎使用 PySide6-Fluent-Widgets-Liber&quot;, self))
+
+        btn = PrimaryPushButton(FluentIcon.CONSTRACT, &quot;切换亮暗主题&quot;, self)
+        btn.clicked.connect(lambda: (
+            toggleTheme(),
+            InfoBar.success(&quot;已切换&quot;, &quot;主题样式已更新&quot;, parent=self)
+        ))
+        layout.addWidget(btn)
+        layout.addStretch(1)
+
+
+class MainWindow(FluentWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(&quot;Quick Start&quot;)
+        self.resize(900, 600)
+        self.addSubInterface(HomePage(self), FluentIcon.HOME, &quot;首页&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    app = QApplication(sys.argv)
+    setTheme(Theme.DARK)
+    setThemeColor(&quot;#009faa&quot;)
+    w = MainWindow()
+    w.show()
+    sys.exit(app.exec())</code></pre>
+</section>
+      <section id="faq" class="seo-section">
+<h2>常见问题排查</h2>
+<ul><li>新环境 <code>import qfluentwidgets</code> 报 <code>ModuleNotFoundError: No module named numpy</code>：当前 <code>1.11.3.post1</code> 基础元数据未声明 <code>numpy</code>，请执行 <code>pip install numpy</code> 或改用 <code>[full]</code>。</li><li>提示找不到二开控件：确认加载的是 <code>PySide6-Fluent-Widgets-Liber</code>（<code>python -c &quot;import qfluentwidgets as q; print(q.__version__, q.__file__)&quot;</code>）。</li><li>内置文案仍为英文：为 <code>QApplication</code> 安装 <code>FluentTranslator()</code>。</li><li><code>StreamingChatView</code> 或 <code>EChartsWidget</code> 缺少 WebEngine：确保已安装包含 <code>QtWebEngine</code> 的 PySide6 发行包。</li><li><code>VispyWidget2D</code> / <code>VispyWidget3D</code> 提示不可用：执行 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code> 补齐 <code>vispy</code> 与 <code>PyOpenGL</code>。</li></ul>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./about.html">上一页：项目简介</a></div>
+        <div><a href="./source-install.html">下一页：源码安装</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
