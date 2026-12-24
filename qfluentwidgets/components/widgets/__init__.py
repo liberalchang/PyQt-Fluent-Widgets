@@ -11,6 +11,8 @@ from .combo_box import ComboBox, EditableComboBox  # noqa: F401
 from .model_combo_box import ModelComboBox, EditableModelComboBox  # noqa: F401
 from .command_bar import (CommandBar, CommandButton, CommandBarView, VerticalCommandBar,  # noqa: F401
                           ResponsiveCommandBar, MovableCommandBar, DockPosition)
+from .command_manager import CommandManager, CommandRegistration  # noqa: F401
+from .command_palette import CommandPalette  # noqa: F401
 from .tool_panel import (VerticalToolPanel,  # noqa: F401
                          MoreToolsButton)
 from .flip_view import FlipView, HorizontalFlipView, VerticalFlipView, FlipImageDelegate  # noqa: F401

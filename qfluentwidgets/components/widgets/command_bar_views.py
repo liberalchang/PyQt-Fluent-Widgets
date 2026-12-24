@@ -25,8 +25,8 @@ class VerticalCommandBarView(FlyoutViewBase):
     def addWidget(self, widget: QWidget):
         self.bar.addWidget(widget)
 
-    def addAction(self, action):
-        return self.bar.addAction(action)
+    def addAction(self, action, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.addAction(action, priority=priority, pinned=pinned, group=group)
 
     def addActions(self, actions):
         self.bar.addActions(actions)
@@ -37,8 +37,8 @@ class VerticalCommandBarView(FlyoutViewBase):
     def addHiddenActions(self, actions):
         self.bar.addHiddenActions(actions)
 
-    def insertAction(self, before, action):
-        return self.bar.insertAction(before, action)
+    def insertAction(self, before, action, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.insertAction(before, action, priority=priority, pinned=pinned, group=group)
 
     def addSeparator(self):
         self.bar.addSeparator()
@@ -119,12 +119,27 @@ class ResponsiveCommandBarView(FlyoutViewBase):
         """ 获取响应式状态 """
         return self.bar.isResponsive()
 
+    def setPriorityOverflowEnabled(self, enabled: bool):
+        self.bar.setPriorityOverflowEnabled(enabled)
+
+    def isPriorityOverflowEnabled(self) -> bool:
+        return self.bar.isPriorityOverflowEnabled()
+
+    def setAdaptiveDisplayMode(self, enabled: bool):
+        self.bar.setAdaptiveDisplayMode(enabled)
+
+    def isAdaptiveDisplayMode(self) -> bool:
+        return self.bar.isAdaptiveDisplayMode()
+
+    def setAdaptiveBreakpoints(self, compactWidth: int):
+        self.bar.setAdaptiveBreakpoints(compactWidth)
+
     # 委托所有基础方法到内部的 bar
     def addWidget(self, widget: QWidget):
         self.bar.addWidget(widget)
 
-    def addAction(self, action):
-        return self.bar.addAction(action)
+    def addAction(self, action, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.addAction(action, priority=priority, pinned=pinned, group=group)
 
     def addActions(self, actions):
         self.bar.addActions(actions)
@@ -135,8 +150,8 @@ class ResponsiveCommandBarView(FlyoutViewBase):
     def addHiddenActions(self, actions):
         self.bar.addHiddenActions(actions)
 
-    def insertAction(self, before, action):
-        return self.bar.insertAction(before, action)
+    def insertAction(self, before, action, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.insertAction(before, action, priority=priority, pinned=pinned, group=group)
 
     def addSeparator(self):
         self.bar.addSeparator()
@@ -229,8 +244,8 @@ class MovableCommandBarView(FlyoutViewBase):
     def addWidget(self, widget: QWidget):
         self.bar.addWidget(widget)
 
-    def addAction(self, action):
-        return self.bar.addAction(action)
+    def addAction(self, action, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.addAction(action, priority=priority, pinned=pinned, group=group)
 
     def addActions(self, actions):
         self.bar.addActions(actions)
@@ -241,8 +256,8 @@ class MovableCommandBarView(FlyoutViewBase):
     def addHiddenActions(self, actions):
         self.bar.addHiddenActions(actions)
 
-    def insertAction(self, before, action):
-        return self.bar.insertAction(before, action)
+    def insertAction(self, before, action, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.insertAction(before, action, priority=priority, pinned=pinned, group=group)
 
     def addSeparator(self):
         self.bar.addSeparator()

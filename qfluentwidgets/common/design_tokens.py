@@ -321,6 +321,15 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "listDetailsHeaderHeight": 36,
         "dockTitleHeight": 28,
         "dockTitleFontSize": 12,
+        # M6 CommandPalette
+        "paletteWidth": 460,
+        "paletteMaxHeight": 340,
+        "paletteItemHeight": 34,
+        "paletteSearchHeight": 36,
+        "paletteFontSize": 12,
+        "paletteMetaFontSize": 11,
+        "palettePadding": 6,
+        "paletteIconSize": 14,
     },
     DensityMode.STANDARD: {
         "controlHeight": 32,
@@ -421,6 +430,15 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "listDetailsHeaderHeight": 42,
         "dockTitleHeight": 32,
         "dockTitleFontSize": 13,
+        # M6 CommandPalette
+        "paletteWidth": 540,
+        "paletteMaxHeight": 420,
+        "paletteItemHeight": 42,
+        "paletteSearchHeight": 42,
+        "paletteFontSize": 13,
+        "paletteMetaFontSize": 11,
+        "palettePadding": 8,
+        "paletteIconSize": 16,
     },
     DensityMode.COMFORTABLE: {
         "controlHeight": 40,
@@ -521,6 +539,15 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "listDetailsHeaderHeight": 48,
         "dockTitleHeight": 38,
         "dockTitleFontSize": 14,
+        # M6 CommandPalette
+        "paletteWidth": 620,
+        "paletteMaxHeight": 500,
+        "paletteItemHeight": 48,
+        "paletteSearchHeight": 48,
+        "paletteFontSize": 14,
+        "paletteMetaFontSize": 12,
+        "palettePadding": 12,
+        "paletteIconSize": 18,
     },
 }
 
