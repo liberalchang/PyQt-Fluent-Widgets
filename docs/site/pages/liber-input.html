@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>输入（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="数值、单位、路径与对话输入控件。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 输入（M3–M9 扩展）, 基本输入, NumberBox, UnitSpinBox, PathPicker, ChatInput">
+  <meta name="description" content="数值、单位、路径、增强输入、颜色选择器与对话输入控件。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 输入（M3–M9 扩展）, 基本输入, NumberBox, UnitSpinBox, PathPicker, ChatInput, LabelLineEdit / ClickableSlider / ToolTipSlider, 扩展颜色选择器 (Circle / Screen / Palette)">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-input.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="输入（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="数值、单位、路径与对话输入控件。">
+  <meta property="og:description" content="数值、单位、路径、增强输入、颜色选择器与对话输入控件。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-input.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="输入（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="数值、单位、路径与对话输入控件。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"输入（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"数值、单位、路径与对话输入控件。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-input.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="数值、单位、路径、增强输入、颜色选择器与对话输入控件。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"输入（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"数值、单位、路径、增强输入、颜色选择器与对话输入控件。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-input.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -100,8 +100,10 @@
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
 <li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
 <li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
 <li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
 <li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
 <li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
 <li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
@@ -110,7 +112,7 @@
     <main class="seo-article">
       <p class="seo-muted">基本输入</p>
       <h1>输入（M3–M9 扩展）</h1>
-      <p>数值、单位、路径与对话输入控件。</p>
+      <p>数值、单位、路径、增强输入、颜色选择器与对话输入控件。</p>
       <p class="seo-muted">模块：<code>examples.liber_gallery.catalog</code></p>
       <pre class="seo-code"><code>python examples/liber_gallery/main.py  # 分类：输入</code></pre>
       <blockquote class="seo-callout">本页收录的 M1–M9 新增/增强能力位于 <code>PySide6</code> 源码分支（尚未发布至 PyPI <code>1.11.3.post1</code>）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。</blockquote>
@@ -183,6 +185,28 @@ inp = ChatInput(
     maxLength=2000,
 )
 inp.sendRequested.connect(lambda text: print(&quot;send:&quot;, text))</code></pre>
+</section>
+      <section id="enhanced-inputs" class="seo-widget">
+<h3>LabelLineEdit / ClickableSlider / ToolTipSlider</h3>
+<p>增强输入与滑动条：前后缀标签输入框 LabelLineEdit、支持点击跳转的 ClickableSlider 与带数值浮标提示的 ToolTipSlider。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider</code></td></tr><tr><th>构造签名</th><td><code>LabelLineEdit(parent=None, prefix=None, suffix=None) / ClickableSlider(orientation, parent=None) / ToolTipSlider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td>setText(s), setRange(lo, hi), setValue(v), value()</td></tr><tr><th>常用信号</th><td>textChanged(str), valueChanged(int)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider
+
+edit = LabelLineEdit(prefix=&quot;https://&quot;, suffix=&quot;.com&quot;)
+edit.setText(&quot;github&quot;)
+s1 = ClickableSlider(Qt.Horizontal)
+s2 = ToolTipSlider(Qt.Horizontal)</code></pre>
+</section>
+      <section id="color-pickers" class="seo-widget">
+<h3>扩展颜色选择器 (Circle / Screen / Palette)</h3>
+<p>扩展颜色选择控件套件：CircleColorPicker 预设色环、ScreenColorPicker 屏幕吸管、ColorButton 颜色按钮、ColorPalette 调色板与 DropDownColorPalette。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette</code></td></tr><tr><th>构造签名</th><td><code>CircleColorPicker(colors=None, parent=None) / ScreenColorPicker(color=Qt.white, parent=None) / ColorButton(color, title, parent=None)</code></td></tr><tr><th>常用方法</th><td>setColor(c), color()</td></tr><tr><th>常用信号</th><td>colorChanged(QColor)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon
+
+btn = ColorButton(&quot;#009faa&quot;, &quot;选择颜色&quot;, icon=FluentIcon.PALETTE)
+circle = CircleColorPicker([&quot;#009faa&quot;, &quot;#0078d4&quot;, &quot;#107c10&quot;, &quot;#d83b01&quot;])
+circle.colorChanged.connect(lambda c: print(&quot;color:&quot;, c.name()))</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./extra-icons.html">上一页：AntDesignIcon 与 DrawIcon</a></div>

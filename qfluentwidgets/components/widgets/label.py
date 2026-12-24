@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QLabel, QWidget, QPushButton, QApplication
 
 from ...common.exception_handler import exceptionHandler
 from ...common.overload import singledispatchmethod
-from ...common.font import setFont, getFont
+from ...common.font import fontPixelSize, setFont, getFont
 from ...common.style_sheet import FluentStyleSheet, setCustomStyleSheet
 from ...common.config import qconfig, isDarkTheme
 from .menu import LabelContextMenu
@@ -111,7 +111,7 @@ class FluentLabelBase(QLabel):
 
     @Property(int)
     def pixelFontSize(self):
-        return self.font().pixelSize()
+        return fontPixelSize(self.font(), self)
 
     @pixelFontSize.setter
     def pixelFontSize(self, size: int):

@@ -13,7 +13,7 @@ window.DOCS_LIBER = [
       "type": "warn",
       "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
     },
-    "lead": "数值、单位、路径与对话输入控件。",
+    "lead": "数值、单位、路径、增强输入、颜色选择器与对话输入控件。",
     "widgets": [
       {
         "id": "number-box",
@@ -106,6 +106,38 @@ window.DOCS_LIBER = [
             "caption": "ChatInput（统一桌面 Gallery 离屏渲染）"
           }
         ]
+      },
+      {
+        "id": "enhanced-inputs",
+        "name": "LabelLineEdit / ClickableSlider / ToolTipSlider",
+        "origin": "enhanced",
+        "summary": "增强输入与滑动条：前后缀标签输入框 LabelLineEdit、支持点击跳转的 ClickableSlider 与带数值浮标提示的 ToolTipSlider。",
+        "api": {
+          "importPath": "from qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider",
+          "signature": "LabelLineEdit(parent=None, prefix=None, suffix=None) / ClickableSlider(orientation, parent=None) / ToolTipSlider(orientation=Qt.Horizontal, parent=None)",
+          "methods": "setText(s), setRange(lo, hi), setValue(v), value()",
+          "signals": "textChanged(str), valueChanged(int)"
+        },
+        "keywords": "input enhanced labellineedit clickableslider tooltipslider 前缀 后缀 滑动条 提示",
+        "code": "from PySide6.QtCore import Qt\nfrom qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider\n\nedit = LabelLineEdit(prefix=\"https://\", suffix=\".com\")\nedit.setText(\"github\")\ns1 = ClickableSlider(Qt.Horizontal)\ns2 = ToolTipSlider(Qt.Horizontal)",
+        "codeKind": "snippet",
+        "codeTitle": "LabelLineEdit / ClickableSlider / ToolTipSlider 示例"
+      },
+      {
+        "id": "color-pickers",
+        "name": "扩展颜色选择器 (Circle / Screen / Palette)",
+        "origin": "custom",
+        "summary": "扩展颜色选择控件套件：CircleColorPicker 预设色环、ScreenColorPicker 屏幕吸管、ColorButton 颜色按钮、ColorPalette 调色板与 DropDownColorPalette。",
+        "api": {
+          "importPath": "from qfluentwidgets import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette",
+          "signature": "CircleColorPicker(colors=None, parent=None) / ScreenColorPicker(color=Qt.white, parent=None) / ColorButton(color, title, parent=None)",
+          "methods": "setColor(c), color()",
+          "signals": "colorChanged(QColor)"
+        },
+        "keywords": "color picker circle screen palette button dropdown 颜色 选择器 吸管 调色板",
+        "code": "from qfluentwidgets import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon\n\nbtn = ColorButton(\"#009faa\", \"选择颜色\", icon=FluentIcon.PALETTE)\ncircle = CircleColorPicker([\"#009faa\", \"#0078d4\", \"#107c10\", \"#d83b01\"])\ncircle.colorChanged.connect(lambda c: print(\"color:\", c.name()))",
+        "codeKind": "snippet",
+        "codeTitle": "扩展颜色选择器 (Circle / Screen / Palette) 示例"
       }
     ]
   },
@@ -252,7 +284,7 @@ window.DOCS_LIBER = [
       "type": "warn",
       "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
     },
-    "lead": "顶部水平导航栏轻量模式与响应式文字折叠。",
+    "lead": "顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。",
     "widgets": [
       {
         "id": "top-navigation-bar",
@@ -276,6 +308,38 @@ window.DOCS_LIBER = [
             "caption": "TopNavigationBar 轻量模式（统一桌面 Gallery 离屏渲染）"
           }
         ]
+      },
+      {
+        "id": "top-navigation-window",
+        "name": "TopNavigationFluentWindow",
+        "origin": "custom",
+        "summary": "集成 TopNavigationBar 的顶部水平导航主窗口，同时内嵌展示 card 与 light 两种风格对比及独立窗口启动按钮。",
+        "api": {
+          "importPath": "from qfluentwidgets import TopNavigationFluentWindow",
+          "signature": "TopNavigationFluentWindow(parent=None, showReturnButton=False)",
+          "methods": "addSubInterface(interface, icon, text, position=...)",
+          "signals": "继承 FluentWindow"
+        },
+        "keywords": "window top navigation fluent 顶部 导航 窗口",
+        "code": "from PySide6.QtWidgets import QWidget\nfrom qfluentwidgets import TopNavigationFluentWindow, FluentIcon\n\nwin = TopNavigationFluentWindow()\npage = QWidget()\npage.setObjectName(\"homePage\")\nwin.addSubInterface(page, FluentIcon.HOME, \"首页\")",
+        "codeKind": "snippet",
+        "codeTitle": "TopNavigationFluentWindow 示例"
+      },
+      {
+        "id": "menu-bar",
+        "name": "MenuBar / MenuBarItem",
+        "origin": "custom",
+        "summary": "遵循 Fluent Design 的应用级顶部菜单栏，配合 RoundMenu 呈现文件、编辑、视图等下拉菜单。",
+        "api": {
+          "importPath": "from qfluentwidgets import MenuBar, MenuBarItem",
+          "signature": "MenuBar(parent=None) / MenuBarItem(text, menu=None, parent=None)",
+          "methods": "addMenu(text, icon=None), addAction(action), addCheckableMenu(...)",
+          "signals": "动作通过 RoundMenu / QAction triggered 触发"
+        },
+        "keywords": "menu menubar roundmenu 菜单栏 下拉菜单",
+        "code": "from qfluentwidgets import MenuBar, Action, FluentIcon\n\nbar = MenuBar()\nfile_menu = bar.addMenu(\"文件(&F)\", FluentIcon.FOLDER)\nfile_menu.addAction(Action(FluentIcon.SAVE, \"保存\"))",
+        "codeKind": "snippet",
+        "codeTitle": "MenuBar / MenuBarItem 示例"
       }
     ]
   },
@@ -291,7 +355,7 @@ window.DOCS_LIBER = [
       "type": "warn",
       "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
     },
-    "lead": "共享 QAction 的命令栏、命令管理器与命令面板。",
+    "lead": "共享 QAction 的命令栏、变体命令栏、工具面板与命令面板。",
     "widgets": [
       {
         "id": "command-bar",
@@ -338,6 +402,87 @@ window.DOCS_LIBER = [
             "caption": "CommandManager / CommandPalette（统一桌面 Gallery 离屏渲染）"
           }
         ]
+      },
+      {
+        "id": "command-bar-variants",
+        "name": "Vertical / Responsive / MovableCommandBar & Views",
+        "origin": "enhanced",
+        "summary": "命令栏增强变体及 View 封装集：VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar 及对应 *CommandBarView。",
+        "api": {
+          "importPath": "from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar",
+          "signature": "VerticalCommandBar(parent=None) / ResponsiveCommandBar(parent=None) / MovableCommandBar(parent=None)",
+          "methods": "addAction(action), addHiddenAction(action), addSeparator()",
+          "signals": "通过 QAction triggered 触发"
+        },
+        "keywords": "commandbar commandbarview vertical responsive movable 命令栏 垂直 响应式 可拖拽",
+        "code": "from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon\n\nbar = ResponsiveCommandBar()\nbar.addAction(Action(FluentIcon.ADD, \"新建\"))\nbar.addAction(Action(FluentIcon.SAVE, \"保存\"))",
+        "codeKind": "snippet",
+        "codeTitle": "Vertical / Responsive / MovableCommandBar & Views 示例"
+      },
+      {
+        "id": "tool-panel",
+        "name": "VerticalToolPanel / ToolPanelViews",
+        "origin": "custom",
+        "summary": "面向绘图与编辑器的紧凑工具栏面板：VerticalToolPanel、HorizontalToolPanelView、ScrollableToolPanelView 与 ResponsiveToolPanelView。",
+        "api": {
+          "importPath": "from qfluentwidgets import VerticalToolPanel",
+          "signature": "VerticalToolPanel(parent=None)",
+          "methods": "addTool(data_dict), addSeparator(), addWidget(widget)",
+          "signals": "工具按钮 clicked()"
+        },
+        "keywords": "tool panel vertical horizontal scrollable responsive 工具面板",
+        "code": "from qfluentwidgets import VerticalToolPanel, FluentIcon\n\npanel = VerticalToolPanel()\npanel.addTool({\"icon\": FluentIcon.EDIT, \"tooltip\": \"绘制\"})\npanel.addTool({\"icon\": FluentIcon.ZOOM_IN, \"tooltip\": \"放大\"})",
+        "codeKind": "snippet",
+        "codeTitle": "VerticalToolPanel / ToolPanelViews 示例"
+      }
+    ]
+  },
+  {
+    "id": "liber-windows",
+    "title": "窗口（M3–M9 扩展）",
+    "category": "窗口与导航",
+    "topGroup": "custom",
+    "module": "examples.liber_gallery.catalog",
+    "importHint": "python examples/liber_gallery/main.py  # 分类：窗口",
+    "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
+    "lead": "抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。",
+    "widgets": [
+      {
+        "id": "drawer-window",
+        "name": "DrawerWindow / Drawer",
+        "origin": "custom",
+        "summary": "支持左/右滑出抽屉面板的窗口容器组件，提供内嵌 Drawer 实时交互演示与独立 DrawerWindow 启动入口。",
+        "api": {
+          "importPath": "from qfluentwidgets import DrawerWindow, Drawer",
+          "signature": "DrawerWindow(parent=None) / Drawer(parent_container, direction)",
+          "methods": "show_drawer(), hide_drawer()",
+          "signals": "继承 QWidget / FluentWindow"
+        },
+        "keywords": "drawer window 抽屉 侧边 窗口",
+        "code": "from PySide6.QtWidgets import QWidget\nfrom qfluentwidgets import Drawer\n\ncontainer = QWidget()\ndrawer = Drawer(container, \"left\")\ndrawer.show_drawer()",
+        "codeKind": "snippet",
+        "codeTitle": "DrawerWindow / Drawer 示例"
+      },
+      {
+        "id": "hybrid-window",
+        "name": "FluentHybridWindow / HybridSplashScreen",
+        "origin": "custom",
+        "summary": "基于 QML 标题栏/动效启动屏与 QWidget 内容页混合的桌面窗口框架（缺 QtQuick 时优雅降级）。",
+        "api": {
+          "importPath": "from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen",
+          "signature": "FluentHybridWindow(parent=None) / HybridSplashScreen(parent=None)",
+          "methods": "addSubInterface(...), show()",
+          "signals": "继承 QWidget"
+        },
+        "keywords": "hybrid qml window splash 混合 窗口 启动页",
+        "code": "from qfluentwidgets.hybrid import FluentHybridWindow\n\nwin = FluentHybridWindow()\nwin.resize(900, 600)\nwin.show()",
+        "codeKind": "snippet",
+        "codeTitle": "FluentHybridWindow / HybridSplashScreen 示例",
+        "extraDep": "需 QtQuick / QtQml（PySide6）"
       }
     ]
   },
@@ -353,7 +498,7 @@ window.DOCS_LIBER = [
       "type": "warn",
       "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
     },
-    "lead": "自适应布局、列表详情与停靠面板。",
+    "lead": "自适应布局、列表详情、停靠面板与分割器。",
     "widgets": [
       {
         "id": "adaptive-layout",
@@ -423,6 +568,22 @@ window.DOCS_LIBER = [
             "caption": "FluentDockWidget（统一桌面 Gallery 离屏渲染）"
           }
         ]
+      },
+      {
+        "id": "fluent-splitter",
+        "name": "FluentSplitter / DragOnlySplitter",
+        "origin": "custom",
+        "summary": "定制 Fluent 样式分割器：FluentSplitter 支持折叠按钮与主题化手柄，DragOnlySplitter 提供极简拖拽分隔线。",
+        "api": {
+          "importPath": "from qfluentwidgets import FluentSplitter, DragOnlySplitter",
+          "signature": "FluentSplitter(orientation=Qt.Horizontal, parent=None) / DragOnlySplitter(orientation=Qt.Horizontal, parent=None)",
+          "methods": "addWidget(w), setSizes(list), setOrientation(o)",
+          "signals": "splitterMoved(int, int)"
+        },
+        "keywords": "splitter fluent dragonly layout 分割器 布局 折叠",
+        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QWidget\nfrom qfluentwidgets import FluentSplitter, DragOnlySplitter\n\nsp = FluentSplitter(Qt.Horizontal)\nsp.addWidget(QWidget())\nsp.addWidget(QWidget())",
+        "codeKind": "snippet",
+        "codeTitle": "FluentSplitter / DragOnlySplitter 示例"
       }
     ]
   },
@@ -489,6 +650,38 @@ window.DOCS_LIBER = [
     ]
   },
   {
+    "id": "liber-icons",
+    "title": "图标（M3–M9 扩展）",
+    "category": "通用与扩展图标",
+    "topGroup": "custom",
+    "module": "examples.liber_gallery.catalog",
+    "importHint": "python examples/liber_gallery/main.py  # 分类：图标",
+    "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
+    "lead": "AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon 图标库浏览。",
+    "widgets": [
+      {
+        "id": "extra-icons",
+        "name": "AntDesignIcon / DrawIcon / FluentIcon",
+        "origin": "custom",
+        "summary": "统一图标浏览器：收录 AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon（174 个），支持分类切换、实时搜索、分页与点击复制枚举名。",
+        "api": {
+          "importPath": "from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon",
+          "signature": "AntDesignIcon.HOME / DrawIcon.LINE / FluentIcon.ADD",
+          "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
+          "signals": "ToolButton clicked() 复制枚举名"
+        },
+        "keywords": "icon antdesign drawicon fluenticon 图标 浏览器 搜索 600",
+        "code": "from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton\n\nb1 = ToolButton(AntDesignIcon.HOME)\nb2 = ToolButton(DrawIcon.LINE)\nb3 = ToolButton(FluentIcon.ADD)",
+        "codeKind": "snippet",
+        "codeTitle": "AntDesignIcon / DrawIcon / FluentIcon 示例"
+      }
+    ]
+  },
+  {
     "id": "liber-drawing",
     "title": "绘图（M3–M9 扩展）",
     "category": "图表与绘图",
@@ -500,7 +693,7 @@ window.DOCS_LIBER = [
       "type": "warn",
       "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
     },
-    "lead": "三维场景查看器、图层与属性联动、视角辅助与测量。",
+    "lead": "三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。",
     "widgets": [
       {
         "id": "scene-viewer-page",
@@ -573,6 +766,23 @@ window.DOCS_LIBER = [
             "caption": "LayerPanel / 视角辅助 / 测量工具（统一桌面 Gallery 离屏渲染）"
           }
         ]
+      },
+      {
+        "id": "vispy-2d-3d-drawing",
+        "name": "VispyWidget2D / 3D / DrawingView / InteractiveDrawingWidget",
+        "origin": "custom",
+        "summary": "基础 Vispy 二维/三维绘图与交互式画布套件，以多标签页聚合展示 2D 折线、3D 视口、DrawingView 与 InteractiveDrawingWidget。",
+        "api": {
+          "importPath": "from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget",
+          "signature": "VispyWidget2D(parent=None) / VispyWidget3D(parent=None, camera_mode='turntable') / DrawingView(parent=None) / InteractiveDrawingWidget(parent=None)",
+          "methods": "add_line(pos, color='white', width=1.0), add_polygon(...)",
+          "signals": "画布交互信号"
+        },
+        "keywords": "vispy 2d 3d drawing interactive canvas 绘图 画布 交互",
+        "code": "import numpy as np\nfrom qfluentwidgets import VispyWidget2D\n\nw2d = VispyWidget2D()\nxs = np.linspace(0, 10, 100)\nw2d.add_line(np.column_stack([xs, np.sin(xs)]), color=\"#009faa\", width=2.0)",
+        "codeKind": "snippet",
+        "codeTitle": "VispyWidget2D / 3D / DrawingView / InteractiveDrawingWidget 示例",
+        "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）"
       }
     ]
   },
@@ -601,7 +811,7 @@ window.DOCS_LIBER = [
           "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
           "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)"
         },
-        "keywords": "charts echarts webengine chartmanager 图表 可视化",
+        "keywords": "charts echarts webengine chartmanager echartswidgetstrict 图表 可视化",
         "code": "# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy\nfrom PySide6.QtWidgets import QVBoxLayout, QWidget\nfrom qfluentwidgets.components.charts import EChartsWidget, ChartManager\n\nconfig = {\n    \"title\": {\"text\": \"示例柱状图\"},\n    \"tooltip\": {\"trigger\": \"axis\"},\n    \"xAxis\": {\"type\": \"category\", \"data\": [\"M3\", \"M4\", \"M5\", \"M6\", \"M7\", \"M8\", \"M9\"]},\n    \"yAxis\": {\"type\": \"value\"},\n    \"series\": [{\"name\": \"用例数\", \"type\": \"bar\", \"data\": [52, 70, 90, 103, 118, 122, 134]}],\n}\n\nhost = QWidget()\nlayout = QVBoxLayout(host)\n# EChartsWidget 必须传入有效的 QWidget 父对象（qframelesswindow 会调用 parent.window()）\nchart = EChartsWidget(host)\nlayout.addWidget(chart)\n\nmanager = ChartManager(host)\nmanager.register_chart(\"demo\", chart, config)\nchart.setOption(config)\n\nhost.resize(800, 500)\nhost.show()",
         "codeKind": "snippet",
         "codeTitle": "EChartsWidget / ChartManager 示例",
@@ -628,7 +838,7 @@ window.DOCS_LIBER = [
       "type": "warn",
       "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
     },
-    "lead": "原生流式 AI 助手面板、工具调用、Diff、审批与引用。",
+    "lead": "原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。",
     "widgets": [
       {
         "id": "assistant-panel",
@@ -675,6 +885,39 @@ window.DOCS_LIBER = [
             "caption": "ToolCallCard / DiffView / ApprovalCard / CitationView（统一桌面 Gallery 离屏渲染）"
           }
         ]
+      },
+      {
+        "id": "chat-streaming-web",
+        "name": "StreamingChatView (WebEngine)",
+        "origin": "custom",
+        "summary": "基于 QtWebEngine 的流式对话视图（Markdown / KaTeX / 代码高亮），在离屏或无 WebEngine 环境安全降级/手动挂载。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.chat_web import StreamingChatView",
+          "signature": "StreamingChatView(parent=None)",
+          "methods": "appendMessage(...), beginStream(...), appendStream(...), endStream(...), clear()",
+          "signals": "actionRequested, copyRequested"
+        },
+        "keywords": "chat streaming webengine markdown katex 流式 对话",
+        "code": "from PySide6.QtWidgets import QWidget, QVBoxLayout\nfrom qfluentwidgets.components.chat_web import StreamingChatView\n\nhost = QWidget()\nview = StreamingChatView(host)\nQVBoxLayout(host).addWidget(view)\nview.appendMessage(\"user\", \"你好\")",
+        "codeKind": "snippet",
+        "codeTitle": "StreamingChatView (WebEngine) 示例",
+        "extraDep": "需 QtWebEngine（来自 PySide6-Addons）"
+      },
+      {
+        "id": "chat-native",
+        "name": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble",
+        "origin": "custom",
+        "summary": "纯 Qt 原生对话组件家族（零 WebEngine 依赖）：多轮消息流、消息气泡与语法代码块。",
+        "api": {
+          "importPath": "from qfluentwidgets import ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatRole",
+          "signature": "ChatConversationView(parent=None) / CodeBlockWidget(language='', code='', parent=None) / ChatBubble(role, parent=None)",
+          "methods": "addMessage(role, text_or_segments, avatar=None, show_actions=False)",
+          "signals": "代码块复制与动作回调"
+        },
+        "keywords": "chat native conversation bubble codeblock 原生 对话 气泡 代码块",
+        "code": "from qfluentwidgets import ChatConversationView, ChatRole\n\nconv = ChatConversationView()\nconv.addMessage(ChatRole.USER, \"你好，演示原生对话\")\nconv.addMessage(ChatRole.ASSISTANT, \"已渲染纯 Qt 对话消息。\")",
+        "codeKind": "snippet",
+        "codeTitle": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble 示例"
       }
     ]
   }

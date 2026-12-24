@@ -105,7 +105,7 @@ class VerticalToolPanelView(FlyoutViewBase):
         
     def toolButtons(self):
         """ Get all tool buttons """
-        return self.panel.toolButtons()
+        return self.panel.toolButtons() if callable(self.panel.toolButtons) else list(self.panel.toolButtons)
         
     # 信号委托
     @property
@@ -220,7 +220,7 @@ class HorizontalToolPanelView(FlyoutViewBase):
         
     def toolButtons(self):
         """ Get all tool buttons """
-        return self.panel.toolButtons()
+        return self.panel.toolButtons() if callable(self.panel.toolButtons) else list(self.panel.toolButtons)
         
     # 信号委托
     @property
@@ -383,7 +383,7 @@ class ScrollableToolPanelView(QWidget):
         
     def toolButtons(self):
         """ Get all tool buttons """
-        return self.panel.toolButtons()
+        return self.panel.toolButtons() if callable(self.panel.toolButtons) else list(self.panel.toolButtons)
         
     # 信号委托
     @property
@@ -554,7 +554,7 @@ class ResponsiveToolPanelView(QWidget):
         
     def toolButtons(self):
         """ Get all tool buttons """
-        return self.panel.toolButtons()
+        return self.panel.toolButtons() if callable(self.panel.toolButtons) else list(self.panel.toolButtons)
         
     # 信号委托
     @property

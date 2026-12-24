@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>绘图（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="三维场景查看器、图层与属性联动、视角辅助与测量。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 绘图（M3–M9 扩展）, 图表与绘图, 三维文件查看器（组合页）, ScenePropertyPanel / ScenePropertyBinder, LayerPanel / 视角辅助 / 测量工具">
+  <meta name="description" content="三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 绘图（M3–M9 扩展）, 图表与绘图, 三维文件查看器（组合页）, ScenePropertyPanel / ScenePropertyBinder, LayerPanel / 视角辅助 / 测量工具, VispyWidget2D / 3D / DrawingView / InteractiveDrawingWidget">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-drawing.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="绘图（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="三维场景查看器、图层与属性联动、视角辅助与测量。">
+  <meta property="og:description" content="三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-drawing.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="绘图（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="三维场景查看器、图层与属性联动、视角辅助与测量。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"绘图（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"三维场景查看器、图层与属性联动、视角辅助与测量。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-drawing.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"绘图（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-drawing.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -100,8 +100,10 @@
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
 <li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
 <li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
 <li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
 <li><a href="./liber-drawing.html" aria-current="page" class="is-active">绘图（M3–M9 扩展）</a></li>
 <li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
 <li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
@@ -110,7 +112,7 @@
     <main class="seo-article">
       <p class="seo-muted">图表与绘图</p>
       <h1>绘图（M3–M9 扩展）</h1>
-      <p>三维场景查看器、图层与属性联动、视角辅助与测量。</p>
+      <p>三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。</p>
       <p class="seo-muted">模块：<code>examples.liber_gallery.catalog</code></p>
       <pre class="seo-code"><code>python examples/liber_gallery/main.py  # 分类：绘图</code></pre>
       <blockquote class="seo-callout">本页收录的 M1–M9 新增/增强能力位于 <code>PySide6</code> 源码分支（尚未发布至 PyPI <code>1.11.3.post1</code>）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。</blockquote>
@@ -162,8 +164,19 @@ measure = MeasureTool(scene, unit=&quot;m&quot;)
 measure.add_point((0, 0, 0))
 measure.add_point((3, 4, 0))</code></pre>
 </section>
+      <section id="vispy-2d-3d-drawing" class="seo-widget">
+<h3>VispyWidget2D / 3D / DrawingView / InteractiveDrawingWidget</h3>
+<p>基础 Vispy 二维/三维绘图与交互式画布套件，以多标签页聚合展示 2D 折线、3D 视口、DrawingView 与 InteractiveDrawingWidget。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget</code></td></tr><tr><th>构造签名</th><td><code>VispyWidget2D(parent=None) / VispyWidget3D(parent=None, camera_mode=&#39;turntable&#39;) / DrawingView(parent=None) / InteractiveDrawingWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td>add_line(pos, color=&#39;white&#39;, width=1.0), add_polygon(...)</td></tr><tr><th>常用信号</th><td>画布交互信号</td></tr></tbody></table></div>
+<pre class="seo-code"><code>import numpy as np
+from qfluentwidgets import VispyWidget2D
+
+w2d = VispyWidget2D()
+xs = np.linspace(0, 10, 100)
+w2d.add_line(np.column_stack([xs, np.sin(xs)]), color=&quot;#009faa&quot;, width=2.0)</code></pre>
+</section>
       <nav class="seo-pager" aria-label="页面翻页">
-        <div><a href="./liber-feedback.html">上一页：反馈（M3–M9 扩展）</a></div>
+        <div><a href="./liber-icons.html">上一页：图标（M3–M9 扩展）</a></div>
         <div><a href="./liber-charts.html">下一页：图表（M3–M9 扩展）</a></div>
       </nav>
     </main>

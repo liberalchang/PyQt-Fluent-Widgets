@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="自适应布局、列表详情与停靠面板。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 布局（M3–M9 扩展）, 布局与卡片, AdaptiveLayout / AdaptiveGridLayout, ListDetailsView, FluentDockWidget">
+  <meta name="description" content="自适应布局、列表详情、停靠面板与分割器。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 布局（M3–M9 扩展）, 布局与卡片, AdaptiveLayout / AdaptiveGridLayout, ListDetailsView, FluentDockWidget, FluentSplitter / DragOnlySplitter">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-layout.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="布局（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="自适应布局、列表详情与停靠面板。">
+  <meta property="og:description" content="自适应布局、列表详情、停靠面板与分割器。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-layout.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="布局（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="自适应布局、列表详情与停靠面板。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"布局（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"自适应布局、列表详情与停靠面板。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-layout.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="自适应布局、列表详情、停靠面板与分割器。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"布局（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"自适应布局、列表详情、停靠面板与分割器。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-layout.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -100,8 +100,10 @@
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
 <li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
 <li><a href="./liber-layout.html" aria-current="page" class="is-active">布局（M3–M9 扩展）</a></li>
 <li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
 <li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
 <li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
 <li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
@@ -110,7 +112,7 @@
     <main class="seo-article">
       <p class="seo-muted">布局与卡片</p>
       <h1>布局（M3–M9 扩展）</h1>
-      <p>自适应布局、列表详情与停靠面板。</p>
+      <p>自适应布局、列表详情、停靠面板与分割器。</p>
       <p class="seo-muted">模块：<code>examples.liber_gallery.catalog</code></p>
       <pre class="seo-code"><code>python examples/liber_gallery/main.py  # 分类：布局</code></pre>
       <blockquote class="seo-callout">本页收录的 M1–M9 新增/增强能力位于 <code>PySide6</code> 源码分支（尚未发布至 PyPI <code>1.11.3.post1</code>）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。</blockquote>
@@ -162,8 +164,20 @@ win = QMainWindow()
 dock = FluentDockWidget(&quot;属性&quot;, win, objectName=&quot;propDock&quot;, widget=QLabel(&quot;停靠内容&quot;))
 win.addDockWidget(Qt.RightDockWidgetArea, dock)</code></pre>
 </section>
+      <section id="fluent-splitter" class="seo-widget">
+<h3>FluentSplitter / DragOnlySplitter</h3>
+<p>定制 Fluent 样式分割器：FluentSplitter 支持折叠按钮与主题化手柄，DragOnlySplitter 提供极简拖拽分隔线。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FluentSplitter, DragOnlySplitter</code></td></tr><tr><th>构造签名</th><td><code>FluentSplitter(orientation=Qt.Horizontal, parent=None) / DragOnlySplitter(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td>addWidget(w), setSizes(list), setOrientation(o)</td></tr><tr><th>常用信号</th><td>splitterMoved(int, int)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QWidget
+from qfluentwidgets import FluentSplitter, DragOnlySplitter
+
+sp = FluentSplitter(Qt.Horizontal)
+sp.addWidget(QWidget())
+sp.addWidget(QWidget())</code></pre>
+</section>
       <nav class="seo-pager" aria-label="页面翻页">
-        <div><a href="./liber-command.html">上一页：命令（M3–M9 扩展）</a></div>
+        <div><a href="./liber-windows.html">上一页：窗口（M3–M9 扩展）</a></div>
         <div><a href="./liber-feedback.html">下一页：反馈（M3–M9 扩展）</a></div>
       </nav>
     </main>

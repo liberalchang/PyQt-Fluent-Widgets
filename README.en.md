@@ -87,7 +87,7 @@ pip install -e .
 
 ## Examples
 
-The unified desktop Gallery lives in `examples/liber_gallery` and merges **12 upstream official demo pages** (from `examples/gallery/app/view/`, keeping real `ExampleCard` interactions, QRC resources, and translations) with **23 enhanced/custom demos** across 9 categories (Input, Data, Navigation, Command, Layout, Feedback, Drawing, Charts, AI) — **35 demos in total**. It supports source filtering (Official / Enhanced / Custom), category & keyword search, live light/dark theme, accent color, three densities, reduced motion, code copy, and metadata inspection.
+The unified desktop Gallery lives in `examples/liber_gallery` and merges **17 official demo entries** (12 upstream pages from `examples/gallery/app/view/` plus 5 supplemental official pages: FluentWindow family, SettingCards, MediaPlayer, Labels & Avatars, and Official Controls Supplement) with **36 enhanced/custom demos** across 11 categories (Input, Data, Navigation, Command, Windows, Layout, Feedback, Icons, Drawing, Charts, AI) — **53 demos in total**. It supports source filtering (Official / Enhanced / Custom), category & keyword search, live light/dark theme, accent color, three densities, reduced motion, code copy, and metadata inspection.
 
 Run from the repository root (Windows PowerShell; use `python` directly when `.venv` is activated):
 
@@ -115,7 +115,7 @@ Milestone combined demos (run from the repository root):
 | M6 Commands | `.\.venv\Scripts\python.exe -B examples\widgets\command_system_demo.py` | Command manager, palette and command bar |
 | M7 Engineering visualization | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 3D viewer (layers, views, measurement, properties) |
 | M8 AI assistant | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | Mock streaming, tool calls, diff, approval, citations |
-| M9 Unified Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 12 official + 23 enhanced/custom demos |
+| M9 Unified Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 17 official (12 upstream + 5 supplemental) + 36 enhanced/custom (53 demos) |
 
 > [!NOTE]
 > Real 3D rendering requires the full extras (`pip install -e ".[full]"`, including vispy; compressed PCD additionally needs optional `open3d`), and the Charts page requires QtWebEngine (PySide6-Addons). Missing optional dependencies show graceful fallback notices while the rest of the Gallery stays usable.
@@ -152,7 +152,7 @@ Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md
 
 ## Building the Gallery Installer (Windows x64)
 
-The unified desktop Gallery (35 demos: official + enhanced + custom) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
+The unified desktop Gallery (53 demos: official + enhanced + custom) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
 
 ```powershell
 # Preview Nuitka and Inno Setup commands

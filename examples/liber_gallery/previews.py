@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QScrollArea,
     QSlider,
+    QSplitter,
     QTableWidgetItem,
     QVBoxLayout,
     QWidget,
@@ -616,42 +617,149 @@ def _preview_scene_property_panel(parent=None) -> QWidget:
 
 
 def _preview_scene_overlays_measure(parent=None) -> QWidget:
-    from qfluentwidgets import AxisIndicator, LayerPanel, MeasureTool, ScaleBar, ViewCube, VispySceneView
+    import tempfile
+    from pathlib import Path
+
+    try:
+        import numpy as np  # noqa: F401
+        import vispy  # noqa: F401
+        from qfluentwidgets import (
+            AxisIndicator,
+            LayerPanel,
+            MeasureTool,
+            ReadOptions,
+            ScaleBar,
+            ViewCube,
+            VispySceneView,
+            read_asset,
+        )
+        from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
+    except Exception as exc:
+        return build_dependency_fallback(
+            "缺少三维可视化依赖",
+            f"无法加载 LayerPanel / 视角辅助 / 测量工具：{exc}",
+            "请安装完整依赖：pip install -e \".[full]\"",
+            parent,
+        )
 
     outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    root = QVBoxLayout(outer)
+    root.setContentsMargins(10, 10, 10, 10)
+    root.setSpacing(8)
 
+    tmp = tempfile.TemporaryDirectory(prefix="liber_overlays_")
     scene = VispySceneView(outer)
     layers = LayerPanel(scene, outer)
-    hud = QHBoxLayout()
-    axis = AxisIndicator(scene, outer)
-    cube = ViewCube(scene, outer)
-    scale = ScaleBar(scene, unit="m", parent=outer)
-    measure = MeasureTool(scene, unit="m", parent=outer)
-    measure.add_point((0.0, 0.0, 0.0))
-    measure.add_point((3.0, 4.0, 0.0))
-    summary = QLabel("示例测距：3-4-5 三角斜边 = 5.000 m", outer)
-    measure.measurementChanged.connect(lambda d: summary.setText(f"测距：{d['point_count']} 点 · {d['formatted_total']}"))
+    layers.setMinimumWidth(260)
+    layers.setMaximumWidth(340)
 
+    # Load lightweight synthetic samples so LayerPanel has real rows & viewport renders 3D content
+    first_lid = ""
+    try:
+        samples = generate_synthetic_samples(Path(tmp.name))
+        if "pcd" in samples:
+            first_lid = scene.add_asset(read_asset(samples["pcd"], ReadOptions(sample_step=4)))
+        if "stl" in samples:
+            lid = scene.add_asset(read_asset(samples["stl"]))
+            first_lid = first_lid or lid
+        if "ply" in samples:
+            lid = scene.add_asset(read_asset(samples["ply"]))
+            first_lid = first_lid or lid
+    except Exception:
+        pass
+
+    splitter = QSplitter(Qt.Horizontal, outer)
+    splitter.setChildrenCollapsible(False)
+    splitter.addWidget(layers)
+
+    right = QWidget(splitter)
+    rl = QVBoxLayout(right)
+    rl.setContentsMargins(0, 0, 0, 0)
+    rl.setSpacing(6)
+    rl.addWidget(scene, 1)
+
+    hud = QHBoxLayout()
+    hud.setContentsMargins(4, 0, 4, 0)
+    hud.setSpacing(8)
+    axis = AxisIndicator(scene, right)
+    cube = ViewCube(scene, right)
+    scale = ScaleBar(scene, unit="m", parent=right)
     hud.addWidget(axis)
     hud.addWidget(cube)
     hud.addStretch(1)
     hud.addWidget(scale)
-    lay.addWidget(layers, 1)
-    lay.addLayout(hud)
-    lay.addWidget(summary)
+    rl.addLayout(hud)
 
+    measure = MeasureTool(scene, unit="m", parent=right)
+    measure.add_point((0.0, 0.0, 0.0))
+    measure.add_point((3.0, 4.0, 0.0))
+
+    mbar = QHBoxLayout()
+    summary = QLabel("示例测距：2 点 · 5.000 m", right)
+
+    def _on_measure(data: dict):
+        summary.setText(f"测距：{data['point_count']} 点 · {data['formatted_total']}")
+
+    measure.measurementChanged.connect(_on_measure)
+
+    add_btn = PushButton("添加测距点", right)
+    clear_btn = PushButton("清除测距", right)
+    add_btn.clicked.connect(lambda: measure.add_point((3.0, 4.0, 2.0)))
+    clear_btn.clicked.connect(measure.clear)
+    mbar.addWidget(summary, 1)
+    mbar.addWidget(add_btn)
+    mbar.addWidget(clear_btn)
+    rl.addLayout(mbar)
+
+    splitter.addWidget(right)
+    splitter.setStretchFactor(0, 0)
+    splitter.setStretchFactor(1, 1)
+    splitter.setSizes([280, 760])
+    root.addWidget(splitter, 1)
+
+    def _deferred_fit():
+        if not outer._cleaned:
+            try:
+                scene.set_camera_state(center=(1.5, 1.5, 0.5), distance=13.5, elevation=28.0, azimuth=42.0)
+            except Exception:
+                if first_lid:
+                    try:
+                        scene.fit_layer(first_lid)
+                    except Exception:
+                        pass
+
+    QTimer.singleShot(0, _deferred_fit)
+
+    outer.sceneView = scene
+    outer.layerPanel = layers
+    outer.axisIndicator = axis
+    outer.viewCube = cube
+    outer.scaleBar = scale
+    outer.measureTool = measure
+    outer.summaryLabel = summary
+    outer.splitter = splitter
     outer._cleaned = False
 
     def _cleanup():
         if outer._cleaned:
             return
         outer._cleaned = True
-        layers.unbind_scene()
-        measure.destroy()
-        scene.shutdown()
+        try:
+            layers.unbind_scene()
+        except Exception:
+            pass
+        try:
+            measure.destroy()
+        except Exception:
+            pass
+        try:
+            scene.shutdown()
+        except Exception:
+            pass
+        try:
+            tmp.cleanup()
+        except Exception:
+            pass
 
     outer.cleanup = _cleanup
     return outer
@@ -925,6 +1033,10 @@ PREVIEW_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
     "assistant_panel": _preview_assistant_panel,
     "ai_cards_diff": _preview_ai_cards_diff,
 }
+
+from .extra_previews import EXTRA_PREVIEW_FACTORIES as _EXTRA_PREVIEW_FACTORIES
+
+PREVIEW_FACTORIES.update(_EXTRA_PREVIEW_FACTORIES)
 
 
 def create_preview_widget(factory_key: str, parent: Optional[QWidget] = None) -> QWidget:

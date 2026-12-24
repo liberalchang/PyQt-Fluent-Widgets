@@ -31,6 +31,9 @@ class FluentHybridWindow(FluentWindowBase):
         # Force Software Rendering for QQuickWidget compatibility
         # QQuickWindow.setGraphicsApi(QSGRendererInterface.Software)
 
+        # Ensure bridge exists before super().__init__() triggers resizeEvent on Qt 6.12+
+        self.bridge = None
+
         # Register custom SvgIconItem
         qmlRegisterType(SvgIconItem, "FluentUI", 1, 0, "SvgIcon")
 
@@ -146,10 +149,13 @@ class FluentHybridWindow(FluentWindowBase):
         # Expose Style Map
         self._updateStyleMap()
 
-        # Register Bridge as Singleton
-        qmlRegisterSingletonInstance(
-            CommunicationBridge, "FluentUI", 1, 0, "Bridge", self.bridge
-        )
+        # Register Bridge as Singleton (avoid throwing if already registered in process)
+        try:
+            qmlRegisterSingletonInstance(
+                CommunicationBridge, "FluentUI", 1, 0, "Bridge", self.bridge
+            )
+        except Exception:
+            pass
 
         # self.titleBarContainer.rootContext().setContextProperty("ThemeMap", self.styleMap)
         # self.sidebarContainer.rootContext().setContextProperty("ThemeMap", self.styleMap)
@@ -247,7 +253,7 @@ class FluentHybridWindow(FluentWindowBase):
     def resizeEvent(self, e):
         super().resizeEvent(e)
         # Notify QML about maximize state change (e.g. via snap layout or double click)
-        if self.bridge:
+        if getattr(self, "bridge", None):
             self.bridge.setIsMaximized(self.isMaximized())
 
     def _toggleMaximized(self):
@@ -256,7 +262,8 @@ class FluentHybridWindow(FluentWindowBase):
         else:
             self.showMaximized()
         # State update is handled in resizeEvent, but good to be explicit
-        self.bridge.maximizedChanged.emit(self.isMaximized())
+        if getattr(self, "bridge", None):
+            self.bridge.maximizedChanged.emit(self.isMaximized())
 
     def _toggleTheme(self):
         if qconfig.theme == Theme.DARK:
@@ -269,7 +276,8 @@ class FluentHybridWindow(FluentWindowBase):
         isDark = isDarkTheme()
         themeName = "Dark" if isDark else "Light"
         # Update bridge theme property (triggers QML bindings)
-        self.bridge.setTheme(themeName)
+        if getattr(self, "bridge", None):
+            self.bridge.setTheme(themeName)
 
         # Update Style Map
         self._updateStyleMap()
@@ -324,7 +332,8 @@ class FluentHybridWindow(FluentWindowBase):
         current_width = self.sidebarContainer.width()
         new_width = 48 if current_width > 100 else 200
         self.sidebarContainer.setFixedWidth(new_width)
-        self.bridge.sidebarExpandChanged.emit(new_width > 100)
+        if getattr(self, "bridge", None):
+            self.bridge.sidebarExpandChanged.emit(new_width > 100)
 
 
 class Widget(QWidget):

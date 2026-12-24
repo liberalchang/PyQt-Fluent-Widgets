@@ -206,12 +206,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-windows.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-layout.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-feedback.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-icons.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
