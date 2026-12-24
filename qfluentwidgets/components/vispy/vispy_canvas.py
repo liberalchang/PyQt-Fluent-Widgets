@@ -343,9 +343,60 @@ class VispyCanvas3D(VispyCanvasBase):
         # 设置 3D 相机参数
         self.view.camera.fov = 45
         self.view.camera.distance = 100
+        self._camera_changed_callback = None
+        self._in_camera_callback = False
+        self._camera_events_connected = False
         
         # 初始化 3D 网格
         self._init_grid()
+        self._connect_camera_events()
+
+    def _connect_camera_events(self) -> None:
+        """连接 Vispy 相机/画布交互事件，确保拖动与缩放可同步外部辅助控件"""
+        if not VISPY_AVAILABLE or not self.view or self._camera_events_connected:
+            return
+        self._camera_events_connected = True
+        cam = self.view.camera
+        if hasattr(cam, 'view_changed'):
+            # 监听相机自身 view_changed（若存在）
+            try:
+                cam.view_changed_callback = self._on_camera_interaction
+            except Exception:
+                pass
+        if self.canvas is not None and hasattr(self.canvas, 'events'):
+            for ev_name in ('mouse_move', 'mouse_wheel', 'mouse_release'):
+                ev = getattr(self.canvas.events, ev_name, None)
+                if ev is not None and hasattr(ev, 'connect'):
+                    try:
+                        ev.connect(self._on_canvas_pointer_event)
+                    except Exception:
+                        pass
+
+    def set_camera_changed_callback(self, callback) -> None:
+        """注册相机状态变化回调（无参数或接收 state dict）"""
+        self._camera_changed_callback = callback
+
+    def _on_canvas_pointer_event(self, event=None) -> None:
+        # 仅在鼠标拖动、滚轮缩放或释放时同步，避免悬停空转
+        if event is not None:
+            ev_type = getattr(event, 'type', '')
+            if ev_type == 'mouse_move' and not getattr(event, 'is_dragging', False):
+                return
+        self.notify_camera_changed()
+
+    def _on_camera_interaction(self, *_args) -> None:
+        self.notify_camera_changed()
+
+    def notify_camera_changed(self) -> None:
+        """主动触发相机变化回调（带重入保护）"""
+        cb = getattr(self, '_camera_changed_callback', None)
+        if cb is None or getattr(self, '_in_camera_callback', False):
+            return
+        self._in_camera_callback = True
+        try:
+            cb(self.get_camera_state())
+        finally:
+            self._in_camera_callback = False
         
     def _init_grid(self):
         """初始化 3D 网格"""
@@ -446,23 +497,71 @@ class VispyCanvas3D(VispyCanvasBase):
         """设置相机视角
         
         Args:
-            mode: 视角模式 ('free', 'top', 'front', 'side')
+            mode: 视角模式 ('free', 'top', 'bottom', 'front', 'back', 'side', 'left', 'right')
         """
         if not VISPY_AVAILABLE or not self.view:
             return
         
-        if mode == 'top':
-            self.view.camera.elevation = 90
-            self.view.camera.azimuth = 0
-        elif mode == 'front':
-            self.view.camera.elevation = 0
-            self.view.camera.azimuth = 0
-        elif mode == 'side':
-            self.view.camera.elevation = 0
-            self.view.camera.azimuth = 90
-        else:  # 'free'
-            self.view.camera.elevation = 30
-            self.view.camera.azimuth = 45
+        presets = {
+            'top': (90, 0),
+            'bottom': (-90, 0),
+            'front': (0, 0),
+            'back': (0, 180),
+            'side': (0, 90),
+            'right': (0, 90),
+            'left': (0, -90),
+            'free': (30, 45),
+        }
+        elev, azim = presets.get(mode, (30, 45))
+        self.view.camera.elevation = elev
+        self.view.camera.azimuth = azim
         
+        if self.canvas:
+            self.canvas.update()
+
+    def get_camera_state(self) -> dict:
+        """返回当前相机参数快照"""
+        if not VISPY_AVAILABLE or not self.view:
+            return {
+                'center': (0.0, 0.0, 0.0),
+                'distance': 100.0,
+                'elevation': 30.0,
+                'azimuth': 45.0,
+                'fov': 45.0,
+                'scale_factor': 1.0,
+            }
+        cam = self.view.camera
+        center = getattr(cam, 'center', (0.0, 0.0, 0.0))
+        if hasattr(center, 'tolist'):
+            center = tuple(float(v) for v in center.tolist())
+        else:
+            center = tuple(float(v) for v in center)
+        return {
+            'center': center,
+            'distance': float(getattr(cam, 'distance', 100.0) or 100.0),
+            'elevation': float(getattr(cam, 'elevation', 30.0) or 0.0),
+            'azimuth': float(getattr(cam, 'azimuth', 45.0) or 0.0),
+            'fov': float(getattr(cam, 'fov', 45.0) or 45.0),
+            'scale_factor': float(getattr(cam, 'scale_factor', 1.0) or 1.0),
+        }
+
+    def set_camera_state(self, *, center=None, distance=None, elevation=None,
+                         azimuth=None, fov=None, scale_factor=None) -> None:
+        """设置相机参数并刷新画布"""
+        if not VISPY_AVAILABLE or not self.view:
+            return
+        cam = self.view.camera
+        if center is not None:
+            cam.center = tuple(float(v) for v in center)
+        if distance is not None and hasattr(cam, 'distance'):
+            cam.distance = float(distance)
+        if elevation is not None and hasattr(cam, 'elevation'):
+            cam.elevation = float(elevation)
+        if azimuth is not None and hasattr(cam, 'azimuth'):
+            cam.azimuth = float(azimuth)
+        if fov is not None and hasattr(cam, 'fov'):
+            cam.fov = float(fov)
+        if scale_factor is not None and hasattr(cam, 'scale_factor'):
+            cam.scale_factor = float(scale_factor)
         if self.canvas:
             self.canvas.update()
