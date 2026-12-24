@@ -1,11 +1,11 @@
 # coding:utf-8
-from typing import Iterable, List
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 from enum import Enum
 import weakref
 
 from PySide6.QtCore import Qt, QSize, QRectF, QRect, QPoint, QEvent
 from PySide6.QtGui import QAction, QPainter, QColor, QFont, QHoverEvent, QPainterPath, QMouseEvent, QPen
-from PySide6.QtWidgets import QWidget, QFrame, QHBoxLayout, QApplication
+from PySide6.QtWidgets import QWidget, QFrame, QHBoxLayout, QApplication, QStyle
 
 from ...common.design_tokens import (
     MotionToken,
@@ -19,7 +19,9 @@ from ...common.design_tokens import (
 from ...common.font import getFont, setFont
 from ...common.icon import FluentIcon
 from ...common.style_sheet import isDarkTheme, updateDynamicStyle
-from .menu import RoundMenu, MenuAnimationType
+from ._m3_utils import isQtValid
+from .command_manager import formatActionToolTip
+from .menu import RoundMenu, MenuAnimationType, ShortcutMenuItemDelegate
 from .button import TransparentToggleToolButton
 from .tool_tip import ToolTipFilter
 from .flyout import FlyoutViewBase
@@ -41,12 +43,14 @@ class CommandButton(TransparentToggleToolButton):
 
         self._text = ''
         self._action = None
+        self._actionConnections = []
         self._isTight = False
         self._hasExplicitFont = False
         self._hasExplicitIconSize = False
         self._commandBarRef = None
         self._applyDesignTokens()
         designTokens.subscribe(self, self._onDesignTokensChanged)
+        self.destroyed.connect(lambda _obj=None, btn=self: btn.detachAction())
 
     def _setCommandBar(self, bar):
         self._commandBarRef = weakref.ref(bar) if bar is not None else None
@@ -155,16 +159,64 @@ class CommandButton(TransparentToggleToolButton):
         self.updateGeometry()
         self.update()
 
+    def nextCheckState(self):
+        # Always keep checked state authoritative from the bound QAction
+        # (prevents desync on exclusive QActionGroup re-click).
+        action = self._action
+        if action is not None and isQtValid(action):
+            self.setChecked(action.isChecked())
+        else:
+            super().nextCheckState()
+
     def setAction(self, action: QAction):
         if self._action is not None:
             self.detachAction()
 
+        if action is None or not isQtValid(action):
+            return
+
         self._action = action
         self._onActionChanged()
 
-        self.clicked.connect(action.trigger)
-        action.toggled.connect(self.setChecked)
-        action.changed.connect(self._onActionChanged)
+        btn_ref = weakref.ref(self)
+        act_ref = weakref.ref(action)
+
+        def _on_clicked():
+            act = act_ref()
+            btn = btn_ref()
+            if act is None or not isQtValid(act):
+                return
+            act.trigger()
+            # Ensure exclusive QActionGroup clicks leave button synced with action state.
+            if btn is not None and isQtValid(btn) and isQtValid(act):
+                btn.setChecked(act.isChecked())
+
+        def _on_toggled(checked: bool):
+            btn = btn_ref()
+            if btn is not None and isQtValid(btn):
+                btn.setChecked(checked)
+
+        def _on_changed():
+            btn = btn_ref()
+            if btn is not None and isQtValid(btn):
+                btn._onActionChanged()
+
+        def _on_destroyed(_obj=None):
+            btn = btn_ref()
+            if btn is not None and isQtValid(btn):
+                btn._action = None
+                btn._actionConnections.clear()
+
+        self.clicked.connect(_on_clicked)
+        action.toggled.connect(_on_toggled)
+        action.changed.connect(_on_changed)
+        action.destroyed.connect(_on_destroyed)
+        self._actionConnections = [
+            (self, "clicked", _on_clicked),
+            (action, "toggled", _on_toggled),
+            (action, "changed", _on_changed),
+            (action, "destroyed", _on_destroyed),
+        ]
 
         if not getattr(self, '_toolTipFilterInstalled', False):
             self.installEventFilter(CommandToolTipFilter(self, 700))
@@ -173,14 +225,17 @@ class CommandButton(TransparentToggleToolButton):
     def detachAction(self):
         """Disconnect current action signals so removed buttons cannot fire or be updated."""
         action = self._action
-        if action is None:
-            return
+        conns = list(self._actionConnections)
         self._action = None
-        for sig, slot in (
-            (self.clicked, action.trigger),
-            (action.toggled, self.setChecked),
-            (action.changed, self._onActionChanged),
-        ):
+        self._actionConnections.clear()
+        if not conns and action is None:
+            return
+        for obj, sig_name, slot in conns:
+            if not isQtValid(obj):
+                continue
+            sig = getattr(obj, sig_name, None)
+            if sig is None:
+                continue
             try:
                 sig.disconnect(slot)
             except (RuntimeError, TypeError):
@@ -188,22 +243,24 @@ class CommandButton(TransparentToggleToolButton):
 
     def _onActionChanged(self):
         action = self.action()
-        if action is None:
+        if action is None or not isQtValid(action):
             return
         self.setIcon(action.icon())
         self.setText(action.text())
-        self.setToolTip(action.toolTip() or action.text())
+        tip = formatActionToolTip(action)
+        self.setToolTip(tip)
         self.setAccessibleName(action.text() or action.toolTip())
         self.setEnabled(action.isEnabled())
         self.setCheckable(action.isCheckable())
         self.setChecked(action.isChecked())
         self.setVisible(action.isVisible())
         bar = self._commandBar()
-        if bar is not None:
+        if bar is not None and isQtValid(bar):
             bar._onButtonStateChanged()
 
     def action(self):
-        return self._action
+        act = self._action
+        return act if (act is not None and isQtValid(act)) else None
 
     def focusInEvent(self, e):
         super().focusInEvent(e)
@@ -371,13 +428,46 @@ class CommandSeparator(QWidget):
             painter.drawLine(2, y, self.width() - 2, y)
 
 
+class CommandMenuItemDelegate(ShortcutMenuItemDelegate):
+    """Shortcut delegate that also draws checkmarks when a menu contains checkable actions."""
+
+    def paint(self, painter: QPainter, option, index):
+        super().paint(painter, option, index)
+        if self._isSeparator(index):
+            return
+        action = index.data(Qt.UserRole)
+        if not (isinstance(action, QAction) and isQtValid(action) and action.isCheckable() and action.isChecked()):
+            return
+        painter.save()
+        painter.setRenderHints(QPainter.Antialiasing)
+        if not (option.state & QStyle.State_MouseOver):
+            painter.setOpacity(0.8)
+        s = 11
+        x = option.rect.x() + 10
+        y = option.rect.center().y() - s / 2
+        FluentIcon.ACCEPT.render(painter, QRectF(x, y, s, s))
+        painter.restore()
+
+
 class CommandMenu(RoundMenu):
     """ Command menu """
 
     def __init__(self, parent=None):
         super().__init__("", parent)
+        self.view.setItemDelegate(CommandMenuItemDelegate(self.view))
         self._applyDesignTokens()
         designTokens.subscribe(self, self._applyDesignTokens)
+
+    def _hasCheckableAction(self) -> bool:
+        return any(isQtValid(a) and a.isCheckable() for a in self._actions)
+
+    def _adjustItemText(self, item, action: QAction):
+        w = super()._adjustItemText(item, action)
+        if self._hasCheckableAction():
+            item.setText("  " + item.text())
+            item.setSizeHint(QSize(w + 22, self.itemHeight))
+            return w + 22
+        return w
 
     def _applyDesignTokens(self):
         itemH = designMetric("commandItemHeight", widget=self, default=32)
@@ -403,6 +493,14 @@ class CommandBar(QFrame):
         self._widgets = []  # type: List[QWidget]
         self._hiddenWidgets = []  # type: List[QWidget]
         self._hiddenActions = []  # type: List[QAction]
+        self._actionMeta = {}  # type: Dict[int, Dict[str, object]]
+        self._actionDestroyedSlots = {}  # type: Dict[int, Tuple[weakref.ref, object]]
+        self._priorityOverflowEnabled = False
+        self._adaptiveDisplayMode = False
+        self._adaptiveCompactWidth = 420
+        self._effectiveButtonStyle = Qt.ToolButtonIconOnly
+        self._inAdaptiveStylePass = False
+        self._openMoreMenuRef = None
 
         self._menuAnimation = MenuAnimationType.DROP_DOWN
         self._toolButtonStyle = Qt.ToolButtonIconOnly
@@ -424,6 +522,8 @@ class CommandBar(QFrame):
         super().setFont(getFont(designMetric("commandFontSize", widget=self, default=12)))
         self.setAttribute(Qt.WA_TranslucentBackground)
         designTokens.subscribe(self, self._onDesignTokensChanged)
+        destroyed_slots = self._actionDestroyedSlots
+        self.destroyed.connect(lambda _obj=None, slots=destroyed_slots: _disconnectBarActionWatchers(slots))
 
     def _onDesignTokensChanged(self):
         self._applyDesignTokens()
@@ -474,7 +574,96 @@ class CommandBar(QFrame):
             self.setFixedWidth(width)
             self.setMaximumHeight(16777215)
 
+    def _watchActionDestroyed(self, action: QAction):
+        aid = id(action)
+        if aid in self._actionDestroyedSlots:
+            return
+        bar_ref = weakref.ref(self)
+
+        def _on_destroyed(_obj=None):
+            bar = bar_ref()
+            if bar is not None and isQtValid(bar):
+                bar._onTrackedActionDestroyed(aid)
+
+        action.destroyed.connect(_on_destroyed)
+        self._actionDestroyedSlots[aid] = (weakref.ref(action), _on_destroyed)
+
+    def _unwatchActionDestroyed(self, action: QAction):
+        aid = id(action)
+        entry = self._actionDestroyedSlots.pop(aid, None)
+        if not entry:
+            return
+        act_ref, slot = entry
+        act = act_ref()
+        if act is not None and isQtValid(act):
+            try:
+                act.destroyed.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _syncOpenMoreMenuAfterRemoval(self, removedAction: Optional[QAction] = None):
+        ref = self._openMoreMenuRef
+        menu = ref() if ref is not None else None
+        if menu is None or not isQtValid(menu) or not menu.isVisible():
+            return
+        if removedAction is not None and isQtValid(removedAction):
+            menu.removeAction(removedAction)
+        valid_ids = {
+            id(e) for e in self._collectOverflowMenuEntries() if isinstance(e, QAction)
+        }
+        for act in list(menu.menuActions()):
+            if not isQtValid(act) or id(act) not in valid_ids:
+                menu.removeAction(act)
+        if not any(isQtValid(a) and a.isVisible() for a in menu.menuActions()):
+            menu.close()
+
+    def _onTrackedActionDestroyed(self, actionId: int):
+        self._actionDestroyedSlots.pop(actionId, None)
+        self._actionMeta.pop(actionId, None)
+        self._hiddenActions = [a for a in self._hiddenActions if id(a) != actionId and isQtValid(a)]
+        removed_widgets = []
+        for w in list(self._widgets):
+            if not isQtValid(w):
+                self._widgets.remove(w)
+                continue
+            if isinstance(w, CommandButton):
+                act = w._action
+                if act is None or id(act) == actionId or not isQtValid(act):
+                    removed_widgets.append(w)
+        for w in removed_widgets:
+            self._widgets.remove(w)
+            if w in self._hiddenWidgets:
+                self._hiddenWidgets.remove(w)
+            w._setCommandBar(None)
+            w.detachAction()
+            w.hide()
+            w.setParent(None)
+            w.deleteLater()
+        if isQtValid(self):
+            self._updateBarThickness()
+            self.updateGeometry()
+            self._syncOpenMoreMenuAfterRemoval()
+            self._updateFocusStops()
+
+    def _pruneDeadActions(self):
+        dead_ids = set()
+        for a in list(self._hiddenActions):
+            if not isQtValid(a):
+                dead_ids.add(id(a))
+        for w in list(self._widgets):
+            if not isQtValid(w):
+                self._widgets.remove(w)
+                continue
+            if isinstance(w, CommandButton):
+                act = w._action
+                if act is not None and not isQtValid(act):
+                    dead_ids.add(id(act))
+        for aid in dead_ids:
+            self._onTrackedActionDestroyed(aid)
+
     def _isWidgetActionHidden(self, widget: QWidget) -> bool:
+        if not isQtValid(widget):
+            return True
         if isinstance(widget, CommandButton):
             act = widget.action()
             if act is not None and not act.isVisible():
@@ -482,12 +671,203 @@ class CommandBar(QFrame):
         return False
 
     def _layoutWidgets(self) -> List[QWidget]:
-        return [w for w in self._widgets if not self._isWidgetActionHidden(w)]
+        return [w for w in self._widgets if isQtValid(w) and not self._isWidgetActionHidden(w)]
 
     def _visibleHiddenActions(self) -> List[QAction]:
-        return [a for a in self._hiddenActions if a.isVisible()]
+        return [a for a in self._hiddenActions if isQtValid(a) and a.isVisible()]
+
+    def _metaForAction(self, action: QAction) -> Dict[str, object]:
+        return self._actionMeta.get(id(action), {"priority": 0, "pinned": False, "group": ""})
+
+    def _shouldUsePriorityOverflow(self, candidates: List[QWidget]) -> bool:
+        if self._priorityOverflowEnabled:
+            return True
+        for w in candidates:
+            if isinstance(w, CommandButton):
+                act = w.action()
+                if act is not None:
+                    meta = self._metaForAction(act)
+                    if meta.get("pinned") or meta.get("priority", 0) != 0:
+                        return True
+        return False
+
+    def _cleanSeparators(self, widgets: List[QWidget]) -> List[QWidget]:
+        """Drop leading, trailing, and consecutive separators."""
+        cleaned: List[QWidget] = []
+        for w in widgets:
+            if isinstance(w, CommandSeparator):
+                if not cleaned or isinstance(cleaned[-1], CommandSeparator):
+                    continue
+                cleaned.append(w)
+            else:
+                cleaned.append(w)
+        while cleaned and isinstance(cleaned[-1], CommandSeparator):
+            cleaned.pop()
+        return cleaned
+
+    def _hasSeparatorBetween(self, all_widgets: List[QWidget], prev_idx: int, cur_idx: int) -> bool:
+        for i in range(prev_idx + 1, cur_idx):
+            if isinstance(all_widgets[i], CommandSeparator):
+                return True
+        return False
+
+    def _styleForButtonInAdaptiveMode(self, button: CommandButton, base_style: Qt.ToolButtonStyle) -> Qt.ToolButtonStyle:
+        if base_style == Qt.ToolButtonIconOnly:
+            act = button.action()
+            has_icon = act is not None and not act.icon().isNull()
+            if not has_icon and button.text():
+                return Qt.ToolButtonTextOnly
+        return base_style
+
+    def _updateAdaptiveStyle(self, layout_widgets: List[QWidget]):
+        """Switch button display style between text+icon (wide/medium) and icon-only (narrow).
+
+        Buttons whose QAction has no icon fall back to TextOnly in narrow mode so they never render blank.
+        """
+        if not self._adaptiveDisplayMode or self._orientation != Qt.Horizontal:
+            target_style = self._toolButtonStyle
+        else:
+            avail_w = self.width()
+            compact_w = self._adaptiveCompactWidth
+            if avail_w <= compact_w:
+                target_style = Qt.ToolButtonIconOnly
+            else:
+                target_style = (
+                    self._toolButtonStyle
+                    if self._toolButtonStyle not in (Qt.ToolButtonIconOnly, Qt.ToolButtonFollowStyle)
+                    else Qt.ToolButtonTextBesideIcon
+                )
+
+        changed = target_style != self._effectiveButtonStyle
+        self._effectiveButtonStyle = target_style
+        self._inAdaptiveStylePass = True
+        try:
+            for w in self.commandButtons:
+                btn_style = (
+                    self._styleForButtonInAdaptiveMode(w, target_style)
+                    if (self._adaptiveDisplayMode and self._orientation == Qt.Horizontal)
+                    else target_style
+                )
+                if w.toolButtonStyle() != btn_style:
+                    w.setToolButtonStyle(btn_style)
+                    changed = True
+        finally:
+            self._inAdaptiveStylePass = False
+        if changed:
+            self._updateBarThickness()
+
+    # ------------------------------------------------------------------
+    # Metadata & adaptive display configuration
+    # ------------------------------------------------------------------
+    def setActionPriority(self, action: QAction, priority: int):
+        if action is None or not isQtValid(action):
+            return
+        meta = self._actionMeta.setdefault(id(action), {"priority": 0, "pinned": False, "group": ""})
+        val = int(priority)
+        if meta["priority"] != val:
+            meta["priority"] = val
+            self.updateGeometry()
+
+    def actionPriority(self, action: QAction) -> int:
+        if action is None or not isQtValid(action):
+            return 0
+        return int(self._metaForAction(action).get("priority", 0))
+
+    def setActionPinned(self, action: QAction, pinned: bool):
+        if action is None or not isQtValid(action):
+            return
+        meta = self._actionMeta.setdefault(id(action), {"priority": 0, "pinned": False, "group": ""})
+        val = bool(pinned)
+        if meta["pinned"] != val:
+            meta["pinned"] = val
+            self.updateGeometry()
+
+    def isActionPinned(self, action: QAction) -> bool:
+        if action is None or not isQtValid(action):
+            return False
+        return bool(self._metaForAction(action).get("pinned", False))
+
+    def setActionGroup(self, action: QAction, group: str):
+        if action is None or not isQtValid(action):
+            return
+        meta = self._actionMeta.setdefault(id(action), {"priority": 0, "pinned": False, "group": ""})
+        meta["group"] = str(group or "")
+
+    def actionGroup(self, action: QAction) -> str:
+        if action is None or not isQtValid(action):
+            return ""
+        return str(self._metaForAction(action).get("group", ""))
+
+    def setActionMetadata(
+        self,
+        action: QAction,
+        *,
+        priority: Optional[int] = None,
+        pinned: Optional[bool] = None,
+        group: Optional[str] = None,
+    ):
+        if action is None or not isQtValid(action):
+            return
+        meta = self._actionMeta.setdefault(id(action), {"priority": 0, "pinned": False, "group": ""})
+        changed = False
+        if priority is not None and meta["priority"] != int(priority):
+            meta["priority"] = int(priority)
+            changed = True
+        if pinned is not None and meta["pinned"] != bool(pinned):
+            meta["pinned"] = bool(pinned)
+            changed = True
+        if group is not None and meta["group"] != str(group or ""):
+            meta["group"] = str(group or "")
+        if changed:
+            self.updateGeometry()
+
+    def setPriorityOverflowEnabled(self, enabled: bool):
+        enabled = bool(enabled)
+        if self._priorityOverflowEnabled != enabled:
+            self._priorityOverflowEnabled = enabled
+            self.updateGeometry()
+
+    def isPriorityOverflowEnabled(self) -> bool:
+        return self._priorityOverflowEnabled
+
+    def setAdaptiveDisplayMode(self, enabled: bool):
+        enabled = bool(enabled)
+        if self._adaptiveDisplayMode == enabled:
+            return
+        self._adaptiveDisplayMode = enabled
+        self._updateAdaptiveStyle(self._layoutWidgets())
+        self.updateGeometry()
+
+    def isAdaptiveDisplayMode(self) -> bool:
+        return self._adaptiveDisplayMode
+
+    def setAdaptiveBreakpoints(self, compactWidth: int):
+        """Set the width threshold (px) below which adaptive mode collapses icon-bearing buttons to icon-only.
+
+        Wide vs. medium overflow is determined automatically from the available width and item priorities.
+        """
+        self._adaptiveCompactWidth = max(0, int(compactWidth))
+        if self._adaptiveDisplayMode:
+            self._updateAdaptiveStyle(self._layoutWidgets())
+            self.updateGeometry()
+
+    def adaptiveCompactWidth(self) -> int:
+        return self._adaptiveCompactWidth
+
+    def effectiveToolButtonStyle(self) -> Qt.ToolButtonStyle:
+        return self._effectiveButtonStyle
+
+    def overflowButtons(self) -> List[CommandButton]:
+        return [w for w in self._hiddenWidgets if isinstance(w, CommandButton) and isQtValid(w)]
+
+    def moreActions(self) -> List[QAction]:
+        """Return deduplicated actions currently routed into the overflow 'more' menu."""
+        entries = self._collectOverflowMenuEntries()
+        return [e for e in entries if isinstance(e, QAction)]
 
     def _onButtonStateChanged(self):
+        if self._adaptiveDisplayMode and self._orientation == Qt.Horizontal and not self._inAdaptiveStylePass:
+            self._updateAdaptiveStyle(self._layoutWidgets())
         self._updateBarThickness()
         self.updateGeometry()
         self._updateFocusStops()
@@ -615,17 +995,33 @@ class CommandBar(QFrame):
     def spacing(self):
         return self._spacing
 
-    def addAction(self, action: QAction):
+    def addAction(self, action: QAction, *, priority: int = 0, pinned: bool = False, group: str = ""):
         """ add action
 
         Parameters
         ----------
         action: QAction
             the action to add
+        priority: int
+            overflow retention priority (higher stays visible longer)
+        pinned: bool
+            pinned actions stay visible before unpinned actions
+        group: str
+            optional logical group name
         """
+        if action is None or not isQtValid(action):
+            return None
         if action in self.actions():
-            return
+            if priority != 0 or pinned or group:
+                self.setActionMetadata(action, priority=priority, pinned=pinned, group=group)
+            return None
 
+        self._actionMeta[id(action)] = {
+            "priority": int(priority),
+            "pinned": bool(pinned),
+            "group": str(group or ""),
+        }
+        self._watchActionDestroyed(action)
         button = self._createButton(action)
         self._insertWidgetToLayout(-1, button)
         super().addAction(action)
@@ -637,9 +1033,10 @@ class CommandBar(QFrame):
 
     def addHiddenAction(self, action: QAction):
         """ add hidden action """
-        if action in self.actions():
+        if action is None or not isQtValid(action) or action in self.actions():
             return
 
+        self._watchActionDestroyed(action)
         self._hiddenActions.append(action)
         super().addAction(action)
         self.updateGeometry()
@@ -649,9 +1046,16 @@ class CommandBar(QFrame):
         for action in actions:
             self.addHiddenAction(action)
 
-    def insertAction(self, before: QAction, action: QAction):
-        if before not in self.actions() or action in self.actions():
-            return
+    def insertAction(self, before: QAction, action: QAction, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        if (
+            before is None
+            or not isQtValid(before)
+            or action is None
+            or not isQtValid(action)
+            or before not in self.actions()
+            or action in self.actions()
+        ):
+            return None
 
         index = -1
         for i, w in enumerate(self._widgets):
@@ -659,6 +1063,12 @@ class CommandBar(QFrame):
                 index = i
                 break
 
+        self._actionMeta[id(action)] = {
+            "priority": int(priority),
+            "pinned": bool(pinned),
+            "group": str(group or ""),
+        }
+        self._watchActionDestroyed(action)
         button = self._createButton(action)
         self._insertWidgetToLayout(index, button)
         super().insertAction(before, action)
@@ -677,6 +1087,9 @@ class CommandBar(QFrame):
         self._insertWidgetToLayout(-1, widget)
 
     def removeAction(self, action: QAction):
+        if action is None or not isQtValid(action):
+            self._pruneDeadActions()
+            return
         if action not in self.actions():
             return
 
@@ -695,8 +1108,11 @@ class CommandBar(QFrame):
         if action in self._hiddenActions:
             self._hiddenActions.remove(action)
 
+        self._actionMeta.pop(id(action), None)
+        self._unwatchActionDestroyed(action)
         super().removeAction(action)
         self.updateGeometry()
+        self._syncOpenMoreMenuAfterRemoval(action)
         self._updateFocusStops()
 
     def removeWidget(self, widget: QWidget):
@@ -712,19 +1128,32 @@ class CommandBar(QFrame):
         self._updateFocusStops()
 
     def removeHiddenAction(self, action: QAction):
+        if action is None or not isQtValid(action):
+            self._pruneDeadActions()
+            return
         if action in self._hiddenActions:
             self._hiddenActions.remove(action)
+            self._actionMeta.pop(id(action), None)
+            self._unwatchActionDestroyed(action)
             super().removeAction(action)
             self.updateGeometry()
+            self._syncOpenMoreMenuAfterRemoval(action)
 
     def setToolButtonStyle(self, style: Qt.ToolButtonStyle):
         """ set the style of tool button """
-        if self.toolButtonStyle() == style:
+        if self.toolButtonStyle() == style and not self._adaptiveDisplayMode:
             return
 
         self._toolButtonStyle = style
+        if self._adaptiveDisplayMode and self._orientation == Qt.Horizontal:
+            self._updateAdaptiveStyle(self._layoutWidgets())
+            self.updateGeometry()
+            return
+        self._effectiveButtonStyle = style
         for w in self.commandButtons:
             w.setToolButtonStyle(style)
+        self._updateBarThickness()
+        self.updateGeometry()
 
     def toolButtonStyle(self):
         return self._toolButtonStyle
@@ -764,7 +1193,8 @@ class CommandBar(QFrame):
         button = CommandButton(self)
         button._setCommandBar(self)
         button.setAction(action)
-        button.setToolButtonStyle(self.toolButtonStyle())
+        style = self._effectiveButtonStyle if self._adaptiveDisplayMode else self.toolButtonStyle()
+        button.setToolButtonStyle(style)
         button.setTight(self.isButtonTight())
         if self._hasExplicitIconSize:
             button.setIconSize(self.iconSize())
@@ -797,24 +1227,35 @@ class CommandBar(QFrame):
         return self.moreButton.size()
 
     def updateGeometry(self):
+        if not isQtValid(self):
+            return
+        self._pruneDeadActions()
         self._hiddenWidgets.clear()
         self.moreButton.hide()
 
         layout_widgets = self._layoutWidgets()
+        if self._adaptiveDisplayMode and self._orientation == Qt.Horizontal:
+            self._updateAdaptiveStyle(layout_widgets)
+
         vis_hidden_actions = self._visibleHiddenActions()
+        layout_set = set(id(w) for w in layout_widgets)
         for w in self._widgets:
-            if w not in layout_widgets:
+            if isQtValid(w) and id(w) not in layout_set:
                 w.hide()
 
         visibles = self._visibleWidgets()
-        
+        visible_set = set(id(w) for w in visibles)
+        has_overflow = any(
+            not isinstance(w, CommandSeparator) and id(w) not in visible_set
+            for w in layout_widgets
+        )
+
         if self._orientation == Qt.Horizontal:
             # Horizontal layout - 考虑拖动区域偏移
             x = self.contentsMargins().left()
-            # 如果是 MovableCommandBar 且有拖动区域，增加偏移
             if hasattr(self, '_dragHandleRect') and self._dragHandleRect.width() > 8:
                 x += self._dragHandleRect.width()
-            
+
             h = self.height()
 
             for widget in visibles:
@@ -822,17 +1263,15 @@ class CommandBar(QFrame):
                 widget.move(x, (h - widget.height()) // 2)
                 x += (widget.width() + self.spacing())
 
-            # show more actions button
-            if vis_hidden_actions or len(visibles) < len(layout_widgets):
+            if vis_hidden_actions or has_overflow:
                 self.moreButton.show()
                 self.moreButton.move(x, (h - self.moreButton.height()) // 2)
         else:
             # Vertical layout - 考虑拖动区域偏移
             y = self.contentsMargins().top()
-            # 如果是 MovableCommandBar 且有拖动区域，增加偏移
             if hasattr(self, '_dragHandleRect') and self._dragHandleRect.height() > 8:
                 y += self._dragHandleRect.height()
-            
+
             w = self.width()
 
             for widget in visibles:
@@ -840,68 +1279,113 @@ class CommandBar(QFrame):
                 widget.move((w - widget.width()) // 2, y)
                 y += (widget.height() + self.spacing())
 
-            # show more actions button
-            if vis_hidden_actions or len(visibles) < len(layout_widgets):
+            if vis_hidden_actions or has_overflow:
                 self.moreButton.show()
                 self.moreButton.move((w - self.moreButton.width()) // 2, y)
 
-        for widget in layout_widgets[len(visibles):]:
-            widget.hide()
-            self._hiddenWidgets.append(widget)
+        for widget in layout_widgets:
+            if id(widget) not in visible_set:
+                widget.hide()
+                if not isinstance(widget, CommandSeparator):
+                    self._hiddenWidgets.append(widget)
 
         self._updateFocusStops()
+
+    def _measureWidgetsSpan(self, widgets: List[QWidget], includeMore: bool) -> int:
+        margins = self.contentsMargins()
+        if self._orientation == Qt.Horizontal:
+            spans = [w.width() for w in widgets]
+            if includeMore:
+                spans.append(self.moreButton.width())
+            dragHandle = 0
+            if hasattr(self, '_dragHandleRect') and self._dragHandleRect.width() > 8:
+                dragHandle = self._dragHandleRect.width()
+            return margins.left() + margins.right() + dragHandle + sum(spans) + self.spacing() * max(len(spans) - 1, 0)
+        else:
+            spans = [w.height() for w in widgets]
+            if includeMore:
+                spans.append(self.moreButton.height())
+            dragHandle = 0
+            if hasattr(self, '_dragHandleRect') and self._dragHandleRect.height() > 8:
+                dragHandle = self._dragHandleRect.height()
+            return margins.top() + margins.bottom() + dragHandle + sum(spans) + self.spacing() * max(len(spans) - 1, 0)
+
+    def _buildStableSequence(self, layout_widgets: List[QWidget], selected_indices: Set[int]) -> List[QWidget]:
+        """Keep selected items in original declaration order and insert only clean separators."""
+        chosen_sorted = sorted(selected_indices)
+        result: List[QWidget] = []
+        prev_idx: Optional[int] = None
+        for idx in chosen_sorted:
+            if prev_idx is not None and self._hasSeparatorBetween(layout_widgets, prev_idx, idx):
+                for s_idx in range(prev_idx + 1, idx):
+                    if isinstance(layout_widgets[s_idx], CommandSeparator):
+                        result.append(layout_widgets[s_idx])
+                        break
+            result.append(layout_widgets[idx])
+            prev_idx = idx
+        return self._cleanSeparators(result)
 
     def _visibleWidgets(self) -> List[QWidget]:
         """ return the visible widgets in layout """
         layout_widgets = self._layoutWidgets()
-        margins = self.contentsMargins()
-        # have enough spacing to show all widgets
-        if self._orientation == Qt.Horizontal:
-            if self.suitableWidth() <= self.width():
-                return layout_widgets
+        cleaned_all = self._cleanSeparators(layout_widgets)
+        avail = self.width() if self._orientation == Qt.Horizontal else self.height()
+        has_hidden_actions = bool(self._visibleHiddenActions())
 
-            w = margins.left() + margins.right() + self.moreButton.width()
-            # 如果是 MovableCommandBar 且有拖动区域，增加拖动区域宽度
-            if hasattr(self, '_dragHandleRect') and self._dragHandleRect.width() > 8:
-                w += self._dragHandleRect.width()
+        if self._measureWidgetsSpan(cleaned_all, has_hidden_actions) <= avail:
+            return cleaned_all
 
-            visibleCount = len(layout_widgets)
-            for index, widget in enumerate(layout_widgets):
-                # Every visible widget before moreButton is followed by spacing
-                w += widget.width() + self.spacing()
+        if not self._shouldUsePriorityOverflow(layout_widgets):
+            margins = self.contentsMargins()
+            if self._orientation == Qt.Horizontal:
+                base = margins.left() + margins.right() + self.moreButton.width()
+                if hasattr(self, '_dragHandleRect') and self._dragHandleRect.width() > 8:
+                    base += self._dragHandleRect.width()
+            else:
+                base = margins.top() + margins.bottom() + self.moreButton.height()
+                if hasattr(self, '_dragHandleRect') and self._dragHandleRect.height() > 8:
+                    base += self._dragHandleRect.height()
 
-                if w > self.width():
-                    visibleCount = index
+            selected: List[QWidget] = []
+            used = base
+            for widget in cleaned_all:
+                step = (widget.width() if self._orientation == Qt.Horizontal else widget.height()) + self.spacing()
+                if used + step > avail:
                     break
+                selected.append(widget)
+                used += step
+            return self._cleanSeparators(selected)
 
-            return layout_widgets[:visibleCount]
-        else:
-            # Vertical orientation
-            if self.suitableHeight() <= self.height():
-                return layout_widgets
+        # Priority + pinned overflow preserving original declaration order and clean separators.
+        item_indices = [i for i, w in enumerate(layout_widgets) if not isinstance(w, CommandSeparator)]
 
-            h = margins.top() + margins.bottom() + self.moreButton.height()
-            # 如果是 MovableCommandBar 且有拖动区域，增加拖动区域高度
-            if hasattr(self, '_dragHandleRect') and self._dragHandleRect.height() > 8:
-                h += self._dragHandleRect.height()
+        def _retention_key(idx: int):
+            w = layout_widgets[idx]
+            if isinstance(w, CommandButton):
+                act = w.action()
+                if act is not None:
+                    meta = self._metaForAction(act)
+                    return (0 if meta.get("pinned") else 1, -int(meta.get("priority", 0)), idx)
+            return (1, 0, idx)
 
-            visibleCount = len(layout_widgets)
-            for index, widget in enumerate(layout_widgets):
-                h += widget.height() + self.spacing()
+        ordered_by_priority = sorted(item_indices, key=_retention_key)
+        selected_indices: Set[int] = set()
+        for idx in ordered_by_priority:
+            trial = selected_indices | {idx}
+            trial_seq = self._buildStableSequence(layout_widgets, trial)
+            need_more = has_hidden_actions or len(trial) < len(item_indices)
+            if self._measureWidgetsSpan(trial_seq, need_more) <= avail:
+                selected_indices = trial
 
-                if h > self.height():
-                    visibleCount = index
-                    break
-
-            return layout_widgets[:visibleCount]
+        return self._buildStableSequence(layout_widgets, selected_indices)
 
     def suitableWidth(self):
-        widths = [w.width() for w in self._layoutWidgets()]
+        cleaned = self._cleanSeparators(self._layoutWidgets())
+        widths = [w.width() for w in cleaned]
         if self._visibleHiddenActions():
             widths.append(self.moreButton.width())
-        
+
         margins = self.contentsMargins()
-        # 如果是 MovableCommandBar 且有拖动区域，增加拖动区域宽度
         dragHandleWidth = 0
         if hasattr(self, '_dragHandleRect') and self._dragHandleRect.width() > 8:
             dragHandleWidth = self._dragHandleRect.width()
@@ -910,12 +1394,12 @@ class CommandBar(QFrame):
 
     def suitableHeight(self):
         """ Calculate suitable height for vertical orientation """
-        heights = [w.height() for w in self._layoutWidgets()]
+        cleaned = self._cleanSeparators(self._layoutWidgets())
+        heights = [w.height() for w in cleaned]
         if self._visibleHiddenActions():
             heights.append(self.moreButton.height())
-        
+
         margins = self.contentsMargins()
-        # 如果是 MovableCommandBar 且有拖动区域，增加拖动区域高度
         dragHandleHeight = 0
         if hasattr(self, '_dragHandleRect') and self._dragHandleRect.height() > 8:
             dragHandleHeight = self._dragHandleRect.height()
@@ -950,30 +1434,79 @@ class CommandBar(QFrame):
     def isMenuDropDown(self):
         return self._menuAnimation == MenuAnimationType.DROP_DOWN
 
+    def _collectOverflowMenuEntries(self) -> List[object]:
+        """Collect deduplicated overflow + hidden actions in stable order with clean separators."""
+        self._pruneDeadActions()
+        hidden_set = set(id(w) for w in self._hiddenWidgets)
+        seen_action_ids: Set[int] = set()
+        entries: List[object] = []
+
+        for w in self._widgets:
+            if not isQtValid(w):
+                continue
+            if isinstance(w, CommandSeparator):
+                if entries and entries[-1] is not None:
+                    entries.append(None)  # separator marker
+                continue
+            if id(w) in hidden_set and isinstance(w, CommandButton):
+                act = w.action()
+                if act is not None and act.isVisible() and id(act) not in seen_action_ids:
+                    seen_action_ids.add(id(act))
+                    entries.append(act)
+
+        vis_hidden = self._visibleHiddenActions()
+        if vis_hidden:
+            if entries and entries[-1] is not None:
+                entries.append(None)
+            for act in vis_hidden:
+                if id(act) not in seen_action_ids:
+                    seen_action_ids.add(id(act))
+                    entries.append(act)
+
+        # Strip leading/trailing/consecutive separator markers
+        cleaned: List[object] = []
+        for item in entries:
+            if item is None:
+                if not cleaned or cleaned[-1] is None:
+                    continue
+                cleaned.append(None)
+            else:
+                cleaned.append(item)
+        while cleaned and cleaned[-1] is None:
+            cleaned.pop()
+        return cleaned
+
+    def _populateOverflowMenu(self, menu: CommandMenu) -> bool:
+        entries = self._collectOverflowMenuEntries()
+        if not any(e is not None for e in entries):
+            return False
+        for item in entries:
+            if item is None:
+                menu.addSeparator()
+            else:
+                menu.addAction(item)
+        return True
+
     def _showMoreActionsMenu(self):
         """ show more actions menu """
         self.moreButton.clearState()
 
-        actions = self._visibleHiddenActions()
-
-        for w in reversed(self._hiddenWidgets):
-            if isinstance(w, CommandButton) and w.action() is not None and w.action().isVisible():
-                actions.insert(0, w.action())
-
-        if not actions:
+        menu = CommandMenu(self)
+        if not self._populateOverflowMenu(menu):
+            menu.deleteLater()
             return
 
-        menu = CommandMenu(self)
-        menu.addActions(actions)
+        self._openMoreMenuRef = weakref.ref(menu)
         more_ref = weakref.ref(self.moreButton)
 
         def _onClosed():
             btn = more_ref()
-            if btn is not None and btn.isVisible() and btn.isEnabled():
+            if btn is not None and isQtValid(btn) and btn.isVisible() and btn.isEnabled():
                 cur = QApplication.focusWidget()
                 if cur is None:
                     btn.setFocus(Qt.OtherFocusReason)
-            menu.deleteLater()
+            if isQtValid(menu):
+                menu.deleteLater()
 
         menu.closedSignal.connect(_onClosed)
 
@@ -1031,17 +1564,12 @@ class CommandViewBar(CommandBar):
     def _showMoreActionsMenu(self):
         self.moreButton.clearState()
 
-        actions = self._visibleHiddenActions()
-
-        for w in reversed(self._hiddenWidgets):
-            if isinstance(w, CommandButton) and w.action() is not None and w.action().isVisible():
-                actions.insert(0, w.action())
-
-        if not actions:
+        menu = CommandViewMenu(self)
+        if not self._populateOverflowMenu(menu):
+            menu.deleteLater()
             return
 
-        menu = CommandViewMenu(self)
-        menu.addActions(actions)
+        self._openMoreMenuRef = weakref.ref(menu)
 
         # adjust the shape of view
         view = self.parent()  # type: CommandBarView
@@ -1049,8 +1577,10 @@ class CommandViewBar(CommandBar):
 
         # adjust the shape of menu
         def _onClosed():
-            view.setMenuVisible(False)
-            menu.deleteLater()
+            if isQtValid(view):
+                view.setMenuVisible(False)
+            if isQtValid(menu):
+                menu.deleteLater()
 
         menu.closedSignal.connect(_onClosed)
         menu.setDropDown(self.isMenuDropDown(), menu.view.width() > view.width()+5)
@@ -1109,8 +1639,8 @@ class CommandBarView(FlyoutViewBase):
     def spacing(self):
         return self.bar.spacing()
 
-    def addAction(self, action: QAction):
-        return self.bar.addAction(action)
+    def addAction(self, action: QAction, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.addAction(action, priority=priority, pinned=pinned, group=group)
 
     def addActions(self, actions: Iterable[QAction]):
         self.bar.addActions(actions)
@@ -1121,8 +1651,35 @@ class CommandBarView(FlyoutViewBase):
     def addHiddenActions(self, actions: List[QAction]):
         self.bar.addHiddenActions(actions)
 
-    def insertAction(self, before: QAction, action: QAction):
-        return self.bar.insertAction(before, action)
+    def insertAction(self, before: QAction, action: QAction, *, priority: int = 0, pinned: bool = False, group: str = ""):
+        return self.bar.insertAction(before, action, priority=priority, pinned=pinned, group=group)
+
+    def setActionPriority(self, action: QAction, priority: int):
+        self.bar.setActionPriority(action, priority)
+
+    def setActionPinned(self, action: QAction, pinned: bool):
+        self.bar.setActionPinned(action, pinned)
+
+    def setActionGroup(self, action: QAction, group: str):
+        self.bar.setActionGroup(action, group)
+
+    def setActionMetadata(self, action: QAction, *, priority=None, pinned=None, group=None):
+        self.bar.setActionMetadata(action, priority=priority, pinned=pinned, group=group)
+
+    def setPriorityOverflowEnabled(self, enabled: bool):
+        self.bar.setPriorityOverflowEnabled(enabled)
+
+    def isPriorityOverflowEnabled(self) -> bool:
+        return self.bar.isPriorityOverflowEnabled()
+
+    def setAdaptiveDisplayMode(self, enabled: bool):
+        self.bar.setAdaptiveDisplayMode(enabled)
+
+    def isAdaptiveDisplayMode(self) -> bool:
+        return self.bar.isAdaptiveDisplayMode()
+
+    def setAdaptiveBreakpoints(self, compactWidth: int):
+        self.bar.setAdaptiveBreakpoints(compactWidth)
 
     def addSeparator(self):
         self.bar.addSeparator()
@@ -1477,3 +2034,14 @@ class MovableCommandBar(CommandBar):
             # 注释掉在父容器绘制预览的功能，避免绘制警告
             # 这种预览应该通过其他方式实现，比如父容件的paintEvent
             pass
+
+
+def _disconnectBarActionWatchers(slots: Dict[int, Tuple[weakref.ref, object]]):
+    for _aid, (act_ref, slot) in list(slots.items()):
+        act = act_ref()
+        if act is not None and isQtValid(act):
+            try:
+                act.destroyed.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+    slots.clear()

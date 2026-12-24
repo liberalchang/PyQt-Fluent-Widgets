@@ -1,6 +1,7 @@
 # coding:utf-8
 from enum import Enum
-from typing import List, Union
+from typing import Dict, List, Tuple, Union
+import weakref
 
 from qframelesswindow import WindowEffect
 from PySide6.QtCore import (QEasingCurve, QEvent, QPropertyAnimation, QObject, QModelIndex,
@@ -20,6 +21,16 @@ from ...common.config import isDarkTheme
 from ...common.design_tokens import MotionToken, motionDuration, widgetReducedMotion
 from .scroll_bar import SmoothScrollDelegate
 from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
+
+
+def _isQtObjectValid(obj) -> bool:
+    if obj is None:
+        return False
+    try:
+        from shiboken6 import isValid
+        return bool(isValid(obj))
+    except Exception:
+        return True
 
 
 class CustomMenuStyle(QProxyStyle):
@@ -149,7 +160,7 @@ class ShortcutMenuItemDelegate(MenuItemDelegate):
 
         # draw shortcut key
         action = index.data(Qt.UserRole)  # type: QAction
-        if not isinstance(action, QAction) or action.shortcut().isEmpty():
+        if not isinstance(action, QAction) or not _isQtObjectValid(action) or action.shortcut().isEmpty():
             return
 
         painter.save()
@@ -180,6 +191,7 @@ class MenuActionListWidget(QListWidget):
         super().__init__(parent)
         self._itemHeight = 28
         self._maxVisibleItems = -1  # adjust visible items according to the size of screen
+        self._suppressAdjust = False
 
         self.setViewportMargins(0, 6, 0, 6)
         self.setTextElideMode(Qt.ElideNone)
@@ -197,23 +209,29 @@ class MenuActionListWidget(QListWidget):
     def insertItem(self, row, item):
         """ inserts menu item at the position in the list given by row """
         super().insertItem(row, item)
-        self.adjustSize()
+        if not self._suppressAdjust:
+            self.adjustSize()
 
     def addItem(self, item):
         """ add menu item at the end """
         super().addItem(item)
-        self.adjustSize()
+        if not self._suppressAdjust:
+            self.adjustSize()
 
     def takeItem(self, row):
         """ delete item from list """
         item = super().takeItem(row)
-        self.adjustSize()
+        if not self._suppressAdjust:
+            self.adjustSize()
         return item
 
     def adjustSize(self, pos=None, aniType=MenuAnimationType.NONE):
         size = QSize()
         for i in range(self.count()):
-            s = self.item(i).sizeHint()
+            item = self.item(i)
+            if item.isHidden():
+                continue
+            s = item.sizeHint()
             size.setWidth(max(s.width(), size.width(), 1))
             size.setHeight(max(1, size.height() + s.height()))
 
@@ -264,8 +282,9 @@ class MenuActionListWidget(QListWidget):
 
     def itemsHeight(self):
         """ Return the height of all items """
-        N = self.count() if self.maxVisibleItems() < 0 else min(self.maxVisibleItems(), self.count())
-        h = sum(self.item(i).sizeHint().height() for i in range(N))
+        visibleItems = [self.item(i) for i in range(self.count()) if not self.item(i).isHidden()]
+        N = len(visibleItems) if self.maxVisibleItems() < 0 else min(self.maxVisibleItems(), len(visibleItems))
+        h = sum(visibleItems[i].sizeHint().height() for i in range(N))
         m = self.viewportMargins()
         return h + m.top() + m.bottom()
 
@@ -280,7 +299,13 @@ class RoundMenu(QMenu):
         self.setTitle(title)
         self._icon = QIcon()
         self._actions = []  # type: List[QAction]
+        self._actionItems = {}  # type: Dict[int, QListWidgetItem]
+        self._actionConnections = {}  # type: Dict[int, Tuple[weakref.ref, object, object]]
         self._subMenus = []
+        self._batchDepth = 0
+        self._layoutCache = None  # optional (hasIcon, shortcutWidth, fm) during layout pass
+        self._lastHasIcon = False
+        self._lastMaxShortcutWidth = 0
 
         self.isSubMenu = False
         self.parentMenu = None
@@ -295,6 +320,9 @@ class RoundMenu(QMenu):
 
         self.aniManager = None
         self.timer = QTimer(self)
+
+        connections = self._actionConnections
+        self.destroyed.connect(lambda _obj=None, conns=connections: _disconnectAllMenuActionConnections(conns))
 
         self.__initWidgets()
 
@@ -360,12 +388,30 @@ class RoundMenu(QMenu):
         return self._title
 
     def clear(self):
-        """ clear all actions """
-        while self._actions:
-            self.removeAction(self._actions[-1])
+        """ clear all actions, submenus, and separators """
+        self._batchDepth += 1
+        old_suppress = self.view._suppressAdjust
+        self.view._suppressAdjust = True
+        try:
+            while self._actions:
+                self.removeAction(self._actions[-1])
 
-        while self._subMenus:
-            self.removeMenu(self._subMenus[-1])
+            while self._subMenus:
+                self.removeMenu(self._subMenus[-1])
+
+            # remove any remaining separators or orphan items
+            while self.view.count() > 0:
+                item = self.view.item(0)
+                self._removeItem(item)
+        finally:
+            self.view._suppressAdjust = old_suppress
+            self._batchDepth -= 1
+
+        self._lastHasIcon = False
+        self._lastMaxShortcutWidth = 0
+        if self._batchDepth == 0 and _isQtObjectValid(self.view):
+            self.view.adjustSize()
+            self.adjustSize()
 
     def setIcon(self, icon: Union[QIcon, FluentIconBase]):
         """ set the icon of menu """
@@ -377,18 +423,6 @@ class RoundMenu(QMenu):
     def setTitle(self, title: str):
         self._title = title
         super().setTitle(title)
-
-    def addAction(self, action: Union[QAction, Action]):
-        """ add action to menu
-
-        Parameters
-        ----------
-        action: QAction
-            menu action
-        """
-        item = self._createActionItem(action)
-        self.view.addItem(item)
-        self.adjustSize()
 
     def addWidget(self, widget: QWidget, selectable=True, onClick=None):
         """ add custom widget
@@ -421,6 +455,42 @@ class RoundMenu(QMenu):
 
         self.adjustSize()
 
+    def _itemForAction(self, action: QAction):
+        """ Return the QListWidgetItem owned by this menu for `action`. """
+        if action is None:
+            return None
+        return self._actionItems.get(id(action))
+
+    def _hasAction(self, action: QAction) -> bool:
+        return action is not None and id(action) in self._actionItems
+
+    def _disconnectActionSignals(self, action: QAction):
+        action_id = id(action)
+        entry = self._actionConnections.pop(action_id, None)
+        if not entry:
+            return
+        act_ref, changed_slot, destroyed_slot = entry
+        act = act_ref()
+        if act is None or not _isQtObjectValid(act):
+            return
+        for sig, slot in ((act.changed, changed_slot), (act.destroyed, destroyed_slot)):
+            try:
+                sig.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _onActionDestroyed(self, action_id: int):
+        if not _isQtObjectValid(self):
+            return
+        self._actionConnections.pop(action_id, None)
+        item = self._actionItems.pop(action_id, None)
+        self._actions = [a for a in self._actions if id(a) != action_id]
+        if item is not None:
+            self._removeItem(item)
+            if _isQtObjectValid(self.view):
+                self._refreshAllItemsLayout()
+            self.adjustSize()
+
     def _createActionItem(self, action: QAction, before=None):
         """ create menu action item  """
         if not before:
@@ -436,74 +506,232 @@ class RoundMenu(QMenu):
         item = QListWidgetItem(self._createItemIcon(action), action.text())
         self._adjustItemText(item, action)
 
-        # disable item if the action is not enabled
-        if not action.isEnabled():
+        # sync enabled / visible / tooltip state
+        if action.isEnabled():
+            item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
+        else:
             item.setFlags(Qt.NoItemFlags)
-        if action.text() != action.toolTip():
-            item.setToolTip(action.toolTip())
+        self._syncItemToolTip(item, action)
 
+        action_id = id(action)
         item.setData(Qt.UserRole, action)
-        action.setProperty('item', item)
-        action.changed.connect(self._onActionChanged)
+        self._actionItems[action_id] = item
+
+        menu_ref = weakref.ref(self)
+        act_ref = weakref.ref(action)
+
+        def _changed_slot():
+            menu = menu_ref()
+            act = act_ref()
+            if menu is not None and _isQtObjectValid(menu) and act is not None and _isQtObjectValid(act):
+                menu._onActionChanged(act)
+
+        def _destroyed_slot(_obj=None):
+            menu = menu_ref()
+            if menu is not None and _isQtObjectValid(menu):
+                menu._onActionDestroyed(action_id)
+
+        action.changed.connect(_changed_slot)
+        action.destroyed.connect(_destroyed_slot)
+        self._actionConnections[action_id] = (act_ref, _changed_slot, _destroyed_slot)
         return item
 
+    def _syncItemToolTip(self, item: QListWidgetItem, action: QAction):
+        tip = action.toolTip()
+        if tip and tip != action.text():
+            item.setToolTip(tip)
+        else:
+            item.setToolTip("")
+
     def _hasItemIcon(self):
-        return any(not i.icon().isNull() for i in self._actions+self._subMenus)
+        if self._layoutCache is not None:
+            return self._layoutCache[0]
+        return any(
+            _isQtObjectValid(i) and not i.icon().isNull()
+            for i in self._actions + self._subMenus
+        )
 
     def _adjustItemText(self, item: QListWidgetItem, action: QAction):
         """ adjust the text of item """
-        # leave some space for shortcut key
-        if isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate):
-            sw = self._longestShortcutWidth()
-            if sw:
-                sw += 22
+        if self._layoutCache is not None:
+            hasIcon, sw, fm = self._layoutCache
+            raw_sw = sw + 22 if (sw and isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate)) else 0
         else:
-            sw = 0
+            hasIcon = self._hasItemIcon()
+            if isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate):
+                raw_sw = self._longestShortcutWidth()
+                if raw_sw:
+                    raw_sw += 22
+            else:
+                raw_sw = 0
+            fm = self.view.fontMetrics()
 
         # adjust the width of item
-        if not self._hasItemIcon():
-            item.setText(action.text())
-            w = 40 + self.view.fontMetrics().boundingRect(action.text()).width() + sw
+        text = action.text()
+        if not hasIcon:
+            item.setText(text)
+            w = 40 + fm.boundingRect(text).width() + raw_sw
         else:
             # add a blank character to increase space between icon and text
-            item.setText(" " + action.text())
-            space = 4 - self.view.fontMetrics().boundingRect(" ").width()
-            w = 60 + self.view.fontMetrics().boundingRect(item.text()).width() + sw + space
+            display_text = " " + text
+            item.setText(display_text)
+            space = 4 - fm.boundingRect(" ").width()
+            w = 60 + fm.boundingRect(display_text).width() + raw_sw + space
 
         item.setSizeHint(QSize(w, self.itemHeight))
         return w
 
     def _longestShortcutWidth(self):
         """ longest shortcut key """
+        if self._layoutCache is not None:
+            return self._layoutCache[1]
         fm = QFontMetrics(getFont(12))
-        return max(fm.horizontalAdvance(a.shortcut().toString(QKeySequence.NativeText)) for a in self.menuActions())
+        return max(
+            (
+                fm.horizontalAdvance(a.shortcut().toString(QKeySequence.NativeText))
+                for a in self.menuActions()
+                if _isQtObjectValid(a) and a.isVisible() and not a.shortcut().isEmpty()
+            ),
+            default=0,
+        )
 
     def _createItemIcon(self, w):
         """ create the icon of menu item """
-        hasIcon = self._hasItemIcon()
-        icon = QIcon(FluentIconEngine(w.icon()))
+        if not _isQtObjectValid(w):
+            return QIcon()
 
-        if hasIcon and w.icon().isNull():
+        hasIcon = self._hasItemIcon()
+        if not hasIcon:
+            return QIcon()
+
+        icon = w.icon()
+        if icon.isNull():
             pixmap = QPixmap(self.view.iconSize())
             pixmap.fill(Qt.transparent)
-            icon = QIcon(pixmap)
-        elif not hasIcon:
-            icon = QIcon()
+            return QIcon(pixmap)
 
-        return icon
+        return QIcon(FluentIconEngine(icon))
+
+    def _computeLayoutCache(self):
+        hasIcon = any(
+            _isQtObjectValid(i) and not i.icon().isNull()
+            for i in self._actions + self._subMenus
+        )
+        shortcut_fm = QFontMetrics(getFont(12))
+        maxSw = max(
+            (
+                shortcut_fm.horizontalAdvance(a.shortcut().toString(QKeySequence.NativeText))
+                for a in self.menuActions()
+                if _isQtObjectValid(a) and a.isVisible() and not a.shortcut().isEmpty()
+            ),
+            default=0,
+        )
+        return (hasIcon, maxSw, self.view.fontMetrics())
+
+    def _refreshAllItemsLayout(self):
+        cache = self._computeLayoutCache()
+        self._layoutCache = cache
+        try:
+            for act in list(self._actions):
+                if not _isQtObjectValid(act):
+                    continue
+                item = self._itemForAction(act)
+                if item is not None and not self.view.itemWidget(item):
+                    item.setIcon(self._createItemIcon(act))
+                    self._adjustItemText(item, act)
+        finally:
+            self._layoutCache = None
+        self._lastHasIcon = cache[0]
+        self._lastMaxShortcutWidth = cache[1]
+        self.view.adjustSize()
+
+    def _applyItemVisibility(self, item: QListWidgetItem, action: QAction):
+        # Must be called AFTER view.addItem / view.insertItem so Qt applies hidden state.
+        item.setHidden(not action.isVisible())
+
+    def addAction(self, action: Union[QAction, Action]):
+        """ add action to menu
+
+        Parameters
+        ----------
+        action: QAction
+            menu action
+        """
+        if not _isQtObjectValid(action) or self._hasAction(action):
+            return
+
+        if self._batchDepth > 0:
+            item = self._createActionItem(action)
+            self.view.addItem(item)
+            self._applyItemVisibility(item, action)
+            return
+
+        prev_has_icon = self._lastHasIcon
+        prev_max_sw = self._lastMaxShortcutWidth
+        item = self._createActionItem(action)
+        self.view.addItem(item)
+        self._applyItemVisibility(item, action)
+
+        new_has_icon = prev_has_icon or not action.icon().isNull()
+        new_max_sw = prev_max_sw
+        if action.isVisible() and not action.shortcut().isEmpty():
+            sc_w = QFontMetrics(getFont(12)).horizontalAdvance(
+                action.shortcut().toString(QKeySequence.NativeText)
+            )
+            new_max_sw = max(prev_max_sw, sc_w)
+
+        if new_has_icon != prev_has_icon or new_max_sw != prev_max_sw:
+            self._refreshAllItemsLayout()
+        else:
+            self._layoutCache = (new_has_icon, new_max_sw, self.view.fontMetrics())
+            try:
+                item.setIcon(self._createItemIcon(action))
+                self._adjustItemText(item, action)
+            finally:
+                self._layoutCache = None
+            self.view.adjustSize()
+        self.adjustSize()
 
     def insertAction(self, before: Union[QAction, Action], action: Union[QAction, Action]):
         """ inserts action to menu, before the action before """
-        if before not in self._actions:
+        if not self._hasAction(before) or not _isQtObjectValid(action) or self._hasAction(action):
             return
 
-        beforeItem = before.property('item')
+        beforeItem = self._itemForAction(before)
         if not beforeItem:
             return
 
         index = self.view.row(beforeItem)
+        if self._batchDepth > 0:
+            item = self._createActionItem(action, before)
+            self.view.insertItem(index, item)
+            self._applyItemVisibility(item, action)
+            return
+
+        prev_has_icon = self._lastHasIcon
+        prev_max_sw = self._lastMaxShortcutWidth
         item = self._createActionItem(action, before)
         self.view.insertItem(index, item)
+        self._applyItemVisibility(item, action)
+
+        new_has_icon = prev_has_icon or not action.icon().isNull()
+        new_max_sw = prev_max_sw
+        if action.isVisible() and not action.shortcut().isEmpty():
+            sc_w = QFontMetrics(getFont(12)).horizontalAdvance(
+                action.shortcut().toString(QKeySequence.NativeText)
+            )
+            new_max_sw = max(prev_max_sw, sc_w)
+
+        if new_has_icon != prev_has_icon or new_max_sw != prev_max_sw:
+            self._refreshAllItemsLayout()
+        else:
+            self._layoutCache = (new_has_icon, new_max_sw, self.view.fontMetrics())
+            try:
+                item.setIcon(self._createItemIcon(action))
+                self._adjustItemText(item, action)
+            finally:
+                self._layoutCache = None
+            self.view.adjustSize()
         self.adjustSize()
 
     def addActions(self, actions: List[Union[QAction, Action]]):
@@ -514,30 +742,61 @@ class RoundMenu(QMenu):
         actions: Iterable[QAction]
             menu actions
         """
-        for action in actions:
-            self.addAction(action)
+        self._batchDepth += 1
+        old_suppress = self.view._suppressAdjust
+        self.view._suppressAdjust = True
+        try:
+            for action in actions:
+                self.addAction(action)
+        finally:
+            self.view._suppressAdjust = old_suppress
+            self._batchDepth -= 1
+
+        if self._batchDepth == 0 and _isQtObjectValid(self.view):
+            self._refreshAllItemsLayout()
+            self.adjustSize()
 
     def insertActions(self, before: Union[QAction, Action], actions: List[Union[QAction, Action]]):
         """ inserts the actions actions to menu, before the action before """
-        for action in actions:
-            self.insertAction(before, action)
+        self._batchDepth += 1
+        old_suppress = self.view._suppressAdjust
+        self.view._suppressAdjust = True
+        try:
+            for action in actions:
+                self.insertAction(before, action)
+        finally:
+            self.view._suppressAdjust = old_suppress
+            self._batchDepth -= 1
+
+        if self._batchDepth == 0 and _isQtObjectValid(self.view):
+            self._refreshAllItemsLayout()
+            self.adjustSize()
 
     def removeAction(self, action: Union[QAction, Action]):
         """ remove action from menu """
-        if action not in self._actions:
+        if not self._hasAction(action):
             return
 
-        # remove action
-        item = action.property("item")
-        self._actions.remove(action)
-        action.setProperty('item', None)
+        # disconnect per-menu signal connections and pop per-menu item map
+        self._disconnectActionSignals(action)
+        item = self._actionItems.pop(id(action), None)
+        self._actions = [a for a in self._actions if id(a) != id(action)]
 
-        if not item:
-            return
+        if item is not None:
+            self._removeItem(item)
 
-        # remove item
-        self._removeItem(item)
-        super().removeAction(action)
+        if _isQtObjectValid(action):
+            super().removeAction(action)
+
+        if _isQtObjectValid(self.view) and self._batchDepth == 0:
+            prev_has_icon = self._lastHasIcon
+            prev_max_sw = self._lastMaxShortcutWidth
+            cache = self._computeLayoutCache()
+            if cache[0] != prev_has_icon or cache[1] != prev_max_sw:
+                self._refreshAllItemsLayout()
+            else:
+                self.view.adjustSize()
+            self.adjustSize()
 
     def removeMenu(self, menu):
         """ remove submenu """
@@ -550,10 +809,10 @@ class RoundMenu(QMenu):
 
     def setDefaultAction(self, action: Union[QAction, Action]):
         """ set the default action """
-        if action not in self._actions:
+        if not self._hasAction(action):
             return
 
-        item = action.property("item")
+        item = self._itemForAction(action)
         if item:
             self.view.setCurrentItem(item)
 
@@ -581,8 +840,12 @@ class RoundMenu(QMenu):
         if before not in self._actions:
             raise ValueError('`before` should be in menu action list')
 
+        beforeItem = self._itemForAction(before)
+        if beforeItem is None:
+            raise ValueError('`before` item is missing from menu')
+
         item, w = self._createSubMenuItem(menu)
-        self.view.insertItem(self.view.row(before.property('item')), item)
+        self.view.insertItem(self.view.row(beforeItem), item)
         self.view.setItemWidget(item, w)
         self.adjustSize()
 
@@ -664,7 +927,12 @@ class RoundMenu(QMenu):
 
     def _onItemClicked(self, item):
         action = item.data(Qt.UserRole)  # type: QAction
-        if action not in self._actions or not action.isEnabled():
+        if (
+            not _isQtObjectValid(action)
+            or not self._hasAction(action)
+            or not action.isEnabled()
+            or not action.isVisible()
+        ):
             return
 
         if self.view.itemWidget(item) and not action.property('selectable'):
@@ -738,24 +1006,51 @@ class RoundMenu(QMenu):
             view.clearSelection()
             self._hideMenu(False)
 
-    def _onActionChanged(self):
+    def _onActionChanged(self, action: QAction = None):
         """ action changed slot """
-        action = self.sender()  # type: QAction
-        item = action.property('item')  # type: QListWidgetItem
-        item.setIcon(self._createItemIcon(action))
+        if not _isQtObjectValid(self):
+            return
+        if action is None:
+            action = self.sender()  # type: QAction
+        if not isinstance(action, QAction) or not _isQtObjectValid(action):
+            return
+        item = self._itemForAction(action)  # type: QListWidgetItem
+        if item is None or not _isQtObjectValid(self.view):
+            return
 
-        if action.text() != action.toolTip():
-            item.setToolTip(action.toolTip())
-
-        self._adjustItemText(item, action)
+        old_hidden = item.isHidden()
+        new_hidden = not action.isVisible()
+        self._syncItemToolTip(item, action)
+        item.setHidden(new_hidden)
 
         if action.isEnabled():
             item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
         else:
             item.setFlags(Qt.NoItemFlags)
 
-        self.view.adjustSize()
-        self.adjustSize()
+        if self._batchDepth > 0:
+            return
+
+        prev_has_icon = self._lastHasIcon
+        prev_max_sw = self._lastMaxShortcutWidth
+        cache = self._computeLayoutCache()
+        new_has_icon, new_max_sw, fm = cache
+
+        if new_has_icon != prev_has_icon or new_max_sw != prev_max_sw:
+            self._refreshAllItemsLayout()
+            self.adjustSize()
+        else:
+            old_size = item.sizeHint()
+            self._layoutCache = cache
+            try:
+                item.setIcon(self._createItemIcon(action))
+                self._adjustItemText(item, action)
+            finally:
+                self._layoutCache = None
+            if old_hidden != new_hidden or item.sizeHint() != old_size:
+                self.view.adjustSize()
+                self.adjustSize()
+        self.view.viewport().update()
 
     def exec(self, pos, ani=True, aniType=MenuAnimationType.DROP_DOWN):
         """ show menu
@@ -815,6 +1110,19 @@ class RoundMenu(QMenu):
 
     def paintEvent(self, e):
         pass
+
+
+def _disconnectAllMenuActionConnections(connections: Dict[int, Tuple[weakref.ref, object, object]]):
+    for _action_id, (act_ref, changed_slot, destroyed_slot) in list(connections.items()):
+        act = act_ref()
+        if act is None or not _isQtObjectValid(act):
+            continue
+        for sig, slot in ((act.changed, changed_slot), (act.destroyed, destroyed_slot)):
+            try:
+                sig.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+    connections.clear()
 
 
 class MenuAnimationManager(QObject):
@@ -1199,7 +1507,7 @@ class CheckableMenuItemDelegate(ShortcutMenuItemDelegate):
 
         # draw indicator
         action = index.data(Qt.UserRole)  # type: QAction
-        if not (isinstance(action, QAction) and action.isChecked()):
+        if not (isinstance(action, QAction) and _isQtObjectValid(action) and action.isChecked()):
             return
 
         painter.save()
@@ -1280,9 +1588,10 @@ class CheckableMenu(RoundMenu):
         action: QAction
             menu action
         """
-        # 如果是单选菜单且 action 是可选的，添加到 action group
-        if self.actionGroup and action.isCheckable():
-            self.actionGroup.addAction(action)
+        # 如果是单选菜单且 action 是可选的，仅在未隶属其他组时添加到 action group
+        if self.actionGroup and _isQtObjectValid(action) and action.isCheckable() and not self._hasAction(action):
+            if action.actionGroup() is None:
+                self.actionGroup.addAction(action)
         
         # 调用父类方法添加 action
         super().addAction(action)
