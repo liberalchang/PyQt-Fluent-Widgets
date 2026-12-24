@@ -152,7 +152,7 @@ Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md
 
 ## Building the Gallery Installer (Windows x64)
 
-The unified desktop Gallery (35 demos: official + enhanced + custom) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts are written outside the repository by default and excluded from git:
+The unified desktop Gallery (35 demos: official + enhanced + custom) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
 
 ```powershell
 # Preview Nuitka and Inno Setup commands

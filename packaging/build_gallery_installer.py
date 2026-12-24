@@ -1,8 +1,9 @@
 # coding:utf-8
 """Build standalone Windows x64 executable (Nuitka) and Inno Setup installer for Liber Unified Gallery.
 
-All build outputs, logs, dist folders, and installers are written outside the repository
-by default (``D:\\libercode\\builds\\PySide6-Fluent-Widgets-Liber-Gallery``).
+All build outputs, logs, dist folders, and installers are written to the git-ignored
+``build/gallery_installer`` directory inside the repository by default, so they are
+never committed or pushed to the remote.
 
 Usage examples:
     python packaging/build_gallery_installer.py --dry-run
@@ -33,7 +34,7 @@ APP_DISPLAY_VERSION = "1.11.3.post1"
 APP_NUMERIC_VERSION = "1.11.3.1"
 EXE_NAME = "LiberGallery.exe"
 INSTALLER_BASENAME = f"PySide6-Fluent-Widgets-Liber-Gallery_Setup_{APP_DISPLAY_VERSION}_x64"
-DEFAULT_OUTPUT_DIR = Path(r"D:\libercode\builds\PySide6-Fluent-Widgets-Liber-Gallery")
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "build" / "gallery_installer"
 
 EXCLUDED_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", "tests"}
 EXCLUDED_EXTS = {".pyc", ".pyo"}
@@ -265,7 +266,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--mode", choices=("dev", "prod"), default="prod", help="dev=console enabled, prod=GUI subsystem")
     p.add_argument("--installer", choices=("none", "full"), default="full", help="Whether to build Inno Setup installer")
     p.add_argument("--installer-only", action="store_true", help="Skip Nuitka compile and build installer from existing dist")
-    p.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory (outside repository)")
+    p.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory (default: <repo>/build/gallery_installer, ignored by .gitignore)")
     p.add_argument("--dry-run", action="store_true", help="Print planned commands and exit without building")
     p.add_argument("--python", default=sys.executable, help="Python executable used to invoke Nuitka")
     return p.parse_args(argv)
@@ -304,13 +305,6 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     output_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
-
-    # Guard against accidentally building inside the repo working tree
-    try:
-        output_dir.relative_to(REPO_ROOT)
-        print(f"[warn] Output directory {output_dir} is inside repository root; prefer an external path.")
-    except ValueError:
-        pass
 
     if not args.installer_only:
         nuitka_dir.mkdir(parents=True, exist_ok=True)

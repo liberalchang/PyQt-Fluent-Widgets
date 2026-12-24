@@ -42,7 +42,8 @@ PyQt6_Fluent_Widgets.egg-info/
 PySide2_Fluent_Widgets.egg-info/
 *.egg-info/
 
-# 本地构建目录（默认写到仓库外，兜底忽略仓库内构建产物）
+# 本地构建目录（默认输出到 build/gallery_installer，已在 .gitignore 中忽略，不提交/推送）
+build/gallery_installer/
 packaging/build/
 nuitka_build/
 *.dist/
