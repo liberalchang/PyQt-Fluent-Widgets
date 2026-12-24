@@ -300,6 +300,16 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "spinStepButtonWidth": 24,
         "unitMinWidth": 28,
         "errorFontSize": 11,
+        # M4 Data & Forms
+        "gridHeaderHeight": 30,
+        "gridFontSize": 12,
+        "gridCheckColumnWidth": 36,
+        "propertyGroupHeight": 28,
+        "propertyLabelMinWidth": 100,
+        "propertyResetButtonSize": 22,
+        "formFieldSpacing": 10,
+        "formLabelFontSize": 12,
+        "formHelpFontSize": 11,
     },
     DensityMode.STANDARD: {
         "controlHeight": 32,
@@ -379,6 +389,16 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "spinStepButtonWidth": 28,
         "unitMinWidth": 32,
         "errorFontSize": 12,
+        # M4 Data & Forms
+        "gridHeaderHeight": 36,
+        "gridFontSize": 13,
+        "gridCheckColumnWidth": 42,
+        "propertyGroupHeight": 34,
+        "propertyLabelMinWidth": 120,
+        "propertyResetButtonSize": 24,
+        "formFieldSpacing": 14,
+        "formLabelFontSize": 13,
+        "formHelpFontSize": 12,
     },
     DensityMode.COMFORTABLE: {
         "controlHeight": 40,
@@ -458,6 +478,16 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "spinStepButtonWidth": 34,
         "unitMinWidth": 38,
         "errorFontSize": 12,
+        # M4 Data & Forms
+        "gridHeaderHeight": 42,
+        "gridFontSize": 14,
+        "gridCheckColumnWidth": 48,
+        "propertyGroupHeight": 40,
+        "propertyLabelMinWidth": 140,
+        "propertyResetButtonSize": 28,
+        "formFieldSpacing": 18,
+        "formLabelFontSize": 14,
+        "formHelpFontSize": 12,
     },
 }
 
