@@ -36,11 +36,20 @@ function esc(str) {
 }
 
 function stripMd(str) {
-  return String(str ?? '').replace(/`([^`]+)`/g, '$1').replace(/\s+/g, ' ').trim();
+  return String(str ?? '')
+    .replace(/\[([^\]]+)\]\(#\/[a-z0-9-]+(?:\/[a-zA-Z0-9_-]+)?\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function inlineMd(str) {
-  return esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+  let out = esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+  out = out.replace(/\[([^\]]+)\]\(#\/([a-z0-9-]+)(?:\/([a-zA-Z0-9_-]+))?\)/g, (_m, label, pageId, anchor) => {
+    const href = anchor ? `./${pageId}.html#${anchor}` : `./${pageId}.html`;
+    return `<a href="${href}">${label}</a>`;
+  });
+  return out;
 }
 
 function pageUrl(id) {
@@ -311,7 +320,7 @@ function main() {
     '      <noscript>',
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
     '          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>',
-    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库。PyPI 已发布版本 1.11.3.post1 保留 103 个共享模块并新增 56 个二开模块（安装：<code>pip install PySide6-Fluent-Widgets-Liber numpy</code> 或 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>）。最新 PySide6 源码分支已继续完成 M1–M9（可选依赖懒加载、设计令牌、数据网格/属性表/表单、自适应与停靠布局、命令体系、多格式三维场景与属性联动、原生流式 AI 助手），尚未发布到 PyPI；统一桌面演示 Gallery 已合并官方/增强/二开全部演示，安装包后续通过 GitHub Releases 分发。</p>',
+    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 1.11.3.post1（上游共享 103 模块 + 新增 86 模块，共 189 个），提供官方控件、二开扩展与 M1–M9 增强能力（可选依赖懒加载、设计令牌、数据网格/属性表/表单、自适应与停靠布局、命令体系、多格式三维场景与属性联动、原生流式 AI 助手等），统一桌面 Gallery 共 53 项演示（17 官方：12 上游 + 5 补齐；36 增强/二开，11 个功能分类）。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>',
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,

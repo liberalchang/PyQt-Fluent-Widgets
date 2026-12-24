@@ -1107,6 +1107,52 @@ class TestM9DocGaps(unittest.TestCase):
                 )
                 self.assertEqual(res.returncode, 0, f"node --check failed on {js_file}: {res.stderr}")
 
+        # Gate 1: No unpublished/release-pending wording anywhere in docs/site or sync script
+        forbidden_re = re.compile(
+            r"尚未发布|未发布|尚未发包|未发包|尚未发版|未发版|仅位于[^。；\n]*源码|not yet released|not yet published|源码分支专属",
+            re.IGNORECASE,
+        )
+        site_dir = REPO_ROOT / "docs" / "site"
+        check_files = [
+            site_dir / "data-guides.js",
+            site_dir / "data-official.js",
+            site_dir / "data-custom.js",
+            site_dir / "data-liber.js",
+            site_dir / "app.js",
+            site_dir / "index.html",
+            site_dir / "scripts" / "generate_seo.mjs",
+            REPO_ROOT / "scripts" / "sync_liber_docs.py",
+        ] + sorted((site_dir / "pages").glob("*.html"))
+        for cf in check_files:
+            txt = cf.read_text(encoding="utf-8")
+            self.assertIsNone(forbidden_re.search(txt), f"Unpublished wording found in {cf}")
+
+        # Gate 2: Changelog page exists in nav, static pages, sitemap, and has valid links
+        self.assertIn("pageId: 'changelog'", app_js)
+        self.assertTrue((site_dir / "pages" / "changelog.html").exists())
+        sitemap = (site_dir / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("pages/changelog.html", sitemap)
+        guides_txt = (site_dir / "data-guides.js").read_text(encoding="utf-8")
+        self.assertIn("id: 'changelog'", guides_txt)
+        self.assertIn("1.11.3.post1", guides_txt)
+        self.assertIn("v1.11.3", guides_txt)
+        self.assertIn("v1.6.0", guides_txt)
+        for target_id in set(re.findall(r"#/([a-z0-9-]+)", guides_txt)):
+            self.assertTrue(
+                (site_dir / "pages" / f"{target_id}.html").exists(),
+                f"Broken internal link #/{target_id} in data-guides.js",
+            )
+
+        # Gate 3: All 3 real-GL 3D scene screenshots exist, match asset-dims.js, and are substantial PNGs
+        dims_js = (site_dir / "asset-dims.js").read_text(encoding="utf-8")
+        dims_all = json.loads(re.search(r"window\.ASSET_DIMS\s*=\s*(\{[\s\S]*\});\s*$", dims_js).group(1))
+        for fname in ("scene-viewer-page.png", "scene-property-panel.png", "scene-overlays-measure.png"):
+            rel = f"assets/liber/{fname}"
+            sp = site_dir / rel
+            self.assertTrue(sp.exists(), f"Missing 3D screenshot {sp}")
+            self.assertGreater(sp.stat().st_size, 30000, f"3D screenshot suspiciously small: {sp}")
+            self.assertEqual(dims_all[rel], list(_png_size(sp)))
+
     # ------------------------------------------------------------------
     # 5. Base import works without NumPy / Vispy & catalog is pure Python
     # ------------------------------------------------------------------

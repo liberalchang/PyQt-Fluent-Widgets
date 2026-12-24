@@ -196,16 +196,16 @@ window.ASSET_DIMS = {
     560
   ],
   "assets/liber/scene-overlays-measure.png": [
-    920,
-    560
+    1680,
+    930
   ],
   "assets/liber/scene-property-panel.png": [
-    920,
-    560
+    1380,
+    840
   ],
   "assets/liber/scene-viewer-page.png": [
-    1120,
-    660
+    1680,
+    990
   ],
   "assets/liber/sortable-table.png": [
     920,

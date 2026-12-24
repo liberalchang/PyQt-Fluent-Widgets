@@ -30,10 +30,10 @@
 
 ### 方式一：PyPI 安装
 
-精简版（当前 `1.11.3.post1` 在导入 `qfluentwidgets` 时会加载 `components.vispy`，因此新环境需同时补装 `numpy`）：
+精简版（基础控件无须 `numpy`；三维场景数据组件按需安装 `numpy`，压缩 PCD 另需可选 `open3d`）：
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 
 完整版（含 vispy / numpy / PyOpenGL / scipy / pillow / colorthief 等）：
@@ -65,8 +65,8 @@ pip install -e .
 pip install -U build wheel
 python -m build --sdist --wheel
 $whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post1-py3-none-any.whl).FullName
-pip install $whl numpy
-# 完整版：
+pip install $whl
+# 如需三维数据组件，另装 numpy；完整版：
 # pip install "${whl}[full]"
 ```
 
@@ -145,7 +145,8 @@ pip install -U build wheel twine
 python -m build --sdist --wheel
 $wheels = @(Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
 if ($wheels.Count -ne 1) { throw "期望唯一 wheel，实际找到 $($wheels.Count) 个，请清理 dist\ 后重试" }
-pip install $wheels[0].FullName numpy
+pip install $wheels[0].FullName
+# 如需三维数据组件，另装 numpy；完整版：pip install "$($wheels[0].FullName)[full]"
 ```
 
 完整步骤（版本号、验证、TestPyPI / PyPI 上传、清理）见 [`docs/build_whl.md`](docs/build_whl.md)。

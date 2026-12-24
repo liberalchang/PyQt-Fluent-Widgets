@@ -89,7 +89,7 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
                     {
                         "src": shot,
                         "alt": f"{item['title']} 统一桌面 Gallery 预览",
-                        "caption": f"{item['title']}（统一桌面 Gallery 离屏渲染）",
+                        "caption": f"{item['title']}（统一桌面 Gallery 渲染）",
                     }
                 ]
             widgets.append(entry_doc)
@@ -104,8 +104,8 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
                 "importHint": f"python examples/liber_gallery/main.py  # 分类：{cat['label']}",
                 "origin": page_origin,
                 "callout": {
-                    "type": "warn",
-                    "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+                    "type": "info",
+                    "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
                 },
                 "lead": cat["description"],
                 "widgets": widgets,
