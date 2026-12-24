@@ -310,6 +310,17 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "formFieldSpacing": 10,
         "formLabelFontSize": 12,
         "formHelpFontSize": 11,
+        # M5 Professional Layout
+        "adaptiveGutter": 8,
+        "adaptiveCompactMargin": 12,
+        "adaptiveExpandedMargin": 16,
+        "adaptivePanelCollapsedWidth": 44,
+        "adaptivePanelHeaderHeight": 32,
+        "listDetailsListMinWidth": 200,
+        "listDetailsListWidth": 240,
+        "listDetailsHeaderHeight": 36,
+        "dockTitleHeight": 28,
+        "dockTitleFontSize": 12,
     },
     DensityMode.STANDARD: {
         "controlHeight": 32,
@@ -399,6 +410,17 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "formFieldSpacing": 14,
         "formLabelFontSize": 13,
         "formHelpFontSize": 12,
+        # M5 Professional Layout
+        "adaptiveGutter": 12,
+        "adaptiveCompactMargin": 12,
+        "adaptiveExpandedMargin": 24,
+        "adaptivePanelCollapsedWidth": 48,
+        "adaptivePanelHeaderHeight": 36,
+        "listDetailsListMinWidth": 240,
+        "listDetailsListWidth": 300,
+        "listDetailsHeaderHeight": 42,
+        "dockTitleHeight": 32,
+        "dockTitleFontSize": 13,
     },
     DensityMode.COMFORTABLE: {
         "controlHeight": 40,
@@ -488,6 +510,17 @@ DENSITY_METRICS: Dict[DensityMode, Dict[str, int]] = {
         "formFieldSpacing": 18,
         "formLabelFontSize": 14,
         "formHelpFontSize": 12,
+        # M5 Professional Layout
+        "adaptiveGutter": 16,
+        "adaptiveCompactMargin": 16,
+        "adaptiveExpandedMargin": 32,
+        "adaptivePanelCollapsedWidth": 56,
+        "adaptivePanelHeaderHeight": 44,
+        "listDetailsListMinWidth": 280,
+        "listDetailsListWidth": 360,
+        "listDetailsHeaderHeight": 48,
+        "dockTitleHeight": 38,
+        "dockTitleFontSize": 14,
     },
 }
 
