@@ -31,64 +31,34 @@ ASSET_DIMS_PATH = DOCS_SITE_DIR / "asset-dims.js"
 LIBER_ASSETS_DIR = DOCS_SITE_DIR / "assets" / "liber"
 
 
+_DOCS_PAGE_META: Dict[str, Tuple[str, str, str]] = {
+    # category_id -> (sidebar category title, topGroup, origin)
+    "input": ("基本输入", "official", "custom"),
+    "data": ("数据视图、表格与表单", "official", "enhanced"),
+    "navigation": ("窗口与导航", "official", "enhanced"),
+    "command": ("窗口与导航", "official", "enhanced"),
+    "layout": ("布局与卡片", "official", "custom"),
+    "feedback": ("反馈与浮层", "official", "custom"),
+    "drawing": ("图表与绘图", "custom", "custom"),
+    "charts": ("图表与绘图", "custom", "custom"),
+    "ai": ("聊天与 AI", "custom", "custom"),
+}
+
+
 def build_docs_liber_pages() -> List[Dict[str, object]]:
-    """Transform single-source catalog entries into docs/site page schema."""
+    """Transform single-source catalog entries into docs/site page schema.
+
+    Pages are mapped directly into the existing docs/site navigation groups
+    (no standalone top-level 'liber'/'Gallery' tab).
+    """
     pages: List[Dict[str, object]] = []
 
-    # Overview landing page for topGroup="liber"
-    overview_rows = []
     for cat in CATEGORIES:
-        count = sum(1 for item in CATALOG if item["categoryId"] == cat["id"])
-        overview_rows.append([cat["label"], str(count), cat["description"], f"`#/{cat['pageId']}`"])
-
-    pages.append(
-        {
-            "id": "liber-gallery",
-            "title": "Liber 组件总览（与 Gallery 同源）",
-            "category": "组件总览",
-            "topGroup": "liber",
-            "module": "examples.liber_gallery.catalog",
-            "importHint": "python examples/liber_gallery/main.py",
-            "origin": "custom",
-            "lead": "本分组由 `scripts/sync_liber_docs.py` 从单一元数据源 `examples/liber_gallery/catalog.py` 自动生成，与桌面 Gallery 共用组件元数据、代码示例和实拍截图。",
-            "callout": {
-                "type": "warn",
-                "text": "本分组收录的 M1–M9 新增组件与统一 Gallery 当前位于 `PySide6` 源码分支，尚未发布至 PyPI `1.11.3.post1`；如需运行示例，请使用源码安装（`pip install -e .` 或 `pip install -e \".[full]\"`）。"
-            },
-            "sections": [
-                {
-                    "id": "categories",
-                    "heading": "9 大分类索引",
-                    "paragraphs": [
-                        f"当前共收录 {len(CATEGORIES)} 个分类、{len(CATALOG)} 个示例（含 3 个优先改进控件与 2 张组合验证页）。"
-                    ],
-                    "table": {
-                        "headers": ["分类", "示例数", "说明", "文档路由"],
-                        "rows": overview_rows,
-                    },
-                },
-                {
-                    "id": "launch-gallery",
-                    "heading": "启动桌面 Gallery",
-                    "codeBlocks": [
-                        {
-                            "title": "从仓库根目录启动",
-                            "lang": "shell",
-                            "code": "python examples/liber_gallery/main.py\n# 或\npython -m examples.liber_gallery",
-                        },
-                        {
-                            "title": "同步元数据与截图",
-                            "lang": "shell",
-                            "code": "python scripts/sync_liber_docs.py --screenshots",
-                        },
-                    ],
-                },
-            ],
-        }
-    )
-
-    for cat in CATEGORIES:
-        items = [item for item in CATALOG if item["categoryId"] == cat["id"]]
+        cid = cat["id"]
+        doc_category, top_group, page_origin = _DOCS_PAGE_META.get(
+            cid, (cat["label"], "custom", "custom")
+        )
+        items = [item for item in CATALOG if item["categoryId"] == cid]
         widgets = []
         for item in items:
             api: Dict[str, str] = {
@@ -116,8 +86,8 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
                 entry_doc["images"] = [
                     {
                         "src": shot,
-                        "alt": f"{item['title']} Gallery 实拍预览",
-                        "caption": f"{item['title']}（Liber Gallery 离屏渲染）",
+                        "alt": f"{item['title']} 统一桌面 Gallery 预览",
+                        "caption": f"{item['title']}（统一桌面 Gallery 离屏渲染）",
                     }
                 ]
             widgets.append(entry_doc)
@@ -125,12 +95,16 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
         pages.append(
             {
                 "id": cat["pageId"],
-                "title": f"{cat['label']}组件",
-                "category": "组件总览",
-                "topGroup": "liber",
+                "title": f"{cat['label']}（M3–M9 扩展）",
+                "category": doc_category,
+                "topGroup": top_group,
                 "module": "examples.liber_gallery.catalog",
                 "importHint": f"python examples/liber_gallery/main.py  # 分类：{cat['label']}",
-                "origin": "custom",
+                "origin": page_origin,
+                "callout": {
+                    "type": "warn",
+                    "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+                },
                 "lead": cat["description"],
                 "widgets": widgets,
             }

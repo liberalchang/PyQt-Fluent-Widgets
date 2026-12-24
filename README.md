@@ -87,7 +87,7 @@ pip install -e .
 
 ## 运行示例
 
-统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`），覆盖输入、数据、导航、命令、布局、反馈、绘图、图表、AI 9 个分类、23 个组件/组合示例，支持实时切换浅/深主题、强调色、三档密度与减少动效，并可复制示例代码与查看元数据。
+统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`），已合并 **12 个上游官方控件演示页**（`examples/gallery/app/view/`，保留真实 `ExampleCard` 交互、QRC 资源与翻译）与 **23 个增强/二开组件及组合示例**（输入、数据、导航、命令、布局、反馈、绘图、图表、AI 9 个分类，共 35 个演示项），支持按来源（官方/增强/二开）与分类筛选、实时切换浅/深主题、强调色、三档密度与减少动效，并可复制示例代码与查看元数据。
 
 从仓库根目录启动（Windows PowerShell；已激活 `.venv` 时可直接用 `python`）：
 
@@ -115,10 +115,12 @@ pip install -e .
 | M6 命令体系 | `.\.venv\Scripts\python.exe -B examples\widgets\command_system_demo.py` | 命令管理器、命令面板、命令栏 |
 | M7 工程可视化 | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 三维查看器（图层、视角、测量、属性） |
 | M8 AI 辅助 | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | 模拟流式、工具调用、Diff、审批、引用 |
-| M9 统一 Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 9 大分类总示例 |
+| M9 统一 Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 12 个官方 + 23 个增强/二开总示例 |
 
 > [!NOTE]
 > 真实三维渲染需安装完整依赖（`pip install -e ".[full]"`，含 vispy；压缩 PCD 另需可选 `open3d`），图表页需 QtWebEngine（PySide6-Addons）；缺少对应依赖时 Gallery 与示例会自动降级提示，其余示例仍可正常使用。
+>
+> Windows 桌面演示安装包（包含官方、增强与二开全部演示）计划通过 GitHub Releases 分发，本地构建方式见下方「Gallery 演示安装包打包」。
 
 二次开发组件自动化测试与说明见 `tests/`，清单：[`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md)。
 
@@ -147,6 +149,23 @@ pip install $wheels[0].FullName numpy
 ```
 
 完整步骤（版本号、验证、TestPyPI / PyPI 上传、清理）见 [`docs/build_whl.md`](docs/build_whl.md)。
+
+## Gallery 演示安装包打包（Windows x64）
+
+统一桌面 Gallery（官方 + 增强 + 二开 35 个演示项）支持通过 Nuitka + Inno Setup 6 本地打包为 Windows x64 独立安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post1_x64.exe`），默认输出到仓库外本地目录且不纳入 git：
+
+```powershell
+# 预览 Nuitka 与 Inno Setup 命令
+.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --dry-run
+
+# 执行完整编译与安装包构建（需本机安装 Nuitka、MSVC 与 Inno Setup 6）
+.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --mode prod --installer full
+
+# 仅基于已有 standalone dist 重新生成安装包
+.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --installer-only --output-dir <构建目录>
+```
+
+打包配置位于 [`packaging/`](packaging/)（`build_gallery_installer.py`、`gallery_entry.py`、`installer/gallery.iss`、`installer/ChineseSimplified.isl`、`assets/gallery.ico`）。预编译安装包后续通过 GitHub Releases 分发（按版本发布，仓库内不存放构建产物）。
 
 ## 问题反馈
 

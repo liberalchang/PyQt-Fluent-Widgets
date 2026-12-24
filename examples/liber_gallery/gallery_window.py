@@ -47,7 +47,8 @@ from qfluentwidgets import (
     setThemeColor,
 )
 from qfluentwidgets.common.font import getFont
-from .catalog import CATALOG, CATEGORIES, get_catalog_entry
+from .catalog import ALL_CATEGORIES, ALL_ENTRIES, CATALOG, CATEGORIES, OFFICIAL_DEMOS, get_any_entry
+from .official_loader import official_logo_icon
 from .previews import create_preview_widget
 
 
@@ -70,10 +71,14 @@ class LiberGalleryWindow(QWidget):
         super().__init__(parent)
         self.setObjectName("LiberGalleryWindow")
         self.setWindowTitle("PySide6-Fluent-Widgets-Liber · 统一组件 Gallery")
+        logo_icon = official_logo_icon()
+        if not logo_icon.isNull():
+            self.setWindowIcon(logo_icon)
         self.setAttribute(Qt.WA_StyledBackground, True)
         self.resize(1280, 820)
 
         self._active_category_id: str = "ALL"
+        self._active_origin: str = "ALL"
         self._active_entry_id: str = ""
         self._current_preview: Optional[QWidget] = None
         self._search_text: str = ""
@@ -154,13 +159,24 @@ class LiberGalleryWindow(QWidget):
         self.searchEdit.textChanged.connect(self.setSearchText)
         ll.addWidget(self.searchEdit)
 
+        self.originCombo = ComboBox(left)
+        self.originCombo.setAccessibleName("按来源筛选")
+        self.originCombo.addItem(f"全部来源 ({len(ALL_ENTRIES)})", userData="ALL")
+        self.originCombo.addItem(f"官方控件 ({len(OFFICIAL_DEMOS)})", userData="official")
+        enh_count = sum(1 for e in CATALOG if e.get("origin") == "enhanced")
+        cus_count = sum(1 for e in CATALOG if e.get("origin") == "custom")
+        self.originCombo.addItem(f"增强控件 ({enh_count})", userData="enhanced")
+        self.originCombo.addItem(f"二开控件 ({cus_count})", userData="custom")
+        self.originCombo.currentIndexChanged.connect(self._on_origin_changed)
+        ll.addWidget(self.originCombo)
+
         self.categoryList = QListWidget(left)
         self.categoryList.setAccessibleName("组件分类")
-        self.categoryList.setMaximumHeight(240)
+        self.categoryList.setMaximumHeight(260)
         all_item = QListWidgetItem("全部分类")
         all_item.setData(Qt.UserRole, "ALL")
         self.categoryList.addItem(all_item)
-        for cat in CATEGORIES:
+        for cat in ALL_CATEGORIES:
             it = QListWidgetItem(cat["label"])
             it.setData(Qt.UserRole, cat["id"])
             it.setToolTip(cat["description"])
@@ -252,7 +268,9 @@ class LiberGalleryWindow(QWidget):
         root.addWidget(self.splitter, 1)
 
         self.statusBar = StatusBar(self)
-        self.statusBar.setPersistentMessage(f"共 {len(CATEGORIES)} 个分类 · {len(CATALOG)} 个示例")
+        self.statusBar.setPersistentMessage(
+            f"共 {len(ALL_ENTRIES)} 个演示（官方 {len(OFFICIAL_DEMOS)} · 增强/二开 {len(CATALOG)}）"
+        )
         root.addWidget(self.statusBar)
 
         # Keyboard shortcut: Ctrl+K focuses search
@@ -274,7 +292,7 @@ class LiberGalleryWindow(QWidget):
         self.searchEdit.selectAll()
 
     def categories(self) -> List[Dict[str, str]]:
-        return list(CATEGORIES)
+        return list(ALL_CATEGORIES)
 
     def visibleEntryIds(self) -> List[str]:
         return [
@@ -287,6 +305,18 @@ class LiberGalleryWindow(QWidget):
 
     def currentPreview(self) -> Optional[QWidget]:
         return self._current_preview
+
+    def setOriginFilter(self, origin: str):
+        target = origin or "ALL"
+        for i in range(self.originCombo.count()):
+            if self.originCombo.itemData(i) == target:
+                self.originCombo.setCurrentIndex(i)
+                return
+
+    def _on_origin_changed(self, idx: int):
+        val = self.originCombo.itemData(idx)
+        self._active_origin = str(val) if val else "ALL"
+        self._rebuild_entry_list(select_id=self._active_entry_id)
 
     def setCategory(self, category_id: str):
         cid = category_id or "ALL"
@@ -314,13 +344,15 @@ class LiberGalleryWindow(QWidget):
     def _filtered_entries(self) -> List[Dict[str, object]]:
         needle = self._search_text.strip().lower()
         result: List[Dict[str, object]] = []
-        for entry in CATALOG:
+        for entry in ALL_ENTRIES:
+            if self._active_origin != "ALL" and str(entry.get("origin", "custom")) != self._active_origin:
+                continue
             if self._active_category_id != "ALL" and entry["categoryId"] != self._active_category_id:
                 continue
             if needle:
                 hay = " ".join(
                     str(entry.get(k, ""))
-                    for k in ("id", "title", "category", "summary", "module", "importPath", "keywords")
+                    for k in ("id", "title", "category", "summary", "module", "importPath", "keywords", "origin")
                 ).lower()
                 if needle not in hay:
                     continue
@@ -332,9 +364,11 @@ class LiberGalleryWindow(QWidget):
         self.entryList.blockSignals(True)
         self.entryList.clear()
         target_row = 0 if entries else -1
+        origin_badges = {"official": "[官方] ", "enhanced": "[增强] ", "custom": "[二开] "}
         for i, entry in enumerate(entries):
-            prefix = "★ " if entry.get("isComposite") else ""
-            it = QListWidgetItem(f"{prefix}{entry['title']}")
+            star = "★ " if entry.get("isComposite") else ""
+            badge = origin_badges.get(str(entry.get("origin", "custom")), "")
+            it = QListWidgetItem(f"{badge}{star}{entry['title']}")
             it.setData(Qt.UserRole, entry["id"])
             it.setToolTip(str(entry["summary"]))
             self.entryList.addItem(it)
@@ -393,7 +427,7 @@ class LiberGalleryWindow(QWidget):
             old.deleteLater()
 
     def _load_entry(self, entry_id: str):
-        entry = get_catalog_entry(entry_id)
+        entry = get_any_entry(entry_id)
         if entry is None:
             return
         if entry_id == self._active_entry_id and self._current_preview is not None:
@@ -428,7 +462,7 @@ class LiberGalleryWindow(QWidget):
             f"常用方法：{entry['methods']}",
             f"信号：{entry['signals']}",
             f"可选依赖：{extra_dep or '无'}",
-            f"文档截图：{entry['screenshot']}",
+            f"文档截图：{entry['screenshot'] or '官方页面（见 docs/site 官方控件页）'}",
         ]
         self.metaView.setPlainText("\n".join(meta_lines))
         self.copyCodeBtn.setEnabled(True)

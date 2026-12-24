@@ -104,10 +104,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             <span>二开控件</span>
           </a>
-          <a href="#/liber-gallery" data-top-group="liber">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            <span>Gallery</span>
-          </a>
           <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer" class="ext-nav-link" title="GitHub 仓库 (PySide6)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           </a>
@@ -134,7 +130,6 @@
         <a href="#/quick-start" data-mobile-nav="install">安装</a>
         <a href="#/buttons" data-mobile-nav="official">官方控件</a>
         <a href="#/vispy" data-mobile-nav="custom">二开控件</a>
-        <a href="#/liber-gallery" data-mobile-nav="liber">Gallery</a>
       </div>
       <div class="sidebar-inner" id="sidebar-content"></div>
     </aside>
@@ -153,7 +148,7 @@
       <noscript>
         <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">
           <h1>PySide6-Fluent-Widgets-Liber 文档</h1>
-          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库。PyPI 已发布版本 1.11.3.post1 保留 103 个共享模块并新增 56 个二开模块（安装：<code>pip install PySide6-Fluent-Widgets-Liber numpy</code> 或 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>）。最新 PySide6 源码分支已继续完成 M1–M9（可选依赖懒加载、设计令牌、数据网格/属性表/表单、自适应与停靠布局、命令体系、多格式三维场景与属性联动、原生流式 AI 助手及统一 Gallery），尚未发布到 PyPI。</p>
+          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库。PyPI 已发布版本 1.11.3.post1 保留 103 个共享模块并新增 56 个二开模块（安装：<code>pip install PySide6-Fluent-Widgets-Liber numpy</code> 或 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>）。最新 PySide6 源码分支已继续完成 M1–M9（可选依赖懒加载、设计令牌、数据网格/属性表/表单、自适应与停靠布局、命令体系、多格式三维场景与属性联动、原生流式 AI 助手），尚未发布到 PyPI；统一桌面演示 Gallery 已合并官方/增强/二开全部演示，安装包后续通过 GitHub Releases 分发。</p>
           <h2>全部文档页面</h2>
           <ul>
           <li><a href="pages/about.html">项目简介</a>（快速入门）</li>
@@ -192,16 +187,15 @@
           <li><a href="pages/chat-streaming.html">流式对话 (WebEngine)</a>（聊天）</li>
           <li><a href="pages/chat-native.html">原生对话 (纯 Qt)</a>（聊天）</li>
           <li><a href="pages/extra-icons.html">AntDesignIcon 与 DrawIcon</a>（通用与扩展图标）</li>
-          <li><a href="pages/liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a>（组件总览）</li>
-          <li><a href="pages/liber-input.html">输入组件</a>（组件总览）</li>
-          <li><a href="pages/liber-data.html">数据组件</a>（组件总览）</li>
-          <li><a href="pages/liber-navigation.html">导航组件</a>（组件总览）</li>
-          <li><a href="pages/liber-command.html">命令组件</a>（组件总览）</li>
-          <li><a href="pages/liber-layout.html">布局组件</a>（组件总览）</li>
-          <li><a href="pages/liber-feedback.html">反馈组件</a>（组件总览）</li>
-          <li><a href="pages/liber-drawing.html">绘图组件</a>（组件总览）</li>
-          <li><a href="pages/liber-charts.html">图表组件</a>（组件总览）</li>
-          <li><a href="pages/liber-ai.html">AI组件</a>（组件总览）</li>
+          <li><a href="pages/liber-input.html">输入（M3–M9 扩展）</a>（基本输入）</li>
+          <li><a href="pages/liber-data.html">数据（M3–M9 扩展）</a>（数据视图、表格与表单）</li>
+          <li><a href="pages/liber-navigation.html">导航（M3–M9 扩展）</a>（窗口与导航）</li>
+          <li><a href="pages/liber-command.html">命令（M3–M9 扩展）</a>（窗口与导航）</li>
+          <li><a href="pages/liber-layout.html">布局（M3–M9 扩展）</a>（布局与卡片）</li>
+          <li><a href="pages/liber-feedback.html">反馈（M3–M9 扩展）</a>（反馈与浮层）</li>
+          <li><a href="pages/liber-drawing.html">绘图（M3–M9 扩展）</a>（图表与绘图）</li>
+          <li><a href="pages/liber-charts.html">图表（M3–M9 扩展）</a>（图表与绘图）</li>
+          <li><a href="pages/liber-ai.html">AI（M3–M9 扩展）</a>（聊天与 AI）</li>
           </ul>
           <p><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/">PyPI 页面</a></p>
         </div>

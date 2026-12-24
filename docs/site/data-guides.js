@@ -30,10 +30,10 @@ window.DOCS_GUIDES = [
         linkText: '查看源码安装'
       },
       {
-        title: 'Gallery 总览 (M3–M9)',
-        desc: '浏览最新源码分支 9 大分类、23 个示例：数据管理组合页、三维文件查看器、`ScenePropertyPanel`、命令体系与 AI 助手等。',
-        href: '#/liber-gallery',
-        linkText: '浏览 Gallery 总览'
+        title: '新增与增强组件 (M1–M9)',
+        desc: '已并入左侧各功能分组：查看扩展输入、数据网格/属性/表单、自适应与停靠布局、命令体系、三维场景与 AI 助手。',
+        href: '#/liber-data',
+        linkText: '查看数据与表单'
       },
       {
         title: '官方控件',
@@ -58,7 +58,7 @@ window.DOCS_GUIDES = [
           '双栈聊天组件：WebEngine 驱动的 `StreamingChatView`（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 `ChatConversationView`。',
           '窗口与布局增强：`TopNavigationFluentWindow`、`DrawerWindow`、`FluentHybridWindow`、`FluentSplitter`、`DragOnlySplitter`、`MenuBar`。',
           '高频交互升级：`SortableTableWidget`、`MovableCommandBar`、`ResponsiveCommandBar`、`VerticalToolPanel`、`LabelLineEdit`、`ToolTipSlider`。',
-          '源码分支 M1–M9 路线图新增（尚未发布至 PyPI `1.11.3.post1`）：`numpy`/`vispy` 懒加载、`designTokens` 密度与动效、通用状态/输入、`FluentDataGrid`/`PropertyGrid`/`FluentForm`、自适应与停靠布局、`CommandManager`/`CommandPalette`、`VispySceneView`/`ScenePropertyPanel`、原生流式 `AssistantPanel` 与统一 `Liber Gallery`。'
+          '源码分支 M1–M9 路线图新增（尚未发布至 PyPI `1.11.3.post1`）：`numpy`/`vispy` 懒加载、`designTokens` 密度与动效、通用状态/输入、`FluentDataGrid`/`PropertyGrid`/`FluentForm`、自适应与停靠布局、`CommandManager`/`CommandPalette`、`VispySceneView`/`ScenePropertyPanel`、原生流式 `AssistantPanel`；统一桌面演示 Gallery 已合并官方/增强/二开全部演示（安装包后续通过 GitHub Releases 分发）。'
         ]
       },
       {
@@ -310,16 +310,16 @@ pip install $whl
         codeBlocks: [
           {
             lang: 'shell',
-            title: '运行 Gallery 与二开示例',
+            title: '运行统一桌面 Gallery 与二开示例',
             code: `.venv\\Scripts\\activate
-# 统一桌面 Gallery（推荐，在仓库根目录执行）
+# 统一桌面 Gallery（合并官方/增强/二开全部演示，在仓库根目录执行）
 python examples\\liber_gallery\\main.py
 # 或
 python -m examples.liber_gallery
 
 # 旧入口默认转发到统一 Gallery
 python examples\\gallery\\demo.py
-# 旧版上游 Gallery
+# 旧版上游 Gallery（仅兼容保留）
 python examples\\gallery\\demo.py --legacy
 
 # 二开测试示例（详见 tests/TESTS_SUMMARY.md）
@@ -327,6 +327,9 @@ python tests\\test_sortable_table.py
 python tests\\test_color_pickers.py
 python tests\\test_command_bar_advanced.py`
           }
+        ],
+        paragraphsAfter: [
+          '统一桌面 Gallery 也可通过 `packaging/build_gallery_installer.py` 本地打包为 Windows 安装包（Nuitka standalone + Inno Setup 6），安装包后续通过 GitHub Releases 分发。'
         ]
       },
       {
@@ -417,7 +420,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
             ['M6 命令体系', '`CommandManager`、`CommandPalette`、响应式溢出 `CommandBar`', '查看 `#/liber-command`'],
             ['M7 工程可视化', '`read_asset`、`VispySceneView`、`LayerPanel`、`AxisIndicator`/`ViewCube`/`ScaleBar`、`MeasureTool` 与 GL `depth_mask` 泄漏修复', '查看 `#/liber-drawing`'],
             ['M8 AI 辅助', '原生流式 `AssistantPanel`、`ChatInput`、`SuggestionCard`、`ToolCallCard`、`DiffView`、`ApprovalCard`、`CitationView`', '查看 `#/liber-ai`'],
-            ['M9 文档补齐与统一 Gallery', '统一桌面 Gallery（9 分类 23 示例）、文件管理组合页、`ScenePropertyPanel`/`ScenePropertyBinder` 三维属性联动、`EChartsWidget` 配置挂载修复与文档站同源同步', '查看 `#/liber-gallery`']
+            ['M9 文档补齐与统一 Gallery', '统一桌面 Gallery 合并官方/增强/二开全部演示（含文件管理组合页、`ScenePropertyPanel` 三维属性联动、`EChartsWidget` 配置挂载修复与文档站同源同步；演示安装包后续通过 GitHub Releases 分发）', '查看 `#/liber-data`、`#/liber-drawing`、`#/source-install`']
           ]
         }
       },

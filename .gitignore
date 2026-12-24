@@ -42,6 +42,13 @@ PyQt6_Fluent_Widgets.egg-info/
 PySide2_Fluent_Widgets.egg-info/
 *.egg-info/
 
+# 本地构建目录（默认写到仓库外，兜底忽略仓库内构建产物）
+packaging/build/
+nuitka_build/
+*.dist/
+*.build/
+builds/
+
 .trae/
 .codebuddy/
 app/

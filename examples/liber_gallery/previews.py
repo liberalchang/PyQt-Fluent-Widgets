@@ -929,6 +929,26 @@ PREVIEW_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
 
 def create_preview_widget(factory_key: str, parent: Optional[QWidget] = None) -> QWidget:
     """Create a preview widget safely, returning a fallback EmptyState on missing optional deps."""
+    from .official_loader import create_official_preview, is_official_factory
+
+    if is_official_factory(factory_key):
+        try:
+            return create_official_preview(factory_key, parent)
+        except ImportError as exc:
+            return build_dependency_fallback(
+                "缺少可选依赖",
+                f"官方演示 {factory_key} 需要额外依赖：{exc}",
+                "请确认已安装完整 Qt 资源与依赖。",
+                parent,
+            )
+        except Exception as exc:
+            return build_dependency_fallback(
+                "预览加载失败",
+                f"{type(exc).__name__}: {exc}",
+                "",
+                parent,
+            )
+
     factory = PREVIEW_FACTORIES.get(factory_key)
     if factory is None:
         return build_dependency_fallback("未注册预览", f"找不到预览工厂：{factory_key}", "", parent)
