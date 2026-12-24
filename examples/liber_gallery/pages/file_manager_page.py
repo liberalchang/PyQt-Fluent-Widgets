@@ -1,0 +1,756 @@
+# coding:utf-8
+"""Data management composite page (Plan 3.1 file manager reference layout).
+
+Demonstrates composing CommandBar + FluentDataGrid + StateView + pagination
+around in-memory records reused from examples/widgets/data_form_demo.py,
+WITHOUT forcing this layout onto base FluentDataGrid.
+"""
+
+from datetime import date, datetime, timedelta
+from typing import Any, Dict, List, Optional, Set
+
+from PySide6.QtCore import QDate, QDateTime, Qt, Signal
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QSplitter,
+    QVBoxLayout,
+    QWidget,
+)
+
+from qfluentwidgets import (
+    Action,
+    CheckBox,
+    ComboBox,
+    CommandBar,
+    DataColumn,
+    DataColumnType,
+    FluentDataGrid,
+    FluentIcon,
+    LineEdit,
+    PrimaryPushButton,
+    PushButton,
+    SearchLineEdit,
+    SemanticColor,
+    StateView,
+    StatusLevel,
+    TransparentToolButton,
+    ViewState,
+    colorToQss,
+    designMetric,
+    designTokens,
+    semanticColor,
+)
+from qfluentwidgets.common.font import getFont
+from examples.widgets.data_form_demo import (
+    FileCategory,
+    FileStatus,
+    STATUS_LABELS,
+    STATUS_LEVELS,
+    build_sample_files,
+)
+
+
+def build_paginated_files(total_items: int = 128) -> List[Dict[str, Any]]:
+    """Build deterministic in-memory file records seeded from M4 data_form_demo."""
+    base = build_sample_files()
+    records: List[Dict[str, Any]] = []
+    categories = list(FileCategory) + ["文件夹"]
+    statuses = [s.value for s in FileStatus]
+    owners = ["liber", "lidar-team", "qa", "vision", "system", "docs"]
+    exts = {
+        FileCategory.CONFIG: ".json",
+        FileCategory.POINT_CLOUD: ".pcd",
+        FileCategory.DOCUMENT: ".md",
+        FileCategory.IMAGE: ".png",
+        FileCategory.LOG: ".log",
+        "文件夹": "",
+    }
+    base_time = datetime(2026, 12, 23, 18, 0)
+
+    for rec in base:
+        if len(records) >= total_items:
+            break
+        copied = dict(rec)
+        copied["type_label"] = copied["category"].value if isinstance(copied["category"], FileCategory) else str(copied["category"])
+        records.append(copied)
+
+    # Ensure a folder row appears near the top like Plan 3.1 sketch
+    if len(records) < total_items:
+        records.insert(
+            0,
+            {
+                "id": 100,
+                "name": "Documents",
+                "category": "文件夹",
+                "type_label": "文件夹",
+                "size_kb": None,
+                "mtime": datetime(2026, 12, 23, 10, 30),
+                "status": FileStatus.READY.value,
+                "readonly": False,
+                "retention_days": 365,
+                "owner": "liber",
+            },
+        )
+
+    idx = 1
+    next_id = 1000
+    while len(records) < total_items:
+        cat = categories[idx % len(categories)]
+        type_label = cat.value if isinstance(cat, FileCategory) else str(cat)
+        ext = exts[cat]
+        is_folder = cat == "文件夹"
+        name = f"folder_{idx:03d}" if is_folder else f"asset_{idx:03d}{ext}"
+        records.append(
+            {
+                "id": next_id,
+                "name": name,
+                "category": cat,
+                "type_label": type_label,
+                "size_kb": None if is_folder else round(8.0 + (idx * 37.3) % 4500.0, 1),
+                "mtime": base_time - timedelta(hours=idx * 3),
+                "status": statuses[idx % len(statuses)],
+                "readonly": (idx % 9 == 0),
+                "retention_days": [7, 14, 30, 90, 180][idx % 5],
+                "owner": owners[idx % len(owners)],
+            }
+        )
+        next_id += 1
+        idx += 1
+
+    return records
+
+
+def _format_size(val: Any, _row: dict) -> str:
+    if val is None:
+        return "—"
+    try:
+        kb = float(val)
+    except (TypeError, ValueError):
+        return str(val)
+    if kb >= 1024.0:
+        return f"{kb / 1024.0:.1f} MB"
+    return f"{kb:.1f} KB"
+
+
+def _parse_mtime_value(raw: Any, row: dict) -> Optional[datetime]:
+    """Parse edited mtime safely, applying reference/current year when omitted (e.g. '12-25 10:00')."""
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return None
+    if isinstance(raw, QDateTime):
+        return raw.toPython() if raw.isValid() else None
+    if isinstance(raw, QDate):
+        if not raw.isValid():
+            return None
+        d = raw.toPython()
+        return datetime(d.year, d.month, d.day)
+    if isinstance(raw, datetime):
+        return raw
+    if isinstance(raw, date):
+        return datetime(raw.year, raw.month, raw.day)
+    text = str(raw).strip()
+    orig = row.get("mtime")
+    ref_year = orig.year if isinstance(orig, (datetime, date)) else datetime.now().year
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%Y/%m/%d %H:%M", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            pass
+    for fmt in ("%m-%d %H:%M", "%m-%d", "%m/%d %H:%M", "%m/%d"):
+        try:
+            dt = datetime.strptime(text, fmt)
+            return dt.replace(year=ref_year)
+        except ValueError:
+            pass
+    raise ValueError(f"无法解析时间格式：{text!r}")
+
+
+def _date_sort_tuple(val: Any):
+    """Windows-safe comparable sort key avoiding datetime.timestamp() OSError for pre-1970 dates."""
+    if val is None or val == "":
+        return (1, ())
+    if isinstance(val, QDateTime):
+        if not val.isValid():
+            return (1, ())
+        val = val.toPython()
+    elif isinstance(val, QDate):
+        if not val.isValid():
+            return (1, ())
+        val = val.toPython()
+    if isinstance(val, datetime):
+        return (0, (val.year, val.month, val.day, val.hour, val.minute, val.second, val.microsecond))
+    if isinstance(val, date):
+        return (0, (val.year, val.month, val.day, 0, 0, 0, 0))
+    if isinstance(val, (int, float)):
+        return (0, float(val))
+    return (0, str(val).lower())
+
+
+class FileManagerPage(QWidget):
+    """Reference Plan 3.1 file management composite page."""
+
+    recordCountChanged = Signal(int)
+    selectionSummaryChanged = Signal(str)
+    pageChanged = Signal(int, int)  # current_page, total_pages
+
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        *,
+        totalItems: int = 128,
+        pageSize: int = 20,
+    ):
+        super().__init__(parent)
+        self.setObjectName("FileManagerPage")
+        self.setAttribute(Qt.WA_StyledBackground, True)
+
+        self._initial_total = max(0, int(totalItems))
+        self._page_size = max(1, int(pageSize))
+        self._current_page = 1
+        self._next_id = 5000
+        self._all_records: List[Dict[str, Any]] = build_paginated_files(self._initial_total)
+        self._checked_ids: Set[int] = set()
+        self._search_text = ""
+        self._type_filter = "ALL"
+        self._sort_key = ""
+        self._sort_order: Optional[Qt.SortOrder] = None
+        self._syncing_page_checks = False
+        self._view_state = ViewState.CONTENT
+        self._show_filters = False
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(16, 12, 16, 12)
+        root.setSpacing(10)
+
+        # ---- Header: Title + total count + primary "新建" ----
+        header = QHBoxLayout()
+        header.setSpacing(10)
+
+        self.titleLabel = QLabel("文件管理", self)
+        self.countLabel = QLabel("", self)
+        self.countLabel.setAccessibleName("项目总数")
+        header.addWidget(self.titleLabel)
+        header.addWidget(self.countLabel)
+        header.addStretch(1)
+
+        self.newButton = PrimaryPushButton("新建", self, FluentIcon.ADD)
+        self.newButton.setAccessibleName("新建文件")
+        self.newButton.clicked.connect(self._toggle_create_bar)
+        header.addWidget(self.newButton)
+        root.addLayout(header)
+
+        # ---- Collapsible inline create bar (avoids blocking modal dialogs) ----
+        self.createBar = QWidget(self)
+        cb_layout = QHBoxLayout(self.createBar)
+        cb_layout.setContentsMargins(10, 6, 10, 6)
+        cb_layout.setSpacing(8)
+        self.createNameEdit = LineEdit(self.createBar)
+        self.createNameEdit.setPlaceholderText("输入文件名或文件夹名，例如：lidar_scan.pcd")
+        self.createTypeCombo = ComboBox(self.createBar)
+        for cat in list(FileCategory) + ["文件夹"]:
+            label = cat.value if isinstance(cat, FileCategory) else str(cat)
+            self.createTypeCombo.addItem(label, userData=label)
+        self.createConfirmBtn = PrimaryPushButton("确认添加", self.createBar)
+        self.createConfirmBtn.clicked.connect(self._on_confirm_create)
+        self.createCancelBtn = PushButton("取消", self.createBar)
+        self.createCancelBtn.clicked.connect(lambda: self.createBar.hide())
+        cb_layout.addWidget(QLabel("新建：", self.createBar))
+        cb_layout.addWidget(self.createNameEdit, 1)
+        cb_layout.addWidget(self.createTypeCombo)
+        cb_layout.addWidget(self.createConfirmBtn)
+        cb_layout.addWidget(self.createCancelBtn)
+        self.createBar.hide()
+        root.addWidget(self.createBar)
+
+        # ---- CommandBar: search + type filter + column settings + refresh + state ----
+        self.commandBar = CommandBar(self)
+        self.commandBar.setAttribute(Qt.WA_StyledBackground, True)
+
+        self.searchEdit = SearchLineEdit(self.commandBar)
+        self.searchEdit.setPlaceholderText("搜索文件…")
+        self.searchEdit.setClearButtonEnabled(True)
+        self.searchEdit.setMinimumWidth(180)
+        self.searchEdit.setMaximumWidth(280)
+        self.searchEdit.setAccessibleName("搜索文件")
+        self.searchEdit.textChanged.connect(self.setSearchText)
+        self.commandBar.addWidget(self.searchEdit)
+
+        self.typeFilterCombo = ComboBox(self.commandBar)
+        self.typeFilterCombo.addItem("全部类型", userData="ALL")
+        for label in [c.value for c in FileCategory] + ["文件夹"]:
+            self.typeFilterCombo.addItem(label, userData=label)
+        self.typeFilterCombo.setAccessibleName("按类型筛选")
+        self.typeFilterCombo.currentIndexChanged.connect(self._on_type_filter_changed)
+        self.commandBar.addWidget(self.typeFilterCombo)
+
+        self.filterResetAction = Action(FluentIcon.FILTER, "重置筛选", triggered=self.resetFilters)
+        self.commandBar.addAction(self.filterResetAction)
+        self.commandBar.addSeparator()
+
+        self.colSettingsAction = Action(
+            FluentIcon.SETTING,
+            "列设置",
+            triggered=lambda: self.grid.showColumnConfigMenu(),
+        )
+        self.commandBar.addAction(self.colSettingsAction)
+
+        self.refreshAction = Action(FluentIcon.SYNC, "刷新", triggered=self.refresh)
+        self.commandBar.addAction(self.refreshAction)
+
+        self.deleteCheckedAction = Action(
+            FluentIcon.DELETE,
+            "删除已选",
+            triggered=self.deleteCheckedRecords,
+        )
+        self.commandBar.addHiddenAction(self.deleteCheckedAction)
+        self.commandBar.addHiddenAction(
+            Action(FluentIcon.UPDATE, "恢复示例数据", triggered=self.restoreSampleData)
+        )
+        root.addWidget(self.commandBar)
+
+        # ---- Table display options & StateView demo strip ----
+        opts_row = QHBoxLayout()
+        opts_row.setSpacing(10)
+
+        opts_row.addWidget(QLabel("行高：", self))
+        self.rowHeightCombo = ComboBox(self)
+        for px, text in ((28, "28 px 紧凑"), (36, "36 px 标准"), (44, "44 px 宽松")):
+            self.rowHeightCombo.addItem(text, userData=px)
+        self.rowHeightCombo.setCurrentIndex(1)
+        self.rowHeightCombo.currentIndexChanged.connect(self._on_row_height_changed)
+        opts_row.addWidget(self.rowHeightCombo)
+
+        self.altRowCheck = CheckBox("交替背景", self)
+        self.altRowCheck.setChecked(True)
+        self.altRowCheck.toggled.connect(lambda on: self.grid.setAlternatingRowColors(on))
+        opts_row.addWidget(self.altRowCheck)
+
+        self.hGridCheck = CheckBox("水平分隔线", self)
+        self.hGridCheck.setChecked(True)
+        self.hGridCheck.toggled.connect(lambda on: self.grid.setShowHorizontalGridLines(on))
+        opts_row.addWidget(self.hGridCheck)
+
+        self.vGridCheck = CheckBox("垂直分隔线", self)
+        self.vGridCheck.setChecked(False)
+        self.vGridCheck.toggled.connect(lambda on: self.grid.setShowVerticalGridLines(on))
+        opts_row.addWidget(self.vGridCheck)
+
+        opts_row.addStretch(1)
+        opts_row.addWidget(QLabel("状态：", self))
+        self.stateCombo = ComboBox(self)
+        for st, label in (
+            (ViewState.CONTENT, "正常"),
+            (ViewState.EMPTY, "空态"),
+            (ViewState.LOADING, "加载中"),
+            (ViewState.ERROR, "错误"),
+        ):
+            self.stateCombo.addItem(label, userData=st)
+        self.stateCombo.setAccessibleName("切换页面状态")
+        self.stateCombo.currentIndexChanged.connect(self._on_state_combo_changed)
+        opts_row.addWidget(self.stateCombo)
+        root.addLayout(opts_row)
+
+        # ---- Main content: FluentDataGrid wrapped by outer StateView ----
+        self.grid = FluentDataGrid(
+            columns=self._build_columns(),
+            records=[],
+            idField="id",
+            checkable=True,
+            editable=True,
+            showToolbar=False,
+            showFooter=False,
+            parent=self,
+        )
+        self.grid.setRowHeight(36)
+        self.grid.setAlternatingRowColors(True)
+        self.grid.setShowHorizontalGridLines(True)
+        self.grid.setShowVerticalGridLines(False)
+        self.grid.checkedChanged.connect(self._on_page_checked_changed)
+        self.grid.sortChanged.connect(self._on_sort_changed)
+        self.grid.cellEdited.connect(self._on_cell_edited)
+
+        self.stateView = StateView(content=self.grid, state=ViewState.CONTENT, parent=self)
+        self.stateView.configureState(
+            ViewState.EMPTY,
+            title="暂无文件",
+            description="点击右上角「新建」或重置筛选条件以查看项目。",
+            icon=FluentIcon.DOCUMENT,
+        )
+        self.stateView.configureState(
+            ViewState.ERROR,
+            title="加载文件列表失败",
+            description="模拟网络或存储读取异常，请点击重试恢复。",
+            icon=FluentIcon.CANCEL,
+        )
+        self.stateView.setRetryCallback(lambda: self.setViewMode(ViewState.CONTENT))
+        root.addWidget(self.stateView, 1)
+
+        # ---- Footer: selected count + pagination (1-20 / 128 < >) ----
+        footer = QHBoxLayout()
+        footer.setContentsMargins(2, 2, 2, 2)
+        footer.setSpacing(8)
+
+        self.selectedLabel = QLabel("已选 0 项", self)
+        self.selectedLabel.setAccessibleName("已选数量")
+        footer.addWidget(self.selectedLabel)
+        footer.addStretch(1)
+
+        self.pageInfoLabel = QLabel("", self)
+        self.pageInfoLabel.setAccessibleName("分页信息")
+        footer.addWidget(self.pageInfoLabel)
+
+        self.prevPageBtn = TransparentToolButton(FluentIcon.LEFT_ARROW, self)
+        self.prevPageBtn.setToolTip("上一页")
+        self.prevPageBtn.setAccessibleName("上一页")
+        self.prevPageBtn.clicked.connect(self.prevPage)
+        footer.addWidget(self.prevPageBtn)
+
+        self.nextPageBtn = TransparentToolButton(FluentIcon.RIGHT_ARROW, self)
+        self.nextPageBtn.setToolTip("下一页")
+        self.nextPageBtn.setAccessibleName("下一页")
+        self.nextPageBtn.clicked.connect(self.nextPage)
+        footer.addWidget(self.nextPageBtn)
+
+        root.addLayout(footer)
+
+        designTokens.subscribe(self, self._apply_style)
+        self._apply_style()
+        self.refresh()
+
+    # ------------------------------------------------------------------
+    # Schema & styling
+    # ------------------------------------------------------------------
+    def _build_columns(self) -> List[DataColumn]:
+        return [
+            DataColumn(
+                key="name",
+                title="名称",
+                columnType=DataColumnType.TEXT,
+                editable=True,
+                stretch=True,
+            ),
+            DataColumn(
+                key="size_kb",
+                title="大小",
+                columnType=DataColumnType.NUMBER,
+                width=110,
+                formatter=_format_size,
+                editable=False,
+            ),
+            DataColumn(
+                key="mtime",
+                title="修改时间",
+                columnType=DataColumnType.DATE,
+                width=145,
+                dateFormat="%m-%d %H:%M",
+                parser=_parse_mtime_value,
+            ),
+            DataColumn(
+                key="type_label",
+                title="类型",
+                columnType=DataColumnType.TEXT,
+                width=96,
+            ),
+            DataColumn(
+                key="status",
+                title="状态",
+                columnType=DataColumnType.STATUS,
+                width=96,
+                statusMap=STATUS_LABELS,
+                statusLevelMap=STATUS_LEVELS,
+            ),
+            DataColumn(
+                key="owner",
+                title="负责人",
+                columnType=DataColumnType.TEXT,
+                width=96,
+                visible=False,
+            ),
+        ]
+
+    def _apply_style(self, *_args):
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        surface = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+        radius = designMetric("cardRadius", self, 8)
+        self.setStyleSheet(
+            f"#FileManagerPage {{ background-color: {bg}; }}"
+            f"#FileManagerPage QLabel {{ color: {fg}; background: transparent; }}"
+        )
+        title_font = getFont(18)
+        title_font.setBold(True)
+        self.titleLabel.setFont(title_font)
+        self.countLabel.setStyleSheet(f"color: {sec}; background: transparent;")
+        self.selectedLabel.setStyleSheet(f"color: {sec}; background: transparent;")
+        self.pageInfoLabel.setStyleSheet(f"color: {sec}; background: transparent;")
+        self.commandBar.setStyleSheet(
+            f"CommandBar {{ background-color: {surface}; border: 1px solid {border}; border-radius: {radius}px; }}"
+        )
+        self.createBar.setStyleSheet(
+            f"background-color: {surface}; border: 1px solid {border}; border-radius: {radius}px;"
+        )
+
+    # ------------------------------------------------------------------
+    # Query / pagination / mutations
+    # ------------------------------------------------------------------
+    def _filtered_records(self) -> List[Dict[str, Any]]:
+        needle = self._search_text.strip().lower()
+        tfilter = self._type_filter
+        items: List[Dict[str, Any]] = []
+        for rec in self._all_records:
+            if tfilter != "ALL" and rec.get("type_label") != tfilter:
+                continue
+            if needle:
+                hay = f"{rec.get('name', '')} {rec.get('type_label', '')} {rec.get('owner', '')} {STATUS_LABELS.get(rec.get('status'), '')}".lower()
+                if needle not in hay:
+                    continue
+            items.append(rec)
+
+        if self._sort_key and self._sort_order is not None:
+            reverse = self._sort_order == Qt.DescendingOrder
+            key_name = self._sort_key
+
+            def _sort_val(r: Dict[str, Any]):
+                return _date_sort_tuple(r.get(key_name))
+
+            items.sort(key=_sort_val, reverse=reverse)
+        return items
+
+    def totalRecordCount(self) -> int:
+        return len(self._all_records)
+
+    def filteredRecordCount(self) -> int:
+        return len(self._filtered_records())
+
+    def currentPage(self) -> int:
+        return self._current_page
+
+    def totalPages(self) -> int:
+        cnt = self.filteredRecordCount()
+        return max(1, (cnt + self._page_size - 1) // self._page_size)
+
+    def pageSize(self) -> int:
+        return self._page_size
+
+    def checkedIds(self) -> List[int]:
+        return sorted(self._checked_ids)
+
+    def setPage(self, page: int):
+        total_p = self.totalPages()
+        self._current_page = max(1, min(total_p, int(page)))
+        self.refresh()
+
+    def prevPage(self):
+        if self._current_page > 1:
+            self.setPage(self._current_page - 1)
+
+    def nextPage(self):
+        if self._current_page < self.totalPages():
+            self.setPage(self._current_page + 1)
+
+    def setSearchText(self, text: str):
+        self._search_text = str(text or "")
+        if self.searchEdit.text() != self._search_text:
+            self.searchEdit.blockSignals(True)
+            self.searchEdit.setText(self._search_text)
+            self.searchEdit.blockSignals(False)
+        self._current_page = 1
+        self.refresh()
+
+    def setTypeFilter(self, type_label: str):
+        self._type_filter = type_label or "ALL"
+        for i in range(self.typeFilterCombo.count()):
+            if self.typeFilterCombo.itemData(i) == self._type_filter:
+                self.typeFilterCombo.blockSignals(True)
+                self.typeFilterCombo.setCurrentIndex(i)
+                self.typeFilterCombo.blockSignals(False)
+                break
+        self._current_page = 1
+        self.refresh()
+
+    def resetFilters(self):
+        self._search_text = ""
+        self._type_filter = "ALL"
+        self._sort_key = ""
+        self._sort_order = None
+        self.searchEdit.blockSignals(True)
+        self.searchEdit.clear()
+        self.searchEdit.blockSignals(False)
+        self.typeFilterCombo.blockSignals(True)
+        self.typeFilterCombo.setCurrentIndex(0)
+        self.typeFilterCombo.blockSignals(False)
+        self.grid.clearSort()
+        self._current_page = 1
+        self.refresh()
+
+    def setGridRowHeight(self, px: int):
+        self.grid.setRowHeight(px)
+        for i in range(self.rowHeightCombo.count()):
+            if self.rowHeightCombo.itemData(i) == int(px):
+                self.rowHeightCombo.blockSignals(True)
+                self.rowHeightCombo.setCurrentIndex(i)
+                self.rowHeightCombo.blockSignals(False)
+                break
+
+    def setViewMode(self, state: ViewState):
+        self._view_state = state
+        self.stateView.setState(state)
+        for i in range(self.stateCombo.count()):
+            if self.stateCombo.itemData(i) == state:
+                self.stateCombo.blockSignals(True)
+                self.stateCombo.setCurrentIndex(i)
+                self.stateCombo.blockSignals(False)
+                break
+
+    def createRecord(
+        self,
+        name: str,
+        type_label: str = "文档",
+        *,
+        size_kb: Optional[float] = 24.0,
+        owner: str = "liber",
+    ) -> Dict[str, Any]:
+        clean = str(name or "").strip() or f"新建文件_{self._next_id}.txt"
+        is_folder = type_label == "文件夹"
+        rec: Dict[str, Any] = {
+            "id": self._next_id,
+            "name": clean,
+            "category": type_label,
+            "type_label": type_label,
+            "size_kb": None if is_folder else size_kb,
+            "mtime": datetime.now(),
+            "status": FileStatus.READY.value,
+            "readonly": False,
+            "retention_days": 30,
+            "owner": owner,
+        }
+        self._next_id += 1
+        self._all_records.insert(0, rec)
+        self._current_page = 1
+        if self._view_state != ViewState.CONTENT:
+            self.setViewMode(ViewState.CONTENT)
+        self.refresh()
+        return rec
+
+    def deleteCheckedRecords(self) -> int:
+        if not self._checked_ids:
+            return 0
+        before = len(self._all_records)
+        self._all_records = [r for r in self._all_records if r["id"] not in self._checked_ids]
+        removed = before - len(self._all_records)
+        self._checked_ids.clear()
+        self.refresh()
+        return removed
+
+    def restoreSampleData(self):
+        self._all_records = build_paginated_files(self._initial_total)
+        self._checked_ids.clear()
+        self.resetFilters()
+        self.setViewMode(ViewState.CONTENT)
+
+    def refresh(self):
+        filtered = self._filtered_records()
+        total_filtered = len(filtered)
+        total_pages = max(1, (total_filtered + self._page_size - 1) // self._page_size)
+        if self._current_page > total_pages:
+            self._current_page = total_pages
+
+        start_idx = (self._current_page - 1) * self._page_size
+        end_idx = min(total_filtered, start_idx + self._page_size)
+        page_rows = filtered[start_idx:end_idx]
+
+        # Push current page rows without letting proxy re-sort (global sort handled above)
+        self._syncing_page_checks = True
+        try:
+            self.grid.setRecords(page_rows, idField="id")
+            page_checked = [r["id"] for r in page_rows if r["id"] in self._checked_ids]
+            self.grid.setCheckedIds(page_checked)
+        finally:
+            self._syncing_page_checks = False
+
+        # Update header/footer labels
+        if total_filtered == len(self._all_records):
+            self.countLabel.setText(f"{len(self._all_records)} 项")
+        else:
+            self.countLabel.setText(f"{total_filtered} / {len(self._all_records)} 项")
+
+        sel_text = f"已选 {len(self._checked_ids)} 项"
+        self.selectedLabel.setText(sel_text)
+
+        if total_filtered == 0:
+            self.pageInfoLabel.setText("0 / 0")
+        else:
+            self.pageInfoLabel.setText(f"{start_idx + 1}–{end_idx} / {total_filtered}")
+
+        self.prevPageBtn.setEnabled(self._current_page > 1)
+        self.nextPageBtn.setEnabled(self._current_page < total_pages)
+
+        self.recordCountChanged.emit(len(self._all_records))
+        self.selectionSummaryChanged.emit(sel_text)
+        self.pageChanged.emit(self._current_page, total_pages)
+
+    # ------------------------------------------------------------------
+    # Slots
+    # ------------------------------------------------------------------
+    def _toggle_create_bar(self):
+        show = not self.createBar.isVisible()
+        self.createBar.setVisible(show)
+        if show:
+            self.createNameEdit.setFocus()
+
+    def _on_confirm_create(self):
+        name = self.createNameEdit.text().strip() or f"新建文档_{self._next_id}.md"
+        tlabel = self.createTypeCombo.currentData() or "文档"
+        self.createRecord(name, str(tlabel))
+        self.createNameEdit.clear()
+        self.createBar.hide()
+
+    def _on_type_filter_changed(self, idx: int):
+        val = self.typeFilterCombo.itemData(idx)
+        self._type_filter = str(val) if val is not None else "ALL"
+        self._current_page = 1
+        self.refresh()
+
+    def _on_row_height_changed(self, idx: int):
+        px = self.rowHeightCombo.itemData(idx)
+        if px is not None:
+            self.grid.setRowHeight(int(px))
+
+    def _on_state_combo_changed(self, idx: int):
+        st = self.stateCombo.itemData(idx)
+        if isinstance(st, ViewState):
+            self._view_state = st
+            self.stateView.setState(st)
+
+    def _on_page_checked_changed(self, checked_page_ids: list):
+        if self._syncing_page_checks:
+            return
+        # Update only IDs belonging to the currently displayed slice
+        model = self.grid.sourceModel()
+        visible_ids = set()
+        if hasattr(model, "rowCount") and hasattr(model, "rowIdAt"):
+            for r in range(model.rowCount()):
+                rid = model.rowIdAt(r)
+                if rid is not None:
+                    visible_ids.add(rid)
+        self._checked_ids.difference_update(visible_ids)
+        self._checked_ids.update(checked_page_ids)
+        sel_text = f"已选 {len(self._checked_ids)} 项"
+        self.selectedLabel.setText(sel_text)
+        self.selectionSummaryChanged.emit(sel_text)
+
+    def _on_sort_changed(self, col_key: str, order):
+        if self._syncing_page_checks:
+            return
+        self._sort_key = col_key or ""
+        self._sort_order = order
+        self._current_page = 1
+        self.refresh()
+
+    def _on_cell_edited(self, row_id: Any, key: str, _old: Any, new_val: Any):
+        for rec in self._all_records:
+            if rec.get("id") == row_id:
+                rec[key] = new_val
+                break

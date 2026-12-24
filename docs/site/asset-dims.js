@@ -135,6 +135,98 @@ window.ASSET_DIMS = {
     754,
     797
   ],
+  "assets/liber/adaptive-layout.png": [
+    920,
+    560
+  ],
+  "assets/liber/ai-cards-diff.png": [
+    920,
+    560
+  ],
+  "assets/liber/assistant-panel.png": [
+    920,
+    560
+  ],
+  "assets/liber/chat-input.png": [
+    920,
+    560
+  ],
+  "assets/liber/command-bar.png": [
+    920,
+    560
+  ],
+  "assets/liber/command-palette.png": [
+    920,
+    560
+  ],
+  "assets/liber/echarts-chart.png": [
+    920,
+    560
+  ],
+  "assets/liber/file-manager-page.png": [
+    1120,
+    660
+  ],
+  "assets/liber/fluent-data-grid.png": [
+    920,
+    560
+  ],
+  "assets/liber/fluent-dock-widget.png": [
+    920,
+    560
+  ],
+  "assets/liber/fluent-form.png": [
+    920,
+    560
+  ],
+  "assets/liber/list-details-view.png": [
+    920,
+    560
+  ],
+  "assets/liber/number-box.png": [
+    920,
+    560
+  ],
+  "assets/liber/path-picker.png": [
+    920,
+    560
+  ],
+  "assets/liber/property-grid.png": [
+    920,
+    560
+  ],
+  "assets/liber/scene-overlays-measure.png": [
+    920,
+    560
+  ],
+  "assets/liber/scene-property-panel.png": [
+    920,
+    560
+  ],
+  "assets/liber/scene-viewer-page.png": [
+    1120,
+    660
+  ],
+  "assets/liber/sortable-table.png": [
+    920,
+    560
+  ],
+  "assets/liber/state-feedback.png": [
+    920,
+    560
+  ],
+  "assets/liber/status-indicators.png": [
+    920,
+    560
+  ],
+  "assets/liber/top-navigation-bar.png": [
+    920,
+    560
+  ],
+  "assets/liber/unit-spin-box.png": [
+    920,
+    560
+  ],
   "assets/material-media-preview.png": [
     620,
     150
