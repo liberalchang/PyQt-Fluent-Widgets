@@ -631,11 +631,13 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
         self._batch_depth = 0
         self._batch_dirty = False
         self._batch_prev_updates_enabled = True
+        self._data_changed_connected = False
         super().__init__(parent)
 
         model = self.model()
         if model is not None:
             model.dataChanged.connect(self._on_model_data_changed)
+            self._data_changed_connected = True
             model.rowsInserted.connect(self._on_model_rows_inserted)
             model.rowsRemoved.connect(self._on_model_rows_removed)
             model.columnsInserted.connect(self._on_model_columns_changed)
@@ -726,10 +728,18 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
         self._mark_data_dirty()
 
     def beginBatchUpdate(self):
-        """开始批量更新，期间延后缓存失效与重绘"""
+        """开始批量更新，期间延后缓存失效与重绘（不屏蔽第三方 model 信号）"""
         if self._batch_depth == 0:
             self._batch_prev_updates_enabled = self.updatesEnabled()
-            self._batch_dirty = False
+            # Conservative dirty mark ensures direct item.setText() inside batch still invalidates cache
+            self._batch_dirty = True
+            model = self.model()
+            if model is not None and self._data_changed_connected:
+                try:
+                    model.dataChanged.disconnect(self._on_model_data_changed)
+                except (RuntimeError, TypeError):
+                    pass
+                self._data_changed_connected = False
             self.setUpdatesEnabled(False)
         self._batch_depth += 1
 
@@ -739,6 +749,10 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
             return
         self._batch_depth -= 1
         if self._batch_depth == 0:
+            model = self.model()
+            if model is not None and not self._data_changed_connected:
+                model.dataChanged.connect(self._on_model_data_changed)
+                self._data_changed_connected = True
             if self._batch_dirty:
                 self._batch_dirty = False
                 self._data_version += 1
@@ -759,7 +773,8 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
     def setItem(self, row: int, column: int, item: QTableWidgetItem):
         """设置表格项（不再全表扫描）"""
         super().setItem(row, column, item)
-        self._mark_data_dirty()
+        if not (self._batch_depth > 0 and self._batch_dirty):
+            self._mark_data_dirty()
 
     def takeItem(self, row: int, column: int):
         item = super().takeItem(row, column)
