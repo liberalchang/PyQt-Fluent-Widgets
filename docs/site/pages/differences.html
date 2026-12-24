@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="本页记录当前分支相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。">
+  <meta name="description" content="本页记录已发布基线 1.11.3.post1 相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及当前 PySide6 源码分支新增的 M1–M9 路线图与依赖/预览边界。">
   <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 差异与覆盖清单, 快速入门">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="本页记录当前分支相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。">
+  <meta property="og:description" content="本页记录已发布基线 1.11.3.post1 相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及当前 PySide6 源码分支新增的 M1–M9 路线图与依赖/预览边界。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/differences.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="本页记录当前分支相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档","description":"本页记录当前分支相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/differences.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="本页记录已发布基线 1.11.3.post1 相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及当前 PySide6 源码分支新增的 M1–M9 路线图与依赖/预览边界。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档","description":"本页记录已发布基线 1.11.3.post1 相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及当前 PySide6 源码分支新增的 M1–M9 路线图与依赖/预览边界。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/differences.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -96,12 +96,22 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a></li>
+<li><a href="./liber-input.html">输入组件</a></li>
+<li><a href="./liber-data.html">数据组件</a></li>
+<li><a href="./liber-navigation.html">导航组件</a></li>
+<li><a href="./liber-command.html">命令组件</a></li>
+<li><a href="./liber-layout.html">布局组件</a></li>
+<li><a href="./liber-feedback.html">反馈组件</a></li>
+<li><a href="./liber-drawing.html">绘图组件</a></li>
+<li><a href="./liber-charts.html">图表组件</a></li>
+<li><a href="./liber-ai.html">AI组件</a></li>
       </ul>
     </aside>
     <main class="seo-article">
       <p class="seo-muted">快速入门</p>
       <h1>差异与覆盖清单</h1>
-      <p>本页记录当前分支相对 <code>upstream/PySide6</code>（<code>d6f5a01</code> / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。</p>
+      <p>本页记录已发布基线 <code>1.11.3.post1</code> 相对 <code>upstream/PySide6</code>（<code>d6f5a01</code> / v1.11.3）的精确模块统计、文档覆盖分类，以及当前 <code>PySide6</code> 源码分支新增的 M1–M9 路线图与依赖/预览边界。</p>
       <section id="module-diff" class="seo-section">
 <h2>相对上游模块统计</h2>
 <div class="table-wrap"><table><thead><tr><th>统计项</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td>上游 <code>.py</code> 文件数（<code>upstream/PySide6</code> <code>d6f5a01</code>）</td><td>103</td><td>含 <code>__init__.py</code> 与 <code>_rc/resource.py</code></td></tr><tr><td>当前分支 <code>.py</code> 文件数（<code>HEAD</code>）</td><td>159</td><td>删除 0 个上游文件</td></tr><tr><td>共享 <code>.py</code> 模块</td><td>103</td><td>其中 85 个有修改、18 个保持原样</td></tr><tr><td>二开新增 <code>.py</code> 模块</td><td>56</td><td>完整分布见下表</td></tr></tbody></table></div>
@@ -113,6 +123,11 @@
       <section id="coverage-policy" class="seo-section">
 <h2>控件收录与例外说明</h2>
 <div class="table-wrap"><table><thead><tr><th>类别</th><th>代表类名 / 符号</th><th>文档处理方式</th></tr></thead><tbody><tr><td>面向用户的可视控件</td><td>按钮全系列、输入、导航、反馈、数据视图、弹窗、设置卡、Vispy、ECharts、Chat、ToolPanel 等</td><td>提供类名直达锚点/别名、对应预览图（同族变体共用已标注组合图）、API 规格与示例</td></tr><tr><td>内部辅助子控件 / 基类</td><td><code>BreadcrumbItem</code>、<code>PivotItem</code>、<code>SegmentedItem</code>、<code>TabItem</code>、<code>CircleColorItem</code>、<code>FluentTitleBarButton</code>、<code>FluentLabelBase</code>、<code>MaskDialogBase</code>、<code>SplitWidgetBase</code>、<code>ToggleButton</code>、<code>CommandButton</code>、<code>MoreToolsButton</code>、<code>LineEditButton</code>、<code>NavigationWidget</code>、<code>NavigationTreeWidgetBase</code>、<code>DragOnlySplitterHandle</code>、<code>FluentSplitterHandle</code>、<code>CollapseButton</code>、<code>PickerBase</code>、<code>PickerPanel</code>、<code>DatePickerBase</code></td><td>不单独作为独立页凑数；仅在父组件说明中提及</td></tr><tr><td>非视觉 / 枚举 / 管理 API</td><td><code>qconfig</code>、<code>Router</code>、<code>Theme</code>、<code>FluentTranslator</code>、<code>ChartManager</code>、<code>WEBENGINE_AVAILABLE</code>、<code>VISPY_AVAILABLE</code>、<code>DockPosition</code>、<code>ChatRole</code></td><td>在对应功能页给出签名与完整用法</td></tr></tbody></table></div>
+</section>
+      <section id="roadmap-m1-m9" class="seo-section">
+<h2>M1–M9 源码分支里程碑与文档入口（未发布至 PyPI 1.11.3.post1）</h2>
+<p>上表 <code>103 / 56 / 159</code> 为 <code>1.11.3.post1</code> 发版基线统计。当前 <code>PySide6</code> 源码分支已继续合并以下 M1–M9 批次，尚未发布到 PyPI；可通过源码安装与统一桌面 Gallery 体验：</p>
+<div class="table-wrap"><table><thead><tr><th>里程碑</th><th>主要能力与修复</th><th>文档站入口</th></tr></thead><tbody><tr><td>M1 稳定性</td><td>修复 <code>SortableTableWidget</code> 数据丢失/三态排序、<code>CommandBar</code> 增删、<code>Drawer</code> 缩放与主题、<code>numpy</code>/<code>vispy</code> 可选懒加载、<code>ChartManager</code> 信号泄漏</td><td>查看 <code>#/liber-data</code>、<code>#/liber-command</code>、<code>#/liber-charts</code></td></tr><tr><td>M2 设计体系</td><td>统一语义色/尺寸/三档密度/减少动效（<code>designTokens</code>），<code>TopNavigationBar</code> 轻量模式与键盘焦点</td><td>查看 <code>#/liber-navigation</code></td></tr><tr><td>M3 通用状态与输入</td><td><code>StateView</code>、<code>EmptyState</code>、<code>Skeleton</code>、<code>StatusBadge</code>、<code>Tag</code>、<code>StatusBar</code>、<code>NumberBox</code>、<code>UnitSpinBox</code>、<code>PathPicker</code></td><td>查看 <code>#/liber-feedback</code>、<code>#/liber-input</code></td></tr><tr><td>M4 数据与表单</td><td><code>FluentDataGrid</code>（含可选行高/交替背景/分隔线配置）、<code>PropertyGrid</code>、<code>FluentForm</code></td><td>查看 <code>#/liber-data</code></td></tr><tr><td>M5 专业布局</td><td><code>AdaptiveLayout</code>、<code>AdaptiveGridLayout</code>、<code>AdaptivePanel</code>、<code>ListDetailsView</code>、<code>FluentDockWidget</code></td><td>查看 <code>#/liber-layout</code></td></tr><tr><td>M6 命令体系</td><td><code>CommandManager</code>、<code>CommandPalette</code>、响应式溢出 <code>CommandBar</code></td><td>查看 <code>#/liber-command</code></td></tr><tr><td>M7 工程可视化</td><td><code>read_asset</code>、<code>VispySceneView</code>、<code>LayerPanel</code>、<code>AxisIndicator</code>/<code>ViewCube</code>/<code>ScaleBar</code>、<code>MeasureTool</code> 与 GL <code>depth_mask</code> 泄漏修复</td><td>查看 <code>#/liber-drawing</code></td></tr><tr><td>M8 AI 辅助</td><td>原生流式 <code>AssistantPanel</code>、<code>ChatInput</code>、<code>SuggestionCard</code>、<code>ToolCallCard</code>、<code>DiffView</code>、<code>ApprovalCard</code>、<code>CitationView</code></td><td>查看 <code>#/liber-ai</code></td></tr><tr><td>M9 文档补齐与统一 Gallery</td><td>统一桌面 Gallery（9 分类 23 示例）、文件管理组合页、<code>ScenePropertyPanel</code>/<code>ScenePropertyBinder</code> 三维属性联动、<code>EChartsWidget</code> 配置挂载修复与文档站同源同步</td><td>查看 <code>#/liber-gallery</code></td></tr></tbody></table></div>
 </section>
       <section id="runtime-boundaries" class="seo-section">
 <h2>当前验证边界</h2>

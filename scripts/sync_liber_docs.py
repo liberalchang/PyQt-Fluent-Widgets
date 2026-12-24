@@ -51,6 +51,10 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
             "importHint": "python examples/liber_gallery/main.py",
             "origin": "custom",
             "lead": "本分组由 `scripts/sync_liber_docs.py` 从单一元数据源 `examples/liber_gallery/catalog.py` 自动生成，与桌面 Gallery 共用组件元数据、代码示例和实拍截图。",
+            "callout": {
+                "type": "warn",
+                "text": "本分组收录的 M1–M9 新增组件与统一 Gallery 当前位于 `PySide6` 源码分支，尚未发布至 PyPI `1.11.3.post1`；如需运行示例，请使用源码安装（`pip install -e .` 或 `pip install -e \".[full]\"`）。"
+            },
             "sections": [
                 {
                     "id": "categories",

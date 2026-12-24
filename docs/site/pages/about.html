@@ -96,16 +96,26 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a></li>
+<li><a href="./liber-input.html">输入组件</a></li>
+<li><a href="./liber-data.html">数据组件</a></li>
+<li><a href="./liber-navigation.html">导航组件</a></li>
+<li><a href="./liber-command.html">命令组件</a></li>
+<li><a href="./liber-layout.html">布局组件</a></li>
+<li><a href="./liber-feedback.html">反馈组件</a></li>
+<li><a href="./liber-drawing.html">绘图组件</a></li>
+<li><a href="./liber-charts.html">图表组件</a></li>
+<li><a href="./liber-ai.html">AI组件</a></li>
       </ul>
     </aside>
     <main class="seo-article">
       <p class="seo-muted">快速入门</p>
       <h1>项目简介</h1>
       <p><code>PySide6-Fluent-Widgets-Liber</code> 是基于上游 <code>PyQt-Fluent-Widgets</code> 的 <code>PySide6</code> 分支维护的二次开发组件库。在保留全部 103 个共享模块的基础上，新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序表格、增强命令栏、工具面板、分割器与扩展颜色选择器。</p>
-      <blockquote class="seo-callout">分发包名使用 <code>PySide6-Fluent-Widgets-Liber</code> 以区分官方 PyPI 包，Python 导入包名仍为 <code>qfluentwidgets</code>。切勿与官方 <code>PySide6-Fluent-Widgets</code> 混装；另外当前 <code>1.11.3.post1</code> 导入顶层包时会加载 <code>components.vispy</code>，新环境精简安装需补装 <code>numpy</code>。</blockquote>
+      <blockquote class="seo-callout">分发包名使用 <code>PySide6-Fluent-Widgets-Liber</code> 以区分官方 PyPI 包，Python 导入包名仍为 <code>qfluentwidgets</code>，切勿与官方 <code>PySide6-Fluent-Widgets</code> 混装。PyPI 已发布版 <code>1.11.3.post1</code> 导入顶层包时会加载 <code>components.vispy</code>，精简安装需补装 <code>numpy</code>；最新 <code>PySide6</code> 源码分支已完成 M1–M9（含 <code>numpy</code>/<code>vispy</code> 懒加载隔离及统一 Gallery 等新能力），尚未发布到 PyPI。</blockquote>
       <section id="highlights" class="seo-section">
 <h2>核心能力</h2>
-<ul><li>统一 Fluent Design 视觉与主题体系：内置 <code>Theme.LIGHT</code>、<code>Theme.DARK</code> 与 <code>Theme.AUTO</code>，一行 <code>setTheme()</code> 与 <code>setThemeColor()</code> 切换。</li><li>工程可视化扩展：<code>VispyWidget2D</code>、<code>VispyWidget3D</code>、<code>InteractiveDrawingWidget</code> 与 <code>EChartsWidget</code>（含 <code>ChartManager</code> 及 10+ 类预设图表）。</li><li>双栈聊天组件：WebEngine 驱动的 <code>StreamingChatView</code>（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 <code>ChatConversationView</code>。</li><li>窗口与布局增强：<code>TopNavigationFluentWindow</code>、<code>DrawerWindow</code>、<code>FluentHybridWindow</code>、<code>FluentSplitter</code>、<code>DragOnlySplitter</code>、<code>MenuBar</code>。</li><li>高频交互升级：<code>SortableTableWidget</code>、<code>MovableCommandBar</code>、<code>ResponsiveCommandBar</code>、<code>VerticalToolPanel</code>、<code>LabelLineEdit</code>、<code>ToolTipSlider</code>。</li></ul>
+<ul><li>统一 Fluent Design 视觉与主题体系：内置 <code>Theme.LIGHT</code>、<code>Theme.DARK</code> 与 <code>Theme.AUTO</code>，一行 <code>setTheme()</code> 与 <code>setThemeColor()</code> 切换。</li><li>工程可视化扩展：<code>VispyWidget2D</code>、<code>VispyWidget3D</code>、<code>InteractiveDrawingWidget</code> 与 <code>EChartsWidget</code>（含 <code>ChartManager</code> 及 10+ 类预设图表）。</li><li>双栈聊天组件：WebEngine 驱动的 <code>StreamingChatView</code>（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 <code>ChatConversationView</code>。</li><li>窗口与布局增强：<code>TopNavigationFluentWindow</code>、<code>DrawerWindow</code>、<code>FluentHybridWindow</code>、<code>FluentSplitter</code>、<code>DragOnlySplitter</code>、<code>MenuBar</code>。</li><li>高频交互升级：<code>SortableTableWidget</code>、<code>MovableCommandBar</code>、<code>ResponsiveCommandBar</code>、<code>VerticalToolPanel</code>、<code>LabelLineEdit</code>、<code>ToolTipSlider</code>。</li><li>源码分支 M1–M9 路线图新增（尚未发布至 PyPI <code>1.11.3.post1</code>）：<code>numpy</code>/<code>vispy</code> 懒加载、<code>designTokens</code> 密度与动效、通用状态/输入、<code>FluentDataGrid</code>/<code>PropertyGrid</code>/<code>FluentForm</code>、自适应与停靠布局、<code>CommandManager</code>/<code>CommandPalette</code>、<code>VispySceneView</code>/<code>ScenePropertyPanel</code>、原生流式 <code>AssistantPanel</code> 与统一 <code>Liber Gallery</code>。</li></ul>
 </section>
       <section id="repos" class="seo-section">
 <h2>仓库与资源</h2>

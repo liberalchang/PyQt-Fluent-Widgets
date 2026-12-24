@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据组件 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="数据管理组合页、可排序表格、数据网格、属性表与表单。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 数据组件, 组件总览, 数据管理页（文件管理组合）, SortableTableWidget, FluentDataGrid, PropertyGrid, FluentForm">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-data.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="数据组件 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="数据管理组合页、可排序表格、数据网格、属性表与表单。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-data.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="数据组件 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="数据管理组合页、可排序表格、数据网格、属性表与表单。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"数据组件 | PySide6-Fluent-Widgets-Liber 文档","description":"数据管理组合页、可排序表格、数据网格、属性表与表单。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-data.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/liber-data">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/liber-data">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a></li>
+<li><a href="./liber-input.html">输入组件</a></li>
+<li><a href="./liber-data.html" aria-current="page" class="is-active">数据组件</a></li>
+<li><a href="./liber-navigation.html">导航组件</a></li>
+<li><a href="./liber-command.html">命令组件</a></li>
+<li><a href="./liber-layout.html">布局组件</a></li>
+<li><a href="./liber-feedback.html">反馈组件</a></li>
+<li><a href="./liber-drawing.html">绘图组件</a></li>
+<li><a href="./liber-charts.html">图表组件</a></li>
+<li><a href="./liber-ai.html">AI组件</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">组件总览</p>
+      <h1>数据组件</h1>
+      <p>数据管理组合页、可排序表格、数据网格、属性表与表单。</p>
+      <p class="seo-muted">模块：<code>examples.liber_gallery.catalog</code></p>
+      <pre class="seo-code"><code>python examples/liber_gallery/main.py  # 分类：数据</code></pre>
+      <section id="file-manager-page" class="seo-widget">
+<h3>数据管理页（文件管理组合）</h3>
+<p>按规划 3.1 验证的组合工作页：标题与总项数 + 主操作「新建」+ CommandBar 辅助命令 + FluentDataGrid 行高/斑马纹/分隔线/筛选/排序/多选 + 底部已选数与分页 + StateView 四态切换。</p>
+<div class="seo-images">
+<figure><img src="../assets/liber/file-manager-page.png" alt="数据管理页（文件管理组合） Gallery 实拍预览" loading="lazy">
+<figcaption>数据管理页（文件管理组合）（Liber Gallery 离屏渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from examples.liber_gallery.pages.file_manager_page import FileManagerPage</code></td></tr><tr><th>构造签名</th><td><code>FileManagerPage(parent=None, *, totalItems=128, pageSize=20)</code></td></tr><tr><th>常用方法</th><td>setPage(page), createRecord(name, category), setViewMode(state), setGridRowHeight(px)</td></tr><tr><th>常用信号</th><td>recordCountChanged(int), selectionSummaryChanged(str)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from examples.liber_gallery.pages.file_manager_page import FileManagerPage
+
+page = FileManagerPage(totalItems=128, pageSize=20)
+page.show()</code></pre>
+</section>
+      <section id="sortable-table" class="seo-widget">
+<h3>SortableTableWidget</h3>
+<p>修复 P0-01/P0-02/P1-01 后的可排序表格：完整保留 Item、UserRole、图标、勾选与稀疏行，支持降序/升序/恢复源顺序三态排序与批量更新。</p>
+<div class="seo-images">
+<figure><img src="../assets/liber/sortable-table.png" alt="SortableTableWidget Gallery 实拍预览" loading="lazy">
+<figcaption>SortableTableWidget（Liber Gallery 离屏渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SortableTableWidget</code></td></tr><tr><th>构造签名</th><td><code>SortableTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td>setRowCount(n), setColumnCount(n), setItem(r, c, item), setUpdatesEnabled(bool), beginBatchUpdate()/endBatchUpdate()</td></tr><tr><th>常用信号</th><td>cellChanged(int, int), itemSelectionChanged()</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QTableWidgetItem
+from qfluentwidgets import SortableTableWidget
+
+table = SortableTableWidget()
+table.setColumnCount(3)
+table.setHorizontalHeaderLabels([&quot;名称&quot;, &quot;大小(KB)&quot;, &quot;状态&quot;])
+table.setRowCount(3)
+item = QTableWidgetItem(&quot;config.json&quot;)
+item.setData(Qt.UserRole, {&quot;id&quot;: 101})
+table.setItem(0, 0, item)</code></pre>
+</section>
+      <section id="fluent-data-grid" class="seo-widget">
+<h3>FluentDataGrid</h3>
+<p>基于 Qt 模型/代理模型的数据网格，支持类型化排序筛选、列显隐配置、批量勾选、就地编辑、自定义委托、可配置行高/交替背景/分隔线以及加载空态。</p>
+<div class="seo-images">
+<figure><img src="../assets/liber/fluent-data-grid.png" alt="FluentDataGrid Gallery 实拍预览" loading="lazy">
+<figcaption>FluentDataGrid（Liber Gallery 离屏渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FluentDataGrid, DataColumn, DataColumnType</code></td></tr><tr><th>构造签名</th><td><code>FluentDataGrid(columns=None, records=None, *, checkable=True, editable=True, idField=None, showToolbar=True, showFooter=True)</code></td></tr><tr><th>常用方法</th><td>setRecords(rows), setFilterText(q), setRowHeight(px), setAlternatingRowColors(bool), setShowHorizontalGridLines(bool), setShowVerticalGridLines(bool), showColumnConfigMenu()</td></tr><tr><th>常用信号</th><td>currentRecordChanged(object), checkedChanged(list), cellEdited(object, str, object, object)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FluentDataGrid, DataColumn, DataColumnType
+
+columns = [
+    DataColumn(&quot;name&quot;, &quot;名称&quot;, DataColumnType.TEXT, stretch=True),
+    DataColumn(&quot;size_kb&quot;, &quot;大小&quot;, DataColumnType.NUMBER, unit=&quot;KB&quot;, decimals=1),
+]
+grid = FluentDataGrid(columns=columns, records=[{&quot;id&quot;: 1, &quot;name&quot;: &quot;map.pcd&quot;, &quot;size_kb&quot;: 4280.0}], idField=&quot;id&quot;)
+grid.setRowHeight(40)
+grid.setAlternatingRowColors(True)</code></pre>
+</section>
+      <section id="property-grid" class="seo-widget">
+<h3>PropertyGrid</h3>
+<p>分组可折叠、可搜索的属性编辑器，支持文本/整数/浮点/单位/布尔/枚举/路径/自定义编辑器、默认值与修改计数标识。</p>
+<div class="seo-images">
+<figure><img src="../assets/liber/property-grid.png" alt="PropertyGrid Gallery 实拍预览" loading="lazy">
+<figcaption>PropertyGrid（Liber Gallery 离屏渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PropertyGrid, PropertySpec, PropertyType</code></td></tr><tr><th>构造签名</th><td><code>PropertyGrid(properties=None, *, showSearch=True, searchPlaceholder=&#39;搜索属性名称…&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td>setProperties(specs), value(k), setValue(k, v), setDefault(k, v), resetProperty(k), resetAll(), setSearchText(q)</td></tr><tr><th>常用信号</th><td>valueChanged(str, object), unitChanged(str, str), propertyReset(str, object), modifiedChanged(str, bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PropertyGrid, PropertySpec, PropertyType
+
+pg = PropertyGrid(properties=[
+    PropertySpec(&quot;host&quot;, &quot;主机地址&quot;, group=&quot;连接&quot;, valueType=PropertyType.TEXT, default=&quot;127.0.0.1&quot;),
+    PropertySpec(&quot;timeout&quot;, &quot;超时&quot;, group=&quot;连接&quot;, valueType=PropertyType.FLOAT, default=5.0, unit=&quot;s&quot;),
+])
+pg.valueChanged.connect(lambda k, v: print(k, v))</code></pre>
+</section>
+      <section id="fluent-form" class="seo-widget">
+<h3>FluentForm</h3>
+<p>声明式表单容器，支持必填校验、就地错误提示、首个错误自动定位、条件显隐/必填联动以及一键重置。</p>
+<div class="seo-images">
+<figure><img src="../assets/liber/fluent-form.png" alt="FluentForm Gallery 实拍预览" loading="lazy">
+<figcaption>FluentForm（Liber Gallery 离屏渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FluentForm, FormFieldSpec, FormFieldType</code></td></tr><tr><th>构造签名</th><td><code>FluentForm(fields=None, *, validateOnChange=False, revalidateInvalidOnChange=True, parent=None)</code></td></tr><tr><th>常用方法</th><td>validate(focusFirstError=True), values(), setValues(d), reset()</td></tr><tr><th>常用信号</th><td>fieldChanged(str, object), valuesChanged(dict), validationChanged(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FluentForm, FormFieldSpec, FormFieldType
+
+form = FluentForm(fields=[
+    FormFieldSpec(&quot;name&quot;, &quot;名称&quot;, FormFieldType.TEXT, required=True, placeholder=&quot;请输入名称&quot;),
+    FormFieldSpec(&quot;readonly&quot;, &quot;只读&quot;, FormFieldType.BOOL, default=False),
+    FormFieldSpec(&quot;reason&quot;, &quot;原因&quot;, FormFieldType.TEXT, visibleWhen=lambda v: v.get(&quot;readonly&quot;), requiredWhen=lambda v: v.get(&quot;readonly&quot;)),
+])
+ok = form.validate(focusFirstError=True)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./liber-input.html">上一页：输入组件</a></div>
+        <div><a href="./liber-navigation.html">下一页：导航组件</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

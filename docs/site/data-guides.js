@@ -14,20 +14,26 @@ window.DOCS_GUIDES = [
     ],
     callout: {
       type: 'warn',
-      text: '分发包名使用 `PySide6-Fluent-Widgets-Liber` 以区分官方 PyPI 包，Python 导入包名仍为 `qfluentwidgets`。切勿与官方 `PySide6-Fluent-Widgets` 混装；另外当前 `1.11.3.post1` 导入顶层包时会加载 `components.vispy`，新环境精简安装需补装 `numpy`。'
+      text: '分发包名使用 `PySide6-Fluent-Widgets-Liber` 以区分官方 PyPI 包，Python 导入包名仍为 `qfluentwidgets`，切勿与官方 `PySide6-Fluent-Widgets` 混装。PyPI 已发布版 `1.11.3.post1` 导入顶层包时会加载 `components.vispy`，精简安装需补装 `numpy`；最新 `PySide6` 源码分支已完成 M1–M9（含 `numpy`/`vispy` 懒加载隔离及统一 Gallery 等新能力），尚未发布到 PyPI。'
     },
     overviewItems: [
       {
         title: '快速使用',
-        desc: '通过 PyPI 安装精简版（附 `numpy`）或 `[full]` 完整版，运行最小 `FluentWindow` 示例并核对子包导入路径。',
+        desc: '通过 PyPI 安装已发布版 `1.11.3.post1`（精简版附 `numpy` 或 `[full]`），运行最小 `FluentWindow` 示例并核对子包导入路径。',
         href: '#/quick-start',
         linkText: '进入快速使用'
       },
       {
         title: '源码安装',
-        desc: '使用 Python 3.11+ 与项目根目录 `.venv` 可编辑安装，安全构建与安装本地 wheel 并避开 Windows 长路径限制。',
+        desc: '使用 Python 3.11+ 与 `.venv` 安装最新 `PySide6` 源码分支（含 M1–M9 尚未发版能力与统一 Gallery），支持构建本地 wheel。',
         href: '#/source-install',
         linkText: '查看源码安装'
+      },
+      {
+        title: 'Gallery 总览 (M3–M9)',
+        desc: '浏览最新源码分支 9 大分类、23 个示例：数据管理组合页、三维文件查看器、`ScenePropertyPanel`、命令体系与 AI 助手等。',
+        href: '#/liber-gallery',
+        linkText: '浏览 Gallery 总览'
       },
       {
         title: '官方控件',
@@ -51,7 +57,8 @@ window.DOCS_GUIDES = [
           '工程可视化扩展：`VispyWidget2D`、`VispyWidget3D`、`InteractiveDrawingWidget` 与 `EChartsWidget`（含 `ChartManager` 及 10+ 类预设图表）。',
           '双栈聊天组件：WebEngine 驱动的 `StreamingChatView`（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 `ChatConversationView`。',
           '窗口与布局增强：`TopNavigationFluentWindow`、`DrawerWindow`、`FluentHybridWindow`、`FluentSplitter`、`DragOnlySplitter`、`MenuBar`。',
-          '高频交互升级：`SortableTableWidget`、`MovableCommandBar`、`ResponsiveCommandBar`、`VerticalToolPanel`、`LabelLineEdit`、`ToolTipSlider`。'
+          '高频交互升级：`SortableTableWidget`、`MovableCommandBar`、`ResponsiveCommandBar`、`VerticalToolPanel`、`LabelLineEdit`、`ToolTipSlider`。',
+          '源码分支 M1–M9 路线图新增（尚未发布至 PyPI `1.11.3.post1`）：`numpy`/`vispy` 懒加载、`designTokens` 密度与动效、通用状态/输入、`FluentDataGrid`/`PropertyGrid`/`FluentForm`、自适应与停靠布局、`CommandManager`/`CommandPalette`、`VispySceneView`/`ScenePropertyPanel`、原生流式 `AssistantPanel` 与统一 `Liber Gallery`。'
         ]
       },
       {
@@ -114,7 +121,7 @@ window.DOCS_GUIDES = [
         },
         callout: {
           type: 'warn',
-          text: '如果当前环境已安装官方 `PySide6-Fluent-Widgets`，请先执行 `pip uninstall -y PySide6-Fluent-Widgets` 再安装本包。'
+          text: '如果当前环境已安装官方 `PySide6-Fluent-Widgets`，请先执行 `pip uninstall -y PySide6-Fluent-Widgets` 再安装本包。注意：M1–M9 新增组件（如 `FluentDataGrid`、`PropertyGrid`、`FluentForm`、`CommandManager`、`CommandPalette`、`AdaptiveLayout`、`VispySceneView`、`ScenePropertyPanel`、`AssistantPanel` 与统一 `Liber Gallery`）目前仅位于 `PySide6` 源码分支，尚未发布至 PyPI `1.11.3.post1`；如需使用请切换至「源码安装」页（`#/source-install`）。'
         }
       },
       {
@@ -245,7 +252,7 @@ pip install -r requirements.txt`
               key: 'lite',
               label: '精简可编辑',
               lang: 'shell',
-              note: '前提：已安装 `requirements.txt`（会拉入 `scipy`/`numpy`）；否则请补装 `numpy`。',
+              note: '源码分支基础控件无须 `numpy`（M1 已按需懒加载隔离）；三维场景数据组件需要 `numpy`，真实 3D 渲染需要 `vispy`，压缩 PCD 需要 `open3d`。',
               code: 'pip install -e .'
             },
             {
@@ -286,7 +293,8 @@ if ($wheels.Count -ne 1) { throw "期望唯一 wheel，实际找到 $($wheels.Co
 $whl = $wheels[0].FullName
 
 pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber
-pip install $whl numpy
+# 源码分支基础控件无须 numpy；三维数据组件需 numpy，真实 3D 渲染需 vispy，压缩 PCD 需 open3d：
+pip install $whl
 # 如需完整依赖：
 # pip install "\${whl}[full]"`
           }
@@ -347,7 +355,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     title: '差异与覆盖清单',
     category: '快速入门',
     topGroup: 'guide',
-    lead: '本页记录当前分支相对 `upstream/PySide6`（`d6f5a01` / v1.11.3）的精确模块统计、文档覆盖分类与当前依赖/预览边界。',
+    lead: '本页记录已发布基线 `1.11.3.post1` 相对 `upstream/PySide6`（`d6f5a01` / v1.11.3）的精确模块统计、文档覆盖分类，以及当前 `PySide6` 源码分支新增的 M1–M9 路线图与依赖/预览边界。',
     sections: [
       {
         id: 'module-diff',
@@ -389,6 +397,27 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
             ['面向用户的可视控件', '按钮全系列、输入、导航、反馈、数据视图、弹窗、设置卡、Vispy、ECharts、Chat、ToolPanel 等', '提供类名直达锚点/别名、对应预览图（同族变体共用已标注组合图）、API 规格与示例'],
             ['内部辅助子控件 / 基类', '`BreadcrumbItem`、`PivotItem`、`SegmentedItem`、`TabItem`、`CircleColorItem`、`FluentTitleBarButton`、`FluentLabelBase`、`MaskDialogBase`、`SplitWidgetBase`、`ToggleButton`、`CommandButton`、`MoreToolsButton`、`LineEditButton`、`NavigationWidget`、`NavigationTreeWidgetBase`、`DragOnlySplitterHandle`、`FluentSplitterHandle`、`CollapseButton`、`PickerBase`、`PickerPanel`、`DatePickerBase`', '不单独作为独立页凑数；仅在父组件说明中提及'],
             ['非视觉 / 枚举 / 管理 API', '`qconfig`、`Router`、`Theme`、`FluentTranslator`、`ChartManager`、`WEBENGINE_AVAILABLE`、`VISPY_AVAILABLE`、`DockPosition`、`ChatRole`', '在对应功能页给出签名与完整用法']
+          ]
+        }
+      },
+      {
+        id: 'roadmap-m1-m9',
+        heading: 'M1–M9 源码分支里程碑与文档入口（未发布至 PyPI 1.11.3.post1）',
+        paragraphs: [
+          '上表 `103 / 56 / 159` 为 `1.11.3.post1` 发版基线统计。当前 `PySide6` 源码分支已继续合并以下 M1–M9 批次，尚未发布到 PyPI；可通过源码安装与统一桌面 Gallery 体验：'
+        ],
+        table: {
+          headers: ['里程碑', '主要能力与修复', '文档站入口'],
+          rows: [
+            ['M1 稳定性', '修复 `SortableTableWidget` 数据丢失/三态排序、`CommandBar` 增删、`Drawer` 缩放与主题、`numpy`/`vispy` 可选懒加载、`ChartManager` 信号泄漏', '查看 `#/liber-data`、`#/liber-command`、`#/liber-charts`'],
+            ['M2 设计体系', '统一语义色/尺寸/三档密度/减少动效（`designTokens`），`TopNavigationBar` 轻量模式与键盘焦点', '查看 `#/liber-navigation`'],
+            ['M3 通用状态与输入', '`StateView`、`EmptyState`、`Skeleton`、`StatusBadge`、`Tag`、`StatusBar`、`NumberBox`、`UnitSpinBox`、`PathPicker`', '查看 `#/liber-feedback`、`#/liber-input`'],
+            ['M4 数据与表单', '`FluentDataGrid`（含可选行高/交替背景/分隔线配置）、`PropertyGrid`、`FluentForm`', '查看 `#/liber-data`'],
+            ['M5 专业布局', '`AdaptiveLayout`、`AdaptiveGridLayout`、`AdaptivePanel`、`ListDetailsView`、`FluentDockWidget`', '查看 `#/liber-layout`'],
+            ['M6 命令体系', '`CommandManager`、`CommandPalette`、响应式溢出 `CommandBar`', '查看 `#/liber-command`'],
+            ['M7 工程可视化', '`read_asset`、`VispySceneView`、`LayerPanel`、`AxisIndicator`/`ViewCube`/`ScaleBar`、`MeasureTool` 与 GL `depth_mask` 泄漏修复', '查看 `#/liber-drawing`'],
+            ['M8 AI 辅助', '原生流式 `AssistantPanel`、`ChatInput`、`SuggestionCard`、`ToolCallCard`、`DiffView`、`ApprovalCard`、`CitationView`', '查看 `#/liber-ai`'],
+            ['M9 文档补齐与统一 Gallery', '统一桌面 Gallery（9 分类 23 示例）、文件管理组合页、`ScenePropertyPanel`/`ScenePropertyBinder` 三维属性联动、`EChartsWidget` 配置挂载修复与文档站同源同步', '查看 `#/liber-gallery`']
           ]
         }
       },

@@ -96,6 +96,16 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a></li>
+<li><a href="./liber-input.html">输入组件</a></li>
+<li><a href="./liber-data.html">数据组件</a></li>
+<li><a href="./liber-navigation.html">导航组件</a></li>
+<li><a href="./liber-command.html">命令组件</a></li>
+<li><a href="./liber-layout.html">布局组件</a></li>
+<li><a href="./liber-feedback.html">反馈组件</a></li>
+<li><a href="./liber-drawing.html">绘图组件</a></li>
+<li><a href="./liber-charts.html">图表组件</a></li>
+<li><a href="./liber-ai.html">AI组件</a></li>
       </ul>
     </aside>
     <main class="seo-article">
@@ -105,7 +115,7 @@
       <section id="pypi-install" class="seo-section">
 <h2>通过 PyPI 安装</h2>
 <p>当前已发布的 <code>1.11.3.post1</code> 在 <code>qfluentwidgets/__init__.py</code> 导入链中会直接加载 <code>components.vispy.vispy_canvas</code>（顶层 <code>import numpy</code>）。因此新环境精简安装需同时安装 <code>numpy</code>；如需 <code>AcrylicLabel</code> 或 <code>Vispy</code> 完整 2D/3D 绘图，请安装 <code>[full]</code>。</p>
-<blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Widgets</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Widgets</code> 再安装本包。</blockquote>
+<blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Widgets</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Widgets</code> 再安装本包。注意：M1–M9 新增组件（如 <code>FluentDataGrid</code>、<code>PropertyGrid</code>、<code>FluentForm</code>、<code>CommandManager</code>、<code>CommandPalette</code>、<code>AdaptiveLayout</code>、<code>VispySceneView</code>、<code>ScenePropertyPanel</code>、<code>AssistantPanel</code> 与统一 <code>Liber Gallery</code>）目前仅位于 <code>PySide6</code> 源码分支，尚未发布至 PyPI <code>1.11.3.post1</code>；如需使用请切换至「源码安装」页（<code>#/source-install</code>）。</blockquote>
 <h3>精简版（含 numpy）</h3>
 <p>基础依赖：<code>PySide6</code>、<code>PySideSix-Frameless-Window&gt;=0.8.0</code>、<code>darkdetect</code>；当前版本还需补装 <code>numpy</code>。</p>
 <pre class="seo-code"><code>pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/</code></pre>

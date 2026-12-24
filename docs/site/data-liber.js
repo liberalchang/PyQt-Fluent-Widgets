@@ -10,6 +10,10 @@ window.DOCS_LIBER = [
     "importHint": "python examples/liber_gallery/main.py",
     "origin": "custom",
     "lead": "本分组由 `scripts/sync_liber_docs.py` 从单一元数据源 `examples/liber_gallery/catalog.py` 自动生成，与桌面 Gallery 共用组件元数据、代码示例和实拍截图。",
+    "callout": {
+      "type": "warn",
+      "text": "本分组收录的 M1–M9 新增组件与统一 Gallery 当前位于 `PySide6` 源码分支，尚未发布至 PyPI `1.11.3.post1`；如需运行示例，请使用源码安装（`pip install -e .` 或 `pip install -e \".[full]\"`）。"
+    },
     "sections": [
       {
         "id": "categories",
@@ -661,18 +665,18 @@ window.DOCS_LIBER = [
         "id": "echarts-chart",
         "name": "EChartsWidget / ChartManager",
         "origin": "custom",
-        "summary": "基于 WebEngine 的 ECharts 图表组件与统一生命周期管理器 ChartManager（已修复 P2-01 注销信号泄漏）；缺失 WebEngine 或离屏环境下自动展示优雅降级提示。",
+        "summary": "基于 QtWebEngine（PySide6-Addons）的 ECharts 图表组件与统一生命周期管理器 ChartManager（已修复 P2-01 注销信号泄漏）；缺失 WebEngine 或离屏环境下自动展示优雅降级提示。",
         "api": {
           "importPath": "from qfluentwidgets.components.charts import EChartsWidget, ChartManager",
-          "signature": "EChartsWidget(parent=None) / ChartManager()",
+          "signature": "EChartsWidget(parent) / ChartManager()",
           "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
           "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)"
         },
         "keywords": "charts echarts webengine chartmanager 图表 可视化",
-        "code": "# 需要可选依赖：PySide6-WebEngine 与 numpy\nfrom qfluentwidgets.components.charts import EChartsWidget, ChartManager\n\nconfig = {\n    \"title\": {\"text\": \"示例柱状图\"},\n    \"tooltip\": {\"trigger\": \"axis\"},\n    \"xAxis\": {\"type\": \"category\", \"data\": [\"M3\", \"M4\", \"M5\", \"M6\", \"M7\", \"M8\", \"M9\"]},\n    \"yAxis\": {\"type\": \"value\"},\n    \"series\": [{\"name\": \"用例数\", \"type\": \"bar\", \"data\": [52, 70, 90, 103, 118, 122, 134]}],\n}\n\nmanager = ChartManager()\nchart = EChartsWidget()\nmanager.register_chart(\"demo\", chart, config)\nchart.setOption(config)",
+        "code": "# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy\nfrom PySide6.QtWidgets import QVBoxLayout, QWidget\nfrom qfluentwidgets.components.charts import EChartsWidget, ChartManager\n\nconfig = {\n    \"title\": {\"text\": \"示例柱状图\"},\n    \"tooltip\": {\"trigger\": \"axis\"},\n    \"xAxis\": {\"type\": \"category\", \"data\": [\"M3\", \"M4\", \"M5\", \"M6\", \"M7\", \"M8\", \"M9\"]},\n    \"yAxis\": {\"type\": \"value\"},\n    \"series\": [{\"name\": \"用例数\", \"type\": \"bar\", \"data\": [52, 70, 90, 103, 118, 122, 134]}],\n}\n\nhost = QWidget()\nlayout = QVBoxLayout(host)\n# EChartsWidget 必须传入有效的 QWidget 父对象（qframelesswindow 会调用 parent.window()）\nchart = EChartsWidget(host)\nlayout.addWidget(chart)\n\nmanager = ChartManager(host)\nmanager.register_chart(\"demo\", chart, config)\nchart.setOption(config)\n\nhost.resize(800, 500)\nhost.show()",
         "codeKind": "snippet",
         "codeTitle": "EChartsWidget / ChartManager 示例",
-        "extraDep": "可选 PySide6-WebEngine / numpy",
+        "extraDep": "可选 PySide6-Addons (QtWebEngine) / numpy",
         "images": [
           {
             "src": "assets/liber/echarts-chart.png",

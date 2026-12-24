@@ -729,9 +729,9 @@ def _preview_echarts_chart(parent=None) -> QWidget:
     if not webengine_ok:
         lay.addWidget(
             build_dependency_fallback(
-                "未检测到 PySide6-WebEngine",
-                "EChartsWidget 需要 WebEngine 渲染环境，当前环境已优雅降级。",
-                "安装提示：pip install PySide6-WebEngine numpy",
+                "未检测到 QtWebEngine（PySide6-Addons）",
+                "EChartsWidget 需要 QtWebEngine 渲染环境，当前环境已优雅降级。",
+                "安装提示：pip install PySide6-Addons numpy",
                 outer,
             )
         )

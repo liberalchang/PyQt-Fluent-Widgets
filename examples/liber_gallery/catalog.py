@@ -584,19 +584,20 @@ measure.add_point((3, 4, 0))
         "category": "图表",
         "categoryId": "charts",
         "origin": "custom",
-        "extraDep": "可选 PySide6-WebEngine / numpy",
+        "extraDep": "可选 PySide6-Addons (QtWebEngine) / numpy",
         "isComposite": False,
         "isPriority": False,
-        "summary": "基于 WebEngine 的 ECharts 图表组件与统一生命周期管理器 ChartManager（已修复 P2-01 注销信号泄漏）；缺失 WebEngine 或离屏环境下自动展示优雅降级提示。",
+        "summary": "基于 QtWebEngine（PySide6-Addons）的 ECharts 图表组件与统一生命周期管理器 ChartManager（已修复 P2-01 注销信号泄漏）；缺失 WebEngine 或离屏环境下自动展示优雅降级提示。",
         "module": "qfluentwidgets.components.charts",
         "importPath": "from qfluentwidgets.components.charts import EChartsWidget, ChartManager",
-        "signature": "EChartsWidget(parent=None) / ChartManager()",
+        "signature": "EChartsWidget(parent) / ChartManager()",
         "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
         "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)",
         "previewFactory": "echarts_chart",
         "screenshot": "assets/liber/echarts-chart.png",
         "keywords": "charts echarts webengine chartmanager 图表 可视化",
-        "code": """# 需要可选依赖：PySide6-WebEngine 与 numpy
+        "code": """# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy
+from PySide6.QtWidgets import QVBoxLayout, QWidget
 from qfluentwidgets.components.charts import EChartsWidget, ChartManager
 
 config = {
@@ -607,10 +608,18 @@ config = {
     "series": [{"name": "用例数", "type": "bar", "data": [52, 70, 90, 103, 118, 122, 134]}],
 }
 
-manager = ChartManager()
-chart = EChartsWidget()
+host = QWidget()
+layout = QVBoxLayout(host)
+# EChartsWidget 必须传入有效的 QWidget 父对象（qframelesswindow 会调用 parent.window()）
+chart = EChartsWidget(host)
+layout.addWidget(chart)
+
+manager = ChartManager(host)
 manager.register_chart("demo", chart, config)
 chart.setOption(config)
+
+host.resize(800, 500)
+host.show()
 """,
     },
     # ---------------- AI ----------------

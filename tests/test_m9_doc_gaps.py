@@ -666,8 +666,13 @@ class TestM9DocGaps(unittest.TestCase):
         for sig_tok in ("chartClicked(dict)", "pageReloaded()", "chartReloaded()", "dataUpdated(dict)"):
             self.assertIn(sig_tok, str(ec_entry["signals"]))
 
-        # Code snippet parses and calls register_chart with 3 args + setOption
-        tree = ast.parse(str(ec_entry["code"]))
+        # Code snippet parses, passes a valid QWidget parent to EChartsWidget, calls register_chart with 3 args + setOption
+        code_text = str(ec_entry["code"])
+        self.assertNotIn("PySide6-WebEngine", code_text)
+        self.assertNotIn("PySide6-WebEngine", str(ec_entry.get("extraDep", "")))
+        self.assertIn("PySide6-Addons", str(ec_entry.get("extraDep", "")))
+
+        tree = ast.parse(code_text)
         reg_calls = [
             n for n in ast.walk(tree)
             if isinstance(n, ast.Call)
@@ -676,10 +681,42 @@ class TestM9DocGaps(unittest.TestCase):
         ]
         self.assertEqual(len(reg_calls), 1)
         self.assertEqual(len(reg_calls[0].args), 3)
+        ec_calls = [
+            n for n in ast.walk(tree)
+            if isinstance(n, ast.Call)
+            and isinstance(n.func, ast.Name)
+            and n.func.id == "EChartsWidget"
+        ]
+        self.assertEqual(len(ec_calls), 1)
+        self.assertGreaterEqual(len(ec_calls[0].args), 1, "EChartsWidget snippet must pass parent QWidget")
         reg_sig = inspect.signature(ChartManager.register_chart)
         self.assertIn("config", reg_sig.parameters)
 
-        # 2. Missing WebEngine degrades cleanly
+        # Execute snippet with a strict parent-checking stub simulating qframelesswindow parent.window()
+        snip_options = []
+
+        class _StrictParentStub(QWidget):
+            def __init__(self, parent=None):
+                # Mimic qframelesswindow.webengine requiring non-None parent with .window()
+                assert parent is not None and parent.window() is not None, "parent must be a valid QWidget"
+                super().__init__(parent)
+
+            def setOption(self, opt):
+                snip_options.append(opt)
+
+        ns = {}
+        with mock.patch("qfluentwidgets.components.charts.EChartsWidget", _StrictParentStub):
+            exec(compile(code_text, "echarts-chart", "exec"), ns)
+        try:
+            self.assertEqual(ns["manager"].get_registered_charts(), ["demo"])
+            self.assertEqual(snip_options, [ns["config"]])
+        finally:
+            ns["manager"].clear_all()
+            ns["host"].close()
+            ns["host"].deleteLater()
+            _flush()
+
+        # 2. Missing WebEngine degrades cleanly without referencing non-existent PySide6-WebEngine
         with mock.patch.object(ec_mod, "WEBENGINE_AVAILABLE", False):
             fb = create_preview_widget("echarts_chart")
             try:
@@ -687,7 +724,9 @@ class TestM9DocGaps(unittest.TestCase):
                 all_txt = " ".join(
                     w.text() for w in fb.findChildren(QWidget) if hasattr(w, "text") and isinstance(w.text(), str)
                 )
-                self.assertIn("WebEngine", all_txt)
+                self.assertIn("QtWebEngine", all_txt)
+                self.assertIn("PySide6-Addons", all_txt)
+                self.assertNotIn("PySide6-WebEngine", all_txt)
             finally:
                 fb.deleteLater()
                 _flush()

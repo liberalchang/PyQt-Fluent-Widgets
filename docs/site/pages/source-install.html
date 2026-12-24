@@ -96,6 +96,16 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a></li>
+<li><a href="./liber-input.html">输入组件</a></li>
+<li><a href="./liber-data.html">数据组件</a></li>
+<li><a href="./liber-navigation.html">导航组件</a></li>
+<li><a href="./liber-command.html">命令组件</a></li>
+<li><a href="./liber-layout.html">布局组件</a></li>
+<li><a href="./liber-feedback.html">反馈组件</a></li>
+<li><a href="./liber-drawing.html">绘图组件</a></li>
+<li><a href="./liber-charts.html">图表组件</a></li>
+<li><a href="./liber-ai.html">AI组件</a></li>
       </ul>
     </aside>
     <main class="seo-article">
@@ -117,7 +127,7 @@ pip install -r requirements.txt</code></pre>
       <section id="editable" class="seo-section">
 <h2>可编辑安装</h2>
 <h3>精简可编辑</h3>
-<p>前提：已安装 <code>requirements.txt</code>（会拉入 <code>scipy</code>/<code>numpy</code>）；否则请补装 <code>numpy</code>。</p>
+<p>源码分支基础控件无须 <code>numpy</code>（M1 已按需懒加载隔离）；三维场景数据组件需要 <code>numpy</code>，真实 3D 渲染需要 <code>vispy</code>，压缩 PCD 需要 <code>open3d</code>。</p>
 <pre class="seo-code"><code>pip install -e .</code></pre>
 <h3>完整可编辑 [full]</h3>
 <p>同步安装 <code>vispy</code>、<code>numpy</code>、<code>scipy</code>、<code>pillow</code>、<code>colorthief</code> 与 <code>PyOpenGL</code>。</p>
@@ -139,7 +149,8 @@ if ($wheels.Count -ne 1) { throw &quot;期望唯一 wheel，实际找到 $($whee
 $whl = $wheels[0].FullName
 
 pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber
-pip install $whl numpy
+# 源码分支基础控件无须 numpy；三维数据组件需 numpy，真实 3D 渲染需 vispy，压缩 PCD 需 open3d：
+pip install $whl
 # 如需完整依赖：
 # pip install &quot;${whl}[full]&quot;</code></pre>
 </section>
@@ -147,12 +158,17 @@ pip install $whl numpy
 <h2>运行示例与验证脚本</h2>
 <p class="seo-muted">运行 Gallery 与二开示例</p>
 <pre class="seo-code"><code>.venv\Scripts\activate
-# 官方 Gallery 示例
-cd examples\gallery
-python demo.py
+# 统一桌面 Gallery（推荐，在仓库根目录执行）
+python examples\liber_gallery\main.py
+# 或
+python -m examples.liber_gallery
+
+# 旧入口默认转发到统一 Gallery
+python examples\gallery\demo.py
+# 旧版上游 Gallery
+python examples\gallery\demo.py --legacy
 
 # 二开测试示例（详见 tests/TESTS_SUMMARY.md）
-cd ..\..
 python tests\test_sortable_table.py
 python tests\test_color_pickers.py
 python tests\test_command_bar_advanced.py</code></pre>

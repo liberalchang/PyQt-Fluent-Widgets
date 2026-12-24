@@ -14,14 +14,15 @@ const LASTMOD = '2026-12-24';
 function loadDocsData() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ['data-guides.js', 'data-official.js', 'data-custom.js']) {
+  for (const file of ['data-guides.js', 'data-official.js', 'data-custom.js', 'data-liber.js']) {
     const code = fs.readFileSync(path.join(SITE_DIR, file), 'utf8');
     vm.runInContext(code, sandbox, { filename: file });
   }
   return {
     guides: sandbox.window.DOCS_GUIDES || [],
     official: sandbox.window.DOCS_OFFICIAL || [],
-    custom: sandbox.window.DOCS_CUSTOM || []
+    custom: sandbox.window.DOCS_CUSTOM || [],
+    liber: sandbox.window.DOCS_LIBER || []
   };
 }
 
@@ -256,8 +257,8 @@ function renderStaticPage(page, allPages, idx) {
 }
 
 function main() {
-  const { guides, official, custom } = loadDocsData();
-  const allPages = [...guides, ...official, ...custom];
+  const { guides, official, custom, liber } = loadDocsData();
+  const allPages = [...guides, ...official, ...custom, ...liber];
   if (!allPages.length) {
     throw new Error('No pages found in data-*.js');
   }
@@ -310,7 +311,7 @@ function main() {
     '      <noscript>',
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
     '          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>',
-    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，保留全部 103 个共享模块并新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序表格、增强命令栏、工具面板、分割器与扩展颜色选择器。PyPI 安装：<code>pip install PySide6-Fluent-Widgets-Liber numpy</code> 或 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>',
+    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库。PyPI 已发布版本 1.11.3.post1 保留 103 个共享模块并新增 56 个二开模块（安装：<code>pip install PySide6-Fluent-Widgets-Liber numpy</code> 或 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>）。最新 PySide6 源码分支已继续完成 M1–M9（可选依赖懒加载、设计令牌、数据网格/属性表/表单、自适应与停靠布局、命令体系、多格式三维场景与属性联动、原生流式 AI 助手及统一 Gallery），尚未发布到 PyPI。</p>',
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,
