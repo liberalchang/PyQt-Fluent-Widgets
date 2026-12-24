@@ -5,15 +5,55 @@ Vispy Visual 图形元素封装模块
 提供统一的 Visual 元素接口，封装 Vispy 的各种可视化对象。
 """
 from typing import Union, Optional
+import weakref
 import numpy as np
 from abc import ABC, abstractmethod
 
 try:
+    from vispy import gloo
     from vispy.scene import visuals
     from vispy.visuals.transforms import MatrixTransform
     VISPY_AVAILABLE = True
 except ImportError:
     VISPY_AVAILABLE = False
+    gloo = None
+
+
+_DEPTH_MASK_WRAPPED_VISUALS = weakref.WeakSet()
+
+
+def _ensure_depth_mask_restored(visual) -> None:
+    """Wrap visual.draw so depth_mask=True is restored immediately after drawing.
+
+    Prevents a translucent visual (depth_mask=False) from leaking GL_FALSE into
+    subsequent opaque visuals, grid lines, or glClear(GL_DEPTH_BUFFER_BIT).
+    """
+    if not VISPY_AVAILABLE or visual is None or gloo is None:
+        return
+    try:
+        if visual in _DEPTH_MASK_WRAPPED_VISUALS:
+            return
+    except TypeError:
+        return
+    orig_draw = visual.draw
+
+    def _safe_draw(*args, **kwargs):
+        try:
+            return orig_draw(*args, **kwargs)
+        finally:
+            try:
+                vshare = getattr(visual, '_vshare', None)
+                gl_state = getattr(vshare, 'gl_state', None)
+                if gl_state is not None and not gl_state.get('depth_mask', True):
+                    gloo.set_depth_mask(True)
+            except Exception:
+                pass
+
+    visual.draw = _safe_draw
+    try:
+        _DEPTH_MASK_WRAPPED_VISUALS.add(visual)
+    except TypeError:
+        pass
 
 
 class VisualEntry(ABC):
@@ -170,9 +210,9 @@ class MarkersEntry(VisualEntry):
         if transform is not None:
             self.set_transform(transform)
         
-        # OpenGL 状态优化
+        # OpenGL 状态优化（显式声明 depth_mask=True，防止受前序半透明元素状态泄漏影响）
         if VISPY_AVAILABLE:
-            self.visual.set_gl_state('opaque', depth_test=True, blend=False)
+            self.visual.set_gl_state('opaque', depth_test=True, depth_mask=True, blend=False)
         
     def set_visible(self, visible: bool) -> None:
         self.visible = visible
@@ -665,8 +705,9 @@ class MeshEntry(VisualEntry):
             return
         if self.translucent:
             self.visual.set_gl_state('translucent', depth_test=True, depth_mask=False, blend=True)
+            _ensure_depth_mask_restored(self.visual)
         else:
-            self.visual.set_gl_state('opaque', depth_test=True, blend=False)
+            self.visual.set_gl_state('opaque', depth_test=True, depth_mask=True, blend=False)
 
     def set_transform(self, matrix: Optional[np.ndarray]) -> None:
         if not self.visual:
@@ -787,8 +828,9 @@ class ImagePlane3DEntry(VisualEntry):
 
         if self.has_alpha:
             self.visual.set_gl_state('translucent', depth_test=True, depth_mask=False, blend=True)
+            _ensure_depth_mask_restored(self.visual)
         else:
-            self.visual.set_gl_state('opaque', depth_test=True, blend=False)
+            self.visual.set_gl_state('opaque', depth_test=True, depth_mask=True, blend=False)
 
         if transform is not None:
             self.set_transform(transform)

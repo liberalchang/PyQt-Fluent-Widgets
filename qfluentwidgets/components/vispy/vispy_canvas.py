@@ -18,6 +18,27 @@ except ImportError:
     VISPY_AVAILABLE = False
     SceneCanvas = QWidget  # 降级为普通Widget
 
+if VISPY_AVAILABLE:
+    class _DepthSafeSceneCanvas(SceneCanvas):
+        """SceneCanvas that guarantees GL depth_mask=True before clearing and after drawing.
+
+        In OpenGL, glClear(GL_DEPTH_BUFFER_BIT) is masked by glDepthMask(GL_FALSE).
+        Without resetting depth_mask, translucent visuals leave it disabled across
+        frames and Qt6 QOpenGLWidget FBO reallocations during resize/maximize,
+        causing every fragment to fail depth_test and the entire canvas to go blank.
+        """
+
+        def _draw_scene(self, bgcolor=None):
+            if self.context is not None:
+                self.context.set_depth_mask(True)
+            try:
+                super()._draw_scene(bgcolor=bgcolor)
+            finally:
+                if self.context is not None:
+                    self.context.set_depth_mask(True)
+else:
+    _DepthSafeSceneCanvas = QWidget
+
 from .vispy_visuals import VisualEntry
 
 
@@ -53,8 +74,8 @@ class VispyCanvasBase:
         # 初始化 Vispy 后端
         initialize_vispy()
         
-        # 创建 Canvas
-        self.canvas = SceneCanvas(keys='interactive', show=False)
+        # 创建 Canvas（确保帧首 clear 前与帧末均恢复 depth_mask=True）
+        self.canvas = _DepthSafeSceneCanvas(keys='interactive', show=False)
         self.native_widget = self.canvas.native
         self.canvas.bgcolor = '#F5F5F5'  # 默认亮色主题
         self.native_widget.setAttribute(Qt.WA_AlwaysStackOnTop, False)
