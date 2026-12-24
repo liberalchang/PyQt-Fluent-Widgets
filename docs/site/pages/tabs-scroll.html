@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, FlipView / PipsPager / TransitionStackedWidget">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档","description":"提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/tabs-scroll">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/tabs-scroll">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html" aria-current="page" class="is-active">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">数据视图与滚动</p>
+      <h1>标签页、翻页与滚动</h1>
+      <p>提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{tab_view, flip_view, pips_pager, scroll_area, stacked_widget}</code></p>
+      <section id="TabBar" class="seo-widget">
+<h3>TabBar / TabWidget</h3>
+<p>类似浏览器风格的可拖拽、可关闭标签栏与组合容器。</p>
+<div class="seo-images">
+<figure><img src="../assets/tabs-scroll-preview.png" alt="TabBar / PipsPager / SmoothScrollArea 预览" loading="lazy">
+<figcaption>上：TabBar；左下：PipsPager；右下：SmoothScrollArea</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TabBar, TabWidget, TabCloseButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TabBar, FluentIcon
+
+tabs = TabBar()
+tabs.addTab(&quot;t1&quot;, &quot;日志&quot;, icon=FluentIcon.DOCUMENT)
+tabs.addTab(&quot;t2&quot;, &quot;性能&quot;, icon=FluentIcon.SPEED_HIGH)</code></pre>
+</section>
+      <section id="SmoothScrollArea" class="seo-widget">
+<h3>ScrollArea / SingleDirectionScrollArea / SmoothScrollArea</h3>
+<p><code>ScrollArea</code> 为透明底色 Fluent 滚动容器；<code>SingleDirectionScrollArea</code> 支持锁定单轴滚动；<code>SmoothScrollArea</code> 提供滚轮平滑阻尼。</p>
+<div class="seo-images">
+<figure><img src="../assets/tabs-scroll-preview.png" alt="SmoothScrollArea 滚动容器预览" loading="lazy">
+<figcaption>共用图：右下为 SmoothScrollArea</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import SmoothScrollArea
+
+scroll = SmoothScrollArea()</code></pre>
+</section>
+      <section id="FlipAndPager" class="seo-widget">
+<h3>FlipView / PipsPager / TransitionStackedWidget</h3>
+<p>轮播支持 <code>FlipView</code> / <code>HorizontalFlipView</code> / <code>VerticalFlipView</code>；翻页指示支持 <code>PipsPager</code> / <code>HorizontalPipsPager</code> / <code>VerticalPipsPager</code>；切换动画堆栈含 <code>PopUpAniStackedWidget</code>、<code>OpacityAniStackedWidget</code>、<code>TransitionStackedWidget</code>、<code>EntranceTransitionStackedWidget</code>、<code>DrillInTransitionStackedWidget</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/flip-pager-preview.png" alt="HorizontalFlipView 与 PipsPager 组合预览" loading="lazy">
+<figcaption>上：HorizontalFlipView 图片轮播；下：PipsPager 页码点指示（堆栈动画切换容器为无固定外观的页面容器）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PipsPager
+
+pager = PipsPager()
+pager.setPageNumber(6)
+pager.setCurrentIndex(2)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./data-views.html">上一页：列表、树与表格</a></div>
+        <div><a href="./date-time.html">下一页：日期与时间</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

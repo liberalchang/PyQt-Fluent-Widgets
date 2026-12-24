@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>按钮 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 按钮, 基本输入, PushButton, ToolButton, PrimaryPushButton, PrimaryToolButton, TransparentPushButton, TransparentToolButton, HyperlinkButton, TogglePushButton, ToggleToolButton, TransparentTogglePushButton, TransparentToggleToolButton, PillPushButton, PillToolButton, DropDownPushButton">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/buttons.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="按钮 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/buttons.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="按钮 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"按钮 | PySide6-Fluent-Widgets-Liber 文档","description":"提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/buttons.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/buttons">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/buttons">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html" aria-current="page" class="is-active">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">基本输入</p>
+      <h1>按钮</h1>
+      <p>提供全部面向用户的按钮变体（对应 <code>button.py</code> 的 26 个导出，其中 <code>ToggleButton</code> 与 <code>SplitWidgetBase</code> 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.button</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import PushButton, PrimaryPushButton, ...</code></pre>
+      <h2>普通按钮</h2>
+      <section id="PushButton" class="seo-widget">
+<h3>PushButton</h3>
+<p>用于显示文本（可选前置图标）的标准 Fluent 按钮，接口兼容 <code>QPushButton</code>。</p>
+<p class="seo-muted">相比 <code>PrimaryPushButton</code> 视觉权重更低，适合次要操作；纯图标场景请使用 <code>ToolButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-push.png" alt="PushButton 文字与带图标样式" loading="lazy">
+<figcaption>PushButton：无图标 / 带图标</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>PushButton(icon, text, parent=None) | PushButton(text, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setIcon(icon)</code>、<code>setText(text)</code>、<code>setIconSize(size)</code></td></tr><tr><th>常用信号</th><td>继承 <code>QPushButton.clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PushButton, FluentIcon
+
+btn_text = PushButton(&quot;Standard push button&quot;)
+btn_icon = PushButton(FluentIcon.FOLDER, &quot;With icon&quot;)</code></pre>
+</section>
+      <section id="ToolButton" class="seo-widget">
+<h3>ToolButton</h3>
+<p>仅显示图标的紧凑型按钮，适合工具栏、卡片右上角或表格操作列。</p>
+<p class="seo-muted">默认不显示文字，宽高更小；突出核心动作请改用 <code>PrimaryToolButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-tool.png" alt="ToolButton 纯图标按钮" loading="lazy">
+<figcaption>ToolButton：纯图标紧凑按钮</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ToolButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>ToolButton(icon, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setIcon(icon)</code>、<code>setIconSize(QSize)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ToolButton, FluentIcon
+
+btn = ToolButton(FluentIcon.SETTING)</code></pre>
+</section>
+      <section id="PrimaryPushButton" class="seo-widget">
+<h3>PrimaryPushButton</h3>
+<p>使用主题强调色填充的主操作按钮，自动跟随 <code>setThemeColor()</code> 联动。</p>
+<p class="seo-muted">同一操作区通常只放 1 个主按钮，用于引导核心操作（提交、保存、运行）。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-primary-push.png" alt="PrimaryPushButton 主题强调色按钮" loading="lazy">
+<figcaption>PrimaryPushButton：强调色主操作按钮</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PrimaryPushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>PrimaryPushButton(icon, text, parent=None) | PrimaryPushButton(text, parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PrimaryPushButton, FluentIcon
+
+btn = PrimaryPushButton(FluentIcon.UPDATE, &quot;Accent button with icon&quot;)</code></pre>
+</section>
+      <section id="PrimaryToolButton" class="seo-widget">
+<h3>PrimaryToolButton</h3>
+<p>只用于显示图标的强调色按钮，使用方式与 <code>QToolButton</code> 相同，当你想突出某项图标操作时使用。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-primary-tool.png" alt="PrimaryToolButton 强调色纯图标按钮" loading="lazy">
+<figcaption>PrimaryToolButton：强调色纯图标按钮</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PrimaryToolButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>PrimaryToolButton(icon, parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QIcon
+from qfluentwidgets import PrimaryToolButton, FluentIcon
+
+b1 = PrimaryToolButton(FluentIcon.SETTING)
+b2 = PrimaryToolButton(QIcon(&quot;/path/to/icon.png&quot;))</code></pre>
+</section>
+      <section id="TransparentPushButton" class="seo-widget">
+<h3>TransparentPushButton</h3>
+<p>默认无边框无底色、悬停时浮现柔和背景的文本/图标按钮，使用方式与 <code>QPushButton</code> 相同。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-transparent-push.png" alt="TransparentPushButton 透明按钮" loading="lazy">
+<figcaption>TransparentPushButton：无边框透明按钮</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentPushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>TransparentPushButton(icon, text, parent=None) | TransparentPushButton(text, parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TransparentPushButton, FluentIcon
+
+b1 = TransparentPushButton(&quot;Transparent push button&quot;)
+b2 = TransparentPushButton(FluentIcon.BOOK_SHELF, &quot;Transparent with icon&quot;)</code></pre>
+</section>
+      <section id="TransparentToolButton" class="seo-widget">
+<h3>TransparentToolButton</h3>
+<p>透明背景的纯图标按钮，广泛用于标题栏、消息操作栏与轻量工具条。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-transparent-tool.png" alt="TransparentToolButton 透明纯图标按钮" loading="lazy">
+<figcaption>TransparentToolButton：标题栏与操作条常用</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentToolButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>TransparentToolButton(icon, parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TransparentToolButton, FluentIcon
+
+more_btn = TransparentToolButton(FluentIcon.MORE)</code></pre>
+</section>
+      <section id="HyperlinkButton" class="seo-widget">
+<h3>HyperlinkButton</h3>
+<p>强调色文字超链接按钮，点击后默认用系统浏览器打开目标 URL。</p>
+<p class="seo-muted">内嵌于正文行内时推荐使用 <code>HyperlinkLabel</code>；独立动作区使用 <code>HyperlinkButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-hyperlink.png" alt="HyperlinkButton 超链接按钮" loading="lazy">
+<figcaption>HyperlinkButton：文字 / 带图标超链接按钮</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HyperlinkButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>HyperlinkButton(url: str, text: str, parent=None, icon=None)</code></td></tr><tr><th>常用方法</th><td><code>setUrl(url)</code>、<code>getUrl()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import HyperlinkButton, FluentIcon
+
+link = HyperlinkButton(
+    &quot;https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6&quot;,
+    &quot;GitHub 仓库&quot;,
+    icon=FluentIcon.LINK
+)</code></pre>
+</section>
+      <h2>状态开关与胶囊按钮</h2>
+      <section id="TogglePushButton" class="seo-widget">
+<h3>TogglePushButton</h3>
+<p>可保持按下/选中状态的切换按钮，选中态以主题强调色呈现。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-toggle.png" alt="Toggle 切换按钮系列" loading="lazy">
+<figcaption>含 TogglePushButton / ToggleToolButton / TransparentToggle 变体</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TogglePushButton, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setChecked(bool)</code>、<code>isChecked()</code></td></tr><tr><th>常用信号</th><td><code>toggled(bool)</code>、<code>clicked(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TogglePushButton, FluentIcon
+
+pin = TogglePushButton(FluentIcon.SEND, &quot;Checked&quot;)
+pin.setChecked(True)</code></pre>
+</section>
+      <section id="ToggleToolButton" class="seo-widget">
+<h3>ToggleToolButton</h3>
+<p>纯图标切换按钮，适合收藏、静音、锁定等布尔工具状态。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-toggle.png" alt="ToggleToolButton 选中状态预览" loading="lazy">
+<figcaption>共用 Toggle 系列图：左 3 心形为 ToggleToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ToggleToolButton, FluentIcon</code></td></tr><tr><th>常用信号</th><td><code>toggled(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ToggleToolButton, FluentIcon
+
+fav = ToggleToolButton(FluentIcon.HEART)
+fav.setChecked(True)</code></pre>
+</section>
+      <section id="TransparentTogglePushButton" class="seo-widget">
+<h3>TransparentTogglePushButton</h3>
+<p>未选中时完全透明、选中后高亮的文本/图标切换按钮。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-toggle.png" alt="TransparentTogglePushButton 透明切换按钮" loading="lazy">
+<figcaption>共用 Toggle 系列图：左 4 Pin 为 TransparentTogglePushButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentTogglePushButton, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TransparentTogglePushButton, FluentIcon
+
+btn = TransparentTogglePushButton(FluentIcon.PIN, &quot;Pin&quot;)
+btn.setChecked(True)</code></pre>
+</section>
+      <section id="TransparentToggleToolButton" class="seo-widget">
+<h3>TransparentToggleToolButton</h3>
+<p>透明背景的纯图标切换按钮，适合编辑器或画布轻量工具栏。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-toggle.png" alt="TransparentToggleToolButton 预览" loading="lazy">
+<figcaption>共用 Toggle 系列图：最右 Flag 为 TransparentToggleToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentToggleToolButton, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TransparentToggleToolButton, FluentIcon
+
+flag = TransparentToggleToolButton(FluentIcon.FLAG)
+flag.setChecked(True)</code></pre>
+</section>
+      <section id="PillPushButton" class="seo-widget">
+<h3>PillPushButton</h3>
+<p>完全圆角（胶囊形）切换按钮，适合筛选标签与 Chip 组。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-pill.png" alt="PillPushButton 与 PillToolButton 胶囊按钮" loading="lazy">
+<figcaption>PillPushButton（选中 / 未选中）与 PillToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PillPushButton, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PillPushButton, FluentIcon
+
+tag = PillPushButton(FluentIcon.TAG, &quot;Pill active&quot;)
+tag.setChecked(True)</code></pre>
+</section>
+      <section id="PillToolButton" class="seo-widget">
+<h3>PillToolButton</h3>
+<p>圆形胶囊图标切换按钮。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-pill.png" alt="PillToolButton 胶囊图标按钮" loading="lazy">
+<figcaption>共用 Pill 系列图：右侧筛选图标为 PillToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PillToolButton, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PillToolButton, FluentIcon
+
+filt = PillToolButton(FluentIcon.FILTER)
+filt.setChecked(True)</code></pre>
+</section>
+      <h2>下拉、拆分与单选按钮</h2>
+      <section id="DropDownPushButton" class="seo-widget">
+<h3>DropDownPushButton</h3>
+<p>点击按钮任意位置即弹出关联 <code>RoundMenu</code>。同族提供 <code>PrimaryDropDownPushButton</code> 与 <code>TransparentDropDownPushButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-dropdown.png" alt="DropDown 按钮全变体预览" loading="lazy">
+<figcaption>从左至右：DropDownPushButton / Primary / Transparent / DropDownToolButton / PrimaryDropDownToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DropDownPushButton, PrimaryDropDownPushButton, TransparentDropDownPushButton, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setMenu(menu)</code>、<code>menu()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DropDownPushButton, RoundMenu, Action, FluentIcon
+
+menu = RoundMenu()
+menu.addAction(Action(FluentIcon.SEND, &quot;Send&quot;))
+menu.addAction(Action(FluentIcon.SAVE, &quot;Save&quot;))
+
+dd = DropDownPushButton(FluentIcon.MAIL, &quot;DropDown&quot;)
+dd.setMenu(menu)</code></pre>
+</section>
+      <section id="DropDownToolButton" class="seo-widget">
+<h3>DropDownToolButton</h3>
+<p>纯图标下拉按钮。同族提供 <code>PrimaryDropDownToolButton</code> 与 <code>TransparentDropDownToolButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-dropdown.png" alt="DropDownToolButton 图标下拉按钮" loading="lazy">
+<figcaption>共用 DropDown 图：右二与最右为 ToolButton 变体</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DropDownToolButton, PrimaryDropDownToolButton, TransparentDropDownToolButton, RoundMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DropDownToolButton, RoundMenu, Action, FluentIcon
+
+menu = RoundMenu()
+menu.addAction(Action(FluentIcon.SETTING, &quot;选项&quot;))
+btn = DropDownToolButton(FluentIcon.SETTING)
+btn.setMenu(menu)</code></pre>
+</section>
+      <section id="SplitPushButton" class="seo-widget">
+<h3>SplitPushButton</h3>
+<p>左侧主区域直接执行默认动作，右侧箭头展开浮层或菜单（<code>setFlyout()</code>）。另有主色变体 <code>PrimarySplitPushButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-split.png" alt="Split 拆分按钮全变体预览" loading="lazy">
+<figcaption>从左至右：SplitPushButton / PrimarySplitPushButton / SplitToolButton / PrimarySplitToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SplitPushButton, PrimarySplitPushButton, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setFlyout(flyout_or_menu)</code></td></tr><tr><th>常用信号</th><td><code>clicked()</code>（左侧主区域）</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PrimarySplitPushButton, RoundMenu, Action, FluentIcon
+
+menu = RoundMenu()
+menu.addAction(Action(FluentIcon.SAVE_AS, &quot;另存为&quot;))
+
+split = PrimarySplitPushButton(FluentIcon.SAVE, &quot;保存&quot;)
+split.setFlyout(menu)</code></pre>
+</section>
+      <section id="SplitToolButton" class="seo-widget">
+<h3>SplitToolButton</h3>
+<p>纯图标拆分按钮，另有主色强调变体 <code>PrimarySplitToolButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-split.png" alt="SplitToolButton 图标拆分按钮" loading="lazy">
+<figcaption>共用 Split 图：右侧两个为 SplitToolButton / PrimarySplitToolButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SplitToolButton, PrimarySplitToolButton</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import SplitToolButton, RoundMenu, Action, FluentIcon
+
+menu = RoundMenu()
+menu.addAction(Action(FluentIcon.EDIT, &quot;重命名&quot;))
+sp = SplitToolButton(FluentIcon.EDIT)
+sp.setFlyout(menu)</code></pre>
+</section>
+      <section id="RadioButton" class="seo-widget">
+<h3>RadioButton</h3>
+<p>互斥单选按钮，同一父容器（或同一 <code>QButtonGroup</code>）内仅允许选中一项。</p>
+<div class="seo-images">
+<figure><img src="../assets/btn-radio.png" alt="RadioButton 互斥单选按钮预览" loading="lazy">
+<figcaption>RadioButton：同一容器内互斥单选</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RadioButton</code></td></tr><tr><th>构造签名</th><td><code>RadioButton(text: str=&quot;&quot;, parent=None)</code></td></tr><tr><th>常用信号</th><td><code>toggled(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RadioButton
+
+r1 = RadioButton(&quot;Option A&quot;)
+r2 = RadioButton(&quot;Option B&quot;)
+r1.setChecked(True)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./differences.html">上一页：差异与覆盖清单</a></div>
+        <div><a href="./selection.html">下一页：复选框与开关</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

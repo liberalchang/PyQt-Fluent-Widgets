@@ -3,8 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QFluentWidgets — PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="PySide6-Fluent-Widgets-Liber 1.11.3.post1 文档：快速使用、源码安装、官方控件与二开控件 API 及使用示例。">
+  <title>PySide6-Fluent-Widgets-Liber — PySide6 Fluent Design 控件库文档</title>
+  <meta name="description" content="PySide6-Fluent-Widgets-Liber（qfluentwidgets）二次开发组件库文档：含快速使用、PyPI 与源码安装、官方控件与二开控件（Vispy 2D/3D、ECharts、StreamingChatView、QML Hybrid、SortableTable、CommandBar）完整 API 与示例。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6-Fluent-Widgets-Liber, PyQt-Fluent-Widgets, qfluentwidgets, Fluent Design, Vispy, ECharts, StreamingChatView, QML Hybrid, Qt, Python GUI">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="PySide6-Fluent-Widgets-Liber — PySide6 Fluent Design 控件库文档">
+  <meta property="og:description" content="基于 PySide6 的 Fluent Design 二次开发组件库，新增 Vispy 2D/3D、ECharts、流式对话、QML Hybrid、可排序表格与增强命令栏。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/">
+  <meta property="og:image" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/assets/top-navigation.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PySide6-Fluent-Widgets-Liber — PySide6 Fluent Design 控件库文档">
+  <meta name="twitter:description" content="基于 PySide6 的 Fluent Design 二次开发组件库，新增 Vispy 2D/3D、ECharts、流式对话、QML Hybrid、可排序表格与增强命令栏。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/assets/top-navigation.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "PySide6-Fluent-Widgets-Liber 文档",
+        "url": "https://liberalchang.github.io/PyQt-Fluent-Widgets/",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "PySide6-Fluent-Widgets-Liber",
+        "codeRepository": "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "PySide6",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "version": "1.11.3.post1",
+        "description": "Secondary development of PySide6 Fluent Design widgets with Vispy 2D/3D, ECharts, StreamingChatView, QML Hybrid, SortableTable and more.",
+        "sameAs": [
+          "https://pypi.org/project/PySide6-Fluent-Widgets-Liber/",
+          "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -106,7 +148,56 @@
         <div class="mobile-outline-panel" id="mobile-outline-panel" hidden></div>
       </div>
 
-      <article class="doc-article" id="doc-article"></article>
+      <article class="doc-article" id="doc-article">
+<!-- SEO-NOSCRIPT-START -->
+      <noscript>
+        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">
+          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>
+          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，保留全部 103 个共享模块并新增 56 个二开模块，涵盖 Vispy 2D/3D、ECharts、流式与原生对话、QML Hybrid、可排序表格、增强命令栏、工具面板、分割器与扩展颜色选择器。PyPI 安装：<code>pip install PySide6-Fluent-Widgets-Liber numpy</code> 或 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>
+          <h2>全部文档页面</h2>
+          <ul>
+          <li><a href="pages/about.html">项目简介</a>（快速入门）</li>
+          <li><a href="pages/quick-start.html">快速使用</a>（快速入门）</li>
+          <li><a href="pages/source-install.html">源码安装</a>（快速入门）</li>
+          <li><a href="pages/differences.html">差异与覆盖清单</a>（快速入门）</li>
+          <li><a href="pages/buttons.html">按钮</a>（基本输入）</li>
+          <li><a href="pages/selection.html">复选框与开关</a>（基本输入）</li>
+          <li><a href="pages/combos.html">下拉框</a>（基本输入）</li>
+          <li><a href="pages/sliders.html">滑动条与数值输入</a>（基本输入）</li>
+          <li><a href="pages/text-inputs.html">文本与标签输入</a>（基本输入）</li>
+          <li><a href="pages/labels-icons.html">标签与图标</a>（基本输入）</li>
+          <li><a href="pages/cards-layout.html">卡片与布局</a>（布局与卡片）</li>
+          <li><a href="pages/windows.html">Fluent 窗口</a>（窗口与导航）</li>
+          <li><a href="pages/navigation-widgets.html">导航组件</a>（窗口与导航）</li>
+          <li><a href="pages/feedback.html">消息条与徽标</a>（反馈与浮层）</li>
+          <li><a href="pages/flyout-menu.html">提示、浮出与菜单</a>（反馈与浮层）</li>
+          <li><a href="pages/progress.html">进度指示</a>（反馈与浮层）</li>
+          <li><a href="pages/data-views.html">列表、树与表格</a>（数据视图与滚动）</li>
+          <li><a href="pages/tabs-scroll.html">标签页、翻页与滚动</a>（数据视图与滚动）</li>
+          <li><a href="pages/date-time.html">日期与时间</a>（日期与弹窗）</li>
+          <li><a href="pages/dialogs.html">弹窗与对话框</a>（日期与弹窗）</li>
+          <li><a href="pages/settings.html">设置卡片</a>（设置、材质与媒体）</li>
+          <li><a href="pages/material-media.html">亚克力与多媒体</a>（设置、材质与媒体）</li>
+          <li><a href="pages/common-utils.html">主题、配置与路由</a>（通用与扩展图标）</li>
+          <li><a href="pages/top-navigation.html">顶部导航窗口与导航栏</a>（窗口与导航）</li>
+          <li><a href="pages/drawer-window.html">抽屉窗口</a>（窗口与导航）</li>
+          <li><a href="pages/hybrid-window.html">QML Hybrid 混合窗口</a>（窗口与导航）</li>
+          <li><a href="pages/splitter.html">分割器</a>（布局与卡片）</li>
+          <li><a href="pages/menu-bar.html">菜单栏</a>（窗口与导航）</li>
+          <li><a href="pages/command-bar.html">命令栏（官方与增强）</a>（窗口与导航）</li>
+          <li><a href="pages/tool-panel.html">工具面板</a>（窗口与导航）</li>
+          <li><a href="pages/color-pickers.html">扩展颜色选择器</a>（日期与弹窗）</li>
+          <li><a href="pages/vispy.html">Vispy 2D/3D 与交互绘图</a>（图表与绘图）</li>
+          <li><a href="pages/echarts.html">ECharts 图表</a>（图表与绘图）</li>
+          <li><a href="pages/chat-streaming.html">流式对话 (WebEngine)</a>（聊天）</li>
+          <li><a href="pages/chat-native.html">原生对话 (纯 Qt)</a>（聊天）</li>
+          <li><a href="pages/extra-icons.html">AntDesignIcon 与 DrawIcon</a>（通用与扩展图标）</li>
+          </ul>
+          <p><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/">PyPI 页面</a></p>
+        </div>
+      </noscript>
+      <!-- SEO-NOSCRIPT-END -->
+      </article>
       <footer class="doc-footer" id="doc-footer"></footer>
     </main>
 

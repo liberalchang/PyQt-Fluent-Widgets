@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 扩展颜色选择器, 日期与弹窗, CircleColorPicker, ScreenColorPicker, ColorButton / ColorPalette / DropDownColorPalette">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/color-pickers.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/color-pickers.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/color-pickers.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/color-pickers">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/color-pickers">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html" aria-current="page" class="is-active">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">日期与弹窗</p>
+      <h1>扩展颜色选择器</h1>
+      <p>在官方 <code>ColorDialog</code> 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.dialog_box.{circle_color_picker, color_palette, color_picker_button, screen_color_picker}</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import CircleColorPicker, ScreenColorPicker, ColorPalette, DropDownColorPalette, ColorButton</code></pre>
+      <section id="CircleColorPicker" class="seo-widget">
+<h3>CircleColorPicker</h3>
+<p>横向排列的圆形预设色块组件，支持右键移除、追加自定义颜色及实时选中反馈。</p>
+<div class="seo-images">
+<figure><img src="../assets/color-picker.png" alt="圆形预设色板与颜色按钮预览" loading="lazy">
+<figcaption>顶部圆点列为 CircleColorPicker，下方为 DropDownColorPalette 与 ColorButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CircleColorPicker</code></td></tr><tr><th>构造签名</th><td><code>CircleColorPicker(colors=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setColors(list)</code>、<code>setColor(color)</code>、<code>color()</code>、<code>addColor(color)</code>、<code>removeColor(color)</code></td></tr><tr><th>常用信号</th><td><code>colorChanged(QColor)</code>、<code>addColorClicked()</code>、<code>colorRemoved(QColor)</code>、<code>colorAdded(QColor)</code>、<code>colorsChanged(list)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CircleColorPicker
+
+picker = CircleColorPicker(colors=[&quot;#009faa&quot;, &quot;#0f6cbd&quot;, &quot;#107c10&quot;, &quot;#d83b01&quot;])
+picker.colorChanged.connect(lambda c: print(&quot;selected:&quot;, c.name()))</code></pre>
+</section>
+      <section id="ScreenColorPicker" class="seo-widget">
+<h3>ScreenColorPicker</h3>
+<p>包含颜色预览、HEX 输入与吸色触发按钮，调用 <code>startPicking()</code> 或点击按钮启动全屏像素采样（支持滚轮缩放与 <code>Esc</code> 取消）。</p>
+<div class="seo-images">
+<figure><img src="../assets/screen-color-picker.png" alt="ScreenColorPicker 触发按钮与 HEX 显示预览" loading="lazy">
+<figcaption>ScreenColorPicker 控件外观；点击吸色按钮后弹出全屏放大镜采样叠层</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ScreenColorPicker</code></td></tr><tr><th>构造签名</th><td><code>ScreenColorPicker(color=Qt.white, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>startPicking()</code>、<code>setColor(color)</code></td></tr><tr><th>常用信号</th><td><code>colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ScreenColorPicker
+
+eyedropper = ScreenColorPicker()
+eyedropper.colorChanged.connect(lambda c: print(&quot;picked:&quot;, c.name()))
+# 调用 eyedropper.startPicking() 进入全屏吸色模式</code></pre>
+</section>
+      <section id="ColorButton" class="seo-widget">
+<h3>ColorButton / ColorPalette / DropDownColorPalette</h3>
+<p><code>ColorPalette</code> 为主题色与标准色浮层网格；<code>DropDownColorPalette</code> 为其下拉按钮封装；<code>ColorButton</code> 集成全部入口，另有单一模式 <code>ColorDialogButton</code>、<code>CircleColorButton</code>、<code>ScreenColorButton</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/color-picker.png" alt="ColorPalette 与 ColorButton 家族预览" loading="lazy">
+<figcaption>集成吸色、主题色板、预设圆点与 ColorDialog 的一体化颜色按钮</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ColorPalette, DropDownColorPalette, ColorButton, ColorDialogButton, CircleColorButton, ScreenColorButton</code></td></tr><tr><th>构造签名</th><td><code>ColorButton(color, title, parent=None, icon=None, showPreview=True, customColors=None)</code></td></tr><tr><th>常用信号</th><td><code>colorChanged(QColor)</code> / <code>colorSelected(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from qfluentwidgets import ColorButton, DropDownColorPalette, FluentIcon
+
+btn = ColorButton(QColor(&quot;#009faa&quot;), &quot;描边颜色&quot;)
+btn.colorChanged.connect(lambda c: print(c.name()))
+dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./tool-panel.html">上一页：工具面板</a></div>
+        <div><a href="./vispy.html">下一页：Vispy 2D/3D 与交互绘图</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

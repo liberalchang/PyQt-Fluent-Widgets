@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 命令栏（官方与增强）, 窗口与导航, CommandBar / CommandBarView, VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar, VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/command-bar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/command-bar.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档","description":"包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/command-bar.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/command-bar">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/command-bar">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html" aria-current="page" class="is-active">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">窗口与导航</p>
+      <h1>命令栏（官方与增强）</h1>
+      <p>包含官方水平 <code>CommandBar</code> / <code>CommandBarView</code>，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{command_bar, command_bar_views}</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition</code></pre>
+      <section id="CommandBar" class="seo-widget">
+<h3>CommandBar / CommandBarView</h3>
+<p>标准 Fluent 水平动作栏及其 <code>FlyoutViewBase</code> 封装（子项 <code>CommandButton</code> 为内部辅助类）。</p>
+<div class="seo-images">
+<figure><img src="../assets/command-bar.png" alt="CommandBar 水平与垂直命令栏实拍" loading="lazy">
+<figcaption>官方 CommandBar 与二开 VerticalCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>addAction(action)</code>、<code>addHiddenAction(action)</code>、<code>addSeparator()</code>、<code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CommandBar, Action, FluentIcon
+
+bar = CommandBar()
+bar.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+bar.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))</code></pre>
+</section>
+      <section id="VerticalCommandBar" class="seo-widget">
+<h3>VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar</h3>
+<p><code>VerticalCommandBar</code> 适合侧边动作列；<code>ResponsiveCommandBar</code> 在宽度不足时自动把溢出动作收纳进「更多」菜单；<code>MovableCommandBar</code> 支持拖拽停靠至父容器四边（配合 <code>DockPosition</code> 枚举）。</p>
+<div class="seo-images">
+<figure><img src="../assets/command-bar.png" alt="水平与垂直命令栏预览" loading="lazy">
+<figcaption>VerticalCommandBar 与 ResponsiveCommandBar</figcaption>
+</figure>
+<figure><img src="../assets/command-bar-movable.png" alt="MovableCommandBar 四边拖拽停靠预览" loading="lazy">
+<figcaption>MovableCommandBar 四边停靠</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive()</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MovableCommandBar, DockPosition, Action, FluentIcon
+
+cmd = MovableCommandBar()
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;编辑&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;删除&quot;))</code></pre>
+</section>
+      <section id="VerticalCommandBarView" class="seo-widget">
+<h3>VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView</h3>
+<p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>qfluentwidgets</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/command-bar-views.png" alt="三种 CommandBarView 真实 Qt 渲染预览" loading="lazy">
+<figcaption>左：VerticalCommandBarView；右上：ResponsiveCommandBarView；右下：MovableCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth()</code> / <code>resizeToSuitableHeight()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from qfluentwidgets import Action, FluentIcon, DockPosition
+from qfluentwidgets.components.widgets.command_bar_views import (
+    VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+)
+
+app = QApplication(sys.argv)
+win = QWidget()
+layout = QHBoxLayout(win)
+
+v_view = VerticalCommandBarView()
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view)
+
+r_view = ResponsiveCommandBarView()
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view)
+
+m_view = MovableCommandBarView()
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view)
+
+win.resize(520, 140)
+win.show()
+sys.exit(app.exec())</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./menu-bar.html">上一页：菜单栏</a></div>
+        <div><a href="./tool-panel.html">下一页：工具面板</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
