@@ -11,8 +11,16 @@ from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect,
                                QWidget)
 
 from ...common.config import qconfig
+from ...common.design_tokens import (
+    SemanticColor,
+    colorToQss,
+    designMetric,
+    designTokens,
+    semanticColor,
+)
 from ...common.icon import FluentIcon
 from ...common.style_sheet import FluentStyleSheet, isDarkTheme, themeColor
+from ._m3_utils import isQtValid
 from .button import TransparentToolButton
 from .label import AvatarWidget, BodyLabel, CaptionLabel
 from .scroll_area import SmoothScrollArea
@@ -103,7 +111,7 @@ class _PythonHighlighter(QSyntaxHighlighter):
 
 
 class CodeBlockWidget(QFrame):
-    """代码块：语言标签 + 复制 + 等宽正文（Fluent Overlay 8px 圆角）"""
+    """代码块：语言标签 + 复制反馈 + 等宽正文（Fluent Overlay 8px 圆角）"""
 
     copied = Signal(str)
 
@@ -114,7 +122,13 @@ class CodeBlockWidget(QFrame):
         self.setAttribute(Qt.WA_StyledBackground, True)
         self._language = language or "plaintext"
         self._code = code
+        self._maxLines = 18
+        self._copyFeedbackMs = 1500
+        self._copyFeedbackActive = False
         self._highlighter: Optional[_PythonHighlighter] = None
+
+        self.setAccessibleName(f"{self._language} 代码块")
+        self.setAccessibleDescription("只读代码展示区域，支持选中和复制")
 
         self.vBoxLayout = QVBoxLayout(self)
         self.vBoxLayout.setContentsMargins(0, 0, 0, 0)
@@ -129,18 +143,28 @@ class CodeBlockWidget(QFrame):
 
         self.languageLabel = CaptionLabel(self._language, self.header)
         self.languageLabel.setObjectName("languageLabel")
-        self.languageLabel.setTextColor(QColor(0, 0, 0, 140), QColor(255, 255, 255, 160))
+
+        self.copyStatusLabel = CaptionLabel("", self.header)
+        self.copyStatusLabel.setObjectName("copyStatusLabel")
+        self.copyStatusLabel.setVisible(False)
 
         self.copyButton = TransparentToolButton(FluentIcon.COPY, self.header)
+        self.copyButton.setObjectName("copyCodeButton")
         self.copyButton.setFixedSize(28, 28)
         self.copyButton.setIconSize(QSize(14, 14))
         self.copyButton.setToolTip(self.tr("复制代码"))
+        self.copyButton.setAccessibleName("复制代码")
         self.copyButton.installEventFilter(
             ToolTipFilter(self.copyButton, showDelay=300, position=ToolTipPosition.TOP))
         self.copyButton.clicked.connect(self.copyCode)
 
+        self._copyResetTimer = QTimer(self)
+        self._copyResetTimer.setSingleShot(True)
+        self._copyResetTimer.timeout.connect(self._resetCopyFeedback)
+
         self.headerLayout.addWidget(self.languageLabel)
         self.headerLayout.addStretch(1)
+        self.headerLayout.addWidget(self.copyStatusLabel)
         self.headerLayout.addWidget(self.copyButton)
 
         self.codeEdit = QTextEdit(self)
@@ -150,6 +174,7 @@ class CodeBlockWidget(QFrame):
         self.codeEdit.setLineWrapMode(QTextEdit.NoWrap)
         self.codeEdit.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.codeEdit.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.codeEdit.setAccessibleName(f"{self._language} 代码内容")
         self.codeEdit.setTextInteractionFlags(
             Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
         mono = QFont()
@@ -158,7 +183,6 @@ class CodeBlockWidget(QFrame):
         mono.setPointSize(10)
         self.codeEdit.setFont(mono)
         self.codeEdit.setPlainText(code)
-        self._adjustHeight()
 
         if self._language.lower() in ("python", "py"):
             self._highlighter = _PythonHighlighter(self.codeEdit.document())
@@ -166,10 +190,33 @@ class CodeBlockWidget(QFrame):
         self.vBoxLayout.addWidget(self.header)
         self.vBoxLayout.addWidget(self.codeEdit)
 
+        designTokens.subscribe(self, self._applyTokens)
         qconfig.themeChangedFinished.connect(self._onThemeChanged)
+        self.destroyed.connect(self._disconnectThemeSignal)
+        self._applyTokens()
+
+    def _disconnectThemeSignal(self, _obj=None):
+        try:
+            qconfig.themeChangedFinished.disconnect(self._onThemeChanged)
+        except (RuntimeError, TypeError):
+            pass
 
     def language(self) -> str:
         return self._language
+
+    def setLanguage(self, language: str):
+        self._language = language or "plaintext"
+        self.languageLabel.setText(self._language)
+        self.setAccessibleName(f"{self._language} 代码块")
+        self.codeEdit.setAccessibleName(f"{self._language} 代码内容")
+        if self._language.lower() in ("python", "py"):
+            if self._highlighter is None:
+                self._highlighter = _PythonHighlighter(self.codeEdit.document())
+            else:
+                self._highlighter.rehighlightTheme()
+        elif self._highlighter is not None:
+            self._highlighter.setDocument(None)
+            self._highlighter = None
 
     def code(self) -> str:
         return self.codeEdit.toPlainText()
@@ -179,24 +226,109 @@ class CodeBlockWidget(QFrame):
         self.codeEdit.setPlainText(code)
         self._adjustHeight()
 
+    def maxLines(self) -> int:
+        return self._maxLines
+
+    def setMaxLines(self, maxLines: int):
+        self._maxLines = max(1, int(maxLines))
+        self._adjustHeight()
+
+    def isCopyFeedbackActive(self) -> bool:
+        return self._copyFeedbackActive
+
+    def setCopyFeedbackDuration(self, durationMs: int):
+        self._copyFeedbackMs = max(0, int(durationMs))
+
     def copyCode(self):
         text = self.code()
         QApplication.clipboard().setText(text)
+        self._copyFeedbackActive = True
+        self.copyButton.setIcon(FluentIcon.ACCEPT)
+        self.copyButton.setToolTip(self.tr("已复制"))
+        self.copyStatusLabel.setText(self.tr("已复制"))
+        self.copyStatusLabel.setVisible(True)
+        if self._copyFeedbackMs > 0:
+            self._copyResetTimer.start(self._copyFeedbackMs)
         self.copied.emit(text)
 
-    def _onThemeChanged(self):
+    def _resetCopyFeedback(self):
+        if not isQtValid(self):
+            return
+        self._copyFeedbackActive = False
+        self.copyButton.setIcon(FluentIcon.COPY)
+        self.copyButton.setToolTip(self.tr("复制代码"))
+        self.copyStatusLabel.setVisible(False)
+
+    def _applyTokens(self):
+        if not isQtValid(self):
+            return
+        spacing = int(designMetric("spacing", self, 8))
+        radius = int(designMetric("overlayRadius", self, 8))
+        font_size = int(designMetric("inputFontSize", self, 13))
+        btn_size = max(24, int(designMetric("controlHeight", self, 32)) - 4)
+        icon_size = max(12, int(designMetric("iconSize", self, 16)) - 2)
+        pad_x = max(8, int(designMetric("inputPaddingX", self, 10)))
+        pad_y = max(4, spacing // 2 + 2)
+
+        self.headerLayout.setContentsMargins(pad_x, pad_y, max(4, pad_y), pad_y)
+        self.headerLayout.setSpacing(spacing)
+        self.copyButton.setFixedSize(btn_size, btn_size)
+        self.copyButton.setIconSize(QSize(icon_size, icon_size))
+
+        mono = self.codeEdit.font()
+        mono.setPointSize(max(9, font_size - 3))
+        self.codeEdit.setFont(mono)
+
+        bg = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
+        header_bg = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
+        subtle = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        ok = colorToQss(semanticColor(SemanticColor.SUCCESS, widget=self))
+        sel = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
+
+        self.setStyleSheet(
+            f"CodeBlockWidget {{"
+            f" background-color: {bg}; border: 1px solid {border}; border-radius: {radius}px;"
+            f"}}"
+            f"CodeBlockWidget QWidget#codeHeader {{"
+            f" background-color: {header_bg};"
+            f" border-top-left-radius: {radius}px; border-top-right-radius: {radius}px;"
+            f" border-bottom: 1px solid {subtle};"
+            f"}}"
+            f"CodeBlockWidget QLabel#languageLabel {{"
+            f" background: transparent; color: {sec};"
+            f"}}"
+            f"CodeBlockWidget QLabel#copyStatusLabel {{"
+            f" background: transparent; color: {ok};"
+            f"}}"
+            f"CodeBlockWidget QTextEdit#codeEdit {{"
+            f" background-color: transparent; border: none; color: {fg};"
+            f" selection-background-color: {sel}; padding: {pad_y}px {pad_x}px;"
+            f"}}"
+        )
         if self._highlighter:
             self._highlighter.rehighlightTheme()
+        self._adjustHeight()
+
+    def _onThemeChanged(self):
+        if not isQtValid(self):
+            return
+        self._applyTokens()
 
     def _adjustHeight(self):
         lineCount = max(1, self.codeEdit.document().blockCount())
         lineH = self.codeEdit.fontMetrics().lineSpacing()
-        h = min(lineCount, 18) * lineH + 24
+        h = min(lineCount, self._maxLines) * lineH + 24
         self.codeEdit.setFixedHeight(max(h, 48))
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
         self._adjustHeight()
+
+
+CodeBlock = CodeBlockWidget
 
 
 class ChatTimestampLabel(CaptionLabel):
@@ -241,6 +373,13 @@ class ChatBubble(QFrame):
         self._updateShadowColor()
 
         qconfig.themeChangedFinished.connect(self._onThemeChanged)
+        self.destroyed.connect(self._disconnectThemeSignal)
+
+    def _disconnectThemeSignal(self, _obj=None):
+        try:
+            qconfig.themeChangedFinished.disconnect(self._onThemeChanged)
+        except (RuntimeError, TypeError):
+            pass
 
     def role(self) -> ChatRole:
         return self._role
@@ -286,6 +425,8 @@ class ChatBubble(QFrame):
             self._shadow.setColor(QColor(0, 0, 0, 28))
 
     def _onThemeChanged(self):
+        if not isQtValid(self):
+            return
         self._updateShadowColor()
         self.update()
 
@@ -494,7 +635,7 @@ class ChatConversationView(SmoothScrollArea):
         self.vBoxLayout.insertWidget(self.vBoxLayout.count() - 1, msg)
         self._messages.append(msg)
         self.messageAdded.emit(msg)
-        QTimer.singleShot(0, self._scrollToBottom)
+        QTimer.singleShot(0, self, self._scrollToBottom)
         return msg
 
     def messages(self) -> List[ChatMessageWidget]:
@@ -511,5 +652,7 @@ class ChatConversationView(SmoothScrollArea):
         self.vBoxLayout.addStretch(1)
 
     def _scrollToBottom(self):
+        if not isQtValid(self):
+            return
         bar = self.verticalScrollBar()
         bar.setValue(bar.maximum())

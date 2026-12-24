@@ -48,8 +48,17 @@ from .flyout import FlyoutView, FlyoutViewBase, Flyout, FlyoutAnimationType, Fly
 from .tab_view import TabBar, TabItem, TabCloseButtonDisplayMode, TabWidget  # noqa: F401
 from .pips_pager import PipsPager, VerticalPipsPager, HorizontalPipsPager, PipsScrollButtonDisplayMode  # noqa: F401
 from .separator import HorizontalSeparator, VerticalSeparator  # noqa: F401
-from .chat import (ChatRole, CodeBlockWidget, ChatTimestampLabel, ChatBubble,  # noqa: F401
+from .chat import (ChatRole, CodeBlockWidget, CodeBlock, ChatTimestampLabel, ChatBubble,  # noqa: F401
                    ChatMessageActionBar, ChatMessageWidget, ChatConversationView)
+from .chat_input import ChatInput, SendShortcutMode  # noqa: F401
+from .diff_view import (DiffView, DiffViewMode, DiffLineType, DiffLine, DiffHunk,  # noqa: F401
+                        DiffFile, parseUnifiedDiff)
+from .ai_cards import (SuggestionCard, SuggestionCardGroup, SuggestionItem, SuggestionLayout,  # noqa: F401
+                       ToolCallCard, ToolCallStatus,
+                       ApprovalCard, ApprovalStatus,
+                       CitationView, CitationItem)
+from .assistant_panel import (AssistantPanel, AssistantState, AssistantMessageRole,  # noqa: F401
+                              AssistantMessage)
 from .status_badge import StatusBadge, StatusLevel  # noqa: F401
 from .tag import Tag, TagVariant  # noqa: F401
 from .skeleton import Skeleton, SkeletonShape  # noqa: F401
