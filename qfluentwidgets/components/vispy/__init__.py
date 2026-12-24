@@ -12,8 +12,31 @@ Vispy 组件模块
 
 from .vispy_canvas import VispyCanvas2D, VispyCanvas3D, VISPY_AVAILABLE, initialize_vispy
 from .vispy_widget import VispyWidget2D, VispyWidget3D
-from .vispy_visuals import VisualEntry, MarkersEntry, LineEntry, MeshEntry
+from .vispy_visuals import VisualEntry, MarkersEntry, LineEntry, MeshEntry, ImagePlane3DEntry
 from .drawing_view import DrawingView
+from .scene_assets import (
+    AssetFormat,
+    AxisUp,
+    ColorMode,
+    ReadOptions,
+    SceneError,
+    LayerTransform,
+    PointCloudData,
+    SubMeshData,
+    MeshData,
+    ImagePlaneData,
+    SceneAsset,
+    read_asset,
+)
+from .scene_view import (
+    LayerStatus,
+    CameraState,
+    SceneLayerInfo,
+    VispySceneView,
+)
+from .layer_panel import LayerPanel
+from .scene_overlays import AxisIndicator, ViewCube, ScaleBar
+from .measure_tool import MeasurementPoint, MeasurementSegment, MeasureTool
 from .drawing import (
     InteractiveDrawingWidget,
     InteractionMode,
@@ -43,13 +66,41 @@ __all__ = [
     # Widget 层
     'VispyWidget2D',
     'VispyWidget3D',
+    'VispySceneView',
     'DrawingView',
+    
+    # M7 场景数据与读取器
+    'AssetFormat',
+    'AxisUp',
+    'ColorMode',
+    'ReadOptions',
+    'SceneError',
+    'LayerTransform',
+    'PointCloudData',
+    'SubMeshData',
+    'MeshData',
+    'ImagePlaneData',
+    'SceneAsset',
+    'read_asset',
+    'LayerStatus',
+    'CameraState',
+    'SceneLayerInfo',
+    
+    # M7 面板、辅助与测量
+    'LayerPanel',
+    'AxisIndicator',
+    'ViewCube',
+    'ScaleBar',
+    'MeasurementPoint',
+    'MeasurementSegment',
+    'MeasureTool',
     
     # Visual 元素
     'VisualEntry',
     'MarkersEntry', 
     'LineEntry',
     'MeshEntry',
+    'ImagePlane3DEntry',
     
     # 交互式绘图
     'InteractiveDrawingWidget',

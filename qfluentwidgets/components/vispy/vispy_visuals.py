@@ -128,7 +128,8 @@ class MarkersEntry(VisualEntry):
                  sizes: Union[float, np.ndarray] = 5.0,
                  symbol: str = 'o',
                  edge_color: Union[str, np.ndarray, None] = None,
-                 edge_width: float = 0.0):
+                 edge_width: float = 0.0,
+                 transform: Optional[np.ndarray] = None):
         """
         Args:
             pos: 形状 (N, 2) 或 (N, 3)，点坐标
@@ -137,6 +138,7 @@ class MarkersEntry(VisualEntry):
             symbol: 符号类型 ('o', 's', '^', 'd' 等)
             edge_color: 边缘颜色
             edge_width: 边缘宽度
+            transform: 可选 4x4 仿射矩阵
         """
         super().__init__(parent_view, visual_id)
         
@@ -149,6 +151,7 @@ class MarkersEntry(VisualEntry):
         self.symbol = symbol
         self.edge_color = edge_color
         self.edge_width = edge_width
+        self._transform_matrix = None
         
         # 大数据量优化
         if len(pos) > 500000 and symbol == 'disc':
@@ -164,6 +167,9 @@ class MarkersEntry(VisualEntry):
             parent=parent_view.scene
         )
         
+        if transform is not None:
+            self.set_transform(transform)
+        
         # OpenGL 状态优化
         if VISPY_AVAILABLE:
             self.visual.set_gl_state('opaque', depth_test=True, blend=False)
@@ -172,6 +178,17 @@ class MarkersEntry(VisualEntry):
         self.visible = visible
         if self.visual:
             self.visual.visible = visible
+            
+    def set_transform(self, matrix: Optional[np.ndarray]) -> None:
+        if not self.visual:
+            return
+        if matrix is None:
+            self._transform_matrix = None
+            self.visual.transform = MatrixTransform()
+            return
+        mat = np.asarray(matrix, dtype=np.float64)
+        self._transform_matrix = mat.copy()
+        self.visual.transform = MatrixTransform(matrix=mat.T)
             
     def update_data(self, **kwargs) -> None:
         if not self.visual:
@@ -187,6 +204,8 @@ class MarkersEntry(VisualEntry):
             self.edge_color = kwargs['edge_color']
         if 'edge_width' in kwargs:
             self.edge_width = kwargs['edge_width']
+        if 'transform' in kwargs:
+            self.set_transform(kwargs['transform'])
             
         self.visual.set_data(
             pos=self.pos, 
@@ -563,17 +582,29 @@ class TextEntry(VisualEntry):
 # ==================== 3D Visual 元素 ====================
 
 class MeshEntry(VisualEntry):
-    """3D 网格模型元素"""
+    """3D 网格模型元素（支持单色、顶点色、内嵌纹理/UV、半透明与 4x4 变换）"""
     
     def __init__(self, parent_view, visual_id: str, vertices: np.ndarray,
                  faces: np.ndarray, color: Union[str, tuple] = 'white',
-                 shading: str = 'smooth'):
+                 shading: str = 'smooth',
+                 vertex_colors: Optional[np.ndarray] = None,
+                 texture: Optional[np.ndarray] = None,
+                 texcoords: Optional[np.ndarray] = None,
+                 translucent: bool = False,
+                 render_order: int = 0,
+                 transform: Optional[np.ndarray] = None):
         """
         Args:
             vertices: 形状 (N, 3)，顶点坐标
             faces: 形状 (M, 3)，面索引
             color: 网格颜色
             shading: 着色方式 ('flat', 'smooth')
+            vertex_colors: 可选 (N, 3/4) 顶点颜色
+            texture: 可选 (H, W, 3/4) 纹理图像
+            texcoords: 可选 (N, 2) UV 坐标
+            translucent: 是否半透明渲染
+            render_order: 渲染顺序（越大越后绘）
+            transform: 可选 4x4 仿射矩阵
         """
         super().__init__(parent_view, visual_id)
         
@@ -584,18 +615,95 @@ class MeshEntry(VisualEntry):
         self.faces = faces
         self.color = color
         self.shading = shading
+        self.vertex_colors = vertex_colors
+        self.texture = texture
+        self.texcoords = texcoords
+        self.translucent = bool(translucent)
+        self.render_order = int(render_order)
+        self._transform_matrix = None
+        self._texture_filter = None
         
-        self.visual = visuals.Mesh(
-            vertices=vertices,
-            faces=faces,
-            color=color,
-            shading=shading,
-            parent=parent_view.scene
-        )
+        mesh_kwargs = {
+            'vertices': vertices,
+            'faces': faces,
+            'shading': None if texture is not None else shading,
+            'parent': parent_view.scene,
+        }
+        if vertex_colors is not None:
+            mesh_kwargs['vertex_colors'] = vertex_colors
+        else:
+            mesh_kwargs['color'] = color
+        self.visual = visuals.Mesh(**mesh_kwargs)
+        self.visual.order = self.render_order
         
-        if VISPY_AVAILABLE:
+        if texture is not None and texcoords is not None:
+            self._attach_texture(texture, texcoords)
+        
+        self._apply_gl_state()
+        if transform is not None:
+            self.set_transform(transform)
+        
+    def _attach_texture(self, texture: np.ndarray, texcoords: np.ndarray) -> None:
+        self._detach_texture()
+        try:
+            from vispy.visuals.filters import TextureFilter
+            self._texture_filter = TextureFilter(texture, texcoords)
+            self.visual.attach(self._texture_filter)
+        except Exception:
+            self._texture_filter = None
+
+    def _detach_texture(self) -> None:
+        if self._texture_filter is not None and self.visual is not None:
+            try:
+                self.visual.detach(self._texture_filter)
+            except Exception:
+                pass
+        self._texture_filter = None
+
+    def _apply_gl_state(self) -> None:
+        if not VISPY_AVAILABLE or not self.visual:
+            return
+        if self.translucent:
+            self.visual.set_gl_state('translucent', depth_test=True, depth_mask=False, blend=True)
+        else:
             self.visual.set_gl_state('opaque', depth_test=True, blend=False)
-        
+
+    def set_transform(self, matrix: Optional[np.ndarray]) -> None:
+        if not self.visual:
+            return
+        if matrix is None:
+            self._transform_matrix = None
+            self.visual.transform = MatrixTransform()
+            return
+        mat = np.asarray(matrix, dtype=np.float64)
+        self._transform_matrix = mat.copy()
+        self.visual.transform = MatrixTransform(matrix=mat.T)
+
+    def set_material(self, *, color=None, vertex_colors=None, texture=None,
+                     texcoords=None, translucent: Optional[bool] = None,
+                     shading: Optional[str] = None) -> None:
+        if not self.visual:
+            return
+        if translucent is not None:
+            self.translucent = bool(translucent)
+        if shading is not None:
+            self.shading = shading
+        self._detach_texture()
+        self.texture = texture
+        self.texcoords = texcoords
+        self.vertex_colors = vertex_colors
+        if color is not None:
+            self.color = color
+        if vertex_colors is not None:
+            self.visual.set_data(vertices=self.vertices, faces=self.faces, vertex_colors=vertex_colors)
+            self.visual.shading = self.shading
+        else:
+            self.visual.set_data(vertices=self.vertices, faces=self.faces, color=self.color)
+            self.visual.shading = None if texture is not None else self.shading
+        if texture is not None and texcoords is not None:
+            self._attach_texture(texture, texcoords)
+        self._apply_gl_state()
+
     def set_visible(self, visible: bool) -> None:
         self.visible = visible
         if self.visual:
@@ -611,13 +719,27 @@ class MeshEntry(VisualEntry):
             self.faces = kwargs['faces']
         if 'color' in kwargs:
             self.color = kwargs['color']
+        if 'vertex_colors' in kwargs:
+            self.vertex_colors = kwargs['vertex_colors']
+        if 'transform' in kwargs:
+            self.set_transform(kwargs['transform'])
+        if 'translucent' in kwargs:
+            self.translucent = bool(kwargs['translucent'])
+            self._apply_gl_state()
             
-        self.visual.set_data(vertices=self.vertices, faces=self.faces)
-        self.visual.color = self.color
+        if self.vertex_colors is not None:
+            self.visual.set_data(vertices=self.vertices, faces=self.faces, vertex_colors=self.vertex_colors)
+        else:
+            self.visual.set_data(vertices=self.vertices, faces=self.faces)
+            self.visual.color = self.color
         
     def destroy(self) -> None:
+        self._detach_texture()
         if self.visual:
             self.visual.parent = None
+            self.visual = None
+        self.texture = None
+        self.texcoords = None
             
     @property
     def bounds(self) -> np.ndarray:
@@ -626,6 +748,109 @@ class MeshEntry(VisualEntry):
         mins = self.vertices.min(axis=0)
         maxs = self.vertices.max(axis=0)
         return np.array([mins, maxs])
+
+
+class ImagePlane3DEntry(VisualEntry):
+    """3D 带位姿图片平面元素（保留宽高比、透明通道与四角包围盒）"""
+
+    def __init__(self, parent_view, visual_id: str, rgba: np.ndarray,
+                 corners: np.ndarray, has_alpha: bool = False,
+                 transform: Optional[np.ndarray] = None,
+                 render_order: int = 5):
+        super().__init__(parent_view, visual_id)
+        self.rgba = np.asarray(rgba, dtype=np.uint8)
+        self.corners = np.asarray(corners, dtype=np.float32)
+        self.has_alpha = bool(has_alpha)
+        self.render_order = int(render_order)
+        self._transform_matrix = None
+        self._texture_filter = None
+
+        if not VISPY_AVAILABLE:
+            return
+
+        faces = np.array([[0, 1, 2], [0, 2, 3]], dtype=np.int32)
+        uv = np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]], dtype=np.float32)
+        self.visual = visuals.Mesh(
+            vertices=self.corners,
+            faces=faces,
+            color=(1.0, 1.0, 1.0, 1.0),
+            shading=None,
+            parent=parent_view.scene,
+        )
+        self.visual.order = self.render_order
+        try:
+            from vispy.visuals.filters import TextureFilter
+            self._texture_filter = TextureFilter(self.rgba, uv)
+            self.visual.attach(self._texture_filter)
+        except Exception:
+            self._texture_filter = None
+
+        if self.has_alpha:
+            self.visual.set_gl_state('translucent', depth_test=True, depth_mask=False, blend=True)
+        else:
+            self.visual.set_gl_state('opaque', depth_test=True, blend=False)
+
+        if transform is not None:
+            self.set_transform(transform)
+
+    def set_visible(self, visible: bool) -> None:
+        self.visible = visible
+        if self.visual:
+            self.visual.visible = visible
+
+    def set_transform(self, matrix: Optional[np.ndarray]) -> None:
+        if not self.visual:
+            return
+        if matrix is None:
+            self._transform_matrix = None
+            self.visual.transform = MatrixTransform()
+            return
+        mat = np.asarray(matrix, dtype=np.float64)
+        self._transform_matrix = mat.copy()
+        self.visual.transform = MatrixTransform(matrix=mat.T)
+
+    def update_data(self, **kwargs) -> None:
+        if 'corners' in kwargs:
+            self.corners = np.asarray(kwargs['corners'], dtype=np.float32)
+            if self.visual:
+                self.visual.set_data(vertices=self.corners, faces=np.array([[0, 1, 2], [0, 2, 3]], dtype=np.int32))
+        if 'rgba' in kwargs:
+            self.rgba = np.asarray(kwargs['rgba'], dtype=np.uint8)
+            if self.visual:
+                if self._texture_filter is not None:
+                    try:
+                        self.visual.detach(self._texture_filter)
+                    except Exception:
+                        pass
+                    self._texture_filter = None
+                try:
+                    from vispy.visuals.filters import TextureFilter
+                    uv = np.array([[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]], dtype=np.float32)
+                    self._texture_filter = TextureFilter(self.rgba, uv)
+                    self.visual.attach(self._texture_filter)
+                except Exception:
+                    self._texture_filter = None
+        if 'transform' in kwargs:
+            self.set_transform(kwargs['transform'])
+
+    def destroy(self) -> None:
+        if self._texture_filter is not None and self.visual is not None:
+            try:
+                self.visual.detach(self._texture_filter)
+            except Exception:
+                pass
+        self._texture_filter = None
+        if self.visual:
+            self.visual.parent = None
+            self.visual = None
+        self.rgba = None
+
+    @property
+    def bounds(self) -> np.ndarray:
+        pts = self.corners.astype(np.float64)
+        if self._transform_matrix is not None:
+            pts = (pts @ self._transform_matrix[:3, :3].T) + self._transform_matrix[:3, 3]
+        return np.array([pts.min(axis=0), pts.max(axis=0)])
 
 
 class SurfacePlotEntry(VisualEntry):
