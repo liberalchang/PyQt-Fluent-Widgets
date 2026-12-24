@@ -87,15 +87,40 @@ pip install -e .
 
 ## 运行示例
 
-官方示例（gallery）：
+统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`），覆盖输入、数据、导航、命令、布局、反馈、绘图、图表、AI 9 个分类、23 个组件/组合示例，支持实时切换浅/深主题、强调色、三档密度与减少动效，并可复制示例代码与查看元数据。
 
-```shell
-.venv\Scripts\activate
-cd examples/gallery
-python demo.py
+从仓库根目录启动（Windows PowerShell；已激活 `.venv` 时可直接用 `python`）：
+
+```powershell
+.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py
+# 或
+.\.venv\Scripts\python.exe -B -m examples.liber_gallery
 ```
 
-二次开发组件示例与说明见 `tests/`，清单：[`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md)。
+旧版启动入口 `examples/gallery/demo.py` 已默认转发到统一 Gallery：
+
+```powershell
+.\.venv\Scripts\python.exe -B examples\gallery\demo.py
+# 仍可启动旧版上游 Gallery：
+.\.venv\Scripts\python.exe -B examples\gallery\demo.py --legacy
+```
+
+各里程碑组合示例（均在仓库根目录执行）：
+
+| 示例 | 启动命令 | 内容 |
+|---|---|---|
+| M3 通用状态与输入 | `.\.venv\Scripts\python.exe -B examples\widgets\status_input_demo.py` | 状态视图、输入与路径选择 |
+| M4 数据与表单 | `.\.venv\Scripts\python.exe -B examples\widgets\data_form_demo.py` | 文件管理组合（表格、属性、表单） |
+| M5 专业布局 | `.\.venv\Scripts\python.exe -B examples\layout\professional_layout_demo.py` | 自适应布局、列表详情、停靠面板 |
+| M6 命令体系 | `.\.venv\Scripts\python.exe -B examples\widgets\command_system_demo.py` | 命令管理器、命令面板、命令栏 |
+| M7 工程可视化 | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 三维查看器（图层、视角、测量、属性） |
+| M8 AI 辅助 | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | 模拟流式、工具调用、Diff、审批、引用 |
+| M9 统一 Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 9 大分类总示例 |
+
+> [!NOTE]
+> 真实三维渲染需安装完整依赖（`pip install -e ".[full]"`，含 vispy；压缩 PCD 另需可选 `open3d`），图表页需 QtWebEngine（PySide6-Addons）；缺少对应依赖时 Gallery 与示例会自动降级提示，其余示例仍可正常使用。
+
+二次开发组件自动化测试与说明见 `tests/`，清单：[`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md)。
 
 ## 文档
 

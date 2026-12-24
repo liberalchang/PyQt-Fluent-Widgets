@@ -304,12 +304,17 @@ pip install $whl numpy
             lang: 'shell',
             title: '运行 Gallery 与二开示例',
             code: `.venv\\Scripts\\activate
-# 官方 Gallery 示例
-cd examples\\gallery
-python demo.py
+# 统一桌面 Gallery（推荐，在仓库根目录执行）
+python examples\\liber_gallery\\main.py
+# 或
+python -m examples.liber_gallery
+
+# 旧入口默认转发到统一 Gallery
+python examples\\gallery\\demo.py
+# 旧版上游 Gallery
+python examples\\gallery\\demo.py --legacy
 
 # 二开测试示例（详见 tests/TESTS_SUMMARY.md）
-cd ..\\..
 python tests\\test_sortable_table.py
 python tests\\test_color_pickers.py
 python tests\\test_command_bar_advanced.py`

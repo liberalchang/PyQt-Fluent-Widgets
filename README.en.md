@@ -87,15 +87,40 @@ pip install -e .
 
 ## Examples
 
-Official gallery:
+The unified desktop Gallery lives in `examples/liber_gallery` (9 categories: Input, Data, Navigation, Command, Layout, Feedback, Drawing, Charts, AI; 23 component/combined demos). It supports live light/dark theme, accent color, three densities and reduced motion, plus code copy and metadata panels.
 
-```shell
-.venv\Scripts\activate
-cd examples/gallery
-python demo.py
+Run from the repository root (Windows PowerShell; use `python` directly when `.venv` is activated):
+
+```powershell
+.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py
+# or
+.\.venv\Scripts\python.exe -B -m examples.liber_gallery
 ```
 
-Secondary-development demos live under `tests/`. See [`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md).
+The legacy entry `examples/gallery/demo.py` now forwards to the unified Gallery by default:
+
+```powershell
+.\.venv\Scripts\python.exe -B examples\gallery\demo.py
+# Original upstream Gallery remains available via:
+.\.venv\Scripts\python.exe -B examples\gallery\demo.py --legacy
+```
+
+Milestone combined demos (run from the repository root):
+
+| Demo | Command | Contents |
+|---|---|---|
+| M3 Status & input | `.\.venv\Scripts\python.exe -B examples\widgets\status_input_demo.py` | StateView, inputs and path picker |
+| M4 Data & forms | `.\.venv\Scripts\python.exe -B examples\widgets\data_form_demo.py` | File manager combination (grid, properties, form) |
+| M5 Professional layout | `.\.venv\Scripts\python.exe -B examples\layout\professional_layout_demo.py` | Adaptive layouts, list-details, docking |
+| M6 Commands | `.\.venv\Scripts\python.exe -B examples\widgets\command_system_demo.py` | Command manager, palette and command bar |
+| M7 Engineering visualization | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 3D viewer (layers, views, measurement, properties) |
+| M8 AI assistant | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | Mock streaming, tool calls, diff, approval, citations |
+| M9 Unified Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | All 9 categories |
+
+> [!NOTE]
+> Real 3D rendering requires the full extras (`pip install -e ".[full]"`, including vispy; compressed PCD additionally needs optional `open3d`), and the Charts page requires QtWebEngine (PySide6-Addons). Missing optional dependencies show graceful fallback notices while the rest of the Gallery stays usable.
+
+Automated secondary-development tests live under `tests/`; see [`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md).
 
 ## Documentation
 
