@@ -7,6 +7,7 @@ Run:
     D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m7_engineering_visualization.py -v
 """
 
+import contextlib
 import json
 import math
 import os
@@ -64,6 +65,20 @@ from qfluentwidgets import (
 
 def _get_app():
     return QApplication.instance() or QApplication([])
+
+
+@contextlib.contextmanager
+def _force_no_vispy():
+    """Force degraded fallback mode regardless of whether vispy is installed in .venv."""
+    with contextlib.ExitStack() as stack:
+        for mod_name in (
+            "qfluentwidgets.components.vispy.vispy_canvas",
+            "qfluentwidgets.components.vispy.vispy_visuals",
+            "qfluentwidgets.components.vispy.vispy_widget",
+            "qfluentwidgets.components.vispy.scene_view",
+        ):
+            stack.enter_context(mock.patch(f"{mod_name}.VISPY_AVAILABLE", False))
+        yield
 
 
 def _flush_events(ms: int = 0):
@@ -604,6 +619,10 @@ class TestM7EngineeringVisualization(unittest.TestCase):
     # 3. VispySceneView: layers, transforms, no double-rotate, color reset, async lifecycle
     # ------------------------------------------------------------------
     def test_07_scene_view_layers_transform_axis_and_material_reset(self):
+        with _force_no_vispy():
+            self._run_test_07_degraded()
+
+    def _run_test_07_degraded(self):
         view = VispySceneView(target_up="z_up")
         try:
             self.assertIsInstance(view, VispyWidget3D)
@@ -686,6 +705,10 @@ class TestM7EngineeringVisualization(unittest.TestCase):
             view.shutdown()
 
     def test_08_async_load_cancel_clear_and_partial_failure(self):
+        with _force_no_vispy():
+            self._run_test_08_degraded()
+
+    def _run_test_08_degraded(self):
         view = VispySceneView()
         try:
             good_pcd = self.tmp_dir / "good.pcd"
@@ -893,6 +916,10 @@ class TestM7EngineeringVisualization(unittest.TestCase):
     # 6. MeasureTool
     # ------------------------------------------------------------------
     def test_11_measure_tool_geometry_isolation_and_cleanup(self):
+        with _force_no_vispy():
+            self._run_test_11_degraded()
+
+    def _run_test_11_degraded(self):
         view = VispySceneView()
         tool = MeasureTool(view, unit="m")
         try:
@@ -1174,6 +1201,10 @@ class TestM7EngineeringVisualization(unittest.TestCase):
             view.shutdown()
 
     def test_15_review_stale_scene_deletion_and_camera_sync_and_pick(self):
+        with _force_no_vispy():
+            self._run_test_15_degraded()
+
+    def _run_test_15_degraded(self):
         # 3. Deleted scene auto-unbinds LayerPanel, MeasureTool, AxisIndicator, ViewCube, ScaleBar
         v = VispySceneView()
         panel = LayerPanel(v)
@@ -1269,6 +1300,130 @@ class TestM7EngineeringVisualization(unittest.TestCase):
                 self.assertIn("background-color", win.sceneView.styleSheet())
         finally:
             win.close()
+
+    def test_16_gl_state_depth_mask_no_leak(self):
+        """Ensure opaque entries explicitly write depth and translucent entries restore depth_mask=True."""
+        from qfluentwidgets.components.vispy import vispy_canvas as vc
+        from qfluentwidgets.components.vispy import vispy_visuals as vv
+
+        if not vc.VISPY_AVAILABLE:
+            self.skipTest("Vispy not installed")
+
+        canvas = vc.VispyCanvas3D()
+        try:
+            self.assertIsInstance(canvas.canvas, vc._DepthSafeSceneCanvas)
+
+            # 1. Opaque MarkersEntry explicitly declares depth_mask=True
+            pts = np.array([[0, 0, 0], [1, 1, 1]], dtype=np.float32)
+            markers = vv.MarkersEntry(canvas.view, "m_pts", pts)
+            self.assertTrue(markers.visual._vshare.gl_state.get("depth_mask"))
+
+            # 2. MeshEntry opaque vs translucent (and toggling via set_material)
+            verts = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], dtype=np.float32)
+            faces = np.array([[0, 1, 2]], dtype=np.int32)
+            mesh_op = vv.MeshEntry(canvas.view, "m_op", verts, faces, translucent=False)
+            self.assertTrue(mesh_op.visual._vshare.gl_state.get("depth_mask"))
+
+            mesh_tr = vv.MeshEntry(canvas.view, "m_tr", verts, faces, color=(1, 0, 0, 0.5), translucent=True)
+            self.assertFalse(mesh_tr.visual._vshare.gl_state.get("depth_mask"))
+            self.assertIn(mesh_tr.visual, vv._DEPTH_MASK_WRAPPED_VISUALS)
+
+            # Toggle translucent -> opaque -> translucent
+            mesh_tr.set_material(translucent=False)
+            self.assertTrue(mesh_tr.visual._vshare.gl_state.get("depth_mask"))
+            mesh_tr.set_material(translucent=True)
+            self.assertFalse(mesh_tr.visual._vshare.gl_state.get("depth_mask"))
+
+            # 3. ImagePlane3DEntry opaque vs alpha
+            rgba_op = np.full((8, 8, 4), 255, dtype=np.uint8)
+            rgba_al = np.full((8, 8, 4), 180, dtype=np.uint8)
+            corners = np.array([[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], dtype=np.float32)
+            img_op = vv.ImagePlane3DEntry(canvas.view, "i_op", rgba_op, corners, has_alpha=False)
+            self.assertTrue(img_op.visual._vshare.gl_state.get("depth_mask"))
+
+            img_al = vv.ImagePlane3DEntry(canvas.view, "i_al", rgba_al, corners, has_alpha=True)
+            self.assertFalse(img_al.visual._vshare.gl_state.get("depth_mask"))
+            self.assertIn(img_al.visual, vv._DEPTH_MASK_WRAPPED_VISUALS)
+
+            # 4. _DepthSafeSceneCanvas._draw_scene restores depth_mask=True before clear & after draw
+            calls = []
+            with mock.patch.object(
+                canvas.canvas.context,
+                "set_depth_mask",
+                side_effect=lambda flag: calls.append(("depth_mask", bool(flag))),
+            ), mock.patch.object(
+                canvas.canvas.context,
+                "clear",
+                side_effect=lambda *a, **kw: calls.append(("clear", True)),
+            ), mock.patch.object(
+                canvas.canvas,
+                "draw_visual",
+                side_effect=lambda *a, **kw: calls.append(("draw_visual", True)),
+            ):
+                canvas.canvas._draw_scene()
+            self.assertEqual(calls[0], ("depth_mask", True))
+            self.assertIn(("clear", True), calls)
+            self.assertLess(calls.index(("depth_mask", True)), calls.index(("clear", True)))
+            self.assertEqual(calls[-1], ("depth_mask", True))
+
+            # 5. Wrapped translucent visual restores depth_mask=True after draw()
+            with mock.patch.object(vv.gloo, "set_depth_mask") as mock_dm, mock.patch.object(
+                mesh_tr.visual._program, "draw"
+            ):
+                mesh_tr.visual.draw()
+            mock_dm.assert_called_with(True)
+        finally:
+            canvas.clear_all()
+
+    def test_17_real_gl_window_maximize_resize_smoke(self):
+        """Real Windows OpenGL smoke: translucent Mesh + alpha Image stay rendered across maximize/shrink."""
+        from qfluentwidgets.components.vispy import vispy_canvas as vc
+
+        if not vc.VISPY_AVAILABLE:
+            self.skipTest("Vispy not installed")
+        if QApplication.platformName().lower() == "offscreen":
+            self.skipTest("Requires real OpenGL platform (skipping under offscreen)")
+
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("m7_demo_gl", Path(REPO_ROOT) / "examples" / "vispy" / "m7_scene_viewer_demo.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        samples = mod.generate_synthetic_samples(self.tmp_dir / "gl_resize_samples")
+
+        def _count_colors(nat):
+            im = nat.grabFramebuffer()
+            if im.isNull() or im.width() == 0 or im.height() == 0:
+                return 0
+            cs = set()
+            for y in range(0, im.height(), 25):
+                for x in range(0, im.width(), 25):
+                    cs.add(im.pixelColor(x, y).rgb() & 0xFFFFFFFF)
+            return len(cs)
+
+        view = VispySceneView()
+        try:
+            for key in ("pcd", "stl", "ply", "glb", "png"):
+                opts = ReadOptions(image_plane_scale=0.02, image_plane="xz") if key == "png" else ReadOptions()
+                view.add_asset(read_asset(samples[key], opts), fit=(key == "png"))
+            view.resize(900, 600)
+            view.show()
+            view.activateWindow()
+            _flush_events(400)
+            nat = view.canvas.native_widget
+            self.assertGreater(_count_colors(nat), 1)
+
+            view.showMaximized()
+            _flush_events(500)
+            self.assertGreater(_count_colors(nat), 1)
+
+            view.showNormal()
+            _flush_events(350)
+            view.resize(640, 420)
+            _flush_events(400)
+            self.assertGreater(_count_colors(nat), 1)
+        finally:
+            view.shutdown()
+            view.close()
 
 
 if __name__ == "__main__":
