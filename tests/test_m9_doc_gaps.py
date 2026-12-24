@@ -1,0 +1,765 @@
+# coding:utf-8
+"""M9 offscreen regression tests covering:
+- Unified Liber Gallery (categories, search, keyboard, live params, copy, fallback, cleanup)
+- Plan 3.1 FileManagerPage composite page (search, filter, sort, multi-select, pagination, create, display opts, StateView)
+- ScenePropertyPanel / ScenePropertyBinder (sync, metadata, edit write-back, bounds update, remove/clear, destroyed, degraded)
+- Docs metadata single source of truth, sync script idempotency, generated JS & screenshots, asset-dims consistency
+- No-NumPy / no-Vispy base import safety & top-level exports
+"""
+
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+import numpy as np
+from PySide6.QtCore import QCoreApplication, QEvent, Qt
+from PySide6.QtGui import QKeyEvent
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication
+
+import qfluentwidgets as q
+from qfluentwidgets import (
+    ColorMode,
+    DensityMode,
+    LayerTransform,
+    ReadOptions,
+    ScenePropertyBinder,
+    ScenePropertyPanel,
+    Theme,
+    ViewState,
+    VispySceneView,
+    density,
+    isDarkThemeMode,
+    isReducedMotion,
+    read_asset,
+    resetDesignTokens,
+    semanticColor,
+    SemanticColor,
+    setDensity,
+    setReducedMotion,
+    setTheme,
+    setThemeColor,
+)
+from examples.liber_gallery.catalog import CATALOG, CATEGORIES, get_catalog_entry
+from examples.liber_gallery.gallery_window import LiberGalleryWindow
+from examples.liber_gallery.pages.file_manager_page import FileManagerPage
+from examples.liber_gallery.pages.scene_viewer_page import SceneViewerPage
+from examples.liber_gallery.previews import create_preview_widget
+from examples.vispy.m7_scene_viewer_demo import M7SceneViewerDemo, generate_synthetic_samples
+from scripts import sync_liber_docs
+
+
+def _flush(ms: int = 0):
+    if ms > 0:
+        QTest.qWait(ms)
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    QApplication.processEvents()
+
+
+def _png_size(path: Path):
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"Not PNG: {path}"
+    return struct.unpack(">II", data[16:24])
+
+
+class TestM9DocGaps(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        resetDesignTokens()
+        setTheme(Theme.LIGHT)
+        setThemeColor("#009faa")
+        setDensity(DensityMode.STANDARD)
+        setReducedMotion(False)
+        _flush()
+
+    def tearDown(self):
+        resetDesignTokens()
+        setTheme(Theme.LIGHT)
+        setThemeColor("#009faa")
+        setDensity(DensityMode.STANDARD)
+        setReducedMotion(False)
+        _flush()
+
+    # ------------------------------------------------------------------
+    # 1. Unified Gallery tests
+    # ------------------------------------------------------------------
+    def test_gallery_categories_and_required_entries(self):
+        expected_cats = {"输入", "数据", "导航", "命令", "布局", "反馈", "绘图", "图表", "AI"}
+        actual_cats = {c["label"] for c in CATEGORIES}
+        self.assertEqual(actual_cats, expected_cats)
+
+        # Every category must have at least one runnable catalog entry
+        for cat in CATEGORIES:
+            items = [e for e in CATALOG if e["categoryId"] == cat["id"]]
+            self.assertGreaterEqual(len(items), 1, f"Category {cat['id']} is empty")
+
+        # Priority controls & composite pages present
+        ids = {e["id"] for e in CATALOG}
+        for req in (
+            "sortable-table",
+            "command-bar",
+            "top-navigation-bar",
+            "file-manager-page",
+            "scene-viewer-page",
+            "scene-property-panel",
+            "echarts-chart",
+            "assistant-panel",
+            "ai-cards-diff",
+        ):
+            self.assertIn(req, ids)
+
+    def test_gallery_smoke_all_entries_and_no_fallback_error(self):
+        win = LiberGalleryWindow()
+        win.show()
+        _flush()
+        try:
+            for entry in CATALOG:
+                eid = str(entry["id"])
+                self.assertTrue(win.selectEntry(eid), f"Failed selecting {eid}")
+                _flush()
+                preview = win.currentPreview()
+                self.assertIsNotNone(preview)
+                self.assertEqual(win.activeEntryId(), eid)
+                # Ensure no preview crashed into generic error fallback
+                texts = [lb.text() for lb in preview.findChildren(type(win.brandLabel))]
+                self.assertNotIn("预览加载失败", texts, f"{eid} hit error fallback: {texts}")
+                self.assertNotIn("未注册预览", texts, f"{eid} unregistered")
+        finally:
+            win.cleanup()
+            win.close()
+            win.deleteLater()
+            _flush()
+
+    def test_gallery_search_keyboard_copy_and_live_params(self):
+        win = LiberGalleryWindow(initialEntryId="top-navigation-bar")
+        win.show()
+        _flush()
+        try:
+            # TopNavigationBar light mode preview check (default card elsewhere untouched)
+            preview = win.currentPreview()
+            self.assertEqual(preview.topNavBar.itemStyle(), "light")
+            preview.widthSlider.setValue(500)
+            _flush()
+            self.assertFalse(preview.topNavBar.isTextVisible())
+            preview.widthSlider.setValue(850)
+            _flush()
+            self.assertTrue(preview.topNavBar.isTextVisible())
+
+            # Search & empty search state
+            win.setSearchText("no_such_widget_xyz")
+            _flush()
+            self.assertEqual(win.visibleEntryIds(), [])
+            self.assertIs(win.previewStack.currentWidget(), win.emptySearchState)
+
+            win.setSearchText("Property")
+            _flush()
+            visible = win.visibleEntryIds()
+            self.assertIn("property-grid", visible)
+            self.assertIn("scene-property-panel", visible)
+
+            # Keyboard switching in entryList
+            win.setSearchText("")
+            win.setCategory("data")
+            _flush()
+            win.entryList.setCurrentRow(0)
+            first_id = win.activeEntryId()
+            QTest.keyClick(win.entryList, Qt.Key_Down)
+            _flush()
+            self.assertNotEqual(win.activeEntryId(), first_id)
+
+            # Copy code updates clipboard and emits signal
+            copied = []
+            win.codeCopied.connect(copied.append)
+            code = win.copyCurrentCode()
+            self.assertTrue(bool(code.strip()))
+            self.assertEqual(copied, [code])
+
+            # Live parameters actually mutate global design tokens
+            win.themeCombo.setCurrentIndex(1)  # Dark
+            _flush()
+            self.assertTrue(isDarkThemeMode())
+
+            # External theme switch syncs themeCombo so user can switch back to Light
+            setTheme(Theme.LIGHT)
+            _flush()
+            self.assertEqual(win.themeCombo.itemData(win.themeCombo.currentIndex()), Theme.LIGHT)
+            setTheme(Theme.DARK)
+            _flush()
+            self.assertEqual(win.themeCombo.itemData(win.themeCombo.currentIndex()), Theme.DARK)
+            # Switching back via themeCombo index 0 works
+            win.themeCombo.setCurrentIndex(0)
+            _flush()
+            self.assertFalse(isDarkThemeMode())
+
+            # Dark theme detailTabs has dark stylesheet rules (no default white pane border)
+            setTheme(Theme.DARK)
+            _flush()
+            qss = win.styleSheet()
+            self.assertIn("QTabWidget::pane", qss)
+            self.assertIn("QTabBar::tab:selected", qss)
+            win_img = win.grab().toImage()
+            tab_pos = win.detailTabs.mapTo(win, win.detailTabs.rect().topLeft())
+            tw, th = win.detailTabs.width(), win.detailTabs.height()
+            self.assertLess(win_img.pixelColor(tab_pos.x() + tw // 2, tab_pos.y() + 2).lightness(), 100)
+            self.assertLess(win_img.pixelColor(tab_pos.x() + 2, tab_pos.y() + th // 2).lightness(), 100)
+            self.assertLess(win_img.pixelColor(tab_pos.x() + tw // 2, tab_pos.y() + th // 2).lightness(), 100)
+            setTheme(Theme.LIGHT)
+            _flush()
+
+            win.accentCombo.setCurrentIndex(2)  # #d83b01
+            _flush()
+            self.assertEqual(q.qconfig.themeColor.value.name().lower(), "#d83b01")
+            self.assertEqual(
+                semanticColor(SemanticColor.ACCENT, Theme.LIGHT).name().lower(),
+                "#d83b01",
+            )
+            self.assertNotEqual(
+                semanticColor(SemanticColor.ACCENT, Theme.DARK).name().lower(),
+                "#009faa",
+            )
+
+            win.densityCombo.setCurrentIndex(0)  # Compact
+            _flush()
+            self.assertEqual(density(), DensityMode.COMPACT)
+
+            # External density / reducedMotion sync
+            setDensity(DensityMode.COMFORTABLE)
+            setReducedMotion(True)
+            win._sync_param_controls()
+            _flush()
+            self.assertEqual(win.densityCombo.itemData(win.densityCombo.currentIndex()), DensityMode.COMFORTABLE)
+            self.assertTrue(win.reducedMotionSwitch.isChecked())
+
+            # Missing preview factory degrades gracefully
+            fallback = create_preview_widget("nonexistent_factory_key")
+            self.assertIsNotNone(fallback)
+            fallback.deleteLater()
+        finally:
+            win.cleanup()
+            win.close()
+            win.deleteLater()
+            _flush()
+
+    # ------------------------------------------------------------------
+    # 2. Plan 3.1 FileManagerPage tests
+    # ------------------------------------------------------------------
+    def test_file_manager_page_interactions(self):
+        page = FileManagerPage(totalItems=128, pageSize=20)
+        page.show()
+        _flush()
+        try:
+            self.assertEqual(page.totalRecordCount(), 128)
+            self.assertEqual(page.countLabel.text(), "128 项")
+            self.assertEqual(page.pageInfoLabel.text(), "1–20 / 128")
+            self.assertEqual(page.selectedLabel.text(), "已选 0 项")
+            self.assertFalse(page.prevPageBtn.isEnabled())
+            self.assertTrue(page.nextPageBtn.isEnabled())
+
+            # Pagination next/prev & cross-page multi-select
+            first_row_id = page.grid.sourceModel().rowIdAt(0)
+            page.grid.setRowChecked(first_row_id, True)
+            _flush()
+            self.assertEqual(page.selectedLabel.text(), "已选 1 项")
+
+            page.nextPage()
+            _flush()
+            self.assertEqual(page.currentPage(), 2)
+            self.assertEqual(page.pageInfoLabel.text(), "21–40 / 128")
+            self.assertTrue(page.prevPageBtn.isEnabled())
+            # Selection preserved across pages
+            self.assertEqual(page.checkedIds(), [first_row_id])
+            self.assertEqual(page.selectedLabel.text(), "已选 1 项")
+
+            page.prevPage()
+            _flush()
+            self.assertEqual(page.currentPage(), 1)
+            self.assertIn(first_row_id, page.grid.checkedRowIds())
+
+            # Create new record updates total count & page 1
+            created = page.createRecord("new_scan.pcd", "点云", size_kb=512.0)
+            _flush()
+            self.assertEqual(page.totalRecordCount(), 129)
+            self.assertEqual(page.countLabel.text(), "129 项")
+            self.assertEqual(page.grid.sourceModel().rowIdAt(0), created["id"])
+
+            # Search & type filter
+            page.setSearchText("new_scan")
+            _flush()
+            self.assertEqual(page.filteredRecordCount(), 1)
+            self.assertEqual(page.pageInfoLabel.text(), "1–1 / 1")
+
+            page.resetFilters()
+            _flush()
+            self.assertEqual(page.filteredRecordCount(), 129)
+
+            page.setTypeFilter("文件夹")
+            _flush()
+            self.assertGreater(page.filteredRecordCount(), 0)
+            self.assertLess(page.filteredRecordCount(), 129)
+            page.resetFilters()
+            _flush()
+
+            # Sorting via sortChanged updates global slice
+            page.grid.sortChanged.emit("name", Qt.DescendingOrder)
+            _flush()
+            first_name = page.grid.sourceModel().recordAt(0)["name"]
+            page.grid.sortChanged.emit("name", Qt.AscendingOrder)
+            _flush()
+            asc_first_name = page.grid.sourceModel().recordAt(0)["name"]
+            self.assertNotEqual(first_name, asc_first_name)
+
+            # Row height / alternating / grid lines options persist across density change
+            page.setGridRowHeight(44)
+            setDensity(DensityMode.COMPACT)
+            _flush()
+            self.assertEqual(page.grid.rowHeight(), 44)
+            page.altRowCheck.setChecked(False)
+            page.hGridCheck.setChecked(False)
+            page.vGridCheck.setChecked(True)
+            _flush()
+            self.assertFalse(page.grid.alternatingRowColors())
+            self.assertFalse(page.grid.showHorizontalGridLines())
+            self.assertTrue(page.grid.showVerticalGridLines())
+
+            # Column config toggle
+            page.grid.setColumnVisible("owner", True)
+            self.assertTrue(page.grid.columnConfig()["owner"])
+
+            # StateView switching (empty / loading / error + retry)
+            page.setViewMode(ViewState.EMPTY)
+            _flush()
+            self.assertEqual(page.stateView.state(), ViewState.EMPTY)
+            page.setViewMode(ViewState.LOADING)
+            _flush()
+            self.assertEqual(page.stateView.state(), ViewState.LOADING)
+            page.setViewMode(ViewState.ERROR)
+            _flush()
+            self.assertEqual(page.stateView.state(), ViewState.ERROR)
+            # Click actual retry button inside ERROR EmptyState
+            from PySide6.QtWidgets import QPushButton
+            retry_btn = next(
+                b for b in page.stateView.findChildren(QPushButton)
+                if b.isVisible() and "重试" in b.text()
+            )
+            retry_btn.click()
+            _flush()
+            self.assertEqual(page.stateView.state(), ViewState.CONTENT)
+            page.stateView.retryRequested.emit() if False else None
+            # StateView retry button tested above; also verify yearless mtime edit + sort/page/create/delete
+            rid_date = page.grid.sourceModel().rowIdAt(0)
+            self.assertTrue(page.grid.updateRecord(rid_date, {"mtime": "12-25 10:00"})[0])
+            edited_mtime = page.grid.sourceModel().recordAt(0)["mtime"]
+            self.assertGreaterEqual(edited_mtime.year, 2000)
+            page.grid.sortBy("mtime", Qt.AscendingOrder)
+            _flush()
+            page.grid.sortBy("mtime", Qt.DescendingOrder)
+            _flush()
+            page.nextPage()
+            _flush()
+            self.assertEqual(page.currentPage(), 2)
+            created2 = page.createRecord("after_mtime_edit.pcd", "点云", size_kb=2.0)
+            _flush()
+            before_del = page.totalRecordCount()
+            before_checked = len(page.checkedIds())
+            page.grid.setRowChecked(created2["id"], True)
+            _flush()
+            self.assertEqual(page.deleteCheckedRecords(), before_checked + 1)
+            self.assertEqual(page.totalRecordCount(), before_del - (before_checked + 1))
+            # Pre-1970 datetime sorting safety on Windows
+            from datetime import datetime as _dt
+            page._all_records[0]["mtime"] = _dt(1900, 12, 25, 10, 0)
+            page.grid.sortChanged.emit("mtime", Qt.AscendingOrder)
+            _flush()
+            page.nextPage()
+            _flush()
+            self.assertEqual(page.currentPage(), 2)
+        finally:
+            page.close()
+            page.deleteLater()
+            _flush()
+
+    # ------------------------------------------------------------------
+    # 3. ScenePropertyPanel / ScenePropertyBinder tests
+    # ------------------------------------------------------------------
+    def test_scene_property_panel_sync_edit_and_lifecycle(self):
+        self.assertIs(q.ScenePropertyPanel, ScenePropertyPanel)
+        self.assertIs(q.ScenePropertyBinder, ScenePropertyBinder)
+
+        with tempfile.TemporaryDirectory(prefix="qfw_m9_prop_") as tmp:
+            samples = generate_synthetic_samples(Path(tmp))
+            scene = VispySceneView()
+            panel = ScenePropertyPanel(scene)
+            panel.show()
+            _flush()
+
+            try:
+                # Initially empty
+                self.assertEqual(panel.activeLayerId(), "")
+                self.assertIs(panel._stack.currentWidget(), panel.emptyState)
+
+                # Add PCD & STL assets
+                pcd_id = scene.add_asset(read_asset(samples["pcd"], ReadOptions(sample_step=1)))
+                stl_id = scene.add_asset(read_asset(samples["stl"]))
+                _flush()
+
+                # Auto-selects first layer and displays metadata
+                self.assertEqual(panel.activeLayerId(), pcd_id)
+                self.assertIs(panel._stack.currentWidget(), panel.propertyGrid)
+                self.assertEqual(panel.propertyGrid.value("asset_format"), "PCD")
+                self.assertEqual(panel.propertyGrid.value("layer_id"), pcd_id)
+                self.assertEqual(panel.propertyGrid.value("source_up"), scene.get_layer(pcd_id).source_up)
+                self.assertEqual(panel.propertyGrid.value("target_up"), scene.get_layer(pcd_id).target_up)
+                old_bounds_str = panel.propertyGrid.value("world_bounds")
+                self.assertNotEqual(old_bounds_str, "—")
+
+                # Edit visibility -> reflected in scene
+                panel.propertyGrid.setValue("visible", False)
+                _flush()
+                self.assertFalse(scene.get_layer(pcd_id).visible)
+
+                # Edit point_size & solid_color -> reflected in scene
+                panel.propertyGrid.setValue("point_size", 7.5)
+                _flush()
+                self.assertAlmostEqual(scene.get_layer(pcd_id).point_size, 7.5, places=3)
+
+                panel.propertyGrid.setValue("solid_color", "#ff5500")
+                _flush()
+                info = scene.get_layer(pcd_id)
+                self.assertEqual(info.color_mode, ColorMode.SOLID)
+                self.assertAlmostEqual(info.solid_color[0], 1.0, places=2)
+                self.assertAlmostEqual(info.solid_color[1], 0x55 / 255.0, places=2)
+
+                # Edit invalid color -> rejected, restored to previous valid hex
+                panel.propertyGrid.setValue("solid_color", "not-a-color")
+                _flush()
+                self.assertEqual(panel.propertyGrid.value("solid_color"), "#ff5500")
+
+                # Edit position & scale -> updates world bounds & size
+                panel.propertyGrid.setValue("pos_x", 5.0)
+                panel.propertyGrid.setValue("scale_z", 2.0)
+                _flush()
+                updated = scene.get_layer(pcd_id)
+                self.assertAlmostEqual(updated.transform.position[0], 5.0, places=3)
+                self.assertAlmostEqual(updated.transform.scale[2], 2.0, places=3)
+                self.assertNotEqual(panel.propertyGrid.value("world_bounds"), old_bounds_str)
+
+                # Reset material & reset transform
+                self.assertTrue(panel.resetMaterial())
+                self.assertTrue(panel.resetTransform())
+                _flush()
+                reset_info = scene.get_layer(pcd_id)
+                self.assertEqual(reset_info.color_mode, ColorMode.ORIGINAL)
+                self.assertAlmostEqual(reset_info.transform.position[0], 0.0, places=3)
+
+                # Switch selected layer to STL (point_size hidden for mesh)
+                scene.select_layer(stl_id)
+                _flush()
+                self.assertEqual(panel.activeLayerId(), stl_id)
+                self.assertEqual(panel.propertyGrid.value("asset_format"), "STL")
+
+                # Remove selected layer -> switches to remaining layer
+                scene.remove_layer(stl_id)
+                _flush()
+                self.assertEqual(panel.activeLayerId(), pcd_id)
+
+                # Clear scene -> back to empty state
+                scene.clear_scene()
+                _flush()
+                self.assertEqual(panel.activeLayerId(), "")
+                self.assertIs(panel._stack.currentWidget(), panel.emptyState)
+
+                # Destroy scene -> safely unbinds without crashing
+                scene.shutdown()
+                scene.deleteLater()
+                _flush()
+                self.assertIsNone(panel.scene())
+                self.assertEqual(panel.activeLayerId(), "")
+            finally:
+                panel.shutdown()
+                panel.close()
+                panel.deleteLater()
+                _flush()
+
+    def test_scene_property_review_regressions(self):
+        """Regression coverage for matrix decompose, shear lock, hex typing, alpha, readonly, reset dedupe."""
+        with tempfile.TemporaryDirectory(prefix="qfw_m9_reg_") as tmp:
+            samples = generate_synthetic_samples(Path(tmp))
+            stl_asset = read_asset(samples["stl"])
+            pcd_asset = read_asset(samples["pcd"], ReadOptions(sample_step=1))
+
+            v = VispySceneView()
+            # 90 deg Z + scale (2, 1, 1) + translate (10, 0, 0)
+            mat = np.array(
+                [
+                    [0.0, -1.0, 0.0, 10.0],
+                    [2.0, 0.0, 0.0, 0.0],
+                    [0.0, 0.0, 1.0, 0.0],
+                    [0.0, 0.0, 0.0, 1.0],
+                ],
+                dtype=float,
+            )
+            lid = v.add_asset(stl_asset, transform=LayerTransform.from_matrix(mat))
+            panel = ScenePropertyPanel(v)
+            panel.resize(360, 560)
+            panel.show()
+            _flush()
+            try:
+                g = panel.propertyGrid
+                self.assertAlmostEqual(g.value("pos_x"), 10.0, places=3)
+                self.assertAlmostEqual(g.value("rot_z"), 90.0, places=3)
+                self.assertAlmostEqual(g.value("scale_x"), 2.0, places=3)
+
+                # Editing pos_x preserves rotation & scale (no silent loss!)
+                g.setValue("pos_x", 5.0)
+                _flush()
+                upd = v.get_layer(lid)
+                self.assertAlmostEqual(upd.transform.position[0], 5.0, places=3)
+                self.assertAlmostEqual(upd.transform.rotation_deg[2], 90.0, places=3)
+                self.assertAlmostEqual(upd.transform.scale[0], 2.0, places=3)
+
+                # Reset restores identity
+                self.assertTrue(panel.resetTransform())
+                _flush()
+                self.assertEqual(v.get_layer(lid).transform.position, (0.0, 0.0, 0.0))
+                self.assertEqual(v.get_layer(lid).transform.rotation_deg, (0.0, 0.0, 0.0))
+
+                # Non-decomposable shear matrix locks transform editors & warns
+                shear_mat = np.array(
+                    [
+                        [1.0, 0.5, 0.0, 2.0],
+                        [0.0, 1.0, 0.0, 0.0],
+                        [0.0, 0.0, 1.0, 0.0],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ],
+                    dtype=float,
+                )
+                shear_id = v.add_asset(stl_asset, transform=LayerTransform.from_matrix(shear_mat))
+                v.select_layer(shear_id)
+                _flush()
+                self.assertIn("剪切", str(g.value("warnings")))
+                self.assertFalse(g.propertyEditor("pos_x").isEnabled())
+                self.assertTrue(panel.resetTransform())
+                _flush()
+                self.assertTrue(g.propertyEditor("pos_x").isEnabled())
+
+                # Switch to PCD for hex typing, alpha preservation, readonly reject, reset dedupe
+                pcd_id = v.add_asset(pcd_asset)
+                v.select_layer(pcd_id)
+                _flush()
+
+                # Read-only metadata cannot be tampered via setValue
+                applied = []
+                panel.propertyApplied.connect(lambda _l, k, val: applied.append((k, val)))
+                before_name = g.value("name")
+                self.assertFalse(g.setValue("name", "HACK"))
+                self.assertEqual(g.value("name"), before_name)
+                self.assertEqual(v.get_layer(pcd_id).name, before_name)
+                self.assertEqual(applied, [])
+
+                # Real keyboard typing of solid_color does not overwrite mid-typing
+                editor = g.propertyEditor("solid_color")
+                editor.setFocus()
+                _flush()
+                editor.selectAll()
+                QTest.keyClicks(editor, "#ff0000")
+                _flush()
+                self.assertEqual(editor.text(), "#ff0000")
+                QTest.keyClick(editor, Qt.Key_Return)
+                _flush()
+                self.assertEqual(g.value("solid_color"), "#ff0000")
+                self.assertAlmostEqual(v.get_layer(pcd_id).solid_color[0], 1.0, places=2)
+
+                # Invalid submit restores prior valid hex
+                editor.setFocus()
+                editor.selectAll()
+                QTest.keyClicks(editor, "badhex")
+                QTest.keyClick(editor, Qt.Key_Return)
+                _flush()
+                self.assertEqual(g.value("solid_color"), "#ff0000")
+
+                # Alpha preservation on RGB-only edit
+                v.set_color_mode(pcd_id, ColorMode.SOLID, color=(1.0, 0.2, 0.1, 0.4))
+                panel.refresh()
+                _flush()
+                g.setValue("solid_color", "#00ff00")
+                _flush()
+                self.assertAlmostEqual(v.get_layer(pcd_id).solid_color[3], 0.4, places=3)
+                self.assertAlmostEqual(v.get_layer(pcd_id).solid_color[1], 1.0, places=2)
+
+                # Reset emits propertyApplied exactly once
+                g.setValue("pos_x", 4.0)
+                _flush()
+                applied.clear()
+                g.resetProperty("pos_x")
+                _flush()
+                self.assertEqual(applied, [("pos_x", 0.0)])
+            finally:
+                panel.shutdown()
+                panel.close()
+                panel.deleteLater()
+                v.shutdown()
+                _flush()
+
+    def test_catalog_api_and_diff_sample_accuracy(self):
+        """Verify catalog metadata APIs exist, ApprovalCard/CitationView signals match, and Diff parses."""
+        from qfluentwidgets.components.widgets.diff_view import parseUnifiedDiff
+        from qfluentwidgets.components.widgets.ai_cards import ApprovalCard, CitationView
+
+        ai_entry = get_catalog_entry("ai-cards-diff")
+        self.assertIn("diffView.setViewMode", str(ai_entry["methods"]))
+        self.assertNotIn("diffView.setMode(", str(ai_entry["methods"]))
+        self.assertIn("decided(object, str)", str(ai_entry["signals"]))
+        self.assertIn("approved()", str(ai_entry["signals"]))
+        self.assertIn("rejected()", str(ai_entry["signals"]))
+        self.assertIn("citationActivated(int)", str(ai_entry["signals"]))
+
+        # Extract diff_text from ai-cards-diff code snippet and ensure parseUnifiedDiff yields add/delete lines
+        ns = {}
+        exec(str(ai_entry["code"]), ns)
+        files = parseUnifiedDiff(ns["diff_text"])
+        self.assertEqual(len(files), 1)
+        kinds = [ln.kind.value for h in files[0].hunks for ln in h.lines]
+        self.assertIn("delete", kinds)
+        self.assertIn("add", kinds)
+
+        # CommandPalette catalog methods exist
+        pal_entry = get_catalog_entry("command-palette")
+        self.assertNotIn("setQuery", str(pal_entry["methods"]))
+        self.assertIn("showPalette()", str(pal_entry["methods"]))
+        self.assertIn("openPalette()", str(pal_entry["methods"]))
+        self.assertIn("executeCommand", str(pal_entry["methods"]))
+        self.assertIn("executeCurrent", str(pal_entry["methods"]))
+
+    def test_m7_demo_and_gallery_scene_viewer_integration(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m9_m7_") as tmp:
+            demo = M7SceneViewerDemo(Path(tmp))
+            try:
+                _flush()
+                self.assertIsInstance(demo.propertyPanel, ScenePropertyPanel)
+                self.assertIs(demo.propertyPanel.scene(), demo.sceneView)
+            finally:
+                demo.close()
+                demo.deleteLater()
+                _flush()
+
+        viewer = SceneViewerPage(autoLoadSamples=True)
+        try:
+            _flush()
+            self.assertEqual(len(viewer.sceneView.layers()), 5)
+            self.assertIsInstance(viewer.propertyPanel, ScenePropertyPanel)
+            self.assertTrue(bool(viewer.propertyPanel.activeLayerId()))
+        finally:
+            viewer.cleanup()
+            viewer.close()
+            viewer.deleteLater()
+            _flush()
+
+    # ------------------------------------------------------------------
+    # 4. Docs single source of truth, sync idempotency & JS validation
+    # ------------------------------------------------------------------
+    def test_docs_sync_idempotent_and_assets_consistent(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m9_docs_") as tmp:
+            tmp_dir = Path(tmp)
+            out1 = tmp_dir / "data-liber.js"
+            txt1 = sync_liber_docs.write_data_liber_js(out1)
+            txt2 = sync_liber_docs.write_data_liber_js(out1)
+            self.assertEqual(txt1, txt2, "data-liber.js generation is not idempotent")
+
+            # Committed docs/site/data-liber.js matches catalog single source
+            live_data_liber = REPO_ROOT / "docs" / "site" / "data-liber.js"
+            self.assertTrue(live_data_liber.exists())
+            self.assertEqual(live_data_liber.read_text(encoding="utf-8"), txt1)
+
+            # Parse JSON payload and verify every catalog entry exists
+            m = re.search(r"window\.DOCS_LIBER\s*=\s*(\[[\s\S]*\]);\s*$", txt1)
+            self.assertIsNotNone(m)
+            pages = json.loads(m.group(1))
+            doc_widget_ids = set()
+            for p in pages:
+                for w in p.get("widgets", []):
+                    doc_widget_ids.add(w["id"])
+            for entry in CATALOG:
+                self.assertIn(entry["id"], doc_widget_ids)
+
+            # Screenshots exist and match asset-dims.js
+            dims_js = (REPO_ROOT / "docs" / "site" / "asset-dims.js").read_text(encoding="utf-8")
+            dm = re.search(r"window\.ASSET_DIMS\s*=\s*(\{[\s\S]*\});\s*$", dims_js)
+            self.assertIsNotNone(dm)
+            dims = json.loads(dm.group(1))
+            for entry in CATALOG:
+                rel = str(entry["screenshot"])
+                shot_path = REPO_ROOT / "docs" / "site" / rel
+                self.assertTrue(shot_path.exists(), f"Missing screenshot: {shot_path}")
+                self.assertIn(rel, dims)
+                w, h = _png_size(shot_path)
+                self.assertEqual(dims[rel], [w, h], f"Dim mismatch for {rel}")
+
+            # Idempotent asset-dims sync check
+            tmp_dims = tmp_dir / "asset-dims.js"
+            tmp_dims.write_text(dims_js, encoding="utf-8")
+            sync_liber_docs.sync_asset_dims(tmp_dims, REPO_ROOT / "docs" / "site" / "assets" / "liber")
+            self.assertEqual(tmp_dims.read_text(encoding="utf-8"), dims_js)
+
+        # index.html & app.js integration check
+        index_html = (REPO_ROOT / "docs" / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="data-liber.js"', index_html)
+        self.assertIn('data-top-group="liber"', index_html)
+
+        app_js = (REPO_ROOT / "docs" / "site" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("window.DOCS_LIBER", app_js)
+        self.assertIn("grp-liber", app_js)
+
+        # Syntax check with node when available
+        node = shutil.which("node")
+        if node:
+            for js_file in ("data-liber.js", "asset-dims.js", "app.js"):
+                res = subprocess.run(
+                    [node, "--check", str(REPO_ROOT / "docs" / "site" / js_file)],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(res.returncode, 0, f"node --check failed on {js_file}: {res.stderr}")
+
+    # ------------------------------------------------------------------
+    # 5. Base import works without NumPy / Vispy & catalog is pure Python
+    # ------------------------------------------------------------------
+    def test_base_import_and_catalog_without_numpy_or_vispy(self):
+        code = """
+import sys
+sys.modules['numpy'] = None
+sys.modules['vispy'] = None
+import qfluentwidgets
+assert hasattr(qfluentwidgets, 'PushButton')
+from examples.liber_gallery.catalog import CATALOG, CATEGORIES
+assert len(CATEGORIES) == 9
+assert len(CATALOG) >= 20
+print('OK_NO_NUMPY_VISPY')
+"""
+        res = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, f"stderr: {res.stderr}\nstdout: {res.stdout}")
+        self.assertIn("OK_NO_NUMPY_VISPY", res.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

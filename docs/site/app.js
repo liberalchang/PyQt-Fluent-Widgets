@@ -21,7 +21,8 @@
   var PAGES = []
     .concat(window.DOCS_GUIDES || [])
     .concat(window.DOCS_OFFICIAL || [])
-    .concat(window.DOCS_CUSTOM || []);
+    .concat(window.DOCS_CUSTOM || [])
+    .concat(window.DOCS_LIBER || []);
 
   // Null-prototype maps prevent prototype keys (constructor / __proto__ / toString) from resolving!
   var PAGE_MAP = Object.create(null);
@@ -154,6 +155,23 @@
       items: [
         { pageId: 'common-utils', label: '主题 / 配置 / 路由' },
         { pageId: 'extra-icons', label: 'AntDesignIcon 与 DrawIcon', tag: 'custom' }
+      ]
+    },
+    {
+      id: 'grp-liber',
+      title: 'Gallery 组件总览 (M3–M9)',
+      topGroup: 'liber',
+      items: [
+        { pageId: 'liber-gallery', label: '组件总览' },
+        { pageId: 'liber-input', label: '输入组件', tag: 'custom' },
+        { pageId: 'liber-data', label: '数据与表格', tag: 'enhanced' },
+        { pageId: 'liber-navigation', label: '导航（轻量模式）', tag: 'enhanced' },
+        { pageId: 'liber-command', label: '命令体系', tag: 'enhanced' },
+        { pageId: 'liber-layout', label: '专业布局', tag: 'custom' },
+        { pageId: 'liber-feedback', label: '状态与反馈', tag: 'custom' },
+        { pageId: 'liber-drawing', label: '三维与绘图', tag: 'custom' },
+        { pageId: 'liber-charts', label: '图表', tag: 'custom' },
+        { pageId: 'liber-ai', label: 'AI 辅助', tag: 'custom' }
       ]
     }
   ];

@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
     QLabel,
+    QSplitter,
     QVBoxLayout,
     QWidget,
 )
@@ -44,6 +45,7 @@ from qfluentwidgets import (
     MeasureTool,
     ReadOptions,
     ScaleBar,
+    ScenePropertyPanel,
     StatusBadge,
     StatusBar,
     StatusLevel,
@@ -302,16 +304,15 @@ class M7SceneViewerDemo(QWidget):
         self.commandBar.addAction(Action(FluentIcon.SYNC, "切换密度", triggered=self._cycle_density))
         root.addWidget(self.commandBar)
 
-        # 中间主工作区
-        body = QHBoxLayout()
-        body.setSpacing(8)
+        # 中间主工作区（三栏：图层 | 视口 + 视角辅助 | 属性）
+        self.splitter = QSplitter(Qt.Horizontal, self)
+        self.splitter.setChildrenCollapsible(False)
 
-        self.sceneView = VispySceneView(self)
-        self.layerPanel = LayerPanel(self.sceneView, self)
-        self.layerPanel.setFixedWidth(340)
-        body.addWidget(self.layerPanel)
+        self.sceneView = VispySceneView(self.splitter)
+        self.layerPanel = LayerPanel(self.sceneView, self.splitter)
+        self.layerPanel.setMinimumWidth(240)
 
-        viewport_container = QWidget(self)
+        viewport_container = QWidget(self.splitter)
         vp_layout = QVBoxLayout(viewport_container)
         vp_layout.setContentsMargins(0, 0, 0, 0)
         vp_layout.addWidget(self.sceneView, 1)
@@ -326,8 +327,17 @@ class M7SceneViewerDemo(QWidget):
         hud_row.addWidget(self.scaleBar)
         vp_layout.addLayout(hud_row)
 
-        body.addWidget(viewport_container, 1)
-        root.addLayout(body, 1)
+        self.propertyPanel = ScenePropertyPanel(self.sceneView, self.splitter, showSearch=True)
+        self.propertyPanel.setMinimumWidth(260)
+
+        self.splitter.addWidget(self.layerPanel)
+        self.splitter.addWidget(viewport_container)
+        self.splitter.addWidget(self.propertyPanel)
+        self.splitter.setStretchFactor(0, 0)
+        self.splitter.setStretchFactor(1, 1)
+        self.splitter.setStretchFactor(2, 0)
+        self.splitter.setSizes([280, 560, 300])
+        root.addWidget(self.splitter, 1)
 
         # 测量控制器
         self.measureTool = MeasureTool(self.sceneView, unit="m", parent=self)
@@ -444,6 +454,8 @@ class M7SceneViewerDemo(QWidget):
         setDensity(self._density_cycle[self._density_idx])
 
     def closeEvent(self, event) -> None:
+        self.propertyPanel.shutdown()
+        self.layerPanel.unbind_scene()
         self.measureTool.destroy()
         self.sceneView.shutdown()
         super().closeEvent(event)

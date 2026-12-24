@@ -41,6 +41,8 @@ _VISPY_EXPORTS = (
     'CameraState',
     'SceneLayerInfo',
     'LayerPanel',
+    'ScenePropertyBinder',
+    'ScenePropertyPanel',
     'AxisIndicator',
     'ViewCube',
     'ScaleBar',

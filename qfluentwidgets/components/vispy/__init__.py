@@ -35,6 +35,7 @@ from .scene_view import (
     VispySceneView,
 )
 from .layer_panel import LayerPanel
+from .scene_property_panel import ScenePropertyBinder, ScenePropertyPanel
 from .scene_overlays import AxisIndicator, ViewCube, ScaleBar
 from .measure_tool import MeasurementPoint, MeasurementSegment, MeasureTool
 from .drawing import (
@@ -88,6 +89,8 @@ __all__ = [
     
     # M7 面板、辅助与测量
     'LayerPanel',
+    'ScenePropertyBinder',
+    'ScenePropertyPanel',
     'AxisIndicator',
     'ViewCube',
     'ScaleBar',

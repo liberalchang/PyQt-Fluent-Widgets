@@ -211,17 +211,33 @@ def _toSortableValue(value: Any) -> Tuple[bool, Any]:
     if isinstance(value, QDateTime):
         if not value.isValid():
             return True, None
-        return False, value.toMSecsSinceEpoch()
+        py_dt = value.toPython()
+        if isinstance(py_dt, datetime):
+            if py_dt.tzinfo is not None:
+                from datetime import timezone
+                py_dt = py_dt.astimezone(timezone.utc)
+            return False, (
+                py_dt.toordinal() * 86_400_000_000
+                + (py_dt.hour * 3600 + py_dt.minute * 60 + py_dt.second) * 1_000_000
+                + py_dt.microsecond
+            )
+        return False, value.toMSecsSinceEpoch() * 1000
     if isinstance(value, datetime):
-        if value.tzinfo is not None:
-            return False, value.timestamp()
-        return False, value.timestamp()
+        dt = value
+        if dt.tzinfo is not None:
+            from datetime import timezone
+            dt = dt.astimezone(timezone.utc)
+        return False, (
+            dt.toordinal() * 86_400_000_000
+            + (dt.hour * 3600 + dt.minute * 60 + dt.second) * 1_000_000
+            + dt.microsecond
+        )
     if isinstance(value, QDate):
         if not value.isValid():
             return True, None
-        return False, datetime(value.year(), value.month(), value.day()).timestamp()
+        return False, date(value.year(), value.month(), value.day()).toordinal() * 86_400_000_000
     if isinstance(value, date):
-        return False, datetime(value.year, value.month, value.day).timestamp()
+        return False, value.toordinal() * 86_400_000_000
     if isinstance(value, QTime):
         if not value.isValid():
             return True, None
@@ -1097,9 +1113,15 @@ class DataGridDelegateBase(TableItemDelegate):
             painter.setBrush(semanticColor(SemanticColor.ACCENT, widget=view))
             painter.drawRoundedRect(3, y + ph, 3, max(4, h - 2 * ph), 1.5, 1.5)
 
-        # Subtle horizontal divider
-        painter.setPen(QPen(semanticColor(SemanticColor.BORDER_SUBTLE, widget=view), 1.0))
-        painter.drawLine(option.rect.left(), option.rect.bottom(), option.rect.right(), option.rect.bottom())
+        # Subtle horizontal divider (opt-out via showHorizontalGridLines property)
+        show_h = getattr(view, "_qfwShowHorizontalGridLines", True) if view is not None else True
+        show_v = getattr(view, "_qfwShowVerticalGridLines", False) if view is not None else False
+        if show_h or show_v:
+            painter.setPen(QPen(semanticColor(SemanticColor.BORDER_SUBTLE, widget=view), 1.0))
+            if show_h:
+                painter.drawLine(option.rect.left(), option.rect.bottom(), option.rect.right(), option.rect.bottom())
+            if show_v:
+                painter.drawLine(option.rect.right(), option.rect.top(), option.rect.right(), option.rect.bottom())
         painter.restore()
 
     def editorEvent(self, event, model, option, index):
@@ -1512,6 +1534,7 @@ class FluentDataGrid(QWidget):
         self._emptyDescription = emptyDescription
         self._noResultsTitle = noResultsTitle
         self._noResultsDescription = noResultsDescription
+        self._rowHeightOverride: Optional[int] = None
         self._sourceSignalsConnected: List[Tuple[Any, Any]] = []
 
         self._sourceModel: QAbstractItemModel = FluentDataGridModel(
@@ -1678,7 +1701,11 @@ class FluentDataGrid(QWidget):
         self._header.viewport().update()
 
     def _applyMetrics(self):
-        row_h = designMetric("tableRowHeight", self, 36)
+        row_h = (
+            self._rowHeightOverride
+            if self._rowHeightOverride is not None
+            else designMetric("tableRowHeight", self, 36)
+        )
         header_h = designMetric("gridHeaderHeight", self, 36)
         check_w = designMetric("gridCheckColumnWidth", self, 42)
         font_size = designMetric("gridFontSize", self, 13)
@@ -1735,6 +1762,43 @@ class FluentDataGrid(QWidget):
 
     def setFooterVisible(self, visible: bool):
         self._footer.setVisible(bool(visible))
+
+    def setRowHeight(self, height: Optional[int]):
+        """Configure explicit table row height in px, or None to follow design token."""
+        if height is None:
+            self._rowHeightOverride = None
+        else:
+            self._rowHeightOverride = max(20, int(height))
+        self._applyMetrics()
+        self._tableView.doItemsLayout()
+        self._tableView.viewport().update()
+
+    def rowHeight(self) -> int:
+        return int(self._tableView.verticalHeader().defaultSectionSize())
+
+    def setAlternatingRowColors(self, enabled: bool):
+        """Toggle alternating row background colors."""
+        self._tableView.setAlternatingRowColors(bool(enabled))
+        self._tableView.viewport().update()
+
+    def alternatingRowColors(self) -> bool:
+        return bool(self._tableView.alternatingRowColors())
+
+    def setShowHorizontalGridLines(self, enabled: bool):
+        """Toggle subtle horizontal row divider lines (default True)."""
+        self._tableView._qfwShowHorizontalGridLines = bool(enabled)
+        self._tableView.viewport().update()
+
+    def showHorizontalGridLines(self) -> bool:
+        return bool(getattr(self._tableView, "_qfwShowHorizontalGridLines", True))
+
+    def setShowVerticalGridLines(self, enabled: bool):
+        """Toggle subtle vertical column divider lines (default False)."""
+        self._tableView._qfwShowVerticalGridLines = bool(enabled)
+        self._tableView.viewport().update()
+
+    def showVerticalGridLines(self) -> bool:
+        return bool(getattr(self._tableView, "_qfwShowVerticalGridLines", False))
 
     def setSearchPlaceholder(self, text: str):
         self._searchEdit.setPlaceholderText(str(text))
