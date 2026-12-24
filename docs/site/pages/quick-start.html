@@ -63,6 +63,7 @@
         <li><a href="./about.html">项目简介</a></li>
 <li><a href="./quick-start.html" aria-current="page" class="is-active">快速使用</a></li>
 <li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
@@ -115,13 +116,13 @@
       <p>两步接入 <code>PySide6-Fluent-Widgets-Liber</code>：安装对应依赖，然后从 <code>qfluentwidgets</code> 或对应子包导入控件。</p>
       <section id="pypi-install" class="seo-section">
 <h2>通过 PyPI 安装</h2>
-<p>当前已发布的 <code>1.11.3.post1</code> 在 <code>qfluentwidgets/__init__.py</code> 导入链中会直接加载 <code>components.vispy.vispy_canvas</code>（顶层 <code>import numpy</code>）。因此新环境精简安装需同时安装 <code>numpy</code>；如需 <code>AcrylicLabel</code> 或 <code>Vispy</code> 完整 2D/3D 绘图，请安装 <code>[full]</code>。</p>
-<blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Widgets</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Widgets</code> 再安装本包。注意：M1–M9 新增组件（如 <code>FluentDataGrid</code>、<code>PropertyGrid</code>、<code>FluentForm</code>、<code>CommandManager</code>、<code>CommandPalette</code>、<code>AdaptiveLayout</code>、<code>VispySceneView</code>、<code>ScenePropertyPanel</code>、<code>AssistantPanel</code> 与统一 <code>Liber Gallery</code>）目前仅位于 <code>PySide6</code> 源码分支，尚未发布至 PyPI <code>1.11.3.post1</code>；如需使用请切换至「源码安装」页（<code>#/source-install</code>）。</blockquote>
-<h3>精简版（含 numpy）</h3>
-<p>基础依赖：<code>PySide6</code>、<code>PySideSix-Frameless-Window&gt;=0.8.0</code>、<code>darkdetect</code>；当前版本还需补装 <code>numpy</code>。</p>
-<pre class="seo-code"><code>pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/</code></pre>
+<p>基础控件无须 <code>numpy</code> 即可直接导入（M1 已完成 <code>numpy</code> / <code>vispy</code> 懒加载隔离）。三维场景数据组件与部分数据能力按需依赖 <code>numpy</code>，真实 3D 渲染与 <code>AcrylicLabel</code> 需要安装 <code>[full]</code>，压缩 PCD 读取另需可选 <code>open3d</code>。</p>
+<blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Widgets</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Widgets</code> 再安装本包。本版新增组件与版本变更清单见 <a href="./changelog.html">更新说明</a>；如需调试源码或构建离线 wheel，请参考 <a href="./source-install.html">源码安装</a>。</blockquote>
+<h3>精简版（基础控件）</h3>
+<p>基础依赖：<code>PySide6</code>、<code>PySideSix-Frameless-Window&gt;=0.8.0</code>、<code>darkdetect</code>（基础控件无须 <code>numpy</code>；三维数据组件按需补充 <code>numpy</code>）。</p>
+<pre class="seo-code"><code>pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/</code></pre>
 <h3>完整版 [full]</h3>
-<p>额外依赖：<code>scipy</code>、<code>pillow</code>、<code>colorthief</code>、<code>PySide6-Addons</code>、<code>vispy&gt;=0.9.0</code>、<code>numpy&gt;=1.20.0</code>、<code>PyOpenGL&gt;=3.1.0</code>。</p>
+<p>额外依赖：<code>scipy</code>、<code>pillow</code>、<code>colorthief</code>、<code>PySide6-Addons</code>、<code>vispy&gt;=0.9.0</code>、<code>numpy&gt;=1.20.0</code>、<code>PyOpenGL&gt;=3.1.0</code>（压缩 PCD 另需可选 <code>open3d</code>）。</p>
 <pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot; -i https://pypi.org/simple/</code></pre>
 </section>
       <section id="import-rules" class="seo-section">
@@ -178,7 +179,7 @@ if __name__ == &quot;__main__&quot;:
 </section>
       <section id="faq" class="seo-section">
 <h2>常见问题排查</h2>
-<ul><li>新环境 <code>import qfluentwidgets</code> 报 <code>ModuleNotFoundError: No module named numpy</code>：当前 <code>1.11.3.post1</code> 基础元数据未声明 <code>numpy</code>，请执行 <code>pip install numpy</code> 或改用 <code>[full]</code>。</li><li>提示找不到二开控件：确认加载的是 <code>PySide6-Fluent-Widgets-Liber</code>（<code>python -c &quot;import qfluentwidgets as q; print(q.__version__, q.__file__)&quot;</code>）。</li><li>内置文案仍为英文：为 <code>QApplication</code> 安装 <code>FluentTranslator()</code>。</li><li><code>StreamingChatView</code> 或 <code>EChartsWidget</code> 缺少 WebEngine：确保已安装包含 <code>QtWebEngine</code> 的 PySide6 发行包。</li><li><code>VispyWidget2D</code> / <code>VispyWidget3D</code> 提示不可用：执行 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code> 补齐 <code>vispy</code> 与 <code>PyOpenGL</code>。</li></ul>
+<ul><li>使用三维场景数据组件报 <code>ModuleNotFoundError: No module named numpy</code>：基础控件无须 <code>numpy</code>，按需执行 <code>pip install numpy</code> 或改用 <code>[full]</code>。</li><li>提示找不到二开控件：确认加载的是 <code>PySide6-Fluent-Widgets-Liber</code>（<code>python -c &quot;import qfluentwidgets as q; print(q.__version__, q.__file__)&quot;</code>）。</li><li>内置文案仍为英文：为 <code>QApplication</code> 安装 <code>FluentTranslator()</code>。</li><li><code>StreamingChatView</code> 或 <code>EChartsWidget</code> 缺少 WebEngine：确保已安装 <code>PySide6-Addons</code>（提供 <code>QtWebEngine</code>）。</li><li><code>VispyWidget2D</code> / <code>VispyWidget3D</code> 或 <code>VispySceneView</code> 提示不可用：执行 <code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code> 补齐 <code>vispy</code> 与 <code>PyOpenGL</code>（压缩 PCD 读取另需 <code>open3d</code>）。</li></ul>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./about.html">上一页：项目简介</a></div>

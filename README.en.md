@@ -30,10 +30,10 @@ You can install from **PyPI** or from **local source**.
 
 ### Option 1: Install from PyPI
 
-Lite (`1.11.3.post1` imports `components.vispy` at top level, so a clean environment also needs `numpy`):
+Lite (basic controls do not require `numpy`; 3D data components use `numpy`, and compressed PCD additionally uses optional `open3d`):
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber numpy -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 
 Full (vispy / numpy / PyOpenGL / scipy / pillow / colorthief, etc.):
@@ -65,8 +65,8 @@ Or build and install a local wheel (Windows PowerShell does not expand `*` for `
 pip install -U build wheel
 python -m build --sdist --wheel
 $whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post1-py3-none-any.whl).FullName
-pip install $whl numpy
-# Full extras:
+pip install $whl
+# Add numpy for 3D data components, or full extras:
 # pip install "${whl}[full]"
 ```
 
@@ -145,7 +145,8 @@ pip install -U build wheel twine
 python -m build --sdist --wheel
 $wheels = @(Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
 if ($wheels.Count -ne 1) { throw "Expected a unique wheel, found $($wheels.Count); clean dist\ and retry" }
-pip install $wheels[0].FullName numpy
+pip install $wheels[0].FullName
+# Add numpy for 3D data components, or full extras: pip install "$($wheels[0].FullName)[full]"
 ```
 
 Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md`](docs/build_whl.md).

@@ -52,6 +52,7 @@
         { pageId: 'about', label: '简介' },
         { pageId: 'quick-start', label: '快速使用' },
         { pageId: 'source-install', label: '源码安装' },
+        { pageId: 'changelog', label: '更新说明' },
         { pageId: 'differences', label: '差异与覆盖清单' }
       ]
     },
@@ -257,6 +258,9 @@
         return '<code>' + escapeHtml(part.slice(1, -1)) + '</code>';
       }
       var safe = escapeHtml(part);
+      safe = safe.replace(/\[([^\]]+)\]\(#\/([a-z0-9-]+(?:\/[a-zA-Z0-9_-]+)?)\)/g, function (_m, label, route) {
+        return '<a href="#/' + route + '">' + label + '</a>';
+      });
       return safe.replace(/https?:\/\/[^\s<>"'，。；：、（）)]+/g, function (url) {
         return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>';
       });

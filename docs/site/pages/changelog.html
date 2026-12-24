@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新说明 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="按版本倒序记录 PySide6-Fluent-Widgets-Liber（当前 1.11.3.post1）新增控件、M1–M9 增强能力，以及上游 CHANGELOG.md 中 v1.11.3–v1.6.0 各版本的主要新增组件与变更。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 更新说明, 快速入门">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/changelog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="更新说明 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="按版本倒序记录 PySide6-Fluent-Widgets-Liber（当前 1.11.3.post1）新增控件、M1–M9 增强能力，以及上游 CHANGELOG.md 中 v1.11.3–v1.6.0 各版本的主要新增组件与变更。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/changelog.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="更新说明 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="按版本倒序记录 PySide6-Fluent-Widgets-Liber（当前 1.11.3.post1）新增控件、M1–M9 增强能力，以及上游 CHANGELOG.md 中 v1.11.3–v1.6.0 各版本的主要新增组件与变更。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"更新说明 | PySide6-Fluent-Widgets-Liber 文档","description":"按版本倒序记录 PySide6-Fluent-Widgets-Liber（当前 1.11.3.post1）新增控件、M1–M9 增强能力，以及上游 CHANGELOG.md 中 v1.11.3–v1.6.0 各版本的主要新增组件与变更。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/changelog.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/changelog">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/changelog">打开交互式文档（含搜索与目录）</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html" aria-current="page" class="is-active">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
+<li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
+<li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
+<li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
+<li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
+<li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
+<li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
+<li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
+<li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">快速入门</p>
+      <h1>更新说明</h1>
+      <p>按版本倒序记录 <code>PySide6-Fluent-Widgets-Liber</code>（当前 <code>1.11.3.post1</code>）新增控件、M1–M9 增强能力，以及上游 <code>CHANGELOG.md</code> 中 <code>v1.11.3</code>–<code>v1.6.0</code> 各版本的主要新增组件与变更。</p>
+      <section id="v1-11-3-post1" class="seo-section">
+<h2>1.11.3.post1（Liber 二开与 M1–M9 增强）</h2>
+<p>基于上游 <code>v1.11.3</code>（<code>d6f5a01</code>）维护，保留全部共享模块并扩展二开组件库与 M1–M9 路线图能力；统一桌面 Gallery 共 53 项（17 官方：12 上游 + 5 补齐；36 增强/二开，11 个功能分类）。</p>
+<ul><li>数据可视化与工程三维：<code>VispyWidget2D</code> / <code>VispyWidget3D</code> / <code>DrawingView</code> / <code>InteractiveDrawingWidget</code>（<a href="./vispy.html">Vispy 绘图</a>），多格式三维场景 <code>read_asset</code> / <code>VispySceneView</code> / <code>ScenePropertyPanel</code> / <code>LayerPanel</code> / <code>AxisIndicator</code> / <code>ViewCube</code> / <code>ScaleBar</code> / <code>MeasureTool</code>（<a href="./liber-drawing.html">绘图扩展</a>），以及 <code>EChartsWidget</code> / <code>EChartsWidgetStrict</code> / <code>ChartManager</code>（<a href="./echarts.html">ECharts 图表</a>、<a href="./liber-charts.html">图表扩展</a>）。</li><li>聊天与 AI 辅助：WebEngine 流式对话 <code>StreamingChatView</code>（<a href="./chat-streaming.html">流式对话</a>），纯 Qt 原生对话 <code>ChatConversationView</code> / <code>ChatMessageWidget</code> / <code>CodeBlockWidget</code> / <code>ChatBubble</code>（<a href="./chat-native.html">原生对话</a>），以及原生流式 <code>AssistantPanel</code> / <code>ToolCallCard</code> / <code>DiffView</code> / <code>ApprovalCard</code> / <code>CitationView</code>（<a href="./liber-ai.html">AI 扩展</a>）。</li><li>窗口与导航：<code>TopNavigationFluentWindow</code> / <code>TopNavigationBar</code> 及轻量模式（<a href="./top-navigation.html">顶部导航</a>、<a href="./liber-navigation.html">导航扩展</a>），<code>DrawerWindow</code> / <code>Drawer</code>（<a href="./drawer-window.html">抽屉窗口</a>），<code>FluentHybridWindow</code> / <code>HybridSplashScreen</code>（<a href="./hybrid-window.html">Hybrid 窗口</a>），<code>MenuBar</code> / <code>MenuBarItem</code>（<a href="./menu-bar.html">菜单栏</a>），<a href="./liber-windows.html">窗口扩展</a>。</li><li>命令体系与工具面板：<code>VerticalCommandBar</code> / <code>ResponsiveCommandBar</code> / <code>MovableCommandBar</code> 及 <code>*CommandBarView</code>（<a href="./command-bar.html">命令栏</a>），<code>CommandManager</code> / <code>CommandPalette</code>（<a href="./liber-command.html">命令扩展</a>），<code>VerticalToolPanel</code> 及多种 <code>ToolPanelView</code>（<a href="./tool-panel.html">工具面板</a>）。</li><li>数据、表单与布局：<code>SortableTableWidget</code> / <code>SortableTableView</code>（<a href="./data-views.html">数据视图</a>），<code>FluentDataGrid</code> / <code>PropertyGrid</code> / <code>FluentForm</code> 与文件管理组合页（<a href="./liber-data.html">数据扩展</a>），<code>FluentSplitter</code> / <code>DragOnlySplitter</code>（<a href="./splitter.html">分割器</a>），<code>AdaptiveLayout</code> / <code>AdaptiveGridLayout</code> / <code>ListDetailsView</code> / <code>FluentDockWidget</code>（<a href="./liber-layout.html">布局扩展</a>）。</li><li>输入、反馈、颜色与图标：<code>LabelLineEdit</code>（<a href="./text-inputs.html">文本输入</a>），<code>ClickableSlider</code> / <code>ToolTipSlider</code>（<a href="./sliders.html">滑动条</a>），<code>NumberBox</code> / <code>UnitSpinBox</code> / <code>PathPicker</code> / <code>ChatInput</code>（<a href="./liber-input.html">输入扩展</a>），<code>CircleColorPicker</code> / <code>ScreenColorPicker</code> / <code>ColorButton</code> / <code>ColorPalette</code> / <code>DropDownColorPalette</code>（<a href="./color-pickers.html">颜色选择器</a>），<code>StateView</code> / <code>EmptyState</code> / <code>Skeleton</code> / <code>StatusBadge</code> / <code>Tag</code> / <code>StatusBar</code>（<a href="./liber-feedback.html">反馈扩展</a>），<code>AntDesignIcon</code>（600 个）与 <code>DrawIcon</code>（9 个）（<a href="./extra-icons.html">扩展图标</a>、<a href="./liber-icons.html">图标扩展</a>）。</li><li>设计令牌与稳定性：新增语义色/尺寸/三档密度/减少动效（<code>designTokens</code>，见 <a href="./common-utils.html">通用与主题</a>）、<code>numpy</code>/<code>vispy</code> 可选懒加载、Vispy <code>depth_mask</code> 修复、<code>BreadcrumbBar</code> 像素字号修复与统一桌面 Gallery。</li></ul>
+</section>
+      <section id="v1-11-3" class="seo-section">
+<h2>v1.11.3（上游基线）</h2>
+<ul><li>修复 macOS 上 <code>ToolTip</code> 原生阴影渲染异常（<a href="./flyout-menu.html">提示与浮出</a>）。</li><li>修复下拉菜单按钮禁用样式与 <code>Pivot</code> 导航项位置问题（<a href="./navigation-widgets.html">导航组件</a>）。</li></ul>
+</section>
+      <section id="v1-11-2" class="seo-section">
+<h2>v1.11.2（上游基线）</h2>
+<ul><li>新组件：添加自适应流式布局 <code>AdaptiveFlowLayout</code>（<a href="./cards-layout.html">卡片与布局</a>）。</li><li>新特性：支持设置 <code>AcrylicBrush</code> 最大图片分辨率（<a href="./material-media.html">亚克力与多媒体</a>）。</li><li>修复：<code>FastCalendarPicker</code> 部分日期无法选择问题（<a href="./date-time.html">日期与时间</a>）。</li></ul>
+</section>
+      <section id="v1-11-0" class="seo-section">
+<h2>v1.11.0（上游基线）</h2>
+<ul><li>新组件：添加 <code>FluentTitleBarButton</code>（<a href="./windows.html">Fluent 窗口</a>）。</li><li>新特性：添加波兰语翻译（<a href="./common-utils.html">主题与配置</a>）；优化平滑滚动算法在高分屏下的性能（<a href="./tabs-scroll.html">标签页与滚动</a>）。</li></ul>
+</section>
+      <section id="v1-10-5" class="seo-section">
+<h2>v1.10.5（上游基线）</h2>
+<ul><li>新组件：添加 <code>FluentWidget</code> 组件（<a href="./windows.html">Fluent 窗口</a>）。</li></ul>
+</section>
+      <section id="v1-10-3" class="seo-section">
+<h2>v1.10.3（上游基线）</h2>
+<ul><li>新特性：添加侧边导航菜单折叠状态记忆功能，优化 <code>NavigationBar</code> 指示器动画（<a href="./navigation-widgets.html">导航组件</a>）。</li></ul>
+</section>
+      <section id="v1-10-0" class="seo-section">
+<h2>v1.10.0（上游基线）</h2>
+<ul><li>新组件：添加 <code>NavigationUserCard</code> 组件（<a href="./navigation-widgets.html">导航组件</a>）。</li><li>新特性：添加侧边导航栏分组标题、日期时间连续滚动（<a href="./date-time.html">日期与时间</a>）、重载 <code>FluentWindow</code> 添加子界面方法（<a href="./windows.html">Fluent 窗口</a>），优化指示器滑动动画并修复工具提示抢焦点。</li></ul>
+</section>
+      <section id="v1-9-2" class="seo-section">
+<h2>v1.9.2（上游基线）</h2>
+<ul><li>新特性：添加 <code>ExpandGroupSettingCard</code> 快捷插入分组（<a href="./settings.html">设置卡片</a>）。</li><li>修复：修复多列树状组件背景绘制问题与 <code>FluentWindow</code> 使用 WebEngine 的背景问题（<a href="./windows.html">Fluent 窗口</a>）。</li></ul>
+</section>
+      <section id="v1-9-1" class="seo-section">
+<h2>v1.9.1（上游基线）</h2>
+<ul><li>修复：圆角菜单样式、工具提示窗口置顶（<a href="./flyout-menu.html">提示与菜单</a>）、样式表管理器遍历、颜色对话框光标位置（<a href="./dialogs.html">弹窗与对话框</a>）及文件夹设置卡字体颜色（<a href="./settings.html">设置卡片</a>）。</li></ul>
+</section>
+      <section id="v1-9-0" class="seo-section">
+<h2>v1.9.0（上游基线）</h2>
+<ul><li>新特性：添加自定义组件库字体功能（<a href="./common-utils.html">主题与配置</a>）。</li><li>修复：按钮图标为空布局、菜单快捷键文本截断、macOS 主题监听器及 <code>InfoBar</code> 打包 RuntimeError（<a href="./feedback.html">消息条与徽标</a>）。</li></ul>
+</section>
+      <section id="v1-8-7" class="seo-section">
+<h2>v1.8.7（上游基线）</h2>
+<ul><li>修复：多列树状组件背景重叠问题（<a href="./data-views.html">列表、树与表格</a>）。</li></ul>
+</section>
+      <section id="v1-8-6" class="seo-section">
+<h2>v1.8.6（上游基线）</h2>
+<ul><li>新组件：添加支持数据模型的下拉框 <code>ModelComboBox</code> 与可编辑 <code>EditableModelComboBox</code>（<a href="./combos.html">下拉框</a>）。</li><li>修复：手风琴组件折叠与表格组件设置文本颜色报错（<a href="./data-views.html">列表、树与表格</a>）。</li></ul>
+</section>
+      <section id="v1-8-4" class="seo-section">
+<h2>v1.8.4（上游基线）</h2>
+<ul><li>新特性：动态显示侧边导航界面滚动条（<a href="./navigation-widgets.html">导航组件</a>）。</li><li>修复：头像组件更新图像后尺寸问题（<a href="./labels-icons.html">标签与图标</a>）与动态添加侧边导航子菜单布局问题。</li></ul>
+</section>
+      <section id="v1-8-3" class="seo-section">
+<h2>v1.8.3（上游基线）</h2>
+<ul><li>修复：播放栏时间格式化（<a href="./material-media.html">亚克力与多媒体</a>）及子菜单在屏幕边缘覆盖父菜单问题（<a href="./flyout-menu.html">提示与菜单</a>）。</li></ul>
+</section>
+      <section id="v1-8-2" class="seo-section">
+<h2>v1.8.2（上游基线）</h2>
+<ul><li>新特性：禁用 <code>FluentWindow</code> 弹出动画（<a href="./windows.html">Fluent 窗口</a>），自定义滚动条颜色和显示模式（<a href="./tabs-scroll.html">标签页与滚动</a>）。</li><li>修复：<code>Flyout</code> 在 macOS 下中文输入法问题与 <code>TreeWidget</code> / <code>TreeView</code> 悬浮及折叠问题（<a href="./data-views.html">列表、树与表格</a>）。</li></ul>
+</section>
+      <section id="v1-8-1" class="seo-section">
+<h2>v1.8.1（上游基线）</h2>
+<ul><li>修复：图标字体模糊问题（<a href="./labels-icons.html">标签与图标</a>）。</li></ul>
+</section>
+      <section id="v1-8-0" class="seo-section">
+<h2>v1.8.0（上游基线）</h2>
+<ul><li>新特性：支持图标字体（<a href="./labels-icons.html">标签与图标</a>）、自定义视图/导航/输入框/复选框/单选/滑动条/开关/数字框/日期选择器多项颜色（<a href="./common-utils.html">主题与配置</a>）、<code>ScrollArea</code> 平滑滚动模式（<a href="./tabs-scroll.html">标签页与滚动</a>）及拖拽遮罩对话框（<a href="./dialogs.html">弹窗与对话框</a>）。</li><li>修复：<code>TreeWidget</code> 单击箭头无法折叠与 <code>FastCalendarPicker</code> 关闭后无响应问题。</li></ul>
+</section>
+      <section id="v1-7-7" class="seo-section">
+<h2>v1.7.7（上游基线）</h2>
+<ul><li>新特性：添加西班牙语翻译（<a href="./common-utils.html">主题与配置</a>）。</li><li>修复：编辑框补全问题（<a href="./text-inputs.html">文本与标签输入</a>）。</li></ul>
+</section>
+      <section id="v1-7-6" class="seo-section">
+<h2>v1.7.6（上游基线）</h2>
+<ul><li>新特性：支持移除 <code>FluentWindow</code> 子界面（<a href="./windows.html">Fluent 窗口</a>）及重置日历/时间选择器（<a href="./date-time.html">日期与时间</a>）。</li></ul>
+</section>
+      <section id="v1-7-5" class="seo-section">
+<h2>v1.7.5（上游基线）</h2>
+<ul><li>新特性：添加 <code>InfoBar</code> 桌面通知（<a href="./feedback.html">消息条与徽标</a>），更新工具提示样式（<a href="./flyout-menu.html">提示与菜单</a>）。</li><li>修复：菜单工具提示、多媒体播放按钮重复触发及 <code>HyperlinkButton</code> 禁用图标颜色。</li></ul>
+</section>
+      <section id="v1-7-4" class="seo-section">
+<h2>v1.7.4（上游基线）</h2>
+<ul><li>新组件：添加 <code>SimpleExpandGroupSettingCard</code>（<a href="./settings.html">设置卡片</a>）。</li><li>新特性：支持禁用下拉框选项（<a href="./combos.html">下拉框</a>）；修复导航栏滚动与自动扩展、<code>FastCalendarPicker</code> 首日选择问题。</li></ul>
+</section>
+      <section id="v1-7-3" class="seo-section">
+<h2>v1.7.3（上游基线）</h2>
+<ul><li>修复：表格项工具提示未及时隐藏问题（<a href="./data-views.html">列表、树与表格</a>）。</li></ul>
+</section>
+      <section id="v1-7-2" class="seo-section">
+<h2>v1.7.2（上游基线）</h2>
+<ul><li>新特性：重绘单选按钮（<a href="./selection.html">复选框与开关</a>）、表格项工具提示（<a href="./data-views.html">列表、树与表格</a>）与输入框 Error 状态（<a href="./text-inputs.html">文本与标签输入</a>）。</li><li>修复：<code>InfoBar</code> 退出主进程与 macOS 深色对话框聚焦框问题。</li></ul>
+</section>
+      <section id="v1-7-1" class="seo-section">
+<h2>v1.7.1（上游基线）</h2>
+<ul><li>新特性：头像组件支持显示名称（<a href="./labels-icons.html">标签与图标</a>）。</li><li>修复：<code>FlipView</code> 圆角裁剪（<a href="./tabs-scroll.html">标签页与滚动</a>）、<code>Pivot</code> 布局、列表/表格不可选模式及设置卡样式与高度计算。</li></ul>
+</section>
+      <section id="v1-7-0" class="seo-section">
+<h2>v1.7.0（上游基线）</h2>
+<ul><li>新组件：添加快速日历选择器 <code>FastCalendarPicker</code>（<a href="./date-time.html">日期与时间</a>）与富文本浏览器 <code>TextBrowser</code>（<a href="./text-inputs.html">文本与标签输入</a>）。</li><li>新特性：系统主题监听器（<a href="./common-utils.html">主题与配置</a>）、下拉框 <code>activated</code> 信号（<a href="./combos.html">下拉框</a>）、输入框自定义动作、对话框点击遮罩关闭与表单验证（<a href="./dialogs.html">弹窗与对话框</a>）、<code>ImageLabel</code> 任意分辨率及 <code>Pivot</code>/<code>BreadcrumbBar</code> 项文本设置。</li></ul>
+</section>
+      <section id="v1-6-0" class="seo-section">
+<h2>v1.6.0（上游基线）</h2>
+<ul><li>新组件：添加分组卡片组件 <code>GroupHeaderCardWidget</code>（<a href="./cards-layout.html">卡片与布局</a>）。</li><li>新特性：俄语翻译（<a href="./common-utils.html">主题与配置</a>）、滚动区域透明背景、<code>FlowLayout</code> 插入、<code>FlipView</code> 惰性加载（<a href="./tabs-scroll.html">标签页与滚动</a>）、<code>FluentWindow</code> 默认浅色背景及 <code>FluentIconBase</code> 亮暗颜色。</li><li>修复：滚动事件拦截、<code>Pivot</code>/<code>SegmentedWidget</code> 位置偏移、<code>VideoWidget</code> 停止播放、对话框 <code>QPainter::begin</code> 与 <code>MessageBoxBase</code> 重复信号。</li></ul>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./source-install.html">上一页：源码安装</a></div>
+        <div><a href="./differences.html">下一页：差异与覆盖清单</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
