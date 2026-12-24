@@ -152,7 +152,7 @@ pip install $wheels[0].FullName numpy
 
 ## Gallery 演示安装包打包（Windows x64）
 
-统一桌面 Gallery（官方 + 增强 + 二开 35 个演示项）支持通过 Nuitka + Inno Setup 6 本地打包为 Windows x64 独立安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post1_x64.exe`），默认输出到仓库外本地目录且不纳入 git：
+统一桌面 Gallery（官方 + 增强 + 二开 35 个演示项）支持通过 Nuitka + Inno Setup 6 本地打包为 Windows x64 独立安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post1_x64.exe`），默认输出到仓库内 `build/gallery_installer/` 目录（已在 `.gitignore` 中配置忽略，不提交、不推送到远程）：
 
 ```powershell
 # 预览 Nuitka 与 Inno Setup 命令
