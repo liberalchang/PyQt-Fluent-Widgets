@@ -646,6 +646,108 @@ class TestM9DocGaps(unittest.TestCase):
         self.assertIn("executeCommand", str(pal_entry["methods"]))
         self.assertIn("executeCurrent", str(pal_entry["methods"]))
 
+    def test_echarts_catalog_and_preview_mount_paths(self):
+        """Verify ECharts catalog matches ChartManager API and preview handles fallback/stub mount/cleanup."""
+        import ast
+        import inspect
+        from unittest import mock
+        from PySide6.QtWidgets import QWidget
+        from qfluentwidgets.components.charts import ChartManager, EChartsWidget
+        from qfluentwidgets.components.charts import echarts_widget as ec_mod
+
+        # 1. Catalog metadata matches real signatures
+        ec_entry = get_catalog_entry("echarts-chart")
+        self.assertIn("register_chart(id, chart, config", str(ec_entry["methods"]))
+        self.assertIn("setOption(opt)", str(ec_entry["methods"]))
+        self.assertIn("update_chart", str(ec_entry["methods"]))
+        self.assertIn("unregister_chart", str(ec_entry["methods"]))
+        self.assertIn("reload_chart", str(ec_entry["methods"]))
+        self.assertIn("get_chart_config", str(ec_entry["methods"]))
+        for sig_tok in ("chartClicked(dict)", "pageReloaded()", "chartReloaded()", "dataUpdated(dict)"):
+            self.assertIn(sig_tok, str(ec_entry["signals"]))
+
+        # Code snippet parses and calls register_chart with 3 args + setOption
+        tree = ast.parse(str(ec_entry["code"]))
+        reg_calls = [
+            n for n in ast.walk(tree)
+            if isinstance(n, ast.Call)
+            and isinstance(n.func, ast.Attribute)
+            and n.func.attr == "register_chart"
+        ]
+        self.assertEqual(len(reg_calls), 1)
+        self.assertEqual(len(reg_calls[0].args), 3)
+        reg_sig = inspect.signature(ChartManager.register_chart)
+        self.assertIn("config", reg_sig.parameters)
+
+        # 2. Missing WebEngine degrades cleanly
+        with mock.patch.object(ec_mod, "WEBENGINE_AVAILABLE", False):
+            fb = create_preview_widget("echarts_chart")
+            try:
+                _flush()
+                all_txt = " ".join(
+                    w.text() for w in fb.findChildren(QWidget) if hasattr(w, "text") and isinstance(w.text(), str)
+                )
+                self.assertIn("WebEngine", all_txt)
+            finally:
+                fb.deleteLater()
+                _flush()
+
+        # 3. Offscreen mode skips auto-mount, and stub mount validates register_chart + setOption + theme + cleanup
+        options_seen = []
+
+        class _StubChart(QWidget):
+            def __init__(self, parent=None):
+                super().__init__(parent)
+                self.closed = False
+
+            def setOption(self, opt):
+                options_seen.append(opt)
+
+            def close(self):
+                self.closed = True
+                return super().close()
+
+        with mock.patch("qfluentwidgets.components.charts.EChartsWidget", _StubChart):
+            preview = create_preview_widget("echarts_chart")
+            try:
+                _flush()
+                self.assertIn("离屏", preview._info_label.text())
+                self.assertTrue(preview._mount_button.isEnabled())
+
+                preview._mount_real()
+                _flush()
+                self.assertNotIn("失败", preview._info_label.text())
+                self.assertFalse(preview._mount_button.isEnabled())
+                self.assertEqual(preview._chart_manager.get_registered_charts(), ["gallery_demo"])
+                cfg = preview._chart_manager.get_chart_config("gallery_demo")
+                self.assertIsInstance(cfg, dict)
+                self.assertIn("series", cfg)
+                self.assertGreaterEqual(len(options_seen), 1)
+                self.assertEqual(options_seen[0], cfg)
+
+                # Repeated click is a no-op
+                first_chart = preview._mounted_state["chart"]
+                preview._mount_real()
+                self.assertIs(preview._mounted_state["chart"], first_chart)
+                self.assertEqual(len(options_seen), 1)
+
+                # Theme switch updates option on mounted chart
+                setTheme(Theme.DARK)
+                _flush()
+                self.assertGreaterEqual(len(options_seen), 2)
+                self.assertEqual(options_seen[-1]["title"]["textStyle"]["color"], "#e6e6e6")
+
+                # Cleanup unregisters & closes chart
+                preview.cleanup()
+                self.assertTrue(preview._cleaned)
+                self.assertEqual(preview._chart_manager.get_registered_charts(), [])
+                self.assertTrue(first_chart.closed)
+            finally:
+                if hasattr(preview, "cleanup"):
+                    preview.cleanup()
+                preview.deleteLater()
+                _flush()
+
     def test_m7_demo_and_gallery_scene_viewer_integration(self):
         with tempfile.TemporaryDirectory(prefix="qfw_m9_m7_") as tmp:
             demo = M7SceneViewerDemo(Path(tmp))

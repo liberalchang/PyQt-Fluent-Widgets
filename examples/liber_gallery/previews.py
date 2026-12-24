@@ -658,10 +658,49 @@ def _preview_scene_overlays_measure(parent=None) -> QWidget:
 
 
 # ---------------- 图表 ----------------
+def _build_demo_echarts_option(is_dark: bool = False) -> dict:
+    """Build a valid ECharts demo option adapting text/grid colors to theme."""
+    fg = "#e6e6e6" if is_dark else "#262626"
+    sub = "#a6a6a6" if is_dark else "#666666"
+    line_c = "rgba(255,255,255,0.14)" if is_dark else "rgba(0,0,0,0.10)"
+    accent = "#2bd6e0" if is_dark else "#009faa"
+    return {
+        "title": {
+            "text": "Liber 组件月度示例趋势",
+            "left": "center",
+            "textStyle": {"color": fg, "fontSize": 14},
+        },
+        "tooltip": {"trigger": "axis"},
+        "grid": {"left": 48, "right": 24, "top": 48, "bottom": 36},
+        "xAxis": {
+            "type": "category",
+            "data": ["M3", "M4", "M5", "M6", "M7", "M8", "M9"],
+            "axisLabel": {"color": sub},
+            "axisLine": {"lineStyle": {"color": line_c}},
+        },
+        "yAxis": {
+            "type": "value",
+            "axisLabel": {"color": sub},
+            "splitLine": {"lineStyle": {"color": line_c}},
+        },
+        "series": [
+            {
+                "name": "回归用例",
+                "type": "bar",
+                "data": [52, 70, 90, 103, 118, 122, 134],
+                "itemStyle": {"color": accent, "borderRadius": [4, 4, 0, 0]},
+            }
+        ],
+    }
+
+
 def _preview_echarts_chart(parent=None) -> QWidget:
+    from qfluentwidgets import isDarkThemeMode
+
     try:
         from qfluentwidgets.components.charts import ChartManager, EChartsWidget
-        from qfluentwidgets.components.charts.echarts_widget import WEBENGINE_AVAILABLE
+        from qfluentwidgets.components.charts import echarts_widget as _ec_mod
+        webengine_ok = bool(getattr(_ec_mod, "WEBENGINE_AVAILABLE", False))
     except Exception as exc:
         return build_dependency_fallback(
             "图表依赖不可用",
@@ -677,16 +716,17 @@ def _preview_echarts_chart(parent=None) -> QWidget:
     )
     mgr = ChartManager()
     status_badge = StatusBadge(
-        "WebEngine 可用" if WEBENGINE_AVAILABLE else "缺少 WebEngine（已降级）",
-        level=StatusLevel.SUCCESS if WEBENGINE_AVAILABLE else StatusLevel.WARNING,
+        "WebEngine 可用" if webengine_ok else "缺少 WebEngine（已降级）",
+        level=StatusLevel.SUCCESS if webengine_ok else StatusLevel.WARNING,
         parent=outer,
         showDot=True,
     )
     lay.addWidget(status_badge)
 
-    # In offscreen mode avoid spawning Chromium process; offer explicit info & ChartManager preview
-    is_offscreen = os.environ.get("QT_QPA_PLATFORM", "").lower() == "offscreen"
-    if not WEBENGINE_AVAILABLE:
+    outer._cleaned = False
+    outer._chart_manager = mgr
+
+    if not webengine_ok:
         lay.addWidget(
             build_dependency_fallback(
                 "未检测到 PySide6-WebEngine",
@@ -697,6 +737,8 @@ def _preview_echarts_chart(parent=None) -> QWidget:
         )
         return outer
 
+    # In offscreen mode avoid spawning Chromium process automatically; offer manual mount button
+    is_offscreen = os.environ.get("QT_QPA_PLATFORM", "").lower() == "offscreen"
     info = QLabel(
         "当前运行于离屏环境，已跳过 Chromium 子进程挂载以保证稳定与秒开；桌面环境下点击下方按钮可挂载真实 EChartsWidget。"
         if is_offscreen
@@ -711,30 +753,75 @@ def _preview_echarts_chart(parent=None) -> QWidget:
 
     mounted = {"chart": None}
 
-    def _mount_real():
-        if mounted["chart"] is not None:
+    def _apply_theme_to_chart(*_args):
+        if outer._cleaned or mounted["chart"] is None:
             return
         try:
-            chart = EChartsWidget(outer)
-            chart.setMinimumHeight(260)
-            mgr.register_chart("gallery_demo", chart)
-            holder.addWidget(chart)
-            mounted["chart"] = chart
-            info.setText("已挂载 EChartsWidget 并注册到 ChartManager。")
-        except Exception as exc:
-            info.setText(f"挂载 EChartsWidget 失败：{exc}")
+            opt = _build_demo_echarts_option(isDarkThemeMode())
+            mgr.update_chart("gallery_demo", opt)
+        except Exception:
+            pass
 
     btn = PushButton("挂载真实 EChartsWidget", outer)
+
+    def _mount_real():
+        if outer._cleaned or mounted["chart"] is not None:
+            return
+        chart = None
+        try:
+            chart = EChartsWidget(outer)
+            chart.setMinimumHeight(300)
+            config = _build_demo_echarts_option(isDarkThemeMode())
+            mgr.register_chart("gallery_demo", chart, config)
+            chart.setOption(config)
+            holder.addWidget(chart)
+            mounted["chart"] = chart
+            btn.setEnabled(False)
+            btn.setText("已挂载 EChartsWidget")
+            info.setText("已挂载 EChartsWidget、注册到 ChartManager 并应用示例配置。")
+        except Exception as exc:
+            if chart is not None:
+                try:
+                    mgr.unregister_chart("gallery_demo")
+                except Exception:
+                    pass
+                try:
+                    chart.close()
+                    chart.deleteLater()
+                except Exception:
+                    pass
+            info.setText(f"挂载 EChartsWidget 失败：{exc}")
+
     btn.clicked.connect(_mount_real)
     lay.addWidget(btn)
+    designTokens.subscribe(outer, _apply_theme_to_chart)
+
+    outer._mount_real = _mount_real
+    outer._mount_button = btn
+    outer._info_label = info
+    outer._mounted_state = mounted
 
     def _cleanup():
-        if mounted["chart"] is not None:
+        if outer._cleaned:
+            return
+        outer._cleaned = True
+        chart = mounted["chart"]
+        mounted["chart"] = None
+        try:
+            mgr.unregister_chart("gallery_demo")
+            mgr.clear_all()
+        except Exception:
+            pass
+        if chart is not None:
             try:
-                mgr.unregister_chart("gallery_demo")
+                holder.removeWidget(chart)
             except Exception:
                 pass
-            mounted["chart"] = None
+            try:
+                chart.close()
+                chart.deleteLater()
+            except Exception:
+                pass
 
     outer.cleanup = _cleanup
     return outer
