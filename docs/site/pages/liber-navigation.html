@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>导航（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="顶部水平导航栏轻量模式与响应式文字折叠。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 导航（M3–M9 扩展）, 窗口与导航, TopNavigationBar 轻量模式">
+  <meta name="description" content="顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 导航（M3–M9 扩展）, 窗口与导航, TopNavigationBar 轻量模式, TopNavigationFluentWindow, MenuBar / MenuBarItem">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-navigation.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="导航（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="顶部水平导航栏轻量模式与响应式文字折叠。">
+  <meta property="og:description" content="顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-navigation.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="导航（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="顶部水平导航栏轻量模式与响应式文字折叠。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"顶部水平导航栏轻量模式与响应式文字折叠。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-navigation.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-navigation.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -100,8 +100,10 @@
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html" aria-current="page" class="is-active">导航（M3–M9 扩展）</a></li>
 <li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
 <li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
 <li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
 <li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
 <li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
 <li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
@@ -110,7 +112,7 @@
     <main class="seo-article">
       <p class="seo-muted">窗口与导航</p>
       <h1>导航（M3–M9 扩展）</h1>
-      <p>顶部水平导航栏轻量模式与响应式文字折叠。</p>
+      <p>顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。</p>
       <p class="seo-muted">模块：<code>examples.liber_gallery.catalog</code></p>
       <pre class="seo-code"><code>python examples/liber_gallery/main.py  # 分类：导航</code></pre>
       <blockquote class="seo-callout">本页收录的 M1–M9 新增/增强能力位于 <code>PySide6</code> 源码分支（尚未发布至 PyPI <code>1.11.3.post1</code>）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。</blockquote>
@@ -132,6 +134,28 @@ nav.addItem(&quot;home&quot;, FluentIcon.HOME, &quot;概览&quot;)
 nav.addItem(&quot;data&quot;, FluentIcon.DOCUMENT, &quot;数据&quot;)
 nav.addItem(&quot;scene&quot;, FluentIcon.VIEW, &quot;场景&quot;)
 nav.setCurrentItem(&quot;home&quot;)</code></pre>
+</section>
+      <section id="top-navigation-window" class="seo-widget">
+<h3>TopNavigationFluentWindow</h3>
+<p>集成 TopNavigationBar 的顶部水平导航主窗口，同时内嵌展示 card 与 light 两种风格对比及独立窗口启动按钮。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TopNavigationFluentWindow</code></td></tr><tr><th>构造签名</th><td><code>TopNavigationFluentWindow(parent=None, showReturnButton=False)</code></td></tr><tr><th>常用方法</th><td>addSubInterface(interface, icon, text, position=...)</td></tr><tr><th>常用信号</th><td>继承 FluentWindow</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QWidget
+from qfluentwidgets import TopNavigationFluentWindow, FluentIcon
+
+win = TopNavigationFluentWindow()
+page = QWidget()
+page.setObjectName(&quot;homePage&quot;)
+win.addSubInterface(page, FluentIcon.HOME, &quot;首页&quot;)</code></pre>
+</section>
+      <section id="menu-bar" class="seo-widget">
+<h3>MenuBar / MenuBarItem</h3>
+<p>遵循 Fluent Design 的应用级顶部菜单栏，配合 RoundMenu 呈现文件、编辑、视图等下拉菜单。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MenuBar, MenuBarItem</code></td></tr><tr><th>构造签名</th><td><code>MenuBar(parent=None) / MenuBarItem(text, menu=None, parent=None)</code></td></tr><tr><th>常用方法</th><td>addMenu(text, icon=None), addAction(action), addCheckableMenu(...)</td></tr><tr><th>常用信号</th><td>动作通过 RoundMenu / QAction triggered 触发</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MenuBar, Action, FluentIcon
+
+bar = MenuBar()
+file_menu = bar.addMenu(&quot;文件(&amp;F)&quot;, FluentIcon.FOLDER)
+file_menu.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./liber-data.html">上一页：数据（M3–M9 扩展）</a></div>

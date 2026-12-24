@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="原生流式 AI 助手面板、工具调用、Diff、审批与引用。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, AI（M3–M9 扩展）, 聊天与 AI, AssistantPanel（模拟流式）, ToolCallCard / DiffView / ApprovalCard / CitationView">
+  <meta name="description" content="原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, AI（M3–M9 扩展）, 聊天与 AI, AssistantPanel（模拟流式）, ToolCallCard / DiffView / ApprovalCard / CitationView, StreamingChatView (WebEngine), ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-ai.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="AI（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="原生流式 AI 助手面板、工具调用、Diff、审批与引用。">
+  <meta property="og:description" content="原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-ai.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="原生流式 AI 助手面板、工具调用、Diff、审批与引用。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"原生流式 AI 助手面板、工具调用、Diff、审批与引用。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-ai.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI（M3–M9 扩展） | PySide6-Fluent-Widgets-Liber 文档","description":"原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/liber-ai.html","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -100,8 +100,10 @@
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
 <li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
 <li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
 <li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
 <li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
 <li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
 <li><a href="./liber-ai.html" aria-current="page" class="is-active">AI（M3–M9 扩展）</a></li>
@@ -110,7 +112,7 @@
     <main class="seo-article">
       <p class="seo-muted">聊天与 AI</p>
       <h1>AI（M3–M9 扩展）</h1>
-      <p>原生流式 AI 助手面板、工具调用、Diff、审批与引用。</p>
+      <p>原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。</p>
       <p class="seo-muted">模块：<code>examples.liber_gallery.catalog</code></p>
       <pre class="seo-code"><code>python examples/liber_gallery/main.py  # 分类：AI</code></pre>
       <blockquote class="seo-callout">本页收录的 M1–M9 新增/增强能力位于 <code>PySide6</code> 源码分支（尚未发布至 PyPI <code>1.11.3.post1</code>）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。</blockquote>
@@ -155,6 +157,28 @@ diff_text = (
 diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
 approval = ApprovalCard(&quot;应用补丁&quot;, &quot;将修改 1 个文件&quot;, diff=diff_text)
 cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
+</section>
+      <section id="chat-streaming-web" class="seo-widget">
+<h3>StreamingChatView (WebEngine)</h3>
+<p>基于 QtWebEngine 的流式对话视图（Markdown / KaTeX / 代码高亮），在离屏或无 WebEngine 环境安全降级/手动挂载。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.chat_web import StreamingChatView</code></td></tr><tr><th>构造签名</th><td><code>StreamingChatView(parent=None)</code></td></tr><tr><th>常用方法</th><td>appendMessage(...), beginStream(...), appendStream(...), endStream(...), clear()</td></tr><tr><th>常用信号</th><td>actionRequested, copyRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QWidget, QVBoxLayout
+from qfluentwidgets.components.chat_web import StreamingChatView
+
+host = QWidget()
+view = StreamingChatView(host)
+QVBoxLayout(host).addWidget(view)
+view.appendMessage(&quot;user&quot;, &quot;你好&quot;)</code></pre>
+</section>
+      <section id="chat-native" class="seo-widget">
+<h3>ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble</h3>
+<p>纯 Qt 原生对话组件家族（零 WebEngine 依赖）：多轮消息流、消息气泡与语法代码块。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatRole</code></td></tr><tr><th>构造签名</th><td><code>ChatConversationView(parent=None) / CodeBlockWidget(language=&#39;&#39;, code=&#39;&#39;, parent=None) / ChatBubble(role, parent=None)</code></td></tr><tr><th>常用方法</th><td>addMessage(role, text_or_segments, avatar=None, show_actions=False)</td></tr><tr><th>常用信号</th><td>代码块复制与动作回调</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ChatConversationView, ChatRole
+
+conv = ChatConversationView()
+conv.addMessage(ChatRole.USER, &quot;你好，演示原生对话&quot;)
+conv.addMessage(ChatRole.ASSISTANT, &quot;已渲染纯 Qt 对话消息。&quot;)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./liber-charts.html">上一页：图表（M3–M9 扩展）</a></div>

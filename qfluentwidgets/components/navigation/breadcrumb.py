@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt, Signal, QRectF, Property, QPoint, QEvent
 from PySide6.QtGui import QPainter, QFont, QHoverEvent, QAction
 from PySide6.QtWidgets import QWidget, QApplication
 
-from ...common.font import setFont
+from ...common.font import fontPixelSize, setFont
 from ...common.icon import FluentIcon
 from ...common.style_sheet import isDarkTheme
 from ...components.widgets.menu import RoundMenu, MenuAnimationType
@@ -82,12 +82,13 @@ class BreadcrumbItem(BreadcrumbWidget):
         self.text = text
 
         rect = self.fontMetrics().boundingRect(text)
-        w = rect.width() + math.ceil(self.font().pixelSize() / 10)
+        px = fontPixelSize(self.font(), self)
+        w = rect.width() + math.ceil(px / 10)
         if not self.isRoot():
             w += self.spacing * 2
 
-        self.setFixedWidth(w)
-        self.setFixedHeight(rect.height())
+        self.setFixedWidth(max(1, w))
+        self.setFixedHeight(max(1, rect.height()))
         self.update()
 
     def isRoot(self):
@@ -113,7 +114,8 @@ class BreadcrumbItem(BreadcrumbWidget):
         # draw seperator
         sw = self.spacing * 2
         if not self.isRoot():
-            iw = self.font().pixelSize() / 14 * 8
+            px = fontPixelSize(self.font(), self)
+            iw = max(1.0, px / 14.0 * 8.0)
             rect = QRectF((sw - iw) / 2, (self.height() - iw) / 2 + 1, iw, iw)
 
             painter.setOpacity(0.61)
@@ -304,7 +306,8 @@ class BreadcrumbBar(QWidget):
     def setFont(self, font: QFont):
         super().setFont(font)
 
-        s = int(font.pixelSize() / 14 * 16)
+        px = fontPixelSize(font, self)
+        s = max(1, int(px / 14.0 * 16.0))
         self.elideButton.setFixedSize(s, s)
 
         for item in self.items:

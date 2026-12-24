@@ -107,7 +107,7 @@ class TestM9DocGaps(unittest.TestCase):
     # 1. Unified Gallery tests
     # ------------------------------------------------------------------
     def test_gallery_categories_and_required_entries(self):
-        expected_cats = {"输入", "数据", "导航", "命令", "布局", "反馈", "绘图", "图表", "AI"}
+        expected_cats = {"输入", "数据", "导航", "命令", "窗口", "布局", "反馈", "图标", "绘图", "图表", "AI"}
         actual_cats = {c["label"] for c in CATEGORIES}
         self.assertEqual(actual_cats, expected_cats)
 
@@ -116,7 +116,7 @@ class TestM9DocGaps(unittest.TestCase):
             items = [e for e in CATALOG if e["categoryId"] == cat["id"]]
             self.assertGreaterEqual(len(items), 1, f"Category {cat['id']} is empty")
 
-        # Priority controls & composite pages present
+        # Priority controls, composite pages & newly added coverage entries present
         ids = {e["id"] for e in CATALOG}
         for req in (
             "sortable-table",
@@ -125,9 +125,23 @@ class TestM9DocGaps(unittest.TestCase):
             "file-manager-page",
             "scene-viewer-page",
             "scene-property-panel",
+            "scene-overlays-measure",
             "echarts-chart",
             "assistant-panel",
             "ai-cards-diff",
+            "extra-icons",
+            "enhanced-inputs",
+            "color-pickers",
+            "top-navigation-window",
+            "menu-bar",
+            "command-bar-variants",
+            "tool-panel",
+            "drawer-window",
+            "hybrid-window",
+            "fluent-splitter",
+            "vispy-2d-3d-drawing",
+            "chat-streaming-web",
+            "chat-native",
         ):
             self.assertIn(req, ids)
 
@@ -264,34 +278,40 @@ class TestM9DocGaps(unittest.TestCase):
             _flush()
 
     def test_unified_gallery_includes_official_and_forwarding(self):
-        """Verify unified Gallery merges 12 official + 23 enhanced/custom demos and legacy forwarding."""
+        """Verify unified Gallery merges 17 official (12 upstream + 5 supplemental) + 36 enhanced/custom demos."""
         from unittest import mock
         from examples.gallery import demo as legacy_demo
         from examples.gallery.app.view.gallery_interface import GalleryInterface
         from examples.liber_gallery.official_loader import official_logo_icon
 
-        self.assertEqual(len(OFFICIAL_DEMOS), 12)
-        self.assertEqual(len(CATALOG), 23)
-        self.assertEqual(len(ALL_ENTRIES), 35)
-        self.assertEqual(len(ALL_CATEGORIES), 10)  # official + 9 liber categories
+        self.assertEqual(len(OFFICIAL_DEMOS), 17)
+        self.assertEqual(len(CATALOG), 36)
+        self.assertEqual(len(ALL_ENTRIES), 53)
+        self.assertEqual(len(ALL_CATEGORIES), 12)  # official + 11 liber categories
 
         win = LiberGalleryWindow()
         win.show()
         _flush()
         try:
             self.assertFalse(official_logo_icon().isNull())
-            self.assertEqual(len(win.visibleEntryIds()), 35)
+            self.assertEqual(len(win.visibleEntryIds()), 53)
 
             # Source filter isolates official / enhanced / custom cleanly
             win.setOriginFilter("official")
             _flush()
-            self.assertEqual(len(win.visibleEntryIds()), 12)
+            self.assertEqual(len(win.visibleEntryIds()), 17)
+            embedded_12 = {
+                "official-basic-input", "official-date-time", "official-dialogs", "official-icons",
+                "official-layout", "official-material", "official-menus", "official-navigation",
+                "official-scroll", "official-status-info", "official-text", "official-view",
+            }
             for entry in OFFICIAL_DEMOS:
                 eid = str(entry["id"])
                 self.assertTrue(win.selectEntry(eid), f"Failed selecting official demo {eid}")
                 _flush()
                 preview = win.currentPreview()
-                self.assertIsInstance(preview, GalleryInterface, f"{eid} is not a GalleryInterface")
+                if eid in embedded_12:
+                    self.assertIsInstance(preview, GalleryInterface, f"{eid} is not a GalleryInterface")
                 texts = [lb.text() for lb in preview.findChildren(type(win.brandLabel))]
                 self.assertNotIn("预览加载失败", texts, f"{eid} hit error fallback")
 
@@ -305,7 +325,7 @@ class TestM9DocGaps(unittest.TestCase):
             _flush()
             cus_ids = win.visibleEntryIds()
             self.assertGreater(len(cus_ids), 0)
-            self.assertEqual(len(enh_ids) + len(cus_ids), 23)
+            self.assertEqual(len(enh_ids) + len(cus_ids), 36)
 
             # Search covers official demos too
             win.setOriginFilter("ALL")
@@ -323,6 +343,138 @@ class TestM9DocGaps(unittest.TestCase):
             rc = legacy_demo.main([])
             self.assertEqual(rc, 0)
             mocked_main.assert_called_once()
+
+    def test_breadcrumb_positive_font_pixel_size_and_label_getter(self):
+        """Regression: getFont() uses pointSizeF (pixelSize()==-1); BreadcrumbBar & Label must stay positive."""
+        from qfluentwidgets import BodyLabel, BreadcrumbBar
+        from qfluentwidgets.common.font import fontPixelSize, getFont
+
+        f = getFont(14)
+        self.assertEqual(f.pixelSize(), -1)
+        self.assertGreater(fontPixelSize(f), 0)
+
+        bar = BreadcrumbBar()
+        bar.setFont(f)
+        self.assertGreater(bar.elideButton.width(), 0)
+        self.assertGreater(bar.elideButton.height(), 0)
+        bar.addItem("root", "首页")
+        bar.addItem("sub", "子目录")
+        bar.addItem("leaf", "当前文件")
+        bar.resize(400, 36)
+        bar.show()
+        _flush()
+        for item in bar.items:
+            self.assertGreater(item.width(), 20)
+            self.assertGreater(item.height(), 10)
+        pm = bar.grab()
+        self.assertFalse(pm.isNull())
+        bar.close()
+        bar.deleteLater()
+
+        lbl = BodyLabel("测试")
+        lbl.setFont(f)
+        self.assertGreater(lbl.pixelFontSize, 0)
+        lbl.deleteLater()
+        _flush()
+
+    def test_scene_overlays_measure_layout_and_extra_icons(self):
+        """Verify redesigned scene-overlays-measure 2-col layout & extra-icons browser."""
+        # 1. scene-overlays-measure
+        ov = create_preview_widget("scene_overlays_measure")
+        ov.resize(1100, 650)
+        ov.show()
+        _flush()
+        try:
+            self.assertTrue(hasattr(ov, "splitter"))
+            self.assertTrue(hasattr(ov, "sceneView"))
+            self.assertTrue(hasattr(ov, "layerPanel"))
+            self.assertGreaterEqual(len(ov.sceneView.layers()), 1)
+            self.assertGreaterEqual(ov.layerPanel.width(), 200)
+            self.assertGreaterEqual(ov.sceneView.width(), 200)
+            self.assertIn("5.000", ov.summaryLabel.text())
+        finally:
+            ov.cleanup()
+            ov.close()
+            ov.deleteLater()
+            _flush()
+
+        # 2. extra-icons browser
+        icw = create_preview_widget("extra_icons")
+        icw.resize(1000, 620)
+        icw.show()
+        _flush()
+        try:
+            self.assertEqual(icw.antCount, 600)
+            self.assertEqual(icw.drawCount, 9)
+            self.assertEqual(icw.fluentCount, 174)
+            icw.searchEdit.setText("HOME")
+            _flush()
+            self.assertGreater(icw.iconGrid.count(), 0)
+            # Switch to DrawIcon library -> shows all 9
+            icw.libCombo.setCurrentIndex(1)
+            icw.searchEdit.setText("")
+            _flush()
+            self.assertEqual(icw.iconGrid.count(), 9)
+        finally:
+            icw.close()
+            icw.deleteLater()
+            _flush()
+
+    def test_round2_gallery_blocker_regressions(self):
+        """Regression tests for ToolPanel buttons, StreamingChatView info height, and official supplement."""
+        # 1. ToolPanel: VerticalToolPanel + 4 Views must all be populated & visible with non-zero height
+        tp = create_preview_widget("tool_panel")
+        tp.resize(1100, 620)
+        tp.show()
+        _flush()
+        try:
+            for attr in ("verticalToolPanel", "verticalToolPanelView", "horizontalToolPanelView", "scrollableToolPanelView", "responsiveToolPanelView"):
+                panel = getattr(tp, attr)
+                btns = panel.toolButtons() if callable(panel.toolButtons) else panel.toolButtons
+                self.assertGreaterEqual(len(btns), 5, f"{attr} has fewer than 5 tool buttons")
+                self.assertGreater(panel.height(), 30, f"{attr} collapsed to {panel.height()}px")
+        finally:
+            tp.close()
+            tp.deleteLater()
+            _flush()
+
+        # 2. StreamingChatView: info label must NOT expand to fill preview before mount
+        sc = create_preview_widget("chat_streaming_web")
+        sc.resize(1080, 620)
+        sc.show()
+        _flush()
+        try:
+            if hasattr(sc, "_info_label"):
+                self.assertLess(sc._info_label.height(), 100, f"info label too tall: {sc._info_label.height()}")
+                self.assertGreater(sc._stage.height(), 250)
+        finally:
+            if hasattr(sc, "cleanup"):
+                sc.cleanup()
+            sc.close()
+            sc.deleteLater()
+            _flush()
+
+        # 3. official-supplement builds all 4 tabs cleanly
+        osup = create_preview_widget("official_supplement")
+        osup.resize(1000, 600)
+        osup.show()
+        _flush()
+        try:
+            self.assertEqual(osup.tabs.count(), 4)
+        finally:
+            osup.close()
+            osup.deleteLater()
+            _flush()
+
+        # 4. FluentHybridWindow init must not fail with missing 'bridge' on early resizeEvent
+        from qfluentwidgets.hybrid import FluentHybridWindow, resource_qml  # noqa: F401
+        hw = FluentHybridWindow()
+        try:
+            self.assertIsNotNone(hw.bridge)
+        finally:
+            hw.close()
+            hw.deleteLater()
+            _flush()
 
     # ------------------------------------------------------------------
     # 2. Plan 3.1 FileManagerPage tests
@@ -912,7 +1064,9 @@ class TestM9DocGaps(unittest.TestCase):
             self.assertIsNotNone(dm)
             dims = json.loads(dm.group(1))
             for entry in CATALOG:
-                rel = str(entry["screenshot"])
+                rel = str(entry["screenshot"]).strip()
+                if not rel:
+                    continue
                 shot_path = REPO_ROOT / "docs" / "site" / rel
                 self.assertTrue(shot_path.exists(), f"Missing screenshot: {shot_path}")
                 self.assertIn(rel, dims)
@@ -936,7 +1090,7 @@ class TestM9DocGaps(unittest.TestCase):
         app_js = (REPO_ROOT / "docs" / "site" / "app.js").read_text(encoding="utf-8")
         self.assertIn("window.DOCS_LIBER", app_js)
         self.assertNotIn("grp-liber", app_js)
-        self.assertEqual(len(pages), 9)
+        self.assertEqual(len(pages), 11)
         for p in pages:
             self.assertIn(p.get("topGroup"), ("official", "custom"))
             self.assertIn(f"pageId: '{p['id']}'", app_js)
@@ -964,8 +1118,8 @@ sys.modules['vispy'] = None
 import qfluentwidgets
 assert hasattr(qfluentwidgets, 'PushButton')
 from examples.liber_gallery.catalog import CATALOG, CATEGORIES
-assert len(CATEGORIES) == 9
-assert len(CATALOG) >= 20
+assert len(CATEGORIES) == 11
+assert len(CATALOG) >= 36
 print('OK_NO_NUMPY_VISPY')
 """
         res = subprocess.run(

@@ -1,7 +1,7 @@
 # coding: utf-8
-from typing import List
+from typing import List, Optional
 from PySide6.QtGui import QFont
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QApplication, QWidget
 
 from .config import qconfig
 
@@ -61,6 +61,42 @@ def getFont(fontSize=14, weight=QFont.Normal):
     font.setPointSizeF(max(1.0, float(fontSize) * 72.0 / 96.0))
     font.setWeight(weight)
     return font
+
+
+def fontPixelSize(font: QFont, widget: Optional[QWidget] = None, default: int = 14) -> int:
+    """Return a strictly positive pixel font size for both pixel- and point-sized fonts.
+
+    Falls back to ``pointSizeF() * logicalDpiY / 72`` when ``font.pixelSize() <= 0``
+    (which is always the case for fonts created via ``getFont()`` / ``setPointSizeF()``).
+    """
+    px = font.pixelSize()
+    if px > 0:
+        return px
+
+    pt = font.pointSizeF()
+    if pt <= 0:
+        pt = float(font.pointSize())
+
+    if pt > 0:
+        dpi = 96.0
+        if widget is not None:
+            try:
+                wdpi = float(widget.logicalDpiY())
+                if wdpi > 0:
+                    dpi = wdpi
+            except Exception:
+                pass
+        else:
+            app = QApplication.instance()
+            if app is not None:
+                screen = app.primaryScreen()
+                if screen is not None:
+                    sdpi = float(screen.logicalDotsPerInchY())
+                    if sdpi > 0:
+                        dpi = sdpi
+        return max(1, int(round(pt * dpi / 72.0)))
+
+    return max(1, int(default))
 
 
 def fontStyleSheet(font: QFont):

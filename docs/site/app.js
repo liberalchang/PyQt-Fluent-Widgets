@@ -89,6 +89,7 @@
         { pageId: 'liber-navigation', label: '顶部导航轻量模式 (M2)', tag: 'enhanced' },
         { pageId: 'drawer-window', label: '抽屉窗口', tag: 'custom' },
         { pageId: 'hybrid-window', label: 'QML Hybrid 混合窗口', tag: 'custom' },
+        { pageId: 'liber-windows', label: '窗口扩展 (Gallery 同步)', tag: 'custom' },
         { pageId: 'navigation-widgets', label: '导航组件' },
         { pageId: 'menu-bar', label: '菜单栏', tag: 'custom' },
         { pageId: 'command-bar', label: '命令栏', tag: 'enhanced' },
@@ -163,7 +164,8 @@
       topGroup: 'official',
       items: [
         { pageId: 'common-utils', label: '主题 / 配置 / 路由' },
-        { pageId: 'extra-icons', label: 'AntDesignIcon 与 DrawIcon', tag: 'custom' }
+        { pageId: 'extra-icons', label: 'AntDesignIcon 与 DrawIcon', tag: 'custom' },
+        { pageId: 'liber-icons', label: '图标库浏览器 (Gallery 同步)', tag: 'custom' }
       ]
     }
   ];
