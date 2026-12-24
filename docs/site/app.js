@@ -65,6 +65,7 @@
         { pageId: 'combos', label: '下拉框' },
         { pageId: 'sliders', label: '滑动条与数值', tag: 'enhanced' },
         { pageId: 'text-inputs', label: '文本与标签输入', tag: 'enhanced' },
+        { pageId: 'liber-input', label: '扩展输入 (M3/M8)', tag: 'custom' },
         { pageId: 'labels-icons', label: '标签与图标' }
       ]
     },
@@ -74,6 +75,7 @@
       topGroup: 'official',
       items: [
         { pageId: 'cards-layout', label: '卡片与布局' },
+        { pageId: 'liber-layout', label: '自适应与停靠布局 (M5)', tag: 'custom' },
         { pageId: 'splitter', label: '分割器', tag: 'custom' }
       ]
     },
@@ -84,11 +86,13 @@
       items: [
         { pageId: 'windows', label: 'Fluent 窗口' },
         { pageId: 'top-navigation', label: '顶部导航', tag: 'custom' },
+        { pageId: 'liber-navigation', label: '顶部导航轻量模式 (M2)', tag: 'enhanced' },
         { pageId: 'drawer-window', label: '抽屉窗口', tag: 'custom' },
         { pageId: 'hybrid-window', label: 'QML Hybrid 混合窗口', tag: 'custom' },
         { pageId: 'navigation-widgets', label: '导航组件' },
         { pageId: 'menu-bar', label: '菜单栏', tag: 'custom' },
         { pageId: 'command-bar', label: '命令栏', tag: 'enhanced' },
+        { pageId: 'liber-command', label: '命令体系 (M6)', tag: 'enhanced' },
         { pageId: 'tool-panel', label: '工具面板', tag: 'custom' }
       ]
     },
@@ -98,16 +102,18 @@
       topGroup: 'official',
       items: [
         { pageId: 'feedback', label: '消息条与徽标' },
+        { pageId: 'liber-feedback', label: '状态视图与骨架屏 (M3)', tag: 'custom' },
         { pageId: 'flyout-menu', label: '提示 / 浮出 / 菜单' },
         { pageId: 'progress', label: '进度指示' }
       ]
     },
     {
       id: 'grp-data',
-      title: '数据视图与滚动',
+      title: '数据视图、表格与表单',
       topGroup: 'official',
       items: [
         { pageId: 'data-views', label: '列表 / 树 / 表格', tag: 'enhanced' },
+        { pageId: 'liber-data', label: '数据网格 / 属性 / 表单 (M4)', tag: 'enhanced' },
         { pageId: 'tabs-scroll', label: '标签页 / 翻页 / 滚动' }
       ]
     },
@@ -136,16 +142,19 @@
       topGroup: 'custom',
       items: [
         { pageId: 'vispy', label: 'Vispy 2D/3D 与绘图', tag: 'custom' },
-        { pageId: 'echarts', label: 'ECharts 图表', tag: 'custom' }
+        { pageId: 'liber-drawing', label: '多格式三维场景 (M7/M9)', tag: 'custom' },
+        { pageId: 'echarts', label: 'ECharts 图表', tag: 'custom' },
+        { pageId: 'liber-charts', label: 'ECharts 管理与降级', tag: 'custom' }
       ]
     },
     {
       id: 'grp-chat',
-      title: '聊天',
+      title: '聊天与 AI',
       topGroup: 'custom',
       items: [
         { pageId: 'chat-streaming', label: '流式对话 (WebEngine)', tag: 'custom' },
-        { pageId: 'chat-native', label: '原生对话 (Qt)', tag: 'custom' }
+        { pageId: 'chat-native', label: '原生对话 (Qt)', tag: 'custom' },
+        { pageId: 'liber-ai', label: 'AI 助手与卡片 (M8)', tag: 'custom' }
       ]
     },
     {
@@ -155,23 +164,6 @@
       items: [
         { pageId: 'common-utils', label: '主题 / 配置 / 路由' },
         { pageId: 'extra-icons', label: 'AntDesignIcon 与 DrawIcon', tag: 'custom' }
-      ]
-    },
-    {
-      id: 'grp-liber',
-      title: 'Gallery 组件总览 (M3–M9)',
-      topGroup: 'liber',
-      items: [
-        { pageId: 'liber-gallery', label: '组件总览' },
-        { pageId: 'liber-input', label: '输入组件', tag: 'custom' },
-        { pageId: 'liber-data', label: '数据与表格', tag: 'enhanced' },
-        { pageId: 'liber-navigation', label: '导航（轻量模式）', tag: 'enhanced' },
-        { pageId: 'liber-command', label: '命令体系', tag: 'enhanced' },
-        { pageId: 'liber-layout', label: '专业布局', tag: 'custom' },
-        { pageId: 'liber-feedback', label: '状态与反馈', tag: 'custom' },
-        { pageId: 'liber-drawing', label: '三维与绘图', tag: 'custom' },
-        { pageId: 'liber-charts', label: '图表', tag: 'custom' },
-        { pageId: 'liber-ai', label: 'AI 辅助', tag: 'custom' }
       ]
     }
   ];

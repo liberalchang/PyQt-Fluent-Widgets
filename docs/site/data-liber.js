@@ -2,116 +2,17 @@
 // Do not edit manually; re-run the sync script after updating catalog.py.
 window.DOCS_LIBER = [
   {
-    "id": "liber-gallery",
-    "title": "Liber 组件总览（与 Gallery 同源）",
-    "category": "组件总览",
-    "topGroup": "liber",
-    "module": "examples.liber_gallery.catalog",
-    "importHint": "python examples/liber_gallery/main.py",
-    "origin": "custom",
-    "lead": "本分组由 `scripts/sync_liber_docs.py` 从单一元数据源 `examples/liber_gallery/catalog.py` 自动生成，与桌面 Gallery 共用组件元数据、代码示例和实拍截图。",
-    "callout": {
-      "type": "warn",
-      "text": "本分组收录的 M1–M9 新增组件与统一 Gallery 当前位于 `PySide6` 源码分支，尚未发布至 PyPI `1.11.3.post1`；如需运行示例，请使用源码安装（`pip install -e .` 或 `pip install -e \".[full]\"`）。"
-    },
-    "sections": [
-      {
-        "id": "categories",
-        "heading": "9 大分类索引",
-        "paragraphs": [
-          "当前共收录 9 个分类、23 个示例（含 3 个优先改进控件与 2 张组合验证页）。"
-        ],
-        "table": {
-          "headers": [
-            "分类",
-            "示例数",
-            "说明",
-            "文档路由"
-          ],
-          "rows": [
-            [
-              "输入",
-              "4",
-              "数值、单位、路径与对话输入控件。",
-              "`#/liber-input`"
-            ],
-            [
-              "数据",
-              "5",
-              "数据管理组合页、可排序表格、数据网格、属性表与表单。",
-              "`#/liber-data`"
-            ],
-            [
-              "导航",
-              "1",
-              "顶部水平导航栏轻量模式与响应式文字折叠。",
-              "`#/liber-navigation`"
-            ],
-            [
-              "命令",
-              "2",
-              "共享 QAction 的命令栏、命令管理器与命令面板。",
-              "`#/liber-command`"
-            ],
-            [
-              "布局",
-              "3",
-              "自适应布局、列表详情与停靠面板。",
-              "`#/liber-layout`"
-            ],
-            [
-              "反馈",
-              "2",
-              "状态视图、空态、骨架屏、状态徽标、标签与状态栏。",
-              "`#/liber-feedback`"
-            ],
-            [
-              "绘图",
-              "3",
-              "三维场景查看器、图层与属性联动、视角辅助与测量。",
-              "`#/liber-drawing`"
-            ],
-            [
-              "图表",
-              "1",
-              "ECharts 可视化与图表管理器（缺依赖时优雅提示）。",
-              "`#/liber-charts`"
-            ],
-            [
-              "AI",
-              "2",
-              "原生流式 AI 助手面板、工具调用、Diff、审批与引用。",
-              "`#/liber-ai`"
-            ]
-          ]
-        }
-      },
-      {
-        "id": "launch-gallery",
-        "heading": "启动桌面 Gallery",
-        "codeBlocks": [
-          {
-            "title": "从仓库根目录启动",
-            "lang": "shell",
-            "code": "python examples/liber_gallery/main.py\n# 或\npython -m examples.liber_gallery"
-          },
-          {
-            "title": "同步元数据与截图",
-            "lang": "shell",
-            "code": "python scripts/sync_liber_docs.py --screenshots"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "liber-input",
-    "title": "输入组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "输入（M3–M9 扩展）",
+    "category": "基本输入",
+    "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：输入",
     "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "数值、单位、路径与对话输入控件。",
     "widgets": [
       {
@@ -132,8 +33,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/number-box.png",
-            "alt": "NumberBox Gallery 实拍预览",
-            "caption": "NumberBox（Liber Gallery 离屏渲染）"
+            "alt": "NumberBox 统一桌面 Gallery 预览",
+            "caption": "NumberBox（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -155,8 +56,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/unit-spin-box.png",
-            "alt": "UnitSpinBox Gallery 实拍预览",
-            "caption": "UnitSpinBox（Liber Gallery 离屏渲染）"
+            "alt": "UnitSpinBox 统一桌面 Gallery 预览",
+            "caption": "UnitSpinBox（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -178,8 +79,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/path-picker.png",
-            "alt": "PathPicker Gallery 实拍预览",
-            "caption": "PathPicker（Liber Gallery 离屏渲染）"
+            "alt": "PathPicker 统一桌面 Gallery 预览",
+            "caption": "PathPicker（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -201,8 +102,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/chat-input.png",
-            "alt": "ChatInput Gallery 实拍预览",
-            "caption": "ChatInput（Liber Gallery 离屏渲染）"
+            "alt": "ChatInput 统一桌面 Gallery 预览",
+            "caption": "ChatInput（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -210,12 +111,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-data",
-    "title": "数据组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "数据（M3–M9 扩展）",
+    "category": "数据视图、表格与表单",
+    "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：数据",
-    "origin": "custom",
+    "origin": "enhanced",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "数据管理组合页、可排序表格、数据网格、属性表与表单。",
     "widgets": [
       {
@@ -236,8 +141,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/file-manager-page.png",
-            "alt": "数据管理页（文件管理组合） Gallery 实拍预览",
-            "caption": "数据管理页（文件管理组合）（Liber Gallery 离屏渲染）"
+            "alt": "数据管理页（文件管理组合） 统一桌面 Gallery 预览",
+            "caption": "数据管理页（文件管理组合）（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -259,8 +164,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/sortable-table.png",
-            "alt": "SortableTableWidget Gallery 实拍预览",
-            "caption": "SortableTableWidget（Liber Gallery 离屏渲染）"
+            "alt": "SortableTableWidget 统一桌面 Gallery 预览",
+            "caption": "SortableTableWidget（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -282,8 +187,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/fluent-data-grid.png",
-            "alt": "FluentDataGrid Gallery 实拍预览",
-            "caption": "FluentDataGrid（Liber Gallery 离屏渲染）"
+            "alt": "FluentDataGrid 统一桌面 Gallery 预览",
+            "caption": "FluentDataGrid（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -305,8 +210,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/property-grid.png",
-            "alt": "PropertyGrid Gallery 实拍预览",
-            "caption": "PropertyGrid（Liber Gallery 离屏渲染）"
+            "alt": "PropertyGrid 统一桌面 Gallery 预览",
+            "caption": "PropertyGrid（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -328,8 +233,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/fluent-form.png",
-            "alt": "FluentForm Gallery 实拍预览",
-            "caption": "FluentForm（Liber Gallery 离屏渲染）"
+            "alt": "FluentForm 统一桌面 Gallery 预览",
+            "caption": "FluentForm（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -337,12 +242,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-navigation",
-    "title": "导航组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "导航（M3–M9 扩展）",
+    "category": "窗口与导航",
+    "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：导航",
-    "origin": "custom",
+    "origin": "enhanced",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "顶部水平导航栏轻量模式与响应式文字折叠。",
     "widgets": [
       {
@@ -363,8 +272,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/top-navigation-bar.png",
-            "alt": "TopNavigationBar 轻量模式 Gallery 实拍预览",
-            "caption": "TopNavigationBar 轻量模式（Liber Gallery 离屏渲染）"
+            "alt": "TopNavigationBar 轻量模式 统一桌面 Gallery 预览",
+            "caption": "TopNavigationBar 轻量模式（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -372,12 +281,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-command",
-    "title": "命令组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "命令（M3–M9 扩展）",
+    "category": "窗口与导航",
+    "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：命令",
-    "origin": "custom",
+    "origin": "enhanced",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "共享 QAction 的命令栏、命令管理器与命令面板。",
     "widgets": [
       {
@@ -398,8 +311,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/command-bar.png",
-            "alt": "CommandBar Gallery 实拍预览",
-            "caption": "CommandBar（Liber Gallery 离屏渲染）"
+            "alt": "CommandBar 统一桌面 Gallery 预览",
+            "caption": "CommandBar（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -421,8 +334,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/command-palette.png",
-            "alt": "CommandManager / CommandPalette Gallery 实拍预览",
-            "caption": "CommandManager / CommandPalette（Liber Gallery 离屏渲染）"
+            "alt": "CommandManager / CommandPalette 统一桌面 Gallery 预览",
+            "caption": "CommandManager / CommandPalette（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -430,12 +343,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-layout",
-    "title": "布局组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "布局（M3–M9 扩展）",
+    "category": "布局与卡片",
+    "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：布局",
     "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "自适应布局、列表详情与停靠面板。",
     "widgets": [
       {
@@ -456,8 +373,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/adaptive-layout.png",
-            "alt": "AdaptiveLayout / AdaptiveGridLayout Gallery 实拍预览",
-            "caption": "AdaptiveLayout / AdaptiveGridLayout（Liber Gallery 离屏渲染）"
+            "alt": "AdaptiveLayout / AdaptiveGridLayout 统一桌面 Gallery 预览",
+            "caption": "AdaptiveLayout / AdaptiveGridLayout（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -479,8 +396,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/list-details-view.png",
-            "alt": "ListDetailsView Gallery 实拍预览",
-            "caption": "ListDetailsView（Liber Gallery 离屏渲染）"
+            "alt": "ListDetailsView 统一桌面 Gallery 预览",
+            "caption": "ListDetailsView（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -502,8 +419,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/fluent-dock-widget.png",
-            "alt": "FluentDockWidget Gallery 实拍预览",
-            "caption": "FluentDockWidget（Liber Gallery 离屏渲染）"
+            "alt": "FluentDockWidget 统一桌面 Gallery 预览",
+            "caption": "FluentDockWidget（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -511,12 +428,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-feedback",
-    "title": "反馈组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "反馈（M3–M9 扩展）",
+    "category": "反馈与浮层",
+    "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：反馈",
     "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "状态视图、空态、骨架屏、状态徽标、标签与状态栏。",
     "widgets": [
       {
@@ -537,8 +458,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/state-feedback.png",
-            "alt": "StateView / EmptyState / Skeleton Gallery 实拍预览",
-            "caption": "StateView / EmptyState / Skeleton（Liber Gallery 离屏渲染）"
+            "alt": "StateView / EmptyState / Skeleton 统一桌面 Gallery 预览",
+            "caption": "StateView / EmptyState / Skeleton（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -560,8 +481,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/status-indicators.png",
-            "alt": "StatusBadge / Tag / StatusBar Gallery 实拍预览",
-            "caption": "StatusBadge / Tag / StatusBar（Liber Gallery 离屏渲染）"
+            "alt": "StatusBadge / Tag / StatusBar 统一桌面 Gallery 预览",
+            "caption": "StatusBadge / Tag / StatusBar（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -569,12 +490,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-drawing",
-    "title": "绘图组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "绘图（M3–M9 扩展）",
+    "category": "图表与绘图",
+    "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：绘图",
     "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "三维场景查看器、图层与属性联动、视角辅助与测量。",
     "widgets": [
       {
@@ -596,8 +521,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/scene-viewer-page.png",
-            "alt": "三维文件查看器（组合页） Gallery 实拍预览",
-            "caption": "三维文件查看器（组合页）（Liber Gallery 离屏渲染）"
+            "alt": "三维文件查看器（组合页） 统一桌面 Gallery 预览",
+            "caption": "三维文件查看器（组合页）（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -620,8 +545,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/scene-property-panel.png",
-            "alt": "ScenePropertyPanel / ScenePropertyBinder Gallery 实拍预览",
-            "caption": "ScenePropertyPanel / ScenePropertyBinder（Liber Gallery 离屏渲染）"
+            "alt": "ScenePropertyPanel / ScenePropertyBinder 统一桌面 Gallery 预览",
+            "caption": "ScenePropertyPanel / ScenePropertyBinder（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -644,8 +569,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/scene-overlays-measure.png",
-            "alt": "LayerPanel / 视角辅助 / 测量工具 Gallery 实拍预览",
-            "caption": "LayerPanel / 视角辅助 / 测量工具（Liber Gallery 离屏渲染）"
+            "alt": "LayerPanel / 视角辅助 / 测量工具 统一桌面 Gallery 预览",
+            "caption": "LayerPanel / 视角辅助 / 测量工具（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -653,12 +578,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-charts",
-    "title": "图表组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "图表（M3–M9 扩展）",
+    "category": "图表与绘图",
+    "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：图表",
     "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "ECharts 可视化与图表管理器（缺依赖时优雅提示）。",
     "widgets": [
       {
@@ -680,8 +609,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/echarts-chart.png",
-            "alt": "EChartsWidget / ChartManager Gallery 实拍预览",
-            "caption": "EChartsWidget / ChartManager（Liber Gallery 离屏渲染）"
+            "alt": "EChartsWidget / ChartManager 统一桌面 Gallery 预览",
+            "caption": "EChartsWidget / ChartManager（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }
@@ -689,12 +618,16 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-ai",
-    "title": "AI组件",
-    "category": "组件总览",
-    "topGroup": "liber",
+    "title": "AI（M3–M9 扩展）",
+    "category": "聊天与 AI",
+    "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
     "importHint": "python examples/liber_gallery/main.py  # 分类：AI",
     "origin": "custom",
+    "callout": {
+      "type": "warn",
+      "text": "本页收录的 M1–M9 新增/增强能力位于 `PySide6` 源码分支（尚未发布至 PyPI `1.11.3.post1`）；桌面演示已合并官方/增强/二开全部示例（安装包后续通过 GitHub Releases 分发）。"
+    },
     "lead": "原生流式 AI 助手面板、工具调用、Diff、审批与引用。",
     "widgets": [
       {
@@ -715,8 +648,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/assistant-panel.png",
-            "alt": "AssistantPanel（模拟流式） Gallery 实拍预览",
-            "caption": "AssistantPanel（模拟流式）（Liber Gallery 离屏渲染）"
+            "alt": "AssistantPanel（模拟流式） 统一桌面 Gallery 预览",
+            "caption": "AssistantPanel（模拟流式）（统一桌面 Gallery 离屏渲染）"
           }
         ]
       },
@@ -738,8 +671,8 @@ window.DOCS_LIBER = [
         "images": [
           {
             "src": "assets/liber/ai-cards-diff.png",
-            "alt": "ToolCallCard / DiffView / ApprovalCard / CitationView Gallery 实拍预览",
-            "caption": "ToolCallCard / DiffView / ApprovalCard / CitationView（Liber Gallery 离屏渲染）"
+            "alt": "ToolCallCard / DiffView / ApprovalCard / CitationView 统一桌面 Gallery 预览",
+            "caption": "ToolCallCard / DiffView / ApprovalCard / CitationView（统一桌面 Gallery 离屏渲染）"
           }
         ]
       }

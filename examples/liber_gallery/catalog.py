@@ -700,5 +700,341 @@ def get_catalog_by_category(category_id: str) -> List[Dict[str, object]]:
 
 
 def category_label(category_id: str) -> str:
+    if category_id == OFFICIAL_CATEGORY["id"]:
+        return OFFICIAL_CATEGORY["label"]
     info = CATEGORY_MAP.get(category_id)
     return info["label"] if info else category_id
+
+
+# ---------------- Upstream official Gallery demo pages ----------------
+OFFICIAL_CATEGORY: Dict[str, str] = {
+    "id": "official",
+    "label": "官方控件",
+    "pageId": "buttons",
+    "description": "复用 examples/gallery 的 12 个上游官方示例页（含真实 ExampleCard 交互、QRC 资源与翻译）。",
+}
+
+OFFICIAL_DEMOS: List[Dict[str, object]] = [
+    {
+        "id": "official-basic-input",
+        "title": "基础输入 (Basic Input)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方基础输入控件演示：各类按钮、复选框、单选框、下拉框、开关、滑动条与分隔按钮。",
+        "module": "examples.gallery.app.view.basic_input_interface",
+        "importPath": "from examples.gallery.app.view.basic_input_interface import BasicInputInterface",
+        "signature": "BasicInputInterface(parent=None)",
+        "methods": "addExampleCard(title, widget, sourcePath, stretch=0), scrollToCard(index)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_basic_input",
+        "screenshot": "",
+        "keywords": "official 官方 button checkbox radio combobox switch slider 输入 按钮",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.basic_input_interface import BasicInputInterface
+
+ensure_official_translators()
+page = BasicInputInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-date-time",
+        "title": "日期与时间 (Date & Time)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方日期时间演示：CalendarPicker、DatePicker、ZhDatePicker 与 TimePicker。",
+        "module": "examples.gallery.app.view.date_time_interface",
+        "importPath": "from examples.gallery.app.view.date_time_interface import DateTimeInterface",
+        "signature": "DateTimeInterface(parent=None)",
+        "methods": "addExampleCard(title, widget, sourcePath, stretch=0)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_date_time",
+        "screenshot": "",
+        "keywords": "official 官方 date time calendar picker 日期 时间 日历",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.date_time_interface import DateTimeInterface
+
+ensure_official_translators()
+page = DateTimeInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-dialogs",
+        "title": "弹窗与浮出 (Dialogs & Flyouts)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方弹窗与浮出演示：Dialog、MessageBox、自定义对话框、ColorDialog、TeachingTip 与 Flyout。",
+        "module": "examples.gallery.app.view.dialog_interface",
+        "importPath": "from examples.gallery.app.view.dialog_interface import DialogInterface",
+        "signature": "DialogInterface(parent=None)",
+        "methods": "showDialog(), showMessageDialog(), showCustomDialog(), showColorDialog()",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_dialogs",
+        "screenshot": "",
+        "keywords": "official 官方 dialog messagebox flyout teachingtip colordialog 弹窗 浮出",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.dialog_interface import DialogInterface
+
+ensure_official_translators()
+page = DialogInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-icons",
+        "title": "图标库 (Icons)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方 FluentIcon 图标浏览器，支持关键词检索与图标信息面板展示。",
+        "module": "examples.gallery.app.view.icon_interface",
+        "importPath": "from examples.gallery.app.view.icon_interface import IconInterface",
+        "signature": "IconInterface(parent=None)",
+        "methods": "addExampleCard(title, widget, sourcePath, stretch=0)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_icons",
+        "screenshot": "",
+        "keywords": "official 官方 icon fluenticon 图标 搜索",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.icon_interface import IconInterface
+
+ensure_official_translators()
+page = IconInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-layout",
+        "title": "流式布局 (Layout)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方 FlowLayout 演示：支持无动画与带缓动动画的流式换行布局。",
+        "module": "examples.gallery.app.view.layout_interface",
+        "importPath": "from examples.gallery.app.view.layout_interface import LayoutInterface",
+        "signature": "LayoutInterface(parent=None)",
+        "methods": "createWidget(animation=False)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_layout",
+        "screenshot": "",
+        "keywords": "official 官方 layout flowlayout 布局 流式",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.layout_interface import LayoutInterface
+
+ensure_official_translators()
+page = LayoutInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-material",
+        "title": "材质效果 (Material)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方 AcrylicLabel 亚克力模糊材质示例（依赖 QRC 图片资源）。",
+        "module": "examples.gallery.app.view.material_interface",
+        "importPath": "from examples.gallery.app.view.material_interface import MaterialInterface",
+        "signature": "MaterialInterface(parent=None)",
+        "methods": "onBlurRadiusChanged(radius)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_material",
+        "screenshot": "",
+        "keywords": "official 官方 material acrylic 材质 亚克力",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.material_interface import MaterialInterface
+
+ensure_official_translators()
+page = MaterialInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-menus",
+        "title": "菜单与工具栏 (Menus & Toolbars)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方菜单与命令栏演示：RoundMenu、CommandBar、CommandBarView 与头像卡片菜单。",
+        "module": "examples.gallery.app.view.menu_interface",
+        "importPath": "from examples.gallery.app.view.menu_interface import MenuInterface",
+        "signature": "MenuInterface(parent=None)",
+        "methods": "createMenu(pos), createCommandBar()",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_menus",
+        "screenshot": "",
+        "keywords": "official 官方 menu roundmenu commandbar toolbar 菜单 工具栏",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.menu_interface import MenuInterface
+
+ensure_official_translators()
+page = MenuInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-navigation",
+        "title": "导航视图 (Navigation)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方导航控件演示：BreadcrumbBar、Pivot、SegmentedWidget 与 TabBar。",
+        "module": "examples.gallery.app.view.navigation_view_interface",
+        "importPath": "from examples.gallery.app.view.navigation_view_interface import NavigationViewInterface",
+        "signature": "NavigationViewInterface(parent=None)",
+        "methods": "createBreadcrumbBar()",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_navigation",
+        "screenshot": "",
+        "keywords": "official 官方 navigation breadcrumb pivot segmented tabbar 导航",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.navigation_view_interface import NavigationViewInterface
+
+ensure_official_translators()
+page = NavigationViewInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-scroll",
+        "title": "滚动区域 (Scrolling)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方滚动演示：ScrollArea、SmoothScrollArea、SingleDirectionScrollArea 与 PipsPager。",
+        "module": "examples.gallery.app.view.scroll_interface",
+        "importPath": "from examples.gallery.app.view.scroll_interface import ScrollInterface",
+        "signature": "ScrollInterface(parent=None)",
+        "methods": "addExampleCard(title, widget, sourcePath, stretch=0)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_scroll",
+        "screenshot": "",
+        "keywords": "official 官方 scroll smooth pips pager 滚动 分页",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.scroll_interface import ScrollInterface
+
+ensure_official_translators()
+page = ScrollInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-status-info",
+        "title": "状态与信息 (Status & Info)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方状态反馈演示：ToolTip、StateToolTip、InfoBadge、InfoBar、ProgressBar 与 ProgressRing。",
+        "module": "examples.gallery.app.view.status_info_interface",
+        "importPath": "from examples.gallery.app.view.status_info_interface import StatusInfoInterface",
+        "signature": "StatusInfoInterface(parent=None)",
+        "methods": "createTopRightInfoBar(), createInfoBar(), onStateButtonClicked()",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_status_info",
+        "screenshot": "",
+        "keywords": "official 官方 status info badge infobar progress tooltip 状态 进度",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.status_info_interface import StatusInfoInterface
+
+ensure_official_translators()
+page = StatusInfoInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-text",
+        "title": "文本输入 (Text)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方文本控件演示：LineEdit、PasswordLineEdit、SearchLineEdit、SpinBox、DateEdit 与 TextEdit。",
+        "module": "examples.gallery.app.view.text_interface",
+        "importPath": "from examples.gallery.app.view.text_interface import TextInterface",
+        "signature": "TextInterface(parent=None)",
+        "methods": "addExampleCard(title, widget, sourcePath, stretch=0)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_text",
+        "screenshot": "",
+        "keywords": "official 官方 text lineedit spinbox textedit search 文本 输入",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.text_interface import TextInterface
+
+ensure_official_translators()
+page = TextInterface()
+page.show()
+""",
+    },
+    {
+        "id": "official-view",
+        "title": "数据视图 (View)",
+        "category": "官方控件",
+        "categoryId": "official",
+        "origin": "official",
+        "extraDep": "",
+        "isComposite": False,
+        "isPriority": False,
+        "summary": "上游官方列表、树形、表格与 FlipView 轮播视图演示。",
+        "module": "examples.gallery.app.view.view_interface",
+        "importPath": "from examples.gallery.app.view.view_interface import ViewInterface",
+        "signature": "ViewInterface(parent=None)",
+        "methods": "addExampleCard(title, widget, sourcePath, stretch=0)",
+        "signals": "继承 GalleryInterface / ScrollArea",
+        "previewFactory": "official_view",
+        "screenshot": "",
+        "keywords": "official 官方 view list tree table flipview 列表 树 表格",
+        "code": """from examples.liber_gallery.official_loader import ensure_official_translators
+from examples.gallery.app.view.view_interface import ViewInterface
+
+ensure_official_translators()
+page = ViewInterface()
+page.show()
+""",
+    },
+]
+
+ALL_CATEGORIES: List[Dict[str, str]] = [OFFICIAL_CATEGORY, *CATEGORIES]
+ALL_ENTRIES: List[Dict[str, object]] = [*CATALOG, *OFFICIAL_DEMOS]
+
+
+def get_any_entry(entry_id: str) -> Optional[Dict[str, object]]:
+    for item in ALL_ENTRIES:
+        if item["id"] == entry_id:
+            return item
+    return None

@@ -53,7 +53,14 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from examples.liber_gallery.catalog import CATALOG, CATEGORIES, get_catalog_entry
+from examples.liber_gallery.catalog import (
+    ALL_CATEGORIES,
+    ALL_ENTRIES,
+    CATALOG,
+    CATEGORIES,
+    OFFICIAL_DEMOS,
+    get_catalog_entry,
+)
 from examples.liber_gallery.gallery_window import LiberGalleryWindow
 from examples.liber_gallery.pages.file_manager_page import FileManagerPage
 from examples.liber_gallery.pages.scene_viewer_page import SceneViewerPage
@@ -255,6 +262,67 @@ class TestM9DocGaps(unittest.TestCase):
             win.close()
             win.deleteLater()
             _flush()
+
+    def test_unified_gallery_includes_official_and_forwarding(self):
+        """Verify unified Gallery merges 12 official + 23 enhanced/custom demos and legacy forwarding."""
+        from unittest import mock
+        from examples.gallery import demo as legacy_demo
+        from examples.gallery.app.view.gallery_interface import GalleryInterface
+        from examples.liber_gallery.official_loader import official_logo_icon
+
+        self.assertEqual(len(OFFICIAL_DEMOS), 12)
+        self.assertEqual(len(CATALOG), 23)
+        self.assertEqual(len(ALL_ENTRIES), 35)
+        self.assertEqual(len(ALL_CATEGORIES), 10)  # official + 9 liber categories
+
+        win = LiberGalleryWindow()
+        win.show()
+        _flush()
+        try:
+            self.assertFalse(official_logo_icon().isNull())
+            self.assertEqual(len(win.visibleEntryIds()), 35)
+
+            # Source filter isolates official / enhanced / custom cleanly
+            win.setOriginFilter("official")
+            _flush()
+            self.assertEqual(len(win.visibleEntryIds()), 12)
+            for entry in OFFICIAL_DEMOS:
+                eid = str(entry["id"])
+                self.assertTrue(win.selectEntry(eid), f"Failed selecting official demo {eid}")
+                _flush()
+                preview = win.currentPreview()
+                self.assertIsInstance(preview, GalleryInterface, f"{eid} is not a GalleryInterface")
+                texts = [lb.text() for lb in preview.findChildren(type(win.brandLabel))]
+                self.assertNotIn("预览加载失败", texts, f"{eid} hit error fallback")
+
+            win.setOriginFilter("enhanced")
+            _flush()
+            enh_ids = win.visibleEntryIds()
+            self.assertGreater(len(enh_ids), 0)
+            self.assertTrue(all(e["origin"] == "enhanced" for e in CATALOG if e["id"] in enh_ids))
+
+            win.setOriginFilter("custom")
+            _flush()
+            cus_ids = win.visibleEntryIds()
+            self.assertGreater(len(cus_ids), 0)
+            self.assertEqual(len(enh_ids) + len(cus_ids), 23)
+
+            # Search covers official demos too
+            win.setOriginFilter("ALL")
+            win.setSearchText("AcrylicLabel")
+            _flush()
+            self.assertIn("official-material", win.visibleEntryIds())
+        finally:
+            win.cleanup()
+            win.close()
+            win.deleteLater()
+            _flush()
+
+        # Legacy examples/gallery/demo.py forwards to unified Gallery by default
+        with mock.patch("examples.liber_gallery.main.main", return_value=0) as mocked_main:
+            rc = legacy_demo.main([])
+            self.assertEqual(rc, 0)
+            mocked_main.assert_called_once()
 
     # ------------------------------------------------------------------
     # 2. Plan 3.1 FileManagerPage tests
@@ -857,19 +925,27 @@ class TestM9DocGaps(unittest.TestCase):
             sync_liber_docs.sync_asset_dims(tmp_dims, REPO_ROOT / "docs" / "site" / "assets" / "liber")
             self.assertEqual(tmp_dims.read_text(encoding="utf-8"), dims_js)
 
-        # index.html & app.js integration check
+        # index.html & app.js integration check (merged into existing nav groups, no standalone Gallery tab)
         index_html = (REPO_ROOT / "docs" / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn('src="data-liber.js"', index_html)
-        self.assertIn('data-top-group="liber"', index_html)
+        self.assertNotIn('data-top-group="liber"', index_html)
+        self.assertNotIn('data-mobile-nav="liber"', index_html)
+        self.assertNotIn('#/liber-gallery', index_html)
+        self.assertFalse((REPO_ROOT / "docs" / "site" / "pages" / "liber-gallery.html").exists())
 
         app_js = (REPO_ROOT / "docs" / "site" / "app.js").read_text(encoding="utf-8")
         self.assertIn("window.DOCS_LIBER", app_js)
-        self.assertIn("grp-liber", app_js)
+        self.assertNotIn("grp-liber", app_js)
+        self.assertEqual(len(pages), 9)
+        for p in pages:
+            self.assertIn(p.get("topGroup"), ("official", "custom"))
+            self.assertIn(f"pageId: '{p['id']}'", app_js)
+            self.assertTrue((REPO_ROOT / "docs" / "site" / "pages" / f"{p['id']}.html").exists())
 
         # Syntax check with node when available
         node = shutil.which("node")
         if node:
-            for js_file in ("data-liber.js", "asset-dims.js", "app.js"):
+            for js_file in ("data-guides.js", "data-liber.js", "asset-dims.js", "app.js"):
                 res = subprocess.run(
                     [node, "--check", str(REPO_ROOT / "docs" / "site" / js_file)],
                     capture_output=True,

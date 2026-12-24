@@ -96,16 +96,15 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
-<li><a href="./liber-gallery.html">Liber 组件总览（与 Gallery 同源）</a></li>
-<li><a href="./liber-input.html">输入组件</a></li>
-<li><a href="./liber-data.html">数据组件</a></li>
-<li><a href="./liber-navigation.html">导航组件</a></li>
-<li><a href="./liber-command.html">命令组件</a></li>
-<li><a href="./liber-layout.html">布局组件</a></li>
-<li><a href="./liber-feedback.html">反馈组件</a></li>
-<li><a href="./liber-drawing.html">绘图组件</a></li>
-<li><a href="./liber-charts.html">图表组件</a></li>
-<li><a href="./liber-ai.html">AI组件</a></li>
+<li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
+<li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
+<li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
+<li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
+<li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
+<li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
+<li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
       </ul>
     </aside>
     <main class="seo-article">
@@ -156,22 +155,23 @@ pip install $whl
 </section>
       <section id="examples" class="seo-section">
 <h2>运行示例与验证脚本</h2>
-<p class="seo-muted">运行 Gallery 与二开示例</p>
+<p class="seo-muted">运行统一桌面 Gallery 与二开示例</p>
 <pre class="seo-code"><code>.venv\Scripts\activate
-# 统一桌面 Gallery（推荐，在仓库根目录执行）
+# 统一桌面 Gallery（合并官方/增强/二开全部演示，在仓库根目录执行）
 python examples\liber_gallery\main.py
 # 或
 python -m examples.liber_gallery
 
 # 旧入口默认转发到统一 Gallery
 python examples\gallery\demo.py
-# 旧版上游 Gallery
+# 旧版上游 Gallery（仅兼容保留）
 python examples\gallery\demo.py --legacy
 
 # 二开测试示例（详见 tests/TESTS_SUMMARY.md）
 python tests\test_sortable_table.py
 python tests\test_color_pickers.py
 python tests\test_command_bar_advanced.py</code></pre>
+<p>统一桌面 Gallery 也可通过 <code>packaging/build_gallery_installer.py</code> 本地打包为 Windows 安装包（Nuitka standalone + Inno Setup 6），安装包后续通过 GitHub Releases 分发。</p>
 </section>
       <section id="publish" class="seo-section">
 <h2>发版校验与上传 PyPI</h2>
