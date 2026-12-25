@@ -8,24 +8,44 @@ Implementation modules live under ``_data_grid/`` (M12.3):
 - ``_data_grid.proxy``: ``FluentDataGridProxyModel``
 - ``_data_grid.delegates``: header view and item delegates
 """
+from dataclasses import dataclass, field
+from datetime import date, datetime, time
+from decimal import Decimal
+from enum import Enum
+import math
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
 from PySide6.QtCore import (
     QAbstractItemModel,
+    QAbstractTableModel,
+    QDate,
+    QDateTime,
+    QEvent,
+    QItemSelection,
     QItemSelectionModel,
     QModelIndex,
+    QObject,
     QPoint,
+    QRect,
+    QRectF,
+    QSize,
+    QSortFilterProxyModel,
+    QTime,
     Qt,
     Signal,
 )
-from PySide6.QtGui import QAction, QPalette
+from PySide6.QtGui import QAction, QBrush, QColor, QFont, QIcon, QPainter, QPalette, QPen
 from PySide6.QtWidgets import (
     QAbstractItemDelegate,
     QAbstractItemView,
     QHBoxLayout,
     QHeaderView,
     QLabel,
+    QMenu,
     QStackedWidget,
+    QStyle,
+    QStyleOptionViewItem,
+    QStyledItemDelegate,
     QVBoxLayout,
     QWidget,
 )
@@ -39,12 +59,16 @@ from ...common.design_tokens import (
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon as FIF
-from .button import PushButton, TransparentToolButton
-from .line_edit import SearchLineEdit
-from .menu import CheckableMenu
+from .button import PushButton, ToolButton, TransparentToolButton
+from .check_box import CheckBoxIcon
+from .line_edit import LineEdit, SearchLineEdit
+from .menu import CheckableMenu, RoundMenu
+from .number_box import NumberBox
 from .state_view import EmptyState, StateView, ViewState
-from .table_view import TableView
+from .status_badge import StatusLevel
+from .table_view import SortableHeaderView, TableItemDelegate, TableView
 from ._m3_utils import isQtValid
+from ._m4_utils import coerceNumericValue, valuesEqual
 from ._data_grid.types import (
     ColumnSpecRole,
     ColumnTypeRole,
@@ -1041,6 +1065,7 @@ class FluentDataGrid(QWidget):
 
 
 __all__ = [
+    # Historical public classes/enums/roles/helpers
     "RawValueRole",
     "SortValueRole",
     "RowIdRole",
@@ -1057,4 +1082,86 @@ __all__ = [
     "DataGridDateDelegate",
     "DataGridStatusDelegate",
     "FluentDataGrid",
+    # Historical baseline re-exports (32106e2 wildcard compatibility)
+    "Any",
+    "Callable",
+    "CheckBoxIcon",
+    "CheckableMenu",
+    "Decimal",
+    "Dict",
+    "EmptyState",
+    "Enum",
+    "FIF",
+    "LineEdit",
+    "List",
+    "Mapping",
+    "NumberBox",
+    "Optional",
+    "PushButton",
+    "QAbstractItemDelegate",
+    "QAbstractItemModel",
+    "QAbstractItemView",
+    "QAbstractTableModel",
+    "QAction",
+    "QBrush",
+    "QColor",
+    "QDate",
+    "QDateTime",
+    "QEvent",
+    "QFont",
+    "QHBoxLayout",
+    "QHeaderView",
+    "QIcon",
+    "QItemSelection",
+    "QItemSelectionModel",
+    "QLabel",
+    "QMenu",
+    "QModelIndex",
+    "QObject",
+    "QPainter",
+    "QPalette",
+    "QPen",
+    "QPoint",
+    "QRect",
+    "QRectF",
+    "QSize",
+    "QSortFilterProxyModel",
+    "QStackedWidget",
+    "QStyle",
+    "QStyleOptionViewItem",
+    "QStyledItemDelegate",
+    "QTime",
+    "QVBoxLayout",
+    "QWidget",
+    "Qt",
+    "RoundMenu",
+    "SearchLineEdit",
+    "SemanticColor",
+    "Sequence",
+    "Set",
+    "Signal",
+    "SortableHeaderView",
+    "StateView",
+    "StatusLevel",
+    "TableItemDelegate",
+    "TableView",
+    "ToolButton",
+    "TransparentToolButton",
+    "Tuple",
+    "Union",
+    "ViewState",
+    "coerceNumericValue",
+    "colorToQss",
+    "dataclass",
+    "date",
+    "datetime",
+    "designMetric",
+    "designTokens",
+    "field",
+    "getFont",
+    "isQtValid",
+    "math",
+    "semanticColor",
+    "time",
+    "valuesEqual",
 ]

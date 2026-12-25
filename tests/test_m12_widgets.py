@@ -140,6 +140,81 @@ class TestM12ModuleBoundaries(unittest.TestCase):
         self.assertIn("computeGridColumnCount", adaptive_pkg.__all__)
         self.assertIn("resolveEditMenuActionKeys", menu_pkg.__all__)
 
+    def test_public_modules_match_baseline_wildcard_exports(self):
+        import subprocess
+
+        pairs = [
+            ("qfluentwidgets/components/widgets/data_grid.py", dg_mod),
+            ("qfluentwidgets/components/widgets/command_bar.py", cb_mod),
+            ("qfluentwidgets/components/layout/adaptive_layout.py", adaptive_mod),
+            ("qfluentwidgets/components/widgets/menu.py", menu_mod),
+        ]
+        # Spot-check key historical project exports and identities
+        from qfluentwidgets.components.widgets.number_box import NumberBox
+        from qfluentwidgets.common.icon import FluentIcon
+        from qfluentwidgets.common.config import isDarkTheme as cfg_is_dark
+        from qfluentwidgets.common.style_sheet import isDarkTheme as ss_is_dark, themeColor
+
+        self.assertIn("NumberBox", dg_mod.__all__)
+        self.assertIs(dg_mod.NumberBox, NumberBox)
+        self.assertIn("FIF", dg_mod.__all__)
+        self.assertIs(dg_mod.FIF, FluentIcon)
+        self.assertIn("FluentIcon", cb_mod.__all__)
+        self.assertIs(cb_mod.FluentIcon, FluentIcon)
+        self.assertIs(cb_mod.isDarkTheme, ss_is_dark)
+        self.assertIn("ResponsiveBreakpoints", adaptive_mod.__all__)
+        self.assertIn("FIF", menu_mod.__all__)
+        self.assertIs(menu_mod.FIF, FluentIcon)
+        self.assertIs(menu_mod.isDarkTheme, cfg_is_dark)
+        self.assertIs(menu_mod.themeColor, themeColor)
+
+        for rel_path, mod in pairs:
+            all_list = mod.__all__
+            all_set = set(all_list)
+            self.assertEqual(len(all_list), len(all_set), f"Duplicate entries in {mod.__name__}.__all__")
+            self.assertTrue(
+                all(not name.startswith("_") for name in all_list),
+                f"Private symbol leaked into {mod.__name__}.__all__",
+            )
+            public_vars = {k for k in vars(mod) if not k.startswith("_")}
+            self.assertEqual(all_set, public_vars, f"__all__ diverges from public vars in {mod.__name__}")
+
+            try:
+                old_src = subprocess.check_output(
+                    ["git", "show", f"32106e2:{rel_path}"],
+                    cwd=str(_REPO_ROOT),
+                    stderr=subprocess.DEVNULL,
+                ).decode("utf-8")
+            except (OSError, subprocess.CalledProcessError):
+                continue
+
+            tree = ast.parse(old_src)
+            old_non_under = set()
+            for node in tree.body:
+                if isinstance(node, ast.ImportFrom):
+                    for alias in node.names:
+                        n = alias.asname or alias.name
+                        if not n.startswith("_"):
+                            old_non_under.add(n)
+                elif isinstance(node, ast.Import):
+                    for alias in node.names:
+                        n = alias.asname or alias.name.split(".")[0]
+                        if not n.startswith("_"):
+                            old_non_under.add(n)
+                elif isinstance(node, (ast.ClassDef, ast.FunctionDef)):
+                    if not node.name.startswith("_"):
+                        old_non_under.add(node.name)
+                elif isinstance(node, ast.Assign):
+                    for target in node.targets:
+                        if isinstance(target, ast.Name) and not target.id.startswith("_") and target.id != "__all__":
+                            old_non_under.add(target.id)
+            self.assertEqual(
+                all_set,
+                old_non_under,
+                f"Wildcard exports diverge from 32106e2 in {mod.__name__}: "
+                f"missing={sorted(old_non_under - all_set)} extra={sorted(all_set - old_non_under)}",
+            )
+
     def test_no_vispy_loaded(self):
         # Root qfluentwidgets.__init__ currently imports image_utils (numpy/scipy/PIL, tracked by M11.2);
         # M12.3 modules must never eagerly pull in vispy.
