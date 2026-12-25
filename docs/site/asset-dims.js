@@ -264,8 +264,8 @@ window.ASSET_DIMS = {
     128
   ],
   "assets/official-navigation.png": [
-    760,
-    236
+    1140,
+    354
   ],
   "assets/official-settings.png": [
     760,
@@ -340,7 +340,7 @@ window.ASSET_DIMS = {
     1247
   ],
   "assets/windows-nav-preview.png": [
-    520,
-    248
+    600,
+    438
   ]
 };
