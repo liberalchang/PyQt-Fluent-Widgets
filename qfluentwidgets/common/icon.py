@@ -651,7 +651,8 @@ class FluentIcon(FluentIconBase, Enum):
     EXPRESSIVE_INPUT_ENTRY = "ExpressiveInputEntry"
 
     def path(self, theme=Theme.AUTO):
-        return f':/icon/images/icons/{self.value}_{getIconColor(theme)}.svg'
+        fileName = "Stopwatch" if self.value == "StopWatch" else self.value
+        return f':/icon/images/icons/{fileName}_{getIconColor(theme)}.svg'
 
 
 class Icon(QIcon):
