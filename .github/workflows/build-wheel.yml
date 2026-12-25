@@ -93,6 +93,8 @@ jobs:
           proc = subprocess.run([
               sys.executable, "-B", "scripts/build_and_verify_wheel.py",
               "--verify-wheel", str(wheels[0]),
+              "--provenance", "wheel-dist/wheel_provenance.json",
+              "--expected-git-ref", "${{ github.sha }}",
               "--verify-envs", "slim,full",
               "--report", "wheel-verify-windows.json",
           ])
@@ -150,6 +152,8 @@ jobs:
           proc = subprocess.run([
               sys.executable, "-B", "scripts/build_and_verify_wheel.py",
               "--verify-wheel", str(wheels[0]),
+              "--provenance", "wheel-dist/wheel_provenance.json",
+              "--expected-git-ref", "${{ github.sha }}",
               "--verify-envs", "slim,full",
               "--report", "wheel-verify-linux.json",
           ])

@@ -80,17 +80,59 @@ def _run_git(args: list[str], cwd: Path = REPO_ROOT) -> str:
     return proc.stdout.strip()
 
 
-def get_git_info(cwd: Path = REPO_ROOT) -> dict[str, Any]:
-    commit = _run_git(["rev-parse", "HEAD"], cwd)
-    short_commit = _run_git(["rev-parse", "--short", "HEAD"], cwd)
+def _resolve_git_commit(ref: str, cwd: Path = REPO_ROOT) -> str:
+    """将 git 引用解析并固定为完整的 commit SHA。"""
+    sha = _run_git(["rev-parse", "--verify", f"{ref}^{{commit}}"], cwd)
+    if not sha or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise RuntimeError(f"无法将 git ref {ref!r} 解析为完整 commit SHA")
+    return sha
+
+
+def _list_source_python_files(src_root: Path) -> set[str]:
+    """列出源码树中 qfluentwidgets/ 下的全部 Python 文件相对路径（POSIX）。"""
+    pkg_root = src_root / "qfluentwidgets"
+    if not pkg_root.is_dir():
+        return set()
+    return {
+        p.relative_to(src_root).as_posix()
+        for p in pkg_root.rglob("*.py")
+        if p.is_file()
+    }
+
+
+def _list_git_python_files(commit_sha: str, cwd: Path = REPO_ROOT) -> set[str]:
+    """从固定 git commit 读取 qfluentwidgets/ 下的全部 Python 文件集合。"""
+    proc = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", commit_sha, "--", "qfluentwidgets"],
+        cwd=str(cwd),
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"git ls-tree 失败: {proc.stderr.strip()}")
+    return {
+        line.strip().replace("\\", "/")
+        for line in proc.stdout.splitlines()
+        if line.strip().endswith(".py")
+    }
+
+
+def get_git_info(cwd: Path = REPO_ROOT, pinned_commit: str | None = None, requested_ref: str | None = None) -> dict[str, Any]:
+    commit = pinned_commit or _run_git(["rev-parse", "HEAD"], cwd)
+    short_commit = commit[:7] if commit else ""
     branch = _run_git(["rev-parse", "--abbrev-ref", "HEAD"], cwd)
     status = _run_git(["status", "--porcelain"], cwd)
-    return {
+    info: dict[str, Any] = {
         "commit": commit,
         "short_commit": short_commit,
         "branch": branch,
-        "dirty": bool(status),
+        "dirty": False if pinned_commit else bool(status),
+        "working_tree_dirty": bool(status),
     }
+    if requested_ref is not None:
+        info["requested_ref"] = requested_ref
+    return info
 
 
 def _sha256_file(path: Path) -> str:
@@ -108,8 +150,13 @@ def _pkg_version(name: str) -> str | None:
         return None
 
 
-def inspect_wheel(wheel_path: Path, expected_version: str | None = None) -> dict[str, Any]:
-    """检查 wheel 归档内容、元数据版本、资源文件与已删除遗留文件。"""
+def inspect_wheel(
+    wheel_path: Path,
+    expected_version: str | None = None,
+    expected_python_files: set[str] | None = None,
+    expected_sha256: str | None = None,
+) -> dict[str, Any]:
+    """检查 wheel 归档内容、元数据版本、Python 文件集合、资源文件与已删除遗留文件。"""
     with zipfile.ZipFile(wheel_path, "r") as zf:
         names = zf.namelist()
         name_set = set(names)
@@ -122,22 +169,40 @@ def inspect_wheel(wheel_path: Path, expected_version: str | None = None) -> dict
                     metadata_version = m.group(1).strip()
                 break
 
-    py_files = [n for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py")]
+    py_files = sorted(n for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py"))
+    py_file_set = set(py_files)
     chat_web_files = [
         n for n in names
         if n.startswith("qfluentwidgets/components/chat_web/web/") and not n.endswith("/")
     ]
     legacy_present = [f for f in REMOVED_LEGACY_FILES if f in name_set]
 
+    missing_py_files: list[str] = []
+    extra_py_files: list[str] = []
+    py_set_checked = expected_python_files is not None
+    if expected_python_files is not None:
+        missing_py_files = sorted(expected_python_files - py_file_set)
+        extra_py_files = sorted(py_file_set - expected_python_files)
+
+    sha256 = _sha256_file(wheel_path)
+    sha256_ok = (expected_sha256 is None) or (sha256 == expected_sha256)
     version_ok = (expected_version is None) or (metadata_version == expected_version)
+    py_set_ok = (not py_set_checked) or (not missing_py_files and not extra_py_files)
     return {
         "wheel_filename": wheel_path.name,
         "wheel_size_bytes": wheel_path.stat().st_size,
-        "wheel_sha256": _sha256_file(wheel_path),
+        "wheel_sha256": sha256,
+        "sha256_matches": sha256_ok,
         "metadata_version": metadata_version,
         "version_matches": version_ok,
         "total_entries": len(names),
         "python_files_count": len(py_files),
+        "expected_python_files_count": len(expected_python_files) if expected_python_files is not None else None,
+        "python_files_set_checked": py_set_checked,
+        "python_files_set_matches": py_set_ok,
+        "missing_python_files": missing_py_files,
+        "extra_python_files": extra_py_files,
+        "python_files": py_files,
         "chat_web_files_count": len(chat_web_files),
         "has_version_module": "qfluentwidgets/_version.py" in name_set,
         "has_main_qrc": "qfluentwidgets/_rc/resource.py" in name_set,
@@ -145,6 +210,8 @@ def inspect_wheel(wheel_path: Path, expected_version: str | None = None) -> dict
         "forbidden_legacy_files_present": legacy_present,
         "ok": (
             version_ok
+            and sha256_ok
+            and py_set_ok
             and "qfluentwidgets/_version.py" in name_set
             and "qfluentwidgets/_rc/resource.py" in name_set
             and "qfluentwidgets/hybrid/resource_qml.py" in name_set
@@ -154,11 +221,11 @@ def inspect_wheel(wheel_path: Path, expected_version: str | None = None) -> dict
     }
 
 
-def _export_git_archive(dest_dir: Path, ref: str = "HEAD") -> Path:
-    """将指定 git 提交导出到干净目录，避免混入未跟踪文件或历史产物。"""
+def _export_git_archive(dest_dir: Path, pinned_commit: str) -> Path:
+    """将固定 git commit 导出到干净目录，避免混入未跟踪文件或历史产物。"""
     archive_path = dest_dir / "source.tar"
     proc = subprocess.run(
-        ["git", "archive", "--format=tar", "-o", str(archive_path), ref],
+        ["git", "archive", "--format=tar", "-o", str(archive_path), pinned_commit],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
@@ -182,13 +249,9 @@ def build_wheel(
     check_changelog: bool = False,
 ) -> tuple[Path, dict[str, Any]]:
     """在空输出目录构建单份 wheel 并生成溯源清单。"""
-    expected_version = read_static_version()
-    changelog_ok = check_changelog_version(expected_version)
-    if check_changelog and not changelog_ok:
-        raise RuntimeError(f"CHANGELOG.md 中未找到版本 {expected_version} 的条目")
-
-    git_info = get_git_info()
-    if check_clean and git_info["dirty"]:
+    pinned_commit = _resolve_git_commit(git_ref) if from_git else None
+    git_info = get_git_info(pinned_commit=pinned_commit, requested_ref=git_ref if from_git else None)
+    if check_clean and git_info["working_tree_dirty"]:
         raise RuntimeError("工作区存在未提交改动，无法通过 --check-clean 检查")
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -198,7 +261,15 @@ def build_wheel(
 
     with tempfile.TemporaryDirectory(prefix="qfw_build_src_") as tmp:
         tmp_path = Path(tmp)
-        build_src = _export_git_archive(tmp_path, git_ref) if from_git else REPO_ROOT
+        build_src = _export_git_archive(tmp_path, pinned_commit) if (from_git and pinned_commit) else REPO_ROOT
+
+        # 从实际待构建源码目录读取版本与 CHANGELOG，并采集精确 Python 文件集合
+        expected_version = read_static_version(build_src / "qfluentwidgets" / "_version.py")
+        changelog_ok = check_changelog_version(expected_version, build_src / "CHANGELOG.md")
+        if check_changelog and not changelog_ok:
+            raise RuntimeError(f"待构建源码 CHANGELOG.md 中未找到版本 {expected_version} 的条目")
+        expected_py_files = _list_source_python_files(build_src)
+
         cmd = [sys.executable, "-B", "-m", "build", "--wheel", "--outdir", str(out_dir)]
         if no_isolation:
             cmd.append("--no-isolation")
@@ -215,19 +286,23 @@ def build_wheel(
                 f"wheel 构建失败 (rc={proc.returncode}):\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
             )
 
-    # 若使用 --no-isolation 在仓库目录直接构建，清理可能生成的 build/ 和 *.egg-info
     wheels = sorted(out_dir.glob("*.whl"))
     if len(wheels) != 1:
         raise RuntimeError(f"预期生成 1 个 wheel，实际得到: {[w.name for w in wheels]}")
 
     wheel_path = wheels[0]
-    inspection = inspect_wheel(wheel_path, expected_version=expected_version)
+    inspection = inspect_wheel(
+        wheel_path,
+        expected_version=expected_version,
+        expected_python_files=expected_py_files,
+    )
     provenance = {
         "package_name": PACKAGE_NAME,
         "version": expected_version,
         "changelog_has_version": changelog_ok,
         "built_from_git_archive": from_git,
-        "git_ref": git_ref if from_git else "working-tree",
+        "git_ref": pinned_commit if (from_git and pinned_commit) else "working-tree",
+        "requested_git_ref": git_ref if from_git else "working-tree",
         "git": git_info,
         "python_executable": sys.executable,
         "python_version": platform.python_version(),
@@ -527,6 +602,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check-clean", action="store_true", help="要求工作区无未提交改动")
     parser.add_argument("--check-changelog", action="store_true", help="要求 CHANGELOG.md 包含当前版本条目")
     parser.add_argument("--verify-wheel", type=Path, help="直接验证已有 wheel，跳过构建")
+    parser.add_argument("--provenance", type=Path, help="配合 --verify-wheel 校验来源 SHA-256、版本与 Python 文件集合")
+    parser.add_argument("--expected-git-ref", help="配合 --verify-wheel 与指定 git commit 核对 Python 文件集合")
     parser.add_argument(
         "--verify-envs",
         default="",
@@ -538,17 +615,67 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report", type=Path, help="验证报告 JSON 输出路径")
     args = parser.parse_args(argv)
 
-    expected_version = read_static_version()
-    report: dict[str, Any] = {
-        "expected_version": expected_version,
-        "changelog_has_version": check_changelog_version(expected_version),
-    }
-
     if args.verify_wheel:
         wheel_path = args.verify_wheel.resolve()
         if not wheel_path.is_file():
             raise FileNotFoundError(f"wheel 不存在: {wheel_path}")
-        report["inspection"] = inspect_wheel(wheel_path, expected_version=expected_version)
+
+        expected_sha256: str | None = None
+        expected_py_files: set[str] | None = None
+        provenance_data: dict[str, Any] | None = None
+        source_ref_used: str | None = None
+
+        if args.provenance:
+            provenance_data = json.loads(args.provenance.read_text(encoding="utf-8"))
+            expected_version = str(provenance_data["version"])
+            prov_insp = provenance_data.get("inspection", {})
+            expected_sha256 = prov_insp.get("wheel_sha256")
+            if isinstance(prov_insp.get("python_files"), list):
+                expected_py_files = set(prov_insp["python_files"])
+            source_ref_used = f"provenance:{args.provenance.name}"
+
+        if args.expected_git_ref:
+            pinned_expected = _resolve_git_commit(args.expected_git_ref)
+            git_py_files = _list_git_python_files(pinned_expected)
+            expected_py_files = git_py_files
+            if not args.provenance:
+                ver_blob = _run_git(["show", f"{pinned_expected}:qfluentwidgets/_version.py"])
+                if not ver_blob:
+                    raise RuntimeError(f"commit {pinned_expected} 中未找到 qfluentwidgets/_version.py")
+                tree = ast.parse(ver_blob)
+                parsed_ver = None
+                for node in tree.body:
+                    if isinstance(node, ast.Assign):
+                        for target in node.targets:
+                            if isinstance(target, ast.Name) and target.id == "__version__":
+                                parsed_ver = str(ast.literal_eval(node.value)).strip()
+                if not parsed_ver:
+                    raise RuntimeError(f"无法从 {pinned_expected}:qfluentwidgets/_version.py 解析 __version__")
+                expected_version = parsed_ver
+            source_ref_used = pinned_expected
+
+        if not args.provenance and not args.expected_git_ref:
+            expected_version = read_static_version()
+            expected_py_files = _list_source_python_files(REPO_ROOT)
+            source_ref_used = "working-tree"
+
+        report: dict[str, Any] = {
+            "expected_version": expected_version,
+            "expected_source_ref": source_ref_used,
+            "changelog_has_version": (
+                provenance_data["changelog_has_version"]
+                if provenance_data is not None and "changelog_has_version" in provenance_data
+                else check_changelog_version(expected_version)
+            ),
+            "inspection": inspect_wheel(
+                wheel_path,
+                expected_version=expected_version,
+                expected_python_files=expected_py_files,
+                expected_sha256=expected_sha256,
+            ),
+        }
+        if provenance_data is not None:
+            report["provenance_git"] = provenance_data.get("git")
         ok = bool(report["inspection"]["ok"])
     else:
         out_dir = (args.out_dir or Path(tempfile.mkdtemp(prefix="qfw_wheel_out_"))).resolve()
@@ -560,12 +687,19 @@ def main(argv: list[str] | None = None) -> int:
             check_clean=args.check_clean,
             check_changelog=args.check_changelog,
         )
-        report["out_dir"] = str(out_dir)
-        report["provenance"] = provenance
-        report["inspection"] = provenance["inspection"]
+        expected_version = str(provenance["version"])
+        report = {
+            "expected_version": expected_version,
+            "expected_source_ref": provenance["git_ref"],
+            "changelog_has_version": provenance["changelog_has_version"],
+            "out_dir": str(out_dir),
+            "provenance": provenance,
+            "inspection": provenance["inspection"],
+        }
         ok = bool(provenance["inspection"]["ok"])
         print(
             f"[build] ok={ok} wheel={wheel_path.name} "
+            f"commit={provenance['git']['short_commit']} "
             f"py={provenance['inspection']['python_files_count']} "
             f"web={provenance['inspection']['chat_web_files_count']} "
             f"sha256={provenance['inspection']['wheel_sha256']}"
