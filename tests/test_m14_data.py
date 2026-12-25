@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import sys
+import threading
+import time
 import unittest
 from datetime import datetime
 
@@ -14,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from PySide6.QtCore import QCoreApplication, QEvent, Qt
+from PySide6.QtCore import QCoreApplication, QEvent, QThread, Qt
 from PySide6.QtWidgets import QApplication, QPushButton, QTreeView
 
 import qfluentwidgets as q
@@ -640,6 +642,306 @@ class TestM14DataWorkspace(unittest.TestCase):
         finally:
             frozen.close()
             frozen.deleteLater()
+            _flush()
+
+    # ------------------------------------------------------------------
+    # 10. Integration review regressions
+    # ------------------------------------------------------------------
+    def test_review_cache_hit_prev_page_cancels_inflight_next_page(self):
+        records = [
+            {"id": i + 1, "name": f"r_{i:02d}", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}
+            for i in range(40)
+        ]
+        source = MockPagedDataSource(records=records, manualDispatch=True)
+        grid = FluentDataGrid(columns=_file_columns(), records=[], idField="id")
+        ctrl = PagedDataSourceController(grid, source, columns=_file_columns(), pageSize=20, maxCachedPages=3)
+        try:
+            # Load page 1 (now cached)
+            ctrl.fetchCurrentPage()
+            source.dispatch(source.pendingRequestIds()[-1])
+            self.assertEqual(ctrl.model().rowIdAt(0), 1)
+            self.assertEqual(ctrl.pageIndex(), 0)
+
+            # Start async nextPage() to page 2 (in-flight)
+            self.assertTrue(ctrl.nextPage())
+            self.assertTrue(ctrl.isLoading())
+            req_page2 = source.pendingRequestIds()[-1]
+
+            # Immediately prevPage() back to page 1 (CACHE HIT) -> MUST cancel page 2!
+            self.assertTrue(ctrl.prevPage())
+            self.assertFalse(ctrl.isLoading())
+            self.assertEqual(ctrl.pageIndex(), 0)
+            self.assertEqual(ctrl.model().rowIdAt(0), 1)
+            self.assertGreaterEqual(source.cancelledCount, 1)
+
+            # Late page 2 response arrives -> MUST be ignored; page 1 stays intact!
+            source.dispatch(req_page2)
+            self.assertEqual(ctrl.pageIndex(), 0)
+            self.assertEqual(ctrl.model().rowIdAt(0), 1)
+            self.assertEqual(ctrl.ignoredResponseCount, 1)
+            # _nextCursor restored from page 1 cache so nextPage() works again
+            self.assertTrue(ctrl.hasNextPage())
+        finally:
+            ctrl.dispose()
+            grid.deleteLater()
+            _flush()
+
+    def test_review_reentrant_cancel_callback_rejected_and_bounded_state(self):
+        class _ReentrantCancelSource(MockPagedDataSource):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.reentrant_fired = 0
+
+            def cancel(self, requestId: int) -> bool:
+                entry = self._pending.get(requestId)
+                if entry is not None:
+                    qobj, cb = entry
+                    self.reentrant_fired += 1
+                    cb(self._build_response(qobj))
+                return super().cancel(requestId)
+
+        records = [
+            {"id": i + 1, "name": f"c_{i:02d}", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}
+            for i in range(40)
+        ]
+        source = _ReentrantCancelSource(records=records, manualDispatch=True)
+        grid = FluentDataGrid(columns=_file_columns(), records=[], idField="id")
+        ctrl = PagedDataSourceController(grid, source, columns=_file_columns(), pageSize=20, maxCachedPages=2)
+        try:
+            self.assertFalse(hasattr(ctrl, "_acceptedRequestIds"))
+            ctrl.fetchCurrentPage()
+            source.dispatch(source.pendingRequestIds()[-1])
+            self.assertEqual(ctrl.model().rowIdAt(0), 1)
+
+            # Start nextPage() then cancel via setSearchText(..., fetch=False)
+            ctrl.nextPage()
+            self.assertTrue(ctrl.isLoading())
+            ctrl.setSearchText("c_0", fetch=False)
+            self.assertEqual(source.reentrant_fired, 1)
+            self.assertFalse(ctrl.isLoading())
+            # Re-entrant callback during cancel MUST have been rejected
+            self.assertEqual(ctrl.model().rowIdAt(0), 1)
+            self.assertGreaterEqual(ctrl.ignoredResponseCount, 1)
+        finally:
+            ctrl.dispose()
+            grid.deleteLater()
+            _flush()
+
+    def test_review_fast_double_click_next_page_no_cursor_corruption(self):
+        records = [
+            {"id": i + 1, "name": f"d_{i:02d}", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}
+            for i in range(60)
+        ]
+        source = MockPagedDataSource(records=records, manualDispatch=True)
+        grid = FluentDataGrid(columns=_file_columns(), records=[], idField="id")
+        ctrl = PagedDataSourceController(grid, source, columns=_file_columns(), pageSize=20, maxCachedPages=3)
+        try:
+            ctrl.fetchCurrentPage()
+            source.dispatch(source.pendingRequestIds()[-1])
+            self.assertEqual(ctrl.requestCount, 1)
+
+            # First nextPage() initiates fetch for page 2
+            self.assertTrue(ctrl.nextPage())
+            self.assertEqual(ctrl.pageIndex(), 1)
+            self.assertEqual(ctrl.requestCount, 2)
+
+            # Rapid second click while page 2 is still in-flight MUST be blocked
+            self.assertFalse(ctrl.nextPage())
+            self.assertEqual(ctrl.pageIndex(), 1)
+            self.assertEqual(ctrl.requestCount, 2)
+
+            source.dispatch(source.pendingRequestIds()[-1])
+            self.assertEqual(ctrl.model().rowIdAt(0), 21)
+            self.assertTrue(ctrl.nextPage())
+            source.dispatch(source.pendingRequestIds()[-1])
+            self.assertEqual(ctrl.model().rowIdAt(0), 41)
+            self.assertEqual(ctrl.pageIndex(), 2)
+        finally:
+            ctrl.dispose()
+            grid.deleteLater()
+            _flush()
+
+    def test_review_sync_fetch_exception_duplicate_callback_and_fetch_false_loading(self):
+        class _EdgeCaseSource(MockPagedDataSource):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.mode = "normal"
+
+            def fetch(self, query, callback):
+                if self.mode == "raise":
+                    raise RuntimeError("同步 fetch 异常")
+                if self.mode == "double":
+                    resp = self._build_response(query)
+                    callback(resp)
+                    callback(resp)  # Duplicate synchronous callback
+                    return
+                super().fetch(query, callback)
+
+        records = [
+            {"id": i + 1, "name": f"e_{i:02d}", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}
+            for i in range(40)
+        ]
+        source = _EdgeCaseSource(records=records)
+        grid = FluentDataGrid(columns=_file_columns(), records=[], idField="id")
+        ctrl = PagedDataSourceController(grid, source, columns=_file_columns(), pageSize=20, maxCachedPages=2)
+        failures = []
+        ctrl.loadFailed.connect(lambda err, _q: failures.append(err))
+        try:
+            # Duplicate synchronous callback: 1st accepted, 2nd ignored
+            source.mode = "double"
+            ctrl.fetchCurrentPage()
+            self.assertEqual(ctrl.acceptedResponseCount, 1)
+            self.assertEqual(ctrl.ignoredResponseCount, 1)
+            self.assertFalse(ctrl.isLoading())
+            self.assertEqual(grid.recordCount(), 20)
+
+            # Synchronous fetch exception clears loading and preserves usable rows
+            source.mode = "raise"
+            ctrl.refresh()
+            self.assertFalse(ctrl.isLoading())
+            self.assertEqual(len(failures), 1)
+            self.assertIn("同步 fetch 异常", ctrl.lastError())
+            self.assertEqual(grid.recordCount(), 20)
+
+            # fetch=False clears loading when cancelling an active manual fetch
+            source.mode = "normal"
+            source._manualDispatch = True
+            ctrl.refresh()
+            self.assertTrue(ctrl.isLoading())
+            ctrl.setFilters(None, fetch=False)
+            self.assertFalse(ctrl.isLoading())
+        finally:
+            ctrl.dispose()
+            grid.deleteLater()
+            _flush()
+
+    def test_review_thread_callback_marshaled_to_gui_thread(self):
+        class _ThreadedSource(MockPagedDataSource):
+            def fetch(self, query, callback):
+                resp = self._build_response(query)
+                t = threading.Thread(target=lambda: (time.sleep(0.01), callback(resp)), daemon=True)
+                t.start()
+
+            def commitUpdate(self, request, callback):
+                results = []
+                super().commitUpdate(request, lambda r: results.append(r))
+                t = threading.Thread(target=lambda: (time.sleep(0.01), callback(results[0])), daemon=True)
+                t.start()
+
+        records = [
+            {"id": i + 1, "name": f"t_{i:02d}", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}
+            for i in range(10)
+        ]
+        source = _ThreadedSource(records=records)
+        grid = FluentDataGrid(columns=_file_columns(), records=[], idField="id")
+        ctrl = PagedDataSourceController(grid, source, columns=_file_columns(), pageSize=5, maxCachedPages=2)
+        gui_thread = QApplication.instance().thread()
+        loaded_threads = []
+        edited_threads = []
+        ctrl.pageLoaded.connect(lambda _r: loaded_threads.append(QThread.currentThread()))
+        ctrl.editCommitted.connect(lambda _id, _ch, _rev: edited_threads.append(QThread.currentThread()))
+        try:
+            ctrl.fetchCurrentPage()
+            deadline = time.monotonic() + 2.0
+            while not loaded_threads and time.monotonic() < deadline:
+                _flush()
+                time.sleep(0.005)
+            self.assertEqual(loaded_threads, [gui_thread])
+            self.assertEqual(grid.recordCount(), 5)
+
+            ctrl.submitEdit(1, {"name": "threaded_edit"})
+            deadline = time.monotonic() + 2.0
+            while not edited_threads and time.monotonic() < deadline:
+                _flush()
+                time.sleep(0.005)
+            self.assertEqual(edited_threads, [gui_thread])
+            self.assertEqual(ctrl.model().recordById(1)["name"], "threaded_edit")
+        finally:
+            ctrl.dispose()
+            grid.deleteLater()
+            _flush()
+
+    def test_review_cross_page_edit_failure_draft_cache_coherence_and_retry(self):
+        class _ControllableMutationSource(MockPagedDataSource):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.pending_mutations = []
+                self.raise_on_commit = False
+
+            def commitUpdate(self, request, callback):
+                if self.raise_on_commit:
+                    raise RuntimeError("同步保存异常")
+                self.pending_mutations.append((request, callback))
+
+            def resolve_mutation(self, index: int, *, fail: str = None, conflict_rec=None, conflict_rev=None, keep=False):
+                req, cb = self.pending_mutations[index]
+                if not keep:
+                    self.pending_mutations.pop(index)
+                if fail is not None:
+                    cb(MutationResult(req.requestId, req.rowId, ok=False, error=fail))
+                elif conflict_rec is not None:
+                    cb(MutationResult(req.requestId, req.rowId, ok=False, conflict=True, serverRecord=conflict_rec, serverRevision=conflict_rev, error="conflict"))
+                else:
+                    super().commitUpdate(req, cb)
+
+        records = [
+            {"id": i + 1, "name": f"m_{i:02d}", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}
+            for i in range(10)
+        ]
+        source = _ControllableMutationSource(records=records)
+        grid = FluentDataGrid(columns=_file_columns(), records=[], idField="id")
+        ctrl = PagedDataSourceController(grid, source, columns=_file_columns(), pageSize=5, maxCachedPages=3)
+        edit_failures = []
+        ctrl.editFailed.connect(lambda rid, err: edit_failures.append((rid, err)))
+        try:
+            ctrl.fetchCurrentPage()
+            self.assertEqual(ctrl.model().rowIdAt(0), 1)
+
+            # Submit async edit for row 1 on page 1, then immediately flip to page 2
+            ctrl.submitEdit(1, {"name": "page1_draft"})
+            self.assertTrue(ctrl.nextPage())
+            self.assertEqual(ctrl.model().rowIdAt(0), 6)
+
+            # Mutation fails while user is on page 2 -> draft retained, page 2 undisturbed
+            source.resolve_mutation(0, fail="网络中断")
+            self.assertEqual(len(edit_failures), 1)
+            self.assertEqual(ctrl.retainedDraft(1), {"name": "page1_draft"})
+            self.assertEqual(ctrl.retainedDrafts(), {1: {"name": "page1_draft"}})
+            self.assertEqual(ctrl.model().rowIdAt(0), 6)
+
+            # Retry draft from page 2 -> succeeds & patches cached page 1!
+            self.assertTrue(ctrl.retryDraft(1))
+            source.resolve_mutation(0, keep=True)
+            # Duplicate mutation callback ignored
+            source.resolve_mutation(0)
+            self.assertEqual(ctrl.ignoredMutationCount, 1)
+            self.assertIsNone(ctrl.retainedDraft(1))
+
+            # Flip back to page 1 (cache hit!) -> MUST show patched value & revision 2
+            self.assertTrue(ctrl.prevPage())
+            self.assertEqual(ctrl.model().recordById(1)["name"], "page1_draft")
+            self.assertEqual(ctrl.model().rowRevision(1), 2)
+
+            # Conflict + retryDraft(useServerRevision=True)
+            ctrl.submitEdit(1, {"name": "local_override"})
+            source.bumpRevision(1, {"name": "srv_v3"})
+            source.resolve_mutation(0, conflict_rec={"id": 1, "name": "srv_v3", "type_label": "文档", "size_kb": 1.0, "owner": "qa", "status": "ready"}, conflict_rev=3)
+            self.assertEqual(ctrl.retainedDraft(1), {"name": "local_override"})
+            self.assertEqual(ctrl.retainedDraftRevision(1), 3)
+            self.assertTrue(ctrl.retryDraft(1, useServerRevision=True))
+            source.resolve_mutation(0)
+            self.assertEqual(ctrl.model().recordById(1)["name"], "local_override")
+            self.assertEqual(ctrl.model().rowRevision(1), 4)
+
+            # Synchronous commitUpdate exception retains draft cleanly
+            source.raise_on_commit = True
+            ctrl.submitEdit(1, {"name": "raise_draft"})
+            self.assertEqual(ctrl.retainedDraft(1), {"name": "raise_draft"})
+            self.assertTrue(ctrl.discardDraft(1))
+            self.assertIsNone(ctrl.retainedDraft(1))
+        finally:
+            ctrl.dispose()
+            grid.deleteLater()
             _flush()
 
     # ------------------------------------------------------------------

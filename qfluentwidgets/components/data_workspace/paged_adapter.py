@@ -6,10 +6,11 @@ data sources WITHOUT modifying qfluentwidgets/components/widgets/data_grid.py.
 """
 
 from collections import OrderedDict
+from dataclasses import dataclass
 import time
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
-from PySide6.QtCore import QObject, Qt, Signal
+from PySide6.QtCore import QObject, QThread, Qt, Signal
 
 from ..widgets._m3_utils import isQtValid
 from ..widgets.data_grid import DataColumn, FluentDataGrid, FluentDataGridModel
@@ -199,10 +200,41 @@ class PagedDataGridModel(FluentDataGridModel):
 
     def applyRowUpdate(self, rowId: Any, changes: Mapping[str, Any], newRevision: int) -> bool:
         self._rowRevisions[rowId] = int(newRevision)
+        id_field = self.idField() or "id"
+        # Keep cached pages coherent across page turns so cache hits never show stale pre-edit data
+        for _key, (cached_records, cached_revs, _nc, _pc, _tc) in self._pageCache.items():
+            for rec in cached_records:
+                if rec.get(id_field) == rowId:
+                    for k, v in changes.items():
+                        if k != id_field:
+                            rec[k] = v
+                    cached_revs[rowId] = int(newRevision)
+                    break
         if self.rowIndexById(rowId) < 0:
             return False
         ok, _err = self.updateRecord(rowId, changes, validate=False)
         return ok
+
+
+@dataclass
+class _PendingMutation:
+    requestId: int
+    rowId: Any
+    expectedRevision: int
+    changes: Dict[str, Any]
+    beforeMap: Dict[str, Any]
+    recordUndo: bool
+    description: str
+    onComplete: Optional[Callable[[MutationResult], None]]
+
+
+@dataclass
+class _RetainedDraft:
+    changes: Dict[str, Any]
+    expectedRevision: int
+    serverRevision: Optional[int] = None
+    lastError: str = ""
+    isConflict: bool = False
 
 
 class PagedDataSourceController(QObject):
@@ -228,6 +260,10 @@ class PagedDataSourceController(QObject):
     editConflict = Signal(object, dict, dict, int)  # rowId, draftChanges, serverRecord, serverRevision
     editFailed = Signal(object, str)  # rowId, error
     historyChanged = Signal(bool, bool)  # canUndo, canRedo
+
+    # Internal thread-marshaling signals (always queued back to GUI thread)
+    _responseReceived = Signal(object, str)
+    _mutationReceived = Signal(object, int)
 
     def __init__(
         self,
@@ -272,13 +308,14 @@ class PagedDataSourceController(QObject):
         self._totalCount: Optional[int] = None
         self._lastQuery: Optional[DataSourceQuery] = None
         self._lastError: Optional[str] = None
-        self._acceptedRequestIds: Set[int] = set()
-        self._retainedDrafts: Dict[Any, Dict[str, Any]] = {}
+        self._retainedDrafts: Dict[Any, _RetainedDraft] = {}
+        self._pendingMutations: Dict[int, _PendingMutation] = {}
 
         # Telemetry
         self.requestCount = 0
         self.acceptedResponseCount = 0
         self.ignoredResponseCount = 0
+        self.ignoredMutationCount = 0
         self.firstLoadMs: Optional[float] = None
         self.lastPageTurnMs: Optional[float] = None
         self._pendingStartTime: Optional[float] = None
@@ -297,6 +334,8 @@ class PagedDataSourceController(QObject):
         self._grid.proxyModel().sort(-1, Qt.AscendingOrder)
 
         # Wire signals
+        self._responseReceived.connect(self._handleResponse, Qt.QueuedConnection)
+        self._mutationReceived.connect(self._handleMutationResult, Qt.QueuedConnection)
         self._model.crossPageCheckedChanged.connect(self._emitSelectionSnapshot)
         self._model.selectionCleared.connect(self.selectionCleared.emit)
         self._grid.selectionChanged.connect(self._emitSelectionSnapshot)
@@ -360,7 +399,44 @@ class PagedDataSourceController(QObject):
 
     def retainedDraft(self, rowId: Any) -> Optional[Dict[str, Any]]:
         d = self._retainedDrafts.get(rowId)
-        return dict(d) if d is not None else None
+        return dict(d.changes) if d is not None else None
+
+    def retainedDrafts(self) -> Dict[Any, Dict[str, Any]]:
+        return {rid: dict(d.changes) for rid, d in self._retainedDrafts.items()}
+
+    def retainedDraftRevision(self, rowId: Any) -> Optional[int]:
+        d = self._retainedDrafts.get(rowId)
+        if d is None:
+            return None
+        return d.serverRevision if d.isConflict and d.serverRevision is not None else d.expectedRevision
+
+    def discardDraft(self, rowId: Any) -> bool:
+        return self._retainedDrafts.pop(rowId, None) is not None
+
+    def retryDraft(
+        self,
+        rowId: Any,
+        *,
+        useServerRevision: bool = False,
+        onComplete: Optional[Callable[[MutationResult], None]] = None,
+    ) -> bool:
+        draft = self._retainedDrafts.get(rowId)
+        if draft is None or self._disposed:
+            return False
+        exp_rev = (
+            int(draft.serverRevision)
+            if (useServerRevision and draft.serverRevision is not None)
+            else int(draft.expectedRevision)
+        )
+        self.submitEdit(
+            rowId,
+            draft.changes,
+            expectedRevision=exp_rev,
+            recordUndo=True,
+            description=f"重试草稿 {rowId}",
+            onComplete=onComplete,
+        )
+        return True
 
     def metrics(self) -> Dict[str, Any]:
         cache_stats = self._model.pageCacheStats()
@@ -391,12 +467,18 @@ class PagedDataSourceController(QObject):
     # Query lifecycle & pagination
     # ------------------------------------------------------------------
     def _cancelActive(self):
-        if self._activeRequestId is not None:
+        req_id = self._activeRequestId
+        # Always clear active identity & loading BEFORE calling source.cancel(),
+        # so synchronous re-entrant callbacks inside cancel() cannot be accepted.
+        self._activeRequestId = None
+        self._expectedCursor = None
+        self._pendingStartTime = None
+        self._setLoading(False)
+        if req_id is not None:
             try:
-                self._source.cancel(self._activeRequestId)
+                self._source.cancel(req_id)
             except Exception:
                 pass
-            self._activeRequestId = None
 
     def _bumpRevisionAndResetCursor(self):
         self._cancelActive()
@@ -510,6 +592,9 @@ class PagedDataSourceController(QObject):
     def fetchCurrentPage(self, *, cursor: Optional[str] = None, bypassCache: bool = False):
         if self._disposed:
             return
+        # Always cancel any in-flight request BEFORE checking cache, so a late
+        # async nextPage() response can never overwrite a cached prevPage().
+        self._cancelActive()
         target_cursor = self._currentCursor if cursor is None else cursor
 
         if self._useCache and not bypassCache:
@@ -547,7 +632,9 @@ class PagedDataSourceController(QObject):
                 self.pageLoaded.emit(synth)
                 return
 
-        self._cancelActive()
+        # Clear _nextCursor while target page is unconfirmed so fast double-clicking
+        # nextPage() cannot push duplicate cursors or desynchronize _pageIndex.
+        self._nextCursor = None
         req_id = self._nextRequestId
         self._nextRequestId += 1
         self._activeRequestId = req_id
@@ -569,13 +656,37 @@ class PagedDataSourceController(QObject):
         self.queryChanged.emit(query)
 
         expected_source = self._source.sourceId
-        self._source.fetch(
-            query,
-            lambda resp, _src=expected_source: self._handleResponse(resp, _src),
-        )
+        try:
+            self._source.fetch(
+                query,
+                lambda resp, _src=expected_source: self._dispatchResponse(resp, _src),
+            )
+        except Exception as exc:
+            # Handle synchronous fetch() exception cleanly without leaving loading stuck True
+            if self._activeRequestId == req_id and not self._disposed:
+                self._activeRequestId = None
+                self._expectedCursor = None
+                self._pendingStartTime = None
+                self._lastError = str(exc) or "查询请求异常"
+                self._setLoading(False)
+                if isQtValid(self):
+                    self.loadFailed.emit(self._lastError, query)
+
+    def _dispatchResponse(self, response: DataSourceResponse, expectedSourceId: str):
+        if self._disposed or not isQtValid(self):
+            self.ignoredResponseCount += 1
+            return
+        if QThread.currentThread() == self.thread():
+            self._handleResponse(response, expectedSourceId)
+            return
+        try:
+            self._responseReceived.emit(response, expectedSourceId)
+        except RuntimeError:
+            self.ignoredResponseCount += 1
 
     def _markDisposedOnDestroy(self):
         self._disposed = True
+        self._pendingMutations.clear()
         self._cancelActive()
 
     def _setLoading(self, loading: bool):
@@ -590,21 +701,22 @@ class PagedDataSourceController(QObject):
             self.ignoredResponseCount += 1
             return
 
-        # Strict acceptance guard: source, revision, requestId, cursor, non-duplicate
+        # Strict O(1) acceptance guard: clearing _activeRequestId BEFORE emitting signals
+        # rejects stale, cancelled, re-entrant, and duplicate responses without unbounded sets.
         if (
-            response.sourceId != expectedSourceId
+            self._activeRequestId is None
+            or response.sourceId != expectedSourceId
             or response.sourceId != self._source.sourceId
             or response.queryRevision != self._queryRevision
             or response.requestId != self._activeRequestId
-            or response.requestId in self._acceptedRequestIds
             or response.cursor != self._expectedCursor
         ):
             self.ignoredResponseCount += 1
             return
 
-        self._acceptedRequestIds.add(response.requestId)
-        self._activeRequestId = None
         elapsed_ms = (time.perf_counter() - self._pendingStartTime) * 1000.0 if self._pendingStartTime else 0.0
+        self._activeRequestId = None
+        self._expectedCursor = None
         self._pendingStartTime = None
         if self.firstLoadMs is None:
             self.firstLoadMs = elapsed_ms
@@ -722,59 +834,116 @@ class PagedDataSourceController(QObject):
             expectedRevision=exp_rev,
             changes=clean_changes,
         )
+        self._pendingMutations[req_id] = _PendingMutation(
+            requestId=req_id,
+            rowId=rowId,
+            expectedRevision=exp_rev,
+            changes=clean_changes,
+            beforeMap=before_map,
+            recordUndo=recordUndo,
+            description=description,
+            onComplete=onComplete,
+        )
 
-        def _done(result: MutationResult):
-            if self._disposed:
-                return
-            if result.ok:
-                new_rev = int(result.newRevision if result.newRevision is not None else exp_rev + 1)
-                self._retainedDrafts.pop(rowId, None)
-                self._suppressCellEditSignal = True
-                try:
-                    self._model.applyRowUpdate(rowId, clean_changes, new_rev)
-                finally:
-                    self._suppressCellEditSignal = False
-                if recordUndo:
-                    self._history.push(
-                        DataEditEntry(
-                            rowId=rowId,
-                            before=before_map,
-                            after=clean_changes,
-                            beforeRevision=exp_rev,
-                            afterRevision=new_rev,
-                            description=description or f"编辑记录 {rowId}",
-                        )
+        try:
+            self._source.commitUpdate(
+                req,
+                lambda result, _rid=req_id: self._dispatchMutationResult(result, _rid),
+            )
+        except Exception as exc:
+            self._handleMutationResult(
+                MutationResult(
+                    requestId=req_id,
+                    rowId=rowId,
+                    ok=False,
+                    error=str(exc) or "保存请求异常",
+                ),
+                req_id,
+            )
+
+    def _dispatchMutationResult(self, result: MutationResult, req_id: int):
+        if self._disposed or not isQtValid(self):
+            self.ignoredMutationCount += 1
+            return
+        if QThread.currentThread() == self.thread():
+            self._handleMutationResult(result, req_id)
+            return
+        try:
+            self._mutationReceived.emit(result, req_id)
+        except RuntimeError:
+            self.ignoredMutationCount += 1
+
+    def _handleMutationResult(self, result: MutationResult, req_id: int):
+        if self._disposed or not isQtValid(self) or not isQtValid(self._model):
+            self.ignoredMutationCount += 1
+            return
+        pending = self._pendingMutations.pop(req_id, None)
+        if pending is None or result.requestId != req_id:
+            self.ignoredMutationCount += 1
+            return
+
+        rowId = pending.rowId
+        exp_rev = pending.expectedRevision
+        clean_changes = pending.changes
+        before_map = pending.beforeMap
+
+        if result.ok:
+            new_rev = int(result.newRevision if result.newRevision is not None else exp_rev + 1)
+            self._retainedDrafts.pop(rowId, None)
+            self._suppressCellEditSignal = True
+            try:
+                self._model.applyRowUpdate(rowId, clean_changes, new_rev)
+            finally:
+                self._suppressCellEditSignal = False
+            if pending.recordUndo:
+                self._history.push(
+                    DataEditEntry(
+                        rowId=rowId,
+                        before=before_map,
+                        after=clean_changes,
+                        beforeRevision=exp_rev,
+                        afterRevision=new_rev,
+                        description=pending.description or f"编辑记录 {rowId}",
                     )
-                    self.historyChanged.emit(self._history.canUndo(), self._history.canRedo())
-                self.editCommitted.emit(rowId, dict(clean_changes), new_rev)
-            elif result.conflict:
-                # Retain draft and restore visible grid cell to server snapshot (or old value)
-                self._retainedDrafts[rowId] = dict(clean_changes)
-                srv_rec = dict(result.serverRecord or {})
-                srv_rev = int(result.serverRevision if result.serverRevision is not None else exp_rev)
-                self._suppressCellEditSignal = True
-                try:
-                    if srv_rec:
-                        self._model.applyRowUpdate(rowId, srv_rec, srv_rev)
-                    elif before_map:
-                        self._model.applyRowUpdate(rowId, before_map, exp_rev)
-                finally:
-                    self._suppressCellEditSignal = False
-                self.editConflict.emit(rowId, dict(clean_changes), srv_rec, srv_rev)
-            else:
-                self._retainedDrafts[rowId] = dict(clean_changes)
-                self._suppressCellEditSignal = True
-                try:
-                    if before_map:
-                        self._model.applyRowUpdate(rowId, before_map, exp_rev)
-                finally:
-                    self._suppressCellEditSignal = False
-                self.editFailed.emit(rowId, result.error or "保存失败")
+                )
+                self.historyChanged.emit(self._history.canUndo(), self._history.canRedo())
+            self.editCommitted.emit(rowId, dict(clean_changes), new_rev)
+        elif result.conflict:
+            srv_rec = dict(result.serverRecord or {})
+            srv_rev = int(result.serverRevision if result.serverRevision is not None else exp_rev)
+            self._retainedDrafts[rowId] = _RetainedDraft(
+                changes=dict(clean_changes),
+                expectedRevision=exp_rev,
+                serverRevision=srv_rev,
+                lastError=result.error or "修订冲突",
+                isConflict=True,
+            )
+            self._suppressCellEditSignal = True
+            try:
+                if srv_rec:
+                    self._model.applyRowUpdate(rowId, srv_rec, srv_rev)
+                elif before_map:
+                    self._model.applyRowUpdate(rowId, before_map, exp_rev)
+            finally:
+                self._suppressCellEditSignal = False
+            self.editConflict.emit(rowId, dict(clean_changes), srv_rec, srv_rev)
+        else:
+            self._retainedDrafts[rowId] = _RetainedDraft(
+                changes=dict(clean_changes),
+                expectedRevision=exp_rev,
+                lastError=result.error or "保存失败",
+                isConflict=False,
+            )
+            self._suppressCellEditSignal = True
+            try:
+                if before_map:
+                    self._model.applyRowUpdate(rowId, before_map, exp_rev)
+            finally:
+                self._suppressCellEditSignal = False
+            self.editFailed.emit(rowId, result.error or "保存失败")
 
-            if onComplete is not None:
-                onComplete(result)
-
-        self._source.commitUpdate(req, _done)
+        if pending.onComplete is not None:
+            pending.onComplete(result)
 
     def undo(self) -> bool:
         entry = self._history.popUndo()
@@ -811,9 +980,12 @@ class PagedDataSourceController(QObject):
         if self._disposed:
             return
         self._disposed = True
+        self._pendingMutations.clear()
         self._cancelActive()
         self._setLoading(False)
         pairs = (
+            (self._responseReceived, self._handleResponse),
+            (self._mutationReceived, self._handleMutationResult),
             (self._model.crossPageCheckedChanged, self._emitSelectionSnapshot),
             (self._model.selectionCleared, self.selectionCleared.emit),
             (self._grid.selectionChanged, self._emitSelectionSnapshot),
