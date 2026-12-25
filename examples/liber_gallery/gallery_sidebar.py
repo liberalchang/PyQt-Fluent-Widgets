@@ -97,6 +97,7 @@ class GallerySidebar(QWidget):
         self._visible_ids: List[str] = []
         self._active_item_id = ""
         self._suppress_list_signal = False
+        self._categories_collapsed = False
         self._user_collapsed_categories: Optional[bool] = None
         self._auto_collapsed_categories = False
 
@@ -242,6 +243,7 @@ class GallerySidebar(QWidget):
             self.setTabOrder(cat_tiles[-1], self.entryList)
 
         self.refreshTheme()
+        self._sync_category_toggle_text()
 
     # ------------------------------------------------------------------
     # Origin combo & debounced search
@@ -290,6 +292,13 @@ class GallerySidebar(QWidget):
     def cancelPendingSearch(self) -> None:
         self._search_timer.stop()
 
+    def takePendingSearchText(self) -> Optional[str]:
+        """Stop a pending debounce and return its uncommitted text, or None if inactive."""
+        if not self._search_timer.isActive():
+            return None
+        self._search_timer.stop()
+        return self.searchEdit.text()
+
     def flushPendingSearch(self) -> None:
         if self._search_timer.isActive():
             self._search_timer.stop()
@@ -299,11 +308,13 @@ class GallerySidebar(QWidget):
     # Collapsible category zone (compact/narrow adaptation)
     # ------------------------------------------------------------------
     def isCategoriesCollapsed(self) -> bool:
-        return not self.categoryGrid.isVisible()
+        return self._categories_collapsed
 
     def setCategoriesCollapsed(self, collapsed: bool, *, user_initiated: bool = True) -> None:
+        collapsed = bool(collapsed)
         if user_initiated:
-            self._user_collapsed_categories = bool(collapsed)
+            self._user_collapsed_categories = collapsed
+        self._categories_collapsed = collapsed
         self.categoryGrid.setVisible(not collapsed)
         self._sync_category_toggle_text()
         if collapsed:
@@ -336,9 +347,14 @@ class GallerySidebar(QWidget):
             if should_collapse and not self._auto_collapsed_categories:
                 self._auto_collapsed_categories = True
                 self.setCategoriesCollapsed(True, user_initiated=False)
-            elif not should_collapse and self._auto_collapsed_categories:
+                return
+            if not should_collapse and self._auto_collapsed_categories:
                 self._auto_collapsed_categories = False
                 self.setCategoriesCollapsed(False, user_initiated=False)
+                return
+        # Keep the header toggle in sync on first layout and after hidden/narrow restore,
+        # even when the auto-collapse decision itself did not change.
+        self._sync_category_toggle_text()
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
@@ -368,12 +384,14 @@ class GallerySidebar(QWidget):
         self._active_query = str(query or "")
         self._active_item_id = str(selected_id or "")
 
-        # Keep searchEdit text synchronized only when caller explicitly requests it
-        if sync_search_text and self.searchEdit.text() != self._active_query:
+        # Keep searchEdit text synchronized only when caller explicitly requests it.
+        # Any pending debounce is stale in that case and must never write back later.
+        if sync_search_text:
             self._search_timer.stop()
-            self.searchEdit.blockSignals(True)
-            self.searchEdit.setText(self._active_query)
-            self.searchEdit.blockSignals(False)
+            if self.searchEdit.text() != self._active_query:
+                self.searchEdit.blockSignals(True)
+                self.searchEdit.setText(self._active_query)
+                self.searchEdit.blockSignals(False)
 
         # Sync originCombo silently
         for i in range(self.originCombo.count()):

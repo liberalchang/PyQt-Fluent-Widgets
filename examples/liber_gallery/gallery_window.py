@@ -792,26 +792,35 @@ class LiberGalleryWindow(QWidget):
         if clearStates:
             self._saved_states.clear()
 
+    def _consume_pending_search(self) -> Optional[str]:
+        """Fold uncommitted debounced search text into the active query before other state changes."""
+        pending = self.sidebar.takePendingSearchText()
+        if pending is not None:
+            self._search_text = str(pending or "")
+        return pending
+
     def setOriginFilter(self, origin: str) -> None:
         target = str(origin or "ALL")
         if target not in ("ALL", "official", "enhanced", "custom"):
             target = "ALL"
-        if target == self._active_origin:
+        pending = self._consume_pending_search()
+        if target == self._active_origin and pending is None:
             return
         self._active_origin = target
         self._commit_state(preferred_id="", sync_search_text=False)
 
     def setCategory(self, category_id: str) -> None:
         cid = str(category_id or "ALL")
+        if cid != "official" and cid != "ALL" and cid not in self._type_label_map:
+            return
+        pending = self._consume_pending_search()
         # Legacy compatibility: setCategory("official") -> "ALL" category + "official" origin
         if cid == "official":
             self._active_type_id = "ALL"
             self._active_origin = "official"
             self._commit_state(preferred_id="", sync_search_text=False)
             return
-        if cid != "ALL" and cid not in self._type_label_map:
-            return
-        if cid == self._active_type_id:
+        if cid == self._active_type_id and pending is None:
             return
         self._active_type_id = cid
         self._commit_state(preferred_id="", sync_search_text=False)
@@ -834,18 +843,23 @@ class LiberGalleryWindow(QWidget):
 
     def searchAllCategories(self) -> None:
         """Expand scope to all functional categories while keeping origin and query."""
+        self._consume_pending_search()
         self._active_type_id = "ALL"
         self._commit_state(preferred_id="", sync_search_text=False)
 
     def searchAllOrigins(self) -> None:
         """Expand scope to all sources while keeping category and query."""
+        self._consume_pending_search()
         self._active_origin = "ALL"
         self._commit_state(preferred_id="", sync_search_text=False)
 
     def selectItem(self, item_id: str) -> bool:
         """Select a currently visible item by itemId. Never mutates active filters."""
         iid = str(item_id or "")
-        if not iid or iid not in self._visible_item_ids or iid not in BY_ID:
+        if not iid or iid not in BY_ID:
+            return False
+        pending = self._consume_pending_search()
+        if pending is None and iid not in self._visible_item_ids:
             return False
         self._commit_state(preferred_id=iid, sync_search_text=False, record_item_type=True)
         return self._active_item_id == iid
@@ -872,15 +886,22 @@ class LiberGalleryWindow(QWidget):
         self._commit_state(preferred_id="", sync_search_text=False)
 
     def _on_sidebar_item_chosen(self, item_id: str) -> None:
-        if not item_id or item_id not in self._visible_item_ids:
+        if not item_id or item_id not in BY_ID:
             return
-        if item_id == self._active_item_id and self._current_preview is not None:
-            return
+        pending = self._consume_pending_search()
+        if pending is None:
+            if item_id not in self._visible_item_ids:
+                return
+            if item_id == self._active_item_id and self._current_preview is not None:
+                return
         self._commit_state(preferred_id=item_id, sync_search_text=False, record_item_type=True)
 
     def _on_sidebar_item_return_pressed(self, item_id: str) -> None:
-        if item_id and item_id in self._visible_item_ids:
-            if item_id != self._active_item_id:
+        pending = self._consume_pending_search()
+        if not item_id or item_id not in BY_ID:
+            return
+        if pending is not None or item_id in self._visible_item_ids:
+            if pending is not None or item_id != self._active_item_id:
                 self._commit_state(preferred_id=item_id, sync_search_text=False, record_item_type=True)
             if self._current_preview is not None:
                 self._current_preview.setFocus(Qt.TabFocusReason)
@@ -933,12 +954,16 @@ class LiberGalleryWindow(QWidget):
             by_id=BY_ID,
             sync_search_text=sync_search_text,
         )
+        if version != self._selection_version:
+            return
 
         if selected:
             self._load_item(selected)
         else:
             self._show_empty_state(counts)
 
+        if version != self._selection_version:
+            return
         self._update_persistent_status()
 
     def _update_persistent_status(self) -> None:
@@ -1120,6 +1145,14 @@ class LiberGalleryWindow(QWidget):
         if is_heavy:
             self._lifecycle_stats["heavy_destroyed"] += 1
 
+    def _owns_load(self, generation: int, item_id: str, preview: QWidget) -> bool:
+        return (
+            not self._cleaned
+            and generation == self._entry_generation
+            and self._active_item_id == item_id
+            and self._current_preview is preview
+        )
+
     def _load_item(self, item_id: str) -> None:
         item = BY_ID.get(item_id)
         if item is None:
@@ -1133,7 +1166,15 @@ class LiberGalleryWindow(QWidget):
         parent_changed = new_entry_id != prev_entry_id
 
         self._entry_generation += 1
+        gen = self._entry_generation
+        version = self._selection_version
+
+        def _stale() -> bool:
+            return self._cleaned or gen != self._entry_generation or version != self._selection_version
+
         self._teardown_preview(park_in_cache=True)
+        if _stale():
+            return
         self._active_item_id = item_id
         self._active_entry_id = new_entry_id
 
@@ -1203,6 +1244,8 @@ class LiberGalleryWindow(QWidget):
         ]
         self.metaView.setPlainText("\n".join(meta_lines))
         self.copyCodeBtn.setEnabled(bool(self.codeView.toPlainText().strip()))
+        if _stale():
+            return
 
         cached = self._preview_cache.pop(item_id, None)
         if cached is not None:
@@ -1212,21 +1255,32 @@ class LiberGalleryWindow(QWidget):
             self._previewHolderLayout.addWidget(preview, 1)
             preview.show()
             self._resync_cached_preview(preview, cached_sig)
+            if not self._owns_load(gen, item_id, preview):
+                return
         else:
             preview = _create_item_preview(item, self.previewHolder)
+            if _stale():
+                _dispose_preview_widget(preview)
+                return
             self._lifecycle_stats["created"] += 1
             self._current_preview = preview
             self._previewHolderLayout.addWidget(preview, 1)
             if self._cache_mode in ("state", "lru") and item_id in self._saved_states:
                 if _restore_lightweight_state(preview, self._saved_states.get(item_id)):
                     self._lifecycle_stats["state_restored"] += 1
+            if not self._owns_load(gen, item_id, preview):
+                return
 
         self.previewStack.setCurrentWidget(self.previewHolder)
+        if not self._owns_load(gen, item_id, preview):
+            return
         self.statusBar.showMessage(f"已打开：{display_name}", 1800)
 
-        # itemSelected fires on every effective item switch; entrySelected ONLY when parent changes
+        # itemSelected fires on every effective item switch; entrySelected ONLY when parent changes.
+        # A slot connected to itemSelected may synchronously switch selection; never emit a stale
+        # entrySelected for a parent that is no longer active.
         self.itemSelected.emit(item_id)
-        if parent_changed:
+        if parent_changed and self._active_entry_id == new_entry_id:
             self.entrySelected.emit(new_entry_id)
 
     def copyCurrentCode(self) -> str:
