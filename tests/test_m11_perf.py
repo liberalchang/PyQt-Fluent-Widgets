@@ -15,9 +15,10 @@ import warnings
 from pathlib import Path
 from unittest import mock
 
-from PySide6.QtCore import QCoreApplication, Qt, QRectF
+from PySide6.QtCore import QCoreApplication, QEvent, Qt, QRectF
 from PySide6.QtGui import QColor, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
+from shiboken6 import isValid
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -32,8 +33,9 @@ def _app() -> QApplication:
 def _flush():
     app = _app()
     app.processEvents()
-    QCoreApplication.sendPostedEvents(None, 0)
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
     app.processEvents()
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
 
 def _run_fresh_python(code: str, env_extra: dict | None = None) -> subprocess.CompletedProcess:
@@ -722,6 +724,8 @@ class TestM11GalleryLifecycle(unittest.TestCase):
 
     def test_gallery_30_round_switch_stress_and_cleanup(self):
         win = self.LiberGalleryWindow(initialEntryId="number-box", cacheMode="lru", maxCachedPages=2)
+        destroyed_events = []
+        win.destroyed.connect(lambda _obj=None: destroyed_events.append(True))
         win.show()
         _flush()
         try:
@@ -742,6 +746,8 @@ class TestM11GalleryLifecycle(unittest.TestCase):
             win.close()
             win.deleteLater()
             _flush()
+        self.assertTrue(destroyed_events, "LiberGalleryWindow destroyed signal did not fire")
+        self.assertFalse(isValid(win), "LiberGalleryWindow C++ object was not destroyed")
 
 
 if __name__ == "__main__":
