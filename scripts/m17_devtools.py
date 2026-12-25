@@ -355,7 +355,12 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "    app = QApplication.instance() or QApplication(sys.argv)\n"
             "    win = MainWindow()\n"
             "    win.show()\n"
-            "    return app.exec()\n\n\n"
+            "    try:\n"
+            "        return app.exec()\n"
+            "    finally:\n"
+            "        win.close()\n"
+            "        win.deleteLater()\n"
+            "        app.processEvents()\n\n\n"
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
@@ -399,7 +404,12 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "    app = QApplication.instance() or QApplication(sys.argv)\n"
             "    win = FileManagerWindow()\n"
             "    win.show()\n"
-            "    return app.exec()\n\n\n"
+            "    try:\n"
+            "        return app.exec()\n"
+            "    finally:\n"
+            "        win.close()\n"
+            "        win.deleteLater()\n"
+            "        app.processEvents()\n\n\n"
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
@@ -441,7 +451,12 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "    app = QApplication.instance() or QApplication(sys.argv)\n"
             "    win = Scene3DWindow()\n"
             "    win.show()\n"
-            "    return app.exec()\n\n\n"
+            "    try:\n"
+            "        return app.exec()\n"
+            "    finally:\n"
+            "        win.close()\n"
+            "        win.deleteLater()\n"
+            "        app.processEvents()\n\n\n"
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
@@ -454,8 +469,8 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "import sys\n"
             "from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget\n"
             "from qfluentwidgets import (\n"
+            "    AssistantMessageRole,\n"
             "    AssistantPanel,\n"
-            "    ChatBubble,\n"
             "    TitleLabel,\n"
             ")\n\n\n"
             "class AIAssistantWindow(QWidget):\n"
@@ -469,14 +484,18 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "        lay.addWidget(self.panel, 1)\n"
             "        self._seed_offline_demo()\n\n"
             "    def _seed_offline_demo(self):\n"
-            '        # 离线演示：不依赖网络或外部模型服务\n'
-            '        if hasattr(self.panel, "appendMessage"):\n'
-            '            self.panel.appendMessage("assistant", "你好！这是离线可回放的 AI 助手示例。")\n\n\n'
+            "        # 离线演示：不依赖网络或外部模型服务\n"
+            '        self.panel.addMessage(AssistantMessageRole.ASSISTANT, "你好！这是离线可回放的 AI 助手示例。")\n\n\n'
             "def main() -> int:\n"
             "    app = QApplication.instance() or QApplication(sys.argv)\n"
             "    win = AIAssistantWindow()\n"
             "    win.show()\n"
-            "    return app.exec()\n\n\n"
+            "    try:\n"
+            "        return app.exec()\n"
+            "    finally:\n"
+            "        win.close()\n"
+            "        win.deleteLater()\n"
+            "        app.processEvents()\n\n\n"
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
@@ -524,7 +543,7 @@ def scaffold_project(
             "error": f"Unknown template '{template}', expected one of {sorted(TEMPLATE_BATCHES)}",
         }
     versions = read_static_version(repo_root)
-    pkg_version = versions.get("init_py") or versions.get("setup_py") or "1.11.3.post1"
+    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "1.11.3.post1"
     name = app_name or f"Liber {template.replace('-', ' ').title()}"
     files = _template_files(template, name, pkg_version)
 
@@ -577,9 +596,15 @@ def run_release_dry_run(
     warnings: List[str] = []
 
     versions = read_static_version(repo_root)
-    pkg_version = versions.get("init_py") or versions.get("setup_py") or ""
+    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or ""
     if versions.get("setup_py") != versions.get("init_py"):
         errors.append(f"Version mismatch: setup.py={versions.get('setup_py')} != __init__.py={versions.get('init_py')}")
+    if versions.get("version_py"):
+        for src_key in ("setup_py", "init_py"):
+            if versions.get(src_key) != versions["version_py"]:
+                errors.append(
+                    f"Version mismatch: {src_key}={versions.get(src_key)} != _version.py={versions['version_py']}"
+                )
     if expected_version and expected_version != pkg_version:
         errors.append(f"Expected version '{expected_version}' != package version '{pkg_version}'")
     if tag:
