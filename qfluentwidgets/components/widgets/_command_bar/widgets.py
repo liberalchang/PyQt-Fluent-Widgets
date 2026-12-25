@@ -49,7 +49,8 @@ class CommandButton(TransparentToggleToolButton):
         self._commandBarRef = None
         self._applyDesignTokens()
         designTokens.subscribe(self, self._onDesignTokensChanged)
-        self.destroyed.connect(lambda _obj=None, btn=self: btn.detachAction())
+        conns = self._actionConnections
+        self.destroyed.connect(lambda _obj=None, c=conns: unbindActionConnections(c))
 
     def _setCommandBar(self, bar):
         self._commandBarRef = weakref.ref(bar) if bar is not None else None
@@ -61,12 +62,16 @@ class CommandButton(TransparentToggleToolButton):
         self._applyDesignTokens()
 
     def changeEvent(self, e):
+        if not isQtValid(self):
+            return
         super().changeEvent(e)
         if e.type() == QEvent.ParentChange:
             if hasattr(self, '_text') or hasattr(self, 'moreButton'):
                 self._applyDesignTokens()
 
     def _applyDesignTokens(self):
+        if not isQtValid(self):
+            return
         if not self._hasExplicitFont:
             fontSize = designMetric("commandFontSize", widget=self, default=12)
             super().setFont(getFont(fontSize))
@@ -176,7 +181,8 @@ class CommandButton(TransparentToggleToolButton):
 
         self._action = action
         self._onActionChanged()
-        self._actionConnections = bindButtonToAction(self, action)
+        # Mutate in place so the destroyed cleanup hook always sees active connections.
+        self._actionConnections[:] = bindButtonToAction(self, action)
 
         if not getattr(self, '_toolTipFilterInstalled', False):
             self.installEventFilter(CommandToolTipFilter(self, 700))
@@ -184,13 +190,8 @@ class CommandButton(TransparentToggleToolButton):
 
     def detachAction(self):
         """Disconnect current action signals so removed buttons cannot fire or be updated."""
-        action = self._action
-        conns = list(self._actionConnections)
         self._action = None
-        self._actionConnections.clear()
-        if not conns and action is None:
-            return
-        unbindActionConnections(conns)
+        unbindActionConnections(self._actionConnections)
 
     def _onActionChanged(self):
         action = self.action()
@@ -342,6 +343,8 @@ class CommandSeparator(QWidget):
         designTokens.subscribe(self, self._onDesignTokensChanged)
 
     def _onDesignTokensChanged(self):
+        if not isQtValid(self):
+            return
         self._updateSize()
         self.update()
 
@@ -421,6 +424,8 @@ class CommandMenu(RoundMenu):
         return w
 
     def _applyDesignTokens(self):
+        if not isQtValid(self):
+            return
         itemH = designMetric("commandItemHeight", widget=self, default=32)
         iconSz = designMetric("commandIconSize", widget=self, default=16)
         fontSize = designMetric("commandFontSize", widget=self, default=12)

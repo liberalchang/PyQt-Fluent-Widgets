@@ -65,8 +65,12 @@ def bindButtonToAction(button, action: QAction) -> List[Tuple[object, str, objec
 
 
 def unbindActionConnections(conns: List[Tuple[object, str, object]]) -> None:
-    """Safely disconnect tracked Qt signal connections."""
-    for obj, sig_name, slot in conns:
+    """Safely disconnect tracked Qt signal connections and clear the list in place."""
+    if not conns:
+        return
+    snapshot = list(conns)
+    conns.clear()
+    for obj, sig_name, slot in snapshot:
         if not isQtValid(obj):
             continue
         sig = getattr(obj, sig_name, None)
