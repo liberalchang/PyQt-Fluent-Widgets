@@ -15,6 +15,38 @@ from PySide6.QtWidgets import QWidget, QApplication, QStyleFactory
 from .config import qconfig, Theme, isDarkTheme, QT_VERSION
 
 
+# Keep native Windows title bars in sync with the active qfluentwidgets theme.
+_native_frame_sync_installed = False
+
+
+def _ensure_native_window_frame_sync():
+    global _native_frame_sync_installed
+    if _native_frame_sync_installed:
+        return
+    if QApplication.instance() is None:
+        return
+    _native_frame_sync_installed = True
+    try:
+        from .theme_a11y import install_native_frame_theme_sync
+        install_native_frame_theme_sync()
+    except Exception:
+        pass
+
+
+def _sync_native_window_frame_theme(*_args):
+    try:
+        from .theme_a11y import sync_native_window_frames
+        sync_native_window_frames()
+    except Exception:
+        pass
+
+
+try:
+    qconfig.themeChanged.connect(_sync_native_window_frame_theme)
+except Exception:
+    pass
+
+
 # ----------------------------------------------------------------------
 # Toggleable, bounded QSS caches (M11.3)
 # ----------------------------------------------------------------------
@@ -709,6 +741,7 @@ def setStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme=The
         whether to register the widget to the style manager. If `register=True`, the style of
         the widget will be updated automatically when the theme changes
     """
+    _ensure_native_window_frame_sync()
     if register:
         styleSheetManager.register(source, widget)
 
@@ -818,6 +851,8 @@ def setTheme(theme: Theme, save=False, lazy=False):
     """
     qconfig.set(qconfig.themeMode, theme, save)
     updateStyleSheet(lazy)
+    _ensure_native_window_frame_sync()
+    _sync_native_window_frame_theme()
     qconfig.themeChangedFinished.emit()
 
 

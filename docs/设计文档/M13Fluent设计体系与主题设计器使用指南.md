@@ -116,6 +116,27 @@ dlg.exec()
 - **键盘快捷键**：
   - `Ctrl+F` 聚焦搜索；`Ctrl+Z` / `Ctrl+Y` 撤销/重做草稿（输入框有文本撤销历史时优先文本撤销）；`Esc` 按「关闭弹层/清单/详情 → 清空搜索 → 关闭确认」顺序执行；输入框回车不误触全局提交。
 
+### 原生窗口暗色标题栏同步（Windows）
+
+普通 `QWidget` / `QDialog` 的系统原生标题栏（非无边框窗口）会随 `qfluentwidgets` 主题自动切换深浅色，无需业务代码干预：
+
+- `setTheme()` / `qconfig.themeChanged` 触发时调用 `syncNativeWindowFrames()`，对已存在且有原生边框的顶层窗口设置 `DWMWA_USE_IMMERSIVE_DARK_MODE`（Windows 11/10 2004+ 用属性 20，旧版回退属性 19）；
+- 首次创建 Fluent 控件时自动安装应用级事件过滤器，新窗口首次显示/句柄变化（`Show` / `WinIdChange`）时按当前主题同步；
+- 跳过无边框、`Popup`、`Tool`、`ToolTip` 等窗口；非 Windows 或 `offscreen/minimal` 平台安全空操作。
+
+可手动调用公共 API（已从 `qfluentwidgets` 顶层导出）：
+
+```python
+from qfluentwidgets import (
+    applyNativeWindowFrameTheme,  # (widget_or_hwnd, isDark=None) -> bool
+    syncNativeWindowFrames,       # (app=None, *, isDark=None) -> int
+    installNativeWindowFrameSync, # (app=None) -> bool
+)
+
+applyNativeWindowFrameTheme(my_window, True)  # 显式强制暗色标题栏
+syncNativeWindowFrames(isDark=True)           # 同步全部原生边框顶层窗口
+```
+
 ### 草稿 JSON 示例（`schemaVersion: 1`）
 
 ```json

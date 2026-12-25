@@ -43,3 +43,8 @@ from .design_tokens import (  # noqa: F401
     designMetric,
     motionDuration,
 )
+from .theme_a11y import (  # noqa: F401
+    applyNativeWindowFrameTheme,
+    installNativeWindowFrameSync,
+    syncNativeWindowFrames,
+)

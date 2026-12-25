@@ -6,11 +6,11 @@ import os
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtGui import QColor, QFontMetricsF
 from PySide6.QtWidgets import QApplication, QWidget
 
-from .config import Theme
+from .config import Theme, isDarkThemeMode
 from .design_tokens import (
     DENSITY_METRICS,
     MOTION_DURATIONS,
@@ -404,6 +404,178 @@ def restore_window_material_effect(
 ) -> WindowMaterialApplyResult:
     """Restore a widget's top-level window to its previous material mode."""
     return apply_window_material_effect(widget, previous_mode, is_dark=is_dark)
+
+
+# ------------------------------------------------------------------
+# Native Windows title-bar (non-client frame) dark-mode sync
+# ------------------------------------------------------------------
+_DWMWA_USE_IMMERSIVE_DARK_MODE_LEGACY = 19
+_NATIVE_FRAME_WINDOW_TYPES = (
+    int(Qt.Window),
+    int(Qt.Dialog),
+    int(Qt.Sheet),
+    int(Qt.Drawer),
+    int(Qt.SplashScreen),
+)
+
+
+def _is_offscreen_platform(app: Optional[QApplication] = None) -> bool:
+    app = app or QApplication.instance()
+    if app is None:
+        return False
+    try:
+        return str(app.platformName()).lower() in ("offscreen", "minimal")
+    except Exception:
+        return False
+
+
+def _call_dwm_set_window_attribute(hwnd: int, attr: int, is_dark: bool) -> int:
+    """Invoke DwmSetWindowAttribute(hwnd, attr, 0/1, 4); returns the HRESULT int."""
+    import ctypes
+    from ctypes import wintypes
+
+    fn = ctypes.windll.dwmapi.DwmSetWindowAttribute
+    fn.argtypes = [wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD]
+    fn.restype = ctypes.c_long
+    value = ctypes.c_int(1 if is_dark else 0)
+    ptr = ctypes.cast(ctypes.byref(value), ctypes.c_void_p)
+    hr = fn(
+        wintypes.HWND(int(hwnd)),
+        wintypes.DWORD(int(attr)),
+        ptr,
+        wintypes.DWORD(4),
+    )
+    return int(hr)
+
+
+def _request_dwm_dark_titlebar(hwnd: int, is_dark: bool) -> bool:
+    """Call DwmSetWindowAttribute for the dark-frame attribute (20, fallback 19)."""
+    if sys.platform != "win32" or not hwnd:
+        return False
+    for attr in (_DWMWA_USE_IMMERSIVE_DARK_MODE, _DWMWA_USE_IMMERSIVE_DARK_MODE_LEGACY):
+        try:
+            if _call_dwm_set_window_attribute(int(hwnd), int(attr), bool(is_dark)) == 0:
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def apply_native_window_frame_theme(target, is_dark: Optional[bool] = None) -> bool:
+    """Request a dark/light native Windows title bar for a top-level widget or HWND.
+
+    Uses ``DWMWA_USE_IMMERSIVE_DARK_MODE`` (20, Windows 10 2004+/11) with a
+    fallback to the legacy attribute 19. Returns True when DWM accepted the request.
+    No-op (False) on non-Windows or offscreen/minimal platforms.
+    """
+    if sys.platform != "win32":
+        return False
+    if isinstance(target, int):
+        app = QApplication.instance()
+        if app is not None and _is_offscreen_platform(app):
+            return False
+        hwnd = int(target)
+    elif isinstance(target, QWidget):
+        if _is_offscreen_platform():
+            return False
+        try:
+            window = target.window()
+            if window is None or not _has_native_frame(window):
+                return False
+            hwnd = int(window.winId())
+        except Exception:
+            return False
+    else:
+        if target is None or not hasattr(target, "winId"):
+            return False
+        try:
+            hwnd = int(target.winId())
+        except Exception:
+            return False
+    if is_dark is None:
+        is_dark = isDarkThemeMode()
+    return _request_dwm_dark_titlebar(hwnd, bool(is_dark))
+
+
+def _has_native_frame(widget: QWidget) -> bool:
+    try:
+        if not widget.isWindow():
+            return False
+        # Popup/Tool/ToolTip window types share the Window flag bit, so inspect
+        # the masked window type instead of testing flag intersections.
+        return int(widget.windowType()) in _NATIVE_FRAME_WINDOW_TYPES
+    except Exception:
+        return False
+
+
+class _NativeWindowFrameThemeFilter(QObject):
+    """Keep native-framed top-level windows in sync when they are shown/created."""
+
+    def eventFilter(self, obj, event) -> bool:
+        try:
+            if event.type() in (QEvent.Show, QEvent.WinIdChange):
+                if isinstance(obj, QWidget) and _has_native_frame(obj):
+                    apply_native_window_frame_theme(obj)
+        except Exception:
+            pass
+        return False
+
+
+_native_frame_filter: Optional[_NativeWindowFrameThemeFilter] = None
+
+
+def install_native_frame_theme_sync(app: Optional[QApplication] = None) -> bool:
+    """Install an application-wide filter that syncs native title bars with the theme."""
+    global _native_frame_filter
+    if sys.platform != "win32" or _is_offscreen_platform(app):
+        return False
+    app = app or QApplication.instance()
+    if app is None:
+        return False
+    if _native_frame_filter is None or _native_frame_filter.parent() is not app:
+        if _native_frame_filter is not None:
+            try:
+                _native_frame_filter.deleteLater()
+            except Exception:
+                pass
+        _native_frame_filter = _NativeWindowFrameThemeFilter(app)
+        app.installEventFilter(_native_frame_filter)
+    sync_native_window_frames(app)
+    return True
+
+
+def sync_native_window_frames(
+    app: Optional[QApplication] = None,
+    *,
+    is_dark: Optional[bool] = None,
+) -> int:
+    """Apply the current (or explicit) frame theme to all native-framed top-level windows."""
+    if sys.platform != "win32":
+        return 0
+    app = app or QApplication.instance()
+    if app is None or _is_offscreen_platform(app):
+        return 0
+    count = 0
+    for widget in app.topLevelWidgets():
+        try:
+            if _has_native_frame(widget) and apply_native_window_frame_theme(widget, is_dark):
+                count += 1
+        except Exception:
+            continue
+    return count
+
+
+# CamelCase public aliases for direct import from qfluentwidgets
+def applyNativeWindowFrameTheme(target, isDark: Optional[bool] = None) -> bool:
+    return apply_native_window_frame_theme(target, is_dark=isDark)
+
+
+def syncNativeWindowFrames(app: Optional[QApplication] = None, *, isDark: Optional[bool] = None) -> int:
+    return sync_native_window_frames(app, is_dark=isDark)
+
+
+def installNativeWindowFrameSync(app: Optional[QApplication] = None) -> bool:
+    return install_native_frame_theme_sync(app)
 
 
 # ------------------------------------------------------------------
