@@ -1431,7 +1431,7 @@ td {
   background: var(--bg-surface);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   cursor: pointer;
 }
 
