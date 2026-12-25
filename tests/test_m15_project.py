@@ -524,20 +524,165 @@ class TestExtendedReadersAndRegistry(unittest.TestCase):
         finally:
             self.assertTrue(unregister_reader("fake_m15"))
 
-        # 对接未来 M12 AssetRegistry.register(format_key, suffixes, reader) 契约
+        # 对接未来 M12 AssetRegistry.register(asset_format, suffixes, reader, ...) 三个位置参数契约
         calls = []
+        unregistered = []
 
         class _FakeM12Registry:
-            def register(self, format_key, suffixes, reader):
-                calls.append((format_key, tuple(suffixes), callable(reader)))
+            def register(self, asset_format, suffixes, reader, /):
+                if asset_format == "las":
+                    raise RuntimeError("boom on las")
+                calls.append((asset_format, tuple(suffixes), callable(reader)))
 
-        registered = register_extended_readers(_FakeM12Registry())
+            def unregister(self, asset_format):
+                unregistered.append(asset_format)
+                return True
+
+        # 中途失败时必须原子回滚已注册的 obj / xyz
+        with self.assertRaises(RuntimeError):
+            register_extended_readers(_FakeM12Registry())
+        self.assertEqual([c[0] for c in calls], ["obj", "xyz"])
+        self.assertEqual(unregistered, ["xyz", "obj"])
+
+        # formats 中包含重复键必须在触碰 registry 前直接报错
+        calls.clear()
+        with self.assertRaises(ValueError):
+            register_extended_readers(_FakeM12Registry(), formats=["obj", "obj"])
+        self.assertEqual(calls, [])
+
+        # 正常严格位置参数注册 & export_m12_registry_specs 字段核对
+        ok_calls = []
+
+        class _OkM12Registry:
+            def register(self, asset_format, suffixes, reader, /):
+                ok_calls.append((asset_format, tuple(suffixes), callable(reader)))
+
+        registered = register_extended_readers(_OkM12Registry())
         self.assertEqual(registered, ["obj", "xyz", "las"])
-        self.assertEqual(len(calls), 3)
-        self.assertEqual(calls[0], ("obj", (".obj",), True))
-        self.assertEqual(calls[1], ("xyz", (".xyz",), True))
-        self.assertEqual(calls[2], ("las", (".las", ".laz"), True))
-        self.assertEqual(len(export_m12_registry_specs()), 3)
+        self.assertEqual(
+            ok_calls,
+            [
+                ("obj", (".obj",), True),
+                ("xyz", (".xyz",), True),
+                ("las", (".las", ".laz"), True),
+            ],
+        )
+        specs = export_m12_registry_specs()
+        self.assertEqual(len(specs), 3)
+        for spec in specs:
+            self.assertIn("asset_format", spec)
+            self.assertIn("format_key", spec)
+            self.assertEqual(spec["asset_format"], spec["format_key"])
+            self.assertIn("suffixes", spec)
+            self.assertIn("extensions", spec)
+            self.assertEqual(spec["suffixes"], spec["extensions"])
+            self.assertTrue(callable(spec["reader"]))
+            self.assertIn("description", spec)
+
+    def test_real_m12_asset_registry_integration(self):
+        import io
+        import subprocess
+        import tarfile
+
+        check = subprocess.run(
+            ["git", "rev-parse", "--verify", "task/liber-next"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if check.returncode != 0:
+            self.skipTest("本地不存在 task/liber-next 分支，跳过真实 M12 联测")
+
+        archive = subprocess.run(
+            ["git", "archive", "task/liber-next", "qfluentwidgets/components/vispy/assets"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+        )
+        if archive.returncode != 0 or not archive.stdout:
+            self.skipTest("无法通过 git archive 导出 M12 assets 源码")
+
+        with tempfile.TemporaryDirectory(prefix="m15_m12_real_") as tmp:
+            root = Path(tmp)
+            with tarfile.open(fileobj=io.BytesIO(archive.stdout), mode="r:") as tf:
+                tf.extractall(root)
+
+            vispy_dir = str(root / "qfluentwidgets" / "components" / "vispy")
+            sys.path.insert(0, vispy_dir)
+            try:
+                # 清理可能残留的同名模块名
+                for mod_name in list(sys.modules.keys()):
+                    if mod_name == "assets" or mod_name.startswith("assets."):
+                        sys.modules.pop(mod_name, None)
+
+                import importlib
+
+                m12_registry_mod = importlib.import_module("assets.registry")
+                m12_options_mod = importlib.import_module("assets.options")
+
+                reg = m12_registry_mod.create_default_registry()
+                base_formats = set(reg.formats())
+                self.assertEqual(len(base_formats), 5)
+
+                # 真实调用 register_extended_readers（不改 M12）
+                added = register_extended_readers(reg)
+                self.assertEqual(added, ["obj", "xyz", "las"])
+                self.assertTrue(base_formats.issubset(set(reg.formats())))
+                self.assertEqual(len(reg.formats()), 8)
+
+                # 重复注册必须原子报错，且不破坏已有注册表
+                snapshot_before = reg.suffix_map()
+                with self.assertRaises(ValueError):
+                    register_extended_readers(reg)
+                self.assertEqual(reg.suffix_map(), snapshot_before)
+
+                # 预占用其中一项（xyz）后再批量注册全部，必须保持原子性（obj/las 均不得残留）
+                reg2 = m12_registry_mod.create_default_registry()
+                reg2.register("xyz", (".xyz",), read_xyz)
+                before_reg2 = reg2.suffix_map()
+                with self.assertRaises(ValueError):
+                    register_extended_readers(reg2)
+                self.assertEqual(reg2.suffix_map(), before_reg2)
+                self.assertFalse(reg2.has_format("obj"))
+                self.assertFalse(reg2.has_format("las"))
+
+                # export_m12_registry_specs() 直接按三位置参数对接真实 M12
+                reg3 = m12_registry_mod.create_default_registry()
+                for spec in export_m12_registry_specs():
+                    reg3.register(spec["asset_format"], spec["suffixes"], spec["reader"])
+                self.assertEqual(len(reg3.formats()), 8)
+
+                # 使用真实 M12 ReadOptions 读取 OBJ / XYZ / LAS
+                data_dir = root / "samples"
+                data_dir.mkdir(parents=True, exist_ok=True)
+                obj_p = data_dir / "m12.obj"
+                obj_p.write_text("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n", encoding="utf-8")
+                xyz_p = data_dir / "m12.xyz"
+                xyz_p.write_text("0 0 0\n1 1 1\n2 2 2\n", encoding="utf-8")
+                las_p = data_dir / "m12.las"
+                _write_las_file(las_p, [(10.0, 20.0, 5.0), (11.0, 21.0, 6.0)], version_minor=2, point_format=2)
+
+                m12_opts = m12_options_mod.ReadOptions(sample_step=1, scale=2.0)
+                a_obj = reg.read(obj_p, m12_opts)
+                self.assertIsInstance(a_obj.payload, MeshData)
+                self.assertAlmostEqual(float(a_obj.local_bounds[1, 0]), 2.0, places=4)
+
+                a_xyz = reg.read(xyz_p, m12_opts)
+                self.assertEqual(a_xyz.payload.point_count, 3)
+
+                a_las = reg.read(las_p, m12_opts)
+                self.assertEqual(a_las.payload.point_count, 2)
+
+                # 字符串 format_hint 读取非标准扩展名
+                custom_xyz = data_dir / "points.dat"
+                custom_xyz.write_text("0 0 0\n1 0 0\n", encoding="utf-8")
+                a_hint = reg.read(custom_xyz, m12_options_mod.ReadOptions(format_hint="xyz"))
+                self.assertEqual(a_hint.payload.point_count, 2)
+            finally:
+                if vispy_dir in sys.path:
+                    sys.path.remove(vispy_dir)
+                for mod_name in list(sys.modules.keys()):
+                    if mod_name == "assets" or mod_name.startswith("assets."):
+                        sys.modules.pop(mod_name, None)
 
     def test_exporters_distinguish_sampled_and_missing_attributes(self):
         with tempfile.TemporaryDirectory(prefix="m15_exp_") as tmp:

@@ -103,13 +103,19 @@ def register_reader(
         raise ValueError(f"格式键已注册，禁止重复注册: {key}")
 
     norm_exts: List[str] = []
+    seen_exts = set()
     for raw_ext in extensions:
         ext = str(raw_ext or "").strip().lower()
+        if not ext:
+            raise ValueError(f"格式 {key} 包含空扩展名")
         if not ext.startswith("."):
             ext = "." + ext
+        if ext in seen_exts:
+            continue
         if ext in _EXT_BY_SUFFIX:
             owner = _EXT_BY_SUFFIX[ext]
             raise ValueError(f"扩展名 {ext} 已被格式 {owner} 占用，禁止重复注册")
+        seen_exts.add(ext)
         norm_exts.append(ext)
 
     if not norm_exts:
@@ -244,42 +250,87 @@ def register_extended_readers(
     formats: Optional[Sequence[str]] = None,
 ) -> List[str]:
     """
-    供未来 M12 AssetRegistry 合并后显式调用的注册入口（避免导入时自动修改全局状态）。
+    供 M12 AssetRegistry 显式调用的注册入口（避免导入时自动修改全局状态）。
 
-    期望宿主注册表提供方法：
-        registry.register(
-            format_key: str,
-            suffixes: Iterable[str],
-            reader: Callable[[Path, ReadOptions], SceneAsset],
-        )
+    严格按 M12 签名以三个位置参数调用：
+        registry.register(asset_format, suffixes, reader)
+
+    具备原子性保障：
+    - 先校验全部格式键存在且不重复，并在宿主提供 has_format / suffix_map 时预检冲突；
+    - 任一项注册失败时，按逆序调用 registry.unregister(key) 回滚本批已注册项后重新抛错。
     """
     _init_default_registry()
-    selected = [str(k).strip().lower() for k in formats] if formats is not None else list(_EXT_READERS.keys())
-    registered: List[str] = []
+    if formats is None:
+        selected = list(_EXT_READERS.keys())
+    else:
+        selected = []
+        seen_keys = set()
+        for raw in formats:
+            key = str(raw or "").strip().lower()
+            if not key:
+                raise ValueError("formats 中包含空的格式键")
+            if key in seen_keys:
+                raise ValueError(f"formats 中存在重复格式键: {key}")
+            seen_keys.add(key)
+            selected.append(key)
+
+    specs: List[ReaderSpec] = []
     for key in selected:
         spec = _EXT_READERS.get(key)
         if spec is None:
             raise ValueError(f"未知的扩展格式键: {key}（可选: {', '.join(_EXT_READERS.keys())}）")
-        registry.register(
-            format_key=spec.format_key,
-            suffixes=spec.extensions,
-            reader=spec.reader,
-        )
-        registered.append(spec.format_key)
+        specs.append(spec)
+
+    # 预检宿主注册表冲突，避免中途失败触发部分写入
+    has_format_fn = getattr(registry, "has_format", None)
+    suffix_map_fn = getattr(registry, "suffix_map", None)
+    existing_suffixes: Optional[Dict[str, Any]] = None
+    if callable(suffix_map_fn):
+        raw_map = suffix_map_fn()
+        if isinstance(raw_map, dict):
+            existing_suffixes = {str(k).strip().lower(): v for k, v in raw_map.items()}
+
+    for spec in specs:
+        if callable(has_format_fn) and has_format_fn(spec.format_key):
+            raise ValueError(f"格式键已注册，禁止重复注册: {spec.format_key!r}")
+        if existing_suffixes is not None:
+            for sfx in spec.extensions:
+                norm_sfx = sfx.lower()
+                if norm_sfx in existing_suffixes:
+                    raise ValueError(
+                        f"扩展名 {norm_sfx!r} 已被格式 {existing_suffixes[norm_sfx]!r} 注册，无法再次注册到 {spec.format_key!r}"
+                    )
+
+    registered: List[str] = []
+    try:
+        for spec in specs:
+            registry.register(spec.format_key, spec.extensions, spec.reader)
+            registered.append(spec.format_key)
+    except Exception:
+        unregister_fn = getattr(registry, "unregister", None)
+        if callable(unregister_fn):
+            for done_key in reversed(registered):
+                try:
+                    unregister_fn(done_key)
+                except Exception:
+                    pass
+        raise
     return registered
 
 
 def export_m12_registry_specs() -> List[Dict[str, Any]]:
-    """导出可供未来 M12 assets/registry.py 直接挂载的规范字典"""
+    """导出可供 M12 AssetRegistry 直接按位置参数挂载的规范字典"""
     _init_default_registry()
     out: List[Dict[str, Any]] = []
     for spec in _EXT_READERS.values():
         out.append(
             {
+                "asset_format": spec.format_key,
                 "format_key": spec.format_key,
                 "suffixes": list(spec.extensions),
                 "extensions": list(spec.extensions),
                 "reader": spec.reader,
+                "description": f"{spec.format_key.upper()} 扩展读取器（{', '.join(spec.extensions)}）",
                 "signature": "reader(path: Path, options: ReadOptions) -> SceneAsset",
                 "capability": spec.capability.to_dict(),
             }
