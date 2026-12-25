@@ -184,14 +184,14 @@ class SceneViewerPage(QWidget):
         )
 
     def _on_stream_first_frame(self, job_id: str, _layer_id: str, elapsed_ms: float) -> None:
-        self.infoLabel.setText(f"分块首帧就绪 ({elapsed_ms:.1f} ms) · {job_id}")
+        self.infoLabel.setText(f"分块首块到达 ({elapsed_ms:.1f} ms，非已呈现帧) · {job_id}")
 
     def _on_stream_progress(self, job_id: str, loaded: int, total: int, fraction: float) -> None:
         self.infoLabel.setText(f"分块加载 {fraction * 100:.0f}% ({loaded:,}/{total:,}) · {job_id}")
 
     def _on_stream_finished(self, job_id: str, _layer_id: str, metrics: StreamMetrics) -> None:
         self.infoLabel.setText(
-            f"分块完成 {job_id} · {metrics.loaded_point_count:,} 点 · 首帧 {metrics.first_frame_ms or 0:.1f} ms"
+            f"分块完成 {job_id} · {metrics.loaded_point_count:,} 点 · 首块 {metrics.first_chunk_ms or metrics.first_frame_ms or 0:.1f} ms"
         )
 
     def _on_stream_failed(self, job_id: str, _source: str, reason: str) -> None:

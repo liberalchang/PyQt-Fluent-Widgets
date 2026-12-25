@@ -59,7 +59,7 @@ from .models import (
     StreamJobState,
     StreamMetrics,
 )
-from .pcd_stream import PcdHeaderInfo, inspect_pcd_header, iter_pcd_chunks
+from .pcd_stream import PcdHeaderInfo, inspect_pcd_header, iter_pcd_chunks, read_pcd_chunk_range
 
 
 @dataclass
@@ -76,6 +76,7 @@ class _ResidentChunkRecord:
     world_bounds: Optional[np.ndarray]
     visual_id: str = ""
     cpu_bytes: int = 0
+    lod_cache_bytes: int = 0
     gpu_bytes: int = 0
     lod_level: int = 0
     in_frustum: bool = True
@@ -91,6 +92,10 @@ class _ResidentChunkRecord:
     _lod_cache: Dict[int, Tuple[np.ndarray, Optional[np.ndarray], Optional[np.ndarray]]] = field(
         default_factory=dict
     )
+
+    @property
+    def total_cpu_bytes(self) -> int:
+        return int(self.cpu_bytes) + int(self.lod_cache_bytes)
 
 
 @dataclass
@@ -118,6 +123,10 @@ class _StreamLayerRecord:
     loaded_points: int = 0
     filtered_non_finite: int = 0
     sample_step: int = 1
+    scale_applied: float = 1.0
+    include_raw_indices: bool = False
+    streaming_source: bool = False
+    header_info: Optional[PcdHeaderInfo] = None
     has_rgb: bool = False
     has_intensity: bool = False
     is_degraded: bool = False
@@ -279,12 +288,15 @@ class PointCloudStreamController(QObject):
         self._layer_order: List[str] = []
         self._chunks: Dict[str, _ResidentChunkRecord] = {}
 
-        # 独立记账：CPU 常驻 / GPU 常驻 / GPU 已释放 / 过期丢弃 / 淘汰 / 裁剪
+        # 独立记账：CPU 常驻（含 LOD 缓存）/ GPU 常驻 / GPU 已释放 / 恢复 / 过期丢弃 / 淘汰 / 裁剪
         self._cpu_resident_bytes = 0
+        self._lod_cache_bytes = 0
         self._peak_cpu_resident_bytes = 0
         self._gpu_resident_bytes = 0
         self._peak_gpu_resident_bytes = 0
         self._gpu_released_bytes = 0
+        self._gpu_restored_chunks = 0
+        self._cpu_restored_chunks = 0
         self._dropped_stale_chunks = 0
         self._evicted_chunks = 0
         self._culled_chunks = 0
@@ -379,10 +391,13 @@ class PointCloudStreamController(QObject):
             "visible_chunks": self._visible_chunks,
             "culled_chunks": self._culled_chunks,
             "cpu_resident_bytes": self._cpu_resident_bytes,
+            "lod_cache_bytes": self._lod_cache_bytes,
             "peak_cpu_resident_bytes": self._peak_cpu_resident_bytes,
             "gpu_resident_bytes": self._gpu_resident_bytes,
             "peak_gpu_resident_bytes": self._peak_gpu_resident_bytes,
             "gpu_released_bytes": self._gpu_released_bytes,
+            "gpu_restored_chunks": self._gpu_restored_chunks,
+            "cpu_restored_chunks": self._cpu_restored_chunks,
             "evicted_chunks": self._evicted_chunks,
             "dropped_stale_chunks": self._dropped_stale_chunks,
             "queue": qstats,
@@ -431,8 +446,12 @@ class PointCloudStreamController(QObject):
                 continue
             crec.layer_visible = vis
             self._apply_entry_visibility(crec)
-        self._recount_visibility()
-        self._request_canvas_update()
+        if vis:
+            # 图层重新可见时按需恢复此前被预算淘汰的分块
+            self.update_view()
+        else:
+            self._recount_visibility()
+            self._request_canvas_update()
         self.streamLayersChanged.emit()
         return True
 
@@ -614,6 +633,8 @@ class PointCloudStreamController(QObject):
             visible=True,
             status=LayerStatus.LOADING,
             transform=xform,
+            scale_applied=opts.normalized_scale(),
+            include_raw_indices=bool(include_raw_indices),
             is_degraded=is_degraded_view,
             render_backend="fallback" if is_degraded_view else "vispy",
         )
@@ -817,6 +838,8 @@ class PointCloudStreamController(QObject):
         rec.raw_point_count = header_info.points
         rec.sample_step = effective_step
         rec.expected_sampled_points = job.total_expected_sampled
+        rec.streaming_source = bool(getattr(header_info, "supports_streaming", False))
+        rec.header_info = header_info
         rec.has_rgb = (
             ("rgb" in header_info.fields)
             or ("rgba" in header_info.fields)
@@ -876,7 +899,9 @@ class PointCloudStreamController(QObject):
             elapsed = (time.perf_counter() - job.start_time) * 1000.0
             job.metrics.mode = "fallback"
             job.metrics.degraded_reason = reason
+            job.metrics.first_chunk_ms = elapsed
             job.metrics.first_frame_ms = elapsed
+            job.metrics.first_frame_scope = "fallback_asset_added"
             job.metrics.ready_ms = elapsed
             if isinstance(fallback_asset.payload, PointCloudData):
                 job.metrics.raw_point_count = fallback_asset.payload.raw_point_count
@@ -1014,20 +1039,24 @@ class PointCloudStreamController(QObject):
             raw_end=meta.raw_end,
         )
 
-        # 上传 GPU 缓冲（先执行预算检查，满额时淘汰不可见/LRU 块）
-        xyz, rgb, intensity = self._get_lod_arrays(crec, lod_level)
-        gpu_bytes = self._estimate_gpu_bytes(xyz, rgb, intensity)
-        self._evict_gpu_for_incoming(gpu_bytes, job.metrics)
-
-        visual_id = self._mount_chunk_visual(crec, rec, xyz, rgb, intensity, world_mat)
-        crec.visual_id = visual_id
-        crec.gpu_bytes = gpu_bytes
-
+        # 先按预算淘汰旧块，再登记当前块并计入原始数组与 LOD 缓存字节
+        cpu_bytes = chunk.actual_nbytes
+        self._evict_cpu_for_incoming(cpu_bytes)
         self._chunks[ckey] = crec
         rec.chunk_keys.append(ckey)
 
         self._cpu_resident_bytes += cpu_bytes
         self._peak_cpu_resident_bytes = max(self._peak_cpu_resident_bytes, self._cpu_resident_bytes)
+
+        # 上传 GPU 缓冲（先执行预算检查，满额时淘汰不可见/LRU 块，保护当前块）
+        xyz, rgb, intensity = self._get_lod_arrays(crec, lod_level)
+        gpu_bytes = self._estimate_gpu_bytes(xyz, rgb, intensity)
+        self._evict_gpu_for_incoming(gpu_bytes, job.metrics, exclude_keys=(ckey,))
+
+        visual_id = self._mount_chunk_visual(crec, rec, xyz, rgb, intensity, world_mat)
+        crec.visual_id = visual_id
+        crec.gpu_bytes = gpu_bytes
+
         self._gpu_resident_bytes += gpu_bytes
         self._peak_gpu_resident_bytes = max(self._peak_gpu_resident_bytes, self._gpu_resident_bytes)
 
@@ -1041,6 +1070,7 @@ class PointCloudStreamController(QObject):
         m.peak_queue_chunks = max(m.peak_queue_chunks, qstats["peak_chunks"])
         m.peak_queue_bytes = max(m.peak_queue_bytes, qstats["peak_bytes"])
         m.cpu_resident_bytes = self._cpu_resident_bytes
+        m.lod_cache_bytes = self._lod_cache_bytes
         m.peak_cpu_resident_bytes = max(m.peak_cpu_resident_bytes, self._peak_cpu_resident_bytes)
         m.gpu_resident_bytes = self._gpu_resident_bytes
         m.peak_gpu_resident_bytes = max(m.peak_gpu_resident_bytes, self._peak_gpu_resident_bytes)
@@ -1052,7 +1082,11 @@ class PointCloudStreamController(QObject):
         if not job.first_frame_emitted:
             job.first_frame_emitted = True
             elapsed = (time.perf_counter() - job.start_time) * 1000.0
+            m.first_chunk_ms = elapsed
             m.first_frame_ms = elapsed
+            m.first_frame_scope = (
+                "data_uploaded_offscreen" if self._is_view_degraded() else "data_uploaded_to_visual"
+            )
             if job.fit:
                 self._scene_view.fit_visible()
             self.firstFrameReady.emit(meta.job_id, rec.layer_id, elapsed)
@@ -1093,12 +1127,18 @@ class PointCloudStreamController(QObject):
                 job.metrics.peak_working_set_bytes or 0,
                 mem_end.get("peak_working_set_bytes") or 0,
             ) or None
+            job.metrics.cpu_resident_bytes = self._cpu_resident_bytes
+            job.metrics.lod_cache_bytes = self._lod_cache_bytes
             job.metrics.gpu_resident_bytes = self._gpu_resident_bytes
             job.metrics.gpu_released_bytes = self._gpu_released_bytes
+            job.metrics.gpu_restored_chunks = self._gpu_restored_chunks
+            job.metrics.cpu_restored_chunks = self._cpu_restored_chunks
             job.metrics.culled_chunks = self._culled_chunks
             if not job.first_frame_emitted:
                 job.first_frame_emitted = True
+                job.metrics.first_chunk_ms = elapsed
                 job.metrics.first_frame_ms = elapsed
+                job.metrics.first_frame_scope = "empty_or_no_chunk_uploaded"
                 self.firstFrameReady.emit(jid, job.layer_id, elapsed)
             self.streamFinished.emit(jid, job.layer_id, job.metrics)
             self.streamLayersChanged.emit()
@@ -1118,6 +1158,22 @@ class PointCloudStreamController(QObject):
             h = max(1, self._scene_view.height())
             aspect = w / float(h)
         return extract_frustum_planes(state, aspect=aspect)
+
+    @staticmethod
+    def _lod_tuple_nbytes(
+        arrs: Tuple[np.ndarray, Optional[np.ndarray], Optional[np.ndarray]],
+    ) -> int:
+        return sum(int(a.nbytes) for a in arrs if a is not None)
+
+    def _clear_lod_cache(self, crec: _ResidentChunkRecord) -> int:
+        if crec.lod_cache_bytes <= 0 and not crec._lod_cache:
+            return 0
+        freed = crec.lod_cache_bytes
+        crec._lod_cache.clear()
+        crec.lod_cache_bytes = 0
+        self._lod_cache_bytes = max(0, self._lod_cache_bytes - freed)
+        self._cpu_resident_bytes = max(0, self._cpu_resident_bytes - freed)
+        return freed
 
     def _get_lod_arrays(
         self,
@@ -1139,8 +1195,58 @@ class PointCloudStreamController(QObject):
             return cached
         stride = self._lod_policy.stride_for_level(lv)
         arrs = downsample_arrays(chunk.xyz, chunk.rgb, chunk.intensity, stride)
-        crec._lod_cache[lv] = arrs
+        added_bytes = self._lod_tuple_nbytes(arrs)
+        if added_bytes > 0:
+            self._evict_cpu_for_incoming(added_bytes, exclude_keys=(crec.key,))
+            crec._lod_cache[lv] = arrs
+            crec.lod_cache_bytes += added_bytes
+            self._lod_cache_bytes += added_bytes
+            self._cpu_resident_bytes += added_bytes
+            self._peak_cpu_resident_bytes = max(self._peak_cpu_resident_bytes, self._cpu_resident_bytes)
+        else:
+            crec._lod_cache[lv] = arrs
         return arrs
+
+    def _reload_chunk_from_disk(
+        self,
+        crec: _ResidentChunkRecord,
+        rec: _StreamLayerRecord,
+        *,
+        exclude_keys: Optional[Sequence[str]] = None,
+    ) -> bool:
+        """从原始未压缩二进制 PCD 按 [raw_start, raw_end) 恢复已淘汰的 CPU 分块。"""
+        if not rec.streaming_source or not rec.source:
+            return False
+        try:
+            chunk = read_pcd_chunk_range(
+                rec.source,
+                crec.raw_start,
+                crec.raw_end,
+                sample_step=rec.sample_step,
+                scale=rec.scale_applied,
+                job_id=crec.job_id,
+                generation=crec.generation,
+                layer_id=crec.layer_id,
+                chunk_index=crec.chunk_index,
+                include_raw_indices=rec.include_raw_indices,
+                header_info=rec.header_info,
+            )
+        except Exception:
+            return False
+        if chunk is None:
+            return False
+        incoming = chunk.actual_nbytes
+        ex = tuple(exclude_keys) + (crec.key,) if exclude_keys else (crec.key,)
+        self._evict_cpu_for_incoming(incoming, exclude_keys=ex)
+        crec.chunk = chunk
+        crec.cpu_bytes = incoming
+        crec.point_count = chunk.point_count
+        crec.has_rgb = chunk.rgb is not None
+        crec.has_intensity = chunk.intensity is not None
+        self._cpu_resident_bytes += incoming
+        self._peak_cpu_resident_bytes = max(self._peak_cpu_resident_bytes, self._cpu_resident_bytes)
+        self._cpu_restored_chunks += 1
+        return True
 
     @staticmethod
     def _estimate_gpu_bytes(
@@ -1153,15 +1259,26 @@ class PointCloudStreamController(QObject):
         return n * (3 + 4) * 4
 
     def update_view(self) -> Dict[str, int]:
-        """根据当前相机更新所有分块的视锥裁剪、LOD 等级及预算回收。"""
+        """根据当前相机更新所有分块的视锥裁剪、LOD 等级、淘汰块按需恢复及预算回收。"""
         if self._destroyed or not self._chunks:
-            return {"visible": 0, "culled": 0, "lod_switches": 0, "evicted": 0}
+            return {
+                "visible": 0,
+                "culled": 0,
+                "lod_switches": 0,
+                "evicted": 0,
+                "gpu_restored": 0,
+                "cpu_restored": 0,
+            }
 
         t0 = time.perf_counter()
         frustum = self._current_frustum()
         canvas = self._get_live_canvas()
         lod_switches = 0
+        gpu_restored = 0
+        cpu_restored = 0
 
+        # 第一遍：更新所有块的视锥状态、距离与隐藏状态
+        visible_need_restore: List[Tuple[float, _ResidentChunkRecord, _StreamLayerRecord]] = []
         for crec in list(self._chunks.values()):
             rec = self._layers.get(crec.layer_id)
             if rec is None:
@@ -1178,8 +1295,61 @@ class PointCloudStreamController(QObject):
                 crec.distance_to_camera = float(np.linalg.norm(center - frustum.camera_pos))
             if in_frustum and rec.visible:
                 crec.last_used_seq = self._next_use_seq()
+                if crec.gpu_bytes <= 0:
+                    visible_need_restore.append((crec.distance_to_camera, crec, rec))
+            else:
+                self._apply_entry_visibility(crec)
 
-            if self._budget.lod_enabled and in_frustum and crec.chunk is not None and not crec.chunk.released:
+        # 第二遍：优先按距离从近到远恢复此前被淘汰但重新进入视锥的分块
+        visible_need_restore.sort(key=lambda item: item[0])
+        protected_keys: List[str] = [
+            c.key for c in self._chunks.values() if c.in_frustum and c.layer_visible and c.gpu_bytes > 0
+        ]
+        # 近处可见块优先保护，避免反复淘汰-恢复抖动
+        protected_keys.sort(key=lambda k: self._chunks[k].distance_to_camera)
+
+        for _dist, crec, rec in visible_need_restore:
+            # 保护更近的可见块不被本次恢复顶掉
+            exclude = tuple(k for k in protected_keys if self._chunks[k].distance_to_camera <= crec.distance_to_camera) + (crec.key,)
+            if crec.cpu_bytes <= 0:
+                if self._reload_chunk_from_disk(crec, rec, exclude_keys=exclude):
+                    cpu_restored += 1
+                else:
+                    continue
+            if crec.chunk is None or crec.chunk.released:
+                continue
+            target_lv = (
+                self._lod_policy.select_level(crec.world_bounds, frustum.camera_pos)
+                if self._budget.lod_enabled
+                else 0
+            )
+            xyz, rgb, intensity = self._get_lod_arrays(crec, target_lv)
+            if len(xyz) == 0:
+                continue
+            needed_gpu = self._estimate_gpu_bytes(xyz, rgb, intensity)
+            self._evict_gpu_for_incoming(needed_gpu, exclude_keys=exclude)
+            if (
+                self._gpu_resident_bytes + needed_gpu > self._budget.max_gpu_resident_bytes
+                and self._gpu_resident_bytes > 0
+            ):
+                # 仅在预算完全被更近的可见块占满时跳过，防止抖动
+                continue
+            world_mat = rec.transform.to_matrix()
+            crec.lod_level = target_lv
+            crec.visual_id = self._mount_chunk_visual(crec, rec, xyz, rgb, intensity, world_mat)
+            crec.gpu_bytes = needed_gpu
+            self._gpu_resident_bytes += needed_gpu
+            self._peak_gpu_resident_bytes = max(self._peak_gpu_resident_bytes, self._gpu_resident_bytes)
+            self._gpu_restored_chunks += 1
+            gpu_restored += 1
+            protected_keys.append(crec.key)
+
+        # 第三遍：对已在 GPU 的可见块更新 LOD 与可见性
+        for crec in list(self._chunks.values()):
+            rec = self._layers.get(crec.layer_id)
+            if rec is None or crec.gpu_bytes <= 0 or not (crec.in_frustum and rec.visible):
+                continue
+            if self._budget.lod_enabled and crec.chunk is not None and not crec.chunk.released:
                 target_lv = self._lod_policy.select_level(
                     crec.world_bounds,
                     frustum.camera_pos,
@@ -1203,7 +1373,6 @@ class PointCloudStreamController(QObject):
                     crec.lod_level = target_lv
                     self._peak_gpu_resident_bytes = max(self._peak_gpu_resident_bytes, self._gpu_resident_bytes)
                     lod_switches += 1
-
             self._apply_entry_visibility(crec)
 
         evicted = self._enforce_budgets()
@@ -1219,13 +1388,26 @@ class PointCloudStreamController(QObject):
             "culled": self._culled_chunks,
             "lod_switches": lod_switches,
             "evicted": evicted,
+            "gpu_restored": gpu_restored,
+            "cpu_restored": cpu_restored,
         }
 
-    def _evict_gpu_for_incoming(self, incoming_bytes: int, metrics: Optional[StreamMetrics] = None) -> int:
+    def _evict_gpu_for_incoming(
+        self,
+        incoming_bytes: int,
+        metrics: Optional[StreamMetrics] = None,
+        *,
+        exclude_keys: Optional[Sequence[str]] = None,
+    ) -> int:
         projected = self._gpu_resident_bytes + incoming_bytes
         if projected <= self._budget.max_gpu_resident_bytes:
             return 0
-        plan = plan_gpu_evictions(list(self._chunks.values()), projected, self._budget)
+        plan = plan_gpu_evictions(
+            list(self._chunks.values()),
+            projected,
+            self._budget,
+            exclude_keys=exclude_keys,
+        )
         evicted = 0
         for item in plan:
             if self._evict_chunk_gpu(item.key):
@@ -1233,6 +1415,39 @@ class PointCloudStreamController(QObject):
                 if metrics is not None:
                     metrics.evicted_chunks += 1
                     metrics.gpu_released_bytes = self._gpu_released_bytes
+        return evicted
+
+    def _evict_cpu_for_incoming(
+        self,
+        incoming_bytes: int,
+        *,
+        exclude_keys: Optional[Sequence[str]] = None,
+    ) -> int:
+        projected = self._cpu_resident_bytes + incoming_bytes
+        if projected <= self._budget.max_cpu_resident_bytes:
+            return 0
+        # 优先释放非排除块的 LOD 缓存，再淘汰完整 CPU 块
+        excluded = set(exclude_keys) if exclude_keys else set()
+        evicted = 0
+        for crec in sorted(
+            self._chunks.values(),
+            key=lambda e: (1 if e.in_frustum and e.layer_visible else 0, e.last_used_seq),
+        ):
+            if self._cpu_resident_bytes + incoming_bytes <= self._budget.max_cpu_resident_bytes:
+                break
+            if crec.key in excluded or crec.pinned or crec.lod_cache_bytes <= 0:
+                continue
+            self._clear_lod_cache(crec)
+        if self._cpu_resident_bytes + incoming_bytes > self._budget.max_cpu_resident_bytes:
+            plan = plan_cpu_evictions(
+                list(self._chunks.values()),
+                self._cpu_resident_bytes + incoming_bytes,
+                self._budget,
+                exclude_keys=exclude_keys,
+            )
+            for item in plan:
+                if self._evict_chunk_cpu(item.key):
+                    evicted += 1
         return evicted
 
     def _enforce_budgets(self) -> int:
@@ -1264,12 +1479,13 @@ class PointCloudStreamController(QObject):
 
     def _evict_chunk_cpu(self, ckey: str) -> bool:
         crec = self._chunks.get(ckey)
-        if crec is None or crec.cpu_bytes <= 0:
+        if crec is None or (crec.cpu_bytes <= 0 and crec.lod_cache_bytes <= 0):
             return False
-        freed = crec.chunk.release() if crec.chunk is not None else crec.cpu_bytes
-        crec._lod_cache.clear()
-        crec.cpu_bytes = 0
-        self._cpu_resident_bytes = max(0, self._cpu_resident_bytes - freed)
+        self._clear_lod_cache(crec)
+        if crec.cpu_bytes > 0:
+            freed = crec.chunk.release() if crec.chunk is not None else crec.cpu_bytes
+            crec.cpu_bytes = 0
+            self._cpu_resident_bytes = max(0, self._cpu_resident_bytes - freed)
         self._evicted_chunks += 1
         return True
 
@@ -1283,10 +1499,10 @@ class PointCloudStreamController(QObject):
                 canvas.remove_visual(crec.visual_id)
             self._gpu_resident_bytes = max(0, self._gpu_resident_bytes - crec.gpu_bytes)
             self._gpu_released_bytes += crec.gpu_bytes
+        self._clear_lod_cache(crec)
         if crec.cpu_bytes > 0:
             freed = crec.chunk.release() if crec.chunk is not None else crec.cpu_bytes
             self._cpu_resident_bytes = max(0, self._cpu_resident_bytes - freed)
-        crec._lod_cache.clear()
 
     def _remove_layer_internal(self, layer_id: str) -> None:
         rec = self._layers.pop(layer_id, None)

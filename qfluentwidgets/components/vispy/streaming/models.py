@@ -366,12 +366,17 @@ class StreamMetrics:
     evicted_chunks: int = 0
     culled_chunks: int = 0
     dropped_stale_chunks: int = 0
-    first_frame_ms: Optional[float] = None
+    gpu_restored_chunks: int = 0
+    cpu_restored_chunks: int = 0
+    first_chunk_ms: Optional[float] = None
+    first_frame_ms: Optional[float] = None  # 兼容字段：等同于首个分块到达/上传时间（非离屏已呈现帧）
+    first_frame_scope: str = "unmeasured"
     read_done_ms: Optional[float] = None
     ready_ms: Optional[float] = None
     peak_queue_chunks: int = 0
     peak_queue_bytes: int = 0
     cpu_resident_bytes: int = 0
+    lod_cache_bytes: int = 0
     peak_cpu_resident_bytes: int = 0
     gpu_resident_bytes: int = 0
     peak_gpu_resident_bytes: int = 0
@@ -410,12 +415,17 @@ class StreamMetrics:
             "evicted_chunks": self.evicted_chunks,
             "culled_chunks": self.culled_chunks,
             "dropped_stale_chunks": self.dropped_stale_chunks,
+            "gpu_restored_chunks": self.gpu_restored_chunks,
+            "cpu_restored_chunks": self.cpu_restored_chunks,
+            "first_chunk_ms": self.first_chunk_ms,
             "first_frame_ms": self.first_frame_ms,
+            "first_frame_scope": self.first_frame_scope,
             "read_done_ms": self.read_done_ms,
             "ready_ms": self.ready_ms,
             "peak_queue_chunks": self.peak_queue_chunks,
             "peak_queue_bytes": self.peak_queue_bytes,
             "cpu_resident_bytes": self.cpu_resident_bytes,
+            "lod_cache_bytes": self.lod_cache_bytes,
             "peak_cpu_resident_bytes": self.peak_cpu_resident_bytes,
             "gpu_resident_bytes": self.gpu_resident_bytes,
             "peak_gpu_resident_bytes": self.peak_gpu_resident_bytes,

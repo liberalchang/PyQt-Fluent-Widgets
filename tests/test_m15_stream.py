@@ -599,12 +599,15 @@ class TestM15Stream(unittest.TestCase):
             max_cpu_resident_bytes=16 * 1024 * 1024,
             max_gpu_resident_bytes=16 * 1024 * 1024,
         )
-        res = benchmark_full_vs_stream_pcd(pcd_path, budget=budget)
+        res = benchmark_full_vs_stream_pcd(pcd_path, budget=budget, isolate_processes=True)
         self.assertTrue(res["points_match"])
+        self.assertEqual(res["process_peak_scope"], "isolated_process")
+        self.assertEqual(res["first_chunk_semantics"], "data_arrived_not_rendered_frame")
         self.assertEqual(res["full"]["points"], 100_000)
         self.assertLessEqual(res["stream"]["peak_queue_chunks"], budget.max_queue_chunks)
         self.assertEqual(res["gpu_memory"]["status"], "unmeasured")
-        self.assertIsNotNone(res["stream"]["first_frame_ms"])
+        self.assertIsNotNone(res["stream"]["first_chunk_ms"])
+        self.assertNotIn("first_frame_ms", res["stream"])
 
         # D 方向相机轨迹裁剪与 LOD 统计
         boxes = [
@@ -616,6 +619,215 @@ class TestM15Stream(unittest.TestCase):
         self.assertEqual(traj["steps"], 24)
         self.assertGreaterEqual(traj["lod_switches"], 0)
         self.assertIsNotNone(traj["p50_ms"])
+
+    def test_13_evicted_chunk_gpu_and_cpu_recovery_on_camera_move(self):
+        """验证超越 GPU/CPU 预算淘汰后，摄像机移回目标块可从 CPU 或磁盘精确恢复显示。"""
+        pcd_path = self.tmp_dir / "spatial_chunks.pcd"
+        # 构造 2 个空间分离块：块 0 在原点附近，块 1 在 X=+500 远处
+        n_per_chunk = 1_000
+        total = n_per_chunk * 2
+        rec_dtype = np.dtype([("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("rgb", "<f4")])
+        header = (
+            "# .PCD v0.7\n"
+            "VERSION 0.7\n"
+            "FIELDS x y z rgb\n"
+            "SIZE 4 4 4 4\n"
+            "TYPE F F F F\n"
+            "COUNT 1 1 1 1\n"
+            f"WIDTH {total}\n"
+            "HEIGHT 1\n"
+            f"POINTS {total}\n"
+            "DATA binary\n"
+        ).encode("ascii")
+        buf = np.empty(total, dtype=rec_dtype)
+        rng = np.random.default_rng(7)
+        buf["x"][:n_per_chunk] = rng.uniform(-5.0, 5.0, n_per_chunk).astype(np.float32)
+        buf["x"][n_per_chunk:] = rng.uniform(495.0, 505.0, n_per_chunk).astype(np.float32)
+        buf["y"] = rng.uniform(-5.0, 5.0, total).astype(np.float32)
+        buf["z"] = rng.uniform(-5.0, 5.0, total).astype(np.float32)
+        buf["rgb"] = np.full(total, 0x00FF0000, dtype=np.uint32).view(np.float32)
+        pcd_path.write_bytes(header + buf.tobytes())
+
+        # 每块 CPU 约 24,000 B，GPU 约 28,000 B；预算只容得下 1 块
+        budget = RenderBudget(
+            chunk_points=n_per_chunk,
+            first_frame_points=0,
+            max_queue_chunks=2,
+            max_queue_bytes=256 * 1024,
+            max_cpu_resident_bytes=30_000,
+            max_gpu_resident_bytes=35_000,
+            max_upload_chunks_per_tick=1,
+            lod_enabled=False,
+            frustum_culling_enabled=True,
+        )
+        view = StreamingSceneView(budget=budget)
+        try:
+            # 先把相机对准块 0
+            view.set_camera_state(center=(0.0, 0.0, 0.0), distance=25.0, elevation=0.0, azimuth=0.0)
+            done = []
+            view.streamFinished.connect(lambda jid, lid, m: done.append(m))
+            ticket = view.load_pointcloud_stream(pcd_path, ReadOptions(sample_step=1))
+            self.assertTrue(
+                _pump_events_until(
+                    lambda: len(done) == 1,
+                    timeout=5.0,
+                    flush_fn=lambda: view.flush_stream_pending(max_batches=1),
+                )
+            )
+            self.assertTrue(ticket.wait(timeout=1.0))
+
+            # 强制先将相机移到块 1 并更新视图：块 1 在视锥内恢复/驻留，块 0 淘汰释放
+            view.set_camera_state(center=(500.0, 0.0, 0.0), distance=25.0, elevation=0.0, azimuth=0.0)
+            r1 = view.update_stream_view()
+            s1 = view.get_stream_stats()
+            self.assertLessEqual(s1["gpu_resident_bytes"], budget.max_gpu_resident_bytes)
+            self.assertLessEqual(s1["cpu_resident_bytes"], budget.max_cpu_resident_bytes)
+            self.assertEqual(r1["visible"], 1)
+
+            # 确认块 0 已被淘汰（GPU 与 CPU 至少一项归零）
+            c0_key = [k for k in view.streamController._chunks if k.endswith(":c0")][0]
+            c1_key = [k for k in view.streamController._chunks if k.endswith(":c1")][0]
+            c0 = view.streamController._chunks[c0_key]
+            c1 = view.streamController._chunks[c1_key]
+            self.assertEqual(c0.gpu_bytes, 0)
+            self.assertEqual(c0.cpu_bytes, 0)
+            self.assertGreater(c1.gpu_bytes, 0)
+
+            # 摄像机移回块 0：set_camera_state 触发 cameraChanged 自动从磁盘重载 CPU 并重新挂载 GPU！
+            prev_gpu_restored = view.get_stream_stats()["gpu_restored_chunks"]
+            prev_cpu_restored = view.get_stream_stats()["cpu_restored_chunks"]
+            view.set_camera_state(center=(0.0, 0.0, 0.0), distance=25.0, elevation=0.0, azimuth=0.0)
+            s2 = view.get_stream_stats()
+            self.assertEqual(s2["gpu_restored_chunks"] - prev_gpu_restored, 1)
+            self.assertEqual(s2["cpu_restored_chunks"] - prev_cpu_restored, 1)
+            self.assertGreater(c0.gpu_bytes, 0)
+            self.assertGreater(c0.cpu_bytes, 0)
+            self.assertEqual(c0.point_count, n_per_chunk)
+            self.assertEqual(c1.gpu_bytes, 0)
+            self.assertEqual(c1.cpu_bytes, 0)
+            self.assertLessEqual(s2["gpu_resident_bytes"], budget.max_gpu_resident_bytes)
+            self.assertLessEqual(s2["cpu_resident_bytes"], budget.max_cpu_resident_bytes)
+            # 再次调用 update_stream_view 不应产生抖动或重复恢复
+            r_noop = view.update_stream_view()
+            self.assertEqual(r_noop["gpu_restored"], 0)
+            self.assertEqual(r_noop["cpu_restored"], 0)
+        finally:
+            view.shutdown()
+
+    def test_14_lod_cache_budget_accounting_and_eviction(self):
+        """验证 LOD 缓存字节数严格计入 CPU 常驻预算并在淘汰/清空后归零。"""
+        pcd_path = generate_synthetic_binary_pcd(self.tmp_dir / "lod_budget.pcd", 4_000, seed=19)
+        budget = RenderBudget(
+            chunk_points=4_000,
+            first_frame_points=0,
+            max_queue_chunks=2,
+            max_queue_bytes=1024 * 1024,
+            max_cpu_resident_bytes=1024 * 1024,
+            max_gpu_resident_bytes=1024 * 1024,
+            lod_enabled=True,
+            frustum_culling_enabled=False,
+        )
+        view = StreamingSceneView(budget=budget)
+        try:
+            view.set_camera_state(center=(0.0, 0.0, 0.0), distance=500.0, elevation=0.0, azimuth=0.0)
+            done = []
+            view.streamFinished.connect(lambda jid, lid, m: done.append(m))
+            ticket = view.load_pointcloud_stream(pcd_path)
+            self.assertTrue(
+                _pump_events_until(
+                    lambda: len(done) == 1,
+                    timeout=5.0,
+                    flush_fn=lambda: view.flush_stream_pending(),
+                )
+            )
+            self.assertTrue(ticket.wait(timeout=1.0))
+            view.update_stream_view()
+
+            stats = view.get_stream_stats()
+            ctrl = view.streamController
+            expected_total = sum(c.cpu_bytes + c.lod_cache_bytes for c in ctrl._chunks.values())
+            expected_lod = sum(c.lod_cache_bytes for c in ctrl._chunks.values())
+            self.assertGreater(stats["lod_cache_bytes"], 0)
+            self.assertEqual(stats["lod_cache_bytes"], expected_lod)
+            self.assertEqual(stats["cpu_resident_bytes"], expected_total)
+
+            # 清空场景后 LOD 缓存与 CPU/GPU 常驻全部归零
+            view.clear_scene()
+            after = view.get_stream_stats()
+            self.assertEqual(after["lod_cache_bytes"], 0)
+            self.assertEqual(after["cpu_resident_bytes"], 0)
+            self.assertEqual(after["gpu_resident_bytes"], 0)
+        finally:
+            view.shutdown()
+
+    def test_15_queue_oversize_termination_and_concurrent_no_leak(self):
+        """验证单块超限在严格/宽容模式下均确定性终止且并发无字节泄漏。"""
+        # 1. 严格模式：单块超过 max_bytes 立即拒绝释放，不阻塞
+        strict_q = BoundedChunkQueue(max_chunks=2, max_bytes=1024, allow_oversize_single=False)
+        big = _make_dummy_chunk(0, 200)  # > 1024 bytes
+        t0 = time.monotonic()
+        self.assertFalse(strict_q.put(big, timeout=5.0))
+        self.assertLess(time.monotonic() - t0, 0.5)
+        self.assertTrue(big.released)
+        qs = strict_q.stats()
+        self.assertEqual(qs["oversize_rejected_chunks"], 1)
+        self.assertEqual(qs["current_chunks"], 0)
+        self.assertEqual(qs["current_bytes"], 0)
+        strict_q.close()
+
+        # 2. 宽容模式：空队列允许单块超限并记录；非空队列超时精确终止
+        flex_q = BoundedChunkQueue(max_chunks=2, max_bytes=1024, allow_oversize_single=True)
+        big1 = _make_dummy_chunk(1, 200)
+        big2 = _make_dummy_chunk(2, 200)
+        self.assertTrue(flex_q.put(big1, timeout=0.5))
+        self.assertEqual(flex_q.stats()["oversize_chunks"], 1)
+        t1 = time.monotonic()
+        self.assertFalse(flex_q.put(big2, timeout=0.12))
+        self.assertLess(time.monotonic() - t1, 0.6)
+        self.assertTrue(big2.released)
+        flex_q.close()
+        self.assertEqual(flex_q.stats()["current_bytes"], 0)
+
+        # 3. 多生产者并发压力测试：中途取消关闭，所有线程必须退出且无泄漏
+        stress_q = BoundedChunkQueue(max_chunks=4, max_bytes=8192, allow_oversize_single=False)
+        cancel_ev = threading.Event()
+        errors = []
+
+        def _producer(pid: int):
+            try:
+                for i in range(40):
+                    if cancel_ev.is_set():
+                        break
+                    ch = _make_dummy_chunk(pid * 100 + i, 50)
+                    stress_q.put(ch, cancel_event=cancel_ev, timeout=0.1)
+            except BaseException as exc:  # noqa: BLE001
+                errors.append(exc)
+
+        def _consumer():
+            try:
+                while not cancel_ev.is_set():
+                    for ch in stress_q.pop_batch(max_chunks=2, max_points=500):
+                        ch.release()
+                    time.sleep(0.002)
+            except BaseException as exc:  # noqa: BLE001
+                errors.append(exc)
+
+        threads = [threading.Thread(target=_producer, args=(k,), daemon=True) for k in range(4)]
+        c_thread = threading.Thread(target=_consumer, daemon=True)
+        c_thread.start()
+        for t in threads:
+            t.start()
+        time.sleep(0.08)
+        cancel_ev.set()
+        stress_q.close()
+        for t in threads:
+            t.join(timeout=2.0)
+            self.assertFalse(t.is_alive())
+        c_thread.join(timeout=2.0)
+        self.assertFalse(c_thread.is_alive())
+        self.assertEqual(errors, [])
+        self.assertEqual(stress_q.stats()["current_chunks"], 0)
+        self.assertEqual(stress_q.stats()["current_bytes"], 0)
 
 
 if __name__ == "__main__":

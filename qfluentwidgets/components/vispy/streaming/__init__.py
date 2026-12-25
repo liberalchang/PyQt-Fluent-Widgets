@@ -37,6 +37,7 @@ from .pcd_stream import (
     generate_synthetic_binary_pcd,
     inspect_pcd_header,
     iter_pcd_chunks,
+    read_pcd_chunk_range,
 )
 from .benchmark import (
     benchmark_camera_trajectory,
@@ -72,6 +73,7 @@ __all__ = [
     "inspect_pcd_header",
     "compute_effective_step",
     "iter_pcd_chunks",
+    "read_pcd_chunk_range",
     "generate_synthetic_binary_pcd",
     "benchmark_full_vs_stream_pcd",
     "benchmark_camera_trajectory",

@@ -417,6 +417,165 @@ def iter_pcd_chunks(
         _notify_closed()
 
 
+def read_pcd_chunk_range(
+    path: Union[str, Path],
+    raw_start: int,
+    raw_end: int,
+    *,
+    sample_step: int = 1,
+    scale: float = 1.0,
+    job_id: str = "",
+    generation: int = 0,
+    layer_id: str = "",
+    chunk_index: int = 0,
+    include_raw_indices: bool = False,
+    header_info: Optional[PcdHeaderInfo] = None,
+) -> Optional[PointCloudChunk]:
+    """
+    按原始点索引范围 [raw_start, raw_end) 从未压缩二进制 PCD 随机定位重载单块。
+
+    用于 CPU 预算淘汰后摄像机重新移回该块时的按需恢复；严格沿用全局采样相位。
+    """
+    rs = max(0, int(raw_start))
+    re_ = max(rs, int(raw_end))
+    batch_raw = re_ - rs
+    if batch_raw <= 0:
+        return None
+    step = max(1, int(sample_step))
+    scale_val = float(scale)
+
+    p = Path(path)
+    info = header_info if header_info is not None else inspect_pcd_header(p)
+    if not info.supports_streaming:
+        raise SceneError(
+            info.unsupported_reason,
+            code="STREAMING_NOT_SUPPORTED",
+            source=str(p),
+            asset_format=AssetFormat.PCD,
+        )
+    if rs >= info.points:
+        return None
+    re_ = min(re_, info.points)
+    batch_raw = re_ - rs
+
+    header = _parse_pcd_header(p)
+    warnings: List[str] = []
+    expanded, record_dtype = _build_record_dtype(p, header, warnings)
+    itemsize = int(record_dtype.itemsize)
+    has_rgb_fields = (
+        ("rgb" in header["fields"])
+        or ("rgba" in header["fields"])
+        or all(k in header["fields"] for k in ("r", "g", "b"))
+    )
+    has_intensity_field = "intensity" in header["fields"]
+
+    # 全局相位对齐采样
+    if step > 1:
+        first_offset = (step - (rs % step)) % step
+        if first_offset >= batch_raw:
+            return None
+        local_idx = np.arange(first_offset, batch_raw, step, dtype=np.int64)
+    else:
+        local_idx = None
+
+    byte_offset = info.header_len + rs * itemsize
+    byte_count = batch_raw * itemsize
+    with p.open("rb") as f:
+        f.seek(byte_offset)
+        raw_bytes = f.read(byte_count)
+    if len(raw_bytes) < byte_count:
+        raise SceneError(
+            f"Binary PCD 重载截断：偏移点 {rs} 处期望 {byte_count} 字节，实际 {len(raw_bytes)} 字节",
+            code="TRUNCATED_FILE",
+            source=str(p),
+            asset_format=AssetFormat.PCD,
+        )
+
+    if local_idx is None:
+        records = np.frombuffer(raw_bytes, dtype=record_dtype, count=batch_raw)
+    else:
+        records = np.frombuffer(raw_bytes, dtype=record_dtype, count=batch_raw)[local_idx]
+    field_arrays = {name: records[name].copy() for name, _, _ in expanded}
+    del records
+    del raw_bytes
+
+    xyz = np.column_stack(
+        (
+            field_arrays["x"].astype(np.float32),
+            field_arrays["y"].astype(np.float32),
+            field_arrays["z"].astype(np.float32),
+        )
+    ).astype(np.float32)
+    rgb = _extract_pcd_rgb(field_arrays, warnings) if has_rgb_fields else None
+    intensity = field_arrays["intensity"].astype(np.float32) if has_intensity_field else None
+    raw_indices = None
+    if include_raw_indices:
+        raw_indices = np.arange(rs, re_, dtype=np.int64) if local_idx is None else (rs + local_idx)
+
+    pre_count = len(xyz)
+    finite_mask = np.isfinite(xyz).all(axis=1)
+    bad_count = int(pre_count - int(finite_mask.sum()))
+    if bad_count > 0:
+        xyz = xyz[finite_mask]
+        if rgb is not None:
+            rgb = rgb[finite_mask]
+        if intensity is not None:
+            intensity = intensity[finite_mask]
+        if raw_indices is not None:
+            raw_indices = raw_indices[finite_mask]
+    if len(xyz) == 0:
+        return None
+
+    if rgb is not None:
+        if not np.isfinite(rgb).all():
+            rgb = np.nan_to_num(rgb, nan=0.0, posinf=1.0, neginf=0.0)
+        rgb = np.clip(rgb, 0.0, 1.0).astype(np.float32)
+    if intensity is not None and not np.isfinite(intensity).all():
+        intensity = np.nan_to_num(intensity, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+    if scale_val != 1.0:
+        xyz = _apply_scale_to_array(xyz, scale_val)
+
+    xyz = np.ascontiguousarray(xyz, dtype=np.float32)
+    if rgb is not None:
+        rgb = np.ascontiguousarray(rgb, dtype=np.float32)
+    if intensity is not None:
+        intensity = np.ascontiguousarray(intensity, dtype=np.float32)
+    if raw_indices is not None:
+        raw_indices = np.ascontiguousarray(raw_indices, dtype=np.int64)
+
+    attrs: List[str] = ["xyz"]
+    if rgb is not None:
+        attrs.append("rgb")
+    if intensity is not None:
+        attrs.append("intensity")
+
+    meta = ChunkMetadata(
+        job_id=job_id,
+        generation=generation,
+        layer_id=layer_id,
+        chunk_index=chunk_index,
+        raw_start=rs,
+        raw_end=re_,
+        raw_count=batch_raw,
+        sampled_count=int(len(xyz)),
+        sample_step=step,
+        bounds=_compute_chunk_bounds(xyz),
+        attributes=tuple(attrs),
+        nbytes=0,
+        ownership=OwnershipMode.EXCLUSIVE_READONLY,
+        lod_level=0,
+        is_first_frame=False,
+        filtered_non_finite=bad_count,
+    )
+    return PointCloudChunk(
+        meta=meta,
+        xyz=xyz,
+        rgb=rgb,
+        intensity=intensity,
+        raw_indices=raw_indices,
+    ).freeze(OwnershipMode.EXCLUSIVE_READONLY)
+
+
 def generate_synthetic_binary_pcd(
     path: Union[str, Path],
     num_points: int,

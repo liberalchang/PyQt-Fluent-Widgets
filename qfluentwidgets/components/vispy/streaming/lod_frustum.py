@@ -229,6 +229,8 @@ def plan_gpu_evictions(
     entries: Sequence[Any],
     gpu_resident_bytes: int,
     budget: RenderBudget,
+    *,
+    exclude_keys: Optional[Sequence[Any]] = None,
 ) -> List[EvictionCandidate]:
     """
     当 GPU 常驻超出预算时，按优先级规划回收：
@@ -237,8 +239,14 @@ def plan_gpu_evictions(
     """
     if gpu_resident_bytes <= budget.max_gpu_resident_bytes:
         return []
+    excluded = set(exclude_keys) if exclude_keys else set()
     excess = gpu_resident_bytes - budget.max_gpu_resident_bytes
-    candidates: List[Any] = [e for e in entries if getattr(e, "gpu_bytes", 0) > 0 and not getattr(e, "pinned", False)]
+    candidates: List[Any] = [
+        e for e in entries
+        if getattr(e, "gpu_bytes", 0) > 0
+        and not getattr(e, "pinned", False)
+        and getattr(e, "key", None) not in excluded
+    ]
     candidates.sort(
         key=lambda e: (
             1 if getattr(e, "in_frustum", True) and getattr(e, "layer_visible", True) else 0,
@@ -269,12 +277,20 @@ def plan_cpu_evictions(
     entries: Sequence[Any],
     cpu_resident_bytes: int,
     budget: RenderBudget,
+    *,
+    exclude_keys: Optional[Sequence[Any]] = None,
 ) -> List[EvictionCandidate]:
-    """当 CPU 常驻超出预算时，优先释放不可见/已下采样/LRU 块。"""
+    """当 CPU 常驻（含原始分块与 LOD 缓存）超出预算时，优先释放不可见/LRU 块。"""
     if cpu_resident_bytes <= budget.max_cpu_resident_bytes:
         return []
+    excluded = set(exclude_keys) if exclude_keys else set()
     excess = cpu_resident_bytes - budget.max_cpu_resident_bytes
-    candidates: List[Any] = [e for e in entries if getattr(e, "cpu_bytes", 0) > 0 and not getattr(e, "pinned", False)]
+    candidates: List[Any] = [
+        e for e in entries
+        if int(getattr(e, "total_cpu_bytes", getattr(e, "cpu_bytes", 0))) > 0
+        and not getattr(e, "pinned", False)
+        and getattr(e, "key", None) not in excluded
+    ]
     candidates.sort(
         key=lambda e: (
             1 if getattr(e, "in_frustum", True) and getattr(e, "layer_visible", True) else 0,
@@ -287,7 +303,7 @@ def plan_cpu_evictions(
     for e in candidates:
         if freed >= excess:
             break
-        cb = int(getattr(e, "cpu_bytes", 0))
+        cb = int(getattr(e, "total_cpu_bytes", getattr(e, "cpu_bytes", 0)))
         reason = "cpu_offscreen_lru" if not (getattr(e, "in_frustum", True) and getattr(e, "layer_visible", True)) else "cpu_budget_lru"
         plan.append(
             EvictionCandidate(
