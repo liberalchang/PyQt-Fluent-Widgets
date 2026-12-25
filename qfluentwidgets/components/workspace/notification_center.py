@@ -146,6 +146,7 @@ class NotificationCenter(QWidget):
     ):
         super().__init__(parent)
         self.setObjectName("notificationCenter")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._maxItems = max(1, int(maxItems))
         self._items: List[NotificationItem] = []  # newest first
         self._byId: Dict[str, NotificationItem] = {}
@@ -184,9 +185,13 @@ class NotificationCenter(QWidget):
         root.addLayout(header)
 
         self._scroll = QScrollArea(self)
+        self._scroll.setObjectName("notificationCenterScroll")
         self._scroll.setWidgetResizable(True)
         self._scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self._scroll.viewport().setObjectName("notificationCenterViewport")
         self._listContainer = QWidget(self._scroll)
+        self._listContainer.setObjectName("notificationCenterList")
+        self._listContainer.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._listLayout = QVBoxLayout(self._listContainer)
         self._listLayout.setContentsMargins(0, 0, 0, 0)
         self._listLayout.setSpacing(6)
@@ -385,19 +390,25 @@ class NotificationCenter(QWidget):
         t = themeTokensDict(self)
         self.setStyleSheet(
             f"""
-            QWidget#notificationCenter {{
+            QWidget#notificationCenter,
+            QScrollArea#notificationCenterScroll,
+            QWidget#notificationCenterViewport,
+            QWidget#notificationCenterList {{
                 background: {t['bgBase']};
                 color: {t['text']};
+                border: none;
             }}
             QLabel#notificationCenterTitle {{
                 color: {t['text']};
                 font-weight: 600;
                 font-size: 13px;
+                background: transparent;
             }}
             QLabel#notificationUnreadLabel, QLabel#notificationEmpty,
             QLabel#notificationMessage, QLabel#notificationTime {{
                 color: {t['textSec']};
                 font-size: 12px;
+                background: transparent;
             }}
             QFrame#notificationRow {{
                 background: {t['bgSurface']};
@@ -408,6 +419,7 @@ class NotificationCenter(QWidget):
                 color: {t['text']};
                 font-weight: 600;
                 font-size: 12px;
+                background: transparent;
             }}
             QLabel#notificationCount {{
                 background: {t['accent']};
@@ -423,6 +435,30 @@ class NotificationCenter(QWidget):
                 border-radius: 4px;
                 padding: 1px 6px;
                 font-size: 11px;
+            }}
+            QComboBox {{
+                background: {t['bgSurface']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                border-radius: 4px;
+                padding: 2px 8px;
+            }}
+            QComboBox QAbstractItemView {{
+                background: {t['bgSurface']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                selection-background-color: {t['bgHover']};
+            }}
+            QPushButton {{
+                background: {t['bgAlt']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                border-radius: 4px;
+                padding: 2px 8px;
+                font-size: 12px;
+            }}
+            QPushButton:hover {{
+                background: {t['bgHover']};
             }}
             """
         )

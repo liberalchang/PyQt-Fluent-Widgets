@@ -17,15 +17,21 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
-    QLabel,
-    QSplitter,
     QTabWidget,
     QTreeView,
     QVBoxLayout,
     QWidget,
 )
 
-from qfluentwidgets import PropertySpec, PropertyType
+from qfluentwidgets import (
+    DragOnlySplitter,
+    PropertySpec,
+    PropertyType,
+    SemanticColor,
+    colorToQss,
+    designTokens,
+    semanticColor,
+)
 from qfluentwidgets.components.data_workspace import (
     FluentTreeGrid,
     FrozenColumnTableView,
@@ -85,7 +91,8 @@ def _build_virtual_list_demo() -> VirtualListView:
 def _build_frozen_grouping_demo() -> QWidget:
     wrap = QWidget()
     layout = QVBoxLayout(wrap)
-    splitter = QSplitter(Qt.Vertical, wrap)
+    splitter = DragOnlySplitter(Qt.Vertical, wrap)
+    splitter.setHandleWidth(6)
 
     cols = [
         DataColumn(key="id", title="ID", columnType=DataColumnType.NUMBER, width=70),
@@ -109,6 +116,7 @@ def _build_frozen_grouping_demo() -> QWidget:
         idField="id",
     )
     grouped_view = QTreeView(splitter)
+    grouped_view.setObjectName("m14GroupedTreeView")
     grouped_view.setModel(grouped_model)
     grouped_view.expandAll()
     splitter.addWidget(grouped_view)
@@ -119,14 +127,19 @@ def _build_frozen_grouping_demo() -> QWidget:
 
 def build_demo_window() -> QWidget:
     win = QWidget()
+    win.setObjectName("m14DataWorkspaceDemo")
+    win.setAttribute(Qt.WA_StyledBackground, True)
     win.setWindowTitle("M14 数据与表单工作区演示（10 万条异步分页 / 属性多选 / 树网格 / 虚拟列表）")
     win.resize(1180, 760)
     root = QVBoxLayout(win)
+    root.setContentsMargins(8, 8, 8, 8)
 
     tabs = QTabWidget(win)
+    tabs.setObjectName("m14DataTabs")
 
     # Tab 1: FileManagerPage + 100k MockPagedDataSource + FilterBuilder + PropertyInspector
-    split = QSplitter(Qt.Horizontal, tabs)
+    split = DragOnlySplitter(Qt.Horizontal, tabs)
+    split.setHandleWidth(6)
     source = MockPagedDataSource(totalSynthetic=100_000, delayMs=20)
     fm = FileManagerPage(pageSize=100)
     fm.attachDataSource(source, pageSize=100, showFilterBuilder=True, maxCachedPages=3)
@@ -163,6 +176,62 @@ def build_demo_window() -> QWidget:
     tabs.addTab(_build_frozen_grouping_demo(), "冻结列与分组")
 
     root.addWidget(tabs, 1)
+
+    def _apply_style(*_args):
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=win))
+        alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=win))
+        surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=win))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=win))
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=win))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=win))
+        hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=win))
+        accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=win))
+        win.setStyleSheet(
+            f"""
+            QWidget#m14DataWorkspaceDemo {{
+                background-color: {bg};
+                color: {fg};
+            }}
+            QTabWidget#m14DataTabs::pane {{
+                background-color: {bg};
+                border: 1px solid {border};
+                top: -1px;
+            }}
+            QTabWidget#m14DataTabs QTabBar::tab {{
+                background-color: transparent;
+                color: {sec};
+                border: none;
+                border-bottom: 2px solid transparent;
+                padding: 6px 14px;
+                margin-right: 4px;
+            }}
+            QTabWidget#m14DataTabs QTabBar::tab:hover {{
+                background-color: {hover};
+                color: {fg};
+            }}
+            QTabWidget#m14DataTabs QTabBar::tab:selected {{
+                background-color: {surface};
+                color: {fg};
+                border-bottom: 2px solid {accent};
+            }}
+            QTreeView#m14GroupedTreeView {{
+                background-color: {surface};
+                color: {fg};
+                border: 1px solid {border};
+                alternate-background-color: {alt};
+            }}
+            QTreeView#m14GroupedTreeView QHeaderView::section {{
+                background-color: {alt};
+                color: {fg};
+                border: none;
+                border-bottom: 1px solid {border};
+                padding: 4px 8px;
+            }}
+            """
+        )
+
+    designTokens.subscribe(win, _apply_style)
+    _apply_style()
     return win
 
 

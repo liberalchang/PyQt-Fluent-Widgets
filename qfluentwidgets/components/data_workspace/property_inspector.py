@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Set
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
+from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
 from ..widgets._m4_utils import valuesEqual
 from ..widgets.property_grid import PropertyGrid, PropertySpec, PropertyType
 
@@ -33,6 +34,8 @@ class PropertyInspector(QWidget):
         parent: Optional[QWidget] = None,
     ):
         super().__init__(parent)
+        self.setObjectName("propertyInspector")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._idField = str(idField)
         self._specs: List[PropertySpec] = list(specs) if specs else []
         self._objects: List[Dict[str, Any]] = []
@@ -56,6 +59,18 @@ class PropertyInspector(QWidget):
         )
         self._grid.valueChanged.connect(self._onPropertyValueChanged)
         root.addWidget(self._grid, 1)
+
+        designTokens.subscribe(self, self._applyDesignTokens)
+        self._applyDesignTokens()
+
+    def _applyDesignTokens(self):
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        self.setStyleSheet(
+            f"QWidget#propertyInspector {{ background-color: {bg}; color: {fg}; }}"
+        )
+        self._headerLabel.setStyleSheet(f"color: {sec}; background: transparent; padding: 2px 4px;")
 
     def propertyGrid(self) -> PropertyGrid:
         return self._grid

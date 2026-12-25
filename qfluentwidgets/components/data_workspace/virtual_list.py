@@ -5,8 +5,10 @@ from collections import OrderedDict
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from PySide6.QtCore import QAbstractListModel, QModelIndex, Qt, Signal
-from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QVBoxLayout, QWidget
 
+from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
+from ..widgets.label import CaptionLabel
 from ..widgets.list_view import ListView
 
 
@@ -146,11 +148,17 @@ class VirtualListView(QWidget):
             sel.currentChanged.connect(self._onCurrentChanged)
         root.addWidget(self._listView, 1)
 
-        self._footer = QLabel(self)
+        self._footer = CaptionLabel(self)
         self._footer.setVisible(bool(showFooter))
         root.addWidget(self._footer)
         self._model.pageFetched.connect(lambda _p, _c: self._refreshFooter())
+        designTokens.subscribe(self, self._applyDesignTokens)
+        self._applyDesignTokens()
         self._refreshFooter()
+
+    def _applyDesignTokens(self):
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        self._footer.setStyleSheet(f"color: {sec}; background: transparent; padding: 2px 6px;")
 
     def view(self) -> ListView:
         return self._listView
