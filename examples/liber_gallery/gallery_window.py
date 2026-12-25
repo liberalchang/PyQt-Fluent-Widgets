@@ -1280,7 +1280,7 @@ class LiberGalleryWindow(QWidget):
         # A slot connected to itemSelected may synchronously switch selection; never emit a stale
         # entrySelected for a parent that is no longer active.
         self.itemSelected.emit(item_id)
-        if parent_changed and self._active_entry_id == new_entry_id:
+        if parent_changed and not self._cleaned and self._active_entry_id == new_entry_id:
             self.entrySelected.emit(new_entry_id)
 
     def copyCurrentCode(self) -> str:

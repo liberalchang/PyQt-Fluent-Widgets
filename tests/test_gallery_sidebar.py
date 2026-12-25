@@ -913,6 +913,29 @@ class TestGallerySidebarAndWindow(unittest.TestCase):
         finally:
             self._close_window(win)
 
+    def test_load_item_reentrant_cleanup_in_item_selected_emits_no_stale_entry_selected(self) -> None:
+        win = self._make_window(initialEntryId="path-picker")
+        try:
+            entry_events: list[str] = []
+            win.entrySelected.connect(entry_events.append)
+            cleaned: list[str] = []
+
+            def _cleanup_on_item_selected(item_id: str) -> None:
+                if item_id == "number-box" and not cleaned:
+                    cleaned.append(item_id)
+                    win.cleanup()
+
+            win.itemSelected.connect(_cleanup_on_item_selected)
+            win.selectItem("number-box")
+            _flush()
+
+            self.assertEqual(cleaned, ["number-box"])
+            self.assertTrue(win._cleaned)
+            self.assertIsNone(win.currentPreview())
+            self.assertEqual(entry_events, [])
+        finally:
+            self._close_window(win)
+
 
 if __name__ == "__main__":
     unittest.main()
