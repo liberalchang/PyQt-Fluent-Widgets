@@ -358,6 +358,13 @@ class LiberGalleryWindow(QWidget):
         self.reducedMotionSwitch.setAccessibleName("减少动效")
         self.reducedMotionSwitch.checkedChanged.connect(self._on_reduced_motion_changed)
         pb.addWidget(self.reducedMotionSwitch)
+
+        self.themeDesignerBtn = PushButton("主题设计器", self.paramBar, FluentIcon.PALETTE)
+        self.themeDesignerBtn.setAccessibleName("打开主题设计器")
+        self.themeDesignerBtn.setToolTip("打开 M13 主题设计器（隔离预览、草稿导入导出、撤销与回滚）")
+        self.themeDesignerBtn.clicked.connect(self.openThemeDesigner)
+        pb.addWidget(self.themeDesignerBtn)
+        self._theme_designer_dialog = None
         root.addWidget(self.paramBar)
 
         # ---- Main splitter: left nav | right workspace ----
@@ -877,6 +884,26 @@ class LiberGalleryWindow(QWidget):
         if isinstance(mode, DensityMode):
             setDensity(mode)
 
+    def openThemeDesigner(self):
+        """Open the standalone M13 Theme Designer dialog from the top parameter bar."""
+        from qfluentwidgets.components.theme_designer.designer_window import ThemeDesignerDialog
+
+        if self._theme_designer_dialog is not None:
+            try:
+                self._theme_designer_dialog.show()
+                self._theme_designer_dialog.raise_()
+                self._theme_designer_dialog.activateWindow()
+                return self._theme_designer_dialog
+            except RuntimeError:
+                self._theme_designer_dialog = None
+
+        dlg = ThemeDesignerDialog(self)
+        dlg.finished.connect(lambda _r: setattr(self, "_theme_designer_dialog", None))
+        dlg.setAttribute(Qt.WA_DeleteOnClose, True)
+        self._theme_designer_dialog = dlg
+        dlg.show()
+        return dlg
+
     def _on_reduced_motion_changed(self, checked: bool):
         setReducedMotion(bool(checked))
 
@@ -924,6 +951,12 @@ class LiberGalleryWindow(QWidget):
             qconfig.themeChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
             pass
+        if self._theme_designer_dialog is not None:
+            try:
+                self._theme_designer_dialog.close()
+            except RuntimeError:
+                pass
+            self._theme_designer_dialog = None
         try:
             qconfig.themeColorChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
