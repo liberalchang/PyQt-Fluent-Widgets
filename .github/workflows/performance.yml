@@ -1,0 +1,59 @@
+name: Performance Benchmark (M11)
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Number of fresh subprocess samples per group"
+        required: false
+        default: "5"
+      lazy_theme:
+        description: "Enable lazy theme switching"
+        required: false
+        type: boolean
+        default: true
+      gallery_cache_mode:
+        description: "Gallery cache mode (default, none, state, lru)"
+        required: false
+        default: "lru"
+
+jobs:
+  benchmark:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[full]"
+
+      - name: Run M11 baseline benchmark
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONUTF8: "1"
+        run: |
+          $args = @(
+            "-B", "scripts/benchmark_gallery.py",
+            "--label", "ci-candidate",
+            "--samples", "${{ inputs.samples || '5' }}",
+            "--gallery-cache-mode", "${{ inputs.gallery_cache_mode || 'lru' }}",
+            "--output", "benchmark-report.json"
+          )
+          if ("${{ inputs.lazy_theme }}" -eq "true") {
+            $args += "--lazy-theme"
+          }
+          python @args
+        shell: pwsh
+
+      - name: Upload benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: m11-benchmark-report
+          path: benchmark-report.json
