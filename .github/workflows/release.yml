@@ -1,0 +1,91 @@
+name: Release Dry-Run (M17)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode (dry_run only in this workflow; real publishing is separate)"
+        required: true
+        default: dry_run
+        type: choice
+        options:
+          - dry_run
+      expected_version:
+        description: "Optional version to verify alignment with setup.py and __init__.py"
+        required: false
+        type: string
+        default: ""
+      tag_plan:
+        description: "Optional tag plan (e.g. v1.11.3.post1) to verify alignment"
+        required: false
+        type: string
+        default: ""
+      wheel_artifact_path:
+        description: "Optional path to candidate wheel built by M10 CI job"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "release-dry-run-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    runs-on: windows-latest
+    if: ${{ github.event.inputs.mode == 'dry_run' || github.event.inputs.mode == '' }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package dependencies (minimal + test runner)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Validate versioned metadata & API links
+        run: python -B scripts/m17_devtools.py validate --output build/m17_release/metadata-report.json
+
+      - name: Verify idempotent docs generation in temp copy
+        run: python -B scripts/m17_devtools.py docs-check --output build/m17_release/docs-check.json
+
+      - name: Run generated examples in isolated offscreen subprocesses
+        run: python -B scripts/m17_devtools.py run-examples --output build/m17_release/examples-report.json
+
+      - name: Generate offline release manifest & rollback checklist (no publish)
+        shell: pwsh
+        run: |
+          $argsList = @("-B", "scripts/m17_devtools.py", "release-dry-run", "--output-dir", "build/m17_release")
+          if ("${{ inputs.expected_version }}" -ne "") {
+            $argsList += @("--expected-version", "${{ inputs.expected_version }}")
+          }
+          if ("${{ inputs.tag_plan }}" -ne "") {
+            $argsList += @("--tag", "${{ inputs.tag_plan }}")
+          }
+          if ("${{ inputs.wheel_artifact_path }}" -ne "") {
+            $argsList += @("--wheel", "${{ inputs.wheel_artifact_path }}")
+          }
+          python @argsList
+
+      - name: Upload candidate manifest artifact (dry-run only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: m17-release-dry-run-manifest
+          path: build/m17_release/
+          if-no-files-found: error
