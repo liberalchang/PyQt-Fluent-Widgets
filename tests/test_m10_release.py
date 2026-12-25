@@ -148,6 +148,86 @@ class TestM10Resources(_QtTestCase):
         splash_payload = json.loads(splash_proc.stdout.strip().splitlines()[-1])
         self.assertTrue(splash_payload["ok"], splash_payload)
 
+    def test_hybrid_both_creation_orders_and_cleanup_same_process(self):
+        env = os.environ.copy()
+        env["QT_QPA_PLATFORM"] = "offscreen"
+        env["PYTHONPATH"] = str(REPO_ROOT)
+
+        for order in ("window_first", "splash_first"):
+            script = (
+                "import gc, json\n"
+                "from PySide6.QtCore import QCoreApplication, QEvent\n"
+                "from PySide6.QtQuickWidgets import QQuickWidget\n"
+                "from PySide6.QtWidgets import QApplication\n"
+                "from qfluentwidgets.common.config import Theme\n"
+                "from qfluentwidgets.common.style_sheet import setTheme\n"
+                "from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen\n"
+                "from qfluentwidgets.hybrid.qml_manager import ensure_hybrid_qml_types_registered\n"
+                "app = QApplication([])\n"
+                "def check_w(w):\n"
+                "    te = [e.toString() for e in w.titleBarContainer.errors()]\n"
+                "    se = [e.toString() for e in w.sidebarContainer.errors()]\n"
+                "    return (not te and not se "
+                "and w.titleBarContainer.status() == QQuickWidget.Status.Ready "
+                "and w.sidebarContainer.status() == QQuickWidget.Status.Ready), te + se\n"
+                "def check_s(s):\n"
+                "    errs = [e.toString() for e in s._container.errors()]\n"
+                "    return (not errs and s._container.status() == QQuickWidget.Status.Ready), errs\n"
+                "seq = ['w', 's', 'w', 's'] if " + repr(order) + " == 'window_first' else ['s', 'w', 's', 'w']\n"
+                "wins, splashes, errors = [], [], []\n"
+                "for kind in seq:\n"
+                "    ensure_hybrid_qml_types_registered()\n"
+                "    if kind == 'w':\n"
+                "        w = FluentHybridWindow()\n"
+                "        ok, err = check_w(w)\n"
+                "        if not ok: errors.append({'kind': 'w', 'errors': err})\n"
+                "        wins.append(w)\n"
+                "    else:\n"
+                "        s = HybridSplashScreen()\n"
+                "        ok, err = check_s(s)\n"
+                "        if not ok: errors.append({'kind': 's', 'errors': err})\n"
+                "        splashes.append(s)\n"
+                "bridge_isolated = (\n"
+                "    len(wins) == 2\n"
+                "    and wins[0].bridge is not wins[1].bridge\n"
+                "    and wins[0].bridge.parent() is wins[0]\n"
+                "    and wins[1].bridge.parent() is wins[1]\n"
+                "    and wins[0].titleBarContainer.rootContext().contextProperty('bridge') is wins[0].bridge\n"
+                "    and wins[1].titleBarContainer.rootContext().contextProperty('bridge') is wins[1].bridge\n"
+                ")\n"
+                "for obj in wins + splashes:\n"
+                "    obj.close()\n"
+                "    obj.deleteLater()\n"
+                "wins.clear(); splashes.clear()\n"
+                "gc.collect()\n"
+                "QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)\n"
+                "QCoreApplication.processEvents()\n"
+                "setTheme(Theme.DARK, save=False)\n"
+                "setTheme(Theme.LIGHT, save=False)\n"
+                "QCoreApplication.processEvents()\n"
+                "s_final = HybridSplashScreen()\n"
+                "w_final = FluentHybridWindow()\n"
+                "ok_sf, err_sf = check_s(s_final)\n"
+                "ok_wf, err_wf = check_w(w_final)\n"
+                "if not ok_sf: errors.append({'kind': 's_final', 'errors': err_sf})\n"
+                "if not ok_wf: errors.append({'kind': 'w_final', 'errors': err_wf})\n"
+                "s_final.close(); w_final.close()\n"
+                "s_final.deleteLater(); w_final.deleteLater()\n"
+                "QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)\n"
+                "print(json.dumps({'ok': (not errors and bridge_isolated), 'bridge_isolated': bridge_isolated, 'errors': errors}))\n"
+            )
+            proc = subprocess.run(
+                [sys.executable, "-B", "-c", script],
+                cwd=str(REPO_ROOT),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=45,
+            )
+            self.assertEqual(proc.returncode, 0, f"{order}: {proc.stderr}")
+            payload = json.loads(proc.stdout.strip().splitlines()[-1])
+            self.assertTrue(payload["ok"], f"{order}: {payload}")
+
     def test_chat_web_resources_and_relative_refs(self):
         result = res_tool.check_chat_web(strict_baseline=True)
         self.assertTrue(result["ok"], json.dumps(result, ensure_ascii=False, indent=2))
