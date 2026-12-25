@@ -202,7 +202,7 @@ class BlurCoverThread(QThread):
         with self._state_lock:
             self._generation += 1
             gen = self._generation
-            self.imagePath = image_path
+            self.imagePath = imagePath
             self.blurRadius = blurRadius
             self.maxSize = maxSize or self.maxSize
             self._pending = (gen, self.imagePath, self.blurRadius, self.maxSize)

@@ -21,6 +21,8 @@ from .config import qconfig, Theme, isDarkTheme, QT_VERSION
 _qss_cache_enabled: bool = True
 _qss_dev_mode: bool = False
 _qss_resource_version: int = 0
+_local_tokens_version: int = 0
+_tokens_signal_connected_id: Optional[int] = None
 _raw_qss_max_entries: int = 128
 _rendered_qss_max_entries: int = 256
 _raw_qss_cache: "OrderedDict[Tuple, str]" = OrderedDict()
@@ -66,23 +68,47 @@ def _is_qrc_path(path: str) -> bool:
     return bool(path) and (path.startswith(":/") or path.startswith("qrc:/"))
 
 
+def _bump_local_tokens_version(*_args):
+    global _local_tokens_version
+    _local_tokens_version += 1
+
+
 def _tokens_cache_tag() -> Tuple:
-    """Read density and token override version without creating circular imports."""
+    """Read density and token override version without creating circular imports.
+
+    Uses ``designTokens.version()`` when available (M13+), and otherwise falls back
+    to subscribing once to ``designTokens.tokensChanged`` to bump a local counter.
+    """
+    global _tokens_signal_connected_id
     mod_name = f"{__package__}.design_tokens" if __package__ else ""
     dt_mod = sys.modules.get(mod_name) if mod_name else None
     if dt_mod is None:
-        return ("standard", 0)
+        return ("standard", _local_tokens_version)
     mgr = getattr(dt_mod, "designTokens", None)
     if mgr is None:
-        return ("standard", 0)
+        return ("standard", _local_tokens_version)
     try:
         mode = mgr.density().value
     except Exception:
         mode = "standard"
-    try:
-        ver = int(mgr.version())
-    except Exception:
-        ver = 0
+    ver_fn = getattr(mgr, "version", None)
+    if callable(ver_fn):
+        try:
+            ver = int(ver_fn())
+        except Exception:
+            ver = _local_tokens_version
+    else:
+        mgr_id = id(mgr)
+        if _tokens_signal_connected_id != mgr_id:
+            sig = getattr(mgr, "tokensChanged", None)
+            if sig is not None and hasattr(sig, "connect"):
+                try:
+                    sig.connect(_bump_local_tokens_version)
+                    _tokens_signal_connected_id = mgr_id
+                    _bump_local_tokens_version()
+                except Exception:
+                    pass
+        ver = _local_tokens_version
     return (mode, ver)
 
 
