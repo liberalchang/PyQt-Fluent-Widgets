@@ -6,6 +6,7 @@ Run:
     QT_QPA_PLATFORM=offscreen D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m1_stability.py -v
 """
 
+import importlib.util
 import os
 import statistics
 import subprocess
@@ -494,6 +495,7 @@ class TestM1Stability(unittest.TestCase):
         host.close()
         host.deleteLater()
 
+    @unittest.skipUnless(importlib.util.find_spec("numpy") is not None, "需要 numpy 可选依赖")
     def test_p1_04_drawing_view_config_panel_theme(self):
         from qfluentwidgets.components.vispy.drawing_view import ConfigPanel, PropertyGroup
 
@@ -588,6 +590,8 @@ class TestM1Stability(unittest.TestCase):
         # 2. With NumPy available: base import does not eagerly import vispy,
         #    while wildcard and explicit imports still expose Vispy symbols and vispy module alias,
         #    and __version__ / __author__ remain explicit only (not in wildcard).
+        if importlib.util.find_spec("numpy") is None:
+            return
         code_with_numpy = (
             "import sys; sys.path.insert(0, %r)\n"
             "import qfluentwidgets as q\n"
