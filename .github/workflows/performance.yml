@@ -1,11 +1,15 @@
 name: Performance Benchmark (M11)
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:
       samples:
-        description: "Number of fresh subprocess samples per group"
+        description: "Number of fresh subprocess samples per group (1-30)"
         required: false
+        type: string
         default: "5"
       lazy_theme:
         description: "Enable lazy theme switching"
@@ -13,9 +17,15 @@ on:
         type: boolean
         default: true
       gallery_cache_mode:
-        description: "Gallery cache mode (default, none, state, lru)"
+        description: "Gallery cache mode"
         required: false
-        default: "lru"
+        type: choice
+        default: lru
+        options:
+          - default
+          - none
+          - state
+          - lru
 
 jobs:
   benchmark:
@@ -38,19 +48,34 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           PYTHONUTF8: "1"
+          BENCH_SAMPLES: ${{ inputs.samples }}
+          BENCH_LAZY_THEME: ${{ inputs.lazy_theme }}
+          BENCH_CACHE_MODE: ${{ inputs.gallery_cache_mode }}
+        shell: pwsh
         run: |
-          $args = @(
+          $rawSamples = if ([string]::IsNullOrWhiteSpace($env:BENCH_SAMPLES)) { "5" } else { $env:BENCH_SAMPLES }
+          $samples = 0
+          if (-not [int]::TryParse($rawSamples, [ref]$samples) -or $samples -lt 1 -or $samples -gt 30) {
+            throw "Invalid BENCH_SAMPLES='$rawSamples': expected integer in range 1..30."
+          }
+
+          $allowedModes = @("default", "none", "state", "lru")
+          $cacheMode = if ([string]::IsNullOrWhiteSpace($env:BENCH_CACHE_MODE)) { "lru" } else { $env:BENCH_CACHE_MODE }
+          if ($allowedModes -notcontains $cacheMode) {
+            throw "Invalid BENCH_CACHE_MODE='$cacheMode'."
+          }
+
+          $benchArgs = @(
             "-B", "scripts/benchmark_gallery.py",
             "--label", "ci-candidate",
-            "--samples", "${{ inputs.samples || '5' }}",
-            "--gallery-cache-mode", "${{ inputs.gallery_cache_mode || 'lru' }}",
+            "--samples", $samples.ToString(),
+            "--gallery-cache-mode", $cacheMode,
             "--output", "benchmark-report.json"
           )
-          if ("${{ inputs.lazy_theme }}" -eq "true") {
-            $args += "--lazy-theme"
+          if ($env:BENCH_LAZY_THEME -eq "true") {
+            $benchArgs += "--lazy-theme"
           }
-          python @args
-        shell: pwsh
+          python @benchArgs
 
       - name: Upload benchmark report
         uses: actions/upload-artifact@v4
