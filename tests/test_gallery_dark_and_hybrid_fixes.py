@@ -1,0 +1,243 @@
+# coding:utf-8
+"""Targeted regression tests for Drawer, DrawerWindow, FluentHybridWindow, M14 density/theme, and Gallery fixes."""
+
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from PySide6.QtWidgets import QApplication
+from qfluentwidgets import (
+    DensityMode,
+    DragOnlySplitter,
+    DrawerWindow,
+    ListWidget,
+    PlainTextEdit,
+    ScrollArea,
+    Theme,
+    density,
+    isDarkThemeMode,
+    setDensity,
+    setReducedMotion,
+    setTheme,
+)
+
+
+def _flush():
+    app = QApplication.instance()
+    if app is not None:
+        app.processEvents()
+
+
+class TestDrawerHybridAndDarkFixes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def tearDown(self):
+        setTheme(Theme.LIGHT, save=False)
+        setDensity(DensityMode.STANDARD)
+        setReducedMotion(False)
+        _flush()
+
+    def test_drawer_preview_buttons_open_with_positive_width(self):
+        from examples.liber_gallery.custom_targets import _target_drawer
+        from examples.liber_gallery.extra_previews import _preview_drawer_window
+
+        setReducedMotion(True)
+        for factory in (_target_drawer, _preview_drawer_window):
+            w = factory()
+            w.resize(800, 460)
+            w.show()
+            _flush()
+
+            w.openLeftButton.click()
+            _flush()
+            self.assertTrue(w.drawerLeft.is_visible)
+            self.assertGreater(w.drawerLeft.width(), 0)
+            self.assertGreater(w.drawerLeft.geometry().width(), 0)
+
+            w.openRightButton.click()
+            _flush()
+            self.assertTrue(w.drawerRight.is_visible)
+            self.assertGreater(w.drawerRight.width(), 0)
+            self.assertGreater(w.drawerRight.geometry().width(), 0)
+
+            w.drawerLeft.close_btn.click()
+            w.drawerRight.close_btn.click()
+            _flush()
+            self.assertFalse(w.drawerLeft.is_visible)
+            self.assertFalse(w.drawerRight.is_visible)
+
+            cleanup = getattr(w, "cleanup", None)
+            if callable(cleanup):
+                cleanup()
+            w.close()
+            w.deleteLater()
+
+    def test_drawer_window_launcher_has_visible_content_and_dark_theme(self):
+        from examples.liber_gallery.custom_targets import _target_drawer_window
+
+        setReducedMotion(True)
+        setTheme(Theme.DARK, save=False)
+        w = _target_drawer_window()
+        dw = w._launch_window()
+        _flush()
+        self.assertIsInstance(dw, DrawerWindow)
+        self.assertGreater(dw.layout.count(), 0)
+        self.assertIn("#202020", dw.styleSheet().lower())
+
+        dw._open_left_btn.click()
+        _flush()
+        self.assertTrue(dw.left_drawer.is_visible)
+        self.assertGreater(dw.left_drawer.width(), 0)
+        dw.left_drawer.close_btn.click()
+        _flush()
+        self.assertFalse(dw.left_drawer.is_visible)
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
+    def test_workspace_demo_toggle_density_and_theme(self):
+        from examples.workspace.m14_workspace_demo import WorkspaceDemoWindow
+
+        setDensity(DensityMode.STANDARD)
+        setTheme(Theme.DARK, save=False)
+        wd = WorkspaceDemoWindow()
+        wd.show()
+        _flush()
+
+        # Regression: _toggleDensity previously imported removed `currentDensity`
+        wd._toggleDensity()
+        _flush()
+        self.assertEqual(density(), DensityMode.COMPACT)
+        wd._toggleDensity()
+        _flush()
+        self.assertEqual(density(), DensityMode.STANDARD)
+
+        self.assertIn("#202020", wd.styleSheet().lower())
+        wd.close()
+        wd.deleteLater()
+
+    def test_hybrid_window_no_opengl_fix_widget_and_window_title(self):
+        from PySide6.QtQuickWidgets import QQuickWidget
+        from qfluentwidgets import FluentIcon, SubtitleLabel
+        from qfluentwidgets.hybrid import FluentHybridWindow
+        from PySide6.QtWidgets import QVBoxLayout, QWidget
+
+        hw = FluentHybridWindow()
+        self.assertIsNone(getattr(hw, "_windowEffectFixWidget", None))
+        hw.setWindowTitle("Hybrid Regression Title")
+        self.assertEqual(hw.bridge.windowTitle, "Hybrid Regression Title")
+
+        p = QWidget()
+        QVBoxLayout(p).addWidget(SubtitleLabel("Home", p))
+        hw.addSubInterface(p, FluentIcon.HOME, "Home")
+        _flush()
+
+        self.assertEqual(hw.titleBarContainer.status(), QQuickWidget.Status.Ready)
+        self.assertEqual(hw.sidebarContainer.status(), QQuickWidget.Status.Ready)
+        self.assertEqual(hw.titleBarContainer.errors(), [])
+        self.assertEqual(hw.sidebarContainer.errors(), [])
+
+        setTheme(Theme.DARK, save=False)
+        _flush()
+        self.assertEqual(hw.bridge.theme, "Dark")
+        hw.close()
+        hw.deleteLater()
+
+    @unittest.skipUnless(sys.platform == "win32", "Native windows QRhi check is Windows-only")
+    def test_hybrid_window_windows_platform_no_qrhi_errors(self):
+        script = (
+            "import sys\n"
+            "from PySide6.QtCore import QTimer, qInstallMessageHandler\n"
+            "from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\n"
+            "errs = []\n"
+            "def h(m, c, msg):\n"
+            "    if any(k in msg for k in ('Failed to get a QRhi', 'expected graphics API', 'no QRhi')):\n"
+            "        errs.append(msg)\n"
+            "    sys.stderr.write(msg + '\\n')\n"
+            "qInstallMessageHandler(h)\n"
+            "app = QApplication(sys.argv)\n"
+            "from qfluentwidgets import FluentIcon, SubtitleLabel\n"
+            "from qfluentwidgets.hybrid import FluentHybridWindow\n"
+            "hw = FluentHybridWindow()\n"
+            "hw.setWindowTitle('QRhi Check')\n"
+            "hw.resize(900, 580)\n"
+            "p = QWidget()\n"
+            "QVBoxLayout(p).addWidget(SubtitleLabel('Home', p))\n"
+            "hw.addSubInterface(p, FluentIcon.HOME, 'Home')\n"
+            "hw.show()\n"
+            "def finish():\n"
+            "    hw.resize(940, 620)\n"
+            "    hw.close()\n"
+            "    app.quit()\n"
+            "    if errs:\n"
+            "        sys.exit(2)\n"
+            "QTimer.singleShot(300, finish)\n"
+            "app.exec()\n"
+        )
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(REPO_ROOT)
+        env["QT_QPA_PLATFORM"] = "windows"
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", script],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env=env,
+        )
+        self.assertEqual(proc.returncode, 0, msg=f"stderr:\n{proc.stderr}\nstdout:\n{proc.stdout}")
+        for forbidden in ("Failed to get a QRhi", "expected graphics API", "resizeEvent() no QRhi"):
+            self.assertNotIn(forbidden, proc.stderr)
+
+    def test_gallery_fluent_widgets_and_theme_preservation(self):
+        from examples.liber_gallery.gallery_window import LiberGalleryWindow
+
+        setTheme(Theme.DARK, save=False)
+        win = LiberGalleryWindow()
+        self.assertTrue(isDarkThemeMode())
+        self.assertIsInstance(win.paramBar, ScrollArea)
+        self.assertIsInstance(win.splitter, DragOnlySplitter)
+        self.assertIsInstance(win.rightSplitter, DragOnlySplitter)
+        self.assertIsInstance(win.codeView, PlainTextEdit)
+        self.assertIsInstance(win.metaView, PlainTextEdit)
+        self.assertIsInstance(win.entryList, ListWidget)
+
+        win.resize(1280, 820)
+        win.show()
+        _flush()
+
+        for iid in (
+            "adaptive-layout/adaptive-grid-layout",
+            "extra-icons/fluent-icon",
+            "list-details-view",
+            "top-navigation-bar",
+        ):
+            self.assertTrue(win.selectItem(iid), f"Failed to select {iid}")
+            _flush()
+            img = win.previewHolder.grab().toImage()
+            total = 0
+            bright = 0
+            for y in range(0, img.height(), max(1, img.height() // 20)):
+                for x in range(0, img.width(), max(1, img.width() // 20)):
+                    c = img.pixelColor(x, y)
+                    total += 1
+                    if c.red() >= 225 and c.green() >= 225 and c.blue() >= 225:
+                        bright += 1
+            self.assertLess(bright / max(1, total), 0.08, f"{iid} still has bright white area in dark mode")
+
+        win.close()
+        win.deleteLater()
+
+
+if __name__ == "__main__":
+    unittest.main()
