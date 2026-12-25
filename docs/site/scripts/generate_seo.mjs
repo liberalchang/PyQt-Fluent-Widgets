@@ -160,7 +160,8 @@ function renderStaticPage(page, allPages, idx) {
       for (const w of grp.widgets || []) bodyParts.push(renderWidget(w));
     }
   }
-  if (Array.isArray(page.widgets)) {
+  if (Array.isArray(page.widgets) && page.widgets.length) {
+    bodyParts.push('<h2>控件与示例</h2>');
     for (const w of page.widgets) bodyParts.push(renderWidget(w));
   }
 

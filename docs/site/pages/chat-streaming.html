@@ -117,6 +117,7 @@
       <p class="seo-muted">模块：<code>qfluentwidgets.components.chat_web</code></p>
       <pre class="seo-code"><code>from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE</code></pre>
       <blockquote class="seo-callout">打包提示：<code>setup.py</code> 已将 <code>chat_web/web/**</code> 静态资源加入 <code>package_data</code>。构建 wheel 时请使用 <code>python -m build --sdist --wheel</code> 以避开 Windows 长路径限制。</blockquote>
+      <h2>控件与示例</h2>
       <section id="StreamingChatView" class="seo-widget">
 <h3>StreamingChatView</h3>
 <p>面向 LLM 流式回复的高质量对话视图，导出 <code>WEBENGINE_AVAILABLE</code> 布尔标记供无 WebEngine 环境自动降级至 <code>ChatConversationView</code>。</p>
