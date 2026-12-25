@@ -23,8 +23,6 @@ from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
-    QLabel,
-    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
@@ -38,6 +36,7 @@ from qfluentwidgets import (
     FluentIcon,
     PrimaryPushButton,
     PushButton,
+    ScrollArea,
     SearchLineEdit,
     StrongBodyLabel,
     SubtitleLabel,
@@ -217,10 +216,14 @@ def _target_adaptive_grid_layout(parent=None) -> QWidget:
     lay.setContentsMargins(16, 14, 16, 14)
     lay.addWidget(CaptionLabel("AdaptiveGridLayout：随容器宽度自动切换列数（等高卡片）。", outer))
 
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     content = QWidget(scroll)
+    content.setObjectName("adaptiveGridScrollHost")
+    content.setStyleSheet("#adaptiveGridScrollHost { background: transparent; }")
     grid = AdaptiveGridLayout(content, minItemWidth=160, equalRowHeight=True)
     for i in range(6):
         card = CardWidget(content)
@@ -494,28 +497,28 @@ def _target_drawer(parent=None) -> QWidget:
     sl.addStretch(1)
 
     drawer_left = Drawer(stage, "left")
-    drawer_left.title_label.setText("左侧抽屉")
+    drawer_left.set_title("左侧抽屉")
     drawer_left.content_layout.setContentsMargins(14, 10, 14, 14)
     drawer_left.content_layout.addWidget(BodyLabel("可放置导航或过滤条件。", drawer_left.content_widget))
     drawer_left.content_layout.addStretch(1)
     close_l = PushButton("收起", drawer_left.content_widget)
-    close_l.clicked.connect(drawer_left.hide_drawer)
+    close_l.clicked.connect(lambda _checked=False: drawer_left.hide_drawer())
     drawer_left.content_layout.addWidget(close_l)
 
     drawer_right = Drawer(stage, "right")
-    drawer_right.title_label.setText("右侧抽屉")
+    drawer_right.set_title("右侧抽屉")
     drawer_right.content_layout.setContentsMargins(14, 10, 14, 14)
     drawer_right.content_layout.addWidget(BodyLabel("可放置属性或日志详情。", drawer_right.content_widget))
     drawer_right.content_layout.addStretch(1)
     close_r = PushButton("收起", drawer_right.content_widget)
-    close_r.clicked.connect(drawer_right.hide_drawer)
+    close_r.clicked.connect(lambda _checked=False: drawer_right.hide_drawer())
     drawer_right.content_layout.addWidget(close_r)
 
     btns = QHBoxLayout()
     btn_l = PushButton("打开左侧 Drawer", outer)
     btn_r = PushButton("打开右侧 Drawer", outer)
-    btn_l.clicked.connect(drawer_left.show_drawer)
-    btn_r.clicked.connect(drawer_right.show_drawer)
+    btn_l.clicked.connect(lambda _checked=False: drawer_left.show_drawer())
+    btn_r.clicked.connect(lambda _checked=False: drawer_right.show_drawer())
     btns.addWidget(btn_l)
     btns.addWidget(btn_r)
     btns.addStretch(1)
@@ -523,7 +526,60 @@ def _target_drawer(parent=None) -> QWidget:
     lay.addWidget(stage, 1)
     outer.drawerLeft = drawer_left
     outer.drawerRight = drawer_right
+    outer.openLeftButton = btn_l
+    outer.openRightButton = btn_r
     return outer
+
+
+def _build_drawer_window_demo() -> QWidget:
+    from qfluentwidgets import DrawerWindow
+
+    dw = DrawerWindow()
+    dw.setWindowTitle("DrawerWindow 示例")
+    dw.resize(820, 520)
+
+    central = QWidget(dw)
+    cl = QVBoxLayout(central)
+    cl.setContentsMargins(24, 24, 24, 24)
+    cl.setSpacing(14)
+
+    card = CardWidget(central)
+    card_lay = QVBoxLayout(card)
+    card_lay.setContentsMargins(20, 18, 20, 18)
+    card_lay.setSpacing(10)
+    card_lay.addWidget(SubtitleLabel("DrawerWindow 抽屉主窗口", card))
+    card_lay.addWidget(BodyLabel("点击下方按钮从左侧或右侧滑出抽屉，点击遮罩、关闭按钮或按 Esc 收起。", card))
+
+    btn_row = QHBoxLayout()
+    open_l = PrimaryPushButton("打开左侧抽屉", card)
+    open_r = PushButton("打开右侧抽屉", card)
+    open_l.clicked.connect(lambda _checked=False: dw.show_drawer("left", 280, "左侧导航抽屉"))
+    open_r.clicked.connect(lambda _checked=False: dw.show_drawer("right", 300, "右侧属性抽屉"))
+    btn_row.addWidget(open_l)
+    btn_row.addWidget(open_r)
+    btn_row.addStretch(1)
+    card_lay.addLayout(btn_row)
+    cl.addWidget(card)
+    cl.addStretch(1)
+
+    for drawer, text, btn_text in (
+        (dw.left_drawer, "左侧抽屉可放置导航菜单、筛选条件或快捷入口。", "关闭左侧抽屉"),
+        (dw.right_drawer, "右侧抽屉可放置属性检查器、详情或日志面板。", "关闭右侧抽屉"),
+    ):
+        drawer.content_layout.setContentsMargins(16, 12, 16, 16)
+        drawer.content_layout.setSpacing(10)
+        desc = BodyLabel(text, drawer.content_widget)
+        desc.setWordWrap(True)
+        drawer.content_layout.addWidget(desc)
+        drawer.content_layout.addStretch(1)
+        close_btn = PushButton(btn_text, drawer.content_widget)
+        close_btn.clicked.connect(lambda _checked=False, d=drawer: d.hide_drawer())
+        drawer.content_layout.addWidget(close_btn)
+
+    dw.set_central_widget(central)
+    dw._open_left_btn = open_l
+    dw._open_right_btn = open_r
+    return dw
 
 
 def _target_drawer_window(parent=None) -> QWidget:
@@ -536,19 +592,18 @@ def _target_drawer_window(parent=None) -> QWidget:
     status = CaptionLabel("尚未启动独立 DrawerWindow。", outer)
     btn = PrimaryPushButton("启动独立 DrawerWindow", outer, FluentIcon.APPLICATION)
 
-    def _launch() -> None:
-        from qfluentwidgets import DrawerWindow
-
-        dw = DrawerWindow()
-        dw.setWindowTitle("DrawerWindow 示例")
-        dw.resize(820, 520)
+    def _launch() -> QWidget:
+        dw = _build_drawer_window_demo()
         spawned.append(dw)
         dw.show()
         status.setText("已启动 DrawerWindow（关闭或切换页面时自动清理）。")
+        return dw
 
-    btn.clicked.connect(_launch)
+    btn.clicked.connect(lambda _checked=False: _launch())
     lay.addWidget(btn, 0, Qt.AlignLeft)
     lay.addWidget(status)
+    outer._launch_button = btn
+    outer._launch_window = _launch
     _attach_windows_cleanup(outer, spawned)
     return outer
 
@@ -697,7 +752,7 @@ def _build_single_icon_browser(cls_name: str, enum_cls, parent=None) -> QWidget:
     search.setPlaceholderText("按图标名搜索（如 HOME / EDIT / PLUS / ARROW）…")
     search.setClearButtonEnabled(True)
     prev_btn = PushButton("上一页", outer)
-    page_label = QLabel("", outer)
+    page_label = CaptionLabel("", outer)
     next_btn = PushButton("下一页", outer)
     copied_label = CaptionLabel("点击任意图标可复制枚举名", outer)
     bar.addWidget(title_lbl)
@@ -707,10 +762,14 @@ def _build_single_icon_browser(cls_name: str, enum_cls, parent=None) -> QWidget:
     bar.addWidget(next_btn)
     lay.addLayout(bar)
 
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     grid_host = QWidget(scroll)
+    grid_host.setObjectName("singleIconGridHost")
+    grid_host.setStyleSheet("#singleIconGridHost { background: transparent; }")
     grid = QGridLayout(grid_host)
     grid.setSpacing(6)
     scroll.setWidget(grid_host)

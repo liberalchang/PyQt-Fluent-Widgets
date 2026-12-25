@@ -18,13 +18,14 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
-    QLabel,
     QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
 from qfluentwidgets import (
+    BodyLabel,
+    CaptionLabel,
     DataColumn,
     DataColumnType,
     FluentDataGrid,
@@ -152,7 +153,7 @@ class GalleryPropertyPanel(QWidget):
         self.toggleCollapseBtn.clicked.connect(self.toggleCollapsed)
         bar.addWidget(self.toggleCollapseBtn)
 
-        self.titleLabel = QLabel("未选择可编辑控件", self)
+        self.titleLabel = BodyLabel("未选择可编辑控件", self)
         self.titleLabel.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         bar.addWidget(self.titleLabel, 1)
 
@@ -183,16 +184,15 @@ class GalleryPropertyPanel(QWidget):
         self._body_layout.setContentsMargins(0, 0, 0, 0)
         self._body_layout.setSpacing(6)
 
-        self.emptyHintLabel = QLabel(
+        self.emptyHintLabel = CaptionLabel(
             "当前条目暂未声明实时属性编辑项。首批支持：NumberBox、FluentDataGrid、EChartsWidget / ChartManager。",
             self.bodyWidget,
         )
         self.emptyHintLabel.setWordWrap(True)
         self._body_layout.addWidget(self.emptyHintLabel)
 
-        self.errorLabel = QLabel("", self.bodyWidget)
+        self.errorLabel = CaptionLabel("", self.bodyWidget)
         self.errorLabel.setWordWrap(True)
-        self.errorLabel.setStyleSheet("color: #c42b1c; background: transparent;")
         self.errorLabel.hide()
         self._body_layout.addWidget(self.errorLabel)
 
@@ -200,6 +200,12 @@ class GalleryPropertyPanel(QWidget):
         # so switching Gallery entries on the default "代码" tab incurs zero editor construction cost.
         root.addWidget(self.bodyWidget, 1)
         self._set_controls_enabled(False)
+        designTokens.subscribe(self, self._apply_theme_colors)
+        self._apply_theme_colors()
+
+    def _apply_theme_colors(self, *_args):
+        err_color = colorToQss(semanticColor(SemanticColor.ERROR, widget=self))
+        self.errorLabel.setStyleSheet(f"color: {err_color}; background: transparent;")
 
     @property
     def propertyGrid(self) -> PropertyGrid:

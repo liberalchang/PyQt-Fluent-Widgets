@@ -13,9 +13,9 @@ from pathlib import Path
 from typing import Callable, Dict, Optional
 
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
-from qfluentwidgets import PushButton
+from qfluentwidgets import CaptionLabel, PushButton
 
 from .previews import build_dependency_fallback
 
@@ -144,7 +144,7 @@ def _target_axis_indicator(parent: Optional[QWidget] = None) -> QWidget:
     axis = AxisIndicator(scene, outer)
     hud = QHBoxLayout()
     hud.addWidget(axis)
-    hud.addWidget(QLabel("AxisIndicator：随相机姿态实时旋转的三轴方向指示器。", outer))
+    hud.addWidget(CaptionLabel("AxisIndicator：随相机姿态实时旋转的三轴方向指示器。", outer))
     hud.addStretch(1)
     lay.addWidget(scene, 1)
     lay.addLayout(hud)
@@ -177,7 +177,7 @@ def _target_view_cube(parent: Optional[QWidget] = None) -> QWidget:
     cube = ViewCube(scene, outer)
     hud = QHBoxLayout()
     hud.addWidget(cube)
-    hud.addWidget(QLabel("ViewCube：点击立方体各面切换标准观察视角。", outer))
+    hud.addWidget(CaptionLabel("ViewCube：点击立方体各面切换标准观察视角。", outer))
     hud.addStretch(1)
     lay.addWidget(scene, 1)
     lay.addLayout(hud)
@@ -209,7 +209,7 @@ def _target_scale_bar(parent: Optional[QWidget] = None) -> QWidget:
         pass
     bar = ScaleBar(scene, unit="m", parent=outer)
     hud = QHBoxLayout()
-    hud.addWidget(QLabel("ScaleBar：随相机缩放自动调整长度单位标尺。", outer))
+    hud.addWidget(CaptionLabel("ScaleBar：随相机缩放自动调整长度单位标尺。", outer))
     hud.addStretch(1)
     hud.addWidget(bar)
     lay.addWidget(scene, 1)
@@ -245,7 +245,7 @@ def _target_measure_tool(parent: Optional[QWidget] = None) -> QWidget:
     measure.add_point((0.0, 0.0, 0.0))
     measure.add_point((3.0, 4.0, 0.0))
 
-    summary = QLabel("示例测距：2 点 · 5.000 m", outer)
+    summary = CaptionLabel("示例测距：2 点 · 5.000 m", outer)
     measure.measurementChanged.connect(
         lambda data: summary.setText(f"测距：{data['point_count']} 点 · {data['formatted_total']}")
     )

@@ -25,25 +25,32 @@ from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
-    QLabel,
-    QLineEdit,
-    QPlainTextEdit,
     QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
 from qfluentwidgets import (
+    BodyLabel,
+    CaptionLabel,
     CommandManager,
     CommandPalette,
     DensityMode,
     FluentDockHost,
     FluentDockWidget,
     FluentIcon,
+    LineEdit,
     MenuBar,
+    PlainTextEdit,
     PushButton,
     ResponsiveCommandBar,
+    SemanticColor,
+    StrongBodyLabel,
     Theme,
+    colorToQss,
+    designMetric,
+    designTokens,
+    semanticColor,
     setDensity,
     setTheme,
 )
@@ -86,15 +93,15 @@ class _SampleDocumentPage(QWidget):
         layout.setSpacing(6)
 
         row = QHBoxLayout()
-        row.addWidget(QLabel("筛选条件：", self))
-        self.filterEdit = QLineEdit(self)
+        row.addWidget(CaptionLabel("筛选条件：", self))
+        self.filterEdit = LineEdit(self)
         self.filterEdit.setObjectName(f"filter_{docId}")
         self.filterEdit.setPlaceholderText("各文档筛选条件彼此隔离")
         self.filterEdit.setText(initialFilter)
         row.addWidget(self.filterEdit, 1)
         layout.addLayout(row)
 
-        self.editor = QPlainTextEdit(self)
+        self.editor = PlainTextEdit(self)
         self.editor.setObjectName(f"editor_{docId}")
         self.editor.setPlainText(initialText)
         layout.addWidget(self.editor, 1)
@@ -141,6 +148,7 @@ class WorkspaceDemoWindow(QWidget):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self.setObjectName("m14WorkspaceDemo")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setWindowTitle("M14 多文档与工作区组合示例")
         self.resize(1200, 760)
 
@@ -191,9 +199,69 @@ class WorkspaceDemoWindow(QWidget):
         self.workspaceManager.savePreset("standard", "标准工作区")
         self.workspaceManager.refreshCommands()
 
+        designTokens.subscribe(self, self._applyStyle)
+        self._applyStyle()
+
+    def _applyStyle(self, *_args):
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
+        surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+        hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))
+        accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
+        radius = designMetric("controlRadius", self, 4)
+
+        self.setStyleSheet(
+            f"""
+            QWidget#m14WorkspaceDemo, QWidget#demoDockHost, QWidget#m14PropsWidget {{
+                background-color: {bg};
+                color: {fg};
+            }}
+            QWidget#m14TopBar {{
+                background-color: {alt};
+                border-bottom: 1px solid {border};
+            }}
+            QTabWidget#m14BottomTabs::pane {{
+                background-color: {bg};
+                border: 1px solid {border};
+                top: -1px;
+            }}
+            QTabWidget#m14BottomTabs QTabBar::tab {{
+                background-color: transparent;
+                color: {sec};
+                border: none;
+                border-bottom: 2px solid transparent;
+                padding: 5px 12px;
+                margin-right: 2px;
+            }}
+            QTabWidget#m14BottomTabs QTabBar::tab:hover {{
+                background-color: {hover};
+                color: {fg};
+            }}
+            QTabWidget#m14BottomTabs QTabBar::tab:selected {{
+                background-color: {surface};
+                color: {fg};
+                border-bottom: 2px solid {accent};
+            }}
+            QPlainTextEdit#outlinePanelEditor {{
+                background-color: {surface};
+                color: {fg};
+                border: 1px solid {border};
+                border-radius: {radius}px;
+                padding: 6px;
+            }}
+            QDockWidget {{
+                background-color: {alt};
+                color: {fg};
+            }}
+            """
+        )
+
     def _buildDocks(self):
         # 左侧自动隐藏大纲面板（Alt+1 展开，Esc 收起并还原焦点）
-        outline = QPlainTextEdit(self)
+        outline = PlainTextEdit(self)
         outline.setObjectName("outlinePanelEditor")
         outline.setPlainText("项目大纲\n- 文档 A\n- 文档 B\n- 导出配置")
         self.autoHideManager.registerDock(
@@ -208,10 +276,12 @@ class WorkspaceDemoWindow(QWidget):
 
         # 右侧属性原生停靠面板
         prop_widget = QWidget(self.dockHost)
+        prop_widget.setObjectName("m14PropsWidget")
+        prop_widget.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         prop_layout = QVBoxLayout(prop_widget)
         prop_layout.setContentsMargins(10, 10, 10, 10)
-        prop_layout.addWidget(QLabel("工作区状态与属性", prop_widget))
-        self.statusLabel = QLabel("就绪", prop_widget)
+        prop_layout.addWidget(StrongBodyLabel("工作区状态与属性", prop_widget))
+        self.statusLabel = BodyLabel("就绪", prop_widget)
         self.statusLabel.setWordWrap(True)
         prop_layout.addWidget(self.statusLabel)
         prop_layout.addStretch(1)
@@ -226,6 +296,7 @@ class WorkspaceDemoWindow(QWidget):
 
         # 底部任务 / 日志 / 通知中心停靠面板
         bottom_tabs = QTabWidget(self.dockHost)
+        bottom_tabs.setObjectName("m14BottomTabs")
         self.taskCenter = TaskCenter(bottom_tabs)
         self.logConsole = LogConsole(bottom_tabs, maxEntries=12)
         self.notificationCenter = NotificationCenter(bottom_tabs)
@@ -252,26 +323,29 @@ class WorkspaceDemoWindow(QWidget):
         self.layoutMenu = self.menuBar.addMenu("布局")
         root.addWidget(self.menuBar)
 
-        bar_row = QHBoxLayout()
+        top_bar = QWidget(self)
+        top_bar.setObjectName("m14TopBar")
+        top_bar.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        bar_row = QHBoxLayout(top_bar)
         bar_row.setContentsMargins(8, 6, 8, 6)
         bar_row.setSpacing(8)
-        self.commandBar = ResponsiveCommandBar(self)
+        self.commandBar = ResponsiveCommandBar(top_bar)
         self.commandBar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         bar_row.addWidget(self.commandBar, 1)
 
-        palette_btn = PushButton("命令面板 (Ctrl+K)", self)
+        palette_btn = PushButton("命令面板 (Ctrl+K)", top_bar)
         palette_btn.clicked.connect(self.openCommandPalette)
         bar_row.addWidget(palette_btn)
 
-        theme_btn = PushButton("切换深浅主题", self)
+        theme_btn = PushButton("切换深浅主题", top_bar)
         theme_btn.clicked.connect(self._toggleTheme)
         bar_row.addWidget(theme_btn)
 
-        density_btn = PushButton("切换紧凑密度", self)
+        density_btn = PushButton("切换紧凑密度", top_bar)
         density_btn.clicked.connect(self._toggleDensity)
         bar_row.addWidget(density_btn)
 
-        root.addLayout(bar_row)
+        root.addWidget(top_bar)
         root.addWidget(self.dockHost, 1)
 
         self._paletteShortcut = QShortcut(QKeySequence("Ctrl+K"), self)
@@ -421,11 +495,11 @@ class WorkspaceDemoWindow(QWidget):
         setTheme(next_theme)
 
     def _toggleDensity(self):
-        from qfluentwidgets.common.design_tokens import currentDensity
+        from qfluentwidgets.common.design_tokens import density
 
         next_density = (
             DensityMode.COMPACT
-            if currentDensity() != DensityMode.COMPACT
+            if density() != DensityMode.COMPACT
             else DensityMode.STANDARD
         )
         setDensity(next_density)

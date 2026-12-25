@@ -18,7 +18,6 @@ from typing import Callable, Dict, List, Optional
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QHBoxLayout,
-    QPlainTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -28,6 +27,7 @@ from qfluentwidgets import (
     CaptionLabel,
     CardWidget,
     FluentIcon,
+    PlainTextEdit,
     PrimaryPushButton,
     PushButton,
     StatusBadge,
@@ -343,7 +343,7 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
     btn_row.addStretch(1)
     lay.addLayout(btn_row)
 
-    log_box = QPlainTextEdit(card)
+    log_box = PlainTextEdit(card)
     log_box.setReadOnly(True)
     log_box.setMinimumHeight(180)
     log_box.setPlaceholderText("点击「运行场景工程闭环演示」查看真实保存、移动重连与导出结果…")

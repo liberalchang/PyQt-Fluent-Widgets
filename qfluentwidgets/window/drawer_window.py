@@ -138,7 +138,7 @@ class Drawer(QFrame):
         self.close_btn.setAccessibleName(self.tr("Close"))
         self.close_btn.setToolTip(self.tr("Close"))
             
-        self.close_btn.clicked.connect(self.hide_drawer)
+        self.close_btn.clicked.connect(lambda _checked=False: self.hide_drawer())
         
         self.title_bar_layout.addWidget(self.title_label)
         self.title_bar_layout.addStretch(1)
@@ -459,6 +459,7 @@ class DrawerWindow(QWidget):
     
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setAttribute(Qt.WA_StyledBackground, True)
         
         # 中心内容布局
         self.layout = QVBoxLayout(self)
@@ -481,6 +482,11 @@ class DrawerWindow(QWidget):
         designTokens.subscribe(self, self._apply_mask_style)
 
     def _apply_mask_style(self):
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        self.setStyleSheet(
+            f"DrawerWindow {{ background-color: {bg}; color: {fg}; }}"
+        )
         mask_bg = colorToQss(semanticColor(SemanticColor.BG_MASK, widget=self.mask))
         self.mask.setStyleSheet(f"background: {mask_bg};")
 

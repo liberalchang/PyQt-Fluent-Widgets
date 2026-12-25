@@ -18,20 +18,21 @@ from typing import Any, Dict, List, Optional
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QHBoxLayout,
-    QLabel,
     QListWidgetItem,
     QSizePolicy,
-    QSplitter,
     QVBoxLayout,
     QWidget,
 )
 
 from qfluentwidgets import (
+    CaptionLabel,
     ComboBox,
+    DragOnlySplitter,
     FluentIcon,
     PushButton,
     SearchLineEdit,
     SemanticColor,
+    StrongBodyLabel,
     TransparentPushButton,
     colorToQss,
     designMetric,
@@ -153,14 +154,14 @@ class GallerySidebar(QWidget):
         self._filter_bar_layout = QHBoxLayout(self.activeFilterBar)
         self._filter_bar_layout.setContentsMargins(8, 5, 8, 5)
         self._filter_bar_layout.setSpacing(4)
-        self.activeFilterLabel = QLabel("", self.activeFilterBar)
+        self.activeFilterLabel = CaptionLabel("", self.activeFilterBar)
         self.activeFilterLabel.setWordWrap(True)
         self._filter_bar_layout.addWidget(self.activeFilterLabel, 1)
         self.activeFilterBar.hide()
         self._root.addWidget(self.activeFilterBar)
 
         # ---- Resizable vertical splitter: functional categories | control list ----
-        self.sidebarSplitter = QSplitter(Qt.Vertical, self)
+        self.sidebarSplitter = DragOnlySplitter(Qt.Vertical, self)
         self.sidebarSplitter.setObjectName("GallerySidebarSplitter")
         self.sidebarSplitter.setChildrenCollapsible(False)
         self.sidebarSplitter.setHandleWidth(5)
@@ -176,7 +177,7 @@ class GallerySidebar(QWidget):
         cat_head = QHBoxLayout()
         cat_head.setContentsMargins(2, 0, 0, 0)
         cat_head.setSpacing(4)
-        self.categoryCaptionLabel = QLabel("功能类别", self.categorySection)
+        self.categoryCaptionLabel = CaptionLabel("功能类别", self.categorySection)
         self.categoryCaptionLabel.setObjectName("GallerySectionCaption")
         cat_head.addWidget(self.categoryCaptionLabel, 1)
 
@@ -202,11 +203,11 @@ class GallerySidebar(QWidget):
         list_head = QHBoxLayout()
         list_head.setContentsMargins(2, 0, 2, 0)
         list_head.setSpacing(4)
-        self.listHeaderLabel = QLabel("全部类别 · 0 项", self.listSection)
+        self.listHeaderLabel = StrongBodyLabel("全部类别 · 0 项", self.listSection)
         self.listHeaderLabel.setObjectName("GalleryListHeader")
         list_head.addWidget(self.listHeaderLabel, 1)
 
-        self.listOriginHint = QLabel("", self.listSection)
+        self.listOriginHint = CaptionLabel("", self.listSection)
         self.listOriginHint.setObjectName("GalleryListOriginHint")
         self.listOriginHint.hide()
         list_head.addWidget(self.listOriginHint)
@@ -220,7 +221,7 @@ class GallerySidebar(QWidget):
         self.entryList.setMinimumHeight(m["rowHeight"] * 5 + 8)
         el.addWidget(self.entryList, 1)
 
-        self.listEmptyLabel = QLabel("当前筛选无结果", self.listSection)
+        self.listEmptyLabel = CaptionLabel("当前筛选无结果", self.listSection)
         self.listEmptyLabel.setObjectName("GalleryListEmptyLabel")
         self.listEmptyLabel.setAlignment(Qt.AlignCenter)
         self.listEmptyLabel.hide()

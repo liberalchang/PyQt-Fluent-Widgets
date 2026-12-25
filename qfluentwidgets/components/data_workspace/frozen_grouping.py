@@ -19,6 +19,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
+
 
 class _SyncedTableView(QTableView):
     """QTableView whose selectRow() selects through the shared QItemSelectionModel even with hidden columns."""
@@ -81,6 +83,25 @@ class FrozenColumnTableView(QWidget):
 
         if model is not None:
             self.setModel(model)
+
+        designTokens.subscribe(self, self._applyDesignTokens)
+        self._applyDesignTokens()
+
+    def _applyDesignTokens(self):
+        bg = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
+        alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+        hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))
+        qss = (
+            f"QTableView {{ background-color: {bg}; color: {fg}; gridline-color: {border};"
+            f" border: 1px solid {border}; selection-background-color: {hover}; selection-color: {fg}; }}"
+            f" QTableView QHeaderView::section {{ background-color: {alt}; color: {fg};"
+            f" border: none; border-bottom: 1px solid {border}; border-right: 1px solid {border}; padding: 4px 8px; }}"
+            f" QTableView::item:hover {{ background-color: {hover}; }}"
+        )
+        self._frozenView.setStyleSheet(qss)
+        self._mainView.setStyleSheet(qss)
 
     def frozenView(self) -> QTableView:
         return self._frozenView

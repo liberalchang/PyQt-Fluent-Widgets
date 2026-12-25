@@ -63,6 +63,7 @@ class LogConsole(QWidget):
     ):
         super().__init__(parent)
         self.setObjectName("logConsole")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         self._maxEntries = max(1, int(maxEntries))
         self._entries: List[LogEntry] = []
@@ -312,6 +313,33 @@ class LogConsole(QWidget):
                 padding: 4px 8px;
                 font-size: 12px;
                 font-weight: 600;
+            }}
+            QComboBox, QLineEdit {{
+                background: {t['bgSurface']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                border-radius: 4px;
+                padding: 2px 8px;
+            }}
+            QComboBox QAbstractItemView {{
+                background: {t['bgSurface']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                selection-background-color: {t['bgHover']};
+            }}
+            QCheckBox {{
+                color: {t['text']};
+                background: transparent;
+            }}
+            QPushButton {{
+                background: {t['bgAlt']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                border-radius: 4px;
+                padding: 2px 8px;
+            }}
+            QPushButton:hover {{
+                background: {t['bgHover']};
             }}
             QPlainTextEdit#logConsoleView {{
                 background: {t['bgSurface']};

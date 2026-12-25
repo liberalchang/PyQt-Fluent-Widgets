@@ -25,9 +25,6 @@ from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
-    QLabel,
-    QScrollArea,
-    QSplitter,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -79,6 +76,7 @@ from qfluentwidgets import (
     RangeValidator,
     ResponsiveCommandBar,
     ScreenColorPicker,
+    ScrollArea,
     SearchLineEdit,
     SettingCardGroup,
     StrongBodyLabel,
@@ -146,7 +144,7 @@ def _preview_extra_icons(parent=None) -> QWidget:
     search.setPlaceholderText("按图标名搜索（如 HOME / EDIT / PLUS / ARROW）…")
     search.setClearButtonEnabled(True)
     prev_btn = PushButton("上一页", outer)
-    page_label = QLabel("", outer)
+    page_label = CaptionLabel("", outer)
     next_btn = PushButton("下一页", outer)
     copied_label = CaptionLabel("点击任意图标可复制枚举名", outer)
     bar.addWidget(lib_combo)
@@ -156,10 +154,14 @@ def _preview_extra_icons(parent=None) -> QWidget:
     bar.addWidget(next_btn)
     lay.addLayout(bar)
 
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     grid_host = QWidget(scroll)
+    grid_host.setObjectName("extraIconGridHost")
+    grid_host.setStyleSheet("#extraIconGridHost { background: transparent; }")
     grid = QGridLayout(grid_host)
     grid.setSpacing(6)
     scroll.setWidget(grid_host)
@@ -412,47 +414,51 @@ def _preview_drawer_window(parent=None) -> QWidget:
     sl.addStretch(1)
 
     drawer_left = Drawer(stage, "left")
-    drawer_left.title_label.setText("左侧抽屉")
+    drawer_left.set_title("左侧抽屉")
     drawer_left.content_layout.setContentsMargins(14, 10, 14, 14)
     drawer_left.content_layout.addWidget(BodyLabel("可放置导航或过滤条件。", drawer_left.content_widget))
     drawer_left.content_layout.addStretch(1)
     close_l = PushButton("收起", drawer_left.content_widget)
-    close_l.clicked.connect(drawer_left.hide_drawer)
+    close_l.clicked.connect(lambda _checked=False: drawer_left.hide_drawer())
     drawer_left.content_layout.addWidget(close_l)
 
     drawer_right = Drawer(stage, "right")
-    drawer_right.title_label.setText("右侧抽屉")
+    drawer_right.set_title("右侧抽屉")
     drawer_right.content_layout.setContentsMargins(14, 10, 14, 14)
     drawer_right.content_layout.addWidget(BodyLabel("可放置属性或日志详情。", drawer_right.content_widget))
     drawer_right.content_layout.addStretch(1)
     close_r = PushButton("收起", drawer_right.content_widget)
-    close_r.clicked.connect(drawer_right.hide_drawer)
+    close_r.clicked.connect(lambda _checked=False: drawer_right.hide_drawer())
     drawer_right.content_layout.addWidget(close_r)
 
     btn_l = PushButton("打开左侧 Drawer", outer)
     btn_r = PushButton("打开右侧 Drawer", outer)
     btn_win = PrimaryPushButton("启动独立 DrawerWindow", outer, FluentIcon.APPLICATION)
-    btn_l.clicked.connect(drawer_left.show_drawer)
-    btn_r.clicked.connect(drawer_right.show_drawer)
+    btn_l.clicked.connect(lambda _checked=False: drawer_left.show_drawer())
+    btn_r.clicked.connect(lambda _checked=False: drawer_right.show_drawer())
 
     spawned: List[QWidget] = []
 
     def _launch_win():
-        from qfluentwidgets import DrawerWindow
+        from .custom_targets import _build_drawer_window_demo
 
-        dw = DrawerWindow()
-        dw.setWindowTitle("DrawerWindow 示例")
-        dw.resize(820, 520)
+        dw = _build_drawer_window_demo()
         spawned.append(dw)
         dw.show()
+        return dw
 
-    btn_win.clicked.connect(_launch_win)
+    btn_win.clicked.connect(lambda _checked=False: _launch_win())
     btns.addWidget(btn_l)
     btns.addWidget(btn_r)
     btns.addWidget(btn_win)
     btns.addStretch(1)
     lay.addLayout(btns)
     lay.addWidget(stage, 1)
+    outer.drawerLeft = drawer_left
+    outer.drawerRight = drawer_right
+    outer.openLeftButton = btn_l
+    outer.openRightButton = btn_r
+    outer._launch_window = _launch_win
     _attach_window_cleanup(outer, spawned)
     return outer
 
@@ -511,10 +517,22 @@ def _preview_hybrid_window(parent=None) -> QWidget:
             hw.resize(900, 580)
             p_home = QWidget()
             p_home.setObjectName("hybridHome")
-            QVBoxLayout(p_home).addWidget(SubtitleLabel("Hybrid 首页内容", p_home))
+            hl = QVBoxLayout(p_home)
+            hl.setContentsMargins(24, 24, 24, 24)
+            hl.setSpacing(12)
+            hl.addWidget(SubtitleLabel("Hybrid 首页内容", p_home))
+            hl.addWidget(BodyLabel("当前窗口由 QML 标题栏、QML 侧栏与 QWidget 内容页混合构成，可点击右上角灯泡或侧栏切换。", p_home))
+            hl.addStretch(1)
+
             p_set = QWidget()
             p_set.setObjectName("hybridSettings")
-            QVBoxLayout(p_set).addWidget(SubtitleLabel("Hybrid 设置内容", p_set))
+            sl = QVBoxLayout(p_set)
+            sl.setContentsMargins(24, 24, 24, 24)
+            sl.setSpacing(12)
+            sl.addWidget(SubtitleLabel("Hybrid 设置内容", p_set))
+            sl.addWidget(BodyLabel("深浅主题会在 QML 标题栏/侧栏与 QWidget 内容页之间自动同步。", p_set))
+            sl.addStretch(1)
+
             hw.addSubInterface(p_home, FluentIcon.HOME, "首页")
             hw.addSubInterface(p_set, FluentIcon.SETTING, "设置")
             spawned.append(hw)
@@ -1066,10 +1084,14 @@ def _preview_official_settings(parent=None) -> QWidget:
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(12, 12, 12, 12)
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     host = QWidget(scroll)
+    host.setObjectName("officialSettingsHost")
+    host.setStyleSheet("#officialSettingsHost { background: transparent; }")
     hl = QVBoxLayout(host)
 
     # In-memory config items (never touch disk)

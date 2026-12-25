@@ -191,6 +191,7 @@ class TaskCenter(QWidget):
     def __init__(self, parent: Optional[QWidget] = None, *, title: str = "任务中心"):
         super().__init__(parent)
         self.setObjectName("taskCenter")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._tasks: Dict[str, TaskEntry] = {}
         self._rows: Dict[str, _TaskRow] = {}
         self._filterStatus: Optional[TaskStatus] = None
@@ -223,9 +224,13 @@ class TaskCenter(QWidget):
         root.addLayout(header)
 
         self._scroll = QScrollArea(self)
+        self._scroll.setObjectName("taskCenterScroll")
         self._scroll.setWidgetResizable(True)
         self._scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self._scroll.viewport().setObjectName("taskCenterViewport")
         self._listContainer = QWidget(self._scroll)
+        self._listContainer.setObjectName("taskCenterList")
+        self._listContainer.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self._listLayout = QVBoxLayout(self._listContainer)
         self._listLayout.setContentsMargins(0, 0, 0, 0)
         self._listLayout.setSpacing(6)
@@ -422,18 +427,24 @@ class TaskCenter(QWidget):
         t = themeTokensDict(self)
         self.setStyleSheet(
             f"""
-            QWidget#taskCenter {{
+            QWidget#taskCenter,
+            QScrollArea#taskCenterScroll,
+            QWidget#taskCenterViewport,
+            QWidget#taskCenterList {{
                 background: {t['bgBase']};
                 color: {t['text']};
+                border: none;
             }}
             QLabel#taskCenterTitle {{
                 color: {t['text']};
                 font-weight: 600;
                 font-size: 13px;
+                background: transparent;
             }}
             QLabel#taskCenterSummary, QLabel#taskCenterEmpty, QLabel#taskRowMessage {{
                 color: {t['textSec']};
                 font-size: 12px;
+                background: transparent;
             }}
             QFrame#taskCenterRow {{
                 background: {t['bgSurface']};
@@ -444,6 +455,7 @@ class TaskCenter(QWidget):
                 color: {t['text']};
                 font-weight: 600;
                 font-size: 12px;
+                background: transparent;
             }}
             QLabel#taskRowStatus {{
                 color: {t['accent']};
@@ -451,6 +463,31 @@ class TaskCenter(QWidget):
                 padding: 1px 6px;
                 border-radius: 4px;
                 background: {t['bgAlt']};
+            }}
+            QComboBox {{
+                background: {t['bgSurface']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                border-radius: 4px;
+                padding: 2px 8px;
+            }}
+            QComboBox QAbstractItemView {{
+                background: {t['bgSurface']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                selection-background-color: {t['bgHover']};
+            }}
+            QProgressBar#taskRowProgress {{
+                background: {t['bgAlt']};
+                color: {t['text']};
+                border: 1px solid {t['border']};
+                border-radius: 4px;
+                text-align: center;
+                font-size: 10px;
+            }}
+            QProgressBar#taskRowProgress::chunk {{
+                background: {t['accent']};
+                border-radius: 3px;
             }}
             QPushButton#taskCancelBtn, QPushButton#taskRetryBtn, QPushButton#taskClearBtn {{
                 background: {t['bgAlt']};
