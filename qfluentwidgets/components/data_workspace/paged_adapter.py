@@ -11,6 +11,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, 
 
 from PySide6.QtCore import QObject, Qt, Signal
 
+from ..widgets._m3_utils import isQtValid
 from ..widgets.data_grid import DataColumn, FluentDataGrid, FluentDataGridModel
 from ..widgets.state_view import ViewState
 from .contracts import (
@@ -302,6 +303,7 @@ class PagedDataSourceController(QObject):
         self._grid.currentRecordChanged.connect(self._emitSelectionSnapshot)
         self._grid.sortChanged.connect(self._onGridSortChanged)
         self._grid.cellEdited.connect(self._onGridCellEdited)
+        self.destroyed.connect(lambda *_a: self._markDisposedOnDestroy())
 
     # ------------------------------------------------------------------
     # Accessors & telemetry
@@ -572,14 +574,19 @@ class PagedDataSourceController(QObject):
             lambda resp, _src=expected_source: self._handleResponse(resp, _src),
         )
 
+    def _markDisposedOnDestroy(self):
+        self._disposed = True
+        self._cancelActive()
+
     def _setLoading(self, loading: bool):
         loading = bool(loading)
         if loading != self._loading:
             self._loading = loading
-            self.loadingChanged.emit(loading)
+            if isQtValid(self) and not self._disposed:
+                self.loadingChanged.emit(loading)
 
     def _handleResponse(self, response: DataSourceResponse, expectedSourceId: str):
-        if self._disposed:
+        if self._disposed or not isQtValid(self) or not isQtValid(self._grid) or not isQtValid(self._model):
             self.ignoredResponseCount += 1
             return
 
