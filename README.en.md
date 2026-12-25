@@ -87,7 +87,7 @@ pip install -e .
 
 ## Examples
 
-The unified desktop Gallery lives in `examples/liber_gallery` and merges **17 official demo entries** (12 upstream pages from `examples/gallery/app/view/` plus 5 supplemental official pages: FluentWindow family, SettingCards, MediaPlayer, Labels & Avatars, and Official Controls Supplement) with **36 enhanced/custom demos** across 11 categories (Input, Data, Navigation, Command, Windows, Layout, Feedback, Icons, Drawing, Charts, AI) — **53 demos in total**. It supports source filtering (Official / Enhanced / Custom), category & keyword search, live light/dark theme, accent color, three densities, reduced motion, code copy, and metadata inspection.
+The unified desktop Gallery lives in `examples/liber_gallery`. It organizes widgets into **13 functional categories** at the top-left with a **sibling control list** below, a persistent search box, origin filter (`ALL` / Official / Enhanced / Custom), reset action, and a right-hand detail pane (live demo, copyable code, API & notes, and property editor). It preserves compatibility with all **53 original demos** (17 official, 5 enhanced, 31 custom) alongside split control-level entries, keyboard navigation (`Ctrl+K`, `Esc`, `Tab`, arrow keys, `Enter`), live light/dark theme, accent color, three densities, and reduced motion. See [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md) for full details on navigation, compatible APIs, M14–M16 entries, and packaging checks (`--smoke-report`, `--smoke-items`, `--smoke-items-only`).
 
 Run from the repository root (Windows PowerShell; use `python` directly when `.venv` is activated):
 
@@ -115,7 +115,10 @@ Milestone combined demos (run from the repository root):
 | M6 Commands | `.\.venv\Scripts\python.exe -B examples\widgets\command_system_demo.py` | Command manager, palette and command bar |
 | M7 Engineering visualization | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 3D viewer (layers, views, measurement, properties) |
 | M8 AI assistant | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | Mock streaming, tool calls, diff, approval, citations |
-| M9 Unified Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 17 official (12 upstream + 5 supplemental) + 36 enhanced/custom (53 demos) |
+| M9 Unified Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 13 functional categories, control-level nav (53 legacy demos: 17 official + 5 enhanced + 31 custom) |
+| M14 Workspace & data | `.\.venv\Scripts\python.exe -B -m examples.workspace.m14_workspace_demo` / `examples\data_workspace\m14_data_workspace_demo.py` | Multi-doc snapshots, async paging, filter builder, frozen columns |
+| M15 3D stream/project/pick | `.\.venv\Scripts\python.exe -B examples\vispy\m15_stream_demo.py` / `m15_project_demo.py` / `m15_surface_pick_demo.py` | Streaming PCD, scene projects, OBJ/XYZ/LAS, surface picking |
+| M16 AI conversations 2.0 | `.\.venv\Scripts\python.exe -B examples\widgets\m16_conversations_demo.py` | Multi-session event stream, virtual message list, offline replay |
 
 > [!NOTE]
 > Real 3D rendering requires the full extras (`pip install -e ".[full]"`, including vispy; compressed PCD additionally needs optional `open3d`), and the Charts page requires QtWebEngine (PySide6-Addons). Missing optional dependencies show graceful fallback notices while the rest of the Gallery stays usable.
@@ -153,7 +156,7 @@ Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md
 
 ## Building the Gallery Installer (Windows x64)
 
-The unified desktop Gallery (53 demos: official + enhanced + custom) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
+The unified desktop Gallery (13 functional categories, compatible with 53 legacy demos and split control entries) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
 
 ```powershell
 # Preview Nuitka and Inno Setup commands
