@@ -79,6 +79,32 @@ class FluentHybridWindow(FluentWindowBase):
         self._loadStyle()
         self._initQml()
 
+    def _setupWindowEffectFix(self):
+        """Skip hidden QOpenGLWidget in hybrid windows.
+
+        FluentWidget attaches a hidden QOpenGLWidget to stabilize DWM effects on
+        pure QWidget windows, which forces the top-level window onto OpenGL.
+        In Qt 6.12+ on Windows, QQuickWidget defaults to Direct3D11/QRhi and
+        fails with "Failed to get a QRhi from the top-level widget's window"
+        when paired with a QOpenGLWidget, leaving title bar and sidebar blank.
+        """
+        self._windowEffectFixWidget = None
+
+    def setWindowEffect(self, effect: WindowEffect):
+        super().setWindowEffect(effect)
+        if getattr(self, "bridge", None):
+            if effect == WindowEffect.MICA and self.isMicaEffectEnabled():
+                self.bridge.setWindowEffect("Mica")
+            elif effect == WindowEffect.ACRYLIC and self.isAcrylicEffectEnabled():
+                self.bridge.setWindowEffect("Acrylic")
+            else:
+                self.bridge.setWindowEffect("None")
+
+    def setWindowTitle(self, title: str):
+        super().setWindowTitle(title)
+        if getattr(self, "bridge", None):
+            self.bridge.setWindowTitle(title)
+
     def _loadStyle(self):
         """Load and parse QSS from resource"""
         # Load theme styles
@@ -183,6 +209,8 @@ class FluentHybridWindow(FluentWindowBase):
         self.sidebarContainer.setAttribute(Qt.WA_TranslucentBackground)
 
         # Initial Theme
+        if self.windowTitle():
+            self.bridge.setWindowTitle(self.windowTitle())
         self._onThemeChanged()
         self._onWindowEffectChanged()
 
@@ -281,6 +309,10 @@ class FluentHybridWindow(FluentWindowBase):
         # Update widget background
         color = QColor(32, 32, 32) if isDark else QColor(243, 243, 243)
         self.setBackgroundColor(color)
+        if self.isMicaEffectEnabled():
+            self.windowEffect.setMicaEffect(self.winId(), isDark)
+        elif self.isAcrylicEffectEnabled():
+            self.setAcrylicEffectEnabled(True)
         QTimer.singleShot(0, self._refreshQmlSurfaces)
 
     def _refreshQmlSurfaces(self):
@@ -298,13 +330,6 @@ class FluentHybridWindow(FluentWindowBase):
         try:
             effect = qconfig.get(qconfig.windowEffect)
             self.setWindowEffect(effect)
-            # 同步给 QML：透明处理由 QML 根据此状态决定是否显示背景色
-            if effect == WindowEffect.MICA:
-                self.bridge.setWindowEffect("Mica")
-            elif effect == WindowEffect.ACRYLIC:
-                self.bridge.setWindowEffect("Acrylic")
-            else:
-                self.bridge.setWindowEffect("None")
         except Exception:
             pass
 

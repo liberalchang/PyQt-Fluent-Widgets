@@ -174,7 +174,7 @@ class DesignSystemDemoWindow(TopNavigationFluentWindow):
             edit = QLineEdit()
             edit.setPlaceholderText(label)
             btn = PushButton("确认并关闭")
-            btn.clicked.connect(drawer.hide_drawer)
+            btn.clicked.connect(lambda _checked=False, d=drawer: d.hide_drawer())
             drawer.content_layout.setContentsMargins(16, 12, 16, 12)
             drawer.content_layout.setSpacing(8)
             drawer.content_layout.addWidget(edit)

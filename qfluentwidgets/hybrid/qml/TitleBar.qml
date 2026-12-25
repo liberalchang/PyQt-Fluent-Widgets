@@ -19,9 +19,11 @@ Rectangle {
     color: "transparent"
 
     property point lastPos: Qt.point(0, 0)
-    property string appTitle: Qt.application.displayName && Qt.application.displayName.length > 0
-        ? Qt.application.displayName
-        : (Qt.application.name && Qt.application.name.length > 0 ? Qt.application.name : "Application")
+    property string appTitle: safeBridge && safeBridge.windowTitle && safeBridge.windowTitle.length > 0
+        ? safeBridge.windowTitle
+        : (Qt.application.displayName && Qt.application.displayName.length > 0
+            ? Qt.application.displayName
+            : (Qt.application.name && Qt.application.name.length > 0 ? Qt.application.name : "Application"))
 
     children: [
         Item {

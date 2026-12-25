@@ -421,11 +421,11 @@ class WorkspaceDemoWindow(QWidget):
         setTheme(next_theme)
 
     def _toggleDensity(self):
-        from qfluentwidgets.common.design_tokens import currentDensity
+        from qfluentwidgets.common.design_tokens import density
 
         next_density = (
             DensityMode.COMPACT
-            if currentDensity() != DensityMode.COMPACT
+            if density() != DensityMode.COMPACT
             else DensityMode.STANDARD
         )
         setDensity(next_density)
