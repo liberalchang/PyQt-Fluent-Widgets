@@ -184,15 +184,60 @@ OPTIONAL_DEP_GROUPS: Dict[str, Tuple[str, ...]] = {
 }
 
 
+def _extract_module_version(py_path: Path) -> Optional[str]:
+    """Statically parse ``__version__ = '...'`` from a Python file without executing it."""
+    if not py_path.exists():
+        return None
+    tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id == "__version__":
+                    if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                        return node.value.value
+    return None
+
+
+def _file_imports_version_module(py_path: Path) -> bool:
+    """Return True if ``py_path`` re-exports ``__version__`` from ``._version``."""
+    if not py_path.exists():
+        return False
+    tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "_version":
+            if any(alias.name == "__version__" for alias in node.names):
+                return True
+    return False
+
+
+def _setup_uses_read_version(setup_py: Path) -> bool:
+    """Return True if ``setup.py`` delegates version lookup to ``_read_version()``."""
+    if not setup_py.exists():
+        return False
+    tree = ast.parse(setup_py.read_text(encoding="utf-8"), filename=str(setup_py))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            for kw in node.keywords:
+                if kw.arg == "version" and isinstance(kw.value, ast.Call):
+                    func = kw.value.func
+                    if isinstance(func, ast.Name) and func.id == "_read_version":
+                        return True
+    return False
+
+
 def read_static_version(repo_root: Path = REPO_ROOT) -> Dict[str, Optional[str]]:
-    """Read package version statically from setup.py, __init__.py, and CHANGELOG.md.
+    """Read package version statically from _version.py, setup.py, __init__.py, and CHANGELOG.md.
+
+    Supports both:
+    - M10 unified source: ``qfluentwidgets/_version.py`` + ``_read_version()`` + ``from ._version import __version__``
+    - Legacy literal source: literal ``version=...`` in ``setup.py`` and ``__version__ = ...`` in ``__init__.py``
 
     Never imports Qt or executes package setup code.
     """
-    setup_version: Optional[str] = None
-    init_version: Optional[str] = None
-    changelog_version: Optional[str] = None
+    version_py = repo_root / "qfluentwidgets" / "_version.py"
+    version_file_val = _extract_module_version(version_py)
 
+    setup_version: Optional[str] = None
     setup_py = repo_root / "setup.py"
     if setup_py.exists():
         tree = ast.parse(setup_py.read_text(encoding="utf-8"), filename=str(setup_py))
@@ -202,17 +247,15 @@ def read_static_version(repo_root: Path = REPO_ROOT) -> Dict[str, Optional[str]]
                     if kw.arg == "version" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
                         setup_version = kw.value.value
                         break
+        if setup_version is None and version_file_val is not None and _setup_uses_read_version(setup_py):
+            setup_version = version_file_val
 
     init_py = repo_root / "qfluentwidgets" / "__init__.py"
-    if init_py.exists():
-        tree = ast.parse(init_py.read_text(encoding="utf-8"), filename=str(init_py))
-        for node in tree.body:
-            if isinstance(node, ast.Assign):
-                for target in node.targets:
-                    if isinstance(target, ast.Name) and target.id == "__version__":
-                        if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
-                            init_version = node.value.value
+    init_version = _extract_module_version(init_py)
+    if init_version is None and version_file_val is not None and _file_imports_version_module(init_py):
+        init_version = version_file_val
 
+    changelog_version: Optional[str] = None
     changelog = repo_root / "CHANGELOG.md"
     if changelog.exists():
         text = changelog.read_text(encoding="utf-8")
@@ -221,9 +264,11 @@ def read_static_version(repo_root: Path = REPO_ROOT) -> Dict[str, Optional[str]]
             changelog_version = m.group(1)
 
     return {
+        "version_py": version_file_val,
         "setup_py": setup_version,
         "init_py": init_version,
         "changelog_head": changelog_version,
+        "source": "qfluentwidgets/_version.py" if version_file_val is not None else "literal",
     }
 
 
@@ -591,12 +636,18 @@ def validate_metadata(
     if not meta.get("packageVersion"):
         errors.append("missing packageVersion")
 
-    # Version consistency check (setup.py vs __init__.py)
+    # Version consistency check (_version.py / setup.py / __init__.py)
     versions = meta.get("versions") or {}
     if versions.get("setup_py") and versions.get("init_py") and versions["setup_py"] != versions["init_py"]:
         errors.append(
             f"version mismatch: setup.py={versions['setup_py']} != __init__.py={versions['init_py']}"
         )
+    if versions.get("version_py"):
+        for src_key in ("setup_py", "init_py"):
+            if versions.get(src_key) and versions[src_key] != versions["version_py"]:
+                errors.append(
+                    f"version mismatch: {src_key}={versions[src_key]} != _version.py={versions['version_py']}"
+                )
 
     # Validate functional types
     types = meta.get("functionalTypes") or []

@@ -130,6 +130,9 @@ class GalleryPropertyPanel(QWidget):
         self._schema: Optional[WidgetPropertySchema] = None
         self._preview_widget: Optional[QWidget] = None
         self._values: Dict[str, Any] = {}
+        # M11 reuse compatibility: remember edited property values per entry_id
+        # so switching away and back to a reused preview widget keeps user state.
+        self._values_by_entry: Dict[str, Dict[str, Any]] = {}
         self._updating_grid = False
         self._collapsed = False
 
@@ -253,11 +256,24 @@ class GalleryPropertyPanel(QWidget):
             self._set_controls_enabled(False)
             return
 
-        self._values = self._schema.defaults()
+        saved = self._values_by_entry.get(self._entry_id)
+        defaults = self._schema.defaults()
+        if saved is not None:
+            merged = dict(defaults)
+            for k, v in saved.items():
+                ok, norm, _err = validate_property_change(self._schema, merged, k, v)
+                if ok:
+                    merged[k] = norm
+            self._values = merged
+        else:
+            self._values = dict(defaults)
+        self._values_by_entry[self._entry_id] = dict(self._values)
+
         specs = [_to_property_spec(p) for p in self._schema.properties]
         self._updating_grid = True
         try:
             self.propertyGrid.setProperties(specs)
+            self.propertyGrid.setValues(dict(self._values))
         finally:
             self._updating_grid = False
 
@@ -300,6 +316,7 @@ class GalleryPropertyPanel(QWidget):
         if self._schema is None:
             return
         self._values = self._schema.defaults()
+        self._values_by_entry[self._entry_id] = dict(self._values)
         self._updating_grid = True
         try:
             self.propertyGrid.resetAll()
@@ -407,6 +424,7 @@ class GalleryPropertyPanel(QWidget):
 
         old_val = self._values.get(key)
         self._values[key] = norm
+        self._values_by_entry[self._entry_id] = dict(self._values)
         spec = self._schema.field_map()[key]
 
         try:
@@ -414,6 +432,7 @@ class GalleryPropertyPanel(QWidget):
         except Exception as exc:
             # Roll back value on widget apply error
             self._values[key] = old_val
+            self._values_by_entry[self._entry_id] = dict(self._values)
             self._rollback_grid_value(key, old_val)
             msg = f"应用属性 {spec.label} 失败，已回滚：{exc}"
             self._show_error(msg)
