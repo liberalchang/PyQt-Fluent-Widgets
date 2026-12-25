@@ -105,9 +105,21 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
     if ICON_FILE.exists():
         cmd.append(f"--windows-icon-from-ico={ICON_FILE}")
 
-    # Keep qfluentwidgets & qframelesswindow as uncompiled Python packages (plus full _rc/html assets)
-    # to mirror the proven MooeTool packaging strategy and preserve dynamic imports/resources.
-    for mod in ("qfluentwidgets", "qframelesswindow", "examples"):
+    # Keep project packages and third-party runtime dependencies uncompiled: only the
+    # entry script and PySide6 runtime are processed by Nuitka, mirroring MooeTool's
+    # approach where dependency packages are copied into the dist instead of compiled.
+    for mod in (
+        "qfluentwidgets",
+        "qframelesswindow",
+        "examples",
+        "numpy",
+        "scipy",
+        "PIL",
+        "vispy",
+        "freetype",
+        "kiwisolver",
+        "jaraco",
+    ):
         cmd.append(f"--nofollow-import-to={mod}")
 
     # Explicitly include Qt subsystems needed by ECharts WebEngine, Vispy OpenGL, SVG, XML
@@ -128,36 +140,28 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
         "PySide6.QtPositioning",
         "PySide6.QtQuick",
         "PySide6.QtQuickWidgets",
+        "PySide6.QtTest",
     ):
         cmd.append(f"--include-module={mod}")
 
-    # Vispy + shaders/data + PySide6/Qt backends + GL backends
-    cmd.append("--follow-import-to=vispy")
-    cmd.append("--include-package-data=vispy")
-    for mod in (
-        "vispy.app.backends._pyside6",
-        "vispy.app.backends._qt",
-        "vispy.gloo.gl.gl2",
-        "vispy.gloo.gl.es2",
-        "vispy.scene",
-        "vispy.visuals",
-    ):
-        cmd.append(f"--include-module={mod}")
-
-    # Common optional runtime packages used by Gallery demos
-    for pkg in ("numpy", "PIL", "darkdetect", "colorthief", "shiboken6"):
+    # Tiny pure-Python/binary helpers compiled or bundled by Nuitka; large scientific,
+    # imaging and plotting dependencies (numpy/scipy/PIL/vispy/etc.) are copied as-is in
+    # copy_runtime_sources() instead of being compiled.
+    for pkg in ("darkdetect", "colorthief", "shiboken6"):
         cmd.append(f"--include-package={pkg}")
-
-    # Scipy ndimage is required by qfluentwidgets.common.image_utils (AcrylicLabel in MaterialInterface)
-    for mod in ("scipy", "scipy.ndimage", "scipy.ndimage.filters"):
-        cmd.append(f"--include-module={mod}")
 
     # Windows pywin32 helpers used by qframelesswindow
     for mod in ("win32api", "win32con", "win32gui", "win32print", "pywintypes", "win32com"):
         cmd.append(f"--include-module={mod}")
 
+    # Stdlib modules needed at runtime by the uncompiled third-party packages
+    # (numpy / scipy / PIL / vispy / freetype / kiwisolver / etc.). Nuitka only
+    # analyzes compiled modules, so these are declared explicitly.
+    for mod in _REQUIRED_STDLIB_MODULES:
+        cmd.append(f"--include-module={mod}")
+
     # Exclude unrelated heavy dev/scientific packages
-    for excl in ("open3d", "matplotlib", "tkinter", "pytest", "IPython", "jupyter", "unittest"):
+    for excl in ("open3d", "matplotlib", "tkinter", "pytest", "IPython", "jupyter"):
         cmd.append(f"--nofollow-import-to={excl}")
 
     cmd.append(str(ENTRY_SCRIPT))
@@ -176,6 +180,9 @@ def copy_runtime_sources(dist_dir: Path, python_exe: str) -> None:
     except Exception as exc:
         print(f"[warn] Could not locate qframelesswindow: {exc}")
 
+    # Copy third-party runtime packages as-is (not compiled by Nuitka)
+    _copy_third_party_runtime(dist_dir, python_exe)
+
     # Ensure examples tree needed by unified Gallery + official 12 demo pages is present
     print("[post-build] Copying examples/liber_gallery, examples/gallery, examples/vispy, and examples/widgets...")
     examples_dst = dist_dir / "examples"
@@ -190,6 +197,176 @@ def copy_runtime_sources(dist_dir: Path, python_exe: str) -> None:
 
     # Ensure QtWebEngine helper files exist in dist_dir (copy fallback from PySide6 if Nuitka omitted any)
     _ensure_webengine_assets(dist_dir, python_exe)
+
+    # Drop Qt's bundled software OpenGL DLL: it can stall Vispy/QOpenGLWidget creation
+    # in the frozen app on native Windows; system desktop OpenGL is used instead.
+    sw_gl = dist_dir / "opengl32sw.dll"
+    if sw_gl.exists():
+        try:
+            sw_gl.unlink()
+            print("[post-build] Removed bundled software OpenGL (opengl32sw.dll) to use system OpenGL")
+        except OSError as exc:
+            print(f"[warn] Could not remove opengl32sw.dll: {exc}")
+
+
+_COPIED_RUNTIME_PACKAGES = (
+    "PIL",
+    "charset_normalizer",
+    "freetype",
+    "hsluv.py",
+    "jaraco",
+    "kiwisolver",
+    "numpy",
+    "numpy.libs",
+    "packaging",
+    "scipy",
+    "scipy.libs",
+    "vispy",
+)
+
+# Stdlib modules imported transitively by the copied runtime packages.
+_REQUIRED_STDLIB_MODULES = (
+    "_compat_pickle",
+    "_compression",
+    "argparse",
+    "ast",
+    "base64",
+    "bisect",
+    "bz2",
+    "calendar",
+    "collections.abc",
+    "concurrent",
+    "concurrent.futures",
+    "contextvars",
+    "copy",
+    "csv",
+    "ctypes",
+    "ctypes._endian",
+    "ctypes.util",
+    "ctypes.wintypes",
+    "dataclasses",
+    "datetime",
+    "difflib",
+    "dis",
+    "email",
+    "email._encoded_words",
+    "email._parseaddr",
+    "email._policybase",
+    "email.base64mime",
+    "email.charset",
+    "email.encoders",
+    "email.errors",
+    "email.feedparser",
+    "email.header",
+    "email.iterators",
+    "email.message",
+    "email.parser",
+    "email.quoprimime",
+    "email.utils",
+    "encodings.cp437",
+    "fileinput",
+    "getopt",
+    "gettext",
+    "gzip",
+    "hashlib",
+    "heapq",
+    "hmac",
+    "http",
+    "http.client",
+    "importlib",
+    "importlib.abc",
+    "importlib.metadata",
+    "importlib.metadata._adapters",
+    "importlib.metadata._collections",
+    "importlib.metadata._functools",
+    "importlib.metadata._itertools",
+    "importlib.metadata._meta",
+    "importlib.metadata._text",
+    "importlib.resources",
+    "importlib.resources._adapters",
+    "importlib.resources._common",
+    "importlib.resources._legacy",
+    "importlib.resources.abc",
+    "inspect",
+    "linecache",
+    "locale",
+    "logging",
+    "lzma",
+    "nturl2path",
+    "numbers",
+    "opcode",
+    "pickle",
+    "pkgutil",
+    "platform",
+    "pprint",
+    "pydoc",
+    "quopri",
+    "random",
+    "secrets",
+    "selectors",
+    "shutil",
+    "signal",
+    "socket",
+    "ssl",
+    "string",
+    "struct",
+    "subprocess",
+    "tempfile",
+    "textwrap",
+    "timeit",
+    "token",
+    "tokenize",
+    "traceback",
+    "typing",
+    "unittest",
+    "unittest.case",
+    "unittest.loader",
+    "unittest.main",
+    "unittest.result",
+    "unittest.runner",
+    "unittest.signals",
+    "unittest.suite",
+    "unittest.util",
+    "urllib",
+    "urllib.error",
+    "urllib.parse",
+    "urllib.request",
+    "urllib.response",
+    "weakref",
+    "zipfile",
+)
+
+
+def _site_packages_dir(python_exe: str) -> Path:
+    code = "import sysconfig; print(sysconfig.get_paths()['purelib'])"
+    res = subprocess.run(
+        [python_exe, "-B", "-c", code],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return Path(res.stdout.strip())
+
+
+def _copy_third_party_runtime(dist_dir: Path, python_exe: str) -> None:
+    """Copy uncompiled third-party runtime dependencies from the build environment."""
+    print("[post-build] Copying third-party runtime packages (uncompiled)...")
+    try:
+        site_dir = _site_packages_dir(python_exe)
+    except Exception as exc:
+        print(f"[warn] Could not locate site-packages: {exc}")
+        return
+    for name in _COPIED_RUNTIME_PACKAGES:
+        src = site_dir / name
+        if not src.exists():
+            print(f"[warn] Runtime package not found in build environment: {name}")
+            continue
+        dst = dist_dir / name
+        if src.is_dir():
+            _copy_tree_filtered(src, dst)
+        else:
+            shutil.copy2(src, dst)
+        print(f"[post-build] Copied runtime package: {name}")
 
 
 def _ensure_webengine_assets(dist_dir: Path, python_exe: str) -> None:
@@ -218,6 +395,11 @@ def verify_dist_layout(dist_dir: Path) -> List[str]:
     checks = [
         dist_dir / EXE_NAME,
         dist_dir / "qfluentwidgets" / "_rc" / "html",
+        dist_dir / "qfluentwidgets" / "_version.py",
+        dist_dir / "numpy" / "__init__.py",
+        dist_dir / "scipy" / "__init__.py",
+        dist_dir / "PIL" / "__init__.py",
+        dist_dir / "vispy" / "__init__.py",
         dist_dir / "examples" / "liber_gallery" / "gallery_window.py",
         dist_dir / "examples" / "gallery" / "app" / "common" / "resource.py",
     ]
