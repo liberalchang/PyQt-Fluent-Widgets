@@ -317,11 +317,13 @@ class LoadTaskHandle:
 class _LoadTracker:
     """线程安全的在途任务跟踪器：不持有控件强引用，可独立存活至最后一个任务退出"""
 
-    def __init__(self, executor: ThreadPoolExecutor):
+    def __init__(self, executor: ThreadPoolExecutor, max_recent_handles: int = _MAX_RETAINED_HANDLES):
         self._lock = threading.Lock()
         self._accepting = True
         self._executor: Optional[ThreadPoolExecutor] = executor
+        self._max_recent_handles = max(0, int(max_recent_handles))
         self._inflight: Dict[str, _LoadJob] = {}
+        self._inflight_handles: Dict[str, LoadTaskHandle] = {}
         self._recent_handles: "OrderedDict[str, LoadTaskHandle]" = OrderedDict()
         self._drain_epoch = 0
         self._last_emitted_drain_epoch = -1
@@ -339,13 +341,7 @@ class _LoadTracker:
         with self._lock:
             self._drain_epoch += 1
             self._inflight[job.job_id] = job
-            self._recent_handles[job.job_id] = handle
-            self._recent_handles.move_to_end(job.job_id)
-            while len(self._recent_handles) > _MAX_RETAINED_HANDLES:
-                oldest_id, _ = next(iter(self._recent_handles.items()))
-                if oldest_id in self._inflight:
-                    break
-                self._recent_handles.popitem(last=False)
+            self._inflight_handles[job.job_id] = handle
         return handle
 
     def pending_count(self) -> int:
@@ -354,17 +350,16 @@ class _LoadTracker:
 
     def get_handle(self, job_id: str) -> Optional[LoadTaskHandle]:
         with self._lock:
-            handle = self._recent_handles.get(job_id)
+            handle = self._inflight_handles.get(job_id)
             if handle is not None:
                 return handle
-            job = self._inflight.get(job_id)
-            return LoadTaskHandle(job) if job is not None else None
+            return self._recent_handles.get(job_id)
 
     def get_path_handles(self, path: Union[str, Path]) -> List[LoadTaskHandle]:
         key = _normalize_source_key(path)
         with self._lock:
             return [
-                self._recent_handles.get(jid) or LoadTaskHandle(job)
+                self._inflight_handles.get(jid) or LoadTaskHandle(job)
                 for jid, job in self._inflight.items()
                 if job.source_key == key
             ]
@@ -372,7 +367,7 @@ class _LoadTracker:
     def get_inflight_handles(self) -> List[LoadTaskHandle]:
         with self._lock:
             return [
-                self._recent_handles.get(jid) or LoadTaskHandle(job)
+                self._inflight_handles.get(jid) or LoadTaskHandle(job)
                 for jid, job in self._inflight.items()
             ]
 
@@ -382,19 +377,29 @@ class _LoadTracker:
         final_state: LoadJobState,
         error_reason: Optional[str] = None,
     ) -> Optional[int]:
-        """幂等地标记任务资源已释放并移出在途表；归零时返回 drain_epoch"""
+        """幂等地标记任务资源已释放、断开大对象/Future 引用并移入有界历史表；归零时返回 drain_epoch"""
         with job.lock:
             if not job.released:
                 job.state = final_state
                 job.error_reason = error_reason
                 job.released = True
                 job.released_at = time.monotonic()
+            # 始终断开大载荷/异常回溯与 Future 回调闭包引用，避免句柄或历史表泄漏内存
+            job.outcome = None
+            job.future = None
 
         drained_epoch: Optional[int] = None
         with self._lock:
             removed = self._inflight.pop(job.job_id, None)
-            if removed is not None and not self._inflight:
-                drained_epoch = self._drain_epoch
+            handle = self._inflight_handles.pop(job.job_id, None)
+            if removed is not None:
+                if self._max_recent_handles > 0:
+                    self._recent_handles[job.job_id] = handle or LoadTaskHandle(job)
+                    self._recent_handles.move_to_end(job.job_id)
+                    while len(self._recent_handles) > self._max_recent_handles:
+                        self._recent_handles.popitem(last=False)
+                if not self._inflight:
+                    drained_epoch = self._drain_epoch
 
         job.done_event.set()
         return drained_epoch
@@ -480,6 +485,11 @@ def _make_done_callback(
         asset: Any = None
         error: Any = None
         final_state = LoadJobState.CANCELLED
+        # 转移 outcome 并立即清空，避免异常/完成路径继续持有大资产或 traceback
+        with job.lock:
+            outcome = job.outcome
+            job.outcome = None
+
         if fut.cancelled():
             final_state = LoadJobState.CANCELLED
         else:
@@ -487,13 +497,10 @@ def _make_done_callback(
             if exc is not None:
                 error = exc
                 final_state = LoadJobState.FAILED
+            elif outcome is not None:
+                final_state, asset, error = outcome
             else:
-                with job.lock:
-                    outcome = job.outcome
-                if outcome is not None:
-                    final_state, asset, error = outcome
-                else:
-                    final_state = LoadJobState.CANCELLED
+                final_state = LoadJobState.CANCELLED
 
         with job.lock:
             if job.cancelled:
@@ -525,7 +532,9 @@ def _wait_for_handles(handles: Sequence[LoadTaskHandle], timeout: Optional[float
         else:
             remaining = deadline - time.monotonic()
             if remaining <= 0.0:
-                return handle.is_done
+                if not handle.is_done:
+                    return False
+                continue
             if not handle.wait(remaining):
                 return False
     return True
