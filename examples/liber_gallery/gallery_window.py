@@ -476,6 +476,8 @@ class LiberGalleryWindow(QWidget):
         self.metaView.setReadOnly(True)
         self.detailTabs.addTab(self.metaView, "元数据")
 
+        self._init_property_tab()
+
         self.rightSplitter.addWidget(self.detailTabs)
         self.rightSplitter.setStretchFactor(0, 3)
         self.rightSplitter.setStretchFactor(1, 1)
@@ -933,3 +935,37 @@ class LiberGalleryWindow(QWidget):
     def closeEvent(self, event):
         self.cleanup()
         super().closeEvent(event)
+
+    # ------------------------------------------------------------------
+    # M17.2 Property editor tab (scoped to detailTabs area only)
+    # ------------------------------------------------------------------
+    def _init_property_tab(self):
+        from .property_panel import GalleryPropertyPanel
+
+        self.propertyPanel = GalleryPropertyPanel(
+            self.detailTabs,
+            on_code_updated=self._on_property_code_updated,
+            on_status=lambda msg: self.statusBar.showMessage(msg, 2200),
+        )
+        self.detailTabs.addTab(self.propertyPanel, "属性")
+        self.entrySelected.connect(self._on_entry_selected_for_properties)
+        self.previewStack.currentChanged.connect(self._on_preview_stack_changed_for_properties)
+
+    def _on_entry_selected_for_properties(self, entry_id: str):
+        if getattr(self, "_cleaned", False):
+            return
+        self.propertyPanel.bindEntry(entry_id, self._current_preview)
+
+    def _on_preview_stack_changed_for_properties(self, _index: int):
+        if getattr(self, "_cleaned", False):
+            return
+        if self.previewStack.currentWidget() is self.emptySearchState:
+            self.propertyPanel.bindEntry("", None)
+
+    def _on_property_code_updated(self, code: str):
+        if getattr(self, "_cleaned", False):
+            return
+        self.codeView.setPlainText(code.rstrip("\n"))
+
+    def exportThemeJson(self) -> str:
+        return self.propertyPanel.exportThemeJson()
