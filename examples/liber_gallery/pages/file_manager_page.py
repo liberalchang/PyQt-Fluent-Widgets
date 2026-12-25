@@ -12,14 +12,14 @@ from typing import Any, Dict, List, Optional, Set
 from PySide6.QtCore import QDate, QDateTime, Qt, Signal
 from PySide6.QtWidgets import (
     QHBoxLayout,
-    QLabel,
-    QSplitter,
     QVBoxLayout,
     QWidget,
 )
 
 from qfluentwidgets import (
     Action,
+    BodyLabel,
+    CaptionLabel,
     CheckBox,
     ComboBox,
     CommandBar,
@@ -34,6 +34,7 @@ from qfluentwidgets import (
     SemanticColor,
     StateView,
     StatusLevel,
+    StrongBodyLabel,
     TransparentToolButton,
     ViewState,
     colorToQss,
@@ -232,8 +233,8 @@ class FileManagerPage(QWidget):
         header = QHBoxLayout()
         header.setSpacing(10)
 
-        self.titleLabel = QLabel("文件管理", self)
-        self.countLabel = QLabel("", self)
+        self.titleLabel = StrongBodyLabel("文件管理", self)
+        self.countLabel = CaptionLabel("", self)
         self.countLabel.setAccessibleName("项目总数")
         header.addWidget(self.titleLabel)
         header.addWidget(self.countLabel)
@@ -260,7 +261,7 @@ class FileManagerPage(QWidget):
         self.createConfirmBtn.clicked.connect(self._on_confirm_create)
         self.createCancelBtn = PushButton("取消", self.createBar)
         self.createCancelBtn.clicked.connect(lambda: self.createBar.hide())
-        cb_layout.addWidget(QLabel("新建：", self.createBar))
+        cb_layout.addWidget(CaptionLabel("新建：", self.createBar))
         cb_layout.addWidget(self.createNameEdit, 1)
         cb_layout.addWidget(self.createTypeCombo)
         cb_layout.addWidget(self.createConfirmBtn)
@@ -318,7 +319,7 @@ class FileManagerPage(QWidget):
         opts_row = QHBoxLayout()
         opts_row.setSpacing(10)
 
-        opts_row.addWidget(QLabel("行高：", self))
+        opts_row.addWidget(CaptionLabel("行高：", self))
         self.rowHeightCombo = ComboBox(self)
         for px, text in ((28, "28 px 紧凑"), (36, "36 px 标准"), (44, "44 px 宽松")):
             self.rowHeightCombo.addItem(text, userData=px)
@@ -342,7 +343,7 @@ class FileManagerPage(QWidget):
         opts_row.addWidget(self.vGridCheck)
 
         opts_row.addStretch(1)
-        opts_row.addWidget(QLabel("状态：", self))
+        opts_row.addWidget(CaptionLabel("状态：", self))
         self.stateCombo = ComboBox(self)
         for st, label in (
             (ViewState.CONTENT, "正常"),
@@ -396,12 +397,12 @@ class FileManagerPage(QWidget):
         footer.setContentsMargins(2, 2, 2, 2)
         footer.setSpacing(8)
 
-        self.selectedLabel = QLabel("已选 0 项", self)
+        self.selectedLabel = CaptionLabel("已选 0 项", self)
         self.selectedLabel.setAccessibleName("已选数量")
         footer.addWidget(self.selectedLabel)
         footer.addStretch(1)
 
-        self.pageInfoLabel = QLabel("", self)
+        self.pageInfoLabel = CaptionLabel("", self)
         self.pageInfoLabel.setAccessibleName("分页信息")
         footer.addWidget(self.pageInfoLabel)
 

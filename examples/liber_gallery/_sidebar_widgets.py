@@ -11,9 +11,7 @@ from PySide6.QtWidgets import (
     QAbstractButton,
     QAbstractItemView,
     QGridLayout,
-    QListWidget,
     QListWidgetItem,
-    QScrollArea,
     QSizePolicy,
     QStyle,
     QStyledItemDelegate,
@@ -23,6 +21,8 @@ from PySide6.QtWidgets import (
 
 from qfluentwidgets import (
     DensityMode,
+    ListWidget,
+    ScrollArea,
     SemanticColor,
     colorToQss,
     density,
@@ -314,7 +314,7 @@ class CategoryTileButton(QAbstractButton):
         painter.end()
 
 
-class CategoryGridWidget(QScrollArea):
+class CategoryGridWidget(ScrollArea):
     """Adaptive 2-column / 1-column functional category grid with arrow-key navigation."""
 
     categorySelected = Signal(str)
@@ -323,7 +323,7 @@ class CategoryGridWidget(QScrollArea):
         super().__init__(parent)
         self.setObjectName("GalleryCategoryGrid")
         self.setWidgetResizable(True)
-        self.setFrameShape(QScrollArea.NoFrame)
+        self.setFrameShape(ScrollArea.NoFrame)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.setAccessibleName("功能类别")
 
@@ -478,6 +478,24 @@ class CategoryGridWidget(QScrollArea):
 class EntryItemDelegate(QStyledItemDelegate):
     """Crisp Fluent control list row renderer with left accent bar and right source tag."""
 
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent)
+        self.hoverRow = -1
+        self.pressedRow = -1
+        self.selectedRows = set()
+
+    def setHoverRow(self, row: int) -> None:
+        self.hoverRow = row
+
+    def setPressedRow(self, row: int) -> None:
+        self.pressedRow = row
+
+    def setSelectedRows(self, indexes) -> None:
+        self.selectedRows = {idx.row() for idx in indexes}
+
+    def setCheckedColor(self, light, dark) -> None:
+        pass
+
     def sizeHint(self, option: QStyleOptionViewItem, index) -> QSize:
         m = density_sidebar_metrics()
         f = getFont(m["fontPx"])
@@ -581,7 +599,7 @@ class EntryItemDelegate(QStyledItemDelegate):
         painter.restore()
 
 
-class EntryListWidget(QListWidget):
+class EntryListWidget(ListWidget):
     """Fluent control list widget with clean Enter-to-preview handling."""
 
     returnPressed = Signal(str)
@@ -593,7 +611,7 @@ class EntryListWidget(QListWidget):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.setVerticalScrollMode(QAbstractItemView.ScrollPerItem)
         self.setMouseTracking(True)
-        self.setFrameShape(QListWidget.NoFrame)
+        self.setFrameShape(ListWidget.NoFrame)
         self.setSpacing(1)
         self.setItemDelegate(EntryItemDelegate(self))
         self.setAccessibleName("同类控件列表")

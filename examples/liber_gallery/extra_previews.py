@@ -25,9 +25,6 @@ from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
-    QLabel,
-    QScrollArea,
-    QSplitter,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -79,6 +76,7 @@ from qfluentwidgets import (
     RangeValidator,
     ResponsiveCommandBar,
     ScreenColorPicker,
+    ScrollArea,
     SearchLineEdit,
     SettingCardGroup,
     StrongBodyLabel,
@@ -146,7 +144,7 @@ def _preview_extra_icons(parent=None) -> QWidget:
     search.setPlaceholderText("按图标名搜索（如 HOME / EDIT / PLUS / ARROW）…")
     search.setClearButtonEnabled(True)
     prev_btn = PushButton("上一页", outer)
-    page_label = QLabel("", outer)
+    page_label = CaptionLabel("", outer)
     next_btn = PushButton("下一页", outer)
     copied_label = CaptionLabel("点击任意图标可复制枚举名", outer)
     bar.addWidget(lib_combo)
@@ -156,10 +154,14 @@ def _preview_extra_icons(parent=None) -> QWidget:
     bar.addWidget(next_btn)
     lay.addLayout(bar)
 
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     grid_host = QWidget(scroll)
+    grid_host.setObjectName("extraIconGridHost")
+    grid_host.setStyleSheet("#extraIconGridHost { background: transparent; }")
     grid = QGridLayout(grid_host)
     grid.setSpacing(6)
     scroll.setWidget(grid_host)
@@ -1082,10 +1084,14 @@ def _preview_official_settings(parent=None) -> QWidget:
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(12, 12, 12, 12)
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     host = QWidget(scroll)
+    host.setObjectName("officialSettingsHost")
+    host.setStyleSheet("#officialSettingsHost { background: transparent; }")
     hl = QVBoxLayout(host)
 
     # In-memory config items (never touch disk)

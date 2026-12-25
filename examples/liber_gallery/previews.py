@@ -15,12 +15,7 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
-    QLabel,
-    QListWidget,
     QMainWindow,
-    QScrollArea,
-    QSlider,
-    QSplitter,
     QTableWidgetItem,
     QVBoxLayout,
     QWidget,
@@ -31,6 +26,8 @@ from qfluentwidgets import (
     AdaptiveGridLayout,
     ApprovalCard,
     AssistantPanel,
+    BodyLabel,
+    CaptionLabel,
     CardWidget,
     ChatInput,
     CheckBox,
@@ -45,6 +42,7 @@ from qfluentwidgets import (
     DataColumnType,
     DiffView,
     DiffViewMode,
+    DragOnlySplitter,
     EmptyState,
     FluentDataGrid,
     FluentDockWidget,
@@ -53,6 +51,7 @@ from qfluentwidgets import (
     FormFieldSpec,
     FormFieldType,
     ListDetailsView,
+    ListWidget,
     NumberBox,
     PathMode,
     PathPicker,
@@ -61,15 +60,18 @@ from qfluentwidgets import (
     PropertySpec,
     PropertyType,
     PushButton,
+    ScrollArea,
     SemanticColor,
     SendShortcutMode,
     Skeleton,
     SkeletonShape,
+    Slider,
     SortableTableWidget,
     StateView,
     StatusBadge,
     StatusBar,
     StatusLevel,
+    StrongBodyLabel,
     SuggestionCardGroup,
     SuggestionItem,
     Tag,
@@ -96,11 +98,11 @@ def _wrap_card(title: str, subtitle: str = "", parent: Optional[QWidget] = None)
     card_lay.setContentsMargins(18, 16, 18, 16)
     card_lay.setSpacing(10)
 
-    head = QLabel(title, card)
+    head = StrongBodyLabel(title, card)
     head.setStyleSheet("font-weight: 600; font-size: 14px; background: transparent;")
     card_lay.addWidget(head)
     if subtitle:
-        sub = QLabel(subtitle, card)
+        sub = CaptionLabel(subtitle, card)
         sub.setWordWrap(True)
         sub.setObjectName("GalleryCardCaption")
         sub.setStyleSheet("font-size: 13px; background: transparent;")
@@ -134,13 +136,13 @@ def _preview_number_box(parent=None) -> QWidget:
     dec_box = NumberBox(outer, value=3.14, minimum=-10, maximum=10, step=0.25, decimals=2)
     for editor in (box.lineEdit(), dec_box.lineEdit()):
         editor.setObjectName("GalleryNumberEditor")
-    status = QLabel("当前值：42 / 3.14", outer)
+    status = CaptionLabel("当前值：42 / 3.14", outer)
     box.valueChanged.connect(lambda v: status.setText(f"当前值：{v:g} / {dec_box.value():.2f}"))
     dec_box.valueChanged.connect(lambda v: status.setText(f"当前值：{box.value():g} / {v:.2f}"))
-    row.addWidget(QLabel("整数：", outer))
+    row.addWidget(BodyLabel("整数：", outer))
     row.addWidget(box)
     row.addSpacing(16)
-    row.addWidget(QLabel("浮点：", outer))
+    row.addWidget(BodyLabel("浮点：", outer))
     row.addWidget(dec_box)
     row.addStretch(1)
     lay.addLayout(row)
@@ -158,7 +160,7 @@ def _preview_unit_spin_box(parent=None) -> QWidget:
         maximum=100000.0,
         decimals=3,
     )
-    info = QLabel("", outer)
+    info = CaptionLabel("", outer)
 
     def _refresh(*_a):
         info.setText(f"显示值：{spin.value():.3f} {spin.unit()} · 基准值：{spin.baseValue():.3f} mm")
@@ -180,7 +182,7 @@ def _preview_path_picker(parent=None) -> QWidget:
         placeholder="请选择或输入本地路径…",
         dialogHandler=lambda _p, _m, _cap, _d, _f: "demo/warehouse_map.pcd",
     )
-    info = QLabel("当前路径：未选择", outer)
+    info = CaptionLabel("当前路径：未选择", outer)
     picker.pathChanged.connect(lambda p: info.setText(f"当前路径：{p or '未选择'}"))
     lay.addWidget(picker)
     lay.addWidget(info)
@@ -190,7 +192,7 @@ def _preview_path_picker(parent=None) -> QWidget:
 def _preview_chat_input(parent=None) -> QWidget:
     outer, lay = _wrap_card("ChatInput 对话输入", "支持 Enter / Ctrl+Enter 发送模式、字数限制与流式停止态。", parent)
     inp = ChatInput("输入问题，Enter 发送 / Shift+Enter 换行…", outer, maxLength=2000)
-    log = QLabel("最近发送：暂无", outer)
+    log = CaptionLabel("最近发送：暂无", outer)
     inp.sendRequested.connect(lambda t: log.setText(f"最近发送：{t}"))
     toggle_btn = PushButton("切换流式停止态", outer)
     toggle_btn.setCheckable(True)
@@ -214,7 +216,7 @@ def _preview_sortable_table(parent=None) -> QWidget:
     lay.setContentsMargins(16, 14, 16, 14)
     lay.setSpacing(10)
 
-    tip = QLabel("点击表头进行三态排序（降序 / 升序 / 恢复默认顺序），UserRole 与稀疏行数据完整保留。", outer)
+    tip = CaptionLabel("点击表头进行三态排序（降序 / 升序 / 恢复默认顺序），UserRole 与稀疏行数据完整保留。", outer)
     tip.setWordWrap(True)
     lay.addWidget(tip)
 
@@ -240,7 +242,7 @@ def _preview_sortable_table(parent=None) -> QWidget:
     table.resizeColumnsToContents()
     lay.addWidget(table, 1)
 
-    status = QLabel("", outer)
+    status = CaptionLabel("", outer)
 
     def _inspect():
         row = table.currentRow()
@@ -305,7 +307,7 @@ def _preview_fluent_form(parent=None) -> QWidget:
     )
     lay.addWidget(form, 1)
     btns = QHBoxLayout()
-    result = QLabel("", outer)
+    result = CaptionLabel("", outer)
     submit = PrimaryPushButton("校验提交", outer)
     submit.clicked.connect(lambda: result.setText("校验通过！" if form.validate(focusFirstError=True) else "存在必填项未填写，已定位错误。"))
     reset = PushButton("重置", outer)
@@ -329,20 +331,19 @@ def _preview_top_navigation_bar(parent=None) -> QWidget:
     style_combo = ComboBox(outer)
     style_combo.addItem("轻量模式 (light)", userData="light")
     style_combo.addItem("卡片模式 (card - 默认)", userData="card")
-    controls.addWidget(QLabel("样式：", outer))
+    controls.addWidget(BodyLabel("样式：", outer))
     controls.addWidget(style_combo)
     controls.addSpacing(16)
-    controls.addWidget(QLabel("模拟宽度：", outer))
-    width_slider = QSlider(Qt.Horizontal, outer)
+    controls.addWidget(BodyLabel("模拟宽度：", outer))
+    width_slider = Slider(Qt.Horizontal, outer)
     width_slider.setRange(320, 920)
     width_slider.setValue(860)
-    width_val = QLabel("860 px（显示文字）", outer)
+    width_val = CaptionLabel("860 px（显示文字）", outer)
     controls.addWidget(width_slider, 1)
     controls.addWidget(width_val)
     lay.addLayout(controls)
 
-    nav_host = QFrame(outer)
-    nav_host.setFrameShape(QFrame.StyledPanel)
+    nav_host = CardWidget(outer)
     nh_lay = QVBoxLayout(nav_host)
     nh_lay.setContentsMargins(8, 8, 8, 8)
     nav = TopNavigationBar(nav_host, showReturnButton=False)
@@ -359,7 +360,7 @@ def _preview_top_navigation_bar(parent=None) -> QWidget:
     nh_lay.addWidget(nav)
     lay.addWidget(nav_host)
 
-    state_label = QLabel("当前样式：light · 当前项：data · 键盘：Tab 进入后 ←/→ 移动、Enter 激活", outer)
+    state_label = CaptionLabel("当前样式：light · 当前项：data · 键盘：Tab 进入后 ←/→ 移动、Enter 激活", outer)
     lay.addWidget(state_label)
 
     def _on_style(idx: int):
@@ -392,7 +393,7 @@ def _preview_command_bar(parent=None) -> QWidget:
         parent,
     )
     bar = CommandBar(outer)
-    log = QLabel("点击任意命令查看触发记录…", outer)
+    log = CaptionLabel("点击任意命令查看触发记录…", outer)
     for icon, text in (
         (FluentIcon.ADD, "新建"),
         (FluentIcon.SAVE, "保存"),
@@ -419,7 +420,7 @@ def _preview_command_palette(parent=None) -> QWidget:
         parent,
     )
     mgr = CommandManager(outer)
-    log = QLabel("已注册 4 条命令，点击下方按钮或直接搜索执行。", outer)
+    log = CaptionLabel("已注册 4 条命令，点击下方按钮或直接搜索执行。", outer)
     cmds = [
         ("file.new", "新建工程", "文件", "Ctrl+N"),
         ("file.open", "打开文件", "文件", "Ctrl+O"),
@@ -454,19 +455,23 @@ def _preview_adaptive_layout(parent=None) -> QWidget:
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(16, 14, 16, 14)
-    tip = QLabel("AdaptiveGridLayout：随容器宽度自动切换列数（等高卡片）。", outer)
+    tip = CaptionLabel("AdaptiveGridLayout：随容器宽度自动切换列数（等高卡片）。", outer)
     lay.addWidget(tip)
 
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     content = QWidget(scroll)
+    content.setObjectName("adaptiveScrollContent")
+    content.setStyleSheet("#adaptiveScrollContent { background: transparent; }")
     grid = AdaptiveGridLayout(content, minItemWidth=160, equalRowHeight=True)
     for i in range(6):
         card = CardWidget(content)
         cl = QVBoxLayout(card)
-        cl.addWidget(QLabel(f"卡片 #{i + 1}", card))
-        cl.addWidget(QLabel("响应式自适应单元", card))
+        cl.addWidget(StrongBodyLabel(f"卡片 #{i + 1}", card))
+        cl.addWidget(CaptionLabel("响应式自适应单元", card))
         grid.addWidget(card)
     scroll.setWidget(content)
     lay.addWidget(scroll, 1)
@@ -478,8 +483,8 @@ def _preview_list_details_view(parent=None) -> QWidget:
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(12, 12, 12, 12)
     view = ListDetailsView(outer)
-    lst = QListWidget(view)
-    detail_label = QLabel("选择左侧条目查看详情。", view)
+    lst = ListWidget(view)
+    detail_label = BodyLabel("选择左侧条目查看详情。", view)
     detail_label.setAlignment(Qt.AlignCenter)
     items = ["config.json", "warehouse_map.pcd", "calibration_report.pdf", "scene.glb"]
     lst.addItems(items)
@@ -496,14 +501,23 @@ def _preview_fluent_dock_widget(parent=None) -> QWidget:
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(10, 10, 10, 10)
     main = QMainWindow(outer)
+    main.setObjectName("galleryDockPreviewMain")
     main.setWindowFlags(Qt.Widget)
-    center = QLabel("主工作区内容（支持左右/上下四向停靠与标签合并）", main)
+    center = BodyLabel("主工作区内容（支持左右/上下四向停靠与标签合并）", main)
     center.setAlignment(Qt.AlignCenter)
     main.setCentralWidget(center)
-    left_dock = FluentDockWidget("图层面板", main, objectName="galleryLeftDock", widget=QLabel("左侧停靠区", main))
-    right_dock = FluentDockWidget("属性面板", main, objectName="galleryRightDock", widget=QLabel("右侧停靠区", main))
+    left_dock = FluentDockWidget("图层面板", main, objectName="galleryLeftDock", widget=CaptionLabel("左侧停靠区", main))
+    right_dock = FluentDockWidget("属性面板", main, objectName="galleryRightDock", widget=CaptionLabel("右侧停靠区", main))
     main.addDockWidget(Qt.LeftDockWidgetArea, left_dock)
     main.addDockWidget(Qt.RightDockWidgetArea, right_dock)
+
+    def _style_dock_main(*_args):
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=main))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=main))
+        main.setStyleSheet(f"#galleryDockPreviewMain {{ background-color: {bg}; color: {fg}; }}")
+
+    designTokens.subscribe(main, _style_dock_main)
+    _style_dock_main()
     lay.addWidget(main, 1)
     return outer
 
@@ -518,7 +532,7 @@ def _preview_state_feedback(parent=None) -> QWidget:
     btns = QHBoxLayout()
     content = QWidget(outer)
     cl = QVBoxLayout(content)
-    cl.addWidget(QLabel("正常数据内容已就绪。", content))
+    cl.addWidget(BodyLabel("正常数据内容已就绪。", content))
     cl.addWidget(Skeleton(SkeletonShape.TEXT, content, lines=3, animated=False))
     cl.addStretch(1)
 
@@ -671,7 +685,8 @@ def _preview_scene_overlays_measure(parent=None) -> QWidget:
     except Exception:
         pass
 
-    splitter = QSplitter(Qt.Horizontal, outer)
+    splitter = DragOnlySplitter(Qt.Horizontal, outer)
+    splitter.setHandleWidth(6)
     splitter.setChildrenCollapsible(False)
     splitter.addWidget(layers)
 
@@ -698,7 +713,7 @@ def _preview_scene_overlays_measure(parent=None) -> QWidget:
     measure.add_point((3.0, 4.0, 0.0))
 
     mbar = QHBoxLayout()
-    summary = QLabel("示例测距：2 点 · 5.000 m", right)
+    summary = CaptionLabel("示例测距：2 点 · 5.000 m", right)
 
     def _on_measure(data: dict):
         summary.setText(f"测距：{data['point_count']} 点 · {data['formatted_total']}")
@@ -850,7 +865,7 @@ def _preview_echarts_chart(parent=None) -> QWidget:
 
     # In offscreen mode avoid spawning Chromium process automatically; offer manual mount button
     is_offscreen = os.environ.get("QT_QPA_PLATFORM", "").lower() == "offscreen"
-    info = QLabel(
+    info = CaptionLabel(
         "当前运行于离屏环境，已跳过 Chromium 子进程挂载以保证稳定与秒开；桌面环境下点击下方按钮可挂载真实 EChartsWidget。"
         if is_offscreen
         else "WebEngine 环境就绪，点击按钮可挂载真实 ECharts 交互图表。",
@@ -972,10 +987,14 @@ def _preview_ai_cards_diff(parent=None) -> QWidget:
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(12, 12, 12, 12)
-    scroll = QScrollArea(outer)
+    scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
     scroll.setFrameShape(QFrame.NoFrame)
+    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
+    scroll.viewport().setStyleSheet("background: transparent;")
     body = QWidget(scroll)
+    body.setObjectName("aiCardsBody")
+    body.setStyleSheet("#aiCardsBody { background: transparent; }")
     bl = QVBoxLayout(body)
     bl.setSpacing(10)
 

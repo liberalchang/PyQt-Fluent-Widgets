@@ -78,6 +78,8 @@ def ensure_official_resources() -> bool:
         safe_dir.mkdir(parents=True, exist_ok=True)
         need_chdir = "examples.gallery.app.common.config" not in sys.modules
         old_cwd: Optional[str] = None
+        saved_theme_mode = qconfig.themeMode.value if need_chdir else None
+        saved_theme_color = qconfig.themeColor.value.name() if need_chdir else None
         if need_chdir:
             try:
                 old_cwd = os.getcwd()
@@ -92,6 +94,12 @@ def ensure_official_resources() -> bool:
                     os.chdir(old_cwd)
                 except Exception:
                     pass
+        if need_chdir and saved_theme_mode is not None:
+            from qfluentwidgets import Theme, setTheme, setThemeColor
+            if saved_theme_mode != Theme.AUTO and qconfig.themeMode.value != saved_theme_mode:
+                setTheme(saved_theme_mode, save=False)
+            if saved_theme_color and qconfig.themeColor.value.name().lower() != saved_theme_color.lower():
+                setThemeColor(saved_theme_color, save=False)
         cfg = getattr(cfg_mod, "cfg", None)
         if cfg is not None:
             current_file = str(getattr(cfg, "file", ""))

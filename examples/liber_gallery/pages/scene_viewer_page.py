@@ -8,8 +8,6 @@ from typing import Optional
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QHBoxLayout,
-    QLabel,
-    QSplitter,
     QVBoxLayout,
     QWidget,
 )
@@ -17,8 +15,10 @@ from PySide6.QtWidgets import (
 from qfluentwidgets import (
     Action,
     AxisIndicator,
+    CaptionLabel,
     ColorMode,
     CommandBar,
+    DragOnlySplitter,
     FluentIcon,
     LayerPanel,
     LayerTransform,
@@ -79,7 +79,8 @@ class SceneViewerPage(QWidget):
         self.commandBar.addAction(Action(FluentIcon.DELETE, "清空场景", triggered=self.clearScene))
         root.addWidget(self.commandBar)
 
-        self.splitter = QSplitter(Qt.Horizontal, self)
+        self.splitter = DragOnlySplitter(Qt.Horizontal, self)
+        self.splitter.setHandleWidth(6)
         self.splitter.setChildrenCollapsible(False)
 
         self.sceneView = VispySceneView(self.splitter)
@@ -142,7 +143,7 @@ class SceneViewerPage(QWidget):
             level=StatusLevel.WARNING if self.sceneView.is_degraded else StatusLevel.SUCCESS,
             parent=self.statusBar,
         )
-        self.infoLabel = QLabel("就绪", self.statusBar)
+        self.infoLabel = CaptionLabel("就绪", self.statusBar)
         self.statusBar.addWidget(self.backendBadge)
         self.statusBar.addWidget(self.infoLabel, stretch=1)
         root.addWidget(self.statusBar)

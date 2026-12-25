@@ -10,12 +10,7 @@ from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
     QLayout,
-    QLabel,
-    QPlainTextEdit,
-    QPushButton,
-    QScrollArea,
     QSizePolicy,
-    QSplitter,
     QStackedWidget,
     QTabWidget,
     QVBoxLayout,
@@ -23,12 +18,17 @@ from PySide6.QtWidgets import (
 )
 
 from qfluentwidgets import (
+    BodyLabel,
+    CaptionLabel,
     ComboBox,
     DensityMode,
+    DragOnlySplitter,
     EmptyState,
     FluentIcon,
+    PlainTextEdit,
     PrimaryPushButton,
     PushButton,
+    ScrollArea,
     SemanticColor,
     StatusBar,
     SwitchButton,
@@ -358,10 +358,10 @@ class LiberGalleryWindow(QWidget):
         root.setSpacing(0)
 
         # ---- Top parameter bar (horizontally scrollable on very narrow / high-DPI windows) ----
-        self.paramBar = QScrollArea(self)
+        self.paramBar = ScrollArea(self)
         self.paramBar.setObjectName("GalleryParamBar")
         self.paramBar.setWidgetResizable(True)
-        self.paramBar.setFrameShape(QScrollArea.NoFrame)
+        self.paramBar.setFrameShape(ScrollArea.NoFrame)
         self.paramBar.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.paramBar.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.paramBar.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
@@ -374,15 +374,15 @@ class LiberGalleryWindow(QWidget):
         pb.setContentsMargins(16, 8, 16, 8)
         pb.setSpacing(10)
 
-        self.brandLabel = QLabel("Liber Gallery", self._paramInner)
+        self.brandLabel = BodyLabel("Liber Gallery", self._paramInner)
         self.brandLabel.setObjectName("GalleryBrandLabel")
         pb.addWidget(self.brandLabel)
-        self.brandSubtitle = QLabel("控件与演示导航", self._paramInner)
+        self.brandSubtitle = CaptionLabel("控件与演示导航", self._paramInner)
         self.brandSubtitle.setObjectName("GalleryBrandSubtitle")
         pb.addWidget(self.brandSubtitle)
         pb.addStretch(1)
 
-        self.themeParamLabel = QLabel("主题", self._paramInner)
+        self.themeParamLabel = CaptionLabel("主题", self._paramInner)
         pb.addWidget(self.themeParamLabel)
         self.themeCombo = ComboBox(self._paramInner)
         self.themeCombo.addItem("浅色", userData=Theme.LIGHT)
@@ -393,7 +393,7 @@ class LiberGalleryWindow(QWidget):
         self.themeCombo.currentIndexChanged.connect(self._on_theme_changed)
         pb.addWidget(self.themeCombo)
 
-        self.accentParamLabel = QLabel("强调色", self._paramInner)
+        self.accentParamLabel = CaptionLabel("强调色", self._paramInner)
         pb.addWidget(self.accentParamLabel)
         self.accentCombo = ComboBox(self._paramInner)
         for hex_val, name in ACCENT_PRESETS:
@@ -403,7 +403,7 @@ class LiberGalleryWindow(QWidget):
         self.accentCombo.currentIndexChanged.connect(self._on_accent_changed)
         pb.addWidget(self.accentCombo)
 
-        self.densityParamLabel = QLabel("密度", self._paramInner)
+        self.densityParamLabel = CaptionLabel("密度", self._paramInner)
         pb.addWidget(self.densityParamLabel)
         self.densityCombo = ComboBox(self._paramInner)
         for mode, label in (
@@ -418,7 +418,7 @@ class LiberGalleryWindow(QWidget):
         self.densityCombo.currentIndexChanged.connect(self._on_density_changed)
         pb.addWidget(self.densityCombo)
 
-        self.reducedMotionLabel = QLabel("减少动效", self._paramInner)
+        self.reducedMotionLabel = CaptionLabel("减少动效", self._paramInner)
         pb.addWidget(self.reducedMotionLabel)
         self.reducedMotionSwitch = SwitchButton(self._paramInner)
         self.reducedMotionSwitch.setChecked(isReducedMotion())
@@ -438,7 +438,7 @@ class LiberGalleryWindow(QWidget):
         root.addWidget(self.paramBar)
 
         # ---- Main splitter: left sidebar | right workspace ----
-        self.splitter = QSplitter(Qt.Horizontal, self)
+        self.splitter = DragOnlySplitter(Qt.Horizontal, self)
         self.splitter.setObjectName("GalleryMainSplitter")
         self.splitter.setChildrenCollapsible(False)
         self.splitter.setHandleWidth(4)
@@ -483,7 +483,7 @@ class LiberGalleryWindow(QWidget):
         self.navToggleBtn.hide()
         bc_row.addWidget(self.navToggleBtn)
 
-        self.breadcrumbCategoryBtn = QPushButton("", right)
+        self.breadcrumbCategoryBtn = TransparentPushButton("", right)
         self.breadcrumbCategoryBtn.setObjectName("GalleryBreadcrumbCat")
         self.breadcrumbCategoryBtn.setCursor(Qt.PointingHandCursor)
         self.breadcrumbCategoryBtn.setFlat(True)
@@ -491,15 +491,15 @@ class LiberGalleryWindow(QWidget):
         self.breadcrumbCategoryBtn.clicked.connect(self._on_breadcrumb_category_clicked)
         bc_row.addWidget(self.breadcrumbCategoryBtn)
 
-        self.breadcrumbSepLabel = QLabel("/", right)
+        self.breadcrumbSepLabel = CaptionLabel("/", right)
         self.breadcrumbSepLabel.setObjectName("GalleryBreadcrumbSep")
         bc_row.addWidget(self.breadcrumbSepLabel)
 
-        self.breadcrumbItemLabel = QLabel("", right)
+        self.breadcrumbItemLabel = CaptionLabel("", right)
         self.breadcrumbItemLabel.setObjectName("GalleryBreadcrumbItem")
         bc_row.addWidget(self.breadcrumbItemLabel)
 
-        self.parentOriginLabel = QLabel("", right)
+        self.parentOriginLabel = CaptionLabel("", right)
         self.parentOriginLabel.setObjectName("GalleryParentHint")
         self.parentOriginLabel.hide()
         bc_row.addWidget(self.parentOriginLabel)
@@ -517,7 +517,7 @@ class LiberGalleryWindow(QWidget):
         # Control title row
         eh = QHBoxLayout()
         eh.setSpacing(8)
-        self.entryTitleLabel = QLabel("", right)
+        self.entryTitleLabel = BodyLabel("", right)
         self.entryTitleLabel.setObjectName("GalleryEntryTitle")
         self.entryTitleLabel.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Preferred)
         self.categoryTag = Tag("", variant=TagVariant.INFO, parent=right)
@@ -538,13 +538,13 @@ class LiberGalleryWindow(QWidget):
         eh.addWidget(self.copyCodeBtn)
         rl.addLayout(eh)
 
-        self.entrySummaryLabel = QLabel("", right)
+        self.entrySummaryLabel = CaptionLabel("", right)
         self.entrySummaryLabel.setObjectName("GalleryEntrySummary")
         self.entrySummaryLabel.setWordWrap(True)
         rl.addWidget(self.entrySummaryLabel)
 
         # Vertical splitter: live preview stage | code / API / properties
-        self.rightSplitter = QSplitter(Qt.Vertical, right)
+        self.rightSplitter = DragOnlySplitter(Qt.Vertical, right)
         self.rightSplitter.setObjectName("GalleryRightSplitter")
         self.rightSplitter.setChildrenCollapsible(False)
         self.rightSplitter.setHandleWidth(5)
@@ -574,7 +574,7 @@ class LiberGalleryWindow(QWidget):
         self.detailTabs.setObjectName("GalleryDetailTabs")
         self.detailTabs.setAccessibleName("示例代码与 API 说明")
 
-        self.codeView = QPlainTextEdit(self.detailTabs)
+        self.codeView = PlainTextEdit(self.detailTabs)
         self.codeView.setReadOnly(True)
         mono = QFont("Consolas")
         mono.setStyleHint(QFont.Monospace)
@@ -582,7 +582,7 @@ class LiberGalleryWindow(QWidget):
         self.codeView.setFont(mono)
         self.detailTabs.addTab(self.codeView, "示例代码")
 
-        self.metaView = QPlainTextEdit(self.detailTabs)
+        self.metaView = PlainTextEdit(self.detailTabs)
         self.metaView.setReadOnly(True)
         self.detailTabs.addTab(self.metaView, "API 与说明")
 
@@ -1411,7 +1411,7 @@ class LiberGalleryWindow(QWidget):
             f"#GalleryMainSplitter::handle:hover {{ background-color: {border}; }}"
             f"#GalleryRightSplitter::handle {{ background: transparent; }}"
             f"#GalleryRightSplitter::handle:hover {{ background-color: {border}; border-radius: 2px; }}"
-            f"QPlainTextEdit {{ background-color: {alt}; border: none; border-radius: {radius}px; color: {fg}; padding: 8px; }}"
+            f"QPlainTextEdit, PlainTextEdit {{ background-color: {alt}; border: none; border-radius: {radius}px; color: {fg}; padding: 8px; }}"
             f"QTabWidget::pane {{ background-color: {alt}; border: 1px solid {border}; border-radius: {radius}px; top: -1px; }}"
             f"QTabBar {{ background-color: transparent; }}"
             f"QTabBar::tab {{ background-color: transparent; color: {sec}; border: none; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 4px; }}"
