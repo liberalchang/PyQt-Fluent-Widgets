@@ -376,6 +376,62 @@ class TestM12PublicAPI(unittest.TestCase):
             self.assertFalse(d2["cached"], f"blocked={blocked_dep}")
             self.assertIn(blocked_dep.lower(), d2["err"].lower(), f"blocked={blocked_dep}: {d2['err']}")
 
+        # 3. 模拟 M11 惰性模块本身可在无依赖时导入：__getattr__ 仍须提前拦截缺依赖并抛出 ModuleNotFoundError，且不缓存失败
+        code_m11_lazy_mod = (
+            "import importlib, importlib.abc, json, os, sys, types\n"
+            "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
+            "class Blocker(importlib.abc.MetaPathFinder):\n"
+            "    active = True\n"
+            "    def find_spec(self, name, path, target=None):\n"
+            "        if self.active and name.split('.')[0] == 'PIL':\n"
+            "            raise ModuleNotFoundError(\"No module named 'PIL'\")\n"
+            "        return None\n"
+            "blocker = Blocker()\n"
+            "sys.meta_path.insert(0, blocker)\n"
+            f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
+            # 预先放入可无依赖导入的占位 common.image_utils，模拟 M11 函数内部惰性加载
+            "fake_iu = types.ModuleType('qfluentwidgets.common.image_utils')\n"
+            "sys.modules['qfluentwidgets.common.image_utils'] = fake_iu\n"
+            "import qfluentwidgets as q\n"
+            "in_all = 'image_utils' in q.__all__\n"
+            "in_dir = 'image_utils' in dir(q)\n"
+            "err = ''\n"
+            "err_name = ''\n"
+            "try:\n"
+            "    _ = q.image_utils\n"
+            "except ModuleNotFoundError as exc:\n"
+            "    err = str(exc)\n"
+            "    err_name = exc.name or ''\n"
+            "cached_after_fail = 'image_utils' in q.__dict__\n"
+            "blocker.active = False\n"
+            "importlib.invalidate_caches()\n"
+            "resolved = q.image_utils\n"
+            "print(json.dumps({\n"
+            "    'in_all': in_all,\n"
+            "    'in_dir': in_dir,\n"
+            "    'err': err,\n"
+            "    'err_name': err_name,\n"
+            "    'cached_after_fail': cached_after_fail,\n"
+            "    'recovered': resolved is fake_iu,\n"
+            "    'cached_after_ok': 'image_utils' in q.__dict__,\n"
+            "}))\n"
+        )
+        p3 = subprocess.run(
+            [sys.executable, "-B", "-c", code_m11_lazy_mod],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(p3.returncode, 0, msg=p3.stdout + p3.stderr)
+        d3 = json.loads(p3.stdout.strip().splitlines()[-1])
+        self.assertFalse(d3["in_all"])
+        self.assertFalse(d3["in_dir"])
+        self.assertEqual(d3["err_name"], "PIL")
+        self.assertIn("pil", d3["err"].lower())
+        self.assertFalse(d3["cached_after_fail"])
+        self.assertTrue(d3["recovered"])
+        self.assertTrue(d3["cached_after_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

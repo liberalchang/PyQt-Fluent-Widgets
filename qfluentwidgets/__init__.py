@@ -40,21 +40,25 @@ __all__ = list(_BASE_EXPORTS) + (
 _IMAGE_UTILS_DEPS = ('numpy', 'colorthief', 'PIL', 'scipy')
 
 
-def _has_optional_image_utils() -> bool:
+def _missing_image_utils_dep():
     import importlib.util as _importlib_util
     import sys as _sys
 
     for _mod in _IMAGE_UTILS_DEPS:
         if _mod in _sys.modules:
             if _sys.modules[_mod] is None:
-                return False
+                return _mod
             continue
         try:
             if _importlib_util.find_spec(_mod) is None:
-                return False
+                return _mod
         except (ImportError, ValueError, ModuleNotFoundError):
-            return False
-    return True
+            return _mod
+    return None
+
+
+def _has_optional_image_utils() -> bool:
+    return _missing_image_utils_dep() is None
 
 
 if 'image_utils' not in __all__ and _has_optional_image_utils():
@@ -65,6 +69,12 @@ def __getattr__(name: str):
     if name == 'vispy':
         return _importlib.import_module('.components.vispy', __name__)
     if name == 'image_utils':
+        _missing = _missing_image_utils_dep()
+        if _missing is not None:
+            raise ModuleNotFoundError(
+                f"No module named {_missing!r} (required by qfluentwidgets.image_utils)",
+                name=_missing,
+            )
         _mod = _importlib.import_module('.common.image_utils', __name__)
         globals()['image_utils'] = _mod
         return _mod
