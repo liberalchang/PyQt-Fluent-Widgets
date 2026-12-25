@@ -15,14 +15,30 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 
 ## Features
 
-- Extended from the official PySide6 branch (`1.11.3.post1`, aligned with upstream `1.11.3`)
-- **Vispy**: 2D/3D plotting, camera & coordinates, and interactive drawing canvas
+- Extended from the official PySide6 branch (`1.11.3.post2`, released `2026-12-26`, aligned with upstream `1.11.3`), integrating **M10–M17** (stability & governance, startup performance, modular architecture, M13 design system & Theme Designer refactor, M14 data & workspace, M15 engineering visualization, M16 AI conversations 2.0, M17 developer tools & offline delivery)
+- **Unified Liber Gallery (G1–G5 refactor)**: **13 functional categories** and **179 control-level entries** compatible with all **53 original demos**, dark theme adaptation, search, origin filter, and property editor; prebuilt Windows installer distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2)
+- **Theme Designer & native window chrome**: two-pane M13 Theme Designer with localized catalog, inline editors, 7-action motion preview, draft merge & 3-way conflict handling, real Windows DWM Mica/Acrylic materials, and native dark title bar sync APIs
+- **Vispy**: 2D/3D plotting, chunked streaming point clouds, surface picking & measurement, camera & coordinates, and interactive drawing canvas
 - **ECharts**: dynamic charts, time series, presets, and View manager APIs
-- **Chat**: `StreamingChatView` (WebEngine / Markdown / KaTeX) and native `ChatConversationView`
-- **QML Hybrid**: splash screen and hybrid FluentWindow
-- **Extra widgets**: sortable table, responsive/movable command bar, tool panel, splitters, color pickers, top navigation, drawer window, menu bar, labeled line edit, tooltip slider, and more
+- **Chat**: `StreamingChatView` (WebEngine / Markdown / KaTeX), native `ChatConversationView`, and M16 multi-session conversations
+- **QML Hybrid**: splash screen and hybrid FluentWindow (auto-registers `resource_qml` with Qt 6.12+ QRhi compatibility)
+- **Extra widgets**: sortable table, `FluentDataGrid`, `PropertyGrid`, `FluentForm`, responsive/movable command bar, tool panel, splitters, color pickers, top navigation, drawer window, menu bar, labeled line edit, tooltip slider, and more
 
-See the full widget guide and examples on the [documentation site](https://liberalchang.github.io/PyQt-Fluent-Widgets/) (source in [`docs/site/`](docs/site/)).
+See the full widget guide and examples on the [documentation site](https://liberalchang.github.io/PyQt-Fluent-Widgets/) (source in [`docs/site/`](docs/site/)), and release notes in [`CHANGELOG.md`](CHANGELOG.md).
+
+## Download Gallery
+
+Try official, enhanced, and custom widgets (M10–M17, 13 functional categories, 179 control-level entries, and M13 Theme Designer) without setting up Python:
+
+| Channel | Link |
+| --- | --- |
+| Windows x64 installer (`v1.11.3.post2`) | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe) |
+| GitHub Release (`v1.11.3.post2`) | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2 |
+| All GitHub Releases | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases |
+| PyPI (`1.11.3.post2`) | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/ |
+
+> [!NOTE]
+> Prebuilt Windows x64 installers are now distributed via GitHub Releases for each version. You can still build locally with `packaging/build_gallery_installer.py` (see "Building the Gallery Installer" below).
 
 ## Install
 
@@ -30,16 +46,20 @@ You can install from **PyPI** or from **local source**.
 
 ### Option 1: Install from PyPI
 
+Latest release: [`1.11.3.post2`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/) ([PyPI project page](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)).
+
 Lite (basic controls do not require `numpy`; 3D data components use `numpy`, and compressed PCD additionally uses optional `open3d`):
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber==1.11.3.post2 -i https://pypi.org/simple/
+# Or install the latest version:
+# pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 
 Full (vispy / numpy / PyOpenGL / scipy / pillow / colorthief, etc.):
 
 ```shell
-pip install "PySide6-Fluent-Widgets-Liber[full]" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post2" -i https://pypi.org/simple/
 ```
 
 ### Option 2: Install from local source
@@ -64,7 +84,7 @@ Or build and install a local wheel (Windows PowerShell does not expand `*` for `
 ```powershell
 pip install -U build wheel
 python -m build --sdist --wheel
-$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post1-py3-none-any.whl).FullName
+$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post2-py3-none-any.whl).FullName
 pip install $whl
 # Add numpy for 3D data components, or full extras:
 # pip install "${whl}[full]"
@@ -87,7 +107,7 @@ pip install -e .
 
 ## Examples
 
-The unified desktop Gallery lives in `examples/liber_gallery`. It organizes widgets into **13 functional categories** at the top-left with a **sibling control list** below, a persistent search box, origin filter (`ALL` / Official / Enhanced / Custom), reset action, and a right-hand detail pane (live demo, copyable code, API & notes, and property editor). It preserves compatibility with all **53 original demos** (17 official, 5 enhanced, 31 custom) alongside split control-level entries, keyboard navigation (`Ctrl+K`, `Esc`, `Tab`, arrow keys, `Enter`), live light/dark theme, accent color, three densities, and reduced motion. See [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md) for full details on navigation, compatible APIs, M14–M16 entries, and packaging checks (`--smoke-report`, `--smoke-items`, `--smoke-items-only`).
+The unified desktop Gallery lives in `examples/liber_gallery` (with G1–G5 navigation refactor and full dark theme adaptation). It organizes widgets into **13 functional categories** at the top-left with a **sibling control list** below, a persistent search box, origin filter (`ALL` / Official / Enhanced / Custom), reset action, and a right-hand detail pane (live demo, copyable code, API & notes, and property editor). It preserves compatibility with all **53 original demos** (17 official, 5 enhanced, 31 custom) alongside **179 control-level entries**, keyboard navigation (`Ctrl+K`, `Esc`, `Tab`, arrow keys, `Enter`), live light/dark theme, accent color, three densities, reduced motion, and the header "Theme Designer" button. See [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md) for full details on navigation, compatible APIs, M14–M16 entries, and packaging checks (`--smoke-report`, `--smoke-items`, `--smoke-items-only`).
 
 Run from the repository root (Windows PowerShell; use `python` directly when `.venv` is activated):
 
@@ -123,7 +143,7 @@ Milestone combined demos (run from the repository root):
 > [!NOTE]
 > Real 3D rendering requires the full extras (`pip install -e ".[full]"`, including vispy; compressed PCD additionally needs optional `open3d`), and the Charts page requires QtWebEngine (PySide6-Addons). Missing optional dependencies show graceful fallback notices while the rest of the Gallery stays usable.
 >
-> Prebuilt Windows x64 Gallery installers (merging official, enhanced, and custom demos) will be distributed via GitHub Releases; see "Building the Gallery Installer" below to build locally.
+> Prebuilt Windows x64 Gallery installers (`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`, merging official, enhanced, and custom demos) are distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2); see "Download Gallery" above, or "Building the Gallery Installer" below to build locally.
 
 Automated secondary-development tests live under `tests/`; see [`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md).
 
@@ -156,7 +176,7 @@ Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md
 
 ## Building the Gallery Installer (Windows x64)
 
-The unified desktop Gallery (13 functional categories, compatible with 53 legacy demos and split control entries) can be packaged locally into a standalone Windows x64 installer using Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
+The unified desktop Gallery (13 functional categories, 179 control-level entries, compatible with 53 legacy demos) is distributed as a prebuilt Windows x64 installer via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2) ([direct download `PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe)). You can also build it locally with Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
 
 ```powershell
 # Preview Nuitka and Inno Setup commands
@@ -169,14 +189,14 @@ The unified desktop Gallery (13 functional categories, compatible with 53 legacy
 .\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --installer-only --output-dir <build_dir>
 ```
 
-Packaging files live under [`packaging/`](packaging/). Prebuilt installers will be distributed via GitHub Releases (no build artifacts are committed to git).
+Packaging files live under [`packaging/`](packaging/). Prebuilt installers are distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases) (no build artifacts are committed to git).
 
 ## Issue reporting
 
 For bugs in this fork, email [changxianglong@outlook.com](mailto:changxianglong@outlook.com) with:
 
 - OS information
-- Library version (e.g. `1.11.3.post1`)
+- Library version (e.g. `1.11.3.post2`)
 - Minimal reproducible code
 - Steps to reproduce
 

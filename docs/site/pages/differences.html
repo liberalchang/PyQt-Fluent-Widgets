@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="本页记录 1.11.3.post1 发版基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及 M1–M9 路线图里程碑与验证边界。各版本新增控件清单见 更新说明。">
+  <meta name="description" content="本页保留 1.11.3.post1 历史基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 1.11.3.post2（新增 M10–M17、Gallery G1–G5 与 M13 重构），各版本变更详情见 更新说明。">
   <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 差异与覆盖清单, 快速入门">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="本页记录 1.11.3.post1 发版基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及 M1–M9 路线图里程碑与验证边界。各版本新增控件清单见 更新说明。">
+  <meta property="og:description" content="本页保留 1.11.3.post1 历史基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 1.11.3.post2（新增 M10–M17、Gallery G1–G5 与 M13 重构），各版本变更详情见 更新说明。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/differences.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="本页记录 1.11.3.post1 发版基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及 M1–M9 路线图里程碑与验证边界。各版本新增控件清单见 更新说明。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档","description":"本页记录 1.11.3.post1 发版基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计、文档覆盖分类，以及 M1–M9 路线图里程碑与验证边界。各版本新增控件清单见 更新说明。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/differences.html","inLanguage":"zh-CN","dateModified":"2026-12-25","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="本页保留 1.11.3.post1 历史基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 1.11.3.post2（新增 M10–M17、Gallery G1–G5 与 M13 重构），各版本变更详情见 更新说明。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"差异与覆盖清单 | PySide6-Fluent-Widgets-Liber 文档","description":"本页保留 1.11.3.post1 历史基线相对 upstream/PySide6（d6f5a01 / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 1.11.3.post2（新增 M10–M17、Gallery G1–G5 与 M13 重构），各版本变更详情见 更新说明。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/differences.html","inLanguage":"zh-CN","dateModified":"2026-12-26","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,7 +52,9 @@
       <a class="seo-brand" href="../#/differences">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/differences">打开交互式文档（含搜索与目录）</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -113,7 +115,7 @@
     <main class="seo-article">
       <p class="seo-muted">快速入门</p>
       <h1>差异与覆盖清单</h1>
-      <p>本页记录 <code>1.11.3.post1</code> 发版基线相对 <code>upstream/PySide6</code>（<code>d6f5a01</code> / v1.11.3）的精确模块统计、文档覆盖分类，以及 M1–M9 路线图里程碑与验证边界。各版本新增控件清单见 <a href="./changelog.html">更新说明</a>。</p>
+      <p>本页保留 <code>1.11.3.post1</code> 历史基线相对 <code>upstream/PySide6</code>（<code>d6f5a01</code> / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 <code>1.11.3.post2</code>（新增 M10–M17、Gallery G1–G5 与 M13 重构），各版本变更详情见 <a href="./changelog.html">更新说明</a>。</p>
       <section id="module-diff" class="seo-section">
 <h2>相对上游模块统计</h2>
 <div class="table-wrap"><table><thead><tr><th>统计项</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td>上游 <code>.py</code> 文件数（<code>upstream/PySide6</code> <code>d6f5a01</code>）</td><td>103</td><td>含 <code>__init__.py</code> 与 <code>_rc/resource.py</code></td></tr><tr><td>当前分支 <code>.py</code> 文件数（<code>HEAD</code>）</td><td>189</td><td>删除 0 个上游文件</td></tr><tr><td>共享 <code>.py</code> 模块</td><td>103</td><td>其中 85 个有修改、18 个保持原样</td></tr><tr><td>新增 <code>.py</code> 模块合计</td><td>86</td><td>二开基线 56 + M1–M9 新增 30，完整分布见下表</td></tr></tbody></table></div>

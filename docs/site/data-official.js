@@ -640,7 +640,7 @@ dist.setText("2.40")`
 title = TitleLabel("系统配置")
 sub = SubtitleLabel("外观")
 body = BodyLabel("所有修改在保存后生效")
-cap = CaptionLabel("1.11.3.post1")`
+cap = CaptionLabel("1.11.3.post2")`
       },
       {
         id: 'IconWidget',

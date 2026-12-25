@@ -136,10 +136,10 @@ sys.exit(app.exec())`
     importHint: 'from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen',
     origin: 'custom',
     extraDep: '非顶层导出 / 需 QtQuick',
-    lead: '结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。`1.11.3.post1` 的 `hybrid/__init__.py` 未自动导入 `resource_qml`，创建控件前需显式导入 `from qfluentwidgets.hybrid import resource_qml`。',
+    lead: '结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 `1.11.3.post2` 起，`qfluentwidgets.hybrid` 包入口已自动导入 `resource_qml`（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突，直接导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可使用。',
     callout: {
       type: 'warn',
-      text: '边界说明：当前 `1.11.3.post1` 在同一进程中先创建 `FluentHybridWindow` 再创建 `HybridSplashScreen` 可能触发 QML 初始化顺序错误（`Splash.qml`），请分别独立运行或按需验证。'
+      text: '兼容性提示：多窗口模式下每个 Hybrid 窗口各自持有通信桥；自定义 QML 如曾使用全局 `FluentUI.Bridge`，请改用窗口上下文属性 `bridge`。同一进程中同时使用 `FluentHybridWindow` 与 `HybridSplashScreen` 时建议按目标环境实测启动顺序。'
     },
     widgets: [
       {
@@ -149,15 +149,14 @@ sys.exit(app.exec())`
         images: [{ src: 'assets/hybrid-window.gif', alt: 'QML Hybrid 窗口动效预览', caption: 'FluentHybridWindow 动效预览（754 KB 轻量化 GIF）' }],
         summary: '继承 `FluentWindowBase`，通过 `qfluentwidgets.hybrid` 内置 QML 壳层与通信桥渲染导航动效。',
         api: {
-          importPath: 'from qfluentwidgets.hybrid import FluentHybridWindow, resource_qml',
+          importPath: 'from qfluentwidgets.hybrid import FluentHybridWindow',
           signature: 'FluentHybridWindow(parent=None)',
           methods: '`addSubInterface(...)`、`toggleSidebar()`'
         },
         codeKind: 'standalone',
         code: `import sys
 from PySide6.QtWidgets import QApplication, QWidget
-from qfluentwidgets.hybrid import resource_qml  # noqa: F401 - 注册 :/qml 资源
-from qfluentwidgets.hybrid import FluentHybridWindow
+from qfluentwidgets.hybrid import FluentHybridWindow  # 1.11.3.post2 自动注册 :/qml 资源
 from qfluentwidgets import FluentIcon
 
 app = QApplication(sys.argv)
@@ -177,15 +176,14 @@ sys.exit(app.exec())`
         images: [{ src: 'assets/hybrid-splash.png', alt: 'HybridSplashScreen 启动页预览', caption: 'QML 动态启动页静态预览' }],
         summary: 'QML 实现的带渐变与过渡动画启动页，支持亮暗色、图标颜色、标题与描述文案配置。',
         api: {
-          importPath: 'from qfluentwidgets.hybrid import HybridSplashScreen, QmlSplashScreen, resource_qml',
+          importPath: 'from qfluentwidgets.hybrid import HybridSplashScreen, QmlSplashScreen',
           signature: 'HybridSplashScreen(parent=None)',
           methods: '`setIcon(icon)`、`setTitle(text)`、`setDescription(text)`、`setIconColor(color)`、`setDark(bool)`、`showFor(ms)`'
         },
         codeKind: 'standalone',
         code: `import sys
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets.hybrid import resource_qml  # noqa: F401 - 注册 :/qml 资源
-from qfluentwidgets.hybrid import HybridSplashScreen
+from qfluentwidgets.hybrid import HybridSplashScreen  # 1.11.3.post2 自动注册 :/qml 资源
 
 app = QApplication(sys.argv)
 splash = HybridSplashScreen()

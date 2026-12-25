@@ -1,38 +1,58 @@
 # 更新日志
 
-## Unreleased
+## v1.11.3.post2 (2026-12-26)
 
-> 当前 PySide6 开发分支已集成 M10–M17。源码版本仍为 `1.11.3.post1`，下列功能尚未发布到 PyPI。
+> 正式发布版本 `1.11.3.post2`（Git Tag: `v1.11.3.post2`，基于上游 `v1.11.3` 与 `1.11.3.post1`）。
+>
+> - GitHub Release：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2
+> - PyPI：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/
+> - Gallery Windows x64 安装包：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe
 
-参阅 [M10–M17 集成验收记录与各专项指南](docs/设计文档/M10-M17集成验收记录.md)。
+参阅 [M10–M17 集成验收记录与各专项指南](docs/设计文档/M10-M17集成验收记录.md)、[Liber Gallery 使用指南](docs/设计文档/Liber%20Gallery%20使用指南.md) 与 [M13 Fluent 设计体系与主题设计器使用指南](docs/设计文档/M13Fluent设计体系与主题设计器使用指南.md)。
 
-### 新增与改进
-* M10 提供 Vispy 加载任务句柄、按路径等待文件释放和全部任务排空通知。
-* M11 延迟加载图像处理依赖，增加 QSS 与 SVG 缓存、Gallery 页面复用策略及性能基准。
-* M12 拆分资产读取器、数据网格、命令栏、布局与菜单，保留原导入路径并增加公开 API 快照校验。
-* M13 新增主题设计器、设计令牌批量更新、主题草稿导入导出和对比度检查。
-* M14 新增分页数据源、表单绑定、文档标签、停靠布局恢复及工作区管理工具。
-* M15 新增分块点云、表面拾取、测量与场景工程。OBJ、XYZ 和 LAS 扩展读取器需显式注册。
-* M16 新增多会话工作区，支持离线回放、长消息列表、工具审批和附件卡片。
-* M17 在 Liber Gallery 中为 NumberBox、FluentDataGrid 和 EChartsWidget 增加属性编辑，提供模板、示例校验和离线发布演练工具。
+### 新增与改进（M10–M17）
+* **M10 稳定性与工程治理**：提供 Vispy 加载任务句柄、按路径等待文件释放和全部任务排空通知；统一静态版本源至 `qfluentwidgets/_version.py` 并新增资源一致性检查、干净 wheel 构建/双环境验证及 CI 工作流。
+* **M11 启动性能与资源优化**：延迟加载图像处理依赖（导入基础控件不再预载 NumPy/PIL/SciPy/colorthief），增加 QSS 与 SVG 缓存、Gallery 页面复用策略及性能基准。
+* **M12 核心架构与兼容迁移**：拆分资产读取器、数据网格、命令栏、布局与菜单，保留原导入路径并增加公开 API 快照校验。
+* **M13 Fluent 设计体系与主题设计器**：新增主题设计器（`ThemeDesignerWidget` / `ThemeDesignerDialog`）、设计令牌批量更新与版本计数、主题草稿 JSON 导入/导出/校验与 WCAG 对比度审计。
+* **M14 数据与工作区**：新增分页数据源、安全过滤 AST、表单绑定、文档标签、停靠布局恢复、任务/日志/通知中心与工作区管理工具。
+* **M15 工程可视化**：新增分块点云流式读取、LOD 与内存预算、真实表面拾取、测量与场景工程；OBJ、XYZ 和 LAS 扩展读取器需显式注册。
+* **M16 AI 交互组件 2.0**：新增多会话工作区，支持事件协调、离线回放、虚拟化长消息列表、工具审批和附件卡片。
+* **M17 开发者生态与离线交付**：在 Liber Gallery 中为 `NumberBox`、`FluentDataGrid` 和 `EChartsWidget` 增加延迟加载的属性编辑器，提供项目模板、示例校验、`m17_devtools.py` 工具与离线发布演练流程。
+
+### Liber Gallery G1–G5 重构与暗色主题适配
+* 统一桌面 Gallery 重构为 **13 个功能类别 + 控件级入口**（兼容 **53 个原始演示**：17 官方 + 5 增强 + 31 二开，拆分为 **179 个控件级入口**），提供常驻搜索框、来源筛选（全部来源 / 官方 / 增强 / 二开）、重置与属性编辑页。
+* 保留 `selectEntry()` / `entrySelected` / `currentPreview()` 与 `examples/gallery/demo.py` 旧入口兼容（默认转发至统一 Gallery，`--legacy` 仍可启动上游旧版）。
+* 完成 Gallery 暗色主题全面适配，将原生 Qt 控件迁移至 `qfluentwidgets` 控件（含 M14 工作区/数据工作区演示与子组件暗色适配）。
+
+### M13 主题设计器双区重构与原生窗口材质
+* 重构主题设计器为双区布局（左侧设置 + 右侧实时预览 + 固定底栏）与三档响应式断点，提供 100% 中文统一设置目录（29 颜色 + 99 尺寸 + 7 动效 + 6 常用）与行内展开编辑。
+* 新增全部 7 类动效上下文单次演示舞台（分段滑块 `0–5000 ms`）、隔离草稿局部求值、显式槽位清除（浅/深色 `ACCENT` 独立回退）、导入合并/替换差异预览与外部修改三方冲突检测。
+* 全面采用 Fluent `SpinBox`、`ScrollArea`、`ComboBox`、`DropDownPushButton` + `RoundMenu`，明确标注右侧「预览示例 · 项目管理」为模拟示例页；在 Windows 上支持真实 DWM **Mica / Acrylic** 窗口材质实时预览、安全纯色降级与取消恢复。
+
+### Windows 原生标题栏暗色同步
+* 普通 `QWidget` / `QDialog` 原生边框窗口随 `qfluentwidgets` 主题自动同步 Windows 11/10 DWM 暗色标题栏（`DWMWA_USE_IMMERSIVE_DARK_MODE`）。
+* 在 `qfluentwidgets` 顶层导出公共 API：`applyNativeWindowFrameTheme`、`syncNativeWindowFrames`、`installNativeWindowFrameSync`（非 Windows 与离屏平台安全空操作）。
+
+### 修复
+* 修复 `FluentIcon.STOP_WATCH` 深浅主题资源路径大小写不一致问题（保持枚举名与值不变，映射到 `Stopwatch_black.svg` / `Stopwatch_white.svg`）。
+* `qfluentwidgets.hybrid` 包入口自动导入 `resource_qml`，支持仅导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可读取全部 4 个 QML 和 2 个 QSS。
+* 修复 `Drawer` 关闭按钮布尔参数槽签名、`DrawerWindow` 主题背景与内容样式、`FluentHybridWindow` 在 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突（标题栏与侧栏空白）以及 `examples/workspace/m14_workspace_demo.py` 中 `density()` 导入错误。
+* 修复 Gallery 导航类别切换、待决搜索、加载重入、清理后陈旧 `entrySelected` 与文档站搜索 `ESC` 徽章字号及静态页标题层级。
 
 ### 兼容性提示
 * Hybrid 多窗口各自持有通信桥。自定义 QML 如使用全局 `FluentUI.Bridge`，请改用窗口上下文属性 `bridge`。
 * 新增工作区与多会话组件从 `qfluentwidgets.components` 下的 `data_workspace`、`workspace` 和 `conversations` 子包显式导入。
 
-### 修复
-* 修复 `FluentIcon.STOP_WATCH` 深浅主题资源路径大小写不一致问题（保持枚举名与值不变，映射到 `Stopwatch_black.svg` / `Stopwatch_white.svg`）
-* `qfluentwidgets.hybrid` 包入口自动导入 `resource_qml`，支持仅导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可读取全部 4 个 QML 和 2 个 QSS
-
-### 工程化
-* 统一静态版本源至 `qfluentwidgets/_version.py`，`setup.py` 与运行时包入口共用且构建时不导入 Qt
-* 新增 `scripts/check_resources.py` 资源一致性检查脚本与 `scripts/build_and_verify_wheel.py` 干净构建及双环境 wheel 验证脚本
-* 新增测试、资源检查与 wheel 构建 CI 工作流（`.github/workflows/tests.yml`、`resources.yml`、`build-wheel.yml`）
-* 清理 6 个已确认无引用的历史备份及 `untitled.ui` 文件，补充 `.gitignore` 备份规则
+### 工程化与分发
+* 统一静态版本源至 `qfluentwidgets/_version.py`，`setup.py` 与运行时包入口共用且构建时不导入 Qt。
+* 新增 `scripts/check_resources.py` 资源一致性检查脚本、`scripts/build_and_verify_wheel.py` 干净构建及双环境 wheel 验证脚本与 CI 工作流（`.github/workflows/tests.yml`、`resources.yml`、`build-wheel.yml`、`release.yml`）。
+* 清理 6 个已确认无引用的历史备份及 `untitled.ui` 文件，补充 `.gitignore` 备份规则。
+* 预编译 **Gallery Windows x64 安装包**（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`）现随 GitHub Releases 按版本分发；本地仍可使用 `packaging/build_gallery_installer.py` 构建。
 
 ## v1.11.3.post1
 
-> 当前源码基线版本（对齐 `qfluentwidgets/_version.py` 与上游 `v1.11.3`，本分支尚未执行新的公开版本发布）。
+> 历史基线版本（对齐 `upstream/PySide6` 的 `v1.11.3`，含早期二开扩展与 M1–M9 增强能力）。
 
 ## v1.11.3
 

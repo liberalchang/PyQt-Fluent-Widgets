@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="源码安装 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"源码安装 | PySide6-Fluent-Widgets-Liber 文档","description":"需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/source-install.html","inLanguage":"zh-CN","dateModified":"2026-12-25","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"源码安装 | PySide6-Fluent-Widgets-Liber 文档","description":"需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/source-install.html","inLanguage":"zh-CN","dateModified":"2026-12-26","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,7 +52,9 @@
       <a class="seo-brand" href="../#/source-install">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/source-install">打开交互式文档（含搜索与目录）</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -174,13 +176,13 @@ python examples\gallery\demo.py --legacy
 python tests\test_sortable_table.py
 python tests\test_color_pickers.py
 python tests\test_command_bar_advanced.py</code></pre>
-<p>统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表，搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 <code>Ctrl+K</code> 聚焦搜索、<code>Esc</code> 清空、<code>Tab</code> 顺序焦点与方向键 / <code>Enter</code> 切换。兼容 API 保留 <code>selectEntry()</code> / <code>entrySelected</code>（仅父演示切换触发）与 <code>currentPreview()</code> 原版页面适配，并新增 <code>selectItem()</code> / <code>itemSelected</code> / <code>visibleItemIds()</code> / <code>activeItemId()</code>。</p>
+<p>统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表（179 个控件级入口，兼容 53 个原始演示），搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 <code>Ctrl+K</code> 聚焦搜索、<code>Esc</code> 清空、<code>Tab</code> 顺序焦点与方向键 / <code>Enter</code> 切换。兼容 API 保留 <code>selectEntry()</code> / <code>entrySelected</code>（仅父演示切换触发）与 <code>currentPreview()</code> 原版页面适配，并新增 <code>selectItem()</code> / <code>itemSelected</code> / <code>visibleItemIds()</code> / <code>activeItemId()</code>。</p>
 <p>M14–M16 扩展入口保留各自独立子包与离线示例：<code>python -m examples.workspace.m14_workspace_demo</code>、<code>python examples/data_workspace/m14_data_workspace_demo.py</code>、<code>python examples/vispy/m15_stream_demo.py</code>、<code>python examples/vispy/m15_project_demo.py</code>、<code>python examples/vispy/m15_surface_pick_demo.py</code> 与 <code>python examples/widgets/m16_conversations_demo.py</code>。</p>
-<p>统一桌面 Gallery（13 个功能类别，兼容 53 个原始演示及控件级入口）也可通过 <code>packaging/build_gallery_installer.py</code> 本地打包为 Windows 安装包（Nuitka standalone + Inno Setup 6），并通过 <code>packaging/gallery_entry.py --smoke-report</code>（可选 <code>--smoke-items</code>、<code>--smoke-items-only</code>）验证 53 个原始演示、12 个原版 <code>GalleryInterface</code> 页面与全部控件级目标；预编译安装包通过 GitHub Releases 分发。</p>
+<p>预编译 Gallery Windows x64 安装包（<code>PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe</code>）通过 GitHub Releases 按版本分发：<a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2</a> （直链：<a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe</a> ）。如需本地打包，可通过 <code>packaging/build_gallery_installer.py</code>（Nuitka standalone + Inno Setup 6）构建，并通过 <code>packaging/gallery_entry.py --smoke-report</code>（可选 <code>--smoke-items</code>、<code>--smoke-items-only</code>）验证 53 个原始演示、12 个原版 <code>GalleryInterface</code> 页面与全部控件级目标。</p>
 </section>
       <section id="publish" class="seo-section">
 <h2>发版校验与上传 PyPI</h2>
-<p>发版前需同步更新 <code>setup.py</code> 与 <code>qfluentwidgets/__init__.py</code> 中的 PEP 440 版本号（如 <code>1.11.3.post1</code>），并通过 <code>twine check --strict</code>：</p>
+<p>发版前统一更新 <code>qfluentwidgets/_version.py</code> 中的 PEP 440 版本号（如 <code>1.11.3.post2</code>），<code>setup.py</code> 与包入口共用该单一版本源，并通过 <code>twine check --strict</code>：</p>
 <p class="seo-muted">校验并上传</p>
 <pre class="seo-code"><code>.\.venv\Scripts\twine.exe check --strict dist\*
 

@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="快速使用 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"快速使用 | PySide6-Fluent-Widgets-Liber 文档","description":"两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/quick-start.html","inLanguage":"zh-CN","dateModified":"2026-12-25","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"快速使用 | PySide6-Fluent-Widgets-Liber 文档","description":"两步接入 PySide6-Fluent-Widgets-Liber：安装对应依赖，然后从 qfluentwidgets 或对应子包导入控件。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/quick-start.html","inLanguage":"zh-CN","dateModified":"2026-12-26","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,7 +52,9 @@
       <a class="seo-brand" href="../#/quick-start">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/quick-start">打开交互式文档（含搜索与目录）</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -116,14 +118,21 @@
       <p>两步接入 <code>PySide6-Fluent-Widgets-Liber</code>：安装对应依赖，然后从 <code>qfluentwidgets</code> 或对应子包导入控件。</p>
       <section id="pypi-install" class="seo-section">
 <h2>通过 PyPI 安装</h2>
-<p>基础控件无须 <code>numpy</code> 即可直接导入（M1 已完成 <code>numpy</code> / <code>vispy</code> 懒加载隔离）。三维场景数据组件与部分数据能力按需依赖 <code>numpy</code>，真实 3D 渲染与 <code>AcrylicLabel</code> 需要安装 <code>[full]</code>，压缩 PCD 读取另需可选 <code>open3d</code>。</p>
+<p>当前最新版本为 <code>1.11.3.post2</code>（2026-12-26），版本页：<a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/</a> ；项目页：<a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">https://pypi.org/project/PySide6-Fluent-Widgets-Liber/</a> 。</p>
+<p>基础控件无须 <code>numpy</code> 即可直接导入（M1 已完成 <code>numpy</code> / <code>vispy</code> 懒加载隔离，M11 进一步延迟加载图像处理依赖）。三维场景数据组件与部分数据能力按需依赖 <code>numpy</code>，真实 3D 渲染与 <code>AcrylicLabel</code> 需要安装 <code>[full]</code>，压缩 PCD 读取另需可选 <code>open3d</code>。</p>
 <blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Widgets</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Widgets</code> 再安装本包。本版新增组件与版本变更清单见 <a href="./changelog.html">更新说明</a>；如需调试源码或构建离线 wheel，请参考 <a href="./source-install.html">源码安装</a>。</blockquote>
 <h3>精简版（基础控件）</h3>
 <p>基础依赖：<code>PySide6</code>、<code>PySideSix-Frameless-Window&gt;=0.8.0</code>、<code>darkdetect</code>（基础控件无须 <code>numpy</code>；三维数据组件按需补充 <code>numpy</code>）。</p>
-<pre class="seo-code"><code>pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/</code></pre>
+<pre class="seo-code"><code>pip install PySide6-Fluent-Widgets-Liber==1.11.3.post2 -i https://pypi.org/simple/</code></pre>
 <h3>完整版 [full]</h3>
 <p>额外依赖：<code>scipy</code>、<code>pillow</code>、<code>colorthief</code>、<code>PySide6-Addons</code>、<code>vispy&gt;=0.9.0</code>、<code>numpy&gt;=1.20.0</code>、<code>PyOpenGL&gt;=3.1.0</code>（压缩 PCD 另需可选 <code>open3d</code>）。</p>
-<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot; -i https://pypi.org/simple/</code></pre>
+<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]==1.11.3.post2&quot; -i https://pypi.org/simple/</code></pre>
+</section>
+      <section id="download-gallery" class="seo-section">
+<h2>下载 Gallery 桌面演示安装包（Windows x64）</h2>
+<p>无需配置 Python 环境，可直接下载预编译 Windows x64 安装包体验全部官方、增强与二开控件（含 13 个功能类别、179 个控件级入口、M10–M17 与 M13 双区主题设计器）：</p>
+<blockquote class="seo-callout">预编译安装包通过 GitHub Releases 按版本分发；如需自行打包，可在本地执行 <code>packaging/build_gallery_installer.py</code>（见 <a href="./source-install.html">源码安装</a>）。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>渠道</th><th>说明或地址</th></tr></thead><tbody><tr><td>安装包文件名</td><td><code>PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe</code></td></tr><tr><td>安装包直链（v1.11.3.post2）</td><td><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe</a></td></tr><tr><td>GitHub Release 页面</td><td><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2</a></td></tr><tr><td>全部 Releases 列表</td><td><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PyQt-Fluent-Widgets/releases</a></td></tr></tbody></table></div>
 </section>
       <section id="import-rules" class="seo-section">
 <h2>导入路径约定</h2>
