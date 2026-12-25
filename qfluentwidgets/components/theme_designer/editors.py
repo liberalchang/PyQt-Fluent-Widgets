@@ -29,12 +29,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ...common.config import Theme
+from ...common.config import Theme, isDarkThemeMode
 from ...common.design_tokens import DENSITY_METRICS, DensityMode, MaterialMode, SemanticColor
 from ...common.theme_a11y import (
     ContrastCheckResult,
     DpiMetricsSnapshot,
     MaterialCapabilities,
+    composite_color,
     contrast_pair_tokens,
 )
 from ...common.theme_draft import (
@@ -56,6 +57,44 @@ from .catalog import (
 
 def _format_diff_row_value(val: str) -> str:
     return val if val else "(跟随默认)"
+
+
+def chrome_palette(dark: Optional[bool] = None) -> Dict[str, str]:
+    """Compute WCAG AA+ host-theme chrome palette using library SemanticColor tokens."""
+    is_dark = isDarkThemeMode() if dark is None else bool(dark)
+    theme_enum = Theme.DARK if is_dark else Theme.LIGHT
+    bg_hex = "#202020" if is_dark else "#F5F5F5"
+    panel_hex = "#272727" if is_dark else "#FFFFFF"
+    panel_q = QColor(panel_hex)
+
+    def _on_panel(tok: SemanticColor) -> str:
+        return composite_color(tok.color(theme_enum), panel_q).name().upper()
+
+    warn_bg_hex = _on_panel(SemanticColor.WARNING_BG)
+    warn_fg_hex = composite_color(SemanticColor.WARNING.color(theme_enum), QColor(warn_bg_hex)).name().upper()
+    return {
+        "dark": "1" if is_dark else "0",
+        "bg": bg_hex,
+        "panelBg": panel_hex,
+        "fg": "#F2F2F2" if is_dark else "#1F1F1F",
+        "muted": _on_panel(SemanticColor.TEXT_SECONDARY),
+        "border": "#3F3F3F" if is_dark else "#E0E0E0",
+        "btnBg": "#323232" if is_dark else "#FFFFFF",
+        "btnHover": "#3D3D3D" if is_dark else "#F0F0F0",
+        "selBg": "#1D4F7A" if is_dark else "#E5F1FA",
+        "selFg": "#FFFFFF" if is_dark else "#004E8C",
+        "selBorder": "#4CA0E0" if is_dark else "#0078D4",
+        "link": _on_panel(SemanticColor.INFO),
+        "accent": _on_panel(SemanticColor.ACCENT),
+        "success": _on_panel(SemanticColor.SUCCESS),
+        "warning": _on_panel(SemanticColor.WARNING),
+        "warningBg": warn_bg_hex,
+        "warningFgOnBg": warn_fg_hex,
+        "warningBorder": "#B89500" if is_dark else "#D4A72C",
+        "error": _on_panel(SemanticColor.ERROR),
+        "checkboxBorder": "#9A9A9A" if is_dark else "#767676",
+        "checkboxBg": "#1F1F1F" if is_dark else "#FFFFFF",
+    }
 
 
 # ------------------------------------------------------------------
@@ -110,6 +149,8 @@ class NonLinearMotionSlider(QWidget):
 
         ticks = QHBoxLayout()
         ticks.setContentsMargins(0, 0, 0, 0)
+        self._tick_labels: List[QLabel] = []
+        pal = chrome_palette()
         for text, align in (
             ("0", Qt.AlignLeft),
             ("250", Qt.AlignCenter),
@@ -119,9 +160,15 @@ class NonLinearMotionSlider(QWidget):
         ):
             lbl = QLabel(text, self)
             lbl.setAlignment(align | Qt.AlignVCenter)
-            lbl.setStyleSheet("font-size: 11px; color: #707070;")
+            lbl.setStyleSheet(f"font-size: 11px; color: {pal['muted']};")
             ticks.addWidget(lbl, 1)
+            self._tick_labels.append(lbl)
         layout.addLayout(ticks)
+
+    def applyTheme(self, pal: Dict[str, str]) -> None:
+        style = f"font-size: 11px; color: {pal['muted']};"
+        for lbl in self._tick_labels:
+            lbl.setStyleSheet(style)
 
     def _on_pos_changed(self, pos: int) -> None:
         if self._syncing:
@@ -379,7 +426,9 @@ class FontStackEditor(QWidget):
         fb_l.addLayout(add_row)
 
         self.errorLabel = QLabel("", self.fallbackContainer)
-        self.errorLabel.setStyleSheet("color: #C42B1C; font-size: 12px;")
+        self._chrome_pal: Dict[str, str] = chrome_palette()
+        self._avail_state: str = "ok"  # "ok" | "warn" | "error"
+        self.errorLabel.setStyleSheet(f"color: {self._chrome_pal['error']}; font-size: 12px;")
         self.errorLabel.setWordWrap(True)
         self.errorLabel.hide()
         fb_l.addWidget(self.errorLabel)
@@ -388,6 +437,17 @@ class FontStackEditor(QWidget):
         layout.addWidget(self.fallbackContainer)
 
         self.setFamilies(self._families)
+
+    def applyTheme(self, pal: Dict[str, str]) -> None:
+        self._chrome_pal = dict(pal)
+        self.errorLabel.setStyleSheet(f"color: {pal['error']}; font-size: 12px;")
+        if self._avail_state == "ok":
+            color = pal["success"]
+        elif self._avail_state == "warn":
+            color = pal["warning"]
+        else:
+            color = pal["error"]
+        self.availabilityLabel.setStyleSheet(f"font-size: 12px; color: {color};")
 
     def _toggle_fallback(self) -> None:
         self._fallback_expanded = not self._fallback_expanded
@@ -411,15 +471,16 @@ class FontStackEditor(QWidget):
                 self.sampleLabel.setFont(f)
                 self.preferredLabel.setText(f"首选字体：{self._families[0]}")
                 ok, _fb, msg = check_font_availability(self._families)
+                self._avail_state = "ok" if ok else "warn"
                 self.availabilityLabel.setText(msg)
-                self.availabilityLabel.setStyleSheet(
-                    "font-size: 12px; color: #107C10;" if ok else "font-size: 12px; color: #9A6700;"
-                )
+                color = self._chrome_pal["success"] if ok else self._chrome_pal["warning"]
+                self.availabilityLabel.setStyleSheet(f"font-size: 12px; color: {color};")
                 self.errorLabel.hide()
             else:
+                self._avail_state = "error"
                 self.preferredLabel.setText("首选字体：（未设置）")
                 self.availabilityLabel.setText("字体列表为空，请至少添加一种字体")
-                self.availabilityLabel.setStyleSheet("font-size: 12px; color: #C42B1C;")
+                self.availabilityLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['error']};")
         finally:
             self._syncing = False
 
@@ -609,10 +670,12 @@ class ImportDiffDialog(QDialog):
         mode_row.addStretch(1)
         layout.addLayout(mode_row)
 
+        pal = chrome_palette()
         self.removedWarnLabel = QLabel("", self)
         self.removedWarnLabel.setWordWrap(True)
         self.removedWarnLabel.setStyleSheet(
-            "color: #9A6700; background: #FFF8C5; padding: 6px; border-radius: 4px;"
+            f"color: {pal['warningFgOnBg']}; background: {pal['warningBg']}; "
+            f"border: 1px solid {pal['warningBorder']}; padding: 6px; border-radius: 4px;"
         )
         self.removedWarnLabel.hide()
         layout.addWidget(self.removedWarnLabel)
@@ -625,7 +688,8 @@ class ImportDiffDialog(QDialog):
             )
             warn_box.setWordWrap(True)
             warn_box.setStyleSheet(
-                "color: #9A6700; background: #FFF8C5; padding: 6px; border-radius: 4px;"
+                f"color: {pal['warningFgOnBg']}; background: {pal['warningBg']}; "
+                f"border: 1px solid {pal['warningBorder']}; padding: 6px; border-radius: 4px;"
             )
             layout.addWidget(warn_box)
 
@@ -791,9 +855,10 @@ class InspectionDrawer(QFrame):
         self.summaryLabel.setWordWrap(True)
         root.addWidget(self.summaryLabel)
 
+        self._chrome_pal: Dict[str, str] = chrome_palette()
         self.techLabel = QLabel("", self)
         self.techLabel.setWordWrap(True)
-        self.techLabel.setStyleSheet("font-size: 12px; color: #666666;")
+        self.techLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         root.addWidget(self.techLabel)
 
         self.contrastTable = QTableWidget(0, 4, self)
@@ -812,6 +877,14 @@ class InspectionDrawer(QFrame):
         self.contrastTable.setMinimumHeight(165)
         self.contrastTable.setMaximumHeight(240)
         root.addWidget(self.contrastTable)
+
+    def applyTheme(self, pal: Dict[str, str]) -> None:
+        self._chrome_pal = dict(pal)
+        self.techLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
+        for r in range(self.contrastTable.rowCount()):
+            res_item = self.contrastTable.item(r, 2)
+            if res_item is not None and "提醒" in res_item.text():
+                res_item.setForeground(QColor(pal["error"]))
 
     def updateInfo(
         self,
@@ -854,7 +927,7 @@ class InspectionDrawer(QFrame):
             res_text = f"✓ {item.grade}" if item.passed else f"⚠ 提醒 (<{item.minRequired}:1)"
             res_item = QTableWidgetItem(res_text)
             if not item.passed:
-                res_item.setForeground(QColor("#C42B1C"))
+                res_item.setForeground(QColor(self._chrome_pal["error"]))
             self.contrastTable.setItem(r, 2, res_item)
             pair_tokens = contrast_pair_tokens(item.pairId)
             if pair_tokens is not None:

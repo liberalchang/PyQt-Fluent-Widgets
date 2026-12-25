@@ -100,6 +100,7 @@ from .editors import (
     ImportDiffDialog,
     InspectionDrawer,
     NonLinearMotionSlider,
+    chrome_palette,
 )
 from .specimens import StateSpecimenPanel
 
@@ -114,6 +115,8 @@ class _InlineSettingRow(QFrame):
         self.entry = entry
         self._expanded = False
         self._more_expanded = False
+        self._chrome_pal: Dict[str, str] = chrome_palette()
+        self._badge_role: str = "accent"
         self.setObjectName(f"M13Row_{entry.key}")
 
         self._root = QVBoxLayout(self)
@@ -126,10 +129,10 @@ class _InlineSettingRow(QFrame):
         self.headerBtn.setCursor(Qt.PointingHandCursor)
         self.headerBtn.setMinimumHeight(40)
         self.headerBtn.setStyleSheet(
-            "QPushButton#M13RowHeader { text-align: left; padding: 6px 10px; border: none; "
-            "border-bottom: 1px solid rgba(128,128,128,0.18); background: transparent; }"
-            "QPushButton#M13RowHeader:hover { background: rgba(128,128,128,0.08); }"
-            "QPushButton#M13RowHeader:focus { border: 2px solid #0078D4; }"
+            f"QPushButton#M13RowHeader {{ text-align: left; padding: 6px 10px; border: none; "
+            f"border-bottom: 1px solid rgba(128,128,128,0.18); background: transparent; }}"
+            f"QPushButton#M13RowHeader:hover {{ background: rgba(128,128,128,0.08); }}"
+            f"QPushButton#M13RowHeader:focus {{ border: 2px solid {self._chrome_pal['selBorder']}; }}"
         )
         hdr_l = QHBoxLayout(self.headerBtn)
         hdr_l.setContentsMargins(10, 6, 10, 6)
@@ -148,12 +151,14 @@ class _InlineSettingRow(QFrame):
         hdr_l.addWidget(self.nameLabel, 1)
 
         self.badgeLabel = QLabel("", self.headerBtn)
-        self.badgeLabel.setStyleSheet("font-size: 11px; color: #0078D4; font-weight: 600;")
+        self.badgeLabel.setStyleSheet(
+            f"font-size: 11px; color: {self._chrome_pal['link']}; font-weight: 600;"
+        )
         self.badgeLabel.hide()
         hdr_l.addWidget(self.badgeLabel)
 
         self.valueLabel = QLabel("", self.headerBtn)
-        self.valueLabel.setStyleSheet("font-size: 12px; color: palette(mid);")
+        self.valueLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         hdr_l.addWidget(self.valueLabel)
 
         for _lbl in (self.arrowLabel, self.swatchLabel, self.nameLabel, self.badgeLabel, self.valueLabel):
@@ -175,7 +180,7 @@ class _InlineSettingRow(QFrame):
 
         self.descLabel = QLabel(entry.description, self.bodyFrame)
         self.descLabel.setWordWrap(True)
-        self.descLabel.setStyleSheet("font-size: 12px; color: #888888;")
+        self.descLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         self.bodyLayout.addWidget(self.descLabel)
 
         self.editorSlot = QVBoxLayout()
@@ -187,20 +192,24 @@ class _InlineSettingRow(QFrame):
         meta_row = QHBoxLayout()
         meta_row.setSpacing(8)
         self.origLabel = QLabel("", self.bodyFrame)
-        self.origLabel.setStyleSheet("font-size: 12px; color: #888888;")
+        self.origLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         meta_row.addWidget(self.origLabel, 1)
 
         self.restoreOrigBtn = QPushButton("恢复原值", self.bodyFrame)
         self.restoreOrigBtn.setAccessibleName(f"恢复 {entry.zhName} 到打开时原值")
         self.restoreOrigBtn.setFlat(True)
-        self.restoreOrigBtn.setStyleSheet("color: #0078D4; padding: 2px 6px;")
+        self.restoreOrigBtn.setStyleSheet(
+            f"color: {self._chrome_pal['link']}; padding: 2px 6px; border: none; background: transparent;"
+        )
         meta_row.addWidget(self.restoreOrigBtn)
         self.bodyLayout.addLayout(meta_row)
 
         self.moreToggleBtn = QPushButton("更多参数 ›", self.bodyFrame)
         self.moreToggleBtn.setFlat(True)
         self.moreToggleBtn.setAccessibleName(f"展开或收起 {entry.zhName} 的更多技术参数")
-        self.moreToggleBtn.setStyleSheet("text-align: left; color: #888888; font-size: 12px; padding: 2px 0;")
+        self.moreToggleBtn.setStyleSheet(
+            f"text-align: left; color: {self._chrome_pal['muted']}; font-size: 12px; padding: 2px 0; border: none; background: transparent;"
+        )
         self.moreToggleBtn.clicked.connect(self._toggle_more)
         self.bodyLayout.addWidget(self.moreToggleBtn, 0, Qt.AlignLeft)
 
@@ -210,7 +219,7 @@ class _InlineSettingRow(QFrame):
         more_l.setSpacing(4)
         self.techInfoLabel = QLabel("", self.moreFrame)
         self.techInfoLabel.setWordWrap(True)
-        self.techInfoLabel.setStyleSheet("font-size: 11px; color: #888888;")
+        self.techInfoLabel.setStyleSheet(f"font-size: 11px; color: {self._chrome_pal['muted']};")
         more_l.addWidget(self.techInfoLabel)
         self.useDefaultBtn = QPushButton("使用默认值", self.moreFrame)
         self.useDefaultBtn.setAccessibleName(f"清除 {entry.zhName} 自定义值，恢复默认跟随")
@@ -237,6 +246,35 @@ class _InlineSettingRow(QFrame):
     def isExpanded(self) -> bool:
         return self._expanded
 
+    def _badge_color_for_role(self, role: str) -> str:
+        if role == "warning":
+            return self._chrome_pal["warning"]
+        if role == "error":
+            return self._chrome_pal["error"]
+        return self._chrome_pal["link"]
+
+    def applyTheme(self, pal: Dict[str, str]) -> None:
+        self._chrome_pal = dict(pal)
+        self.headerBtn.setStyleSheet(
+            f"QPushButton#M13RowHeader {{ text-align: left; padding: 6px 10px; border: none; "
+            f"border-bottom: 1px solid {pal['border']}; background: transparent; color: {pal['fg']}; border-radius: 0; }}"
+            f"QPushButton#M13RowHeader:hover {{ background: {pal['btnHover']}; }}"
+            f"QPushButton#M13RowHeader:focus {{ border: 2px solid {pal['selBorder']}; }}"
+        )
+        self.valueLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
+        self.descLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
+        self.origLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
+        self.restoreOrigBtn.setStyleSheet(
+            f"color: {pal['link']}; padding: 2px 6px; border: none; background: transparent;"
+        )
+        self.moreToggleBtn.setStyleSheet(
+            f"text-align: left; color: {pal['muted']}; font-size: 12px; padding: 2px 0; border: none; background: transparent;"
+        )
+        self.techInfoLabel.setStyleSheet(f"font-size: 11px; color: {pal['muted']};")
+        self.badgeLabel.setStyleSheet(
+            f"font-size: 11px; color: {self._badge_color_for_role(self._badge_role)}; font-weight: 600;"
+        )
+
     def updateSummary(
         self,
         *,
@@ -244,16 +282,19 @@ class _InlineSettingRow(QFrame):
         modified: bool = False,
         badgeText: str = "",
         swatchColor: Optional[QColor] = None,
-        badgeColor: str = "#0078D4",
+        badgeColor: Optional[str] = None,
+        badgeRole: str = "accent",
     ) -> None:
         self.valueLabel.setText(valueText)
+        self._badge_role = badgeRole
+        resolved_color = badgeColor if badgeColor is not None else self._badge_color_for_role(badgeRole)
         if badgeText:
             self.badgeLabel.setText(badgeText)
-            self.badgeLabel.setStyleSheet(f"font-size: 11px; color: {badgeColor}; font-weight: 600;")
+            self.badgeLabel.setStyleSheet(f"font-size: 11px; color: {resolved_color}; font-weight: 600;")
             self.badgeLabel.show()
         elif modified:
             self.badgeLabel.setText("● 已修改")
-            self.badgeLabel.setStyleSheet("font-size: 11px; color: #0078D4; font-weight: 600;")
+            self.badgeLabel.setStyleSheet(f"font-size: 11px; color: {self._chrome_pal['link']}; font-weight: 600;")
             self.badgeLabel.show()
         else:
             self.badgeLabel.hide()
@@ -325,6 +366,8 @@ class ThemeDesignerWidget(QWidget):
         self._motion_rows: Dict[str, Tuple[_InlineSettingRow, dict]] = {}
         self._active_layout_tier = ""
         self._save_config_default = bool(saveConfigOnApply)
+        self._chrome_pal: Dict[str, str] = chrome_palette()
+        self._search_result_buttons: List[QPushButton] = []
 
         # ---- Root layout ----
         root = QVBoxLayout(self)
@@ -565,13 +608,14 @@ class ThemeDesignerWidget(QWidget):
 
         # Sub-caption / comparing-original alert banner
         self.previewNoteLabel = QLabel("目前只有这里会变化", self.rightPane)
-        self.previewNoteLabel.setStyleSheet("font-size: 12px; color: #666666;")
+        self.previewNoteLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         rp_l.addWidget(self.previewNoteLabel)
 
         self.originalBanner = QLabel("正在查看原效果（点击「返回修改后」或继续编辑以恢复）", self.rightPane)
         self.originalBanner.setAlignment(Qt.AlignCenter)
         self.originalBanner.setStyleSheet(
-            "background: #FFF8C5; color: #7A4B00; border: 1px solid #D4A72C; border-radius: 5px; padding: 4px 8px; font-weight: 600;"
+            f"background: {self._chrome_pal['warningBg']}; color: {self._chrome_pal['warningFgOnBg']}; "
+            f"border: 1px solid {self._chrome_pal['warningBorder']}; border-radius: 5px; padding: 4px 8px; font-weight: 600;"
         )
         self.originalBanner.hide()
         rp_l.addWidget(self.originalBanner)
@@ -592,7 +636,7 @@ class ThemeDesignerWidget(QWidget):
         self.builtinPreviewBtn.clicked.connect(lambda: self._switch_preview_source(0))
         self.appPreviewBtn.clicked.connect(lambda: self._switch_preview_source(1))
         self.previewSourceNote = QLabel("内置示例响应全部设置；应用示例依赖宿主组件接入令牌", self.previewSourceSwitchWrap)
-        self.previewSourceNote.setStyleSheet("font-size: 11px; color: #666666;")
+        self.previewSourceNote.setStyleSheet(f"font-size: 11px; color: {self._chrome_pal['muted']};")
         ps_l.addWidget(self.builtinPreviewBtn)
         ps_l.addWidget(self.appPreviewBtn)
         ps_l.addWidget(self.previewSourceNote, 1)
@@ -690,7 +734,7 @@ class ThemeDesignerWidget(QWidget):
 
         self.locateErrorBtn = QPushButton("定位错误", bottom)
         self.locateErrorBtn.setAccessibleName("跳转到第一个校验错误的设置项")
-        self.locateErrorBtn.setStyleSheet("color: #C42B1C; font-weight: 600;")
+        self.locateErrorBtn.setStyleSheet(f"color: {self._chrome_pal['error']}; font-weight: 600;")
         self.locateErrorBtn.clicked.connect(self._locate_first_error)
         self.locateErrorBtn.hide()
         bb.addWidget(self.locateErrorBtn)
@@ -703,7 +747,7 @@ class ThemeDesignerWidget(QWidget):
 
         self.validationLabel = QLabel("", bottom)
         self.validationLabel.setWordWrap(True)
-        self.validationLabel.setStyleSheet("font-size: 12px; color: #666666;")
+        self.validationLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         bb.addWidget(self.validationLabel, 1)
 
         self.saveConfigCheck = QCheckBox("保存基础设置到配置", bottom)
@@ -821,7 +865,7 @@ class ThemeDesignerWidget(QWidget):
         ac_hdr.addWidget(self._section_label("主题色", host))
         ac_hdr.addStretch(1)
         self.accentHexLabel = QLabel("#009FAA", host)
-        self.accentHexLabel.setStyleSheet("font-size: 12px; color: #666666;")
+        self.accentHexLabel.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         ac_hdr.addWidget(self.accentHexLabel)
         layout.addLayout(ac_hdr)
 
@@ -829,9 +873,9 @@ class ThemeDesignerWidget(QWidget):
         self.accentPicker.colorSelected.connect(self._set_accent_color)
         layout.addWidget(self.accentPicker)
 
-        ac_hint = QLabel("用于主按钮、选中标记和焦点边框", host)
-        ac_hint.setStyleSheet("font-size: 12px; color: #666666;")
-        layout.addWidget(ac_hint)
+        self._ac_hint_label = QLabel("用于主按钮、选中标记和焦点边框", host)
+        self._ac_hint_label.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
+        layout.addWidget(self._ac_hint_label)
 
         # Light/dark ACCENT override warning banner (hidden unless ACCENT slot overridden)
         self.commonAccentOverrideNote = QFrame(host)
@@ -874,7 +918,9 @@ class ThemeDesignerWidget(QWidget):
 
         self.viewCustomMetricsBtn = QPushButton("查看单独设置的尺寸 ›", host)
         self.viewCustomMetricsBtn.setFlat(True)
-        self.viewCustomMetricsBtn.setStyleSheet("text-align: left; color: #0078D4; font-size: 12px; padding: 2px 0;")
+        self.viewCustomMetricsBtn.setStyleSheet(
+            f"text-align: left; color: {self._chrome_pal['link']}; font-size: 12px; padding: 2px 0; border: none; background: transparent;"
+        )
         self.viewCustomMetricsBtn.clicked.connect(self._jump_to_custom_metrics)
         self.viewCustomMetricsBtn.hide()
         layout.addWidget(self.viewCustomMetricsBtn, 0, Qt.AlignLeft)
@@ -895,7 +941,7 @@ class ThemeDesignerWidget(QWidget):
         cf_title.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.commonFontValueLabel = QLabel("系统默认  ›", self.commonFontBtn)
         self.commonFontValueLabel.setAttribute(Qt.WA_TransparentForMouseEvents, True)
-        self.commonFontValueLabel.setStyleSheet("color: #888888;")
+        self.commonFontValueLabel.setStyleSheet(f"color: {self._chrome_pal['muted']};")
         cf_l.addWidget(cf_title)
         cf_l.addStretch(1)
         cf_l.addWidget(self.commonFontValueLabel)
@@ -918,7 +964,7 @@ class ThemeDesignerWidget(QWidget):
         cm_title.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.commonMaterialValueLabel = QLabel("实色  ›", self.commonMaterialBtn)
         self.commonMaterialValueLabel.setAttribute(Qt.WA_TransparentForMouseEvents, True)
-        self.commonMaterialValueLabel.setStyleSheet("color: #888888;")
+        self.commonMaterialValueLabel.setStyleSheet(f"color: {self._chrome_pal['muted']};")
         cm_l.addWidget(cm_title)
         cm_l.addStretch(1)
         cm_l.addWidget(self.commonMaterialValueLabel)
@@ -946,7 +992,9 @@ class ThemeDesignerWidget(QWidget):
             self._material_btns[mode.value] = b
         self.materialStatusLabel = QLabel("", self.materialInlineFrame)
         self.materialStatusLabel.setWordWrap(True)
-        self.materialStatusLabel.setStyleSheet("font-size: 12px; color: #666666; background: transparent;")
+        self.materialStatusLabel.setStyleSheet(
+            f"font-size: 12px; color: {self._chrome_pal['muted']}; background: transparent;"
+        )
         mi_l.addWidget(self.materialStatusLabel)
         self.materialInlineFrame.hide()
         layout.addWidget(self.materialInlineFrame)
@@ -961,9 +1009,9 @@ class ThemeDesignerWidget(QWidget):
         rm_row.addWidget(self.reducedMotionCheck)
         layout.addLayout(rm_row)
 
-        rm_hint = QLabel("开启后保留设定时长，运行时动画立即完成", host)
-        rm_hint.setStyleSheet("font-size: 12px; color: #666666;")
-        layout.addWidget(rm_hint)
+        self._rm_hint_label = QLabel("开启后保留设定时长，运行时动画立即完成", host)
+        self._rm_hint_label.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
+        layout.addWidget(self._rm_hint_label)
 
         layout.addStretch(1)
         return scroll
@@ -1032,7 +1080,7 @@ class ThemeDesignerWidget(QWidget):
 
         override_banner = QLabel("", body)
         override_banner.setWordWrap(True)
-        override_banner.setStyleSheet("font-size: 12px; color: #9A6700;")
+        override_banner.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['warning']};")
         override_banner.hide()
         row.editorSlot.addWidget(override_banner)
 
@@ -1043,7 +1091,7 @@ class ThemeDesignerWidget(QWidget):
 
         err_lbl = QLabel("", body)
         err_lbl.setWordWrap(True)
-        err_lbl.setStyleSheet("font-size: 12px; color: #C42B1C;")
+        err_lbl.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['error']};")
         err_lbl.hide()
         row.editorSlot.addWidget(err_lbl)
 
@@ -1190,7 +1238,7 @@ class ThemeDesignerWidget(QWidget):
         num_row.addWidget(spin)
         note_lbl = QLabel("", body)
         note_lbl.setWordWrap(True)
-        note_lbl.setStyleSheet("font-size: 12px; color: #9A6700;")
+        note_lbl.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['warning']};")
         num_row.addWidget(note_lbl, 1)
         row.editorSlot.addLayout(num_row)
 
@@ -1222,7 +1270,7 @@ class ThemeDesignerWidget(QWidget):
         l.setSpacing(6)
 
         self.searchResultHeader = QLabel("", page)
-        self.searchResultHeader.setStyleSheet("font-size: 12px; color: #888888;")
+        self.searchResultHeader.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         l.addWidget(self.searchResultHeader)
 
         scroll = QScrollArea(page)
@@ -1662,28 +1710,29 @@ class ThemeDesignerWidget(QWidget):
         self.locateErrorBtn.setVisible(has_any_err)
         self.retrySaveBtn.setVisible(bool(self._config_save_failed_error))
 
+        pal = self._chrome_pal
         if self._config_save_failed_error:
             self.validationLabel.setText(f"已应用，配置未保存：{self._config_save_failed_error}")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #C42B1C;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['error']};")
         elif has_inline_err:
             first_msg = next(iter(self._inline_errors.values()))
             self.validationLabel.setText(f"输入有误：{first_msg}")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #C42B1C;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['error']};")
         elif errors:
             self.validationLabel.setText(f"校验失败：{errors[0].message}")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #C42B1C;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['error']};")
         elif n_diff > 0 and has_basic and has_non_basic:
             self.validationLabel.setText("其余设置请导出草稿")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #666666;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
         elif n_diff > 0 and not has_basic:
             self.validationLabel.setText("要保留这些设置，请导出草稿")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #666666;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
         elif self._exported_since_last_change:
             self.validationLabel.setText("已导出草稿，尚未应用到当前界面")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #9A6700;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['warning']};")
         else:
             self.validationLabel.setText("")
-            self.validationLabel.setStyleSheet("font-size: 12px; color: #666666;")
+            self.validationLabel.setStyleSheet(f"font-size: 12px; color: {pal['muted']};")
 
         self.applyBtn.setEnabled(n_diff > 0 and not has_any_err)
         self.exportBtn.setEnabled(not has_any_err)
@@ -1880,20 +1929,20 @@ class ThemeDesignerWidget(QWidget):
         reduced = bool(d.reducedMotion)
 
         if reduced:
-            badge_txt, badge_color = "已暂停", "#9A6700"
+            badge_txt, badge_role = "已暂停", "warning"
             ctx["note"].setText(f"已开启减少动效，实际时长为 0 ms。关闭后恢复为 {draft_ms} ms")
         elif draft_ms == 0:
-            badge_txt, badge_color = "已设为立即完成", "#9A6700"
+            badge_txt, badge_role = "已设为立即完成", "warning"
             ctx["note"].setText("已设为立即完成（0 ms）")
         else:
-            badge_txt, badge_color = ("● 已修改" if modified else ""), "#0078D4"
+            badge_txt, badge_role = ("● 已修改" if modified else ""), "accent"
             ctx["note"].setText("")
 
         row.updateSummary(
             valueText=f"{draft_ms} ms",
             modified=modified,
             badgeText=badge_txt,
-            badgeColor=badge_color,
+            badgeRole=badge_role,
         )
         old_sync = self._syncing
         self._syncing = True
@@ -2272,12 +2321,14 @@ class ThemeDesignerWidget(QWidget):
             results = [e for e in results if self._is_entry_modified(e, d)]
 
         # Clear old search result items cleanly
+        self._search_result_buttons.clear()
         while self._search_results_layout.count():
             it = self._search_results_layout.takeAt(0)
             w = it.widget()
             if w is not None:
                 w.deleteLater()
 
+        pal = self._chrome_pal
         if not results:
             self.searchResultHeader.setText(f"搜索「{q}」")
             self.searchEmptyFrame.show()
@@ -2290,13 +2341,14 @@ class ThemeDesignerWidget(QWidget):
                 mod = "  ● 已修改" if self._is_entry_modified(e, d) else ""
                 btn = QPushButton(f"{e.fullPathLabel}\n当前：{val}{mod}", self._search_results_host)
                 btn.setStyleSheet(
-                    "QPushButton { text-align: left; padding: 8px 10px; border: none; "
-                    "border-bottom: 1px solid rgba(128,128,128,0.18); background: transparent; }"
-                    "QPushButton:hover { background: rgba(128,128,128,0.08); }"
+                    f"QPushButton {{ text-align: left; padding: 8px 10px; border: none; "
+                    f"border-bottom: 1px solid {pal['border']}; background: transparent; color: {pal['fg']}; }}"
+                    f"QPushButton:hover {{ background: {pal['btnHover']}; }}"
                 )
                 btn.setAccessibleName(f"{e.fullPathLabel}，当前 {val}")
                 btn.clicked.connect(lambda _c=False, p=e.path: self._jump_to_entry(p))
                 self._search_results_layout.addWidget(btn)
+                self._search_result_buttons.append(btn)
             self._search_results_layout.addStretch(1)
 
         self.leftStack.setCurrentIndex(5)
@@ -2508,16 +2560,18 @@ class ThemeDesignerWidget(QWidget):
         if self._cleaned:
             return
         dark = isDarkThemeMode()
-        bg = "#202020" if dark else "#F5F5F5"
-        panel_bg = "#272727" if dark else "#FFFFFF"
-        fg = "#F2F2F2" if dark else "#1F1F1F"
-        muted = "#B0B0B0" if dark else "#5C5C5C"
-        border = "#3F3F3F" if dark else "#E0E0E0"
-        btn_bg = "#323232" if dark else "#FFFFFF"
-        btn_hover = "#3D3D3D" if dark else "#F0F0F0"
-        sel_bg = "#1D4F7A" if dark else "#E5F1FA"
-        sel_fg = "#FFFFFF" if dark else "#004E8C"
-        sel_border = "#4CA0E0" if dark else "#0078D4"
+        pal = chrome_palette(dark)
+        self._chrome_pal = pal
+        bg = pal["bg"]
+        panel_bg = pal["panelBg"]
+        fg = pal["fg"]
+        muted = pal["muted"]
+        border = pal["border"]
+        btn_bg = pal["btnBg"]
+        btn_hover = pal["btnHover"]
+        sel_bg = pal["selBg"]
+        sel_fg = pal["selFg"]
+        sel_border = pal["selBorder"]
 
         self.setStyleSheet(
             f"#M13ThemeDesignerWidget {{ background-color: {bg}; color: {fg}; }}"
@@ -2541,33 +2595,84 @@ class ThemeDesignerWidget(QWidget):
             f"#M13DesignerTopBar QComboBox, #M13DesignerRightPane > QComboBox {{ background-color: {btn_bg}; color: {fg}; border: 1px solid {border}; border-radius: 4px; padding: 3px 8px; }}"
             f"#M13DesignerLeftPane QCheckBox, #M13DesignerBottomBar QCheckBox, "
             f"#M13ThemeDesignerWidget QCheckBox {{ color: {fg}; spacing: 6px; }}"
-            f"#M13DesignerLeftPane QPushButton#M13RowHeader {{ border: none; border-bottom: 1px solid {border}; background: transparent; color: {fg}; border-radius: 0; }}"
-            f"#M13DesignerLeftPane QPushButton#M13RowHeader:hover {{ background: {btn_hover}; }}"
             f"#M13ChangeListPanel QTableWidget, #M13InspectionDrawer QTableWidget {{ background-color: {panel_bg}; color: {fg}; border: 1px solid {border}; gridline-color: {border}; }}"
             f"#M13ChangeListPanel QHeaderView::section, #M13InspectionDrawer QHeaderView::section {{ background-color: {bg}; color: {fg}; border: none; border-bottom: 1px solid {border}; padding: 4px 6px; }}"
         )
         # Ensure checkbox text & indicator remain clearly visible under Windows native style in dark mode
         cb_ind = (
             f"QCheckBox {{ color: {fg}; spacing: 6px; }}"
-            f"QCheckBox::indicator {{ width: 15px; height: 15px; border: 1px solid {'#9A9A9A' if dark else '#767676'}; "
-            f"border-radius: 3px; background: {'#1F1F1F' if dark else '#FFFFFF'}; }}"
+            f"QCheckBox::indicator {{ width: 15px; height: 15px; border: 1px solid {pal['checkboxBorder']}; "
+            f"border-radius: 3px; background: {pal['checkboxBg']}; }}"
             f"QCheckBox::indicator:checked {{ background: #0078D4; border: 1px solid #0078D4; }}"
         )
         for cb in (self.onlyModifiedCheck, self.reducedMotionCheck, self.motionReducedCheck, self.saveConfigCheck):
             cb.setStyleSheet(cb_ind)
-        self.previewNoteLabel.setStyleSheet(f"font-size: 12px; color: {muted};")
+
+        # Dynamic semantic colors for secondary hints, links, warnings, errors, and banners
+        muted_css = f"font-size: 12px; color: {muted};"
+        self.previewNoteLabel.setStyleSheet(muted_css)
+        self.previewSourceNote.setStyleSheet(f"font-size: 11px; color: {muted};")
+        self.accentHexLabel.setStyleSheet(muted_css)
+        self._ac_hint_label.setStyleSheet(muted_css)
+        self._rm_hint_label.setStyleSheet(muted_css)
+        self.materialStatusLabel.setStyleSheet(f"font-size: 12px; color: {muted}; background: transparent;")
+        self.searchResultHeader.setStyleSheet(muted_css)
         self.commonFontValueLabel.setStyleSheet(f"color: {muted};")
         self.commonMaterialValueLabel.setStyleSheet(f"color: {muted};")
+        self.viewCustomMetricsBtn.setStyleSheet(
+            f"text-align: left; color: {pal['link']}; font-size: 12px; padding: 2px 0; border: none; background: transparent;"
+        )
+        self.locateErrorBtn.setStyleSheet(f"color: {pal['error']}; font-weight: 600;")
+        self.originalBanner.setStyleSheet(
+            f"background: {pal['warningBg']}; color: {pal['warningFgOnBg']}; "
+            f"border: 1px solid {pal['warningBorder']}; border-radius: 5px; padding: 4px 8px; font-weight: 600;"
+        )
+        self.commonAccentOverrideNote.setStyleSheet(
+            f"background: {pal['warningBg']}; border: 1px solid {pal['warningBorder']}; border-radius: 5px;"
+        )
+        self.commonAccentOverrideLabel.setStyleSheet(
+            f"border: none; background: transparent; font-size: 12px; color: {pal['warningFgOnBg']};"
+        )
+
+        # Update all existing inline rows & nested editor widgets immediately
+        for row, ctx in self._color_rows.values():
+            row.applyTheme(pal)
+            ctx["overrideBanner"].setStyleSheet(f"font-size: 12px; color: {pal['warning']};")
+            ctx["errLabel"].setStyleSheet(f"font-size: 12px; color: {pal['error']};")
+        for row, _ctx in self._metric_rows.values():
+            row.applyTheme(pal)
+        for row, ctx in self._motion_rows.values():
+            row.applyTheme(pal)
+            ctx["slider"].applyTheme(pal)
+            ctx["note"].setStyleSheet(f"font-size: 12px; color: {pal['warning']};")
+
+        # Update existing search result buttons if visible
+        sr_css = (
+            f"QPushButton {{ text-align: left; padding: 8px 10px; border: none; "
+            f"border-bottom: 1px solid {border}; background: transparent; color: {fg}; }}"
+            f"QPushButton:hover {{ background: {btn_hover}; }}"
+        )
+        for btn in self._search_result_buttons:
+            try:
+                btn.setStyleSheet(sr_css)
+            except RuntimeError:
+                pass
+
+        self.fontStackEditor.applyTheme(pal)
+        self.inspectionDrawer.applyTheme(pal)
+
         # Keep primary Apply button & accent swatches styled cleanly over chrome QSS
         self.applyBtn.setStyleSheet(
             "QPushButton { background-color: #0078D4; color: #FFFFFF; border: none; "
             "border-radius: 5px; padding: 6px 16px; font-weight: 600; }"
             "QPushButton:disabled { background-color: rgba(128,128,128,0.28); color: rgba(128,128,128,0.85); }"
             "QPushButton:hover:!disabled { background-color: #106EBE; }"
-            "QPushButton:focus { border: 2px solid #76C9FF; }"
+            f"QPushButton:focus {{ border: 2px solid {pal['selBorder']}; }}"
         )
         self.accentPicker.setDarkChrome(dark)
         self.colorsAccentPicker.setDarkChrome(dark)
+        # Re-apply dynamic status label color
+        self._update_status_bar(validate_draft(self._history.current))
 
     def _disconnect_host_theme_slot(self, _obj=None) -> None:
         if getattr(self, "_host_theme_disconnected", False):

@@ -1035,6 +1035,122 @@ class TestM13ThemeSystem(unittest.TestCase):
         w.close()
         w.deleteLater()
 
+    # ------------------------------------------------------------------
+    # 14. Dark-mode chrome semantic contrast & live theme-switch refresh
+    # ------------------------------------------------------------------
+    def test_dark_chrome_semantic_colors_and_live_theme_switch(self):
+        from qfluentwidgets.components.theme_designer.editors import (
+            ImportDiffDialog,
+            chrome_palette,
+        )
+
+        # Verify every semantic foreground role passes WCAG AA (>=4.5:1) on both Light & Dark chrome
+        for is_dark in (False, True):
+            pal = chrome_palette(is_dark)
+            panel = QColor(pal["panelBg"])
+            for role in ("fg", "muted", "link", "success", "warning", "error"):
+                ratio = contrast_ratio(QColor(pal[role]), panel)
+                self.assertGreaterEqual(
+                    ratio, 4.5, f"Role {role} ({pal[role]}) on {panel.name()} ratio={ratio:.2f}"
+                )
+            warn_ratio = contrast_ratio(QColor(pal["warningFgOnBg"]), QColor(pal["warningBg"]))
+            self.assertGreaterEqual(warn_ratio, 4.5, f"Warning banner ratio={warn_ratio:.2f}")
+
+        banned_hex = ("#666666", "#888888", "#707070", "#7a4b00", "#9a6700", "#fff8c5", "#c42b1c", "#107c10")
+
+        setTheme(Theme.DARK, save=False)
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        _flush_events()
+
+        # Trigger dynamic search results & inspect drawer & warning banner under Dark host
+        w.tokenSearch.setText("圆角")
+        w.inspectBtn.setChecked(True)
+        w.compareBtn.setChecked(True)
+        _flush_events()
+
+        dark_pal = chrome_palette(True)
+        checked_widgets = [
+            w.previewNoteLabel,
+            w.previewSourceNote,
+            w.accentHexLabel,
+            w._ac_hint_label,
+            w._rm_hint_label,
+            w.materialStatusLabel,
+            w.searchResultHeader,
+            w.commonFontValueLabel,
+            w.commonMaterialValueLabel,
+            w.viewCustomMetricsBtn,
+            w.locateErrorBtn,
+            w.originalBanner,
+            w.inspectionDrawer.techLabel,
+            w.fontStackEditor.availabilityLabel,
+            w.fontStackEditor.errorLabel,
+            w.validationLabel,
+        ]
+        # Include an inline color row, metric row, motion row, and tick label
+        color_row, color_ctx = w._color_rows["colors.ACCENT"]
+        motion_row, motion_ctx = w._motion_rows["motionMs.PRESS"]
+        checked_widgets.extend([
+            color_row.valueLabel,
+            color_row.descLabel,
+            color_row.origLabel,
+            color_row.moreToggleBtn,
+            color_row.techInfoLabel,
+            color_row.restoreOrigBtn,
+            color_ctx["overrideBanner"],
+            color_ctx["errLabel"],
+            motion_row.badgeLabel,
+            motion_ctx["note"],
+            *motion_ctx["slider"]._tick_labels,
+        ])
+
+        for widget in checked_widgets:
+            ss = widget.styleSheet().lower()
+            for bad in banned_hex:
+                self.assertNotIn(bad, ss, f"{widget} kept low-contrast color {bad}: {ss}")
+
+        # Verify dark links/errors/muted use dark semantic palette values
+        self.assertIn(dark_pal["muted"].lower(), w._ac_hint_label.styleSheet().lower())
+        self.assertIn(dark_pal["link"].lower(), color_row.restoreOrigBtn.styleSheet().lower())
+        self.assertIn(dark_pal["link"].lower(), w.viewCustomMetricsBtn.styleSheet().lower())
+        self.assertIn(dark_pal["error"].lower(), color_ctx["errLabel"].styleSheet().lower())
+        self.assertIn(dark_pal["warningbg"].lower() if "warningbg" in dark_pal else dark_pal["warningBg"].lower(), w.originalBanner.styleSheet().lower())
+
+        # Search result button created while in Dark mode uses dark fg color
+        self.assertGreater(len(w._search_result_buttons), 0)
+        self.assertIn(dark_pal["fg"].lower(), w._search_result_buttons[0].styleSheet().lower())
+
+        # ImportDiffDialog warning boxes obey current Dark host palette
+        from qfluentwidgets.common.theme_draft import ValidationIssue
+
+        dlg = ImportDiffDialog(
+            w.draft(),
+            ThemeDraft(metrics={"spacing": 12}),
+            [ValidationIssue("warning", "extra", "未知字段")],
+            [],
+            w,
+        )
+        self.assertIn(dark_pal["warningBg"].lower(), dlg.removedWarnLabel.styleSheet().lower())
+        self.assertNotIn("#fff8c5", dlg.removedWarnLabel.styleSheet().lower())
+        self.assertNotIn("#9a6700", dlg.removedWarnLabel.styleSheet().lower())
+        dlg.reject()
+        dlg.deleteLater()
+
+        # Live host theme switch Dark -> Light immediately updates existing controls
+        light_pal = chrome_palette(False)
+        setTheme(Theme.LIGHT, save=False)
+        _flush_events()
+        self.assertIn(light_pal["muted"].lower(), w._ac_hint_label.styleSheet().lower())
+        self.assertIn(light_pal["link"].lower(), color_row.restoreOrigBtn.styleSheet().lower())
+        self.assertIn(light_pal["warningBg"].lower(), w.originalBanner.styleSheet().lower())
+        self.assertIn(light_pal["fg"].lower(), w._search_result_buttons[0].styleSheet().lower())
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
 
 if __name__ == "__main__":
     unittest.main()
