@@ -28,7 +28,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import numpy as np
-from PySide6.QtCore import QBuffer, QIODevice
+from PySide6.QtCore import QBuffer, QIODevice, Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication
 
@@ -64,7 +64,9 @@ def _get_app():
 def _make_striped_image_bytes(fmt: str = "PNG", width: int = 16, height: int = 8, alpha: bool = True) -> bytes:
     """上半部纯红，下半部纯蓝，便于验证纹理垂直翻转方向"""
     img = QImage(width, height, QImage.Format_RGBA8888 if alpha else QImage.Format_RGB32)
+    img.fill(Qt.transparent if alpha else Qt.black)
     painter = QPainter(img)
+    painter.setCompositionMode(QPainter.CompositionMode_Source)
     painter.fillRect(0, 0, width, height // 2, QColor(255, 0, 0, 128 if alpha else 255))
     painter.fillRect(0, height // 2, width, height - height // 2, QColor(0, 0, 255, 255))
     painter.end()
@@ -325,9 +327,11 @@ class TestM12Assets(unittest.TestCase):
         self.assertTrue(a_img_flip.payload.has_alpha)
         # 未翻转：顶行红、底行蓝；翻转后：顶行蓝、底行红
         self.assertEqual(int(a_img_raw.payload.rgba[0, 0, 0]), 255)
+        self.assertEqual(int(a_img_raw.payload.rgba[0, 0, 3]), 128)
         self.assertEqual(int(a_img_raw.payload.rgba[-1, 0, 2]), 255)
         self.assertEqual(int(a_img_flip.payload.rgba[0, 0, 2]), 255)
         self.assertEqual(int(a_img_flip.payload.rgba[-1, 0, 0]), 255)
+        self.assertEqual(int(a_img_flip.payload.rgba[-1, 0, 3]), 128)
 
         # 3. PLY (ASCII / Binary LE / Binary BE)
         for fmt in ("ascii", "binary_little_endian", "binary_big_endian"):
@@ -365,6 +369,7 @@ class TestM12Assets(unittest.TestCase):
         # GLB 内嵌纹理默认 flip_v=False：顶行保持红色
         tex = a_glb_y.payload.submeshes[0].texture
         self.assertEqual(int(tex[0, 0, 0]), 255)
+        self.assertEqual(int(tex[0, 0, 3]), 128)
 
         a_glb_z = read_asset(glb_path, ReadOptions(target_up="z_up"))
         self.assertEqual(a_glb_z.current_up, AxisUp.Z_UP.value)
@@ -526,7 +531,10 @@ class TestM12Assets(unittest.TestCase):
             rgba_flip, _ = _decode_image_bytes(png_bytes, flip_v=True)
         self.assertTrue(has_alpha)
         self.assertEqual(int(rgba_raw[0, 0, 0]), 255)
+        self.assertEqual(int(rgba_raw[0, 0, 3]), 128)
         self.assertEqual(int(rgba_flip[0, 0, 2]), 255)
+        self.assertEqual(int(rgba_flip[-1, 0, 0]), 255)
+        self.assertEqual(int(rgba_flip[-1, 0, 3]), 128)
 
     def test_06_custom_reader_registration_and_duplicate_errors(self):
         # 独立注册表：测试重复键、重复扩展名、replace、异常翻译
