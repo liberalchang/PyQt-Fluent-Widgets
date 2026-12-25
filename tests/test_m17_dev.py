@@ -396,6 +396,80 @@ class TestM17PropertyEditor(unittest.TestCase):
             win.deleteLater()
             _flush()
 
+    def test_gallery_property_panel_lazy_init_when_hidden(self):
+        win = LiberGalleryWindow(initialEntryId="number-box")
+        win.show()
+        _flush()
+        try:
+            # Default tab is "代码": heavy PropertyGrid & FluentForm MUST NOT be created yet
+            self.assertIsNone(win.propertyPanel._property_grid)
+            self.assertIsNone(win.propertyPanel._note_form)
+            self.assertTrue(win.propertyPanel._grid_dirty)
+            self.assertIn("NumberBox", win.propertyPanel.currentSnippet())
+
+            # Switching between editable entries while hidden stays lazy
+            self.assertTrue(win.selectEntry("fluent-data-grid"))
+            _flush()
+            self.assertIsNone(win.propertyPanel._property_grid)
+            self.assertIn("FluentDataGrid", win.propertyPanel.currentSnippet())
+            self.assertTrue(win.selectEntry("number-box"))
+            _flush()
+            self.assertIsNone(win.propertyPanel._property_grid)
+
+            # Programmatic edits work while hidden and stay synced on preview/code/copy
+            self.assertTrue(win.propertyPanel.setPropertyValue("value", 66.0))
+            nb_hidden = win.currentPreview().findChild(NumberBox)
+            self.assertIsNotNone(nb_hidden)
+            self.assertAlmostEqual(nb_hidden.value(), 66.0)
+            self.assertIn("value=66.0", win.propertyPanel.currentSnippet())
+            self.assertIn("value=66.0", win.codeView.toPlainText())
+            self.assertIsNone(win.propertyPanel._property_grid)
+
+            # Switch away and back while STILL hidden -> edited value restored to live preview & code
+            self.assertTrue(win.selectEntry("fluent-data-grid"))
+            _flush()
+            self.assertTrue(win.selectEntry("number-box"))
+            _flush()
+            self.assertIsNone(win.propertyPanel._property_grid)
+            nb_restored = win.currentPreview().findChild(NumberBox)
+            self.assertIsNotNone(nb_restored)
+            self.assertAlmostEqual(nb_restored.value(), 66.0)
+            self.assertIn("value=66.0", win.codeView.toPlainText())
+
+            # First time opening "属性" tab builds editors and displays preserved value
+            win.detailTabs.setCurrentWidget(win.propertyPanel)
+            _flush()
+            self.assertIsNotNone(win.propertyPanel._property_grid)
+            self.assertIsNotNone(win.propertyPanel._note_form)
+            self.assertFalse(win.propertyPanel._grid_dirty)
+            self.assertAlmostEqual(win.propertyPanel.propertyGrid.value("value"), 66.0)
+
+            # Leave "属性" tab, switch to fluent-data-grid, edit checkable=False while hidden,
+            # return to number-box then back to fluent-data-grid and open "属性" tab
+            win.detailTabs.setCurrentWidget(win.codeView)
+            _flush()
+            self.assertTrue(win.selectEntry("fluent-data-grid"))
+            _flush()
+            self.assertTrue(win.propertyPanel._grid_dirty)
+            self.assertTrue(win.propertyPanel.setPropertyValue("checkable", False))
+            self.assertTrue(win.selectEntry("number-box"))
+            _flush()
+            self.assertTrue(win.selectEntry("fluent-data-grid"))
+            _flush()
+            grid_restored = win.currentPreview().findChild(FluentDataGrid)
+            self.assertIsNotNone(grid_restored)
+            self.assertFalse(grid_restored.sourceModel().isCheckable())
+            win.detailTabs.setCurrentWidget(win.propertyPanel)
+            _flush()
+            self.assertFalse(win.propertyPanel._grid_dirty)
+            self.assertFalse(win.propertyPanel.propertyGrid.value("checkable"))
+            self.assertAlmostEqual(win.propertyPanel.currentValues()["checkable"], False)
+        finally:
+            win.cleanup()
+            win.close()
+            win.deleteLater()
+            _flush()
+
 
 class TestM17TemplatesAndExamples(unittest.TestCase):
     def test_scaffold_all_templates_chinese_space_path_and_conflict_abort(self):
