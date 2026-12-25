@@ -25,6 +25,25 @@ from typing import Any, Dict, List, Optional
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
+MEASUREMENT_POLICY: Dict[str, Any] = {
+    "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+    "deferred_delete_flush_points": [
+        "after_first_button_delete_later",
+        "before_page_switch_complete",
+        "after_window_close_before_gc",
+    ],
+    "working_set_metric": "windows_working_set_size_mib" if sys.platform == "win32" else "unsupported",
+    "symmetric_for_baseline": True,
+}
+
+
+def _flush_events(app, core_app_cls, event_cls) -> None:
+    """Flush normal and DeferredDelete events symmetrically for baseline and candidate."""
+    app.processEvents()
+    core_app_cls.sendPostedEvents(None, event_cls.Type.DeferredDelete)
+    app.processEvents()
+    core_app_cls.sendPostedEvents(None, event_cls.Type.DeferredDelete)
+
 
 def _process_working_set_bytes() -> Optional[int]:
     """Return current process working set in bytes on Windows, else None."""
@@ -118,7 +137,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     if args.disable_svg_cache and hasattr(_icon_mod, "setSvgCacheEnabled"):
         _icon_mod.setSvgCacheEnabled(False)
 
-    from PySide6.QtCore import QCoreApplication, Qt, qVersion
+    from PySide6.QtCore import QCoreApplication, QEvent, Qt, qVersion
     from PySide6.QtGui import QImage, QPainter, QPixmap
     from PySide6.QtWidgets import QApplication
 
@@ -135,7 +154,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     first_button_ms = (tb1 - tb0) * 1000.0
     btn.close()
     btn.deleteLater()
-    app.processEvents()
+    _flush_events(app, QCoreApplication, QEvent)
 
     # First SVG icon render cost
     ts0 = time.perf_counter()
@@ -215,7 +234,7 @@ def _run_worker(args: argparse.Namespace) -> int:
             win.selectEntry(eid)
             app.processEvents()
             _ = win.grab()
-            app.processEvents()
+            _flush_events(app, QCoreApplication, QEvent)
             tp1 = time.perf_counter()
             page_times[eid].append((tp1 - tp0) * 1000.0)
 
@@ -250,9 +269,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     # Window close / cleanup timing
     tcl0 = time.perf_counter()
     win.close()
-    app.processEvents()
-    QCoreApplication.sendPostedEvents(None, 0)
-    app.processEvents()
+    _flush_events(app, QCoreApplication, QEvent)
     gc.collect()
     tcl1 = time.perf_counter()
     close_ms = (tcl1 - tcl0) * 1000.0
@@ -308,6 +325,7 @@ def _run_worker(args: argparse.Namespace) -> int:
             "svg": svg_stats,
         },
         "lifecycle_stats": lifecycle_stats,
+        "measurement_policy": MEASUREMENT_POLICY,
     }
     print(json.dumps(sample, ensure_ascii=False))
     return 0
@@ -531,6 +549,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "samples_per_group": args.samples,
         "theme_switches": args.theme_switches,
         "page_rounds": args.page_rounds,
+        "measurement_policy": MEASUREMENT_POLICY,
         "groups": {
             name: {
                 "path": str(path),

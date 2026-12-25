@@ -94,10 +94,24 @@ class TestM11BenchmarkScript(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
             self.assertTrue(out.exists())
             data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertIn("measurement_policy", data)
+            policy = data["measurement_policy"]
+            self.assertIn("DeferredDelete", policy["event_flush"])
+            self.assertTrue(policy["symmetric_for_baseline"])
+            self.assertEqual(
+                policy["deferred_delete_flush_points"],
+                [
+                    "after_first_button_delete_later",
+                    "before_page_switch_complete",
+                    "after_window_close_before_gc",
+                ],
+            )
             self.assertIn("groups", data)
             self.assertIn("smoke", data["groups"])
             grp = data["groups"]["smoke"]
             self.assertEqual(grp["summary"]["sample_count"], 1)
+            self.assertIn("measurement_policy", grp["samples"][0])
+            self.assertEqual(grp["samples"][0]["measurement_policy"], policy)
             loaded = grp["summary"]["loaded_after_base_import"]
             self.assertFalse(loaded["numpy"])
             self.assertFalse(loaded["PIL"])
