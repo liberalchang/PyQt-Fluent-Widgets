@@ -1,56 +1,224 @@
 # coding:utf-8
+import importlib.util
+import sys
+import threading
 import warnings
-from  typing import Union
+from typing import Callable, Optional, Tuple, Union
 
-from PySide6.QtCore import Qt, QThread, Signal, QRect, QSize
+from PySide6.QtCore import Qt, QThread, Signal, SIGNAL, QRect, QSize
 from PySide6.QtGui import QBrush, QColor, QImage, QPainter, QPixmap, QPainterPath
 from PySide6.QtWidgets import QLabel, QApplication, QWidget
 
 from ...common.screen import getCurrentScreen
 
-try:
-    from ...common.image_utils import gaussianBlur
+_INSTALL_HINT = "pip install PySide6-Fluent-Widgets-Liber[full]"
+_BLUR_DEPS = ("numpy", "PIL", "scipy")
 
-    isAcrylicAvailable = True
-except ImportError as e:  # noqa: F841
-    isAcrylicAvailable = False
+_blur_lock = threading.Lock()
+_blur_resolved = False
+_blur_impl: Optional[Callable] = None
+_blur_image_impl: Optional[Callable] = None
+_blur_error: Optional[BaseException] = None
+_blur_error_kind: Optional[str] = None  # "missing" | "init_error"
 
-    def gaussianBlur(imagePath, blurRadius=18, brightFactor=1, blurPicSize=None):
-        return QPixmap(imagePath)
+
+def _spec_available(module_name: str) -> bool:
+    """Lightweight check whether a module appears importable without executing it."""
+    if module_name in sys.modules:
+        return sys.modules[module_name] is not None
+    try:
+        return importlib.util.find_spec(module_name) is not None
+    except (ImportError, ValueError, AttributeError):
+        return False
+
+
+def _probe_acrylic_availability() -> bool:
+    """Probe blur dependency availability without importing numpy/PIL/scipy."""
+    if not _spec_available(f"{__package__.rsplit('.', 2)[0]}.common.image_utils"):
+        return False
+    return all(_spec_available(dep) for dep in _BLUR_DEPS)
+
+
+def _fallback_gaussian_blur(imagePath, blurRadius=18, brightFactor=1, blurPicSize=None):
+    if isinstance(imagePath, QPixmap):
+        return imagePath
+    if isinstance(imagePath, QImage):
+        return QPixmap.fromImage(imagePath)
+    return QPixmap(imagePath)
+
+
+def _fallback_gaussian_blur_image(imagePath, blurRadius=18, brightFactor=1, blurPicSize=None):
+    if isinstance(imagePath, QImage):
+        return imagePath.copy()
+    if isinstance(imagePath, QPixmap):
+        return imagePath.toImage()
+    return QImage(imagePath)
+
+
+def _resolve_blur_backend() -> Tuple[Optional[Callable], Optional[Callable]]:
+    """Thread-safe one-time lazy resolution of image_utils blur functions."""
+    global _blur_resolved, _blur_impl, _blur_image_impl, _blur_error, _blur_error_kind
+    global isAcrylicAvailable
+
+    if _blur_resolved:
+        return _blur_impl, _blur_image_impl
+
+    with _blur_lock:
+        if _blur_resolved:
+            return _blur_impl, _blur_image_impl
+        try:
+            from ...common import image_utils
+            # Eagerly verify the blur backend imports cleanly on first real use
+            # so initialization errors are recorded accurately instead of misreported.
+            image_utils._import_pillow_image()
+            image_utils._import_gaussian_backend()
+            _blur_impl = image_utils.gaussianBlur
+            _blur_image_impl = image_utils._gaussianBlurImage
+            _blur_error = None
+            _blur_error_kind = None
+            isAcrylicAvailable = True
+        except ModuleNotFoundError as exc:
+            _blur_impl = None
+            _blur_image_impl = None
+            _blur_error = exc
+            missing = getattr(exc, "name", "") or ""
+            is_dep_missing = (
+                missing in ("numpy", "PIL", "scipy", "colorthief")
+                or missing.startswith(("numpy.", "PIL.", "scipy."))
+                or missing.endswith(".image_utils")
+            )
+            _blur_error_kind = "missing" if is_dep_missing else "init_error"
+            isAcrylicAvailable = False
+        except ImportError as exc:
+            _blur_impl = None
+            _blur_image_impl = None
+            _blur_error = exc
+            _blur_error_kind = "missing"
+            isAcrylicAvailable = False
+        except Exception as exc:
+            _blur_impl = None
+            _blur_image_impl = None
+            _blur_error = exc
+            _blur_error_kind = "init_error"
+            isAcrylicAvailable = False
+        finally:
+            _blur_resolved = True
+
+    return _blur_impl, _blur_image_impl
+
+
+def _reset_acrylic_lazy_state_for_tests():
+    """Reset cached lazy resolution state (intended for tests only)."""
+    global _blur_resolved, _blur_impl, _blur_image_impl, _blur_error, _blur_error_kind
+    global isAcrylicAvailable
+    with _blur_lock:
+        _blur_resolved = False
+        _blur_impl = None
+        _blur_image_impl = None
+        _blur_error = None
+        _blur_error_kind = None
+        isAcrylicAvailable = _probe_acrylic_availability()
+
+
+def getAcrylicLoadError() -> Optional[BaseException]:
+    """Return the recorded error if lazy initialization of the blur backend failed."""
+    return _blur_error
+
+
+def gaussianBlur(imagePath, blurRadius=18, brightFactor=1, blurPicSize=None):
+    """Blur image lazily, degrading to the original image if optional deps are unavailable."""
+    impl, _ = _resolve_blur_backend()
+    if impl is None:
+        return _fallback_gaussian_blur(imagePath, blurRadius, brightFactor, blurPicSize)
+    return impl(imagePath, blurRadius, brightFactor, blurPicSize)
+
+
+def _gaussianBlurImage(imagePath, blurRadius=18, brightFactor=1, blurPicSize=None) -> QImage:
+    """Thread-safe QImage variant used by BlurCoverThread."""
+    _, img_impl = _resolve_blur_backend()
+    if img_impl is None:
+        return _fallback_gaussian_blur_image(imagePath, blurRadius, brightFactor, blurPicSize)
+    return img_impl(imagePath, blurRadius, brightFactor, blurPicSize)
+
+
+# Lightweight availability flag evaluated without importing numpy/PIL/scipy.
+isAcrylicAvailable = _probe_acrylic_availability()
 
 
 def checkAcrylicAvailability():
-    if not isAcrylicAvailable:
-        warnings.warn(
-            'Acrylic is not supported in current qfluentwidgets, use `pip install PySide6-Fluent-Widgets[full]` to enable it.')
+    available = isAcrylicAvailable if not _blur_resolved else (_blur_impl is not None)
+    if not available:
+        if _blur_resolved and _blur_error_kind == "init_error" and _blur_error is not None:
+            warnings.warn(
+                f"Acrylic blur backend failed to initialize: {type(_blur_error).__name__}: {_blur_error}"
+            )
+        else:
+            detail = f" ({_blur_error})" if (_blur_resolved and _blur_error is not None) else ""
+            warnings.warn(
+                f"Acrylic is not supported in current qfluentwidgets{detail}, use `{_INSTALL_HINT}` to enable it."
+            )
 
-    return isAcrylicAvailable
+    return available
 
 
 class BlurCoverThread(QThread):
     """ Blur album cover thread """
 
     blurFinished = Signal(QPixmap)
+    blurImageReady = Signal(int, QImage)
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._state_lock = threading.Lock()
+        self._generation = 0
+        self._pending = None
         self.imagePath = ""
         self.blurRadius = 7
         self.maxSize = None
 
     def run(self):
-        if not self.imagePath:
-            return
+        while True:
+            with self._state_lock:
+                req = self._pending
+                if req is None:
+                    return
+                self._pending = None
+                gen, image_path, blur_radius, max_size = req
 
-        pixmap = gaussianBlur(
-            self.imagePath, self.blurRadius, 0.85, self.maxSize)
-        self.blurFinished.emit(pixmap)
+            if not image_path:
+                continue
+
+            qimg = _gaussianBlurImage(image_path, blur_radius, 0.85, max_size)
+
+            with self._state_lock:
+                is_latest = (gen == self._generation)
+
+            if is_latest:
+                self.blurImageReady.emit(gen, qimg)
+                if self.receivers(SIGNAL("blurFinished(QPixmap)")) > 0:
+                    self.blurFinished.emit(QPixmap.fromImage(qimg))
 
     def blur(self, imagePath: str, blurRadius=6, maxSize: tuple = (450, 450)):
-        self.imagePath = imagePath
-        self.blurRadius = blurRadius
-        self.maxSize = maxSize or self.maxSize
-        self.start()
+        with self._state_lock:
+            self._generation += 1
+            gen = self._generation
+            self.imagePath = image_path
+            self.blurRadius = blurRadius
+            self.maxSize = maxSize or self.maxSize
+            self._pending = (gen, self.imagePath, self.blurRadius, self.maxSize)
+
+        if not self.isRunning():
+            self.start()
+        return gen
+
+    def cancel(self):
+        with self._state_lock:
+            self._generation += 1
+            self._pending = None
+
+    def currentGeneration(self) -> int:
+        with self._state_lock:
+            return self._generation
 
 
 class AcrylicTextureLabel(QLabel):
@@ -132,13 +300,30 @@ class AcrylicLabel(QLabel):
         self.blurPixmap = QPixmap()
         self.blurRadius = blurRadius
         self.maxBlurSize = maxBlurSize
+        self._blur_generation = 0
+        self._destroyed = False
         self.acrylicTextureLabel = AcrylicTextureLabel(
             tintColor, luminosityColor, parent=self)
         self.blurThread = BlurCoverThread(self)
-        self.blurThread.blurFinished.connect(self.__onBlurFinished)
+        self.blurThread.blurImageReady.connect(self.__onBlurImageReady)
+        self.destroyed.connect(self.__onDestroyed)
+
+    def __onDestroyed(self):
+        self._destroyed = True
+        self.blurThread.cancel()
+
+    def __onBlurImageReady(self, generation: int, image: QImage):
+        """Convert worker QImage to QPixmap on the GUI thread, ignoring stale results."""
+        if self._destroyed or generation != self._blur_generation:
+            return
+        self.blurPixmap = QPixmap.fromImage(image)
+        self.setPixmap(self.blurPixmap)
+        self.adjustSize()
 
     def __onBlurFinished(self, blurPixmap: QPixmap):
-        """ blur finished slot """
+        """ blur finished slot (kept for compatibility) """
+        if self._destroyed:
+            return
         self.blurPixmap = blurPixmap
         self.setPixmap(self.blurPixmap)
         self.adjustSize()
@@ -146,7 +331,9 @@ class AcrylicLabel(QLabel):
     def setImage(self, imagePath: str):
         """ set the image to be blurred """
         self.imagePath = imagePath
-        self.blurThread.blur(imagePath, self.blurRadius, self.maxBlurSize)
+        self._blur_generation = self.blurThread.blur(
+            imagePath, self.blurRadius, self.maxBlurSize
+        )
 
     def setTintColor(self, color: QColor):
         self.acrylicTextureLabel.setTintColor(color)
@@ -193,7 +380,7 @@ class AcrylicBrush:
         self.device.update()
 
     def isAvailable(self):
-        return isAcrylicAvailable
+        return isAcrylicAvailable if not _blur_resolved else (_blur_impl is not None)
 
     def grabImage(self, rect: QRect):
         """ grab image from screen
