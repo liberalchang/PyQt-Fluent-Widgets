@@ -1151,6 +1151,157 @@ class TestM13ThemeSystem(unittest.TestCase):
         w.close()
         w.deleteLater()
 
+    # ------------------------------------------------------------------
+    # 15. UI feedback fixes: Fluent SpinBox/ScrollArea/ComboBox/Menu,
+    #     real window material contract & fallback, demo example clarity
+    # ------------------------------------------------------------------
+    def test_ui_feedback_fixes_fluent_controls_material_and_demo_clarity(self):
+        from unittest import mock
+
+        from qfluentwidgets.common.theme_a11y import (
+            WindowMaterialApplyResult,
+            apply_window_material_effect,
+        )
+        from qfluentwidgets.components.theme_designer.editors import ConflictResolveDialog
+        from qfluentwidgets.common.theme_draft import DraftConflict
+        from qfluentwidgets.components.widgets.button import DropDownPushButton
+        from qfluentwidgets.components.widgets.combo_box import ComboBox
+        from qfluentwidgets.components.widgets.menu import RoundMenu
+        from qfluentwidgets.components.widgets.scroll_area import ScrollArea
+        from qfluentwidgets.components.widgets.spin_box import SpinBox
+
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        _flush_events()
+
+        # (1) All numeric spin boxes are Fluent SpinBox with proper step/range & buttons
+        metric_spin = w._metric_rows["metrics.tableRowHeight"][1]["spin"]
+        motion_spin = w._motion_rows["motionMs.PRESS"][1]["spin"]
+        for sp in (metric_spin, motion_spin):
+            self.assertIsInstance(sp, SpinBox)
+            self.assertTrue(hasattr(sp, "upButton") and hasattr(sp, "downButton"))
+        old_val = metric_spin.value()
+        metric_spin.stepUp()
+        self.assertEqual(metric_spin.value(), min(old_val + 1, metric_spin.maximum()))
+        metric_spin.stepDown()
+        self.assertEqual(metric_spin.value(), old_val)
+        self.assertGreaterEqual(motion_spin.maximum(), 5000)
+
+        # Survives host theme switch cleanly
+        setTheme(Theme.DARK, save=False)
+        _flush_events()
+        self.assertIsInstance(metric_spin, SpinBox)
+        setTheme(Theme.LIGHT, save=False)
+        _flush_events()
+
+        # (3) All scroll areas are Fluent ScrollArea (including specimen panel & tab strip)
+        self.assertIsInstance(w.tabScroll, ScrollArea)
+        for cid, sc in w._cat_scrolls.items():
+            self.assertIsInstance(sc, ScrollArea, f"Category {cid} is not Fluent ScrollArea")
+            self.assertTrue(hasattr(sc, "scrollDelagate"))
+        self.assertIsInstance(w.specimenPanel, ScrollArea)
+        self.assertTrue(hasattr(w.specimenPanel, "scrollDelagate"))
+        # Scroll API compatibility preserved
+        w.selectCategory("metrics")
+        msc = w._cat_scrolls["metrics"]
+        msc.verticalScrollBar().setValue(60)
+        self.assertGreaterEqual(msc.verticalScrollBar().value(), 0)
+
+        # (4) Preview mode ComboBox & More DropDownPushButton/RoundMenu are Fluent controls
+        self.assertIsInstance(w.previewModeCombo, ComboBox)
+        self.assertEqual(w.previewModeCombo.itemData(0), "follow")
+        self.assertEqual(w.previewModeCombo.itemData(1), "light")
+        self.assertEqual(w.previewModeCombo.itemData(2), "dark")
+        w.previewModeCombo.setCurrentIndex(2)
+        _flush_events()
+        self.assertEqual(w._effective_preview_theme(), Theme.DARK)
+        w.previewModeCombo.setCurrentIndex(0)
+        _flush_events()
+
+        self.assertIsInstance(w.moreMenuBtn, DropDownPushButton)
+        self.assertIsInstance(w.moreMenuBtn.menu(), RoundMenu)
+        action_texts = [a.text() for a in w.moreMenuBtn.menu().actions()]
+        self.assertTrue(any("导入" in t for t in action_texts))
+        self.assertTrue(any("导出" in t for t in action_texts))
+
+        # ConflictResolveDialog combo is Fluent ComboBox
+        cdlg = ConflictResolveDialog(
+            [DraftConflict("metrics.spacing", "间距", "8", "10", "12")],
+            preserved_count=1,
+            parent=w,
+        )
+        self.assertEqual(len(cdlg._combos), 1)
+        self.assertIsInstance(cdlg._combos[0][1], ComboBox)
+        self.assertEqual(cdlg.choices()["metrics.spacing"], "draft")
+        cdlg._combos[0][1].setCurrentIndex(1)
+        self.assertEqual(cdlg.choices()["metrics.spacing"], "external")
+        cdlg.reject()
+        cdlg.deleteLater()
+
+        # (2) Window material: offscreen honest fallback + mocked native enable & cancel restore
+        res_off = apply_window_material_effect(w, MaterialMode.MICA, is_dark=False)
+        self.assertEqual(res_off.requested, MaterialMode.MICA)
+        self.assertEqual(res_off.effective, MaterialMode.SOLID)
+        self.assertFalse(res_off.appliedToWindow)
+        self.assertEqual(res_off.backend, "fallback")
+
+        calls = []
+
+        def _fake_apply(widget, mode, *, is_dark=False, **_kw):
+            calls.append((mode, is_dark))
+            if mode in (MaterialMode.MICA, MaterialMode.ACRYLIC):
+                return WindowMaterialApplyResult(
+                    requested=mode,
+                    effective=mode,
+                    appliedToWindow=True,
+                    backend="dwm-systembackdrop",
+                    note=f"已启用原生 {mode.value}",
+                )
+            return WindowMaterialApplyResult(
+                requested=mode,
+                effective=mode,
+                appliedToWindow=False,
+                backend="solid",
+                note="使用标准实色分层背景",
+            )
+
+        with mock.patch(
+            "qfluentwidgets.components.theme_designer.designer_window.apply_window_material_effect",
+            side_effect=_fake_apply,
+        ), mock.patch(
+            "qfluentwidgets.components.theme_designer.designer_window.restore_window_material_effect",
+            side_effect=lambda widget, prev, *, is_dark=False: _fake_apply(widget, prev, is_dark=is_dark),
+        ):
+            w._set_material(MaterialMode.MICA.value)
+            _flush_events()
+            self.assertEqual(calls[-1][0], MaterialMode.MICA)
+            self.assertTrue(w._backdrop_translucent)
+            self.assertIn("已作用于当前窗口", w.materialStatusLabel.text())
+
+            w._set_material(MaterialMode.ACRYLIC.value)
+            _flush_events()
+            self.assertEqual(calls[-1][0], MaterialMode.ACRYLIC)
+            self.assertTrue(w._backdrop_translucent)
+
+            # Cancel restores pre-open SOLID material
+            w.cancel()
+            _flush_events()
+            self.assertEqual(calls[-1][0], MaterialMode.SOLID)
+            self.assertFalse(w._backdrop_translucent)
+
+        # (5) Preview example explicitly marked as simulated demo, non-writing
+        self.assertIn("预览示例", w.specimenPanel.bizTitleLabel.text())
+        self.assertEqual(w.specimenPanel.bizDemoBadge.text(), "仅演示")
+        self.assertIn("模拟示例", w.specimenPanel.bizDemoNoticeLabel.text())
+        self.assertIn("不会读写", w.specimenPanel.bizDemoNoticeLabel.text())
+        self.assertIn("不会写入文件", w.specimenPanel.bizSaveBtn.toolTip())
+        self.assertIn("不会创建真实项目", w.specimenPanel.bizCreateBtn.toolTip())
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
 
 if __name__ == "__main__":
     unittest.main()
