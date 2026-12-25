@@ -13,27 +13,22 @@ from typing import Callable, Dict, List, Optional, Tuple
 import weakref
 
 from PySide6.QtCore import QEvent, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QKeySequence, QShortcut
+from PySide6.QtGui import QColor, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
     QColorDialog,
-    QComboBox,
     QDialog,
     QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QMenu,
     QMessageBox,
     QPushButton,
-    QScrollArea,
-    QSpinBox,
     QSlider,
     QSplitter,
     QStackedWidget,
-    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -49,11 +44,15 @@ from ...common.design_tokens import (
     designTokens,
     semanticColor,
 )
+from ...common.icon import Action, FluentIcon
 from ...common.theme_a11y import (
+    WindowMaterialApplyResult,
+    apply_window_material_effect,
     audit_theme_contrast,
     detect_material_support,
     dpi_scale_snapshot,
     resolve_effective_material,
+    restore_window_material_effect,
 )
 from ...common.theme_draft import (
     BASIC_CONFIG_FIELDS,
@@ -78,6 +77,11 @@ from ...common.theme_draft import (
     save_draft_json,
     validate_draft,
 )
+from ..widgets.button import DropDownPushButton
+from ..widgets.combo_box import ComboBox
+from ..widgets.menu import RoundMenu
+from ..widgets.scroll_area import ScrollArea
+from ..widgets.spin_box import SpinBox
 from .catalog import (
     BASE_THEME_LABELS,
     CATALOG_BY_PATH,
@@ -335,6 +339,10 @@ class ThemeDesignerWidget(QWidget):
         self._on_applied = onApplied
         self._custom_preview = customPreview
         self._initial_global_snapshot = designTokens.snapshotGlobal()
+        self._initial_window_material: MaterialMode = designTokens.materialMode()
+        self._material_apply_result: Optional[WindowMaterialApplyResult] = None
+        self._applied_window_material: Optional[MaterialMode] = None
+        self._backdrop_translucent: bool = False
         initial_draft = draft_from_current(name="当前主题草稿", includeGlobals=True)
         self._base_draft = initial_draft.copy()
         self._history = DraftHistory(initial_draft)
@@ -441,13 +449,15 @@ class ThemeDesignerWidget(QWidget):
         self.exportBtn.clicked.connect(self._on_export_clicked)
         tb.addWidget(self.exportBtn)
 
-        self.moreMenuBtn = QToolButton(top_bar)
-        self.moreMenuBtn.setText("更多")
-        self.moreMenuBtn.setPopupMode(QToolButton.InstantPopup)
+        self.moreMenuBtn = DropDownPushButton("更多", top_bar)
         self.moreMenuBtn.setAccessibleName("更多文件操作")
-        more_menu = QMenu(self.moreMenuBtn)
-        more_menu.addAction("导入主题…", self._on_import_clicked)
-        more_menu.addAction("导出草稿…", self._on_export_clicked)
+        more_menu = RoundMenu(parent=self.moreMenuBtn)
+        import_act = Action(FluentIcon.FOLDER_ADD, "导入主题…", more_menu)
+        import_act.triggered.connect(self._on_import_clicked)
+        export_act = Action(FluentIcon.SAVE, "导出草稿…", more_menu)
+        export_act.triggered.connect(self._on_export_clicked)
+        more_menu.addAction(import_act)
+        more_menu.addAction(export_act)
         self.moreMenuBtn.setMenu(more_menu)
         self.moreMenuBtn.hide()
         tb.addWidget(self.moreMenuBtn)
@@ -484,12 +494,12 @@ class ThemeDesignerWidget(QWidget):
         ll.addLayout(search_row)
 
         # Category tab bar (scrollable horizontally for tight widths)
-        self.tabScroll = QScrollArea(self.leftPane)
+        self.tabScroll = ScrollArea(self.leftPane)
         self.tabScroll.setWidgetResizable(True)
         self.tabScroll.setFrameShape(QFrame.NoFrame)
         self.tabScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.tabScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.tabScroll.setFixedHeight(38)
+        self.tabScroll.setFixedHeight(40)
         tab_host = QWidget(self.tabScroll)
         tab_l = QHBoxLayout(tab_host)
         tab_l.setContentsMargins(0, 0, 0, 0)
@@ -512,7 +522,7 @@ class ThemeDesignerWidget(QWidget):
 
         # Category content stack + search results page
         self.leftStack = QStackedWidget(self.leftPane)
-        self._cat_scrolls: Dict[str, QScrollArea] = {}
+        self._cat_scrolls: Dict[str, ScrollArea] = {}
 
         # Page 0: 常用
         self._common_scroll = self._build_common_page()
@@ -585,11 +595,12 @@ class ThemeDesignerWidget(QWidget):
 
         ph.addStretch(1)
 
-        self.previewModeCombo = QComboBox(self.rightPane)
+        self.previewModeCombo = ComboBox(self.rightPane)
         self.previewModeCombo.setAccessibleName("选择预览明暗模式（不影响草稿）")
-        self.previewModeCombo.addItem("跟随草稿", "follow")
-        self.previewModeCombo.addItem("仅看浅色", "light")
-        self.previewModeCombo.addItem("仅看深色", "dark")
+        self.previewModeCombo.setMinimumWidth(116)
+        self.previewModeCombo.addItem("跟随草稿", userData="follow")
+        self.previewModeCombo.addItem("仅看浅色", userData="light")
+        self.previewModeCombo.addItem("仅看深色", userData="dark")
         self.previewModeCombo.currentIndexChanged.connect(self._on_preview_mode_changed)
         ph.addWidget(self.previewModeCombo)
 
@@ -828,19 +839,19 @@ class ThemeDesignerWidget(QWidget):
     # ------------------------------------------------------------------
     # Build left category pages
     # ------------------------------------------------------------------
-    def _wrap_scroll(self) -> Tuple[QScrollArea, QVBoxLayout, QWidget]:
-        scroll = QScrollArea(self.leftStack)
+    def _wrap_scroll(self) -> Tuple[ScrollArea, QVBoxLayout, QWidget]:
+        scroll = ScrollArea(self.leftStack)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         host = QWidget(scroll)
         layout = QVBoxLayout(host)
-        layout.setContentsMargins(2, 4, 6, 12)
+        layout.setContentsMargins(2, 4, 14, 14)
         layout.setSpacing(8)
         scroll.setWidget(host)
         return scroll, layout, host
 
-    def _build_common_page(self) -> QScrollArea:
+    def _build_common_page(self) -> ScrollArea:
         scroll, layout, host = self._wrap_scroll()
 
         # 外观模式
@@ -973,19 +984,39 @@ class ThemeDesignerWidget(QWidget):
 
         self.materialInlineFrame = QFrame(host)
         self.materialInlineFrame.setStyleSheet(
-            "background: rgba(128,128,128,0.06); border-radius: 6px; padding: 6px;"
+            "background: rgba(128,128,128,0.06); border-radius: 6px;"
         )
         mi_l = QVBoxLayout(self.materialInlineFrame)
-        mi_l.setContentsMargins(10, 8, 10, 8)
+        mi_l.setContentsMargins(8, 8, 8, 8)
         mi_l.setSpacing(6)
         self._material_btns: Dict[str, QPushButton] = {}
         mat_grp = QButtonGroup(self.materialInlineFrame)
         for mode in (MaterialMode.SOLID, MaterialMode.MICA, MaterialMode.ACRYLIC, MaterialMode.HIGH_CONTRAST):
             lbl, desc = MATERIAL_LABELS[mode]
-            b = QPushButton(f"{lbl} — {desc}", self.materialInlineFrame)
+            b = QPushButton("", self.materialInlineFrame)
             b.setCheckable(True)
+            b.setCursor(Qt.PointingHandCursor)
             b.setAccessibleName(f"窗口材质：{lbl}")
-            b.setStyleSheet("text-align: left; padding: 5px 8px;")
+            b.setMinimumHeight(46)
+            bl = QVBoxLayout(b)
+            bl.setContentsMargins(10, 5, 10, 5)
+            bl.setSpacing(1)
+            t_lbl = QLabel(lbl, b)
+            tf = t_lbl.font()
+            tf.setBold(True)
+            t_lbl.setFont(tf)
+            t_lbl.setStyleSheet("border: none; background: transparent;")
+            t_lbl.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+            d_lbl = QLabel(desc, b)
+            d_lbl.setWordWrap(True)
+            d_lbl.setStyleSheet(
+                f"font-size: 11px; color: {self._chrome_pal['muted']}; border: none; background: transparent;"
+            )
+            d_lbl.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+            bl.addWidget(t_lbl)
+            bl.addWidget(d_lbl)
+            b.setProperty("_m13DescLabel", d_lbl)
+            b.setProperty("_m13TitleLabel", t_lbl)
             b.clicked.connect(lambda _c=False, v=mode.value: self._set_material(v))
             mat_grp.addButton(b)
             mi_l.addWidget(b)
@@ -1016,7 +1047,7 @@ class ThemeDesignerWidget(QWidget):
         layout.addStretch(1)
         return scroll
 
-    def _build_colors_page(self) -> QScrollArea:
+    def _build_colors_page(self) -> ScrollArea:
         scroll, layout, host = self._wrap_scroll()
 
         # Shared accent entry inside Colors tab too
@@ -1120,7 +1151,7 @@ class ThemeDesignerWidget(QWidget):
         follow_btn.clicked.connect(lambda _c=False, p=entry.path: self._clear_color_slot_for_path(p, ctx["slot"]))
         return ctx
 
-    def _build_fonts_page(self) -> QScrollArea:
+    def _build_fonts_page(self) -> ScrollArea:
         scroll, layout, host = self._wrap_scroll()
         layout.addWidget(self._section_label("字体与回退顺序", host))
         self.fontStackEditor = FontStackEditor(host)
@@ -1133,7 +1164,7 @@ class ThemeDesignerWidget(QWidget):
         layout.addStretch(1)
         return scroll
 
-    def _build_metrics_page(self) -> QScrollArea:
+    def _build_metrics_page(self) -> ScrollArea:
         scroll, layout, host = self._wrap_scroll()
         by_group: Dict[str, List[SettingEntry]] = {}
         for e in self._catalog:
@@ -1166,9 +1197,10 @@ class ThemeDesignerWidget(QWidget):
         slider = QSlider(Qt.Horizontal, body)
         slider.setRange(lo, slider_hi)
         slider.setAccessibleName(f"{entry.zhName} 滑块")
-        spin = QSpinBox(body)
+        spin = SpinBox(body)
         spin.setRange(lo, hi)
         spin.setSuffix(" px")
+        spin.setMinimumWidth(148)
         spin.setAccessibleName(f"{entry.zhName} 数值输入")
         ctrl_row.addWidget(slider, 1)
         ctrl_row.addWidget(spin)
@@ -1197,7 +1229,7 @@ class ThemeDesignerWidget(QWidget):
         spin.valueChanged.connect(_on_spin)
         return ctx
 
-    def _build_motion_page(self) -> QScrollArea:
+    def _build_motion_page(self) -> ScrollArea:
         scroll, layout, host = self._wrap_scroll()
 
         rm_row = QHBoxLayout()
@@ -1230,10 +1262,10 @@ class ThemeDesignerWidget(QWidget):
 
         num_row = QHBoxLayout()
         num_row.addWidget(QLabel("精确时长：", body))
-        spin = QSpinBox(body)
+        spin = SpinBox(body)
         spin.setRange(lo, hi)
         spin.setSuffix(" ms")
-        spin.setMinimumWidth(96)
+        spin.setMinimumWidth(160)
         spin.setAccessibleName(f"{entry.zhName} 毫秒输入")
         num_row.addWidget(spin)
         note_lbl = QLabel("", body)
@@ -1273,7 +1305,7 @@ class ThemeDesignerWidget(QWidget):
         self.searchResultHeader.setStyleSheet(f"font-size: 12px; color: {self._chrome_pal['muted']};")
         l.addWidget(self.searchResultHeader)
 
-        scroll = QScrollArea(page)
+        scroll = ScrollArea(page)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         self._search_results_host = QWidget(scroll)
@@ -1511,6 +1543,7 @@ class ThemeDesignerWidget(QWidget):
 
         self._base_draft = d.copy()
         self._initial_global_snapshot = designTokens.snapshotGlobal()
+        self._initial_window_material = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
         self._history = DraftHistory(d)
         self._exported_since_last_change = False
         if want_save and not cfg_saved:
@@ -1549,7 +1582,8 @@ class ThemeDesignerWidget(QWidget):
         self.cancel()
 
     def cancel(self) -> None:
-        """Release local preview overrides ONLY — never overwrites external global edits."""
+        """Release local preview overrides & restore pre-open window material."""
+        self._restore_host_window_material()
         designTokens.clearWidgetOverrides(self.previewContainer)
         self.cancelled.emit()
 
@@ -1594,6 +1628,52 @@ class ThemeDesignerWidget(QWidget):
     def _active_preview_draft(self) -> ThemeDraft:
         return self._base_draft if self._comparing_original else self._history.current
 
+    def _format_material_status(self, req_mat: MaterialMode) -> Tuple[MaterialMode, str]:
+        caps = detect_material_support()
+        eff_mat, base_note = resolve_effective_material(req_mat, caps=caps)
+        res = self._material_apply_result
+        req_zh = MATERIAL_LABELS[req_mat][0]
+        eff_zh = MATERIAL_LABELS[eff_mat][0]
+        if res is not None and res.requested == req_mat:
+            if res.appliedToWindow and res.effective in (MaterialMode.MICA, MaterialMode.ACRYLIC):
+                return res.effective, f"{res.note}（已作用于当前窗口，取消或关闭后自动恢复）"
+            if res.effective != req_mat:
+                return res.effective, f"已选{req_zh}，实际回退为{MATERIAL_LABELS[res.effective][0]}：{res.note}"
+            return res.effective, res.note
+        if req_mat != eff_mat:
+            return eff_mat, f"已选{req_zh}，当前系统使用{eff_zh}：{base_note}"
+        return eff_mat, base_note
+
+    def _sync_window_material_preview(self, draft: Optional[ThemeDraft] = None) -> None:
+        """Apply real DWM Mica/Acrylic preview to this designer's top-level window."""
+        if self._cleaned:
+            return
+        d = draft if draft is not None else self._active_preview_draft()
+        req_mat = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
+        is_dark = isDarkThemeMode()
+        res = apply_window_material_effect(self, req_mat, is_dark=is_dark)
+        self._material_apply_result = res
+        self._applied_window_material = res.effective if res.appliedToWindow else res.effective
+        want_translucent = bool(res.appliedToWindow and res.effective in (MaterialMode.MICA, MaterialMode.ACRYLIC))
+        if want_translucent != self._backdrop_translucent:
+            self._backdrop_translucent = want_translucent
+            self.specimenPanel.setHostBackdropTranslucent(want_translucent)
+            self._apply_host_chrome_theme()
+        req_zh = MATERIAL_LABELS[req_mat][0]
+        arrow = "▾" if self.materialInlineFrame.isVisible() else "›"
+        self.commonMaterialValueLabel.setText(f"{req_zh}  {arrow}")
+        _, status_text = self._format_material_status(req_mat)
+        self.materialStatusLabel.setText(status_text)
+
+    def _restore_host_window_material(self) -> None:
+        try:
+            restore_window_material_effect(self, self._initial_window_material, is_dark=isDarkThemeMode())
+        except Exception:
+            pass
+        if self._backdrop_translucent:
+            self._backdrop_translucent = False
+            self.specimenPanel.setHostBackdropTranslucent(False)
+
     def _apply_preview(self) -> None:
         d = self._active_preview_draft()
         issues = validate_draft(self._history.current)
@@ -1606,6 +1686,7 @@ class ThemeDesignerWidget(QWidget):
             )
             eff_theme = self._effective_preview_theme(d)
             self.specimenPanel.setThemeOverride(eff_theme)
+            self._sync_window_material_preview(d)
         self._update_preview_header()
         self._update_inspection_info()
         self._update_narrow_feedback()
@@ -1639,7 +1720,7 @@ class ThemeDesignerWidget(QWidget):
         if self.inspectionDrawer.isVisible():
             caps = detect_material_support()
             req_mat = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
-            eff_mat, note = resolve_effective_material(req_mat, widget=self.previewContainer, caps=caps)
+            eff_mat, note = self._format_material_status(req_mat)
             entry = CATALOG_BY_PATH.get(self._active_entry_path)
             key_info = f"{entry.path} ({entry.zhName})" if entry else self._active_entry_path
             self.inspectionDrawer.updateInfo(
@@ -1787,21 +1868,20 @@ class ThemeDesignerWidget(QWidget):
             self.fontStackEditor.setFamilies(fams)
 
             req_mat = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
-            caps = detect_material_support()
-            eff_mat, note = resolve_effective_material(req_mat, caps=caps)
             req_zh = MATERIAL_LABELS[req_mat][0]
-            eff_zh = MATERIAL_LABELS[eff_mat][0]
             arrow = "▾" if self.materialInlineFrame.isVisible() else "›"
             self.commonMaterialValueLabel.setText(f"{req_zh}  {arrow}")
             for k, btn in self._material_btns.items():
-                btn.setChecked(k == req_mat.value)
-            if req_mat != eff_mat:
-                extra = " · 合成效果需在实际窗口验证" if req_mat in (MaterialMode.MICA, MaterialMode.ACRYLIC) else ""
-                self.materialStatusLabel.setText(f"已选{req_zh}，当前系统使用{eff_zh}。{note}{extra}")
-            elif req_mat in (MaterialMode.MICA, MaterialMode.ACRYLIC):
-                self.materialStatusLabel.setText(f"{note}（合成效果需在实际窗口验证）")
-            else:
-                self.materialStatusLabel.setText(note)
+                checked = (k == req_mat.value)
+                btn.setChecked(checked)
+                t_lbl = btn.property("_m13TitleLabel")
+                if t_lbl is not None:
+                    t_lbl.setStyleSheet(
+                        f"color: {self._chrome_pal['selFg'] if checked else self._chrome_pal['fg']}; "
+                        f"border: none; background: transparent;"
+                    )
+            _, status_text = self._format_material_status(req_mat)
+            self.materialStatusLabel.setText(status_text)
 
             rm = bool(d.reducedMotion)
             self.reducedMotionCheck.setChecked(rm)
@@ -2555,6 +2635,21 @@ class ThemeDesignerWidget(QWidget):
         super().resizeEvent(event)
         self._update_responsive_layout()
 
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        # Re-apply native DWM material after HWND is realized
+        if not self._cleaned:
+            self._sync_window_material_preview()
+
+    def paintEvent(self, event) -> None:
+        if self._backdrop_translucent:
+            painter = QPainter(self)
+            painter.setCompositionMode(QPainter.CompositionMode_Clear)
+            painter.fillRect(self.rect(), Qt.transparent)
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+            painter.end()
+        super().paintEvent(event)
+
     def _apply_host_chrome_theme(self) -> None:
         """Keep designer chrome aligned with the HOST app theme (never the local preview toggle)."""
         if self._cleaned:
@@ -2562,13 +2657,20 @@ class ThemeDesignerWidget(QWidget):
         dark = isDarkThemeMode()
         pal = chrome_palette(dark)
         self._chrome_pal = pal
-        bg = pal["bg"]
-        panel_bg = pal["panelBg"]
+        # If native Mica/Acrylic backdrop is active on the window, use translucent surfaces
+        if self._backdrop_translucent:
+            bg = "transparent"
+            panel_bg = "rgba(39, 39, 39, 170)" if dark else "rgba(255, 255, 255, 172)"
+            btn_bg = "rgba(56, 56, 56, 195)" if dark else "rgba(255, 255, 255, 210)"
+            btn_hover = "rgba(72, 72, 72, 220)" if dark else "rgba(242, 242, 242, 230)"
+        else:
+            bg = pal["bg"]
+            panel_bg = pal["panelBg"]
+            btn_bg = pal["btnBg"]
+            btn_hover = pal["btnHover"]
         fg = pal["fg"]
         muted = pal["muted"]
         border = pal["border"]
-        btn_bg = pal["btnBg"]
-        btn_hover = pal["btnHover"]
         sel_bg = pal["selBg"]
         sel_fg = pal["selFg"]
         sel_border = pal["selBorder"]
@@ -2581,7 +2683,7 @@ class ThemeDesignerWidget(QWidget):
             f"#M13DesignerRightPane {{ background-color: transparent; color: {fg}; }}"
             f"#M13DesignerTopBar QLabel, #M13DesignerBottomBar QLabel, #M13DesignerLeftPane QLabel, "
             f"#M13DesignerRightPane > QLabel, #M13InspectionDrawer QLabel, #M13ChangeListPanel QLabel {{ color: {fg}; }}"
-            f"#M13DesignerTopBar QPushButton, #M13DesignerTopBar QToolButton, "
+            f"#M13DesignerTopBar QPushButton, "
             f"#M13DesignerLeftPane QPushButton, #M13DesignerRightPane > QPushButton, "
             f"#M13DesignerBottomBar QPushButton {{ background-color: {btn_bg}; color: {fg}; border: 1px solid {border}; border-radius: 5px; padding: 4px 10px; }}"
             f"#M13DesignerTopBar QPushButton:hover, #M13DesignerLeftPane QPushButton:hover, "
@@ -2591,12 +2693,10 @@ class ThemeDesignerWidget(QWidget):
             f"#M13DesignerTopBar QPushButton:disabled, #M13DesignerBottomBar QPushButton:disabled {{ color: {muted}; opacity: 0.6; }}"
             f"#M13DesignerLeftPane QLineEdit {{ background-color: {btn_bg}; color: {fg}; border: 1px solid {border}; border-radius: 4px; padding: 4px 8px; }}"
             f"#M13DesignerLeftPane QLineEdit:focus {{ border: 2px solid {sel_border}; }}"
-            f"#M13DesignerLeftPane QSpinBox {{ background-color: {btn_bg}; color: {fg}; border: 1px solid {border}; border-radius: 4px; padding: 2px 6px; }}"
-            f"#M13DesignerTopBar QComboBox, #M13DesignerRightPane > QComboBox {{ background-color: {btn_bg}; color: {fg}; border: 1px solid {border}; border-radius: 4px; padding: 3px 8px; }}"
             f"#M13DesignerLeftPane QCheckBox, #M13DesignerBottomBar QCheckBox, "
             f"#M13ThemeDesignerWidget QCheckBox {{ color: {fg}; spacing: 6px; }}"
             f"#M13ChangeListPanel QTableWidget, #M13InspectionDrawer QTableWidget {{ background-color: {panel_bg}; color: {fg}; border: 1px solid {border}; gridline-color: {border}; }}"
-            f"#M13ChangeListPanel QHeaderView::section, #M13InspectionDrawer QHeaderView::section {{ background-color: {bg}; color: {fg}; border: none; border-bottom: 1px solid {border}; padding: 4px 6px; }}"
+            f"#M13ChangeListPanel QHeaderView::section, #M13InspectionDrawer QHeaderView::section {{ background-color: {pal['bg']}; color: {fg}; border: none; border-bottom: 1px solid {border}; padding: 4px 6px; }}"
         )
         # Ensure checkbox text & indicator remain clearly visible under Windows native style in dark mode
         cb_ind = (
@@ -2619,6 +2719,13 @@ class ThemeDesignerWidget(QWidget):
         self.searchResultHeader.setStyleSheet(muted_css)
         self.commonFontValueLabel.setStyleSheet(f"color: {muted};")
         self.commonMaterialValueLabel.setStyleSheet(f"color: {muted};")
+        for mb in self._material_btns.values():
+            d_lbl = mb.property("_m13DescLabel")
+            t_lbl = mb.property("_m13TitleLabel")
+            if d_lbl is not None:
+                d_lbl.setStyleSheet(f"font-size: 11px; color: {muted}; border: none; background: transparent;")
+            if t_lbl is not None:
+                t_lbl.setStyleSheet(f"color: {sel_fg if mb.isChecked() else fg}; border: none; background: transparent;")
         self.viewCustomMetricsBtn.setStyleSheet(
             f"text-align: left; color: {pal['link']}; font-size: 12px; padding: 2px 0; border: none; background: transparent;"
         )
@@ -2671,6 +2778,10 @@ class ThemeDesignerWidget(QWidget):
         )
         self.accentPicker.setDarkChrome(dark)
         self.colorsAccentPicker.setDarkChrome(dark)
+        # Re-sync DWM window dark/light mode when Mica/Acrylic is active
+        if self._backdrop_translucent and self.isVisible():
+            d_mat = MaterialMode(self._active_preview_draft().materialMode or MaterialMode.SOLID.value)
+            apply_window_material_effect(self, d_mat, is_dark=dark)
         # Re-apply dynamic status label color
         self._update_status_bar(validate_draft(self._history.current))
 
@@ -2691,6 +2802,7 @@ class ThemeDesignerWidget(QWidget):
             return
         self._cleaned = True
         self._disconnect_host_theme_slot()
+        self._restore_host_window_material()
         self.specimenPanel.cleanup()
         designTokens.clearWidgetOverrides(self.previewContainer)
 
@@ -2726,6 +2838,15 @@ class ThemeDesignerDialog(QDialog):
         self.designer.applied.connect(self._on_applied)
         self.designer.cancelled.connect(self._on_cancelled)
         layout.addWidget(self.designer)
+
+    def paintEvent(self, event) -> None:
+        if self.property("_m13NativeBackdropActive"):
+            painter = QPainter(self)
+            painter.setCompositionMode(QPainter.CompositionMode_Clear)
+            painter.fillRect(self.rect(), Qt.transparent)
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+            painter.end()
+        super().paintEvent(event)
 
     def _on_applied(self, _draft) -> None:
         self._applied_once = True

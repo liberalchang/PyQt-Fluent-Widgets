@@ -27,7 +27,6 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QProgressBar,
     QPushButton,
-    QScrollArea,
     QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
@@ -39,6 +38,7 @@ from PySide6.QtWidgets import (
 from ...common.config import Theme
 from ...common.design_tokens import (
     MOTION_DURATIONS,
+    MaterialMode,
     MotionToken,
     SemanticColor,
     colorToQss,
@@ -53,6 +53,8 @@ from ...common.theme_a11y import (
     resolve_effective_material,
 )
 from ...common.theme_qss_adapter import ThemeQssAdapter, build_design_system_qss
+from ..widgets.scroll_area import ScrollArea
+from ..widgets.scroll_bar import SmoothScrollDelegate
 from .catalog import MATERIAL_LABELS, MOTION_LABELS
 
 
@@ -480,7 +482,7 @@ class MotionContextPreview(QFrame):
         self.stopAnimation()
 
 
-class StateSpecimenPanel(QScrollArea):
+class StateSpecimenPanel(ScrollArea):
     """Interactive specimen showcasing the M13 business example page & visual states.
 
     Backwards compatible with M13 tests:
@@ -508,6 +510,7 @@ class StateSpecimenPanel(QScrollArea):
         self._default_state = defaultExampleState if defaultExampleState is not None else "error"
         self._example_state = self._default_state
         self._show_tech_header = showTechnicalHeader
+        self._host_backdrop_translucent = False
         self._motion_runs = 0
         self._motion_callback: Optional[Callable[[], None]] = None
         self._motion_anim: Optional[QPropertyAnimation] = None
@@ -596,7 +599,7 @@ class StateSpecimenPanel(QScrollArea):
         self.surfaceCard.setVisible(self._show_tech_header)
         root.addWidget(self.surfaceCard)
 
-        # ---- Main Business Example Page: 项目管理 ----
+        # ---- Main Business Example Page: 预览示例 · 项目管理（仅演示） ----
         self.businessCard = QFrame(self.canvas)
         self.businessCard.setObjectName("M13BusinessCard")
         self.businessCard.setProperty("m13Role", "surface")
@@ -605,17 +608,32 @@ class StateSpecimenPanel(QScrollArea):
         bc_l.setContentsMargins(14, 10, 14, 10)
         bc_l.setSpacing(7)
 
-        # Header row: title + primary create button
+        # Header row: title + demo badge + primary create button
         page_hdr = QHBoxLayout()
-        self.bizTitleLabel = QLabel("项目管理", self.businessCard)
+        page_hdr.setSpacing(8)
+        self.bizTitleLabel = QLabel("预览示例 · 项目管理", self.businessCard)
         page_hdr.addWidget(self.bizTitleLabel)
+        self.bizDemoBadge = QLabel("仅演示", self.businessCard)
+        self.bizDemoBadge.setProperty("m13Status", "info")
+        self.bizDemoBadge.setToolTip("模拟示例页面：所有数据均为假数据，仅用于预览主题效果")
+        self.bizDemoBadge.setAccessibleName("仅用于演示主题效果")
+        page_hdr.addWidget(self.bizDemoBadge)
         page_hdr.addStretch(1)
         self.bizCreateBtn = QPushButton("＋ 新建", self.businessCard)
-        self.bizCreateBtn.setAccessibleName("示例新建项目按钮")
+        self.bizCreateBtn.setAccessibleName("示例新建项目按钮（仅演示）")
+        self.bizCreateBtn.setToolTip("仅演示主按钮样式，不会创建真实项目或写入文件")
         self.bizCreateBtn.setProperty("m13AccentBtn", True)
         self.bizCreateBtn.clicked.connect(lambda: self._show_demo_toast("演示操作：新建项目（不会写入文件）"))
         page_hdr.addWidget(self.bizCreateBtn)
         bc_l.addLayout(page_hdr)
+
+        self.bizDemoNoticeLabel = QLabel(
+            "以下为模拟示例界面（假数据），仅用于实时预览主题效果；按钮与表格不会读写你的项目或文件。",
+            self.businessCard,
+        )
+        self.bizDemoNoticeLabel.setWordWrap(True)
+        self.bizDemoNoticeLabel.setProperty("m13Role", "secondary")
+        bc_l.addWidget(self.bizDemoNoticeLabel)
 
         # Navigation tabs
         self.navCard = QFrame(self.businessCard)
@@ -671,7 +689,8 @@ class StateSpecimenPanel(QScrollArea):
             tb.setCheckable(checkable)
             tb.setEnabled(enabled)
             tb.setProperty("m13CmdBtn", True)
-            tb.setAccessibleName(f"命令：{label}")
+            tb.setToolTip(f"示例「{label}」按钮：仅演示命令栏外观，不会修改数据")
+            tb.setAccessibleName(f"示例命令：{label}")
             cbf_l.addWidget(tb)
             self.cmdButtons.append(tb)
         cmd_l.addWidget(self.commandBarFrame)
@@ -683,6 +702,7 @@ class StateSpecimenPanel(QScrollArea):
         gl.setContentsMargins(0, 0, 0, 0)
         gl.setSpacing(6)
         self.dataGrid = QTableWidget(4, 4, self.gridCard)
+        self._grid_scroll_delegate = SmoothScrollDelegate(self.dataGrid)
         self.dataGrid.setObjectName("M13SpecimenDataGrid")
         self.dataGrid.setProperty("m13Grid", True)
         self.dataGrid.setAlternatingRowColors(True)
@@ -791,11 +811,13 @@ class StateSpecimenPanel(QScrollArea):
         self.demoToastLabel.setProperty("m13Role", "secondary")
         action_row.addWidget(self.demoToastLabel, 1)
         self.bizCancelBtn = QPushButton("取消", self.businessCard)
-        self.bizCancelBtn.setAccessibleName("示例取消按钮")
+        self.bizCancelBtn.setAccessibleName("示例取消按钮（仅演示）")
+        self.bizCancelBtn.setToolTip("仅演示次要按钮样式，不会撤销或提交设计器草稿")
         self.bizCancelBtn.clicked.connect(lambda: self._show_demo_toast("演示操作：已取消（不影响设计器草稿）"))
         action_row.addWidget(self.bizCancelBtn)
         self.bizSaveBtn = QPushButton("保存修改", self.businessCard)
-        self.bizSaveBtn.setAccessibleName("示例保存修改按钮")
+        self.bizSaveBtn.setAccessibleName("示例保存修改按钮（仅演示）")
+        self.bizSaveBtn.setToolTip("仅演示主按钮样式，不会写入文件或提交设计器")
         self.bizSaveBtn.setProperty("m13AccentBtn", True)
         self.bizSaveBtn.clicked.connect(lambda: self._show_demo_toast("演示操作：已模拟按钮反馈（不写入文件，不提交设计器）"))
         action_row.addWidget(self.bizSaveBtn)
@@ -957,6 +979,20 @@ class StateSpecimenPanel(QScrollArea):
         except RuntimeError:
             pass
 
+    def setHostBackdropTranslucent(self, translucent: bool) -> None:
+        """Let the canvas and surface cards turn semi-transparent when native Mica/Acrylic is active."""
+        flag = bool(translucent)
+        if flag == self._host_backdrop_translucent:
+            return
+        self._host_backdrop_translucent = flag
+        if flag:
+            self.setStyleSheet("#M13StateSpecimenPanel { background: transparent; border: none; }")
+            self.viewport().setStyleSheet("background: transparent;")
+        else:
+            self.setStyleSheet("")
+            self.viewport().setStyleSheet("")
+        self._adapter.refresh()
+
     def _build_qss(self, widget: QWidget) -> str:
         eff_theme = self._theme_override
         accent = colorToQss(semanticColor(SemanticColor.ACCENT, eff_theme, widget))
@@ -964,30 +1000,46 @@ class StateSpecimenPanel(QScrollArea):
         accent_pressed = colorToQss(semanticColor(SemanticColor.ACCENT_PRESSED, eff_theme, widget))
         on_accent = colorToQss(semanticColor(SemanticColor.TEXT_ON_ACCENT, eff_theme, widget))
         focus = colorToQss(semanticColor(SemanticColor.FOCUS_RING, eff_theme, widget))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, eff_theme, widget))
         radius = int(designMetric("controlRadius", widget, 4))
         ring_w = int(designMetric("focusRingWidth", widget, 2))
         overlay_r = int(designMetric("overlayRadius", widget, 8))
         ctrl_h = int(designMetric("controlHeight", widget, 32))
         fams = ",".join(f"'{f.replace(chr(39), '')}'" for f in designTokens.resolveFontFamilies(widget))
+        eff_material, _ = resolve_effective_material(widget=widget)
 
         fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, eff_theme, widget))
         sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, eff_theme, widget))
-        extra = "\n".join(
-            [
-                f"#M13SpecimenCanvas, #M13SpecimenCanvas QWidget {{ font-family: {fams}; }}",
-                f"#M13SpecimenCanvas QLabel {{ color: {fg}; background: transparent; }}",
-                f"#M13SpecimenCanvas QLabel[m13Role=\"secondary\"] {{ color: {sec}; background: transparent; }}",
-                f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"] {{ background-color: {accent}; color: {on_accent}; border: {ring_w}px solid transparent; border-radius: {radius}px; min-height: {max(24, ctrl_h - 4)}px; padding: 0 14px; font-weight: 600; }}",
-                f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:hover, #M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"][m13SampleState=\"hover\"] {{ background-color: {accent_hover}; }}",
-                f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:pressed {{ background-color: {accent_pressed}; }}",
-                f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:focus, #M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"][m13SampleState=\"focus\"] {{ border: {ring_w}px solid {focus}; }}",
-                f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:disabled {{ background-color: rgba(128,128,128,0.28); color: rgba(128,128,128,0.9); }}",
-                f"#M13SpecimenCanvas QLineEdit[m13SampleState=\"focus\"] {{ border: {ring_w}px solid {focus}; }}",
-                f"#M13SpecimenCanvas QFrame#M13OverlaySample {{ border-radius: {overlay_r}px; border: 1px solid {focus}; }}",
-                f"#M13SpecimenCanvas [m13Highlight=\"true\"] {{ border: 2px solid {accent}; }}",
-            ]
-        )
-        return build_design_system_qss(widget, theme=eff_theme, scope="#M13SpecimenCanvas") + "\n" + extra
+        extra_rules = [
+            f"#M13SpecimenCanvas, #M13SpecimenCanvas QWidget {{ font-family: {fams}; }}",
+            f"#M13SpecimenCanvas QLabel {{ color: {fg}; background: transparent; }}",
+            f"#M13SpecimenCanvas QLabel[m13Role=\"secondary\"] {{ color: {sec}; background: transparent; }}",
+            f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"] {{ background-color: {accent}; color: {on_accent}; border: {ring_w}px solid transparent; border-radius: {radius}px; min-height: {max(24, ctrl_h - 4)}px; padding: 0 14px; font-weight: 600; }}",
+            f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:hover, #M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"][m13SampleState=\"hover\"] {{ background-color: {accent_hover}; }}",
+            f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:pressed {{ background-color: {accent_pressed}; }}",
+            f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:focus, #M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"][m13SampleState=\"focus\"] {{ border: {ring_w}px solid {focus}; }}",
+            f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"]:disabled {{ background-color: rgba(128,128,128,0.28); color: rgba(128,128,128,0.9); }}",
+            f"#M13SpecimenCanvas QLineEdit[m13SampleState=\"focus\"] {{ border: {ring_w}px solid {focus}; }}",
+            f"#M13SpecimenCanvas QFrame#M13OverlaySample {{ border-radius: {overlay_r}px; border: 1px solid {focus}; }}",
+            f"#M13SpecimenCanvas [m13Highlight=\"true\"] {{ border: 2px solid {accent}; }}",
+        ]
+        if self._host_backdrop_translucent:
+            is_dark = eff_theme == Theme.DARK
+            surf_rgba = "rgba(38, 38, 38, 178)" if is_dark else "rgba(255, 255, 255, 178)"
+            alt_rgba = "rgba(48, 48, 48, 150)" if is_dark else "rgba(243, 243, 243, 150)"
+            extra_rules.extend([
+                "#M13SpecimenCanvas[m13Role=\"base\"] { background-color: transparent; }",
+                f"#M13SpecimenCanvas [m13Role=\"surface\"] {{ background-color: {surf_rgba}; }}",
+                f"#M13SpecimenCanvas [m13Role=\"alt\"] {{ background-color: {alt_rgba}; }}",
+            ])
+        if eff_material == MaterialMode.HIGH_CONTRAST:
+            extra_rules.extend([
+                f"#M13SpecimenCanvas QLineEdit[m13Field=\"true\"] {{ border: 2px solid {border}; }}",
+                f"#M13SpecimenCanvas QFrame[m13Role=\"commandBar\"] {{ border: 2px solid {border}; }}",
+                f"#M13SpecimenCanvas QTableWidget[m13Grid=\"true\"] {{ border: 2px solid {border}; }}",
+                f"#M13SpecimenCanvas QPushButton[m13AccentBtn=\"true\"] {{ border: 2px solid {focus}; }}",
+            ])
+        return build_design_system_qss(widget, theme=eff_theme, scope="#M13SpecimenCanvas") + "\n" + "\n".join(extra_rules)
 
     def _select_nav_button(self, target: QPushButton) -> None:
         for btn in self.navButtons:
