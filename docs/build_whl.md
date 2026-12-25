@@ -17,10 +17,10 @@ pip install -r requirements.txt
 
 | 文件 | 字段 |
 | --- | --- |
-| `setup.py` | `name=`（固定为 `PySide6-Fluent-Widgets-Liber`）、`version=` |
-| `qfluentwidgets/__init__.py` | `__version__` |
+| `setup.py` | `name=`（固定为 `PySide6-Fluent-Widgets-Liber`） |
+| `qfluentwidgets/_version.py` | `__version__`（单一版本源，`setup.py` 与包入口共用） |
 
-当前约定示例：`1.11.3.post1`（符合 PEP 440 且可发布至 PyPI；表示基于官方 `1.11.3` 的二次开发修订）。
+当前约定示例：`1.11.3.post2`（符合 PEP 440 且可发布至 PyPI；表示基于官方 `1.11.3` 的二次开发修订）。
 
 > 注意：PyPI 不接受 `1.11.3-liber.1`（非标准）或 `1.11.3+liber.1`（local version）。
 

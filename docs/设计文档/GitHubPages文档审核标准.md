@@ -8,12 +8,12 @@
 
 - 站点所有用户可见内容（`data-guides.js`、`data-liber.js`、`data-custom.js`、`data-official.js`、`app.js`、`index.html`、`pages/*.html`、`generate_seo.mjs` 生成的 meta/noscript 等）不得再出现“尚未发布”“未发布”“尚未发包”“未发包”“目前仅位于 PySide6 源码分支”“not yet released/published”“源码分支专属不可用”等未发版提示。
 - 允许保留“源码安装”作为开发调试/离线构建的安装方式，但不得再以“功能未发布，请切换源码安装”作为原因说明。
-- 清理后安装说明、版本号（与 `setup.py` / `qfluentwidgets.__version__` 一致，当前 `1.11.3.post1`）、依赖说明与导入路径仍保持技术准确，不得编造版本号或发布日期。
+- 清理后安装说明、版本号（与 `qfluentwidgets/_version.py` / `qfluentwidgets.__version__` 一致，当前 `1.11.3.post2`）、依赖说明与导入路径仍保持技术准确，不得编造版本号或发布日期。
 
 ### 2. 新增“更新说明”板块
 
 - 新增可访问的更新说明页面（如 `changelog` / 更新说明），进入主导航合适分组（并同步移动端/侧栏/首页或快速入门入口）；hash 路由与对应静态 `pages/*.html` 均可访问，加入搜索、sitemap 与 `index.html` noscript 列表。
-- 至少覆盖当前仓库版本 `1.11.3.post1` 与仓库 `CHANGELOG.md` 中各版本；按版本倒序展示，每个版本列出该版本新增控件/主要新增能力。
+- 至少覆盖当前仓库版本 `1.11.3.post2` 与仓库 `CHANGELOG.md` 中各版本；按版本倒序展示，每个版本列出该版本新增控件/主要新增能力。
 - 新控件尽量给出可点击的站内文档链接（`#/pageId` 及/或静态页相对链接），链接必须指向真实页面或锚点；当前最新条目需覆盖本仓库二开控件与 M1–M9 新增/增强控件（含 `AntDesignIcon`/`DrawIcon`、数据网格/属性/表单、布局、命令体系、`VispySceneView`/属性面板/图层视角辅助、AI 助手与扩展输入/反馈/图标等），并链接到对应文档页。
 - 更新说明中不得出现未发布提示，不得新增虚构版本号/日期；上游 `CHANGELOG.md` 历史事实不改写。
 

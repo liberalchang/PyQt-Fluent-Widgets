@@ -15,14 +15,30 @@
 
 ## 特性
 
-- 基于官方 PySide6 分支扩展，当前版本 `1.11.3.post1`（对齐官方 `1.11.3`）
-- **Vispy**：2D/3D 绘图、相机与坐标转换、交互式绘图框架
+- 基于官方 PySide6 分支扩展，当前版本 `1.11.3.post2`（发布日期 `2026-12-26`，对齐官方 `1.11.3`），完整集成 **M10–M17**（稳定性与治理、启动性能、架构解耦、M13 设计体系与主题设计器双区重构、M14 数据与工作区、M15 工程可视化、M16 AI 交互 2.0、M17 开发者工具与离线交付）
+- **统一 Liber Gallery（G1–G5 重构）**：**13 个功能类别**、**179 个控件级入口**，兼容 **53 个原始演示**，支持暗色主题适配、搜索、来源筛选与属性编辑；Windows 预编译安装包已通过 [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2) 分发
+- **设计体系与原生窗口体验**：M13 双区主题设计器支持中文目录、行内编辑、7 类动效预览、草稿合并与冲突检测、Windows DWM Mica/Acrylic 材质与原生暗色标题栏同步 API
+- **Vispy**：2D/3D 绘图、分块点云流式读取、表面拾取测量、相机与坐标转换、交互式绘图框架
 - **ECharts**：动态图表、时序更新、预设库与 View 管理接口
-- **流式对话**：`StreamingChatView`（WebEngine / Markdown / KaTeX）与原生 `ChatConversationView`
-- **QML Hybrid**：启动窗口与混合 FluentWindow 实现
-- **扩展控件**：可排序表格、响应式/可停靠命令栏、工具面板、分割器、颜色选择器、顶部导航、抽屉窗口、菜单栏、带标签输入框、带提示滑动条等
+- **流式对话**：`StreamingChatView`（WebEngine / Markdown / KaTeX）、原生 `ChatConversationView` 与 M16 多会话工作区
+- **QML Hybrid**：启动窗口与混合 FluentWindow 实现（已自动注册 `resource_qml` 并修复 Qt 6.12+ QRhi 兼容）
+- **扩展控件**：可排序表格、`FluentDataGrid`、`PropertyGrid`、`FluentForm`、响应式/可停靠命令栏、工具面板、分割器、颜色选择器、顶部导航、抽屉窗口、菜单栏、带标签输入框、带提示滑动条等
 
-完整控件说明与使用示例见 [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)（源码位于 [`docs/site/`](docs/site/)）。
+完整控件说明与使用示例见 [在线文档](https://liberalchang.github.io/PyQt-Fluent-Widgets/)（源码位于 [`docs/site/`](docs/site/)），版本变更见 [`CHANGELOG.md`](CHANGELOG.md)。
+
+## 下载 Gallery
+
+无需配置 Python 环境即可体验全部官方、增强与二开控件（含 M10–M17、13 个功能类别、179 个控件级入口与 M13 主题设计器）：
+
+| 渠道 | 链接 |
+| --- | --- |
+| Windows x64 安装包直链（`v1.11.3.post2`） | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe) |
+| GitHub Release 页面（`v1.11.3.post2`） | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2 |
+| GitHub Releases 全部版本 | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases |
+| PyPI 新版本页（`1.11.3.post2`） | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/ |
+
+> [!NOTE]
+> 预编译 Windows 安装包现已通过 GitHub Releases 按版本分发；如需自行编译，本地仍可使用 `packaging/build_gallery_installer.py` 构建（见下方「Gallery 演示安装包打包」）。
 
 ## 安装
 
@@ -30,16 +46,20 @@
 
 ### 方式一：PyPI 安装
 
+当前最新版本为 [`1.11.3.post2`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/)（[PyPI 项目页](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)）。
+
 精简版（基础控件无须 `numpy`；三维场景数据组件按需安装 `numpy`，压缩 PCD 另需可选 `open3d`）：
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber==1.11.3.post2 -i https://pypi.org/simple/
+# 或默认安装最新版本：
+# pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
 
 完整版（含 vispy / numpy / PyOpenGL / scipy / pillow / colorthief 等）：
 
 ```shell
-pip install "PySide6-Fluent-Widgets-Liber[full]" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post2" -i https://pypi.org/simple/
 ```
 
 ### 方式二：本地源码安装
@@ -64,7 +84,7 @@ pip install -e .
 ```powershell
 pip install -U build wheel
 python -m build --sdist --wheel
-$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post1-py3-none-any.whl).FullName
+$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post2-py3-none-any.whl).FullName
 pip install $whl
 # 如需三维数据组件，另装 numpy；完整版：
 # pip install "${whl}[full]"
@@ -87,7 +107,7 @@ pip install -e .
 
 ## 运行示例
 
-统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`）。新版左侧提供 **搜索框、来源筛选（全部来源 / 官方 / 增强 / 二开）、重置、左上 13 个功能类别网格与左下同类控件列表**，右侧实时展示选中控件的演示、示例代码、API 与说明及属性编辑页。兼容全部 **53 个原始演示**（17 个官方、5 个增强、31 个二开）与拆分后的控件级入口，支持 `Ctrl+K` / `Esc` / `Tab` / 方向键操作、浅/深主题、强调色、三档密度与减少动效。完整导航、兼容 API、M14–M16 入口与验证说明见 [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md)。
+统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`，已完成 G1–G5 重构与暗色主题适配）。新版左侧提供 **搜索框、来源筛选（全部来源 / 官方 / 增强 / 二开）、重置、左上 13 个功能类别网格与左下同类控件列表**，右侧实时展示选中控件的演示、示例代码、API 与说明及属性编辑页。兼容全部 **53 个原始演示**（17 个官方、5 个增强、31 个二开）与 **179 个控件级入口**，支持 `Ctrl+K` / `Esc` / `Tab` / 方向键操作、浅/深主题、强调色、三档密度、减少动效与顶栏「主题设计器」入口。完整导航、兼容 API、M14–M16 入口与验证说明见 [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md)。
 
 从仓库根目录启动（Windows PowerShell；已激活 `.venv` 时可直接用 `python`）：
 
@@ -123,7 +143,7 @@ pip install -e .
 > [!NOTE]
 > 真实三维渲染需安装完整依赖（`pip install -e ".[full]"`，含 vispy；压缩 PCD 另需可选 `open3d`），图表页需 QtWebEngine（PySide6-Addons）；缺少对应依赖时 Gallery 与示例会自动降级提示，其余示例仍可正常使用。
 >
-> Windows 桌面演示安装包（包含官方、增强与二开全部演示）计划通过 GitHub Releases 分发，本地构建方式见下方「Gallery 演示安装包打包」。
+> Windows 桌面演示安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`，包含官方、增强与二开全部演示）现已通过 [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2) 按版本分发，直接下载见上方「下载 Gallery」；本地构建方式见下方「Gallery 演示安装包打包」。
 
 二次开发组件自动化测试与说明见 `tests/`，清单：[`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md)。
 
@@ -156,7 +176,7 @@ pip install $wheels[0].FullName
 
 ## Gallery 演示安装包打包（Windows x64）
 
-统一桌面 Gallery（13 个功能类别，兼容官方 + 增强 + 二开 53 个原始演示及控件级入口）支持通过 Nuitka + Inno Setup 6 本地打包为 Windows x64 独立安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post1_x64.exe`），默认输出到仓库内 `build/gallery_installer/` 目录（已在 `.gitignore` 中配置忽略，不提交、不推送到远程）：
+统一桌面 Gallery（13 个功能类别，179 个控件级入口，兼容官方 + 增强 + 二开 53 个原始演示）已通过 [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2) 按版本分发预编译 Windows x64 安装包（[直链下载 `PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe)）。如需在本地构建，支持通过 Nuitka + Inno Setup 6 打包为独立安装包（默认输出到仓库内 `build/gallery_installer/` 目录，已在 `.gitignore` 中配置忽略，不提交、不推送到远程）：
 
 ```powershell
 # 预览 Nuitka 与 Inno Setup 命令
@@ -169,14 +189,14 @@ pip install $wheels[0].FullName
 .\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --installer-only --output-dir <构建目录>
 ```
 
-打包配置位于 [`packaging/`](packaging/)（`build_gallery_installer.py`、`gallery_entry.py`、`installer/gallery.iss`、`installer/ChineseSimplified.isl`、`assets/gallery.ico`）。预编译安装包后续通过 GitHub Releases 分发（按版本发布，仓库内不存放构建产物）。
+打包配置位于 [`packaging/`](packaging/)（`build_gallery_installer.py`、`gallery_entry.py`、`installer/gallery.iss`、`installer/ChineseSimplified.isl`、`assets/gallery.ico`）。预编译安装包通过 [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases) 按版本分发，仓库内不存放构建产物。
 
 ## 问题反馈
 
 二次开发相关问题，请先查阅文档与上游说明。若确认为本库 bug，请将以下信息发至 [changxianglong@outlook.com](mailto:changxianglong@outlook.com)：
 
 - 操作系统信息
-- 组件库版本（`1.11.3.post1` 等）
+- 组件库版本（`1.11.3.post2` 等）
 - 最小复现代码
 - 复现步骤
 
