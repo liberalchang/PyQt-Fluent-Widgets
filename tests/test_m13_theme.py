@@ -348,14 +348,33 @@ class TestM13ThemeSystem(unittest.TestCase):
         # Apply commits atomically in 1 batch and repeated Apply is safe
         dlg = ThemeDesignerDialog()
         w = dlg.designer
-        dlg.resize(760, 680)  # Narrow mode collapses left pane behind drawer button
+        dlg.resize(760, 680)  # Narrow mode (<860): single-page settings/preview switch
         dlg.show()
         _flush_events()
         self.assertTrue(w.isNarrowMode())
-        self.assertTrue(w.drawerToggleBtn.isVisible())
-        self.assertFalse(w.leftPane.isVisible())
-        w._toggle_narrow_drawer()
+        self.assertTrue(w.narrowSwitchWrap.isVisible())
+        self.assertTrue(w.narrowFeedbackBar.isVisible())
+        # Default page is Settings
         self.assertTrue(w.leftPane.isVisible())
+        self.assertFalse(w.rightPane.isVisible())
+        # Switch to Preview and return -> restores edit focus & scroll position
+        w.selectCategory("metrics")
+        scroll = w._cat_scrolls["metrics"]
+        scroll.verticalScrollBar().setValue(120)
+        spin = w._metric_rows["metrics.tableRowHeight"][1]["spin"]
+        spin.setFocus()
+        _flush_events()
+        saved_val = scroll.verticalScrollBar().value()
+        w.showNarrowPage("preview")
+        _flush_events()
+        self.assertTrue(w.rightPane.isVisible())
+        self.assertFalse(w.leftPane.isVisible())
+        w.showNarrowPage("settings")
+        _flush_events()
+        self.assertTrue(w.leftPane.isVisible())
+        self.assertFalse(w.rightPane.isVisible())
+        self.assertEqual(scroll.verticalScrollBar().value(), saved_val)
+        w.selectCategory("common")
 
         d2 = w.draft()
         d2.density = "comfortable"
@@ -588,6 +607,433 @@ class TestM13ThemeSystem(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
         self.assertIn("SLIM_OK", proc.stdout)
+
+    # ------------------------------------------------------------------
+    # 9. Unified catalog completeness, ranked search & non-destructive edits
+    # ------------------------------------------------------------------
+    def test_catalog_chinese_completeness_and_ranked_search(self):
+        from qfluentwidgets.common.design_tokens import DENSITY_METRICS
+        from qfluentwidgets.components.theme_designer.catalog import (
+            COLOR_META,
+            DENSITY_LABELS,
+            MATERIAL_LABELS,
+            METRIC_META,
+            MOTION_LABELS,
+            search_catalog,
+        )
+
+        # Zero missing Chinese labels across all enums & metrics
+        self.assertEqual(set(SemanticColor) - set(COLOR_META.keys()), set())
+        all_metrics = {k for d in DENSITY_METRICS.values() for k in d.keys()}
+        self.assertEqual(all_metrics - set(METRIC_META.keys()), set())
+        self.assertEqual(set(MotionToken) - set(MOTION_LABELS.keys()), set())
+        self.assertEqual(set(MaterialMode) - set(MATERIAL_LABELS.keys()), set())
+        self.assertEqual(set(DensityMode) - set(DENSITY_LABELS.keys()), set())
+
+        # Exact/priority search ranking
+        row_hits = search_catalog("行高")
+        self.assertGreaterEqual(len(row_hits), 1)
+        self.assertEqual(row_hits[0].key, "tableRowHeight")
+        self.assertIn("表格", row_hits[0].fullPathLabel)
+
+        press_hits = search_catalog("PRESS")
+        press_keys = {e.key for e in press_hits}
+        self.assertIn("PRESS", press_keys)
+        self.assertIn("BG_PRESSED", press_keys)
+        self.assertEqual(press_hits[0].key, "PRESS")
+
+        # UI search flow, empty state, clear, and scroll/focus preservation
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        _flush_events()
+
+        w.tokenSearch.setText("不存在的设置XYZ")
+        _flush_events()
+        self.assertEqual(w.leftStack.currentIndex(), 5)
+        self.assertTrue(w.searchEmptyFrame.isVisible())
+
+        w.tokenSearch.clear()
+        _flush_events()
+        self.assertEqual(w.leftStack.currentIndex(), 0)
+
+        w._jump_to_entry("metrics.tableRowHeight")
+        _flush_events()
+        scroll = w._cat_scrolls["metrics"]
+        scroll.verticalScrollBar().setValue(80)
+        spin = w._metric_rows["metrics.tableRowHeight"][1]["spin"]
+        spin.setFocus()
+        row_obj_before = w._metric_rows["metrics.tableRowHeight"][0]
+        pos_before = scroll.verticalScrollBar().value()
+        spin.setValue(44)
+        _flush_events()
+        self.assertIs(w._metric_rows["metrics.tableRowHeight"][0], row_obj_before)
+        self.assertEqual(scroll.verticalScrollBar().value(), pos_before)
+        self.assertEqual(w.draft().metrics["tableRowHeight"], 44)
+        self.assertEqual(w.specimenPanel.dataGrid.rowHeight(0), 44)
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 10. All 7 motion tokens, reducedMotion 0ms/restore & no callback leak
+    # ------------------------------------------------------------------
+    def test_all_seven_motion_tokens_reduced_motion_and_replay_no_leak(self):
+        from qfluentwidgets.components.theme_designer.catalog import MOTION_LABELS
+        from qfluentwidgets.components.theme_designer.editors import NonLinearMotionSlider
+
+        # Piecewise slider round-trip across full 0–5000 ms including skeleton 1200 ms
+        for ms in (0, 80, 140, 250, 500, 1200, 2600, 5000):
+            pos = NonLinearMotionSlider.msToSlider(ms)
+            self.assertGreaterEqual(pos, 0)
+            self.assertLessEqual(pos, NonLinearMotionSlider.SLIDER_MAX)
+            back = NonLinearMotionSlider.sliderToMs(pos)
+            self.assertAlmostEqual(back, ms, delta=10)
+
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        w.selectCategory("motion")
+        _flush_events()
+
+        mp = w.specimenPanel.motionContextPreview
+        # Verify all 7 tokens bind accurately and play button matches Chinese name
+        for tok in MotionToken:
+            zh = MOTION_LABELS[tok][0]
+            w._jump_to_entry(f"motionMs.{tok.name}")
+            _flush_events()
+            self.assertIn(zh, mp.playBtn.text())
+            self.assertIn(zh, w.previewScopeLabel.text())
+
+        # Set PRESS=140ms while PAGE stays 250ms -> playing PRESS reads 140ms
+        w._jump_to_entry("motionMs.PRESS")
+        d = w.draft()
+        d.motionMs["PRESS"] = 140
+        d.motionMs["PAGE"] = 250
+        w.setDraft(d)
+        _flush_events()
+        dur = mp.play()
+        self.assertEqual(dur, 140)
+
+        # Rapid repeated replay -> only the latest callback fires once
+        cb_hits = []
+        mp.play(on_finished=lambda: cb_hits.append("first"))
+        mp.play(on_finished=lambda: cb_hits.append("second"))
+        mp.play(on_finished=lambda: cb_hits.append("third"))
+        # Wait past 140 ms for final animation to finish
+        _flush_events(260)
+        self.assertEqual(cb_hits, ["third"])
+
+        # Reduced motion pauses at 0 ms, preserves 140 ms, shows recovery action
+        d2 = w.draft()
+        d2.reducedMotion = True
+        w.setDraft(d2)
+        _flush_events()
+        self.assertEqual(mp.effectiveDuration(), 0)
+        self.assertEqual(mp.play(), 0)
+        self.assertTrue(mp.reducedBanner.isVisible())
+        self.assertIn("140 ms", mp.reducedMsgLabel.text())
+        self.assertEqual(w._motion_rows["motionMs.PRESS"][0].badgeLabel.text(), "已暂停")
+
+        # Click "关闭减少动效" -> restores 140 ms
+        mp.disableReducedBtn.click()
+        _flush_events()
+        self.assertFalse(w.draft().reducedMotion)
+        self.assertEqual(mp.effectiveDuration(), 140)
+
+        # Manual 0 ms shows "已设为立即完成"
+        d3 = w.draft()
+        d3.motionMs["PRESS"] = 0
+        w.setDraft(d3)
+        _flush_events()
+        self.assertIn("立即完成", w._motion_rows["motionMs.PRESS"][0].badgeLabel.text())
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 11. Accent isolation, slot-only clear (dark intact), compare & font isolation
+    # ------------------------------------------------------------------
+    def test_accent_slot_clear_compare_original_and_font_isolation(self):
+        # Pre-existing custom purple light & dark ACCENT overrides
+        setSemanticColorOverride(SemanticColor.ACCENT, light="#744DA9", dark="#9966CC")
+        setMetricOverride("tableRowHeight", 42)
+        orig_fonts = list(qconfig.get(qconfig.fontFamilies))
+        _flush_events()
+
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        _flush_events()
+
+        # Select blue accent: global unchanged, light preview still purple with warning
+        w._set_accent_color("#0078D4")
+        _flush_events()
+        self.assertEqual(qconfig.get(qconfig.themeColor).name().lower(), "#009faa")
+        self.assertEqual(
+            semanticColor(SemanticColor.ACCENT, Theme.LIGHT, w.previewContainer).name().lower(),
+            "#744da9",
+        )
+        self.assertTrue(w.commonAccentOverrideNote.isVisible())
+
+        # Clear ONLY light slot -> light follows #0078D4, dark stays #9966CC
+        w._clear_color_slot_for_path("colors.ACCENT", "light")
+        _flush_events()
+        self.assertEqual(
+            semanticColor(SemanticColor.ACCENT, Theme.LIGHT, w.previewContainer).name().lower(),
+            "#0078d4",
+        )
+        self.assertEqual(
+            semanticColor(SemanticColor.ACCENT, Theme.DARK, w.previewContainer).name().lower(),
+            "#9966cc",
+        )
+        # Global still purple until applied
+        self.assertEqual(semanticColor(SemanticColor.ACCENT, Theme.LIGHT).name().lower(), "#744da9")
+
+        # Undo restores light purple in 1 step
+        self.assertTrue(w.undo())
+        _flush_events()
+        self.assertEqual(
+            semanticColor(SemanticColor.ACCENT, Theme.LIGHT, w.previewContainer).name().lower(),
+            "#744da9",
+        )
+        self.assertTrue(w.redo())
+        _flush_events()
+
+        # Apply commits light slot removal globally, keeps dark #9966CC!
+        ok, _ = w.apply()
+        self.assertTrue(ok)
+        self.assertEqual(semanticColor(SemanticColor.ACCENT, Theme.LIGHT).name().lower(), "#0078d4")
+        self.assertEqual(semanticColor(SemanticColor.ACCENT, Theme.DARK).name().lower(), "#9966cc")
+
+        # Compare original & preview mode switcher add ZERO history entries
+        depth_before = w.history().depth()
+        w.compareBtn.setChecked(True)
+        w.previewModeCombo.setCurrentIndex(2)  # 仅看深色
+        _flush_events()
+        self.assertTrue(w.originalBanner.isVisible())
+        self.assertEqual(w.history().depth(), depth_before)
+        self.assertEqual(w.draft().baseTheme, "light")
+
+        # Font change stays local to preview until applied
+        w._on_fonts_changed(["Consolas", "Microsoft YaHei"])
+        _flush_events()
+        # Editing automatically exits compare-original mode
+        self.assertFalse(w.compareBtn.isChecked())
+        self.assertEqual(list(qconfig.get(qconfig.fontFamilies)), orig_fonts)
+        self.assertEqual(designTokens.resolveFontFamilies(w.previewContainer), ["Consolas", "Microsoft YaHei"])
+
+        # Restore original vs Use default on custom metric (42 px)
+        w._use_default_for_path("metrics.tableRowHeight")
+        _flush_events()
+        self.assertNotIn("tableRowHeight", w.draft().metrics)
+        self.assertEqual(designTokens.resolveMetric("tableRowHeight", w.previewContainer), 36)
+        w._restore_original_for_path("metrics.tableRowHeight")
+        _flush_events()
+        self.assertEqual(w.draft().metrics["tableRowHeight"], 42)
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 12. Invalid input guard, config save scope, save failure & conflicts
+    # ------------------------------------------------------------------
+    def test_validation_guard_config_scope_conflicts_and_merge(self):
+        from qfluentwidgets.common.theme_draft import (
+            detect_draft_conflicts,
+            merge_drafts,
+            resolve_three_way_draft,
+        )
+
+        # Merge preserves absent fields & untouched color slot
+        base = ThemeDraft(
+            accentColor="#009FAA",
+            density="standard",
+            colors={"FOCUS_RING": {"light": "#111111", "dark": "#222222"}},
+            metrics={"spacing": 8},
+        )
+        partial = ThemeDraft(
+            colors={"FOCUS_RING": {"light": "#334455"}},
+            metrics={"tableRowHeight": 40},
+        )
+        merged = merge_drafts(base, partial)
+        self.assertEqual(merged.accentColor, "#009FAA")
+        self.assertEqual(merged.density, "standard")
+        self.assertEqual(merged.colors["FOCUS_RING"], {"light": "#334455", "dark": "#222222"})
+        self.assertEqual(merged.metrics, {"spacing": 8, "tableRowHeight": 40})
+
+        # 3-way external edit conflict detection & preservation
+        ext = base.copy()
+        ext.density = "compact"  # independent external change
+        ext.metrics["spacing"] = 10  # conflicting change
+        user = base.copy()
+        user.metrics["spacing"] = 14  # conflicting change
+        user.motionMs["PRESS"] = 120  # independent user change
+        conflicts = detect_draft_conflicts(base, ext, user)
+        self.assertEqual([c.path for c in conflicts], ["metrics.spacing"])
+        resolved = resolve_three_way_draft(base, ext, user, {"metrics.spacing": "external"})
+        self.assertEqual(resolved.density, "compact")
+        self.assertEqual(resolved.metrics["spacing"], 10)
+        self.assertEqual(resolved.motionMs["PRESS"], 120)
+
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        _flush_events()
+
+        # Non-basic change disables saveConfigCheck with honest message
+        d_m = w.draft()
+        d_m.motionMs["PRESS"] = 150
+        w.setDraft(d_m)
+        _flush_events()
+        self.assertFalse(w.saveConfigCheck.isEnabled())
+        self.assertIn("导出草稿", w.validationLabel.text())
+
+        # Mixed change re-enables saveConfigCheck with remainder hint
+        d_mix = w.draft()
+        d_mix.accentColor = "#0078D4"
+        w.setDraft(d_mix)
+        _flush_events()
+        self.assertTrue(w.saveConfigCheck.isEnabled())
+        self.assertIn("其余设置", w.validationLabel.text())
+
+        # Cancel MUST preserve external global updates (no stale overwrite!)
+        setDensity(DensityMode.COMFORTABLE)
+        w.cancel()
+        _flush_events()
+        self.assertEqual(density(), DensityMode.COMFORTABLE)
+        setDensity(DensityMode.STANDARD)
+
+        # Invalid color keeps text, disables Apply & Export, shows Locate Error
+        w._jump_to_entry("colors.ERROR")
+        edit = w._color_rows["colors.ERROR"][1]["edit"]
+        edit.setText("not-a-color")
+        w._on_color_edit_finished("colors.ERROR")
+        _flush_events()
+        self.assertEqual(edit.text(), "not-a-color")
+        self.assertFalse(w.applyBtn.isEnabled())
+        self.assertFalse(w.exportBtn.isEnabled())
+        self.assertTrue(w.locateErrorBtn.isVisible())
+        edit.setText("")
+        w._on_color_edit_finished("colors.ERROR")
+        _flush_events()
+        self.assertTrue(w.applyBtn.isEnabled())
+
+        # Config save failure reports "已应用，配置未保存" without rolling back runtime
+        w.saveConfigCheck.setChecked(True)
+        orig_save = qconfig.save
+
+        def _boom():
+            raise OSError("模拟磁盘只读")
+
+        qconfig.save = _boom
+        try:
+            ok, _ = w.apply()
+            _flush_events()
+            self.assertTrue(ok)
+            self.assertEqual(qconfig.get(qconfig.themeColor).name().lower(), "#0078d4")
+            self.assertIn("已应用，配置未保存", w.validationLabel.text())
+            self.assertTrue(w.retrySaveBtn.isVisible())
+        finally:
+            qconfig.save = orig_save
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 13. Basic config save -> fresh subprocess reload & 24 design matrix
+    # ------------------------------------------------------------------
+    def test_basic_config_persists_new_process_and_24_mode_matrix(self):
+        with tempfile.TemporaryDirectory(prefix="m13_cfg_") as tmp:
+            cfg_path = Path(tmp) / "app_config.json"
+            orig_file = qconfig._cfg.file
+            try:
+                qconfig._cfg.file = cfg_path
+                apply_draft_global(
+                    ThemeDraft(
+                        baseTheme="dark",
+                        accentColor="#0078D4",
+                        fontFamilies=["Microsoft YaHei", "Segoe UI"],
+                    ),
+                    saveConfig=True,
+                )
+                self.assertTrue(cfg_path.exists())
+
+                code = (
+                    "import sys; sys.path.insert(0, %r)\n"
+                    "from PySide6.QtWidgets import QApplication\n"
+                    "app = QApplication([])\n"
+                    "from qfluentwidgets.common.config import qconfig, Theme\n"
+                    "qconfig.load(%r)\n"
+                    "assert qconfig.get(qconfig.themeMode) == Theme.DARK\n"
+                    "assert qconfig.get(qconfig.themeColor).name().lower() == '#0078d4'\n"
+                    "assert qconfig.get(qconfig.fontFamilies) == ['Microsoft YaHei', 'Segoe UI']\n"
+                    "print('PERSIST_OK')\n"
+                ) % (REPO_ROOT, str(cfg_path))
+                env = os.environ.copy()
+                env["QT_QPA_PLATFORM"] = "offscreen"
+                env["PYTHONPATH"] = REPO_ROOT
+                proc = subprocess.run(
+                    [sys.executable, "-B", "-c", code],
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+                self.assertIn("PERSIST_OK", proc.stdout)
+            finally:
+                qconfig._cfg.file = orig_file
+
+        # 24 combinations: 2 themes × 3 densities × 4 materials inside designer preview
+        w = ThemeDesignerWidget()
+        w.resize(1180, 740)
+        w.show()
+        _flush_events()
+        combos = 0
+        for bt in ("light", "dark"):
+            for dm in ("compact", "standard", "comfortable"):
+                for mm in ("solid", "mica", "acrylic", "high_contrast"):
+                    d = w.draft()
+                    d.baseTheme = bt
+                    d.density = dm
+                    d.materialMode = mm
+                    w.setDraft(d)
+                    self.assertEqual(designTokens.resolveDensity(w.previewContainer), DensityMode(dm))
+                    self.assertEqual(designTokens.resolveMaterialMode(w.previewContainer), MaterialMode(mm))
+                    combos += 1
+        self.assertEqual(combos, 24)
+
+        # Responsive breakpoints: wide / medium / narrow
+        w.resize(1440, 900); _flush_events()
+        self.assertTrue(w.importBtn.isVisible())
+        self.assertFalse(w.moreMenuBtn.isVisible())
+        w.resize(960, 700); _flush_events()
+        self.assertFalse(w.importBtn.isVisible())
+        self.assertTrue(w.moreMenuBtn.isVisible())
+        self.assertTrue(w.leftPane.isVisible() and w.rightPane.isVisible())
+        w.resize(760, 680); _flush_events()
+        self.assertTrue(w.narrowSwitchWrap.isVisible())
+
+        # Esc clears search before cancelling
+        w.tokenSearch.setText("圆角")
+        _flush_events()
+        w.handleEscape()
+        _flush_events()
+        self.assertEqual(w.tokenSearch.text(), "")
+
+        # Ctrl+F focuses search
+        w._focus_search()
+        _flush_events()
+        self.assertTrue(w.tokenSearch.hasFocus() or w.isActiveWindow() is False)
+
+        w.cleanup()
+        w.close()
+        w.deleteLater()
 
 
 if __name__ == "__main__":
