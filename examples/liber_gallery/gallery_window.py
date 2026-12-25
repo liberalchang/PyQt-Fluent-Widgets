@@ -1365,11 +1365,23 @@ class LiberGalleryWindow(QWidget):
                 self._theme_designer_dialog = None
 
         dlg = ThemeDesignerDialog(self)
+        dlg.designer.applied.connect(lambda _d: self._apply_style())
         dlg.finished.connect(lambda _r: setattr(self, "_theme_designer_dialog", None))
         dlg.setAttribute(Qt.WA_DeleteOnClose, True)
         self._theme_designer_dialog = dlg
         dlg.show()
         return dlg
+
+    def paintEvent(self, event) -> None:
+        if self.property("_m13NativeBackdropActive"):
+            from PySide6.QtGui import QPainter
+
+            painter = QPainter(self)
+            painter.setCompositionMode(QPainter.CompositionMode_Clear)
+            painter.fillRect(self.rect(), Qt.transparent)
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+            painter.end()
+        super().paintEvent(event)
 
     def _on_reduced_motion_changed(self, checked: bool) -> None:
         setReducedMotion(bool(checked))
@@ -1378,9 +1390,29 @@ class LiberGalleryWindow(QWidget):
         if self._cleaned:
             return
         self._sync_param_controls()
+        from qfluentwidgets.common.design_tokens import MaterialMode, materialMode
+        from qfluentwidgets.common.theme_a11y import apply_window_material_effect
+
+        cur_mat = materialMode()
+        prev_backdrop = bool(self.property("_m13NativeBackdropActive"))
+        if cur_mat in (MaterialMode.MICA, MaterialMode.ACRYLIC) or prev_backdrop:
+            res = apply_window_material_effect(self, cur_mat, is_dark=isDarkThemeMode())
+            backdrop_active = bool(res.appliedToWindow and res.effective in (MaterialMode.MICA, MaterialMode.ACRYLIC))
+        else:
+            backdrop_active = False
+
         bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
         alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
         surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
+        if backdrop_active:
+            dark = isDarkThemeMode()
+            win_bg = "transparent"
+            ws_bg = "transparent"
+            alt = "rgba(39, 39, 39, 170)" if dark else "rgba(248, 248, 248, 175)"
+            surface = "rgba(42, 42, 42, 185)" if dark else "rgba(255, 255, 255, 188)"
+        else:
+            win_bg = bg
+            ws_bg = bg
         accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
         fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
         sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
@@ -1391,14 +1423,14 @@ class LiberGalleryWindow(QWidget):
 
         border_strong = colorToQss(semanticColor(SemanticColor.BORDER_STRONG, widget=self))
         self.setStyleSheet(
-            f"#LiberGalleryWindow {{ background-color: {bg}; }}"
+            f"#LiberGalleryWindow {{ background-color: {win_bg}; }}"
             f"#GalleryParamBar, #GalleryParamBarInner {{ background-color: {alt}; }}"
             f"#GalleryParamBar {{ border-bottom: 1px solid {border}; }}"
             f"#GalleryParamBar QScrollBar:horizontal {{ background: transparent; height: 4px; margin: 0 4px; border: none; }}"
             f"#GalleryParamBar QScrollBar::handle:horizontal {{ background: {border_strong}; border-radius: 2px; min-width: 24px; }}"
             f"#GalleryParamBar QScrollBar::add-line:horizontal, #GalleryParamBar QScrollBar::sub-line:horizontal {{ width: 0px; background: transparent; border: none; }}"
             f"#GalleryParamBar QScrollBar::add-page:horizontal, #GalleryParamBar QScrollBar::sub-page:horizontal {{ background: transparent; }}"
-            f"#GalleryWorkspace {{ background-color: {bg}; }}"
+            f"#GalleryWorkspace {{ background-color: {ws_bg}; }}"
             f"#GalleryPreviewStage #GalleryNumberEditor:enabled {{ color: {fg}; }}"
             f"#GalleryPreviewStage #GalleryCardCaption {{ color: {sec}; }}"
             f"#GalleryPreviewStage {{ background-color: {surface}; border: 1px solid {border}; border-radius: {radius}px; }}"

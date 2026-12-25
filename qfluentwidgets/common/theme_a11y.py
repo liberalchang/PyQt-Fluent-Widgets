@@ -207,6 +207,205 @@ def resolve_effective_material(
     return MaterialMode.SOLID, "使用标准实色分层背景"
 
 
+@dataclass(frozen=True)
+class WindowMaterialApplyResult:
+    """Result of attempting to apply a window-level DWM backdrop material."""
+
+    requested: MaterialMode
+    effective: MaterialMode
+    appliedToWindow: bool
+    backend: str
+    note: str
+
+
+_DWMWA_USE_IMMERSIVE_DARK_MODE = 20
+_DWMWA_SYSTEMBACKDROP_TYPE = 38
+_DWMSBT_NONE = 1
+_DWMSBT_MAINWINDOW = 2       # Mica
+_DWMSBT_TRANSIENTWINDOW = 3  # Acrylic
+
+
+def _set_win11_dwm_backdrop(hwnd: int, backdrop_type: int, is_dark: bool) -> Tuple[bool, str]:
+    """Apply DWM backdrop type (Win11 22523+) and extend frame into client area."""
+    import ctypes
+    from ctypes import Structure, byref, c_int
+
+    class _MARGINS(Structure):
+        _fields_ = [
+            ("cxLeftWidth", c_int),
+            ("cxRightWidth", c_int),
+            ("cyTopHeight", c_int),
+            ("cyBottomHeight", c_int),
+        ]
+
+    dwmapi = ctypes.windll.dwmapi
+    if backdrop_type == _DWMSBT_NONE:
+        hr_bt = dwmapi.DwmSetWindowAttribute(
+            hwnd, _DWMWA_SYSTEMBACKDROP_TYPE, byref(c_int(_DWMSBT_NONE)), 4
+        )
+        margins = _MARGINS(0, 0, 0, 0)
+        hr_mg = dwmapi.DwmExtendFrameIntoClientArea(hwnd, byref(margins))
+        if hr_bt != 0 or hr_mg != 0:
+            return False, f"DWM 恢复实色返回 HRESULT=({hr_bt}, {hr_mg})"
+        return True, "dwm-reset"
+
+    margins = _MARGINS(-1, -1, -1, -1)
+    hr_mg = dwmapi.DwmExtendFrameIntoClientArea(hwnd, byref(margins))
+    hr_dm = dwmapi.DwmSetWindowAttribute(
+        hwnd, _DWMWA_USE_IMMERSIVE_DARK_MODE, byref(c_int(1 if is_dark else 0)), 4
+    )
+    hr_bt = dwmapi.DwmSetWindowAttribute(
+        hwnd, _DWMWA_SYSTEMBACKDROP_TYPE, byref(c_int(backdrop_type)), 4
+    )
+    if hr_mg != 0 or hr_bt != 0:
+        return False, f"DWM 材质调用失败 HRESULT=({hr_mg}, {hr_bt}, {hr_dm})"
+    return True, "dwm-systembackdrop"
+
+
+def apply_window_material_effect(
+    widget: Optional[QWidget],
+    mode: MaterialMode,
+    *,
+    is_dark: bool = False,
+    acrylic_opacity: float = 0.72,
+    caps: Optional[MaterialCapabilities] = None,
+) -> WindowMaterialApplyResult:
+    """Apply (or clear) native Windows Mica/Acrylic backdrop on widget's top-level window.
+
+    Returns an honest WindowMaterialApplyResult describing what was requested,
+    what is actually active, which backend ran, and any fallback reason.
+    """
+    info = caps or detect_material_support()
+    effective, base_note = resolve_effective_material(mode, widget=widget, caps=info)
+    target = widget.window() if widget is not None else None
+
+    if target is None:
+        return WindowMaterialApplyResult(
+            requested=mode,
+            effective=MaterialMode.SOLID if mode in (MaterialMode.MICA, MaterialMode.ACRYLIC) else effective,
+            appliedToWindow=False,
+            backend="none",
+            note="无顶层窗口，已降级为实色表面" if mode in (MaterialMode.MICA, MaterialMode.ACRYLIC) else base_note,
+        )
+
+    # Clear path: SOLID or HIGH_CONTRAST, or unsupported platform fallback
+    if effective in (MaterialMode.SOLID, MaterialMode.HIGH_CONTRAST):
+        if sys.platform == "win32" and not info.isOffscreen and target.testAttribute(Qt.WA_WState_Created):
+            try:
+                hwnd = int(target.winId())
+                from qframelesswindow.windows.window_effect import WindowsWindowEffect
+
+                fx = WindowsWindowEffect(target)
+                fx.removeBackgroundEffect(hwnd)
+                if info.windowsBuild >= 22523:
+                    _set_win11_dwm_backdrop(hwnd, _DWMSBT_NONE, is_dark)
+            except Exception:
+                pass
+        if target.testAttribute(Qt.WA_TranslucentBackground) and bool(target.property("_m13WeSetTranslucent")):
+            target.setAttribute(Qt.WA_TranslucentBackground, False)
+            target.setProperty("_m13WeSetTranslucent", False)
+        target.setProperty("_m13AppliedMaterial", effective.value)
+        target.setProperty("_m13NativeBackdropActive", False)
+        try:
+            target.update()
+        except RuntimeError:
+            pass
+        backend = "solid" if effective == MaterialMode.SOLID else "high_contrast"
+        if mode in (MaterialMode.MICA, MaterialMode.ACRYLIC):
+            backend = "fallback"
+        return WindowMaterialApplyResult(
+            requested=mode,
+            effective=effective,
+            appliedToWindow=False,
+            backend=backend,
+            note=base_note,
+        )
+
+    # Real native Mica / Acrylic path
+    if sys.platform != "win32" or info.isOffscreen:
+        target.setProperty("_m13AppliedMaterial", MaterialMode.SOLID.value)
+        target.setProperty("_m13NativeBackdropActive", False)
+        return WindowMaterialApplyResult(
+            requested=mode,
+            effective=MaterialMode.SOLID,
+            appliedToWindow=False,
+            backend="fallback",
+            note=base_note,
+        )
+
+    try:
+        if not target.testAttribute(Qt.WA_TranslucentBackground):
+            target.setAttribute(Qt.WA_TranslucentBackground, True)
+            target.setProperty("_m13WeSetTranslucent", True)
+        hwnd = int(target.winId())
+        from qframelesswindow.windows.window_effect import WindowsWindowEffect
+
+        fx = WindowsWindowEffect(target)
+        # Clear any prior accent policy before applying the new backdrop
+        fx.removeBackgroundEffect(hwnd)
+
+        if effective == MaterialMode.MICA:
+            fx.setMicaEffect(hwnd, is_dark)
+            if info.windowsBuild >= 22523:
+                _set_win11_dwm_backdrop(hwnd, _DWMSBT_MAINWINDOW, is_dark)
+            target.setProperty("_m13AppliedMaterial", MaterialMode.MICA.value)
+            target.setProperty("_m13NativeBackdropActive", True)
+            try:
+                target.update()
+            except RuntimeError:
+                pass
+            return WindowMaterialApplyResult(
+                requested=mode,
+                effective=MaterialMode.MICA,
+                appliedToWindow=True,
+                backend="window-effect-mica",
+                note=f"已启用原生云母 (Mica) 窗口背景（Build {info.windowsBuild}；云母采样桌面壁纸，非下方窗口）",
+            )
+
+        # Acrylic: reset any DWM Mica system backdrop first, then apply WCA Acrylic blur
+        if info.windowsBuild >= 22523:
+            _set_win11_dwm_backdrop(hwnd, _DWMSBT_NONE, is_dark)
+        alpha = max(0, min(255, int(round(max(0.15, min(0.95, acrylic_opacity)) * 255))))
+        base_rgb = "202020" if is_dark else "F2F2F2"
+        fx.setAcrylicEffect(hwnd, gradientColor=f"{base_rgb}{alpha:02X}")
+        target.setProperty("_m13AppliedMaterial", MaterialMode.ACRYLIC.value)
+        target.setProperty("_m13NativeBackdropActive", True)
+        try:
+            target.update()
+        except RuntimeError:
+            pass
+        return WindowMaterialApplyResult(
+            requested=mode,
+            effective=MaterialMode.ACRYLIC,
+            appliedToWindow=True,
+            backend="window-effect-acrylic",
+            note=f"已启用原生亚克力 (Acrylic) 毛玻璃背景（Build {info.windowsBuild}）",
+        )
+    except Exception as exc:
+        if target.testAttribute(Qt.WA_TranslucentBackground) and bool(target.property("_m13WeSetTranslucent")):
+            target.setAttribute(Qt.WA_TranslucentBackground, False)
+            target.setProperty("_m13WeSetTranslucent", False)
+        target.setProperty("_m13AppliedMaterial", MaterialMode.SOLID.value)
+        target.setProperty("_m13NativeBackdropActive", False)
+        return WindowMaterialApplyResult(
+            requested=mode,
+            effective=MaterialMode.SOLID,
+            appliedToWindow=False,
+            backend="fallback",
+            note=f"窗口材质调用异常，已回退实色（{exc}）",
+        )
+
+
+def restore_window_material_effect(
+    widget: Optional[QWidget],
+    previous_mode: MaterialMode,
+    *,
+    is_dark: bool = False,
+) -> WindowMaterialApplyResult:
+    """Restore a widget's top-level window to its previous material mode."""
+    return apply_window_material_effect(widget, previous_mode, is_dark=is_dark)
+
+
 # ------------------------------------------------------------------
 # DPI & logical font metrics (avoid double-scaling QSS px sizes)
 # ------------------------------------------------------------------
