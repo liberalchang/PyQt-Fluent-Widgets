@@ -130,9 +130,12 @@ class GalleryPropertyPanel(QWidget):
         self._schema: Optional[WidgetPropertySchema] = None
         self._preview_widget: Optional[QWidget] = None
         self._values: Dict[str, Any] = {}
-        # M11 reuse compatibility: remember edited property values per entry_id
-        # so switching away and back to a reused preview widget keeps user state.
+        # M11 reuse compatibility: remember user-edited property values per entry_id
+        # so switching away and back keeps edits without storing untouched defaults.
         self._values_by_entry: Dict[str, Dict[str, Any]] = {}
+        self._property_grid: Optional[PropertyGrid] = None
+        self._note_form: Optional[FluentForm] = None
+        self._grid_dirty = False
         self._updating_grid = False
         self._collapsed = False
 
@@ -176,31 +179,59 @@ class GalleryPropertyPanel(QWidget):
 
         # Collapsible body containing PropertyGrid + FluentForm validation/summary bar
         self.bodyWidget = QWidget(self)
-        body = QVBoxLayout(self.bodyWidget)
-        body.setContentsMargins(0, 0, 0, 0)
-        body.setSpacing(6)
+        self._body_layout = QVBoxLayout(self.bodyWidget)
+        self._body_layout.setContentsMargins(0, 0, 0, 0)
+        self._body_layout.setSpacing(6)
 
         self.emptyHintLabel = QLabel(
             "当前条目暂未声明实时属性编辑项。首批支持：NumberBox、FluentDataGrid、EChartsWidget / ChartManager。",
             self.bodyWidget,
         )
         self.emptyHintLabel.setWordWrap(True)
-        body.addWidget(self.emptyHintLabel)
+        self._body_layout.addWidget(self.emptyHintLabel)
 
         self.errorLabel = QLabel("", self.bodyWidget)
         self.errorLabel.setWordWrap(True)
         self.errorLabel.setStyleSheet("color: #c42b1c; background: transparent;")
         self.errorLabel.hide()
-        body.addWidget(self.errorLabel)
+        self._body_layout.addWidget(self.errorLabel)
 
-        self.propertyGrid = PropertyGrid(showSearch=True, searchPlaceholder="搜索可编辑属性…", parent=self.bodyWidget)
-        self.propertyGrid.valueChanged.connect(self._on_grid_value_changed)
-        self.propertyGrid.propertyReset.connect(self._on_grid_property_reset)
-        self.propertyGrid.hide()
-        body.addWidget(self.propertyGrid, 1)
+        # PropertyGrid and FluentForm are created lazily on first open (or explicit property access)
+        # so switching Gallery entries on the default "代码" tab incurs zero editor construction cost.
+        root.addWidget(self.bodyWidget, 1)
+        self._set_controls_enabled(False)
 
-        # FluentForm footer for quick single-property reset & host/dependency note
-        self.noteForm = FluentForm(
+    @property
+    def propertyGrid(self) -> PropertyGrid:
+        self._ensure_editor_widgets()
+        self._sync_ui_if_needed(force=True)
+        assert self._property_grid is not None
+        return self._property_grid
+
+    @property
+    def noteForm(self) -> FluentForm:
+        self._ensure_editor_widgets()
+        self._sync_ui_if_needed(force=True)
+        assert self._note_form is not None
+        return self._note_form
+
+    def _is_editor_active(self) -> bool:
+        return self.isVisible() and not self._collapsed
+
+    def _ensure_editor_widgets(self):
+        if self._property_grid is not None:
+            return
+        self._property_grid = PropertyGrid(
+            showSearch=True,
+            searchPlaceholder="搜索可编辑属性…",
+            parent=self.bodyWidget,
+        )
+        self._property_grid.valueChanged.connect(self._on_grid_value_changed)
+        self._property_grid.propertyReset.connect(self._on_grid_property_reset)
+        self._property_grid.hide()
+        self._body_layout.addWidget(self._property_grid, 1)
+
+        self._note_form = FluentForm(
             fields=[
                 FormFieldSpec(
                     key="hostNote",
@@ -212,11 +243,55 @@ class GalleryPropertyPanel(QWidget):
             ],
             parent=self.bodyWidget,
         )
-        self.noteForm.hide()
-        body.addWidget(self.noteForm)
+        self._note_form.hide()
+        self._body_layout.addWidget(self._note_form)
+        self._grid_dirty = self._schema is not None
 
-        root.addWidget(self.bodyWidget, 1)
-        self._set_controls_enabled(False)
+    def _sync_ui_if_needed(self, *, force: bool = False):
+        if not force and not self._is_editor_active():
+            return
+        if self._schema is None:
+            if self._property_grid is not None:
+                self._property_grid.clear()
+                self._property_grid.hide()
+            if self._note_form is not None:
+                self._note_form.hide()
+            self.emptyHintLabel.show()
+            self._grid_dirty = False
+            return
+
+        if not self._grid_dirty and self._property_grid is not None:
+            return
+
+        self._ensure_editor_widgets()
+        assert self._property_grid is not None and self._note_form is not None
+
+        specs = [_to_property_spec(p) for p in self._schema.properties]
+        self._updating_grid = True
+        try:
+            self._property_grid.setProperties(specs)
+            self._property_grid.setValues(dict(self._values))
+        finally:
+            self._updating_grid = False
+
+        note_parts: List[str] = []
+        if self._schema.requiresParentWindow:
+            note_parts.append("需要父窗口托管")
+        if self._schema.optionalDep:
+            note_parts.append(f"可选依赖：{self._schema.optionalDep}")
+        if not note_parts:
+            note_parts.append("基础依赖即可运行（无额外可选依赖）")
+        self._note_form.setValues({"hostNote": " · ".join(note_parts)})
+
+        self.emptyHintLabel.hide()
+        self._property_grid.show()
+        self._note_form.show()
+        self._grid_dirty = False
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self._schema is not None and self._grid_dirty:
+            self._sync_ui_if_needed()
 
     # ------------------------------------------------------------------
     # Public API
@@ -228,6 +303,8 @@ class GalleryPropertyPanel(QWidget):
         self._collapsed = bool(collapsed)
         self.bodyWidget.setVisible(not self._collapsed)
         self.toggleCollapseBtn.setText("展开属性" if self._collapsed else "收起属性")
+        if not self._collapsed and self._schema is not None and self._grid_dirty:
+            self._sync_ui_if_needed()
 
     def toggleCollapsed(self):
         self.setCollapsed(not self._collapsed)
@@ -239,7 +316,12 @@ class GalleryPropertyPanel(QWidget):
         return dict(self._values)
 
     def bindEntry(self, entry_id: str, preview_widget: Optional[QWidget]):
-        """Bind a Gallery entry and its live preview widget to the property editor."""
+        """Bind a Gallery entry and its live preview widget to the property editor.
+
+        When the property tab is hidden or collapsed, heavy PropertyGrid / FluentForm
+        construction and population are deferred until the tab is actually shown.
+        Previously edited values are still restored to the live preview and code view.
+        """
         self._entry_id = str(entry_id or "")
         self._preview_widget = preview_widget
         self._schema = get_property_schema(self._entry_id)
@@ -248,16 +330,19 @@ class GalleryPropertyPanel(QWidget):
 
         if self._schema is None:
             self._values = {}
-            self.propertyGrid.clear()
-            self.propertyGrid.hide()
-            self.noteForm.hide()
+            self._grid_dirty = False
+            if self._property_grid is not None:
+                self._property_grid.clear()
+                self._property_grid.hide()
+            if self._note_form is not None:
+                self._note_form.hide()
             self.emptyHintLabel.show()
             self.titleLabel.setText("无实时属性（可导出当前主题）")
             self._set_controls_enabled(False)
             return
 
-        saved = self._values_by_entry.get(self._entry_id)
         defaults = self._schema.defaults()
+        saved = self._values_by_entry.get(self._entry_id)
         if saved is not None:
             merged = dict(defaults)
             for k, v in saved.items():
@@ -265,34 +350,27 @@ class GalleryPropertyPanel(QWidget):
                 if ok:
                     merged[k] = norm
             self._values = merged
+            has_saved_edits = self._values != defaults
         else:
             self._values = dict(defaults)
-        self._values_by_entry[self._entry_id] = dict(self._values)
-
-        specs = [_to_property_spec(p) for p in self._schema.properties]
-        self._updating_grid = True
-        try:
-            self.propertyGrid.setProperties(specs)
-            self.propertyGrid.setValues(dict(self._values))
-        finally:
-            self._updating_grid = False
-
-        note_parts: List[str] = []
-        if self._schema.requiresParentWindow:
-            note_parts.append("需要父窗口托管")
-        if self._schema.optionalDep:
-            note_parts.append(f"可选依赖：{self._schema.optionalDep}")
-        if not note_parts:
-            note_parts.append("基础依赖即可运行（无额外可选依赖）")
-        self.noteForm.setValues({"hostNote": " · ".join(note_parts)})
+            has_saved_edits = False
 
         self.emptyHintLabel.hide()
-        self.propertyGrid.show()
-        self.noteForm.show()
         self.titleLabel.setText(f"{self._schema.displayName} · 属性编辑")
         self._set_controls_enabled(True)
-        self._apply_all_to_preview(rebuild=False)
-        self._emit_code()
+        self._grid_dirty = True
+
+        if self._is_editor_active():
+            self._sync_ui_if_needed()
+            self._apply_all_to_preview(rebuild=False)
+            self._emit_code()
+        elif has_saved_edits:
+            needs_rebuild = any(
+                p.requiresRebuild and self._values.get(p.key) != defaults.get(p.key)
+                for p in self._schema.properties
+            )
+            self._apply_all_to_preview(rebuild=needs_rebuild)
+            self._emit_code()
 
     def setPropertyValue(self, key: str, value: Any) -> bool:
         """Programmatically validate & apply one declared property; returns False on rejection."""
@@ -316,12 +394,13 @@ class GalleryPropertyPanel(QWidget):
         if self._schema is None:
             return
         self._values = self._schema.defaults()
-        self._values_by_entry[self._entry_id] = dict(self._values)
-        self._updating_grid = True
-        try:
-            self.propertyGrid.resetAll()
-        finally:
-            self._updating_grid = False
+        self._values_by_entry.pop(self._entry_id, None)
+        if self._property_grid is not None and not self._grid_dirty:
+            self._updating_grid = True
+            try:
+                self._property_grid.resetAll()
+            finally:
+                self._updating_grid = False
         self.errorLabel.hide()
         self.errorLabel.setText("")
         self._apply_all_to_preview(rebuild=True)
@@ -405,9 +484,11 @@ class GalleryPropertyPanel(QWidget):
             self._try_apply_change(key, spec.default, sync_grid=False)
 
     def _rollback_grid_value(self, key: str, old_value: Any):
+        if self._property_grid is None or self._grid_dirty:
+            return
         self._updating_grid = True
         try:
-            self.propertyGrid.setValue(key, old_value)
+            self._property_grid.setValue(key, old_value)
         finally:
             self._updating_grid = False
 
@@ -439,10 +520,10 @@ class GalleryPropertyPanel(QWidget):
             self.propertyRejected.emit(self._entry_id, key, msg)
             return False
 
-        if sync_grid:
+        if sync_grid and self._property_grid is not None and not self._grid_dirty:
             self._updating_grid = True
             try:
-                self.propertyGrid.setValue(key, norm)
+                self._property_grid.setValue(key, norm)
             finally:
                 self._updating_grid = False
 
