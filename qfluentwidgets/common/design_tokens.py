@@ -690,6 +690,7 @@ class DesignTokensManager(QObject):
         self._subscribers = weakref.WeakKeyDictionary()
         self._destroyedConnected = weakref.WeakSet()
         self._cacheInvalidators = []
+        self._version = 0
         self._batchDepth = 0
         self._pendingGlobalNotify = False
         self._pendingScopes = []
@@ -748,7 +749,12 @@ class DesignTokensManager(QObject):
             if _resolveWidgetRef(ref) not in (None, callback)
         ]
 
+    def version(self) -> int:
+        """Monotonic revision counter incremented once per effective token invalidation."""
+        return self._version
+
     def _emitCacheInvalidation(self, reasons: frozenset, scope: Optional[QWidget] = None):
+        self._version += 1
         alive = []
         for cb_ref in list(self._cacheInvalidators):
             cb = _resolveWidgetRef(cb_ref)
