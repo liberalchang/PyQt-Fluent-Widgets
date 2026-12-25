@@ -38,7 +38,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
       - name: Install build tooling
         run: python -m pip install --upgrade pip build setuptools wheel
@@ -48,6 +47,7 @@ jobs:
           python -B scripts/build_and_verify_wheel.py \
             --out-dir wheel-dist \
             --from-git \
+            --git-ref "${{ github.sha }}" \
             --check-clean \
             --check-changelog
 

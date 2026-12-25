@@ -12,6 +12,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+import zipfile
 
 from PySide6.QtCore import QFile
 from PySide6.QtWidgets import QApplication
@@ -338,15 +340,74 @@ class TestM10VersionAndBuild(unittest.TestCase):
             self.assertTrue(wheel_res["ok"], json.dumps(wheel_res, ensure_ascii=False))
 
     def test_from_git_ref_uses_exported_source_not_working_tree(self):
-        # 基线提交 32106e2 尚无 qfluentwidgets/_version.py，导出构建必须读取该 ref 源码并报错，而非回退读当前工作树
+        # 构造临时 git 仓库（仅含无 _version.py 的提交），兼容浅克隆 CI 且不依赖历史提交 SHA
         with tempfile.TemporaryDirectory(prefix="qfw_old_ref_") as tmp:
-            with self.assertRaises(FileNotFoundError):
-                wheel_tool.build_wheel(
-                    out_dir=Path(tmp),
-                    from_git=True,
-                    git_ref="32106e2",
-                    no_isolation=True,
+            tmp_path = Path(tmp)
+            fake_repo = tmp_path / "repo"
+            fake_repo.mkdir()
+            out_dir = tmp_path / "out"
+            (fake_repo / "setup.py").write_text("print('stub')\n", encoding="utf-8")
+            (fake_repo / "qfluentwidgets").mkdir()
+            (fake_repo / "qfluentwidgets" / "__init__.py").write_text("", encoding="utf-8")
+
+            subprocess.run(["git", "init", "-q"], cwd=str(fake_repo), check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=str(fake_repo), check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=str(fake_repo), check=True)
+            subprocess.run(["git", "add", "."], cwd=str(fake_repo), check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "init without _version.py"], cwd=str(fake_repo), check=True)
+            old_sha = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=str(fake_repo), text=True
+            ).strip()
+
+            with mock.patch.object(wheel_tool, "REPO_ROOT", fake_repo):
+                with self.assertRaises(FileNotFoundError):
+                    wheel_tool.build_wheel(
+                        out_dir=out_dir,
+                        from_git=True,
+                        git_ref=old_sha,
+                        no_isolation=True,
+                    )
+
+    def test_version_and_metadata_checks_handle_crlf_and_lf(self):
+        expected_version = wheel_tool.read_static_version()
+        with tempfile.TemporaryDirectory(prefix="qfw_eol_") as tmp:
+            tmp_path = Path(tmp)
+            for label, eol in (("lf", "\n"), ("crlf", "\r\n")):
+                ver_file = tmp_path / f"_version_{label}.py"
+                ver_file.write_bytes(
+                    f'# coding:utf-8{eol}__version__ = "{expected_version}"{eol}'.encode("utf-8")
                 )
+                self.assertEqual(wheel_tool.read_static_version(ver_file), expected_version)
+
+                cl_file = tmp_path / f"CHANGELOG_{label}.md"
+                cl_file.write_bytes(
+                    f"# 更新日志{eol}{eol}## v{expected_version}{eol}{eol}* item{eol}".encode("utf-8")
+                )
+                self.assertTrue(wheel_tool.check_changelog_version(expected_version, cl_file))
+
+                whl_file = tmp_path / f"sample_{label}.whl"
+                with zipfile.ZipFile(whl_file, "w") as zf:
+                    zf.writestr(
+                        "demo-0.0.0.dist-info/METADATA",
+                        f"Metadata-Version: 2.1{eol}Name: demo{eol}Version: {expected_version}{eol}",
+                    )
+                    zf.writestr("qfluentwidgets/_version.py", f'__version__ = "{expected_version}"{eol}')
+                    zf.writestr("qfluentwidgets/_rc/resource.py", "")
+                    zf.writestr("qfluentwidgets/hybrid/resource_qml.py", "")
+                    for idx in range(31):
+                        zf.writestr(f"qfluentwidgets/components/chat_web/web/f{idx}.js", "")
+
+                insp = wheel_tool.inspect_wheel(
+                    whl_file,
+                    expected_version=expected_version,
+                    expected_python_files={
+                        "qfluentwidgets/_version.py",
+                        "qfluentwidgets/_rc/resource.py",
+                        "qfluentwidgets/hybrid/resource_qml.py",
+                    },
+                )
+                self.assertTrue(insp["ok"], f"{label}: {insp}")
+                self.assertEqual(insp["metadata_version"], expected_version)
 
 
 class TestM10CleanupAndWorkflows(unittest.TestCase):
@@ -378,10 +439,30 @@ class TestM10CleanupAndWorkflows(unittest.TestCase):
 
     def test_ci_workflows_scope_and_isolation(self):
         wf_dir = REPO_ROOT / ".github" / "workflows"
-        for name in ("pages.yml", "tests.yml", "resources.yml", "build-wheel.yml"):
-            self.assertTrue((wf_dir / name).is_file(), f"缺少工作流: {name}")
-        for forbidden in ("release.yml", "performance.yml"):
-            self.assertFalse((wf_dir / forbidden).exists(), f"本阶段不应新增: {forbidden}")
+        m10_workflows = ("tests.yml", "resources.yml", "build-wheel.yml")
+        for name in m10_workflows:
+            self.assertTrue((wf_dir / name).is_file(), f"缺少 M10 工作流: {name}")
+
+        # 仅检查 M10 自身三个工作流不含发布/部署/写权限副作用，不限制后续 M11/M17 新增其他工作流
+        forbidden_tokens = (
+            "twine",
+            "pypi",
+            "gh release",
+            "action-gh-release",
+            "deploy-pages",
+            "upload-pages-artifact",
+            "git push",
+            "pages: write",
+            "contents: write",
+            "id-token: write",
+        )
+        for name in m10_workflows:
+            content = (wf_dir / name).read_text(encoding="utf-8")
+            lower = content.lower()
+            self.assertIn("contents: read", lower, f"{name} 应声明只读 contents 权限")
+            self.assertNotIn("cache: pip", lower, f"{name} 不应依赖易失败的 setup-python cache: pip")
+            for token in forbidden_tokens:
+                self.assertNotIn(token, lower, f"M10 工作流 {name} 不应包含副作用操作: {token}")
 
         tests_yml = (wf_dir / "tests.yml").read_text(encoding="utf-8")
         self.assertIn("1 <= milestone <= 17", tests_yml)
@@ -395,13 +476,12 @@ class TestM10CleanupAndWorkflows(unittest.TestCase):
 
         build_yml = (wf_dir / "build-wheel.yml").read_text(encoding="utf-8")
         self.assertIn("--from-git", build_yml)
+        self.assertIn("--git-ref", build_yml)
         self.assertIn("--check-clean", build_yml)
         self.assertIn("--check-changelog", build_yml)
         self.assertIn("--provenance", build_yml)
         self.assertIn("--expected-git-ref", build_yml)
         self.assertIn("slim,full", build_yml)
-        self.assertNotIn("twine", build_yml.lower())
-        self.assertNotIn("pypi", build_yml.lower())
 
 
 if __name__ == "__main__":

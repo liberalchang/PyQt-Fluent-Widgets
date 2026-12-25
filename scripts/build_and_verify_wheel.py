@@ -45,9 +45,14 @@ REMOVED_LEGACY_FILES = (
 )
 
 
+def _normalize_newlines(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def read_static_version(version_file: Path = VERSION_FILE) -> str:
     """静态解析 qfluentwidgets/_version.py 中的 __version__，不导入 Qt。"""
-    tree = ast.parse(version_file.read_text(encoding="utf-8"), filename=str(version_file))
+    source = _normalize_newlines(version_file.read_text(encoding="utf-8"))
+    tree = ast.parse(source, filename=str(version_file))
     for node in tree.body:
         if isinstance(node, ast.Assign):
             for target in node.targets:
@@ -59,20 +64,23 @@ def read_static_version(version_file: Path = VERSION_FILE) -> str:
 
 
 def check_changelog_version(version: str, changelog_file: Path = CHANGELOG_FILE) -> bool:
-    """检查 CHANGELOG.md 是否存在对应版本标题。"""
+    """检查 CHANGELOG.md 是否存在对应版本标题（兼容 CRLF/LF）。"""
     if not changelog_file.is_file():
         return False
-    text = changelog_file.read_text(encoding="utf-8")
+    text = _normalize_newlines(changelog_file.read_text(encoding="utf-8"))
     pattern = re.compile(rf"^#+\s+v?{re.escape(version)}(?:\b|\s|$)", re.MULTILINE)
     return bool(pattern.search(text))
 
 
-def _run_git(args: list[str], cwd: Path = REPO_ROOT) -> str:
+def _run_git(args: list[str], cwd: Path | None = None) -> str:
+    work_dir = REPO_ROOT if cwd is None else cwd
     proc = subprocess.run(
         ["git", *args],
-        cwd=str(cwd),
+        cwd=str(work_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
     if proc.returncode != 0:
@@ -80,7 +88,7 @@ def _run_git(args: list[str], cwd: Path = REPO_ROOT) -> str:
     return proc.stdout.strip()
 
 
-def _resolve_git_commit(ref: str, cwd: Path = REPO_ROOT) -> str:
+def _resolve_git_commit(ref: str, cwd: Path | None = None) -> str:
     """将 git 引用解析并固定为完整的 commit SHA。"""
     sha = _run_git(["rev-parse", "--verify", f"{ref}^{{commit}}"], cwd)
     if not sha or not re.fullmatch(r"[0-9a-f]{40}", sha):
@@ -100,13 +108,16 @@ def _list_source_python_files(src_root: Path) -> set[str]:
     }
 
 
-def _list_git_python_files(commit_sha: str, cwd: Path = REPO_ROOT) -> set[str]:
+def _list_git_python_files(commit_sha: str, cwd: Path | None = None) -> set[str]:
     """从固定 git commit 读取 qfluentwidgets/ 下的全部 Python 文件集合。"""
+    work_dir = REPO_ROOT if cwd is None else cwd
     proc = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", commit_sha, "--", "qfluentwidgets"],
-        cwd=str(cwd),
+        cwd=str(work_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
     if proc.returncode != 0:
@@ -118,11 +129,12 @@ def _list_git_python_files(commit_sha: str, cwd: Path = REPO_ROOT) -> set[str]:
     }
 
 
-def get_git_info(cwd: Path = REPO_ROOT, pinned_commit: str | None = None, requested_ref: str | None = None) -> dict[str, Any]:
-    commit = pinned_commit or _run_git(["rev-parse", "HEAD"], cwd)
+def get_git_info(cwd: Path | None = None, pinned_commit: str | None = None, requested_ref: str | None = None) -> dict[str, Any]:
+    work_dir = REPO_ROOT if cwd is None else cwd
+    commit = pinned_commit or _run_git(["rev-parse", "HEAD"], work_dir)
     short_commit = commit[:7] if commit else ""
-    branch = _run_git(["rev-parse", "--abbrev-ref", "HEAD"], cwd)
-    status = _run_git(["status", "--porcelain"], cwd)
+    branch = _run_git(["rev-parse", "--abbrev-ref", "HEAD"], work_dir)
+    status = _run_git(["status", "--porcelain"], work_dir)
     info: dict[str, Any] = {
         "commit": commit,
         "short_commit": short_commit,
@@ -158,12 +170,12 @@ def inspect_wheel(
 ) -> dict[str, Any]:
     """检查 wheel 归档内容、元数据版本、Python 文件集合、资源文件与已删除遗留文件。"""
     with zipfile.ZipFile(wheel_path, "r") as zf:
-        names = zf.namelist()
+        names = [n.replace("\\", "/") for n in zf.namelist()]
         name_set = set(names)
         metadata_version = None
         for n in names:
             if n.endswith(".dist-info/METADATA"):
-                meta_text = zf.read(n).decode("utf-8", errors="replace")
+                meta_text = _normalize_newlines(zf.read(n).decode("utf-8", errors="replace"))
                 m = re.search(r"^Version:\s*(.+)$", meta_text, re.MULTILINE)
                 if m:
                     metadata_version = m.group(1).strip()
@@ -642,7 +654,7 @@ def main(argv: list[str] | None = None) -> int:
                 ver_blob = _run_git(["show", f"{pinned_expected}:qfluentwidgets/_version.py"])
                 if not ver_blob:
                     raise RuntimeError(f"commit {pinned_expected} 中未找到 qfluentwidgets/_version.py")
-                tree = ast.parse(ver_blob)
+                tree = ast.parse(_normalize_newlines(ver_blob))
                 parsed_ver = None
                 for node in tree.body:
                     if isinstance(node, ast.Assign):
