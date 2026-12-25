@@ -174,6 +174,8 @@ class EditableApprovalCard(QFrame):
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
         self._record = record
         self._submitted = bool(record.locked or record.status != "pending")
+        self._displayStatus = record.status
+        self._displayReason = record.decisionReason
 
         root = QVBoxLayout(self)
         root.setContentsMargins(12, 10, 12, 10)
@@ -299,7 +301,11 @@ class EditableApprovalCard(QFrame):
         self.updateRecord(self._record)
 
     def submitDecision(self, status: str, reason: str = "") -> bool:
-        """Emit ``decisionSubmitted`` at most once for pending, non-superseded revisions."""
+        """Emit ``decisionSubmitted`` at most once for pending, non-superseded revisions.
+
+        Does NOT mutate the authoritative ``ApprovalRecord`` directly; the
+        coordinator applies the decision once validated and deduplicated.
+        """
         if self._submitted or self._record.locked or self._record.superseded:
             return False
         if self._record.status != "pending":
@@ -309,10 +315,8 @@ class EditableApprovalCard(QFrame):
             return False
         self._submitted = True
         draft = self.draftEdit.toPlainText()
-        self._record.draftDiff = draft
-        self._record.status = norm
-        self._record.decisionReason = reason
-        self._record.locked = True
+        self._displayStatus = norm
+        self._displayReason = reason
         self._refreshControls()
         self.decisionSubmitted.emit(
             self._record.approvalId,
@@ -327,6 +331,11 @@ class EditableApprovalCard(QFrame):
         self._record = record
         if record.locked or record.superseded or record.status != "pending":
             self._submitted = True
+            self._displayStatus = record.status
+            self._displayReason = record.decisionReason
+        elif not self._submitted:
+            self._displayStatus = record.status
+            self._displayReason = record.decisionReason
         self.titleLabel.setText(record.title or "变更审批")
         self.revBadge.setText(f"r{record.revision}")
         self.descLabel.setText(record.description)
@@ -359,7 +368,8 @@ class EditableApprovalCard(QFrame):
         self.draftChanged.emit(text)
 
     def _refreshControls(self) -> None:
-        status = self._record.status
+        status = self._displayStatus if self._submitted else self._record.status
+        reason = self._displayReason if self._submitted else self._record.decisionReason
         label, level = _AP_STATUS_META.get(status, (status, StatusLevel.NEUTRAL))
         if self._record.superseded:
             label = f"已失效 (r{self._record.supersededByRevision or '?'})"
@@ -372,8 +382,8 @@ class EditableApprovalCard(QFrame):
         self.rejectButton.setEnabled(editable)
         self.draftEdit.setReadOnly(not editable)
 
-        if self._record.decisionReason:
-            self.noticeLabel.setText(self._record.decisionReason)
+        if reason:
+            self.noticeLabel.setText(reason)
             self.noticeLabel.setVisible(True)
         else:
             self.noticeLabel.setVisible(False)

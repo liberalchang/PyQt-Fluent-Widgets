@@ -96,13 +96,13 @@ class ConversationCoordinator:
         # Per-attempt out-of-order event buffers: (convId, msgId, attemptId) -> {seq: StreamEvent}
         self._buffers: Dict[Tuple[str, str, str], Dict[int, StreamEvent]] = {}
         # Track replay requests already sent per (attemptKey, missingStart)
-        self._replaySent: Set[Tuple[str, str, str, int]] = {}
+        self._replaySent: Set[Tuple[str, str, str, int]] = set()
         # Track stop requests sent per attemptKey (guarantee at most one stop call per attempt)
-        self._stopSent: Set[Tuple[str, str, str]] = {}
+        self._stopSent: Set[Tuple[str, str, str]] = set()
         # Track approval decisions sent per (convId, approvalId, revision)
-        self._approvalSubmitted: Set[Tuple[str, str, int]] = {}
+        self._approvalSubmitted: Set[Tuple[str, str, int]] = set()
         # Track stop timeout notifications already emitted per attemptKey
-        self._stopTimeoutNotified: Set[Tuple[str, str, str]] = {}
+        self._stopTimeoutNotified: Set[Tuple[str, str, str]] = set()
         self._closed = False
 
     # ------------------------------------------------------------------
