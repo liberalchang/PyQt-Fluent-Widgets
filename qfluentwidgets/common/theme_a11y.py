@@ -105,6 +105,14 @@ CORE_CONTRAST_PAIRS: Tuple[Tuple[str, str, SemanticColor, SemanticColor, float],
 )
 
 
+def contrast_pair_tokens(pair_id: str) -> Optional[Tuple[SemanticColor, SemanticColor]]:
+    """Return (foreground_token, background_token) for a CORE_CONTRAST_PAIRS entry."""
+    for pid, _label, fg_tok, bg_tok, _min_r in CORE_CONTRAST_PAIRS:
+        if pid == pair_id:
+            return (fg_tok, bg_tok)
+    return None
+
+
 def audit_theme_contrast(
     theme: Theme = Theme.LIGHT,
     widget: Optional[QWidget] = None,

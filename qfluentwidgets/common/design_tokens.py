@@ -152,10 +152,10 @@ def _toQColor(value: Union[QColor, Qt.GlobalColor, str, tuple, list]) -> QColor:
     return color
 
 
-def _themeColorFor(token: ThemeColor, dark: bool) -> QColor:
-    """Compute ThemeColor variant for an explicit light/dark mode."""
-    base = QColor(qconfig.get(qconfig._cfg.themeColor))
-    h, s, v, _ = base.getHsvF()
+def computeAccentDerivedColor(base: QColor, token: ThemeColor, dark: bool) -> QColor:
+    """Compute ThemeColor variant for an explicit light/dark mode from any base accent QColor."""
+    base_c = QColor(base)
+    h, s, v, _ = base_c.getHsvF()
     if dark:
         s *= 0.84
         v = 1.0
@@ -193,6 +193,12 @@ def _themeColorFor(token: ThemeColor, dark: bool) -> QColor:
     return QColor.fromHsvF(h, min(s, 1.0), min(v, 1.0))
 
 
+def _themeColorFor(token: ThemeColor, dark: bool, baseColor: Optional[QColor] = None) -> QColor:
+    """Compute ThemeColor variant for an explicit light/dark mode."""
+    base = QColor(baseColor) if baseColor is not None else QColor(qconfig.get(qconfig._cfg.themeColor))
+    return computeAccentDerivedColor(base, token, dark)
+
+
 # High-contrast semantic overrides ensuring WCAG AA/AAA readability
 _HIGH_CONTRAST_COLORS: Dict[SemanticColor, Tuple[Union[str, tuple], Union[str, tuple]]] = {
     SemanticColor.TEXT_PRIMARY: ("#000000", "#ffffff"),
@@ -227,7 +233,13 @@ _HIGH_CONTRAST_COLORS: Dict[SemanticColor, Tuple[Union[str, tuple], Union[str, t
 }
 
 
-def _defaultSemanticColor(token: SemanticColor, theme=Theme.AUTO, *, highContrast: bool = False) -> QColor:
+def _defaultSemanticColor(
+    token: SemanticColor,
+    theme=Theme.AUTO,
+    *,
+    highContrast: bool = False,
+    accentBase: Optional[QColor] = None,
+) -> QColor:
     dark = isDarkThemeMode(theme)
     if highContrast and token in _HIGH_CONTRAST_COLORS:
         light_val, dark_val = _HIGH_CONTRAST_COLORS[token]
@@ -236,11 +248,11 @@ def _defaultSemanticColor(token: SemanticColor, theme=Theme.AUTO, *, highContras
         return _STATUS_SYSTEM_COLORS[token].color(Theme.DARK if dark else Theme.LIGHT)
 
     if token in (SemanticColor.FOCUS_RING, SemanticColor.ACCENT):
-        return _themeColorFor(ThemeColor.PRIMARY, dark)
+        return _themeColorFor(ThemeColor.PRIMARY, dark, baseColor=accentBase)
     if token == SemanticColor.ACCENT_HOVER:
-        return _themeColorFor(ThemeColor.LIGHT_1 if dark else ThemeColor.DARK_1, dark)
+        return _themeColorFor(ThemeColor.LIGHT_1 if dark else ThemeColor.DARK_1, dark, baseColor=accentBase)
     if token == SemanticColor.ACCENT_PRESSED:
-        return _themeColorFor(ThemeColor.DARK_1 if dark else ThemeColor.DARK_2, dark)
+        return _themeColorFor(ThemeColor.DARK_1 if dark else ThemeColor.DARK_2, dark, baseColor=accentBase)
 
     light_val, dark_val = _STATIC_SEMANTIC_COLORS[token]
     return _toQColor(dark_val if dark else light_val)
@@ -605,18 +617,30 @@ class _WidgetOverride:
         self.density: Optional[DensityMode] = None
         self.reducedMotion: Optional[bool] = None
         self.materialMode: Optional[MaterialMode] = None
+        self.accentColor: Optional[QColor] = None
+        self.fontFamilies: Optional[list] = None
         self.colors: Dict[SemanticColor, Tuple[Optional[QColor], Optional[QColor]]] = {}
         self.metrics: Dict[str, int] = {}
         self.durations: Dict[MotionToken, int] = {}
+        # Explicit masks so previewing a removed global override shows true default
+        # without mutating global state.
+        self.maskedColors: Dict[SemanticColor, Tuple[bool, bool]] = {}
+        self.maskedMetrics: set = set()
+        self.maskedDurations: set = set()
 
     def isEmpty(self) -> bool:
         return (
             self.density is None
             and self.reducedMotion is None
             and self.materialMode is None
+            and self.accentColor is None
+            and self.fontFamilies is None
             and not self.colors
             and not self.metrics
             and not self.durations
+            and not self.maskedColors
+            and not self.maskedMetrics
+            and not self.maskedDurations
         )
 
 
@@ -843,6 +867,29 @@ class DesignTokensManager(QObject):
             del self._colorOverrides[token]
         else:
             return
+        self._notifyAll("colors")
+
+    def clearSemanticColorSlot(self, token: SemanticColor, slot: str):
+        """Remove only the 'light' or 'dark' override slot for token, keeping the other slot intact."""
+        if not isinstance(token, SemanticColor):
+            raise TypeError(f"Expected SemanticColor, got {type(token).__name__}")
+        if slot not in ("light", "dark"):
+            raise ValueError(f"Invalid theme slot: {slot!r}")
+        if token not in self._colorOverrides:
+            return
+        lc, dc = self._colorOverrides[token]
+        if slot == "light":
+            if lc is None:
+                return
+            lc = None
+        else:
+            if dc is None:
+                return
+            dc = None
+        if lc is None and dc is None:
+            del self._colorOverrides[token]
+        else:
+            self._colorOverrides[token] = (lc, dc)
         self._notifyAll("colors")
 
     def setMetricOverride(self, name: str, value: int):
@@ -1130,6 +1177,93 @@ class DesignTokensManager(QObject):
             ov.durations[token] = val
         self._notifySubtree(widget, "motion")
 
+    def setWidgetAccentColor(self, widget: QWidget, color):
+        """Attach a local preview accent color override without altering global qconfig."""
+        if color is None:
+            ov = self._localOverrides.get(widget)
+            if ov is None or ov.accentColor is None:
+                return
+            ov.accentColor = None
+            self._pruneOverrideIfEmpty(widget)
+        else:
+            c = _toQColor(color)
+            ov = self._ensureOverride(widget)
+            if ov.accentColor == c:
+                return
+            ov.accentColor = c
+        self._notifySubtree(widget, "colors")
+
+    def setWidgetFontFamilies(self, widget: QWidget, families):
+        """Attach a local preview font family stack without altering global qconfig."""
+        if families is None:
+            ov = self._localOverrides.get(widget)
+            if ov is None or ov.fontFamilies is None:
+                return
+            ov.fontFamilies = None
+            self._pruneOverrideIfEmpty(widget)
+        else:
+            fams = [str(f).strip() for f in families if str(f).strip()]
+            ov = self._ensureOverride(widget)
+            if ov.fontFamilies == fams:
+                return
+            ov.fontFamilies = fams
+        self._notifySubtree(widget, "fonts")
+
+    def maskWidgetSemanticColor(self, widget: QWidget, token: SemanticColor, slot: str, masked: bool = True):
+        """Mask a global semantic color slot inside widget's subtree so default is simulated locally."""
+        if slot not in ("light", "dark"):
+            raise ValueError(f"Invalid theme slot: {slot!r}")
+        idx = 1 if slot == "dark" else 0
+        if not masked:
+            ov = self._localOverrides.get(widget)
+            if ov is None or token not in ov.maskedColors:
+                return
+            cur = list(ov.maskedColors[token])
+            cur[idx] = False
+            if not any(cur):
+                del ov.maskedColors[token]
+            else:
+                ov.maskedColors[token] = (cur[0], cur[1])
+            self._pruneOverrideIfEmpty(widget)
+        else:
+            ov = self._ensureOverride(widget)
+            cur = list(ov.maskedColors.get(token, (False, False)))
+            if cur[idx]:
+                return
+            cur[idx] = True
+            ov.maskedColors[token] = (cur[0], cur[1])
+        self._notifySubtree(widget, "colors")
+
+    def maskWidgetMetric(self, widget: QWidget, name: str, masked: bool = True):
+        """Mask a global metric override inside widget's subtree so density default is simulated locally."""
+        if not masked:
+            ov = self._localOverrides.get(widget)
+            if ov is None or name not in ov.maskedMetrics:
+                return
+            ov.maskedMetrics.discard(name)
+            self._pruneOverrideIfEmpty(widget)
+        else:
+            ov = self._ensureOverride(widget)
+            if name in ov.maskedMetrics:
+                return
+            ov.maskedMetrics.add(name)
+        self._notifySubtree(widget, "metrics")
+
+    def maskWidgetMotionDuration(self, widget: QWidget, token: MotionToken, masked: bool = True):
+        """Mask a global motion override inside widget's subtree so default is simulated locally."""
+        if not masked:
+            ov = self._localOverrides.get(widget)
+            if ov is None or token not in ov.maskedDurations:
+                return
+            ov.maskedDurations.discard(token)
+            self._pruneOverrideIfEmpty(widget)
+        else:
+            ov = self._ensureOverride(widget)
+            if token in ov.maskedDurations:
+                return
+            ov.maskedDurations.add(token)
+        self._notifySubtree(widget, "motion")
+
     def clearWidgetOverrides(self, widget: QWidget):
         """Clear all local overrides on widget and notify its subtree to re-follow."""
         if widget in self._localOverrides:
@@ -1160,58 +1294,93 @@ class DesignTokensManager(QObject):
                 return ov.materialMode
         return self._materialMode
 
+    def resolveAccentColor(self, widget: Optional[QWidget] = None) -> QColor:
+        for cur in _ancestorChain(widget):
+            ov = self._localOverrides.get(cur)
+            if ov is not None and ov.accentColor is not None:
+                return QColor(ov.accentColor)
+        return QColor(qconfig.get(qconfig._cfg.themeColor))
+
+    def resolveFontFamilies(self, widget: Optional[QWidget] = None) -> list:
+        for cur in _ancestorChain(widget):
+            ov = self._localOverrides.get(cur)
+            if ov is not None and ov.fontFamilies:
+                return list(ov.fontFamilies)
+        return list(qconfig.get(qconfig.fontFamilies))
+
     def resolveColor(self, token: SemanticColor, theme=Theme.AUTO, widget: Optional[QWidget] = None) -> QColor:
         dark = isDarkThemeMode(theme)
         idx = 1 if dark else 0
+        masked = False
         for cur in _ancestorChain(widget):
             ov = self._localOverrides.get(cur)
-            if ov is not None and token in ov.colors:
-                candidate = ov.colors[token][idx]
-                if candidate is not None:
-                    return QColor(candidate)
-        if token in self._colorOverrides:
+            if ov is not None:
+                if token in ov.colors:
+                    candidate = ov.colors[token][idx]
+                    if candidate is not None:
+                        return QColor(candidate)
+                if token in ov.maskedColors and ov.maskedColors[token][idx]:
+                    masked = True
+        if not masked and token in self._colorOverrides:
             candidate = self._colorOverrides[token][idx]
             if candidate is not None:
                 return QColor(candidate)
         hc = self.resolveMaterialMode(widget) == MaterialMode.HIGH_CONTRAST
-        return _defaultSemanticColor(token, Theme.DARK if dark else Theme.LIGHT, highContrast=hc)
+        accent_base = self.resolveAccentColor(widget)
+        return _defaultSemanticColor(token, Theme.DARK if dark else Theme.LIGHT, highContrast=hc, accentBase=accent_base)
 
     def colorSource(self, token: SemanticColor, theme=Theme.AUTO, widget: Optional[QWidget] = None) -> str:
         """Return resolution source: 'widget', 'ancestor', 'global', or 'default'."""
         dark = isDarkThemeMode(theme)
         idx = 1 if dark else 0
+        masked = False
         for i, cur in enumerate(_ancestorChain(widget)):
             ov = self._localOverrides.get(cur)
-            if ov is not None and token in ov.colors and ov.colors[token][idx] is not None:
-                return "widget" if i == 0 else "ancestor"
-        if token in self._colorOverrides and self._colorOverrides[token][idx] is not None:
+            if ov is not None:
+                if token in ov.colors and ov.colors[token][idx] is not None:
+                    return "widget" if i == 0 else "ancestor"
+                if token in ov.maskedColors and ov.maskedColors[token][idx]:
+                    masked = True
+        if not masked and token in self._colorOverrides and self._colorOverrides[token][idx] is not None:
             return "global"
         return "default"
 
     def metricSource(self, name: str, widget: Optional[QWidget] = None) -> str:
+        masked = False
         for i, cur in enumerate(_ancestorChain(widget)):
             ov = self._localOverrides.get(cur)
-            if ov is not None and name in ov.metrics:
-                return "widget" if i == 0 else "ancestor"
-        if name in self._metricOverrides:
+            if ov is not None:
+                if name in ov.metrics:
+                    return "widget" if i == 0 else "ancestor"
+                if name in ov.maskedMetrics:
+                    masked = True
+        if not masked and name in self._metricOverrides:
             return "global"
         return "default"
 
     def motionSource(self, token: MotionToken, widget: Optional[QWidget] = None) -> str:
+        masked = False
         for i, cur in enumerate(_ancestorChain(widget)):
             ov = self._localOverrides.get(cur)
-            if ov is not None and token in ov.durations:
-                return "widget" if i == 0 else "ancestor"
-        if token in self._durationOverrides:
+            if ov is not None:
+                if token in ov.durations:
+                    return "widget" if i == 0 else "ancestor"
+                if token in ov.maskedDurations:
+                    masked = True
+        if not masked and token in self._durationOverrides:
             return "global"
         return "default"
 
     def resolveMetric(self, name: str, widget: Optional[QWidget] = None, default=None):
+        masked = False
         for cur in _ancestorChain(widget):
             ov = self._localOverrides.get(cur)
-            if ov is not None and name in ov.metrics:
-                return ov.metrics[name]
-        if name in self._metricOverrides:
+            if ov is not None:
+                if name in ov.metrics:
+                    return ov.metrics[name]
+                if name in ov.maskedMetrics:
+                    masked = True
+        if not masked and name in self._metricOverrides:
             return self._metricOverrides[name]
         mode = self.resolveDensity(widget)
         return DENSITY_METRICS[mode].get(name, default)
@@ -1219,7 +1388,15 @@ class DesignTokensManager(QObject):
     def resolveMetrics(self, mode: Optional[DensityMode] = None, widget: Optional[QWidget] = None) -> Dict[str, int]:
         eff_mode = mode if mode is not None else self.resolveDensity(widget)
         merged = dict(DENSITY_METRICS[eff_mode])
-        merged.update(self._metricOverrides)
+        masked = set()
+        if widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None and ov.maskedMetrics:
+                    masked.update(ov.maskedMetrics)
+        for k, v in self._metricOverrides.items():
+            if k not in masked:
+                merged[k] = v
         if widget is not None:
             for cur in reversed(list(_ancestorChain(widget))):
                 ov = self._localOverrides.get(cur)
@@ -1230,11 +1407,15 @@ class DesignTokensManager(QObject):
     def resolveDuration(self, token: MotionToken, widget: Optional[QWidget] = None) -> int:
         if self.resolveReducedMotion(widget):
             return 0
+        masked = False
         for cur in _ancestorChain(widget):
             ov = self._localOverrides.get(cur)
-            if ov is not None and token in ov.durations:
-                return ov.durations[token]
-        if token in self._durationOverrides:
+            if ov is not None:
+                if token in ov.durations:
+                    return ov.durations[token]
+                if token in ov.maskedDurations:
+                    masked = True
+        if not masked and token in self._durationOverrides:
             return self._durationOverrides[token]
         return MOTION_DURATIONS[token]
 
@@ -1389,6 +1570,18 @@ def setSemanticColorOverride(token: SemanticColor, light=None, dark=None):
 
 def clearSemanticColorOverride(token: Optional[SemanticColor] = None):
     designTokens.clearSemanticColorOverride(token)
+
+
+def clearSemanticColorSlot(token: SemanticColor, slot: str):
+    designTokens.clearSemanticColorSlot(token, slot)
+
+
+def setWidgetAccentColor(widget: QWidget, color):
+    designTokens.setWidgetAccentColor(widget, color)
+
+
+def setWidgetFontFamilies(widget: QWidget, families):
+    designTokens.setWidgetFontFamilies(widget, families)
 
 
 def setMetricOverride(name: str, value: int):
