@@ -110,10 +110,13 @@ def _run_worker(args: argparse.Namespace) -> int:
     }
 
     # Optional cache toggles (for ablation comparisons)
-    if args.disable_qss_cache and hasattr(qfluentwidgets, "setStyleSheetCacheEnabled"):
-        qfluentwidgets.setStyleSheetCacheEnabled(False)
-    if args.disable_svg_cache and hasattr(qfluentwidgets, "setSvgCacheEnabled"):
-        qfluentwidgets.setSvgCacheEnabled(False)
+    from qfluentwidgets.common import style_sheet as _ss_mod
+    from qfluentwidgets.common import icon as _icon_mod
+
+    if args.disable_qss_cache and hasattr(_ss_mod, "setStyleSheetCacheEnabled"):
+        _ss_mod.setStyleSheetCacheEnabled(False)
+    if args.disable_svg_cache and hasattr(_icon_mod, "setSvgCacheEnabled"):
+        _icon_mod.setSvgCacheEnabled(False)
 
     from PySide6.QtCore import QCoreApplication, Qt, qVersion
     from PySide6.QtGui import QImage, QPainter, QPixmap
@@ -240,6 +243,10 @@ def _run_worker(args: argparse.Namespace) -> int:
         tb_3 = time.perf_counter()
         repeat_blur_ms = (tb_3 - tb_2) * 1000.0
 
+    lifecycle_stats = (
+        win.lifecycleStats() if hasattr(win, "lifecycleStats") else None
+    )
+
     # Window close / cleanup timing
     tcl0 = time.perf_counter()
     win.close()
@@ -251,13 +258,13 @@ def _run_worker(args: argparse.Namespace) -> int:
     close_ms = (tcl1 - tcl0) * 1000.0
 
     qss_stats = (
-        qfluentwidgets.styleSheetCacheStats()
-        if hasattr(qfluentwidgets, "styleSheetCacheStats")
+        _ss_mod.styleSheetCacheStats()
+        if hasattr(_ss_mod, "styleSheetCacheStats")
         else None
     )
     svg_stats = (
-        qfluentwidgets.svgCacheStats()
-        if hasattr(qfluentwidgets, "svgCacheStats")
+        _icon_mod.svgCacheStats()
+        if hasattr(_icon_mod, "svgCacheStats")
         else None
     )
 
@@ -300,6 +307,7 @@ def _run_worker(args: argparse.Namespace) -> int:
             "qss": qss_stats,
             "svg": svg_stats,
         },
+        "lifecycle_stats": lifecycle_stats,
     }
     print(json.dumps(sample, ensure_ascii=False))
     return 0
