@@ -239,7 +239,11 @@ class TestM9DocGaps(unittest.TestCase):
             tw, th = win.detailTabs.width(), win.detailTabs.height()
             self.assertLess(win_img.pixelColor(tab_pos.x() + tw // 2, tab_pos.y() + 2).lightness(), 100)
             self.assertLess(win_img.pixelColor(tab_pos.x() + 2, tab_pos.y() + th // 2).lightness(), 100)
-            self.assertLess(win_img.pixelColor(tab_pos.x() + tw // 2, tab_pos.y() + th // 2).lightness(), 100)
+            # Sample the code editor's text-free bottom padding instead of the pane centre:
+            # the centre can land on white code glyphs now that detailTabs hosts the code view.
+            code_pos = win.codeView.mapTo(win, win.codeView.rect().topLeft())
+            cw, ch = win.codeView.width(), win.codeView.height()
+            self.assertLess(win_img.pixelColor(code_pos.x() + cw // 2, code_pos.y() + ch - 4).lightness(), 100)
             setTheme(Theme.LIGHT)
             _flush()
 
