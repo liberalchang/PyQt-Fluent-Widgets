@@ -690,6 +690,7 @@ class DesignTokensManager(QObject):
         self._subscribers = weakref.WeakKeyDictionary()
         self._destroyedConnected = weakref.WeakSet()
         self._cacheInvalidators = []
+        self._connectedCfgRefs = weakref.WeakSet()
         self._version = 0
         self._batchDepth = 0
         self._pendingGlobalNotify = False
@@ -698,6 +699,22 @@ class DesignTokensManager(QObject):
 
         qconfig.themeChanged.connect(self._onGlobalThemeChanged)
         qconfig.themeColorChanged.connect(self._onGlobalThemeColorChanged)
+        self._ensureCfgSignalsConnected()
+
+    def _ensureCfgSignalsConnected(self):
+        """Also observe qconfig._cfg.themeColorChanged when qconfig.load() swaps _cfg."""
+        cfg = getattr(qconfig, "_cfg", None)
+        if cfg is None or cfg is qconfig:
+            return
+        try:
+            if cfg in self._connectedCfgRefs:
+                return
+            self._connectedCfgRefs.add(cfg)
+            sig = getattr(cfg, "themeColorChanged", None)
+            if sig is not None:
+                sig.connect(self._onGlobalThemeColorChanged)
+        except Exception:
+            pass
 
     # ------------------------------------------------------------------
     # Batching & cache invalidation hooks (M11 interop)
@@ -737,6 +754,7 @@ class DesignTokensManager(QObject):
 
         Allows M11 or external render caches to clear only affected entries on coalesced refreshes.
         """
+        self._ensureCfgSignalsConnected()
         cb_ref = weakref.WeakMethod(callback) if inspect.ismethod(callback) else callback
         for existing in self._cacheInvalidators:
             if _resolveWidgetRef(existing) == callback:
@@ -1273,9 +1291,11 @@ class DesignTokensManager(QObject):
             pass
 
     def _onGlobalThemeChanged(self, _theme):
+        self._ensureCfgSignalsConnected()
         self._notifyAll("theme")
 
     def _onGlobalThemeColorChanged(self, _color):
+        self._ensureCfgSignalsConnected()
         self._notifyAll("themeColor")
 
     def _notifyAll(self, reason: str = "tokens"):

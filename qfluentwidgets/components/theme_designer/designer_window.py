@@ -248,12 +248,16 @@ class ThemeDesignerWidget(QWidget):
         root.setContentsMargins(10, 10, 10, 10)
         root.setSpacing(8)
 
-        # ---- Top toolbar ----
+        # ---- Top toolbar (2 compact rows so narrow drawer mode <860px fits cleanly) ----
         top_bar = QFrame(self)
         top_bar.setObjectName("M13DesignerTopBar")
-        tb = QHBoxLayout(top_bar)
-        tb.setContentsMargins(8, 6, 8, 6)
-        tb.setSpacing(8)
+        top_vbox = QVBoxLayout(top_bar)
+        top_vbox.setContentsMargins(8, 6, 8, 6)
+        top_vbox.setSpacing(6)
+
+        tb = QHBoxLayout()
+        tb.setContentsMargins(0, 0, 0, 0)
+        tb.setSpacing(6)
 
         self.drawerToggleBtn = QPushButton("☰ 分类", top_bar)
         self.drawerToggleBtn.setAccessibleName("展开或收起令牌分类面板")
@@ -283,8 +287,8 @@ class ThemeDesignerWidget(QWidget):
         self.materialCombo.setAccessibleName("选择材质模式")
         for label, val in (
             ("实色", MaterialMode.SOLID.value),
-            ("Mica 云母", MaterialMode.MICA.value),
-            ("Acrylic 亚克力", MaterialMode.ACRYLIC.value),
+            ("Mica", MaterialMode.MICA.value),
+            ("Acrylic", MaterialMode.ACRYLIC.value),
             ("高对比度", MaterialMode.HIGH_CONTRAST.value),
         ):
             self.materialCombo.addItem(label, val)
@@ -295,28 +299,34 @@ class ThemeDesignerWidget(QWidget):
         self.reducedMotionCheck.setAccessibleName("启用减少动效")
         self.reducedMotionCheck.toggled.connect(self._on_reduced_motion_changed)
         tb.addWidget(self.reducedMotionCheck)
-
         tb.addStretch(1)
+        top_vbox.addLayout(tb)
+
+        tb2 = QHBoxLayout()
+        tb2.setContentsMargins(0, 0, 0, 0)
+        tb2.setSpacing(6)
+        tb2.addStretch(1)
 
         self.undoBtn = QPushButton("撤销", top_bar)
         self.undoBtn.setAccessibleName("撤销上一步草稿修改")
         self.undoBtn.clicked.connect(self.undo)
-        tb.addWidget(self.undoBtn)
+        tb2.addWidget(self.undoBtn)
 
         self.redoBtn = QPushButton("重做", top_bar)
         self.redoBtn.setAccessibleName("重做草稿修改")
         self.redoBtn.clicked.connect(self.redo)
-        tb.addWidget(self.redoBtn)
+        tb2.addWidget(self.redoBtn)
 
         self.importBtn = QPushButton("导入 JSON", top_bar)
         self.importBtn.setAccessibleName("从 JSON 文件导入主题草稿")
         self.importBtn.clicked.connect(self._on_import_clicked)
-        tb.addWidget(self.importBtn)
+        tb2.addWidget(self.importBtn)
 
         self.exportBtn = QPushButton("导出 JSON", top_bar)
         self.exportBtn.setAccessibleName("导出主题草稿为 JSON 文件")
         self.exportBtn.clicked.connect(self._on_export_clicked)
-        tb.addWidget(self.exportBtn)
+        tb2.addWidget(self.exportBtn)
+        top_vbox.addLayout(tb2)
 
         root.addWidget(top_bar)
 

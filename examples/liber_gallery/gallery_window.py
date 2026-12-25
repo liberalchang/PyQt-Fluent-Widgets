@@ -611,12 +611,6 @@ class LiberGalleryWindow(QWidget):
         if self._cleaned:
             return
         self._cleaned = True
-        if self._theme_designer_dialog is not None:
-            try:
-                self._theme_designer_dialog.close()
-            except RuntimeError:
-                pass
-            self._theme_designer_dialog = None
         try:
             qconfig.themeChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
@@ -625,6 +619,12 @@ class LiberGalleryWindow(QWidget):
             qconfig.themeColorChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
             pass
+        if self._theme_designer_dialog is not None:
+            try:
+                self._theme_designer_dialog.close()
+            except RuntimeError:
+                pass
+            self._theme_designer_dialog = None
         self._teardown_preview()
 
     def closeEvent(self, event):
