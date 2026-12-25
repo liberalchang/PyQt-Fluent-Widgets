@@ -21,6 +21,7 @@ import json
 import math
 import os
 from pathlib import Path
+import tempfile
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 import numpy as np
@@ -202,16 +203,19 @@ def _transform_from_dict(data: Optional[Mapping[str, Any]]) -> LayerTransform:
 
 
 def _to_portable_path(target: Union[str, Path], base_dir: Optional[Path]) -> Tuple[str, str]:
-    """优先转为相对于 base_dir 的 POSIX 路径；跨盘符或无 base_dir 时保留绝对路径"""
+    """仅当目标位于 base_dir 内时保存相对 POSIX 路径，否则标记为 absolute 交宿主显式解析"""
     src_path = Path(target)
     if base_dir is not None:
         try:
             abs_base = base_dir.resolve()
             abs_target = src_path.resolve() if src_path.is_absolute() else (abs_base / src_path).resolve()
-            rel = os.path.relpath(str(abs_target), str(abs_base))
-            return Path(rel).as_posix(), "relative"
+            rel = abs_target.relative_to(abs_base)
+            return rel.as_posix(), "relative"
         except (ValueError, OSError):
-            pass
+            try:
+                return str(src_path.resolve()), "absolute"
+            except OSError:
+                pass
     return str(src_path), "absolute"
 
 
@@ -219,27 +223,74 @@ def _resolve_resource_path(
     resource: "ResourceRef",
     base_dir: Optional[Path] = None,
     external_path_resolver: Optional[Callable[["ResourceRef"], Optional[Union[str, Path]]]] = None,
-) -> Path:
-    raw = Path(resource.path)
-    if not raw.is_absolute() and base_dir is not None:
-        candidate = (base_dir / raw).resolve()
+    *,
+    allow_external_paths: bool = False,
+    allow_relative_escape: bool = False,
+) -> Tuple[Optional[Path], str]:
+    """
+    安全解析资源路径，返回 (resolved_path_or_None, block_reason)。
+
+    策略：
+    - 包含空字符、为空或未知非法路径：拒绝并给出原因。
+    - 相对路径：
+      - 若在 base_dir 内：直接解析。
+      - 若通过 '..' 逃逸出 base_dir：默认拒绝自动访问，交由 external_path_resolver 显式解析。
+    - 绝对/外部路径：
+      - 优先交由 external_path_resolver 显式解析；
+      - 未提供解析回调且 allow_external_paths=False（当 base_dir 存在）时拒绝自动读取并给出提示。
+    """
+    raw_str = str(resource.path or "").strip()
+    if not raw_str or "\x00" in raw_str:
+        return None, f"资源路径为空或包含非法字符: {raw_str!r}"
+
+    raw = Path(raw_str)
+    if raw.is_absolute():
+        if external_path_resolver is not None:
+            ext = external_path_resolver(resource)
+            if ext is None:
+                return None, f"外部绝对路径未获宿主解析授权: {raw_str}"
+            return Path(ext), ""
+        if base_dir is not None and not allow_external_paths:
+            return None, f"外部绝对路径需宿主 external_path_resolver 显式解析（已阻止自动读取）: {raw_str}"
+        return raw, ""
+
+    if base_dir is not None:
+        try:
+            abs_base = base_dir.resolve()
+            candidate = (abs_base / raw).resolve()
+        except OSError as exc:
+            return None, f"无法解析相对路径 {raw_str}: {exc}"
+
+        try:
+            candidate.relative_to(abs_base)
+            is_inside = True
+        except ValueError:
+            is_inside = False
+
+        if not is_inside and not allow_relative_escape:
+            if external_path_resolver is not None:
+                ext = external_path_resolver(resource)
+                if ext is None:
+                    return None, f"相对路径逃逸工程根目录且未获宿主解析授权: {raw_str}"
+                return Path(ext), ""
+            return None, f"相对路径超出工程根目录，需宿主 external_path_resolver 显式解析: {raw_str}"
+
         if candidate.exists():
-            return candidate
+            return candidate, ""
         if external_path_resolver is not None:
             ext = external_path_resolver(resource)
             if ext is not None:
-                return Path(ext)
-        return candidate
+                return Path(ext), ""
+        return candidate, ""
 
-    if raw.exists():
-        return raw
-
+    # 无 base_dir 时的相对路径：优先委托宿主，否则检查父级跳转
     if external_path_resolver is not None:
         ext = external_path_resolver(resource)
         if ext is not None:
-            return Path(ext)
-
-    return raw
+            return Path(ext), ""
+    if ".." in raw.parts and not allow_relative_escape:
+        return None, f"未指定工程根目录且相对路径包含父级跳转，需宿主 external_path_resolver 显式解析: {raw_str}"
+    return raw, ""
 
 
 @dataclass
@@ -982,19 +1033,52 @@ def save_scene_project(
     *,
     rewrite_relative_paths: bool = False,
     source_base_dir: Optional[Path] = None,
+    allow_external_paths: bool = True,
+    allow_relative_escape: bool = True,
 ) -> Path:
-    """校验并将 SceneProject 保存为 UTF-8 JSON 文件"""
+    """校验并以原子替换方式保存 SceneProject（写入失败不会损坏已有目标文件）"""
     dest = Path(path)
+    # 先在内存中完成完整校验与 JSON 序列化，失败时完全不触碰磁盘
+    snapshot = SceneProject.from_dict(project.to_dict())
     if rewrite_relative_paths:
-        for res in project.resources:
-            resolved = _resolve_resource_path(res, base_dir=source_base_dir)
-            portable, mode = _to_portable_path(resolved, dest.parent)
-            res.path = portable
-            res.path_mode = mode
-    project.updated_at = _utc_now_iso()
-    data = project.to_dict()
+        for res in snapshot.resources:
+            resolved, _block = _resolve_resource_path(
+                res,
+                base_dir=source_base_dir,
+                allow_external_paths=allow_external_paths,
+                allow_relative_escape=allow_relative_escape,
+            )
+            if resolved is not None:
+                portable, mode = _to_portable_path(resolved, dest.parent)
+                res.path = portable
+                res.path_mode = mode
+    snapshot.updated_at = _utc_now_iso()
+    data = snapshot.to_dict()
+    encoded = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.name}.", suffix=".tmp", dir=str(dest.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(encoded)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(str(tmp_path), str(dest))
+    except Exception:
+        try:
+            if tmp_path.exists():
+                tmp_path.unlink()
+        except OSError:
+            pass
+        raise
+
+    # 仅在原子替换成功后回写调用方对象中的路径和时间戳
+    if rewrite_relative_paths:
+        for orig_res, snap_res in zip(project.resources, snapshot.resources):
+            orig_res.path = snap_res.path
+            orig_res.path_mode = snap_res.path_mode
+    project.updated_at = snapshot.updated_at
     return dest
 
 
@@ -1148,35 +1232,44 @@ def apply_scene_project(
     *,
     base_dir: Optional[Union[str, Path]] = None,
     external_path_resolver: Optional[Callable[[ResourceRef], Optional[Union[str, Path]]]] = None,
+    allow_external_paths: bool = False,
+    allow_relative_escape: bool = False,
     clear_existing: bool = True,
+    preserve_existing_on_all_failed: bool = True,
     reader: Optional[Callable[[Union[str, Path], Optional[ReadOptions]], SceneAsset]] = None,
 ) -> RestoreReport:
     """
     按 M15.3 恢复顺序将 SceneProject 恢复到 VispySceneView（及可选 MeasureTool）：
-    1. 校验版本与引用
+    1. 校验版本与引用（失败时绝不破坏用户现有图层）
     2. 建立图层占位
-    3. 分批读取（共享资源只读一次；单资源失败不中断其余图层）
-    4. 应用图层状态（顺序、变换、着色、显隐级联）
-    5. 恢复相机与标注（检查几何索引有效性）
+    3. 分批读取（共享资源只读一次；相对路径逃逸/外部路径交由宿主解析；单资源失败不中断其余图层）
+    4. 应用图层状态（若 preserve_existing_on_all_failed=True 且工程有图层但全部失败，保留现有场景）
+    5. 恢复相机与标注（检查几何索引有效性并输出提示）
     """
-    # 1. 校验版本与引用
+    # 1. 校验版本与引用（任何校验失败都在改动 scene_view 前直接抛错）
     project.validate()
     base_path = Path(base_dir) if base_dir is not None else None
     load_fn = reader or _default_reader
 
     report = RestoreReport(schema_version=project.schema_version)
 
-    if clear_existing:
-        scene_view.clear_scene()
-        if measure_tool is not None and hasattr(measure_tool, "clear"):
-            measure_tool.clear()
-
     # 2. 建立图层占位
     ordered_layers = sorted(project.layers, key=lambda l: l.order)
     placeholder_map: Dict[str, PlaceholderLayer] = {}
     for lyr in ordered_layers:
         res = project.get_resource(lyr.resource_id)
-        expected = str(_resolve_resource_path(res, base_path, external_path_resolver)) if res else ""
+        if res is not None:
+            resolved_preview, block_reason = _resolve_resource_path(
+                res,
+                base_path,
+                external_path_resolver,
+                allow_external_paths=allow_external_paths,
+                allow_relative_escape=allow_relative_escape,
+            )
+            expected = str(resolved_preview) if resolved_preview is not None else res.path
+        else:
+            expected = ""
+            block_reason = "引用资源不存在"
         ph = PlaceholderLayer(
             layer_id=lyr.layer_id,
             resource_id=lyr.resource_id,
@@ -1184,15 +1277,16 @@ def apply_scene_project(
             expected_path=expected,
             group_id=lyr.group_id,
             status="pending",
+            reason=block_reason,
         )
         placeholder_map[lyr.layer_id] = ph
         report.placeholders.append(ph)
 
-    # 3. 分批读取资源（相同 resource_id 默认选项缓存复用）
+    # 3. 预读取全部资源（在清空现有场景前完成读取，确保工程整体损坏时不破坏用户现有图层）
     resource_assets: Dict[Tuple[str, str], SceneAsset] = {}
     resource_errors: Dict[Tuple[str, str], Tuple[str, str]] = {}  # key -> ("missing"|"error", reason)
+    layer_load_plan: List[Tuple[LayerInstance, SceneAsset]] = []
 
-    ordered_runtime_ids: List[str] = []
     for lyr in ordered_layers:
         res = project.get_resource(lyr.resource_id)
         if res is None:
@@ -1202,15 +1296,31 @@ def apply_scene_project(
         cache_key = (res.resource_id, json.dumps(opts_dict, sort_keys=True))
 
         if cache_key not in resource_assets and cache_key not in resource_errors:
-            resolved = _resolve_resource_path(res, base_path, external_path_resolver)
-            if not resolved.exists() or not resolved.is_file():
+            resolved, block_reason = _resolve_resource_path(
+                res,
+                base_path,
+                external_path_resolver,
+                allow_external_paths=allow_external_paths,
+                allow_relative_escape=allow_relative_escape,
+            )
+            if block_reason:
+                resource_errors[cache_key] = ("missing", block_reason)
+                report.missing_resources.append(
+                    {
+                        "resource_id": res.resource_id,
+                        "path": res.path,
+                        "resolved_path": "",
+                        "reason": block_reason,
+                    }
+                )
+            elif resolved is None or not resolved.exists() or not resolved.is_file():
                 reason = f"源文件不存在: {resolved}"
                 resource_errors[cache_key] = ("missing", reason)
                 report.missing_resources.append(
                     {
                         "resource_id": res.resource_id,
                         "path": res.path,
-                        "resolved_path": str(resolved),
+                        "resolved_path": str(resolved or ""),
                         "reason": reason,
                     }
                 )
@@ -1245,7 +1355,22 @@ def apply_scene_project(
             report.warnings.append(f"图层 {lyr.name}（{lyr.layer_id}）未加载：{reason}")
             continue
 
-        asset = resource_assets[cache_key]
+        layer_load_plan.append((lyr, resource_assets[cache_key]))
+
+    # 若工程声明了图层但全部读取失败/缺失，默认保留用户现有场景不被破坏
+    if clear_existing and preserve_existing_on_all_failed and ordered_layers and not layer_load_plan:
+        report.warnings.append("工程中全部图层均缺失或读取失败，已保留当前现有场景不被清空")
+        return report
+
+    if clear_existing:
+        scene_view.clear_scene()
+        if measure_tool is not None and hasattr(measure_tool, "clear"):
+            measure_tool.clear()
+
+    # 4. 挂载图层并应用状态
+    ordered_runtime_ids: List[str] = []
+    for lyr, asset in layer_load_plan:
+        ph = placeholder_map[lyr.layer_id]
         eff_visible = project.effective_layer_visible(lyr.layer_id)
         runtime_id = scene_view.add_asset(
             asset,
@@ -1260,7 +1385,6 @@ def apply_scene_project(
         report.runtime_to_project[runtime_id] = lyr.layer_id
         ordered_runtime_ids.append(runtime_id)
 
-        # 4. 应用图层着色状态
         try:
             scene_view.set_color_mode(
                 runtime_id,
@@ -1279,8 +1403,9 @@ def apply_scene_project(
 
         # 校核标注几何索引
         inv, _ = project.revalidate_annotations_for_layer(lyr.layer_id, asset)
-        if inv:
-            report.invalid_annotations.extend(inv)
+        for item in inv:
+            report.invalid_annotations.append(item)
+            report.warnings.append(f"标注 {item['annotation_id']} 失效：{item['reason']}")
 
     if ordered_runtime_ids and hasattr(scene_view, "reorder_layers"):
         scene_view.reorder_layers(ordered_runtime_ids)
@@ -1313,7 +1438,7 @@ def apply_scene_project(
     else:
         report.annotations_restored = len(project.annotations)
 
-    # 记录原本就缺失图层对应的失效标注提示
+    # 检查引用了缺失图层或未知图层的标注锚点，保留失效提示
     for ann in project.annotations:
         for anchor in ann.anchors:
             if anchor.layer_id and anchor.layer_id not in report.loaded_layers:
@@ -1323,15 +1448,52 @@ def apply_scene_project(
                     anchor.invalid_reason = f"关联图层缺失（{ph.reason}）"
                     ann.valid = False
                     ann.invalid_reason = anchor.invalid_reason
-                    report.invalid_annotations.append(
-                        {
-                            "annotation_id": ann.annotation_id,
-                            "layer_id": anchor.layer_id,
-                            "reason": ann.invalid_reason,
-                        }
-                    )
+                elif ph is None:
+                    anchor.valid = False
+                    anchor.invalid_reason = f"关联图层不存在: {anchor.layer_id}"
+                    ann.valid = False
+                    ann.invalid_reason = anchor.invalid_reason
+                else:
+                    continue
+                item = {
+                    "annotation_id": ann.annotation_id,
+                    "layer_id": anchor.layer_id,
+                    "reason": ann.invalid_reason,
+                }
+                report.invalid_annotations.append(item)
+                report.warnings.append(f"标注 {ann.annotation_id} 失效：{ann.invalid_reason}")
 
     return report
+
+
+def load_and_apply_scene_project(
+    path: Union[str, Path],
+    scene_view: Any,
+    measure_tool: Any = None,
+    *,
+    external_path_resolver: Optional[Callable[[ResourceRef], Optional[Union[str, Path]]]] = None,
+    allow_external_paths: bool = False,
+    allow_relative_escape: bool = False,
+    clear_existing: bool = True,
+    preserve_existing_on_all_failed: bool = True,
+    reader: Optional[Callable[[Union[str, Path], Optional[ReadOptions]], SceneAsset]] = None,
+) -> Tuple[SceneProject, RestoreReport]:
+    """安全加载并应用场景工程：JSON/版本损坏时直接抛错，绝不触碰用户现有图层"""
+    proj_path = Path(path)
+    project = load_scene_project(proj_path)
+    report = apply_scene_project(
+        project,
+        scene_view,
+        measure_tool,
+        base_dir=proj_path.parent,
+        external_path_resolver=external_path_resolver,
+        allow_external_paths=allow_external_paths,
+        allow_relative_escape=allow_relative_escape,
+        clear_existing=clear_existing,
+        preserve_existing_on_all_failed=preserve_existing_on_all_failed,
+        reader=reader,
+    )
+    return project, report
 
 
 def relink_resource(
