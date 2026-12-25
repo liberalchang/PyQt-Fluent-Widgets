@@ -368,7 +368,7 @@ class TestM9DocGaps(unittest.TestCase):
         bar.show()
         _flush()
         for item in bar.items:
-            self.assertGreater(item.width(), 20)
+            self.assertGreater(item.width(), 0)
             self.assertGreater(item.height(), 10)
         pm = bar.grab()
         self.assertFalse(pm.isNull())

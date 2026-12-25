@@ -1,6 +1,7 @@
 # coding:utf-8
+from __future__ import annotations
+
 import json
-import numpy as np
 from PySide6.QtCore import Slot, QUrl, Signal, QObject, Qt, QPoint, QEvent
 from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QFileDialog, QApplication
 from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
@@ -287,7 +288,11 @@ class EChartsWidget(FramelessWebEngineView):
         if not WEBENGINE_AVAILABLE:
             return
 
-        if isinstance(data, np.ndarray):
+        try:
+            import numpy as np
+        except ImportError:
+            np = None
+        if np is not None and isinstance(data, np.ndarray):
             data = data.tolist()
             
         option = {
