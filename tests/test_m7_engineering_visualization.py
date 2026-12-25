@@ -745,12 +745,21 @@ class TestM7EngineeringVisualization(unittest.TestCase):
 
             with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=slow_read):
                 cancel_jid = view.load_file(good_pcd, name="should_cancel")
+                cancel_handle = view.get_load_handle(cancel_jid)
+                self.assertIsNotNone(cancel_handle)
                 self.assertTrue(started.wait(timeout=2.0))
                 self.assertTrue(view.cancel_load(cancel_jid))
+                self.assertFalse(view.cancel_load(cancel_jid))
                 gate.set()
-                _flush_events(120)
+                self.assertTrue(
+                    cancel_handle.wait(timeout=5.0),
+                    msg=f"cancel handle timed out: {cancel_handle.snapshot()}",
+                )
+                self.assertTrue(view.wait_for_loads(timeout=5.0))
+                self.assertEqual(view.pending_load_count(), 0)
+                _flush_events(20)
                 self.assertEqual(len(view.layers()), 1)  # still only first good layer!
-                self.assertTrue(any(j == cancel_jid for j, _ in cancelled))
+                self.assertEqual(sum(1 for j, _ in cancelled if j == cancel_jid), 1)
 
             # Clear scene while job is in flight -> late result MUST NOT reappear
             gate2 = threading.Event()
@@ -763,14 +772,27 @@ class TestM7EngineeringVisualization(unittest.TestCase):
 
             with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=slow_read2):
                 stale_jid = view.load_file(good_pcd, name="should_be_stale")
+                stale_handle = view.get_load_handle(stale_jid)
+                self.assertIsNotNone(stale_handle)
                 self.assertTrue(started2.wait(timeout=2.0))
                 view.clear_scene()
                 gate2.set()
-                _flush_events(120)
+                self.assertTrue(
+                    stale_handle.wait(timeout=5.0),
+                    msg=f"stale handle timed out: {stale_handle.snapshot()}",
+                )
+                self.assertTrue(view.wait_for_path(good_pcd, timeout=5.0))
+                self.assertEqual(view.pending_load_count(), 0)
+                _flush_events(20)
                 self.assertEqual(len(view.layers()), 0)
-                self.assertTrue(any(j == stale_jid for j, _ in cancelled))
+                self.assertEqual(sum(1 for j, _ in cancelled if j == stale_jid), 1)
+                # File handle must be released immediately after completion credential fires
+                replaced_pcd = self.tmp_dir / "good_replaced.pcd"
+                os.replace(good_pcd, replaced_pcd)
+                replaced_pcd.unlink()
         finally:
             view.shutdown()
+            view.wait_for_loads(timeout=5.0)
 
     # ------------------------------------------------------------------
     # 4. LayerPanel QTest interaction, themes, densities, accessibility

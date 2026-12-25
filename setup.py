@@ -1,4 +1,21 @@
+import ast
+from pathlib import Path
+
 import setuptools
+
+
+def _read_version() -> str:
+    """Read package version statically without importing qfluentwidgets or Qt."""
+    version_file = Path(__file__).resolve().parent / 'qfluentwidgets' / '_version.py'
+    tree = ast.parse(version_file.read_text(encoding='utf-8'), filename=str(version_file))
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id == '__version__':
+                    value = ast.literal_eval(node.value)
+                    if isinstance(value, str) and value.strip():
+                        return value.strip()
+    raise RuntimeError(f"Cannot read __version__ statically from {version_file}")
 
 
 with open('README.md', encoding='utf-8') as f:
@@ -6,7 +23,7 @@ with open('README.md', encoding='utf-8') as f:
 
 setuptools.setup(
     name="PySide6-Fluent-Widgets-Liber",
-    version="1.11.3.post1",
+    version=_read_version(),
     keywords="pyside6 fluent widgets",
     author="liber",
     author_email="changxianglong@outlook.com",

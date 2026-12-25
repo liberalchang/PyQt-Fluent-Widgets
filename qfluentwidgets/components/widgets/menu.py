@@ -1,16 +1,62 @@
 # coding:utf-8
+"""RoundMenu and specialized fluent menus.
+
+Implementation modules live under ``_menu/`` (M12.3):
+- ``_menu.state``: enums, lifetime helpers, submenu/position/edit-menu/animation gating logic
+- ``_menu.delegates``: ``CustomMenuStyle``, ``SubMenuItemWidget``, and menu item delegates
+- ``_menu.animation``: ``MenuAnimationManager`` registry and concrete animation managers
+"""
 from enum import Enum
 from typing import Dict, List, Tuple, Union
 import weakref
 
 from qframelesswindow import WindowEffect
-from PySide6.QtCore import (QEasingCurve, QEvent, QPropertyAnimation, QObject, QModelIndex,
-                          Qt, QSize, QRectF, Signal, QPoint, QTimer, QParallelAnimationGroup, QRect)
-from PySide6.QtGui import (QAction, QActionGroup, QIcon, QColor, QPainter, QPen, QPixmap, QRegion, QTextCursor, QHoverEvent,
-                           QFontMetrics, QKeySequence)
-from PySide6.QtWidgets import (QApplication, QMenu, QProxyStyle, QStyle, QStyleFactory,
-                               QGraphicsDropShadowEffect, QListWidget, QWidget, QHBoxLayout,
-                               QListWidgetItem, QLineEdit, QTextEdit, QStyledItemDelegate, QStyleOptionViewItem, QLabel)
+from PySide6.QtCore import (
+    QEasingCurve,
+    QEvent,
+    QPropertyAnimation,
+    QObject,
+    QModelIndex,
+    Qt,
+    QSize,
+    QRectF,
+    Signal,
+    QPoint,
+    QTimer,
+    QParallelAnimationGroup,
+    QRect,
+)
+from PySide6.QtGui import (
+    QAction,
+    QActionGroup,
+    QIcon,
+    QColor,
+    QPainter,
+    QPen,
+    QPixmap,
+    QRegion,
+    QTextCursor,
+    QHoverEvent,
+    QFontMetrics,
+    QKeySequence,
+)
+from PySide6.QtWidgets import (
+    QApplication,
+    QMenu,
+    QProxyStyle,
+    QStyle,
+    QStyleFactory,
+    QGraphicsDropShadowEffect,
+    QListWidget,
+    QWidget,
+    QHBoxLayout,
+    QListWidgetItem,
+    QLineEdit,
+    QTextEdit,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
+    QLabel,
+)
 
 from ...common.icon import FluentIcon as FIF
 from ...common.icon import FluentIconEngine, Action, FluentIconBase, Icon
@@ -21,36 +67,34 @@ from ...common.config import isDarkTheme
 from ...common.design_tokens import MotionToken, motionDuration, widgetReducedMotion
 from .scroll_bar import SmoothScrollDelegate
 from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
-
-
-def _isQtObjectValid(obj) -> bool:
-    if obj is None:
-        return False
-    try:
-        from shiboken6 import isValid
-        return bool(isValid(obj))
-    except Exception:
-        return True
-
-
-class CustomMenuStyle(QProxyStyle):
-    """ Custom menu style """
-
-    def __init__(self, iconSize=14):
-        """
-        Parameters
-        ----------
-        iconSizeL int
-            the size of icon
-        """
-        super().__init__()
-        self.iconSize = iconSize
-
-    def pixelMetric(self, metric, option, widget):
-        if metric == QStyle.PM_SmallIconSize:
-            return self.iconSize
-
-        return super().pixelMetric(metric, option, widget)
+from ._menu.animation import (
+    DropDownMenuAnimationManager,
+    DummyMenuAnimationManager,
+    FadeInDropDownMenuAnimationManager,
+    FadeInPullUpMenuAnimationManager,
+    MenuAnimationManager,
+    PullUpMenuAnimationManager,
+)
+from ._menu.delegates import (
+    CheckIndicatorMenuItemDelegate,
+    CheckableMenuItemDelegate,
+    CustomMenuStyle,
+    IndicatorMenuItemDelegate,
+    MenuItemDelegate,
+    RadioIndicatorMenuItemDelegate,
+    ShortcutMenuItemDelegate,
+    SubMenuItemWidget,
+    createCheckableMenuItemDelegate,
+)
+from ._menu.state import (
+    MenuAnimationType,
+    MenuIndicatorType,
+    _disconnectAllMenuActionConnections,
+    _isQtObjectValid,
+    resolveEditMenuActionKeys as _resolveEditMenuActionKeys,
+    resolveEffectiveAnimationType as _resolveEffectiveAnimationType,
+    resolveSubMenuPosition as _resolveSubMenuPosition,
+)
 
 
 class DWMMenu(QMenu):
@@ -69,119 +113,6 @@ class DWMMenu(QMenu):
         if e.type() == QEvent.WinIdChange:
             self.windowEffect.addMenuShadowEffect(self.winId())
         return QMenu.event(self, e)
-
-
-class MenuAnimationType(Enum):
-    """ Menu animation type """
-
-    NONE = 0
-    DROP_DOWN = 1
-    PULL_UP = 2
-    FADE_IN_DROP_DOWN = 3
-    FADE_IN_PULL_UP = 4
-
-
-
-class SubMenuItemWidget(QWidget):
-    """ Sub menu item """
-
-    showMenuSig = Signal(QListWidgetItem)
-
-    def __init__(self, menu, item, parent=None):
-        """
-        Parameters
-        ----------
-        menu: QMenu | RoundMenu
-            sub menu
-
-        item: QListWidgetItem
-            menu item
-
-        parent: QWidget
-            parent widget
-        """
-        super().__init__(parent)
-        self.menu = menu
-        self.item = item
-
-    def enterEvent(self, e):
-        super().enterEvent(e)
-        self.showMenuSig.emit(self.item)
-
-    def paintEvent(self, e):
-        painter = QPainter(self)
-        painter.setRenderHints(QPainter.Antialiasing)
-
-        # draw right arrow
-        FIF.CHEVRON_RIGHT.render(painter, QRectF(
-            self.width()-10, self.height()/2-9/2, 9, 9))
-
-
-class MenuItemDelegate(QStyledItemDelegate):
-    """ Menu item delegate """
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.tooltipDelegate = None
-
-    def _isSeparator(self, index: QModelIndex):
-        return index.model().data(index, Qt.DecorationRole) == "seperator"
-
-    def paint(self, painter, option, index):
-        if not self._isSeparator(index):
-            return super().paint(painter, option, index)
-
-        # draw seperator
-        painter.save()
-
-        c = 0 if not isDarkTheme() else 255
-        pen = QPen(QColor(c, c, c, 25), 1)
-        pen.setCosmetic(True)
-        painter.setPen(pen)
-        rect = option.rect
-        painter.drawLine(0, rect.y() + 4, rect.width() + 12, rect.y() + 4)
-
-        painter.restore()
-
-    def helpEvent(self, event, view, option, index):
-        if not self.tooltipDelegate:
-            self.tooltipDelegate = ItemViewToolTipDelegate(view, 100, ItemViewToolTipType.LIST)
-
-        return self.tooltipDelegate.helpEvent(event, view, option, index)
-
-
-class ShortcutMenuItemDelegate(MenuItemDelegate):
-    """ Shortcut key menu item delegate """
-
-    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex):
-        super().paint(painter, option, index)
-        if self._isSeparator(index):
-            return
-
-        # draw shortcut key
-        action = index.data(Qt.UserRole)  # type: QAction
-        if not isinstance(action, QAction) or not _isQtObjectValid(action) or action.shortcut().isEmpty():
-            return
-
-        painter.save()
-
-        if not option.state & QStyle.State_Enabled:
-            painter.setOpacity(0.5 if isDarkTheme() else 0.6)
-
-        font = getFont(12)
-        painter.setFont(font)
-        painter.setPen(QColor(255, 255, 255, 200) if isDarkTheme() else QColor(0, 0, 0, 153))
-
-        fm = QFontMetrics(font)
-        shortcut = action.shortcut().toString(QKeySequence.NativeText)
-
-        sw = fm.horizontalAdvance(shortcut)
-        painter.translate(option.rect.width()-sw-20, 0)
-
-        rect = QRectF(0, option.rect.y(), sw, option.rect.height())
-        painter.drawText(rect, Qt.AlignLeft | Qt.AlignVCenter, shortcut)
-
-        painter.restore()
 
 
 class MenuActionListWidget(QListWidget):
@@ -235,13 +166,8 @@ class MenuActionListWidget(QListWidget):
             size.setWidth(max(s.width(), size.width(), 1))
             size.setHeight(max(1, size.height() + s.height()))
 
-        # adjust the height of viewport
         w, h = MenuAnimationManager.make(self, aniType).availableViewSize(pos)
 
-        # fixes https://github.com/zhiyiYo/PyQt-Fluent-Widgets/issues/844
-        # self.viewport().adjustSize()
-
-        # adjust the height of list widget
         m = self.viewportMargins()
         size += QSize(m.left()+m.right()+2, m.top()+m.bottom())
         size.setHeight(min(h, size.height()+3))
@@ -299,11 +225,11 @@ class RoundMenu(QMenu):
         self.setTitle(title)
         self._icon = QIcon()
         self._actions = []  # type: List[QAction]
-        self._actionItems = {}  # type: Dict[int, QListWidgetItem]
-        self._actionConnections = {}  # type: Dict[int, Tuple[weakref.ref, object, object]]
+        self._actionItems = {}
+        self._actionConnections = {}
         self._subMenus = []
         self._batchDepth = 0
-        self._layoutCache = None  # optional (hasIcon, shortcutWidth, fm) during layout pass
+        self._layoutCache = None
         self._lastHasIcon = False
         self._lastMaxShortcutWidth = 0
 
@@ -332,7 +258,6 @@ class RoundMenu(QMenu):
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setMouseTracking(True)
 
-        # fixes https://github.com/zhiyiYo/PyQt-Fluent-Widgets/issues/848
         self.setStyle(QStyleFactory.create("fusion"))
 
         self.timer.setSingleShot(True)
@@ -399,7 +324,6 @@ class RoundMenu(QMenu):
             while self._subMenus:
                 self.removeMenu(self._subMenus[-1])
 
-            # remove any remaining separators or orphan items
             while self.view.count() > 0:
                 item = self.view.item(0)
                 self._removeItem(item)
@@ -425,19 +349,7 @@ class RoundMenu(QMenu):
         super().setTitle(title)
 
     def addWidget(self, widget: QWidget, selectable=True, onClick=None):
-        """ add custom widget
-
-        Parameters
-        ----------
-        widget: QWidget
-            custom widget
-
-        selectable: bool
-            whether the menu item is selectable
-
-        onClick: callable
-            the slot connected to item clicked signal
-        """
+        """ add custom widget """
         action = QAction()
         action.setProperty('selectable', selectable)
 
@@ -506,7 +418,6 @@ class RoundMenu(QMenu):
         item = QListWidgetItem(self._createItemIcon(action), action.text())
         self._adjustItemText(item, action)
 
-        # sync enabled / visible / tooltip state
         if action.isEnabled():
             item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable)
         else:
@@ -566,13 +477,11 @@ class RoundMenu(QMenu):
                 raw_sw = 0
             fm = self.view.fontMetrics()
 
-        # adjust the width of item
         text = action.text()
         if not hasIcon:
             item.setText(text)
             w = 40 + fm.boundingRect(text).width() + raw_sw
         else:
-            # add a blank character to increase space between icon and text
             display_text = " " + text
             item.setText(display_text)
             space = 4 - fm.boundingRect(" ").width()
@@ -646,17 +555,10 @@ class RoundMenu(QMenu):
         self.view.adjustSize()
 
     def _applyItemVisibility(self, item: QListWidgetItem, action: QAction):
-        # Must be called AFTER view.addItem / view.insertItem so Qt applies hidden state.
         item.setHidden(not action.isVisible())
 
     def addAction(self, action: Union[QAction, Action]):
-        """ add action to menu
-
-        Parameters
-        ----------
-        action: QAction
-            menu action
-        """
+        """ add action to menu """
         if not _isQtObjectValid(action) or self._hasAction(action):
             return
 
@@ -735,13 +637,7 @@ class RoundMenu(QMenu):
         self.adjustSize()
 
     def addActions(self, actions: List[Union[QAction, Action]]):
-        """ add actions to menu
-
-        Parameters
-        ----------
-        actions: Iterable[QAction]
-            menu actions
-        """
+        """ add actions to menu """
         self._batchDepth += 1
         old_suppress = self.view._suppressAdjust
         self.view._suppressAdjust = True
@@ -777,7 +673,6 @@ class RoundMenu(QMenu):
         if not self._hasAction(action):
             return
 
-        # disconnect per-menu signal connections and pop per-menu item map
         self._disconnectActionSignals(action)
         item = self._actionItems.pop(id(action), None)
         self._actions = [a for a in self._actions if id(a) != id(action)]
@@ -817,13 +712,7 @@ class RoundMenu(QMenu):
             self.view.setCurrentItem(item)
 
     def addMenu(self, menu):
-        """ add sub menu
-
-        Parameters
-        ----------
-        menu: RoundMenu
-            sub round menu
-        """
+        """ add sub menu """
         if not isinstance(menu, RoundMenu):
             raise ValueError('`menu` should be an instance of `RoundMenu`.')
 
@@ -856,11 +745,9 @@ class RoundMenu(QMenu):
         if not self._hasItemIcon():
             w = 60 + self.view.fontMetrics().boundingRect(menu.title()).width()
         else:
-            # add a blank character to increase space between icon and text
             item.setText(" " + item.text())
             w = 72 + self.view.fontMetrics().boundingRect(item.text()).width()
 
-        # add submenu item
         menu._setParentMenu(self, item)
         item.setSizeHint(QSize(w, self.itemHeight))
         item.setData(Qt.UserRole, menu)
@@ -874,7 +761,6 @@ class RoundMenu(QMenu):
         self.view.takeItem(self.view.row(item))
         item.setData(Qt.UserRole, None)
 
-        # delete widget
         widget = self.view.itemWidget(item)
         if widget:
             widget.deleteLater()
@@ -883,7 +769,6 @@ class RoundMenu(QMenu):
         """ show sub menu """
         self.lastHoverItem = item
         self.lastHoverSubMenuItem = item
-        # delay 400 ms to anti-shake
         self.timer.stop()
         self.timer.start()
 
@@ -897,27 +782,14 @@ class RoundMenu(QMenu):
             return
 
         itemRect = QRect(w.mapToGlobal(w.rect().topLeft()), w.size())
-        x = itemRect.right() + 5
-        y = itemRect.y() - 5
-
-        screenRect = getCurrentScreenGeometry()
-        subMenuSize = w.menu.sizeHint()
-        if (x + subMenuSize.width()) > screenRect.right():
-            x = max(itemRect.left() - subMenuSize.width() - 5, screenRect.left())
-
-        if (y + subMenuSize.height()) > screenRect.bottom():
-            y = screenRect.bottom() - subMenuSize.height()
-
-        y = max(y, screenRect.top())
-
-        w.menu.exec(QPoint(x, y))
+        pos = _resolveSubMenuPosition(itemRect, w.menu.sizeHint(), getCurrentScreenGeometry())
+        w.menu.exec(pos)
 
     def addSeparator(self):
         """ add seperator to menu """
         m = self.view.viewportMargins()
         w = self.view.width()-m.left()-m.right()
 
-        # add separator to list widget
         item = QListWidgetItem()
         item.setFlags(Qt.NoItemFlags)
         item.setSizeHint(QSize(w, 9))
@@ -926,7 +798,7 @@ class RoundMenu(QMenu):
         self.adjustSize()
 
     def _onItemClicked(self, item):
-        action = item.data(Qt.UserRole)  # type: QAction
+        action = item.data(Qt.UserRole)
         if (
             not _isQtObjectValid(action)
             or not self._hasAction(action)
@@ -944,7 +816,6 @@ class RoundMenu(QMenu):
             action.trigger()
             return
 
-        # close parent menu
         self._closeParentMenu()
         action.trigger()
 
@@ -993,11 +864,9 @@ class RoundMenu(QMenu):
         if not self.isSubMenu:
             return
 
-        # hide submenu when mouse moves out of submenu item
         pos = e.globalPos()
         view = self.parentMenu.view
 
-        # get the rect of menu item
         margin = view.viewportMargins()
         rect = view.visualItemRect(self.menuItem).translated(view.mapToGlobal(QPoint()))
         rect = rect.translated(margin.left(), margin.top()+2)
@@ -1011,10 +880,10 @@ class RoundMenu(QMenu):
         if not _isQtObjectValid(self):
             return
         if action is None:
-            action = self.sender()  # type: QAction
+            action = self.sender()
         if not isinstance(action, QAction) or not _isQtObjectValid(action):
             return
-        item = self._itemForAction(action)  # type: QListWidgetItem
+        item = self._itemForAction(action)
         if item is None or not _isQtObjectValid(self.view):
             return
 
@@ -1053,24 +922,13 @@ class RoundMenu(QMenu):
         self.view.viewport().update()
 
     def exec(self, pos, ani=True, aniType=MenuAnimationType.DROP_DOWN):
-        """ show menu
-
-        Parameters
-        ----------
-        pos: QPoint
-            pop-up position
-
-        ani: bool
-            Whether to show pop-up animation
-
-        aniType: MenuAnimationType
-            menu animation type
-        """
-        #if self.isVisible():
-        #    aniType = MenuAnimationType.NONE
-
-        if not ani or widgetReducedMotion(self) or motionDuration(MotionToken.MENU, widget=self) <= 0:
-            aniType = MenuAnimationType.NONE
+        """ show menu """
+        aniType = _resolveEffectiveAnimationType(
+            aniType,
+            ani=ani,
+            reducedMotion=widgetReducedMotion(self),
+            durationMs=motionDuration(MotionToken.MENU, widget=self),
+        )
 
         self.aniManager = MenuAnimationManager.make(self, aniType)
         self.aniManager.exec(pos)
@@ -1081,19 +939,7 @@ class RoundMenu(QMenu):
             self.menuItem.setSelected(True)
 
     def exec_(self, pos: QPoint, ani=True, aniType=MenuAnimationType.DROP_DOWN):
-        """ show menu
-
-        Parameters
-        ----------
-        pos: QPoint
-            pop-up position
-
-        ani: bool
-            Whether to show pop-up animation
-
-        aniType: MenuAnimationType
-            menu animation type
-        """
+        """ show menu """
         self.exec(pos, ani, aniType)
 
     def adjustPosition(self):
@@ -1110,231 +956,6 @@ class RoundMenu(QMenu):
 
     def paintEvent(self, e):
         pass
-
-
-def _disconnectAllMenuActionConnections(connections: Dict[int, Tuple[weakref.ref, object, object]]):
-    for _action_id, (act_ref, changed_slot, destroyed_slot) in list(connections.items()):
-        act = act_ref()
-        if act is None or not _isQtObjectValid(act):
-            continue
-        for sig, slot in ((act.changed, changed_slot), (act.destroyed, destroyed_slot)):
-            try:
-                sig.disconnect(slot)
-            except (RuntimeError, TypeError):
-                pass
-    connections.clear()
-
-
-class MenuAnimationManager(QObject):
-    """ Menu animation manager """
-
-    managers = {}
-
-    def __init__(self, menu: RoundMenu):
-        super().__init__()
-        self.menu = menu
-        self.ani = QPropertyAnimation(menu, b'pos', menu)
-
-        self.ani.setDuration(motionDuration(MotionToken.MENU, widget=menu))
-        self.ani.setEasingCurve(QEasingCurve.OutQuad)
-        self.ani.valueChanged.connect(self._onValueChanged)
-        self.ani.valueChanged.connect(self._updateMenuViewport)
-
-    def _onValueChanged(self):
-        pass
-
-    def availableViewSize(self, pos: QPoint):
-        """ Return the available size of view """
-        ss = getCurrentScreenGeometry()
-        w, h = ss.width() - 100, ss.height() - 100
-        return w, h
-
-    def _updateMenuViewport(self):
-        self.menu.view.viewport().update()
-        self.menu.view.setAttribute(Qt.WA_UnderMouse, True)
-        e = QHoverEvent(QEvent.HoverEnter, QPoint(), QPoint(1, 1))
-        QApplication.sendEvent(self.menu.view, e)
-
-    def _endPosition(self, pos):
-        m = self.menu
-        rect = getCurrentScreenGeometry()
-        w, h = m.width() + 5, m.height()
-        x = min(pos.x() - m.layout().contentsMargins().left(), rect.right() - w)
-        y = min(pos.y() - 4, rect.bottom() - h + 10)
-
-        return QPoint(x, y)
-
-    def _menuSize(self):
-        m = self.menu.layout().contentsMargins()
-        w = self.menu.view.width() + m.left() + m.right() + 120
-        h = self.menu.view.height() + m.top() + m.bottom() + 20
-        return w, h
-
-    def exec(self, pos: QPoint):
-        pass
-
-    @classmethod
-    def register(cls, name):
-        """ register menu animation manager
-
-        Parameters
-        ----------
-        name: Any
-            the name of manager, it should be unique
-        """
-        def wrapper(Manager):
-            if name not in cls.managers:
-                cls.managers[name] = Manager
-
-            return Manager
-
-        return wrapper
-
-    @classmethod
-    def make(cls, menu: RoundMenu, aniType: MenuAnimationType):
-        if aniType not in cls.managers:
-            raise ValueError(f'`{aniType}` is an invalid menu animation type.')
-
-        return cls.managers[aniType](menu)
-
-
-@MenuAnimationManager.register(MenuAnimationType.NONE)
-class DummyMenuAnimationManager(MenuAnimationManager):
-    """ Dummy menu animation manager """
-
-    def exec(self, pos: QPoint):
-        self.menu.move(self._endPosition(pos))
-
-
-@MenuAnimationManager.register(MenuAnimationType.DROP_DOWN)
-class DropDownMenuAnimationManager(MenuAnimationManager):
-    """ Drop down menu animation manager """
-
-    def exec(self, pos):
-        pos = self._endPosition(pos)
-        h = self.menu.height() + 5
-
-        self.ani.setStartValue(pos-QPoint(0, int(h/2)))
-        self.ani.setEndValue(pos)
-        self.ani.start()
-
-    def availableViewSize(self, pos: QPoint):
-        ss = getCurrentScreenGeometry()
-        return ss.width() - 100, max(ss.bottom() - pos.y() - 10, 1)
-
-    def _onValueChanged(self):
-        w, h = self._menuSize()
-        y = self.ani.endValue().y() - self.ani.currentValue().y()
-        self.menu.setMask(QRegion(0, y, w, h))
-
-
-@MenuAnimationManager.register(MenuAnimationType.PULL_UP)
-class PullUpMenuAnimationManager(MenuAnimationManager):
-    """ Pull up menu animation manager """
-
-    def _endPosition(self, pos):
-        m = self.menu
-        rect = getCurrentScreenGeometry()
-        w, h = m.width() + 5, m.height()
-        x = min(pos.x() - m.layout().contentsMargins().left(), rect.right() - w)
-        y = max(pos.y() - h + 10, rect.top() + 4)
-        return QPoint(x, y)
-
-    def exec(self, pos):
-        pos = self._endPosition(pos)
-        h = self.menu.height() + 5
-
-        self.ani.setStartValue(pos+QPoint(0, int(h/2)))
-        self.ani.setEndValue(pos)
-        self.ani.start()
-
-    def availableViewSize(self, pos: QPoint):
-        ss = getCurrentScreenGeometry()
-        return ss.width() - 100, max(pos.y() - ss.top() - 28, 1)
-
-    def _onValueChanged(self):
-        w, h = self._menuSize()
-        y = self.ani.endValue().y() - self.ani.currentValue().y()
-        self.menu.setMask(QRegion(0, y, w, h - 28))
-
-
-@MenuAnimationManager.register(MenuAnimationType.FADE_IN_DROP_DOWN)
-class FadeInDropDownMenuAnimationManager(MenuAnimationManager):
-    """ Fade in drop down menu animation manager """
-
-    def __init__(self, menu: RoundMenu):
-        super().__init__(menu)
-        self.opacityAni = QPropertyAnimation(menu, b'windowOpacity', self)
-        self.aniGroup = QParallelAnimationGroup(self)
-        self.aniGroup.addAnimation(self.ani)
-        self.aniGroup.addAnimation(self.opacityAni)
-
-    def exec(self, pos):
-        pos = self._endPosition(pos)
-        duration = motionDuration(MotionToken.MENU, widget=self.menu)
-        if duration <= 0:
-            self.menu.setWindowOpacity(1)
-            self.menu.move(pos)
-            return
-
-        self.opacityAni.setStartValue(0)
-        self.opacityAni.setEndValue(1)
-        self.opacityAni.setDuration(duration)
-        self.opacityAni.setEasingCurve(QEasingCurve.OutQuad)
-
-        self.ani.setStartValue(pos-QPoint(0, 8))
-        self.ani.setEndValue(pos)
-        self.ani.setDuration(duration)
-        self.ani.setEasingCurve(QEasingCurve.OutQuad)
-
-        self.aniGroup.start()
-
-    def availableViewSize(self, pos: QPoint):
-        ss = getCurrentScreenGeometry()
-        return ss.width() - 100, max(ss.bottom() - pos.y() - 10, 1)
-
-
-@MenuAnimationManager.register(MenuAnimationType.FADE_IN_PULL_UP)
-class FadeInPullUpMenuAnimationManager(MenuAnimationManager):
-    """ Fade in pull up menu animation manager """
-
-    def __init__(self, menu: RoundMenu):
-        super().__init__(menu)
-        self.opacityAni = QPropertyAnimation(menu, b'windowOpacity', self)
-        self.aniGroup = QParallelAnimationGroup(self)
-        self.aniGroup.addAnimation(self.ani)
-        self.aniGroup.addAnimation(self.opacityAni)
-
-    def _endPosition(self, pos):
-        m = self.menu
-        rect = getCurrentScreenGeometry()
-        w, h = m.width() + 5, m.height()
-        x = min(pos.x() - m.layout().contentsMargins().left(), rect.right() - w)
-        y = max(pos.y() - h + 15, rect.top() + 4)
-        return QPoint(x, y)
-
-    def exec(self, pos):
-        pos = self._endPosition(pos)
-        duration = motionDuration(MotionToken.MENU, widget=self.menu)
-        if duration <= 0:
-            self.menu.setWindowOpacity(1)
-            self.menu.move(pos)
-            return
-
-        self.opacityAni.setStartValue(0)
-        self.opacityAni.setEndValue(1)
-        self.opacityAni.setDuration(duration)
-        self.opacityAni.setEasingCurve(QEasingCurve.OutQuad)
-
-        self.ani.setStartValue(pos+QPoint(0, 8))
-        self.ani.setEndValue(pos)
-        self.ani.setDuration(duration)
-        self.ani.setEasingCurve(QEasingCurve.OutQuad)
-        self.aniGroup.start()
-
-    def availableViewSize(self, pos: QPoint):
-        ss = getCurrentScreenGeometry()
-        return ss.width() - 100, pos.y()- ss.top() - 28
 
 
 class EditMenu(RoundMenu):
@@ -1390,37 +1011,22 @@ class EditMenu(RoundMenu):
         self.clear()
         self.createActions()
 
-        if QApplication.clipboard().mimeData().hasText():
-            if self._parentText():
-                if self._parentSelectedText():
-                    if self.parent().isReadOnly():
-                        self.addActions([self.copyAct, self.selectAllAct])
-                    else:
-                        self.addActions(self.action_list)
-                else:
-                    if self.parent().isReadOnly():
-                        self.addAction(self.selectAllAct)
-                    else:
-                        self.addActions(self.action_list[2:])
-            elif not self.parent().isReadOnly():
-                self.addAction(self.pasteAct)
-            else:
-                return
-        else:
-            if not self._parentText():
-                return
-
-            if self._parentSelectedText():
-                if self.parent().isReadOnly():
-                    self.addActions([self.copyAct, self.selectAllAct])
-                else:
-                    self.addActions(
-                        self.action_list[:2] + self.action_list[3:])
-            else:
-                if self.parent().isReadOnly():
-                    self.addAction(self.selectAllAct)
-                else:
-                    self.addActions(self.action_list[3:])
+        action_map = {
+            "cut": self.cutAct,
+            "copy": self.copyAct,
+            "paste": self.pasteAct,
+            "cancel": self.cancelAct,
+            "selectAll": self.selectAllAct,
+        }
+        keys = _resolveEditMenuActionKeys(
+            hasClipboardText=QApplication.clipboard().mimeData().hasText(),
+            hasText=bool(self._parentText()),
+            hasSelection=bool(self._parentSelectedText()),
+            isReadOnly=bool(self.parent().isReadOnly()),
+        )
+        if not keys:
+            return
+        self.addActions([action_map[k] for k in keys])
 
         super().exec(pos, ani, aniType)
 
@@ -1477,94 +1083,6 @@ class TextEditMenu(EditMenu):
         return super().exec(pos, ani, aniType)
 
 
-class IndicatorMenuItemDelegate(MenuItemDelegate):
-    """ Menu item delegate with indicator """
-
-    def paint(self, painter: QPainter, option, index):
-        super().paint(painter, option, index)
-        if not option.state & QStyle.State_Selected:
-            return
-
-        painter.save()
-        painter.setRenderHints(
-            QPainter.Antialiasing | QPainter.SmoothPixmapTransform | QPainter.TextAntialiasing)
-
-        painter.setPen(Qt.NoPen)
-        painter.setBrush(themeColor())
-        painter.drawRoundedRect(6, 11+option.rect.y(), 3, 15, 1.5, 1.5)
-
-        painter.restore()
-
-
-class CheckableMenuItemDelegate(ShortcutMenuItemDelegate):
-    """ Checkable menu item delegate """
-
-    def _drawIndicator(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex):
-        raise NotImplementedError
-
-    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex):
-        super().paint(painter, option, index)
-
-        # draw indicator
-        action = index.data(Qt.UserRole)  # type: QAction
-        if not (isinstance(action, QAction) and _isQtObjectValid(action) and action.isChecked()):
-            return
-
-        painter.save()
-        self._drawIndicator(painter, option, index)
-        painter.restore()
-
-
-class RadioIndicatorMenuItemDelegate(CheckableMenuItemDelegate):
-    """ Checkable menu item delegate with radio indicator """
-
-    def _drawIndicator(self, painter, option, index):
-        rect = option.rect
-        r = 5
-        x = rect.x() + 22
-        y = rect.center().y() - r / 2
-
-        painter.setRenderHints(QPainter.Antialiasing)
-        if not option.state & QStyle.State_MouseOver:
-            painter.setOpacity(0.75 if isDarkTheme() else 0.65)
-
-        painter.setPen(Qt.NoPen)
-        painter.setBrush(Qt.white if isDarkTheme() else Qt.black)
-        painter.drawEllipse(QRectF(x, y, r, r))
-
-
-class CheckIndicatorMenuItemDelegate(CheckableMenuItemDelegate):
-    """ Checkable menu item delegate with check indicator """
-
-    def _drawIndicator(self, painter, option, index):
-        rect = option.rect
-        s = 11
-        x = rect.x() + 19
-        y = rect.center().y() - s / 2
-
-        painter.setRenderHints(QPainter.Antialiasing)
-        if not option.state & QStyle.State_MouseOver:
-            painter.setOpacity(0.75)
-
-        FIF.ACCEPT.render(painter, QRectF(x, y, s, s))
-
-
-class MenuIndicatorType(Enum):
-    """ Menu indicator type """
-    CHECK = 0
-    RADIO = 1
-
-
-def createCheckableMenuItemDelegate(style: MenuIndicatorType):
-    """ create checkable menu item delegate """
-    if style == MenuIndicatorType.RADIO:
-        return RadioIndicatorMenuItemDelegate()
-    if style == MenuIndicatorType.CHECK:
-        return CheckIndicatorMenuItemDelegate()
-
-    raise ValueError(f'`{style}` is not a valid menu indicator type.')
-
-
 class CheckableMenu(RoundMenu):
     """ Checkable menu """
 
@@ -1573,27 +1091,18 @@ class CheckableMenu(RoundMenu):
         self.indicatorType = indicatorType
         self.view.setItemDelegate(createCheckableMenuItemDelegate(indicatorType))
         self.view.setObjectName('checkableListWidget')
-        
-        # 为单选菜单创建 QActionGroup 实现互斥
+
         self.actionGroup = None
         if indicatorType == MenuIndicatorType.RADIO:
             self.actionGroup = QActionGroup(self)
             self.actionGroup.setExclusive(True)
 
     def addAction(self, action: Union[QAction, Action]):
-        """ add action to menu
-
-        Parameters
-        ----------
-        action: QAction
-            menu action
-        """
-        # 如果是单选菜单且 action 是可选的，仅在未隶属其他组时添加到 action group
+        """ add action to menu """
         if self.actionGroup and _isQtObjectValid(action) and action.isCheckable() and not self._hasAction(action):
             if action.actionGroup() is None:
                 self.actionGroup.addAction(action)
-        
-        # 调用父类方法添加 action
+
         super().addAction(action)
 
     def _adjustItemText(self, item: QListWidgetItem, action: QAction):
@@ -1659,3 +1168,99 @@ class LabelContextMenu(RoundMenu):
             self.addAction(self.selectAllAct)
 
         return super().exec(pos, ani, aniType)
+
+
+__all__ = [
+    # Historical public classes/enums/helpers
+    "CustomMenuStyle",
+    "DWMMenu",
+    "MenuAnimationType",
+    "SubMenuItemWidget",
+    "MenuItemDelegate",
+    "ShortcutMenuItemDelegate",
+    "MenuActionListWidget",
+    "RoundMenu",
+    "MenuAnimationManager",
+    "DummyMenuAnimationManager",
+    "DropDownMenuAnimationManager",
+    "PullUpMenuAnimationManager",
+    "FadeInDropDownMenuAnimationManager",
+    "FadeInPullUpMenuAnimationManager",
+    "EditMenu",
+    "LineEditMenu",
+    "TextEditMenu",
+    "IndicatorMenuItemDelegate",
+    "CheckableMenuItemDelegate",
+    "RadioIndicatorMenuItemDelegate",
+    "CheckIndicatorMenuItemDelegate",
+    "MenuIndicatorType",
+    "createCheckableMenuItemDelegate",
+    "CheckableMenu",
+    "SystemTrayMenu",
+    "CheckableSystemTrayMenu",
+    "LabelContextMenu",
+    # Historical baseline re-exports (32106e2 wildcard compatibility)
+    "Action",
+    "Dict",
+    "Enum",
+    "FIF",
+    "FluentIconBase",
+    "FluentIconEngine",
+    "FluentStyleSheet",
+    "Icon",
+    "ItemViewToolTipDelegate",
+    "ItemViewToolTipType",
+    "List",
+    "MotionToken",
+    "QAction",
+    "QActionGroup",
+    "QApplication",
+    "QColor",
+    "QEasingCurve",
+    "QEvent",
+    "QFontMetrics",
+    "QGraphicsDropShadowEffect",
+    "QHBoxLayout",
+    "QHoverEvent",
+    "QIcon",
+    "QKeySequence",
+    "QLabel",
+    "QLineEdit",
+    "QListWidget",
+    "QListWidgetItem",
+    "QMenu",
+    "QModelIndex",
+    "QObject",
+    "QPainter",
+    "QParallelAnimationGroup",
+    "QPen",
+    "QPixmap",
+    "QPoint",
+    "QPropertyAnimation",
+    "QProxyStyle",
+    "QRect",
+    "QRectF",
+    "QRegion",
+    "QSize",
+    "QStyle",
+    "QStyleFactory",
+    "QStyleOptionViewItem",
+    "QStyledItemDelegate",
+    "QTextCursor",
+    "QTextEdit",
+    "QTimer",
+    "QWidget",
+    "Qt",
+    "Signal",
+    "SmoothScrollDelegate",
+    "Tuple",
+    "Union",
+    "WindowEffect",
+    "getCurrentScreenGeometry",
+    "getFont",
+    "isDarkTheme",
+    "motionDuration",
+    "themeColor",
+    "weakref",
+    "widgetReducedMotion",
+]

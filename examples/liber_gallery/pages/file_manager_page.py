@@ -199,6 +199,7 @@ class FileManagerPage(QWidget):
         *,
         totalItems: int = 128,
         pageSize: int = 20,
+        dataSource: Optional[Any] = None,
     ):
         super().__init__(parent)
         self.setObjectName("FileManagerPage")
@@ -217,8 +218,13 @@ class FileManagerPage(QWidget):
         self._syncing_page_checks = False
         self._view_state = ViewState.CONTENT
         self._show_filters = False
+        self._data_controller = None
+        self._filter_builder = None
+        self._local_model = None
+        self._root_layout = None
 
         root = QVBoxLayout(self)
+        self._root_layout = root
         root.setContentsMargins(16, 12, 16, 12)
         root.setSpacing(10)
 
@@ -382,7 +388,7 @@ class FileManagerPage(QWidget):
             description="模拟网络或存储读取异常，请点击重试恢复。",
             icon=FluentIcon.CANCEL,
         )
-        self.stateView.setRetryCallback(lambda: self.setViewMode(ViewState.CONTENT))
+        self.stateView.setRetryCallback(self._on_retry_requested)
         root.addWidget(self.stateView, 1)
 
         # ---- Footer: selected count + pagination (1-20 / 128 < >) ----
@@ -415,7 +421,10 @@ class FileManagerPage(QWidget):
 
         designTokens.subscribe(self, self._apply_style)
         self._apply_style()
-        self.refresh()
+        if dataSource is not None:
+            self.attachDataSource(dataSource, pageSize=self._page_size)
+        else:
+            self.refresh()
 
     # ------------------------------------------------------------------
     # Schema & styling
@@ -518,35 +527,227 @@ class FileManagerPage(QWidget):
             items.sort(key=_sort_val, reverse=reverse)
         return items
 
+    # ------------------------------------------------------------------
+    # Optional M14 async paged data source integration
+    # ------------------------------------------------------------------
+    def isRemoteMode(self) -> bool:
+        return self._data_controller is not None
+
+    def dataController(self):
+        return self._data_controller
+
+    def filterBuilder(self):
+        return self._filter_builder
+
+    def attachDataSource(
+        self,
+        source: Any,
+        *,
+        pageSize: Optional[int] = None,
+        showFilterBuilder: bool = False,
+        maxCachedPages: int = 3,
+    ):
+        """Attach an M14 PagedDataSource via FluentDataGrid.setSourceModel."""
+        from qfluentwidgets.components.data_workspace import (
+            FilterBuilder,
+            PagedDataSourceController,
+        )
+
+        if self._data_controller is not None:
+            self.detachDataSource()
+        if self._local_model is None:
+            self._local_model = self.grid.sourceModel()
+
+        eff_size = max(1, int(pageSize)) if pageSize is not None else self._page_size
+        self._page_size = eff_size
+        self._data_controller = PagedDataSourceController(
+            self.grid,
+            source,
+            columns=self._build_columns(),
+            pageSize=eff_size,
+            maxCachedPages=maxCachedPages,
+            checkable=True,
+            editable=True,
+            parent=self,
+        )
+        self._data_controller.pageLoaded.connect(self._on_remote_page_loaded)
+        self._data_controller.loadFailed.connect(self._on_remote_load_failed)
+        self._data_controller.loadingChanged.connect(self._on_remote_loading_changed)
+        self._data_controller.selectionSnapshotChanged.connect(self._on_remote_selection_changed)
+
+        if showFilterBuilder and self._filter_builder is None and self._root_layout is not None:
+            schema = source.filterSchema() if hasattr(source, "filterSchema") else {}
+            if schema:
+                self._filter_builder = FilterBuilder(schema, parent=self)
+                self._filter_builder.filterChanged.connect(self._on_remote_filter_builder_changed)
+                # Insert just above the StateView
+                sv_idx = self._root_layout.indexOf(self.stateView)
+                self._root_layout.insertWidget(max(0, sv_idx), self._filter_builder)
+
+        self._apply_remote_query()
+        return self._data_controller
+
+    def detachDataSource(self):
+        """Detach remote controller and restore original local M9 mode."""
+        if self._data_controller is None:
+            return
+        ctrl = self._data_controller
+        self._data_controller = None
+        ctrl.dispose()
+        if self._filter_builder is not None:
+            self._filter_builder.deleteLater()
+            self._filter_builder = None
+        if self._local_model is not None:
+            self.grid.setSourceModel(self._local_model)
+        self.refresh()
+
+    def _compose_remote_filter(self):
+        from qfluentwidgets.components.data_workspace import (
+            FilterCondition,
+            FilterGroup,
+            FilterOperator,
+        )
+
+        clauses = []
+        if self._type_filter and self._type_filter != "ALL":
+            clauses.append(FilterCondition("type_label", FilterOperator.EQ, self._type_filter))
+        if self._filter_builder is not None:
+            fg = self._filter_builder.filterGroup()
+            if fg and not fg.isEmpty():
+                clauses.append(fg)
+        if not clauses:
+            return None
+        if len(clauses) == 1:
+            return clauses[0] if isinstance(clauses[0], FilterGroup) else FilterGroup("AND", (clauses[0],))
+        return FilterGroup("AND", tuple(clauses))
+
+    def _apply_remote_query(self):
+        if self._data_controller is None:
+            return
+        ctrl = self._data_controller
+        ctrl.setFilters(self._compose_remote_filter(), fetch=False)
+        ctrl.setSearchText(self._search_text, fetch=False)
+        ctrl.fetchCurrentPage()
+
+    def _on_remote_filter_builder_changed(self, _group):
+        if self._data_controller is not None:
+            self._data_controller.setFilters(self._compose_remote_filter())
+
+    def _on_remote_loading_changed(self, loading: bool):
+        if loading and self._data_controller.model().rowCount() == 0:
+            self.setViewMode(ViewState.LOADING)
+
+    def _on_remote_page_loaded(self, response):
+        ctrl = self._data_controller
+        if ctrl is None:
+            return
+        total = response.totalCount if response.totalCount is not None else ctrl.model().rowCount()
+        count = len(response.records)
+        self._current_page = ctrl.pageIndex() + 1
+        total_pages = ctrl.totalPages() or 1
+        self.countLabel.setText(f"{total} 项" if response.totalCount is not None else f"当前页 {count} 项")
+        if count == 0:
+            self.pageInfoLabel.setText(f"0 / {total}")
+        else:
+            start = ctrl.pageIndex() * ctrl.pageSize() + 1
+            end = start + count - 1
+            total_txt = str(total) if response.totalCount is not None else "?"
+            self.pageInfoLabel.setText(f"{start}–{end} / {total_txt}")
+        self.prevPageBtn.setEnabled(ctrl.hasPrevPage())
+        self.nextPageBtn.setEnabled(ctrl.hasNextPage())
+        self.setViewMode(ViewState.CONTENT if count > 0 or total > 0 else ViewState.EMPTY)
+        self.recordCountChanged.emit(total)
+        self.pageChanged.emit(self._current_page, total_pages)
+        self._update_remote_selection_label()
+
+    def _on_remote_load_failed(self, error_msg: str, _query):
+        ctrl = self._data_controller
+        if ctrl is None:
+            return
+        self.stateView.configureState(
+            ViewState.ERROR,
+            title="加载文件列表失败",
+            description=error_msg,
+            icon=FluentIcon.CANCEL,
+        )
+        # Preserve existing rows if already loaded; show error overlay only if empty
+        if ctrl.model().rowCount() == 0:
+            self.setViewMode(ViewState.ERROR)
+        else:
+            self.pageInfoLabel.setText(f"刷新失败：{error_msg}")
+
+    def _on_remote_selection_changed(self, _snapshot):
+        self._update_remote_selection_label()
+
+    def _update_remote_selection_label(self):
+        if self._data_controller is None:
+            return
+        checked_n = len(self._data_controller.model().crossPageCheckedIds())
+        sel_text = f"已选 {checked_n} 项"
+        self.selectedLabel.setText(sel_text)
+        self.selectionSummaryChanged.emit(sel_text)
+
+    def _on_retry_requested(self):
+        if self._data_controller is not None:
+            self._data_controller.retryLastQuery()
+        else:
+            self.setViewMode(ViewState.CONTENT)
+
     def totalRecordCount(self) -> int:
+        if self._data_controller is not None:
+            tc = self._data_controller.totalCount()
+            return tc if tc is not None else self._data_controller.model().rowCount()
         return len(self._all_records)
 
     def filteredRecordCount(self) -> int:
+        if self._data_controller is not None:
+            return self.totalRecordCount()
         return len(self._filtered_records())
 
     def currentPage(self) -> int:
+        if self._data_controller is not None:
+            return self._data_controller.pageIndex() + 1
         return self._current_page
 
     def totalPages(self) -> int:
+        if self._data_controller is not None:
+            return self._data_controller.totalPages() or 1
         cnt = self.filteredRecordCount()
         return max(1, (cnt + self._page_size - 1) // self._page_size)
 
     def pageSize(self) -> int:
+        if self._data_controller is not None:
+            return self._data_controller.pageSize()
         return self._page_size
 
     def checkedIds(self) -> List[int]:
+        if self._data_controller is not None:
+            return sorted(self._data_controller.model().crossPageCheckedIds())
         return sorted(self._checked_ids)
 
     def setPage(self, page: int):
+        if self._data_controller is not None:
+            target = max(1, int(page))
+            while self.currentPage() < target and self._data_controller.hasNextPage():
+                self._data_controller.nextPage()
+            while self.currentPage() > target and self._data_controller.hasPrevPage():
+                self._data_controller.prevPage()
+            return
         total_p = self.totalPages()
         self._current_page = max(1, min(total_p, int(page)))
         self.refresh()
 
     def prevPage(self):
+        if self._data_controller is not None:
+            self._data_controller.prevPage()
+            return
         if self._current_page > 1:
             self.setPage(self._current_page - 1)
 
     def nextPage(self):
+        if self._data_controller is not None:
+            self._data_controller.nextPage()
+            return
         if self._current_page < self.totalPages():
             self.setPage(self._current_page + 1)
 
@@ -556,6 +757,9 @@ class FileManagerPage(QWidget):
             self.searchEdit.blockSignals(True)
             self.searchEdit.setText(self._search_text)
             self.searchEdit.blockSignals(False)
+        if self._data_controller is not None:
+            self._data_controller.setSearchText(self._search_text)
+            return
         self._current_page = 1
         self.refresh()
 
@@ -567,6 +771,9 @@ class FileManagerPage(QWidget):
                 self.typeFilterCombo.setCurrentIndex(i)
                 self.typeFilterCombo.blockSignals(False)
                 break
+        if self._data_controller is not None:
+            self._data_controller.setFilters(self._compose_remote_filter())
+            return
         self._current_page = 1
         self.refresh()
 
@@ -581,6 +788,11 @@ class FileManagerPage(QWidget):
         self.typeFilterCombo.blockSignals(True)
         self.typeFilterCombo.setCurrentIndex(0)
         self.typeFilterCombo.blockSignals(False)
+        if self._data_controller is not None:
+            if self._filter_builder is not None:
+                self._filter_builder.clearConditions()
+            self._data_controller.resetQuery()
+            return
         self.grid.clearSort()
         self._current_page = 1
         self.refresh()
@@ -651,6 +863,9 @@ class FileManagerPage(QWidget):
         self.setViewMode(ViewState.CONTENT)
 
     def refresh(self):
+        if self._data_controller is not None:
+            self._data_controller.refresh()
+            return
         filtered = self._filtered_records()
         total_filtered = len(filtered)
         total_pages = max(1, (total_filtered + self._page_size - 1) // self._page_size)
@@ -710,6 +925,9 @@ class FileManagerPage(QWidget):
     def _on_type_filter_changed(self, idx: int):
         val = self.typeFilterCombo.itemData(idx)
         self._type_filter = str(val) if val is not None else "ALL"
+        if self._data_controller is not None:
+            self._data_controller.setFilters(self._compose_remote_filter())
+            return
         self._current_page = 1
         self.refresh()
 
@@ -725,6 +943,9 @@ class FileManagerPage(QWidget):
             self.stateView.setState(st)
 
     def _on_page_checked_changed(self, checked_page_ids: list):
+        if self._data_controller is not None:
+            self._update_remote_selection_label()
+            return
         if self._syncing_page_checks:
             return
         # Update only IDs belonging to the currently displayed slice
@@ -742,6 +963,8 @@ class FileManagerPage(QWidget):
         self.selectionSummaryChanged.emit(sel_text)
 
     def _on_sort_changed(self, col_key: str, order):
+        if self._data_controller is not None:
+            return
         if self._syncing_page_checks:
             return
         self._sort_key = col_key or ""
@@ -750,6 +973,8 @@ class FileManagerPage(QWidget):
         self.refresh()
 
     def _on_cell_edited(self, row_id: Any, key: str, _old: Any, new_val: Any):
+        if self._data_controller is not None:
+            return
         for rec in self._all_records:
             if rec.get("id") == row_id:
                 rec[key] = new_val

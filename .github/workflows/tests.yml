@@ -1,0 +1,159 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - PySide6
+    paths:
+      - "qfluentwidgets/**"
+      - "tests/**"
+      - "scripts/check_resources.py"
+      - "scripts/build_and_verify_wheel.py"
+      - "setup.py"
+      - "CHANGELOG.md"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    branches:
+      - PySide6
+    paths:
+      - "qfluentwidgets/**"
+      - "tests/**"
+      - "scripts/check_resources.py"
+      - "scripts/build_and_verify_wheel.py"
+      - "setup.py"
+      - "CHANGELOG.md"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  milestone-full:
+    name: Full (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.11"]
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Linux Qt headless libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-3 libegl1 libfontconfig1 libgl1 libglib2.0-0 \
+            libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xfixes0
+
+      - name: Install package with full extras
+        run: |
+          python -m pip install --upgrade pip build setuptools wheel
+          python -m pip install ".[full]"
+
+      - name: Run M1-M17 milestone tests serially in isolated processes
+        shell: python
+        run: |
+          import os, re, subprocess, sys
+          from pathlib import Path
+
+          repo_root = Path.cwd()
+          tests_dir = repo_root / "tests"
+          pattern = re.compile(r"^test_m(\d+)_.*\.py$")
+          files = []
+          for p in tests_dir.glob("test_m*.py"):
+              m = pattern.match(p.name)
+              if m:
+                  milestone = int(m.group(1))
+                  if 1 <= milestone <= 17:
+                      files.append((milestone, p.name))
+
+          files.sort()
+          if not files:
+              raise SystemExit("未发现任何 tests/test_mXX_*.py 测试文件")
+
+          env = os.environ.copy()
+          env["QT_QPA_PLATFORM"] = "offscreen"
+          env["PYTHONPATH"] = str(repo_root)
+
+          failed = []
+          for milestone, filename in files:
+              print(f"\n=== [M{milestone}] {filename} ===", flush=True)
+              proc = subprocess.run(
+                  [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", filename, "-v"],
+                  cwd=str(repo_root),
+                  env=env,
+              )
+              if proc.returncode != 0:
+                  failed.append(f"M{milestone}:{filename}(rc={proc.returncode})")
+
+          print(f"\nExecuted {len(files)} test files serially.", flush=True)
+          if failed:
+              raise SystemExit(f"以下测试文件失败: {', '.join(failed)}")
+
+  windows-slim:
+    name: Slim (windows-latest)
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install slim package (no full extras)
+        run: |
+          python -m pip install --upgrade pip build setuptools wheel
+          python -m pip install .
+
+      - name: Verify numpy is absent and core regressions pass serially
+        shell: python
+        run: |
+          import importlib.util, os, subprocess, sys
+          from pathlib import Path
+
+          if importlib.util.find_spec("numpy") is not None:
+              raise SystemExit("精简安装不应意外引入 numpy")
+
+          repo_root = Path.cwd()
+          env = os.environ.copy()
+          env["QT_QPA_PLATFORM"] = "offscreen"
+          env["PYTHONPATH"] = str(repo_root)
+
+          suites = ["test_m1_stability.py", "test_m10_release.py"]
+          failed = []
+          for filename in suites:
+              if not (repo_root / "tests" / filename).is_file():
+                  continue
+              print(f"\n=== [SLIM] {filename} ===", flush=True)
+              proc = subprocess.run(
+                  [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", filename, "-v"],
+                  cwd=str(repo_root),
+                  env=env,
+              )
+              if proc.returncode != 0:
+                  failed.append(f"{filename}(rc={proc.returncode})")
+
+          if failed:
+              raise SystemExit(f"精简环境失败: {', '.join(failed)}")

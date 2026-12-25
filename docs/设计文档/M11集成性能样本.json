@@ -1,0 +1,881 @@
+{
+  "timestamp": "2026-12-25T13:29:18+0800",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "seed": 20261225,
+  "samples_per_group": 3,
+  "theme_switches": 3,
+  "page_rounds": 4,
+  "measurement_policy": {
+    "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+    "deferred_delete_flush_points": [
+      "after_first_button_delete_later",
+      "before_page_switch_complete",
+      "after_window_close_before_gc"
+    ],
+    "working_set_metric": "windows_working_set_size_mib",
+    "symmetric_for_baseline": true
+  },
+  "groups": {
+    "baseline": {
+      "commit": "32106e2",
+      "summary": {
+        "sample_count": 3,
+        "base_import_ms": {
+          "count": 3,
+          "median": 3725.9,
+          "min": 3683.27,
+          "max": 3827.54,
+          "first": 3827.54
+        },
+        "ws_after_import_mib": {
+          "count": 3,
+          "median": 115.01,
+          "min": 114.62,
+          "max": 115.23,
+          "first": 115.01
+        },
+        "ws_after_first_show_mib": {
+          "count": 3,
+          "median": 162.86,
+          "min": 162.84,
+          "max": 163.01,
+          "first": 163.01
+        },
+        "ws_after_switches_mib": {
+          "count": 3,
+          "median": 168.45,
+          "min": 168.36,
+          "max": 168.5,
+          "first": 168.36
+        },
+        "first_button_ms": {
+          "count": 3,
+          "median": 24.15,
+          "min": 23.02,
+          "max": 27.66,
+          "first": 23.02
+        },
+        "first_svg_ms": {
+          "count": 3,
+          "median": 7.4,
+          "min": 7.28,
+          "max": 7.8,
+          "first": 7.8
+        },
+        "repeat_svg_20_ms": {
+          "count": 3,
+          "median": 9.76,
+          "min": 8.53,
+          "max": 10.14,
+          "first": 9.76
+        },
+        "gallery_import_ms": {
+          "count": 3,
+          "median": 112.93,
+          "min": 103.48,
+          "max": 113.29,
+          "first": 103.48
+        },
+        "gallery_construct_ms": {
+          "count": 3,
+          "median": 2025.22,
+          "min": 1954.26,
+          "max": 2039.26,
+          "first": 1954.26
+        },
+        "gallery_first_show_ms": {
+          "count": 3,
+          "median": 619.19,
+          "min": 563.77,
+          "max": 636.4,
+          "first": 619.19
+        },
+        "theme_first_ms": {
+          "count": 3,
+          "median": 944.22,
+          "min": 900.95,
+          "max": 961.43,
+          "first": 944.22
+        },
+        "theme_switch_ms": {
+          "count": 9,
+          "median": 900.95,
+          "min": 816.75,
+          "max": 961.43,
+          "first": 944.22
+        },
+        "page_number_box_ms": {
+          "count": 12,
+          "median": 195.96,
+          "min": 178.94,
+          "max": 213.56,
+          "first": 187.24
+        },
+        "page_fluent_data_grid_ms": {
+          "count": 12,
+          "median": 352.39,
+          "min": 324.89,
+          "max": 391.98,
+          "first": 347.7
+        },
+        "page_file_manager_ms": {
+          "count": 12,
+          "median": 1201.02,
+          "min": 1122.0,
+          "max": 1265.71,
+          "first": 1211.58
+        },
+        "first_blur_ms": {
+          "count": 3,
+          "median": 46.08,
+          "min": 46.05,
+          "max": 49.61,
+          "first": 49.61
+        },
+        "repeat_blur_ms": {
+          "count": 3,
+          "median": 4.48,
+          "min": 4.41,
+          "max": 6.93,
+          "first": 4.41
+        },
+        "close_cleanup_ms": {
+          "count": 3,
+          "median": 149.51,
+          "min": 144.56,
+          "max": 150.75,
+          "first": 144.56
+        },
+        "loaded_after_base_import": {
+          "numpy": true,
+          "PIL": true,
+          "scipy": true,
+          "colorthief": true,
+          "vispy": false,
+          "PySide6.QtWebEngineWidgets": false
+        }
+      },
+      "samples": [
+        {
+          "label": "baseline",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 3827.54,
+            "first_button": 23.02,
+            "first_svg": 7.8,
+            "repeat_svg_20": 9.76,
+            "gallery_import": 103.48,
+            "gallery_construct": 1954.26,
+            "gallery_first_show": 619.19,
+            "theme_switches": [
+              944.22,
+              886.34,
+              852.73
+            ],
+            "theme_first": 944.22,
+            "page_number_box": [
+              187.24,
+              201.34,
+              196.54,
+              188.79
+            ],
+            "page_fluent_data_grid": [
+              347.7,
+              359.83,
+              334.16,
+              331.42
+            ],
+            "page_file_manager": [
+              1211.58,
+              1136.82,
+              1216.57,
+              1265.71
+            ],
+            "first_blur": 49.61,
+            "repeat_blur": 4.41,
+            "close_cleanup": 144.56
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 115.01,
+            "after_first_show": 163.01,
+            "after_switches": 168.36
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "baseline",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 3725.9,
+            "first_button": 24.15,
+            "first_svg": 7.4,
+            "repeat_svg_20": 10.14,
+            "gallery_import": 112.93,
+            "gallery_construct": 2025.22,
+            "gallery_first_show": 636.4,
+            "theme_switches": [
+              961.43,
+              904.6,
+              816.75
+            ],
+            "theme_first": 961.43,
+            "page_number_box": [
+              195.39,
+              200.06,
+              193.09,
+              199.79
+            ],
+            "page_fluent_data_grid": [
+              368.18,
+              347.87,
+              391.98,
+              365.37
+            ],
+            "page_file_manager": [
+              1142.11,
+              1212.02,
+              1224.03,
+              1143.73
+            ],
+            "first_blur": 46.05,
+            "repeat_blur": 6.93,
+            "close_cleanup": 150.75
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 115.23,
+            "after_first_show": 162.86,
+            "after_switches": 168.45
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "baseline",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 3683.27,
+            "first_button": 27.66,
+            "first_svg": 7.28,
+            "repeat_svg_20": 8.53,
+            "gallery_import": 113.29,
+            "gallery_construct": 2039.26,
+            "gallery_first_show": 563.77,
+            "theme_switches": [
+              900.95,
+              879.35,
+              927.3
+            ],
+            "theme_first": 900.95,
+            "page_number_box": [
+              192.33,
+              197.46,
+              213.56,
+              178.94
+            ],
+            "page_fluent_data_grid": [
+              356.92,
+              344.29,
+              361.84,
+              324.89
+            ],
+            "page_file_manager": [
+              1124.63,
+              1122.0,
+              1190.46,
+              1241.66
+            ],
+            "first_blur": 46.08,
+            "repeat_blur": 4.48,
+            "close_cleanup": 149.51
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 114.62,
+            "after_first_show": 162.84,
+            "after_switches": 168.5
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "commit": "27e7c27",
+      "summary": {
+        "sample_count": 3,
+        "base_import_ms": {
+          "count": 3,
+          "median": 2839.97,
+          "min": 2727.02,
+          "max": 2852.45,
+          "first": 2839.97
+        },
+        "ws_after_import_mib": {
+          "count": 3,
+          "median": 70.78,
+          "min": 70.62,
+          "max": 70.91,
+          "first": 70.78
+        },
+        "ws_after_first_show_mib": {
+          "count": 3,
+          "median": 140.14,
+          "min": 140.14,
+          "max": 140.45,
+          "first": 140.14
+        },
+        "ws_after_switches_mib": {
+          "count": 3,
+          "median": 150.44,
+          "min": 150.21,
+          "max": 150.69,
+          "first": 150.44
+        },
+        "first_button_ms": {
+          "count": 3,
+          "median": 20.84,
+          "min": 19.49,
+          "max": 23.66,
+          "first": 19.49
+        },
+        "first_svg_ms": {
+          "count": 3,
+          "median": 7.81,
+          "min": 6.45,
+          "max": 8.43,
+          "first": 7.81
+        },
+        "repeat_svg_20_ms": {
+          "count": 3,
+          "median": 1.95,
+          "min": 1.92,
+          "max": 2.13,
+          "first": 1.95
+        },
+        "gallery_import_ms": {
+          "count": 3,
+          "median": 112.71,
+          "min": 111.02,
+          "max": 133.11,
+          "first": 111.02
+        },
+        "gallery_construct_ms": {
+          "count": 3,
+          "median": 2929.79,
+          "min": 2709.61,
+          "max": 3038.01,
+          "first": 3038.01
+        },
+        "gallery_first_show_ms": {
+          "count": 3,
+          "median": 659.65,
+          "min": 632.35,
+          "max": 702.26,
+          "first": 659.65
+        },
+        "theme_first_ms": {
+          "count": 3,
+          "median": 992.09,
+          "min": 980.14,
+          "max": 994.69,
+          "first": 980.14
+        },
+        "theme_switch_ms": {
+          "count": 9,
+          "median": 992.09,
+          "min": 916.01,
+          "max": 1091.81,
+          "first": 980.14
+        },
+        "page_number_box_ms": {
+          "count": 12,
+          "median": 123.31,
+          "min": 109.61,
+          "max": 136.13,
+          "first": 130.33
+        },
+        "page_fluent_data_grid_ms": {
+          "count": 12,
+          "median": 427.35,
+          "min": 375.99,
+          "max": 471.75,
+          "first": 403.41
+        },
+        "page_file_manager_ms": {
+          "count": 12,
+          "median": 1377.73,
+          "min": 1256.58,
+          "max": 1477.5,
+          "first": 1378.97
+        },
+        "first_blur_ms": {
+          "count": 3,
+          "median": 1234.08,
+          "min": 1214.71,
+          "max": 1279.0,
+          "first": 1234.08
+        },
+        "repeat_blur_ms": {
+          "count": 3,
+          "median": 7.67,
+          "min": 7.6,
+          "max": 8.92,
+          "first": 8.92
+        },
+        "close_cleanup_ms": {
+          "count": 3,
+          "median": 197.0,
+          "min": 187.93,
+          "max": 197.76,
+          "first": 197.76
+        },
+        "loaded_after_base_import": {
+          "numpy": false,
+          "PIL": false,
+          "scipy": false,
+          "colorthief": false,
+          "vispy": false,
+          "PySide6.QtWebEngineWidgets": false
+        }
+      },
+      "samples": [
+        {
+          "label": "candidate",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 2839.97,
+            "first_button": 19.49,
+            "first_svg": 7.81,
+            "repeat_svg_20": 1.95,
+            "gallery_import": 111.02,
+            "gallery_construct": 3038.01,
+            "gallery_first_show": 659.65,
+            "theme_switches": [
+              980.14,
+              1091.81,
+              953.57
+            ],
+            "theme_first": 980.14,
+            "page_number_box": [
+              130.33,
+              131.54,
+              136.13,
+              125.56
+            ],
+            "page_fluent_data_grid": [
+              403.41,
+              453.01,
+              445.19,
+              414.86
+            ],
+            "page_file_manager": [
+              1378.97,
+              1406.55,
+              1383.62,
+              1376.49
+            ],
+            "first_blur": 1234.08,
+            "repeat_blur": 8.92,
+            "close_cleanup": 197.76
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 70.78,
+            "after_first_show": 140.14,
+            "after_switches": 150.44
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 12,
+              "raw_max_entries": 128,
+              "rendered_size": 30,
+              "rendered_max_entries": 256,
+              "raw_hits": 18,
+              "raw_misses": 12,
+              "rendered_hits": 341,
+              "rendered_misses": 30,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 452,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "candidate",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 2852.45,
+            "first_button": 23.66,
+            "first_svg": 6.45,
+            "repeat_svg_20": 2.13,
+            "gallery_import": 133.11,
+            "gallery_construct": 2929.79,
+            "gallery_first_show": 702.26,
+            "theme_switches": [
+              992.09,
+              1033.19,
+              1047.5
+            ],
+            "theme_first": 992.09,
+            "page_number_box": [
+              116.79,
+              113.76,
+              129.19,
+              122.93
+            ],
+            "page_fluent_data_grid": [
+              432.26,
+              456.07,
+              471.75,
+              396.83
+            ],
+            "page_file_manager": [
+              1477.5,
+              1362.98,
+              1432.44,
+              1396.64
+            ],
+            "first_blur": 1214.71,
+            "repeat_blur": 7.6,
+            "close_cleanup": 197.0
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 70.91,
+            "after_first_show": 140.45,
+            "after_switches": 150.69
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 12,
+              "raw_max_entries": 128,
+              "rendered_size": 30,
+              "rendered_max_entries": 256,
+              "raw_hits": 18,
+              "raw_misses": 12,
+              "rendered_hits": 341,
+              "rendered_misses": 30,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 452,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "candidate",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 2727.02,
+            "first_button": 20.84,
+            "first_svg": 8.43,
+            "repeat_svg_20": 1.92,
+            "gallery_import": 112.71,
+            "gallery_construct": 2709.61,
+            "gallery_first_show": 632.35,
+            "theme_switches": [
+              994.69,
+              916.01,
+              936.81
+            ],
+            "theme_first": 994.69,
+            "page_number_box": [
+              123.69,
+              109.61,
+              116.38,
+              121.02
+            ],
+            "page_fluent_data_grid": [
+              375.99,
+              422.43,
+              435.98,
+              416.09
+            ],
+            "page_file_manager": [
+              1256.58,
+              1317.31,
+              1344.24,
+              1289.04
+            ],
+            "first_blur": 1279.0,
+            "repeat_blur": 7.67,
+            "close_cleanup": 187.93
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 70.62,
+            "after_first_show": 140.14,
+            "after_switches": 150.21
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 12,
+              "raw_max_entries": 128,
+              "rendered_size": 30,
+              "rendered_max_entries": 256,
+              "raw_hits": 18,
+              "raw_misses": 12,
+              "rendered_hits": 341,
+              "rendered_misses": 30,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 452,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        }
+      ]
+    }
+  }
+}

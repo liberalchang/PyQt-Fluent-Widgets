@@ -38,6 +38,12 @@ from qfluentwidgets import (
     semanticColor,
 )
 from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
+from qfluentwidgets.components.vispy.streaming import (
+    PointCloudStreamController,
+    RenderBudget,
+    StreamMetrics,
+    generate_synthetic_binary_pcd,
+)
 
 
 class SceneViewerPage(QWidget):
@@ -58,6 +64,7 @@ class SceneViewerPage(QWidget):
 
         self.commandBar = CommandBar(self)
         self.commandBar.addAction(Action(FluentIcon.ADD, "加载五类样例", triggered=self.loadAllSamples))
+        self.commandBar.addAction(Action(FluentIcon.CLOUD, "分块点云", triggered=self.loadStreamSample))
         self.commandBar.addAction(Action(FluentIcon.FIT_PAGE, "适配可见", triggered=lambda: self.sceneView.fit_visible()))
         self.commandBar.addSeparator()
         self.commandBar.addAction(Action(FluentIcon.VIEW, "顶视", triggered=lambda: self.sceneView.set_view("top")))
@@ -69,7 +76,7 @@ class SceneViewerPage(QWidget):
         self.commandBar.addAction(Action(FluentIcon.UPDATE, "恢复材质", triggered=self.resetSelectedMaterial))
         self.commandBar.addAction(Action(FluentIcon.ADD_TO, "示例测距", triggered=self.runDemoMeasure))
         self.commandBar.addAction(Action(FluentIcon.CLOSE, "清除测距", triggered=lambda: self.measureTool.clear()))
-        self.commandBar.addAction(Action(FluentIcon.DELETE, "清空场景", triggered=lambda: self.sceneView.clear_scene()))
+        self.commandBar.addAction(Action(FluentIcon.DELETE, "清空场景", triggered=self.clearScene))
         root.addWidget(self.commandBar)
 
         self.splitter = QSplitter(Qt.Horizontal, self)
@@ -110,6 +117,25 @@ class SceneViewerPage(QWidget):
         self.measureTool = MeasureTool(self.sceneView, unit="m", parent=self)
         self.measureTool.measurementChanged.connect(self._on_measure_changed)
 
+        self.streamController = PointCloudStreamController(
+            self.sceneView,
+            parent=self,
+            budget=RenderBudget(
+                chunk_points=25_000,
+                first_frame_points=10_000,
+                max_queue_chunks=4,
+                max_queue_bytes=16 * 1024 * 1024,
+                max_cpu_resident_bytes=64 * 1024 * 1024,
+                max_gpu_resident_bytes=64 * 1024 * 1024,
+                max_upload_chunks_per_tick=2,
+            ),
+        )
+        self.streamController.firstFrameReady.connect(self._on_stream_first_frame)
+        self.streamController.progressChanged.connect(self._on_stream_progress)
+        self.streamController.streamFinished.connect(self._on_stream_finished)
+        self.streamController.streamFailed.connect(self._on_stream_failed)
+        self._stream_sample_path: Optional[Path] = None
+
         self.statusBar = StatusBar(self)
         self.backendBadge = StatusBadge(
             "降级模式（无 Vispy）" if self.sceneView.is_degraded else "Vispy 渲染",
@@ -140,7 +166,39 @@ class SceneViewerPage(QWidget):
         self.infoLabel.setStyleSheet(f"color: {fg}; background: transparent;")
         self.sceneView.set_theme(isDarkThemeMode())
 
+    def clearScene(self) -> None:
+        self.streamController.clear_all()
+        self.sceneView.clear_scene()
+        self._update_status_summary()
+
+    def loadStreamSample(self, *, num_points: int = 80_000):
+        """增量入口：通过独立控制器流式加载分块二进制 PCD，不影响默认五类样例。"""
+        if self._stream_sample_path is None or not self._stream_sample_path.exists():
+            self._stream_sample_path = Path(self._temp_dir.name) / "stream_sample.pcd"
+            generate_synthetic_binary_pcd(self._stream_sample_path, num_points, seed=42)
+        self.infoLabel.setText(f"分块加载中：{self._stream_sample_path.name}")
+        return self.streamController.start_stream(
+            self._stream_sample_path,
+            ReadOptions(sample_step=1),
+            fit=True,
+        )
+
+    def _on_stream_first_frame(self, job_id: str, _layer_id: str, elapsed_ms: float) -> None:
+        self.infoLabel.setText(f"分块首块到达 ({elapsed_ms:.1f} ms，非已呈现帧) · {job_id}")
+
+    def _on_stream_progress(self, job_id: str, loaded: int, total: int, fraction: float) -> None:
+        self.infoLabel.setText(f"分块加载 {fraction * 100:.0f}% ({loaded:,}/{total:,}) · {job_id}")
+
+    def _on_stream_finished(self, job_id: str, _layer_id: str, metrics: StreamMetrics) -> None:
+        self.infoLabel.setText(
+            f"分块完成 {job_id} · {metrics.loaded_point_count:,} 点 · 首块 {metrics.first_chunk_ms or metrics.first_frame_ms or 0:.1f} ms"
+        )
+
+    def _on_stream_failed(self, job_id: str, _source: str, reason: str) -> None:
+        self.infoLabel.setText(f"分块失败 {job_id}: {reason}")
+
     def loadAllSamples(self) -> None:
+        self.streamController.clear_all()
         self.sceneView.clear_scene()
         # Synchronous read + add_asset guarantees deterministic offscreen & preview loading
         from qfluentwidgets import read_asset
@@ -203,6 +261,10 @@ class SceneViewerPage(QWidget):
             pass
         try:
             self.measureTool.destroy()
+        except Exception:
+            pass
+        try:
+            self.streamController.shutdown()
         except Exception:
             pass
         try:

@@ -1,0 +1,168 @@
+name: Build Wheel
+
+on:
+  push:
+    branches:
+      - PySide6
+    paths:
+      - "qfluentwidgets/**"
+      - "setup.py"
+      - "CHANGELOG.md"
+      - "scripts/build_and_verify_wheel.py"
+      - "scripts/check_resources.py"
+      - ".github/workflows/build-wheel.yml"
+  pull_request:
+    branches:
+      - PySide6
+    paths:
+      - "qfluentwidgets/**"
+      - "setup.py"
+      - "CHANGELOG.md"
+      - "scripts/build_and_verify_wheel.py"
+      - "scripts/check_resources.py"
+      - ".github/workflows/build-wheel.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Clean Wheel Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build tooling
+        run: python -m pip install --upgrade pip build setuptools wheel
+
+      - name: Build single clean wheel from git archive
+        run: |
+          python -B scripts/build_and_verify_wheel.py \
+            --out-dir wheel-dist \
+            --from-git \
+            --git-ref "${{ github.sha }}" \
+            --check-clean \
+            --check-changelog
+
+      - name: Upload wheel and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-dist
+          path: wheel-dist/
+          if-no-files-found: error
+
+  verify-windows:
+    name: Verify Wheel (Windows slim & full)
+    needs: build
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download built wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: wheel-dist
+          path: wheel-dist
+
+      - name: Verify wheel in clean slim and full venvs
+        shell: python
+        run: |
+          import subprocess, sys
+          from pathlib import Path
+
+          wheels = sorted(Path("wheel-dist").glob("*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected 1 wheel, found: {wheels}")
+          proc = subprocess.run([
+              sys.executable, "-B", "scripts/build_and_verify_wheel.py",
+              "--verify-wheel", str(wheels[0]),
+              "--provenance", "wheel-dist/wheel_provenance.json",
+              "--expected-git-ref", "${{ github.sha }}",
+              "--verify-envs", "slim,full",
+              "--report", "wheel-verify-windows.json",
+          ])
+          raise SystemExit(proc.returncode)
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-verify-windows
+          path: wheel-verify-windows.json
+          if-no-files-found: warn
+
+  verify-linux:
+    name: Verify Wheel (Linux slim & full offscreen)
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Linux Qt headless libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-3 libegl1 libfontconfig1 libgl1 libglib2.0-0 \
+            libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xfixes0
+
+      - name: Download built wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: wheel-dist
+          path: wheel-dist
+
+      - name: Verify wheel in clean slim and full venvs
+        shell: python
+        run: |
+          import subprocess, sys
+          from pathlib import Path
+
+          wheels = sorted(Path("wheel-dist").glob("*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected 1 wheel, found: {wheels}")
+          proc = subprocess.run([
+              sys.executable, "-B", "scripts/build_and_verify_wheel.py",
+              "--verify-wheel", str(wheels[0]),
+              "--provenance", "wheel-dist/wheel_provenance.json",
+              "--expected-git-ref", "${{ github.sha }}",
+              "--verify-envs", "slim,full",
+              "--report", "wheel-verify-linux.json",
+          ])
+          raise SystemExit(proc.returncode)
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-verify-linux
+          path: wheel-verify-linux.json
+          if-no-files-found: warn

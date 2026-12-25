@@ -1,5 +1,39 @@
 # 更新日志
 
+## Unreleased
+
+> 当前 PySide6 开发分支已集成 M10–M17。源码版本仍为 `1.11.3.post1`，下列功能尚未发布到 PyPI。
+
+参阅 [M10–M17 集成验收记录与各专项指南](docs/设计文档/M10-M17集成验收记录.md)。
+
+### 新增与改进
+* M10 提供 Vispy 加载任务句柄、按路径等待文件释放和全部任务排空通知。
+* M11 延迟加载图像处理依赖，增加 QSS 与 SVG 缓存、Gallery 页面复用策略及性能基准。
+* M12 拆分资产读取器、数据网格、命令栏、布局与菜单，保留原导入路径并增加公开 API 快照校验。
+* M13 新增主题设计器、设计令牌批量更新、主题草稿导入导出和对比度检查。
+* M14 新增分页数据源、表单绑定、文档标签、停靠布局恢复及工作区管理工具。
+* M15 新增分块点云、表面拾取、测量与场景工程。OBJ、XYZ 和 LAS 扩展读取器需显式注册。
+* M16 新增多会话工作区，支持离线回放、长消息列表、工具审批和附件卡片。
+* M17 在 Liber Gallery 中为 NumberBox、FluentDataGrid 和 EChartsWidget 增加属性编辑，提供模板、示例校验和离线发布演练工具。
+
+### 兼容性提示
+* Hybrid 多窗口各自持有通信桥。自定义 QML 如使用全局 `FluentUI.Bridge`，请改用窗口上下文属性 `bridge`。
+* 新增工作区与多会话组件从 `qfluentwidgets.components` 下的 `data_workspace`、`workspace` 和 `conversations` 子包显式导入。
+
+### 修复
+* 修复 `FluentIcon.STOP_WATCH` 深浅主题资源路径大小写不一致问题（保持枚举名与值不变，映射到 `Stopwatch_black.svg` / `Stopwatch_white.svg`）
+* `qfluentwidgets.hybrid` 包入口自动导入 `resource_qml`，支持仅导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可读取全部 4 个 QML 和 2 个 QSS
+
+### 工程化
+* 统一静态版本源至 `qfluentwidgets/_version.py`，`setup.py` 与运行时包入口共用且构建时不导入 Qt
+* 新增 `scripts/check_resources.py` 资源一致性检查脚本与 `scripts/build_and_verify_wheel.py` 干净构建及双环境 wheel 验证脚本
+* 新增测试、资源检查与 wheel 构建 CI 工作流（`.github/workflows/tests.yml`、`resources.yml`、`build-wheel.yml`）
+* 清理 6 个已确认无引用的历史备份及 `untitled.ui` 文件，补充 `.gitignore` 备份规则
+
+## v1.11.3.post1
+
+> 当前源码基线版本（对齐 `qfluentwidgets/_version.py` 与上游 `v1.11.3`，本分支尚未执行新的公开版本发布）。
+
 ## v1.11.3
 
 ### 修复

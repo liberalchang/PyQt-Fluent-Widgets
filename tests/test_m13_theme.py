@@ -1,0 +1,594 @@
+# coding:utf-8
+"""Comprehensive automated tests for M13 Design System 2.0 & Theme Designer (A–D)."""
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from PySide6.QtCore import QCoreApplication, QEvent, QPoint, Qt
+from PySide6.QtGui import QColor, QImage, QPainter
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QLabel, QWidget
+
+from qfluentwidgets.common.config import Theme, qconfig
+from qfluentwidgets.common.design_tokens import (
+    DensityMode,
+    MaterialMode,
+    MotionToken,
+    SemanticColor,
+    batchTokenUpdates,
+    clearMetricOverride,
+    clearSemanticColorOverride,
+    clearWidgetDesignOverrides,
+    density,
+    designMetric,
+    designTokens,
+    isReducedMotion,
+    materialMode,
+    motionDuration,
+    resetDesignTokens,
+    semanticColor,
+    setDensity,
+    setMaterialMode,
+    setMetricOverride,
+    setMotionDurationOverride,
+    setReducedMotion,
+    setSemanticColorOverride,
+    setWidgetDensity,
+    setWidgetMetric,
+    setWidgetSemanticColor,
+)
+from qfluentwidgets.common.style_sheet import setTheme, setThemeColor
+from qfluentwidgets.common.theme_a11y import (
+    MaterialCapabilities,
+    audit_theme_contrast,
+    audit_widget_accessibility,
+    build_token_audit_rows,
+    contrast_ratio,
+    detect_material_support,
+    dpi_scale_snapshot,
+    resolve_effective_material,
+    token_catalog_summary,
+    wcag_grade,
+)
+from qfluentwidgets.common.theme_draft import (
+    SCHEMA_VERSION,
+    DraftHistory,
+    DraftValidationError,
+    ThemeDraft,
+    apply_draft_global,
+    apply_draft_to_widget,
+    diff_drafts,
+    draft_from_current,
+    draft_from_widget,
+    load_draft_json,
+    parse_color_string,
+    parse_draft_json,
+    save_draft_json,
+    validate_draft,
+)
+from qfluentwidgets.common.theme_qss_adapter import (
+    ThemeQssAdapter,
+    build_design_system_qss,
+    render_legacy_compat_qss,
+)
+from qfluentwidgets.components.theme_designer import (
+    StateSpecimenPanel,
+    ThemeDesignerDialog,
+    ThemeDesignerWidget,
+)
+
+
+def _flush_events(ms: int = 0):
+    if ms > 0:
+        QTest.qWait(ms)
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    QApplication.processEvents()
+
+
+class TestM13ThemeSystem(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        resetDesignTokens()
+        setTheme(Theme.LIGHT, save=False)
+        setThemeColor("#009faa", save=False)
+        _flush_events()
+
+    def tearDown(self):
+        resetDesignTokens()
+        setTheme(Theme.LIGHT, save=False)
+        setThemeColor("#009faa", save=False)
+        _flush_events()
+
+    # ------------------------------------------------------------------
+    # 1. version() monotonicity, batch coalescing & M11 cache invalidator
+    # ------------------------------------------------------------------
+    def test_version_counter_and_batch_invalidation_order(self):
+        # Verify fresh manager starts at 0
+        from qfluentwidgets.common.design_tokens import DesignTokensManager
+
+        fresh = DesignTokensManager()
+        self.assertEqual(fresh.version(), 0)
+        fresh.deleteLater()
+
+        observed = []
+
+        def invalidator(reasons, scope):
+            # version MUST already be incremented before callback executes
+            observed.append((designTokens.version(), set(reasons), scope is None))
+
+        designTokens.registerCacheInvalidator(invalidator)
+        try:
+            v0 = designTokens.version()
+            # Global non-batch change -> +1
+            setDensity(DensityMode.COMPACT)
+            self.assertEqual(designTokens.version(), v0 + 1)
+            self.assertEqual(observed[-1][0], v0 + 1)
+            self.assertIn("density", observed[-1][1])
+
+            # Local widget change -> +1
+            w = QWidget()
+            sub_hits = []
+            designTokens.subscribe(w, lambda: sub_hits.append(designTokens.version()))
+            setWidgetSemanticColor(w, SemanticColor.FOCUS_RING, light="#114488", dark="#76c9ff")
+            self.assertEqual(designTokens.version(), v0 + 2)
+            self.assertEqual(observed[-1][0], v0 + 2)
+            self.assertFalse(observed[-1][2])
+            self.assertEqual(sub_hits, [v0 + 2])
+
+            # Theme change -> +1
+            setTheme(Theme.DARK, save=False)
+            self.assertEqual(designTokens.version(), v0 + 3)
+            self.assertEqual(observed[-1][0], v0 + 3)
+
+            # Theme color change -> +1
+            setThemeColor("#d83b01", save=False)
+            self.assertEqual(designTokens.version(), v0 + 4)
+            self.assertEqual(observed[-1][0], v0 + 4)
+
+            # Batch update with multiple mutations -> EXACTLY +1 and 1 subscriber refresh
+            before_batch_hits = len(sub_hits)
+            with batchTokenUpdates():
+                setDensity(DensityMode.COMFORTABLE)
+                setReducedMotion(True)
+                setMaterialMode(MaterialMode.HIGH_CONTRAST)
+                setSemanticColorOverride(SemanticColor.ACCENT, light="#005a9e", dark="#76c9ff")
+                setMetricOverride("spacing", 14)
+                setMotionDurationOverride(MotionToken.PAGE, 180)
+                # Still not dispatched inside batch
+                self.assertEqual(designTokens.version(), v0 + 4)
+            self.assertEqual(designTokens.version(), v0 + 5)
+            self.assertEqual(observed[-1][0], v0 + 5)
+            self.assertEqual(len(sub_hits), before_batch_hits + 1)
+            self.assertTrue({"density", "motion", "material", "colors", "metrics"}.issubset(observed[-1][1]))
+
+            # Empty/no-op batch -> +0
+            with batchTokenUpdates():
+                setDensity(DensityMode.COMFORTABLE)  # unchanged
+                setReducedMotion(True)  # unchanged
+            self.assertEqual(designTokens.version(), v0 + 5)
+
+            # Material local & global reset stays monotonic
+            resetDesignTokens()
+            self.assertGreater(designTokens.version(), v0 + 5)
+            w.deleteLater()
+        finally:
+            designTokens.unregisterCacheInvalidator(invalidator)
+
+    # ------------------------------------------------------------------
+    # 2. Draft schema, validation, security & JSON round-trip
+    # ------------------------------------------------------------------
+    def test_draft_json_roundtrip_and_security_guards(self):
+        with tempfile.TemporaryDirectory(prefix="m13_draft_") as tmp:
+            draft = ThemeDraft(
+                schemaVersion=SCHEMA_VERSION,
+                name="高对比紧凑方案",
+                baseTheme="dark",
+                accentColor="#0078D4",
+                density="compact",
+                reducedMotion=True,
+                materialMode="high_contrast",
+                fontFamilies=["Segoe UI", "Microsoft YaHei"],
+                colors={"FOCUS_RING": {"light": "#005A9E", "dark": "#76C9FF"}},
+                metrics={"controlHeight": 30, "spacing": 6},
+                motionMs={"PAGE": 180},
+            )
+            path = Path(tmp) / "draft.json"
+            save_draft_json(draft, path)
+            loaded, issues = load_draft_json(path)
+            self.assertIsNotNone(loaded)
+            self.assertEqual([i for i in issues if i.severity == "error"], [])
+            self.assertEqual(loaded.toDict(sparse=True), draft.toDict(sparse=True))
+
+            # Unknown fields produce warnings but remain valid
+            raw_unknown = draft.toDict(sparse=True)
+            raw_unknown["extraVendorKey"] = {"foo": "bar"}
+            raw_unknown["colors"]["UNKNOWN_COLOR"] = {"light": "#123456"}
+            raw_unknown["metrics"]["unknownMetric"] = 10
+            loaded_u, issues_u = parse_draft_json(json.dumps(raw_unknown))
+            self.assertIsNotNone(loaded_u)
+            self.assertEqual([i for i in issues_u if i.severity == "error"], [])
+            self.assertGreaterEqual(len([i for i in issues_u if i.severity == "warning"]), 3)
+
+            # Future schemaVersion rejected
+            future_raw = {"schemaVersion": SCHEMA_VERSION + 5, "density": "compact"}
+            loaded_f, issues_f = parse_draft_json(json.dumps(future_raw))
+            self.assertIsNone(loaded_f)
+            self.assertTrue(any("未来版本" in i.message for i in issues_f))
+
+            # Malformed JSON & missing file handled gracefully
+            corrupt_path = Path(tmp) / "corrupt.json"
+            corrupt_path.write_text("{broken json", encoding="utf-8")
+            bad, bad_issues = load_draft_json(corrupt_path)
+            self.assertIsNone(bad)
+            self.assertTrue(any(i.severity == "error" for i in bad_issues))
+            missing, miss_issues = load_draft_json(Path(tmp) / "nope.json")
+            self.assertIsNone(missing)
+            self.assertTrue(any(i.severity == "error" for i in miss_issues))
+
+            # Script / arbitrary QSS injection rejected
+            for payload in ("#fff; background: red", "url(http://evil)", "<script>alert(1)</script>", "@import 'x'"):
+                with self.assertRaises(ValueError):
+                    parse_color_string(payload)
+
+            inj_draft = ThemeDraft(fontFamilies=["Segoe UI; color: red"])
+            inj_issues = validate_draft(inj_draft)
+            self.assertTrue(any(i.severity == "error" for i in inj_issues))
+
+            # Out-of-range metric / duration rejected
+            range_raw = {
+                "schemaVersion": 1,
+                "metrics": {"focusRingWidth": 99},
+                "motionMs": {"PAGE": -10},
+                "density": "ultra_dense",
+            }
+            _, range_issues = parse_draft_json(json.dumps(range_raw))
+            self.assertGreaterEqual(len([i for i in range_issues if i.severity == "error"]), 3)
+
+            # Atomic apply rejects invalid draft without touching globals
+            v_before = designTokens.version()
+            with self.assertRaises(DraftValidationError):
+                apply_draft_global(inj_draft)
+            self.assertEqual(designTokens.version(), v_before)
+
+    # ------------------------------------------------------------------
+    # 3. DraftHistory undo/redo coalescing & diff
+    # ------------------------------------------------------------------
+    def test_history_coalescing_and_diff(self):
+        base = ThemeDraft(density="standard", metrics={"spacing": 8})
+        hist = DraftHistory(base)
+        for val in (9, 10, 11, 12):
+            d = hist.current
+            d.metrics["spacing"] = val
+            hist.push(d, coalesceKey="metrics.spacing")
+        # All 4 drag updates collapsed to 1 undo step
+        self.assertEqual(hist.depth(), 2)
+        self.assertEqual(hist.current.metrics["spacing"], 12)
+        hist.commitBreak()
+
+        d2 = hist.current
+        d2.metrics["spacing"] = 16
+        hist.push(d2, coalesceKey="metrics.spacing")
+        self.assertEqual(hist.depth(), 3)
+
+        u1 = hist.undo()
+        self.assertEqual(u1.metrics["spacing"], 12)
+        u2 = hist.undo()
+        self.assertEqual(u2.metrics["spacing"], 8)
+        self.assertFalse(hist.canUndo())
+        r1 = hist.redo()
+        self.assertEqual(r1.metrics["spacing"], 12)
+
+        diffs = diff_drafts(base, r1)
+        self.assertEqual(len(diffs), 1)
+        self.assertEqual(diffs[0].path, "metrics.spacing")
+
+    # ------------------------------------------------------------------
+    # 4. Theme Designer isolation, cancel rollback, apply & narrow drawer
+    # ------------------------------------------------------------------
+    def test_theme_designer_isolation_cancel_apply_and_responsive(self):
+        # Set pre-existing caller override that Cancel MUST preserve
+        setSemanticColorOverride(SemanticColor.INFO, light="#114477", dark="#66bbff")
+        setDensity(DensityMode.STANDARD)
+        setTheme(Theme.LIGHT, save=False)
+        _flush_events()
+
+        designer = ThemeDesignerWidget()
+        designer.resize(1160, 720)
+        designer.show()
+        _flush_events()
+
+        self.assertFalse(designer.isNarrowMode())
+        self.assertTrue(designer.leftPane.isVisible())
+
+        # Edit inside designer (preview container only)
+        d = designer.draft()
+        d.density = "compact"
+        d.reducedMotion = True
+        d.materialMode = "high_contrast"
+        d.colors["FOCUS_RING"] = {"light": "#005A9E", "dark": "#76C9FF"}
+        d.metrics["tableRowHeight"] = 30
+        d.motionMs["PAGE"] = 150
+        designer.setDraft(d)
+        _flush_events()
+
+        # Global state must NOT have been polluted during editing
+        self.assertEqual(density(), DensityMode.STANDARD)
+        self.assertFalse(isReducedMotion())
+        self.assertEqual(materialMode(), MaterialMode.SOLID)
+        # Isolated preview container reflects edits immediately
+        self.assertEqual(designTokens.resolveDensity(designer.previewContainer), DensityMode.COMPACT)
+        self.assertEqual(
+            semanticColor(SemanticColor.FOCUS_RING, Theme.LIGHT, designer.previewContainer).name().lower(),
+            "#005a9e",
+        )
+
+        # Cancel restores pre-open state & keeps caller's INFO override intact
+        designer.cancel()
+        _flush_events()
+        self.assertEqual(density(), DensityMode.STANDARD)
+        self.assertEqual(semanticColor(SemanticColor.INFO, Theme.LIGHT).name().lower(), "#114477")
+        designer.cleanup()
+        designer.close()
+        designer.deleteLater()
+
+        # Apply commits atomically in 1 batch and repeated Apply is safe
+        dlg = ThemeDesignerDialog()
+        w = dlg.designer
+        dlg.resize(760, 680)  # Narrow mode collapses left pane behind drawer button
+        dlg.show()
+        _flush_events()
+        self.assertTrue(w.isNarrowMode())
+        self.assertTrue(w.drawerToggleBtn.isVisible())
+        self.assertFalse(w.leftPane.isVisible())
+        w._toggle_narrow_drawer()
+        self.assertTrue(w.leftPane.isVisible())
+
+        d2 = w.draft()
+        d2.density = "comfortable"
+        d2.colors["FOCUS_RING"] = {"light": "#005A9E", "dark": "#76C9FF"}
+        d2.motionMs["PAGE"] = 180
+        w.setDraft(d2)
+
+        v_before_apply = designTokens.version()
+        ok, issues = w.apply()
+        self.assertTrue(ok, issues)
+        self.assertEqual(designTokens.version(), v_before_apply + 1)
+        self.assertEqual(density(), DensityMode.COMFORTABLE)
+        self.assertEqual(semanticColor(SemanticColor.FOCUS_RING, Theme.LIGHT).name().lower(), "#005a9e")
+        self.assertEqual(motionDuration(MotionToken.PAGE), 180)
+        # Pre-existing INFO override still preserved
+        self.assertEqual(semanticColor(SemanticColor.INFO, Theme.LIGHT).name().lower(), "#114477")
+
+        # Repeated Apply succeeds without error
+        ok2, _ = w.apply()
+        self.assertTrue(ok2)
+
+        # Single-token reset removes only FOCUS_RING override
+        w._active_category = "colors"
+        w._active_token_key = "FOCUS_RING"
+        self.assertTrue(w.resetCurrentToken())
+        self.assertNotIn("FOCUS_RING", w.draft().colors)
+        self.assertEqual(w.draft().density, "comfortable")
+
+        dlg.close()
+        dlg.deleteLater()
+
+        # Verify draft_from_widget round-trip
+        box = QWidget()
+        apply_draft_to_widget(box, ThemeDraft(density="compact", metrics={"spacing": 5}))
+        exported = draft_from_widget(box)
+        self.assertEqual(exported.density, "compact")
+        self.assertEqual(exported.metrics["spacing"], 5)
+        clearWidgetDesignOverrides(box)
+        box.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 5. Accessibility, contrast, high-contrast & material fallback
+    # ------------------------------------------------------------------
+    def test_wcag_contrast_high_contrast_and_material_fallback(self):
+        self.assertAlmostEqual(contrast_ratio(QColor("#000000"), QColor("#ffffff")), 21.0, places=1)
+        self.assertEqual(wcag_grade(21.0), "AAA")
+        self.assertEqual(wcag_grade(4.6), "AA")
+        self.assertEqual(wcag_grade(2.5), "FAIL")
+
+        # High-contrast mode passes every core pair in both themes
+        setMaterialMode(MaterialMode.HIGH_CONTRAST)
+        for theme_enum in (Theme.LIGHT, Theme.DARK):
+            results = audit_theme_contrast(theme_enum)
+            failed = [r for r in results if not r.passed]
+            self.assertEqual(failed, [], f"High contrast failures in {theme_enum}: {failed}")
+
+        # Material fallback on offscreen / unsupported build
+        caps = detect_material_support()
+        self.assertTrue(caps.isOffscreen)
+        fake_no_fx = MaterialCapabilities("offscreen", True, 0, False, False, False, "offscreen")
+        eff_m, note_m = resolve_effective_material(MaterialMode.MICA, caps=fake_no_fx)
+        self.assertEqual(eff_m, MaterialMode.SOLID)
+        self.assertIn("降级", note_m)
+        eff_a, _ = resolve_effective_material(MaterialMode.ACRYLIC, caps=fake_no_fx)
+        self.assertEqual(eff_a, MaterialMode.SOLID)
+
+        fake_win11 = MaterialCapabilities("windows", False, 22631, True, True, False, "win11")
+        self.assertEqual(resolve_effective_material(MaterialMode.MICA, caps=fake_win11)[0], MaterialMode.MICA)
+        self.assertEqual(resolve_effective_material(MaterialMode.ACRYLIC, caps=fake_win11)[0], MaterialMode.ACRYLIC)
+
+        # Audit metadata non-empty
+        self.assertGreaterEqual(len(build_token_audit_rows()), 8)
+        summary = token_catalog_summary()
+        self.assertGreaterEqual(summary["semanticColors"], 25)
+        self.assertGreaterEqual(summary["metrics"], 50)
+
+    # ------------------------------------------------------------------
+    # 6. Old & new theme compatibility + QSS adapter refresh
+    # ------------------------------------------------------------------
+    def test_legacy_qss_compat_and_scoped_adapter(self):
+        legacy = "QPushButton { color: white; background: --ThemeColorPrimary; border: 1px solid --ThemeColorDark1; font-family: --FontFamilies; }"
+        setSemanticColorOverride(SemanticColor.ACCENT, light="#123456", dark="#78aaff")
+        out_light = render_legacy_compat_qss(legacy, theme=Theme.LIGHT)
+        out_dark = render_legacy_compat_qss(legacy, theme=Theme.DARK)
+        self.assertIn("#123456", out_light.lower())
+        self.assertIn("#78aaff", out_dark.lower())
+        self.assertNotIn("--ThemeColor", out_light)
+        self.assertNotIn("--FontFamilies", out_light)
+
+        host = QWidget()
+        host.setObjectName("ScopedHost")
+        adapter = ThemeQssAdapter(host, scope="#ScopedHost")
+        initial_count = adapter.refreshCount
+        with batchTokenUpdates():
+            setDensity(DensityMode.COMPACT)
+            setMetricOverride("focusRingWidth", 3)
+        self.assertEqual(adapter.refreshCount, initial_count + 1)
+        self.assertIn("3px solid", host.styleSheet())
+        adapter.detach()
+        setDensity(DensityMode.STANDARD)
+        self.assertEqual(adapter.refreshCount, initial_count + 1)
+        host.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 7. StateSpecimenPanel interactions & 24-combo screenshot matrix
+    # ------------------------------------------------------------------
+    def test_specimen_states_motion_and_24_combo_matrix(self):
+        panel = StateSpecimenPanel(themeOverride=Theme.LIGHT)
+        panel.resize(900, 760)
+        panel.show()
+        _flush_events()
+
+        # Inline error linked to field and cleared on fix
+        self.assertTrue(panel.errorField.property("m13Error"))
+        self.assertTrue(bool(panel.errorField.accessibleDescription()))
+        panel.errorField.setText("DEV-1001")
+        _flush_events()
+        self.assertFalse(panel.errorField.property("m13Error"))
+        self.assertEqual(panel.errorField.accessibleDescription(), "")
+
+        # Disabled items cannot be edited/clicked
+        self.assertFalse(panel.disabledField.isEnabled())
+        self.assertFalse(panel.navButtons[3].isEnabled())
+        self.assertFalse(panel.cmdButtons[3].isEnabled())
+
+        # Reduced motion reaches final state and fires callback EXACTLY ONCE
+        setReducedMotion(True)
+        callbacks = []
+        dur = panel.triggerMotionProbe(on_finished=lambda: callbacks.append(1))
+        self.assertEqual(dur, 0)
+        self.assertEqual(panel.motionTrack.value(), 100)
+        self.assertEqual(len(callbacks), 1)
+        dur2 = panel.triggerMotionProbe(on_finished=lambda: callbacks.append(2))
+        self.assertEqual(dur2, 0)
+        self.assertEqual(panel.motionTrack.value(), 0)
+        self.assertEqual(len(callbacks), 2)
+
+        # Accessibility scan reports zero missing-name warnings on specimen controls
+        a11y_issues = [i for i in audit_widget_accessibility(panel) if i.severity == "warning"]
+        self.assertEqual(a11y_issues, [], f"Missing accessible labels: {a11y_issues}")
+
+        # 24-combination matrix: 2 themes × 3 densities × 4 logical DPI scales
+        # (offscreen logical DPR verification; native multi-monitor recorded as unverified boundary)
+        combos = 0
+        expected_row_h = {
+            DensityMode.COMPACT: 28,
+            DensityMode.STANDARD: 36,
+            DensityMode.COMFORTABLE: 44,
+        }
+        for theme_enum in (Theme.LIGHT, Theme.DARK):
+            panel.setThemeOverride(theme_enum)
+            for mode in (DensityMode.COMPACT, DensityMode.STANDARD, DensityMode.COMFORTABLE):
+                setDensity(mode)
+                _flush_events()
+                self.assertEqual(panel.dataGrid.rowHeight(0), expected_row_h[mode])
+                for scale in (1.0, 1.25, 1.5, 2.0):
+                    img = QImage(int(round(900 * scale)), int(round(700 * scale)), QImage.Format_ARGB32)
+                    img.setDevicePixelRatio(scale)
+                    img.fill(Qt.transparent)
+                    painter = QPainter(img)
+                    try:
+                        panel.render(painter, QPoint(0, 0))
+                    finally:
+                        painter.end()
+                    self.assertFalse(img.isNull())
+                    self.assertGreater(img.width(), 0)
+                    combos += 1
+        self.assertEqual(combos, 24)
+        snap = dpi_scale_snapshot(panel)
+        self.assertGreater(snap.lineHeightPx, 0)
+
+        panel.cleanup()
+        panel.close()
+        panel.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 8. Gallery top bar entry & composite demo smoke + slim import check
+    # ------------------------------------------------------------------
+    def test_gallery_entry_demo_smoke_and_slim_imports(self):
+        from examples.liber_gallery.gallery_window import LiberGalleryWindow
+
+        win = LiberGalleryWindow()
+        win.show()
+        _flush_events()
+        self.assertTrue(hasattr(win, "themeDesignerBtn"))
+        dlg = win.openThemeDesigner()
+        _flush_events()
+        self.assertIsInstance(dlg, ThemeDesignerDialog)
+        # Re-opening returns same active dialog
+        self.assertIs(win.openThemeDesigner(), dlg)
+        dlg.reject()
+        _flush_events()
+        win.close()
+        win.deleteLater()
+
+        from examples.layout.theme_designer_demo import ThemeDesignerDemoWindow
+
+        demo = ThemeDesignerDemoWindow()
+        demo.show()
+        _flush_events()
+        self.assertFalse(demo.grab().isNull())
+        demo.close()
+        demo.deleteLater()
+
+        # Verify all M13 modules import cleanly without optional heavy dependencies
+        env = os.environ.copy()
+        env["QT_QPA_PLATFORM"] = "offscreen"
+        env["PYTHONPATH"] = REPO_ROOT
+        code = (
+            "import sys; sys.path.insert(0, %r)\n"
+            "class Block:\n"
+            "    def find_spec(self, name, path, target=None):\n"
+            "        if name.split('.')[0] in ('numpy','vispy','scipy','PIL','colorthief','OpenGL'):\n"
+            "            raise ModuleNotFoundError(name)\n"
+            "        return None\n"
+            "sys.meta_path.insert(0, Block())\n"
+            "from PySide6.QtWidgets import QApplication\n"
+            "app = QApplication([])\n"
+            "from qfluentwidgets.common import design_tokens, theme_draft, theme_a11y, theme_qss_adapter\n"
+            "from qfluentwidgets.components.theme_designer import ThemeDesignerWidget, StateSpecimenPanel\n"
+            "assert design_tokens.designTokens.version() >= 0\n"
+            "print('SLIM_OK')\n"
+        ) % REPO_ROOT
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+        self.assertIn("SLIM_OK", proc.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,51 +3,77 @@ from math import floor
 from io import BytesIO
 from typing import Union
 
-import numpy as np
-from colorthief import ColorThief
-from PIL import Image
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtCore import QIODevice, QBuffer
-from scipy.ndimage.filters import gaussian_filter
 
 from .exception_handler import exceptionHandler
 
 
+def _import_pillow_image():
+    from PIL import Image
+    return Image
 
-def gaussianBlur(image, blurRadius=18, brightFactor=1, blurPicSize= None):
+
+def _import_gaussian_backend():
+    import numpy as np
+    from scipy.ndimage import gaussian_filter
+    return np, gaussian_filter
+
+
+def _import_colorthief():
+    from colorthief import ColorThief
+    return ColorThief
+
+
+def _gaussianBlurImage(image, blurRadius=18, brightFactor=1, blurPicSize=None) -> QImage:
+    """Apply gaussian blur and return an owned QImage (safe to call from worker threads)."""
+    Image = _import_pillow_image()
+    np, gaussian_filter = _import_gaussian_backend()
+
     if isinstance(image, str) and not image.startswith(':'):
-        image = Image.open(image)
+        pil_image = Image.open(image)
+    elif isinstance(image, QImage):
+        pil_image = fromqpixmap(image)
+    elif isinstance(image, QPixmap):
+        pil_image = fromqpixmap(image)
     else:
-        image = fromqpixmap(QPixmap(image))
+        pil_image = fromqpixmap(QImage(image))
 
     if blurPicSize:
         # adjust image size to reduce computation
-        w, h = image.size
-        ratio = min(blurPicSize[0] / w, blurPicSize[1] / h)
-        w_, h_ = w * ratio, h * ratio
+        w, h = pil_image.size
+        if w > 0 and h > 0:
+            ratio = min(blurPicSize[0] / w, blurPicSize[1] / h)
+            w_, h_ = max(1, int(w * ratio)), max(1, int(h * ratio))
+            if w_ < w or h_ < h:
+                pil_image = pil_image.resize((w_, h_))
 
-        if w_ < w:
-            image = image.resize((int(w_), int(h_)))
-
-    image = np.array(image)
+    arr = np.array(pil_image)
 
     # handle gray image
-    if len(image.shape) == 2:
-        image = np.stack([image, image, image], axis=-1)
+    if len(arr.shape) == 2:
+        arr = np.stack([arr, arr, arr], axis=-1)
 
-    # blur each channel
+    arr = np.ascontiguousarray(arr)
+
+    # blur each RGB channel (preserve alpha if present)
     for i in range(3):
-        image[:, :, i] = gaussian_filter(
-            image[:, :, i], blurRadius) * brightFactor
+        channel = gaussian_filter(arr[:, :, i], blurRadius) * brightFactor
+        arr[:, :, i] = np.clip(channel, 0, 255).astype(arr.dtype, copy=False)
 
-    # convert ndarray to QPixmap
-    h, w, c = image.shape
+    # convert ndarray to an owned QImage
+    h, w, c = arr.shape
     if c == 3:
-        format = QImage.Format_RGB888
+        fmt = QImage.Format_RGB888
     else:
-        format = QImage.Format_RGBA8888
+        fmt = QImage.Format_RGBA8888
 
-    return QPixmap.fromImage(QImage(image.data, w, h, c*w, format))
+    return QImage(arr.data, w, h, c * w, fmt).copy()
+
+
+def gaussianBlur(image, blurRadius=18, brightFactor=1, blurPicSize=None):
+    qimg = _gaussianBlurImage(image, blurRadius, brightFactor, blurPicSize)
+    return QPixmap.fromImage(qimg)
 
 
 # https://github.com/python-pillow/Pillow/blob/main/src/PIL/ImageQt.py
@@ -55,6 +81,7 @@ def fromqpixmap(im: Union[QImage, QPixmap]):
     """
     :param im: QImage or PIL ImageQt object
     """
+    Image = _import_pillow_image()
     buffer = QBuffer()
     buffer.open(QIODevice.OpenModeFlag.ReadWrite)
 
@@ -94,6 +121,7 @@ class DominantColor:
         if imagePath.startswith(':'):
             return (24, 24, 24)
 
+        ColorThief = _import_colorthief()
         colorThief = ColorThief(imagePath)
 
         # scale image to speed up the computation speed
@@ -182,6 +210,8 @@ class DominantColor:
 
     @staticmethod
     def colorfulness(r: int, g: int, b: int):
+        import numpy as np
+
         rg = np.absolute(r - g)
         yb = np.absolute(0.5 * (r + g) - b)
 
@@ -194,5 +224,3 @@ class DominantColor:
         mean_root = np.sqrt((rg_mean ** 2) + (yb_mean ** 2))
 
         return std_root + (0.3 * mean_root)
-
-

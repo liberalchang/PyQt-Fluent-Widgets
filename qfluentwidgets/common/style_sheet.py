@@ -1,8 +1,11 @@
 # coding:utf-8
+from collections import OrderedDict
+from contextlib import contextmanager
 from enum import Enum
+from pathlib import Path
 from string import Template
 import sys
-from typing import List, Union
+from typing import Dict, List, Optional, Tuple, Union
 import weakref
 
 from PySide6.QtCore import QFile, QObject, QEvent, QDynamicPropertyChangeEvent
@@ -10,6 +13,261 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QApplication, QStyleFactory
 
 from .config import qconfig, Theme, isDarkTheme, QT_VERSION
+
+
+# ----------------------------------------------------------------------
+# Toggleable, bounded QSS caches (M11.3)
+# ----------------------------------------------------------------------
+_qss_cache_enabled: bool = True
+_qss_dev_mode: bool = False
+_qss_resource_version: int = 0
+_local_tokens_version: int = 0
+_tokens_signal_connected_id: Optional[int] = None
+_raw_qss_max_entries: int = 128
+_rendered_qss_max_entries: int = 256
+_raw_qss_cache: "OrderedDict[Tuple, str]" = OrderedDict()
+_rendered_qss_cache: "OrderedDict[Tuple, str]" = OrderedDict()
+_qss_cache_stats: Dict[str, int] = {
+    "raw_hits": 0,
+    "raw_misses": 0,
+    "rendered_hits": 0,
+    "rendered_misses": 0,
+    "bypasses": 0,
+}
+_qss_refresh_stats: Dict[str, int] = {
+    "reads": 0,
+    "renders": 0,
+    "applies": 0,
+    "skipped_same": 0,
+    "deferred_dirty": 0,
+    "flushed_dirty": 0,
+}
+_batch_depth: int = 0
+_batch_pending_refresh: bool = False
+_batch_lazy: bool = False
+
+
+def _lru_get(cache: OrderedDict, key):
+    value = cache.get(key)
+    if value is not None:
+        cache.move_to_end(key)
+        return True, value
+    return False, None
+
+
+def _lru_set(cache: OrderedDict, key, value, max_entries: int):
+    if max_entries <= 0:
+        return
+    cache[key] = value
+    cache.move_to_end(key)
+    while len(cache) > max_entries:
+        cache.popitem(last=False)
+
+
+def _is_qrc_path(path: str) -> bool:
+    return bool(path) and (path.startswith(":/") or path.startswith("qrc:/"))
+
+
+def _bump_local_tokens_version(*_args):
+    global _local_tokens_version
+    _local_tokens_version += 1
+
+
+def _tokens_cache_tag() -> Tuple:
+    """Read density and token override version without creating circular imports.
+
+    Uses ``designTokens.version()`` when available (M13+), and otherwise falls back
+    to subscribing once to ``designTokens.tokensChanged`` to bump a local counter.
+    """
+    global _tokens_signal_connected_id
+    mod_name = f"{__package__}.design_tokens" if __package__ else ""
+    dt_mod = sys.modules.get(mod_name) if mod_name else None
+    if dt_mod is None:
+        return ("standard", _local_tokens_version)
+    mgr = getattr(dt_mod, "designTokens", None)
+    if mgr is None:
+        return ("standard", _local_tokens_version)
+    try:
+        mode = mgr.density().value
+    except Exception:
+        mode = "standard"
+    ver_fn = getattr(mgr, "version", None)
+    if callable(ver_fn):
+        try:
+            ver = int(ver_fn())
+        except Exception:
+            ver = _local_tokens_version
+    else:
+        mgr_id = id(mgr)
+        if _tokens_signal_connected_id != mgr_id:
+            sig = getattr(mgr, "tokensChanged", None)
+            if sig is not None and hasattr(sig, "connect"):
+                try:
+                    sig.connect(_bump_local_tokens_version)
+                    _tokens_signal_connected_id = mgr_id
+                    _bump_local_tokens_version()
+                except Exception:
+                    pass
+        ver = _local_tokens_version
+    return (mode, ver)
+
+
+def _resolved_theme(theme=Theme.AUTO) -> Theme:
+    return qconfig.theme if theme == Theme.AUTO else theme
+
+
+def _rendered_cache_key(source_key, theme=Theme.AUTO) -> Tuple:
+    eff_theme = _resolved_theme(theme)
+    accent = qconfig.get(qconfig._cfg.themeColor).name(QColor.HexArgb)
+    fonts = tuple(qconfig.get(qconfig.fontFamilies))
+    density_val, tokens_ver = _tokens_cache_tag()
+    return (
+        source_key,
+        _qss_resource_version,
+        eff_theme.value,
+        accent,
+        fonts,
+        density_val,
+        tokens_ver,
+    )
+
+
+def isStyleSheetCacheEnabled() -> bool:
+    return _qss_cache_enabled
+
+
+def setStyleSheetCacheEnabled(enabled: bool, *, clear_on_disable: bool = True):
+    global _qss_cache_enabled
+    _qss_cache_enabled = bool(enabled)
+    if not _qss_cache_enabled and clear_on_disable:
+        _raw_qss_cache.clear()
+        _rendered_qss_cache.clear()
+
+
+def clearStyleSheetCache(*, bump_version: bool = True):
+    """Clear raw and rendered QSS caches (e.g. after resource re-registration or reload)."""
+    global _qss_resource_version
+    _raw_qss_cache.clear()
+    _rendered_qss_cache.clear()
+    if bump_version:
+        _qss_resource_version += 1
+
+
+def invalidateStyleSheetCache():
+    """Alias for clearStyleSheetCache()."""
+    clearStyleSheetCache(bump_version=True)
+
+
+def configureStyleSheetCache(
+    *,
+    max_raw_entries: Optional[int] = None,
+    max_rendered_entries: Optional[int] = None,
+):
+    global _raw_qss_max_entries, _rendered_qss_max_entries
+    if max_raw_entries is not None:
+        _raw_qss_max_entries = max(0, int(max_raw_entries))
+        while len(_raw_qss_cache) > _raw_qss_max_entries:
+            _raw_qss_cache.popitem(last=False)
+    if max_rendered_entries is not None:
+        _rendered_qss_max_entries = max(0, int(max_rendered_entries))
+        while len(_rendered_qss_cache) > _rendered_qss_max_entries:
+            _rendered_qss_cache.popitem(last=False)
+
+
+def styleSheetCacheStats() -> Dict[str, Union[int, bool]]:
+    return {
+        "enabled": _qss_cache_enabled,
+        "dev_mode": _qss_dev_mode,
+        "resource_version": _qss_resource_version,
+        "raw_size": len(_raw_qss_cache),
+        "raw_max_entries": _raw_qss_max_entries,
+        "rendered_size": len(_rendered_qss_cache),
+        "rendered_max_entries": _rendered_qss_max_entries,
+        **_qss_cache_stats,
+    }
+
+
+def resetStyleSheetCacheStats():
+    for k in _qss_cache_stats:
+        _qss_cache_stats[k] = 0
+
+
+def styleSheetRefreshStats() -> Dict[str, int]:
+    return dict(_qss_refresh_stats)
+
+
+def resetStyleSheetRefreshStats():
+    for k in _qss_refresh_stats:
+        _qss_refresh_stats[k] = 0
+
+
+def setStyleSheetDevMode(enabled: bool):
+    """Toggle dev mode; when enabled, QSS caches are invalidated and FluentStyleSheet prefers disk reads."""
+    global _qss_dev_mode
+    new_val = bool(enabled)
+    if new_val != _qss_dev_mode:
+        _qss_dev_mode = new_val
+        clearStyleSheetCache(bump_version=True)
+
+
+def isStyleSheetDevMode() -> bool:
+    return _qss_dev_mode
+
+
+def checkCompiledQssDrift(theme: Theme = Theme.AUTO) -> List[Dict[str, str]]:
+    """Read-only report comparing compiled QRC QSS files with source _rc/qss files."""
+    themes = [Theme.LIGHT, Theme.DARK] if theme == Theme.AUTO else [theme]
+    rc_qss_root = Path(__file__).resolve().parent.parent / "_rc" / "qss"
+    drift: List[Dict[str, str]] = []
+    for t in themes:
+        t_name = t.value.lower()
+        for sheet in FluentStyleSheet:
+            qrc_path = sheet.path(t)
+            fs_path = rc_qss_root / t_name / f"{sheet.value}.qss"
+            qrc_exists = QFile(qrc_path).exists()
+            fs_exists = fs_path.exists()
+            if not qrc_exists and not fs_exists:
+                continue
+            if qrc_exists != fs_exists:
+                drift.append({
+                    "sheet": sheet.value,
+                    "theme": t_name,
+                    "status": "missing_qrc" if not qrc_exists else "missing_source",
+                    "qrc_path": qrc_path,
+                    "source_path": str(fs_path),
+                })
+                continue
+            qrc_text = _read_qss_file_uncached(qrc_path).replace("\r\n", "\n")
+            fs_text = fs_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+            if qrc_text != fs_text:
+                drift.append({
+                    "sheet": sheet.value,
+                    "theme": t_name,
+                    "status": "modified",
+                    "qrc_path": qrc_path,
+                    "source_path": str(fs_path),
+                })
+    return drift
+
+
+@contextmanager
+def batchStyleSheetUpdates(lazy: bool = False):
+    """Coalesce multiple theme/style changes inside the block into a single updateStyleSheet pass."""
+    global _batch_depth, _batch_pending_refresh, _batch_lazy
+    _batch_depth += 1
+    if lazy:
+        _batch_lazy = True
+    try:
+        yield
+    finally:
+        _batch_depth -= 1
+        if _batch_depth == 0 and _batch_pending_refresh:
+            run_lazy = _batch_lazy
+            _batch_pending_refresh = False
+            _batch_lazy = False
+            updateStyleSheet(lazy=run_lazy)
+        elif _batch_depth == 0:
+            _batch_lazy = False
 
 
 class StyleSheetManager(QObject):
@@ -38,7 +296,8 @@ class StyleSheetManager(QObject):
             source = StyleSheetFile(source)
 
         if widget not in self.widgets:
-            widget.destroyed.connect(lambda: self.deregister(widget))
+            wref = weakref.ref(widget)
+            widget.destroyed.connect(lambda _obj=None: (w := wref()) is not None and self.deregister(w))
             widget.installEventFilter(CustomStyleSheetWatcher(widget))
             widget.installEventFilter(DirtyStyleSheetWatcher(widget))
             self.widgets[widget] = StyleSheetCompose([source, CustomStyleSheet(widget)])
@@ -95,6 +354,7 @@ def renderQss(qss: str):
         the style sheet string to apply theme color, the substituted variable
         should be equal to the value of `ThemeColor` and starts width `--`, i.e `--ThemeColorPrimary`
     """
+    _qss_refresh_stats["renders"] += 1
     template = QssTemplate(qss)
     mappings = {c.value: c.name() for c in ThemeColor._member_map_.values()}
     mappings["FontFamilies"] = ",".join([f"'{i}'" for i in qconfig.get(qconfig.fontFamilies)])
@@ -164,20 +424,22 @@ class FluentStyleSheet(StyleSheetBase, Enum):
     CHAT = "chat"
 
     def path(self, theme=Theme.AUTO):
-        theme = qconfig.theme if theme == Theme.AUTO else theme
+        theme = _resolved_theme(theme)
         return f":/qss/qss/{theme.value.lower()}/{self.value}.qss"
 
     def content(self, theme=Theme.AUTO):
-        """优先从 qrc 读取；未编译进 resource 时回退到包内文件系统路径"""
-        theme = qconfig.theme if theme == Theme.AUTO else theme
+        """优先从 qrc 读取；未编译进 resource 或开发模式时回退到包内文件系统路径"""
+        theme = _resolved_theme(theme)
+        fsPath = (Path(__file__).resolve().parent.parent / "_rc" / "qss" /
+                  theme.value.lower() / f"{self.value}.qss")
+        if _qss_dev_mode and fsPath.exists():
+            return getStyleSheetFromFile(str(fsPath))
+
         qrcPath = self.path(theme)
         qrcFile = QFile(qrcPath)
         if qrcFile.exists():
             return getStyleSheetFromFile(qrcPath)
 
-        from pathlib import Path
-        fsPath = (Path(__file__).resolve().parent.parent / "_rc" / "qss" /
-                  theme.value.lower() / f"{self.value}.qss")
         if fsPath.exists():
             return getStyleSheetFromFile(str(fsPath))
         return ""
@@ -250,7 +512,7 @@ class CustomStyleSheet(StyleSheetBase):
         return self.widget.property(self.DARK_QSS_KEY) or ''
 
     def content(self, theme=Theme.AUTO) -> str:
-        theme = qconfig.theme if theme == Theme.AUTO else theme
+        theme = _resolved_theme(theme)
 
         if theme == Theme.LIGHT:
             return self.lightStyleSheet()
@@ -273,15 +535,21 @@ class CustomStyleSheetWatcher(QObject):
 
 
 class DirtyStyleSheetWatcher(QObject):
-    """ Dirty style sheet watcher """
+    """ Dirty style sheet watcher (refreshes hidden widgets before first show/paint). """
 
     def eventFilter(self, obj: QWidget, e: QEvent):
-        if e.type() != QEvent.Type.Paint or not obj.property('dirty-qss'):
+        if e.type() not in (QEvent.Type.Show, QEvent.Type.Paint) or not obj.property('dirty-qss'):
             return super().eventFilter(obj, e)
 
         obj.setProperty('dirty-qss', False)
+        _qss_refresh_stats["flushed_dirty"] += 1
         if obj in styleSheetManager.widgets:
-            obj.setStyleSheet(getStyleSheet(styleSheetManager.source(obj)))
+            qss = getStyleSheet(styleSheetManager.source(obj))
+            if qss != obj.styleSheet():
+                _qss_refresh_stats["applies"] += 1
+                obj.setStyleSheet(qss)
+            else:
+                _qss_refresh_stats["skipped_same"] += 1
 
         return super().eventFilter(obj, e)
 
@@ -311,8 +579,8 @@ class StyleSheetCompose(StyleSheetBase):
         self.sources.remove(source)
 
 
-def getStyleSheetFromFile(file: Union[str, QFile]):
-    """ get style sheet from qss file """
+def _read_qss_file_uncached(file: Union[str, QFile]) -> str:
+    _qss_refresh_stats["reads"] += 1
     f = QFile(file) if not isinstance(file, QFile) else file
     if not f.open(QFile.ReadOnly):
         return ""
@@ -320,6 +588,58 @@ def getStyleSheetFromFile(file: Union[str, QFile]):
     qss = str(f.readAll(), encoding='utf-8')
     f.close()
     return qss
+
+
+def getStyleSheetFromFile(file: Union[str, QFile]):
+    """ get style sheet from qss file (caches immutable QRC URIs only). """
+    if _qss_cache_enabled and not _qss_dev_mode and isinstance(file, str) and _is_qrc_path(file):
+        key = (file, _qss_resource_version)
+        hit, cached = _lru_get(_raw_qss_cache, key)
+        if hit:
+            _qss_cache_stats["raw_hits"] += 1
+            return cached
+        _qss_cache_stats["raw_misses"] += 1
+        qss = _read_qss_file_uncached(file)
+        if qss:
+            _lru_set(_raw_qss_cache, key, qss, _raw_qss_max_entries)
+        return qss
+
+    if _qss_cache_enabled and isinstance(file, str) and not _is_qrc_path(file):
+        _qss_cache_stats["bypasses"] += 1
+
+    return _read_qss_file_uncached(file)
+
+
+def _cacheable_source_key(source: StyleSheetBase, theme: Theme):
+    """Return a hashable cache key for a deterministic QRC-backed source, else None."""
+    if _qss_dev_mode:
+        return None
+    if type(source) is FluentStyleSheet:
+        return ("fluent", source.value)
+    if type(source) is StyleSheetFile:
+        p = source.path(theme)
+        if _is_qrc_path(p):
+            return ("qrc_file", p)
+        return None
+    return None
+
+
+def _get_rendered_single(source: StyleSheetBase, theme=Theme.AUTO) -> str:
+    eff_theme = _resolved_theme(theme)
+    if _qss_cache_enabled and not _qss_dev_mode:
+        skey = _cacheable_source_key(source, eff_theme)
+        if skey is not None:
+            ckey = _rendered_cache_key(skey, eff_theme)
+            hit, cached = _lru_get(_rendered_qss_cache, ckey)
+            if hit:
+                _qss_cache_stats["rendered_hits"] += 1
+                return cached
+            _qss_cache_stats["rendered_misses"] += 1
+            rendered = renderQss(source.content(eff_theme))
+            _lru_set(_rendered_qss_cache, ckey, rendered, _rendered_qss_max_entries)
+            return rendered
+        _qss_cache_stats["bypasses"] += 1
+    return renderQss(source.content(eff_theme))
 
 
 def getStyleSheet(source: Union[str, StyleSheetBase], theme=Theme.AUTO):
@@ -338,7 +658,35 @@ def getStyleSheet(source: Union[str, StyleSheetBase], theme=Theme.AUTO):
     if isinstance(source, str):
         source = StyleSheetFile(source)
 
-    return renderQss(source.content(theme))
+    eff_theme = _resolved_theme(theme)
+
+    if isinstance(source, StyleSheetCompose) and _qss_cache_enabled and not _qss_dev_mode:
+        parts: List[str] = []
+        static_keys = []
+        all_static = True
+        for sub in source.sources:
+            if type(sub) is CustomStyleSheet:
+                custom = sub.content(eff_theme)
+                if custom:
+                    all_static = False
+                    parts.append(renderQss(custom))
+                else:
+                    parts.append("")
+                continue
+            skey = _cacheable_source_key(sub, eff_theme)
+            if skey is None:
+                all_static = False
+                _qss_cache_stats["bypasses"] += 1
+                parts.append(renderQss(sub.content(eff_theme)))
+            else:
+                static_keys.append(skey)
+                parts.append(_get_rendered_single(sub, eff_theme))
+        # Return exact same join structure as StyleSheetCompose.content()
+        if all_static and len(static_keys) == 1 and len(parts) >= 1:
+            return '\n'.join(parts)
+        return '\n'.join(parts)
+
+    return _get_rendered_single(source, eff_theme)
 
 
 def setStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme=Theme.AUTO, register=True):
@@ -364,7 +712,9 @@ def setStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme=The
     if register:
         styleSheetManager.register(source, widget)
 
-    widget.setStyleSheet(getStyleSheet(source, theme))
+    qss = getStyleSheet(source, theme)
+    _qss_refresh_stats["applies"] += 1
+    widget.setStyleSheet(qss)
 
 
 def setCustomStyleSheet(widget: QWidget, lightQss: str, darkQss: str):
@@ -411,7 +761,10 @@ def addStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme=The
         qss = widget.styleSheet() + '\n' + getStyleSheet(source, theme)
 
     if qss.rstrip() != widget.styleSheet().rstrip():
+        _qss_refresh_stats["applies"] += 1
         widget.setStyleSheet(qss)
+    else:
+        _qss_refresh_stats["skipped_same"] += 1
 
 
 def updateStyleSheet(lazy=False):
@@ -422,13 +775,25 @@ def updateStyleSheet(lazy=False):
     lazy: bool
         whether to update the style sheet lazily, set to `True` will accelerate theme switching
     """
+    global _batch_pending_refresh, _batch_lazy
+    if _batch_depth > 0:
+        _batch_pending_refresh = True
+        if lazy:
+            _batch_lazy = True
+        return
+
     removes = []
     for widget, file in list(styleSheetManager.items()):
         try:
             if not (lazy and widget.visibleRegion().isNull()):
-                setStyleSheet(widget, file, qconfig.theme)
+                qss = getStyleSheet(file, qconfig.theme)
+                if qss != widget.styleSheet():
+                    _qss_refresh_stats["applies"] += 1
+                    widget.setStyleSheet(qss)
+                else:
+                    _qss_refresh_stats["skipped_same"] += 1
             else:
-                styleSheetManager.register(file, widget)
+                _qss_refresh_stats["deferred_dirty"] += 1
                 widget.setProperty('dirty-qss', True)
         except RuntimeError:
             removes.append(widget)

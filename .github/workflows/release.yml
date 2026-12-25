@@ -1,0 +1,145 @@
+name: Release Dry-Run (M17)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution mode (dry_run only in this workflow; real publishing is separate)"
+        required: true
+        default: dry_run
+        type: choice
+        options:
+          - dry_run
+      expected_version:
+        description: "Optional version to verify alignment with _version.py, setup.py and __init__.py"
+        required: false
+        type: string
+        default: ""
+      tag_plan:
+        description: "Optional tag plan (e.g. v1.11.3.post1) to verify alignment"
+        required: false
+        type: string
+        default: ""
+      wheel_artifact_path:
+        description: "Optional path to candidate wheel built by M10 CI job"
+        required: false
+        type: string
+        default: ""
+      wheel_artifact_name:
+        description: "Optional GitHub Actions artifact name from M10 build job"
+        required: false
+        type: string
+        default: ""
+      m10_run_id:
+        description: "Optional workflow run ID holding the M10 candidate wheel artifact"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: "release-dry-run-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    runs-on: windows-latest
+    if: ${{ inputs.mode == 'dry_run' || inputs.mode == '' }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+      INPUT_MODE: ${{ inputs.mode }}
+      INPUT_EXPECTED_VERSION: ${{ inputs.expected_version }}
+      INPUT_TAG_PLAN: ${{ inputs.tag_plan }}
+      INPUT_WHEEL_ARTIFACT_PATH: ${{ inputs.wheel_artifact_path }}
+      INPUT_WHEEL_ARTIFACT_NAME: ${{ inputs.wheel_artifact_name }}
+      INPUT_M10_RUN_ID: ${{ inputs.m10_run_id }}
+      OUTPUT_DIR: build/m17_release
+      DOWNLOADED_WHEEL_DIR: build/m10_candidate_wheel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install package dependencies (minimal + test runner)
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Optionally download M10 candidate wheel artifact
+        if: ${{ env.INPUT_WHEEL_ARTIFACT_NAME != '' && env.INPUT_M10_RUN_ID != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.INPUT_WHEEL_ARTIFACT_NAME }}
+          run-id: ${{ env.INPUT_M10_RUN_ID }}
+          path: build/m10_candidate_wheel
+          github-token: ${{ github.token }}
+
+      - name: Validate versioned metadata & API links
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:OUTPUT_DIR | Out-Null
+          python -B scripts/m17_devtools.py validate --output "$env:OUTPUT_DIR/metadata-report.json"
+
+      - name: Verify idempotent docs generation in temp copy
+        shell: pwsh
+        run: python -B scripts/m17_devtools.py docs-check --output "$env:OUTPUT_DIR/docs-check.json"
+
+      - name: Run generated examples in isolated offscreen subprocesses
+        shell: pwsh
+        run: python -B scripts/m17_devtools.py run-examples --output "$env:OUTPUT_DIR/examples-report.json"
+
+      - name: Generate offline release manifest & rollback checklist (no publish)
+        shell: pwsh
+        run: |
+          $argsList = @("-B", "scripts/m17_devtools.py", "release-dry-run", "--output-dir", $env:OUTPUT_DIR)
+          if (-not [string]::IsNullOrWhiteSpace($env:INPUT_EXPECTED_VERSION)) {
+            $argsList += @("--expected-version", $env:INPUT_EXPECTED_VERSION)
+          }
+          if (-not [string]::IsNullOrWhiteSpace($env:INPUT_TAG_PLAN)) {
+            $argsList += @("--tag", $env:INPUT_TAG_PLAN)
+          }
+
+          $wheelCandidate = ""
+          if (-not [string]::IsNullOrWhiteSpace($env:INPUT_WHEEL_ARTIFACT_PATH)) {
+            if (Test-Path -LiteralPath $env:INPUT_WHEEL_ARTIFACT_PATH -PathType Leaf) {
+              $wheelCandidate = $env:INPUT_WHEEL_ARTIFACT_PATH
+            } else {
+              Write-Error "Candidate wheel path does not exist on runner: $($env:INPUT_WHEEL_ARTIFACT_PATH). Confirm M10 build artifact path or download it first."
+              exit 1
+            }
+          } elseif (Test-Path -LiteralPath $env:DOWNLOADED_WHEEL_DIR -PathType Container) {
+            $found = Get-ChildItem -LiteralPath $env:DOWNLOADED_WHEEL_DIR -Filter "*.whl" -Recurse | Select-Object -First 1
+            if ($null -ne $found) {
+              $wheelCandidate = $found.FullName
+            } else {
+              Write-Warning "Downloaded artifact directory '$($env:DOWNLOADED_WHEEL_DIR)' contains no .whl file; proceeding without candidate wheel verification."
+            }
+          } else {
+            Write-Host "No candidate wheel supplied or downloaded; running manifest-only dry-run (candidate wheel verification skipped)."
+          }
+
+          if (-not [string]::IsNullOrWhiteSpace($wheelCandidate)) {
+            $argsList += @("--wheel", $wheelCandidate)
+          }
+          python @argsList
+
+      - name: Upload candidate manifest artifact (dry-run only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: m17-release-dry-run-manifest
+          path: build/m17_release/
+          if-no-files-found: error

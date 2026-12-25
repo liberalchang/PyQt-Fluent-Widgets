@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "conversationId": "A",
+      "messageId": "m-a-user-1",
+      "attemptId": "u1",
+      "sequence": 1,
+      "kind": "user_message",
+      "payload": {
+        "text": "分析点云图层并生成过滤计划 [1]"
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 1,
+      "kind": "stream_start",
+      "payload": {
+        "prompt": "分析点云图层并生成过滤计划 [1]"
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 2,
+      "kind": "delta",
+      "payload": {
+        "text": "## 分析结论\n\n已读取 **scene-main** 的图层摘要 [1]。\n\n"
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 3,
+      "kind": "tool_call",
+      "payload": {
+        "callId": "tc-scan-1",
+        "toolName": "scan_point_cloud",
+        "status": "running",
+        "arguments": {
+          "sceneId": "scene-main",
+          "layerId": "layer-ground"
+        },
+        "progress": 0.4,
+        "progressText": "扫描地面点云分块 2/5"
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 4,
+      "kind": "tool_progress",
+      "payload": {
+        "callId": "tc-scan-1",
+        "status": "succeeded",
+        "progress": 1.0,
+        "progressText": "完成",
+        "result": "共 128,400 个点，建议开启体素降采样。",
+        "durationMs": 420
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 5,
+      "kind": "delta",
+      "payload": {
+        "text": "建议执行以下代码：\n\n```python\ndef filter_points(points, voxel=0.05):\n    return points[::2]\n```\n"
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 6,
+      "kind": "approval_request",
+      "payload": {
+        "approvalId": "ap-filter-1",
+        "revision": 1,
+        "title": "应用计划过滤补丁",
+        "description": "修改 app/planner.py 以跳过禁用的步骤。",
+        "riskLevel": "medium",
+        "diffText": "diff --git a/app/planner.py b/app/planner.py\n--- a/app/planner.py\n+++ b/app/planner.py\n@@ -1,5 +1,7 @@\n def build_plan(steps):\n-    return [s for s in steps]\n+    result = []\n+    for step in steps:\n+        if step.get(\"enabled\", True):\n+            result.append(step)\n+    return result\n",
+        "callId": "tc-scan-1"
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 7,
+      "kind": "citation_set",
+      "payload": {
+        "citations": [
+          {
+            "index": 1,
+            "citationId": "cite-scene-1",
+            "title": "地面点云图层 ground",
+            "kind": "scene",
+            "sceneId": "scene-main",
+            "layerId": "layer-ground",
+            "revision": 2,
+            "cameraState": {
+              "azimuth": 42,
+              "elevation": 28,
+              "distance": 12.5
+            },
+            "snippet": "基准高度 Z=0.02m，已标记异常点 38 处。"
+          },
+          {
+            "index": 2,
+            "citationId": "cite-expired-2",
+            "title": "历史剖切图层（已过期）",
+            "kind": "layer",
+            "sceneId": "scene-main",
+            "layerId": "layer-legacy",
+            "revision": 1,
+            "expired": true,
+            "snippet": "修订号已落后，用于验证降级提示。"
+          }
+        ]
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 8,
+      "kind": "attachment_add",
+      "payload": {
+        "attachment": {
+          "attachmentId": "att-img-1",
+          "name": "ground_preview.png",
+          "mimeType": "image/png",
+          "sizeBytes": 24576,
+          "hostRefId": "mem://ground_preview",
+          "kind": "image",
+          "previewText": "内存预览图：地面点云俯视热力分布"
+        }
+      }
+    },
+    {
+      "conversationId": "A",
+      "messageId": "m-a-1",
+      "attemptId": "r1",
+      "sequence": 9,
+      "kind": "complete",
+      "payload": {}
+    }
+  ]
+}

@@ -10,7 +10,7 @@ from PySide6.QtCore import (
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QApplication, QLabel, QVBoxLayout
 from PySide6.QtQuickWidgets import QQuickWidget
-from PySide6.QtQml import QQmlPropertyMap, qmlRegisterType, qmlRegisterSingletonInstance
+from PySide6.QtQml import QQmlPropertyMap
 
 from qfluentwidgets.window.fluent_window import FluentWindowBase
 from qfluentwidgets.common.config import qconfig, Theme, isDarkTheme, WindowEffect
@@ -19,8 +19,7 @@ from qfluentwidgets.common.icon import FluentIcon
 from qfluentwidgets.components.navigation.navigation_panel import NavigationItemPosition
 
 from .communication_bridge import CommunicationBridge
-from .qml_manager import HybridQml
-from .svg_icon_item import SvgIconItem
+from .qml_manager import HybridQml, ensure_hybrid_qml_types_registered
 from .icon_provider import FluentIconImageProvider
 
 
@@ -34,8 +33,8 @@ class FluentHybridWindow(FluentWindowBase):
         # Ensure bridge exists before super().__init__() triggers resizeEvent on Qt 6.12+
         self.bridge = None
 
-        # Register custom SvgIconItem
-        qmlRegisterType(SvgIconItem, "FluentUI", 1, 0, "SvgIcon")
+        # Register custom SvgIconItem once before creating any QQuickWidget/QQmlEngine
+        ensure_hybrid_qml_types_registered()
 
         super().__init__(parent)
 
@@ -43,8 +42,8 @@ class FluentHybridWindow(FluentWindowBase):
         self._styles = {"Light": {}, "Dark": {}}
         self.styleMap = QQmlPropertyMap(self)
 
-        # 1. Initialize Communication Bridge
-        self.bridge = CommunicationBridge(window=self)
+        # 1. Initialize Communication Bridge (owned by this window)
+        self.bridge = CommunicationBridge(window=self, parent=self)
 
         # 2. Setup QML Title Bar
         self.titleBarContainer = QQuickWidget(self)
@@ -149,13 +148,10 @@ class FluentHybridWindow(FluentWindowBase):
         # Expose Style Map
         self._updateStyleMap()
 
-        # Register Bridge as Singleton (avoid throwing if already registered in process)
-        try:
-            qmlRegisterSingletonInstance(
-                CommunicationBridge, "FluentUI", 1, 0, "Bridge", self.bridge
-            )
-        except Exception:
-            pass
+        # Per-window bridge is already exposed via rootContext().setContextProperty("bridge", self.bridge).
+        # Do NOT call qmlRegisterSingletonInstance here: registering a singleton after a QQmlEngine
+        # exists triggers a Qt 6.12 Canvas/QObject assignment error in subsequent engines (e.g. Splash.qml)
+        # and would bind a process-global singleton to only the first window's bridge.
 
         # self.titleBarContainer.rootContext().setContextProperty("ThemeMap", self.styleMap)
         # self.sidebarContainer.rootContext().setContextProperty("ThemeMap", self.styleMap)

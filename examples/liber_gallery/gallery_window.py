@@ -1,7 +1,8 @@
 # coding:utf-8
 """Unified desktop Gallery window for PySide6-Fluent-Widgets-Liber (Plan 4.2)."""
 
-from typing import Dict, List, Optional
+from collections import OrderedDict
+from typing import Any, Dict, List, Optional, Tuple
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QAction, QFont, QKeySequence, QShortcut
@@ -60,6 +61,203 @@ ACCENT_PRESETS = [
     ("#744da9", "优雅紫"),
 ]
 
+_HEAVY_CATEGORIES = frozenset({"drawing"})
+_HEAVY_ENTRY_IDS = frozenset({
+    "echarts-chart",
+    "chat-streaming-web",
+    "hybrid-window",
+    "official-media",
+    "vispy-2d-3d-drawing",
+    "scene-viewer-page",
+    "scene-property-panel",
+    "scene-overlays-measure",
+})
+_HEAVY_DEP_KEYWORDS = ("vispy", "webengine", "qtquick", "qtqml", "qtmultimedia")
+
+
+def _is_heavy_entry(entry: Dict[str, Any]) -> bool:
+    """Return True for entries that should never remain alive while inactive."""
+    eid = str(entry.get("id", ""))
+    if eid in _HEAVY_ENTRY_IDS:
+        return True
+    if str(entry.get("categoryId", "")) in _HEAVY_CATEGORIES:
+        return True
+    dep = str(entry.get("extraDep", "")).lower()
+    if any(kw in dep for kw in _HEAVY_DEP_KEYWORDS):
+        return True
+    return False
+
+
+def _dispose_preview_widget(widget: QWidget) -> None:
+    """Call cleanup/shutdown once if present, detach, and schedule deletion."""
+    cleanup = getattr(widget, "cleanup", None)
+    if callable(cleanup):
+        try:
+            cleanup()
+        except Exception:
+            pass
+    else:
+        shutdown = getattr(widget, "shutdown", None)
+        if callable(shutdown):
+            try:
+                shutdown()
+            except Exception:
+                pass
+    try:
+        widget.setParent(None)
+        widget.deleteLater()
+    except RuntimeError:
+        pass
+
+
+def _capture_lightweight_state(widget: QWidget) -> Optional[Dict[str, Any]]:
+    """Capture serializable lightweight UI state without retaining widget references."""
+    if widget is None:
+        return None
+    exporter = getattr(widget, "exportState", None) or getattr(widget, "saveGalleryState", None)
+    if callable(exporter):
+        try:
+            data = exporter()
+            if isinstance(data, dict):
+                return {"_kind": "custom", "data": data}
+        except Exception:
+            pass
+
+    # Duck-typed state capture for FileManagerPage without modifying pages/
+    if (
+        hasattr(widget, "_current_page")
+        and hasattr(widget, "_checked_ids")
+        and hasattr(widget, "_search_text")
+        and hasattr(widget, "_type_filter")
+        and hasattr(widget, "grid")
+        and callable(getattr(widget, "refresh", None))
+    ):
+        grid = getattr(widget, "grid", None)
+        scroll_v = 0
+        if grid is not None and hasattr(grid, "verticalScrollBar"):
+            try:
+                scroll_v = int(grid.verticalScrollBar().value())
+            except Exception:
+                scroll_v = 0
+        return {
+            "_kind": "file_manager",
+            "search_text": str(getattr(widget, "_search_text", "")),
+            "type_filter": str(getattr(widget, "_type_filter", "ALL")),
+            "current_page": int(getattr(widget, "_current_page", 1)),
+            "checked_ids": set(getattr(widget, "_checked_ids", ())),
+            "sort_key": str(getattr(widget, "_sort_key", "")),
+            "sort_order": getattr(widget, "_sort_order", None),
+            "scroll_v": scroll_v,
+            "row_height_idx": (
+                widget.rowHeightCombo.currentIndex()
+                if hasattr(widget, "rowHeightCombo")
+                else None
+            ),
+            "state_idx": (
+                widget.stateCombo.currentIndex()
+                if hasattr(widget, "stateCombo")
+                else None
+            ),
+        }
+
+    # Generic scroll/selection state for FluentDataGrid previews
+    grids = []
+    if hasattr(widget, "checkedIds") and hasattr(widget, "verticalScrollBar"):
+        grids.append(widget)
+    else:
+        for child in widget.findChildren(QWidget):
+            if hasattr(child, "checkedIds") and hasattr(child, "setCheckedIds") and hasattr(child, "verticalScrollBar"):
+                grids.append(child)
+                break
+    if grids:
+        g = grids[0]
+        try:
+            checked = list(g.checkedIds())
+            scroll_v = int(g.verticalScrollBar().value())
+            return {
+                "_kind": "data_grid",
+                "checked_ids": checked,
+                "scroll_v": scroll_v,
+            }
+        except Exception:
+            pass
+    return None
+
+
+def _restore_lightweight_state(widget: QWidget, state: Optional[Dict[str, Any]]) -> bool:
+    """Restore lightweight state captured by _capture_lightweight_state()."""
+    if widget is None or not state:
+        return False
+    kind = state.get("_kind")
+    if kind == "custom":
+        importer = getattr(widget, "importState", None) or getattr(widget, "restoreGalleryState", None)
+        if callable(importer):
+            try:
+                importer(state.get("data", {}))
+                return True
+            except Exception:
+                return False
+        return False
+
+    if kind == "file_manager":
+        try:
+            widget._search_text = str(state.get("search_text", ""))
+            if hasattr(widget, "searchEdit") and widget.searchEdit.text() != widget._search_text:
+                widget.searchEdit.blockSignals(True)
+                widget.searchEdit.setText(widget._search_text)
+                widget.searchEdit.blockSignals(False)
+
+            type_filter = str(state.get("type_filter", "ALL"))
+            widget._type_filter = type_filter
+            if hasattr(widget, "typeFilterCombo"):
+                combo = widget.typeFilterCombo
+                for i in range(combo.count()):
+                    if str(combo.itemData(i)) == type_filter:
+                        combo.blockSignals(True)
+                        combo.setCurrentIndex(i)
+                        combo.blockSignals(False)
+                        break
+
+            widget._sort_key = str(state.get("sort_key", ""))
+            widget._sort_order = state.get("sort_order", None)
+            widget._checked_ids = set(state.get("checked_ids", ()))
+            widget._current_page = max(1, int(state.get("current_page", 1)))
+
+            if hasattr(widget, "rowHeightCombo") and state.get("row_height_idx") is not None:
+                idx = int(state["row_height_idx"])
+                if 0 <= idx < widget.rowHeightCombo.count():
+                    widget.rowHeightCombo.setCurrentIndex(idx)
+            if hasattr(widget, "stateCombo") and state.get("state_idx") is not None:
+                idx = int(state["state_idx"])
+                if 0 <= idx < widget.stateCombo.count():
+                    widget.stateCombo.setCurrentIndex(idx)
+
+            widget.refresh()
+            grid = getattr(widget, "grid", None)
+            if grid is not None and hasattr(grid, "verticalScrollBar"):
+                grid.verticalScrollBar().setValue(int(state.get("scroll_v", 0)))
+            return True
+        except Exception:
+            return False
+
+    if kind == "data_grid":
+        target = widget if hasattr(widget, "setCheckedIds") else None
+        if target is None:
+            for child in widget.findChildren(QWidget):
+                if hasattr(child, "setCheckedIds") and hasattr(child, "verticalScrollBar"):
+                    target = child
+                    break
+        if target is None:
+            return False
+        try:
+            target.setCheckedIds(list(state.get("checked_ids", ())))
+            target.verticalScrollBar().setValue(int(state.get("scroll_v", 0)))
+            return True
+        except Exception:
+            return False
+
+    return False
+
 
 class LiberGalleryWindow(QWidget):
     """Desktop Gallery showcasing all 9 categories with live design parameters."""
@@ -67,7 +265,14 @@ class LiberGalleryWindow(QWidget):
     entrySelected = Signal(str)
     codeCopied = Signal(str)
 
-    def __init__(self, parent: Optional[QWidget] = None, *, initialEntryId: str = "file-manager-page"):
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        *,
+        initialEntryId: str = "file-manager-page",
+        cacheMode: str = "lru",
+        maxCachedPages: int = 2,
+    ):
         super().__init__(parent)
         self.setObjectName("LiberGalleryWindow")
         self.setWindowTitle("PySide6-Fluent-Widgets-Liber · 统一组件 Gallery")
@@ -76,6 +281,23 @@ class LiberGalleryWindow(QWidget):
             self.setWindowIcon(logo_icon)
         self.setAttribute(Qt.WA_StyledBackground, True)
         self.resize(1280, 820)
+
+        if cacheMode not in ("none", "state", "lru"):
+            raise ValueError(f"Unsupported cacheMode: {cacheMode!r}")
+        self._cache_mode: str = cacheMode
+        self._max_cached_pages: int = max(0, int(maxCachedPages))
+        self._preview_cache: "OrderedDict[str, Tuple[QWidget, Tuple]]" = OrderedDict()
+        self._saved_states: Dict[str, Dict[str, Any]] = {}
+        self._entry_generation: int = 0
+        self._lifecycle_stats: Dict[str, int] = {
+            "created": 0,
+            "reused": 0,
+            "destroyed": 0,
+            "heavy_destroyed": 0,
+            "evicted": 0,
+            "state_saved": 0,
+            "state_restored": 0,
+        }
 
         self._active_category_id: str = "ALL"
         self._active_origin: str = "ALL"
@@ -136,6 +358,13 @@ class LiberGalleryWindow(QWidget):
         self.reducedMotionSwitch.setAccessibleName("减少动效")
         self.reducedMotionSwitch.checkedChanged.connect(self._on_reduced_motion_changed)
         pb.addWidget(self.reducedMotionSwitch)
+
+        self.themeDesignerBtn = PushButton("主题设计器", self.paramBar, FluentIcon.PALETTE)
+        self.themeDesignerBtn.setAccessibleName("打开主题设计器")
+        self.themeDesignerBtn.setToolTip("打开 M13 主题设计器（隔离预览、草稿导入导出、撤销与回滚）")
+        self.themeDesignerBtn.clicked.connect(self.openThemeDesigner)
+        pb.addWidget(self.themeDesignerBtn)
+        self._theme_designer_dialog = None
         root.addWidget(self.paramBar)
 
         # ---- Main splitter: left nav | right workspace ----
@@ -254,6 +483,8 @@ class LiberGalleryWindow(QWidget):
         self.metaView.setReadOnly(True)
         self.detailTabs.addTab(self.metaView, "元数据")
 
+        self._init_property_tab()
+
         self.rightSplitter.addWidget(self.detailTabs)
         self.rightSplitter.setStretchFactor(0, 3)
         self.rightSplitter.setStretchFactor(1, 1)
@@ -305,6 +536,79 @@ class LiberGalleryWindow(QWidget):
 
     def currentPreview(self) -> Optional[QWidget]:
         return self._current_preview
+
+    def entryGeneration(self) -> int:
+        return self._entry_generation
+
+    def cacheMode(self) -> str:
+        return self._cache_mode
+
+    def maxCachedPages(self) -> int:
+        return self._max_cached_pages
+
+    def setCacheMode(self, mode: str, *, maxCachedPages: Optional[int] = None):
+        if mode not in ("none", "state", "lru"):
+            raise ValueError(f"Unsupported cacheMode: {mode!r}")
+        self._cache_mode = mode
+        if maxCachedPages is not None:
+            self._max_cached_pages = max(0, int(maxCachedPages))
+        if mode != "lru":
+            self._evict_all_cached_instances()
+        else:
+            self._trim_preview_cache()
+        if mode == "none":
+            self._saved_states.clear()
+
+    def lifecycleStats(self) -> Dict[str, Any]:
+        return {
+            **self._lifecycle_stats,
+            "cache_mode": self._cache_mode,
+            "max_cached_pages": self._max_cached_pages,
+            "cached_entry_ids": list(self._preview_cache.keys()),
+            "saved_state_ids": list(self._saved_states.keys()),
+            "entry_generation": self._entry_generation,
+        }
+
+    def clearPreviewCache(self, *, clearStates: bool = True):
+        """Dispose all inactive cached previews and optionally clear saved lightweight states."""
+        self._evict_all_cached_instances()
+        if clearStates:
+            self._saved_states.clear()
+
+    def _current_style_signature(self) -> Tuple:
+        return (
+            Theme.DARK.value if isDarkThemeMode() else Theme.LIGHT.value,
+            qconfig.themeColor.value.name().lower(),
+            density().value,
+            isReducedMotion(),
+        )
+
+    def _trim_preview_cache(self):
+        while len(self._preview_cache) > self._max_cached_pages:
+            evicted_id, (evicted_widget, _sig) = self._preview_cache.popitem(last=False)
+            self._lifecycle_stats["evicted"] += 1
+            _dispose_preview_widget(evicted_widget)
+            self._lifecycle_stats["destroyed"] += 1
+
+    def _evict_all_cached_instances(self):
+        while self._preview_cache:
+            evicted_id, (evicted_widget, _sig) = self._preview_cache.popitem(last=False)
+            _dispose_preview_widget(evicted_widget)
+            self._lifecycle_stats["destroyed"] += 1
+
+    def _resync_cached_preview(self, preview: QWidget, cached_sig: Tuple):
+        cur_sig = self._current_style_signature()
+        if cur_sig != cached_sig:
+            resync = getattr(preview, "syncTheme", None) or getattr(preview, "_apply_style", None)
+            if callable(resync):
+                try:
+                    resync()
+                except Exception:
+                    pass
+            try:
+                preview.update()
+            except RuntimeError:
+                pass
 
     def setOriginFilter(self, origin: str):
         target = origin or "ALL"
@@ -405,35 +709,59 @@ class LiberGalleryWindow(QWidget):
         if item is not None:
             self._load_entry(str(item.data(Qt.UserRole)))
 
-    def _teardown_preview(self):
-        if self._current_preview is not None:
-            old = self._current_preview
-            self._current_preview = None
-            cleanup = getattr(old, "cleanup", None)
-            if callable(cleanup):
-                try:
-                    cleanup()
-                except Exception:
-                    pass
-            else:
-                shutdown = getattr(old, "shutdown", None)
-                if callable(shutdown):
-                    try:
-                        shutdown()
-                    except Exception:
-                        pass
+    def _teardown_preview(self, *, park_in_cache: bool = False):
+        if self._current_preview is None:
+            return
+        old = self._current_preview
+        old_id = self._active_entry_id
+        self._current_preview = None
+
+        entry = get_any_entry(old_id) if old_id else None
+        is_heavy = (
+            entry is None
+            or _is_heavy_entry(entry)
+            or bool(getattr(old, "_disable_gallery_cache", False))
+        )
+
+        # Save lightweight state for non-heavy entries in state / lru modes
+        if not is_heavy and self._cache_mode in ("state", "lru"):
+            st = _capture_lightweight_state(old)
+            if st is not None:
+                self._saved_states[old_id] = st
+                self._lifecycle_stats["state_saved"] += 1
+
+        # Park inactive lightweight instance in bounded LRU cache when allowed
+        if (
+            park_in_cache
+            and not is_heavy
+            and self._cache_mode == "lru"
+            and self._max_cached_pages > 0
+            and old_id
+            and not self._cleaned
+        ):
             self._previewHolderLayout.removeWidget(old)
-            old.setParent(None)
-            old.deleteLater()
+            old.hide()
+            self._preview_cache[old_id] = (old, self._current_style_signature())
+            self._preview_cache.move_to_end(old_id)
+            self._trim_preview_cache()
+            return
+
+        self._previewHolderLayout.removeWidget(old)
+        _dispose_preview_widget(old)
+        self._lifecycle_stats["destroyed"] += 1
+        if is_heavy:
+            self._lifecycle_stats["heavy_destroyed"] += 1
 
     def _load_entry(self, entry_id: str):
         entry = get_any_entry(entry_id)
         if entry is None:
             return
         if entry_id == self._active_entry_id and self._current_preview is not None:
+            self.previewStack.setCurrentWidget(self.previewHolder)
             return
 
-        self._teardown_preview()
+        self._entry_generation += 1
+        self._teardown_preview(park_in_cache=True)
         self._active_entry_id = entry_id
 
         self.entryTitleLabel.setText(str(entry["title"]))
@@ -467,9 +795,23 @@ class LiberGalleryWindow(QWidget):
         self.metaView.setPlainText("\n".join(meta_lines))
         self.copyCodeBtn.setEnabled(True)
 
-        preview = create_preview_widget(str(entry["previewFactory"]), self.previewHolder)
-        self._current_preview = preview
-        self._previewHolderLayout.addWidget(preview, 1)
+        cached = self._preview_cache.pop(entry_id, None)
+        if cached is not None:
+            preview, cached_sig = cached
+            self._lifecycle_stats["reused"] += 1
+            self._current_preview = preview
+            self._previewHolderLayout.addWidget(preview, 1)
+            preview.show()
+            self._resync_cached_preview(preview, cached_sig)
+        else:
+            preview = create_preview_widget(str(entry["previewFactory"]), self.previewHolder)
+            self._lifecycle_stats["created"] += 1
+            self._current_preview = preview
+            self._previewHolderLayout.addWidget(preview, 1)
+            if self._cache_mode in ("state", "lru") and entry_id in self._saved_states:
+                if _restore_lightweight_state(preview, self._saved_states.get(entry_id)):
+                    self._lifecycle_stats["state_restored"] += 1
+
         self.previewStack.setCurrentWidget(self.previewHolder)
         self.statusBar.showMessage(f"已打开：{entry['title']}", 2000)
         self.entrySelected.emit(entry_id)
@@ -542,6 +884,26 @@ class LiberGalleryWindow(QWidget):
         if isinstance(mode, DensityMode):
             setDensity(mode)
 
+    def openThemeDesigner(self):
+        """Open the standalone M13 Theme Designer dialog from the top parameter bar."""
+        from qfluentwidgets.components.theme_designer.designer_window import ThemeDesignerDialog
+
+        if self._theme_designer_dialog is not None:
+            try:
+                self._theme_designer_dialog.show()
+                self._theme_designer_dialog.raise_()
+                self._theme_designer_dialog.activateWindow()
+                return self._theme_designer_dialog
+            except RuntimeError:
+                self._theme_designer_dialog = None
+
+        dlg = ThemeDesignerDialog(self)
+        dlg.finished.connect(lambda _r: setattr(self, "_theme_designer_dialog", None))
+        dlg.setAttribute(Qt.WA_DeleteOnClose, True)
+        self._theme_designer_dialog = dlg
+        dlg.show()
+        return dlg
+
     def _on_reduced_motion_changed(self, checked: bool):
         setReducedMotion(bool(checked))
 
@@ -584,16 +946,59 @@ class LiberGalleryWindow(QWidget):
         if self._cleaned:
             return
         self._cleaned = True
+        self._entry_generation += 1
         try:
             qconfig.themeChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
             pass
+        if self._theme_designer_dialog is not None:
+            try:
+                self._theme_designer_dialog.close()
+            except RuntimeError:
+                pass
+            self._theme_designer_dialog = None
         try:
             qconfig.themeColorChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
             pass
-        self._teardown_preview()
+        self._teardown_preview(park_in_cache=False)
+        self._evict_all_cached_instances()
+        self._saved_states.clear()
 
     def closeEvent(self, event):
         self.cleanup()
         super().closeEvent(event)
+
+    # ------------------------------------------------------------------
+    # M17.2 Property editor tab (scoped to detailTabs area only)
+    # ------------------------------------------------------------------
+    def _init_property_tab(self):
+        from .property_panel import GalleryPropertyPanel
+
+        self.propertyPanel = GalleryPropertyPanel(
+            self.detailTabs,
+            on_code_updated=self._on_property_code_updated,
+            on_status=lambda msg: self.statusBar.showMessage(msg, 2200),
+        )
+        self.detailTabs.addTab(self.propertyPanel, "属性")
+        self.entrySelected.connect(self._on_entry_selected_for_properties)
+        self.previewStack.currentChanged.connect(self._on_preview_stack_changed_for_properties)
+
+    def _on_entry_selected_for_properties(self, entry_id: str):
+        if getattr(self, "_cleaned", False):
+            return
+        self.propertyPanel.bindEntry(entry_id, self._current_preview)
+
+    def _on_preview_stack_changed_for_properties(self, _index: int):
+        if getattr(self, "_cleaned", False):
+            return
+        if self.previewStack.currentWidget() is self.emptySearchState:
+            self.propertyPanel.bindEntry("", None)
+
+    def _on_property_code_updated(self, code: str):
+        if getattr(self, "_cleaned", False):
+            return
+        self.codeView.setPlainText(code.rstrip("\n"))
+
+    def exportThemeJson(self) -> str:
+        return self.propertyPanel.exportThemeJson()

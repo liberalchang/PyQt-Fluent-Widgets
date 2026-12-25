@@ -2,13 +2,11 @@ from typing import Union
 from PySide6.QtCore import Qt, QUrl, QTimer, QObject, Property, Signal
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 from PySide6.QtQuickWidgets import QQuickWidget
-from PySide6.QtQml import qmlRegisterType
 from PySide6.QtGui import QIcon, QColor
 
 from ..common.icon import FluentIconBase, FluentIcon, AntDesignIcon
 from ..common.config import isDarkTheme, Theme, qconfig
-from .svg_icon_item import SvgIconItem
-from .qml_manager import HybridQml
+from .qml_manager import HybridQml, ensure_hybrid_qml_types_registered
 
 
 class SplashBridge(QObject):
@@ -68,7 +66,7 @@ class HybridSplashScreen(QWidget):
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
         self.setAttribute(Qt.WA_TranslucentBackground)
 
-        qmlRegisterType(SvgIconItem, "FluentUI", 1, 0, "SvgIcon")
+        ensure_hybrid_qml_types_registered()
 
         self._container = QQuickWidget(self)
         self._container.setResizeMode(QQuickWidget.SizeRootObjectToView)
