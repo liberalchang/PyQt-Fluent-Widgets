@@ -13,6 +13,15 @@ from .config import Theme, isDarkThemeMode, qconfig
 from .style_sheet import ThemeColor
 
 
+class MaterialMode(Enum):
+    """Surface material preference with safe solid fallback when unavailable."""
+
+    SOLID = "solid"
+    MICA = "mica"
+    ACRYLIC = "acrylic"
+    HIGH_CONTRAST = "high_contrast"
+
+
 class DensityMode(Enum):
     """UI density presets."""
 
@@ -184,8 +193,45 @@ def _themeColorFor(token: ThemeColor, dark: bool) -> QColor:
     return QColor.fromHsvF(h, min(s, 1.0), min(v, 1.0))
 
 
-def _defaultSemanticColor(token: SemanticColor, theme=Theme.AUTO) -> QColor:
+# High-contrast semantic overrides ensuring WCAG AA/AAA readability
+_HIGH_CONTRAST_COLORS: Dict[SemanticColor, Tuple[Union[str, tuple], Union[str, tuple]]] = {
+    SemanticColor.TEXT_PRIMARY: ("#000000", "#ffffff"),
+    SemanticColor.TEXT_SECONDARY: ("#1a1a1a", "#f2f2f2"),
+    SemanticColor.TEXT_DISABLED: ("#595959", "#a6a6a6"),
+    SemanticColor.TEXT_ON_ACCENT: ("#ffffff", "#000000"),
+    SemanticColor.BG_BASE: ("#ffffff", "#000000"),
+    SemanticColor.BG_ALT: ("#f5f5f5", "#0d0d0d"),
+    SemanticColor.BG_SURFACE: ("#ffffff", "#000000"),
+    SemanticColor.BG_ELEVATED: ("#ffffff", "#121212"),
+    SemanticColor.BG_DISABLED: ("#f2f2f2", "#141414"),
+    SemanticColor.BG_HOVER: ("#e6f0ff", "#1a3352"),
+    SemanticColor.BG_PRESSED: ("#cce0ff", "#264d7a"),
+    SemanticColor.BG_SELECTED: ("#cce5ff", "#1f4b7a"),
+    SemanticColor.BG_MASK: ((0, 0, 0, 150), (0, 0, 0, 180)),
+    SemanticColor.BORDER_DEFAULT: ("#000000", "#ffffff"),
+    SemanticColor.BORDER_SUBTLE: ("#333333", "#d9d9d9"),
+    SemanticColor.BORDER_STRONG: ("#000000", "#ffffff"),
+    SemanticColor.BORDER_DISABLED: ("#666666", "#999999"),
+    SemanticColor.FOCUS_RING: ("#0039a6", "#ffff00"),
+    SemanticColor.ACCENT: ("#0039a6", "#1aebff"),
+    SemanticColor.ACCENT_HOVER: ("#002673", "#70f5ff"),
+    SemanticColor.ACCENT_PRESSED: ("#001a4d", "#00b8cc"),
+    SemanticColor.SUCCESS: ("#006600", "#3ff23f"),
+    SemanticColor.SUCCESS_BG: ("#e6ffe6", "#002600"),
+    SemanticColor.WARNING: ("#7a4b00", "#ffff00"),
+    SemanticColor.WARNING_BG: ("#fff8cc", "#2b2400"),
+    SemanticColor.ERROR: ("#a40000", "#ff6666"),
+    SemanticColor.ERROR_BG: ("#ffe6e6", "#330000"),
+    SemanticColor.INFO: ("#0039a6", "#76c9ff"),
+    SemanticColor.INFO_BG: ("#e6f0ff", "#001f4d"),
+}
+
+
+def _defaultSemanticColor(token: SemanticColor, theme=Theme.AUTO, *, highContrast: bool = False) -> QColor:
     dark = isDarkThemeMode(theme)
+    if highContrast and token in _HIGH_CONTRAST_COLORS:
+        light_val, dark_val = _HIGH_CONTRAST_COLORS[token]
+        return _toQColor(dark_val if dark else light_val)
     if token in _STATUS_SYSTEM_COLORS:
         return _STATUS_SYSTEM_COLORS[token].color(Theme.DARK if dark else Theme.LIGHT)
 
@@ -558,6 +604,7 @@ class _WidgetOverride:
     def __init__(self):
         self.density: Optional[DensityMode] = None
         self.reducedMotion: Optional[bool] = None
+        self.materialMode: Optional[MaterialMode] = None
         self.colors: Dict[SemanticColor, Tuple[Optional[QColor], Optional[QColor]]] = {}
         self.metrics: Dict[str, int] = {}
         self.durations: Dict[MotionToken, int] = {}
@@ -566,6 +613,7 @@ class _WidgetOverride:
         return (
             self.density is None
             and self.reducedMotion is None
+            and self.materialMode is None
             and not self.colors
             and not self.metrics
             and not self.durations
@@ -603,8 +651,23 @@ def _isSameOrDescendant(scope: QWidget, target: QWidget) -> bool:
         return False
 
 
+class _BatchUpdateContext:
+    """Context manager that coalesces token updates into one effective refresh."""
+
+    def __init__(self, manager: "DesignTokensManager"):
+        self._manager = manager
+
+    def __enter__(self):
+        self._manager._batchDepth += 1
+        return self._manager
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self._manager._exitBatch()
+        return False
+
+
 class DesignTokensManager(QObject):
-    """Central manager for semantic colors, density, metrics, and motion policy.
+    """Central manager for semantic colors, density, metrics, material, and motion policy.
 
     Supports global settings plus weak-referenced per-widget subtree overrides
     that can be individually cleared or fully reset to follow parent/global values.
@@ -612,21 +675,91 @@ class DesignTokensManager(QObject):
 
     densityChanged = Signal(object)
     reducedMotionChanged = Signal(bool)
+    materialModeChanged = Signal(object)
     tokensChanged = Signal()
 
     def __init__(self):
         super().__init__()
         self._density = DensityMode.STANDARD
         self._reducedMotion = False
+        self._materialMode = MaterialMode.SOLID
         self._colorOverrides: Dict[SemanticColor, Tuple[Optional[QColor], Optional[QColor]]] = {}
         self._metricOverrides: Dict[str, int] = {}
         self._durationOverrides: Dict[MotionToken, int] = {}
         self._localOverrides = weakref.WeakKeyDictionary()
         self._subscribers = weakref.WeakKeyDictionary()
         self._destroyedConnected = weakref.WeakSet()
+        self._cacheInvalidators = []
+        self._batchDepth = 0
+        self._pendingGlobalNotify = False
+        self._pendingScopes = []
+        self._pendingReasons = set()
 
         qconfig.themeChanged.connect(self._onGlobalThemeChanged)
         qconfig.themeColorChanged.connect(self._onGlobalThemeColorChanged)
+
+    # ------------------------------------------------------------------
+    # Batching & cache invalidation hooks (M11 interop)
+    # ------------------------------------------------------------------
+    def batchUpdate(self) -> _BatchUpdateContext:
+        """Coalesce multiple token changes into a single refresh dispatch."""
+        return _BatchUpdateContext(self)
+
+    def _exitBatch(self):
+        if self._batchDepth <= 0:
+            return
+        self._batchDepth -= 1
+        if self._batchDepth == 0:
+            need_global = self._pendingGlobalNotify
+            scopes = list(self._pendingScopes)
+            reasons = frozenset(self._pendingReasons)
+            self._pendingGlobalNotify = False
+            self._pendingScopes.clear()
+            self._pendingReasons.clear()
+            if need_global:
+                self._emitCacheInvalidation(reasons, scope=None)
+                self.tokensChanged.emit()
+                self._dispatch(scope=None)
+            elif scopes:
+                deduped = []
+                for ref in scopes:
+                    w = _resolveWidgetRef(ref)
+                    if w is not None and _isQtObjectValid(w) and w not in deduped:
+                        deduped.append(w)
+                if deduped:
+                    self._emitCacheInvalidation(reasons, scope=deduped[0] if len(deduped) == 1 else None)
+                    for w in deduped:
+                        self._dispatch(scope=w)
+
+    def registerCacheInvalidator(self, callback: Callable):
+        """Register a callback invoked as callback(reasons: frozenset[str], scope: Optional[QWidget]).
+
+        Allows M11 or external render caches to clear only affected entries on coalesced refreshes.
+        """
+        cb_ref = weakref.WeakMethod(callback) if inspect.ismethod(callback) else callback
+        for existing in self._cacheInvalidators:
+            if _resolveWidgetRef(existing) == callback:
+                return
+        self._cacheInvalidators.append(cb_ref)
+
+    def unregisterCacheInvalidator(self, callback: Callable):
+        self._cacheInvalidators = [
+            ref for ref in self._cacheInvalidators
+            if _resolveWidgetRef(ref) not in (None, callback)
+        ]
+
+    def _emitCacheInvalidation(self, reasons: frozenset, scope: Optional[QWidget] = None):
+        alive = []
+        for cb_ref in list(self._cacheInvalidators):
+            cb = _resolveWidgetRef(cb_ref)
+            if cb is None:
+                continue
+            try:
+                cb(reasons, scope)
+                alive.append(cb_ref)
+            except RuntimeError:
+                continue
+        self._cacheInvalidators = alive
 
     # ------------------------------------------------------------------
     # Global configuration
@@ -641,7 +774,7 @@ class DesignTokensManager(QObject):
             return
         self._density = mode
         self.densityChanged.emit(mode)
-        self._notifyAll()
+        self._notifyAll("density")
 
     def isReducedMotion(self) -> bool:
         return self._reducedMotion
@@ -652,7 +785,19 @@ class DesignTokensManager(QObject):
             return
         self._reducedMotion = enabled
         self.reducedMotionChanged.emit(enabled)
-        self._notifyAll()
+        self._notifyAll("motion")
+
+    def materialMode(self) -> MaterialMode:
+        return self._materialMode
+
+    def setMaterialMode(self, mode: MaterialMode):
+        if not isinstance(mode, MaterialMode):
+            raise TypeError(f"Expected MaterialMode, got {type(mode).__name__}")
+        if mode == self._materialMode:
+            return
+        self._materialMode = mode
+        self.materialModeChanged.emit(mode)
+        self._notifyAll("material")
 
     def setSemanticColorOverride(self, token: SemanticColor, light=None, dark=None):
         if not isinstance(token, SemanticColor):
@@ -663,7 +808,7 @@ class DesignTokensManager(QObject):
         light_c = _toQColor(light) if light is not None else None
         dark_c = _toQColor(dark) if dark is not None else None
         self._colorOverrides[token] = (light_c, dark_c)
-        self._notifyAll()
+        self._notifyAll("colors")
 
     def clearSemanticColorOverride(self, token: Optional[SemanticColor] = None):
         if token is None:
@@ -674,14 +819,17 @@ class DesignTokensManager(QObject):
             del self._colorOverrides[token]
         else:
             return
-        self._notifyAll()
+        self._notifyAll("colors")
 
     def setMetricOverride(self, name: str, value: int):
         if value is None:
             self.clearMetricOverride(name)
             return
-        self._metricOverrides[name] = int(value)
-        self._notifyAll()
+        val = int(value)
+        if self._metricOverrides.get(name) == val:
+            return
+        self._metricOverrides[name] = val
+        self._notifyAll("metrics")
 
     def clearMetricOverride(self, name: Optional[str] = None):
         if name is None:
@@ -692,7 +840,7 @@ class DesignTokensManager(QObject):
             del self._metricOverrides[name]
         else:
             return
-        self._notifyAll()
+        self._notifyAll("metrics")
 
     def setMotionDurationOverride(self, token: MotionToken, durationMs: int):
         if not isinstance(token, MotionToken):
@@ -700,8 +848,11 @@ class DesignTokensManager(QObject):
         if durationMs is None:
             self.clearMotionDurationOverride(token)
             return
-        self._durationOverrides[token] = max(0, int(durationMs))
-        self._notifyAll()
+        val = max(0, int(durationMs))
+        if self._durationOverrides.get(token) == val:
+            return
+        self._durationOverrides[token] = val
+        self._notifyAll("motion")
 
     def clearMotionDurationOverride(self, token: Optional[MotionToken] = None):
         if token is None:
@@ -712,21 +863,24 @@ class DesignTokensManager(QObject):
             del self._durationOverrides[token]
         else:
             return
-        self._notifyAll()
+        self._notifyAll("motion")
 
     def reset(self):
-        """Reset all global design tokens to defaults (Standard, motion on, no overrides)."""
+        """Reset all global design tokens to defaults (Standard, motion on, solid, no overrides)."""
         changed = (
             self._density != DensityMode.STANDARD
             or self._reducedMotion
+            or self._materialMode != MaterialMode.SOLID
             or bool(self._colorOverrides)
             or bool(self._metricOverrides)
             or bool(self._durationOverrides)
         )
         old_density = self._density
         old_reduced = self._reducedMotion
+        old_material = self._materialMode
         self._density = DensityMode.STANDARD
         self._reducedMotion = False
+        self._materialMode = MaterialMode.SOLID
         self._colorOverrides.clear()
         self._metricOverrides.clear()
         self._durationOverrides.clear()
@@ -734,8 +888,105 @@ class DesignTokensManager(QObject):
             self.densityChanged.emit(self._density)
         if old_reduced != self._reducedMotion:
             self.reducedMotionChanged.emit(self._reducedMotion)
+        if old_material != self._materialMode:
+            self.materialModeChanged.emit(self._materialMode)
         if changed:
-            self._notifyAll()
+            self._notifyAll("reset")
+
+    # ------------------------------------------------------------------
+    # Snapshot / restore & inspection helpers (Theme Designer)
+    # ------------------------------------------------------------------
+    def globalOverrides(self) -> dict:
+        """Return a shallow copy of current global token overrides."""
+        return {
+            "density": self._density,
+            "reducedMotion": self._reducedMotion,
+            "materialMode": self._materialMode,
+            "colors": {
+                k: (QColor(v[0]) if v[0] is not None else None, QColor(v[1]) if v[1] is not None else None)
+                for k, v in self._colorOverrides.items()
+            },
+            "metrics": dict(self._metricOverrides),
+            "durations": dict(self._durationOverrides),
+        }
+
+    def snapshotGlobal(self) -> dict:
+        """Capture global token state (including qconfig theme/accent/fonts) for safe rollback."""
+        return {
+            **self.globalOverrides(),
+            "theme": qconfig.get(qconfig.themeMode),
+            "accentColor": qconfig.get(qconfig.themeColor).name(),
+            "fontFamilies": list(qconfig.get(qconfig.fontFamilies)),
+        }
+
+    def restoreGlobal(self, snapshot: dict, *, restoreTheme: bool = True):
+        """Restore global design token state captured by snapshotGlobal() in one batch."""
+        from .style_sheet import setTheme, setThemeColor
+        from .font import setFontFamilies
+
+        with self.batchUpdate():
+            old_d = self._density
+            old_r = self._reducedMotion
+            old_m = self._materialMode
+            self._density = snapshot["density"]
+            self._reducedMotion = bool(snapshot["reducedMotion"])
+            self._materialMode = snapshot.get("materialMode", MaterialMode.SOLID)
+            self._colorOverrides = {
+                k: (QColor(v[0]) if v[0] is not None else None, QColor(v[1]) if v[1] is not None else None)
+                for k, v in snapshot.get("colors", {}).items()
+            }
+            self._metricOverrides = dict(snapshot.get("metrics", {}))
+            self._durationOverrides = dict(snapshot.get("durations", {}))
+            if old_d != self._density:
+                self.densityChanged.emit(self._density)
+            if old_r != self._reducedMotion:
+                self.reducedMotionChanged.emit(self._reducedMotion)
+            if old_m != self._materialMode:
+                self.materialModeChanged.emit(self._materialMode)
+            if restoreTheme:
+                if "theme" in snapshot:
+                    setTheme(snapshot["theme"], save=False)
+                if "accentColor" in snapshot:
+                    setThemeColor(snapshot["accentColor"], save=False)
+                if "fontFamilies" in snapshot:
+                    setFontFamilies(list(snapshot["fontFamilies"]), save=False)
+            self._notifyAll("restore")
+
+    def snapshotWidget(self, widget: QWidget) -> Optional[dict]:
+        """Capture sparse local overrides directly attached to widget (None if empty)."""
+        ov = self._localOverrides.get(widget)
+        if ov is None or ov.isEmpty():
+            return None
+        return {
+            "density": ov.density,
+            "reducedMotion": ov.reducedMotion,
+            "materialMode": ov.materialMode,
+            "colors": {
+                k: (QColor(v[0]) if v[0] is not None else None, QColor(v[1]) if v[1] is not None else None)
+                for k, v in ov.colors.items()
+            },
+            "metrics": dict(ov.metrics),
+            "durations": dict(ov.durations),
+        }
+
+    def restoreWidget(self, widget: QWidget, snapshot: Optional[dict]):
+        """Restore sparse local overrides directly attached to widget in one batch."""
+        if snapshot is None:
+            self.clearWidgetOverrides(widget)
+            return
+        with self.batchUpdate():
+            ov = self._ensureOverride(widget)
+            ov.density = snapshot.get("density")
+            ov.reducedMotion = snapshot.get("reducedMotion")
+            ov.materialMode = snapshot.get("materialMode")
+            ov.colors = {
+                k: (QColor(v[0]) if v[0] is not None else None, QColor(v[1]) if v[1] is not None else None)
+                for k, v in snapshot.get("colors", {}).items()
+            }
+            ov.metrics = dict(snapshot.get("metrics", {}))
+            ov.durations = dict(snapshot.get("durations", {}))
+            self._pruneOverrideIfEmpty(widget)
+            self._notifySubtree(widget, "restore")
 
     # ------------------------------------------------------------------
     # Local widget subtree overrides
@@ -774,7 +1025,7 @@ class DesignTokensManager(QObject):
             if ov.density == mode:
                 return
             ov.density = mode
-        self._notifySubtree(widget)
+        self._notifySubtree(widget, "density")
 
     def setWidgetReducedMotion(self, widget: QWidget, enabled: Optional[bool]):
         if enabled is None:
@@ -789,7 +1040,23 @@ class DesignTokensManager(QObject):
             if ov.reducedMotion == enabled:
                 return
             ov.reducedMotion = enabled
-        self._notifySubtree(widget)
+        self._notifySubtree(widget, "motion")
+
+    def setWidgetMaterialMode(self, widget: QWidget, mode: Optional[MaterialMode]):
+        if mode is not None and not isinstance(mode, MaterialMode):
+            raise TypeError(f"Expected MaterialMode or None, got {type(mode).__name__}")
+        if mode is None:
+            ov = self._localOverrides.get(widget)
+            if ov is None or ov.materialMode is None:
+                return
+            ov.materialMode = None
+            self._pruneOverrideIfEmpty(widget)
+        else:
+            ov = self._ensureOverride(widget)
+            if ov.materialMode == mode:
+                return
+            ov.materialMode = mode
+        self._notifySubtree(widget, "material")
 
     def setWidgetSemanticColor(self, widget: QWidget, token: SemanticColor, light=None, dark=None):
         if not isinstance(token, SemanticColor):
@@ -805,7 +1072,7 @@ class DesignTokensManager(QObject):
             light_c = _toQColor(light) if light is not None else None
             dark_c = _toQColor(dark) if dark is not None else None
             ov.colors[token] = (light_c, dark_c)
-        self._notifySubtree(widget)
+        self._notifySubtree(widget, "colors")
 
     def setWidgetMetric(self, widget: QWidget, name: str, value: Optional[int]):
         if value is None:
@@ -820,7 +1087,7 @@ class DesignTokensManager(QObject):
             if ov.metrics.get(name) == val:
                 return
             ov.metrics[name] = val
-        self._notifySubtree(widget)
+        self._notifySubtree(widget, "metrics")
 
     def setWidgetMotionDuration(self, widget: QWidget, token: MotionToken, durationMs: Optional[int]):
         if not isinstance(token, MotionToken):
@@ -837,13 +1104,13 @@ class DesignTokensManager(QObject):
             if ov.durations.get(token) == val:
                 return
             ov.durations[token] = val
-        self._notifySubtree(widget)
+        self._notifySubtree(widget, "motion")
 
     def clearWidgetOverrides(self, widget: QWidget):
         """Clear all local overrides on widget and notify its subtree to re-follow."""
         if widget in self._localOverrides:
             del self._localOverrides[widget]
-            self._notifySubtree(widget)
+            self._notifySubtree(widget, "reset")
 
     # ------------------------------------------------------------------
     # Resolution helpers
@@ -862,6 +1129,13 @@ class DesignTokensManager(QObject):
                 return ov.reducedMotion
         return self._reducedMotion
 
+    def resolveMaterialMode(self, widget: Optional[QWidget] = None) -> MaterialMode:
+        for cur in _ancestorChain(widget):
+            ov = self._localOverrides.get(cur)
+            if ov is not None and ov.materialMode is not None:
+                return ov.materialMode
+        return self._materialMode
+
     def resolveColor(self, token: SemanticColor, theme=Theme.AUTO, widget: Optional[QWidget] = None) -> QColor:
         dark = isDarkThemeMode(theme)
         idx = 1 if dark else 0
@@ -875,7 +1149,38 @@ class DesignTokensManager(QObject):
             candidate = self._colorOverrides[token][idx]
             if candidate is not None:
                 return QColor(candidate)
-        return _defaultSemanticColor(token, Theme.DARK if dark else Theme.LIGHT)
+        hc = self.resolveMaterialMode(widget) == MaterialMode.HIGH_CONTRAST
+        return _defaultSemanticColor(token, Theme.DARK if dark else Theme.LIGHT, highContrast=hc)
+
+    def colorSource(self, token: SemanticColor, theme=Theme.AUTO, widget: Optional[QWidget] = None) -> str:
+        """Return resolution source: 'widget', 'ancestor', 'global', or 'default'."""
+        dark = isDarkThemeMode(theme)
+        idx = 1 if dark else 0
+        for i, cur in enumerate(_ancestorChain(widget)):
+            ov = self._localOverrides.get(cur)
+            if ov is not None and token in ov.colors and ov.colors[token][idx] is not None:
+                return "widget" if i == 0 else "ancestor"
+        if token in self._colorOverrides and self._colorOverrides[token][idx] is not None:
+            return "global"
+        return "default"
+
+    def metricSource(self, name: str, widget: Optional[QWidget] = None) -> str:
+        for i, cur in enumerate(_ancestorChain(widget)):
+            ov = self._localOverrides.get(cur)
+            if ov is not None and name in ov.metrics:
+                return "widget" if i == 0 else "ancestor"
+        if name in self._metricOverrides:
+            return "global"
+        return "default"
+
+    def motionSource(self, token: MotionToken, widget: Optional[QWidget] = None) -> str:
+        for i, cur in enumerate(_ancestorChain(widget)):
+            ov = self._localOverrides.get(cur)
+            if ov is not None and token in ov.durations:
+                return "widget" if i == 0 else "ancestor"
+        if token in self._durationOverrides:
+            return "global"
+        return "default"
 
     def resolveMetric(self, name: str, widget: Optional[QWidget] = None, default=None):
         for cur in _ancestorChain(widget):
@@ -962,16 +1267,27 @@ class DesignTokensManager(QObject):
             pass
 
     def _onGlobalThemeChanged(self, _theme):
-        self._notifyAll()
+        self._notifyAll("theme")
 
     def _onGlobalThemeColorChanged(self, _color):
-        self._notifyAll()
+        self._notifyAll("themeColor")
 
-    def _notifyAll(self):
+    def _notifyAll(self, reason: str = "tokens"):
+        if self._batchDepth > 0:
+            self._pendingGlobalNotify = True
+            self._pendingReasons.add(reason)
+            return
+        self._emitCacheInvalidation(frozenset((reason,)), scope=None)
         self.tokensChanged.emit()
         self._dispatch(scope=None)
 
-    def _notifySubtree(self, scope: QWidget):
+    def _notifySubtree(self, scope: QWidget, reason: str = "tokens"):
+        if self._batchDepth > 0:
+            self._pendingReasons.add(reason)
+            if not self._pendingGlobalNotify and _isQtObjectValid(scope):
+                self._pendingScopes.append(weakref.ref(scope))
+            return
+        self._emitCacheInvalidation(frozenset((reason,)), scope=scope)
         self._dispatch(scope=scope)
 
     def _dispatch(self, scope: Optional[QWidget]):
@@ -1019,6 +1335,26 @@ def isReducedMotion() -> bool:
 
 def setReducedMotion(enabled: bool):
     designTokens.setReducedMotion(enabled)
+
+
+def materialMode() -> MaterialMode:
+    return designTokens.materialMode()
+
+
+def setMaterialMode(mode: MaterialMode):
+    designTokens.setMaterialMode(mode)
+
+
+def setWidgetMaterialMode(widget: QWidget, mode: Optional[MaterialMode]):
+    designTokens.setWidgetMaterialMode(widget, mode)
+
+
+def widgetMaterialMode(widget: Optional[QWidget] = None) -> MaterialMode:
+    return designTokens.resolveMaterialMode(widget)
+
+
+def batchTokenUpdates():
+    return designTokens.batchUpdate()
 
 
 def setSemanticColorOverride(token: SemanticColor, light=None, dark=None):
