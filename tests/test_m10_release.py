@@ -270,7 +270,11 @@ class TestM10VersionAndBuild(unittest.TestCase):
     def test_changelog_aligned_with_version(self):
         version = wheel_tool.read_static_version()
         changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertIn("## Unreleased", changelog)
+        # Dev branches keep an Unreleased section; released branches use the version heading.
+        self.assertTrue(
+            "## Unreleased" in changelog or wheel_tool.check_changelog_version(version),
+            "CHANGELOG.md 应包含 Unreleased 或当前版本条目",
+        )
         self.assertTrue(
             wheel_tool.check_changelog_version(version),
             f"CHANGELOG.md 缺少版本 {version} 条目",

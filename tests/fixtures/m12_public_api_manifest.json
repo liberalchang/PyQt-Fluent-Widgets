@@ -7,17 +7,17 @@
       "symbol": "image_utils"
     }
   ],
-  "packageVersion": "1.11.3.post1",
+  "packageVersion": "1.11.3.post2",
   "schemaVersion": 1,
   "summary": {
-    "baseExportsCount": 562,
+    "baseExportsCount": 564,
     "componentsAllCount": 474,
     "stabilityCounts": {
       "compat_alias": 120,
       "legacy_review": 12,
-      "public": 484
+      "public": 487
     },
-    "topLevelAllCount": 616,
+    "topLevelAllCount": 619,
     "vispyExportsCount": 53,
     "vispyPackageAllCount": 53
   },
@@ -79,7 +79,7 @@
     "AdaptiveLayoutMode": {
       "attribute": "AdaptiveLayoutMode",
       "kind": "enum",
-      "module": "qfluentwidgets.components.layout.adaptive_layout",
+      "module": "qfluentwidgets.components.layout._adaptive_layout.types",
       "name": "AdaptiveLayoutMode",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -88,16 +88,16 @@
     "AdaptivePanel": {
       "attribute": "AdaptivePanel",
       "kind": "class",
-      "module": "qfluentwidgets.components.layout.adaptive_layout",
+      "module": "qfluentwidgets.components.layout._adaptive_layout.panel",
       "name": "AdaptivePanel",
       "optional": null,
-      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, panelTitle: str = '面板', panelSide: str = 'right', breakpoints: Union[qfluentwidgets.components.layout._m5_utils.ResponsiveBreakpoints, Tuple[int, int], Sequence[int], NoneType] = None, compactMode: qfluentwidgets.components.layout.adaptive_layout.AdaptivePanelCompactMode = <AdaptivePanelCompactMode.DRAWER: 'drawer'>, mediumMode: qfluentwidgets.components.layout.adaptive_layout.AdaptivePanelMediumMode = <AdaptivePanelMediumMode.CONTRACT: 'contract'>, expandedPanelWidth: int = 320, mediumPanelWidth: int = 240, drawerWidth: int = 300)",
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, panelTitle: str = '面板', panelSide: str = 'right', breakpoints: Union[qfluentwidgets.components.layout._m5_utils.ResponsiveBreakpoints, Tuple[int, int], Sequence[int], NoneType] = None, compactMode: qfluentwidgets.components.layout._adaptive_layout.types.AdaptivePanelCompactMode = <AdaptivePanelCompactMode.DRAWER: 'drawer'>, mediumMode: qfluentwidgets.components.layout._adaptive_layout.types.AdaptivePanelMediumMode = <AdaptivePanelMediumMode.CONTRACT: 'contract'>, expandedPanelWidth: int = 320, mediumPanelWidth: int = 240, drawerWidth: int = 300)",
       "stability": "public"
     },
     "AdaptivePanelCompactMode": {
       "attribute": "AdaptivePanelCompactMode",
       "kind": "enum",
-      "module": "qfluentwidgets.components.layout.adaptive_layout",
+      "module": "qfluentwidgets.components.layout._adaptive_layout.types",
       "name": "AdaptivePanelCompactMode",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -106,7 +106,7 @@
     "AdaptivePanelMediumMode": {
       "attribute": "AdaptivePanelMediumMode",
       "kind": "enum",
-      "module": "qfluentwidgets.components.layout.adaptive_layout",
+      "module": "qfluentwidgets.components.layout._adaptive_layout.types",
       "name": "AdaptivePanelMediumMode",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -115,7 +115,7 @@
     "AdaptivePanelMode": {
       "attribute": "AdaptivePanelMode",
       "kind": "enum",
-      "module": "qfluentwidgets.components.layout.adaptive_layout",
+      "module": "qfluentwidgets.components.layout._adaptive_layout.types",
       "name": "AdaptivePanelMode",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -637,7 +637,7 @@
     "CommandButton": {
       "attribute": "CommandButton",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.command_bar",
+      "module": "qfluentwidgets.components.widgets._command_bar.widgets",
       "name": "CommandButton",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
@@ -790,16 +790,16 @@
     "DataColumn": {
       "attribute": "DataColumn",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.types",
       "name": "DataColumn",
       "optional": null,
-      "signature": "(self, key: str, title: str = '', columnType: qfluentwidgets.components.widgets.data_grid.DataColumnType = <DataColumnType.TEXT: 'text'>, width: Optional[int] = None, minWidth: int = 60, sortable: bool = True, filterable: bool = True, editable: bool = False, visible: bool = True, alignment: Optional[PySide6.QtCore.Qt.AlignmentFlag] = None, decimals: Optional[int] = None, unit: str = '', dateFormat: str = '%Y-%m-%d %H:%M', minimum: Optional[float] = None, maximum: Optional[float] = None, step: float = 1.0, formatter: Optional[Callable[[Any, dict], str]] = None, parser: Optional[Callable[[Any, dict], Any]] = None, validator: Optional[Callable[[Any, dict], Any]] = None, sortKey: Optional[Callable[[dict], Any]] = None, statusMap: Dict[Any, str] = <factory>, statusLevelMap: Dict[Any, Union[qfluentwidgets.components.widgets.status_badge.StatusLevel, str]] = <factory>, delegate: Optional[PySide6.QtWidgets.QAbstractItemDelegate] = None, tooltip: Optional[Callable[[Any, dict], str]] = None, headerTooltip: str = '', stretch: bool = False) -> None",
+      "signature": "(self, key: str, title: str = '', columnType: qfluentwidgets.components.widgets._data_grid.types.DataColumnType = <DataColumnType.TEXT: 'text'>, width: Optional[int] = None, minWidth: int = 60, sortable: bool = True, filterable: bool = True, editable: bool = False, visible: bool = True, alignment: Optional[PySide6.QtCore.Qt.AlignmentFlag] = None, decimals: Optional[int] = None, unit: str = '', dateFormat: str = '%Y-%m-%d %H:%M', minimum: Optional[float] = None, maximum: Optional[float] = None, step: float = 1.0, formatter: Optional[Callable[[Any, dict], str]] = None, parser: Optional[Callable[[Any, dict], Any]] = None, validator: Optional[Callable[[Any, dict], Any]] = None, sortKey: Optional[Callable[[dict], Any]] = None, statusMap: Dict[Any, str] = <factory>, statusLevelMap: Dict[Any, Union[qfluentwidgets.components.widgets.status_badge.StatusLevel, str]] = <factory>, delegate: Optional[PySide6.QtWidgets.QAbstractItemDelegate] = None, tooltip: Optional[Callable[[Any, dict], str]] = None, headerTooltip: str = '', stretch: bool = False) -> None",
       "stability": "public"
     },
     "DataColumnType": {
       "attribute": "DataColumnType",
       "kind": "enum",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.types",
       "name": "DataColumnType",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -808,7 +808,7 @@
     "DataGridDateDelegate": {
       "attribute": "DataGridDateDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.delegates",
       "name": "DataGridDateDelegate",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget)",
@@ -817,7 +817,7 @@
     "DataGridDelegateBase": {
       "attribute": "DataGridDelegateBase",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.delegates",
       "name": "DataGridDelegateBase",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget)",
@@ -826,7 +826,7 @@
     "DataGridNumberDelegate": {
       "attribute": "DataGridNumberDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.delegates",
       "name": "DataGridNumberDelegate",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget)",
@@ -835,7 +835,7 @@
     "DataGridStatusDelegate": {
       "attribute": "DataGridStatusDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.delegates",
       "name": "DataGridStatusDelegate",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget)",
@@ -844,7 +844,7 @@
     "DataGridTextDelegate": {
       "attribute": "DataGridTextDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.delegates",
       "name": "DataGridTextDelegate",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget)",
@@ -979,7 +979,7 @@
     "DockPosition": {
       "attribute": "DockPosition",
       "kind": "enum",
-      "module": "qfluentwidgets.components.widgets.command_bar",
+      "module": "qfluentwidgets.components.widgets._command_bar.widgets",
       "name": "DockPosition",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -1234,22 +1234,22 @@
       "module": "qfluentwidgets.components.widgets.data_grid",
       "name": "FluentDataGrid",
       "optional": null,
-      "signature": "(self, columns: Optional[Sequence[qfluentwidgets.components.widgets.data_grid.DataColumn]] = None, records: Optional[Sequence[dict]] = None, *, checkable: bool = True, editable: bool = True, idField: Optional[str] = None, showToolbar: bool = True, showFooter: bool = True, emptyTitle: str = '暂无数据', emptyDescription: str = '当前列表为空，可先新增或导入记录。', noResultsTitle: str = '未找到匹配结果', noResultsDescription: str = '请调整筛选关键词或清除筛选条件。', parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "signature": "(self, columns: Optional[Sequence[qfluentwidgets.components.widgets._data_grid.types.DataColumn]] = None, records: Optional[Sequence[dict]] = None, *, checkable: bool = True, editable: bool = True, idField: Optional[str] = None, showToolbar: bool = True, showFooter: bool = True, emptyTitle: str = '暂无数据', emptyDescription: str = '当前列表为空，可先新增或导入记录。', noResultsTitle: str = '未找到匹配结果', noResultsDescription: str = '请调整筛选关键词或清除筛选条件。', parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "FluentDataGridModel": {
       "attribute": "FluentDataGridModel",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.model",
       "name": "FluentDataGridModel",
       "optional": null,
-      "signature": "(self, columns: Optional[Sequence[qfluentwidgets.components.widgets.data_grid.DataColumn]] = None, records: Optional[Sequence[dict]] = None, *, checkable: bool = True, idField: Optional[str] = None, editable: bool = True, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "signature": "(self, columns: Optional[Sequence[qfluentwidgets.components.widgets._data_grid.types.DataColumn]] = None, records: Optional[Sequence[dict]] = None, *, checkable: bool = True, idField: Optional[str] = None, editable: bool = True, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "FluentDataGridProxyModel": {
       "attribute": "FluentDataGridProxyModel",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.data_grid",
+      "module": "qfluentwidgets.components.widgets._data_grid.proxy",
       "name": "FluentDataGridProxyModel",
       "optional": null,
       "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
@@ -1681,7 +1681,7 @@
     "IndicatorMenuItemDelegate": {
       "attribute": "IndicatorMenuItemDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.menu",
+      "module": "qfluentwidgets.components.widgets._menu.delegates",
       "name": "IndicatorMenuItemDelegate",
       "optional": null,
       "signature": "(self, parent=None)",
@@ -2017,7 +2017,7 @@
       "module": "qfluentwidgets.components.vispy.measure_tool",
       "name": "MeasureTool",
       "optional": "numpy",
-      "signature": "(self, scene_view: Optional[qfluentwidgets.components.vispy.scene_view.VispySceneView] = None, *, unit: str = '', parent=None)",
+      "signature": "(self, scene_view: Optional[qfluentwidgets.components.vispy.scene_view.VispySceneView] = None, *, unit: str = '', unit_scale: float = 1.0, unit_source: str = '', pick_mode: Union[qfluentwidgets.components.vispy.surface_picker.PickMode, str] = <PickMode.PLANE: 'plane'>, measurement_mode: str = 'distance', coplanarity_tol: float = 0.001, parent=None)",
       "stability": "public"
     },
     "MeasurementPoint": {
@@ -2026,7 +2026,7 @@
       "module": "qfluentwidgets.components.vispy.measure_tool",
       "name": "MeasurementPoint",
       "optional": "numpy",
-      "signature": "(self, index: int, position: Tuple[float, float, float]) -> None",
+      "signature": "(self, index: int, position: Tuple[float, float, float], layer_id: str = '', primitive_index: int = -1, raw_point_index: Optional[int] = None, normal: Optional[Tuple[float, float, float]] = None, precision: str = '', approximate: bool = False) -> None",
       "stability": "public"
     },
     "MeasurementSegment": {
@@ -2041,16 +2041,16 @@
     "MenuAnimationManager": {
       "attribute": "MenuAnimationManager",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.menu",
+      "module": "qfluentwidgets.components.widgets._menu.animation",
       "name": "MenuAnimationManager",
       "optional": null,
-      "signature": "(self, menu: qfluentwidgets.components.widgets.menu.RoundMenu)",
+      "signature": "(self, menu)",
       "stability": "public"
     },
     "MenuAnimationType": {
       "attribute": "MenuAnimationType",
       "kind": "enum",
-      "module": "qfluentwidgets.components.widgets.menu",
+      "module": "qfluentwidgets.components.widgets._menu.state",
       "name": "MenuAnimationType",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -2077,7 +2077,7 @@
     "MenuIndicatorType": {
       "attribute": "MenuIndicatorType",
       "kind": "enum",
-      "module": "qfluentwidgets.components.widgets.menu",
+      "module": "qfluentwidgets.components.widgets._menu.state",
       "name": "MenuIndicatorType",
       "optional": null,
       "signature": "(self, *args, **kwds)",
@@ -2086,7 +2086,7 @@
     "MenuItemDelegate": {
       "attribute": "MenuItemDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.menu",
+      "module": "qfluentwidgets.components.widgets._menu.delegates",
       "name": "MenuItemDelegate",
       "optional": null,
       "signature": "(self, parent=None)",
@@ -3004,7 +3004,7 @@
     "ShortcutMenuItemDelegate": {
       "attribute": "ShortcutMenuItemDelegate",
       "kind": "class",
-      "module": "qfluentwidgets.components.widgets.menu",
+      "module": "qfluentwidgets.components.widgets._menu.delegates",
       "name": "ShortcutMenuItemDelegate",
       "optional": null,
       "signature": "(self, parent=None)",
@@ -3964,6 +3964,15 @@
       "signature": null,
       "stability": "compat_alias"
     },
+    "applyNativeWindowFrameTheme": {
+      "attribute": "applyNativeWindowFrameTheme",
+      "kind": "function",
+      "module": "qfluentwidgets.common.theme_a11y",
+      "name": "applyNativeWindowFrameTheme",
+      "optional": null,
+      "signature": "(target, isDark: Optional[bool] = None) -> bool",
+      "stability": "public"
+    },
     "applyThemeColor": {
       "attribute": "applyThemeColor",
       "kind": "function",
@@ -4619,6 +4628,15 @@
       "name": "initialize_vispy",
       "optional": "numpy",
       "signature": "()",
+      "stability": "public"
+    },
+    "installNativeWindowFrameSync": {
+      "attribute": "installNativeWindowFrameSync",
+      "kind": "function",
+      "module": "qfluentwidgets.common.theme_a11y",
+      "name": "installNativeWindowFrameSync",
+      "optional": null,
+      "signature": "(app: Optional[PySide6.QtWidgets.QApplication] = None) -> bool",
       "stability": "public"
     },
     "isDarkTheme": {
@@ -5367,6 +5385,15 @@
       "optional": null,
       "signature": null,
       "stability": "compat_alias"
+    },
+    "syncNativeWindowFrames": {
+      "attribute": "syncNativeWindowFrames",
+      "kind": "function",
+      "module": "qfluentwidgets.common.theme_a11y",
+      "name": "syncNativeWindowFrames",
+      "optional": null,
+      "signature": "(app: Optional[PySide6.QtWidgets.QApplication] = None, *, isDark: Optional[bool] = None) -> int",
+      "stability": "public"
     },
     "tab_view": {
       "attribute": "",

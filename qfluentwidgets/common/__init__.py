@@ -48,3 +48,8 @@ from .theme_a11y import (  # noqa: F401
     installNativeWindowFrameSync,
     syncNativeWindowFrames,
 )
+
+try:
+    del theme_a11y  # keep the submodule object out of wildcard top-level exports
+except NameError:
+    pass
