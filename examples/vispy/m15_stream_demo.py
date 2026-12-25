@@ -116,7 +116,7 @@ class M15StreamDemoWindow(QWidget):
         self.btnToggleFrustum.setText(f"视锥裁剪: {'开' if self._frustum_enabled else '关'}")
 
     def _on_first_frame(self, job_id: str, layer_id: str, elapsed_ms: float) -> None:
-        self.statusLabel.setText(f"首帧就绪 ({elapsed_ms:.1f} ms) · {job_id} / {layer_id}")
+        self.statusLabel.setText(f"首块数据到达 ({elapsed_ms:.1f} ms，非已呈现帧) · {job_id} / {layer_id}")
 
     def _on_progress(self, job_id: str, loaded: int, total: int, fraction: float) -> None:
         stats = self.sceneView.get_stream_stats()
@@ -132,7 +132,7 @@ class M15StreamDemoWindow(QWidget):
         rel_mib = metrics.gpu_released_bytes / (1024.0 * 1024.0)
         self.statusLabel.setText(
             f"完成 {job_id} · {metrics.loaded_point_count:,} 点 · "
-            f"首帧 {metrics.first_frame_ms or 0:.1f} ms · 总耗时 {metrics.ready_ms or 0:.1f} ms · "
+            f"首块 {metrics.first_chunk_ms or metrics.first_frame_ms or 0:.1f} ms · 总耗时 {metrics.ready_ms or 0:.1f} ms · "
             f"GPU {gpu_mib:.1f} MiB (已释放 {rel_mib:.1f} MiB)"
         )
 
