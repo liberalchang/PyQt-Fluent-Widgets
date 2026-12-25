@@ -66,8 +66,8 @@ def density_sidebar_metrics() -> Dict[str, int]:
             "tilePadX": 8,
             "rowHeight": 32,
             "rowPadX": 10,
-            "fontPt": 9,
-            "badgeFontPt": 8,
+            "fontPx": 13,
+            "badgeFontPx": 11,
             "sectionGap": 6,
             "panelMargin": 8,
         }
@@ -78,8 +78,8 @@ def density_sidebar_metrics() -> Dict[str, int]:
             "tilePadX": 12,
             "rowHeight": 42,
             "rowPadX": 12,
-            "fontPt": 10,
-            "badgeFontPt": 9,
+            "fontPx": 14,
+            "badgeFontPx": 12,
             "sectionGap": 10,
             "panelMargin": 12,
         }
@@ -90,8 +90,8 @@ def density_sidebar_metrics() -> Dict[str, int]:
         "tilePadX": 10,
         "rowHeight": 36,
         "rowPadX": 11,
-        "fontPt": 10,
-        "badgeFontPt": 8,
+        "fontPx": 14,
+        "badgeFontPx": 11,
         "sectionGap": 8,
         "panelMargin": 10,
     }
@@ -166,16 +166,16 @@ class CategoryTileButton(QAbstractButton):
 
     def _sync_metrics(self) -> None:
         m = density_sidebar_metrics()
-        f = getFont(m["fontPt"])
+        f = getFont(m["fontPx"])
         self.setFont(f)
         self.setFixedHeight(max(m["tileHeight"], QFontMetrics(f).height() + 10))
 
     def requiredWidth(self) -> int:
         m = density_sidebar_metrics()
-        f = getFont(m["fontPt"])
+        f = getFont(m["fontPx"])
         f.setBold(True)
         fm = QFontMetrics(f)
-        cf = getFont(m["badgeFontPt"])
+        cf = getFont(m["badgeFontPx"])
         cfm = QFontMetrics(cf)
         dot_space = 12
         gap = 6
@@ -273,7 +273,7 @@ class CategoryTileButton(QAbstractButton):
             text_left += dot_r * 2 + 6
 
         # Count label on right
-        count_font = getFont(m["badgeFontPt"])
+        count_font = getFont(m["badgeFontPx"])
         if checked:
             count_font.setBold(True)
         cfm = QFontMetrics(count_font)
@@ -291,7 +291,7 @@ class CategoryTileButton(QAbstractButton):
         painter.drawText(count_rect, int(Qt.AlignRight | Qt.AlignVCenter), count_str)
 
         # Category label (elided cleanly)
-        label_font = getFont(m["fontPt"])
+        label_font = getFont(m["fontPx"])
         label_font.setBold(checked)
         painter.setFont(label_font)
         if checked:
@@ -480,7 +480,7 @@ class EntryItemDelegate(QStyledItemDelegate):
 
     def sizeHint(self, option: QStyleOptionViewItem, index) -> QSize:
         m = density_sidebar_metrics()
-        f = getFont(m["fontPt"])
+        f = getFont(m["fontPx"])
         h = max(m["rowHeight"], QFontMetrics(f).height() + 12)
         return QSize(option.rect.width(), h)
 
@@ -526,7 +526,7 @@ class EntryItemDelegate(QStyledItemDelegate):
         badge_text = ORIGIN_LABELS.get(origin, "二开")
         badge_bg, badge_fg, badge_border = origin_badge_colors(origin, widget)
 
-        badge_font = getFont(m["badgeFontPt"])
+        badge_font = getFont(m["badgeFontPx"])
         bfm = QFontMetrics(badge_font)
         badge_pad_x = 6
         badge_w = bfm.horizontalAdvance(badge_text) + badge_pad_x * 2
@@ -550,7 +550,7 @@ class EntryItemDelegate(QStyledItemDelegate):
         kind = str(index.data(ROLE_KIND) or "")
         is_composite = bool(index.data(ROLE_IS_COMPOSITE)) or kind == "composite"
         if is_composite and right_edge - row_rect.left() > 140:
-            comp_font = getFont(m["badgeFontPt"])
+            comp_font = getFont(m["badgeFontPx"])
             cfm = QFontMetrics(comp_font)
             comp_text = "组合页"
             comp_w = cfm.horizontalAdvance(comp_text) + 2
@@ -564,7 +564,7 @@ class EntryItemDelegate(QStyledItemDelegate):
         display_name = str(index.data(ROLE_DISPLAY_NAME) or index.data(Qt.DisplayRole) or "")
         text_left = row_rect.left() + m["rowPadX"] + 2.0
         name_w = max(24.0, right_edge - text_left)
-        name_font = getFont(m["fontPt"])
+        name_font = getFont(m["fontPx"])
         if selected:
             name_font.setBold(True)
         painter.setFont(name_font)
@@ -591,7 +591,7 @@ class EntryListWidget(QListWidget):
         self.setObjectName("GalleryEntryList")
         self.setUniformItemSizes(True)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.setVerticalScrollMode(QAbstractItemView.ScrollPerPixel)
+        self.setVerticalScrollMode(QAbstractItemView.ScrollPerItem)
         self.setMouseTracking(True)
         self.setFrameShape(QListWidget.NoFrame)
         self.setSpacing(1)

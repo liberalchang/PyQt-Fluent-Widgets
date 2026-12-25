@@ -1345,6 +1345,8 @@ class LiberGalleryWindow(QWidget):
             f"#GalleryParamBar QScrollBar::add-line:horizontal, #GalleryParamBar QScrollBar::sub-line:horizontal {{ width: 0px; background: transparent; border: none; }}"
             f"#GalleryParamBar QScrollBar::add-page:horizontal, #GalleryParamBar QScrollBar::sub-page:horizontal {{ background: transparent; }}"
             f"#GalleryWorkspace {{ background-color: {bg}; }}"
+            f"#GalleryPreviewStage #GalleryNumberEditor:enabled {{ color: {fg}; }}"
+            f"#GalleryPreviewStage #GalleryCardCaption {{ color: {sec}; }}"
             f"#GalleryPreviewStage {{ background-color: {surface}; border: 1px solid {border}; border-radius: {radius}px; }}"
             f"#LiberGalleryWindow QLabel {{ color: {fg}; background: transparent; }}"
             f"#GalleryBrandSubtitle, #GalleryBreadcrumbSep, #GalleryParentHint {{ color: {sec}; background: transparent; }}"
@@ -1366,17 +1368,17 @@ class LiberGalleryWindow(QWidget):
         bf = getFont(15)
         bf.setBold(True)
         self.brandLabel.setFont(bf)
-        self.brandSubtitle.setFont(getFont(10))
+        self.brandSubtitle.setFont(getFont(12))
 
         tf = getFont(18)
         tf.setBold(True)
         self.entryTitleLabel.setFont(tf)
         self.entrySummaryLabel.setStyleSheet(f"color: {sec}; background: transparent;")
-        bc_f = getFont(10)
+        bc_f = getFont(13)
         self.breadcrumbCategoryBtn.setFont(bc_f)
         self.breadcrumbSepLabel.setFont(bc_f)
         self.breadcrumbItemLabel.setFont(bc_f)
-        self.parentOriginLabel.setFont(getFont(9))
+        self.parentOriginLabel.setFont(getFont(12))
 
         self.paramBar.setFixedHeight(max(48, self._paramInner.sizeHint().height()))
         self.sidebar.refreshTheme()

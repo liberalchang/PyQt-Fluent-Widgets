@@ -102,7 +102,8 @@ def _wrap_card(title: str, subtitle: str = "", parent: Optional[QWidget] = None)
     if subtitle:
         sub = QLabel(subtitle, card)
         sub.setWordWrap(True)
-        sub.setStyleSheet("color: gray; font-size: 12px; background: transparent;")
+        sub.setObjectName("GalleryCardCaption")
+        sub.setStyleSheet("font-size: 13px; background: transparent;")
         card_lay.addWidget(sub)
 
     lay.addWidget(card)
@@ -131,6 +132,8 @@ def _preview_number_box(parent=None) -> QWidget:
     row = QHBoxLayout()
     box = NumberBox(outer, value=42, minimum=0, maximum=200, step=2, decimals=0)
     dec_box = NumberBox(outer, value=3.14, minimum=-10, maximum=10, step=0.25, decimals=2)
+    for editor in (box.lineEdit(), dec_box.lineEdit()):
+        editor.setObjectName("GalleryNumberEditor")
     status = QLabel("当前值：42 / 3.14", outer)
     box.valueChanged.connect(lambda v: status.setText(f"当前值：{v:g} / {dec_box.value():.2f}"))
     dec_box.valueChanged.connect(lambda v: status.setText(f"当前值：{box.value():g} / {v:.2f}"))

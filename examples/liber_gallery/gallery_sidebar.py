@@ -536,14 +536,14 @@ class GallerySidebar(QWidget):
             f"#GallerySidebar QScrollBar::add-page:vertical, #GallerySidebar QScrollBar::sub-page:vertical {{ background: transparent; }}"
         )
 
-        cf = getFont(m["badgeFontPt"] + 1)
+        cf = getFont(m["badgeFontPx"] + 1)
         cf.setBold(True)
         self.categoryCaptionLabel.setFont(cf)
         self.listHeaderLabel.setFont(cf)
-        self.listOriginHint.setFont(getFont(m["badgeFontPt"]))
-        self.activeFilterLabel.setFont(getFont(m["badgeFontPt"]))
+        self.listOriginHint.setFont(getFont(m["badgeFontPx"]))
+        self.activeFilterLabel.setFont(getFont(m["badgeFontPx"]))
         self.activeFilterLabel.setStyleSheet(f"color: {sec}; background: transparent;")
-        self.listEmptyLabel.setFont(getFont(m["fontPt"]))
+        self.listEmptyLabel.setFont(getFont(m["fontPx"]))
 
         self.categoryGrid.refreshTheme()
         self.entryList.refreshTheme()
