@@ -372,7 +372,7 @@ class FluentDataGridModel(QAbstractTableModel):
                 return False, None, err
         else:
             coerced = raw_value
-            if isinstance(old_val, Enum) and not isinstance(raw_val, Enum):
+            if isinstance(old_val, Enum) and not isinstance(raw_value, Enum):
                 matched = None
                 for member in type(old_val):
                     if raw_value in (member.name, member.value, str(member.value)):

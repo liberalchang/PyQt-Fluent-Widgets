@@ -103,12 +103,16 @@ class CommandBar(QFrame):
         self._applyDesignTokens()
 
     def changeEvent(self, e):
+        if not isQtValid(self):
+            return
         super().changeEvent(e)
         if e.type() == QEvent.ParentChange:
             if hasattr(self, '_text') or hasattr(self, 'moreButton'):
                 self._applyDesignTokens()
 
     def _applyDesignTokens(self):
+        if not isQtValid(self):
+            return
         if not self._hasExplicitSpacing:
             self._spacing = designMetric("commandSpacing", widget=self, default=4)
         if not self._hasExplicitIconSize:
@@ -984,6 +988,7 @@ class CommandBar(QFrame):
             return
 
         self._openMoreMenuRef = weakref.ref(menu)
+        menu_ref = weakref.ref(menu)
         more_ref = weakref.ref(self.moreButton)
 
         def _onClosed():
@@ -992,8 +997,9 @@ class CommandBar(QFrame):
                 cur = QApplication.focusWidget()
                 if cur is None:
                     btn.setFocus(Qt.OtherFocusReason)
-            if isQtValid(menu):
-                menu.deleteLater()
+            m = menu_ref()
+            if m is not None and isQtValid(m):
+                m.deleteLater()
 
         menu.closedSignal.connect(_onClosed)
 
@@ -1056,16 +1062,21 @@ class CommandViewBar(CommandBar):
             return
 
         self._openMoreMenuRef = weakref.ref(menu)
+        menu_ref = weakref.ref(menu)
 
         # adjust the shape of view
         view = self.parent()  # type: CommandBarView
-        view.setMenuVisible(True)
+        view_ref = weakref.ref(view) if view is not None else None
+        if view is not None:
+            view.setMenuVisible(True)
 
         def _onClosed():
-            if isQtValid(view):
-                view.setMenuVisible(False)
-            if isQtValid(menu):
-                menu.deleteLater()
+            v = view_ref() if view_ref is not None else None
+            if v is not None and isQtValid(v):
+                v.setMenuVisible(False)
+            m = menu_ref()
+            if m is not None and isQtValid(m):
+                m.deleteLater()
 
         menu.closedSignal.connect(_onClosed)
         menu.setDropDown(self.isMenuDropDown(), menu.view.width() > view.width()+5)
@@ -1217,20 +1228,24 @@ class CommandBarView(FlyoutViewBase):
 
     def paintEvent(self, e):
         painter = QPainter(self)
-        painter.setRenderHints(QPainter.Antialiasing)
+        try:
+            painter.setRenderHints(QPainter.Antialiasing)
 
-        radius = designMetric("overlayRadius", widget=self, default=8)
-        path = QPainterPath()
-        path.setFillRule(Qt.WindingFill)
-        path.addRoundedRect(QRectF(self.rect().adjusted(1, 1, -1, -1)), radius, radius)
+            radius = designMetric("overlayRadius", widget=self, default=8)
+            path = QPainterPath()
+            path.setFillRule(Qt.WindingFill)
+            path.addRoundedRect(QRectF(self.rect().adjusted(1, 1, -1, -1)), radius, radius)
 
-        if self._isMenuVisible:
-            y = self.height() - 10 if self.bar.isMenuDropDown() else 1
-            path.addRect(1, y, self.width() - 2, 9)
+            if self._isMenuVisible:
+                y = self.height() - 10 if self.bar.isMenuDropDown() else 1
+                path.addRect(1, y, self.width() - 2, 9)
 
-        painter.setBrush(semanticColor(SemanticColor.BG_ELEVATED, widget=self))
-        painter.setPen(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
-        painter.drawPath(path.simplified())
+            painter.setBrush(semanticColor(SemanticColor.BG_ELEVATED, widget=self))
+            painter.setPen(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
+            painter.drawPath(path.simplified())
+        finally:
+            if painter.isActive():
+                painter.end()
 
 
 class VerticalCommandBar(CommandBar):
