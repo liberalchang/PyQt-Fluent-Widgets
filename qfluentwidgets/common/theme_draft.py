@@ -25,11 +25,15 @@ from .design_tokens import (
     MaterialMode,
     MotionToken,
     SemanticColor,
+    _defaultSemanticColor,
     designTokens,
 )
 from .font import setFontFamilies
 
 SCHEMA_VERSION = 1
+
+# Exact fields persisted by qconfig's save path (saveConfig=True).
+BASIC_CONFIG_FIELDS = frozenset({"baseTheme", "accentColor", "fontFamilies"})
 
 _KNOWN_TOP_FIELDS = frozenset(
     {
@@ -128,6 +132,40 @@ class DraftDiffItem:
     label: str
     before: str
     after: str
+
+
+@dataclass(frozen=True)
+class DraftPatch:
+    """Explicit additions/updates and explicit removals between a baseline and target draft."""
+
+    removedColorSlots: Tuple[Tuple[str, str], ...] = ()  # ((TOKEN_NAME, 'light'|'dark'), ...)
+    removedMetrics: Tuple[str, ...] = ()
+    removedMotion: Tuple[str, ...] = ()
+
+    @property
+    def hasRemovals(self) -> bool:
+        return bool(self.removedColorSlots or self.removedMetrics or self.removedMotion)
+
+
+@dataclass(frozen=True)
+class DraftConflict:
+    """Three-way conflict when both external state and user draft modified the same setting."""
+
+    path: str
+    label: str
+    openedValue: str
+    externalValue: str
+    draftValue: str
+
+
+@dataclass(frozen=True)
+class ApplyResult:
+    """Detailed outcome of applying a draft globally."""
+
+    applied: bool
+    issues: List[ValidationIssue]
+    configSaved: bool = False
+    configError: Optional[str] = None
 
 
 @dataclass
@@ -626,11 +664,261 @@ def diff_drafts(before: ThemeDraft, after: ThemeDraft) -> List[DraftDiffItem]:
     return diffs
 
 
-def apply_draft_to_widget(widget: QWidget, draft: ThemeDraft, *, replace: bool = True) -> List[ValidationIssue]:
+def build_draft_patch(before: ThemeDraft, after: ThemeDraft) -> DraftPatch:
+    """Compute explicit slot-level removals required to transform `before` into `after`."""
+    removed_color_slots: List[Tuple[str, str]] = []
+    for key, b_pair in sorted(before.colors.items()):
+        if not isinstance(b_pair, dict):
+            continue
+        a_pair = after.colors.get(key, {}) if isinstance(after.colors.get(key), dict) else {}
+        for slot in ("light", "dark"):
+            b_val = b_pair.get(slot)
+            a_val = a_pair.get(slot)
+            if b_val and not a_val:
+                removed_color_slots.append((key, slot))
+    removed_metrics = tuple(sorted(k for k in before.metrics.keys() if k not in after.metrics))
+    removed_motion = tuple(sorted(k for k in before.motionMs.keys() if k not in after.motionMs))
+    return DraftPatch(
+        removedColorSlots=tuple(removed_color_slots),
+        removedMetrics=removed_metrics,
+        removedMotion=removed_motion,
+    )
+
+
+def merge_drafts(base: ThemeDraft, incoming: ThemeDraft) -> ThemeDraft:
+    """Merge only fields and color slots explicitly present in `incoming` into `base`.
+
+    Absent (None) scalar fields and missing color/metric/motion keys in `incoming`
+    are preserved from `base` and are NOT treated as deletions.
+    """
+    merged = base.copy()
+    if incoming.name:
+        merged.name = incoming.name
+    for attr in ("baseTheme", "accentColor", "density", "reducedMotion", "materialMode", "fontFamilies"):
+        val = getattr(incoming, attr)
+        if val is not None:
+            setattr(merged, attr, deepcopy(val))
+    for tok_name, pair in incoming.colors.items():
+        if not isinstance(pair, dict):
+            continue
+        dest = merged.colors.setdefault(tok_name, {})
+        for slot in ("light", "dark"):
+            if slot in pair and pair[slot] is not None and str(pair[slot]).strip() != "":
+                dest[slot] = str(pair[slot])
+        if not dest:
+            merged.colors.pop(tok_name, None)
+    for k, v in incoming.metrics.items():
+        merged.metrics[k] = int(v)
+    for k, v in incoming.motionMs.items():
+        merged.motionMs[k] = int(v)
+    return merged
+
+
+def _fmt_diff_value(v: Any) -> str:
+    if v is None:
+        return "(跟随默认)"
+    if isinstance(v, bool):
+        return "开启" if v else "关闭"
+    if isinstance(v, list):
+        return ", ".join(str(x) for x in v)
+    return str(v)
+
+
+def _iter_draft_paths(d: ThemeDraft) -> Dict[str, Tuple[str, Any]]:
+    """Flatten a draft into comparable path -> (human label, raw value)."""
+    out: Dict[str, Tuple[str, Any]] = {
+        "baseTheme": ("外观模式", d.baseTheme),
+        "accentColor": ("主题色", d.accentColor),
+        "density": ("界面密度", d.density),
+        "reducedMotion": ("减少动效", d.reducedMotion),
+        "materialMode": ("窗口材质", d.materialMode),
+        "fontFamilies": ("字体栈", list(d.fontFamilies) if d.fontFamilies is not None else None),
+    }
+    for tok in SemanticColor:
+        pair = d.colors.get(tok.name, {})
+        for slot, slot_label in (("light", "浅色"), ("dark", "深色")):
+            out[f"colors.{tok.name}.{slot}"] = (f"颜色 {tok.name} ({slot_label})", pair.get(slot))
+    all_metrics = set(d.metrics.keys())
+    for k in sorted(all_metrics):
+        out[f"metrics.{k}"] = (f"尺寸 {k}", d.metrics.get(k))
+    all_motion = set(d.motionMs.keys())
+    for k in sorted(all_motion):
+        out[f"motionMs.{k}"] = (f"动效 {k} (ms)", d.motionMs.get(k))
+    return out
+
+
+def _get_draft_value(d: ThemeDraft, path: str) -> Any:
+    if path in ("baseTheme", "accentColor", "density", "reducedMotion", "materialMode"):
+        return getattr(d, path)
+    if path == "fontFamilies":
+        return list(d.fontFamilies) if d.fontFamilies is not None else None
+    if path.startswith("colors."):
+        _, tok_name, slot = path.split(".", 2)
+        return d.colors.get(tok_name, {}).get(slot)
+    if path.startswith("metrics."):
+        return d.metrics.get(path.split(".", 1)[1])
+    if path.startswith("motionMs."):
+        return d.motionMs.get(path.split(".", 1)[1])
+    return None
+
+
+def _set_draft_value(d: ThemeDraft, path: str, value: Any) -> None:
+    if path in ("baseTheme", "accentColor", "density", "reducedMotion", "materialMode"):
+        setattr(d, path, value)
+        return
+    if path == "fontFamilies":
+        d.fontFamilies = list(value) if value is not None else None
+        return
+    if path.startswith("colors."):
+        _, tok_name, slot = path.split(".", 2)
+        if value is None or value == "":
+            if tok_name in d.colors:
+                d.colors[tok_name].pop(slot, None)
+                if not d.colors[tok_name]:
+                    d.colors.pop(tok_name, None)
+        else:
+            d.colors.setdefault(tok_name, {})[slot] = str(value)
+        return
+    if path.startswith("metrics."):
+        k = path.split(".", 1)[1]
+        if value is None:
+            d.metrics.pop(k, None)
+        else:
+            d.metrics[k] = int(value)
+        return
+    if path.startswith("motionMs."):
+        k = path.split(".", 1)[1]
+        if value is None:
+            d.motionMs.pop(k, None)
+        else:
+            d.motionMs[k] = int(value)
+
+
+def detect_draft_conflicts(
+    opened: ThemeDraft,
+    current_global: ThemeDraft,
+    user_draft: ThemeDraft,
+) -> List[DraftConflict]:
+    """Find paths changed in BOTH external global state and user draft relative to `opened`."""
+    conflicts: List[DraftConflict] = []
+    all_paths: Dict[str, str] = {}
+    for d in (opened, current_global, user_draft):
+        for p, (lbl, _v) in _iter_draft_paths(d).items():
+            all_paths.setdefault(p, lbl)
+    for path in sorted(all_paths.keys()):
+        ov = _get_draft_value(opened, path)
+        ev = _get_draft_value(current_global, path)
+        uv = _get_draft_value(user_draft, path)
+        if ev != ov and uv != ov and ev != uv:
+            conflicts.append(
+                DraftConflict(
+                    path=path,
+                    label=all_paths[path],
+                    openedValue=_fmt_diff_value(ov),
+                    externalValue=_fmt_diff_value(ev),
+                    draftValue=_fmt_diff_value(uv),
+                )
+            )
+    return conflicts
+
+
+def resolve_three_way_draft(
+    opened: ThemeDraft,
+    current_global: ThemeDraft,
+    user_draft: ThemeDraft,
+    choices: Optional[Dict[str, str]] = None,
+) -> ThemeDraft:
+    """Build merged draft from opened/external/user.
+
+    - Independent external changes are preserved.
+    - Independent user changes are applied.
+    - Conflicting paths follow `choices[path]` in {'external', 'draft'} (default: 'draft').
+    """
+    merged = current_global.copy()
+    choice_map = choices or {}
+    all_paths = set()
+    for d in (opened, current_global, user_draft):
+        all_paths.update(_iter_draft_paths(d).keys())
+    for path in sorted(all_paths):
+        ov = _get_draft_value(opened, path)
+        ev = _get_draft_value(current_global, path)
+        uv = _get_draft_value(user_draft, path)
+        if uv == ov:
+            # User didn't touch -> keep external value
+            continue
+        if ev == ov or ev == uv:
+            # External didn't touch (or same change) -> apply user value
+            _set_draft_value(merged, path, uv)
+        else:
+            pick = choice_map.get(path, "draft")
+            if pick == "draft":
+                _set_draft_value(merged, path, uv)
+            # else keep external already in merged
+    return merged
+
+
+def evaluate_draft_color(
+    draft: ThemeDraft,
+    token: SemanticColor,
+    theme: Theme,
+) -> QColor:
+    """Pure read-only evaluation of a semantic color from `draft` without touching global state."""
+    dark = theme == Theme.DARK
+    slot = "dark" if dark else "light"
+    pair = draft.colors.get(token.name, {})
+    raw = pair.get(slot)
+    if raw:
+        try:
+            return parse_color_string(raw)
+        except ValueError:
+            pass
+    hc = (draft.materialMode or MaterialMode.SOLID.value) == MaterialMode.HIGH_CONTRAST.value
+    accent_base: Optional[QColor] = None
+    if draft.accentColor:
+        try:
+            accent_base = parse_color_string(draft.accentColor)
+        except ValueError:
+            accent_base = None
+    return _defaultSemanticColor(token, Theme.DARK if dark else Theme.LIGHT, highContrast=hc, accentBase=accent_base)
+
+
+def evaluate_draft_metric(draft: ThemeDraft, name: str, default: Optional[int] = None) -> Optional[int]:
+    """Pure read-only evaluation of a metric token from `draft`."""
+    if name in draft.metrics:
+        return int(draft.metrics[name])
+    dmode = DensityMode(draft.density or DensityMode.STANDARD.value)
+    return DENSITY_METRICS[dmode].get(name, default)
+
+
+def evaluate_draft_duration(draft: ThemeDraft, token: MotionToken) -> int:
+    """Pure read-only evaluation of effective motion duration (0 ms when reducedMotion=True)."""
+    if draft.reducedMotion:
+        return 0
+    if token.name in draft.motionMs:
+        return int(draft.motionMs[token.name])
+    return MOTION_DURATIONS[token]
+
+
+def evaluate_draft_font_families(draft: ThemeDraft) -> List[str]:
+    """Pure read-only evaluation of effective font family stack from `draft`."""
+    if draft.fontFamilies:
+        return list(draft.fontFamilies)
+    return list(qconfig.get(qconfig.fontFamilies))
+
+
+def apply_draft_to_widget(
+    widget: QWidget,
+    draft: ThemeDraft,
+    *,
+    replace: bool = True,
+    baseDraft: Optional[ThemeDraft] = None,
+) -> List[ValidationIssue]:
     """Validate and apply a draft strictly as local subtree overrides on widget.
 
     Uses a single batchUpdate() so subscribers refresh once. Raises DraftValidationError
-    without modifying widget state if any error exists.
+    without modifying widget state if any error exists. When `baseDraft` is supplied,
+    items explicitly removed relative to `baseDraft` are masked locally so the preview
+    simulates true default fallback without altering global state.
     """
     issues = validate_draft(draft)
     if any(i.severity == "error" for i in issues):
@@ -638,6 +926,7 @@ def apply_draft_to_widget(widget: QWidget, draft: ThemeDraft, *, replace: bool =
 
     sem_map = _semantic_token_map()
     motion_map = _motion_token_map()
+    patch = build_draft_patch(baseDraft, draft) if baseDraft is not None else DraftPatch()
     with designTokens.batchUpdate():
         if replace:
             designTokens.clearWidgetOverrides(widget)
@@ -647,6 +936,21 @@ def apply_draft_to_widget(widget: QWidget, draft: ThemeDraft, *, replace: bool =
             designTokens.setWidgetReducedMotion(widget, bool(draft.reducedMotion))
         if draft.materialMode is not None:
             designTokens.setWidgetMaterialMode(widget, MaterialMode(draft.materialMode))
+        if draft.accentColor is not None:
+            designTokens.setWidgetAccentColor(widget, parse_color_string(draft.accentColor))
+        if draft.fontFamilies is not None:
+            designTokens.setWidgetFontFamilies(widget, list(draft.fontFamilies))
+        # Apply explicit masks first for removed items so preview never leaks stale global overrides
+        for tok_name, slot in patch.removedColorSlots:
+            tok = sem_map.get(tok_name)
+            if tok is not None:
+                designTokens.maskWidgetSemanticColor(widget, tok, slot, True)
+        for m_name in patch.removedMetrics:
+            designTokens.maskWidgetMetric(widget, m_name, True)
+        for tok_name in patch.removedMotion:
+            tok = motion_map.get(tok_name)
+            if tok is not None:
+                designTokens.maskWidgetMotionDuration(widget, tok, True)
         for tok_name, pair in draft.colors.items():
             tok = sem_map.get(tok_name)
             if tok is None:
@@ -664,17 +968,24 @@ def apply_draft_to_widget(widget: QWidget, draft: ThemeDraft, *, replace: bool =
     return issues
 
 
-def apply_draft_global(draft: ThemeDraft, *, saveConfig: bool = False) -> List[ValidationIssue]:
-    """Validate and commit a draft globally in one atomic batch update.
-
-    Preserves untouched fields unless specified. Caller explicitly chooses saveConfig.
-    """
+def _commit_draft_runtime_and_config(
+    draft: ThemeDraft,
+    *,
+    saveConfig: bool = False,
+    baseDraft: Optional[ThemeDraft] = None,
+    removals: Optional[DraftPatch] = None,
+) -> ApplyResult:
     issues = validate_draft(draft)
     if any(i.severity == "error" for i in issues):
         raise DraftValidationError(issues)
 
     sem_map = _semantic_token_map()
     motion_map = _motion_token_map()
+    patch = removals if removals is not None else (
+        build_draft_patch(baseDraft, draft) if baseDraft is not None else DraftPatch()
+    )
+
+    # First commit runtime values in one atomic batch (never write config inside batch)
     with designTokens.batchUpdate():
         if draft.baseTheme is not None:
             theme_enum = {
@@ -682,23 +993,45 @@ def apply_draft_global(draft: ThemeDraft, *, saveConfig: bool = False) -> List[V
                 "dark": Theme.DARK,
                 "auto": Theme.AUTO,
             }[draft.baseTheme]
-            setTheme(theme_enum, save=saveConfig)
+            setTheme(theme_enum, save=False)
         if draft.accentColor is not None:
-            setThemeColor(draft.accentColor, save=saveConfig)
+            setThemeColor(draft.accentColor, save=False)
         if draft.fontFamilies is not None:
-            setFontFamilies(list(draft.fontFamilies), save=saveConfig)
+            setFontFamilies(list(draft.fontFamilies), save=False)
         if draft.density is not None:
             designTokens.setDensity(DensityMode(draft.density))
         if draft.reducedMotion is not None:
             designTokens.setReducedMotion(bool(draft.reducedMotion))
         if draft.materialMode is not None:
             designTokens.setMaterialMode(MaterialMode(draft.materialMode))
+
+        # Explicit slot/key removals
+        for tok_name, slot in patch.removedColorSlots:
+            tok = sem_map.get(tok_name)
+            if tok is not None:
+                designTokens.clearSemanticColorSlot(tok, slot)
+        for m_name in patch.removedMetrics:
+            designTokens.clearMetricOverride(m_name)
+        for tok_name in patch.removedMotion:
+            tok = motion_map.get(tok_name)
+            if tok is not None:
+                designTokens.clearMotionDurationOverride(tok)
+
+        # Explicit additions / updates (preserve untouched slot when only one slot present)
+        current_colors = designTokens.globalOverrides()["colors"]
         for tok_name, pair in draft.colors.items():
             tok = sem_map.get(tok_name)
             if tok is None:
                 continue
-            lc = parse_color_string(pair["light"]) if pair.get("light") else None
-            dc = parse_color_string(pair["dark"]) if pair.get("dark") else None
+            has_l = bool(pair.get("light"))
+            has_d = bool(pair.get("dark"))
+            if not (has_l or has_d):
+                continue
+            # If baseDraft was provided (designer full commit), slots absent in draft were cleared above.
+            # If baseDraft is None (sparse API), preserve existing untouched slot from global state.
+            existing_l, existing_d = current_colors.get(tok, (None, None))
+            lc = parse_color_string(pair["light"]) if has_l else (None if baseDraft is not None else existing_l)
+            dc = parse_color_string(pair["dark"]) if has_d else (None if baseDraft is not None else existing_d)
             if lc is not None or dc is not None:
                 designTokens.setSemanticColorOverride(tok, light=lc, dark=dc)
         for m_name, m_val in draft.metrics.items():
@@ -707,7 +1040,43 @@ def apply_draft_global(draft: ThemeDraft, *, saveConfig: bool = False) -> List[V
             tok = motion_map.get(tok_name)
             if tok is not None:
                 designTokens.setMotionDurationOverride(tok, int(dur))
-    return issues
+
+    if not saveConfig:
+        return ApplyResult(applied=True, issues=issues, configSaved=False, configError=None)
+
+    try:
+        qconfig.save()
+        return ApplyResult(applied=True, issues=issues, configSaved=True, configError=None)
+    except Exception as exc:
+        return ApplyResult(applied=True, issues=issues, configSaved=False, configError=str(exc))
+
+
+def apply_draft_global(
+    draft: ThemeDraft,
+    *,
+    saveConfig: bool = False,
+    baseDraft: Optional[ThemeDraft] = None,
+    removals: Optional[DraftPatch] = None,
+) -> List[ValidationIssue]:
+    """Validate and commit a draft globally in one atomic batch update.
+
+    Preserves untouched fields unless specified. When `baseDraft` or `removals` is given,
+    explicitly removed color slots, metrics, and motion overrides are cleared atomically.
+    Caller explicitly chooses saveConfig.
+    """
+    res = _commit_draft_runtime_and_config(draft, saveConfig=saveConfig, baseDraft=baseDraft, removals=removals)
+    return res.issues
+
+
+def apply_draft_global_detailed(
+    draft: ThemeDraft,
+    *,
+    saveConfig: bool = False,
+    baseDraft: Optional[ThemeDraft] = None,
+    removals: Optional[DraftPatch] = None,
+) -> ApplyResult:
+    """Same as apply_draft_global(), but reports config save failures distinctly from runtime commit."""
+    return _commit_draft_runtime_and_config(draft, saveConfig=saveConfig, baseDraft=baseDraft, removals=removals)
 
 
 class DraftHistory:

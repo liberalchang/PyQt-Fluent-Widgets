@@ -261,7 +261,7 @@ def render_legacy_compat_qss(
     dark1 = accent.darker(115)
     dark2 = accent.darker(130)
     dark3 = accent.darker(145)
-    families = ",".join(f"'{f}'" for f in qconfig.get(qconfig.fontFamilies))
+    families = ",".join(f"'{f}'" for f in designTokens.resolveFontFamilies(widget))
     mappings = {
         "ThemeColorPrimary": colorToQss(accent),
         "ThemeColorLight1": colorToQss(hover if dark else light1),
