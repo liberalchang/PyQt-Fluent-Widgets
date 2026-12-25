@@ -263,6 +263,119 @@ class TestM12PublicAPI(unittest.TestCase):
                 f"设计令牌订阅未释放：baseline={baseline_receivers}, after={after_receivers}",
             )
 
+    def test_08_image_utils_lazy_export_m11_compat(self):
+        """联合 M11：模拟启动不预载 image_utils 时，完整环境仍保留 __all__/dir()/通配/显式导入，最小环境不暴露"""
+        # 1. 完整环境模拟 M11（仅在导入 qfluentwidgets 期间阻止 acrylic_label 提前拉入 common.image_utils）
+        code_m11_full = (
+            "import importlib, importlib.abc, json, os, sys\n"
+            "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
+            "class BlockOnce(importlib.abc.MetaPathFinder):\n"
+            "    active = True\n"
+            "    def find_spec(self, name, path, target=None):\n"
+            "        if self.active and name == 'qfluentwidgets.common.image_utils':\n"
+            "            raise ModuleNotFoundError('simulated M11 lazy acrylic')\n"
+            "        return None\n"
+            "blocker = BlockOnce()\n"
+            "sys.meta_path.insert(0, blocker)\n"
+            f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
+            "from qfluentwidgets import PushButton\n"
+            "import qfluentwidgets as q\n"
+            "assert PushButton is not None\n"
+            "eager = {m: (m in sys.modules) for m in ('numpy', 'PIL', 'scipy', 'colorthief', 'vispy', 'open3d')}\n"
+            "in_all = 'image_utils' in q.__all__\n"
+            "all_count = len(q.__all__)\n"
+            "dup_count = q.__all__.count('image_utils')\n"
+            "in_dir = 'image_utils' in dir(q)\n"
+            "in_globals_before = 'image_utils' in q.__dict__\n"
+            "not_cached_on_fail = False\n"
+            "try:\n"
+            "    _ = q.image_utils\n"
+            "except ModuleNotFoundError:\n"
+            "    not_cached_on_fail = 'image_utils' not in q.__dict__\n"
+            "# 解除阻断后：显式导入与通配导入均应延迟解析为同一模块对象并缓存\n"
+            "blocker.active = False\n"
+            "importlib.invalidate_caches()\n"
+            "from qfluentwidgets import image_utils as top_iu\n"
+            "from qfluentwidgets.common import image_utils as common_iu\n"
+            "ns = {}\n"
+            "exec('from qfluentwidgets import *', ns)\n"
+            "print(json.dumps({\n"
+            "    'eager': eager,\n"
+            "    'in_all': in_all,\n"
+            "    'all_count': all_count,\n"
+            "    'dup_count': dup_count,\n"
+            "    'in_dir': in_dir,\n"
+            "    'in_globals_before': in_globals_before,\n"
+            "    'not_cached_on_fail': not_cached_on_fail,\n"
+            "    'same_obj': top_iu is common_iu,\n"
+            "    'in_wildcard': ('image_utils' in ns and ns['image_utils'] is common_iu),\n"
+            "    'cached_after': 'image_utils' in q.__dict__,\n"
+            "    'no_private_leak': ('_importlib_util' not in ns and '_sys' not in ns and 'sys' not in ns and 'importlib' not in ns),\n"
+            "}))\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code_m11_full],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stdout + proc.stderr)
+        data = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(any(data["eager"].values()), msg=f"不应预载重依赖: {data['eager']}")
+        self.assertTrue(data["in_all"])
+        self.assertEqual(data["all_count"], len(self.manifest["topLevel"]))
+        self.assertEqual(data["dup_count"], 1)
+        self.assertTrue(data["in_dir"])
+        self.assertFalse(data["in_globals_before"])
+        self.assertTrue(data["not_cached_on_fail"])
+        self.assertTrue(data["same_obj"])
+        self.assertTrue(data["in_wildcard"])
+        self.assertTrue(data["cached_after"])
+        self.assertTrue(data["no_private_leak"])
+
+        # 2. 缺失任一依赖（以 PIL 或 colorthief 为例）时均不暴露且显式访问报出缺失依赖
+        for blocked_dep in ("PIL", "colorthief", "scipy", "numpy"):
+            code_missing = (
+                "import importlib.abc, json, os, sys\n"
+                "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
+                f"BLOCKED = {{{blocked_dep!r}}}\n"
+                "class Blocker(importlib.abc.MetaPathFinder):\n"
+                "    def find_spec(self, name, path, target=None):\n"
+                "        if name.split('.')[0] in BLOCKED:\n"
+                "            raise ModuleNotFoundError(f'No module named {name!r}')\n"
+                "        return None\n"
+                "sys.meta_path.insert(0, Blocker())\n"
+                f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
+                "import qfluentwidgets as q\n"
+                "ns = {}\n"
+                "exec('from qfluentwidgets import *', ns)\n"
+                "err = ''\n"
+                "try:\n"
+                "    _ = q.image_utils\n"
+                "except ModuleNotFoundError as exc:\n"
+                "    err = str(exc)\n"
+                "print(json.dumps({\n"
+                "    'in_all': 'image_utils' in q.__all__,\n"
+                "    'in_dir': 'image_utils' in dir(q),\n"
+                "    'in_wildcard': 'image_utils' in ns,\n"
+                "    'cached': 'image_utils' in q.__dict__,\n"
+                "    'err': err,\n"
+                "}))\n"
+            )
+            p2 = subprocess.run(
+                [sys.executable, "-B", "-c", code_missing],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            self.assertEqual(p2.returncode, 0, msg=f"blocked={blocked_dep}: {p2.stdout}{p2.stderr}")
+            d2 = json.loads(p2.stdout.strip().splitlines()[-1])
+            self.assertFalse(d2["in_all"], f"blocked={blocked_dep}")
+            self.assertFalse(d2["in_dir"], f"blocked={blocked_dep}")
+            self.assertFalse(d2["in_wildcard"], f"blocked={blocked_dep}")
+            self.assertFalse(d2["cached"], f"blocked={blocked_dep}")
+            self.assertIn(blocked_dep.lower(), d2["err"].lower(), f"blocked={blocked_dep}: {d2['err']}")
+
 
 if __name__ == "__main__":
     unittest.main()
