@@ -1,5 +1,23 @@
 # 更新日志
 
+## Unreleased
+
+> 以下为当前开发分支上的工程治理变更（尚未发布新版本号，仍沿用 `1.11.3.post1`）。
+
+### 修复
+* 修复 `FluentIcon.STOP_WATCH` 深浅主题资源路径大小写不一致问题（保持枚举名与值不变，映射到 `Stopwatch_black.svg` / `Stopwatch_white.svg`）
+* `qfluentwidgets.hybrid` 包入口自动导入 `resource_qml`，支持仅导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可读取全部 4 个 QML 和 2 个 QSS
+
+### 工程化
+* 统一静态版本源至 `qfluentwidgets/_version.py`，`setup.py` 与运行时包入口共用且构建时不导入 Qt
+* 新增 `scripts/check_resources.py` 资源一致性检查脚本与 `scripts/build_and_verify_wheel.py` 干净构建及双环境 wheel 验证脚本
+* 新增测试、资源检查与 wheel 构建 CI 工作流（`.github/workflows/tests.yml`、`resources.yml`、`build-wheel.yml`）
+* 清理 6 个已确认无引用的历史备份及 `untitled.ui` 文件，补充 `.gitignore` 备份规则
+
+## v1.11.3.post1
+
+> 当前源码基线版本（对齐 `qfluentwidgets/_version.py` 与上游 `v1.11.3`，本分支尚未执行新的公开版本发布）。
+
 ## v1.11.3
 
 ### 修复

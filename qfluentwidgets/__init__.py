@@ -12,7 +12,7 @@ Examples are available at https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/Py
 :license: GPLv3 for non-commercial project, see README for more details.
 """
 
-__version__ = "1.11.3.post1"
+from ._version import __version__
 __author__ = "zhiyiYo"
 
 import importlib as _importlib
