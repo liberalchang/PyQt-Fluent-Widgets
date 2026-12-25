@@ -7,21 +7,52 @@ Implementation modules live under ``_adaptive_layout/`` (M12.3):
 - ``_adaptive_layout.base``: ``_ResponsiveLayoutBase`` QLayout adapter
 - ``_adaptive_layout.panel``: ``_EmbeddedPanelDrawer`` and ``AdaptivePanel``
 """
+from enum import Enum
 from typing import Dict, List, Optional, Tuple, Union
+import weakref
 
-from PySide6.QtCore import QRect, Signal
-from PySide6.QtWidgets import QLayoutItem, QWidget
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, QTimer, Qt, Signal
+from PySide6.QtWidgets import (
+    QApplication,
+    QFrame,
+    QHBoxLayout,
+    QLayout,
+    QLayoutItem,
+    QPushButton,
+    QSizePolicy,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+    QWidgetItem,
+    QLabel,
+)
 
-from ._m5_utils import Breakpoint, BreakpointInput
+from ...common.config import Theme, qconfig
+from ...common.design_tokens import (
+    SemanticColor,
+    colorToQss,
+    designMetric,
+    designTokens,
+    semanticColor,
+)
+from ._m5_utils import (
+    Breakpoint,
+    BreakpointInput,
+    ResponsiveBreakpoints,
+    findFirstFocusable,
+    isQtValid,
+    normalizeBreakpoints,
+    safeDisconnect,
+)
 from ._adaptive_layout.base import _ResponsiveLayoutBase, _itemIsVisible, _itemWidget
 from ._adaptive_layout.geometry import (
-    computeContractedColumns,
-    computeEffectiveGridCellWidth,
-    computeGridColumnCount,
-    distributeRowWidths,
-    packGridRows,
-    resolveAdaptiveMode,
-    wrapRowItems,
+    computeContractedColumns as _computeContractedColumns,
+    computeEffectiveGridCellWidth as _computeEffectiveGridCellWidth,
+    computeGridColumnCount as _computeGridColumnCount,
+    distributeRowWidths as _distributeRowWidths,
+    packGridRows as _packGridRows,
+    resolveAdaptiveMode as _resolveAdaptiveMode,
+    wrapRowItems as _wrapRowItems,
 )
 from ._adaptive_layout.panel import AdaptivePanel, _EmbeddedPanelDrawer
 from ._adaptive_layout.types import (
@@ -121,7 +152,7 @@ class AdaptiveLayout(_ResponsiveLayoutBase):
         )
 
     def _resolveMode(self, bp: Breakpoint) -> AdaptiveLayoutMode:
-        return resolveAdaptiveMode(bp, self._modeByBreakpoint)
+        return _resolveAdaptiveMode(bp, self._modeByBreakpoint)
 
     def _itemHeightForWidth(self, item: QLayoutItem, width: int) -> int:
         w = max(0, width)
@@ -140,7 +171,7 @@ class AdaptiveLayout(_ResponsiveLayoutBase):
         for it in items:
             w = _itemWidget(it)
             stretches.append(self._stretches.get(id(w), 1) if w is not None else 1)
-        return distributeRowWidths(availWidth, spaceX, mins, maxs, stretches)
+        return _distributeRowWidths(availWidth, spaceX, mins, maxs, stretches)
 
     def _computeGeometry(self, rect: QRect, move: bool) -> int:
         m = self.contentsMargins()
@@ -170,7 +201,7 @@ class AdaptiveLayout(_ResponsiveLayoutBase):
 
         if mode == AdaptiveLayoutMode.ROW:
             min_widths = [max(0, it.minimumSize().width()) for it in visible]
-            row_groups = wrapRowItems(min_widths, avail, spaceX)
+            row_groups = _wrapRowItems(min_widths, avail, spaceX)
             rows = [[visible[i] for i in group] for group in row_groups]
 
             single_row = len(rows) == 1
@@ -194,7 +225,7 @@ class AdaptiveLayout(_ResponsiveLayoutBase):
 
         desired_cols = min(len(visible), max(1, self._mediumColumns))
         min_widths = [max(0, it.minimumSize().width()) for it in visible]
-        cols = computeContractedColumns(desired_cols, min_widths, avail, spaceX)
+        cols = _computeContractedColumns(desired_cols, min_widths, avail, spaceX)
 
         colW = max(0, (avail - max(0, cols - 1) * spaceX) // cols)
         rem = max(0, (avail - max(0, cols - 1) * spaceX) - colW * cols)
@@ -358,7 +389,7 @@ class AdaptiveGridLayout(_ResponsiveLayoutBase):
         spaceX = self.horizontalSpacing()
         override = self._breakpointColumns.get(bp)
         visible = self._visibleItems()
-        return computeGridColumnCount(
+        return _computeGridColumnCount(
             availableWidth=avail,
             spaceX=spaceX,
             minItemWidth=self._minItemWidth,
@@ -404,9 +435,9 @@ class AdaptiveGridLayout(_ResponsiveLayoutBase):
 
         specs = self._itemSpecs(visible)
         rawCellW = max(0, (avail - max(0, cols - 1) * spaceX) // cols)
-        cellW = computeEffectiveGridCellWidth(rawCellW, self._maxItemWidth, cols, spaceX, specs)
+        cellW = _computeEffectiveGridCellWidth(rawCellW, self._maxItemWidth, cols, spaceX, specs)
 
-        packed = packGridRows(cols, [s[0] for s in specs])
+        packed = _packGridRows(cols, [s[0] for s in specs])
         y = top
         for rIdx, row in enumerate(packed):
             heights = []
@@ -445,6 +476,7 @@ class AdaptiveGridLayout(_ResponsiveLayoutBase):
 
 
 __all__ = [
+    # Historical public classes/enums
     "AdaptiveLayoutMode",
     "AdaptivePanelMode",
     "AdaptivePanelCompactMode",
@@ -452,4 +484,46 @@ __all__ = [
     "AdaptiveLayout",
     "AdaptiveGridLayout",
     "AdaptivePanel",
+    # Historical baseline re-exports (32106e2 wildcard compatibility)
+    "Breakpoint",
+    "BreakpointInput",
+    "Dict",
+    "Enum",
+    "List",
+    "Optional",
+    "QApplication",
+    "QEvent",
+    "QFrame",
+    "QHBoxLayout",
+    "QLabel",
+    "QLayout",
+    "QLayoutItem",
+    "QObject",
+    "QPoint",
+    "QPushButton",
+    "QRect",
+    "QSize",
+    "QSizePolicy",
+    "QStackedWidget",
+    "QTimer",
+    "QVBoxLayout",
+    "QWidget",
+    "QWidgetItem",
+    "Qt",
+    "ResponsiveBreakpoints",
+    "SemanticColor",
+    "Signal",
+    "Theme",
+    "Tuple",
+    "Union",
+    "colorToQss",
+    "designMetric",
+    "designTokens",
+    "findFirstFocusable",
+    "isQtValid",
+    "normalizeBreakpoints",
+    "qconfig",
+    "safeDisconnect",
+    "semanticColor",
+    "weakref",
 ]

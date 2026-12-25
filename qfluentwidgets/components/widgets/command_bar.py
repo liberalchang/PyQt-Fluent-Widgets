@@ -8,37 +8,44 @@ Implementation modules live under ``_command_bar/`` (M12.3):
 - ``_command_bar.widgets``: CommandButton, CommandSeparator, CommandMenu, DockPosition, etc.
 """
 from typing import Dict, Iterable, List, Optional, Set, Tuple
+from enum import Enum
 import weakref
 
-from PySide6.QtCore import Qt, QSize, QRect, QPoint, QEvent
-from PySide6.QtGui import QAction, QPainter, QColor, QFont, QPainterPath, QMouseEvent, QPen
-from PySide6.QtWidgets import QWidget, QFrame, QHBoxLayout, QApplication
+from PySide6.QtCore import Qt, QSize, QRectF, QRect, QPoint, QEvent
+from PySide6.QtGui import QAction, QPainter, QColor, QFont, QHoverEvent, QPainterPath, QMouseEvent, QPen
+from PySide6.QtWidgets import QWidget, QFrame, QHBoxLayout, QApplication, QStyle
 
 from ...common.design_tokens import (
+    MotionToken,
     SemanticColor,
     designMetric,
     designTokens,
+    motionDuration,
     semanticColor,
     widgetReducedMotion,
 )
-from ...common.font import getFont
-from ...common.style_sheet import updateDynamicStyle
+from ...common.font import getFont, setFont
+from ...common.icon import FluentIcon
+from ...common.style_sheet import isDarkTheme, updateDynamicStyle
 from ._m3_utils import isQtValid
-from .menu import MenuAnimationType
+from .command_manager import formatActionToolTip
+from .menu import RoundMenu, MenuAnimationType, ShortcutMenuItemDelegate
+from .button import TransparentToggleToolButton
+from .tool_tip import ToolTipFilter
 from .flyout import FlyoutViewBase
 from ._command_bar.binding import (
     disconnectBarActionWatchers as _disconnectBarActionWatchers,
-    normalizeActionMeta,
+    normalizeActionMeta as _normalizeActionMeta,
 )
-from ._command_bar.focus import resolveArrowTargetIndex
+from ._command_bar.focus import resolveArrowTargetIndex as _resolveArrowTargetIndex
 from ._command_bar.overflow import (
-    buildStableSequence,
-    cleanSeparators,
-    computeOverflowSelection,
-    dedupeOverflowEntries,
-    hasSeparatorBetween,
-    resolveAdaptiveButtonStyle,
-    resolveButtonStyleForAction,
+    buildStableSequence as _buildStableSequence,
+    cleanSeparators as _cleanSeparators,
+    computeOverflowSelection as _computeOverflowSelection,
+    dedupeOverflowEntries as _dedupeOverflowEntries,
+    hasSeparatorBetween as _hasSeparatorBetween,
+    resolveAdaptiveButtonStyle as _resolveAdaptiveButtonStyle,
+    resolveButtonStyleForAction as _resolveButtonStyleForAction,
 )
 from ._command_bar.widgets import (
     CommandButton,
@@ -244,7 +251,7 @@ class CommandBar(QFrame):
         return [a for a in self._hiddenActions if isQtValid(a) and a.isVisible()]
 
     def _metaForAction(self, action: QAction) -> Dict[str, object]:
-        return self._actionMeta.get(id(action), normalizeActionMeta())
+        return self._actionMeta.get(id(action), _normalizeActionMeta())
 
     def _shouldUsePriorityOverflow(self, candidates: List[QWidget]) -> bool:
         if self._priorityOverflowEnabled:
@@ -260,22 +267,22 @@ class CommandBar(QFrame):
 
     def _cleanSeparators(self, widgets: List[QWidget]) -> List[QWidget]:
         """Drop leading, trailing, and consecutive separators."""
-        return cleanSeparators(widgets, lambda w: isinstance(w, CommandSeparator))
+        return _cleanSeparators(widgets, lambda w: isinstance(w, CommandSeparator))
 
     def _hasSeparatorBetween(self, all_widgets: List[QWidget], prev_idx: int, cur_idx: int) -> bool:
-        return hasSeparatorBetween(all_widgets, prev_idx, cur_idx, lambda w: isinstance(w, CommandSeparator))
+        return _hasSeparatorBetween(all_widgets, prev_idx, cur_idx, lambda w: isinstance(w, CommandSeparator))
 
     def _styleForButtonInAdaptiveMode(self, button: CommandButton, base_style: Qt.ToolButtonStyle) -> Qt.ToolButtonStyle:
         act = button.action()
         has_icon = act is not None and not act.icon().isNull()
-        return resolveButtonStyleForAction(base_style, hasIcon=has_icon, text=button.text())
+        return _resolveButtonStyleForAction(base_style, hasIcon=has_icon, text=button.text())
 
     def _updateAdaptiveStyle(self, layout_widgets: List[QWidget]):
         """Switch button display style between text+icon (wide/medium) and icon-only (narrow).
 
         Buttons whose QAction has no icon fall back to TextOnly in narrow mode so they never render blank.
         """
-        target_style = resolveAdaptiveButtonStyle(
+        target_style = _resolveAdaptiveButtonStyle(
             self._toolButtonStyle,
             availableWidth=self.width(),
             compactWidth=self._adaptiveCompactWidth,
@@ -307,7 +314,7 @@ class CommandBar(QFrame):
     def setActionPriority(self, action: QAction, priority: int):
         if action is None or not isQtValid(action):
             return
-        meta = self._actionMeta.setdefault(id(action), normalizeActionMeta())
+        meta = self._actionMeta.setdefault(id(action), _normalizeActionMeta())
         val = int(priority)
         if meta["priority"] != val:
             meta["priority"] = val
@@ -321,7 +328,7 @@ class CommandBar(QFrame):
     def setActionPinned(self, action: QAction, pinned: bool):
         if action is None or not isQtValid(action):
             return
-        meta = self._actionMeta.setdefault(id(action), normalizeActionMeta())
+        meta = self._actionMeta.setdefault(id(action), _normalizeActionMeta())
         val = bool(pinned)
         if meta["pinned"] != val:
             meta["pinned"] = val
@@ -335,7 +342,7 @@ class CommandBar(QFrame):
     def setActionGroup(self, action: QAction, group: str):
         if action is None or not isQtValid(action):
             return
-        meta = self._actionMeta.setdefault(id(action), normalizeActionMeta())
+        meta = self._actionMeta.setdefault(id(action), _normalizeActionMeta())
         meta["group"] = str(group or "")
 
     def actionGroup(self, action: QAction) -> str:
@@ -353,7 +360,7 @@ class CommandBar(QFrame):
     ):
         if action is None or not isQtValid(action):
             return
-        meta = self._actionMeta.setdefault(id(action), normalizeActionMeta())
+        meta = self._actionMeta.setdefault(id(action), _normalizeActionMeta())
         changed = False
         if priority is not None and meta["priority"] != int(priority):
             meta["priority"] = int(priority)
@@ -469,7 +476,7 @@ class CommandBar(QFrame):
         if not ordered or currentBtn not in ordered:
             return False
 
-        target_idx = resolveArrowTargetIndex(
+        target_idx = _resolveArrowTargetIndex(
             len(ordered),
             ordered.index(currentBtn),
             key,
@@ -540,7 +547,7 @@ class CommandBar(QFrame):
                 self.setActionMetadata(action, priority=priority, pinned=pinned, group=group)
             return None
 
-        self._actionMeta[id(action)] = normalizeActionMeta(priority=priority, pinned=pinned, group=group)
+        self._actionMeta[id(action)] = _normalizeActionMeta(priority=priority, pinned=pinned, group=group)
         self._watchActionDestroyed(action)
         button = self._createButton(action)
         self._insertWidgetToLayout(-1, button)
@@ -583,7 +590,7 @@ class CommandBar(QFrame):
                 index = i
                 break
 
-        self._actionMeta[id(action)] = normalizeActionMeta(priority=priority, pinned=pinned, group=group)
+        self._actionMeta[id(action)] = _normalizeActionMeta(priority=priority, pinned=pinned, group=group)
         self._watchActionDestroyed(action)
         button = self._createButton(action)
         self._insertWidgetToLayout(index, button)
@@ -825,7 +832,7 @@ class CommandBar(QFrame):
 
     def _buildStableSequence(self, layout_widgets: List[QWidget], selected_indices: Set[int]) -> List[QWidget]:
         """Keep selected items in original declaration order and insert only clean separators."""
-        return buildStableSequence(
+        return _buildStableSequence(
             layout_widgets,
             selected_indices,
             lambda w: isinstance(w, CommandSeparator),
@@ -857,7 +864,7 @@ class CommandBar(QFrame):
                     return (0 if meta.get("pinned") else 1, -int(meta.get("priority", 0)), idx)
             return (1, 0, idx)
 
-        return computeOverflowSelection(
+        return _computeOverflowSelection(
             layout_widgets,
             available=avail,
             spacing=self.spacing(),
@@ -954,7 +961,7 @@ class CommandBar(QFrame):
                     seen_action_ids.add(id(act))
                     entries.append(act)
 
-        return dedupeOverflowEntries(entries)
+        return _dedupeOverflowEntries(entries)
 
     def _populateOverflowMenu(self, menu: CommandMenu) -> bool:
         entries = self._collectOverflowMenuEntries()
@@ -1450,6 +1457,7 @@ class MovableCommandBar(CommandBar):
 
 
 __all__ = [
+    # Historical public classes/enums
     "CommandButton",
     "CommandToolTipFilter",
     "MoreActionsButton",
@@ -1464,4 +1472,52 @@ __all__ = [
     "VerticalCommandBar",
     "ResponsiveCommandBar",
     "MovableCommandBar",
+    # Historical baseline re-exports (32106e2 wildcard compatibility)
+    "Dict",
+    "Enum",
+    "FluentIcon",
+    "FlyoutViewBase",
+    "Iterable",
+    "List",
+    "MenuAnimationType",
+    "MotionToken",
+    "Optional",
+    "QAction",
+    "QApplication",
+    "QColor",
+    "QEvent",
+    "QFont",
+    "QFrame",
+    "QHBoxLayout",
+    "QHoverEvent",
+    "QMouseEvent",
+    "QPainter",
+    "QPainterPath",
+    "QPen",
+    "QPoint",
+    "QRect",
+    "QRectF",
+    "QSize",
+    "QStyle",
+    "QWidget",
+    "Qt",
+    "RoundMenu",
+    "SemanticColor",
+    "Set",
+    "ShortcutMenuItemDelegate",
+    "ToolTipFilter",
+    "TransparentToggleToolButton",
+    "Tuple",
+    "designMetric",
+    "designTokens",
+    "formatActionToolTip",
+    "getFont",
+    "isDarkTheme",
+    "isQtValid",
+    "motionDuration",
+    "semanticColor",
+    "setFont",
+    "updateDynamicStyle",
+    "weakref",
+    "widgetReducedMotion",
 ]

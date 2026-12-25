@@ -6,15 +6,45 @@ Implementation modules live under ``_menu/`` (M12.3):
 - ``_menu.delegates``: ``CustomMenuStyle``, ``SubMenuItemWidget``, and menu item delegates
 - ``_menu.animation``: ``MenuAnimationManager`` registry and concrete animation managers
 """
-from typing import List, Union
+from enum import Enum
+from typing import Dict, List, Tuple, Union
 import weakref
 
 from qframelesswindow import WindowEffect
-from PySide6.QtCore import QEvent, Qt, QSize, Signal, QPoint, QTimer, QRect
-from PySide6.QtGui import QAction, QActionGroup, QIcon, QColor, QPixmap, QTextCursor, QFontMetrics, QKeySequence
+from PySide6.QtCore import (
+    QEasingCurve,
+    QEvent,
+    QPropertyAnimation,
+    QObject,
+    QModelIndex,
+    Qt,
+    QSize,
+    QRectF,
+    Signal,
+    QPoint,
+    QTimer,
+    QParallelAnimationGroup,
+    QRect,
+)
+from PySide6.QtGui import (
+    QAction,
+    QActionGroup,
+    QIcon,
+    QColor,
+    QPainter,
+    QPen,
+    QPixmap,
+    QRegion,
+    QTextCursor,
+    QHoverEvent,
+    QFontMetrics,
+    QKeySequence,
+)
 from PySide6.QtWidgets import (
     QApplication,
     QMenu,
+    QProxyStyle,
+    QStyle,
     QStyleFactory,
     QGraphicsDropShadowEffect,
     QListWidget,
@@ -23,16 +53,20 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QLineEdit,
     QTextEdit,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
     QLabel,
 )
 
 from ...common.icon import FluentIcon as FIF
 from ...common.icon import FluentIconEngine, Action, FluentIconBase, Icon
-from ...common.style_sheet import FluentStyleSheet
+from ...common.style_sheet import FluentStyleSheet, themeColor
 from ...common.screen import getCurrentScreenGeometry
 from ...common.font import getFont
+from ...common.config import isDarkTheme
 from ...common.design_tokens import MotionToken, motionDuration, widgetReducedMotion
 from .scroll_bar import SmoothScrollDelegate
+from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
 from ._menu.animation import (
     DropDownMenuAnimationManager,
     DummyMenuAnimationManager,
@@ -57,9 +91,9 @@ from ._menu.state import (
     MenuIndicatorType,
     _disconnectAllMenuActionConnections,
     _isQtObjectValid,
-    resolveEditMenuActionKeys,
-    resolveEffectiveAnimationType,
-    resolveSubMenuPosition,
+    resolveEditMenuActionKeys as _resolveEditMenuActionKeys,
+    resolveEffectiveAnimationType as _resolveEffectiveAnimationType,
+    resolveSubMenuPosition as _resolveSubMenuPosition,
 )
 
 
@@ -748,7 +782,7 @@ class RoundMenu(QMenu):
             return
 
         itemRect = QRect(w.mapToGlobal(w.rect().topLeft()), w.size())
-        pos = resolveSubMenuPosition(itemRect, w.menu.sizeHint(), getCurrentScreenGeometry())
+        pos = _resolveSubMenuPosition(itemRect, w.menu.sizeHint(), getCurrentScreenGeometry())
         w.menu.exec(pos)
 
     def addSeparator(self):
@@ -889,7 +923,7 @@ class RoundMenu(QMenu):
 
     def exec(self, pos, ani=True, aniType=MenuAnimationType.DROP_DOWN):
         """ show menu """
-        aniType = resolveEffectiveAnimationType(
+        aniType = _resolveEffectiveAnimationType(
             aniType,
             ani=ani,
             reducedMotion=widgetReducedMotion(self),
@@ -984,7 +1018,7 @@ class EditMenu(RoundMenu):
             "cancel": self.cancelAct,
             "selectAll": self.selectAllAct,
         }
-        keys = resolveEditMenuActionKeys(
+        keys = _resolveEditMenuActionKeys(
             hasClipboardText=QApplication.clipboard().mimeData().hasText(),
             hasText=bool(self._parentText()),
             hasSelection=bool(self._parentSelectedText()),
@@ -1137,6 +1171,7 @@ class LabelContextMenu(RoundMenu):
 
 
 __all__ = [
+    # Historical public classes/enums/helpers
     "CustomMenuStyle",
     "DWMMenu",
     "MenuAnimationType",
@@ -1164,4 +1199,68 @@ __all__ = [
     "SystemTrayMenu",
     "CheckableSystemTrayMenu",
     "LabelContextMenu",
+    # Historical baseline re-exports (32106e2 wildcard compatibility)
+    "Action",
+    "Dict",
+    "Enum",
+    "FIF",
+    "FluentIconBase",
+    "FluentIconEngine",
+    "FluentStyleSheet",
+    "Icon",
+    "ItemViewToolTipDelegate",
+    "ItemViewToolTipType",
+    "List",
+    "MotionToken",
+    "QAction",
+    "QActionGroup",
+    "QApplication",
+    "QColor",
+    "QEasingCurve",
+    "QEvent",
+    "QFontMetrics",
+    "QGraphicsDropShadowEffect",
+    "QHBoxLayout",
+    "QHoverEvent",
+    "QIcon",
+    "QKeySequence",
+    "QLabel",
+    "QLineEdit",
+    "QListWidget",
+    "QListWidgetItem",
+    "QMenu",
+    "QModelIndex",
+    "QObject",
+    "QPainter",
+    "QParallelAnimationGroup",
+    "QPen",
+    "QPixmap",
+    "QPoint",
+    "QPropertyAnimation",
+    "QProxyStyle",
+    "QRect",
+    "QRectF",
+    "QRegion",
+    "QSize",
+    "QStyle",
+    "QStyleFactory",
+    "QStyleOptionViewItem",
+    "QStyledItemDelegate",
+    "QTextCursor",
+    "QTextEdit",
+    "QTimer",
+    "QWidget",
+    "Qt",
+    "Signal",
+    "SmoothScrollDelegate",
+    "Tuple",
+    "Union",
+    "WindowEffect",
+    "getCurrentScreenGeometry",
+    "getFont",
+    "isDarkTheme",
+    "motionDuration",
+    "themeColor",
+    "weakref",
+    "widgetReducedMotion",
 ]
