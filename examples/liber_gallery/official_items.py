@@ -302,7 +302,7 @@ slider.valueChanged.connect(lambda v: print("value:", v))
             module="qfluentwidgets.components.date_time.calendar_picker",
             import_path="from qfluentwidgets import CalendarPicker",
             signature="CalendarPicker(parent=None)",
-            methods="getDate(), setDate(QDate), setDateFormat(fmt), setTextFormat(fmt)",
+            methods="getDate(), setDate(QDate), setDateFormat(fmt), getDateFormat(), setText(text)",
             signals="dateChanged(QDate)",
             keywords="calendar date picker 日历 日期 选择",
             code="""from PySide6.QtCore import Qt
@@ -1208,8 +1208,10 @@ splash.finish()
             methods="setTitle(t), setContent(c), setState(isDone), getSuitablePos()",
             signals="closedSignal()",
             keywords="statetooltip state tooltip 状态 提示",
-            code="""from qfluentwidgets import StateToolTip
+            code="""from PySide6.QtWidgets import QWidget
+from qfluentwidgets import StateToolTip
 
+parent_window = QWidget()
 tip = StateToolTip("正在训练模型", "请耐心等待", parent_window)
 tip.move(tip.getSuitablePos())
 tip.show()
@@ -1225,7 +1227,7 @@ tip.show()
             module="qfluentwidgets.components.widgets.tool_tip",
             import_path="from qfluentwidgets import ToolTipFilter, ToolTipPosition, PushButton",
             signature="ToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)",
-            methods="setShowDelay(ms), setDuration(ms)",
+            methods="setToolTipDelay(ms)",
             signals="无",
             keywords="tooltip tooltipfilter hover 提示 悬浮",
             code="""from qfluentwidgets import ToolTipFilter, PushButton
@@ -1367,8 +1369,10 @@ ring.setFixedSize(64, 64)
             methods="setContentCopyable(bool), setTitleBarVisible(bool), exec()",
             signals="yesSignal(), cancelSignal()",
             keywords="dialog frameless modal 对话框 弹窗",
-            code="""from qfluentwidgets import Dialog
+            code="""from PySide6.QtWidgets import QWidget
+from qfluentwidgets import Dialog
 
+parent_window = QWidget()
 dlg = Dialog("无边框消息框", "这是一段示例内容，支持长文本自动换行。", parent_window)
 dlg.setContentCopyable(True)
 if dlg.exec():
@@ -1386,8 +1390,10 @@ if dlg.exec():
             methods="setContentCopyable(bool), exec()",
             signals="yesSignal(), cancelSignal()",
             keywords="messagebox mask dialog modal 消息框 遮罩 确认",
-            code="""from qfluentwidgets import MessageBox
+            code="""from PySide6.QtWidgets import QWidget
+from qfluentwidgets import MessageBox
 
+parent_window = QWidget()
 box = MessageBox("确认操作", "确定要继续执行此操作吗？", parent_window)
 box.setContentCopyable(True)
 if box.exec():
@@ -1425,12 +1431,14 @@ class UrlDialog(MessageBoxBase):
             module="qfluentwidgets.components.dialog_box.color_dialog",
             import_path="from qfluentwidgets import ColorDialog",
             signature="ColorDialog(color, title, parent=None, enableAlpha=False)",
-            methods="setColor(c), exec()",
-            signals="colorChanged(QColor)",
+            methods="setMaskColor(color), setShadowEffect(blurRadius, offset, color), exec()",
+            signals="colorChanged(QColor), accepted(), rejected()",
             keywords="colordialog color picker 颜色 对话框 取色",
             code="""from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QWidget
 from qfluentwidgets import ColorDialog
 
+parent_window = QWidget()
 dlg = ColorDialog(Qt.cyan, "选择颜色", parent_window, enableAlpha=False)
 dlg.colorChanged.connect(lambda c: print("color:", c.name()))
 dlg.exec()
@@ -1447,8 +1455,11 @@ dlg.exec()
             methods="create(...), make(view, target, parent, aniType)",
             signals="closed()",
             keywords="flyout flyoutview popover 浮出 面板",
-            code="""from qfluentwidgets import Flyout, InfoBarIcon
+            code="""from PySide6.QtWidgets import QWidget
+from qfluentwidgets import Flyout, InfoBarIcon, PushButton
 
+parent_window = QWidget()
+anchor_button = PushButton("显示浮出提示", parent_window)
 Flyout.create(
     icon=InfoBarIcon.SUCCESS,
     title="提示",
@@ -1467,10 +1478,13 @@ Flyout.create(
             import_path="from qfluentwidgets import TeachingTip, TeachingTipView, TeachingTipTailPosition, InfoBarIcon",
             signature="TeachingTip.create(target, title, content, icon=None, tailPosition=BOTTOM, duration=1000, parent=None)",
             methods="create(...), make(view, target, duration, tailPosition, parent)",
-            signals="closed()",
+            signals="继承 QWidget（视图 TeachingTipView 提供 closed 信号）",
             keywords="teachingtip guide bubble tip 引导 气泡 提示",
-            code="""from qfluentwidgets import TeachingTip, TeachingTipTailPosition, InfoBarIcon
+            code="""from PySide6.QtWidgets import QWidget
+from qfluentwidgets import TeachingTip, TeachingTipTailPosition, InfoBarIcon, PushButton
 
+parent_window = QWidget()
+anchor_button = PushButton("显示引导提示", parent_window)
 TeachingTip.create(
     target=anchor_button,
     icon=InfoBarIcon.SUCCESS,
@@ -1496,7 +1510,7 @@ TeachingTip.create(
             module="qfluentwidgets.components.widgets.label",
             import_path="from qfluentwidgets import DisplayLabel",
             signature="DisplayLabel(text, parent=None)",
-            methods="setText(text), setTextColor(light, dark), setPixelFontSize(px)",
+            methods="setText(text), setTextColor(light, dark), pixelFontSize(), setFont(QFont)",
             signals="继承 QLabel",
             keywords="displaylabel label typography title 展示 标题 标签 排版",
             code="""from qfluentwidgets import DisplayLabel
@@ -1512,7 +1526,7 @@ label = DisplayLabel("DisplayLabel")
             module="qfluentwidgets.components.widgets.label",
             import_path="from qfluentwidgets import TitleLabel",
             signature="TitleLabel(text, parent=None)",
-            methods="setText(text), setTextColor(light, dark), setPixelFontSize(px)",
+            methods="setText(text), setTextColor(light, dark), pixelFontSize(), setFont(QFont)",
             signals="继承 QLabel",
             keywords="titlelabel label typography 标题 标签",
             code="""from qfluentwidgets import TitleLabel
@@ -1528,7 +1542,7 @@ label = TitleLabel("页面主标题")
             module="qfluentwidgets.components.widgets.label",
             import_path="from qfluentwidgets import SubtitleLabel",
             signature="SubtitleLabel(text, parent=None)",
-            methods="setText(text), setTextColor(light, dark), setPixelFontSize(px)",
+            methods="setText(text), setTextColor(light, dark), pixelFontSize(), setFont(QFont)",
             signals="继承 QLabel",
             keywords="subtitlelabel label typography 副标题 标签",
             code="""from qfluentwidgets import SubtitleLabel
@@ -1703,7 +1717,7 @@ video.resize(640, 360)
             module="qfluentwidgets.components.widgets.model_combo_box",
             import_path="from qfluentwidgets import ModelComboBox",
             signature="ModelComboBox(parent=None)",
-            methods="setModel(model), model(), setModelColumn(col), setCurrentIndex(i), currentData()",
+            methods="setModel(model), model(), findText(text), findData(data), setCurrentIndex(i), currentData()",
             signals="currentIndexChanged(int), currentTextChanged(str)",
             keywords="modelcombobox model combo select 模型 下拉框",
             code="""from PySide6.QtCore import QStringListModel
@@ -1779,7 +1793,7 @@ combo.setCurrentIndex(0)
             module="qfluentwidgets.components.widgets.card_widget",
             import_path="from qfluentwidgets import ElevatedCardWidget, StrongBodyLabel, BodyLabel",
             signature="ElevatedCardWidget(parent=None)",
-            methods="setBorderRadius(r), setClickEnabled(bool), setShadowOffset(dx, dy)",
+            methods="setBorderRadius(r), setClickEnabled(bool), setBackgroundColor(color), getBackgroundColor()",
             signals="clicked()",
             keywords="elevatedcardwidget card shadow hover 浮雕 卡片 阴影",
             code="""from PySide6.QtWidgets import QVBoxLayout
@@ -1836,17 +1850,17 @@ for i in range(6):
             "TransitionStackedWidget",
             type_id="layout",
             aliases=["过渡堆叠容器"],
-            summary="切换页面时带平滑过渡动画的 Fluent 堆叠容器组件。",
+            summary="带平滑过渡动画的 Fluent 堆叠容器基类；实际使用请实例化子类 EntranceTransitionStackedWidget 或 DrillInTransitionStackedWidget。",
             module="qfluentwidgets.components.widgets.stacked_widget",
-            import_path="from qfluentwidgets import TransitionStackedWidget",
-            signature="TransitionStackedWidget(parent=None)",
-            methods="addWidget(w), setCurrentIndex(i), setCurrentWidget(w), currentIndex()",
-            signals="currentChanged(int)",
+            import_path="from qfluentwidgets import TransitionStackedWidget, EntranceTransitionStackedWidget, DrillInTransitionStackedWidget",
+            signature="EntranceTransitionStackedWidget(parent=None) / DrillInTransitionStackedWidget(parent=None)",
+            methods="addWidget(w), setCurrentIndex(i), setCurrentWidget(w), currentIndex(), setAnimationEnabled(bool), isAnimationEnabled()",
+            signals="currentChanged(int), aniStart(), aniFinished()",
             keywords="transitionstackedwidget stacked animation layout 过渡 堆叠 切换",
             code="""from PySide6.QtWidgets import QLabel
-from qfluentwidgets import TransitionStackedWidget
+from qfluentwidgets import EntranceTransitionStackedWidget
 
-stack = TransitionStackedWidget()
+stack = EntranceTransitionStackedWidget()
 stack.addWidget(QLabel("过渡页 A"))
 stack.addWidget(QLabel("过渡页 B"))
 stack.setCurrentIndex(1)
@@ -1943,8 +1957,10 @@ b_err = IconInfoBadge.error(FluentIcon.CANCEL)
             methods="folderPaths, exec()",
             signals="folderChanged(list)",
             keywords="folderlistdialog folder dialog modal 文件夹 列表 对话框",
-            code="""from qfluentwidgets import FolderListDialog
+            code="""from PySide6.QtWidgets import QWidget
+from qfluentwidgets import FolderListDialog
 
+parent_window = QWidget()
 dlg = FolderListDialog([], "文件夹列表", "管理监听目录", parent_window)
 if dlg.exec():
     print("folders:", dlg.folderPaths)
