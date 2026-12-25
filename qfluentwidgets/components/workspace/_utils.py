@@ -243,6 +243,7 @@ def themeTokensDict(widget: Optional[QWidget] = None) -> Dict[str, str]:
         "text": colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, theme=theme, widget=widget)),
         "textSec": colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, theme=theme, widget=widget)),
         "textDisabled": colorToQss(semanticColor(SemanticColor.TEXT_DISABLED, theme=theme, widget=widget)),
+        "textOnAccent": colorToQss(semanticColor(SemanticColor.TEXT_ON_ACCENT, theme=theme, widget=widget)),
         "accent": colorToQss(semanticColor(SemanticColor.ACCENT, theme=theme, widget=widget)),
         "focusRing": colorToQss(semanticColor(SemanticColor.FOCUS_RING, theme=theme, widget=widget)),
         "info": colorToQss(semanticColor(SemanticColor.INFO, theme=theme, widget=widget)),
