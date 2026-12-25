@@ -543,7 +543,7 @@ def scaffold_project(
             "error": f"Unknown template '{template}', expected one of {sorted(TEMPLATE_BATCHES)}",
         }
     versions = read_static_version(repo_root)
-    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "1.11.3.post1"
+    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "1.11.3.post2"
     name = app_name or f"Liber {template.replace('-', ' ').title()}"
     files = _template_files(template, name, pkg_version)
 
