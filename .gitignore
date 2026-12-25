@@ -58,3 +58,10 @@ app/
 # Understand-Anything
 .ua/
 
+# 备份与补丁临时文件
+*.bak
+*.backup
+*.backup[0-9]*
+*.orig
+*.rej
+
