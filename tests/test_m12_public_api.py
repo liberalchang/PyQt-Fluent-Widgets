@@ -1,0 +1,268 @@
+# coding:utf-8
+"""
+M12.1 公共兼容清单与 M12.4 重复创建销毁回归测试（离屏，stdlib unittest）
+
+Run:
+    $env:QT_QPA_PLATFORM='offscreen'
+    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m12_public_api.py -v
+"""
+
+import importlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from unittest import mock
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from PySide6.QtCore import QCoreApplication, QEvent, SIGNAL
+from PySide6.QtWidgets import QApplication
+
+import qfluentwidgets as q
+from qfluentwidgets.common.design_tokens import designTokens, resetDesignTokens
+from qfluentwidgets.components import vispy as vispy_pkg
+from qfluentwidgets.components.vispy import assets as assets_pkg
+from qfluentwidgets.components.vispy import scene_assets as scene_assets_mod
+from scripts import check_public_api
+
+MANIFEST_PATH = REPO_ROOT / "tests" / "fixtures" / "m12_public_api_manifest.json"
+
+
+def _get_app():
+    return QApplication.instance() or QApplication([])
+
+
+def _flush_events():
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    _get_app().processEvents()
+
+
+class TestM12PublicAPI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = _get_app()
+        cls.manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+
+    def setUp(self):
+        resetDesignTokens()
+        _flush_events()
+
+    def tearDown(self):
+        resetDesignTokens()
+        _flush_events()
+
+    def test_01_manifest_schema_and_classification(self):
+        self.assertEqual(self.manifest["schemaVersion"], 1)
+        top_level = self.manifest["topLevel"]
+        self.assertGreaterEqual(len(top_level), 616)
+
+        allowed_stability = {"public", "compat_alias", "legacy_review"}
+        for name, item in top_level.items():
+            self.assertEqual(item["name"], name)
+            self.assertIn("module", item)
+            self.assertIn("attribute", item)
+            self.assertIn("kind", item)
+            self.assertIn(item["stability"], allowed_stability)
+            self.assertIn("optional", item)
+
+        findings = self.manifest.get("knownExportFindings", [])
+        self.assertTrue(any(f["symbol"] == "image_utils" for f in findings))
+
+    def test_02_verify_manifest_full_and_minimal(self):
+        report = check_public_api.verify_manifest(self.manifest, check_minimal=True)
+        self.assertTrue(
+            report["ok"],
+            msg=f"兼容清单校验失败: errors={report['errors']}, warnings={report['warnings']}",
+        )
+        self.assertEqual(report["checkedTopLevel"], len(self.manifest["topLevel"]))
+        self.assertGreater(report["checkedIdentity"], 0)
+        # 确保基础导入不预热 vispy / open3d
+        self.assertFalse(report["eagerLoadedOnBaseImport"].get("vispy", False))
+        self.assertFalse(report["eagerLoadedOnBaseImport"].get("open3d", False))
+
+    def test_03_explicit_module_and_wildcard_imports(self):
+        from qfluentwidgets import PushButton
+        from qfluentwidgets.components.layout import AdaptiveLayout
+        from qfluentwidgets.components.vispy import VispySceneView
+        from qfluentwidgets.components.vispy.assets import read_asset
+
+        self.assertIsNotNone(PushButton)
+        self.assertIsNotNone(AdaptiveLayout)
+        self.assertIsNotNone(VispySceneView)
+        self.assertTrue(callable(read_asset))
+
+        wildcard_ns = {}
+        exec("from qfluentwidgets import *", wildcard_ns)
+        for name in q.__all__:
+            self.assertIn(name, wildcard_ns, f"通配导入缺少 {name}")
+
+    def test_04_scene_assets_and_assets_package_identity(self):
+        identity_names = [
+            "AssetFormat",
+            "AxisUp",
+            "ColorMode",
+            "ReadOptions",
+            "SceneError",
+            "LayerTransform",
+            "PointCloudData",
+            "SubMeshData",
+            "MeshData",
+            "ImagePlaneData",
+            "SceneAsset",
+            "AssetChunk",
+            "YUP_TO_ZUP_MATRIX",
+            "ZUP_TO_YUP_MATRIX",
+            "build_image_plane_corners",
+            "transform_points",
+            "transform_aabb",
+            "detect_asset_format",
+            "AssetFormatRegistration",
+            "AssetRegistry",
+            "create_default_registry",
+            "default_registry",
+            "get_reader_registry",
+            "register_reader",
+            "unregister_reader",
+            "supports_chunked_read",
+        ]
+        for sym in identity_names:
+            self.assertIs(
+                getattr(scene_assets_mod, sym),
+                getattr(assets_pkg, sym),
+                f"scene_assets.{sym} 与 assets.{sym} 不是同一对象",
+            )
+
+        # 验证异常捕获与枚举身份一致
+        with self.assertRaises(scene_assets_mod.SceneError):
+            raise assets_pkg.SceneError("boom", code="TEST")
+        self.assertIs(scene_assets_mod.AssetFormat.PCD, assets_pkg.AssetFormat.PCD)
+        self.assertIs(vispy_pkg.SceneError, assets_pkg.SceneError)
+        self.assertIs(vispy_pkg.AssetFormat, assets_pkg.AssetFormat)
+        self.assertIs(vispy_pkg.SceneAsset, assets_pkg.SceneAsset)
+        self.assertIs(vispy_pkg.ReadOptions, assets_pkg.ReadOptions)
+
+    def test_05_base_import_does_not_load_vispy_stack(self):
+        code = (
+            "import json, os, sys\n"
+            "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
+            f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
+            "from qfluentwidgets import PushButton\n"
+            "assert PushButton is not None\n"
+            "print(json.dumps({\n"
+            "    'vispy': 'vispy' in sys.modules,\n"
+            "    'open3d': 'open3d' in sys.modules,\n"
+            "    'vispy_pkg': 'qfluentwidgets.components.vispy' in sys.modules,\n"
+            "    'assets_pkg': 'qfluentwidgets.components.vispy.assets' in sys.modules,\n"
+            "}))\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stdout + proc.stderr)
+        data = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(data["vispy"])
+        self.assertFalse(data["open3d"])
+        self.assertFalse(data["vispy_pkg"])
+        self.assertFalse(data["assets_pkg"])
+
+    def test_06_import_no_third_party_scanner_in_assets(self):
+        """单独导入 assets 包本身不能扫描或导入 open3d / vispy"""
+        assets_init = REPO_ROOT / "qfluentwidgets" / "components" / "vispy" / "assets" / "__init__.py"
+        code = (
+            "import importlib.util, json, os, sys, types\n"
+            "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
+            f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
+            # 仅占位父包路径，避免触发 vispy/__init__.py -> vispy_canvas -> vispy
+            "for name, path in (\n"
+            f"    ('qfluentwidgets', {str(REPO_ROOT / 'qfluentwidgets')!r}),\n"
+            f"    ('qfluentwidgets.components', {str(REPO_ROOT / 'qfluentwidgets' / 'components')!r}),\n"
+            f"    ('qfluentwidgets.components.vispy', {str(REPO_ROOT / 'qfluentwidgets' / 'components' / 'vispy')!r}),\n"
+            "):\n"
+            "    pkg = types.ModuleType(name)\n"
+            "    pkg.__path__ = [path]\n"
+            "    sys.modules[name] = pkg\n"
+            "import qfluentwidgets.components.vispy.assets as assets\n"
+            "print(json.dumps({\n"
+            "    'open3d': 'open3d' in sys.modules,\n"
+            "    'vispy': 'vispy' in sys.modules,\n"
+            "    'formats': [f.value for f in assets.default_registry.formats()],\n"
+            "}))\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stdout + proc.stderr)
+        data = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(data["open3d"])
+        self.assertFalse(data["vispy"])
+        self.assertEqual(data["formats"], ["stl", "image", "ply", "pcd", "glb"])
+
+    def test_07_repeated_create_destroy_30x_no_subscription_leak(self):
+        """M12.4：重复创建和销毁 30 次，检查设计令牌订阅计数无持续增长且回调无异常"""
+        from qfluentwidgets.components.vispy import (
+            AxisIndicator,
+            LayerPanel,
+            MeasureTool,
+            ScaleBar,
+            ViewCube,
+            VispySceneView,
+        )
+
+        # 强制使用降级模式，避免 offscreen 下反复创建 GL 上下文干扰计数
+        with mock.patch("qfluentwidgets.components.vispy.scene_view.VISPY_AVAILABLE", False):
+            # 预热一次消除首次初始化影响
+            w0 = VispySceneView()
+            p0 = LayerPanel(w0)
+            p0.unbind_scene()
+            p0.deleteLater()
+            w0.shutdown()
+            w0.deleteLater()
+            _flush_events()
+
+            baseline_receivers = designTokens.receivers(SIGNAL("tokensChanged()"))
+            for _ in range(30):
+                view = VispySceneView()
+                panel = LayerPanel(view)
+                axis = AxisIndicator(view)
+                cube = ViewCube(view)
+                scale = ScaleBar(view, unit="m")
+                measure = MeasureTool(view, unit="m")
+
+                measure.add_point((0, 0, 0))
+                measure.add_point((1, 0, 0))
+
+                panel.unbind_scene()
+                measure.destroy()
+                for widget in (scale, cube, axis, panel):
+                    widget.close()
+                    widget.deleteLater()
+                view.shutdown()
+                view.deleteLater()
+                _flush_events()
+
+            # 触发全局 tokensChanged 确认已销毁对象不会引发 RuntimeError
+            designTokens.tokensChanged.emit()
+            _flush_events()
+            after_receivers = designTokens.receivers(SIGNAL("tokensChanged()"))
+            self.assertLessEqual(
+                after_receivers,
+                baseline_receivers,
+                f"设计令牌订阅未释放：baseline={baseline_receivers}, after={after_receivers}",
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
