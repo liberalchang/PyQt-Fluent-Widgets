@@ -618,6 +618,7 @@ class DesignTokensManager(QObject):
         super().__init__()
         self._density = DensityMode.STANDARD
         self._reducedMotion = False
+        self._version = 0
         self._colorOverrides: Dict[SemanticColor, Tuple[Optional[QColor], Optional[QColor]]] = {}
         self._metricOverrides: Dict[str, int] = {}
         self._durationOverrides: Dict[MotionToken, int] = {}
@@ -633,6 +634,9 @@ class DesignTokensManager(QObject):
     # ------------------------------------------------------------------
     def density(self) -> DensityMode:
         return self._density
+
+    def version(self) -> int:
+        return self._version
 
     def setDensity(self, mode: DensityMode):
         if not isinstance(mode, DensityMode):
@@ -968,6 +972,7 @@ class DesignTokensManager(QObject):
         self._notifyAll()
 
     def _notifyAll(self):
+        self._version += 1
         self.tokensChanged.emit()
         self._dispatch(scope=None)
 

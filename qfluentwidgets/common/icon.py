@@ -1,16 +1,120 @@
 # coding:utf-8
+from collections import OrderedDict
 from enum import Enum
-from typing import Union
+import hashlib
+from typing import Dict, Optional, Tuple, Union
 import json
 
 from PySide6.QtXml import QDomDocument
-from PySide6.QtCore import QRectF, Qt, QFile, QObject, QRect
+from PySide6.QtCore import QCoreApplication, QRectF, Qt, QFile, QObject, QRect, QThread, QByteArray
 from PySide6.QtGui import QIcon, QIconEngine, QColor, QPixmap, QImage, QPainter, QFontDatabase, QFont, QAction, QPainterPath
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication
 
 from .config import isDarkTheme, Theme
 from .overload import singledispatchmethod
+
+
+# ----------------------------------------------------------------------
+# Toggleable, byte-budgeted SVG bitmap cache (GUI thread only, M11.3)
+# ----------------------------------------------------------------------
+_svg_cache_enabled: bool = True
+_svg_cache_version: int = 0
+_svg_cache_max_bytes: int = 8 * 1024 * 1024
+_svg_cache_max_single_bytes: int = 1 * 1024 * 1024
+_svg_cache_bytes: int = 0
+_svg_bitmap_cache: "OrderedDict[Tuple, Tuple[QPixmap, int]]" = OrderedDict()
+_svg_cache_stats: Dict[str, int] = {
+    "hits": 0,
+    "misses": 0,
+    "evictions": 0,
+    "bypasses": 0,
+}
+
+
+def isSvgCacheEnabled() -> bool:
+    return _svg_cache_enabled
+
+
+def setSvgCacheEnabled(enabled: bool, *, clear_on_disable: bool = True):
+    global _svg_cache_enabled
+    _svg_cache_enabled = bool(enabled)
+    if not _svg_cache_enabled and clear_on_disable:
+        clearSvgCache(bump_version=False)
+
+
+def clearSvgCache(*, bump_version: bool = True):
+    """Clear rendered SVG bitmap cache (call on resource reload/invalidation)."""
+    global _svg_cache_bytes, _svg_cache_version
+    _svg_bitmap_cache.clear()
+    _svg_cache_bytes = 0
+    if bump_version:
+        _svg_cache_version += 1
+
+
+def configureSvgCache(
+    *,
+    max_bytes: Optional[int] = None,
+    max_single_bytes: Optional[int] = None,
+):
+    global _svg_cache_max_bytes, _svg_cache_max_single_bytes, _svg_cache_bytes
+    if max_bytes is not None:
+        _svg_cache_max_bytes = max(0, int(max_bytes))
+    if max_single_bytes is not None:
+        _svg_cache_max_single_bytes = max(0, int(max_single_bytes))
+    while _svg_cache_bytes > _svg_cache_max_bytes and _svg_bitmap_cache:
+        _, (_, entry_bytes) = _svg_bitmap_cache.popitem(last=False)
+        _svg_cache_bytes -= entry_bytes
+        _svg_cache_stats["evictions"] += 1
+
+
+def svgCacheStats() -> Dict[str, Union[int, bool]]:
+    return {
+        "enabled": _svg_cache_enabled,
+        "version": _svg_cache_version,
+        "entries": len(_svg_bitmap_cache),
+        "bytes": _svg_cache_bytes,
+        "max_bytes": _svg_cache_max_bytes,
+        "max_single_bytes": _svg_cache_max_single_bytes,
+        **_svg_cache_stats,
+    }
+
+
+def resetSvgCacheStats():
+    for k in _svg_cache_stats:
+        _svg_cache_stats[k] = 0
+
+
+def _is_gui_thread() -> bool:
+    app = QCoreApplication.instance()
+    if app is None:
+        return False
+    return QThread.currentThread() == app.thread()
+
+
+def _svg_source_key(icon) -> Optional[Tuple]:
+    if isinstance(icon, str):
+        if icon.startswith(":/") or icon.startswith("qrc:/"):
+            return ("qrc", icon)
+        return None
+    if isinstance(icon, (bytes, bytearray, memoryview)):
+        raw = bytes(icon)
+        return ("bytes", hashlib.blake2b(raw, digest_size=16).digest(), len(raw))
+    if isinstance(icon, QByteArray):
+        raw = bytes(icon.data())
+        return ("bytes", hashlib.blake2b(raw, digest_size=16).digest(), len(raw))
+    return None
+
+
+def _painter_dpr(painter: QPainter) -> float:
+    try:
+        dev = painter.device()
+        if dev is None:
+            return 1.0
+        dpr = float(dev.devicePixelRatioF())
+        return dpr if dpr > 0 else 1.0
+    except Exception:
+        return 1.0
 
 
 class FluentIconEngine(QIconEngine):
@@ -79,7 +183,13 @@ class SvgIconEngine(QIconEngine):
         self.svg = svg
 
     def paint(self, painter, rect, mode, state):
+        painter.save()
+        if mode == QIcon.Disabled:
+            painter.setOpacity(0.5)
+        elif mode == QIcon.Selected:
+            painter.setOpacity(0.7)
         drawSvgIcon(self.svg.encode(), painter, rect)
+        painter.restore()
 
     def clone(self) -> QIconEngine:
         return SvgIconEngine(self.svg)
@@ -163,6 +273,55 @@ def drawSvgIcon(icon, painter, rect):
     rect: QRect | QRectF
         the rect to render icon
     """
+    global _svg_cache_bytes
+
+    if _svg_cache_enabled and _svg_cache_max_bytes > 0 and _is_gui_thread():
+        source_key = _svg_source_key(icon)
+        rect_f = QRectF(rect)
+        logical_w = round(rect_f.width())
+        logical_h = round(rect_f.height())
+        dev = painter.device() if painter is not None else None
+        # Only cache onto raster devices with sane non-empty icon dimensions.
+        is_raster = dev is not None and dev.devType() in (1, 2, 3)  # Widget / Pixmap / Image
+        is_int_size = (
+            abs(rect_f.width() - logical_w) < 0.01
+            and abs(rect_f.height() - logical_h) < 0.01
+        )
+        if source_key is not None and is_raster and is_int_size and 1 <= logical_w <= 512 and 1 <= logical_h <= 512:
+            dpr = _painter_dpr(painter)
+            dpr_key = round(dpr, 2)
+            px_w = max(1, round(logical_w * dpr_key))
+            px_h = max(1, round(logical_h * dpr_key))
+            entry_bytes = px_w * px_h * 4
+            if entry_bytes <= _svg_cache_max_single_bytes and entry_bytes <= _svg_cache_max_bytes:
+                cache_key = (source_key, _svg_cache_version, logical_w, logical_h, dpr_key)
+                cached = _svg_bitmap_cache.get(cache_key)
+                if cached is not None:
+                    _svg_bitmap_cache.move_to_end(cache_key)
+                    _svg_cache_stats["hits"] += 1
+                    painter.drawPixmap(rect_f, cached[0], QRectF(0, 0, px_w, px_h))
+                    return
+
+                _svg_cache_stats["misses"] += 1
+                pm = QPixmap(px_w, px_h)
+                pm.fill(Qt.transparent)
+                pm.setDevicePixelRatio(dpr_key)
+                renderer = QSvgRenderer(icon)
+                if renderer.isValid():
+                    p = QPainter(pm)
+                    p.setRenderHint(QPainter.Antialiasing, True)
+                    renderer.render(p, QRectF(0, 0, logical_w, logical_h))
+                    p.end()
+                    while _svg_cache_bytes + entry_bytes > _svg_cache_max_bytes and _svg_bitmap_cache:
+                        _, (_, old_bytes) = _svg_bitmap_cache.popitem(last=False)
+                        _svg_cache_bytes -= old_bytes
+                        _svg_cache_stats["evictions"] += 1
+                    _svg_bitmap_cache[cache_key] = (pm, entry_bytes)
+                    _svg_cache_bytes += entry_bytes
+                    painter.drawPixmap(rect_f, pm, QRectF(0, 0, px_w, px_h))
+                    return
+        _svg_cache_stats["bypasses"] += 1
+
     renderer = QSvgRenderer(icon)
     renderer.render(painter, QRectF(rect))
 
