@@ -31,7 +31,7 @@ SPECS: Dict[str, List[Dict[str, Any]]] = {
             "module": "qfluentwidgets.components.widgets.label_line_edit",
             "importPath": "from qfluentwidgets import LabelLineEdit",
             "signature": "LabelLineEdit(parent=None, prefix=None, suffix=None)",
-            "methods": "text(), setText(s), setPlaceholderText(s), prefix(), suffix()",
+            "methods": "text(), setText(s), setPlaceholderText(s), setPrefix(text), setSuffix(text), setLabel(text)",
             "signals": "textChanged(str), editingFinished()",
             "code": """from qfluentwidgets import LabelLineEdit
 
@@ -137,7 +137,7 @@ btn.colorChanged.connect(lambda c: print("color:", c.name()))
             "module": "qfluentwidgets.components.dialog_box.screen_color_picker",
             "importPath": "from qfluentwidgets import ScreenColorPicker",
             "signature": "ScreenColorPicker(color=Qt.white, parent=None)",
-            "methods": "color(), setColor(c)",
+            "methods": "setColor(c), startPicking()",
             "signals": "colorChanged(QColor)",
             "code": """from PySide6.QtGui import QColor
 from qfluentwidgets import ScreenColorPicker
@@ -157,12 +157,12 @@ picker.colorChanged.connect(lambda c: print("picked:", c.name()))
             "module": "qfluentwidgets.components.dialog_box.color_palette",
             "importPath": "from qfluentwidgets import ColorPalette",
             "signature": "ColorPalette(customColors=None, parent=None)",
-            "methods": "color(), setColor(c)",
-            "signals": "colorChanged(QColor)",
+            "methods": "setAutoColor(color), addWidget(widget)",
+            "signals": "colorSelected(QColor), customColorsChanged(list)",
             "code": """from qfluentwidgets import ColorPalette
 
 palette = ColorPalette()
-palette.colorChanged.connect(lambda c: print("color:", c.name()))
+palette.colorSelected.connect(lambda c: print("color:", c.name()))
 """,
         },
         {
@@ -176,12 +176,12 @@ palette.colorChanged.connect(lambda c: print("color:", c.name()))
             "module": "qfluentwidgets.components.dialog_box.color_palette",
             "importPath": "from qfluentwidgets import DropDownColorPalette, FluentIcon",
             "signature": "DropDownColorPalette(icon, parent=None)",
-            "methods": "color(), setColor(c)",
-            "signals": "colorChanged(QColor)",
+            "methods": "showFlyout()",
+            "signals": "colorSelected(QColor)",
             "code": """from qfluentwidgets import DropDownColorPalette, FluentIcon
 
 btn = DropDownColorPalette(FluentIcon.BRUSH)
-btn.colorChanged.connect(lambda c: print("color:", c.name()))
+btn.colorSelected.connect(lambda c: print("color:", c.name()))
 """,
         },
     ],
@@ -290,8 +290,8 @@ for i in range(6):
             "module": "qfluentwidgets.components.layout._adaptive_layout.panel",
             "importPath": "from qfluentwidgets import AdaptivePanel",
             "signature": "AdaptivePanel(parent=None, panelTitle='面板', panelSide='right', breakpoints=None, expandedPanelWidth=320, mediumPanelWidth=240, drawerWidth=300)",
-            "methods": "setContentWidget(w), setPanelWidget(w), openDrawer(), closeDrawer(), currentBreakpoint()",
-            "signals": "breakpointChanged(object)",
+            "methods": "setContentWidget(w), setPanelWidget(w), openPanel(), closePanel(), togglePanel(), breakpoint(), panelMode()",
+            "signals": "breakpointChanged(object), panelModeChanged(object), panelOpenChanged(bool), panelCollapsedChanged(bool)",
             "code": """from PySide6.QtWidgets import QLabel
 from qfluentwidgets import AdaptivePanel
 
@@ -546,7 +546,7 @@ view.addAction(Action(FluentIcon.EDIT, "编辑"))
             "importPath": "from qfluentwidgets import VerticalToolPanel, DrawIcon",
             "signature": "VerticalToolPanel(parent=None)",
             "methods": "addTool(data_dict), addSeparator(), addWidget(widget), toolButtons()",
-            "signals": "工具按钮 clicked()",
+            "signals": "通过 addTool 返回按钮的 clicked 信号触发",
             "code": """from qfluentwidgets import VerticalToolPanel, DrawIcon
 
 panel = VerticalToolPanel()
@@ -567,7 +567,7 @@ panel.addTool({"icon": DrawIcon.RECTANGLE, "tooltip": "矩形"})
             "importPath": "from qfluentwidgets.components.widgets.tool_panel_views import VerticalToolPanelView",
             "signature": "VerticalToolPanelView(parent=None)",
             "methods": "addTool(data_dict), resizeToSuitableHeight(), toolButtons()",
-            "signals": "工具按钮 clicked()",
+            "signals": "通过 addTool 返回按钮的 clicked 信号触发",
             "code": """from qfluentwidgets import DrawIcon
 from qfluentwidgets.components.widgets.tool_panel_views import VerticalToolPanelView
 
@@ -589,7 +589,7 @@ view.resizeToSuitableHeight()
             "importPath": "from qfluentwidgets.components.widgets.tool_panel_views import HorizontalToolPanelView",
             "signature": "HorizontalToolPanelView(parent=None)",
             "methods": "addTool(data_dict), resizeToSuitableWidth(), toolButtons()",
-            "signals": "工具按钮 clicked()",
+            "signals": "通过 addTool 返回按钮的 clicked 信号触发",
             "code": """from qfluentwidgets import DrawIcon
 from qfluentwidgets.components.widgets.tool_panel_views import HorizontalToolPanelView
 
@@ -611,7 +611,7 @@ view.resizeToSuitableWidth()
             "importPath": "from qfluentwidgets.components.widgets.tool_panel_views import ScrollableToolPanelView",
             "signature": "ScrollableToolPanelView(orientation=Qt.Vertical, parent=None)",
             "methods": "addTool(data_dict), resizeToSuitableSize(), toolButtons()",
-            "signals": "工具按钮 clicked()",
+            "signals": "通过 addTool 返回按钮的 clicked 信号触发",
             "code": """from PySide6.QtCore import Qt
 from qfluentwidgets import DrawIcon
 from qfluentwidgets.components.widgets.tool_panel_views import ScrollableToolPanelView
@@ -634,7 +634,7 @@ view.resizeToSuitableSize()
             "importPath": "from qfluentwidgets.components.widgets.tool_panel_views import ResponsiveToolPanelView",
             "signature": "ResponsiveToolPanelView(orientation=Qt.Vertical, parent=None)",
             "methods": "addTool(data_dict), resizeToSuitableSize(), toolButtons()",
-            "signals": "工具按钮 clicked()",
+            "signals": "通过 addTool 返回按钮的 clicked 信号触发",
             "code": """from PySide6.QtCore import Qt
 from qfluentwidgets import DrawIcon
 from qfluentwidgets.components.widgets.tool_panel_views import ResponsiveToolPanelView
@@ -727,8 +727,8 @@ sv.setState(ViewState.ERROR)
             "module": "qfluentwidgets.components.widgets.state_view",
             "importPath": "from qfluentwidgets import EmptyState, FluentIcon",
             "signature": "EmptyState(title='', description='', icon=None, parent=None)",
-            "methods": "setTitle(text), setDescription(text), setAction(text, callback)",
-            "signals": "actionTriggered()",
+            "methods": "setTitle(text), setDescription(text), setPrimaryAction(text, callback), setSecondaryAction(text, callback), clearPrimaryAction()",
+            "signals": "通过主/次操作按钮回调触发",
             "code": """from qfluentwidgets import EmptyState, FluentIcon
 
 empty = EmptyState(
@@ -736,7 +736,7 @@ empty = EmptyState(
     description="当前筛选条件下没有匹配记录。",
     icon=FluentIcon.DOCUMENT,
 )
-empty.setAction("重新加载", lambda: print("retry"))
+empty.setPrimaryAction("重新加载", lambda: print("retry"))
 """,
         },
         {
@@ -832,7 +832,7 @@ bar.addPermanentWidget(StatusBadge("在线", level=StatusLevel.SUCCESS, showDot=
             "importPath": "from qfluentwidgets import AntDesignIcon, ToolButton",
             "signature": "AntDesignIcon.HOME",
             "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
-            "signals": "ToolButton clicked() 复制枚举名",
+            "signals": "配合 ToolButton 点击事件复制枚举名",
             "code": """from qfluentwidgets import AntDesignIcon, ToolButton
 
 btn = ToolButton(AntDesignIcon.HOME)
@@ -851,7 +851,7 @@ btn.setToolTip("AntDesignIcon.HOME")
             "importPath": "from qfluentwidgets import DrawIcon, ToolButton",
             "signature": "DrawIcon.LINE",
             "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
-            "signals": "ToolButton clicked() 复制枚举名",
+            "signals": "配合 ToolButton 点击事件复制枚举名",
             "code": """from qfluentwidgets import DrawIcon, ToolButton
 
 btn = ToolButton(DrawIcon.LINE)
@@ -870,7 +870,7 @@ btn.setToolTip("DrawIcon.LINE")
             "importPath": "from qfluentwidgets import FluentIcon, ToolButton",
             "signature": "FluentIcon.ADD",
             "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
-            "signals": "ToolButton clicked() 复制枚举名",
+            "signals": "配合 ToolButton 点击事件复制枚举名",
             "code": """from qfluentwidgets import FluentIcon, ToolButton
 
 btn = ToolButton(FluentIcon.ADD)
@@ -1085,7 +1085,7 @@ measure.add_point((3, 4, 0))
             "module": "qfluentwidgets.components.vispy.vispy_widget",
             "importPath": "from qfluentwidgets import VispyWidget2D",
             "signature": "VispyWidget2D(parent=None)",
-            "methods": "add_line(pos, color='white', width=1.0), clear()",
+            "methods": "add_line(pos, color='white', width=1.0), clear_all(), auto_range()",
             "signals": "画布交互信号",
             "code": """import numpy as np
 from qfluentwidgets import VispyWidget2D
@@ -1246,7 +1246,7 @@ card = ToolCallCard(
             "kind": "control",
             "aliases": ["代码差异视图", "Diff 对比"],
             "keywords": "ai diff view unified split 代码 差异 对比",
-            "summary": "支持统一（UNIFIED）与并排（SIDE_BY_SIDE）两种模式的代码补丁差异视图。",
+            "summary": "支持统一（UNIFIED）与并排（SPLIT）两种模式的代码补丁差异视图。",
             "module": "qfluentwidgets.components.widgets.diff_view",
             "importPath": "from qfluentwidgets import DiffView, DiffViewMode",
             "signature": "DiffView(diff_text='', parent=None, *, mode=DiffViewMode.UNIFIED, maxHeight=380)",
