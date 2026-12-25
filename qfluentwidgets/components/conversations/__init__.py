@@ -2,8 +2,22 @@
 """Explicit M16 multi-session AI conversations subpackage.
 
 Not re-exported at top-level ``qfluentwidgets`` and does not load WebEngine
-unless ``WebConversationAdapter`` is instantiated without a mock view.
+unless ``WebConversationAdapter`` is explicitly created with ``lazyCreateWebEngine=True``.
 """
+from .adapters import (
+    ConversationViewAdapter,
+    NativeConversationAdapter,
+    SingleSessionFallbackAdapter,
+    WebConversationAdapter,
+)
+from .cards import (
+    AttachmentChip,
+    AttachmentStrip,
+    EditableApprovalCard,
+    ExtendedToolCallCard,
+    SceneCitationCard,
+    SceneCitationList,
+)
 from .coordinator import ConversationCoordinator, CoordinatorNotification
 from .events import (
     ApprovalDecisionRequest,
@@ -26,6 +40,13 @@ from .events import (
     StopRequest,
     StreamEvent,
     TaskCenterBridge,
+)
+from .markdown import (
+    MarkdownBlock,
+    MarkdownBlockKind,
+    StreamingMarkdownParser,
+    highlightCodeToHtml,
+    renderInlineMarkdown,
 )
 from .models import (
     ApprovalRecord,
@@ -51,6 +72,8 @@ from .replay import (
     saveEventsToJson,
 )
 from .repository import ConversationRepository
+from .virtual_list import VirtualMessageList, VirtualMessageRowWidget
+from .workspace import ConversationWorkspace
 
 __all__ = [
     # Models
@@ -99,4 +122,24 @@ __all__ = [
     "loadEventsFromJson",
     "saveEventsToJson",
     "populateLongConversation",
+    # Streaming Markdown
+    "MarkdownBlock",
+    "MarkdownBlockKind",
+    "StreamingMarkdownParser",
+    "highlightCodeToHtml",
+    "renderInlineMarkdown",
+    # UI widgets & adapters
+    "VirtualMessageList",
+    "VirtualMessageRowWidget",
+    "ExtendedToolCallCard",
+    "EditableApprovalCard",
+    "AttachmentChip",
+    "AttachmentStrip",
+    "SceneCitationCard",
+    "SceneCitationList",
+    "ConversationViewAdapter",
+    "NativeConversationAdapter",
+    "WebConversationAdapter",
+    "SingleSessionFallbackAdapter",
+    "ConversationWorkspace",
 ]
