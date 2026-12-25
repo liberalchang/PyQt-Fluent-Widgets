@@ -11,7 +11,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "数值、单位、路径、增强输入、颜色选择器与对话输入控件。",
     "widgets": [
@@ -151,7 +151,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "数据管理组合页、可排序表格、数据网格、属性表与表单。",
     "widgets": [
@@ -282,7 +282,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。",
     "widgets": [
@@ -353,7 +353,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "共享 QAction 的命令栏、变体命令栏、工具面板与命令面板。",
     "widgets": [
@@ -447,7 +447,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。",
     "widgets": [
@@ -496,7 +496,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "自适应布局、列表详情、停靠面板与分割器。",
     "widgets": [
@@ -597,7 +597,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "状态视图、空态、骨架屏、状态徽标、标签与状态栏。",
     "widgets": [
@@ -659,7 +659,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon 图标库浏览。",
     "widgets": [
@@ -691,7 +691,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。",
     "widgets": [
@@ -796,7 +796,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "ECharts 可视化与图表管理器（缺依赖时优雅提示）。",
     "widgets": [
@@ -836,7 +836,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。",
     "widgets": [

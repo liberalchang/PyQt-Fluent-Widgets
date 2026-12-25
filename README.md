@@ -87,7 +87,7 @@ pip install -e .
 
 ## 运行示例
 
-统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`），已合并 **17 个官方控件演示项**（12 个上游 `examples/gallery/app/view/` 页面 + 5 个官方控件补齐页：窗口、设置卡片、多媒体、标签头像与补齐集）与 **36 个增强/二开组件及组合示例**（输入、数据、导航、命令、窗口、布局、反馈、图标、绘图、图表、AI 11 个分类，共 53 个演示项），支持按来源（官方/增强/二开）与分类筛选、实时切换浅/深主题、强调色、三档密度与减少动效，并可复制示例代码与查看元数据。
+统一示例入口为 **Liber 统一桌面 Gallery**（`examples/liber_gallery`）。新版左侧提供 **搜索框、来源筛选（全部来源 / 官方 / 增强 / 二开）、重置、左上 13 个功能类别网格与左下同类控件列表**，右侧实时展示选中控件的演示、示例代码、API 与说明及属性编辑页。兼容全部 **53 个原始演示**（17 个官方、5 个增强、31 个二开）与拆分后的控件级入口，支持 `Ctrl+K` / `Esc` / `Tab` / 方向键操作、浅/深主题、强调色、三档密度与减少动效。完整导航、兼容 API、M14–M16 入口与验证说明见 [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md)。
 
 从仓库根目录启动（Windows PowerShell；已激活 `.venv` 时可直接用 `python`）：
 
@@ -115,7 +115,10 @@ pip install -e .
 | M6 命令体系 | `.\.venv\Scripts\python.exe -B examples\widgets\command_system_demo.py` | 命令管理器、命令面板、命令栏 |
 | M7 工程可视化 | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 三维查看器（图层、视角、测量、属性） |
 | M8 AI 辅助 | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | 模拟流式、工具调用、Diff、审批、引用 |
-| M9 统一 Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 17 个官方（12 上游 + 5 补齐）+ 36 个增强/二开（共 53 项） |
+| M9 统一 Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 13 个功能类别、控件级导航（兼容 53 个原始演示：17 官方 + 5 增强 + 31 二开） |
+| M14 多文档与数据工作区 | `.\.venv\Scripts\python.exe -B -m examples.workspace.m14_workspace_demo` / `examples\data_workspace\m14_data_workspace_demo.py` | 快照恢复、多文档、异步分页、筛选器与冻结列 |
+| M15 三维流式/工程/拾取 | `.\.venv\Scripts\python.exe -B examples\vispy\m15_stream_demo.py` / `m15_project_demo.py` / `m15_surface_pick_demo.py` | 分块点云、场景工程与 OBJ/XYZ/LAS、表面拾取测量 |
+| M16 AI 交互 2.0 | `.\.venv\Scripts\python.exe -B examples\widgets\m16_conversations_demo.py` | 多会话事件流、虚拟化消息列表与离线回放 |
 
 > [!NOTE]
 > 真实三维渲染需安装完整依赖（`pip install -e ".[full]"`，含 vispy；压缩 PCD 另需可选 `open3d`），图表页需 QtWebEngine（PySide6-Addons）；缺少对应依赖时 Gallery 与示例会自动降级提示，其余示例仍可正常使用。
@@ -153,7 +156,7 @@ pip install $wheels[0].FullName
 
 ## Gallery 演示安装包打包（Windows x64）
 
-统一桌面 Gallery（官方 + 增强 + 二开 53 个演示项）支持通过 Nuitka + Inno Setup 6 本地打包为 Windows x64 独立安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post1_x64.exe`），默认输出到仓库内 `build/gallery_installer/` 目录（已在 `.gitignore` 中配置忽略，不提交、不推送到远程）：
+统一桌面 Gallery（13 个功能类别，兼容官方 + 增强 + 二开 53 个原始演示及控件级入口）支持通过 Nuitka + Inno Setup 6 本地打包为 Windows x64 独立安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post1_x64.exe`），默认输出到仓库内 `build/gallery_installer/` 目录（已在 `.gitignore` 中配置忽略，不提交、不推送到远程）：
 
 ```powershell
 # 预览 Nuitka 与 Inno Setup 命令

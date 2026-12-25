@@ -9,7 +9,7 @@ const PAGES_DIR = path.join(SITE_DIR, 'pages');
 const BASE_URL = 'https://liberalchang.github.io/PyQt-Fluent-Widgets';
 const REPO_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/';
-const LASTMOD = '2026-12-24';
+const LASTMOD = '2026-12-25';
 
 function loadDocsData() {
   const sandbox = { window: {} };
@@ -320,7 +320,7 @@ function main() {
     '      <noscript>',
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
     '          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>',
-    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 1.11.3.post1（上游共享 103 模块 + 新增 86 模块，共 189 个），提供官方控件、二开扩展与 M1–M9 增强能力（可选依赖懒加载、设计令牌、数据网格/属性表/表单、自适应与停靠布局、命令体系、多格式三维场景与属性联动、原生流式 AI 助手等），统一桌面 Gallery 共 53 项演示（17 官方：12 上游 + 5 补齐；36 增强/二开，11 个功能分类）。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>',
+    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 1.11.3.post1（上游共享 103 模块 + 新增 86 模块，共 189 个），提供官方控件、二开扩展与 M1–M9 增强能力，统一桌面 Gallery 提供 13 个功能类别与控件级导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口；在线文档站保留原有 11 个分组、旧路由与截图路径。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>',
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,

@@ -64,7 +64,7 @@ window.DOCS_GUIDES = [
           '双栈聊天组件：WebEngine 驱动的 `StreamingChatView`（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 `ChatConversationView`。',
           '窗口与布局增强：`TopNavigationFluentWindow`、`DrawerWindow`、`FluentHybridWindow`、`FluentSplitter`、`DragOnlySplitter`、`MenuBar`。',
           '高频交互升级：`SortableTableWidget`、`MovableCommandBar`、`ResponsiveCommandBar`、`VerticalToolPanel`、`LabelLineEdit`、`ToolTipSlider`。',
-          'M1–M9 路线图新增与增强：`numpy`/`vispy` 懒加载、`designTokens` 密度与动效、通用状态/输入、`FluentDataGrid`/`PropertyGrid`/`FluentForm`、自适应与停靠布局、`CommandManager`/`CommandPalette`、`VispySceneView`/`ScenePropertyPanel`、原生流式 `AssistantPanel` 与 `AntDesignIcon`/`DrawIcon` 图标浏览器；统一桌面 Gallery 共 53 项（17 官方：12 上游 + 5 补齐；36 增强/二开，11 个功能分类）。'
+          'M1–M9 路线图新增与增强：`numpy`/`vispy` 懒加载、`designTokens` 密度与动效、通用状态/输入、`FluentDataGrid`/`PropertyGrid`/`FluentForm`、自适应与停靠布局、`CommandManager`/`CommandPalette`、`VispySceneView`/`ScenePropertyPanel`、原生流式 `AssistantPanel` 与 `AntDesignIcon`/`DrawIcon` 图标浏览器；统一桌面 Gallery 提供 13 个功能类别与控件级导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口（在线文档站保留原有 11 个分组与路由）。'
         ]
       },
       {
@@ -335,7 +335,9 @@ python tests\\test_command_bar_advanced.py`
           }
         ],
         paragraphsAfter: [
-          '统一桌面 Gallery（53 项）也可通过 `packaging/build_gallery_installer.py` 本地打包为 Windows 安装包（Nuitka standalone + Inno Setup 6），并通过 GitHub Releases 分发。'
+          '统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表，搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 `Ctrl+K` 聚焦搜索、`Esc` 清空、`Tab` 顺序焦点与方向键 / `Enter` 切换。兼容 API 保留 `selectEntry()` / `entrySelected`（仅父演示切换触发）与 `currentPreview()` 原版页面适配，并新增 `selectItem()` / `itemSelected` / `visibleItemIds()` / `activeItemId()`。',
+          'M14–M16 扩展入口保留各自独立子包与离线示例：`python -m examples.workspace.m14_workspace_demo`、`python examples/data_workspace/m14_data_workspace_demo.py`、`python examples/vispy/m15_stream_demo.py`、`python examples/vispy/m15_project_demo.py`、`python examples/vispy/m15_surface_pick_demo.py` 与 `python examples/widgets/m16_conversations_demo.py`。',
+          '统一桌面 Gallery（13 个功能类别，兼容 53 个原始演示及控件级入口）也可通过 `packaging/build_gallery_installer.py` 本地打包为 Windows 安装包（Nuitka standalone + Inno Setup 6），并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标；预编译安装包通过 GitHub Releases 分发。'
         ]
       },
       {
@@ -370,7 +372,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         id: 'v1-11-3-post1',
         heading: '1.11.3.post1（Liber 二开与 M1–M9 增强）',
         paragraphs: [
-          '基于上游 `v1.11.3`（`d6f5a01`）维护，保留全部共享模块并扩展二开组件库与 M1–M9 路线图能力；统一桌面 Gallery 共 53 项（17 官方：12 上游 + 5 补齐；36 增强/二开，11 个功能分类）。'
+          '基于上游 `v1.11.3`（`d6f5a01`）维护，保留全部共享模块并扩展二开组件库与 M1–M9 路线图能力；统一桌面 Gallery 提供 13 个功能类别与控件级导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口（在线文档站保留原有 11 个分组与路由）。'
         ],
         bullets: [
           '数据可视化与工程三维：`VispyWidget2D` / `VispyWidget3D` / `DrawingView` / `InteractiveDrawingWidget`（[Vispy 绘图](#/vispy)），多格式三维场景 `read_asset` / `VispySceneView` / `ScenePropertyPanel` / `LayerPanel` / `AxisIndicator` / `ViewCube` / `ScaleBar` / `MeasureTool`（[绘图扩展](#/liber-drawing)），以及 `EChartsWidget` / `EChartsWidgetStrict` / `ChartManager`（[ECharts 图表](#/echarts)、[图表扩展](#/liber-charts)）。',
@@ -647,7 +649,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
             ['M6 命令体系', '`CommandManager`、`CommandPalette`、响应式溢出 `CommandBar`', '查看 [命令](#/liber-command)'],
             ['M7 工程可视化', '`read_asset`、`VispySceneView`、`LayerPanel`、`AxisIndicator`/`ViewCube`/`ScaleBar`、`MeasureTool` 与 GL `depth_mask` 泄漏修复', '查看 [绘图](#/liber-drawing)'],
             ['M8 AI 辅助', '原生流式 `AssistantPanel`、`ChatInput`、`SuggestionCard`、`ToolCallCard`、`DiffView`、`ApprovalCard`、`CitationView`', '查看 [AI](#/liber-ai)'],
-            ['M9 统一 Gallery 与文档同源', '统一桌面 Gallery 共 53 项（17 官方：12 上游 + 5 补齐；36 增强/二开，11 个功能分类），含文件管理组合页、`ScenePropertyPanel` 三维属性联动、`AntDesignIcon`/`DrawIcon` 图标浏览器、`EChartsWidget` 配置挂载修复与文档站同源同步；Windows 演示安装包通过 GitHub Releases 分发', '查看 [数据](#/liber-data)、[绘图](#/liber-drawing)、[图标](#/liber-icons)、[窗口](#/liber-windows)、[源码安装](#/source-install)']
+            ['M9 统一 Gallery 与文档同源', '建立统一桌面 Gallery（53 个原始演示：17 官方 + 5 增强 + 31 二开）、文件管理组合页、`ScenePropertyPanel` 三维属性联动、`AntDesignIcon`/`DrawIcon` 图标浏览器、`EChartsWidget` 配置挂载修复与文档站同源同步；桌面导航现采用 13 个功能类别与控件级入口并兼容 M14–M16 扩展入口，文档站保留原有 11 个分组、旧路由与截图路径；Windows 演示安装包通过 GitHub Releases 分发', '查看 [数据](#/liber-data)、[绘图](#/liber-drawing)、[图标](#/liber-icons)、[窗口](#/liber-windows)、[源码安装](#/source-install)']
           ]
         }
       },

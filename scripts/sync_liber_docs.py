@@ -1,7 +1,15 @@
 # coding:utf-8
 """Synchronize Liber Gallery catalog metadata & screenshots to docs/site/.
 
-Single source of truth: examples/liber_gallery/catalog.py
+Single source of truth for docs/site groups, routes, and screenshots:
+    examples/liber_gallery/catalog.py
+
+Desktop Gallery functional navigation (13 functional types + control-level
+items) lives in examples/liber_gallery/gallery_navigation.py and intentionally
+does NOT alter docs/site routes, groups, or screenshot paths.
+
+Pure Python at module import time: importing this module must never import
+PySide6, NumPy, Vispy, or WebEngine.
 
 Usage (from repo root):
     python scripts/sync_liber_docs.py                 # generate docs/site/data-liber.js & sync existing asset dims
@@ -17,7 +25,7 @@ from pathlib import Path
 import re
 import struct
 import sys
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -105,7 +113,7 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
                 "origin": page_origin,
                 "callout": {
                     "type": "info",
-                    "text": "本页收录 M1–M9 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入，并在统一桌面 Gallery（53 项：17 官方 + 36 增强/二开）中交互体验。版本新增清单见 [更新说明](#/changelog)。"
+                    "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
                 },
                 "lead": cat["description"],
                 "widgets": widgets,
@@ -247,6 +255,38 @@ def generate_screenshots(
     return saved
 
 
+def collect_gallery_summary() -> Dict[str, Any]:
+    """Return a pure-Python summary of docs catalog counts and optional G1 nav counts."""
+    from examples.liber_gallery.catalog import ALL_ENTRIES, OFFICIAL_DEMOS
+
+    summary: Dict[str, Any] = {
+        "docsGroupCount": len(CATEGORIES),
+        "liberEntryCount": len(CATALOG),
+        "officialEntryCount": len(OFFICIAL_DEMOS),
+        "totalEntryCount": len(ALL_ENTRIES),
+        "originCounts": {
+            "official": sum(1 for e in ALL_ENTRIES if str(e.get("origin")) == "official"),
+            "enhanced": sum(1 for e in ALL_ENTRIES if str(e.get("origin")) == "enhanced"),
+            "custom": sum(1 for e in ALL_ENTRIES if str(e.get("origin")) == "custom"),
+        },
+        "navigationAvailable": False,
+        "functionalTypeCount": None,
+        "navItemCount": None,
+    }
+    try:
+        from examples.liber_gallery import gallery_navigation as gnav
+
+        types = getattr(gnav, "TYPES", None)
+        items = getattr(gnav, "ITEMS", None)
+        if isinstance(types, list) and isinstance(items, list):
+            summary["navigationAvailable"] = True
+            summary["functionalTypeCount"] = len(types)
+            summary["navItemCount"] = len(items)
+    except Exception:
+        pass
+    return summary
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Sync Liber Gallery metadata & screenshots to docs/site/")
     parser.add_argument("--screenshots", action="store_true", help="Render offscreen PNG screenshots to docs/site/assets/liber/")
@@ -257,7 +297,16 @@ def main(argv=None) -> int:
         print(f"Generated {len(shots)} screenshots in {LIBER_ASSETS_DIR}")
 
     write_data_liber_js()
-    print(f"Wrote {DATA_LIBER_PATH} ({len(CATALOG)} catalog entries across {len(CATEGORIES)} categories)")
+    summary = collect_gallery_summary()
+    print(
+        f"Wrote {DATA_LIBER_PATH} ({len(CATALOG)} catalog entries across {len(CATEGORIES)} docs groups; "
+        f"{summary['totalEntryCount']} total desktop entries)"
+    )
+    if summary["navigationAvailable"]:
+        print(
+            f"Detected desktop gallery_navigation: {summary['functionalTypeCount']} functional types, "
+            f"{summary['navItemCount']} control items"
+        )
 
     dims = sync_asset_dims()
     liber_count = sum(1 for k in dims if k.startswith("assets/liber/"))
