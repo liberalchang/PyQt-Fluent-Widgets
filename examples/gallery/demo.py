@@ -1,7 +1,7 @@
 # coding:utf-8
 """Gallery 启动入口。
 
-默认启动统一桌面 Gallery（``examples/liber_gallery``，9 大分类与实时参数）。
+默认启动统一桌面 Gallery（``examples/liber_gallery``，13 个功能类别、控件级导航与实时参数）。
 如需启动原上游 Gallery 示例，可传入 ``--legacy``：
 
     python demo.py
