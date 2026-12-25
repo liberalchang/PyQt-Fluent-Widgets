@@ -112,8 +112,8 @@ view.loadsDrained.connect(on_drained)
 ```powershell
 $env:QT_QPA_PLATFORM = 'offscreen'
 $env:PYTHONPATH = '.'
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m10_scene.py -v
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m7_engineering_visualization.py -v
+./.venv/Scripts/python.exe -B -m unittest tests/test_m10_scene.py -v
+./.venv/Scripts/python.exe -B -m unittest tests/test_m7_engineering_visualization.py -v
 ```
 
 `tests/test_m10_scene.py` 覆盖：排队取消、重复取消、运行中真实文件句柄取消、读取异常/取消后抛错/提交失败回滚、`loadStarted` 同步重入取消/清空/关闭、非阻塞关闭后完成、控件先销毁后完成、同路径双任务重入、清空后立即重载代次隔离、过期 `loadsDrained` 代次抑制、Windows 每路径 30 次压力循环 + 真实 PCD 循环、`weakref + gc` 内存释放、在途最老任务阻塞下的有界历史淘汰以及 `_wait_for_handles` 超时多凭据校验。

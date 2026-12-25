@@ -73,7 +73,7 @@ with batchTokenUpdates():
 2. 或直接运行组合示例：
 
 ```powershell
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/layout/theme_designer_demo.py
+./.venv/Scripts/python.exe -B examples/layout/theme_designer_demo.py
 ```
 
 3. 或在代码中嵌入 `ThemeDesignerWidget` / `ThemeDesignerDialog`：
@@ -129,9 +129,9 @@ dlg.exec()
 ```powershell
 $env:QT_QPA_PLATFORM = 'offscreen'
 $env:PYTHONPATH = (Get-Location).Path
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m13_theme.py -v
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m2_design_tokens.py -v
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m6_command_system.py -v
+./.venv/Scripts/python.exe -B -m unittest tests/test_m13_theme.py -v
+./.venv/Scripts/python.exe -B -m unittest tests/test_m2_design_tokens.py -v
+./.venv/Scripts/python.exe -B -m unittest tests/test_m6_command_system.py -v
 ```
 
 `tests/test_m13_theme.py` 覆盖 8 组专项验证：
