@@ -10,11 +10,11 @@
 |---|---|
 | `qfluentwidgets.common.design_tokens` | 扩展 `MaterialMode`、`batchTokenUpdates()`、`designTokens.version()`、M11 缓存失效钩子 `registerCacheInvalidator()`、全局/局部 `snapshot` / `restore`、来源查询（`colorSource` / `metricSource` / `motionSource`）与高对比度默认调色板；完整保留 M2 既有 API |
 | `qfluentwidgets.common.theme_draft` | 声明式草稿模型 `ThemeDraft`（`schemaVersion=1`）、严格校验（禁止脚本/任意 QSS 注入与未来版本覆盖）、结构化差异 `diff_drafts()`、原子 JSON 读写、`DraftHistory`（滑动合并撤销/重做）及原子批提交 |
-| `qfluentwidgets.common.theme_a11y` | WCAG 2.1 相对亮度与对比度（含透明合成）、核心语义对审计 `audit_theme_contrast()`、诚实的平台材质探测与降级 `detect_material_support()` / `resolve_effective_material()`、DPI 与字体度量快照 `dpi_scale_snapshot()`、交互控件无障碍扫描 `audit_widget_accessibility()` 及 M13.1 审计表 |
+| `qfluentwidgets.common.theme_a11y` | WCAG 2.1 相对亮度与对比度（含透明合成）、核心语义对审计 `audit_theme_contrast()`、诚实的平台材质探测与降级 `detect_material_support()` / `resolve_effective_material()`、原生 Windows DWM Mica/Acrylic 窗口材质应用与恢复 `apply_window_material_effect()` / `restore_window_material_effect()`、DPI 与字体度量快照 `dpi_scale_snapshot()`、交互控件无障碍扫描 `audit_widget_accessibility()` 及 M13.1 审计表 |
 | `qfluentwidgets.common.theme_qss_adapter` | 解耦 QSS 适配层（页面层次 / 导航 / 命令栏 / 输入与报错 / 数据网格 / 状态反馈）、旧 `--ThemeColor*` 与 `--FontFamilies` QSS 兼容渲染 `render_legacy_compat_qss()` 以及自动订阅/销毁的 `ThemeQssAdapter` |
 | `qfluentwidgets.components.theme_designer.catalog` | 统一中文设置目录（29 颜色 + 99 尺寸 + 7 动效 + 6 常用，100% 中文覆盖）、别名与精确优先排序搜索 |
 | `qfluentwidgets.components.theme_designer.editors` | 可复用行内编辑与辅助组件（分段 0–5000 ms 动效滑块、主题色色块选择器、三行密度示意、字体回退编辑器、修改清单、导入合并/替换差异对话框、外部冲突确认对话框、只读检查详情） |
-| `qfluentwidgets.components.theme_designer.specimens` | `StateSpecimenPanel` 项目管理业务示例页、七类动效上下文单次演示舞台（`MotionContextPreview`）、示例状态切换及独立标准状态样例（兼容旧版 API） |
+| `qfluentwidgets.components.theme_designer.specimens` | `StateSpecimenPanel`（「预览示例 · 项目管理」模拟示例页，全部假数据且按钮不写文件）、七类动效上下文单次演示舞台（`MotionContextPreview`）、示例状态切换及独立标准状态样例（兼容旧版 API） |
 | `qfluentwidgets.components.theme_designer.designer_window` | `ThemeDesignerWidget` / `ThemeDesignerDialog` 双区重构设计器（左侧设置 + 右侧实时预览 + 固定底栏、三档响应式断点、原效果对比、隔离草稿求值、显式槽位移除、外部冲突三方合并） |
 | `examples/liber_gallery/gallery_window.py` | 仅在顶栏 `paramBar` 增加「主题设计器」按钮及 `openThemeDesigner()` 方法，并在 `cleanup()` 两处 `qconfig` 断开块之间对称关闭对话框 |
 | `examples/layout/theme_designer_demo.py` | 可运行组合示例（设计器 + `TopNavigationBar` + `CommandBar` + `FluentForm` + `FluentDataGrid`） |
@@ -91,11 +91,11 @@ dlg.exec()
 
 - **标题与顶栏**：标题统一为「主题设计器」，顶栏提供 `撤销`、`重做`、`导入主题…`、`导出草稿…`（窄屏与中等宽度自动折入「更多」菜单）。
 - **左侧设置区（常用 / 颜色 / 字体 / 尺寸 / 动效）**：
-  - 首页「常用」直达外观模式、主题色（5 个命名色块 + `＋` 自定义取色）、界面密度（含三行示意）、字体、窗口材质（行内展开与平台降级说明）、减少动效；
-  - 颜色、尺寸、动效页采用中文条目**原位展开行内编辑**，展开下一行自动收起上一行；数值修改局部刷新行文本与预览，不重建列表、不跳滚动、不丢焦点；
+  - 首页「常用」直达外观模式、主题色（5 个命名色块 + `＋` 自定义取色）、界面密度（含三行示意）、字体、窗口材质（行内展开，支持 Windows 原生 DWM 云母 Mica / 亚克力 Acrylic 实时预览、应用到宿主窗口、取消恢复与平台降级如实说明）、减少动效；
+  - 颜色、尺寸、动效页采用中文条目**原位展开行内编辑**（数值输入采用 Fluent `SpinBox`，滚动条与下拉/菜单均采用 Fluent `ScrollArea` / `SmoothScrollDelegate` / `ComboBox` / `DropDownPushButton` + `RoundMenu`），展开下一行自动收起上一行；数值修改局部刷新行文本与预览，不重建列表、不跳滚动、不丢焦点；
   - 跨分类搜索支持中文名、别名、用途、英文键名与完整路径，忽略英文大小写，精确命中优先；无结果提示「没有找到相关设置」与「清空搜索」；支持筛选「仅已改」。
 - **右侧实时预览区**：
-  - 默认展示「项目管理」业务示例页（主按钮、导航、搜索、表格、状态标签、示例「保存修改」不写文件不提交），并支持切换示例状态（`正常 / 悬停 / 聚焦 / 禁用 / 错误`）；
+  - 默认展示「**预览示例 · 项目管理**（仅演示）」模拟界面：**这不是真实的项目管理功能**，而是内置的业务风格示例页，表格与方案数据全部为假数据，仅用于直观预览主题色、字体、密度、状态色与动效。示例中的 `＋ 新建`、`筛选`、`导出`、`取消`、`保存修改` 等按钮仅演示交互反馈，**不会读写任何项目或文件，也不会提交设计器草稿**；下方可切换示例状态（`正常 / 悬停 / 聚焦 / 禁用 / 错误`）；
   - 动效页绑定当前选中动作（`PRESS` / `HOVER` / `INDICATOR` / `MENU` / `PAGE` / `DRAWER` / `SKELETON`），播放真实读取选中键时长；分段滑块覆盖 `0–5000 ms`（`0–500 ms` 细调，骨架屏默认 `1200 ms` 可达）；开启减少动效时实际时长 `0 ms` 并提示「已暂停」及「关闭减少动效」按钮；手动设为 `0 ms` 提示「已设为立即完成」；
   - 提供「跟随草稿 / 仅看浅色 / 仅看深色」独立预览切换（不影响草稿、不计历史）与「查看原效果 / 返回修改后」对比切换（继续编辑自动退出对比）；
   - 「检查详情」只读展示 WCAG 对比度配对（可点击「调整」跳转对应颜色项）、DPR/DPI、字体度量、材质请求与实际结果及键名；收起时入口仍显示提醒数量；

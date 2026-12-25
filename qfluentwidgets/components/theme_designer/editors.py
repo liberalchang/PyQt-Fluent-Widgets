@@ -8,7 +8,6 @@ from PySide6.QtGui import QColor, QFont, QFontDatabase
 from PySide6.QtWidgets import (
     QButtonGroup,
     QColorDialog,
-    QComboBox,
     QDialog,
     QDialogButtonBox,
     QFrame,
@@ -20,7 +19,6 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QPushButton,
     QRadioButton,
-    QScrollArea,
     QSlider,
     QTableWidget,
     QTableWidgetItem,
@@ -28,6 +26,9 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from ..widgets.combo_box import ComboBox
+from ..widgets.scroll_bar import SmoothScrollDelegate
 
 from ...common.config import Theme, isDarkThemeMode
 from ...common.design_tokens import DENSITY_METRICS, DensityMode, MaterialMode, SemanticColor
@@ -396,6 +397,7 @@ class FontStackEditor(QWidget):
         self.fallbackList = QListWidget(self.fallbackContainer)
         self.fallbackList.setAccessibleName("字体优先顺序列表")
         self.fallbackList.setMaximumHeight(130)
+        self._fallback_scroll_delegate = SmoothScrollDelegate(self.fallbackList)
         fb_l.addWidget(self.fallbackList)
 
         order_row = QHBoxLayout()
@@ -582,6 +584,7 @@ class ChangeListPanel(QFrame):
         layout.addLayout(hdr)
 
         self.table = QTableWidget(0, 5, self)
+        self._table_scroll_delegate = SmoothScrollDelegate(self.table)
         self.table.setHorizontalHeaderLabels(["设置", "打开时", "修改后", "保存范围", "操作"])
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.setSelectionMode(QTableWidget.NoSelection)
@@ -694,6 +697,7 @@ class ImportDiffDialog(QDialog):
             layout.addWidget(warn_box)
 
         self.table = QTableWidget(0, 3, self)
+        self._table_scroll_delegate = SmoothScrollDelegate(self.table)
         self.table.setHorizontalHeaderLabels(["设置项", "当前草稿", "导入后"])
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.verticalHeader().setVisible(False)
@@ -772,7 +776,7 @@ class ConflictResolveDialog(QDialog):
         self.setWindowTitle("检测到外部主题修改 · 冲突确认")
         self.resize(680, 380)
         self._choices: Dict[str, str] = {c.path: "draft" for c in conflicts}
-        self._combos: List[Tuple[str, QComboBox]] = []
+        self._combos: List[Tuple[str, ComboBox]] = []
 
         layout = QVBoxLayout(self)
         layout.setSpacing(8)
@@ -786,6 +790,7 @@ class ConflictResolveDialog(QDialog):
         layout.addWidget(intro)
 
         table = QTableWidget(len(conflicts), 4, self)
+        self._table_scroll_delegate = SmoothScrollDelegate(table)
         table.setHorizontalHeaderLabels(["设置项", "外部最新值", "我的修改", "选择"])
         table.setEditTriggers(QTableWidget.NoEditTriggers)
         table.verticalHeader().setVisible(False)
@@ -793,17 +798,19 @@ class ConflictResolveDialog(QDialog):
             table.setItem(r, 0, QTableWidgetItem(human_diff_label(c.path)))
             table.setItem(r, 1, QTableWidgetItem(c.externalValue))
             table.setItem(r, 2, QTableWidgetItem(c.draftValue))
-            combo = QComboBox(table)
-            combo.addItem("使用我的修改", "draft")
-            combo.addItem("保留外部修改", "external")
+            combo = ComboBox(table)
+            combo.addItem("使用我的修改", userData="draft")
+            combo.addItem("保留外部修改", userData="external")
+            combo.setMinimumWidth(144)
             combo.setAccessibleName(f"{human_diff_label(c.path)} 冲突选择")
             table.setCellWidget(r, 3, combo)
-            table.setRowHeight(r, 34)
+            table.setRowHeight(r, 40)
             self._combos.append((c.path, combo))
         table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
         table.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
         table.horizontalHeader().setSectionResizeMode(2, QHeaderView.Stretch)
-        table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeToContents)
+        table.horizontalHeader().setSectionResizeMode(3, QHeaderView.Fixed)
+        table.setColumnWidth(3, 156)
         layout.addWidget(table, 1)
 
         btns = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel, self)
@@ -862,6 +869,7 @@ class InspectionDrawer(QFrame):
         root.addWidget(self.techLabel)
 
         self.contrastTable = QTableWidget(0, 4, self)
+        self._contrast_scroll_delegate = SmoothScrollDelegate(self.contrastTable)
         self.contrastTable.setHorizontalHeaderLabels(["配色组合", "对比度", "结果", "定位"])
         self.contrastTable.setEditTriggers(QTableWidget.NoEditTriggers)
         self.contrastTable.setSelectionMode(QTableWidget.NoSelection)

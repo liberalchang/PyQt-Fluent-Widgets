@@ -95,6 +95,17 @@ class ThemeDesignerDemoWindow(QWidget):
         self.designer = ThemeDesignerWidget(self, customPreview=self.compositePreview)
         layout.addWidget(self.designer)
 
+    def paintEvent(self, event):
+        if self.property("_m13NativeBackdropActive"):
+            from PySide6.QtGui import QPainter
+
+            painter = QPainter(self)
+            painter.setCompositionMode(QPainter.CompositionMode_Clear)
+            painter.fillRect(self.rect(), Qt.transparent)
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+            painter.end()
+        super().paintEvent(event)
+
     def closeEvent(self, event):
         self.designer.cleanup()
         super().closeEvent(event)
