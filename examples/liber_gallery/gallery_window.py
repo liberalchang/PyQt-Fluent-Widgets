@@ -615,16 +615,16 @@ class LiberGalleryWindow(QWidget):
             qconfig.themeChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
             pass
-        try:
-            qconfig.themeColorChanged.disconnect(self._sync_param_controls)
-        except (RuntimeError, TypeError):
-            pass
         if self._theme_designer_dialog is not None:
             try:
                 self._theme_designer_dialog.close()
             except RuntimeError:
                 pass
             self._theme_designer_dialog = None
+        try:
+            qconfig.themeColorChanged.disconnect(self._sync_param_controls)
+        except (RuntimeError, TypeError):
+            pass
         self._teardown_preview()
 
     def closeEvent(self, event):

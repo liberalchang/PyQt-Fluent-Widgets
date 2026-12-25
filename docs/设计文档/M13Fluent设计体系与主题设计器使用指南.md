@@ -14,7 +14,7 @@
 | `qfluentwidgets.common.theme_qss_adapter` | 解耦 QSS 适配层（页面层次 / 导航 / 命令栏 / 输入与报错 / 数据网格 / 状态反馈）、旧 `--ThemeColor*` 与 `--FontFamilies` QSS 兼容渲染 `render_legacy_compat_qss()` 以及自动订阅/销毁的 `ThemeQssAdapter` |
 | `qfluentwidgets.components.theme_designer.specimens` | `StateSpecimenPanel` 标准状态样例（普通/悬停/按下/焦点/选中/禁用/错误、数值右对齐网格、减少动效单次回调探针、材质与对比度摘要） |
 | `qfluentwidgets.components.theme_designer.designer_window` | `ThemeDesignerWidget` / `ThemeDesignerDialog` 独立设计面板（隔离预览、五类令牌编辑、窄窗折叠抽屉、差异预览导入、取消零副作用回滚、批量校验提交） |
-| `examples/liber_gallery/gallery_window.py` | 仅在顶栏 `paramBar` 增加「主题设计器」按钮及 `openThemeDesigner()` 方法，并在 `cleanup()` 断开 `qconfig` 信号后对称关闭对话框 |
+| `examples/liber_gallery/gallery_window.py` | 仅在顶栏 `paramBar` 增加「主题设计器」按钮及 `openThemeDesigner()` 方法，并在 `cleanup()` 两处 `qconfig` 断开块之间对称关闭对话框 |
 | `examples/layout/theme_designer_demo.py` | 可运行组合示例（设计器 + `TopNavigationBar` + `CommandBar` + `FluentForm` + `FluentDataGrid`） |
 
 ## 2. M13.1 令牌与硬编码基线审计表
