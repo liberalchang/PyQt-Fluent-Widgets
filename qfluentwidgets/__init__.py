@@ -37,14 +37,44 @@ __all__ = list(_BASE_EXPORTS) + (
     ['vispy'] + list(_VISPY_EXPORTS) if _components._has_optional_numpy() else []
 )
 
+_IMAGE_UTILS_DEPS = ('numpy', 'colorthief', 'PIL', 'scipy')
+
+
+def _has_optional_image_utils() -> bool:
+    import importlib.util as _importlib_util
+    import sys as _sys
+
+    for _mod in _IMAGE_UTILS_DEPS:
+        if _mod in _sys.modules:
+            if _sys.modules[_mod] is None:
+                return False
+            continue
+        try:
+            if _importlib_util.find_spec(_mod) is None:
+                return False
+        except (ImportError, ValueError, ModuleNotFoundError):
+            return False
+    return True
+
+
+if 'image_utils' not in __all__ and _has_optional_image_utils():
+    __all__.append('image_utils')
+
 
 def __getattr__(name: str):
     if name == 'vispy':
         return _importlib.import_module('.components.vispy', __name__)
+    if name == 'image_utils':
+        _mod = _importlib.import_module('.common.image_utils', __name__)
+        globals()['image_utils'] = _mod
+        return _mod
     if name in _VISPY_EXPORTS:
         return getattr(_components, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def __dir__():
-    return sorted(set(globals()) | {'vispy'} | set(_VISPY_EXPORTS))
+    _names = set(globals()) | {'vispy'} | set(_VISPY_EXPORTS)
+    if _has_optional_image_utils():
+        _names.add('image_utils')
+    return sorted(_names)

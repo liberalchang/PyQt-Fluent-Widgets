@@ -235,6 +235,8 @@ def _check_minimal_env_subprocess(manifest: Dict[str, Any]) -> List[str]:
         "for name in conditional_leak_names:\n"
         "    if name in q.__all__:\n"
         "        errors.append(f'minimal unexpectedly exposes conditional leak symbol: {name}')\n"
+        "    if name in dir(q):\n"
+        "        errors.append(f'minimal dir() unexpectedly exposes conditional symbol: {name}')\n"
         "for dep in ('vispy', 'open3d'):\n"
         "    if dep in sys.modules:\n"
         "        errors.append(f'minimal eagerly loaded {dep}')\n"
