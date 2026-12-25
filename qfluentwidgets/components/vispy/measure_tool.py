@@ -272,19 +272,38 @@ def compute_polygon_area_measurement(
     newell_norm = float(np.linalg.norm(newell))
     warnings: List[str] = []
     if newell_norm < 1e-12:
-        return AreaMeasurement(
-            points=pts_list,
-            area=0.0,
-            perimeter=perimeter,
-            centroid=centroid,
-            normal=(0.0, 0.0, 1.0),
-            is_coplanar=True,
-            max_plane_deviation=0.0,
-            has_self_intersection=False,
-            warnings=["顶点共线或面积退化为 0"],
-        )
-
-    unit_n = newell / newell_norm
+        # 对称自交轮廓（如蝴蝶结）的 Newell 向量会相互抵消，需用 SVD 拟合平面继续做共面与自交校验
+        rel_all = arr - centroid_arr[None, :]
+        try:
+            _, svals, vh = np.linalg.svd(rel_all, full_matrices=False)
+            if len(svals) >= 2 and svals[1] > 1e-12:
+                unit_n = vh[-1] / np.linalg.norm(vh[-1])
+            else:
+                return AreaMeasurement(
+                    points=pts_list,
+                    area=0.0,
+                    perimeter=perimeter,
+                    centroid=centroid,
+                    normal=(0.0, 0.0, 1.0),
+                    is_coplanar=True,
+                    max_plane_deviation=0.0,
+                    has_self_intersection=False,
+                    warnings=["顶点共线或面积退化为 0"],
+                )
+        except np.linalg.LinAlgError:
+            return AreaMeasurement(
+                points=pts_list,
+                area=0.0,
+                perimeter=perimeter,
+                centroid=centroid,
+                normal=(0.0, 0.0, 1.0),
+                is_coplanar=True,
+                max_plane_deviation=0.0,
+                has_self_intersection=False,
+                warnings=["顶点共线或面积退化为 0"],
+            )
+    else:
+        unit_n = newell / newell_norm
     normal_tuple = (float(unit_n[0]), float(unit_n[1]), float(unit_n[2]))
 
     # 共面性检查：各点到最佳平均平面的最大垂直距离
