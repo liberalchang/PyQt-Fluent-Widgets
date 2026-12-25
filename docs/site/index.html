@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PySide6-Fluent-Widgets-Liber — PySide6 Fluent Design 控件库文档</title>
-  <meta name="description" content="PySide6-Fluent-Widgets-Liber（qfluentwidgets）二次开发组件库文档：含快速使用、PyPI 与源码安装、官方控件与二开控件（Vispy 2D/3D、ECharts、StreamingChatView、QML Hybrid、SortableTable、CommandBar）完整 API 与示例。">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6-Fluent-Widgets-Liber, PyQt-Fluent-Widgets, qfluentwidgets, Fluent Design, Vispy, ECharts, StreamingChatView, QML Hybrid, Qt, Python GUI">
+  <meta name="description" content="PySide6-Fluent-Widgets-Liber（qfluentwidgets）v1.11.3.post2 组件库文档：集成 M10–M17、Liber Gallery G1–G5（13 功能类别 / 179 控件入口）、M13 主题设计器双区重构、Vispy 2D/3D、ECharts、流式与多会话 AI 对话、QML Hybrid 及 Windows Gallery 安装包下载。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6-Fluent-Widgets-Liber, PyQt-Fluent-Widgets, qfluentwidgets, Fluent Design, Vispy, ECharts, StreamingChatView, Theme Designer, Liber Gallery, QML Hybrid, Qt, Python GUI">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="PySide6-Fluent-Widgets-Liber — PySide6 Fluent Design 控件库文档">
-  <meta property="og:description" content="基于 PySide6 的 Fluent Design 二次开发组件库，新增 Vispy 2D/3D、ECharts、流式对话、QML Hybrid、可排序表格与增强命令栏。">
+  <meta property="og:description" content="PySide6 Fluent Design 组件库 v1.11.3.post2：含 M10–M17、Liber Gallery G1–G5、M13 主题设计器重构、Vispy 2D/3D、ECharts、流式对话、QML Hybrid 与 Windows 安装包下载。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/">
   <meta property="og:image" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/assets/top-navigation.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PySide6-Fluent-Widgets-Liber — PySide6 Fluent Design 控件库文档">
-  <meta name="twitter:description" content="基于 PySide6 的 Fluent Design 二次开发组件库，新增 Vispy 2D/3D、ECharts、流式对话、QML Hybrid、可排序表格与增强命令栏。">
+  <meta name="twitter:description" content="PySide6 Fluent Design 组件库 v1.11.3.post2：含 M10–M17、Liber Gallery G1–G5、M13 主题设计器重构、Vispy 2D/3D、ECharts、流式对话、QML Hybrid 与 Windows 安装包下载。">
   <meta name="twitter:image" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/assets/top-navigation.png">
   <script type="application/ld+json">
   {
@@ -37,10 +37,13 @@
         "programmingLanguage": "Python",
         "runtimePlatform": "PySide6",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-        "version": "1.11.3.post1",
-        "description": "Secondary development of PySide6 Fluent Design widgets with Vispy 2D/3D, ECharts, StreamingChatView, QML Hybrid, SortableTable and more.",
+        "version": "1.11.3.post2",
+        "description": "PySide6 Fluent Design widgets v1.11.3.post2 with M10-M17, unified Liber Gallery G1-G5 (13 categories / 179 control entries), M13 two-pane Theme Designer, Vispy 2D/3D, ECharts, StreamingChatView, QML Hybrid and Windows native dark title bar sync.",
+        "downloadUrl": "https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe",
         "sameAs": [
           "https://pypi.org/project/PySide6-Fluent-Widgets-Liber/",
+          "https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/",
+          "https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2",
           "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6"
         ]
       }
@@ -148,7 +151,8 @@
       <noscript>
         <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">
           <h1>PySide6-Fluent-Widgets-Liber 文档</h1>
-          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 1.11.3.post1（上游共享 103 模块 + 新增 86 模块，共 189 个），提供官方控件、二开扩展与 M1–M9 增强能力，统一桌面 Gallery 提供 13 个功能类别与控件级导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口；在线文档站保留原有 11 个分组、旧路由与截图路径。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>
+          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 1.11.3.post2（2026-12-26），集成 M10–M17 路线图能力、Liber Gallery G1–G5 重构（13 个功能类别、179 个控件级入口，兼容 53 个原始演示）、M13 双区主题设计器与 Windows 原生标题栏暗色同步；在线文档站保留原有 11 个分组、旧路由与截图路径。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber==1.11.3.post2</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]==1.11.3.post2&quot;</code>。</p>
+          <p><strong>下载 Gallery（Windows x64）：</strong><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe">PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe</a> | <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2">GitHub Release v1.11.3.post2</a> | <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases">全部 Releases</a></p>
           <h2>全部文档页面</h2>
           <ul>
           <li><a href="pages/about.html">项目简介</a>（快速入门）</li>
@@ -200,7 +204,7 @@
           <li><a href="pages/liber-charts.html">图表（M3–M9 扩展）</a>（图表与绘图）</li>
           <li><a href="pages/liber-ai.html">AI（M3–M9 扩展）</a>（聊天与 AI）</li>
           </ul>
-          <p><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/">PyPI 页面</a></p>
+          <p><a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2">Release v1.11.3.post2</a> | <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases">GitHub Releases</a> | <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/">PyPI 1.11.3.post2</a></p>
         </div>
       </noscript>
       <!-- SEO-NOSCRIPT-END -->

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QML Hybrid 混合窗口 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。1.11.3.post1 的 hybrid/__init__.py 未自动导入 resource_qml，创建控件前需显式导入 from qfluentwidgets.hybrid import resource_qml。">
+  <meta name="description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 1.11.3.post2 起，qfluentwidgets.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 Q">
   <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, QML Hybrid 混合窗口, 窗口与导航, FluentHybridWindow, HybridSplashScreen (别名 QmlSplashScreen)">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="QML Hybrid 混合窗口 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。1.11.3.post1 的 hybrid/__init__.py 未自动导入 resource_qml，创建控件前需显式导入 from qfluentwidgets.hybrid import resource_qml。">
+  <meta property="og:description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 1.11.3.post2 起，qfluentwidgets.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 Q">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/hybrid-window.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="QML Hybrid 混合窗口 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。1.11.3.post1 的 hybrid/__init__.py 未自动导入 resource_qml，创建控件前需显式导入 from qfluentwidgets.hybrid import resource_qml。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QML Hybrid 混合窗口 | PySide6-Fluent-Widgets-Liber 文档","description":"结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。1.11.3.post1 的 hybrid/__init__.py 未自动导入 resource_qml，创建控件前需显式导入 from qfluentwidgets.hybrid import resource_qml。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/hybrid-window.html","inLanguage":"zh-CN","dateModified":"2026-12-25","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 1.11.3.post2 起，qfluentwidgets.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 Q">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QML Hybrid 混合窗口 | PySide6-Fluent-Widgets-Liber 文档","description":"结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 1.11.3.post2 起，qfluentwidgets.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 Q","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/hybrid-window.html","inLanguage":"zh-CN","dateModified":"2026-12-26","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,7 +52,9 @@
       <a class="seo-brand" href="../#/hybrid-window">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/hybrid-window">打开交互式文档（含搜索与目录）</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -113,10 +115,10 @@
     <main class="seo-article">
       <p class="seo-muted">窗口与导航</p>
       <h1>QML Hybrid 混合窗口</h1>
-      <p>结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。<code>1.11.3.post1</code> 的 <code>hybrid/__init__.py</code> 未自动导入 <code>resource_qml</code>，创建控件前需显式导入 <code>from qfluentwidgets.hybrid import resource_qml</code>。</p>
+      <p>结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 <code>1.11.3.post2</code> 起，<code>qfluentwidgets.hybrid</code> 包入口已自动导入 <code>resource_qml</code>（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突，直接导入 <code>FluentHybridWindow</code> 或 <code>HybridSplashScreen</code> 即可使用。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.hybrid</code></p>
       <pre class="seo-code"><code>from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen</code></pre>
-      <blockquote class="seo-callout">边界说明：当前 <code>1.11.3.post1</code> 在同一进程中先创建 <code>FluentHybridWindow</code> 再创建 <code>HybridSplashScreen</code> 可能触发 QML 初始化顺序错误（<code>Splash.qml</code>），请分别独立运行或按需验证。</blockquote>
+      <blockquote class="seo-callout">兼容性提示：多窗口模式下每个 Hybrid 窗口各自持有通信桥；自定义 QML 如曾使用全局 <code>FluentUI.Bridge</code>，请改用窗口上下文属性 <code>bridge</code>。同一进程中同时使用 <code>FluentHybridWindow</code> 与 <code>HybridSplashScreen</code> 时建议按目标环境实测启动顺序。</blockquote>
       <h2>控件与示例</h2>
       <section id="FluentHybridWindow" class="seo-widget">
 <h3>FluentHybridWindow</h3>
@@ -126,11 +128,10 @@
 <figcaption>FluentHybridWindow 动效预览（754 KB 轻量化 GIF）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.hybrid import FluentHybridWindow, resource_qml</code></td></tr><tr><th>构造签名</th><td><code>FluentHybridWindow(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addSubInterface(...)</code>、<code>toggleSidebar()</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.hybrid import FluentHybridWindow</code></td></tr><tr><th>构造签名</th><td><code>FluentHybridWindow(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addSubInterface(...)</code>、<code>toggleSidebar()</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>import sys
 from PySide6.QtWidgets import QApplication, QWidget
-from qfluentwidgets.hybrid import resource_qml  # noqa: F401 - 注册 :/qml 资源
-from qfluentwidgets.hybrid import FluentHybridWindow
+from qfluentwidgets.hybrid import FluentHybridWindow  # 1.11.3.post2 自动注册 :/qml 资源
 from qfluentwidgets import FluentIcon
 
 app = QApplication(sys.argv)
@@ -150,11 +151,10 @@ sys.exit(app.exec())</code></pre>
 <figcaption>QML 动态启动页静态预览</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.hybrid import HybridSplashScreen, QmlSplashScreen, resource_qml</code></td></tr><tr><th>构造签名</th><td><code>HybridSplashScreen(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setIcon(icon)</code>、<code>setTitle(text)</code>、<code>setDescription(text)</code>、<code>setIconColor(color)</code>、<code>setDark(bool)</code>、<code>showFor(ms)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.hybrid import HybridSplashScreen, QmlSplashScreen</code></td></tr><tr><th>构造签名</th><td><code>HybridSplashScreen(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setIcon(icon)</code>、<code>setTitle(text)</code>、<code>setDescription(text)</code>、<code>setIconColor(color)</code>、<code>setDark(bool)</code>、<code>showFor(ms)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>import sys
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets.hybrid import resource_qml  # noqa: F401 - 注册 :/qml 资源
-from qfluentwidgets.hybrid import HybridSplashScreen
+from qfluentwidgets.hybrid import HybridSplashScreen  # 1.11.3.post2 自动注册 :/qml 资源
 
 app = QApplication(sys.argv)
 splash = HybridSplashScreen()

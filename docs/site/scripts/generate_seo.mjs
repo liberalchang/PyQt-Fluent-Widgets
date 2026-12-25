@@ -9,7 +9,13 @@ const PAGES_DIR = path.join(SITE_DIR, 'pages');
 const BASE_URL = 'https://liberalchang.github.io/PyQt-Fluent-Widgets';
 const REPO_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/';
-const LASTMOD = '2026-12-25';
+const PYPI_VERSION_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/';
+const RELEASES_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases';
+const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2';
+const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe';
+const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/${GALLERY_INSTALLER_NAME}`;
+const CURRENT_VERSION = '1.11.3.post2';
+const LASTMOD = '2026-12-26';
 
 function loadDocsData() {
   const sandbox = { window: {} };
@@ -44,12 +50,21 @@ function stripMd(str) {
 }
 
 function inlineMd(str) {
-  let out = esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
-  out = out.replace(/\[([^\]]+)\]\(#\/([a-z0-9-]+)(?:\/([a-zA-Z0-9_-]+))?\)/g, (_m, label, pageId, anchor) => {
-    const href = anchor ? `./${pageId}.html#${anchor}` : `./${pageId}.html`;
-    return `<a href="${href}">${label}</a>`;
-  });
-  return out;
+  const parts = String(str ?? '').split(/(`[^`]+`)/g);
+  return parts.map(part => {
+    if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
+      return `<code>${esc(part.slice(1, -1))}</code>`;
+    }
+    let out = esc(part);
+    out = out.replace(/\[([^\]]+)\]\(#\/([a-z0-9-]+)(?:\/([a-zA-Z0-9_-]+))?\)/g, (_m, label, pageId, anchor) => {
+      const href = anchor ? `./${pageId}.html#${anchor}` : `./${pageId}.html`;
+      return `<a href="${href}">${label}</a>`;
+    });
+    out = out.replace(/https?:\/\/[^\s<>"'，。；：、（）)]+/g, url =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`
+    );
+    return out;
+  }).join('');
 }
 
 function pageUrl(id) {
@@ -239,7 +254,9 @@ function renderStaticPage(page, allPages, idx) {
       <a class="seo-brand" href="${esc(interactiveUrl)}">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="${esc(interactiveUrl)}">打开交互式文档（含搜索与目录）</a>
-        <a href="${esc(PYPI_URL)}" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="${esc(GALLERY_INSTALLER_URL)}" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="${esc(RELEASE_TAG_URL)}" target="_blank" rel="noopener noreferrer">Release v${CURRENT_VERSION}</a>
+        <a href="${esc(PYPI_VERSION_URL)}" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="${esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -321,12 +338,13 @@ function main() {
     '      <noscript>',
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
     '          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>',
-    '          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 1.11.3.post1（上游共享 103 模块 + 新增 86 模块，共 189 个），提供官方控件、二开扩展与 M1–M9 增强能力，统一桌面 Gallery 提供 13 个功能类别与控件级导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口；在线文档站保留原有 11 个分组、旧路由与截图路径。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]&quot;</code>。</p>',
+          `          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 ${CURRENT_VERSION}（2026-12-26），集成 M10–M17 路线图能力、Liber Gallery G1–G5 重构（13 个功能类别、179 个控件级入口，兼容 53 个原始演示）、M13 双区主题设计器与 Windows 原生标题栏暗色同步；在线文档站保留原有 11 个分组、旧路由与截图路径。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber==${CURRENT_VERSION}</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]==${CURRENT_VERSION}&quot;</code>。</p>`,
+          `          <p><strong>下载 Gallery（Windows x64）：</strong><a href="${GALLERY_INSTALLER_URL}">${GALLERY_INSTALLER_NAME}</a> | <a href="${RELEASE_TAG_URL}">GitHub Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">全部 Releases</a></p>`,
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,
     '          </ul>',
-    `          <p><a href="${REPO_URL}">GitHub 仓库</a> | <a href="${PYPI_URL}">PyPI 页面</a></p>`,
+    `          <p><a href="${RELEASE_TAG_URL}">Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">GitHub Releases</a> | <a href="${REPO_URL}">GitHub 仓库</a> | <a href="${PYPI_VERSION_URL}">PyPI ${CURRENT_VERSION}</a></p>`,
     '        </div>',
     '      </noscript>',
     `      ${endMarker}`

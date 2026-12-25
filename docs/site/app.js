@@ -10,10 +10,14 @@
   var META = {
     title: 'QFluentWidgets',
     fullName: 'PySide6-Fluent-Widgets-Liber',
-    version: '1.11.3.post1',
+    version: '1.11.3.post2',
     upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (PySide6 d6f5a01 / v1.11.3)',
     repoUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6',
-    pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/'
+    pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/',
+    pypiVersionUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/',
+    releasesUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases',
+    releaseTagUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2',
+    galleryInstallerUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe'
   };
 
   var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);
@@ -600,6 +604,8 @@
       html += '<p class="doc-lead">' + formatInlineCode(page.lead) + '</p>';
       html += '<div class="hero-actions">';
       html += '<a class="btn-primary" href="#/quick-start">快速使用</a>';
+      html += '<a class="btn-secondary" href="' + escapeHtml(META.galleryInstallerUrl) + '" target="_blank" rel="noopener noreferrer">下载 Gallery (Windows)</a>';
+      html += '<a class="btn-secondary" href="' + escapeHtml(META.releaseTagUrl) + '" target="_blank" rel="noopener noreferrer">Release v' + escapeHtml(META.version) + '</a>';
       html += '<a class="btn-secondary" href="#/vispy">浏览二开控件</a>';
       html += '<a class="btn-secondary" href="#/buttons">浏览官方控件</a>';
       html += '</div>';
