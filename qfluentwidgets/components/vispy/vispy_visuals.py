@@ -621,8 +621,12 @@ class TextEntry(VisualEntry):
 
 # ==================== 3D Visual 元素 ====================
 
+_VALID_RENDER_MODES = ("solid", "wireframe", "solid_wireframe")
+_VALID_SHADING_MODES = ("smooth", "flat", "none")
+
+
 class MeshEntry(VisualEntry):
-    """3D 网格模型元素（支持单色、顶点色、内嵌纹理/UV、半透明与 4x4 变换）"""
+    """3D 网格模型元素（支持单色、顶点色、内嵌纹理/UV、半透明、线框/实体、法线光照与 4x4 变换）"""
     
     def __init__(self, parent_view, visual_id: str, vertices: np.ndarray,
                  faces: np.ndarray, color: Union[str, tuple] = 'white',
@@ -632,25 +636,35 @@ class MeshEntry(VisualEntry):
                  texcoords: Optional[np.ndarray] = None,
                  translucent: bool = False,
                  render_order: int = 0,
-                 transform: Optional[np.ndarray] = None):
+                 transform: Optional[np.ndarray] = None,
+                 render_mode: str = 'solid',
+                 wireframe_color: Union[str, tuple] = (0.12, 0.14, 0.18, 1.0),
+                 wireframe_width: float = 1.0,
+                 lighting_enabled: bool = False,
+                 light_dir: tuple = (10.0, 5.0, -5.0)):
         """
         Args:
             vertices: 形状 (N, 3)，顶点坐标
             faces: 形状 (M, 3)，面索引
             color: 网格颜色
-            shading: 着色方式 ('flat', 'smooth')
+            shading: 着色方式 ('flat', 'smooth', 'none')
             vertex_colors: 可选 (N, 3/4) 顶点颜色
             texture: 可选 (H, W, 3/4) 纹理图像
             texcoords: 可选 (N, 2) UV 坐标
             translucent: 是否半透明渲染
             render_order: 渲染顺序（越大越后绘）
             transform: 可选 4x4 仿射矩阵
+            render_mode: 渲染模式 ('solid', 'wireframe', 'solid_wireframe')
+            wireframe_color: 线框颜色
+            wireframe_width: 线框宽度
+            lighting_enabled: 是否启用可配置方向法线光照（ShadingFilter）
+            light_dir: 光照方向向量 (x, y, z)
         """
         super().__init__(parent_view, visual_id)
-        
-        if not VISPY_AVAILABLE:
-            return
-            
+        mode_norm = str(render_mode or 'solid').lower()
+        if mode_norm not in _VALID_RENDER_MODES:
+            raise ValueError(f"不支持的渲染模式: {render_mode!r}，可选: {_VALID_RENDER_MODES}")
+
         self.vertices = vertices
         self.faces = faces
         self.color = color
@@ -660,13 +674,24 @@ class MeshEntry(VisualEntry):
         self.texcoords = texcoords
         self.translucent = bool(translucent)
         self.render_order = int(render_order)
+        self.render_mode = mode_norm
+        self.wireframe_color = wireframe_color
+        self.wireframe_width = max(0.5, float(wireframe_width))
+        self.lighting_enabled = bool(lighting_enabled)
+        self.light_dir = tuple(float(v) for v in light_dir)
         self._transform_matrix = None
         self._texture_filter = None
+        self._wireframe_filter = None
+        self._shading_filter = None
         
+        if not VISPY_AVAILABLE:
+            return
+        
+        eff_shading = None if (texture is not None or self.lighting_enabled or self.shading == 'none') else self.shading
         mesh_kwargs = {
             'vertices': vertices,
             'faces': faces,
-            'shading': None if texture is not None else shading,
+            'shading': eff_shading,
             'parent': parent_view.scene,
         }
         if vertex_colors is not None:
@@ -678,6 +703,10 @@ class MeshEntry(VisualEntry):
         
         if texture is not None and texcoords is not None:
             self._attach_texture(texture, texcoords)
+        if self.lighting_enabled and self.shading != 'none':
+            self._attach_shading()
+        if self.render_mode != 'solid':
+            self._attach_wireframe()
         
         self._apply_gl_state()
         if transform is not None:
@@ -699,6 +728,137 @@ class MeshEntry(VisualEntry):
             except Exception:
                 pass
         self._texture_filter = None
+
+    def _attach_wireframe(self) -> None:
+        self._detach_wireframe()
+        if not VISPY_AVAILABLE or self.visual is None or self.render_mode == 'solid':
+            return
+        try:
+            from vispy.visuals.filters import WireframeFilter
+            self._wireframe_filter = WireframeFilter(
+                enabled=True,
+                color=self.wireframe_color,
+                width=self.wireframe_width,
+                wireframe_only=(self.render_mode == 'wireframe'),
+                faces_only=False,
+            )
+            self.visual.attach(self._wireframe_filter)
+        except Exception:
+            self._wireframe_filter = None
+
+    def _detach_wireframe(self) -> None:
+        if self._wireframe_filter is not None and self.visual is not None:
+            try:
+                self.visual.detach(self._wireframe_filter)
+            except Exception:
+                pass
+        self._wireframe_filter = None
+
+    def _attach_shading(self) -> None:
+        self._detach_shading()
+        if not VISPY_AVAILABLE or self.visual is None or not self.lighting_enabled:
+            return
+        if self.shading == 'none' or self.texture is not None:
+            return
+        try:
+            from vispy.visuals.filters import ShadingFilter
+            self._shading_filter = ShadingFilter(
+                shading=self.shading if self.shading in ('flat', 'smooth') else 'smooth',
+                light_dir=self.light_dir,
+                ambient_light=(1.0, 1.0, 1.0, 0.25),
+                diffuse_light=(1.0, 1.0, 1.0, 0.75),
+                specular_light=(1.0, 1.0, 1.0, 0.25),
+                shininess=64,
+                enabled=True,
+            )
+            self.visual.attach(self._shading_filter)
+        except Exception:
+            self._shading_filter = None
+
+    def _detach_shading(self) -> None:
+        if self._shading_filter is not None and self.visual is not None:
+            try:
+                self.visual.detach(self._shading_filter)
+            except Exception:
+                pass
+        self._shading_filter = None
+
+    def _rebuild_visual(self) -> None:
+        """重建 MeshVisual 并按正确顺序重新挂载滤镜，避免 Vispy 0.17 首绘后挂/卸滤镜触发属性缓冲失配。"""
+        if not VISPY_AVAILABLE:
+            return
+        old_visible = self.visible
+        if self.visual is not None:
+            self._detach_wireframe()
+            self._detach_shading()
+            self._detach_texture()
+            self.visual.parent = None
+            self.visual = None
+
+        eff_shading = None if (self.texture is not None or self.lighting_enabled or self.shading == 'none') else self.shading
+        mesh_kwargs = {
+            'vertices': self.vertices,
+            'faces': self.faces,
+            'shading': eff_shading,
+            'parent': self.view.scene,
+        }
+        if self.vertex_colors is not None:
+            mesh_kwargs['vertex_colors'] = self.vertex_colors
+        else:
+            mesh_kwargs['color'] = self.color
+        self.visual = visuals.Mesh(**mesh_kwargs)
+        self.visual.order = self.render_order
+        self.visual.visible = old_visible
+
+        if self.texture is not None and self.texcoords is not None:
+            self._attach_texture(self.texture, self.texcoords)
+        if self.lighting_enabled and self.shading != 'none' and self.texture is None:
+            self._attach_shading()
+        if self.render_mode != 'solid':
+            self._attach_wireframe()
+        self._apply_gl_state()
+        if self._transform_matrix is not None:
+            self.visual.transform = MatrixTransform(matrix=self._transform_matrix.T)
+
+    def set_render_mode(
+        self,
+        mode: str,
+        *,
+        color: Optional[Union[str, tuple]] = None,
+        width: Optional[float] = None,
+    ) -> None:
+        """切换网格渲染模式：'solid' / 'wireframe' / 'solid_wireframe'"""
+        mode_norm = str(mode or 'solid').lower()
+        if mode_norm not in _VALID_RENDER_MODES:
+            raise ValueError(f"不支持的渲染模式: {mode!r}，可选: {_VALID_RENDER_MODES}")
+        self.render_mode = mode_norm
+        if color is not None:
+            self.wireframe_color = color
+        if width is not None:
+            self.wireframe_width = max(0.5, float(width))
+        if not self.visual:
+            return
+        self._rebuild_visual()
+
+    def set_lighting(
+        self,
+        enabled: bool,
+        *,
+        shading: Optional[str] = None,
+        light_dir: Optional[tuple] = None,
+    ) -> None:
+        """开关并配置网格法线方向光照"""
+        self.lighting_enabled = bool(enabled)
+        if shading is not None:
+            sh = str(shading).lower()
+            if sh not in _VALID_SHADING_MODES:
+                raise ValueError(f"不支持的着色模式: {shading!r}，可选: {_VALID_SHADING_MODES}")
+            self.shading = sh
+        if light_dir is not None:
+            self.light_dir = tuple(float(v) for v in light_dir)
+        if not self.visual:
+            return
+        self._rebuild_visual()
 
     def _apply_gl_state(self) -> None:
         if not VISPY_AVAILABLE or not self.visual:
@@ -729,18 +889,22 @@ class MeshEntry(VisualEntry):
             self.translucent = bool(translucent)
         if shading is not None:
             self.shading = shading
-        self._detach_texture()
         self.texture = texture
         self.texcoords = texcoords
         self.vertex_colors = vertex_colors
         if color is not None:
             self.color = color
+        if self._wireframe_filter is not None or self._shading_filter is not None or self.lighting_enabled or self.render_mode != 'solid':
+            self._rebuild_visual()
+            return
+        self._detach_texture()
+        eff_shading = None if (texture is not None or self.shading == 'none') else self.shading
         if vertex_colors is not None:
             self.visual.set_data(vertices=self.vertices, faces=self.faces, vertex_colors=vertex_colors)
-            self.visual.shading = self.shading
+            self.visual.shading = eff_shading
         else:
             self.visual.set_data(vertices=self.vertices, faces=self.faces, color=self.color)
-            self.visual.shading = None if texture is not None else self.shading
+            self.visual.shading = eff_shading
         if texture is not None and texcoords is not None:
             self._attach_texture(texture, texcoords)
         self._apply_gl_state()
@@ -775,6 +939,8 @@ class MeshEntry(VisualEntry):
             self.visual.color = self.color
         
     def destroy(self) -> None:
+        self._detach_wireframe()
+        self._detach_shading()
         self._detach_texture()
         if self.visual:
             self.visual.parent = None

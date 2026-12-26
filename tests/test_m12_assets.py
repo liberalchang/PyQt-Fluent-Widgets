@@ -662,15 +662,33 @@ class TestM12Assets(unittest.TestCase):
             self.assertTrue(hasattr(scene_assets_mod, priv), f"缺少兼容私有符号 {priv}")
 
     def test_08_m15_chunking_extension_reserved(self):
-        # 五类内置读取器默认均为完整读取（chunk_reader=None）
+        # M15 已接入未压缩二进制 PCD 分块读取器；其余四类内置读取器默认仍为完整读取（chunk_reader=None）
+        self.assertTrue(supports_chunked_read(AssetFormat.PCD))
         for fmt in (
             AssetFormat.STL,
             AssetFormat.IMAGE,
             AssetFormat.PLY,
-            AssetFormat.PCD,
             AssetFormat.GLB,
         ):
             self.assertFalse(supports_chunked_read(fmt))
+
+        # 通过 M12 默认注册表的 chunk_reader 读取二进制 PCD，输出应与 read_asset() 一致且不改变默认完整读取语义
+        pcd_bin = self.tmp_dir / "分块验证.pcd"
+        pts = [(float(i), float(i) * 0.5, float(i) * 0.25) for i in range(12)]
+        _write_binary_pcd(pcd_bin, pts)
+        full_asset = read_asset(pcd_bin, ReadOptions(sample_step=2))
+        chunk_reader = default_registry.get_chunk_reader(AssetFormat.PCD)
+        self.assertIsNotNone(chunk_reader)
+        asset_chunks = list(chunk_reader(pcd_bin, ReadOptions(sample_step=2), chunk_points=5, job_id="j_m12", generation=3, layer_id="l_m12"))
+        self.assertGreaterEqual(len(asset_chunks), 2)
+        self.assertTrue(all(isinstance(c, AssetChunk) for c in asset_chunks))
+        self.assertEqual(asset_chunks[0].task_id, "j_m12")
+        self.assertEqual(asset_chunks[0].generation, 3)
+        self.assertEqual(asset_chunks[0].layer_id, "l_m12")
+        cat_xyz = np.vstack([c.payload.xyz for c in asset_chunks])
+        np.testing.assert_array_equal(cat_xyz, full_asset.payload.xyz)
+        self.assertIsInstance(full_asset, SceneAsset)
+        self.assertEqual(full_asset.payload.point_count, 6)
 
         chunk = AssetChunk(
             task_id="job_1",

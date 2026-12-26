@@ -36,7 +36,7 @@ from .scene_view import (
 )
 from .layer_panel import LayerPanel
 from .scene_property_panel import ScenePropertyBinder, ScenePropertyPanel
-from .scene_overlays import AxisIndicator, ViewCube, ScaleBar
+from .scene_overlays import AxisIndicator, ColorBar, ScaleBar, ViewCube
 from .measure_tool import MeasurementPoint, MeasurementSegment, MeasureTool
 from .drawing import (
     InteractiveDrawingWidget,
@@ -94,6 +94,7 @@ __all__ = [
     'AxisIndicator',
     'ViewCube',
     'ScaleBar',
+    'ColorBar',
     'MeasurementPoint',
     'MeasurementSegment',
     'MeasureTool',

@@ -36,6 +36,7 @@ from ..scene_assets import (
 from ..scene_view import (
     CameraState,
     LayerStatus,
+    LoadJobState,
     SceneLayerInfo,
     VispySceneView,
     _normalize_rgba,
@@ -197,6 +198,82 @@ class _ActiveStreamJob:
     finished_emitted: bool = False
     cancel_emitted: bool = False
     future: Optional[Future] = None
+
+
+class _StreamLoadHandleAdapter:
+    """将 M15 LoadTicket 适配为兼容 M10 LoadTaskHandle 接口的轻量凭据（不持有 Qt 控件引用）。"""
+
+    _STATE_MAP = {
+        StreamJobState.PENDING: LoadJobState.PENDING,
+        StreamJobState.RUNNING: LoadJobState.RUNNING,
+        StreamJobState.CANCELLING: LoadJobState.RUNNING,
+        StreamJobState.CANCELLED: LoadJobState.CANCELLED,
+        StreamJobState.COMPLETED: LoadJobState.COMPLETED,
+        StreamJobState.DRAINED: LoadJobState.COMPLETED,
+        StreamJobState.FAILED: LoadJobState.FAILED,
+    }
+
+    def __init__(self, ticket: LoadTicket):
+        self._ticket = ticket
+
+    @property
+    def job_id(self) -> str:
+        return self._ticket.job_id
+
+    @property
+    def source(self) -> str:
+        return self._ticket.source
+
+    @property
+    def generation(self) -> int:
+        return self._ticket.generation
+
+    @property
+    def state(self) -> LoadJobState:
+        return self._STATE_MAP.get(self._ticket.state, LoadJobState.PENDING)
+
+    @property
+    def cancel_requested(self) -> bool:
+        return self._ticket.cancelled
+
+    @property
+    def is_done(self) -> bool:
+        return self._ticket.is_done
+
+    @property
+    def is_released(self) -> bool:
+        return self._ticket.file_released
+
+    @property
+    def released_at(self) -> Optional[float]:
+        return self._ticket.file_released_at
+
+    @property
+    def error_reason(self) -> Optional[str]:
+        err = self._ticket.error
+        return str(err) if err is not None else None
+
+    def wait(self, timeout: Optional[float] = None) -> bool:
+        return self._ticket.wait(timeout=timeout)
+
+    def snapshot(self) -> Dict[str, Any]:
+        return {
+            "job_id": self.job_id,
+            "source": self.source,
+            "generation": self.generation,
+            "state": self.state.value,
+            "cancel_requested": self.cancel_requested,
+            "released": self.is_released,
+            "released_at": self.released_at,
+            "error_reason": self.error_reason,
+        }
+
+    def __repr__(self) -> str:
+        snap = self.snapshot()
+        return (
+            f"_StreamLoadHandleAdapter(job_id={snap['job_id']!r}, state={snap['state']!r}, "
+            f"generation={snap['generation']}, released={snap['released']})"
+        )
 
 
 class _StreamSignalBridge(QObject):
@@ -498,6 +575,33 @@ class PointCloudStreamController(QObject):
             rec.point_size = max(0.5, float(point_size))
         rec.color_mode = cm
 
+        # 记录当前标量场范围（供 ColorBar 自动同步）
+        s_field: Optional[str] = None
+        s_min: Optional[float] = None
+        s_max: Optional[float] = None
+        if cm == ColorMode.HEIGHT or (cm == ColorMode.ORIGINAL and not rec.has_rgb and not rec.has_intensity):
+            s_field = "height"
+            if rec.local_bounds is not None and np.isfinite(rec.local_bounds[:, 2]).all():
+                s_min = float(rec.local_bounds[0, 2])
+                s_max = float(rec.local_bounds[1, 2])
+        elif cm == ColorMode.INTENSITY or (cm == ColorMode.ORIGINAL and not rec.has_rgb and rec.has_intensity):
+            s_field = "intensity"
+            vals = [
+                crec.chunk.intensity
+                for crec in (self._chunks.get(k) for k in rec.chunk_keys)
+                if crec is not None and crec.chunk is not None and not crec.chunk.released and crec.chunk.intensity is not None and crec.chunk.intensity.size > 0
+            ]
+            if vals:
+                s_min = float(min(np.nanmin(v) for v in vals))
+                s_max = float(max(np.nanmax(v) for v in vals))
+        if s_field is not None and s_min is not None and s_max is not None and math.isfinite(s_min) and math.isfinite(s_max):
+            rec.metadata["scalar_field"] = s_field
+            rec.metadata["scalar_range"] = (s_min, s_max)
+            rec.metadata["colormap"] = "jet_simple"
+        else:
+            rec.metadata.pop("scalar_field", None)
+            rec.metadata.pop("scalar_range", None)
+
         canvas = self._get_live_canvas()
         for ckey in rec.chunk_keys:
             crec = self._chunks.get(ckey)
@@ -596,6 +700,11 @@ class PointCloudStreamController(QObject):
         xform = transform.copy() if transform is not None else LayerTransform()
 
         ticket = LoadTicket(job_id=job_id, source=src, generation=gen, layer_id=layer_id)
+        # 接入 M10 VispySceneView 的统一在途跟踪器（不持有 Qt 控件强引用）
+        host_tracker = getattr(self._scene_view, "_tracker", None)
+        host_bridge = getattr(self._scene_view, "_bridge", None)
+        if host_tracker is not None and hasattr(host_tracker, "register_external"):
+            host_tracker.register_external(_StreamLoadHandleAdapter(ticket))
         mem_start = query_process_memory()
         metrics = StreamMetrics(
             job_id=job_id,
@@ -651,12 +760,12 @@ class PointCloudStreamController(QObject):
 
         # 若在 streamStarted 回调中已取消或销毁，直接结算
         if ticket.cancelled or self._destroyed:
-            self._finalize_skipped_worker(job)
+            self._finalize_skipped_worker(job, host_tracker=host_tracker, host_bridge=host_bridge)
             return ticket
 
         executor = self._executor
         if executor is None:
-            self._finalize_skipped_worker(job)
+            self._finalize_skipped_worker(job, host_tracker=host_tracker, host_bridge=host_bridge)
             return ticket
 
         ticket.set_state(StreamJobState.RUNNING)
@@ -738,6 +847,11 @@ class PointCloudStreamController(QObject):
                     self._inflight_workers = max(0, self._inflight_workers - 1)
                     now_drained = self._inflight_workers == 0
 
+                if host_tracker is not None and hasattr(host_tracker, "finalize_external"):
+                    drained_epoch = host_tracker.finalize_external(job_id)
+                    if drained_epoch is not None and host_bridge is not None and hasattr(host_bridge, "emit_drained"):
+                        host_bridge.emit_drained(drained_epoch)
+
                 if not self._destroyed:
                     bridge.workerFinished.emit(job_id, gen, worker_err, fallback_asset)
                     if now_drained:
@@ -748,12 +862,22 @@ class PointCloudStreamController(QObject):
             self._upload_timer.start()
         return ticket
 
-    def _finalize_skipped_worker(self, job: _ActiveStreamJob) -> None:
+    def _finalize_skipped_worker(
+        self,
+        job: _ActiveStreamJob,
+        *,
+        host_tracker: Any = None,
+        host_bridge: Any = None,
+    ) -> None:
         job.ticket.mark_worker_done(StreamJobState.CANCELLED)
         with self._lock:
             self._jobs.pop(job.ticket.job_id, None)
             self._inflight_workers = max(0, self._inflight_workers - 1)
             now_drained = self._inflight_workers == 0
+        if host_tracker is not None and hasattr(host_tracker, "finalize_external"):
+            drained_epoch = host_tracker.finalize_external(job.ticket.job_id)
+            if drained_epoch is not None and host_bridge is not None and hasattr(host_bridge, "emit_drained"):
+                host_bridge.emit_drained(drained_epoch)
         self._layers.pop(job.layer_id, None)
         if job.layer_id in self._layer_order:
             self._layer_order.remove(job.layer_id)
@@ -1642,7 +1766,7 @@ class StreamingSceneView(VispySceneView):
         self.streamController.streamCancelled.connect(self.streamCancelled)
         self.streamController.streamFailed.connect(self.streamFailed)
         self.streamController.streamDegraded.connect(self.streamDegraded)
-        self.streamController.loadsDrained.connect(self.loadsDrained)
+        # loadsDrained 由基类 VispySceneView._tracker 统一协调（M10 + M15 全部归零后只触发一次）
         self.streamController.streamLayersChanged.connect(self.layersChanged)
 
     # ==================== 流式加载公开 API ====================
@@ -1674,7 +1798,8 @@ class StreamingSceneView(VispySceneView):
         return self.streamController.cancel_stream(job_id)
 
     def pending_load_count(self) -> int:
-        return self.streamController.pending_load_count()
+        # 基类 _tracker 已统一统计 M10 load_file 与 M15 streamController 全部在途任务
+        return super().pending_load_count()
 
     def set_stream_budget(self, budget: RenderBudget) -> None:
         self.streamController.set_budget(budget)
@@ -1737,6 +1862,33 @@ class StreamingSceneView(VispySceneView):
         if self.streamController.has_layer(layer_id):
             return self.streamController.set_color_mode(layer_id, mode, color=color, point_size=point_size)
         return super().set_color_mode(layer_id, mode, color=color, point_size=point_size)
+
+    def set_render_mode(
+        self,
+        layer_id: str,
+        mode: str,
+        *,
+        color: Optional[Union[str, Sequence[float]]] = None,
+        width: Optional[float] = None,
+    ) -> bool:
+        if self.streamController.has_layer(layer_id):
+            raise ValueError("流式点云图层不支持网格线框/实体模式切换")
+        return super().set_render_mode(layer_id, mode, color=color, width=width)
+
+    def set_lighting(
+        self,
+        layer_id: str,
+        enabled: bool,
+        *,
+        shading: Optional[str] = None,
+        light_dir: Optional[Sequence[float]] = None,
+        ambient: float = 0.28,
+    ) -> bool:
+        if self.streamController.has_layer(layer_id):
+            if enabled:
+                raise ValueError("流式点云图层当前不含逐点法线数据，暂不支持法线光照")
+            return True
+        return super().set_lighting(layer_id, enabled, shading=shading, light_dir=light_dir, ambient=ambient)
 
     def reset_material(self, layer_id: str) -> bool:
         if self.streamController.has_layer(layer_id):

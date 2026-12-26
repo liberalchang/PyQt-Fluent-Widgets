@@ -13,7 +13,7 @@ from typing import Dict, List, Optional, Tuple
 import weakref
 
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QColor, QKeyEvent, QLinearGradient, QMouseEvent, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import QWidget
 
 from ...common.design_tokens import (
@@ -24,7 +24,7 @@ from ...common.design_tokens import (
     widgetDensity,
 )
 from ...common.font import getFont
-from .scene_view import CameraState, VispySceneView, is_scene_alive
+from .scene_view import CameraState, VispySceneView, is_scene_alive, sample_scalar_colormap
 
 
 def _camera_basis(azimuth_deg: float, elevation_deg: float) -> Tuple[Tuple[float, float, float], Tuple[float, float, float], Tuple[float, float, float]]:
@@ -592,3 +592,263 @@ class ScaleBar(QWidget):
         font = getFont(9 if widgetDensity(self) == DensityMode.COMPACT else 10)
         painter.setFont(font)
         painter.drawText(QRectF(x0, 2.0, bar_w, y_base - tick_h - 1.0), Qt.AlignCenter, self.label_text)
+
+
+class ColorBar(QWidget):
+    """随选中图层标量场同步更新的伪彩梯度色阶条（纯 QPainter，零 GPU 依赖）"""
+
+    _FIELD_LABELS = {
+        "height": "高程 Z",
+        "intensity": "强度",
+    }
+
+    def __init__(
+        self,
+        scene_view: Optional[VispySceneView] = None,
+        *,
+        orientation: str = "vertical",
+        tick_count: int = 5,
+        unit: str = "",
+        parent=None,
+    ):
+        super().__init__(parent)
+        self._vmin: Optional[float] = None
+        self._vmax: Optional[float] = None
+        self._label: str = ""
+        self._unit: str = str(unit or "")
+        self._orientation: str = "horizontal" if str(orientation).lower() == "horizontal" else "vertical"
+        self._tick_count: int = max(2, int(tick_count))
+        self._scene_view: Optional[VispySceneView] = None
+        self._scene_destroyed_slot = None
+
+        self.setAccessibleName("标量场色阶条")
+        self.setToolTip("显示当前标量场伪彩映射与数值范围")
+        designTokens.subscribe(self, lambda *_: self._apply_density())
+        self._apply_density()
+
+        if scene_view is not None:
+            self.bind_scene(scene_view)
+
+    @property
+    def vmin(self) -> Optional[float]:
+        return self._vmin
+
+    @property
+    def vmax(self) -> Optional[float]:
+        return self._vmax
+
+    @property
+    def label(self) -> str:
+        return self._label
+
+    @property
+    def unit(self) -> str:
+        return self._unit
+
+    @property
+    def orientation(self) -> str:
+        return self._orientation
+
+    @property
+    def has_active_range(self) -> bool:
+        return self._vmin is not None and self._vmax is not None
+
+    def set_orientation(self, orientation: str) -> None:
+        self._orientation = "horizontal" if str(orientation).lower() == "horizontal" else "vertical"
+        self._apply_density()
+
+    def set_tick_count(self, count: int) -> None:
+        self._tick_count = max(2, int(count))
+        self.update()
+
+    def set_range(
+        self,
+        vmin: float,
+        vmax: float,
+        *,
+        label: Optional[str] = None,
+        unit: Optional[str] = None,
+    ) -> None:
+        lo, hi = float(vmin), float(vmax)
+        if not (math.isfinite(lo) and math.isfinite(hi)):
+            raise ValueError(f"色阶条范围必须为有限数值: ({vmin!r}, {vmax!r})")
+        if hi < lo:
+            lo, hi = hi, lo
+        self._vmin = lo
+        self._vmax = hi
+        if label is not None:
+            self._label = str(label)
+        if unit is not None:
+            self._unit = str(unit)
+        self.update()
+
+    def clear_range(self) -> None:
+        self._vmin = None
+        self._vmax = None
+        self._label = ""
+        self.update()
+
+    def _apply_density(self) -> None:
+        mode = widgetDensity(self)
+        if self._orientation == "vertical":
+            w = 68 if mode == DensityMode.COMPACT else (88 if mode == DensityMode.COMFORTABLE else 78)
+            h = 160 if mode == DensityMode.COMPACT else (220 if mode == DensityMode.COMFORTABLE else 190)
+            self.setMinimumSize(w, h)
+        else:
+            w = 180 if mode == DensityMode.COMPACT else (260 if mode == DensityMode.COMFORTABLE else 220)
+            h = 42 if mode == DensityMode.COMPACT else (54 if mode == DensityMode.COMFORTABLE else 48)
+            self.setMinimumSize(w, h)
+        self.update()
+
+    def bind_scene(self, scene_view: VispySceneView) -> None:
+        self.unbind_scene()
+        if not is_scene_alive(scene_view):
+            return
+        self._scene_view = scene_view
+        scene_view.layerSelectionChanged.connect(self._on_scene_updated)
+        scene_view.layersChanged.connect(self._on_scene_updated)
+        self_ref = weakref.ref(self)
+
+        def _on_dead(*_args):
+            obj = self_ref()
+            if obj is not None:
+                obj._scene_view = None
+                obj._scene_destroyed_slot = None
+
+        self._scene_destroyed_slot = _on_dead
+        scene_view.destroyed.connect(_on_dead)
+        self._sync_from_scene()
+
+    def unbind_scene(self) -> None:
+        sv = self._scene_view
+        slot_dead = self._scene_destroyed_slot
+        self._scene_view = None
+        self._scene_destroyed_slot = None
+        if sv is not None and is_scene_alive(sv):
+            for sig in (sv.layerSelectionChanged, sv.layersChanged):
+                try:
+                    sig.disconnect(self._on_scene_updated)
+                except (RuntimeError, TypeError):
+                    pass
+            if slot_dead is not None:
+                try:
+                    sv.destroyed.disconnect(slot_dead)
+                except (RuntimeError, TypeError):
+                    pass
+
+    def _on_scene_updated(self, *_args) -> None:
+        self._sync_from_scene()
+
+    def _sync_from_scene(self) -> None:
+        sv = self._scene_view
+        if sv is None or not is_scene_alive(sv):
+            self._scene_view = None
+            self.clear_range()
+            return
+        lid = sv.selected_layer_id
+        info = sv.get_layer(lid) if lid else None
+        if info is None:
+            self.clear_range()
+            return
+        s_range = info.metadata.get("scalar_range")
+        s_field = info.metadata.get("scalar_field")
+        if s_range is not None and len(s_range) == 2:
+            label = self._FIELD_LABELS.get(str(s_field or "").lower(), str(s_field or "标量"))
+            self.set_range(float(s_range[0]), float(s_range[1]), label=label)
+        else:
+            self.clear_range()
+
+    @staticmethod
+    def _format_value(val: float) -> str:
+        av = abs(val)
+        if av >= 1000.0 or (0.0 < av < 0.01):
+            return f"{val:.2e}"
+        if av >= 10.0:
+            return f"{val:.1f}"
+        return f"{val:.2f}"
+
+    def sizeHint(self) -> QSize:
+        return self.minimumSize()
+
+    def paintEvent(self, event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing, True)
+
+        bg = QColor(semanticColor(SemanticColor.BG_ELEVATED, widget=self))
+        bg.setAlpha(215)
+        border = semanticColor(SemanticColor.BORDER_SUBTLE, widget=self)
+        fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
+        fg_dim = semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
+
+        w, h = self.width(), self.height()
+        painter.setBrush(bg)
+        painter.setPen(QPen(border, 1.0))
+        painter.drawRoundedRect(QRectF(1.0, 1.0, w - 2.0, h - 2.0), 6.0, 6.0)
+
+        font = getFont(8 if widgetDensity(self) == DensityMode.COMPACT else 9)
+        painter.setFont(font)
+
+        if not self.has_active_range:
+            painter.setPen(fg_dim)
+            painter.drawText(QRectF(4.0, 4.0, w - 8.0, h - 8.0), Qt.AlignCenter, "无标量场")
+            return
+
+        title = f"{self._label} ({self._unit})" if (self._label and self._unit) else (self._label or self._unit)
+        vmin = float(self._vmin)  # type: ignore[arg-type]
+        vmax = float(self._vmax)  # type: ignore[arg-type]
+        span = vmax - vmin
+
+        if self._orientation == "vertical":
+            top_pad = 22.0 if title else 10.0
+            bot_pad = 10.0
+            bar_x = 10.0
+            bar_w = 14.0
+            bar_h = max(20.0, h - top_pad - bot_pad)
+            if title:
+                painter.setPen(fg)
+                painter.drawText(QRectF(6.0, 3.0, w - 12.0, 16.0), Qt.AlignLeft | Qt.AlignVCenter, title)
+            grad = QLinearGradient(bar_x, top_pad + bar_h, bar_x, top_pad)
+            for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+                r, g, b = sample_scalar_colormap(t)
+                grad.setColorAt(t, QColor.fromRgbF(r, g, b, 1.0))
+            painter.setBrush(grad)
+            painter.setPen(QPen(border, 0.8))
+            painter.drawRect(QRectF(bar_x, top_pad, bar_w, bar_h))
+
+            painter.setPen(fg)
+            for i in range(self._tick_count):
+                frac = i / float(self._tick_count - 1)
+                y = top_pad + (1.0 - frac) * bar_h
+                val = vmin + frac * span
+                painter.drawLine(QPointF(bar_x + bar_w, y), QPointF(bar_x + bar_w + 3.0, y))
+                painter.drawText(
+                    QRectF(bar_x + bar_w + 5.0, y - 7.0, w - bar_x - bar_w - 8.0, 14.0),
+                    Qt.AlignLeft | Qt.AlignVCenter,
+                    self._format_value(val),
+                )
+        else:
+            top_pad = 16.0 if title else 6.0
+            bar_x = 12.0
+            bar_w = max(20.0, w - 24.0)
+            bar_h = 12.0
+            if title:
+                painter.setPen(fg)
+                painter.drawText(QRectF(bar_x, 2.0, bar_w, 13.0), Qt.AlignCenter, title)
+            grad = QLinearGradient(bar_x, top_pad, bar_x + bar_w, top_pad)
+            for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+                r, g, b = sample_scalar_colormap(t)
+                grad.setColorAt(t, QColor.fromRgbF(r, g, b, 1.0))
+            painter.setBrush(grad)
+            painter.setPen(QPen(border, 0.8))
+            painter.drawRect(QRectF(bar_x, top_pad, bar_w, bar_h))
+
+            painter.setPen(fg)
+            for i in range(self._tick_count):
+                frac = i / float(self._tick_count - 1)
+                x = bar_x + frac * bar_w
+                val = vmin + frac * span
+                painter.drawLine(QPointF(x, top_pad + bar_h), QPointF(x, top_pad + bar_h + 3.0))
+                align = Qt.AlignLeft if i == 0 else (Qt.AlignRight if i == self._tick_count - 1 else Qt.AlignCenter)
+                tx = x if i == 0 else (x - 36.0 if i == self._tick_count - 1 else x - 20.0)
+                tw = 36.0 if i in (0, self._tick_count - 1) else 40.0
+                painter.drawText(QRectF(tx, top_pad + bar_h + 3.0, tw, 14.0), align, self._format_value(val))
