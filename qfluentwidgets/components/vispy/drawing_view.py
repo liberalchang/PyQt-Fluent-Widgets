@@ -16,6 +16,7 @@ from ...components.widgets.check_box import CheckBox
 from ...components.dialog_box.color_dialog import ColorDialog
 
 from .drawing import InteractiveDrawingWidget, InteractionMode, StyleData
+from .drawing.color_utils import normalize_legacy_color, rgba_to_qcolor, qcolor_to_rgba
 from ...components.widgets import VerticalToolPanel
 
 
@@ -77,30 +78,39 @@ _drawing_config_style_sheet = _DrawingConfigStyleSheet()
 _drawing_separator_style_sheet = _DrawingSeparatorStyleSheet()
 
 class ColorPickerButton(PushButton):
-    """颜色选择按钮"""
+    """颜色选择按钮（内部 sRGB 直通 Alpha 浮点 RGBA，支持透明度编辑与棋盘底预览）"""
     colorChanged = Signal(object)
     
-    def __init__(self, color: tuple = (255, 255, 255, 255), parent=None):
+    def __init__(self, color: tuple = (255, 255, 255, 255), parent=None, enableAlpha: bool = True):
         super().__init__(parent=parent)
         self.setFixedSize(60, 24)
-        self._color = QColor(*[int(c*255) if isinstance(c, float) else c for c in color])
+        self._enableAlpha = bool(enableAlpha)
+        self._rgba = normalize_legacy_color(color)
+        self._color = rgba_to_qcolor(self._rgba)
         self.clicked.connect(self._showColorDialog)
         
     def setColor(self, color):
-        if isinstance(color, tuple):
-            # 转换为 0-255 范围
-            self._color = QColor(*[int(c*255) if isinstance(c, float) and c <= 1.0 else int(c) for c in color])
-        else:
-            self._color = QColor(color)
+        self._rgba = normalize_legacy_color(color)
+        self._color = rgba_to_qcolor(self._rgba)
         self.update()
         
     def getColor(self) -> Tuple[float, float, float, float]:
-        return (self._color.redF(), self._color.greenF(), self._color.blueF(), self._color.alphaF())
+        return tuple(self._rgba)
         
     def _showColorDialog(self):
-        dlg = ColorDialog(self._color, "选择颜色", self.window())
+        orig_rgba = self._rgba
+        orig_qcolor = rgba_to_qcolor(orig_rgba)
+        dlg = ColorDialog(orig_qcolor, "选择颜色", self.window(), enableAlpha=self._enableAlpha)
         if dlg.exec():
-            self._color = dlg.color
+            new_qcolor = dlg.color
+            # 若用户未修改颜色直接确定，保留原始浮点 RGBA（避免重复量化与 Alpha 丢失）
+            if (
+                new_qcolor.rgba() == orig_qcolor.rgba()
+                and new_qcolor.alpha() == orig_qcolor.alpha()
+            ):
+                return
+            self._rgba = qcolor_to_rgba(new_qcolor)
+            self._color = rgba_to_qcolor(self._rgba)
             self.colorChanged.emit(self.getColor())
             self.update()
             
@@ -109,10 +119,22 @@ class ColorPickerButton(PushButton):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
         
-        # 绘制颜色块
         rect = self.rect().adjusted(6, 6, -6, -6)
+        # 棋盘格底纹，直观展示半透明色块
+        if self._color.alphaF() < 0.999:
+            painter.save()
+            from PySide6.QtGui import QPainterPath
+            clip = QPainterPath()
+            clip.addRoundedRect(rect, 4, 4)
+            painter.setClipPath(clip)
+            cell = 4
+            for y in range(rect.top(), rect.bottom() + 1, cell):
+                for x in range(rect.left(), rect.right() + 1, cell):
+                    even = (((x - rect.left()) // cell) + ((y - rect.top()) // cell)) % 2 == 0
+                    painter.fillRect(x, y, cell, cell, QColor(226, 232, 240) if even else QColor(255, 255, 255))
+            painter.restore()
         painter.setBrush(self._color)
-        painter.setPen(Qt.NoPen)
+        painter.setPen(QColor(0, 0, 0, 28))
         painter.drawRoundedRect(rect, 4, 4)
 
 class PropertyGroup(QWidget):
@@ -400,7 +422,22 @@ class ConfigPanel(QWidget):
         self.styleChanged.emit(style)
 
     def _onHandlesChanged(self, state):
-        self.handlesChanged.emit(state == Qt.Checked)
+        checked = (state == Qt.CheckState.Checked.value) if isinstance(state, int) else (state == Qt.Checked)
+        # Keep both checkboxes synchronized with the single editor handle toggle
+        for cb in (getattr(self, 'lineHandles', None), getattr(self, 'shapeHandles', None)):
+            if cb is not None and cb.isChecked() != checked:
+                cb.blockSignals(True)
+                cb.setChecked(checked)
+                cb.blockSignals(False)
+        self.handlesChanged.emit(checked)
+
+    def setHandlesState(self, enabled: bool):
+        checked = bool(enabled)
+        for cb in (getattr(self, 'lineHandles', None), getattr(self, 'shapeHandles', None)):
+            if cb is not None and cb.isChecked() != checked:
+                cb.blockSignals(True)
+                cb.setChecked(checked)
+                cb.blockSignals(False)
         
     def getHandlesState(self):
         idx = self.stack.currentIndex()
@@ -420,16 +457,19 @@ class DrawingView(QWidget):
     3. 中央绘图画布 (InteractiveDrawingWidget)
     """
     
-    def __init__(self, parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0):
+    def __init__(self, parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0,
+                 legacy_defaults: bool = False):
         """
         Args:
             parent: 父组件
             scale_factor: 缩放比例
             grid_size: 网格大小
             grid_spacing: 网格间距
+            legacy_defaults: 为 True 时默认激活旧版光标(平移)工具；默认 False 激活「选择」工具 (D01)
         """
         super().__init__(parent)
         self.setObjectName('drawingView')
+        self._legacy_defaults = bool(legacy_defaults)
         
         # 主布局
         vlayout = QVBoxLayout(self)
@@ -470,9 +510,12 @@ class DrawingView(QWidget):
         self._applyTheme()
         qconfig.themeChangedFinished.connect(self._onThemeChanged)
         
-        # 默认选中第一个工具
+        # D01: 新版默认激活「选择」工具；显式 legacy_defaults=True 时保留旧版平移启动行为
         if self.toolPanel.toolButtons:
-            self.toolPanel.toolButtons[0].click()
+            if not self._legacy_defaults and len(self.toolPanel.toolButtons) > 1:
+                self.toolPanel.toolButtons[1].click()
+            else:
+                self.toolPanel.toolButtons[0].click()
 
     def _onThemeChanged(self):
         self._applyTheme()
@@ -480,6 +523,15 @@ class DrawingView(QWidget):
     def _applyTheme(self):
         if hasattr(self.drawingWidget, 'set_theme'):
             self.drawingWidget.set_theme(isDarkTheme())
+
+    def shutdown(self):
+        """幂等释放主题订阅与画布资源。"""
+        try:
+            qconfig.themeChangedFinished.disconnect(self._onThemeChanged)
+        except Exception:
+            pass
+        if hasattr(self.drawingWidget, 'shutdown'):
+            self.drawingWidget.shutdown()
             
     def eventFilter(self, obj, e):
         is_target = (obj is self.drawingWidget)
@@ -489,14 +541,12 @@ class DrawingView(QWidget):
 
         if is_target and e.type() == QEvent.KeyPress:
             if e.key() == Qt.Key_Escape:
-                # 显式取消当前操作，确保状态正确重置
-                if hasattr(self.drawingWidget.canvas, 'interaction_manager'):
-                    self.drawingWidget.canvas.interaction_manager.cancelCurrentOperation()
-                
-                # 切换回光标模式
-                if self.toolPanel.toolButtons:
-                    self.toolPanel.toolButtons[0].click()
-                return True
+                im = getattr(self.drawingWidget.canvas, 'interaction_manager', None)
+                if im is not None and im.handleEscape():
+                    if im.getMode() == InteractionMode.MOVE and len(self.toolPanel.toolButtons) > 1:
+                        self.toolPanel.toolButtons[1].setChecked(True)
+                        self.configPanel.stack.setCurrentIndex(1)
+                    return True
         return super().eventFilter(obj, e)
 
     def _initTools(self):
@@ -655,3 +705,7 @@ class DrawingView(QWidget):
 
     def _onStyleChanged(self, style):
         self.drawingWidget.setDefaultStyle(style)
+
+    def setCreateHandles(self, enabled: bool):
+        self.configPanel.setHandlesState(enabled)
+        self.drawingWidget.setCreateHandles(enabled)

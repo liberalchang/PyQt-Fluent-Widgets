@@ -164,6 +164,7 @@ class Layer:
         self.visible = True                     # 图层可见性
         self.locked = False                     # 图层锁定状态
         self.groups: Dict[str, PrimitiveGroup] = {}  # type_name -> PrimitiveGroup
+        self._entity_order: List[str] = []      # 跨类型真实绘制顺序（ID列表）
         
     def addPrimitive(self, primitive: Primitive) -> None:
         """添加图元到对应的类型分组
@@ -178,6 +179,8 @@ class Layer:
             self.groups[type_name] = PrimitiveGroup(type_name, self.id)
             
         self.groups[type_name].addPrimitive(primitive)
+        if primitive.id not in self._entity_order:
+            self._entity_order.append(primitive.id)
         
     def removePrimitive(self, primitive_id: str, type_name: str = None) -> Optional[Primitive]:
         """移除图元
@@ -191,12 +194,17 @@ class Layer:
         """
         # 如果已知类型名称，直接从对应分组移除
         if type_name and type_name in self.groups:
-            return self.groups[type_name].removePrimitive(primitive_id)
+            removed = self.groups[type_name].removePrimitive(primitive_id)
+            if removed and primitive_id in self._entity_order:
+                self._entity_order.remove(primitive_id)
+            return removed
             
         # 否则遍历所有分组查找
         for group in self.groups.values():
             primitive = group.removePrimitive(primitive_id)
             if primitive:
+                if primitive_id in self._entity_order:
+                    self._entity_order.remove(primitive_id)
                 return primitive
                 
         return None
@@ -222,15 +230,19 @@ class Layer:
         return None
         
     def getAllPrimitives(self) -> List[Primitive]:
-        """获取图层中所有图元
+        """获取图层中所有图元（按真实绘制顺序，不按类型重排）
         
         Returns:
             图元列表
         """
-        primitives = []
+        by_id: Dict[str, Primitive] = {}
         for group in self.groups.values():
-            primitives.extend(group.getAllPrimitives())
-        return primitives
+            for p in group.getAllPrimitives():
+                by_id[p.id] = p
+        ordered = [by_id.pop(pid) for pid in self._entity_order if pid in by_id]
+        if by_id:
+            ordered.extend(by_id.values())
+        return ordered
         
     def getPrimitivesByType(self, type_name: str) -> List[Primitive]:
         """获取指定类型的所有图元
@@ -248,6 +260,7 @@ class Layer:
     def clear(self) -> None:
         """清空图层中所有图元"""
         self.groups.clear()
+        self._entity_order.clear()
         
     def setVisible(self, visible: bool) -> None:
         """设置图层可见性
@@ -424,15 +437,18 @@ class LayerManager:
             
         return layer.getPrimitive(primitive_id)
         
-    def getAllPrimitives(self) -> List[Primitive]:
-        """获取所有图元（按图层顺序）
+    def getAllPrimitives(self, include_hidden: bool = False) -> List[Primitive]:
+        """获取所有图元（按图层顺序与层内绘制顺序）
         
+        Args:
+            include_hidden: 是否包含隐藏图层中的图元（默认 False 保持兼容）
+            
         Returns:
             图元列表
         """
         primitives = []
         for layer in self.getAllLayers():
-            if layer.visible:
+            if include_hidden or layer.visible:
                 primitives.extend(layer.getAllPrimitives())
         return primitives
         

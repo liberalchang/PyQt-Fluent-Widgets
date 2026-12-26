@@ -41,14 +41,49 @@ class StyleData:
         """创建样式数据的副本"""
         return StyleData(
             lineWidth=self.lineWidth,
-            lineColor=self.lineColor,
+            lineColor=tuple(self.lineColor),
             filled=self.filled,
-            fillColor=self.fillColor,
+            fillColor=tuple(self.fillColor),
             showBorder=self.showBorder,
-            borderColor=self.borderColor,
+            borderColor=tuple(self.borderColor),
             borderWidth=self.borderWidth,
             pointSize=self.pointSize
         )
+
+
+def style_to_visual_kwargs(data: 'PrimitiveData') -> dict:
+    """将 PrimitiveData.style 映射为对应 VisualEntry.update_data() 的渲染参数。"""
+    st = data.style
+    if st is None:
+        return {}
+    t = getattr(data, 'type_name', '')
+    if t == 'point':
+        return {
+            'colors': st.fillColor,
+            'sizes': [max(float(getattr(data, 'radius', 3.0)) * 2.0, float(st.pointSize))],
+            'edge_color': st.borderColor if st.showBorder else None,
+            'edge_width': float(st.borderWidth) if st.showBorder else 0.0,
+        }
+    if t == 'markers':
+        return {
+            'colors': st.fillColor,
+            'edge_color': st.borderColor if st.showBorder else None,
+            'edge_width': float(st.borderWidth) if st.showBorder else 0.0,
+        }
+    if t in ('line', 'bezier', 'arc'):
+        return {
+            'color': st.lineColor,
+            'width': float(st.lineWidth),
+        }
+    if t in ('rectangle', 'circle', 'polygon'):
+        return {
+            'fill_color': st.fillColor,
+            'border_color': st.borderColor,
+            'border_width': float(st.borderWidth),
+            'filled': bool(st.filled),
+            'show_border': bool(st.showBorder),
+        }
+    return {}
 
 
 @dataclass
@@ -253,6 +288,11 @@ class CircleData(PrimitiveData):
     
     def __post_init__(self):
         self.type_name = "circle"
+        if isinstance(self.radius, (int, float)) and not isinstance(self.radius, bool):
+            r = float(self.radius)
+            self.radius = (r, r)
+        elif isinstance(self.radius, (list, tuple)) and len(self.radius) == 2:
+            self.radius = (float(self.radius[0]), float(self.radius[1]))
         super().__post_init__()
         
     @property

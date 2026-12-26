@@ -44,6 +44,9 @@ class InteractiveDrawingWidget(QWidget):
     selectionChanged = Signal(list)                 # 选择改变 (selected_ids)
     interactionModeChanged = Signal(InteractionMode)  # 交互模式改变
     primitiveMoved = Signal(list, float, float)     # 图元移动 (ids, dx, dy)
+    changeSetCommitted = Signal(object)             # 统一提交变更集 (ChangeSet)
+    constraintConflict = Signal(object)             # 约束/业务冲突 (ConstraintResult)
+    deleteBlocked = Signal(object)                  # 删除被引用阻止 (List[ValidationIssue])
     
     def __init__(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Widget
@@ -88,7 +91,11 @@ class InteractiveDrawingWidget(QWidget):
         
         # 连接信号
         self.canvas.selection_manager.selectionChanged.connect(self._onSelectionChanged)
-        self.canvas.interaction_manager.primitiveCreated.connect(self._onPrimitiveCreated)
+        self.canvas.primitiveAdded.connect(self.primitiveAdded.emit)
+        self.canvas.primitiveRemoved.connect(self.primitiveRemoved.emit)
+        self.canvas.changeSetCommitted.connect(self.changeSetCommitted.emit)
+        self.canvas.constraintConflict.connect(self.constraintConflict.emit)
+        self.canvas.deleteBlocked.connect(self.deleteBlocked.emit)
         self.canvas.interaction_manager.primitiveMoved.connect(self._onPrimitiveMoved)
         self.canvas.mouseMoved.connect(self._onMouseMoved)
         
@@ -99,20 +106,72 @@ class InteractiveDrawingWidget(QWidget):
         self.setFocusPolicy(Qt.StrongFocus)
         
     def eventFilter(self, obj, event):
-        """事件过滤器"""
+        """事件过滤器：处理 Delete / Enter / Backspace / Ctrl+Z / Ctrl+Y / Esc / FocusOut。"""
         if self.canvas and obj is self.canvas.native_widget:
+            im = self.canvas.interaction_manager
+            if event.type() == QEvent.FocusOut:
+                # 仅回滚活动拖拽手势（保留多点绘制/路径起点草稿以便用户在精确输入条继续输入）
+                if im.gesture_state in ("pending", "moving", "node_editing", "box_selecting", "draw_drag", "temp_pan"):
+                    im.cancelCurrentOperation()
+                return False
+            if event.type() == QEvent.KeyRelease:
+                if event.key() == Qt.Key_Space and not event.isAutoRepeat():
+                    im.setSpacePressed(False)
+                    return True
             if event.type() == QEvent.KeyPress:
-                # 处理删除键
-                if event.key() == Qt.Key_Delete:
-                    if self.canvas.interaction_manager.getMode() == InteractionMode.MOVE:
+                key = event.key()
+                mods = event.modifiers()
+                if key == Qt.Key_Escape:
+                    # Blocker B: 拦截 Esc 只消费一层，禁止冒泡导致重复消耗或关闭画布
+                    if im.handleEscape():
+                        if hasattr(self.canvas, '_clearPreview'):
+                            self.canvas._clearPreview()
+                        if self.canvas.canvas:
+                            self.canvas.canvas.update()
+                        event.accept()
+                        return True
+                    return False
+                elif key == Qt.Key_Space and not event.isAutoRepeat():
+                    im.setSpacePressed(True)
+                    return True
+                elif key == Qt.Key_Tab:
+                    if im.cycleSnapCandidate() is not None:
+                        self.canvas._updatePreview()
+                        return True
+                elif key == Qt.Key_Delete:
+                    if not im.isBusy():
                         selected_ids = self.canvas.selection_manager.getSelectedPrimitives()
                         if selected_ids:
-                            for pid in selected_ids:
-                                self.canvas.removePrimitive(pid)
-                            self.canvas.selection_manager.clearSelection()
+                            self.canvas.removePrimitives(selected_ids)
                             return True
-        
+                elif key == Qt.Key_Backspace:
+                    if im.handleBackspace():
+                        self.canvas._updatePreview()
+                        return True
+                elif key in (Qt.Key_Return, Qt.Key_Enter):
+                    res = im.confirmPathWithConstraint() if im.getMode() == InteractionMode.DRAW_PATH else im.handleEnter()
+                    if res.get('handled'):
+                        if res.get('created'):
+                            self.canvas._clearPreview()
+                        return True
+                elif key == Qt.Key_Z and (mods & Qt.ControlModifier):
+                    # 多点绘制中 Ctrl+Z 优先撤回草稿点；拖动中禁用撤销（Esc 取消）
+                    if im.handleBackspace():
+                        self.canvas._updatePreview()
+                        return True
+                    if im.isBusy():
+                        return True
+                    if self.canvas.undo():
+                        return True
+                elif key == Qt.Key_Y and (mods & Qt.ControlModifier):
+                    if not im.isBusy() and self.canvas.redo():
+                        return True
         return super().eventFilter(obj, event)
+
+    def shutdown(self) -> None:
+        """幂等释放画布与资源。"""
+        if self.canvas and hasattr(self.canvas, 'shutdown'):
+            self.canvas.shutdown()
 
     def _init_fallback_ui(self):
         """Vispy 不可用时的降级 UI"""
@@ -182,9 +241,7 @@ class InteractiveDrawingWidget(QWidget):
             points=points,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addBezierCurve(self, control_points: np.ndarray, degree: int = 2, 
                        style: StyleData = None) -> str:
@@ -206,9 +263,7 @@ class InteractiveDrawingWidget(QWidget):
             degree=degree,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addArc(self, center: Tuple[float, float], radius: float,
                start_angle: float, end_angle: float, style: StyleData = None) -> str:
@@ -234,9 +289,7 @@ class InteractiveDrawingWidget(QWidget):
             end_angle=end_angle,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addCircle(self, center: Tuple[float, float], radius: Union[float, Tuple[float, float]],
                   style: StyleData = None) -> str:
@@ -258,9 +311,7 @@ class InteractiveDrawingWidget(QWidget):
             radius=radius if isinstance(radius, tuple) else (radius, radius),
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addRectangle(self, pos: Tuple[float, float], size: Tuple[float, float],
                      style: StyleData = None) -> str:
@@ -282,9 +333,7 @@ class InteractiveDrawingWidget(QWidget):
             size=size,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addPolygon(self, vertices: np.ndarray, style: StyleData = None) -> str:
         """添加多边形
@@ -303,9 +352,7 @@ class InteractiveDrawingWidget(QWidget):
             vertices=vertices,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addMarkers(self, positions: np.ndarray, sizes: np.ndarray = None, 
                    symbol: str = 'o', style: StyleData = None) -> str:
@@ -332,9 +379,7 @@ class InteractiveDrawingWidget(QWidget):
             symbol=symbol,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addImage(self, data: np.ndarray, pos: Tuple[float, float] = (0, 0),
                  interpolation: str = 'nearest', image_path: str = None,
@@ -361,9 +406,7 @@ class InteractiveDrawingWidget(QWidget):
             image_path=image_path,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(image_data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(image_data)
         
     def addImageFromFile(self, file_path: str = None, pos: Tuple[float, float] = None) -> str:
         """从文件添加图像
@@ -415,21 +458,130 @@ class InteractiveDrawingWidget(QWidget):
     # ==================== 图元管理接口 ====================
     
     def removePrimitive(self, primitive_id: str) -> bool:
-        """移除图元
-        
-        Args:
-            primitive_id: 图元ID
-            
-        Returns:
-            是否成功移除
-        """
+        """移除图元（由 canvas 统一触发 primitiveRemoved）"""
         if not self.canvas:
             return False
-            
-        result = self.canvas.removePrimitive(primitive_id)
-        if result:
-            self.primitiveRemoved.emit(primitive_id)
-        return result
+        return self.canvas.removePrimitive(primitive_id)
+
+    def removePrimitives(self, primitive_ids: List[str], cascade: bool = False) -> int:
+        """批量移除图元（一次删除一步历史；站点被引用时默认阻止，cascade=True 级联删除）。"""
+        if not self.canvas:
+            return 0
+        return self.canvas.removePrimitives(primitive_ids, cascade=cascade)
+
+    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
+        return self.canvas.addStation(x, y, name=name, station_id=station_id, layer_id=layer_id, yaw_deg=yaw_deg) if self.canvas else ""
+
+    def addPath(self, start_station_id: str, end_station_id: str, path_id: str = None, layer_id: str = "paths", direction: str = "forward", persistent_fixed_length_m: float = None) -> str:
+        return self.canvas.addPath(start_station_id, end_station_id, path_id=path_id, layer_id=layer_id, direction=direction, persistent_fixed_length_m=persistent_fixed_length_m) if self.canvas else ""
+
+    def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
+        return self.canvas.createRectangleWithSize(pos, width_text, height_text, default_unit=default_unit, layer_id=layer_id) if self.canvas else ""
+
+    def setEngineeringEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.setEngineeringEnabled(enabled)
+
+    def setMapEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.setMapEnabled(enabled)
+
+    def setSnapEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setSnapEnabled(enabled)
+
+    def setOrthoEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setOrthoEnabled(enabled)
+
+    def setLegacyIncrementalMove(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setLegacyIncrementalMove(enabled)
+
+    def setBasemapCalibration(self, calibration) -> None:
+        if self.canvas:
+            self.canvas.setBasemapCalibration(calibration)
+
+    def planBasemapReplacement(self, new_cal, check_pixels=((0, 0), (10, 10))) -> dict:
+        if not self.canvas:
+            raise ValueError("画布不可用")
+        return self.canvas.planBasemapReplacement(new_cal, check_pixels=check_pixels)
+
+    def setPathConstraints(self, fixed_length_mm: Optional[float] = None, fixed_angle_deg: Optional[float] = None) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setPathConstraints(fixed_length_mm, fixed_angle_deg)
+
+    def exportMapSnapshot(self) -> dict:
+        """通过 MapDocumentAdapter 导出（校验底图配准元数据完整性）。"""
+        if not self.canvas:
+            return {}
+        return self.canvas._map_adapter.export_payload(self.canvas.document)
+
+    def getPrimitiveSnapshot(self, primitive_id: str) -> Optional[PrimitiveData]:
+        """获取图元数据的只读/隔离快照"""
+        if not self.canvas:
+            return None
+        return self.canvas.getPrimitiveSnapshot(primitive_id)
+
+    def generateHandlePoints(self, primitive_id: str, layer_id: str = None) -> List[str]:
+        """显式生成独立端点图元（不自动绑定/删除）"""
+        if not self.canvas:
+            return []
+        return self.canvas.generateHandlePoints(primitive_id, layer_id=layer_id)
+
+    def undo(self) -> bool:
+        """撤销上一步文档操作"""
+        return self.canvas.undo() if self.canvas else False
+
+    def redo(self) -> bool:
+        """重做下一步文档操作"""
+        return self.canvas.redo() if self.canvas else False
+
+    def canUndo(self) -> bool:
+        return self.canvas.canUndo() if self.canvas else False
+
+    def canRedo(self) -> bool:
+        return self.canvas.canRedo() if self.canvas else False
+
+    def updateSelectedStyle(self, **style_fields) -> int:
+        """按字段更新当前选中对象的样式（仅写入显式指定的字段，一步历史）。"""
+        if not self.canvas:
+            return 0
+        ids = self.getSelectedPrimitives()
+        if not ids:
+            return 0
+        allowed = set(StyleData.__dataclass_fields__.keys())
+        unknown = [k for k in style_fields.keys() if k not in allowed]
+        if unknown:
+            raise ValueError(f"不支持的样式字段: {unknown}")
+        updates = {}
+        for pid in ids:
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            lyr = self.canvas.layer_manager.getLayer(prim.layer_id)
+            if prim.data.locked or (lyr is not None and lyr.locked):
+                continue
+            from .document import clone_primitive_snapshot
+            snap = clone_primitive_snapshot(prim.data)
+            for k, v in style_fields.items():
+                setattr(snap.style, k, tuple(v) if isinstance(v, list) else v)
+            updates[pid] = (snap, ['style'])
+        if not updates:
+            return 0
+        op = self.canvas.document.make_batch_update_operation(updates, label=f"修改 {len(updates)} 个对象样式")
+        self.canvas.document.commit(op, source="style_panel")
+        for pid, (ndata, _) in updates.items():
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            self.canvas._sync_visual_from_data(prim, fields=['style'])
+            ent = self.canvas.document.entities.get(pid)
+            self.canvas.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return len(updates)
         
     def updatePrimitive(self, primitive_id: str, **kwargs) -> bool:
         """更新图元
@@ -564,60 +716,211 @@ class InteractiveDrawingWidget(QWidget):
             return self.canvas.getDefaultStyle()
         return StyleData()
         
+    def applyCommonStyleChanges(self, changes: dict) -> int:
+        """按公共字段更新当前选中对象（如异类多选改 strokeColor 自动映射 lineColor / borderColor）。"""
+        if not self.canvas or not changes:
+            return 0
+        ids = self.getSelectedPrimitives()
+        if not ids:
+            return 0
+        allowed = {"strokeColor", "strokeWidth", "fillColor", "filled", "showBorder", "pointSize"}
+        unknown = [k for k in changes.keys() if k not in allowed]
+        if unknown:
+            raise ValueError(f"不支持的公共样式字段: {unknown}")
+        from .document import clone_primitive_snapshot
+        updates = {}
+        line_types = {"line", "bezier", "arc"}
+        shape_types = {"rectangle", "circle", "polygon"}
+        for pid in ids:
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            lyr = self.canvas.layer_manager.getLayer(prim.layer_id)
+            if prim.data.locked or (lyr is not None and lyr.locked):
+                continue
+            snap = clone_primitive_snapshot(prim.data)
+            t = snap.type_name
+            modified = False
+            if "strokeColor" in changes:
+                c = tuple(changes["strokeColor"])
+                if t in line_types:
+                    snap.style.lineColor = c
+                else:
+                    snap.style.borderColor = c
+                modified = True
+            if "strokeWidth" in changes:
+                w = float(changes["strokeWidth"])
+                if t in line_types:
+                    snap.style.lineWidth = w
+                else:
+                    snap.style.borderWidth = w
+                modified = True
+            if "fillColor" in changes and t not in line_types:
+                snap.style.fillColor = tuple(changes["fillColor"])
+                modified = True
+            if "filled" in changes and t in shape_types:
+                snap.style.filled = bool(changes["filled"])
+                modified = True
+            if "showBorder" in changes and t not in line_types:
+                snap.style.showBorder = bool(changes["showBorder"])
+                modified = True
+            if "pointSize" in changes and t in ("point", "markers"):
+                snap.style.pointSize = float(changes["pointSize"])
+                modified = True
+            if modified:
+                updates[pid] = (snap, ["style"])
+        if not updates:
+            return 0
+        op = self.canvas.document.make_batch_update_operation(updates, label=f"修改 {len(updates)} 个对象样式")
+        self.canvas.document.commit(op, source="style_panel")
+        for pid, (ndata, _) in updates.items():
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            self.canvas._sync_visual_from_data(prim, fields=["style"])
+            ent = self.canvas.document.entities.get(pid)
+            self.canvas.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return len(updates)
+
     # ==================== 图层管理 ====================
     
     def addLayer(self, name: str = "", zorder: int = None):
-        """添加新图层
-        
-        Args:
-            name: 图层名称
-            zorder: 图层顺序
-            
-        Returns:
-            Layer对象
-        """
+        """添加新图层"""
         if not self.canvas:
             return None
-            
-        return self.canvas.layer_manager.addLayer(name, zorder)
+        lyr = self.canvas.layer_manager.addLayer(name, zorder)
+        self.canvas.document.ensure_layer(lyr.id, name=lyr.name, zorder=lyr.zorder, visible=lyr.visible, locked=lyr.locked)
+        return lyr
+
+    def setLayerVisible(self, layer_id: str, visible: bool) -> bool:
+        """设置图层可见性并同步文档、选择集与空间索引。"""
+        if not self.canvas:
+            return False
+        lyr = self.canvas.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return False
+        lyr.setVisible(bool(visible))
+        if self.canvas.batch_renderer is not None:
+            self.canvas.batch_renderer.set_layer_meta(layer_id, lyr.zorder, bool(visible))
+        if layer_id in self.canvas.document.layers:
+            self.canvas.document.layers[layer_id].visible = bool(visible)
+        self.canvas.selection_manager.trimSelection()
+        self.canvas.selection_manager.invalidateSpatialIndex()
+        self.canvas._updateHandleOverlay()
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return True
+
+    def setLayerLocked(self, layer_id: str, locked: bool) -> bool:
+        """设置图层锁定状态并同步文档、选择集与编辑手柄。"""
+        if not self.canvas:
+            return False
+        lyr = self.canvas.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return False
+        lyr.locked = bool(locked)
+        if layer_id in self.canvas.document.layers:
+            self.canvas.document.layers[layer_id].locked = bool(locked)
+        self.canvas.selection_manager.trimSelection()
+        self.canvas._updateHandleOverlay()
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return True
         
     def removeLayer(self, layer_id: str):
-        """移除图层
-        
-        Args:
-            layer_id: 图层ID
-            
-        Returns:
-            被移除的Layer对象
-        """
+        """移除图层（同步销毁含隐藏对象在内的 Visual、清理文档、缓存与选择）。"""
         if not self.canvas:
             return None
-            
-        return self.canvas.layer_manager.removeLayer(layer_id)
+        target = self.canvas.layer_manager.getLayer(layer_id)
+        if target is None:
+            return None
+        removed_ids = [p.id for p in target.getAllPrimitives()]
+        for prim in target.getAllPrimitives():
+            if prim.visual:
+                try:
+                    prim.visual.destroy()
+                except Exception:
+                    pass
+            self.canvas.view_cache.remove(prim.id)
+        if self.canvas.batch_renderer is not None:
+            self.canvas.batch_renderer.remove_layer(layer_id)
+        removed_layer = self.canvas.layer_manager.removeLayer(layer_id)
+        if removed_layer is None:
+            return None
+        for pid in removed_ids:
+            self.canvas.document._pop_entity(pid)
+        for rid in [k for k, rel in self.canvas.document.relations.items() if rel.source_id in removed_ids or rel.target_id in removed_ids]:
+            del self.canvas.document.relations[rid]
+        self.canvas.document.layers.pop(layer_id, None)
+        if layer_id in self.canvas.document._layer_order:
+            self.canvas.document._layer_order.remove(layer_id)
+        self.canvas.document._layer_entity_order.pop(layer_id, None)
+        self.canvas.selection_manager.trimSelection()
+        self.canvas.selection_manager.invalidateSpatialIndex()
+        self.canvas._updateHandleOverlay()
+        for pid in removed_ids:
+            self.primitiveRemoved.emit(pid)
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return removed_layer
         
     def getAllLayers(self):
-        """获取所有图层
-        
-        Returns:
-            图层列表
-        """
+        """获取所有图层"""
         if not self.canvas:
             return []
-            
         return self.canvas.layer_manager.getAllLayers()
         
-    # ==================== 数据导出 ====================
+    # ==================== 数据导出与版本化快照 ====================
     
     def exportLayerData(self) -> dict:
-        """导出所有图层数据
-        
-        Returns:
-            包含所有数据的字典
-        """
+        """保留旧运行时导出字典格式。"""
         if not self.canvas:
             return {'layers': []}
-            
         return self.canvas.layer_manager.exportData()
+
+    def saveDocumentSnapshot(self) -> dict:
+        """导出版本化 JSON 安全文档快照。"""
+        if not self.canvas:
+            return {}
+        return self.canvas.document.to_snapshot()
+
+    def loadDocumentSnapshot(self, snapshot: dict) -> bool:
+        """原子加载版本化文档快照：先构建并校验临时文档，全部通过后才替换活动文档。"""
+        if not self.canvas:
+            return False
+        from .document import DrawingDocument, clone_primitive_snapshot
+        temp_doc = DrawingDocument.from_snapshot(snapshot)
+        # 校验通过后才清空并重建活动视口
+        self.clearAll()
+        self.canvas.document = temp_doc
+        self.canvas.document.changeCommitted.connect(self.canvas._onDocumentChangeCommitted)
+        self.canvas.layer_manager.layers.clear()
+        self.canvas.layer_manager._order.clear()
+        self.canvas.layer_manager._primitive_index.clear()
+        from .layer_manager import Layer, Primitive
+        for dlyr in temp_doc.ordered_layers():
+            lyr = Layer(layer_id=dlyr.id, name=dlyr.name, zorder=dlyr.zorder)
+            lyr.visible = dlyr.visible
+            lyr.locked = dlyr.locked
+            self.canvas.layer_manager.layers[lyr.id] = lyr
+            self.canvas.layer_manager._order.append(lyr.id)
+        for ent in temp_doc.ordered_entities(include_hidden=True):
+            data_copy = clone_primitive_snapshot(ent.data)
+            vis = self.canvas._createVisual(data_copy)
+            prim = Primitive(id=ent.id, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=ent.layer_id)
+            self.canvas.layer_manager.addPrimitive(prim, ent.layer_id)
+            lyr = self.canvas.layer_manager.getLayer(ent.layer_id)
+            if vis is not None and lyr is not None:
+                vis.set_visible(lyr.visible and data_copy.visible)
+            self.canvas.view_cache.put(ent.id, vis, ent.geom_revision, ent.style_revision)
+        self.canvas.selection_manager.invalidateSpatialIndex()
+        self.canvas.selection_manager.clearSelection()
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return True
         
     # ==================== 视图控制 ====================
     
@@ -731,25 +1034,16 @@ class InteractiveDrawingWidget(QWidget):
         """
         key = event.key()
         
-        # ESC键：取消当前操作
+        # ESC键：严格分层取消
         if key == Qt.Key_Escape:
             if self.canvas and hasattr(self.canvas, 'interaction_manager'):
-                # 取消当前操作
-                self.canvas.interaction_manager.cancelCurrentOperation()
-                
-                # 清除预览
-                if hasattr(self.canvas, '_clearPreview'):
-                    self.canvas._clearPreview()
-                
-                # 强制更新画布，确保不会消失
-                if self.canvas.canvas:
-                    self.canvas.canvas.update()
-                    # 确保画布可见
-                    self.canvas.canvas.show()
-                
-                # 确保native_widget可见
-                if hasattr(self.canvas, 'native_widget') and self.canvas.native_widget:
-                    self.canvas.native_widget.show()
+                if self.canvas.interaction_manager.handleEscape():
+                    if hasattr(self.canvas, '_clearPreview'):
+                        self.canvas._clearPreview()
+                    if self.canvas.canvas:
+                        self.canvas.canvas.update()
+                    event.accept()
+                    return
         
         # 调用父类方法
         super().keyPressEvent(event)

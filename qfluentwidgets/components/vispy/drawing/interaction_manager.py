@@ -2,30 +2,48 @@
 """
 交互管理器模块
 
-实现模式化的鼠标交互管理：
-- InteractionMode: 交互模式枚举
-- InteractionManager: 交互管理器类
+实现模式化且具备完整生命周期的鼠标/键盘交互状态机：
+- 区分「当前工具」「临时操作（gesture）」「选择集」
+- 状态：idle / pending / moving / node_editing / box_selecting / draw_drag / draw_multi / temp_pan
+- 按下 → 拖动阈值判定 → 接管指针；操作编号丢弃迟到释放事件
+- 统一修饰键处理：Shift 追加，Ctrl 切换（同时按优先 Ctrl）(D02)
+- 方向感知框选：左→右完全包含（contain），右→左相交（intersect）
+- 拖动仅预览不改模型，Esc 完整回滚并保持原选择 (D03)
+- 全部闭合/捕捉容差基于逻辑像素换算 (D10)
+- 拖动建形始终使用释放点，拒绝退化形状与空历史 (D12)
+- 严格分层 Esc：弹层 → 活动操作 → 绘制/节点工具回选择 → 清空选择 → 交给宿主
 """
 from enum import Enum, auto
-from typing import Optional, Tuple, List
+from typing import Callable, List, Optional, Set, Tuple
+import math
 import numpy as np
-import time
 from PySide6.QtCore import QObject, Signal
 
 from .coordinate_system import CoordinateSystem
 from .selection_manager import SelectionManager
 from .data_models import (
-    PrimitiveData, LineData, BezierData, CircleData,
-    RectangleData, PolygonData, MarkersData, StyleData
+    PrimitiveData,
+    LineData,
+    BezierData,
+    CircleData,
+    RectangleData,
+    PolygonData,
+    MarkersData,
+    StyleData,
+)
+from .document import HandleRef, clone_primitive_snapshot
+from .geometry import (
+    apply_handle_drag,
+    extract_edit_handles,
+    is_non_collinear_polygon,
 )
 
 
 class InteractionMode(Enum):
-    """交互模式枚举"""
-    # 基础模式
-    DEFAULT = auto()            # 默认模式（光标模式：拖动平移，滚轮缩放）
-    MOVE = auto()               # 移动模式（选择和移动图元）
-    
+    """交互模式枚举（保留 DEFAULT 平移、MOVE 选择移动的显式调用语义）。"""
+    DEFAULT = auto()            # 默认模式（平移/缩放）
+    MOVE = auto()               # 选择和移动模式
+
     # 绘制模式
     DRAW_LINE = auto()          # 绘制多段线
     DRAW_RECTANGLE = auto()     # 绘制矩形
@@ -34,559 +52,925 @@ class InteractionMode(Enum):
     DRAW_BEZIER = auto()        # 绘制贝塞尔曲线
     DRAW_POLYGON = auto()       # 绘制多边形
     DRAW_POINT = auto()         # 绘制点
-    
+    DRAW_STATION = auto()       # 放置站点（地图扩展）
+    DRAW_PATH = auto()          # 绘制站点路径（地图扩展）
+
     # 高级模式
-    EDIT_BEZIER = auto()        # 编辑贝塞尔曲线控制点（保留，暂作为特定编辑模式）
+    EDIT_BEZIER = auto()        # 编辑贝塞尔曲线控制点
+
+
+def _normalize_modifiers(modifiers: Optional[Set[str]]) -> Set[str]:
+    if not modifiers:
+        return set()
+    out: Set[str] = set()
+    for m in modifiers:
+        s = str(m).lower()
+        if s in ("control", "ctrl", "controlmodifier"):
+            out.add("control")
+        elif s in ("shift", "shiftmodifier"):
+            out.add("shift")
+        elif s in ("alt", "altmodifier", "meta"):
+            out.add("alt")
+    return out
 
 
 class InteractionManager(QObject):
-    """交互管理器类
-    
-    管理鼠标交互模式和状态，分发事件到对应的处理逻辑。
-    """
-    
-    # 信号
+    """交互管理器类（状态机 + 临时手势 + 分层 Esc）。"""
+
     primitiveCreated = Signal(PrimitiveData)        # 图元创建完成
-    primitiveMoved = Signal(list, float, float)     # 图元移动 (ids, dx, dy)
+    primitiveMoved = Signal(list, float, float)     # 提交移动 (ids, total_dx, total_dy)（兼容模式下为增量并反向补偿）
+    dragPreviewMoved = Signal(list, float, float)   # 拖动预览总位移 (ids, total_dx, total_dy)
+    dragCancelled = Signal(list)                    # 拖动取消 (ids)
+    handlePreviewUpdated = Signal(str, object)      # 手柄拖动预览 (entity_id, preview_data)
+    handleCommitted = Signal(str, object)           # 手柄拖动提交 (entity_id, new_data)
+    stationRequested = Signal(float, float)         # 请求创建站点 (wx, wy)
+    pathRequested = Signal(str, str, object)        # 请求创建路径 (start_id, end_id, fixed_len_m_or_None)
+    constraintConflict = Signal(object)             # ConstraintResult
+    snapChanged = Signal(object)                    # Optional[SnapCandidate]
+    panDeltaRequested = Signal(float, float)        # 临时平移屏幕位移 (dsx, dsy)
     interactionStateChanged = Signal(dict)          # 交互状态改变
-    
-    def __init__(self, coordinate_system: CoordinateSystem, 
-                 selection_manager: SelectionManager):
-        """初始化交互管理器
-        
-        Args:
-            coordinate_system: 坐标系统
-            selection_manager: 选择管理器
-        """
+
+    def __init__(
+        self,
+        coordinate_system: CoordinateSystem,
+        selection_manager: SelectionManager,
+        document=None,
+        extension_registry=None,
+    ):
         super().__init__()
         self.coordinate_system = coordinate_system
         self.selection_manager = selection_manager
-        
+        self.document = document
+        self.extension_registry = extension_registry
+
         self._current_mode = InteractionMode.DEFAULT
-        self._default_style = StyleData()           # 默认样式
-        self._create_handles = False                # 是否创建控制端点
-        
-        # 交互状态
+        self._default_style = StyleData()
+        self._create_handles = False                # 编辑辅助层开关（不生成独立点图元，D07）
+        self._continuous_draw = False               # 连续绘制开关
+        self._drag_threshold_px = 4.0               # 拖动判定阈值（逻辑像素）
+        self._polygon_close_px = 6.0                # 多边形首点闭合半径（逻辑像素，D10）
+        self._handle_hit_px = 8.0                   # 手柄命中半径（逻辑像素）
+        self._snap_radius_px = 22.0                 # 捕捉半径（逻辑像素，对齐原型）
+        self._snap_enabled = True
+        self._ortho_enabled = False
+        self._space_pressed = False
+        self._legacy_incremental_move = False       # §8.1 旧实时增量兼容通道
+        self._fixed_length_mm: Optional[float] = None
+        self._fixed_angle_deg: Optional[float] = None
+        self._world_unit = "m"
+        self._on_close_popover: Optional[Callable[[], bool]] = None
+
+        self._gesture_id = 0
         self._resetState()
-        
+
     def _resetState(self):
-        """重置交互状态"""
-        self._is_dragging = False                   # 是否正在拖拽
-        self._is_box_selecting = False              # 是否正在框选
-        self._drag_start_pos: Optional[Tuple[float, float]] = None  # 拖拽起始点
-        self._last_move_pos: Optional[Tuple[float, float]] = None   # 上一次移动的位置
-        self._current_pos: Optional[Tuple[float, float]] = None     # 当前鼠标位置
-        self._points: List[Tuple[float, float]] = []       # 多点绘制的点列表
-        self._press_time = 0.0                      # 按下时间戳
-        
+        self._gesture_state = "idle"
+        self._active_gesture_id = 0
+        self._is_dragging = False
+        self._is_box_selecting = False
+        self._press_screen_pos: Optional[Tuple[float, float]] = None
+        self._last_pan_screen: Optional[Tuple[float, float]] = None
+        self._drag_start_pos: Optional[Tuple[float, float]] = None
+        self._last_move_pos: Optional[Tuple[float, float]] = None
+        self._current_pos: Optional[Tuple[float, float]] = None
+        self._press_hit_id: Optional[str] = None
+        self._press_was_selected = False
+        self._press_modifiers: Set[str] = set()
+        self._press_handle: Optional[HandleRef] = None
+        self._handle_orig_data: Optional[PrimitiveData] = None
+        self._orig_selection: List[str] = []
+        self._points: List[Tuple[float, float]] = []
+        self._path_start_station_id: Optional[str] = None
+        self._snap_candidates: List[object] = []
+        self._snap_index: int = 0
+        self._active_snap = None
+        self._last_emitted_delta: Tuple[float, float] = (0.0, 0.0)
+        self._saved_state_before_pan: str = "idle"
+        self._last_click_was_double_finish = False
+
+    def _begin_gesture(self, state: str) -> int:
+        self._gesture_id += 1
+        self._active_gesture_id = self._gesture_id
+        self._gesture_state = state
+        return self._gesture_id
+
+    @property
+    def gesture_state(self) -> str:
+        return self._gesture_state
+
+    def isBusy(self) -> bool:
+        return self._gesture_state in (
+            "pending",
+            "moving",
+            "node_editing",
+            "box_selecting",
+            "draw_drag",
+            "temp_pan",
+        ) or bool(self._points)
+
+    # ==================== 配置接口 ====================
+
     def setMode(self, mode: InteractionMode) -> None:
-        """设置交互模式"""
-        # 切换模式前清理状态
-        self._resetState()
+        if self.isBusy():
+            self.cancelCurrentOperation()
+        else:
+            self._resetState()
         self._current_mode = mode
-        
+
     def getMode(self) -> InteractionMode:
-        """获取当前交互模式"""
         return self._current_mode
-        
+
     def setDefaultStyle(self, style: StyleData) -> None:
-        """设置默认样式"""
         self._default_style = style.copy()
-        
+
     def getDefaultStyle(self) -> StyleData:
-        """获取默认样式"""
         return self._default_style.copy()
-        
+
     def setCreateHandles(self, enabled: bool) -> None:
-        """设置是否创建控制端点"""
-        self._create_handles = enabled
-        
+        self._create_handles = bool(enabled)
+        self.interactionStateChanged.emit({"handles_enabled": self._create_handles})
+
     def getCreateHandles(self) -> bool:
-        """获取是否创建控制端点"""
         return self._create_handles
-        
-    def handleMousePress(self, screen_x: float, screen_y: float, 
-                        button: str = 'left', modifiers: set = None) -> dict:
-        """处理鼠标按下事件"""
-        if modifiers is None:
-            modifiers = set()
-            
-        # 转换为世界坐标
-        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
-        self._current_pos = (world_x, world_y)
-        self._press_time = time.time()
-        
-        if button == 'left':
-            if self._current_mode == InteractionMode.DEFAULT:
-                # 默认模式：不处理，让Vispy默认交互生效（平移）
-                return {'handled': False}
-            
-            elif self._current_mode == InteractionMode.MOVE:
-                return self._handleMovePress(world_x, world_y, modifiers)
-            
-            elif self._current_mode in [InteractionMode.DRAW_RECTANGLE, InteractionMode.DRAW_CIRCLE, InteractionMode.DRAW_ELLIPSE]:
-                # 拖动绘制模式：记录起点，开始拖动
-                self._is_dragging = True
-                self._drag_start_pos = (world_x, world_y)
-                self._points = [(world_x, world_y)] # Store start point
-                return {'handled': True, 'action': 'start_draw_drag'}
-            
-            elif self._current_mode in [InteractionMode.DRAW_LINE, InteractionMode.DRAW_BEZIER]:
-                # 点击-移动-点击模式：添加点
-                self._points.append((world_x, world_y))
-                return {'handled': True, 'action': 'add_point'}
-                
-            elif self._current_mode == InteractionMode.DRAW_POLYGON:
-                return self._handlePolygonPress(world_x, world_y)
 
-            elif self._current_mode == InteractionMode.DRAW_POINT:
-                return self._createPoint(world_x, world_y)
-            
-        return {'handled': False}
-        
-    def handleMouseMove(self, screen_x: float, screen_y: float) -> dict:
-        """处理鼠标移动事件"""
-        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
-        self._current_pos = (world_x, world_y)
-        
-        if self._current_mode == InteractionMode.DEFAULT:
-            return {'handled': False}
-            
-        elif self._current_mode == InteractionMode.MOVE:
-            if self._is_dragging and self._last_move_pos:
-                dx = world_x - self._last_move_pos[0]
-                dy = world_y - self._last_move_pos[1]
-                
-                # 更新上一次移动的位置
-                self._last_move_pos = (world_x, world_y)
-                
-                # 实时发送移动信号
-                if abs(dx) > 1e-6 or abs(dy) > 1e-6:
-                    selected_ids = self.selection_manager.getSelectedPrimitives()
-                    if selected_ids:
-                        self.primitiveMoved.emit(selected_ids, dx, dy)
+    def setContinuousDraw(self, enabled: bool) -> None:
+        self._continuous_draw = bool(enabled)
 
-                return {
-                    'handled': True, 
-                    'moving': True, 
-                    'dx': dx, 
-                    'dy': dy, 
-                    'preview': True
-                }
-            elif self._is_box_selecting and self._drag_start_pos:
-                # 框选预览
-                return {'handled': True, 'preview': True}
-                
-            return {'handled': False} # 仅悬停
-            
-        elif self._current_mode in [InteractionMode.DRAW_RECTANGLE, InteractionMode.DRAW_CIRCLE, InteractionMode.DRAW_ELLIPSE]:
-            if self._is_dragging:
-                return {'handled': True, 'preview': True}
-                
-        elif self._current_mode in [InteractionMode.DRAW_LINE, InteractionMode.DRAW_BEZIER, InteractionMode.DRAW_POLYGON]:
-            if self._points:
-                return {'handled': True, 'preview': True}
-                
-        return {'handled': False}
-        
-    def handleMouseRelease(self, screen_x: float, screen_y: float, 
-                          button: str = 'left') -> dict:
-        """处理鼠标释放事件"""
-        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
-        
-        if button == 'left':
-            if self._current_mode == InteractionMode.MOVE:
-                if self._is_dragging and self._drag_start_pos:
-                    self._is_dragging = False
-                    
-                    # 使用上次移动位置计算增量，避免重复移动
-                    if self._last_move_pos:
-                        dx = world_x - self._last_move_pos[0]
-                        dy = world_y - self._last_move_pos[1]
-                    else:
-                        dx = world_x - self._drag_start_pos[0]
-                        dy = world_y - self._drag_start_pos[1]
-                    
-                    # 只有发生实质移动才发送信号
-                    if abs(dx) > 1e-6 or abs(dy) > 1e-6:
-                        selected_ids = self.selection_manager.getSelectedPrimitives()
-                        if selected_ids:
-                            self.primitiveMoved.emit(selected_ids, dx, dy)
-                            
-                    self._drag_start_pos = None
-                    self._last_move_pos = None
-                    return {'handled': True, 'moved': True}
-                
-                elif self._is_box_selecting and self._drag_start_pos:
-                    self._is_box_selecting = False
-                    
-                    # 执行框选
-                    x1, y1 = self._drag_start_pos
-                    x2, y2 = world_x, world_y
-                    
-                    # 检查是否是点击（移动距离很小）
-                    dist = np.sqrt((x2 - x1)**2 + (y2 - y1)**2)
-                    
-                    # 计算世界坐标系下的阈值（对应屏幕5像素）
-                    # 获取当前缩放比例下的单位像素对应的世界距离
-                    # 这里通过变换两个屏幕点来估算
-                    p1 = self.coordinate_system.screenToWorld(0, 0)
-                    p2 = self.coordinate_system.screenToWorld(5, 0)
-                    threshold = np.sqrt((p2[0] - p1[0])**2 + (p2[1] - p1[1])**2)
-                    
-                    if dist < threshold:
-                         # 点击空白处，取消选择
-                        self.selection_manager.clearSelection()
-                        result = {'handled': True, 'cleared': True}
-                    else:
-                        # 框选
-                        selected_ids = self.selection_manager.boxSelect(x1, y1, x2, y2, append=False)
-                        result = {'handled': True, 'selected': True, 'count': len(selected_ids)}
-                    
-                    self._drag_start_pos = None
-                    # 状态改变，清除预览
-                    self.interactionStateChanged.emit({'box_select_end': True})
-                    return result
-            
-            elif self._current_mode == InteractionMode.DRAW_RECTANGLE:
-                if self._is_dragging:
-                    self._is_dragging = False
-                    return self._finishRectangle()
-                    
-            elif self._current_mode == InteractionMode.DRAW_CIRCLE:
-                if self._is_dragging:
-                    self._is_dragging = False
-                    return self._finishCircle()
+    def getContinuousDraw(self) -> bool:
+        return self._continuous_draw
 
-            elif self._current_mode == InteractionMode.DRAW_ELLIPSE:
-                if self._is_dragging:
-                    self._is_dragging = False
-                    return self._finishEllipse()
-                    
-        return {'handled': False}
-        
-    def handleDoubleClick(self, screen_x: float, screen_y: float) -> dict:
-        """处理鼠标双击事件"""
-        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
-        
-        if self._current_mode == InteractionMode.DRAW_LINE:
-            return self._finishLine()
-        elif self._current_mode == InteractionMode.DRAW_BEZIER:
-            return self._finishBezier()
-            
-        return {'handled': False}
+    def setPolygonCloseRadiusPx(self, px: float) -> None:
+        self._polygon_close_px = max(2.0, float(px))
 
-    def getCurrentPreview(self) -> Optional[dict]:
-        """获取当前预览数据"""
-        if not self._current_pos:
+    def setDragThresholdPx(self, px: float) -> None:
+        self._drag_threshold_px = max(1.0, float(px))
+
+    def setPopoverCloser(self, fn: Optional[Callable[[], bool]]) -> None:
+        self._on_close_popover = fn
+
+    def setDocumentAndExtensions(self, document, extension_registry) -> None:
+        self.document = document
+        self.extension_registry = extension_registry
+
+    def setSnapEnabled(self, enabled: bool) -> None:
+        self._snap_enabled = bool(enabled)
+        if not self._snap_enabled:
+            self._snap_candidates = []
+            self._active_snap = None
+            self.snapChanged.emit(None)
+
+    def getSnapEnabled(self) -> bool:
+        return self._snap_enabled
+
+    def setOrthoEnabled(self, enabled: bool) -> None:
+        self._ortho_enabled = bool(enabled)
+
+    def getOrthoEnabled(self) -> bool:
+        return self._ortho_enabled
+
+    def setSnapRadiusPx(self, px: float) -> None:
+        self._snap_radius_px = max(2.0, float(px))
+
+    def setSpacePressed(self, pressed: bool) -> None:
+        self._space_pressed = bool(pressed)
+        if not self._space_pressed and self._gesture_state == "temp_pan":
+            self._gesture_state = self._saved_state_before_pan
+            self._last_pan_screen = None
+
+    def setLegacyIncrementalMove(self, enabled: bool) -> None:
+        """§8.1 兼容开关：True 时拖动发送增量并按累计预览量在提交时反向补偿，不重复总量。"""
+        self._legacy_incremental_move = bool(enabled)
+
+    def setPathConstraints(self, fixed_length_mm: Optional[float] = None, fixed_angle_deg: Optional[float] = None) -> None:
+        self._fixed_length_mm = float(fixed_length_mm) if fixed_length_mm is not None else None
+        self._fixed_angle_deg = float(fixed_angle_deg) if fixed_angle_deg is not None else None
+
+    @property
+    def active_snap(self):
+        return self._active_snap
+
+    @property
+    def snap_candidates(self) -> List[object]:
+        return list(self._snap_candidates)
+
+    @property
+    def path_start_station_id(self) -> Optional[str]:
+        return self._path_start_station_id
+
+    def querySnaps(self, world_x: float, world_y: float, exclude_ids: Tuple[str, ...] = ()):
+        if not self._snap_enabled or self.extension_registry is None or self.document is None:
+            self._snap_candidates = []
+            self._active_snap = None
+            self._snap_index = 0
             return None
-            
-        if self._current_mode == InteractionMode.MOVE and self._is_box_selecting and self._drag_start_pos:
-            return self._generateBoxSelectionPreview()
-        elif self._current_mode == InteractionMode.DRAW_LINE and self._points:
-            return self._generateLinePreview()
-        elif self._current_mode == InteractionMode.DRAW_RECTANGLE and self._is_dragging and self._points:
-            return self._generateRectanglePreview()
-        elif self._current_mode == InteractionMode.DRAW_CIRCLE and self._is_dragging and self._points:
-            return self._generateCirclePreview()
-        elif self._current_mode == InteractionMode.DRAW_ELLIPSE and self._is_dragging and self._points:
-            return self._generateEllipsePreview()
-        elif self._current_mode == InteractionMode.DRAW_BEZIER and self._points:
-            return self._generateBezierPreview()
-        elif self._current_mode == InteractionMode.DRAW_POLYGON and self._points:
-            return self._generatePolygonPreview()
-            
-        return None
+        px_to_world = max(float(self.coordinate_system.distanceScreenToWorld(1.0)), 1e-12)
+        cands = self.extension_registry.query_snaps(
+            self.document,
+            (world_x, world_y),
+            px_to_world=px_to_world,
+            radius_px=self._snap_radius_px,
+            context={"exclude_ids": exclude_ids},
+        )
+        self._snap_candidates = cands
+        self._snap_index = 0
+        self._active_snap = cands[0] if cands else None
+        self.snapChanged.emit(self._active_snap)
+        return self._active_snap
+
+    def cycleSnapCandidate(self):
+        """Tab 循环当前捕捉半径内的候选点。"""
+        if not self._snap_candidates:
+            return None
+        self._snap_index = (self._snap_index + 1) % len(self._snap_candidates)
+        self._active_snap = self._snap_candidates[self._snap_index]
+        if self._active_snap is not None:
+            self._current_pos = self._active_snap.world_pos
+        self.snapChanged.emit(self._active_snap)
+        self.interactionStateChanged.emit({"snap_cycled": True, "snap": self._active_snap})
+        return self._active_snap
+
+    def _apply_snap_and_ortho(self, world_x: float, world_y: float, origin: Optional[Tuple[float, float]] = None) -> Tuple[float, float]:
+        px, py = world_x, world_y
+        if self._snap_enabled:
+            cand = self.querySnaps(world_x, world_y)
+            if cand is not None:
+                px, py = cand.world_pos
+        if self._ortho_enabled and origin is not None:
+            from .engineering import apply_ortho_constraint
+            px, py = apply_ortho_constraint(origin, (px, py))
+        return (px, py)
+
+    def _polar_target(self, origin: Tuple[float, float]) -> Optional[Tuple[float, float]]:
+        if self._fixed_length_mm is None or self._fixed_angle_deg is None:
+            return None
+        from .engineering import parse_polar_endpoint
+        return parse_polar_endpoint(origin, self._fixed_length_mm, self._fixed_angle_deg, length_unit="mm", world_unit=self._world_unit)
+
+    # ==================== 手柄查询 ====================
+
+    def getActiveHandles(self) -> List[HandleRef]:
+        """返回当前选中对象（或开启编辑辅助层时）的临时控制手柄列表。"""
+        selected = self.selection_manager.getSelectedPrimitives()
+        if len(selected) != 1:
+            return []
+        if not (self._create_handles or self._current_mode == InteractionMode.EDIT_BEZIER):
+            return []
+        prim = self.selection_manager.layer_manager.getPrimitive(selected[0])
+        if prim is None or prim.data.locked:
+            return []
+        lyr = self.selection_manager.layer_manager.getLayer(prim.layer_id)
+        if lyr is None or not lyr.visible or lyr.locked:
+            return []
+        return extract_edit_handles(prim.data)
+
+    def pickHandle(self, world_x: float, world_y: float) -> Optional[HandleRef]:
+        handles = self.getActiveHandles()
+        if not handles:
+            return None
+        tol = self.coordinate_system.distanceScreenToWorld(self._handle_hit_px)
+        best: Optional[HandleRef] = None
+        best_d = tol
+        for h in handles:
+            d = math.hypot(world_x - h.world_pos[0], world_y - h.world_pos[1])
+            if d <= best_d:
+                best_d = d
+                best = h
+        return best
+
+    # ==================== 鼠标事件 ====================
+
+    def handleMousePress(
+        self,
+        screen_x: float,
+        screen_y: float,
+        button: str = "left",
+        modifiers: set = None,
+    ) -> dict:
+        mods = _normalize_modifiers(modifiers)
+        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
+        self._current_pos = (world_x, world_y)
+        self._last_click_was_double_finish = False
+
+        if button == "middle" or (button == "left" and self._space_pressed):
+            self._saved_state_before_pan = self._gesture_state if self._gesture_state != "temp_pan" else self._saved_state_before_pan
+            self._begin_gesture("temp_pan")
+            self._press_screen_pos = (screen_x, screen_y)
+            self._last_pan_screen = (screen_x, screen_y)
+            return {"handled": True, "action": "temp_pan_start"}
+
+        if button != "left":
+            return {"handled": False}
+
+        if self._current_mode == InteractionMode.DEFAULT:
+            return {"handled": False}
+
+        if self._current_mode in (InteractionMode.MOVE, InteractionMode.EDIT_BEZIER):
+            return self._handleSelectPress(screen_x, screen_y, world_x, world_y, mods)
+
+        if self._current_mode in (
+            InteractionMode.DRAW_RECTANGLE,
+            InteractionMode.DRAW_CIRCLE,
+            InteractionMode.DRAW_ELLIPSE,
+        ):
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            self._current_pos = (wx, wy)
+            self._begin_gesture("draw_drag")
+            self._is_dragging = True
+            self._press_screen_pos = (screen_x, screen_y)
+            self._drag_start_pos = (wx, wy)
+            self._points = [(wx, wy)]
+            return {"handled": True, "action": "start_draw_drag", "gesture_id": self._active_gesture_id}
+
+        if self._current_mode in (InteractionMode.DRAW_LINE, InteractionMode.DRAW_BEZIER):
+            origin = self._points[-1] if self._points else None
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y, origin=origin)
+            self._current_pos = (wx, wy)
+            if not self._points:
+                self._begin_gesture("draw_multi")
+            self._points.append((wx, wy))
+            return {"handled": True, "action": "add_point"}
+
+        if self._current_mode == InteractionMode.DRAW_POLYGON:
+            origin = self._points[-1] if self._points else None
+            return self._handlePolygonPress(world_x, world_y, origin=origin)
+
+        if self._current_mode == InteractionMode.DRAW_POINT:
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            return self._createPoint(wx, wy)
+
+        if self._current_mode == InteractionMode.DRAW_STATION:
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            self.stationRequested.emit(wx, wy)
+            return {"handled": True, "created": True, "type": "station", "pos": (wx, wy)}
+
+        if self._current_mode == InteractionMode.DRAW_PATH:
+            return self._handlePathPress(world_x, world_y)
+
+        return {"handled": False}
+
+    def _handleSelectPress(
+        self,
+        screen_x: float,
+        screen_y: float,
+        world_x: float,
+        world_y: float,
+        mods: Set[str],
+    ) -> dict:
+        self._orig_selection = self.selection_manager.getSelectedPrimitives()
+        self._press_screen_pos = (screen_x, screen_y)
+        self._drag_start_pos = (world_x, world_y)
+        self._last_move_pos = (world_x, world_y)
+        self._press_modifiers = mods
+
+        # 1. 优先命中编辑手柄
+        handle = self.pickHandle(world_x, world_y)
+        if handle is not None:
+            prim = self.selection_manager.layer_manager.getPrimitive(handle.entity_id)
+            if prim is not None:
+                self._press_handle = handle
+                self._handle_orig_data = clone_primitive_snapshot(prim.data)
+                self._begin_gesture("node_editing")
+                self._is_dragging = True
+                return {"handled": True, "action": "handle_drag_start", "handle": handle}
+
+        # 2. 命中可编辑图元（Alt 循环候选）
+        if "alt" in mods:
+            hit_id = self.selection_manager.cyclePick(world_x, world_y)
+        else:
+            hit_id = self.selection_manager.pickPrimitive(world_x, world_y)
+
+        self._press_handle = None
+        self._handle_orig_data = None
+        self._press_hit_id = hit_id
+        self._press_was_selected = bool(hit_id and self.selection_manager.isSelected(hit_id))
+
+        # 进入 pending 判定态，按下瞬间不清空原选择（满足 §4.1/§4.2）
+        self._begin_gesture("pending")
+        return {"handled": True, "action": "pending", "hit_id": hit_id}
+
+    def handleMouseMove(self, screen_x: float, screen_y: float) -> dict:
+        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
+        self._current_pos = (world_x, world_y)
+
+        if self._current_mode == InteractionMode.DEFAULT:
+            return {"handled": False}
+
+        if self._gesture_state == "temp_pan":
+            if self._last_pan_screen is not None:
+                dsx = screen_x - self._last_pan_screen[0]
+                dsy = screen_y - self._last_pan_screen[1]
+                self._last_pan_screen = (screen_x, screen_y)
+                if abs(dsx) > 1e-6 or abs(dsy) > 1e-6:
+                    self.panDeltaRequested.emit(dsx, dsy)
+            return {"handled": True, "temp_pan": True}
+
+        if self._gesture_state == "node_editing" and self._press_handle and self._handle_orig_data:
+            preview = apply_handle_drag(self._handle_orig_data, self._press_handle, (world_x, world_y))
+            self.handlePreviewUpdated.emit(self._press_handle.entity_id, preview)
+            return {"handled": True, "node_editing": True, "preview": True}
+
+        if self._gesture_state == "pending" and self._press_screen_pos is not None:
+            moved_px = math.hypot(screen_x - self._press_screen_pos[0], screen_y - self._press_screen_pos[1])
+            if moved_px >= self._drag_threshold_px:
+                if self._press_hit_id is not None:
+                    # 拖动对象：若按下对象尚未选中，则选中它；已选中则保留多选！
+                    if not self._press_was_selected:
+                        self.selection_manager.selectPrimitive(self._press_hit_id, append=False)
+                    self._gesture_state = "moving"
+                    self._is_dragging = True
+                else:
+                    # 空白拖动 → 框选
+                    self._gesture_state = "box_selecting"
+                    self._is_box_selecting = True
+            else:
+                return {"handled": True, "pending": True}
+
+        if self._gesture_state == "moving" and self._drag_start_pos:
+            total_dx = world_x - self._drag_start_pos[0]
+            total_dy = world_y - self._drag_start_pos[1]
+            self._last_move_pos = (world_x, world_y)
+            selected_ids = self.selection_manager.getSelectedPrimitives()
+            if selected_ids and (abs(total_dx) > 1e-9 or abs(total_dy) > 1e-9):
+                if self._legacy_incremental_move:
+                    inc_dx = total_dx - self._last_emitted_delta[0]
+                    inc_dy = total_dy - self._last_emitted_delta[1]
+                    if abs(inc_dx) > 1e-9 or abs(inc_dy) > 1e-9:
+                        self._last_emitted_delta = (total_dx, total_dy)
+                        self.primitiveMoved.emit(selected_ids, inc_dx, inc_dy)
+                else:
+                    self.dragPreviewMoved.emit(selected_ids, total_dx, total_dy)
+            return {"handled": True, "moving": True, "dx": total_dx, "dy": total_dy, "preview": True}
+
+        if self._gesture_state == "box_selecting" and self._drag_start_pos:
+            return {"handled": True, "box_selecting": True, "preview": True}
+
+        if self._gesture_state == "draw_drag" and self._is_dragging:
+            return {"handled": True, "preview": True}
+
+        if self._current_mode == InteractionMode.DRAW_PATH:
+            excl = (self._path_start_station_id,) if self._path_start_station_id else ()
+            if self._path_start_station_id and self._points and self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
+                try:
+                    target = self._polar_target(self._points[0])
+                    if target is not None:
+                        self._current_pos = target
+                        self.querySnaps(target[0], target[1], exclude_ids=excl)
+                        return {"handled": True, "preview": True, "polar": True}
+                except ValueError:
+                    pass
+            cand = self.querySnaps(world_x, world_y, exclude_ids=excl)
+            if cand is not None:
+                self._current_pos = cand.world_pos
+            return {"handled": True, "preview": True}
+
+        if self._current_mode in (
+            InteractionMode.DRAW_LINE,
+            InteractionMode.DRAW_BEZIER,
+            InteractionMode.DRAW_POLYGON,
+        ) and self._points:
+            px, py = self._apply_snap_and_ortho(world_x, world_y, origin=self._points[-1])
+            self._current_pos = (px, py)
+            return {"handled": True, "preview": True}
+
+        return {"handled": False}
+
+    def handleMouseRelease(
+        self,
+        screen_x: float,
+        screen_y: float,
+        button: str = "left",
+        modifiers: set = None,
+        gesture_id: Optional[int] = None,
+    ) -> dict:
+        if gesture_id is not None and gesture_id != self._active_gesture_id:
+            return {"handled": False, "stale": True}
+
+        world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
+        self._current_pos = (world_x, world_y)
+        mods = _normalize_modifiers(modifiers) if modifiers is not None else self._press_modifiers
+
+        if (button == "middle" or self._space_pressed) and self._gesture_state == "temp_pan":
+            self._gesture_state = self._saved_state_before_pan if self._points else "idle"
+            self._press_screen_pos = None
+            self._last_pan_screen = None
+            return {"handled": True, "action": "temp_pan_end"}
+
+        if button != "left":
+            return {"handled": False}
+
+        if self._gesture_state == "node_editing" and self._press_handle and self._handle_orig_data:
+            updated = apply_handle_drag(self._handle_orig_data, self._press_handle, (world_x, world_y))
+            eid = self._press_handle.entity_id
+            self._resetState()
+            self.handleCommitted.emit(eid, updated)
+            return {"handled": True, "node_edited": True, "id": eid}
+
+        if self._gesture_state == "pending":
+            hit_id = self._press_hit_id
+            self._resetState()
+            if hit_id is not None:
+                # 修饰键规则：Ctrl 切换优先于 Shift 追加 (D02)
+                if "control" in mods:
+                    self.selection_manager.togglePrimitive(hit_id)
+                elif "shift" in mods:
+                    self.selection_manager.selectPrimitive(hit_id, append=True)
+                else:
+                    self.selection_manager.selectPrimitive(hit_id, append=False)
+                return {"handled": True, "selected": True, "id": hit_id}
+            else:
+                # 空白单击：若未按 Shift/Ctrl，清空选择；否则保留原选择 (D02)
+                if "control" not in mods and "shift" not in mods:
+                    self.selection_manager.clearSelection()
+                    return {"handled": True, "cleared": True}
+                return {"handled": True, "preserved": True}
+
+        if self._gesture_state == "moving" and self._drag_start_pos:
+            total_dx = world_x - self._drag_start_pos[0]
+            total_dy = world_y - self._drag_start_pos[1]
+            selected_ids = self.selection_manager.getSelectedPrimitives()
+            emitted_prev = self._last_emitted_delta
+            legacy_inc = self._legacy_incremental_move
+            self._resetState()
+            if legacy_inc:
+                rem_dx = total_dx - emitted_prev[0]
+                rem_dy = total_dy - emitted_prev[1]
+                if selected_ids and (abs(rem_dx) > 1e-6 or abs(rem_dy) > 1e-6):
+                    self.primitiveMoved.emit(selected_ids, rem_dx, rem_dy)
+                return {"handled": True, "moved": abs(total_dx) > 1e-6 or abs(total_dy) > 1e-6, "dx": total_dx, "dy": total_dy}
+            if selected_ids and (abs(total_dx) > 1e-6 or abs(total_dy) > 1e-6):
+                self.primitiveMoved.emit(selected_ids, total_dx, total_dy)
+                return {"handled": True, "moved": True, "dx": total_dx, "dy": total_dy}
+            return {"handled": True, "moved": False}
+
+        if self._gesture_state == "box_selecting" and self._drag_start_pos:
+            x1, y1 = self._drag_start_pos
+            x2, y2 = world_x, world_y
+            mode = "contain" if x2 >= x1 else "intersect"
+            if "control" in mods:
+                op = "toggle"
+            elif "shift" in mods:
+                op = "union"
+            else:
+                op = "replace"
+            self._resetState()
+            selected_ids = self.selection_manager.boxSelect(x1, y1, x2, y2, mode=mode, op=op)
+            self.interactionStateChanged.emit({"box_select_end": True, "mode": mode})
+            return {"handled": True, "selected": True, "count": len(selected_ids), "mode": mode}
+
+        if self._gesture_state == "draw_drag" and self._is_dragging:
+            self._is_dragging = False
+            if self._current_mode == InteractionMode.DRAW_RECTANGLE:
+                return self._finishRectangle()
+            if self._current_mode == InteractionMode.DRAW_CIRCLE:
+                return self._finishCircle()
+            if self._current_mode == InteractionMode.DRAW_ELLIPSE:
+                return self._finishEllipse()
+
+        return {"handled": False}
+
+    def handleDoubleClick(self, screen_x: float, screen_y: float) -> dict:
+        if self._current_mode in (
+            InteractionMode.DRAW_LINE,
+            InteractionMode.DRAW_BEZIER,
+            InteractionMode.DRAW_POLYGON,
+        ):
+            # 去掉双击第二次按下可能产生的重复尾点
+            if len(self._points) >= 2:
+                px, py = self.coordinate_system.screenToWorld(screen_x, screen_y)
+                last = self._points[-1]
+                prev = self._points[-2]
+                dup_tol = self.coordinate_system.distanceScreenToWorld(2.5)
+                if math.hypot(last[0] - prev[0], last[1] - prev[1]) <= dup_tol:
+                    self._points.pop()
+                elif math.hypot(last[0] - px, last[1] - py) <= dup_tol and len(self._points) >= (
+                    3 if self._current_mode == InteractionMode.DRAW_POLYGON else 2
+                ):
+                    pass
+            self._last_click_was_double_finish = True
+            if self._current_mode == InteractionMode.DRAW_LINE:
+                return self._finishLine()
+            if self._current_mode == InteractionMode.DRAW_BEZIER:
+                return self._finishBezier()
+            if self._current_mode == InteractionMode.DRAW_POLYGON:
+                return self._finishPolygon()
+        return {"handled": False}
+
+    # ==================== 键盘与取消分层 ====================
+
+    def handleBackspace(self) -> bool:
+        """多点绘制中撤回最后一个草稿点。"""
+        if self._current_mode in (
+            InteractionMode.DRAW_LINE,
+            InteractionMode.DRAW_BEZIER,
+            InteractionMode.DRAW_POLYGON,
+        ) and self._points:
+            self._points.pop()
+            if not self._points:
+                self._gesture_state = "idle"
+            self.interactionStateChanged.emit({"draft_updated": True, "count": len(self._points)})
+            return True
+        return False
+
+    def handleEnter(self) -> dict:
+        if self._current_mode == InteractionMode.DRAW_LINE and len(self._points) >= 2:
+            return self._finishLine()
+        if self._current_mode == InteractionMode.DRAW_BEZIER and len(self._points) >= 2:
+            return self._finishBezier()
+        if self._current_mode == InteractionMode.DRAW_POLYGON and len(self._points) >= 3:
+            return self._finishPolygon()
+        return {"handled": False}
+
+    def handleEscape(self) -> bool:
+        """严格分层 Esc，每次只消耗一层。返回 True 表示已消费。"""
+        # 1. 关闭弹层/取色器
+        if self._on_close_popover is not None and self._on_close_popover():
+            return True
+        # 2. 取消活动手势或未完成草稿
+        if self.isBusy():
+            self.cancelCurrentOperation()
+            return True
+        # 3. 退出空闲绘制/节点编辑工具回选择
+        if self._current_mode not in (InteractionMode.DEFAULT, InteractionMode.MOVE):
+            self._current_mode = InteractionMode.MOVE
+            self.interactionStateChanged.emit({"mode_reset_to_select": True})
+            return True
+        # 4. 清空选择
+        if self.selection_manager.getSelectedPrimitives():
+            self.selection_manager.clearSelection()
+            return True
+        # 5. 交给宿主
+        return False
 
     def cancelCurrentOperation(self) -> None:
-        """取消当前操作"""
+        """取消当前活动操作（可重复调用；回滚拖动/手柄预览并保持原选择，D03）。"""
+        was_moving = self._gesture_state == "moving"
+        was_node = self._gesture_state == "node_editing"
+        orig_sel = list(self._orig_selection)
+        handle_eid = self._press_handle.entity_id if self._press_handle else None
+        handle_orig = self._handle_orig_data
         self._resetState()
-        self.interactionStateChanged.emit({'cancelled': True})
+        if was_moving:
+            self.dragCancelled.emit(orig_sel or self.selection_manager.getSelectedPrimitives())
+        elif was_node and handle_eid and handle_orig is not None:
+            self.handlePreviewUpdated.emit(handle_eid, handle_orig)
+        self.interactionStateChanged.emit({"cancelled": True})
 
-    # ==================== 内部处理方法 ====================
+    # ==================== 预览 ====================
 
-    def _handleMovePress(self, world_x: float, world_y: float, modifiers: set) -> dict:
-        """处理移动模式按下"""
-        primitive_id = self.selection_manager.pickPrimitive(world_x, world_y)
-        
-        if primitive_id:
-            # 如果点击了图元
-            if not self.selection_manager.isSelected(primitive_id):
-                # 如果未选中，则选中它（除非按住Ctrl/Shift多选，这里简化为单选或点击即选中）
-                self.selection_manager.selectPrimitive(primitive_id, append=False)
-            
-            # 开始拖动
-            self._is_dragging = True
-            self._drag_start_pos = (world_x, world_y)
-            self._last_move_pos = (world_x, world_y)
-            return {'handled': True, 'selected': True, 'drag_start': True}
-        
-        # 检查是否点击在选中区域的包围盒内（支持拖动选中区域的空白处）
-        elif self._isPointInSelectionBounds(world_x, world_y):
-            # 开始拖动选中区域
-            self._is_dragging = True
-            self._drag_start_pos = (world_x, world_y)
-            self._last_move_pos = (world_x, world_y)
-            return {'handled': True, 'selected': True, 'drag_start': True}
-            
-        else:
-            # 点击空白处，开始框选（而不是立即取消选择，只有点击释放时且位移小才取消选择）
-            # 或者：如果Shift未按下，清除选择，然后开始框选
-            # 根据常规软件习惯（如PPT/CAD），点击空白处通常立即取消选择，并开始框选。
-            if 'Shift' not in modifiers and 'Control' not in modifiers:
-                self.selection_manager.clearSelection()
-            
-            self._is_box_selecting = True
-            self._drag_start_pos = (world_x, world_y)
-            return {'handled': True, 'box_select_start': True}
-
-    def _isPointInSelectionBounds(self, x: float, y: float) -> bool:
-        """判断点是否在当前选中图元的包围盒内"""
-        selected_ids = self.selection_manager.getSelectedPrimitives()
-        if not selected_ids:
-            return False
-            
-        # 计算所有选中图元的包围盒并集
-        min_x, min_y = float('inf'), float('inf')
-        max_x, max_y = float('-inf'), float('-inf')
-        
-        has_bounds = False
-        for pid in selected_ids:
-            primitive = self.selection_manager.layer_manager.getPrimitive(pid)
-            if primitive and hasattr(primitive.data, 'bounds'):
-                b = primitive.data.bounds
-                # bounds is [[min_x, min_y], [max_x, max_y]]
-                min_x = min(min_x, b[0][0])
-                min_y = min(min_y, b[0][1])
-                max_x = max(max_x, b[1][0])
-                max_y = max(max_y, b[1][1])
-                has_bounds = True
-                
-        if not has_bounds:
-            return False
-            
-        # 增加一点容差，使得操作更容易
-        tolerance = 0.0 # 可以根据需要调整，目前为0
-        return (min_x - tolerance <= x <= max_x + tolerance and 
-                min_y - tolerance <= y <= max_y + tolerance)
-
-    def _generateBoxSelectionPreview(self) -> dict:
-        """生成框选预览"""
-        if not self._drag_start_pos or not self._current_pos:
+    def getCurrentPreview(self) -> Optional[dict]:
+        if not self._current_pos:
             return None
-            
-        x1, y1 = self._drag_start_pos
-        x2, y2 = self._current_pos
-        
-        return {
-            'type': 'box_select',
-            'x1': x1, 'y1': y1,
-            'x2': x2, 'y2': y2,
-            # 可以在这里传递颜色配置，但需要DrawingCanvas支持
-            # 目前DrawingCanvas的box_select是硬编码颜色的
-        }
+        if self._gesture_state == "box_selecting" and self._drag_start_pos:
+            x1, y1 = self._drag_start_pos
+            x2, y2 = self._current_pos
+            return {
+                "type": "box_select",
+                "x1": x1,
+                "y1": y1,
+                "x2": x2,
+                "y2": y2,
+                "mode": "contain" if x2 >= x1 else "intersect",
+            }
+        if self._current_mode == InteractionMode.DRAW_LINE and self._points:
+            return {"type": "line", "points": self._points + [self._current_pos]}
+        if self._current_mode == InteractionMode.DRAW_RECTANGLE and self._gesture_state == "draw_drag" and self._points:
+            x1, y1 = self._points[0]
+            x2, y2 = self._current_pos
+            return {"type": "rectangle", "x1": min(x1, x2), "y1": min(y1, y2), "width": abs(x2 - x1), "height": abs(y2 - y1)}
+        if self._current_mode == InteractionMode.DRAW_CIRCLE and self._gesture_state == "draw_drag" and self._points:
+            c = self._points[0]
+            r = math.hypot(self._current_pos[0] - c[0], self._current_pos[1] - c[1])
+            return {"type": "circle", "center": c, "radius": (r, r)}
+        if self._current_mode == InteractionMode.DRAW_ELLIPSE and self._gesture_state == "draw_drag" and self._points:
+            c = self._points[0]
+            return {"type": "ellipse", "center": c, "radius": (abs(self._current_pos[0] - c[0]), abs(self._current_pos[1] - c[1]))}
+        if self._current_mode == InteractionMode.DRAW_BEZIER and self._points:
+            return {"type": "bezier", "points": self._points + [self._current_pos]}
+        if self._current_mode == InteractionMode.DRAW_POLYGON and self._points:
+            return {"type": "polygon", "points": self._points + [self._current_pos]}
+        if self._current_mode == InteractionMode.DRAW_PATH and self._points:
+            return {
+                "type": "path",
+                "points": [self._points[0], self._current_pos],
+                "start_station_id": self._path_start_station_id,
+                "snap": self._active_snap,
+            }
+        return None
 
-    def _handlePolygonPress(self, world_x: float, world_y: float) -> dict:
-        """处理多边形绘制点击"""
+    # ==================== 内部绘制完成 ====================
+
+    def _handlePathPress(self, world_x: float, world_y: float) -> dict:
+        """路径工具：优先捕捉合法站点，结合定长/定角约束校验后提交路径请求。"""
+        from .extensions import ConstraintResult
+        from .engineering import convert_length
+
+        excl = (self._path_start_station_id,) if self._path_start_station_id else ()
+        cand = self.querySnaps(world_x, world_y, exclude_ids=excl)
+
+        if self._path_start_station_id is None:
+            if cand is None or cand.source != "station" or not cand.target_entity_id:
+                return {"handled": False, "error": "请先点击合法站点作为路径起点"}
+            self._path_start_station_id = cand.target_entity_id
+            self._points = [cand.world_pos]
+            self._current_pos = cand.world_pos
+            self._begin_gesture("draw_multi")
+            self.interactionStateChanged.emit({"path_start": cand.target_entity_id, "snap": cand})
+            return {"handled": True, "action": "path_start", "start_station_id": cand.target_entity_id, "snap": cand}
+
+        # 已选起点：若已设置定长+定角，先按极坐标求候选终点再核查站点捕捉
+        fixed_len_m = (
+            convert_length(self._fixed_length_mm, "mm", self._world_unit)
+            if self._fixed_length_mm is not None
+            else None
+        )
+        end_station_id: Optional[str] = None
+        if cand is not None and cand.source == "station" and cand.target_entity_id:
+            end_station_id = cand.target_entity_id
+        elif self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
+            target = self._polar_target(self._points[0])
+            if target is not None:
+                c2 = self.querySnaps(target[0], target[1], exclude_ids=excl)
+                if c2 is not None and c2.source == "station" and c2.target_entity_id:
+                    cand = c2
+                    end_station_id = c2.target_entity_id
+
+        if not end_station_id:
+            return {"handled": False, "error": "未捕捉到合法终点站点"}
+
+        # 调用全部注册的 ConstraintProvider 进行校验
+        if self.extension_registry is not None and self.document is not None:
+            all_issues = []
+            for cp in self.extension_registry.constraints:
+                cres = cp.evaluate(
+                    self.document,
+                    {
+                        "start_station_id": self._path_start_station_id,
+                        "end_station_id": end_station_id,
+                        "origin": self._points[0],
+                        "point": cand.world_pos if cand else (world_x, world_y),
+                        "fixed_length_m": fixed_len_m,
+                        "fixed_angle_deg": self._fixed_angle_deg,
+                    },
+                )
+                if not cres.ok:
+                    all_issues.extend(cres.issues)
+            if all_issues:
+                conflict = ConstraintResult(ok=False, issues=all_issues)
+                self.constraintConflict.emit(conflict)
+                return {"handled": True, "created": False, "conflict": conflict}
+
+        start_id = self._path_start_station_id
+        self._resetState()
+        self.pathRequested.emit(start_id, end_id := end_station_id, fixed_len_m)
+        return {"handled": True, "created": True, "type": "path", "start_station_id": start_id, "end_station_id": end_id}
+
+    def confirmPathWithConstraint(self, override_length_m: Optional[float] = None) -> dict:
+        """在当前路径起点与已输入定长/定角条件下确认终点（支持 §7.3 键盘 Enter 确认）。"""
+        if self._current_mode != InteractionMode.DRAW_PATH or not self._path_start_station_id or not self._points:
+            return {"handled": False}
+        orig_len = self._fixed_length_mm
+        if override_length_m is not None:
+            self._fixed_length_mm = float(override_length_m) * 1000.0
+        try:
+            target = self._polar_target(self._points[0]) if self._fixed_length_mm is not None and self._fixed_angle_deg is not None else self._current_pos
+            if target is None:
+                return {"handled": False, "error": "缺少目标位置或定长/定角参数"}
+            sx, sy = self.coordinate_system.worldToScreen(target[0], target[1])
+            return self._handlePathPress(target[0], target[1])
+        finally:
+            self._fixed_length_mm = orig_len
+
+    def _handlePolygonPress(self, world_x: float, world_y: float, origin: Optional[Tuple[float, float]] = None) -> dict:
         if not self._points:
-            # 第一个点
-            self._points.append((world_x, world_y))
-            return {'handled': True, 'action': 'start_polygon'}
-        
-        # 检查是否闭合（点击位置距离起点很近）
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            self._begin_gesture("draw_multi")
+            self._points.append((wx, wy))
+            return {"handled": True, "action": "start_polygon"}
+
         start_point = self._points[0]
-        dist = np.sqrt((world_x - start_point[0])**2 + (world_y - start_point[1])**2)
-        
-        # 容差值，视坐标系比例而定，这里暂定一个较小值，实际应用中可能需要屏幕像素距离判断
-        # 由于我们这里只有世界坐标，假设用户点击很准，或者需要CoordinateSystem转换
-        # 为了更准确，建议在Screen坐标判断，但这里参数传入了world。
-        # 简单处理：如果距离小于一定阈值（比如 5.0 单位），认为是闭合
-        # 注意：这取决于zoom level。更好的方式是计算屏幕距离。
-        # 这里的 world_x 是 float，假设世界坐标系尺度正常。
-        
-        if dist < 2.0 and len(self._points) >= 3: # 至少3个点才能闭合
+        dist = math.hypot(world_x - start_point[0], world_y - start_point[1])
+        # D10: 闭合半径使用逻辑像素换算（默认 6 px）
+        close_tol = self.coordinate_system.distanceScreenToWorld(self._polygon_close_px)
+        if dist <= close_tol and len(self._points) >= 3:
             return self._finishPolygon()
-            
-        self._points.append((world_x, world_y))
-        return {'handled': True, 'action': 'add_vertex'}
+
+        wx, wy = self._apply_snap_and_ortho(world_x, world_y, origin=origin)
+        self._points.append((wx, wy))
+        return {"handled": True, "action": "add_vertex"}
 
     def _createPoint(self, x: float, y: float) -> dict:
-        """创建点"""
-        # 使用 PointData 表示单个点，或者 MarkersData
-        # 这里为了简单统一，如果只创建一个点，使用 PointData 可能更直观，
-        # 但 DrawingCanvas 中 MarkersData 处理了批量点。
-        # 如果 _createPoint 是为了“点”工具，通常创建一个点。
-        # 让我们检查 PointData 是否更好。
-        # PointData 有 radius 属性。
-        
-        # 使用 MarkersData 保持一致性 (因为之前代码是这样)
         data = MarkersData(
             positions=np.array([[x, y]], dtype=np.float32),
-            sizes=np.array([self._default_style.pointSize]), # 使用样式中的大小
+            sizes=np.array([self._default_style.pointSize]),
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
         self.primitiveCreated.emit(data)
-        return {'handled': True, 'created': True}
-
-    # ==================== 完成绘制 ====================
+        return {"handled": True, "created": True, "type": "point"}
 
     def _finishLine(self) -> dict:
-        if len(self._points) < 2:
+        pts = list(self._points)
+        if len(pts) < 2:
             self._resetState()
-            return {'handled': False, 'error': 'Not enough points'}
-            
+            return {"handled": False, "error": "Not enough points"}
+        # Reject all-identical points
+        distinct = { (round(p[0], 9), round(p[1], 9)) for p in pts }
+        if len(distinct) < 2:
+            self._resetState()
+            return {"handled": False, "error": "Degenerate line"}
         data = LineData(
-            points=np.array(self._points, dtype=np.float32),
+            points=np.array(pts, dtype=np.float64),
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
-        self.primitiveCreated.emit(data)
         self._resetState()
-        return {'handled': True, 'created': True, 'type': 'line'}
+        self.primitiveCreated.emit(data)
+        return {"handled": True, "created": True, "type": "line"}
 
     def _finishRectangle(self) -> dict:
         if not self._points or not self._current_pos:
             self._resetState()
-            return {'handled': False}
-            
+            return {"handled": False}
         x1, y1 = self._points[0]
         x2, y2 = self._current_pos
-        
         w, h = abs(x2 - x1), abs(y2 - y1)
-        if w < 1e-6 or h < 1e-6:
+        if not (math.isfinite(w) and math.isfinite(h)) or w < 1e-6 or h < 1e-6:
             self._resetState()
-            return {'handled': False, 'error': 'Size too small'}
-            
+            return {"handled": False, "error": "Size too small"}
         data = RectangleData(
             pos=(min(x1, x2), min(y1, y2)),
             size=(w, h),
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
-        self.primitiveCreated.emit(data)
         self._resetState()
-        return {'handled': True, 'created': True, 'type': 'rectangle'}
+        self.primitiveCreated.emit(data)
+        return {"handled": True, "created": True, "type": "rectangle"}
 
     def _finishCircle(self) -> dict:
         if not self._points or not self._current_pos:
             self._resetState()
-            return {'handled': False}
-            
+            return {"handled": False}
         center = self._points[0]
-        dx = self._current_pos[0] - center[0]
-        dy = self._current_pos[1] - center[1]
-        radius = np.sqrt(dx**2 + dy**2)
-        
-        if radius < 1e-6:
+        radius = math.hypot(self._current_pos[0] - center[0], self._current_pos[1] - center[1])
+        if not math.isfinite(radius) or radius < 1e-6:
             self._resetState()
-            return {'handled': False, 'error': 'Size too small'}
-        
+            return {"handled": False, "error": "Size too small"}
         data = CircleData(
             center=center,
             radius=(radius, radius),
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
-        self.primitiveCreated.emit(data)
         self._resetState()
-        return {'handled': True, 'created': True, 'type': 'circle'}
+        self.primitiveCreated.emit(data)
+        return {"handled": True, "created": True, "type": "circle"}
 
     def _finishEllipse(self) -> dict:
         if not self._points or not self._current_pos:
             self._resetState()
-            return {'handled': False}
-            
+            return {"handled": False}
         center = self._points[0]
         rx = abs(self._current_pos[0] - center[0])
         ry = abs(self._current_pos[1] - center[1])
-        
-        if rx < 1e-6 or ry < 1e-6:
+        if not (math.isfinite(rx) and math.isfinite(ry)) or rx < 1e-6 or ry < 1e-6:
             self._resetState()
-            return {'handled': False, 'error': 'Size too small'}
-            
+            return {"handled": False, "error": "Size too small"}
         data = CircleData(
             center=center,
             radius=(rx, ry),
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
-        # 显式修改 type_name 为 ellipse 以便区分
-        # 注意：CircleData 默认 type_name 为 "circle"，这里覆盖它可能需要在 DataModel 中支持，
-        # 或者仅仅作为运行时标识。鉴于 CircleData 支持 (rx, ry)，它本质上就是椭圆。
-        # 为了保持一致性，我们不修改 type_name，或者如果上层逻辑依赖 type_name 区分工具，
-        # 我们可能需要派生 EllipseData。
-        # 但根据 data_models.py，CircleData 已经包含 rx, ry。
-        # 如果需要区分，可以在 userData 中标记，或者直接使用 CircleData。
-        # 考虑到 InteractionMode 区分了 Circle 和 Ellipse，这里返回 type='ellipse' 给调用者是正确的。
-        
-        self.primitiveCreated.emit(data)
         self._resetState()
-        return {'handled': True, 'created': True, 'type': 'ellipse'}
-
+        self.primitiveCreated.emit(data)
+        return {"handled": True, "created": True, "type": "ellipse"}
 
     def _finishBezier(self) -> dict:
-        if len(self._points) < 2:
+        pts = list(self._points)
+        if len(pts) < 2:
             self._resetState()
-            return {'handled': False}
-            
-        # 贝塞尔曲线阶数为 点数 - 1
+            return {"handled": False, "error": "Not enough control points"}
         data = BezierData(
-            control_points=np.array(self._points, dtype=np.float32),
-            degree=len(self._points) - 1,
+            control_points=np.array(pts, dtype=np.float64),
+            degree=len(pts) - 1,
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
-        self.primitiveCreated.emit(data)
         self._resetState()
-        return {'handled': True, 'created': True, 'type': 'bezier'}
+        self.primitiveCreated.emit(data)
+        return {"handled": True, "created": True, "type": "bezier"}
 
     def _finishPolygon(self) -> dict:
-        if len(self._points) < 3:
+        pts = list(self._points)
+        if not is_non_collinear_polygon(pts):
             self._resetState()
-            return {'handled': False}
-            
+            return {"handled": False, "error": "Polygon requires at least 3 non-collinear vertices"}
         data = PolygonData(
-            vertices=np.array(self._points, dtype=np.float32),
+            vertices=np.array(pts, dtype=np.float64),
             style=self._default_style.copy(),
-            with_handles=self._create_handles
+            with_handles=self._create_handles,
         )
-        self.primitiveCreated.emit(data)
         self._resetState()
-        return {'handled': True, 'created': True, 'type': 'polygon'}
-
-    # ==================== 预览生成 ====================
-
-    def _generateLinePreview(self) -> dict:
-        points = self._points + [self._current_pos]
-        return {'type': 'line', 'points': points}
-
-    def _generateRectanglePreview(self) -> dict:
-        x1, y1 = self._points[0]
-        x2, y2 = self._current_pos
-        return {
-            'type': 'rectangle',
-            'x1': min(x1, x2), 'y1': min(y1, y2),
-            'width': abs(x2 - x1), 'height': abs(y2 - y1)
-        }
-
-    def _generateCirclePreview(self) -> dict:
-        center = self._points[0]
-        dx = self._current_pos[0] - center[0]
-        dy = self._current_pos[1] - center[1]
-        radius = np.sqrt(dx**2 + dy**2)
-        return {'type': 'circle', 'center': center, 'radius': (radius, radius)}
-
-    def _generateEllipsePreview(self) -> dict:
-        center = self._points[0]
-        dx = abs(self._current_pos[0] - center[0])
-        dy = abs(self._current_pos[1] - center[1])
-        return {'type': 'ellipse', 'center': center, 'radius': (dx, dy)}
-
-    def _generateBezierPreview(self) -> dict:
-        points = self._points + [self._current_pos]
-        return {'type': 'bezier', 'points': points}
-
-    def _generatePolygonPreview(self) -> dict:
-        points = self._points + [self._current_pos]
-        return {'type': 'polygon', 'points': points}
+        self.primitiveCreated.emit(data)
+        return {"handled": True, "created": True, "type": "polygon"}

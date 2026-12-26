@@ -1,0 +1,2058 @@
+# coding:utf-8
+"""Native Fluent + Vispy DrawingView Workbench (modeled on prototype-v1).
+
+Backed 100% by the refactored core architecture:
+- Single authoritative ``DrawingDocument`` inside ``InteractiveDrawingWidget.canvas``
+- Vispy OpenGL 2D rendering via ``InteractiveDrawingCanvas`` & ``ViewCache``
+- Selection via ``SelectionManager`` & picking via shared ``geometry.py``
+- Gestures, snapping, Tab cycling, constraints, and Space/middle-button pan via
+  ``InteractionManager`` & ``ExtensionRegistry`` (engineering + map providers)
+- Undo/Redo via ``UndoRedoManager`` (no parallel object dict or snapshot stack)
+- Passive ``QPainter`` overlay renders only high-DPI rulers, labels, snap badges,
+  arrows, and axis triad by reading live document/camera/session state.
+"""
+from __future__ import annotations
+
+import html
+import math
+from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover
+    np = None  # type: ignore[assignment]
+
+from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QDoubleSpinBox,
+    QFileDialog,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QListWidget,
+    QListWidgetItem,
+    QPlainTextEdit,
+    QSlider,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ....common.config import qconfig
+from ....common.icon import DrawIcon, FluentIcon
+from ....common.style_sheet import isDarkTheme
+from ...widgets.button import PrimaryPushButton, PushButton, ToolButton
+from ...widgets.label import CaptionLabel, StrongBodyLabel
+from ...widgets.switch_button import SwitchButton
+from .color_utils import (
+    normalize_legacy_color,
+    rgba_float,
+    rgba_from_hex,
+    rgba_to_hex,
+    rgba_to_qcolor,
+)
+from .data_models import (
+    BezierData,
+    CircleData,
+    LineData,
+    MarkersData,
+    PointData,
+    PolygonData,
+    RectangleData,
+    StyleData,
+    style_to_visual_kwargs,
+)
+from .document import DrawingDocument, EntityRecord, clone_primitive_snapshot
+from .drawing_widget import InteractiveDrawingWidget, VISPY_AVAILABLE
+from .engineering import convert_length, format_length, parse_size_input
+from .extensions import MIXED_VALUE, summarize_selection_styles
+from .interaction_manager import InteractionMode
+from .map_extension import BasemapCalibration
+
+# Prototype layout reference: 40 px == 1 m, origin (60, 670)
+_ORIGIN_X = 60.0
+_ORIGIN_Y = 670.0
+_PX_PER_METER = 40.0
+
+_SWATCH_HEXES = [
+    "#19283B", "#64748B", "#2372EA", "#6C56D9", "#D7476B", "#E57B19", "#0A9479",
+    "#AAB8C9", "#C5DBFC", "#468CFF", "#A085ED", "#F68498", "#F8B242", "#3AB994",
+]
+
+_LAYER_SPECS = [
+    ("stations", "站点", 3, "#008b86", False),
+    ("paths", "路径", 2, "#009d93", False),
+    ("zones", "功能区域", 1, "#246ce5", False),
+    ("basemap", "仓库底图", 0, "#74869a", True),
+]
+
+_TOOL_SPECS = [
+    ("select", "选择", "V", InteractionMode.MOVE, DrawIcon.MOVE),
+    ("pan", "平移", "H", InteractionMode.DEFAULT, DrawIcon.CURSOR),
+    ("---", "", "", None, None),
+    ("point", "点", "P", InteractionMode.DRAW_POINT, DrawIcon.POINT),
+    ("line", "折线", "L", InteractionMode.DRAW_LINE, DrawIcon.LINE),
+    ("bezier", "曲线", "B", InteractionMode.DRAW_BEZIER, DrawIcon.CURVE),
+    ("rect", "矩形", "R", InteractionMode.DRAW_RECTANGLE, DrawIcon.RECTANGLE),
+    ("ellipse", "椭圆", "O", InteractionMode.DRAW_ELLIPSE, DrawIcon.ELLIPSE),
+    ("poly", "多边形", "G", InteractionMode.DRAW_POLYGON, DrawIcon.POLYGON),
+    ("---", "", "", None, None),
+    ("station", "站点", "S", InteractionMode.DRAW_STATION, FluentIcon.PIN),
+    ("path", "路径", "A", InteractionMode.DRAW_PATH, FluentIcon.SHARE),
+]
+
+_MODE_TO_TOOL = {mode: tid for tid, _, _, mode, _ in _TOOL_SPECS if mode is not None}
+
+_TOOL_HINTS = {
+    "select": "拖动移动 · 框选左→右包含/右→左相交 · Ctrl 多选 · 空格平移 · Esc 取消",
+    "pan": "拖动平移画布，滚轮缩放",
+    "point": "单击放置点",
+    "line": "单击添加顶点，Enter 或双击完成，Backspace/Ctrl+Z 撤回一点",
+    "bezier": "单击添加控制点，Enter 或双击完成",
+    "rect": "拖动绘制矩形，或在上方输入精确宽高后创建",
+    "ellipse": "拖动绘制椭圆，Esc 取消",
+    "poly": "单击添加顶点，Enter 或双击闭合",
+    "station": "单击放置站点",
+    "path": "单击起点站，输入长度/角度或吸附终点站（Tab 切换候选）",
+}
+
+_KIND_LABELS = {
+    "rectangle": "矩形",
+    "circle": "椭圆/圆",
+    "ellipse": "椭圆",
+    "line": "折线",
+    "polygon": "多边形",
+    "bezier": "贝塞尔曲线",
+    "point": "点",
+    "markers": "标记点",
+    "arc": "圆弧",
+    "station": "站点",
+    "path": "路径",
+    "image": "底图",
+}
+
+
+def _theme_palette(dark: bool) -> Dict[str, str]:
+    if dark:
+        return {
+            "bg": "#1e2024",
+            "panel": "#25272c",
+            "canvas_bg": "#1a1d22",
+            "border": "#363a42",
+            "ink": "#e6edf5",
+            "sub": "#9aa6b5",
+            "muted": "#6e7a8a",
+            "accent": "#3b82f6",
+            "accent_soft": "#1e3252",
+            "hover": "#30343d",
+            "input_bg": "#1e2024",
+            "float_bg": "#2a2d34",
+            "notice_bg": "#0f172a",
+            "grid_dot": "#334155",
+            "wall": "#64748b",
+            "rack_fill": "#28313e",
+            "rack_line": "#475569",
+            "aisle": "#334155",
+            "floor_fill": "#20242c",
+        }
+    return {
+        "bg": "#ffffff",
+        "panel": "#ffffff",
+        "canvas_bg": "#f8fafc",
+        "border": "#dfe5eb",
+        "ink": "#1d2c3d",
+        "sub": "#627185",
+        "muted": "#8290a2",
+        "accent": "#1664d8",
+        "accent_soft": "#e9f2ff",
+        "hover": "#eff3f8",
+        "input_bg": "#ffffff",
+        "float_bg": "#ffffff",
+        "notice_bg": "#233448",
+        "grid_dot": "#cbd6e3",
+        "wall": "#8392a6",
+        "rack_fill": "#ecf1f7",
+        "rack_line": "#9eadbf",
+        "aisle": "#bcc9d6",
+        "floor_fill": "#ffffff",
+    }
+
+
+def _to_world(px: float, py: float) -> Tuple[float, float]:
+    return ((px - _ORIGIN_X) / _PX_PER_METER, (_ORIGIN_Y - py) / _PX_PER_METER)
+
+
+def _make_brand_icon(size: int = 24) -> QIcon:
+    pm = QPixmap(size, size)
+    pm.fill(Qt.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.Antialiasing)
+    s = size / 32.0
+    p.scale(s, s)
+    p.setPen(Qt.NoPen)
+    top = QPainterPath()
+    top.moveTo(2, 8); top.lineTo(16, 1); top.lineTo(30, 8); top.lineTo(16, 15); top.closeSubpath()
+    p.fillPath(top, QColor("#1665dc"))
+    left = QPainterPath()
+    left.moveTo(2, 11); left.lineTo(14.5, 17.4); left.lineTo(14.5, 31); left.lineTo(2, 24); left.closeSubpath()
+    p.fillPath(left, QColor("#75b9ff"))
+    right = QPainterPath()
+    right.moveTo(30, 11); right.lineTo(17.5, 17.4); right.lineTo(17.5, 31); right.lineTo(30, 24); right.closeSubpath()
+    p.fillPath(right, QColor("#124bb0"))
+    inner = QPainterPath()
+    inner.moveTo(16, 5); inner.lineTo(22.5, 8); inner.lineTo(16, 11.2); inner.lineTo(9.5, 8); inner.closeSubpath()
+    p.fillPath(inner, QColor("#ffffff"))
+    p.end()
+    return QIcon(pm)
+
+
+def _make_lock_icon(locked: bool, color: str = "#627185", size: int = 16) -> QIcon:
+    pm = QPixmap(size, size)
+    pm.fill(Qt.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.Antialiasing)
+    pen = QPen(QColor(color), 1.6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+    p.setPen(pen)
+    p.setBrush(Qt.NoBrush)
+    p.drawRoundedRect(QRectF(3.5, 7.5, 9.0, 6.5), 1.8, 1.8)
+    if locked:
+        p.drawArc(QRectF(5.0, 2.5, 6.0, 9.0), 0, 180 * 16)
+    else:
+        p.drawArc(QRectF(6.5, 2.0, 6.0, 9.0), 30 * 16, 150 * 16)
+    p.setBrush(QColor(color))
+    p.drawEllipse(QPointF(8.0, 10.8), 1.0, 1.0)
+    p.end()
+    return QIcon(pm)
+
+
+class _ToolRailButton(QWidget):
+    """Vertical icon-above-label tool button matching prototype-v1 left rail."""
+
+    clicked = Signal()
+
+    def __init__(self, icon, label: str, parent=None):
+        super().__init__(parent)
+        self._icon = icon
+        self._label = label
+        self._checked = False
+        self._hovered = False
+        self._dark = isDarkTheme()
+        self.setFixedSize(64, 52)
+        self.setCursor(Qt.PointingHandCursor)
+
+    def setChecked(self, checked: bool):
+        if self._checked != bool(checked):
+            self._checked = bool(checked)
+            self.update()
+
+    def isChecked(self) -> bool:
+        return self._checked
+
+    def setDark(self, dark: bool):
+        self._dark = bool(dark)
+        self.update()
+
+    def enterEvent(self, event):
+        self._hovered = True
+        self.update()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self._hovered = False
+        self.update()
+        super().leaveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton and self.rect().contains(event.position().toPoint()):
+            self.clicked.emit()
+        super().mouseReleaseEvent(event)
+
+    def paintEvent(self, event):
+        pal = _theme_palette(self._dark)
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(self.rect()).adjusted(2, 1, -2, -1)
+        if self._checked:
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["accent_soft"]))
+            p.drawRoundedRect(r, 7, 7)
+        elif self._hovered:
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["hover"]))
+            p.drawRoundedRect(r, 7, 7)
+
+        fg = QColor(pal["accent"] if self._checked else pal["ink"])
+        if self._icon is not None:
+            ic = self._icon.icon(color=fg) if hasattr(self._icon, "icon") else self._icon
+            if hasattr(ic, "paint"):
+                ic.paint(p, 22, 6, 20, 20)
+        f = p.font()
+        f.setPointSize(8)
+        f.setBold(self._checked)
+        p.setFont(f)
+        p.setPen(fg)
+        p.drawText(QRectF(0, 28, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter, self._label)
+
+
+class _ColorSwatchButton(QWidget):
+    """Clickable color swatch with checkerboard alpha preview and HEX label."""
+
+    clicked = Signal()
+
+    def __init__(self, rgba=(0.14, 0.45, 0.92, 1.0), mixed: bool = False, parent=None):
+        super().__init__(parent)
+        self._rgba = normalize_legacy_color(rgba)
+        self._mixed = mixed
+        self._dark = isDarkTheme()
+        self.setFixedHeight(32)
+        self.setCursor(Qt.PointingHandCursor)
+
+    def setColorState(self, rgba, mixed: bool = False, dark: bool = False):
+        self._rgba = normalize_legacy_color(rgba)
+        self._mixed = mixed
+        self._dark = dark
+        self.update()
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.clicked.emit()
+        super().mousePressEvent(event)
+
+    def paintEvent(self, event):
+        pal = _theme_palette(self._dark)
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        p.setPen(QPen(QColor(pal["border"]), 1.0))
+        p.setBrush(QColor(pal["input_bg"]))
+        p.drawRoundedRect(r, 6.0, 6.0)
+
+        sw = QRectF(7, 7, 18, 18)
+        if not self._mixed:
+            clip = QPainterPath()
+            clip.addRoundedRect(sw, 4.0, 4.0)
+            p.save()
+            p.setClipPath(clip)
+            cell = 4
+            for y in range(int(sw.top()), int(sw.bottom()) + 1, cell):
+                for x in range(int(sw.left()), int(sw.right()) + 1, cell):
+                    even = (((x - int(sw.left())) // cell) + ((y - int(sw.top())) // cell)) % 2 == 0
+                    p.fillRect(x, y, cell, cell, QColor("#cbd5e1") if even else QColor("#ffffff"))
+            p.fillRect(sw, rgba_to_qcolor(self._rgba))
+            p.restore()
+            p.setPen(QPen(QColor(0, 0, 0, 28), 1.0))
+            p.setBrush(Qt.NoBrush)
+            p.drawRoundedRect(sw, 4.0, 4.0)
+        else:
+            p.setPen(QPen(QColor(pal["muted"]), 1.0, Qt.DashLine))
+            p.setBrush(Qt.NoBrush)
+            p.drawRoundedRect(sw, 4.0, 4.0)
+
+        label = "多种值" if self._mixed else rgba_to_hex(self._rgba)
+        p.setPen(QColor(pal["ink"]))
+        p.drawText(QRectF(32, 0, self.width() - 50, self.height()), Qt.AlignVCenter | Qt.AlignLeft, label)
+        p.setPen(QColor(pal["sub"]))
+        p.drawText(QRectF(self.width() - 20, 0, 16, self.height()), Qt.AlignCenter, "▾")
+
+
+class _CheckerboardPreview(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._rgba = (0.14, 0.45, 0.92, 0.2)
+        self.setFixedHeight(54)
+
+    def setRgba(self, rgba):
+        self._rgba = normalize_legacy_color(rgba)
+        self.update()
+
+    def paintEvent(self, event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(self.rect())
+        clip = QPainterPath()
+        clip.addRoundedRect(r, 6.0, 6.0)
+        p.setClipPath(clip)
+        cell = 8
+        for y in range(0, self.height() + cell, cell):
+            for x in range(0, self.width() + cell, cell):
+                even = ((x // cell) + (y // cell)) % 2 == 0
+                p.fillRect(x, y, cell, cell, QColor("#e2e8f0") if even else QColor("#ffffff"))
+        p.fillRect(r, rgba_to_qcolor(self._rgba))
+        p.setPen(QPen(QColor(0, 0, 0, 30), 1.0))
+        p.setBrush(Qt.NoBrush)
+        p.drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), 6.0, 6.0)
+
+
+class ColorPopover(QFrame):
+    """Inline color & alpha popover matching prototype-v1 color.png (fixes D05)."""
+
+    previewChanged = Signal(tuple)
+    committed = Signal(tuple)
+    cancelled = Signal()
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedWidth(272)
+        self._orig_rgba = (0.14, 0.45, 0.92, 1.0)
+        self._current_rgba = self._orig_rgba
+        self._enable_alpha = True
+        self._dirty = False
+        self._is_open = False
+
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 14, 16, 14)
+        lay.setSpacing(10)
+
+        hdr = QHBoxLayout()
+        self.titleLabel = StrongBodyLabel("填充颜色", self)
+        self.closeBtn = ToolButton(FluentIcon.CLOSE, self)
+        self.closeBtn.setFixedSize(26, 26)
+        hdr.addWidget(self.titleLabel)
+        hdr.addStretch(1)
+        hdr.addWidget(self.closeBtn)
+        lay.addLayout(hdr)
+
+        self.previewBox = _CheckerboardPreview(self)
+        lay.addWidget(self.previewBox)
+
+        hex_row = QHBoxLayout()
+        hex_row.addWidget(CaptionLabel("HEX", self))
+        self.hexEdit = QLineEdit(self)
+        self.hexEdit.setMaxLength(7)
+        hex_row.addWidget(self.hexEdit, 1)
+        lay.addLayout(hex_row)
+
+        sw_grid = QVBoxLayout()
+        sw_grid.setSpacing(6)
+        for row_idx in range(2):
+            r_lay = QHBoxLayout()
+            r_lay.setSpacing(6)
+            for col_idx in range(7):
+                hx = _SWATCH_HEXES[row_idx * 7 + col_idx]
+                btn = PushButton("", self)
+                btn.setFixedSize(28, 24)
+                btn.setStyleSheet(f"PushButton {{ background: {hx}; border: 1px solid rgba(0,0,0,0.12); border-radius: 4px; }}")
+                btn.clicked.connect(lambda _=False, h=hx: self._pick_swatch(h))
+                r_lay.addWidget(btn)
+            sw_grid.addLayout(r_lay)
+        lay.addLayout(sw_grid)
+
+        self.alphaRow = QWidget(self)
+        a_lay = QHBoxLayout(self.alphaRow)
+        a_lay.setContentsMargins(0, 0, 0, 0)
+        a_lay.setSpacing(8)
+        a_lay.addWidget(CaptionLabel("不透明度", self.alphaRow))
+        self.alphaSlider = QSlider(Qt.Horizontal, self.alphaRow)
+        self.alphaSlider.setRange(0, 100)
+        self.alphaLabel = CaptionLabel("100%", self.alphaRow)
+        self.alphaLabel.setFixedWidth(36)
+        a_lay.addWidget(self.alphaSlider, 1)
+        a_lay.addWidget(self.alphaLabel)
+        lay.addWidget(self.alphaRow)
+
+        actions = QHBoxLayout()
+        actions.addStretch(1)
+        self.cancelBtn = PushButton("取消", self)
+        self.okBtn = PrimaryPushButton("确定", self)
+        actions.addWidget(self.cancelBtn)
+        actions.addWidget(self.okBtn)
+        lay.addLayout(actions)
+
+        self.hexEdit.textEdited.connect(self._on_hex_edited)
+        self.alphaSlider.valueChanged.connect(self._on_alpha_changed)
+        self.cancelBtn.clicked.connect(self.cancel)
+        self.closeBtn.clicked.connect(self.cancel)
+        self.okBtn.clicked.connect(self.accept)
+        self.hide()
+
+    @property
+    def is_open(self) -> bool:
+        return self._is_open or self.isVisible()
+
+    def openFor(self, title: str, rgba, enable_alpha: bool, anchor: QWidget):
+        self.titleLabel.setText(title)
+        self._orig_rgba = normalize_legacy_color(rgba)
+        self._current_rgba = self._orig_rgba
+        self._enable_alpha = enable_alpha
+        self._dirty = False
+        self._is_open = True
+
+        self.alphaRow.setVisible(enable_alpha)
+        self.hexEdit.blockSignals(True)
+        self.hexEdit.setText(rgba_to_hex(self._orig_rgba))
+        self.hexEdit.blockSignals(False)
+        self.alphaSlider.blockSignals(True)
+        pct = int(round(self._orig_rgba[3] * 100))
+        self.alphaSlider.setValue(pct)
+        self.alphaSlider.blockSignals(False)
+        self.alphaLabel.setText(f"{pct}%")
+        self.previewBox.setRgba(self._orig_rgba)
+        self.okBtn.setEnabled(True)
+        self.applyTheme(isDarkTheme())
+        self.adjustSize()
+        if self.parentWidget() is not None:
+            pw = self.parentWidget()
+            pt = anchor.mapTo(pw, QPoint(0, 0))
+            x = max(12, pt.x() - self.width() - 12)
+            y = max(12, min(pw.height() - self.height() - 12, pt.y() - 20))
+            self.move(x, y)
+        self.show()
+        self.raise_()
+
+    def applyTheme(self, dark: bool):
+        pal = _theme_palette(dark)
+        self.setStyleSheet(
+            f"ColorPopover {{ background: {pal['float_bg']}; border: 1px solid {pal['border']}; border-radius: 10px; }}"
+            f"QLineEdit {{ background: {pal['input_bg']}; color: {pal['ink']}; border: 1px solid {pal['border']}; border-radius: 5px; padding: 4px 8px; }}"
+        )
+
+    def _pick_swatch(self, hex_str: str):
+        self.hexEdit.setText(hex_str)
+        self._on_hex_edited(hex_str)
+
+    def _on_hex_edited(self, text: str):
+        s = text.strip().upper()
+        if len(s) == 7 and s.startswith("#"):
+            try:
+                rgb = rgba_from_hex(s, alpha=self._current_rgba[3])
+            except ValueError:
+                self.okBtn.setEnabled(False)
+                return
+            self.okBtn.setEnabled(True)
+            self._current_rgba = rgb
+            self._dirty = True
+            self.previewBox.setRgba(self._current_rgba)
+            self.previewChanged.emit(self._current_rgba)
+        else:
+            self.okBtn.setEnabled(False)
+
+    def _on_alpha_changed(self, value: int):
+        self.alphaLabel.setText(f"{value}%")
+        r, g, b, _ = self._current_rgba
+        self._current_rgba = (r, g, b, value / 100.0)
+        self._dirty = True
+        self.previewBox.setRgba(self._current_rgba)
+        self.previewChanged.emit(self._current_rgba)
+
+    def accept(self):
+        self._is_open = False
+        self.hide()
+        if not self._dirty:
+            self.committed.emit(self._orig_rgba)
+            return
+        self.committed.emit(self._current_rgba)
+
+    def cancel(self):
+        if self._is_open or self.isVisible():
+            self._is_open = False
+            self.hide()
+            self.cancelled.emit()
+
+
+class _WorkbenchOverlayWidget(QWidget):
+    """Read-only passive overlay painted over InteractiveDrawingWidget.
+
+    Reads ONLY from ``DrawingDocument``, ``CoordinateSystem``, and
+    ``InteractionManager``. Holds zero mutable document state or undo stacks.
+    """
+
+    def __init__(self, workbench: "DrawingViewWorkbench", parent=None):
+        super().__init__(parent)
+        self.wb = workbench
+        self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        self.setAttribute(Qt.WA_NoSystemBackground, True)
+
+    def paintEvent(self, event):
+        cv = self.wb.drawingWidget.canvas
+        if cv is None:
+            return
+        cs = cv.coordinate_system
+        if not cs.is_transform_valid():
+            return
+        pal = _theme_palette(self.wb.is_dark)
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        W, H = self.width(), self.height()
+
+        # Subtle dot grid (matching prototype-v1; read-only overlay replaces harsh solid Vispy grid)
+        if self.wb.show_dot_grid:
+            px_per_m = max(1e-6, cs.distanceWorldToScreen(1.0))
+            step = 2.0 if px_per_m < 14 else (1.0 if px_per_m < 28 else 0.5)
+            x0, y_max = cs.screenToWorld(0, 0)
+            x_max, y0 = cs.screenToWorld(W, H)
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["grid_dot"]))
+            gx = math.floor(x0 / step) * step
+            while gx <= x_max:
+                sx, _ = cs.worldToScreen(gx, 0.0)
+                if 22 < sx < W:
+                    gy = math.floor(y0 / step) * step
+                    while gy <= y_max:
+                        _, sy = cs.worldToScreen(0.0, gy)
+                        if 22 < sy < H:
+                            p.drawEllipse(QPointF(sx, sy), 1.0, 1.0)
+                        gy += step
+                gx += step
+
+        # Basemap architectural details (read-only overlay: rack X crossbars, labels, doors, pillars)
+        doc = cv.document
+        bm_lyr = doc.layers.get("basemap")
+        if bm_lyr is not None and bm_lyr.visible:
+            p.setPen(QPen(QColor(pal["aisle"]), 1.0))
+            for j in range(3):
+                rx_m = 1.65 + j * 6.575
+                lbl_pt = cs.worldToScreen(rx_m + 2.75, 14.0)
+                f = p.font(); f.setPointSize(9); f.setBold(True); p.setFont(f)
+                p.setPen(QColor(pal["sub"]))
+                p.drawText(QRectF(lbl_pt[0] - 48, lbl_pt[1] - 10, 96, 20), Qt.AlignCenter, f"货架区 0{j + 1}")
+                p.setPen(QPen(QColor(pal["aisle"]), 0.9))
+                for k in range(2):
+                    ry_m = 12.3 - k * 1.375
+                    for i in range(5):
+                        bx = rx_m + 0.1 + i * 1.075
+                        bt = cs.worldToScreen(bx, ry_m + 0.975)
+                        bb = cs.worldToScreen(bx + 1.0, ry_m + 0.1)
+                        rc = QRectF(bt[0], bt[1], bb[0] - bt[0], bb[1] - bt[1])
+                        p.drawRect(rc)
+                        p.drawLine(rc.topLeft(), rc.bottomRight())
+                        p.drawLine(rc.topRight(), rc.bottomLeft())
+            # Door swing arcs + pillars
+            d1 = cs.worldToScreen(8.375, 0.0)
+            d2 = cs.worldToScreen(13.625, 0.0)
+            arc_r = abs(cs.worldToScreen(10.375, 0.0)[0] - d1[0])
+            p.setPen(QPen(QColor(pal["aisle"]), 1.2))
+            p.drawArc(QRectF(d1[0] - arc_r, d1[1] - arc_r, arc_r * 2, arc_r * 2), 0, 90 * 16)
+            p.drawArc(QRectF(d2[0] - arc_r, d2[1] - arc_r, arc_r * 2, arc_r * 2), 90 * 16, 90 * 16)
+            p.setPen(QPen(QColor(pal["aisle"]), 1.2, Qt.DashLine))
+            p.drawLine(QPointF(*d1), QPointF(*d2))
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["wall"]))
+            for px_m in (0.0, 8.0, 14.0, 22.0):
+                for py_m in (0.0, 15.05):
+                    sp = cs.worldToScreen(px_m, py_m)
+                    p.drawRect(QRectF(sp[0] - 4, sp[1] - 4, 8, 8))
+
+        # Labels & arrows for real document entities
+        for ent in doc.ordered_entities(include_hidden=False):
+            lyr = doc.layers.get(ent.layer_id)
+            if lyr is None or not lyr.visible:
+                continue
+            d = ent.data
+            if ent.kind == "station" and isinstance(d, PointData):
+                sx, sy = cs.worldToScreen(d.x, d.y)
+                f = p.font()
+                f.setPointSize(9)
+                f.setBold(True)
+                p.setFont(f)
+                p.setPen(QColor("#14b8a6" if self.wb.is_dark else "#126961"))
+                # Keep B01/B02 off the vertical path line (matching prototype-v1)
+                if d.name in ("B01", "B02"):
+                    p.drawText(QRectF(sx + 10, sy - 8, 42, 16), Qt.AlignLeft | Qt.AlignVCenter, d.name)
+                else:
+                    p.drawText(QRectF(sx - 30, sy - 27, 60, 16), Qt.AlignCenter, d.name)
+            elif ent.kind == "path" and isinstance(d, LineData) and len(d.points) >= 2:
+                s1 = QPointF(*cs.worldToScreen(float(d.points[0][0]), float(d.points[0][1])))
+                s2 = QPointF(*cs.worldToScreen(float(d.points[-1][0]), float(d.points[-1][1])))
+                mx, my = (s1.x() + s2.x()) * 0.5, (s1.y() + s2.y()) * 0.5
+                ang = math.atan2(s2.y() - s1.y(), s2.x() - s1.x())
+                p.save()
+                p.translate(mx, my)
+                p.rotate(math.degrees(ang))
+                p.setPen(QPen(rgba_to_qcolor(d.style.lineColor), 2.2, Qt.SolidLine, Qt.RoundCap))
+                p.drawLine(QPointF(-5, -5), QPointF(3, 0))
+                p.drawLine(QPointF(-5, 5), QPointF(3, 0))
+                p.restore()
+            elif ent.kind == "rectangle" and ent.id in ("zone_a", "zone_review", "zone_charge") and isinstance(d, RectangleData):
+                tl = cs.worldToScreen(d.pos[0], d.pos[1] + d.size[1])
+                br = cs.worldToScreen(d.pos[0] + d.size[0], d.pos[1])
+                rc = QRectF(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1])
+                if rc.width() > 60:
+                    f = p.font()
+                    f.setPointSize(9)
+                    f.setBold(True)
+                    p.setFont(f)
+                    p.setPen(rgba_to_qcolor(d.style.borderColor))
+                    p.drawText(rc, Qt.AlignCenter, d.name)
+
+        # Snap badge & path distance pill
+        im = cv.interaction_manager
+        snap = im.active_snap
+        if snap is not None and im.getSnapEnabled():
+            sx, sy = cs.worldToScreen(*snap.world_pos)
+            p.setPen(QPen(QColor("#176be9"), 2.0))
+            p.setBrush(QColor(24, 105, 255, 36))
+            p.drawEllipse(QPointF(sx, sy), 14, 14)
+            badge = QRectF(sx + 16, sy - 13, 120, 26)
+            p.setPen(QPen(QColor("#b3cffa"), 1.0))
+            p.setBrush(QColor(pal["float_bg"]))
+            p.drawRoundedRect(badge, 6, 6)
+            p.setPen(QColor("#1b63d4" if not self.wb.is_dark else "#93c5fd"))
+            f = p.font(); f.setPointSize(8); p.setFont(f)
+            p.drawText(badge, Qt.AlignCenter, snap.label or snap.source)
+
+        # Selection dimension pill (engineering helper)
+        sel = self.wb.drawingWidget.getSelectedPrimitives()
+        if self.wb.flag_eng and len(sel) == 1:
+            ent = doc.entities.get(sel[0])
+            if ent is not None and isinstance(ent.data, RectangleData):
+                d = ent.data
+                tl = cs.worldToScreen(d.pos[0], d.pos[1] + d.size[1])
+                br = cs.worldToScreen(d.pos[0] + d.size[0], d.pos[1])
+                pill = QRectF((tl[0] + br[0]) * 0.5 - 64, br[1] + 8, 128, 22)
+                p.setPen(QPen(QColor("#c3daff"), 1.0))
+                p.setBrush(QColor("#e5efff" if not self.wb.is_dark else "#1e3a5f"))
+                p.drawRoundedRect(pill, 5, 5)
+                p.setPen(QColor("#195ac0" if not self.wb.is_dark else "#93c5fd"))
+                f = p.font(); f.setPointSize(8); p.setFont(f)
+                w_txt = format_length(d.size[0], doc.unit, self.wb.display_unit)
+                h_txt = format_length(d.size[1], doc.unit, self.wb.display_unit)
+                p.drawText(pill, Qt.AlignCenter, f"{w_txt} × {h_txt}")
+
+        # Rulers (engineering helper)
+        if self.wb.flag_eng:
+            p.fillRect(0, 0, W, 22, QColor(pal["panel"]))
+            p.fillRect(0, 0, 22, H, QColor(pal["panel"]))
+            p.setPen(QPen(QColor(pal["border"]), 1.0))
+            p.drawLine(22, 0, 22, H)
+            p.drawLine(0, 22, W, 22)
+            f = p.font(); f.setPointSize(7); p.setFont(f)
+            x0, y_max = cs.screenToWorld(0, 0)
+            x_max, y0 = cs.screenToWorld(W, H)
+            px_per_m = max(1e-6, cs.distanceWorldToScreen(1.0))
+            step = 5 if px_per_m < 14 else (2 if px_per_m < 28 else 1)
+            gx = math.floor(x0 / step) * step
+            while gx <= x_max:
+                sx, _ = cs.worldToScreen(gx, 0.0)
+                if 28 < sx < W:
+                    p.setPen(QPen(QColor(pal["muted"]), 1.0))
+                    p.drawLine(QPointF(sx, 21), QPointF(sx, 15))
+                    p.drawText(QRectF(sx - 14, 1, 28, 13), Qt.AlignCenter, f"{gx:.0f}")
+                gx += step
+            gy = math.floor(y0 / step) * step
+            while gy <= y_max:
+                _, sy = cs.worldToScreen(0.0, gy)
+                if 28 < sy < H:
+                    p.setPen(QPen(QColor(pal["muted"]), 1.0))
+                    p.drawLine(QPointF(21, sy), QPointF(15, sy))
+                    p.drawText(QRectF(1, sy - 7, 16, 14), Qt.AlignCenter, f"{gy:.0f}")
+                gy += step
+            p.drawText(QRectF(1, 1, 20, 20), Qt.AlignCenter, self.wb.display_unit)
+
+        # Bottom-left X/Y axis triad
+        ax, ay = 48.0, H - 28.0
+        p.setPen(QPen(QColor("#d16c6c"), 1.6))
+        p.drawLine(QPointF(ax, ay), QPointF(ax + 24, ay))
+        p.setPen(QPen(QColor("#339885"), 1.6))
+        p.drawLine(QPointF(ax, ay), QPointF(ax, ay - 24))
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor("#74869e"))
+        p.drawEllipse(QPointF(ax, ay), 2.5, 2.5)
+        f = p.font(); f.setPointSize(8); p.setFont(f)
+        p.setPen(QColor("#c85151"))
+        p.drawText(QPointF(ax + 28, ay + 4), "X")
+        p.setPen(QColor("#278679"))
+        p.drawText(QPointF(ax - 4, ay - 28), "Y")
+
+
+class DrawingViewWorkbench(QWidget):
+    """Prototype-v1 native Fluent + Vispy DrawingView Workbench ('一号仓库布局')."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("drawingViewWorkbench")
+        self.is_dark = isDarkTheme()
+        self.display_unit: str = "m"
+        self.flag_eng: bool = True
+        self.flag_agv: bool = True
+        self.show_dot_grid: bool = True
+        self._last_cursor_world: Optional[Tuple[float, float]] = None
+        self._is_shutdown = False
+        self._color_edit_backup: Optional[Tuple[str, Dict[str, StyleData]]] = None
+        self._opacity_drag_backup: Optional[Dict[str, StyleData]] = None
+        self._signal_counts: Dict[str, int] = {"added": 0, "removed": 0, "selection": 0, "conflict": 0, "blocked": 0}
+        self._log_lines: List[str] = []
+        self._pending_conflict = None
+
+        # Single real Vispy editor widget & document
+        self.drawingWidget = InteractiveDrawingWidget(
+            self,
+            scale_factor=1.0 / _PX_PER_METER,
+            origin_offset=(-1.5, 16.5),
+            grid_size=200.0,
+            grid_spacing=1.0,
+        )
+        self.document: DrawingDocument = self.drawingWidget.canvas.document if self.drawingWidget.canvas else DrawingDocument()
+
+        self._build_ui()
+        self._connect_editor_signals()
+        self._load_demo_scene()
+        qconfig.themeChangedFinished.connect(self._on_theme_changed)
+        self._apply_theme()
+        self.refresh_ui()
+
+    def _build_ui(self):
+        root = QVBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+
+        # ---- Header bar ----
+        self.header = QFrame(self)
+        self.header.setFixedHeight(56)
+        hl = QHBoxLayout(self.header)
+        hl.setContentsMargins(16, 0, 16, 0)
+        hl.setSpacing(8)
+        brandIcon = QLabel(self.header)
+        brandIcon.setPixmap(_make_brand_icon(24).pixmap(24, 24))
+        hl.addWidget(brandIcon)
+        self.brandLabel = StrongBodyLabel("DrawingView", self.header)
+        self.docTitleLabel = CaptionLabel("一号仓库布局", self.header)
+        hl.addWidget(self.brandLabel)
+        hl.addWidget(self._vsep(self.header))
+        hl.addWidget(self.docTitleLabel)
+        hl.addWidget(self._vsep(self.header))
+
+        self.undoBtn = ToolButton(FluentIcon.RETURN, self.header)
+        self.undoBtn.setToolTip("撤销 Ctrl+Z")
+        self.redoBtn = ToolButton(FluentIcon.SYNC, self.header)
+        self.redoBtn.setToolTip("重做 Ctrl+Y")
+        self.resetBtn = ToolButton(FluentIcon.HISTORY, self.header)
+        self.resetBtn.setToolTip("恢复演示场景")
+        hl.addWidget(self.undoBtn)
+        hl.addWidget(self.redoBtn)
+        hl.addWidget(self.resetBtn)
+        hl.addStretch(1)
+
+        hl.addWidget(CaptionLabel("单位", self.header))
+        self.unitCombo = QComboBox(self.header)
+        self.unitCombo.addItems(["m", "mm"])
+        self.unitCombo.setFixedWidth(56)
+        hl.addWidget(self.unitCombo)
+
+        hl.addWidget(CaptionLabel("工程辅助", self.header))
+        self.engSwitch = SwitchButton(self.header)
+        self.engSwitch.setChecked(True)
+        self.engSwitch.setOnText("")
+        self.engSwitch.setOffText("")
+        hl.addWidget(self.engSwitch)
+
+        hl.addWidget(CaptionLabel("地图标注", self.header))
+        self.agvSwitch = SwitchButton(self.header)
+        self.agvSwitch.setChecked(True)
+        self.agvSwitch.setOnText("")
+        self.agvSwitch.setOffText("")
+        hl.addWidget(self.agvSwitch)
+
+        hl.addWidget(self._vsep(self.header))
+        self.logToggleBtn = PushButton("记录", self.header)
+        self.logToggleBtn.setCheckable(True)
+        self.logToggleBtn.setToolTip("显示/隐藏交互记录 (§9.2)")
+        hl.addWidget(self.logToggleBtn)
+        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, "导出 SVG", self.header)
+        hl.addWidget(self.exportSvgBtn)
+        root.addWidget(self.header)
+
+        # ---- Middle 3-column body ----
+        mid = QHBoxLayout()
+        mid.setContentsMargins(0, 0, 0, 0)
+        mid.setSpacing(0)
+
+        # Left tool rail (vertical icon + text, zero clipping)
+        self.toolRail = QFrame(self)
+        self.toolRail.setFixedWidth(78)
+        tl = QVBoxLayout(self.toolRail)
+        tl.setContentsMargins(7, 8, 7, 8)
+        tl.setSpacing(2)
+        self.toolButtons: Dict[str, _ToolRailButton] = {}
+        self.agvToolWidgets: List[QWidget] = []
+        for tid, label, key, _mode, icon in _TOOL_SPECS:
+            if tid == "---":
+                sep = QFrame(self.toolRail)
+                sep.setFrameShape(QFrame.HLine)
+                sep.setFixedHeight(1)
+                tl.addWidget(sep)
+                if len(self.toolButtons) >= 8:
+                    self.agvToolWidgets.append(sep)
+                continue
+            btn = _ToolRailButton(icon, label, self.toolRail)
+            btn.setToolTip(f"{label} ({key})")
+            btn.clicked.connect(lambda t=tid: self.set_tool(t))
+            tl.addWidget(btn)
+            self.toolButtons[tid] = btn
+            if tid in ("station", "path"):
+                self.agvToolWidgets.append(btn)
+        tl.addStretch(1)
+        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self.toolRail)
+        self.helpBtn.setToolTip("快捷键与操作提示")
+        self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
+        tl.addWidget(self.helpBtn)
+        mid.addWidget(self.toolRail)
+
+        # Center canvas host: real InteractiveDrawingWidget + passive overlay
+        self.canvasHost = QWidget(self)
+        cl = QVBoxLayout(self.canvasHost)
+        cl.setContentsMargins(0, 0, 0, 0)
+        cl.setSpacing(0)
+
+        # Engineering precision input bar (shown during rect/path drawing)
+        self.engInputBar = QFrame(self.canvasHost)
+        el = QHBoxLayout(self.engInputBar)
+        el.setContentsMargins(12, 4, 12, 4)
+        el.setSpacing(6)
+        self.engInputTitle = CaptionLabel("精确输入", self.engInputBar)
+        self.engEdit1Label = CaptionLabel("宽", self.engInputBar)
+        self.engEdit1 = QLineEdit("2400", self.engInputBar); self.engEdit1.setFixedWidth(68)
+        self.engEdit2Label = CaptionLabel("高", self.engInputBar)
+        self.engEdit2 = QLineEdit("1200", self.engInputBar); self.engEdit2.setFixedWidth(68)
+        self.engUnitCombo = QComboBox(self.engInputBar); self.engUnitCombo.addItems(["mm", "m"]); self.engUnitCombo.setFixedWidth(56)
+        self.engApplyBtn = PrimaryPushButton("应用", self.engInputBar)
+        self.conflictOpt1Btn = PushButton("", self.engInputBar); self.conflictOpt1Btn.hide()
+        self.conflictOpt2Btn = PushButton("", self.engInputBar); self.conflictOpt2Btn.hide()
+        for w in (self.engInputTitle, self.engEdit1Label, self.engEdit1, self.engEdit2Label, self.engEdit2, self.engUnitCombo, self.engApplyBtn, self.conflictOpt1Btn, self.conflictOpt2Btn):
+            el.addWidget(w)
+        el.addStretch(1)
+        self.engInputBar.hide()
+        cl.addWidget(self.engInputBar)
+
+        self.canvasStage = QWidget(self.canvasHost)
+        csl = QVBoxLayout(self.canvasStage)
+        csl.setContentsMargins(0, 0, 0, 0)
+        csl.addWidget(self.drawingWidget, 1)
+        self.overlay = _WorkbenchOverlayWidget(self, self.canvasStage)
+        self.canvasStage.installEventFilter(self)
+        cl.addWidget(self.canvasStage, 1)
+
+        # Collapsible interaction log (§9.2)
+        self.logPanel = QFrame(self.canvasHost)
+        self.logPanel.setFixedHeight(130)
+        lpl = QVBoxLayout(self.logPanel)
+        lpl.setContentsMargins(10, 6, 10, 6)
+        lpl.setSpacing(4)
+        lph = QHBoxLayout()
+        lph.addWidget(StrongBodyLabel("交互记录", self.logPanel))
+        self.logStatsLabel = CaptionLabel("", self.logPanel)
+        lph.addWidget(self.logStatsLabel, 1)
+        self.copyLogBtn = PushButton(FluentIcon.COPY, "复制", self.logPanel)
+        lph.addWidget(self.copyLogBtn)
+        lpl.addLayout(lph)
+        self.logText = QPlainTextEdit(self.logPanel)
+        self.logText.setReadOnly(True)
+        lpl.addWidget(self.logText, 1)
+        self.logPanel.hide()
+        cl.addWidget(self.logPanel)
+
+        # Floating zoom bar
+        self.zoomBar = QFrame(self.canvasStage)
+        zl = QHBoxLayout(self.zoomBar)
+        zl.setContentsMargins(6, 4, 6, 4)
+        zl.setSpacing(4)
+        self.zoomOutBtn = ToolButton(FluentIcon.REMOVE, self.zoomBar); self.zoomOutBtn.setFixedSize(28, 28)
+        self.zoomLabelBtn = PushButton("100%", self.zoomBar); self.zoomLabelBtn.setFixedHeight(28)
+        self.zoomInBtn = ToolButton(FluentIcon.ADD, self.zoomBar); self.zoomInBtn.setFixedSize(28, 28)
+        self.zoomFitBtn = ToolButton(FluentIcon.FIT_PAGE, self.zoomBar); self.zoomFitBtn.setFixedSize(28, 28)
+        for w in (self.zoomOutBtn, self.zoomLabelBtn, self.zoomInBtn, self._vsep(self.zoomBar), self.zoomFitBtn):
+            zl.addWidget(w)
+
+        # Toast notice
+        self.noticeLabel = QLabel("", self.canvasStage)
+        self.noticeLabel.setAlignment(Qt.AlignCenter)
+        self.noticeLabel.hide()
+        self._notice_timer = QTimer(self)
+        self._notice_timer.setSingleShot(True)
+        self._notice_timer.timeout.connect(self.noticeLabel.hide)
+
+        mid.addWidget(self.canvasHost, 1)
+
+        # Right panel: Properties + Layers + Object tree
+        self.sidePanel = QFrame(self)
+        self.sidePanel.setFixedWidth(304)
+        sl = QVBoxLayout(self.sidePanel)
+        sl.setContentsMargins(0, 0, 0, 0)
+        sl.setSpacing(0)
+
+        self.propsSection = QFrame(self.sidePanel)
+        pl = QVBoxLayout(self.propsSection)
+        pl.setContentsMargins(14, 12, 14, 12)
+        pl.setSpacing(8)
+        ph = QHBoxLayout()
+        ph.addWidget(StrongBodyLabel("属性", self.propsSection))
+        ph.addStretch(1)
+        self.deleteBtn = ToolButton(FluentIcon.DELETE, self.propsSection); self.deleteBtn.setToolTip("删除 Delete")
+        self.clearSelBtn = ToolButton(FluentIcon.CLOSE, self.propsSection); self.clearSelBtn.setToolTip("取消选择 Esc")
+        ph.addWidget(self.deleteBtn)
+        ph.addWidget(self.clearSelBtn)
+        pl.addLayout(ph)
+
+        id_row = QHBoxLayout()
+        self.identityTitle = StrongBodyLabel("未选择对象", self.propsSection)
+        self.identityBadge = CaptionLabel("画布", self.propsSection)
+        id_row.addWidget(self.identityTitle)
+        id_row.addStretch(1)
+        id_row.addWidget(self.identityBadge)
+        pl.addLayout(id_row)
+
+        self.geomGroup = QWidget(self.propsSection)
+        gl = QVBoxLayout(self.geomGroup)
+        gl.setContentsMargins(0, 2, 0, 0)
+        gl.setSpacing(4)
+        r1 = QHBoxLayout(); self.spinX = self._make_num_spin("X", r1); self.spinY = self._make_num_spin("Y", r1); gl.addLayout(r1)
+        r2 = QHBoxLayout(); self.spinW = self._make_num_spin("宽", r2); self.spinH = self._make_num_spin("高", r2); gl.addLayout(r2)
+        pl.addWidget(self.geomGroup)
+
+        self.connLabel = CaptionLabel("", self.propsSection)
+        self.connLabel.setWordWrap(True)
+        pl.addWidget(self.connLabel)
+
+        self.styleGroup = QWidget(self.propsSection)
+        stl = QVBoxLayout(self.styleGroup)
+        stl.setContentsMargins(0, 2, 0, 0)
+        stl.setSpacing(6)
+        st_row = QHBoxLayout()
+        st_row.addWidget(CaptionLabel("描边", self.styleGroup))
+        self.strokeSwatch = _ColorSwatchButton(parent=self.styleGroup)
+        self.strokeWidthSpin = QDoubleSpinBox(self.styleGroup)
+        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(78)
+        st_row.addWidget(self.strokeSwatch, 1); st_row.addWidget(self.strokeWidthSpin)
+        stl.addLayout(st_row)
+
+        self.fillRow = QWidget(self.styleGroup)
+        fl = QHBoxLayout(self.fillRow); fl.setContentsMargins(0, 0, 0, 0)
+        fl.addWidget(CaptionLabel("填充", self.fillRow))
+        self.fillSwatch = _ColorSwatchButton(parent=self.fillRow)
+        self.alphaSpin = QDoubleSpinBox(self.fillRow)
+        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setFixedWidth(70)
+        fl.addWidget(self.fillSwatch, 1); fl.addWidget(self.alphaSpin)
+        stl.addWidget(self.fillRow)
+
+        self.opacitySliderRow = QWidget(self.styleGroup)
+        ol = QHBoxLayout(self.opacitySliderRow); ol.setContentsMargins(0, 0, 0, 0)
+        ol.addWidget(CaptionLabel("不透明度", self.opacitySliderRow))
+        self.opacitySlider = QSlider(Qt.Horizontal, self.opacitySliderRow)
+        self.opacitySlider.setRange(0, 100)
+        ol.addWidget(self.opacitySlider, 1)
+        stl.addWidget(self.opacitySliderRow)
+        pl.addWidget(self.styleGroup)
+        sl.addWidget(self.propsSection)
+
+        # Layer section
+        self.layersSection = QFrame(self.sidePanel)
+        ll = QVBoxLayout(self.layersSection)
+        ll.setContentsMargins(14, 10, 14, 10)
+        ll.setSpacing(4)
+        ll.addWidget(StrongBodyLabel("图层", self.layersSection))
+        self.layerRows: Dict[str, Tuple[QWidget, CaptionLabel, ToolButton, ToolButton]] = {}
+        for lid, lname, _z, _col, readonly in _LAYER_SPECS:
+            row = QFrame(self.layersSection)
+            rl = QHBoxLayout(row); rl.setContentsMargins(4, 2, 4, 2); rl.setSpacing(6)
+            nameBtn = PushButton(lname, row)
+            nameBtn.clicked.connect(lambda _=False, l=lid: self.select_layer(l))
+            cntLbl = CaptionLabel("", row)
+            cntLbl.setFixedWidth(20)
+            cntLbl.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            eyeBtn = ToolButton(FluentIcon.VIEW, row); eyeBtn.setFixedSize(26, 26)
+            eyeBtn.clicked.connect(lambda _=False, l=lid: self.toggle_layer_visible(l))
+            lockBtn = ToolButton(row); lockBtn.setFixedSize(26, 26); lockBtn.setEnabled(not readonly)
+            lockBtn.setToolTip("底图只读" if readonly else "锁定 / 解锁")
+            if not readonly:
+                lockBtn.clicked.connect(lambda _=False, l=lid: self.toggle_layer_locked(l))
+            rl.addWidget(nameBtn, 1); rl.addWidget(cntLbl); rl.addWidget(eyeBtn); rl.addWidget(lockBtn)
+            ll.addWidget(row)
+            self.layerRows[lid] = (row, cntLbl, eyeBtn, lockBtn)
+        sl.addWidget(self.layersSection)
+
+        # Object list/tree (allows locating hidden/locked entities!)
+        self.objectTreeSection = QFrame(self.sidePanel)
+        otl = QVBoxLayout(self.objectTreeSection)
+        otl.setContentsMargins(14, 8, 14, 10)
+        otl.setSpacing(4)
+        otl.addWidget(StrongBodyLabel("对象列表", self.objectTreeSection))
+        self.objectList = QListWidget(self.objectTreeSection)
+        self.objectList.itemClicked.connect(self._on_object_list_clicked)
+        otl.addWidget(self.objectList, 1)
+        sl.addWidget(self.objectTreeSection, 1)
+        mid.addWidget(self.sidePanel)
+        root.addLayout(mid, 1)
+
+        # ---- Footer status bar ----
+        self.footer = QFrame(self)
+        self.footer.setFixedHeight(36)
+        ftl = QHBoxLayout(self.footer); ftl.setContentsMargins(14, 0, 14, 0); ftl.setSpacing(8)
+        self.modeStatusLabel = StrongBodyLabel("选择", self.footer)
+        self.hintStatusLabel = CaptionLabel(_TOOL_HINTS["select"], self.footer)
+        self.xyLabel = CaptionLabel("X 0.00  Y 0.00 m", self.footer)
+        self.snapBtn = PushButton("吸附", self.footer); self.snapBtn.setCheckable(True); self.snapBtn.setChecked(True)
+        self.gridBtn = PushButton("网格", self.footer); self.gridBtn.setCheckable(True); self.gridBtn.setChecked(True)
+        self.orthoBtn = PushButton("正交", self.footer); self.orthoBtn.setCheckable(True); self.orthoBtn.setChecked(False)
+        for w in (self.modeStatusLabel, self._vsep(self.footer), self.hintStatusLabel, self.xyLabel, self._vsep(self.footer), self.snapBtn, self.gridBtn, self.orthoBtn):
+            ftl.addWidget(w, 1 if w is self.hintStatusLabel else 0)
+        root.addWidget(self.footer)
+
+        # Inline color popover
+        self.color_popover = ColorPopover(self)
+        self.color_popover.previewChanged.connect(self._on_color_preview)
+        self.color_popover.committed.connect(self._on_color_commit)
+        self.color_popover.cancelled.connect(self._on_color_cancel)
+
+        # Wire UI signals
+        self.undoBtn.clicked.connect(self.undo)
+        self.redoBtn.clicked.connect(self.redo)
+        self.resetBtn.clicked.connect(self.reset_demo_scene)
+        self.unitCombo.currentTextChanged.connect(self._on_unit_changed)
+        self.engSwitch.checkedChanged.connect(self._on_eng_toggled)
+        self.agvSwitch.checkedChanged.connect(self._on_agv_toggled)
+        self.logToggleBtn.toggled.connect(self.logPanel.setVisible)
+        self.copyLogBtn.clicked.connect(self._copy_log)
+        self.exportSvgBtn.clicked.connect(self._on_export_svg_clicked)
+        self.deleteBtn.clicked.connect(self.delete_selected)
+        self.clearSelBtn.clicked.connect(self.clear_selection)
+        self.strokeSwatch.clicked.connect(lambda: self._open_color_popover("strokeColor"))
+        self.fillSwatch.clicked.connect(lambda: self._open_color_popover("fillColor"))
+        self.strokeWidthSpin.editingFinished.connect(self._on_stroke_width_committed)
+        self.alphaSpin.editingFinished.connect(self._on_alpha_spin_committed)
+        self.opacitySlider.sliderPressed.connect(self._on_opacity_slider_pressed)
+        self.opacitySlider.valueChanged.connect(self._on_opacity_slider_preview)
+        self.opacitySlider.sliderReleased.connect(self._on_opacity_slider_released)
+        for sp, key in ((self.spinX, "x"), (self.spinY, "y"), (self.spinW, "w"), (self.spinH, "h")):
+            sp.editingFinished.connect(lambda k=key, s=sp: self._on_geom_edited(k, s.value()))
+        self.engApplyBtn.clicked.connect(self._on_eng_input_apply)
+        self.conflictOpt1Btn.clicked.connect(lambda: self._resolve_conflict(0))
+        self.conflictOpt2Btn.clicked.connect(lambda: self._resolve_conflict(1))
+        self.snapBtn.toggled.connect(self._on_snap_toggled)
+        self.gridBtn.toggled.connect(self._on_grid_toggled)
+        self.orthoBtn.toggled.connect(self._on_ortho_toggled)
+        self.zoomOutBtn.clicked.connect(lambda: self._zoom_by(1 / 1.2))
+        self.zoomInBtn.clicked.connect(lambda: self._zoom_by(1.2))
+        self.zoomLabelBtn.clicked.connect(self.fit_view)
+        self.zoomFitBtn.clicked.connect(self.fit_view)
+
+    def _connect_editor_signals(self):
+        dw = self.drawingWidget
+        dw.primitiveAdded.connect(lambda pid: self._record_event("added", f"添加 {pid[:8]}"))
+        dw.primitiveRemoved.connect(lambda pid: self._record_event("removed", f"移除 {pid[:8]}"))
+        dw.selectionChanged.connect(self._on_selection_changed)
+        dw.changeSetCommitted.connect(self._on_changeset_committed)
+        dw.constraintConflict.connect(self._on_constraint_conflict)
+        dw.deleteBlocked.connect(self._on_delete_blocked)
+        dw.mouseMoved.connect(self._on_mouse_moved) if hasattr(dw, "mouseMoved") else None
+        if dw.canvas is not None:
+            dw.canvas.mouseMoved.connect(self._on_canvas_mouse_moved)
+            dw.canvas.interaction_manager.setPopoverCloser(self._close_popover_if_open)
+            dw.canvas.interaction_manager.snapChanged.connect(lambda _s: self.overlay.update())
+            dw.canvas.interaction_manager.interactionStateChanged.connect(lambda _i: self.refresh_ui())
+
+    def _make_num_spin(self, label: str, layout: QHBoxLayout) -> QDoubleSpinBox:
+        layout.addWidget(CaptionLabel(label, self.geomGroup))
+        sp = QDoubleSpinBox(self.geomGroup)
+        sp.setRange(-100000.0, 100000.0)
+        sp.setDecimals(2)
+        sp.setSingleStep(0.1)
+        sp.setSuffix(" m")
+        layout.addWidget(sp, 1)
+        return sp
+
+    @staticmethod
+    def _vsep(parent: QWidget) -> QFrame:
+        f = QFrame(parent); f.setFrameShape(QFrame.VLine); f.setFixedHeight(18); return f
+
+    # -------------------- demo scene (real DrawingDocument!) --------------------
+
+    def _ensure_layer_id(self, layer_id: str, name: str, zorder: int, locked: bool = False):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        if cv.layer_manager.getLayer(layer_id) is None:
+            lyr = cv.layer_manager.addLayer(name, zorder=zorder)
+            cv.layer_manager.layers.pop(lyr.id, None)
+            if lyr.id in cv.layer_manager._order:
+                cv.layer_manager._order.remove(lyr.id)
+            lyr.id = layer_id
+            lyr.locked = locked
+            cv.layer_manager.layers[layer_id] = lyr
+            cv.layer_manager._order.append(layer_id)
+            cv.layer_manager._sortLayers()
+        cv.document.ensure_layer(layer_id, name=name, zorder=zorder, visible=True, locked=locked)
+
+    def _load_demo_scene(self):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        self.drawingWidget.clearAll()
+        # Keep only our 4 semantic layers
+        for lid, lname, z, _col, readonly in _LAYER_SPECS:
+            self._ensure_layer_id(lid, lname, z, locked=readonly)
+
+        # Register calibrated floorplan basemap metadata (§7.1)
+        self.drawingWidget.setBasemapCalibration(
+            BasemapCalibration(width=880, height=602, resolution=0.025, origin=(0.0, 0.0), rotation_deg=0.0, unit="m", frame_id="warehouse_frame")
+        )
+
+        # Basemap geometry entities (locked readonly layer; floor fill adapts to Light/Dark theme)
+        pal = _theme_palette(self.is_dark)
+        rack_st = StyleData(borderColor=rgba_from_hex(pal["rack_line"]), borderWidth=1.0, fillColor=rgba_from_hex(pal["rack_fill"], 0.85), filled=True)
+        floor_fill = rgba_from_hex(pal["floor_fill"], 0.88 if self.is_dark else 0.72)
+        wall_frame = RectangleData(id="bm_walls", name="仓库外墙", pos=(0.0, 0.0), size=(22.0, 15.05), style=StyleData(borderColor=rgba_from_hex(pal["wall"]), borderWidth=3.5, fillColor=floor_fill, filled=True))
+        cv.addPrimitive(wall_frame, layer_id="basemap", record_history=False)
+        for j in range(3):
+            rx = 1.65 + j * 6.575
+            for k in range(2):
+                ry = 12.3 - k * 1.375
+                cv.addPrimitive(RectangleData(id=f"bm_rack_{j}_{k}", name=f"货架 {j+1}-{k+1}", pos=(rx, ry), size=(5.525, 1.075), style=rack_st.copy()), layer_id="basemap", record_history=False)
+        aisle_st = StyleData(lineColor=rgba_from_hex(pal["aisle"]), lineWidth=1.2)
+        for idx, y_m in enumerate((10.2, 7.625)):
+            cv.addPrimitive(LineData(id=f"bm_aisle_h{idx}", name="通道参考线", points=np.array([[0.5, y_m], [21.5, y_m]]), style=aisle_st.copy()), layer_id="basemap", record_history=False)
+        # Hide harsh solid Vispy grid so passive overlay renders prototype dot grid
+        if getattr(cv, "grid", None) is not None:
+            cv.grid.visible = False
+
+        # Functional zones
+        cv.addPrimitive(RectangleData(id="zone_a", name="备货区 A", pos=(1.75, 2.50), size=(6.00, 3.60), style=StyleData(borderColor=rgba_from_hex("#2372EA"), borderWidth=2.0, fillColor=rgba_from_hex("#468CFF", 0.18), filled=True)), layer_id="zones", record_history=False)
+        cv.addPrimitive(RectangleData(id="zone_review", name="复核区", pos=(14.25, 4.00), size=(6.00, 2.625), style=StyleData(borderColor=rgba_from_hex("#D58924"), borderWidth=2.0, fillColor=rgba_from_hex("#F6AC38", 0.15), filled=True)), layer_id="zones", record_history=False)
+        cv.addPrimitive(RectangleData(id="zone_charge", name="充电区", pos=(14.25, 1.125), size=(6.00, 1.875), style=StyleData(borderColor=rgba_from_hex("#169674"), borderWidth=2.0, fillColor=rgba_from_hex("#45C79B", 0.14), filled=True)), layer_id="zones", record_history=False)
+
+        # Stations (real PointData + map extensions)
+        for sid, name, px, py in (
+            ("st_a01", "A01", 250, 314),
+            ("st_a02", "A02", 500, 314),
+            ("st_a03", "A03", 750, 314),
+            ("st_b01", "B01", 500, 500),
+            ("st_b02", "B02", 500, 616),
+        ):
+            wx, wy = _to_world(px, py)
+            cv.addStation(wx, wy, name=name, station_id=sid, layer_id="stations")
+
+        # Bound paths (real LineData + RelationRecord 'path_endpoints')
+        for pid, a, b in (
+            ("p_1", "st_a01", "st_a02"),
+            ("p_2", "st_a02", "st_a03"),
+            ("p_3", "st_a02", "st_b01"),
+            ("p_4", "st_b01", "st_b02"),
+        ):
+            cv.addPath(a, b, path_id=pid, layer_id="paths")
+
+        cv.document.clear_history()
+        self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
+        cv.selection_manager.setSelection(["zone_a"])
+        self.fit_view()
+        self.overlay.update()
+
+    def reset_demo_scene(self):
+        self._load_demo_scene()
+        self.engSwitch.setChecked(True)
+        self.agvSwitch.setChecked(True)
+        self.show_toast("已恢复演示场景")
+        self.refresh_ui()
+
+    # -------------------- actions & history --------------------
+
+    def set_tool(self, tool: str):
+        if self.color_popover.is_open:
+            self.color_popover.cancel()
+        target = next((m for tid, _, _, m, _ in _TOOL_SPECS if tid == tool), InteractionMode.MOVE)
+        self.drawingWidget.setInteractionMode(target)
+        self._pending_conflict = None
+        self.conflictOpt1Btn.hide()
+        self.conflictOpt2Btn.hide()
+        self.refresh_ui()
+
+    def current_tool(self) -> str:
+        mode = self.drawingWidget.getInteractionMode()
+        return _MODE_TO_TOOL.get(mode, "select")
+
+    def undo(self) -> bool:
+        if self.color_popover.is_open:
+            self.color_popover.cancel()
+            return True
+        if self.drawingWidget.canvas and self.drawingWidget.canvas.interaction_manager.isBusy():
+            self.drawingWidget.canvas.interaction_manager.cancelCurrentOperation()
+            return True
+        ok = self.drawingWidget.undo()
+        self.refresh_ui()
+        self.overlay.update()
+        return ok
+
+    def redo(self) -> bool:
+        ok = self.drawingWidget.redo()
+        self.refresh_ui()
+        self.overlay.update()
+        return ok
+
+    def clear_selection(self):
+        self.drawingWidget.clearSelection()
+        self.refresh_ui()
+        self.overlay.update()
+
+    def delete_selected(self, cascade: bool = False) -> bool:
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if not ids:
+            return False
+        removed = self.drawingWidget.removePrimitives(ids, cascade=cascade)
+        self.refresh_ui()
+        self.overlay.update()
+        return removed > 0
+
+    def select_layer(self, layer_id: str):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        lyr = cv.layer_manager.getLayer(layer_id)
+        if lyr is None or not lyr.visible or lyr.locked or layer_id == "basemap":
+            self.show_toast("该层已锁定或隐藏")
+            return
+        ids = [p.id for p in lyr.getAllPrimitives() if p.data.visible and not p.data.locked]
+        self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
+        cv.selection_manager.setSelection(ids)
+        self.refresh_ui()
+
+    def toggle_layer_visible(self, layer_id: str):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        lyr = cv.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return
+        self.drawingWidget.setLayerVisible(layer_id, not lyr.visible)
+        self.refresh_ui()
+        self.overlay.update()
+
+    def toggle_layer_locked(self, layer_id: str):
+        if layer_id == "basemap":
+            return
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        lyr = cv.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return
+        self.drawingWidget.setLayerLocked(layer_id, not lyr.locked)
+        self.refresh_ui()
+        self.overlay.update()
+
+    def fit_view(self):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None:
+            return
+        cv.view.camera.rect = (-1.5, -1.5, 25.0, 18.0)
+        if cv.canvas:
+            cv.canvas.update()
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _zoom_by(self, factor: float):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None:
+            return
+        r = cv.view.camera.rect
+        cx, cy = r.left + r.width * 0.5, r.bottom + r.height * 0.5
+        nw, nh = max(1.0, r.width / factor), max(1.0, r.height / factor)
+        cv.view.camera.rect = (cx - nw * 0.5, cy - nh * 0.5, nw, nh)
+        if cv.canvas:
+            cv.canvas.update()
+        self.refresh_ui()
+        self.overlay.update()
+
+    # -------------------- property & style editing (single command, no-op skip) --------------------
+
+    def _on_geom_edited(self, key: str, value: float):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if len(ids) != 1 or self.drawingWidget.canvas is None:
+            return
+        pid = ids[0]
+        snap = self.drawingWidget.getPrimitiveSnapshot(pid)
+        if not isinstance(snap, RectangleData):
+            return
+        val_m = convert_length(value, self.display_unit, self.document.unit)
+        x, y = snap.pos
+        w, h = snap.size
+        if key == "x" and abs(val_m - x) <= 1e-6:
+            return
+        if key == "y" and abs(val_m - y) <= 1e-6:
+            return
+        if key == "w" and (val_m <= 0.01 or abs(val_m - w) <= 1e-6):
+            return
+        if key == "h" and (val_m <= 0.01 or abs(val_m - h) <= 1e-6):
+            return
+        new_pos = (val_m if key == "x" else x, val_m if key == "y" else y)
+        new_size = (val_m if key == "w" else w, val_m if key == "h" else h)
+        self.drawingWidget.updatePrimitive(pid, pos=new_pos, size=new_size)
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _on_stroke_width_committed(self):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if not ids:
+            return
+        new_w = float(self.strokeWidthSpin.value())
+        # Skip no-op (no undo entry when unchanged)
+        changed = False
+        for pid in ids:
+            snap = self.drawingWidget.getPrimitiveSnapshot(pid)
+            if snap is None:
+                continue
+            cur = snap.style.lineWidth if snap.type_name in ("line", "bezier", "arc") else snap.style.borderWidth
+            if abs(cur - new_w) > 1e-6:
+                changed = True
+                break
+        if not changed:
+            return
+        self.drawingWidget.applyCommonStyleChanges({"strokeWidth": new_w})
+        self.refresh_ui()
+
+    def _on_alpha_spin_committed(self):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if not ids:
+            return
+        new_a = max(0.0, min(1.0, float(self.alphaSpin.value()) / 100.0))
+        first = self.drawingWidget.getPrimitiveSnapshot(ids[0])
+        if first is None or abs(first.style.fillColor[3] - new_a) <= 1e-4:
+            return
+        r, g, b, _ = first.style.fillColor
+        self.drawingWidget.applyCommonStyleChanges({"fillColor": (r, g, b, new_a)})
+        self.refresh_ui()
+
+    def _on_opacity_slider_pressed(self):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        self._opacity_drag_backup = {}
+        for pid in ids:
+            snap = self.drawingWidget.getPrimitiveSnapshot(pid)
+            if snap is not None:
+                self._opacity_drag_backup[pid] = snap.style.copy()
+
+    def _on_opacity_slider_preview(self, value: int):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if not ids:
+            return
+        alpha = value / 100.0
+        # Live visual-only preview (does NOT mutate document or push undo stack!)
+        for pid in ids:
+            prim = cv.getPrimitive(pid)
+            if prim is None or prim.visual is None:
+                continue
+            st = prim.data.style.copy()
+            r, g, b, _ = st.fillColor
+            st.fillColor = (r, g, b, alpha)
+            tmp = clone_primitive_snapshot(prim.data)
+            tmp.style = st
+            try:
+                prim.visual.update_data(**style_to_visual_kwargs(tmp))
+            except Exception:
+                pass
+        if cv.canvas:
+            cv.canvas.update()
+        self.alphaSpin.blockSignals(True)
+        self.alphaSpin.setValue(float(value))
+        self.alphaSpin.blockSignals(False)
+
+    def _on_opacity_slider_released(self):
+        backup = self._opacity_drag_backup
+        self._opacity_drag_backup = None
+        if not backup:
+            return
+        alpha = self.opacitySlider.value() / 100.0
+        changed = any(abs(st.fillColor[3] - alpha) > 1e-4 for st in backup.values())
+        if not changed:
+            return
+        # Restore backup visual state cleanly then commit ONE undoable command
+        first = next(iter(backup.values()))
+        r, g, b, _ = first.fillColor
+        self.drawingWidget.applyCommonStyleChanges({"fillColor": (r, g, b, alpha)})
+        self.refresh_ui()
+
+    def _close_popover_if_open(self) -> bool:
+        if self.color_popover.is_open:
+            self.color_popover.cancel()
+            return True
+        return False
+
+    def _open_color_popover(self, field_key: str):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if not ids:
+            return
+        self._color_edit_backup = (field_key, {})
+        for pid in ids:
+            snap = self.drawingWidget.getPrimitiveSnapshot(pid)
+            if snap is not None:
+                self._color_edit_backup[1][pid] = snap.style.copy()
+        first = next(iter(self._color_edit_backup[1].values()))
+        is_line = self.drawingWidget.getPrimitiveSnapshot(ids[0]).type_name in ("line", "bezier", "arc")
+        rgba = first.fillColor if field_key == "fillColor" else (first.lineColor if is_line else first.borderColor)
+        anchor = self.fillSwatch if field_key == "fillColor" else self.strokeSwatch
+        self.color_popover.openFor(
+            "填充颜色" if field_key == "fillColor" else "描边颜色",
+            rgba,
+            enable_alpha=(field_key == "fillColor"),
+            anchor=anchor,
+        )
+
+    def _on_color_preview(self, rgba: tuple):
+        if not self._color_edit_backup or self.drawingWidget.canvas is None:
+            return
+        field_key, backups = self._color_edit_backup
+        for pid in backups:
+            prim = self.drawingWidget.canvas.getPrimitive(pid)
+            if prim is None or prim.visual is None:
+                continue
+            tmp = clone_primitive_snapshot(prim.data)
+            if field_key == "fillColor":
+                tmp.style.fillColor = tuple(rgba)
+            elif tmp.type_name in ("line", "bezier", "arc"):
+                tmp.style.lineColor = tuple(rgba)
+            else:
+                tmp.style.borderColor = tuple(rgba)
+            try:
+                prim.visual.update_data(**style_to_visual_kwargs(tmp))
+            except Exception:
+                pass
+        if self.drawingWidget.canvas.canvas:
+            self.drawingWidget.canvas.canvas.update()
+
+    def _on_color_commit(self, rgba: tuple):
+        if not self._color_edit_backup:
+            return
+        field_key, backups = self._color_edit_backup
+        self._color_edit_backup = None
+        # Check if actually changed (unchanged OK commits zero history, preserves original alpha!)
+        changed = False
+        for pid, orig in backups.items():
+            snap = self.drawingWidget.getPrimitiveSnapshot(pid)
+            if snap is None:
+                continue
+            cur = orig.fillColor if field_key == "fillColor" else (orig.lineColor if snap.type_name in ("line", "bezier", "arc") else orig.borderColor)
+            if any(abs(a - b) > 1e-6 for a, b in zip(cur, rgba)):
+                changed = True
+                break
+        if changed:
+            self.drawingWidget.applyCommonStyleChanges({field_key: tuple(rgba)})
+        else:
+            self._restore_backup_visuals(backups)
+        self.refresh_ui()
+
+    def _on_color_cancel(self):
+        if not self._color_edit_backup:
+            return
+        _, backups = self._color_edit_backup
+        self._color_edit_backup = None
+        self._restore_backup_visuals(backups)
+        self.refresh_ui()
+
+    def _restore_backup_visuals(self, backups: Dict[str, StyleData]):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        for pid, st in backups.items():
+            prim = cv.getPrimitive(pid)
+            if prim is not None and prim.visual is not None:
+                tmp = clone_primitive_snapshot(prim.data)
+                tmp.style = st.copy()
+                try:
+                    prim.visual.update_data(**style_to_visual_kwargs(tmp))
+                except Exception:
+                    pass
+        if cv.canvas:
+            cv.canvas.update()
+
+    # -------------------- engineering input bar & conflicts --------------------
+
+    def _on_eng_input_apply(self):
+        tool = self.current_tool()
+        unit = self.engUnitCombo.currentText()
+        try:
+            if tool == "rect":
+                # Anchor at last cursor position if inside view, otherwise viewport center
+                cv = self.drawingWidget.canvas
+                if self._last_cursor_world is not None:
+                    anchor = self._last_cursor_world
+                elif cv is not None and cv.view is not None:
+                    r = cv.view.camera.rect
+                    anchor = (r.left + r.width * 0.5, r.bottom + r.height * 0.5)
+                else:
+                    anchor = (0.0, 0.0)
+                rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
+                if rid:
+                    self.drawingWidget.selectPrimitive(rid, append=False)
+                self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建精确矩形")
+                self._record_event("added", f"精确矩形 {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
+            elif tool == "path":
+                length_val = float(self.engEdit1.text())
+                angle_val = float(self.engEdit2.text())
+                length_mm = convert_length(length_val, unit, "mm")
+                self.drawingWidget.setPathConstraints(length_mm, angle_val)
+                if self.drawingWidget.canvas:
+                    res = self.drawingWidget.canvas.interaction_manager.confirmPathWithConstraint()
+                    if res.get("created"):
+                        self.show_toast("已创建定长路径")
+                        self.conflictOpt1Btn.hide()
+                        self.conflictOpt2Btn.hide()
+        except ValueError as exc:
+            self.show_toast(f"输入无效: {exc}")
+        self.refresh_ui()
+
+    def _on_constraint_conflict(self, conflict):
+        self._pending_conflict = conflict
+        self._record_event("conflict", "; ".join(i.message for i in conflict.issues))
+        if conflict.issues:
+            iss = conflict.issues[0]
+            self.show_toast(iss.message)
+            if len(iss.options) >= 2:
+                self.conflictOpt1Btn.setText(iss.options[0])
+                self.conflictOpt2Btn.setText(iss.options[1])
+                self.conflictOpt1Btn.show()
+                self.conflictOpt2Btn.show()
+
+    def _resolve_conflict(self, idx: int):
+        conflict = self._pending_conflict
+        self._pending_conflict = None
+        self.conflictOpt1Btn.hide()
+        self.conflictOpt2Btn.hide()
+        if not conflict or not conflict.issues:
+            return
+        iss = conflict.issues[0]
+        if idx == 0 and iss.metadata.get("actual_length_m") is not None and self.drawingWidget.canvas:
+            self.drawingWidget.canvas.interaction_manager.confirmPathWithConstraint(
+                override_length_m=float(iss.metadata["actual_length_m"])
+            )
+            self.show_toast(f"已采用实际距离 {float(iss.metadata['actual_length_m']):.2f} m 创建路径")
+            self._record_event("conflict_resolved", f"采用实际距离 {float(iss.metadata['actual_length_m']):.2f} m")
+        elif idx == 1:
+            self.show_toast("已保留约束长度，请重新选择终点")
+            self._record_event("conflict_resolved", "保留约束长度并等待重新选点")
+        self.refresh_ui()
+
+    def _on_delete_blocked(self, issues):
+        self._record_event("blocked", "; ".join(i.message for i in issues))
+        if issues:
+            self.show_toast(issues[0].message)
+
+    # -------------------- toggles & object list --------------------
+
+    def _on_unit_changed(self, unit: str):
+        self.display_unit = unit
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _on_eng_toggled(self, checked: bool):
+        self.flag_eng = bool(checked)
+        self.drawingWidget.setEngineeringEnabled(self.flag_eng)
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _on_agv_toggled(self, checked: bool):
+        self.flag_agv = bool(checked)
+        self.drawingWidget.setMapEnabled(self.flag_agv)
+        if not self.flag_agv and self.current_tool() in ("station", "path"):
+            self.set_tool("select")
+        self.drawingWidget.setLayerVisible("stations", self.flag_agv)
+        self.drawingWidget.setLayerVisible("paths", self.flag_agv)
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _on_snap_toggled(self, checked: bool):
+        self.drawingWidget.setSnapEnabled(checked)
+
+    def _on_grid_toggled(self, checked: bool):
+        self.show_dot_grid = bool(checked)
+        self.overlay.update()
+
+    def _on_ortho_toggled(self, checked: bool):
+        self.drawingWidget.setOrthoEnabled(checked)
+
+    def _on_object_list_clicked(self, item: QListWidgetItem):
+        eid = item.data(Qt.UserRole)
+        cv = self.drawingWidget.canvas
+        if not eid or cv is None:
+            return
+        ent = cv.document.entities.get(eid)
+        if ent is None:
+            return
+        lyr = cv.layer_manager.getLayer(ent.layer_id)
+        if lyr is None or not lyr.visible or not ent.data.visible:
+            self.show_toast(f"对象 {ent.data.name} 当前已隐藏（仅可在列表定位）")
+            return
+        if lyr.locked or ent.data.locked:
+            self.show_toast(f"对象 {ent.data.name} 位于锁定图层（只读）")
+            return
+        cv.selection_manager.setSelection([eid])
+        self.refresh_ui()
+
+    # -------------------- SVG export (full basemap + path arrows!) --------------------
+
+    def export_svg_string(self) -> str:
+        cv = self.drawingWidget.canvas
+        doc = cv.document if cv else self.document
+        W, H = 1000, 740
+        sx = lambda wx: _ORIGIN_X + wx * _PX_PER_METER
+        sy = lambda wy: _ORIGIN_Y - wy * _PX_PER_METER
+        parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">']
+        parts.append(
+            '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
+            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker></defs>'
+        )
+        parts.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f8fafc"/>')
+        bm_lyr = doc.layers.get("basemap")
+        if bm_lyr is not None and bm_lyr.visible:
+            parts.append('<rect x="60" y="68" width="880" height="602" fill="#ffffff" stroke="#8392a6" stroke-width="4"/>')
+            # Structural pillars
+            for px_m in (0.0, 8.0, 14.0, 22.0):
+                for py_m in (0.0, 15.05):
+                    parts.append(f'<rect x="{sx(px_m)-5:.1f}" y="{sy(py_m)-5:.1f}" width="10" height="10" fill="#7d8da1"/>')
+            # Door swing arcs
+            parts.append('<path d="M395 670 V590 M605 670 V590 M395 590 A80 80 0 0 1 475 670 M605 590 A80 80 0 0 0 525 670" fill="none" stroke="#acb9cb" stroke-width="1.4"/>')
+            # Racks
+            for j in range(3):
+                rx_m = 1.65 + j * 6.575
+                for k in range(2):
+                    ry_m = 12.3 - k * 1.375
+                    parts.append(f'<rect x="{sx(rx_m):.1f}" y="{sy(ry_m+1.075):.1f}" width="{5.525*_PX_PER_METER:.1f}" height="{1.075*_PX_PER_METER:.1f}" fill="#ecf1f7" stroke="#9eadbf"/>')
+        for ent in doc.ordered_entities(include_hidden=False):
+            if ent.layer_id == "basemap":
+                continue
+            lyr = doc.layers.get(ent.layer_id)
+            if lyr is None or not lyr.visible:
+                continue
+            d = ent.data
+            if isinstance(d, RectangleData):
+                sc = rgba_to_hex(d.style.borderColor)
+                fc = rgba_to_hex(d.style.fillColor)
+                parts.append(
+                    f'<rect x="{sx(d.pos[0]):.2f}" y="{sy(d.pos[1]+d.size[1]):.2f}" width="{d.size[0]*_PX_PER_METER:.2f}" '
+                    f'height="{d.size[1]*_PX_PER_METER:.2f}" stroke="{sc}" stroke-width="{d.style.borderWidth}" fill="{fc}" fill-opacity="{d.style.fillColor[3]:.3f}"/>'
+                )
+            elif isinstance(d, CircleData):
+                r = d.radius if isinstance(d.radius, tuple) else (d.radius, d.radius)
+                parts.append(
+                    f'<ellipse cx="{sx(d.center[0]):.2f}" cy="{sy(d.center[1]):.2f}" rx="{r[0]*_PX_PER_METER:.2f}" ry="{r[1]*_PX_PER_METER:.2f}" '
+                    f'stroke="{rgba_to_hex(d.style.borderColor)}" stroke-width="{d.style.borderWidth}" fill="{rgba_to_hex(d.style.fillColor)}" fill-opacity="{d.style.fillColor[3]:.3f}"/>'
+                )
+            elif ent.kind == "station" and isinstance(d, PointData):
+                parts.append(
+                    f'<circle cx="{sx(d.x):.2f}" cy="{sy(d.y):.2f}" r="12" fill="#ffffff" stroke="{rgba_to_hex(d.style.fillColor)}" stroke-width="3"/>'
+                    f'<text x="{sx(d.x):.2f}" y="{sy(d.y)-18:.2f}" text-anchor="middle" font-size="13" fill="#126961">{html.escape(d.name)}</text>'
+                )
+            elif ent.kind == "path" and isinstance(d, LineData) and len(d.points) >= 2:
+                parts.append(
+                    f'<line x1="{sx(d.points[0][0]):.2f}" y1="{sy(d.points[0][1]):.2f}" x2="{sx(d.points[-1][0]):.2f}" y2="{sy(d.points[-1][1]):.2f}" '
+                    f'stroke="{rgba_to_hex(d.style.lineColor)}" stroke-width="{d.style.lineWidth}" marker-end="url(#arrow)"/>'
+                )
+            elif isinstance(d, LineData):
+                pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in d.points)
+                parts.append(f'<polyline points="{pstr}" fill="none" stroke="{rgba_to_hex(d.style.lineColor)}" stroke-width="{d.style.lineWidth}"/>')
+            elif isinstance(d, PolygonData):
+                pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in d.vertices)
+                parts.append(f'<polygon points="{pstr}" fill="{rgba_to_hex(d.style.fillColor)}" fill-opacity="{d.style.fillColor[3]:.3f}" stroke="{rgba_to_hex(d.style.borderColor)}" stroke-width="{d.style.borderWidth}"/>')
+        parts.append("</svg>")
+        return "\n".join(parts)
+
+    def _on_export_svg_clicked(self):
+        path, _ = QFileDialog.getSaveFileName(self, "导出 SVG", "warehouse_layout.svg", "SVG (*.svg)")
+        if not path:
+            return
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(self.export_svg_string())
+        self.show_toast("已导出 SVG")
+
+    # -------------------- signals, logging, overlays, theme --------------------
+
+    def _on_selection_changed(self, ids: List[str]):
+        self._record_event("selection", f"选中 {len(ids)} 项: {ids}")
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _on_changeset_committed(self, cs):
+        self._record_event("commit", f"rev={cs.revision} {cs.source} {cs.label}")
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _on_canvas_mouse_moved(self, _screen, world):
+        wx, wy = float(world[0]), float(world[1])
+        self._last_cursor_world = (wx, wy)
+        dx = convert_length(wx, self.document.unit, self.display_unit)
+        dy = convert_length(wy, self.document.unit, self.display_unit)
+        self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
+        self.overlay.update()
+
+    def _record_event(self, key: str, msg: str):
+        if key in self._signal_counts:
+            self._signal_counts[key] += 1
+        cv = self.drawingWidget.canvas
+        rev = cv.document.revision if cv else 0
+        gesture = cv.interaction_manager.gesture_state if cv else "idle"
+        line = f"[rev {rev} | {self.current_tool()}/{gesture}] {msg}"
+        self._log_lines.append(line)
+        if len(self._log_lines) > 120:
+            self._log_lines = self._log_lines[-120:]
+        if self.logToggleBtn.isChecked() or self.logPanel.isVisible():
+            self.logText.setPlainText("\n".join(self._log_lines))
+        self.logStatsLabel.setText(
+            f"add={self._signal_counts['added']} rem={self._signal_counts['removed']} sel={self._signal_counts['selection']} conflict={self._signal_counts['conflict']}"
+        )
+
+    def _copy_log(self):
+        QApplication.clipboard().setText("\n".join(self._log_lines))
+        self.show_toast("已复制交互记录")
+
+    def show_toast(self, message: str):
+        self.noticeLabel.setText(message)
+        self.noticeLabel.adjustSize()
+        self.noticeLabel.setFixedHeight(32)
+        self.noticeLabel.setFixedWidth(max(180, self.noticeLabel.width() + 28))
+        self._position_overlays()
+        self.noticeLabel.show()
+        self.noticeLabel.raise_()
+        self._notice_timer.start(2200)
+
+    def _position_overlays(self):
+        cw, ch = self.canvasStage.width(), self.canvasStage.height()
+        self.overlay.setGeometry(0, 0, cw, ch)
+        self.overlay.raise_()
+        self.zoomBar.adjustSize()
+        self.zoomBar.move(max(12, cw - self.zoomBar.width() - 18), max(12, ch - self.zoomBar.height() - 16))
+        self.zoomBar.raise_()
+        if self.noticeLabel.isVisible():
+            self.noticeLabel.move(max(12, (cw - self.noticeLabel.width()) // 2), max(12, ch - self.noticeLabel.height() - 22))
+            self.noticeLabel.raise_()
+
+    def eventFilter(self, obj, event):
+        if obj is self.canvasStage and event.type() == QEvent.Resize:
+            self._position_overlays()
+        return super().eventFilter(obj, event)
+
+    def refresh_ui(self):
+        cv = self.drawingWidget.canvas
+        tool = self.current_tool()
+        for tid, btn in self.toolButtons.items():
+            btn.setChecked(tid == tool)
+        for w in self.agvToolWidgets:
+            w.setVisible(self.flag_agv)
+
+        # Engineering input bar visible when drawing rect/path with eng enabled
+        show_input = self.flag_eng and tool in ("rect", "path")
+        self.engInputBar.setVisible(show_input)
+        if tool == "rect":
+            self.engInputTitle.setText("精确矩形")
+            self.engEdit1Label.setText("宽"); self.engEdit2Label.setText("高")
+            self.engApplyBtn.setText("创建")
+        elif tool == "path":
+            self.engInputTitle.setText("路径定长/角")
+            self.engEdit1Label.setText("长"); self.engEdit2Label.setText("角(°)")
+            self.engApplyBtn.setText("确认终点")
+
+        self.undoBtn.setEnabled(self.drawingWidget.canUndo())
+        self.redoBtn.setEnabled(self.drawingWidget.canRedo())
+        self.modeStatusLabel.setText(next((lbl for tid, lbl, _, _, _ in _TOOL_SPECS if tid == tool), tool))
+        self.hintStatusLabel.setText(_TOOL_HINTS.get(tool, ""))
+
+        if cv is not None and cv.view is not None:
+            pct = int(round((25.0 / max(1e-3, cv.view.camera.rect.width)) * 100))
+            self.zoomLabelBtn.setText(f"{pct}%")
+
+        # Contextual properties
+        sel_ids = self.drawingWidget.getSelectedPrimitives()
+        self.deleteBtn.setVisible(bool(sel_ids))
+        self.clearSelBtn.setVisible(bool(sel_ids))
+        if not sel_ids or cv is None:
+            self.identityTitle.setText("未选择对象")
+            self.identityBadge.setText("画布")
+            self.geomGroup.hide()
+            self.connLabel.hide()
+            self.styleGroup.hide()
+        elif len(sel_ids) > 1:
+            prims = [cv.getPrimitive(pid) for pid in sel_ids if cv.getPrimitive(pid) is not None]
+            summary = summarize_selection_styles(prims)
+            self.identityTitle.setText(f"已选 {len(prims)} 个对象")
+            self.identityBadge.setText("多选")
+            self.geomGroup.hide()
+            self.connLabel.hide()
+            self.styleGroup.show()
+            sc = summary.get("strokeColor")
+            self.strokeSwatch.setColorState(sc if sc not in (None, MIXED_VALUE) else (0.5, 0.5, 0.5, 1.0), mixed=(sc is MIXED_VALUE), dark=self.is_dark)
+            fc = summary.get("fillColor")
+            has_fill = fc is not None
+            self.fillRow.setVisible(has_fill)
+            self.opacitySliderRow.setVisible(has_fill)
+            if has_fill:
+                self.fillSwatch.setColorState(fc if fc is not MIXED_VALUE else (0.5, 0.5, 0.5, 0.5), mixed=(fc is MIXED_VALUE), dark=self.is_dark)
+        else:
+            ent = cv.document.entities.get(sel_ids[0])
+            if ent is not None:
+                d = ent.data
+                self.identityTitle.setText(d.name)
+                self.identityBadge.setText(_KIND_LABELS.get(ent.kind, _KIND_LABELS.get(d.type_name, ent.kind)))
+                self.styleGroup.show()
+                is_line = d.type_name in ("line", "bezier", "arc")
+                self.strokeSwatch.setColorState(d.style.lineColor if is_line else d.style.borderColor, mixed=False, dark=self.is_dark)
+                self.strokeWidthSpin.blockSignals(True)
+                self.strokeWidthSpin.setValue(d.style.lineWidth if is_line else d.style.borderWidth)
+                self.strokeWidthSpin.blockSignals(False)
+                has_fill = d.type_name in ("rectangle", "circle", "polygon")
+                self.fillRow.setVisible(has_fill)
+                self.opacitySliderRow.setVisible(has_fill)
+                if has_fill:
+                    self.fillSwatch.setColorState(d.style.fillColor, mixed=False, dark=self.is_dark)
+                    pct = int(round(d.style.fillColor[3] * 100))
+                    self.alphaSpin.blockSignals(True); self.alphaSpin.setValue(float(pct)); self.alphaSpin.blockSignals(False)
+                    self.opacitySlider.blockSignals(True); self.opacitySlider.setValue(pct); self.opacitySlider.blockSignals(False)
+                if isinstance(d, RectangleData):
+                    self.geomGroup.show()
+                    for sp, v in ((self.spinX, d.pos[0]), (self.spinY, d.pos[1]), (self.spinW, d.size[0]), (self.spinH, d.size[1])):
+                        dv = convert_length(v, cv.document.unit, self.display_unit)
+                        sp.blockSignals(True)
+                        sp.setSuffix(f" {self.display_unit}")
+                        sp.setValue(dv)
+                        sp.blockSignals(False)
+                    self.connLabel.hide()
+                elif ent.kind == "path":
+                    self.geomGroup.hide()
+                    rel = cv.document.relations.get(f"rel:{ent.id}")
+                    if rel is not None:
+                        src = cv.document.entities.get(rel.source_id)
+                        dst = cv.document.entities.get(rel.target_id or "")
+                        lm = float(rel.metadata.get("lengthM", 0.0))
+                        self.connLabel.setText(f"起点 {src.data.name if src else rel.source_id} → 终点 {dst.data.name if dst else rel.target_id}\n长度 {format_length(lm, 'm', self.display_unit)}")
+                        self.connLabel.show()
+                else:
+                    self.geomGroup.hide()
+                    self.connLabel.hide()
+
+        # Layer rows
+        lock_color = "#9aa6b5" if self.is_dark else "#627185"
+        for lid, (row, cntLbl, eyeBtn, lockBtn) in self.layerRows.items():
+            if lid in ("stations", "paths"):
+                row.setVisible(self.flag_agv)
+            lyr = cv.layer_manager.getLayer(lid) if cv else None
+            if lyr is not None:
+                if lid != "basemap":
+                    cntLbl.setText(str(len(lyr)))
+                eyeBtn.setIcon(FluentIcon.VIEW if lyr.visible else FluentIcon.HIDE)
+                lockBtn.setIcon(_make_lock_icon(lyr.locked, lock_color))
+
+        # Object list (includes hidden/locked entities for locate!)
+        self.objectList.blockSignals(True)
+        self.objectList.clear()
+        if cv is not None:
+            for ent in cv.document.ordered_entities(include_hidden=True):
+                if ent.layer_id == "basemap":
+                    continue
+                lyr = cv.layer_manager.getLayer(ent.layer_id)
+                flags = []
+                if lyr is None or not lyr.visible or not ent.data.visible:
+                    flags.append("隐藏")
+                if (lyr is not None and lyr.locked) or ent.data.locked:
+                    flags.append("锁定")
+                suffix = f" ({'/'.join(flags)})" if flags else ""
+                kind_lbl = _KIND_LABELS.get(ent.kind, _KIND_LABELS.get(ent.data.type_name, ent.kind))
+                it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{suffix}")
+                it.setData(Qt.UserRole, ent.id)
+                self.objectList.addItem(it)
+                if ent.id in sel_ids:
+                    it.setSelected(True)
+        self.objectList.blockSignals(False)
+
+        self._position_overlays()
+
+    def _on_theme_changed(self):
+        self.is_dark = isDarkTheme()
+        self._apply_theme()
+        self.refresh_ui()
+        self.overlay.update()
+
+    def _apply_theme(self):
+        pal = _theme_palette(self.is_dark)
+        self.setStyleSheet(
+            f"DrawingViewWorkbench {{ background: {pal['bg']}; color: {pal['ink']}; }}"
+            f"QFrame {{ background: {pal['panel']}; color: {pal['ink']}; }}"
+            f"QListWidget {{ background: {pal['input_bg']}; color: {pal['ink']}; border: 1px solid {pal['border']}; border-radius: 6px; }}"
+            f"QPlainTextEdit {{ background: {pal['input_bg']}; color: {pal['ink']}; border: 1px solid {pal['border']}; border-radius: 6px; font-family: Consolas, monospace; font-size: 11px; }}"
+        )
+        self.header.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
+        self.toolRail.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-right: 1px solid {pal['border']}; }}")
+        self.sidePanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-left: 1px solid {pal['border']}; }}")
+        self.propsSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
+        self.layersSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
+        self.objectTreeSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border: 0; }}")
+        self.engInputBar.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
+        self.logPanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-top: 1px solid {pal['border']}; }}")
+        self.footer.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-top: 1px solid {pal['border']}; }}")
+        self.zoomBar.setStyleSheet(f"QFrame {{ background: {pal['float_bg']}; border: 1px solid {pal['border']}; border-radius: 8px; }}")
+        self.noticeLabel.setStyleSheet(f"QLabel {{ background: {pal['notice_bg']}; color: #ffffff; border-radius: 7px; padding: 4px 14px; font-size: 12px; }}")
+        self.drawingWidget.set_theme(self.is_dark)
+        # Update basemap architectural layer fill/stroke for Light/Dark without touching user objects!
+        cv = self.drawingWidget.canvas
+        if cv is not None and cv.batch_renderer is not None and "bm_walls" in cv.document.entities:
+            bm_updates = {}
+            bm_walls = cv.document.entities["bm_walls"].data
+            bm_walls.style.borderColor = rgba_from_hex(pal["wall"])
+            bm_walls.style.fillColor = rgba_from_hex(pal["floor_fill"], 0.88 if self.is_dark else 0.72)
+            bm_updates["bm_walls"] = bm_walls
+            for j in range(3):
+                for k in range(2):
+                    rk = f"bm_rack_{j}_{k}"
+                    if rk in cv.document.entities:
+                        rd = cv.document.entities[rk].data
+                        rd.style.borderColor = rgba_from_hex(pal["rack_line"])
+                        rd.style.fillColor = rgba_from_hex(pal["rack_fill"], 0.85)
+                        bm_updates[rk] = rd
+            for idx in (0, 1):
+                ak = f"bm_aisle_h{idx}"
+                if ak in cv.document.entities:
+                    ad = cv.document.entities[ak].data
+                    ad.style.lineColor = rgba_from_hex(pal["aisle"])
+                    bm_updates[ak] = ad
+            cv.batch_renderer.batch_update_drag_preview(bm_updates)
+            if cv.canvas:
+                cv.canvas.update()
+        for btn in self.toolButtons.values():
+            btn.setDark(self.is_dark)
+        self.helpBtn.setDark(self.is_dark)
+        self.color_popover.applyTheme(self.is_dark)
+
+    def keyPressEvent(self, event):
+        focus = QApplication.focusWidget()
+        if isinstance(focus, (QLineEdit, QDoubleSpinBox, QPlainTextEdit)):
+            super().keyPressEvent(event)
+            return
+        if event.modifiers() & Qt.ControlModifier:
+            if event.key() == Qt.Key_Z:
+                self.redo() if (event.modifiers() & Qt.ShiftModifier) else self.undo()
+                event.accept()
+                return
+            if event.key() == Qt.Key_Y:
+                self.redo()
+                event.accept()
+                return
+        if event.modifiers() == Qt.NoModifier:
+            key_text = (event.text() or "").upper()
+            for tid, _lbl, shortcut, _mode, _icon in _TOOL_SPECS:
+                if shortcut and key_text == shortcut:
+                    if tid in ("station", "path") and not self.flag_agv:
+                        return
+                    self.set_tool(tid)
+                    event.accept()
+                    return
+            if event.key() in (Qt.Key_Delete, Qt.Key_Backspace) and self.current_tool() == "select":
+                if self.drawingWidget.getSelectedPrimitives():
+                    self.delete_selected()
+                    event.accept()
+                    return
+        super().keyPressEvent(event)
+
+    def shutdown(self):
+        """Idempotent cleanup of theme listener, timers, and real Vispy canvas."""
+        if self._is_shutdown:
+            return
+        self._is_shutdown = True
+        try:
+            qconfig.themeChangedFinished.disconnect(self._on_theme_changed)
+        except Exception:
+            pass
+        try:
+            self._notice_timer.stop()
+        except Exception:
+            pass
+        try:
+            self.drawingWidget.shutdown()
+        except Exception:
+            pass

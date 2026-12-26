@@ -1132,6 +1132,25 @@ w3d.auto_range()
 """,
         },
         {
+            "targetKey": "drawing-view-workbench",
+            "displayName": "DrawingView 工作台",
+            "typeId": "drawing",
+            "kind": "composite",
+            "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
+            "aliases": ["二维矢量编辑器工作台", "一号仓库布局工作台"],
+            "keywords": "vispy drawingview workbench agv station path svg 工作台 仓库 站点 路径 工程",
+            "summary": "按 prototype-v1 构建的原生 Fluent 二维绘图工作台，集成选择/绘制、透明度棋盘取色、工程标尺/吸附/正交、站点/路径标注与 SVG 导出。",
+            "module": "qfluentwidgets.components.vispy.drawing.workbench",
+            "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
+            "signature": "DrawingViewWorkbench(parent=None)",
+            "methods": "set_tool(), reset_demo_scene(), export_svg_string(), undo(), redo(), shutdown()",
+            "signals": "内部画布 stateChanged / cursorMoved / toastRequested",
+            "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+
+workbench = DrawingViewWorkbench()
+""",
+        },
+        {
             "targetKey": "drawing-view",
             "displayName": "DrawingView",
             "typeId": "drawing",
