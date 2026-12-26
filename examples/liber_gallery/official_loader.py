@@ -140,7 +140,14 @@ def ensure_official_translators(app: Optional[QApplication] = None) -> bool:
 
 
 def official_logo_icon() -> QIcon:
-    """Return the official Gallery logo icon from QRC resources if available."""
+    """Return the official Gallery logo icon without eagerly importing full resources."""
+    if _RESOURCE_LOADED:
+        return QIcon(":/gallery/images/logo.png")
+    disk_logo = Path(__file__).resolve().parents[1] / "gallery" / "app" / "resource" / "images" / "logo.png"
+    if disk_logo.is_file():
+        icon = QIcon(str(disk_logo))
+        if not icon.isNull():
+            return icon
     try:
         ensure_official_resources()
         return QIcon(":/gallery/images/logo.png")

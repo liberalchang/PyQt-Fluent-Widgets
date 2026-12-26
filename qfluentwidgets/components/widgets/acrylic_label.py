@@ -20,6 +20,9 @@ _blur_impl: Optional[Callable] = None
 _blur_image_impl: Optional[Callable] = None
 _blur_error: Optional[BaseException] = None
 _blur_error_kind: Optional[str] = None  # "missing" | "init_error"
+_prewarm_lock = threading.Lock()
+_prewarm_thread: Optional[threading.Thread] = None
+_prewarm_callbacks: list = []
 
 
 def _spec_available(module_name: str) -> bool:
@@ -110,7 +113,7 @@ def _resolve_blur_backend() -> Tuple[Optional[Callable], Optional[Callable]]:
 def _reset_acrylic_lazy_state_for_tests():
     """Reset cached lazy resolution state (intended for tests only)."""
     global _blur_resolved, _blur_impl, _blur_image_impl, _blur_error, _blur_error_kind
-    global isAcrylicAvailable
+    global _prewarm_thread, _prewarm_callbacks, isAcrylicAvailable
     with _blur_lock:
         _blur_resolved = False
         _blur_impl = None
@@ -118,6 +121,97 @@ def _reset_acrylic_lazy_state_for_tests():
         _blur_error = None
         _blur_error_kind = None
         isAcrylicAvailable = _probe_acrylic_availability()
+    with _prewarm_lock:
+        _prewarm_thread = None
+        _prewarm_callbacks = []
+
+
+def isAcrylicBackendLoaded() -> bool:
+    """Return True if the lazy blur backend has already been resolved and loaded."""
+    return _blur_resolved and (_blur_impl is not None)
+
+
+def prewarmAcrylicBlur(
+    background: bool = False,
+    onFinished: Optional[Callable[[bool], None]] = None,
+) -> bool:
+    """Optionally prewarm the lazy gaussian-blur backend (PIL / numpy / scipy).
+
+    Base library import and ``checkAcrylicAvailability()`` remain lightweight and
+    do not load heavy image libraries. Applications that want to avoid paying the
+    first-use import cost during an interactive animation can call this helper
+    explicitly during startup idle time.
+
+    Parameters
+    ----------
+    background: bool
+        When ``False`` (default), resolves synchronously and returns whether the
+        blur backend is available. When ``True``, starts a single coalesced daemon
+        thread and returns ``True`` only if the backend was already ready.
+    onFinished: Callable[[bool], None] | None
+        Optional callback invoked once with the backend availability flag after
+        resolution completes. When ``background=True``, the callback executes on
+        the worker thread; marshal to the GUI thread before touching Qt widgets.
+    """
+    global _prewarm_thread
+
+    if _blur_resolved:
+        available = _blur_impl is not None
+        if onFinished is not None:
+            onFinished(available)
+        return available
+
+    if not background:
+        impl, _ = _resolve_blur_backend()
+        available = impl is not None
+        if onFinished is not None:
+            onFinished(available)
+        return available
+
+    should_start = False
+    worker = None
+    # Use a dedicated lock so background prewarm callers never block behind _blur_lock
+    # while the worker thread is importing PIL / numpy / scipy.
+    with _prewarm_lock:
+        if _blur_resolved:
+            available = _blur_impl is not None
+            already_done = True
+        else:
+            already_done = False
+            if onFinished is not None:
+                _prewarm_callbacks.append(onFinished)
+            if _prewarm_thread is None or not _prewarm_thread.is_alive():
+                should_start = True
+
+                def _run_prewarm():
+                    global _prewarm_thread
+                    impl, _ = _resolve_blur_backend()
+                    avail = impl is not None
+                    with _prewarm_lock:
+                        callbacks = list(_prewarm_callbacks)
+                        _prewarm_callbacks.clear()
+                        _prewarm_thread = None
+                    for cb in callbacks:
+                        try:
+                            cb(avail)
+                        except Exception:
+                            pass
+
+                _prewarm_thread = threading.Thread(
+                    target=_run_prewarm,
+                    name="qfw-acrylic-prewarm",
+                    daemon=True,
+                )
+                worker = _prewarm_thread
+
+    if already_done:
+        if onFinished is not None:
+            onFinished(available)
+        return available
+
+    if should_start and worker is not None:
+        worker.start()
+    return False
 
 
 def getAcrylicLoadError() -> Optional[BaseException]:

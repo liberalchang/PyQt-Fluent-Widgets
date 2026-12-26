@@ -764,5 +764,209 @@ class TestM11GalleryLifecycle(unittest.TestCase):
         self.assertFalse(isValid(win), "LiberGalleryWindow C++ object was not destroyed")
 
 
+class TestM11PrewarmAndRegressionGuards(unittest.TestCase):
+    def test_prewarm_sync_and_idempotent(self):
+        _app()
+        from qfluentwidgets.components.widgets import acrylic_label as al
+        from qfluentwidgets.common import image_utils
+
+        al._reset_acrylic_lazy_state_for_tests()
+        calls = 0
+        orig = image_utils._import_gaussian_backend
+
+        def _counting():
+            nonlocal calls
+            calls += 1
+            return orig()
+
+        cb_results = []
+        try:
+            self.assertFalse(al.isAcrylicBackendLoaded())
+            with mock.patch.object(image_utils, "_import_gaussian_backend", side_effect=_counting):
+                ok1 = al.prewarmAcrylicBlur(background=False, onFinished=cb_results.append)
+                ok2 = al.prewarmAcrylicBlur(background=False, onFinished=cb_results.append)
+            self.assertTrue(ok1)
+            self.assertTrue(ok2)
+            self.assertTrue(al.isAcrylicBackendLoaded())
+            self.assertEqual(calls, 1)
+            self.assertEqual(cb_results, [True, True])
+
+            pm = QPixmap(24, 24)
+            pm.fill(QColor(30, 140, 220))
+            out = al.gaussianBlur(pm, blurRadius=3)
+            self.assertFalse(out.isNull())
+        finally:
+            al._reset_acrylic_lazy_state_for_tests()
+
+    def test_prewarm_background_coalesces_single_init_and_all_callbacks(self):
+        from qfluentwidgets.components.widgets import acrylic_label as al
+        from qfluentwidgets.common import image_utils
+
+        al._reset_acrylic_lazy_state_for_tests()
+        calls = 0
+        lock = threading.Lock()
+        entered = threading.Event()
+        release = threading.Event()
+        orig = image_utils._import_gaussian_backend
+
+        def _slow_init():
+            nonlocal calls
+            with lock:
+                calls += 1
+            entered.set()
+            release.wait(timeout=5)
+            return orig()
+
+        done1 = threading.Event()
+        done2 = threading.Event()
+        results = []
+        try:
+            with mock.patch.object(image_utils, "_import_gaussian_backend", side_effect=_slow_init):
+                r1 = al.prewarmAcrylicBlur(
+                    background=True,
+                    onFinished=lambda ok: (results.append(ok), done1.set()),
+                )
+                self.assertTrue(entered.wait(timeout=5))
+                r2 = al.prewarmAcrylicBlur(
+                    background=True,
+                    onFinished=lambda ok: (results.append(ok), done2.set()),
+                )
+                release.set()
+                self.assertTrue(done1.wait(timeout=10))
+                self.assertTrue(done2.wait(timeout=10))
+            self.assertFalse(r1)
+            self.assertFalse(r2)
+            self.assertEqual(calls, 1)
+            self.assertEqual(results, [True, True])
+            self.assertTrue(al.isAcrylicBackendLoaded())
+        finally:
+            al._reset_acrylic_lazy_state_for_tests()
+
+    def test_prewarm_missing_dependency_degrades_cleanly(self):
+        code = (
+            "import json, sys, warnings\n"
+            "sys.modules['numpy'] = None\n"
+            "sys.modules['PIL'] = None\n"
+            "sys.modules['scipy'] = None\n"
+            "from qfluentwidgets.components.widgets import acrylic_label as al\n"
+            "cb = []\n"
+            "ok = al.prewarmAcrylicBlur(background=False, onFinished=cb.append)\n"
+            "with warnings.catch_warnings(record=True) as w:\n"
+            "    warnings.simplefilter('always')\n"
+            "    avail = al.checkAcrylicAvailability()\n"
+            "    msgs = [str(x.message) for x in w]\n"
+            "print(json.dumps({'ok': ok, 'loaded': al.isAcrylicBackendLoaded(), "
+            "'avail': avail, 'cb': cb, 'msgs': msgs}))\n"
+        )
+        proc = _run_fresh_python(code)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        info = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(info["ok"])
+        self.assertFalse(info["loaded"])
+        self.assertFalse(info["avail"])
+        self.assertEqual(info["cb"], [False])
+        self.assertTrue(any("PySide6-Fluent-Widgets-Liber[full]" in m for m in info["msgs"]), info["msgs"])
+
+    def test_prewarm_init_error_preserves_exception(self):
+        from qfluentwidgets.components.widgets import acrylic_label as al
+        from qfluentwidgets.common import image_utils
+
+        al._reset_acrylic_lazy_state_for_tests()
+        try:
+            with mock.patch.object(
+                image_utils, "_import_gaussian_backend", side_effect=RuntimeError("prewarm-boom")
+            ):
+                ok = al.prewarmAcrylicBlur(background=False)
+                self.assertFalse(ok)
+                self.assertFalse(al.isAcrylicBackendLoaded())
+                self.assertIsInstance(al.getAcrylicLoadError(), RuntimeError)
+                self.assertIn("prewarm-boom", str(al.getAcrylicLoadError()))
+        finally:
+            al._reset_acrylic_lazy_state_for_tests()
+
+    def test_pages_package_lazy_import_skips_vispy(self):
+        code = (
+            "import json, sys\n"
+            "from examples.liber_gallery.pages import FileManagerPage\n"
+            "assert FileManagerPage is not None\n"
+            "print(json.dumps({'vispy': 'vispy' in sys.modules, "
+            "'scene_mod': 'examples.liber_gallery.pages.scene_viewer_page' in sys.modules, "
+            "'numpy': 'numpy' in sys.modules}))\n"
+        )
+        proc = _run_fresh_python(code)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        info = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(info["vispy"])
+        self.assertFalse(info["scene_mod"])
+        self.assertFalse(info["numpy"])
+
+    def test_official_logo_icon_avoids_eager_resource_import(self):
+        code = (
+            "import json, sys\n"
+            "from PySide6.QtWidgets import QApplication\n"
+            "app = QApplication([])\n"
+            "from examples.liber_gallery.official_loader import official_logo_icon\n"
+            "ico = official_logo_icon()\n"
+            "print(json.dumps({'is_null': ico.isNull(), "
+            "'rc_loaded': 'examples.gallery.app.common.resource' in sys.modules}))\n"
+        )
+        proc = _run_fresh_python(code)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        info = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertFalse(info["is_null"])
+        self.assertFalse(info["rc_loaded"])
+
+    def test_design_tokens_fast_path_and_local_override_parity(self):
+        _app()
+        from qfluentwidgets.common import design_tokens as dt
+
+        parent = QWidget()
+        child = QWidget(parent)
+        orig_density = dt.density()
+        try:
+            # Fast path when no local overrides exist
+            self.assertEqual(dt.designTokens.resolveDensity(child), orig_density)
+            self.assertEqual(dt.designTokens.colorSource(dt.SemanticColor.ACCENT, widget=child), "default")
+            self.assertEqual(dt.designTokens.metricSource("controlRadius", widget=child), "default")
+            self.assertEqual(dt.designTokens.motionSource(dt.MotionToken.HOVER, widget=child), "default")
+
+            # Local override path still resolves ancestor overrides accurately
+            dt.designTokens.setWidgetDensity(parent, dt.DensityMode.COMPACT)
+            dt.designTokens.setWidgetMetric(parent, "controlRadius", 11)
+            dt.designTokens.setWidgetSemanticColor(parent, dt.SemanticColor.ACCENT, light="#d83b01", dark="#d83b01")
+            self.assertEqual(dt.designTokens.resolveDensity(child), dt.DensityMode.COMPACT)
+            self.assertEqual(dt.designTokens.resolveMetric("controlRadius", widget=child), 11)
+            self.assertEqual(dt.designTokens.metricSource("controlRadius", widget=child), "ancestor")
+            self.assertEqual(dt.designTokens.colorSource(dt.SemanticColor.ACCENT, widget=child), "ancestor")
+            self.assertEqual(
+                dt.designTokens.resolveColor(dt.SemanticColor.ACCENT, widget=child).name().lower(),
+                "#d83b01",
+            )
+            dt.designTokens.clearWidgetOverrides(parent)
+            self.assertEqual(dt.designTokens.resolveDensity(child), orig_density)
+        finally:
+            dt.designTokens.clearWidgetOverrides(parent)
+            child.deleteLater()
+            parent.deleteLater()
+            _flush()
+
+    def test_performance_workflow_contains_tolerance_gates(self):
+        wf_path = REPO_ROOT / ".github" / "workflows" / "performance.yml"
+        text = wf_path.read_text(encoding="utf-8")
+        self.assertIn("enforce_gates", text)
+        self.assertIn("tolerance_factor", text)
+        self.assertIn("Evaluate M11 tolerance gates", text)
+        self.assertIn("if: always()", text)
+        for key in (
+            "base_import_ms",
+            "ws_after_import_mib",
+            "gallery_construct_ms",
+            "theme_switch_ms",
+            "page_number_box_ms",
+            "page_file_manager_ms",
+        ):
+            self.assertIn(key, text)
+
+
 if __name__ == "__main__":
     unittest.main()

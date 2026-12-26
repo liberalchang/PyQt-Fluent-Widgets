@@ -265,12 +265,19 @@ def colorToQss(color: QColor) -> str:
     return f"rgba({color.red()}, {color.green()}, {color.blue()}, {color.alpha() / 255.0:.3f})"
 
 
+try:
+    from shiboken6 import isValid as _shiboken_is_valid
+except Exception:
+    _shiboken_is_valid = None
+
+
 def _isQtObjectValid(obj) -> bool:
     if obj is None:
         return False
+    if _shiboken_is_valid is None:
+        return True
     try:
-        from shiboken6 import isValid
-        return bool(isValid(obj))
+        return bool(_shiboken_is_valid(obj))
     except Exception:
         return True
 
@@ -1274,53 +1281,59 @@ class DesignTokensManager(QObject):
     # Resolution helpers
     # ------------------------------------------------------------------
     def resolveDensity(self, widget: Optional[QWidget] = None) -> DensityMode:
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None and ov.density is not None:
-                return ov.density
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None and ov.density is not None:
+                    return ov.density
         return self._density
 
     def resolveReducedMotion(self, widget: Optional[QWidget] = None) -> bool:
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None and ov.reducedMotion is not None:
-                return ov.reducedMotion
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None and ov.reducedMotion is not None:
+                    return ov.reducedMotion
         return self._reducedMotion
 
     def resolveMaterialMode(self, widget: Optional[QWidget] = None) -> MaterialMode:
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None and ov.materialMode is not None:
-                return ov.materialMode
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None and ov.materialMode is not None:
+                    return ov.materialMode
         return self._materialMode
 
     def resolveAccentColor(self, widget: Optional[QWidget] = None) -> QColor:
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None and ov.accentColor is not None:
-                return QColor(ov.accentColor)
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None and ov.accentColor is not None:
+                    return QColor(ov.accentColor)
         return QColor(qconfig.get(qconfig._cfg.themeColor))
 
     def resolveFontFamilies(self, widget: Optional[QWidget] = None) -> list:
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None and ov.fontFamilies:
-                return list(ov.fontFamilies)
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None and ov.fontFamilies:
+                    return list(ov.fontFamilies)
         return list(qconfig.get(qconfig.fontFamilies))
 
     def resolveColor(self, token: SemanticColor, theme=Theme.AUTO, widget: Optional[QWidget] = None) -> QColor:
         dark = isDarkThemeMode(theme)
         idx = 1 if dark else 0
         masked = False
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None:
-                if token in ov.colors:
-                    candidate = ov.colors[token][idx]
-                    if candidate is not None:
-                        return QColor(candidate)
-                if token in ov.maskedColors and ov.maskedColors[token][idx]:
-                    masked = True
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None:
+                    if token in ov.colors:
+                        candidate = ov.colors[token][idx]
+                        if candidate is not None:
+                            return QColor(candidate)
+                    if token in ov.maskedColors and ov.maskedColors[token][idx]:
+                        masked = True
         if not masked and token in self._colorOverrides:
             candidate = self._colorOverrides[token][idx]
             if candidate is not None:
@@ -1334,52 +1347,56 @@ class DesignTokensManager(QObject):
         dark = isDarkThemeMode(theme)
         idx = 1 if dark else 0
         masked = False
-        for i, cur in enumerate(_ancestorChain(widget)):
-            ov = self._localOverrides.get(cur)
-            if ov is not None:
-                if token in ov.colors and ov.colors[token][idx] is not None:
-                    return "widget" if i == 0 else "ancestor"
-                if token in ov.maskedColors and ov.maskedColors[token][idx]:
-                    masked = True
+        if self._localOverrides and widget is not None:
+            for i, cur in enumerate(_ancestorChain(widget)):
+                ov = self._localOverrides.get(cur)
+                if ov is not None:
+                    if token in ov.colors and ov.colors[token][idx] is not None:
+                        return "widget" if i == 0 else "ancestor"
+                    if token in ov.maskedColors and ov.maskedColors[token][idx]:
+                        masked = True
         if not masked and token in self._colorOverrides and self._colorOverrides[token][idx] is not None:
             return "global"
         return "default"
 
     def metricSource(self, name: str, widget: Optional[QWidget] = None) -> str:
         masked = False
-        for i, cur in enumerate(_ancestorChain(widget)):
-            ov = self._localOverrides.get(cur)
-            if ov is not None:
-                if name in ov.metrics:
-                    return "widget" if i == 0 else "ancestor"
-                if name in ov.maskedMetrics:
-                    masked = True
+        if self._localOverrides and widget is not None:
+            for i, cur in enumerate(_ancestorChain(widget)):
+                ov = self._localOverrides.get(cur)
+                if ov is not None:
+                    if name in ov.metrics:
+                        return "widget" if i == 0 else "ancestor"
+                    if name in ov.maskedMetrics:
+                        masked = True
         if not masked and name in self._metricOverrides:
             return "global"
         return "default"
 
     def motionSource(self, token: MotionToken, widget: Optional[QWidget] = None) -> str:
         masked = False
-        for i, cur in enumerate(_ancestorChain(widget)):
-            ov = self._localOverrides.get(cur)
-            if ov is not None:
-                if token in ov.durations:
-                    return "widget" if i == 0 else "ancestor"
-                if token in ov.maskedDurations:
-                    masked = True
+        if self._localOverrides and widget is not None:
+            for i, cur in enumerate(_ancestorChain(widget)):
+                ov = self._localOverrides.get(cur)
+                if ov is not None:
+                    if token in ov.durations:
+                        return "widget" if i == 0 else "ancestor"
+                    if token in ov.maskedDurations:
+                        masked = True
         if not masked and token in self._durationOverrides:
             return "global"
         return "default"
 
     def resolveMetric(self, name: str, widget: Optional[QWidget] = None, default=None):
         masked = False
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None:
-                if name in ov.metrics:
-                    return ov.metrics[name]
-                if name in ov.maskedMetrics:
-                    masked = True
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None:
+                    if name in ov.metrics:
+                        return ov.metrics[name]
+                    if name in ov.maskedMetrics:
+                        masked = True
         if not masked and name in self._metricOverrides:
             return self._metricOverrides[name]
         mode = self.resolveDensity(widget)
@@ -1389,7 +1406,7 @@ class DesignTokensManager(QObject):
         eff_mode = mode if mode is not None else self.resolveDensity(widget)
         merged = dict(DENSITY_METRICS[eff_mode])
         masked = set()
-        if widget is not None:
+        if self._localOverrides and widget is not None:
             for cur in _ancestorChain(widget):
                 ov = self._localOverrides.get(cur)
                 if ov is not None and ov.maskedMetrics:
@@ -1397,7 +1414,7 @@ class DesignTokensManager(QObject):
         for k, v in self._metricOverrides.items():
             if k not in masked:
                 merged[k] = v
-        if widget is not None:
+        if self._localOverrides and widget is not None:
             for cur in reversed(list(_ancestorChain(widget))):
                 ov = self._localOverrides.get(cur)
                 if ov is not None and ov.metrics:
@@ -1408,13 +1425,14 @@ class DesignTokensManager(QObject):
         if self.resolveReducedMotion(widget):
             return 0
         masked = False
-        for cur in _ancestorChain(widget):
-            ov = self._localOverrides.get(cur)
-            if ov is not None:
-                if token in ov.durations:
-                    return ov.durations[token]
-                if token in ov.maskedDurations:
-                    masked = True
+        if self._localOverrides and widget is not None:
+            for cur in _ancestorChain(widget):
+                ov = self._localOverrides.get(cur)
+                if ov is not None:
+                    if token in ov.durations:
+                        return ov.durations[token]
+                    if token in ov.maskedDurations:
+                        masked = True
         if not masked and token in self._durationOverrides:
             return self._durationOverrides[token]
         return MOTION_DURATIONS[token]
