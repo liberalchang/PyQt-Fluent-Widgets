@@ -482,6 +482,11 @@ def apply_native_window_frame_theme(target, is_dark: Optional[bool] = None) -> b
             window = target.window()
             if window is None or not _has_native_frame(window):
                 return False
+            # Hidden child dialogs (e.g. CommandPalette) must not force winId():
+            # on Windows Qt promotes sibling child widgets to native QWidgetWindows,
+            # producing "External WM_DESTROY" warnings on teardown.
+            if window.parentWidget() is not None and window.windowHandle() is None:
+                return False
             hwnd = int(window.winId())
         except Exception:
             return False

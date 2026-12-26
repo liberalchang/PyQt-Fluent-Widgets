@@ -134,6 +134,26 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
                 w.deleteLater()
             _flush()
 
+    def test_hidden_child_dialog_is_not_forced_native(self):
+        win = QWidget()
+        sibling = QWidget(win)
+        child_dlg = QDialog(win)
+        win.show()
+        _flush()
+        try:
+            with mock.patch.object(theme_a11y, "_is_offscreen_platform", return_value=False), mock.patch.object(
+                theme_a11y, "_call_dwm_set_window_attribute", return_value=0
+            ) as dwm:
+                self.assertFalse(theme_a11y.apply_native_window_frame_theme(child_dlg, True))
+                dwm.assert_not_called()
+            self.assertIsNone(child_dlg.windowHandle())
+            self.assertIsNone(sibling.windowHandle())
+        finally:
+            win.close()
+            for w in (child_dlg, sibling, win):
+                w.deleteLater()
+            _flush()
+
     def test_event_filter_and_sync_call_apply(self):
         win = QWidget()
         win.show()
