@@ -408,6 +408,11 @@ class ColorPopover(QFrame):
         self._current_rgba = self._orig_rgba
         self._enable_alpha = True
         self._dirty = False
+        self._rgb_dirty = False
+        self._alpha_dirty = False
+        self.last_dirty = False
+        self.last_rgb_dirty = False
+        self.last_alpha_dirty = False
         self._is_open = False
 
         lay = QVBoxLayout(self)
@@ -486,6 +491,11 @@ class ColorPopover(QFrame):
         self._current_rgba = self._orig_rgba
         self._enable_alpha = enable_alpha
         self._dirty = False
+        self._rgb_dirty = False
+        self._alpha_dirty = False
+        self.last_dirty = False
+        self.last_rgb_dirty = False
+        self.last_alpha_dirty = False
         self._is_open = True
 
         self.alphaRow.setVisible(enable_alpha)
@@ -532,6 +542,7 @@ class ColorPopover(QFrame):
             self.okBtn.setEnabled(True)
             self._current_rgba = rgb
             self._dirty = True
+            self._rgb_dirty = True
             self.previewBox.setRgba(self._current_rgba)
             self.previewChanged.emit(self._current_rgba)
         else:
@@ -542,11 +553,15 @@ class ColorPopover(QFrame):
         r, g, b, _ = self._current_rgba
         self._current_rgba = (r, g, b, value / 100.0)
         self._dirty = True
+        self._alpha_dirty = True
         self.previewBox.setRgba(self._current_rgba)
         self.previewChanged.emit(self._current_rgba)
 
     def accept(self):
         self._is_open = False
+        self.last_dirty = self._dirty
+        self.last_rgb_dirty = self._rgb_dirty
+        self.last_alpha_dirty = self._alpha_dirty
         self.hide()
         if not self._dirty:
             self.committed.emit(self._orig_rgba)
@@ -780,6 +795,7 @@ class DrawingViewWorkbench(QWidget):
         self._is_shutdown = False
         self._color_edit_backup: Optional[Tuple[str, Dict[str, StyleData]]] = None
         self._opacity_drag_backup: Optional[Dict[str, StyleData]] = None
+        self._opacity_slider_dragging: bool = False
         self._signal_counts: Dict[str, int] = {"added": 0, "removed": 0, "selection": 0, "conflict": 0, "blocked": 0}
         self._log_lines: List[str] = []
         self._pending_conflict = None
@@ -1554,19 +1570,89 @@ class DrawingViewWorkbench(QWidget):
         self.drawingWidget.applyCommonStyleChanges({"strokeWidth": new_w})
         self.refresh_ui()
 
+    def _commit_per_entity_style(
+        self,
+        ids: List[str],
+        *,
+        field_key: str,
+        update_rgb: Optional[Tuple[float, float, float]] = None,
+        update_alpha: Optional[float] = None,
+        backups: Optional[Dict[str, StyleData]] = None,
+        label: str = "修改对象样式",
+    ) -> bool:
+        """Commit RGB and/or alpha independently per entity in ONE undo step.
+
+        Preserves every entity's existing RGB when updating only alpha, and
+        every entity's existing alpha when updating only RGB.
+        """
+        cv = self.drawingWidget.canvas
+        if cv is None or not ids or (update_rgb is None and update_alpha is None):
+            return False
+        line_types = {"line", "bezier", "arc"}
+        updates = {}
+        for pid in ids:
+            prim = cv.getPrimitive(pid)
+            if prim is None:
+                continue
+            lyr = cv.layer_manager.getLayer(prim.layer_id)
+            if prim.data.locked or (lyr is not None and lyr.locked):
+                continue
+            if field_key == "fillColor" and prim.data.type_name in line_types:
+                continue
+            base_style = backups[pid] if (backups is not None and pid in backups) else prim.data.style
+            if field_key == "fillColor":
+                cur = tuple(float(c) for c in base_style.fillColor)
+            elif prim.data.type_name in line_types:
+                cur = tuple(float(c) for c in base_style.lineColor)
+            else:
+                cur = tuple(float(c) for c in base_style.borderColor)
+            new_c = (
+                float(update_rgb[0]) if update_rgb is not None else cur[0],
+                float(update_rgb[1]) if update_rgb is not None else cur[1],
+                float(update_rgb[2]) if update_rgb is not None else cur[2],
+                max(0.0, min(1.0, float(update_alpha))) if update_alpha is not None else cur[3],
+            )
+            if all(abs(a - b) <= 1e-5 for a, b in zip(cur, new_c)):
+                continue
+            snap = clone_primitive_snapshot(prim.data)
+            if field_key == "fillColor":
+                snap.style.fillColor = new_c
+            elif snap.type_name in line_types:
+                snap.style.lineColor = new_c
+            else:
+                snap.style.borderColor = new_c
+            updates[pid] = (snap, ["style"])
+        if not updates:
+            return False
+        op = cv.document.make_batch_update_operation(updates, label=label)
+        cv.document.commit(op, source="style_panel")
+        for pid, (ndata, _) in updates.items():
+            prim = cv.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            cv._sync_visual_from_data(prim, fields=["style"])
+            ent = cv.document.entities.get(pid)
+            cv.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if cv.canvas:
+            cv.canvas.update()
+        return True
+
     def _on_alpha_spin_committed(self):
         ids = self.drawingWidget.getSelectedPrimitives()
         if not ids:
             return
         new_a = max(0.0, min(1.0, float(self.alphaSpin.value()) / 100.0))
-        first = self.drawingWidget.getPrimitiveSnapshot(ids[0])
-        if first is None or abs(first.style.fillColor[3] - new_a) <= 1e-4:
-            return
-        r, g, b, _ = first.style.fillColor
-        self.drawingWidget.applyCommonStyleChanges({"fillColor": (r, g, b, new_a)})
+        self._commit_per_entity_style(
+            ids,
+            field_key="fillColor",
+            update_alpha=new_a,
+            label=f"修改 {len(ids)} 个对象不透明度",
+        )
         self.refresh_ui()
 
     def _on_opacity_slider_pressed(self):
+        self._opacity_slider_dragging = True
         ids = self.drawingWidget.getSelectedPrimitives()
         self._opacity_drag_backup = {}
         for pid in ids:
@@ -1581,11 +1667,24 @@ class DrawingViewWorkbench(QWidget):
         ids = self.drawingWidget.getSelectedPrimitives()
         if not ids:
             return
-        alpha = value / 100.0
-        # Live visual-only preview (does NOT mutate document or push undo stack!)
+        alpha = max(0.0, min(1.0, value / 100.0))
+        self.alphaSpin.blockSignals(True)
+        self.alphaSpin.setValue(float(value))
+        self.alphaSpin.blockSignals(False)
+        if not self._opacity_slider_dragging:
+            # Non-drag edits (keyboard Right/Left/Home/End, wheel, track click) commit immediately
+            self._commit_per_entity_style(
+                ids,
+                field_key="fillColor",
+                update_alpha=alpha,
+                label=f"修改 {len(ids)} 个对象不透明度",
+            )
+            self.refresh_ui()
+            return
+        # Live visual-only preview during drag (does NOT mutate document or push undo stack!)
         for pid in ids:
             prim = cv.getPrimitive(pid)
-            if prim is None or prim.visual is None:
+            if prim is None or prim.visual is None or prim.data.type_name in ("line", "bezier", "arc"):
                 continue
             st = prim.data.style.copy()
             r, g, b, _ = st.fillColor
@@ -1598,23 +1697,23 @@ class DrawingViewWorkbench(QWidget):
                 pass
         if cv.canvas:
             cv.canvas.update()
-        self.alphaSpin.blockSignals(True)
-        self.alphaSpin.setValue(float(value))
-        self.alphaSpin.blockSignals(False)
 
     def _on_opacity_slider_released(self):
+        self._opacity_slider_dragging = False
         backup = self._opacity_drag_backup
         self._opacity_drag_backup = None
         if not backup:
             return
-        alpha = self.opacitySlider.value() / 100.0
-        changed = any(abs(st.fillColor[3] - alpha) > 1e-4 for st in backup.values())
+        alpha = max(0.0, min(1.0, self.opacitySlider.value() / 100.0))
+        changed = self._commit_per_entity_style(
+            list(backup.keys()),
+            field_key="fillColor",
+            update_alpha=alpha,
+            backups=backup,
+            label=f"修改 {len(backup)} 个对象不透明度",
+        )
         if not changed:
-            return
-        # Restore backup visual state cleanly then commit ONE undoable command
-        first = next(iter(backup.values()))
-        r, g, b, _ = first.fillColor
-        self.drawingWidget.applyCommonStyleChanges({"fillColor": (r, g, b, alpha)})
+            self._restore_backup_visuals(backup)
         self.refresh_ui()
 
     def _close_popover_if_open(self) -> bool:
@@ -1632,8 +1731,12 @@ class DrawingViewWorkbench(QWidget):
             snap = self.drawingWidget.getPrimitiveSnapshot(pid)
             if snap is not None:
                 self._color_edit_backup[1][pid] = snap.style.copy()
-        first = next(iter(self._color_edit_backup[1].values()))
-        is_line = self.drawingWidget.getPrimitiveSnapshot(ids[0]).type_name in ("line", "bezier", "arc")
+        if not self._color_edit_backup[1]:
+            self._color_edit_backup = None
+            return
+        first_pid, first = next(iter(self._color_edit_backup[1].items()))
+        first_snap = self.drawingWidget.getPrimitiveSnapshot(first_pid)
+        is_line = first_snap is not None and first_snap.type_name in ("line", "bezier", "arc")
         rgba = first.fillColor if field_key == "fillColor" else (first.lineColor if is_line else first.borderColor)
         anchor = self.fillSwatch if field_key == "fillColor" else self.strokeSwatch
         self.color_popover.openFor(
@@ -1647,17 +1750,40 @@ class DrawingViewWorkbench(QWidget):
         if not self._color_edit_backup or self.drawingWidget.canvas is None:
             return
         field_key, backups = self._color_edit_backup
-        for pid in backups:
+        rgb_dirty = bool(getattr(self.color_popover, "_rgb_dirty", True))
+        alpha_dirty = bool(getattr(self.color_popover, "_alpha_dirty", True)) and field_key == "fillColor"
+        line_types = {"line", "bezier", "arc"}
+        for pid, orig in backups.items():
             prim = self.drawingWidget.canvas.getPrimitive(pid)
             if prim is None or prim.visual is None:
                 continue
+            if field_key == "fillColor" and prim.data.type_name in line_types:
+                continue
             tmp = clone_primitive_snapshot(prim.data)
             if field_key == "fillColor":
-                tmp.style.fillColor = tuple(rgba)
-            elif tmp.type_name in ("line", "bezier", "arc"):
-                tmp.style.lineColor = tuple(rgba)
+                cur = orig.fillColor
+                tmp.style.fillColor = (
+                    rgba[0] if rgb_dirty else cur[0],
+                    rgba[1] if rgb_dirty else cur[1],
+                    rgba[2] if rgb_dirty else cur[2],
+                    rgba[3] if alpha_dirty else cur[3],
+                )
+            elif tmp.type_name in line_types:
+                cur = orig.lineColor
+                tmp.style.lineColor = (
+                    rgba[0] if rgb_dirty else cur[0],
+                    rgba[1] if rgb_dirty else cur[1],
+                    rgba[2] if rgb_dirty else cur[2],
+                    cur[3],
+                )
             else:
-                tmp.style.borderColor = tuple(rgba)
+                cur = orig.borderColor
+                tmp.style.borderColor = (
+                    rgba[0] if rgb_dirty else cur[0],
+                    rgba[1] if rgb_dirty else cur[1],
+                    rgba[2] if rgb_dirty else cur[2],
+                    cur[3],
+                )
             try:
                 prim.visual.update_data(**style_to_visual_kwargs(tmp))
             except Exception:
@@ -1670,19 +1796,22 @@ class DrawingViewWorkbench(QWidget):
             return
         field_key, backups = self._color_edit_backup
         self._color_edit_backup = None
-        # Check if actually changed (unchanged OK commits zero history, preserves original alpha!)
-        changed = False
-        for pid, orig in backups.items():
-            snap = self.drawingWidget.getPrimitiveSnapshot(pid)
-            if snap is None:
-                continue
-            cur = orig.fillColor if field_key == "fillColor" else (orig.lineColor if snap.type_name in ("line", "bezier", "arc") else orig.borderColor)
-            if any(abs(a - b) > 1e-6 for a, b in zip(cur, rgba)):
-                changed = True
-                break
-        if changed:
-            self.drawingWidget.applyCommonStyleChanges({field_key: tuple(rgba)})
-        else:
+        if not getattr(self.color_popover, "last_dirty", False):
+            # Unchanged OK on single or mixed selection must make ZERO edits and push ZERO history
+            self._restore_backup_visuals(backups)
+            self.refresh_ui()
+            return
+        rgb_dirty = bool(getattr(self.color_popover, "last_rgb_dirty", False))
+        alpha_dirty = bool(getattr(self.color_popover, "last_alpha_dirty", False)) and field_key == "fillColor"
+        changed = self._commit_per_entity_style(
+            list(backups.keys()),
+            field_key=field_key,
+            update_rgb=tuple(rgba[:3]) if rgb_dirty else None,
+            update_alpha=float(rgba[3]) if alpha_dirty else None,
+            backups=backups,
+            label=f"修改 {len(backups)} 个对象颜色",
+        )
+        if not changed:
             self._restore_backup_visuals(backups)
         self.refresh_ui()
 
@@ -2242,12 +2371,30 @@ class DrawingViewWorkbench(QWidget):
             self.styleGroup.show()
             sc = summary.get("strokeColor")
             self.strokeSwatch.setColorState(sc if sc not in (None, MIXED_VALUE) else (0.5, 0.5, 0.5, 1.0), mixed=(sc is MIXED_VALUE), dark=self.is_dark)
+            sw = summary.get("strokeWidth")
+            if sw is MIXED_VALUE:
+                self.strokeWidthSpin.setToolTip("多种线宽")
+            elif sw is not None:
+                self.strokeWidthSpin.setToolTip("")
+                self.strokeWidthSpin.blockSignals(True)
+                self.strokeWidthSpin.setValue(float(sw))
+                self.strokeWidthSpin.blockSignals(False)
             fc = summary.get("fillColor")
             has_fill = fc is not None
             self.fillRow.setVisible(has_fill)
             self.opacitySliderRow.setVisible(has_fill)
             if has_fill:
                 self.fillSwatch.setColorState(fc if fc is not MIXED_VALUE else (0.5, 0.5, 0.5, 0.5), mixed=(fc is MIXED_VALUE), dark=self.is_dark)
+                alphas = {int(round(p.data.style.fillColor[3] * 100)) for p in prims if p.data.type_name not in ("line", "bezier", "arc")}
+                if len(alphas) == 1:
+                    pct = next(iter(alphas))
+                    self.alphaSpin.setToolTip("")
+                    self.opacitySlider.setToolTip("")
+                    self.alphaSpin.blockSignals(True); self.alphaSpin.setValue(float(pct)); self.alphaSpin.blockSignals(False)
+                    self.opacitySlider.blockSignals(True); self.opacitySlider.setValue(pct); self.opacitySlider.blockSignals(False)
+                else:
+                    self.alphaSpin.setToolTip("多种不透明度")
+                    self.opacitySlider.setToolTip("多种不透明度")
         else:
             ent = cv.document.entities.get(sel_ids[0])
             if ent is not None:
