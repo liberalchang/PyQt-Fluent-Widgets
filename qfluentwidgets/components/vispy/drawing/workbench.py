@@ -1146,6 +1146,10 @@ class DrawingViewWorkbench(QWidget):
         self.color_popover.previewChanged.connect(self._on_color_preview)
         self.color_popover.committed.connect(self._on_color_commit)
         self.color_popover.cancelled.connect(self._on_color_cancel)
+        self.color_popover.hexEdit.installEventFilter(self)
+        self.drawingWidget.installEventFilter(self)
+        if self.drawingWidget.canvas is not None and self.drawingWidget.canvas.native_widget is not None:
+            self.drawingWidget.canvas.native_widget.installEventFilter(self)
 
         # Wire UI signals
         self.undoBtn.clicked.connect(self.undo)
@@ -1964,6 +1968,19 @@ class DrawingViewWorkbench(QWidget):
             self.noticeLabel.move(max(12, (cw - self.noticeLabel.width()) // 2), max(12, ch - self.noticeLabel.height() - 22))
             self.noticeLabel.raise_()
 
+    def _can_handle_local_escape(self) -> bool:
+        if self.color_popover.is_open:
+            return True
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return False
+        im = cv.interaction_manager
+        return bool(
+            im.isBusy()
+            or im.getMode() not in (InteractionMode.DEFAULT, InteractionMode.MOVE)
+            or im.selection_manager.getSelectedPrimitives()
+        )
+
     def eventFilter(self, obj, event):
         if obj is self.canvasStage and event.type() in (QEvent.Resize, QEvent.Show):
             if self._initial_fit_pending and not self._has_user_view:
@@ -1971,6 +1988,19 @@ class DrawingViewWorkbench(QWidget):
                     self._initial_fit_pending = False
                     self._apply_fit_rect()
             self._position_overlays()
+        elif event.type() == QEvent.ShortcutOverride and event.key() == Qt.Key_Escape:
+            nw = self.drawingWidget.canvas.native_widget if self.drawingWidget.canvas else None
+            if obj is self.color_popover.hexEdit and self.color_popover.is_open:
+                event.accept()
+                return True
+            if (obj is nw or obj is self.drawingWidget) and self._can_handle_local_escape():
+                event.accept()
+                return True
+        elif event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
+            if obj is self.color_popover.hexEdit and self.color_popover.is_open:
+                self.color_popover.cancel()
+                event.accept()
+                return True
         return super().eventFilter(obj, event)
 
     def refresh_ui(self):

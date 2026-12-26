@@ -70,27 +70,36 @@ class TestGalleryDrawingEscape(unittest.TestCase):
 
             rid = dw.addRectangle((0.0, 0.0), (5.0, 5.0))
             dw.selectPrimitive(rid)
-            dw.setInteractionMode(InteractionMode.DRAW_LINE)
+            # Click DrawingView toolbar button 3 (polyline/line tool) like a real user
+            dv.toolPanel.toolButtons[3].click()
+            _flush()
+            self.assertTrue(dv.toolPanel.toolButtons[3].isChecked())
+            self.assertEqual(dw.getInteractionMode(), InteractionMode.DRAW_LINE)
+            self.assertEqual(dv.configPanel.stack.currentIndex(), 3)
             nw.setFocus()
             _flush()
             im.handleMousePress(120, 120, "left")
             im.handleMousePress(200, 120, "left")
             self.assertEqual(len(im._points), 2)
 
-            # 1st Esc: cancel active polyline draft only
+            # 1st Esc: cancel active polyline draft only; tool stays line
             QTest.keyClick(nw, Qt.Key_Escape)
             _flush()
             self.assertEqual(len(im._points), 0)
             self.assertEqual(dw.getInteractionMode(), InteractionMode.DRAW_LINE)
+            self.assertTrue(dv.toolPanel.toolButtons[3].isChecked())
+            self.assertEqual(dv.configPanel.stack.currentIndex(), 3)
             self.assertEqual(dw.getSelectedPrimitives(), [rid])
             self.assertEqual(win.searchEdit.text(), "drawing")
 
-            # 2nd Esc: exit drawing tool back to select (MOVE) and sync toolbar
+            # 2nd Esc: exit drawing tool back to select (MOVE) and sync toolbar + configPanel
             QTest.keyClick(nw, Qt.Key_Escape)
             _flush()
             self.assertEqual(dw.getInteractionMode(), InteractionMode.MOVE)
             self.assertEqual(dw.getSelectedPrimitives(), [rid])
             self.assertTrue(dv.toolPanel.toolButtons[1].isChecked())
+            self.assertFalse(dv.toolPanel.toolButtons[3].isChecked())
+            self.assertEqual(dv.configPanel.stack.currentIndex(), 1)
             self.assertEqual(win.searchEdit.text(), "drawing")
 
             # 3rd Esc: clear selection

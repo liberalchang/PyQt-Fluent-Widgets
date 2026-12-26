@@ -539,6 +539,16 @@ class DrawingView(QWidget):
             if obj is self.drawingWidget.canvas.native_widget:
                 is_target = True
 
+        if is_target and e.type() == QEvent.ShortcutOverride and e.key() == Qt.Key_Escape:
+            im = getattr(self.drawingWidget.canvas, 'interaction_manager', None)
+            if im is not None and (
+                im.isBusy()
+                or im.getMode() not in (InteractionMode.DEFAULT, InteractionMode.MOVE)
+                or im.selection_manager.getSelectedPrimitives()
+            ):
+                e.accept()
+                return True
+
         if is_target and e.type() == QEvent.KeyPress:
             if e.key() == Qt.Key_Escape:
                 im = getattr(self.drawingWidget.canvas, 'interaction_manager', None)
@@ -546,6 +556,10 @@ class DrawingView(QWidget):
                     if im.getMode() == InteractionMode.MOVE and len(self.toolPanel.toolButtons) > 1:
                         self.toolPanel.toolButtons[1].setChecked(True)
                         self.configPanel.stack.setCurrentIndex(1)
+                    if hasattr(self.drawingWidget.canvas, '_clearPreview'):
+                        self.drawingWidget.canvas._clearPreview()
+                    if self.drawingWidget.canvas and self.drawingWidget.canvas.canvas:
+                        self.drawingWidget.canvas.canvas.update()
                     return True
         return super().eventFilter(obj, e)
 
