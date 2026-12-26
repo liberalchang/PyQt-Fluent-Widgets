@@ -253,6 +253,241 @@ def add_path(
     return pid
 
 
+def find_path_relation_for_entity(doc: DrawingDocument, path_id: str) -> Optional[RelationRecord]:
+    """Return the ``path_endpoints`` relation bound to ``path_id``, if any."""
+    if doc is None:
+        return None
+    rel = doc.relations.get(f"rel:{path_id}")
+    if rel is not None and rel.kind == "path_endpoints":
+        return rel
+    for candidate in doc.relations.values():
+        if candidate.kind == "path_endpoints" and candidate.metadata.get("pathId") == path_id:
+            return candidate
+    return None
+
+
+def find_linked_path_relations(doc: DrawingDocument, station_ids: Sequence[str]) -> List[RelationRecord]:
+    """Return unique ``path_endpoints`` relations touching any station in ``station_ids``."""
+    id_set = set(station_ids)
+    out: List[RelationRecord] = []
+    seen = set()
+    for rel in doc.relations.values():
+        if rel.kind != "path_endpoints" or rel.id in seen:
+            continue
+        if rel.source_id in id_set or rel.target_id in id_set:
+            seen.add(rel.id)
+            out.append(rel)
+    return out
+
+
+def _is_entity_or_layer_locked(
+    doc: DrawingDocument,
+    entity: EntityRecord,
+    layer_locked_fn=None,
+) -> bool:
+    if entity.data.locked:
+        return True
+    doc_lyr = doc.layers.get(entity.layer_id)
+    if doc_lyr is not None and doc_lyr.locked:
+        return True
+    if layer_locked_fn is not None and layer_locked_fn(entity.layer_id):
+        return True
+    return False
+
+
+def commit_linked_move(
+    doc: DrawingDocument,
+    station_positions: Dict[str, Tuple[float, float]],
+    other_updates: Optional[Dict[str, Tuple[Any, List[str]]]] = None,
+    label: Optional[str] = None,
+    source: str = "user",
+    station_data_overrides: Optional[Dict[str, Any]] = None,
+    station_changed_fields: Optional[Dict[str, List[str]]] = None,
+    layer_locked_fn=None,
+) -> ChangeSet:
+    """Atomically move stations, linked paths, and optional unbound entities in ONE undo step.
+
+    Validates locked linked paths and ``persistentFixedLengthM`` constraints using
+    the proposed new positions of ALL moving stations BEFORE mutating anything.
+    Shared paths between two moving stations are updated once with exact length metadata.
+    """
+    other_updates = other_updates or {}
+    station_data_overrides = station_data_overrides or {}
+    station_changed_fields = station_changed_fields or {}
+
+    for sid, (nx, ny) in station_positions.items():
+        ent = doc.entities.get(sid)
+        if ent is None or not isinstance(ent.data, PointData):
+            raise ValueError(f"站点不存在: {sid}")
+        if not (math.isfinite(float(nx)) and math.isfinite(float(ny))):
+            raise ValueError(f"站点 {sid} 坐标必须为有限数值")
+
+    linked_rels = find_linked_path_relations(doc, list(station_positions.keys()))
+
+    # Validate linked path lock & persistent fixed-length constraints BEFORE mutating
+    conflicts = []
+    locked_paths = []
+    path_targets: List[Tuple[RelationRecord, str, Tuple[float, float], Tuple[float, float], float]] = []
+    for rel in linked_rels:
+        pid = rel.metadata.get("pathId")
+        if pid and pid in doc.entities:
+            pe = doc.entities[pid]
+            if _is_entity_or_layer_locked(doc, pe, layer_locked_fn=layer_locked_fn):
+                locked_paths.append(pid)
+                continue
+
+        if rel.source_id in station_positions:
+            a_pos = (float(station_positions[rel.source_id][0]), float(station_positions[rel.source_id][1]))
+        else:
+            src_ent = doc.entities.get(rel.source_id)
+            if src_ent is None:
+                continue
+            a_pos = (float(src_ent.data.x), float(src_ent.data.y))
+
+        if rel.target_id and rel.target_id in station_positions:
+            b_pos = (float(station_positions[rel.target_id][0]), float(station_positions[rel.target_id][1]))
+        elif rel.target_id:
+            dst_ent = doc.entities.get(rel.target_id)
+            if dst_ent is None:
+                continue
+            b_pos = (float(dst_ent.data.x), float(dst_ent.data.y))
+        else:
+            b_pos = a_pos
+
+        new_len = math.hypot(b_pos[0] - a_pos[0], b_pos[1] - a_pos[1])
+        pfl = rel.metadata.get("persistentFixedLengthM")
+        if pfl is not None and abs(new_len - float(pfl)) > 1e-4:
+            conflicts.append((pid or rel.id, new_len, float(pfl)))
+            continue
+
+        if pid and pid in doc.entities:
+            path_targets.append((rel, pid, a_pos, b_pos, new_len))
+
+    if locked_paths:
+        raise ValueError(f"关联路径已锁定，无法移动绑定站点: {', '.join(locked_paths)}")
+    if conflicts:
+        desc = ", ".join(f"{pid} (新长 {nl:.2f}m != 定长 {fl:.2f}m)" for pid, nl, fl in conflicts)
+        raise ValueError(f"移动站点违背持续定长约束，受影响连接: {desc}")
+
+    old_stations = {sid: doc.entities[sid].clone() for sid in station_positions}
+    old_paths = {pid: doc.entities[pid].clone() for _rel, pid, _a, _b, _l in path_targets}
+    old_rel_meta = {rel.id: copy.deepcopy(rel.metadata) for rel, _pid, _a, _b, _l in path_targets}
+    old_others = {eid: doc.entities[eid].clone() for eid in other_updates if eid in doc.entities}
+
+    # Pre-clone normalized override data and other updates
+    new_station_data = {}
+    for sid, (nx, ny) in station_positions.items():
+        ov = station_data_overrides.get(sid)
+        if ov is not None:
+            nd = clone_primitive_snapshot(ov)
+            nd.x = float(nx)
+            nd.y = float(ny)
+            nd.layer_id = old_stations[sid].layer_id
+            new_station_data[sid] = nd
+        else:
+            nd = clone_primitive_snapshot(old_stations[sid].data)
+            nd.x = float(nx)
+            nd.y = float(ny)
+            new_station_data[sid] = nd
+
+    new_others = {}
+    for eid, (ndata, fields) in other_updates.items():
+        if eid not in old_others:
+            continue
+        cp = clone_primitive_snapshot(ndata)
+        cp.layer_id = old_others[eid].layer_id
+        new_others[eid] = (cp, list(fields))
+
+    if label is None:
+        if len(station_positions) == 1 and not new_others:
+            only_sid = next(iter(station_positions))
+            label = f"移动站点 {old_stations[only_sid].data.name}"
+        else:
+            total = len(station_positions) + len(new_others)
+            label = f"移动 {total} 个对象"
+
+    def _apply(d: DrawingDocument) -> ChangeSet:
+        upd: List[str] = []
+        layers: List[str] = []
+        af: Dict[str, List[str]] = {}
+
+        def _mark(eid: str, lid: str, fields: List[str]) -> None:
+            if eid not in upd:
+                upd.append(eid)
+            if lid not in layers:
+                layers.append(lid)
+            af[eid] = fields
+
+        for sid, nd in new_station_data.items():
+            st = d.entities.get(sid)
+            if st is None:
+                continue
+            fields = list(station_changed_fields.get(sid) or ["position"])
+            geom_changed = any(f not in ("style", "visible", "locked", "name", "userData") for f in fields) or not fields
+            style_changed = ("style" in fields) or not fields
+            st.data = clone_primitive_snapshot(nd)
+            if geom_changed:
+                st.geom_revision += 1
+            if style_changed:
+                st.style_revision += 1
+            _mark(sid, st.layer_id, fields)
+
+        for rel, pid, a_pos, b_pos, new_len in path_targets:
+            pe = d.entities.get(pid)
+            if pe is None:
+                continue
+            pe.data.points = (
+                np.array([[a_pos[0], a_pos[1]], [b_pos[0], b_pos[1]]], dtype=np.float64)
+                if np is not None
+                else [[a_pos[0], a_pos[1]], [b_pos[0], b_pos[1]]]
+            )
+            pe.geom_revision += 1
+            if rel.id in d.relations:
+                d.relations[rel.id].metadata["lengthM"] = new_len
+            pe.extensions.setdefault("map", {})["lengthM"] = new_len
+            _mark(pid, pe.layer_id, ["points", "lengthM"])
+
+        for eid, (nd, fields) in new_others.items():
+            cur = d.entities.get(eid)
+            if cur is None:
+                continue
+            cur.data = clone_primitive_snapshot(nd)
+            cur.geom_revision += 1
+            if "style" in fields or not fields:
+                cur.style_revision += 1
+            _mark(eid, cur.layer_id, fields)
+
+        return ChangeSet(revision=d.revision, updated=upd, affected_layers=layers, affected_fields=af)
+
+    def _revert(d: DrawingDocument) -> ChangeSet:
+        upd: List[str] = []
+        layers: List[str] = []
+        af: Dict[str, List[str]] = {}
+
+        def _restore(eid: str, snap: EntityRecord, fields: List[str]) -> None:
+            d.entities[eid] = snap.clone()
+            if eid not in upd:
+                upd.append(eid)
+            if snap.layer_id not in layers:
+                layers.append(snap.layer_id)
+            af[eid] = fields
+
+        for sid, snap in old_stations.items():
+            _restore(sid, snap, list(station_changed_fields.get(sid) or ["position"]))
+        for pid, snap in old_paths.items():
+            _restore(pid, snap, ["points", "lengthM"])
+        for rid, meta in old_rel_meta.items():
+            if rid in d.relations:
+                d.relations[rid].metadata = copy.deepcopy(meta)
+        for eid, snap in old_others.items():
+            _restore(eid, snap, new_others[eid][1])
+
+        return ChangeSet(revision=d.revision, updated=upd, affected_layers=layers, affected_fields=af)
+
+    target_ids = tuple(list(station_positions.keys()) + list(new_others.keys()))
+    return doc.commit(EditOperation(label=label, apply_fn=_apply, revert_fn=_revert, target_ids=target_ids), source=source)
+
+
 def move_station_with_linked_paths(
     doc: DrawingDocument,
     station_id: str,
@@ -265,74 +500,7 @@ def move_station_with_linked_paths(
     length. If a path explicitly enabled ``persistentFixedLengthM``, a conflicting
     move is rejected without mutating the document.
     """
-    ent = doc.entities.get(station_id)
-    if ent is None or not isinstance(ent.data, PointData):
-        raise ValueError(f"站点不存在: {station_id}")
-
-    linked_rels = [
-        rel for rel in doc.relations.values()
-        if rel.kind == "path_endpoints" and (rel.source_id == station_id or rel.target_id == station_id)
-    ]
-
-    # Check persistent fixed-length constraints BEFORE mutating
-    conflicts = []
-    for rel in linked_rels:
-        pfl = rel.metadata.get("persistentFixedLengthM")
-        if pfl is None:
-            continue
-        other_id = rel.target_id if rel.source_id == station_id else rel.source_id
-        other = doc.entities.get(other_id or "")
-        if other is None:
-            continue
-        new_len = math.hypot(new_x - other.data.x, new_y - other.data.y)
-        if abs(new_len - float(pfl)) > 1e-4:
-            conflicts.append((rel.metadata.get("pathId", rel.id), new_len, float(pfl)))
-    if conflicts:
-        desc = ", ".join(f"{pid} (新长 {nl:.2f}m != 定长 {fl:.2f}m)" for pid, nl, fl in conflicts)
-        raise ValueError(f"移动站点违背持续定长约束，受影响连接: {desc}")
-
-    old_station = ent.clone()
-    old_paths = {}
-    old_rel_meta = {}
-    for rel in linked_rels:
-        pid = rel.metadata.get("pathId")
-        if pid and pid in doc.entities:
-            old_paths[pid] = doc.entities[pid].clone()
-            old_rel_meta[rel.id] = copy.deepcopy(rel.metadata)
-
-    def _apply(d: DrawingDocument) -> ChangeSet:
-        st = d.entities[station_id]
-        st.data.x = float(new_x)
-        st.data.y = float(new_y)
-        st.geom_revision += 1
-        upd = [station_id]
-        for rel in linked_rels:
-            pid = rel.metadata.get("pathId")
-            if not pid or pid not in d.entities:
-                continue
-            a = d.entities[rel.source_id].data
-            b = d.entities[rel.target_id].data if rel.target_id else a
-            pe = d.entities[pid]
-            pe.data.points = np.array([[a.x, a.y], [b.x, b.y]], dtype=np.float64) if np is not None else [[a.x, a.y], [b.x, b.y]]
-            pe.geom_revision += 1
-            new_len = math.hypot(b.x - a.x, b.y - a.y)
-            d.relations[rel.id].metadata["lengthM"] = new_len
-            pe.extensions.setdefault("map", {})["lengthM"] = new_len
-            upd.append(pid)
-        return ChangeSet(revision=d.revision, updated=upd, affected_layers=[st.layer_id])
-
-    def _revert(d: DrawingDocument) -> ChangeSet:
-        d.entities[station_id] = old_station.clone()
-        upd = [station_id]
-        for pid, snap in old_paths.items():
-            d.entities[pid] = snap.clone()
-            upd.append(pid)
-        for rid, meta in old_rel_meta.items():
-            if rid in d.relations:
-                d.relations[rid].metadata = copy.deepcopy(meta)
-        return ChangeSet(revision=d.revision, updated=upd, affected_layers=[old_station.layer_id])
-
-    return doc.commit(EditOperation(label=f"移动站点 {ent.data.name}", apply_fn=_apply, revert_fn=_revert, target_ids=(station_id,)))
+    return commit_linked_move(doc, {station_id: (float(new_x), float(new_y))})
 
 
 def delete_station(doc: DrawingDocument, station_id: str, cascade: bool = False) -> Tuple[bool, List[str]]:

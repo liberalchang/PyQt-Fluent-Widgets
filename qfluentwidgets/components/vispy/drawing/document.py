@@ -448,10 +448,10 @@ class DrawingDocument(QObject):
         return changeset
 
     def undo(self) -> bool:
-        return self._undo_manager.undo(self.document_id) is not None
+        return bool(self._undo_manager.undo(self.document_id))
 
     def redo(self) -> bool:
-        return self._undo_manager.redo(self.document_id) is not None
+        return bool(self._undo_manager.redo(self.document_id))
 
     def can_undo(self) -> bool:
         return self._undo_manager.canUndo(self.document_id)
@@ -465,6 +465,25 @@ class DrawingDocument(QObject):
     def history_counts(self) -> Tuple[int, int]:
         stack = self._undo_manager.stack(self.document_id)
         return (stack.undoCount(), stack.redoCount())
+
+    def replace_from(self, other: "DrawingDocument") -> None:
+        """Replace document state in place while preserving object identity and signal links."""
+        old_doc_id = self.document_id
+        self._undo_manager.clear(old_doc_id)
+        self.document_id = other.document_id
+        self.revision = other.revision
+        self.unit = other.unit
+        self.frame_id = other.frame_id
+        self.layers = {lid: lyr.clone() for lid, lyr in other.layers.items()}
+        self._layer_order = list(other._layer_order)
+        self._layer_entity_order = {lid: list(ids) for lid, ids in other._layer_entity_order.items()}
+        self.entities = {eid: ent.clone() for eid, ent in other.entities.items()}
+        self.relations = {rid: rel.clone() for rid, rel in other.relations.items()}
+        self.metadata = copy.deepcopy(other.metadata)
+        if self.document_id != old_doc_id:
+            self._undo_manager.removeDocument(old_doc_id)
+        self._undo_manager.setActiveDocument(self.document_id)
+        self._undo_manager.clear(self.document_id)
 
     # ---------- convenience operation builders ----------
 
@@ -499,10 +518,13 @@ class DrawingDocument(QObject):
             ent = self.entities[eid]
             idx = self.entity_index_in_layer(eid)
             saved.append((ent.clone(), idx))
+        id_set = set(ids)
         saved_relations = [
             rel.clone()
             for rel in self.relations.values()
-            if rel.source_id in ids or rel.target_id in ids
+            if rel.source_id in id_set
+            or rel.target_id in id_set
+            or rel.metadata.get("pathId") in id_set
         ]
 
         def _apply(doc: DrawingDocument) -> ChangeSet:
