@@ -30,7 +30,43 @@ class CoordinateSystem:
         self.canvas = canvas
         self.scale_factor = scale_factor
         self.origin_offset = origin_offset
+        self._render_origin: Tuple[float, float] = (0.0, 0.0)
         self._initialized = False
+
+    def set_render_origin(self, ox: float, oy: float) -> None:
+        """Set float64 local rendering origin subtracted before GPU float32 upload."""
+        self._render_origin = (float(ox), float(oy))
+
+    def get_render_origin(self) -> Tuple[float, float]:
+        return self._render_origin
+
+    def to_gpu_xy(self, points) -> np.ndarray:
+        """Convert float64 world XY points to local float32 GPU coordinates."""
+        arr = np.asarray(points, dtype=np.float64)
+        ox, oy = self._render_origin
+        if ox != 0.0 or oy != 0.0:
+            arr = arr - np.array([ox, oy], dtype=np.float64)
+        return arr.astype(np.float32)
+
+    def get_world_per_pixel(self) -> Tuple[float, float]:
+        """Return (world_units_per_px_x, world_units_per_px_y) for current view."""
+        try:
+            if self.view is None or self.canvas is None:
+                return (float(self.scale_factor), float(self.scale_factor))
+            cs = self.canvas.size
+            if cs is None or len(cs) != 2 or cs[0] <= 0 or cs[1] <= 0:
+                return (float(self.scale_factor), float(self.scale_factor))
+            cw, ch = float(cs[0]), float(cs[1])
+            cam = getattr(self.view, "camera", None)
+            if cam is not None and hasattr(cam, "rect"):
+                r = cam.rect
+                rw, rh = abs(float(r.width)), abs(float(r.height))
+                if rw > 1e-12 and rh > 1e-12 and np.isfinite(rw) and np.isfinite(rh):
+                    return (rw / cw, rh / ch)
+        except Exception:
+            pass
+        sf = float(self.scale_factor) if self.scale_factor > 1e-12 else 0.02
+        return (sf, sf)
         
     def initialize_view(self):
         """根据配置初始化相机视图"""
@@ -135,9 +171,10 @@ class CoordinateSystem:
                     # 使用rect来调整坐标
                     # rect通常表示当前可见的矩形区域
                     if hasattr(rect, 'left') and hasattr(rect, 'width'):
-                        # 简单的线性映射
-                        world_x = rect.left + (x / canvas_width) * rect.width
-                        world_y = rect.bottom + (1.0 - y / canvas_height) * rect.height
+                        # 简单的线性映射（加回 float64 局部渲染原点）
+                        ox, oy = self._render_origin
+                        world_x = rect.left + (x / canvas_width) * rect.width + ox
+                        world_y = rect.bottom + (1.0 - y / canvas_height) * rect.height + oy
                         return (world_x, world_y)
                 
                 # 如果有center和scale信息，使用它们
@@ -151,9 +188,10 @@ class CoordinateSystem:
                     else:
                         scale_x = scale_y = float(scale)
                     
-                    # 应用缩放和平移
-                    world_x = base_x * scale_x + center[0]
-                    world_y = base_y * scale_y + center[1]
+                    # 应用缩放和平移（加回 float64 局部渲染原点）
+                    ox, oy = self._render_origin
+                    world_x = base_x * scale_x + center[0] + ox
+                    world_y = base_y * scale_y + center[1] + oy
                     return (world_x, world_y)
             
             # 默认情况：使用基础转换
@@ -204,8 +242,9 @@ class CoordinateSystem:
                         rw = float(rect.width)
                         rh = float(rect.height)
                         if abs(rw) > 1e-12 and abs(rh) > 1e-12 and np.isfinite(rw) and np.isfinite(rh):
-                            screen_x = ((float(world_x) - float(rect.left)) / rw) * canvas_width
-                            screen_y = (1.0 - (float(world_y) - float(rect.bottom)) / rh) * canvas_height
+                            ox, oy = self._render_origin
+                            screen_x = (((float(world_x) - ox) - float(rect.left)) / rw) * canvas_width
+                            screen_y = (1.0 - ((float(world_y) - oy) - float(rect.bottom)) / rh) * canvas_height
                             return (float(screen_x), float(screen_y))
 
                 # 备用：使用 center + scale_factor，与 screenToWorld 互逆
@@ -217,8 +256,9 @@ class CoordinateSystem:
                     else:
                         scale_x = scale_y = float(scale)
                     if abs(scale_x) > 1e-12 and abs(scale_y) > 1e-12:
-                        base_x = (float(world_x) - float(center[0])) / scale_x
-                        base_y = (float(world_y) - float(center[1])) / scale_y
+                        ox, oy = self._render_origin
+                        base_x = ((float(world_x) - ox) - float(center[0])) / scale_x
+                        base_y = ((float(world_y) - oy) - float(center[1])) / scale_y
                         return (base_x + canvas_width / 2.0, canvas_height / 2.0 - base_y)
 
             return (float(world_x) + canvas_width / 2.0, canvas_height / 2.0 - float(world_y))

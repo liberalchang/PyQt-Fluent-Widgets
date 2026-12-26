@@ -6,7 +6,7 @@
 """
 import numpy as np
 import math
-from typing import Optional, List, Union
+from typing import Optional, List, Union, Tuple
 from PySide6.QtCore import QObject, Signal
 
 from ..vispy_canvas import VispyCanvas2D, VISPY_AVAILABLE
@@ -133,6 +133,24 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             scale_factor=scale_factor,
             origin_offset=origin_offset
         )
+        if self.batch_renderer is not None:
+            self.batch_renderer.coord_system = self.coordinate_system
+        if self.canvas is not None and hasattr(self.canvas, 'events') and hasattr(self.canvas.events, 'draw'):
+            try:
+                self.canvas.events.draw.connect(self._onCameraTransformChanged)
+            except Exception:
+                pass
+        if self.view is not None and hasattr(self.view, 'camera'):
+            try:
+                if hasattr(self.view.camera, 'transform') and hasattr(self.view.camera.transform, 'events'):
+                    self.view.camera.transform.events.changed.connect(self._onCameraTransformChanged)
+            except Exception:
+                pass
+            try:
+                if hasattr(self.view.camera, 'events') and hasattr(self.view.camera.events, 'transform_change'):
+                    self.view.camera.events.transform_change.connect(self._onCameraTransformChanged)
+            except Exception:
+                pass
         self.layer_manager = LayerManager()
         # 同步默认图层到 document
         for lyr in self.layer_manager.getAllLayers():
@@ -164,7 +182,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.selection_manager.selectionChanged.connect(lambda _: self._updateHandleOverlay())
         self.document.changeCommitted.connect(self._onDocumentChangeCommitted)
         if getattr(self, 'grid', None) is not None:
-            apply_2d_painter_gl_state(self.grid, order=-10000)
+            apply_2d_painter_gl_state(self.grid, order=-10_000_000)
         self._drag_preview_snapshots = {}
         self._preview_active = False
         self._handle_overlay_visual = None
@@ -253,6 +271,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             if hasattr(self, 'selection_manager'):
                 self.selection_manager.deselectPrimitive(eid)
             prim = self.layer_manager.removePrimitive(eid)
+            if self.batch_renderer is not None:
+                self.batch_renderer.remove_entity(eid)
             if prim and prim.visual:
                 prim.visual.destroy()
             self.view_cache.remove(eid)
@@ -728,13 +748,19 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         try:
             if isinstance(data, ImageData):
                 if data.data is not None:
+                    ox, oy = self.getRenderOrigin()
+                    pos_local = (float(data.pos[0]) - ox, float(data.pos[1]) - oy)
                     entry = ImageEntry(
                         self.view, visual_id,
                         data=data.data,
-                        pos=data.pos,
+                        pos=pos_local,
                         interpolation=data.interpolation
                     )
-                    apply_2d_painter_gl_state(entry.visual, order=zorder * 100 + 5)
+                    if self.batch_renderer is not None:
+                        self.batch_renderer.set_layer_meta(target_layer, zorder, lyr.visible if lyr is not None else True)
+                        self.batch_renderer.register_external(data.id, target_layer, entry.visual, visible=bool(data.visible))
+                    else:
+                        apply_2d_painter_gl_state(entry.visual, order=zorder * 10000)
                     return entry
                     
         except Exception as e:
@@ -998,38 +1024,39 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                         parent=self.view.scene
                     )
 
-            # 更新数据
+            # 更新数据（扣除 float64 局部渲染原点后上传 float32）
+            ox, oy = self.getRenderOrigin()
             if preview_type in ('line', 'path'):
-                points = np.array(preview_data['points'], dtype=np.float32)
+                points = self._to_gpu_xy(preview_data['points'])
                 self._preview_visual.set_data(pos=points)
                 
             elif preview_type == 'rectangle':
                 x, y = preview_data['x1'], preview_data['y1']
                 w, h = preview_data['width'], preview_data['height']
-                vertices = np.array([
+                vertices = self._to_gpu_xy([
                     [x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]
-                ], dtype=np.float32)
+                ])
                 self._preview_visual.set_data(pos=vertices)
                 
             elif preview_type == 'circle':
                 center = preview_data['center']
                 radius = preview_data['radius']
-                self._preview_visual.center = center
+                self._preview_visual.center = (float(center[0]) - ox, float(center[1]) - oy)
                 self._preview_visual.radius = radius[0] # Vispy Ellipse radius can be float or tuple, but CircleData uses tuple now for consistency
 
             elif preview_type == 'ellipse':
                 center = preview_data['center']
                 radius = preview_data['radius']
-                self._preview_visual.center = center
+                self._preview_visual.center = (float(center[0]) - ox, float(center[1]) - oy)
                 self._preview_visual.radius = radius
                 
             elif preview_type == 'box_select':
                 x1, y1 = preview_data['x1'], preview_data['y1']
                 x2, y2 = preview_data['x2'], preview_data['y2']
                 mode = preview_data.get('mode', 'contain')
-                vertices = np.array([
+                vertices = self._to_gpu_xy([
                     [x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]
-                ], dtype=np.float32)
+                ])
                 # 左→右包含用蓝实线，右→左相交用绿/青色虚线效果（通过分段点模拟虚线兼容所有 GL）
                 if mode == 'intersect':
                     color = (0.05, 0.58, 0.53, 0.9)
@@ -1056,7 +1083,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                     )
                 
             elif preview_type == 'bezier':
-                points = np.array(preview_data['points'], dtype=np.float32)
+                points = self._to_gpu_xy(preview_data['points'])
                 
                 # 更新控制多边形
                 if self._preview_aux_visual:
@@ -1079,14 +1106,14 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                 self._preview_visual.set_data(pos=curve_points)
 
             elif preview_type == 'polygon':
-                points = np.array(preview_data['points'], dtype=np.float32)
+                points = self._to_gpu_xy(preview_data['points'])
                 self._preview_visual.set_data(pos=points)
             
             # 确保创建后立即更新Canvas
             if self._preview_visual is not None:
-                apply_2d_painter_gl_state(self._preview_visual, order=1_050_000)
+                apply_2d_painter_gl_state(self._preview_visual, order=10_050_000)
             if self._preview_aux_visual is not None:
-                apply_2d_painter_gl_state(self._preview_aux_visual, order=1_049_000)
+                apply_2d_painter_gl_state(self._preview_aux_visual, order=10_049_000)
             if self.canvas:
                 self.canvas.update()
                 
@@ -1095,6 +1122,58 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             import traceback
             traceback.print_exc()
             
+    def _onCameraTransformChanged(self, _event=None) -> None:
+        if getattr(self, '_is_shutdown', False):
+            return
+        if self.batch_renderer is not None:
+            self.batch_renderer.sync_camera_scale()
+
+    def setRenderOrigin(self, ox: float, oy: float) -> None:
+        """Set float64 local rendering origin while keeping world coordinates exact."""
+        if hasattr(self, 'coordinate_system') and self.coordinate_system is not None:
+            self.coordinate_system.set_render_origin(ox, oy)
+        if self.batch_renderer is not None:
+            self.batch_renderer.set_origin(ox, oy)
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.updateHighlights()
+        self._updateHandleOverlay()
+        if self.canvas:
+            self.canvas.update()
+
+    def getRenderOrigin(self) -> Tuple[float, float]:
+        if hasattr(self, 'coordinate_system') and self.coordinate_system is not None:
+            return self.coordinate_system.get_render_origin()
+        return (0.0, 0.0)
+
+    def setWorldViewRect(self, left: float, bottom: float, width: float, height: float, auto_origin: bool = True) -> None:
+        """Set camera view rect in float64 world coords; automatically picks local origin at >=1e4."""
+        cx = float(left) + float(width) * 0.5
+        cy = float(bottom) + float(height) * 0.5
+        if auto_origin and (abs(cx) >= 1e4 or abs(cy) >= 1e4):
+            ox, oy = round(cx), round(cy)
+        elif auto_origin:
+            ox, oy = (0.0, 0.0)
+        else:
+            ox, oy = self.getRenderOrigin()
+        self.setRenderOrigin(ox, oy)
+        if self.view is not None and hasattr(self.view, 'camera'):
+            self.view.camera.rect = (float(left) - ox, float(bottom) - oy, float(width), float(height))
+        if self.batch_renderer is not None:
+            self.batch_renderer.sync_camera_scale()
+
+    def getWorldViewRect(self) -> Tuple[float, float, float, float]:
+        """Return camera view rect in float64 world coordinates."""
+        ox, oy = self.getRenderOrigin()
+        if self.view is not None and hasattr(self.view, 'camera') and hasattr(self.view.camera, 'rect'):
+            r = self.view.camera.rect
+            return (float(r.left) + ox, float(r.bottom) + oy, float(r.width), float(r.height))
+        return (ox, oy, 1.0, 1.0)
+
+    def _to_gpu_xy(self, pts) -> np.ndarray:
+        if hasattr(self, 'coordinate_system') and self.coordinate_system is not None:
+            return self.coordinate_system.to_gpu_xy(pts)
+        return np.asarray(pts, dtype=np.float32)
+
     def _clearPreview(self) -> None:
         """清除预览图元"""
         try:
@@ -1336,7 +1415,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if not handles:
             self._clearHandleOverlay()
             return
-        pts = np.array([h.world_pos for h in handles], dtype=np.float32)
+        pts = self._to_gpu_xy([h.world_pos for h in handles])
         if self._handle_overlay_visual is None:
             try:
                 from vispy.scene import visuals
@@ -1349,7 +1428,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                     symbol='square',
                     parent=self.view.scene,
                 )
-                apply_2d_painter_gl_state(self._handle_overlay_visual, order=1_100_000)
+                apply_2d_painter_gl_state(self._handle_overlay_visual, order=10_100_000)
             except Exception:
                 self._handle_overlay_visual = None
                 return
@@ -1379,6 +1458,17 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if getattr(self, '_is_shutdown', False):
             return
         self._is_shutdown = True
+        try:
+            if self.canvas is not None and hasattr(self.canvas, 'events') and hasattr(self.canvas.events, 'draw'):
+                self.canvas.events.draw.disconnect(self._onCameraTransformChanged)
+        except Exception:
+            pass
+        try:
+            if self.view is not None and hasattr(self.view, 'camera'):
+                if hasattr(self.view.camera, 'transform') and hasattr(self.view.camera.transform, 'events'):
+                    self.view.camera.transform.events.changed.disconnect(self._onCameraTransformChanged)
+        except Exception:
+            pass
         try:
             if hasattr(self, 'interaction_manager') and self.interaction_manager:
                 self.interaction_manager.cancelCurrentOperation()

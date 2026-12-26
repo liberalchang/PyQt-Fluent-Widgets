@@ -442,6 +442,11 @@ class SelectionManager(QObject):
             return
         # Update all selected highlight boxes in ONE batched Line + optional fill Mesh
         seg_list = []
+        ox, oy = (
+            self.coordinate_system.get_render_origin()
+            if hasattr(self.coordinate_system, "get_render_origin")
+            else (0.0, 0.0)
+        )
         f_verts = []
         f_faces = []
         v_cur = 0
@@ -453,8 +458,8 @@ class SelectionManager(QObject):
             if rect_params is None:
                 continue
             cx, cy, w, h = rect_params
-            x0, x1 = cx - w * 0.5, cx + w * 0.5
-            y0, y1 = cy - h * 0.5, cy + h * 0.5
+            x0, x1 = (cx - w * 0.5) - ox, (cx + w * 0.5) - ox
+            y0, y1 = (cy - h * 0.5) - oy, (cy + h * 0.5) - oy
             seg_list.append(np.array([
                 [x0, y0], [x1, y0],
                 [x1, y0], [x1, y1],
@@ -484,7 +489,7 @@ class SelectionManager(QObject):
                 connect="segments",
                 parent=self.parent_view.scene,
             )
-            apply_2d_painter_gl_state(self._highlight_batch_line, order=1_000_010)
+            apply_2d_painter_gl_state(self._highlight_batch_line, order=10_000_010)
         else:
             self._highlight_batch_line.set_data(pos=seg_arr, color=(0.14, 0.45, 0.92, 0.95))
             self._highlight_batch_line.visible = True
@@ -499,7 +504,7 @@ class SelectionManager(QObject):
                 vertex_colors=cols_arr,
                 parent=self.parent_view.scene,
             )
-            apply_2d_painter_gl_state(self._highlight_batch_fill, order=1_000_000)
+            apply_2d_painter_gl_state(self._highlight_batch_fill, order=10_000_000)
         else:
             self._highlight_batch_fill.set_data(vertices=verts_arr, faces=faces_arr, vertex_colors=cols_arr)
             self._highlight_batch_fill.visible = True

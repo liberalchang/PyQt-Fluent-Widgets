@@ -135,8 +135,11 @@ class TestDrawingViewRound2Events(unittest.TestCase):
             self.assertEqual(w.getPrimitiveSnapshot(ids[0]).pos, orig_pos)
             # Batch mesh vertices restored to original
             batch = list(cv.batch_renderer._batches.values())[0]
-            v0, _ = cv.batch_renderer._entries[ids[0]].fill_v_slice
-            self.assertAlmostEqual(float(batch.fill_verts[v0, 0]), orig_pos[0], places=4)
+            ent_slice = cv.batch_renderer._entries[ids[0]]
+            v0, _ = ent_slice.v_slice
+            run = batch.runs[ent_slice.run_idx]
+            ox, oy = cv.batch_renderer.get_origin()
+            self.assertAlmostEqual(float(run.verts_f32[v0, 0]) + ox, orig_pos[0], places=4)
         finally:
             w.shutdown(); w.deleteLater()
 
@@ -340,6 +343,150 @@ class TestDrawingViewRound2Events(unittest.TestCase):
             QApplication.processEvents()
             self.assertAlmostEqual(cv.document.entities["S2"].data.x, 4.0, places=4)
             self.assertGreaterEqual(conflicts.count, 1)
+        finally:
+            w.shutdown(); w.close(); w.deleteLater()
+
+    @unittest.skipIf(IS_OFFSCREEN, "需要原生 OpenGL 上下文")
+    def test_round3_interleaved_painter_order_markers_symbol_and_local_origin(self):
+        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from qfluentwidgets.components.vispy.drawing.data_models import (
+            ImageData,
+            LineData,
+            MarkersData,
+            RectangleData,
+            StyleData,
+        )
+
+        def _render_center_rgb(setup_fn):
+            w = InteractiveDrawingWidget(scale_factor=0.05)
+            w.resize(400, 300)
+            w.show()
+            QTest.qWait(80)
+            try:
+                cv = w.canvas
+                cv.view.camera.rect = (0.0, -15.0, 20.0, 12.0)
+                if getattr(cv, "grid", None) is not None:
+                    cv.grid.visible = False
+                setup_fn(w, cv)
+                img = cv.canvas.render()
+                sx, sy = cv.coordinate_system.worldToScreen(8.0, -7.0)
+                return img[int(round(sy)), int(round(sx)), :3].astype(int), img
+            finally:
+                w.shutdown(); w.close(); w.deleteLater()
+
+        # 1a. Opaque line -> rect: rect covers line (center = red)
+        rgb_lr, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=14.0, lineColor=(0, 0, 1, 1)))),
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False))),
+        ))
+        self.assertGreater(rgb_lr[0], 200)
+        self.assertLess(rgb_lr[2], 40)
+
+        # 1b. Opaque rect -> line: line covers rect (center = blue)
+        rgb_rl, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False))),
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=14.0, lineColor=(0, 0, 1, 1)))),
+        ))
+        self.assertGreater(rgb_rl[2], 200)
+        self.assertLess(rgb_rl[0], 40)
+
+        # 1c. Translucent line (0.6 blue) vs rect (0.5 red): order changes blended RGB predictably
+        rgb_tlr, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=14.0, lineColor=(0, 0, 1, 0.6)))),
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 0.5), showBorder=False))),
+        ))
+        rgb_trl, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 0.5), showBorder=False))),
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=14.0, lineColor=(0, 0, 1, 0.6)))),
+        ))
+        self.assertNotEqual(tuple(rgb_tlr), tuple(rgb_trl))
+        # Red on top -> higher R than blue on top; blue on top -> higher B than red on top
+        self.assertGreater(rgb_tlr[0], rgb_trl[0])
+        self.assertGreater(rgb_trl[2], rgb_tlr[2])
+
+        # 1d. Different line widths: wide blue (20px) -> thin red (6px) vs reversed
+        rgb_wt, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=20.0, lineColor=(0, 0, 1, 1)))),
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=6.0, lineColor=(1, 0, 0, 1)))),
+        ))
+        rgb_tw, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=6.0, lineColor=(1, 0, 0, 1)))),
+            cv.addPrimitive(LineData(points=np.array([[1, -7], [15, -7]], dtype=np.float64), style=StyleData(lineWidth=20.0, lineColor=(0, 0, 1, 1)))),
+        ))
+        self.assertGreater(rgb_wt[0], 200)
+        self.assertGreater(rgb_tw[2], 200)
+
+        # 1e. Marker vs rect overlap
+        rgb_mr, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(MarkersData(positions=np.array([[8.0, -7.0]], dtype=np.float64), sizes=np.array([50.0]), symbol="s", style=StyleData(fillColor=(0, 0, 1, 1), showBorder=False))),
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False))),
+        ))
+        rgb_rm, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False))),
+            cv.addPrimitive(MarkersData(positions=np.array([[8.0, -7.0]], dtype=np.float64), sizes=np.array([50.0]), symbol="s", style=StyleData(fillColor=(0, 0, 1, 1), showBorder=False))),
+        ))
+        self.assertGreater(rgb_mr[0], 200)
+        self.assertGreater(rgb_rm[2], 200)
+
+        # 1f. Same-layer Image vs rect overlap
+        green_img = np.zeros((10, 10, 4), dtype=np.uint8)
+        green_img[..., 1] = 255
+        green_img[..., 3] = 255
+        rgb_ir, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(ImageData(data=green_img, pos=(3.0, -12.0))),
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False))),
+        ))
+        rgb_ri, _ = _render_center_rgb(lambda w, cv: (
+            cv.addPrimitive(RectangleData(pos=(5, -10), size=(6, 6), style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False))),
+            cv.addPrimitive(ImageData(data=green_img, pos=(3.0, -12.0))),
+        ))
+        self.assertGreater(rgb_ir[0], 200)
+        self.assertGreater(rgb_ri[1], 200)
+
+        # 2. MarkersData.symbol ('o', 's', '^', 'd') produces distinct rendered shapes
+        sym_counts = {}
+        for sym in ("o", "s", "^", "d"):
+            _, img = _render_center_rgb(lambda w, cv, s=sym: (
+                cv.addPrimitive(MarkersData(
+                    positions=np.array([[10.0, -7.0]], dtype=np.float64),
+                    sizes=np.array([60.0]),
+                    symbol=s,
+                    style=StyleData(fillColor=(1, 0, 0, 1), showBorder=False),
+                )),
+            ))
+            sym_counts[sym] = int(((img[..., 0] > 200) & (img[..., 1] < 50) & (img[..., 2] < 50)).sum())
+        self.assertGreater(sym_counts["s"], sym_counts["o"])
+        self.assertGreater(sym_counts["o"], sym_counts["^"])
+        self.assertGreater(sym_counts["d"], 500)
+        self.assertEqual(len(set(sym_counts.values())), 4, f"Expected 4 distinct marker pixel counts, got {sym_counts}")
+
+        # 3. Local rendering origin at 1e6 keeps 0.02 m square visible, pickable & draggable in float64
+        w = InteractiveDrawingWidget(scale_factor=0.05)
+        w.resize(400, 400)
+        w.show()
+        QTest.qWait(80)
+        try:
+            cv = w.canvas
+            ox, oy = 1_000_000.0, 2_000_000.0
+            cv.setWorldViewRect(ox - 1.0, oy - 1.0, 2.0, 2.0)
+            self.assertEqual(cv.getRenderOrigin(), (ox, oy))
+            rid = cv.addPrimitive(RectangleData(
+                pos=(ox + 0.01, oy + 0.02),
+                size=(0.04, 0.04),
+                style=StyleData(filled=True, fillColor=(1, 0, 0, 1), showBorder=False),
+            ))
+            img = cv.canvas.render()
+            red_px = int(((img[..., 0] > 200) & (img[..., 1] < 50) & (img[..., 2] < 50)).sum())
+            self.assertGreater(red_px, 20)
+            sx, sy = cv.coordinate_system.worldToScreen(ox + 0.03, oy + 0.04)
+            wx, wy = cv.coordinate_system.screenToWorld(sx, sy)
+            self.assertAlmostEqual(wx, ox + 0.03, places=9)
+            self.assertAlmostEqual(wy, oy + 0.04, places=9)
+            self.assertEqual(cv.selection_manager.pickPrimitive(wx, wy), rid)
+            cv._onPrimitiveMoved([rid], 0.05, 0.03)
+            snap = w.getPrimitiveSnapshot(rid)
+            self.assertAlmostEqual(snap.pos[0], ox + 0.06, places=9)
+            self.assertAlmostEqual(snap.pos[1], oy + 0.05, places=9)
         finally:
             w.shutdown(); w.close(); w.deleteLater()
 
