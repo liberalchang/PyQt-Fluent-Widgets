@@ -2,7 +2,7 @@
 
 2026-12-27 · 分支 `task/drawingview-refactor` · 基线 `0f1d7ac`
 
-本文档记录 `DrawingView二维绘图重构计划与架构设计.md` 阶段 A–G 与审查轮次 1 返工的真实提交、缺陷对照、性能实测（含端到端 GL 拖动渲染瓶颈分析）、原生窗口/主题/缩放/生命周期验证与已知限制。
+本文档记录 `DrawingView二维绘图重构计划与架构设计.md` 阶段 A–G、审查轮次 1 与审查轮次 2 的真实提交、缺陷对照、性能实测（合批前 vs 合批后端到端 GL 拖动渲染）、原生窗口/主题/缩放/生命周期验证与已知限制。
 
 ## 1. 提交清单
 
@@ -16,7 +16,9 @@
 | F · 工程扩展 | `fb7ce11` | 新增 `engineering.py`（单位转换、尺寸/极坐标解析、正交、五类捕捉、单次约束与尺寸标注） |
 | G · 地图扩展 | `a7b586e` | 新增 `map_extension.py`（§7.1 底图配准、站点/路径/区域、联动与级联、底图替换核对、未知扩展往返） |
 | 返工轮次 1 | `46219b1` | 彻底移除 `_WorkbenchObject`/`_undo_stack` 假模型，工作台重构为真实 `InteractiveDrawingWidget` + Vispy OpenGL + `DrawingDocument` + `SelectionManager` + `InteractionManager` + `ExtensionRegistry` + 被动 `QPainter` 覆盖层；新增对象列表（可定位隐藏/锁定对象）、可折叠「交互记录」、精确输入条与冲突解决按钮、完整底图/箭头 SVG 导出、图标+文字工具栏、中文徽标与挂锁图标；修复大点/大 marker/粗线拾取漏检、不透明度滑块/几何/线宽撤销纪律、空格临时平移、`clearAll` 逐 ID 信号、`legacy_incremental_move` 补偿、子包导出；新增 `test_drawingview_rework.py` 与端到端 §7.3/冲突回归 |
-| 基准与文档补齐 | 本次提交 | 升级 `scripts/benchmark_drawingview.py` 为真实端到端 GL 拖动+渲染测量；新增 `scripts/verify_drawingview_native.py`；更新 `drawing_view.rst`/`drawing_widget.rst`/`vispy_drawing.rst` 与本验收记录 |
+| 基准与文档补齐 | `c8e22db` | 升级 `scripts/benchmark_drawingview.py` 为真实端到端 GL 拖动+渲染测量；新增 `scripts/verify_drawingview_native.py`；更新 `drawing_view.rst`/`drawing_widget.rst`/`vispy_drawing.rst` 与本验收记录 |
+| 返工轮次 2 | `e681fa2` | 修复 2D painter's order（统一关闭深度测试并显式分层 `order`）；修复 Vispy `SceneCanvas(keys=None)` 默认 `escape→close` 并保持 Esc 严格单层消费；新增 `batch_renderer.py`（`Mesh` + `Line(connect='segments')` + `Markers` + 选中高亮合批 + 切片级局部预览更新）；左工具栏垂直图标+文字按钮、点阵网格、货架交叉线/门弧/柱子、深色底板 `#20242c`、白底青环站点、精确矩形锚定光标/视口中心、单键快捷键与 `Delete`/`Ctrl+Z/Y` 分发、冲突按钮双路径反馈；新增 `tests/test_drawingview_round2.py` |
+| 验收记录更新 | 本次提交 | 更新轮次 2 实测性能（合批后 P95 达标 ≤ 33 ms）、原生 GL/像素/Esc/DPI 验证结果与提交清单 |
 
 ## 2. D01–D12 与审查返工项对照
 
@@ -39,40 +41,43 @@
 | 阻塞项 3（大点漏检/属性撤销/空格平移） | `SelectionManager` 粗筛计入每个图元自身点径/marker/半线宽；工作台滑块释放提交一步、无变化不入栈；支持空格临时平移保留草稿 | `test_blocker3_large_point_marker_and_thick_line_pick`、`test_blocker3_workbench_property_undo_noop_and_slider_single_step`、`test_blocker3_space_pan_clear_all_signals_and_legacy_incremental_move` |
 | 阻塞项 4（对象树/交互记录/导出/文档） | 右侧增加对象列表（可定位隐藏/锁定对象，画布仍不命中隐藏对象）；可折叠「交互记录」可复制；子包完整导出与 rst 指南更新 | `test_blocker4_object_tree_log_and_subpackage_exports` |
 | 阻塞项 5（真实 GL 基准/生命周期/三宿主） | `active_drawing_canvas_count()` 30 次开关严格归零；3 个宿主（`DrawingView`、`InteractiveDrawingWidget`、`tests/drawing_app.py`）均完成真实绘制/选择/移动/撤销回归 | `test_workbench_lifecycle_30_cycles_returns_to_baseline`、`test_blocker5_three_hosts_real_edit_roundtrip` |
+| 轮次 2 · A（2D 深度遮挡与深色底板） | `apply_2d_painter_gl_state` 统一 `depth_test=False`、`depth_mask=False` 并按图层 `zorder`/对象顺序/覆盖层 `order` 排序；深色底图 `bm_walls` 改为 `#20242c` | `test_blocker_a_native_gl_painter_order_and_dark_floor`、`verify_drawingview_native.py` |
+| 轮次 2 · B（Esc 关闭画布与双层消费） | `VispyCanvas2D` 传入 `keys=None` 移除 `escape→close`/`F11`；`eventFilter` 仅消费一次 `handleEscape()`；`FocusOut` 保留 `draw_multi` 草稿 | `test_blocker_b_esc_single_layer_keeps_canvas_visible_on_three_widgets` |
+| 轮次 2 · C（1,000 对象合批渲染） | 新增 `batch_renderer.py`（每层 1 `Mesh` 填充 + 按线宽分组 `Line(connect='segments')` + 1 `Markers`）与合批选中高亮；拖动 20 对象仅切片原地更新 | `test_blocker_c_batched_1000_objects_node_count_and_slice_cancel`、`scripts/benchmark_drawingview.py` |
+| 轮次 2 · D（工作台 UI 与原型还原） | 垂直图标+文字 `_ToolRailButton`（64×52 px）、被动 overlay 点阵网格/货架交叉线/门弧/柱子、白底青环站点、精确矩形锚定光标/视口中心、快捷键 `V/H/P/L/B/R/O/G/S/A` 与 `Ctrl+Z/Y`/`Delete` | `test_blocker_e_workbench_conflict_buttons_and_rect_anchor`、`test_blocker_e_workbench_qtest_flows` |
+| 轮次 2 · E（QTest 真实事件与 GL 像素测试） | 真实鼠标点击/Shift/Ctrl/拖动/Esc 回滚/框选/矩形创建/冲突双按钮/持续定长拖拽阻止/原生 GL 像素与颜色计数 | `tests/test_drawingview_round2.py`（6/6 原生通过） |
 
-## 3. 性能实测（真实数据，含未达标项说明）
+## 3. 性能实测（真实数据）
 
 环境：`Python 3.11.9` · `NumPy 2.4.6` · `Windows-10-10.0.26300-SP0` · `Intel64 Family 6 Model 154 Stepping 3, GenuineIntel`。
-脚本：`scripts/benchmark_drawingview.py`。
+脚本：`scripts/benchmark_drawingview.py`（基线合批前数据取自轮次 1 提交 `c8e22db`，合批后为 `e681fa2` 实测）。
 
-| 场景 | 基线 P95（§2.4） | 实测中位数 | 实测 P95 | 实测最大 | 对比目标 |
+| 场景 | 历史/未合批 P95 | 本次实测中位数 | 本次实测 P95 | 本次实测最大 | 对比目标 |
 |---|---:|---:|---:|---:|---|
-| 100 线段空白拾取（120 次） | 0.23 ms | 0.009 ms | 0.010 ms | 0.011 ms | 达标 |
-| 1,000 线段空白拾取（120 次） | 2.39 ms | 0.011 ms | 0.013 ms | 0.015 ms | 达标 |
-| 10,000 线段空白拾取（120 次） | 23.69 ms | 0.033 ms | 0.037 ms | 0.045 ms | **达标（≤ 5 ms）** |
-| 1,000 密集重叠线段拾取（120 次） | — | 2.334 ms | 2.903 ms | 4.085 ms | 参考 |
-| 1,000 混合对象拖动 20 个，**端到端原生 GL 拖动预览 + `canvas.render()`**（预热 5，采样 25） | — | **489.87 ms** | **502.36 ms** | **506.62 ms** | **未达标（目标 ≤ 33 ms）** |
-
-**端到端 GL 拖动未达标原因分析**：
-1. 当前每个矩形/线段分别创建独立 Vispy Visual（500 矩形 × 2 + 500 线段 = 1,500 个独立 SceneGraph 节点），每次帧渲染均遍历全部节点并下发独立 OpenGL draw call，Vispy Python 场景图遍历开销主导了帧耗时；
-2. 测量调用了 `canvas.render()`，额外包含同步 `glReadPixels` 回读开销。
-**后续优化建议**：在后续迭代中引入按图层/同样式合批渲染（`Line(connect='segments')`、合批三角形网格矩形，维护「对象 ID → 批次切片」映射），可将 1,500 次 draw call 降为 <10 次。
+| 100 线段空白拾取（120 次） | 0.23 ms（§2.4 基线） | 0.008 ms | 0.010 ms | 0.044 ms | 达标 |
+| 1,000 线段空白拾取（120 次） | 2.39 ms（§2.4 基线） | 0.011 ms | 0.013 ms | 0.024 ms | 达标 |
+| 10,000 线段空白拾取（120 次） | 23.69 ms（§2.4 基线） | 0.036 ms | 0.049 ms | 0.091 ms | **达标（≤ 5 ms）** |
+| 1,000 密集重叠线段拾取（120 次） | 2.903 ms（轮次 1） | 2.410 ms | 2.805 ms | 3.158 ms | 参考 |
+| 1,000 混合对象拖动 20 个 `[preview_only]` | — | 1.25 ms | 1.62 ms | 1.78 ms | CPU+切片上传 |
+| 1,000 混合对象拖动 20 个 `[preview_plus_draw]`（`_draw_scene()`） | — | **8.94 ms** | **9.78 ms** | **10.80 ms** | **达标（≤ 33 ms）** |
+| 1,000 混合对象拖动 20 个 `[preview_plus_render]`（含同步 `glReadPixels`） | 502.36 ms（未合批） | **12.67 ms** | **17.68 ms** | **19.75 ms** | **达标（≤ 33 ms，提速约 28×）** |
 
 ## 4. 原生 Windows 渲染、缩放、兼容性与测试汇总
 
-- **原生窗口缩放与主题脚本**（`scripts/verify_drawingview_native.py`）：
+- **原生窗口缩放、像素、Esc 与主题脚本**（`scripts/verify_drawingview_native.py`）：
+  - `OVERLAP_OK: red_px=19480 blue_px=109240`（内部小红矩形完整覆盖外侧大蓝矩形，painter's order 正确）。
+  - `ESC_IW_OK: canvas remained visible and consumed 1 layer per press`。
   - `SCALE_100%` / `SCALE_125%` / `SCALE_150%` / `SCALE_200%`：真实 OpenGL `DrawingView` 中 `worldToScreen`/`screenToWorld` 往返误差均为 `(0.00e+00, 0.00e+00)`，点选拾取 `pick=OK`。
-  - `THEME_OK`：`DrawingViewWorkbench` 浅色 GL 背景 `(0.961, 0.961, 0.961)` / 面板 `#ffffff`，深色 GL 背景 `(0.125, 0.125, 0.125)` / 面板 `#25272c`，无白底残留。
-- **公开 API 校验**：`scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json` 通过（顶层 619 项一致、身份一致 27 项、`{'numpy': False, 'vispy': False, 'open3d': False, 'PIL': False}`）。
-- **元数据与文档校验**：`scripts/m17_devtools.py validate` 与 `docs-check` 均 `ok: true`、`errors: []`、`brokenLinkCount: 0`、`idempotent: true`。
+  - `WB_OK: light_colors=37 dark_colors=37 dark_floor_rgb=[32, 36, 43] esc_visible=True`（浅色与深色模式 21 个演示实体全部可见，深色底板无灰白洗色，Esc 后画布保持可见）。
+- **公开 API 校验**：`scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json` 通过（0 errors）。
+- **元数据与文档校验**：`scripts/m17_devtools.py validate` 与 `docs-check` 均 `ok: true`、`errors: []`、`warnings: []`、`brokenLinkCount: 0`、`idempotent: true`（53 files checked）。
 - **自动化测试**：
-  - `test_drawingview_baseline` + `phase_b` + `phase_c` + `phase_d` + `phase_f` + `phase_g`：39/39 通过。
-  - `test_drawingview_phase_e` + `test_drawingview_rework`：11/11 通过（含 30 次生命周期 `active_drawing_canvas_count()` 严格归零）。
-  - `test_m9_doc_gaps`：15/15 通过；`test_m1_stability` ConfigPanel 主题测试通过。
+  - Offscreen 综合回归（`test_drawingview_baseline`、`phase_b`、`phase_c`、`phase_d`、`phase_e`、`phase_f`、`phase_g`、`rework`、`test_drawing_view`、`test_new_interaction`、`test_m1_stability`、`test_m9_doc_gaps`）：**82/82 通过**（28.110s）。
+  - 原生 Windows OpenGL + QTest 回归（`tests/test_drawingview_round2.py`）：**6/6 通过**（13.394s；含 `DrawingView`/`InteractiveDrawingWidget`/`DrawingViewWorkbench` 三宿主 Esc、1,000 对象合批场景树节点数与取消回滚、真实 QTest 拖动与冲突 3、工作台冲突双按钮与精确矩形锚定、工作台点击/Shift/Ctrl/拖动 Esc 回滚/快捷键/方向框选/删除引用保护/重置、原生 GL painter's order 与深色底板像素断言）。
   - 基线全量发现回归（507 项，`skipped=1`）：2 项既有独立脚本导入错误（`test_tool_panel`、`test_tool_panel_with_text`，基线 `0f1d7ac` 即存在，未改动无关模块）及 3 项同进程模块污染断言（`test_m12_widgets`、`test_m16_ai`、`test_m17_dev` 单独进程复跑 3/3 通过）。
 
 ## 5. 已知限制与待人工验收项
 
-- **1,000+ 对象端到端 GL 拖动帧率**：当前未达 33 ms（实测 P95 = 502.36 ms），需后续做图层级合批渲染优化。
 - **待人工多屏/实机确认**：真实多显示器异构 DPI（100%/125%/150%/200%）拖拽手感、真实桌面 Mica 效果、客户现场真实 AGV 地图格式适配器与发布审批流程。
+- **已知轻量警告**：原生测试退出时 Vispy Qt 后端打印 `QMouseEvent.pos()` 弃用警告与退出期 `gc: 30 uncollectable objects`，不影响功能与运行期生命周期归零。
 - **首版边界**：持续参数化 CAD 求解、DWG/DXF 往返与车辆调度下发不在本次范围。
