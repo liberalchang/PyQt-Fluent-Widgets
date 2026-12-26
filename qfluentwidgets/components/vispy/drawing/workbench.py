@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (
+    QAbstractSpinBox,
     QApplication,
     QComboBox,
     QDoubleSpinBox,
@@ -37,6 +38,7 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QPlainTextEdit,
     QSlider,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -2011,7 +2013,7 @@ class DrawingViewWorkbench(QWidget):
 
     def keyPressEvent(self, event):
         focus = QApplication.focusWidget()
-        if isinstance(focus, (QLineEdit, QDoubleSpinBox, QPlainTextEdit)):
+        if isinstance(focus, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)):
             super().keyPressEvent(event)
             return
         if event.modifiers() & Qt.ControlModifier:

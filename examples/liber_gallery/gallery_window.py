@@ -7,12 +7,16 @@ from typing import Any, Dict, List, Optional, Tuple
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
+    QAbstractSpinBox,
     QApplication,
     QHBoxLayout,
     QLayout,
+    QLineEdit,
+    QPlainTextEdit,
     QSizePolicy,
     QStackedWidget,
     QTabWidget,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -649,7 +653,56 @@ class LiberGalleryWindow(QWidget):
         self.searchEdit.setFocus()
         self.searchEdit.selectAll()
 
+    def _dispatch_preview_escape(self, focus: QWidget) -> bool:
+        """Let an embedded drawing canvas or open popover consume Esc before Gallery shortcuts."""
+        preview = self._current_preview
+        if preview is None or (not preview.isAncestorOf(focus) and focus is not preview):
+            return False
+        # Walk up from focused widget looking for a workbench/canvas escape handler.
+        node: Optional[QWidget] = focus
+        while node is not None:
+            popover = getattr(node, "color_popover", None)
+            if popover is not None and getattr(popover, "is_open", False):
+                if node is focus or node.isAncestorOf(focus):
+                    popover.cancel()
+                    return True
+            dw = getattr(node, "drawingWidget", None)
+            if dw is None and getattr(node, "canvas", None) is not None and hasattr(getattr(node, "canvas", None), "interaction_manager"):
+                dw = node
+            if dw is not None and getattr(dw, "canvas", None) is not None:
+                nw = dw.canvas.native_widget
+                if nw is not None and (focus is nw or nw.isAncestorOf(focus) or focus is dw):
+                    im = dw.canvas.interaction_manager
+                    if im.handleEscape():
+                        if hasattr(dw.canvas, "_clearPreview"):
+                            dw.canvas._clearPreview()
+                        if dw.canvas.canvas:
+                            dw.canvas.canvas.update()
+                        # Sync DrawingView toolbar & config panel when tool resets to MOVE
+                        tool_panel = getattr(node, "toolPanel", None)
+                        config_panel = getattr(node, "configPanel", None)
+                        if tool_panel is not None and config_panel is not None:
+                            from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+
+                            if im.getMode() == InteractionMode.MOVE and len(getattr(tool_panel, "toolButtons", ())) > 1:
+                                tool_panel.toolButtons[1].setChecked(True)
+                                config_panel.stack.setCurrentIndex(1)
+                        refresh = getattr(node, "refresh_ui", None)
+                        if callable(refresh):
+                            refresh()
+                        return True
+            if node is preview:
+                break
+            node = node.parentWidget()
+        return False
+
     def _handle_escape(self) -> None:
+        focus = QApplication.focusWidget()
+        if focus is not None and focus is not self.searchEdit and not self.searchEdit.isAncestorOf(focus):
+            if self._dispatch_preview_escape(focus):
+                return
+            if isinstance(focus, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)):
+                return
         if self._search_text.strip() or self.searchEdit.text().strip():
             self.setSearchText("")
             return
