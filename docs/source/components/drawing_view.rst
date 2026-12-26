@@ -24,7 +24,7 @@ ColorPickerButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import ColorPickerButton
+   from qfluentwidgets.components.vispy.drawing_view import ColorPickerButton
    
    # 创建颜色选择按钮
    color_btn = ColorPickerButton(
@@ -55,7 +55,7 @@ PropertyGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import PropertyGroup
+   from qfluentwidgets.components.vispy.drawing_view import PropertyGroup
    from qfluentwidgets.components.widgets import PushButton
    
    # 创建属性组
@@ -78,7 +78,7 @@ ConfigPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import ConfigPanel
+   from qfluentwidgets.components.vispy.drawing_view import ConfigPanel
    from qfluentwidgets.components.vispy.drawing import StyleData
    
    # 创建配置面板
@@ -112,7 +112,7 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import DrawingView
+   from qfluentwidgets.components.vispy.drawing_view import DrawingView
    
    # 创建绘图视图
    drawing_view = DrawingView(parent=parent)
@@ -137,7 +137,7 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import DrawingView
+   from qfluentwidgets.components.vispy.drawing_view import DrawingView
    from qfluentwidgets import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
@@ -225,7 +225,7 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import DrawingView
+   from qfluentwidgets.components.vispy.drawing_view import DrawingView
    from qfluentwidgets.components.vispy.drawing import StyleData
    from qfluentwidgets import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
@@ -376,7 +376,7 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import DrawingView, ConfigPanel
+   from qfluentwidgets.components.vispy.drawing_view import DrawingView, ConfigPanel
    from qfluentwidgets.components.vispy.drawing import StyleData
    from qfluentwidgets import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
