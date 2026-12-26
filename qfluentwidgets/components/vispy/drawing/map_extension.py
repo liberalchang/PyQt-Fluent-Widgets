@@ -170,7 +170,20 @@ def add_station(
     extra: Optional[Dict[str, Any]] = None,
 ) -> str:
     doc.ensure_layer(layer_id, name="站点", zorder=3)
-    pd = PointData(id=station_id, name=name, x=float(x), y=float(y), radius=0.35, style=StyleData(fillColor=(0.03, 0.55, 0.51, 1.0)))
+    pd = PointData(
+        id=station_id,
+        name=name,
+        x=float(x),
+        y=float(y),
+        radius=0.35,
+        style=StyleData(
+            fillColor=(1.0, 1.0, 1.0, 1.0),
+            borderColor=(0.03, 0.55, 0.51, 1.0),
+            borderWidth=3.0,
+            showBorder=True,
+            pointSize=16.0,
+        ),
+    )
     ext = {"map": {"role": "station", "yawDeg": float(yaw_deg), **(extra or {})}}
 
     def _apply(d: DrawingDocument) -> ChangeSet:

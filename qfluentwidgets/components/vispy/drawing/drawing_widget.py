@@ -110,7 +110,8 @@ class InteractiveDrawingWidget(QWidget):
         if self.canvas and obj is self.canvas.native_widget:
             im = self.canvas.interaction_manager
             if event.type() == QEvent.FocusOut:
-                if im.isBusy():
+                # 仅回滚活动拖拽手势（保留多点绘制/路径起点草稿以便用户在精确输入条继续输入）
+                if im.gesture_state in ("pending", "moving", "node_editing", "box_selecting", "draw_drag", "temp_pan"):
                     im.cancelCurrentOperation()
                 return False
             if event.type() == QEvent.KeyRelease:
@@ -120,7 +121,17 @@ class InteractiveDrawingWidget(QWidget):
             if event.type() == QEvent.KeyPress:
                 key = event.key()
                 mods = event.modifiers()
-                if key == Qt.Key_Space and not event.isAutoRepeat():
+                if key == Qt.Key_Escape:
+                    # Blocker B: 拦截 Esc 只消费一层，禁止冒泡导致重复消耗或关闭画布
+                    if im.handleEscape():
+                        if hasattr(self.canvas, '_clearPreview'):
+                            self.canvas._clearPreview()
+                        if self.canvas.canvas:
+                            self.canvas.canvas.update()
+                        event.accept()
+                        return True
+                    return False
+                elif key == Qt.Key_Space and not event.isAutoRepeat():
                     im.setSpacePressed(True)
                     return True
                 elif key == Qt.Key_Tab:
@@ -792,6 +803,8 @@ class InteractiveDrawingWidget(QWidget):
         if lyr is None:
             return False
         lyr.setVisible(bool(visible))
+        if self.canvas.batch_renderer is not None:
+            self.canvas.batch_renderer.set_layer_meta(layer_id, lyr.zorder, bool(visible))
         if layer_id in self.canvas.document.layers:
             self.canvas.document.layers[layer_id].visible = bool(visible)
         self.canvas.selection_manager.trimSelection()
@@ -832,6 +845,8 @@ class InteractiveDrawingWidget(QWidget):
                 except Exception:
                     pass
             self.canvas.view_cache.remove(prim.id)
+        if self.canvas.batch_renderer is not None:
+            self.canvas.batch_renderer.remove_layer(layer_id)
         removed_layer = self.canvas.layer_manager.removeLayer(layer_id)
         if removed_layer is None:
             return None

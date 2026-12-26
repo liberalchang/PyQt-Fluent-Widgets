@@ -87,8 +87,14 @@ def bench_dense_overlap_pick(count: int = 1000, warmup: int = 10, trials: int = 
     return statistics.median(samples), _percentile(samples, 95), max(samples)
 
 
-def bench_gl_drag_20_of_1000(warmup: int = 5, trials: int = 25):
-    """Measure real end-to-end drag preview -> Vispy OpenGL render frame on 1,000 mixed objects."""
+def bench_gl_drag_20_of_1000(warmup: int = 10, trials: int = 60):
+    """Measure batched 2D GL drag preview + frame draw on 1,000 mixed objects.
+
+    Reports three separate honest metrics:
+    1) ``preview_only``: CPU slice update + batched highlight update + GPU VBO upload
+    2) ``preview_plus_draw``: end-to-end input -> GL frame draw (``_draw_scene()``, no readback stall)
+    3) ``preview_plus_render``: full ``canvas.render()`` including synchronous ``glReadPixels`` readback
+    """
     from PySide6.QtWidgets import QApplication
     from PySide6.QtTest import QTest
     from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
@@ -103,28 +109,45 @@ def bench_gl_drag_20_of_1000(warmup: int = 5, trials: int = 25):
         cv.view.camera.rect = (-5.0, -5.0, 130.0, 85.0)
         st = StyleData(fillColor=(0.2, 0.5, 0.9, 0.4), borderColor=(0.1, 0.4, 0.8, 1.0))
         ids = []
-        for i in range(1000):
-            x = float((i % 40) * 3)
-            y = float((i // 40) * 3)
-            if i % 2 == 0:
-                ids.append(cv.addPrimitive(RectangleData(pos=(x, y), size=(2.0, 1.5), style=st.copy()), record_history=False))
-            else:
-                ids.append(cv.addPrimitive(LineData(points=np.array([[x, y], [x + 2.0, y + 1.0]], dtype=np.float32), style=st.copy()), record_history=False))
+        with cv.batch_build():
+            for i in range(1000):
+                x = float((i % 40) * 3)
+                y = float((i // 40) * 3)
+                if i % 2 == 0:
+                    ids.append(cv.addPrimitive(RectangleData(pos=(x, y), size=(2.0, 1.5), style=st.copy()), record_history=False))
+                else:
+                    ids.append(cv.addPrimitive(LineData(points=np.array([[x, y], [x + 2.0, y + 1.0]], dtype=np.float32), style=st.copy()), record_history=False))
         selected = ids[:20]
         cv.selection_manager.setSelection(selected)
-        # Warmup: drag preview + full GL frame render
+
+        # Warmup
         for k in range(warmup):
             cv._onDragPreviewMoved(selected, 0.5 * k, 0.2 * k)
-            _ = cv.canvas.render()
+            cv.canvas._draw_scene()
             app.processEvents()
-        samples = []
+
+        preview_ms, draw_e2e_ms, readback_ms = [], [], []
         for k in range(trials):
             t0 = time.perf_counter()
             cv._onDragPreviewMoved(selected, 0.5 * (k + 1), -0.2 * (k + 1))
+            t1 = time.perf_counter()
+            cv.canvas._draw_scene()
+            t2 = time.perf_counter()
+            preview_ms.append((t1 - t0) * 1000.0)
+            draw_e2e_ms.append((t2 - t0) * 1000.0)
+
+        for k in range(min(20, trials)):
+            t0 = time.perf_counter()
+            cv._onDragPreviewMoved(selected, 0.5 * (k + 1), 0.2 * (k + 1))
             _ = cv.canvas.render()
-            samples.append((time.perf_counter() - t0) * 1000.0)
+            readback_ms.append((time.perf_counter() - t0) * 1000.0)
+
         cv._onDragCancelled(selected)
-        return statistics.median(samples), _percentile(samples, 95), max(samples)
+        return {
+            "preview_only": (statistics.median(preview_ms), _percentile(preview_ms, 95), max(preview_ms)),
+            "preview_plus_draw": (statistics.median(draw_e2e_ms), _percentile(draw_e2e_ms, 95), max(draw_e2e_ms)),
+            "preview_plus_render": (statistics.median(readback_ms), _percentile(readback_ms, 95), max(readback_ms)),
+        }
     finally:
         w.shutdown()
         w.close()
@@ -141,8 +164,9 @@ def main():
     med, p95, mx = bench_dense_overlap_pick(1000)
     print(f"Dense overlap pick (1000 segs) | median={med:.3f} ms | p95={p95:.3f} ms | max={mx:.3f} ms")
     if os.environ.get("QT_QPA_PLATFORM") != "offscreen":
-        med, p95, mx = bench_gl_drag_20_of_1000()
-        print(f"End-to-end GL drag+render (20 of 1000 mixed, trials=25) | median={med:.2f} ms | p95={p95:.2f} ms | max={mx:.2f} ms")
+        res = bench_gl_drag_20_of_1000()
+        for k, (md, p95, mx) in res.items():
+            print(f"Batched GL drag (20 of 1000 mixed) [{k}] | median={md:.2f} ms | p95={p95:.2f} ms | max={mx:.2f} ms")
     else:
         print("Skipping GL drag+render benchmark on offscreen platform.")
 

@@ -228,6 +228,75 @@ def _make_lock_icon(locked: bool, color: str = "#627185", size: int = 16) -> QIc
     return QIcon(pm)
 
 
+class _ToolRailButton(QWidget):
+    """Vertical icon-above-label tool button matching prototype-v1 left rail."""
+
+    clicked = Signal()
+
+    def __init__(self, icon, label: str, parent=None):
+        super().__init__(parent)
+        self._icon = icon
+        self._label = label
+        self._checked = False
+        self._hovered = False
+        self._dark = isDarkTheme()
+        self.setFixedSize(64, 52)
+        self.setCursor(Qt.PointingHandCursor)
+
+    def setChecked(self, checked: bool):
+        if self._checked != bool(checked):
+            self._checked = bool(checked)
+            self.update()
+
+    def isChecked(self) -> bool:
+        return self._checked
+
+    def setDark(self, dark: bool):
+        self._dark = bool(dark)
+        self.update()
+
+    def enterEvent(self, event):
+        self._hovered = True
+        self.update()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self._hovered = False
+        self.update()
+        super().leaveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton and self.rect().contains(event.position().toPoint()):
+            self.clicked.emit()
+        super().mouseReleaseEvent(event)
+
+    def paintEvent(self, event):
+        pal = _theme_palette(self._dark)
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(self.rect()).adjusted(2, 1, -2, -1)
+        if self._checked:
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["accent_soft"]))
+            p.drawRoundedRect(r, 7, 7)
+        elif self._hovered:
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["hover"]))
+            p.drawRoundedRect(r, 7, 7)
+
+        fg = QColor(pal["accent"] if self._checked else pal["ink"])
+        if self._icon is not None:
+            ic = self._icon.icon(color=fg) if hasattr(self._icon, "icon") else self._icon
+            if hasattr(ic, "paint"):
+                ic.paint(p, 22, 6, 20, 20)
+        f = p.font()
+        f.setPointSize(8)
+        f.setBold(self._checked)
+        p.setFont(f)
+        p.setPen(fg)
+        p.drawText(QRectF(0, 28, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter, self._label)
+
+
 class _ColorSwatchButton(QWidget):
     """Clickable color swatch with checkerboard alpha preview and HEX label."""
 
@@ -508,8 +577,65 @@ class _WorkbenchOverlayWidget(QWidget):
         p.setRenderHint(QPainter.Antialiasing)
         W, H = self.width(), self.height()
 
-        # Labels & arrows for real document entities
+        # Subtle dot grid (matching prototype-v1; read-only overlay replaces harsh solid Vispy grid)
+        if self.wb.show_dot_grid:
+            px_per_m = max(1e-6, cs.distanceWorldToScreen(1.0))
+            step = 2.0 if px_per_m < 14 else (1.0 if px_per_m < 28 else 0.5)
+            x0, y_max = cs.screenToWorld(0, 0)
+            x_max, y0 = cs.screenToWorld(W, H)
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["grid_dot"]))
+            gx = math.floor(x0 / step) * step
+            while gx <= x_max:
+                sx, _ = cs.worldToScreen(gx, 0.0)
+                if 22 < sx < W:
+                    gy = math.floor(y0 / step) * step
+                    while gy <= y_max:
+                        _, sy = cs.worldToScreen(0.0, gy)
+                        if 22 < sy < H:
+                            p.drawEllipse(QPointF(sx, sy), 1.0, 1.0)
+                        gy += step
+                gx += step
+
+        # Basemap architectural details (read-only overlay: rack X crossbars, labels, doors, pillars)
         doc = cv.document
+        bm_lyr = doc.layers.get("basemap")
+        if bm_lyr is not None and bm_lyr.visible:
+            p.setPen(QPen(QColor(pal["aisle"]), 1.0))
+            for j in range(3):
+                rx_m = 1.65 + j * 6.575
+                lbl_pt = cs.worldToScreen(rx_m + 2.75, 14.0)
+                f = p.font(); f.setPointSize(9); f.setBold(True); p.setFont(f)
+                p.setPen(QColor(pal["sub"]))
+                p.drawText(QRectF(lbl_pt[0] - 48, lbl_pt[1] - 10, 96, 20), Qt.AlignCenter, f"货架区 0{j + 1}")
+                p.setPen(QPen(QColor(pal["aisle"]), 0.9))
+                for k in range(2):
+                    ry_m = 12.3 - k * 1.375
+                    for i in range(5):
+                        bx = rx_m + 0.1 + i * 1.075
+                        bt = cs.worldToScreen(bx, ry_m + 0.975)
+                        bb = cs.worldToScreen(bx + 1.0, ry_m + 0.1)
+                        rc = QRectF(bt[0], bt[1], bb[0] - bt[0], bb[1] - bt[1])
+                        p.drawRect(rc)
+                        p.drawLine(rc.topLeft(), rc.bottomRight())
+                        p.drawLine(rc.topRight(), rc.bottomLeft())
+            # Door swing arcs + pillars
+            d1 = cs.worldToScreen(8.375, 0.0)
+            d2 = cs.worldToScreen(13.625, 0.0)
+            arc_r = abs(cs.worldToScreen(10.375, 0.0)[0] - d1[0])
+            p.setPen(QPen(QColor(pal["aisle"]), 1.2))
+            p.drawArc(QRectF(d1[0] - arc_r, d1[1] - arc_r, arc_r * 2, arc_r * 2), 0, 90 * 16)
+            p.drawArc(QRectF(d2[0] - arc_r, d2[1] - arc_r, arc_r * 2, arc_r * 2), 90 * 16, 90 * 16)
+            p.setPen(QPen(QColor(pal["aisle"]), 1.2, Qt.DashLine))
+            p.drawLine(QPointF(*d1), QPointF(*d2))
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor(pal["wall"]))
+            for px_m in (0.0, 8.0, 14.0, 22.0):
+                for py_m in (0.0, 15.05):
+                    sp = cs.worldToScreen(px_m, py_m)
+                    p.drawRect(QRectF(sp[0] - 4, sp[1] - 4, 8, 8))
+
+        # Labels & arrows for real document entities
         for ent in doc.ordered_entities(include_hidden=False):
             lyr = doc.layers.get(ent.layer_id)
             if lyr is None or not lyr.visible:
@@ -522,7 +648,11 @@ class _WorkbenchOverlayWidget(QWidget):
                 f.setBold(True)
                 p.setFont(f)
                 p.setPen(QColor("#14b8a6" if self.wb.is_dark else "#126961"))
-                p.drawText(QRectF(sx - 30, sy - 26, 60, 16), Qt.AlignCenter, d.name)
+                # Keep B01/B02 off the vertical path line (matching prototype-v1)
+                if d.name in ("B01", "B02"):
+                    p.drawText(QRectF(sx + 10, sy - 8, 42, 16), Qt.AlignLeft | Qt.AlignVCenter, d.name)
+                else:
+                    p.drawText(QRectF(sx - 30, sy - 27, 60, 16), Qt.AlignCenter, d.name)
             elif ent.kind == "path" and isinstance(d, LineData) and len(d.points) >= 2:
                 s1 = QPointF(*cs.worldToScreen(float(d.points[0][0]), float(d.points[0][1])))
                 s2 = QPointF(*cs.worldToScreen(float(d.points[-1][0]), float(d.points[-1][1])))
@@ -637,6 +767,8 @@ class DrawingViewWorkbench(QWidget):
         self.display_unit: str = "m"
         self.flag_eng: bool = True
         self.flag_agv: bool = True
+        self.show_dot_grid: bool = True
+        self._last_cursor_world: Optional[Tuple[float, float]] = None
         self._is_shutdown = False
         self._color_edit_backup: Optional[Tuple[str, Dict[str, StyleData]]] = None
         self._opacity_drag_backup: Optional[Dict[str, StyleData]] = None
@@ -727,13 +859,13 @@ class DrawingViewWorkbench(QWidget):
         mid.setContentsMargins(0, 0, 0, 0)
         mid.setSpacing(0)
 
-        # Left tool rail (icon + text)
+        # Left tool rail (vertical icon + text, zero clipping)
         self.toolRail = QFrame(self)
-        self.toolRail.setFixedWidth(72)
+        self.toolRail.setFixedWidth(78)
         tl = QVBoxLayout(self.toolRail)
-        tl.setContentsMargins(6, 8, 6, 8)
-        tl.setSpacing(3)
-        self.toolButtons: Dict[str, PushButton] = {}
+        tl.setContentsMargins(7, 8, 7, 8)
+        tl.setSpacing(2)
+        self.toolButtons: Dict[str, _ToolRailButton] = {}
         self.agvToolWidgets: List[QWidget] = []
         for tid, label, key, _mode, icon in _TOOL_SPECS:
             if tid == "---":
@@ -744,18 +876,16 @@ class DrawingViewWorkbench(QWidget):
                 if len(self.toolButtons) >= 8:
                     self.agvToolWidgets.append(sep)
                 continue
-            btn = PushButton(icon, label, self.toolRail) if icon is not None else PushButton(label, self.toolRail)
-            btn.setCheckable(True)
-            btn.setFixedSize(60, 42)
+            btn = _ToolRailButton(icon, label, self.toolRail)
             btn.setToolTip(f"{label} ({key})")
-            btn.clicked.connect(lambda _=False, t=tid: self.set_tool(t))
+            btn.clicked.connect(lambda t=tid: self.set_tool(t))
             tl.addWidget(btn)
             self.toolButtons[tid] = btn
             if tid in ("station", "path"):
                 self.agvToolWidgets.append(btn)
         tl.addStretch(1)
-        self.helpBtn = PushButton("帮助", self.toolRail)
-        self.helpBtn.setFixedSize(60, 32)
+        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self.toolRail)
+        self.helpBtn.setToolTip("快捷键与操作提示")
         self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
         tl.addWidget(self.helpBtn)
         mid.addWidget(self.toolRail)
@@ -883,7 +1013,7 @@ class DrawingViewWorkbench(QWidget):
         st_row.addWidget(CaptionLabel("描边", self.styleGroup))
         self.strokeSwatch = _ColorSwatchButton(parent=self.styleGroup)
         self.strokeWidthSpin = QDoubleSpinBox(self.styleGroup)
-        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(70)
+        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(78)
         st_row.addWidget(self.strokeSwatch, 1); st_row.addWidget(self.strokeWidthSpin)
         stl.addLayout(st_row)
 
@@ -915,10 +1045,12 @@ class DrawingViewWorkbench(QWidget):
         self.layerRows: Dict[str, Tuple[QWidget, CaptionLabel, ToolButton, ToolButton]] = {}
         for lid, lname, _z, _col, readonly in _LAYER_SPECS:
             row = QFrame(self.layersSection)
-            rl = QHBoxLayout(row); rl.setContentsMargins(4, 2, 4, 2)
+            rl = QHBoxLayout(row); rl.setContentsMargins(4, 2, 4, 2); rl.setSpacing(6)
             nameBtn = PushButton(lname, row)
             nameBtn.clicked.connect(lambda _=False, l=lid: self.select_layer(l))
             cntLbl = CaptionLabel("", row)
+            cntLbl.setFixedWidth(20)
+            cntLbl.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
             eyeBtn = ToolButton(FluentIcon.VIEW, row); eyeBtn.setFixedSize(26, 26)
             eyeBtn.clicked.connect(lambda _=False, l=lid: self.toggle_layer_visible(l))
             lockBtn = ToolButton(row); lockBtn.setFixedSize(26, 26); lockBtn.setEnabled(not readonly)
@@ -1056,19 +1188,23 @@ class DrawingViewWorkbench(QWidget):
             BasemapCalibration(width=880, height=602, resolution=0.025, origin=(0.0, 0.0), rotation_deg=0.0, unit="m", frame_id="warehouse_frame")
         )
 
-        # Basemap geometry entities (locked readonly layer)
-        wall_st = StyleData(lineColor=rgba_from_hex("#8392a6"), lineWidth=3.0)
-        rack_st = StyleData(borderColor=rgba_from_hex("#9eadbf"), borderWidth=1.0, fillColor=rgba_from_hex("#ecf1f7", 0.7), filled=True)
-        wall_frame = RectangleData(id="bm_walls", name="仓库外墙", pos=(0.0, 0.0), size=(22.0, 15.05), style=StyleData(borderColor=rgba_from_hex("#8392a6"), borderWidth=3.5, fillColor=rgba_from_hex("#ffffff", 0.35), filled=True))
+        # Basemap geometry entities (locked readonly layer; floor fill adapts to Light/Dark theme)
+        pal = _theme_palette(self.is_dark)
+        rack_st = StyleData(borderColor=rgba_from_hex(pal["rack_line"]), borderWidth=1.0, fillColor=rgba_from_hex(pal["rack_fill"], 0.85), filled=True)
+        floor_fill = rgba_from_hex(pal["floor_fill"], 0.88 if self.is_dark else 0.72)
+        wall_frame = RectangleData(id="bm_walls", name="仓库外墙", pos=(0.0, 0.0), size=(22.0, 15.05), style=StyleData(borderColor=rgba_from_hex(pal["wall"]), borderWidth=3.5, fillColor=floor_fill, filled=True))
         cv.addPrimitive(wall_frame, layer_id="basemap", record_history=False)
         for j in range(3):
             rx = 1.65 + j * 6.575
             for k in range(2):
                 ry = 12.3 - k * 1.375
                 cv.addPrimitive(RectangleData(id=f"bm_rack_{j}_{k}", name=f"货架 {j+1}-{k+1}", pos=(rx, ry), size=(5.525, 1.075), style=rack_st.copy()), layer_id="basemap", record_history=False)
-        aisle_st = StyleData(lineColor=rgba_from_hex("#bcc9d6"), lineWidth=1.2)
+        aisle_st = StyleData(lineColor=rgba_from_hex(pal["aisle"]), lineWidth=1.2)
         for idx, y_m in enumerate((10.2, 7.625)):
             cv.addPrimitive(LineData(id=f"bm_aisle_h{idx}", name="通道参考线", points=np.array([[0.5, y_m], [21.5, y_m]]), style=aisle_st.copy()), layer_id="basemap", record_history=False)
+        # Hide harsh solid Vispy grid so passive overlay renders prototype dot grid
+        if getattr(cv, "grid", None) is not None:
+            cv.grid.visible = False
 
         # Functional zones
         cv.addPrimitive(RectangleData(id="zone_a", name="备货区 A", pos=(1.75, 2.50), size=(6.00, 3.60), style=StyleData(borderColor=rgba_from_hex("#2372EA"), borderWidth=2.0, fillColor=rgba_from_hex("#468CFF", 0.18), filled=True)), layer_id="zones", record_history=False)
@@ -1426,8 +1562,20 @@ class DrawingViewWorkbench(QWidget):
         unit = self.engUnitCombo.currentText()
         try:
             if tool == "rect":
-                self.drawingWidget.createRectangleWithSize((4.0, 4.0), self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
-                self.show_toast("已按精确尺寸创建矩形")
+                # Anchor at last cursor position if inside view, otherwise viewport center
+                cv = self.drawingWidget.canvas
+                if self._last_cursor_world is not None:
+                    anchor = self._last_cursor_world
+                elif cv is not None and cv.view is not None:
+                    r = cv.view.camera.rect
+                    anchor = (r.left + r.width * 0.5, r.bottom + r.height * 0.5)
+                else:
+                    anchor = (0.0, 0.0)
+                rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
+                if rid:
+                    self.drawingWidget.selectPrimitive(rid, append=False)
+                self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建精确矩形")
+                self._record_event("added", f"精确矩形 {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
             elif tool == "path":
                 length_val = float(self.engEdit1.text())
                 angle_val = float(self.engEdit2.text())
@@ -1467,6 +1615,11 @@ class DrawingViewWorkbench(QWidget):
             self.drawingWidget.canvas.interaction_manager.confirmPathWithConstraint(
                 override_length_m=float(iss.metadata["actual_length_m"])
             )
+            self.show_toast(f"已采用实际距离 {float(iss.metadata['actual_length_m']):.2f} m 创建路径")
+            self._record_event("conflict_resolved", f"采用实际距离 {float(iss.metadata['actual_length_m']):.2f} m")
+        elif idx == 1:
+            self.show_toast("已保留约束长度，请重新选择终点")
+            self._record_event("conflict_resolved", "保留约束长度并等待重新选点")
         self.refresh_ui()
 
     def _on_delete_blocked(self, issues):
@@ -1501,11 +1654,8 @@ class DrawingViewWorkbench(QWidget):
         self.drawingWidget.setSnapEnabled(checked)
 
     def _on_grid_toggled(self, checked: bool):
-        cv = self.drawingWidget.canvas
-        if cv and getattr(cv, "grid", None) is not None:
-            cv.grid.visible = bool(checked)
-            if cv.canvas:
-                cv.canvas.update()
+        self.show_dot_grid = bool(checked)
+        self.overlay.update()
 
     def _on_ortho_toggled(self, checked: bool):
         self.drawingWidget.setOrthoEnabled(checked)
@@ -1618,6 +1768,7 @@ class DrawingViewWorkbench(QWidget):
 
     def _on_canvas_mouse_moved(self, _screen, world):
         wx, wy = float(world[0]), float(world[1])
+        self._last_cursor_world = (wx, wy)
         dx = convert_length(wx, self.document.unit, self.display_unit)
         dy = convert_length(wy, self.document.unit, self.display_unit)
         self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
@@ -1828,7 +1979,65 @@ class DrawingViewWorkbench(QWidget):
         self.zoomBar.setStyleSheet(f"QFrame {{ background: {pal['float_bg']}; border: 1px solid {pal['border']}; border-radius: 8px; }}")
         self.noticeLabel.setStyleSheet(f"QLabel {{ background: {pal['notice_bg']}; color: #ffffff; border-radius: 7px; padding: 4px 14px; font-size: 12px; }}")
         self.drawingWidget.set_theme(self.is_dark)
+        # Update basemap architectural layer fill/stroke for Light/Dark without touching user objects!
+        cv = self.drawingWidget.canvas
+        if cv is not None and cv.batch_renderer is not None and "bm_walls" in cv.document.entities:
+            bm_updates = {}
+            bm_walls = cv.document.entities["bm_walls"].data
+            bm_walls.style.borderColor = rgba_from_hex(pal["wall"])
+            bm_walls.style.fillColor = rgba_from_hex(pal["floor_fill"], 0.88 if self.is_dark else 0.72)
+            bm_updates["bm_walls"] = bm_walls
+            for j in range(3):
+                for k in range(2):
+                    rk = f"bm_rack_{j}_{k}"
+                    if rk in cv.document.entities:
+                        rd = cv.document.entities[rk].data
+                        rd.style.borderColor = rgba_from_hex(pal["rack_line"])
+                        rd.style.fillColor = rgba_from_hex(pal["rack_fill"], 0.85)
+                        bm_updates[rk] = rd
+            for idx in (0, 1):
+                ak = f"bm_aisle_h{idx}"
+                if ak in cv.document.entities:
+                    ad = cv.document.entities[ak].data
+                    ad.style.lineColor = rgba_from_hex(pal["aisle"])
+                    bm_updates[ak] = ad
+            cv.batch_renderer.batch_update_drag_preview(bm_updates)
+            if cv.canvas:
+                cv.canvas.update()
+        for btn in self.toolButtons.values():
+            btn.setDark(self.is_dark)
+        self.helpBtn.setDark(self.is_dark)
         self.color_popover.applyTheme(self.is_dark)
+
+    def keyPressEvent(self, event):
+        focus = QApplication.focusWidget()
+        if isinstance(focus, (QLineEdit, QDoubleSpinBox, QPlainTextEdit)):
+            super().keyPressEvent(event)
+            return
+        if event.modifiers() & Qt.ControlModifier:
+            if event.key() == Qt.Key_Z:
+                self.redo() if (event.modifiers() & Qt.ShiftModifier) else self.undo()
+                event.accept()
+                return
+            if event.key() == Qt.Key_Y:
+                self.redo()
+                event.accept()
+                return
+        if event.modifiers() == Qt.NoModifier:
+            key_text = (event.text() or "").upper()
+            for tid, _lbl, shortcut, _mode, _icon in _TOOL_SPECS:
+                if shortcut and key_text == shortcut:
+                    if tid in ("station", "path") and not self.flag_agv:
+                        return
+                    self.set_tool(tid)
+                    event.accept()
+                    return
+            if event.key() in (Qt.Key_Delete, Qt.Key_Backspace) and self.current_tool() == "select":
+                if self.drawingWidget.getSelectedPrimitives():
+                    self.delete_selected()
+                    event.accept()
+                    return
+        super().keyPressEvent(event)
 
     def shutdown(self):
         """Idempotent cleanup of theme listener, timers, and real Vispy canvas."""

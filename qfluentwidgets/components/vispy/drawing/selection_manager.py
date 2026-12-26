@@ -57,6 +57,8 @@ class SelectionManager(QObject):
         self._selected_ids: List[str] = []      # 有序且唯一
         self._primary_id: Optional[str] = None
         self._highlight_visuals: Dict[str, object] = {}
+        self._highlight_batch_line = None       # 合批选中描边（避免每帧销毁/更新数十个 Rectangle）
+        self._highlight_batch_fill = None       # 合批半透明选中底
         self._selection_threshold = 5.0         # 点选容差（逻辑像素）
         self._highlight_padding_px = 3.0        # 高亮外扩（逻辑像素）
         self._handle_diameter_px = 8.0          # 手柄直径（逻辑像素）
@@ -181,14 +183,12 @@ class SelectionManager(QObject):
             prim = self.layer_manager.getPrimitive(pid)
             if prim:
                 prim.selected = False
-            self._removeHighlight(pid)
 
         # 激活新选中的图元
         for pid in new_set - old_set:
             prim = self.layer_manager.getPrimitive(pid)
             if prim:
                 prim.selected = True
-                self._createHighlight(prim)
 
         self._selected_ids = new_ids
         if primary_id is not None and primary_id in new_set:
@@ -196,6 +196,7 @@ class SelectionManager(QObject):
         else:
             self._primary_id = new_ids[-1] if new_ids else None
 
+        self.updateHighlights()
         if changed:
             self.selectionChanged.emit(list(self._selected_ids))
         return changed
@@ -418,6 +419,7 @@ class SelectionManager(QObject):
             except Exception:
                 self._removeHighlight(primitive.id)
         from vispy.scene.visuals import Rectangle
+        from .batch_renderer import apply_2d_painter_gl_state
         rect = Rectangle(
             center=(cx, cy),
             width=width,
@@ -427,7 +429,7 @@ class SelectionManager(QObject):
             border_width=1.5,
             parent=self.parent_view.scene,
         )
-        rect.order = 1000
+        apply_2d_painter_gl_state(rect, order=1_000_000)
         self._highlight_visuals[primitive.id] = rect
 
     def _removeHighlight(self, primitive_id: str) -> None:
@@ -436,16 +438,81 @@ class SelectionManager(QObject):
             visual.parent = None
 
     def updateHighlights(self) -> None:
+        if not VISPY_AVAILABLE or not self.parent_view:
+            return
+        # Update all selected highlight boxes in ONE batched Line + optional fill Mesh
+        seg_list = []
+        f_verts = []
+        f_faces = []
+        v_cur = 0
         for primitive_id in list(self._selected_ids):
             primitive = self.layer_manager.getPrimitive(primitive_id)
-            if primitive and self._is_editable(primitive):
-                self._createHighlight(primitive)
-            else:
-                self._removeHighlight(primitive_id)
+            if not (primitive and self._is_editable(primitive)):
+                continue
+            rect_params = self._compute_highlight_rect(primitive)
+            if rect_params is None:
+                continue
+            cx, cy, w, h = rect_params
+            x0, x1 = cx - w * 0.5, cx + w * 0.5
+            y0, y1 = cy - h * 0.5, cy + h * 0.5
+            seg_list.append(np.array([
+                [x0, y0], [x1, y0],
+                [x1, y0], [x1, y1],
+                [x1, y1], [x0, y1],
+                [x0, y1], [x0, y0],
+            ], dtype=np.float32))
+            f_verts.append(np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], dtype=np.float32))
+            f_faces.append(np.array([[v_cur, v_cur + 1, v_cur + 2], [v_cur, v_cur + 2, v_cur + 3]], dtype=np.uint32))
+            v_cur += 4
+
+        if not seg_list:
+            if self._highlight_batch_line is not None:
+                self._highlight_batch_line.visible = False
+            if self._highlight_batch_fill is not None:
+                self._highlight_batch_fill.visible = False
+            return
+
+        from vispy.scene import visuals
+        from .batch_renderer import apply_2d_painter_gl_state
+
+        seg_arr = np.vstack(seg_list)
+        if self._highlight_batch_line is None:
+            self._highlight_batch_line = visuals.Line(
+                pos=seg_arr,
+                color=(0.14, 0.45, 0.92, 0.95),
+                width=1.5,
+                connect="segments",
+                parent=self.parent_view.scene,
+            )
+            apply_2d_painter_gl_state(self._highlight_batch_line, order=1_000_010)
+        else:
+            self._highlight_batch_line.set_data(pos=seg_arr, color=(0.14, 0.45, 0.92, 0.95))
+            self._highlight_batch_line.visible = True
+
+        verts_arr = np.vstack(f_verts)
+        faces_arr = np.vstack(f_faces)
+        cols_arr = np.repeat(np.array([[0.14, 0.45, 0.92, 0.08]], dtype=np.float32), len(verts_arr), axis=0)
+        if self._highlight_batch_fill is None:
+            self._highlight_batch_fill = visuals.Mesh(
+                vertices=verts_arr,
+                faces=faces_arr,
+                vertex_colors=cols_arr,
+                parent=self.parent_view.scene,
+            )
+            apply_2d_painter_gl_state(self._highlight_batch_fill, order=1_000_000)
+        else:
+            self._highlight_batch_fill.set_data(vertices=verts_arr, faces=faces_arr, vertex_colors=cols_arr)
+            self._highlight_batch_fill.visible = True
 
     def clearHighlights(self) -> None:
         for pid in list(self._highlight_visuals.keys()):
             self._removeHighlight(pid)
+        if self._highlight_batch_line is not None:
+            self._highlight_batch_line.parent = None
+            self._highlight_batch_line = None
+        if self._highlight_batch_fill is not None:
+            self._highlight_batch_fill.parent = None
+            self._highlight_batch_fill = None
 
     def setSelectionThreshold(self, threshold: float) -> None:
         self._selection_threshold = max(1.0, float(threshold))

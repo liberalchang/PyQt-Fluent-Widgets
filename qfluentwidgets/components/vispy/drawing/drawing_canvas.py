@@ -35,6 +35,7 @@ from .document import (
     clone_primitive_snapshot, validate_primitive_data
 )
 from .geometry import translate_primitive_data
+from .batch_renderer import Batched2DRenderer, apply_2d_painter_gl_state
 from .extensions import ExtensionRegistry
 from .engineering import (
     EngineeringSnapProvider,
@@ -101,7 +102,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         # VispyCanvasBase does NOT call super().__init__().
         # So super().__init__() calls QObject.__init__.
         # I need to explicitly call VispyCanvas2D.__init__(self).
-        VispyCanvas2D.__init__(self, grid_size=grid_size, grid_spacing=grid_spacing)
+        VispyCanvas2D.__init__(self, grid_size=grid_size, grid_spacing=grid_spacing, keys=None)
         
         if not VISPY_AVAILABLE:
             return
@@ -110,6 +111,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.document = DrawingDocument()
         self.session = EditorSession(initial_tool="pan")
         self.view_cache = ViewCache()
+        self.batch_renderer = Batched2DRenderer(self.view) if self.view else None
         self.extensions = ExtensionRegistry()
         self._eng_snap = EngineeringSnapProvider(grid_spacing=grid_spacing)
         self._eng_constraint = EngineeringConstraintProvider()
@@ -161,6 +163,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.interaction_manager.interactionStateChanged.connect(self._onInteractionStateChanged)
         self.selection_manager.selectionChanged.connect(lambda _: self._updateHandleOverlay())
         self.document.changeCommitted.connect(self._onDocumentChangeCommitted)
+        if getattr(self, 'grid', None) is not None:
+            apply_2d_painter_gl_state(self.grid, order=-10000)
         self._drag_preview_snapshots = {}
         self._preview_active = False
         self._handle_overlay_visual = None
@@ -220,6 +224,28 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self._sync_from_document_changeset(changeset)
         self.changeSetCommitted.emit(changeset)
 
+    from contextlib import contextmanager as _cm
+
+    @_cm
+    def batch_build(self):
+        """Context manager suspending per-entity GPU rebuilds during bulk add/remove."""
+        br = getattr(self, 'batch_renderer', None)
+        if br is None:
+            yield
+            return
+        prev = br._suspend_rebuild
+        br._suspend_rebuild = True
+        try:
+            yield
+        finally:
+            br._suspend_rebuild = prev
+            if not prev:
+                for lid, batch in list(br._batches.items()):
+                    if batch.needs_rebuild:
+                        br.rebuild_layer(lid)
+                if self.canvas:
+                    self.canvas.update()
+
     def _sync_from_document_changeset(self, changeset: ChangeSet) -> None:
         """Apply undo/redo changeset to LayerManager and Visuals keeping IDs & order."""
         # Remove deleted entities
@@ -245,7 +271,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                     zorder=doc_lyr.zorder if doc_lyr else 0,
                 )
             data_copy = clone_primitive_snapshot(ent.data)
-            visual = self._createVisual(data_copy)
+            visual = self._createVisual(data_copy, layer_id=ent.layer_id)
             prim = Primitive(id=eid, data=data_copy, visual=visual, type_name=data_copy.type_name, layer_id=ent.layer_id)
             if self.layer_manager.getPrimitive(eid) is None:
                 self.layer_manager.addPrimitive(prim, ent.layer_id)
@@ -258,7 +284,10 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         for lid in changeset.affected_layers:
             lyr = self.layer_manager.getLayer(lid)
             if lyr is not None and lid in self.document._layer_entity_order:
-                lyr._entity_order = list(self.document._layer_entity_order[lid])
+                ord_ids = list(self.document._layer_entity_order[lid])
+                lyr._entity_order = ord_ids
+                if self.batch_renderer is not None:
+                    self.batch_renderer.set_layer_order(lid, ord_ids)
 
         # Refresh updated entities
         for eid in changeset.updated:
@@ -324,8 +353,13 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         target_layer_id = self._sync_layer_to_document(layer_id)
         data.layer_id = target_layer_id
 
+        # 同步图层元数据到批渲染器（zorder / visible）
+        if self.batch_renderer is not None:
+            for lyr in self.layer_manager.getAllLayers():
+                self.batch_renderer.set_layer_meta(lyr.id, lyr.zorder, lyr.visible)
+
         # 创建visual
-        visual = self._createVisual(data)
+        visual = self._createVisual(data, layer_id=target_layer_id)
         if visual is None:
             if VISPY_AVAILABLE and self.view:
                 raise ValueError(f"无法创建visual: {data.type_name}")
@@ -458,7 +492,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         map_add_station(self.document, sid, st_name, float(x), float(y), yaw_deg=yaw_deg, layer_id=layer_id)
         ent = self.document.entities[sid]
         data_copy = clone_primitive_snapshot(ent.data)
-        vis = self._createVisual(data_copy)
+        vis = self._createVisual(data_copy, layer_id=layer_id)
         prim = Primitive(id=sid, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=layer_id)
         self.layer_manager.addPrimitive(prim, layer_id)
         self.view_cache.put(sid, vis, ent.geom_revision, ent.style_revision)
@@ -498,7 +532,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         )
         ent = self.document.entities[pid]
         data_copy = clone_primitive_snapshot(ent.data)
-        vis = self._createVisual(data_copy)
+        vis = self._createVisual(data_copy, layer_id=layer_id)
         prim = Primitive(id=pid, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=layer_id)
         self.layer_manager.addPrimitive(prim, layer_id)
         self.view_cache.put(pid, vis, ent.geom_revision, ent.style_revision)
@@ -651,6 +685,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             if primitive.visual:
                 primitive.visual.destroy()
 
+        if self.batch_renderer is not None:
+            self.batch_renderer.clear()
         self.view_cache.clear()
         self.layer_manager.clear()
         self.document.entities.clear()
@@ -674,116 +710,32 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             
     # ==================== Visual创建 ====================
     
-    def _createVisual(self, data: PrimitiveData):
-        """根据数据创建Visual对象
-        
-        Args:
-            data: 图元数据
-            
-        Returns:
-            Visual对象
-        """
+    def _createVisual(self, data: PrimitiveData, layer_id: Optional[str] = None):
+        """根据数据创建 Visual 对象（默认走 Batched2DRenderer 合批 + depth_test=False）。"""
         if not VISPY_AVAILABLE or not self.view:
             return None
-            
+
+        target_layer = layer_id or data.layer_id or (self.layer_manager.getAllLayers()[0].id if self.layer_manager.getAllLayers() else "default")
+        lyr = self.layer_manager.getLayer(target_layer)
+        zorder = lyr.zorder if lyr is not None else 0
+        if self.batch_renderer is not None and self.batch_renderer.supports(data):
+            self.batch_renderer.set_layer_meta(target_layer, zorder, lyr.visible if lyr is not None else True)
+            return self.batch_renderer.add_entity(clone_primitive_snapshot(data), target_layer)
+
         style = data.style
         visual_id = self._generate_visual_id()
         
         try:
-            if isinstance(data, PointData):
-                sz_px = max(float(style.pointSize), float(data.radius) * 2.0)
-                return MarkersEntry(
-                    self.view, visual_id,
-                    pos=np.array([[data.x, data.y]], dtype=np.float32),
-                    colors=style.fillColor,
-                    sizes=[sz_px],
-                    symbol='disc',
-                    edge_color=style.borderColor if style.showBorder else None,
-                    edge_width=style.borderWidth if style.showBorder else 0.0
-                )
-                
-            elif isinstance(data, LineData):
-                return LineEntry(
-                    self.view, visual_id,
-                    pos=data.points,
-                    color=style.lineColor,
-                    width=style.lineWidth
-                )
-                
-            elif isinstance(data, BezierData):
-                return BezierCurveEntry(
-                    self.view, visual_id,
-                    control_points=data.control_points,
-                    degree=data.degree,
-                    color=style.lineColor,
-                    width=style.lineWidth
-                )
-                
-            elif isinstance(data, ArcData):
-                return ArcEntry(
-                    self.view, visual_id,
-                    center=data.center,
-                    radius=data.radius,
-                    start_angle=data.start_angle,
-                    end_angle=data.end_angle,
-                    color=style.lineColor,
-                    width=style.lineWidth
-                )
-                
-            elif isinstance(data, CircleData):
-                return StyledEllipseEntry(
-                    self.view, visual_id,
-                    center=data.center,
-                    radius=data.radius,
-                    fill_color=style.fillColor,
-                    border_color=style.borderColor,
-                    border_width=style.borderWidth,
-                    filled=style.filled,
-                    show_border=style.showBorder
-                )
-                
-            elif isinstance(data, RectangleData):
-                return StyledRectangleEntry(
-                    self.view, visual_id,
-                    pos=data.pos,
-                    size=data.size,
-                    fill_color=style.fillColor,
-                    border_color=style.borderColor,
-                    border_width=style.borderWidth,
-                    filled=style.filled,
-                    show_border=style.showBorder
-                )
-                
-            elif isinstance(data, PolygonData):
-                return StyledPolygonEntry(
-                    self.view, visual_id,
-                    vertices=data.vertices,
-                    fill_color=style.fillColor,
-                    border_color=style.borderColor,
-                    border_width=style.borderWidth,
-                    filled=style.filled,
-                    show_border=style.showBorder
-                )
-                
-            elif isinstance(data, MarkersData):
-                return MarkersEntry(
-                    self.view, visual_id,
-                    pos=data.positions,
-                    colors=style.fillColor,
-                    sizes=data.sizes,
-                    symbol=data.symbol,
-                    edge_color=style.borderColor if style.showBorder else None,
-                    edge_width=style.borderWidth if style.showBorder else 0.0
-                )
-                
-            elif isinstance(data, ImageData):
+            if isinstance(data, ImageData):
                 if data.data is not None:
-                    return ImageEntry(
+                    entry = ImageEntry(
                         self.view, visual_id,
                         data=data.data,
                         pos=data.pos,
                         interpolation=data.interpolation
                     )
+                    apply_2d_painter_gl_state(entry.visual, order=zorder * 100 + 5)
+                    return entry
                     
         except Exception as e:
             print(f"创建Visual失败: {e}")
@@ -1131,6 +1083,10 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                 self._preview_visual.set_data(pos=points)
             
             # 确保创建后立即更新Canvas
+            if self._preview_visual is not None:
+                apply_2d_painter_gl_state(self._preview_visual, order=1_050_000)
+            if self._preview_aux_visual is not None:
+                apply_2d_painter_gl_state(self._preview_aux_visual, order=1_049_000)
             if self.canvas:
                 self.canvas.update()
                 
@@ -1179,22 +1135,38 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
 
     def _onDragPreviewMoved(self, primitive_ids: List[str], total_dx: float, total_dy: float):
         """拖动预览：仅从冻结快照平移 Visual，不写模型或历史（D03）。"""
-        for primitive_id in primitive_ids:
-            primitive = self.layer_manager.getPrimitive(primitive_id)
-            if primitive is None:
-                continue
-            lyr = self.layer_manager.getLayer(primitive.layer_id)
-            if primitive.data.locked or (lyr is not None and lyr.locked):
-                continue
-            if primitive_id not in self._drag_preview_snapshots:
-                self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
-            orig = self._drag_preview_snapshots[primitive_id]
-            preview = translate_primitive_data(orig, total_dx, total_dy)
-            if primitive.visual:
-                try:
-                    primitive.visual.update_data(**self._geometry_visual_kwargs(preview))
-                except Exception:
-                    pass
+        if self.batch_renderer is not None:
+            batch_updates = {}
+            for primitive_id in primitive_ids:
+                primitive = self.layer_manager.getPrimitive(primitive_id)
+                if primitive is None:
+                    continue
+                lyr = self.layer_manager.getLayer(primitive.layer_id)
+                if primitive.data.locked or (lyr is not None and lyr.locked):
+                    continue
+                if primitive_id not in self._drag_preview_snapshots:
+                    self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
+                orig = self._drag_preview_snapshots[primitive_id]
+                batch_updates[primitive_id] = translate_primitive_data(orig, total_dx, total_dy)
+            if batch_updates:
+                self.batch_renderer.batch_update_drag_preview(batch_updates)
+        else:
+            for primitive_id in primitive_ids:
+                primitive = self.layer_manager.getPrimitive(primitive_id)
+                if primitive is None:
+                    continue
+                lyr = self.layer_manager.getLayer(primitive.layer_id)
+                if primitive.data.locked or (lyr is not None and lyr.locked):
+                    continue
+                if primitive_id not in self._drag_preview_snapshots:
+                    self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
+                orig = self._drag_preview_snapshots[primitive_id]
+                preview = translate_primitive_data(orig, total_dx, total_dy)
+                if primitive.visual:
+                    try:
+                        primitive.visual.update_data(**self._geometry_visual_kwargs(preview))
+                    except Exception:
+                        pass
         if hasattr(self, 'selection_manager'):
             self.selection_manager.updateHighlights()
         if self.canvas:
@@ -1202,13 +1174,16 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
 
     def _onDragCancelled(self, primitive_ids: List[str]):
         """取消拖动：从快照恢复 Visual，不改模型、不产生历史（D03）。"""
-        for primitive_id, orig in list(self._drag_preview_snapshots.items()):
-            primitive = self.layer_manager.getPrimitive(primitive_id)
-            if primitive is not None and primitive.visual:
-                try:
-                    primitive.visual.update_data(**self._geometry_visual_kwargs(orig))
-                except Exception:
-                    pass
+        if self.batch_renderer is not None and self._drag_preview_snapshots:
+            self.batch_renderer.batch_update_drag_preview(dict(self._drag_preview_snapshots))
+        else:
+            for primitive_id, orig in list(self._drag_preview_snapshots.items()):
+                primitive = self.layer_manager.getPrimitive(primitive_id)
+                if primitive is not None and primitive.visual:
+                    try:
+                        primitive.visual.update_data(**self._geometry_visual_kwargs(orig))
+                    except Exception:
+                        pass
         self._drag_preview_snapshots.clear()
         if hasattr(self, 'selection_manager'):
             self.selection_manager.updateHighlights()
@@ -1374,7 +1349,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                     symbol='square',
                     parent=self.view.scene,
                 )
-                self._handle_overlay_visual.order = 1100
+                apply_2d_painter_gl_state(self._handle_overlay_visual, order=1_100_000)
             except Exception:
                 self._handle_overlay_visual = None
                 return
@@ -1425,6 +1400,11 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                         except Exception:
                             pass
                 self.layer_manager.clear()
+        except Exception:
+            pass
+        try:
+            if hasattr(self, 'batch_renderer') and self.batch_renderer is not None:
+                self.batch_renderer.clear()
         except Exception:
             pass
         try:

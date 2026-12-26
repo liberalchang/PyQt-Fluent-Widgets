@@ -58,11 +58,12 @@ class VispyCanvasBase:
     管理 SceneCanvas、相机、网格、主题等基础功能。
     """
     
-    def __init__(self, camera_mode: str = 'turntable'):
+    def __init__(self, camera_mode: str = 'turntable', keys='interactive'):
         """初始化画布和场景
         
         Args:
             camera_mode: 相机模式 ('panzoom', 'turntable', 'arcball', 'fly')
+            keys: Vispy 默认键位绑定（2D 绘图编辑器传 None 以禁用 escape->close）
         """
         if not VISPY_AVAILABLE:
             self.canvas = None
@@ -75,7 +76,7 @@ class VispyCanvasBase:
         initialize_vispy()
         
         # 创建 Canvas（确保帧首 clear 前与帧末均恢复 depth_mask=True）
-        self.canvas = _DepthSafeSceneCanvas(keys='interactive', show=False)
+        self.canvas = _DepthSafeSceneCanvas(keys=keys, show=False)
         self.native_widget = self.canvas.native
         self.canvas.bgcolor = '#F5F5F5'  # 默认亮色主题
         self.native_widget.setAttribute(Qt.WA_AlwaysStackOnTop, False)
@@ -233,14 +234,15 @@ class VispyCanvas2D(VispyCanvasBase):
     - RMB 或滚轮: 缩放视图
     """
     
-    def __init__(self, grid_size: float = 100.0, grid_spacing: float = 10.0):
+    def __init__(self, grid_size: float = 100.0, grid_spacing: float = 10.0, keys='interactive'):
         """初始化 2D 画布
         
         Args:
             grid_size: 网格半径大小（总宽度为 2*grid_size）
             grid_spacing: 网格间距
+            keys: Vispy 默认键位绑定
         """
-        super().__init__(camera_mode='panzoom')
+        super().__init__(camera_mode='panzoom', keys=keys)
         
         if not VISPY_AVAILABLE:
             return
