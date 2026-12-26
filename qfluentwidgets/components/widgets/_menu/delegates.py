@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from ....common.config import isDarkTheme
+from ....common.design_tokens import SemanticColor, semanticColor
 from ....common.font import getFont
 from ....common.icon import FluentIcon as FIF
 from ....common.style_sheet import themeColor
@@ -73,8 +74,7 @@ class MenuItemDelegate(QStyledItemDelegate):
         # draw seperator
         painter.save()
 
-        c = 0 if not isDarkTheme() else 255
-        pen = QPen(QColor(c, c, c, 25), 1)
+        pen = QPen(semanticColor(SemanticColor.BORDER_SUBTLE, widget=option.widget), 1)
         pen.setCosmetic(True)
         painter.setPen(pen)
         rect = option.rect
@@ -108,7 +108,7 @@ class ShortcutMenuItemDelegate(MenuItemDelegate):
 
         font = getFont(12)
         painter.setFont(font)
-        painter.setPen(QColor(255, 255, 255, 200) if isDarkTheme() else QColor(0, 0, 0, 153))
+        painter.setPen(semanticColor(SemanticColor.TEXT_SECONDARY, widget=option.widget))
 
         fm = QFontMetrics(font)
         shortcut = action.shortcut().toString(QKeySequence.NativeText)
@@ -173,7 +173,7 @@ class RadioIndicatorMenuItemDelegate(CheckableMenuItemDelegate):
             painter.setOpacity(0.75 if isDarkTheme() else 0.65)
 
         painter.setPen(Qt.NoPen)
-        painter.setBrush(Qt.white if isDarkTheme() else Qt.black)
+        painter.setBrush(semanticColor(SemanticColor.TEXT_PRIMARY, widget=option.widget))
         painter.drawEllipse(QRectF(x, y, r, r))
 
 

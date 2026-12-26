@@ -51,11 +51,13 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.design_tokens import (
+    MaterialMode,
     SemanticColor,
     colorToQss,
     designMetric,
     designTokens,
     semanticColor,
+    widgetMaterialMode,
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon as FIF
@@ -333,11 +335,15 @@ class FluentDataGrid(QWidget):
         self._countSummaryLabel.setFont(summary_font)
 
     def _applyColors(self):
+        high_contrast = widgetMaterialMode(self) == MaterialMode.HIGH_CONTRAST
         sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
         fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
         bg = semanticColor(SemanticColor.BG_SURFACE, widget=self)
         alt = semanticColor(SemanticColor.BG_ALT, widget=self)
+        sel = semanticColor(SemanticColor.BG_SELECTED, widget=self)
+        focus = semanticColor(SemanticColor.FOCUS_RING, widget=self)
         border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
+        border_w = 2 if high_contrast else 1
         self._selectionSummaryLabel.setStyleSheet(f"color: {sec}; background: transparent;")
         self._countSummaryLabel.setStyleSheet(f"color: {sec}; background: transparent;")
         # Update palette rather than replacing FluentStyleSheet.TABLE_VIEW via setStyleSheet
@@ -346,12 +352,22 @@ class FluentDataGrid(QWidget):
         pal.setColor(QPalette.AlternateBase, alt)
         pal.setColor(QPalette.Text, fg)
         pal.setColor(QPalette.Window, bg)
+        pal.setColor(QPalette.Highlight, sel)
+        pal.setColor(QPalette.HighlightedText, fg)
         self._tableView.setPalette(pal)
         self._tableView.viewport().setPalette(pal)
         self._tableView.viewport().setAutoFillBackground(True)
+        delegate = self._tableView.itemDelegate()
+        if hasattr(delegate, "lightCheckedColor") and hasattr(delegate, "darkCheckedColor"):
+            if high_contrast:
+                delegate.lightCheckedColor = QColor(focus)
+                delegate.darkCheckedColor = QColor(focus)
+            else:
+                delegate.lightCheckedColor = QColor()
+                delegate.darkCheckedColor = QColor()
         self._header.setStyleSheet(
             f"QHeaderView::section {{ background: {colorToQss(alt)}; color: {colorToQss(fg)}; border: none; "
-            f"border-bottom: 1px solid {border}; padding: 0px 8px; }}"
+            f"border-bottom: {border_w}px solid {border}; padding: 0px 8px; }}"
         )
 
     # ------------------------------------------------------------------

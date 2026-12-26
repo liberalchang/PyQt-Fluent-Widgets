@@ -1302,6 +1302,242 @@ class TestM13ThemeSystem(unittest.TestCase):
         w.close()
         w.deleteLater()
 
+    # ------------------------------------------------------------------
+    # 16. P1-5: config.py themeColorChanged forwarding (no double notify)
+    # ------------------------------------------------------------------
+    def test_config_load_forwards_theme_color_without_duplicates(self):
+        from qfluentwidgets.common.config import QConfig
+
+        orig_cfg = qconfig._cfg
+        orig_fwd = getattr(qconfig, "_forwardedThemeColorCfg", None)
+        orig_theme = qconfig.get(orig_cfg.themeMode)
+        orig_color = QColor(qconfig.get(orig_cfg.themeColor))
+        color_hits = []
+        version_hits = []
+
+        def _on_color(c):
+            color_hits.append(QColor(c).name().lower())
+
+        def _on_invalidated(reasons, _scope):
+            if "themeColor" in reasons:
+                version_hits.append(designTokens.version())
+
+        qconfig.themeColorChanged.connect(_on_color)
+        designTokens.registerCacheInvalidator(_on_invalidated)
+        try:
+            with tempfile.TemporaryDirectory(prefix="m13_cfg_fwd_") as tmp:
+                cfg1 = QConfig()
+                cfg2 = QConfig()
+                qconfig.load(Path(tmp) / "c1.json", cfg1)
+                self.assertIs(qconfig._forwardedThemeColorCfg, cfg1)
+
+                # Calling load() again with same cfg must not double-connect
+                qconfig.load(Path(tmp) / "c1.json", cfg1)
+                qconfig.set(cfg1.themeColor, QColor("#1234ab"), save=False)
+                self.assertEqual(color_hits, ["#1234ab"])
+                self.assertEqual(len(version_hits), 1)
+
+                # Switching to cfg2 disconnects cfg1 cleanly
+                qconfig.load(Path(tmp) / "c2.json", cfg2)
+                cfg1.themeColorChanged.emit(QColor("#abcdef"))
+                self.assertEqual(color_hits, ["#1234ab"])
+                qconfig.set(cfg2.themeColor, QColor("#0078d4"), save=False)
+                self.assertEqual(color_hits, ["#1234ab", "#0078d4"])
+                self.assertEqual(len(version_hits), 2)
+
+                # Bypass load() by swapping _cfg directly -> designTokens fallback still works
+                cfg3 = QConfig()
+                qconfig._cfg = cfg3
+                designTokens._ensureCfgSignalsConnected()
+                cfg3.themeColorChanged.emit(QColor("#d83b01"))
+                self.assertEqual(len(version_hits), 3)
+        finally:
+            try:
+                qconfig.themeColorChanged.disconnect(_on_color)
+            except (RuntimeError, TypeError):
+                pass
+            designTokens.unregisterCacheInvalidator(_on_invalidated)
+            qconfig.load(orig_cfg.file, orig_cfg)
+            qconfig._forwardedThemeColorCfg = orig_fwd
+            qconfig.set(orig_cfg.themeMode, orig_theme, save=False)
+            qconfig.set(orig_cfg.themeColor, orig_color, save=False)
+
+    # ------------------------------------------------------------------
+    # 17. P1-5: menu token migration, FluentForm a11y desc, DataGrid HC
+    # ------------------------------------------------------------------
+    def test_p1_5_control_migrations_menu_form_and_datagrid_hc(self):
+        from PySide6.QtGui import QAction
+        from qfluentwidgets.components.widgets.menu import RoundMenu
+        from qfluentwidgets.components.widgets._menu.delegates import (
+            MenuItemDelegate,
+            RadioIndicatorMenuItemDelegate,
+            ShortcutMenuItemDelegate,
+        )
+        from qfluentwidgets.components.widgets.fluent_form import (
+            FluentForm,
+            FormFieldSpec,
+            FormFieldType,
+        )
+        from qfluentwidgets.components.widgets.data_grid import DataColumn, FluentDataGrid
+
+        # RoundMenu default shadow derives from BG_MASK (no hardcoded QColor literal)
+        menu = RoundMenu()
+        default_shadow = menu.shadowEffect.color()
+        expected_base = semanticColor(SemanticColor.BG_MASK, widget=menu)
+        self.assertEqual(default_shadow.rgb(), expected_base.rgb())
+        self.assertEqual(default_shadow.alpha(), max(0, min(255, round(expected_base.alpha() * 30 / 77))))
+
+        # Transparent shadow disabling works as used by CommandBar
+        menu.setShadowEffect(0, (0, 0), QColor(Qt.transparent))
+        self.assertEqual(menu.shadowEffect.color().alpha(), 0)
+
+        # Delegates source has no hardcoded QColor literals left
+        del_path = Path(REPO_ROOT) / "qfluentwidgets" / "components" / "widgets" / "_menu" / "delegates.py"
+        del_src = del_path.read_text(encoding="utf-8")
+        self.assertNotIn("QColor(", del_src)
+        menu_path = Path(REPO_ROOT) / "qfluentwidgets" / "components" / "widgets" / "menu.py"
+        self.assertNotIn("QColor(0, 0, 0, 30)", menu_path.read_text(encoding="utf-8"))
+        cmd_path = Path(REPO_ROOT) / "qfluentwidgets" / "components" / "widgets" / "command_bar.py"
+        self.assertNotIn("QColor(0, 0, 0, 0)", cmd_path.read_text(encoding="utf-8"))
+
+        # Confirm delegates paint cleanly under light/dark/custom overrides
+        setSemanticColorOverride(SemanticColor.BORDER_SUBTLE, light="#aa2233", dark="#bb3344")
+        setSemanticColorOverride(SemanticColor.TEXT_SECONDARY, light="#114422", dark="#66dd88")
+        setSemanticColorOverride(SemanticColor.TEXT_PRIMARY, light="#101010", dark="#f0f0f0")
+        img = QImage(200, 40, QImage.Format_ARGB32)
+        img.fill(Qt.transparent)
+        act = QAction("Copy", menu)
+        act.setShortcut("Ctrl+C")
+        act.setCheckable(True)
+        act.setChecked(True)
+        menu.addAction(act)
+        menu.addSeparator()
+        menu.view.setItemDelegate(RadioIndicatorMenuItemDelegate(menu.view))
+        menu.resize(200, 100)
+        menu.render(img)
+        self.assertFalse(img.isNull())
+        menu.deleteLater()
+        self.assertTrue(MenuItemDelegate and ShortcutMenuItemDelegate)
+
+        # FluentForm links error message to control accessibleDescription & restores base
+        form = FluentForm(
+            [FormFieldSpec(key="code", label="编码", fieldType=FormFieldType.TEXT, required=True, value="")]
+        )
+        ctrl = form.fieldWidget("code")
+        ctrl.setAccessibleDescription("初始提示")
+        # Rebuild row base description expectation for a field created with base desc
+        form2 = FluentForm()
+        from qfluentwidgets.components.widgets.line_edit import LineEdit
+        custom_le = LineEdit()
+        custom_le.setAccessibleDescription("原始说明")
+        form2.addField(
+            FormFieldSpec(
+                key="custom_code",
+                label="自定义编码",
+                fieldType=FormFieldType.CUSTOM,
+                widget=custom_le,
+                getter=custom_le.text,
+                setter=custom_le.setText,
+                required=True,
+                value="",
+            )
+        )
+        self.assertFalse(form2.validate())
+        self.assertIn("必填", custom_le.accessibleDescription())
+        custom_le.setText("OK-1")
+        form2.validateField("custom_code")
+        self.assertEqual(custom_le.accessibleDescription(), "原始说明")
+        form.deleteLater()
+        form2.deleteLater()
+
+        # FluentDataGrid high contrast thickens header border & applies FOCUS_RING indicator
+        grid = FluentDataGrid(
+            columns=[DataColumn(key="name", title="名称")],
+            records=[{"name": "示例"}],
+        )
+        setMaterialMode(MaterialMode.HIGH_CONTRAST)
+        _flush_events()
+        self.assertIn("2px solid", grid._header.styleSheet())
+        focus_hc = semanticColor(SemanticColor.FOCUS_RING, widget=grid)
+        self.assertEqual(grid.view().itemDelegate().lightCheckedColor, focus_hc)
+        setMaterialMode(MaterialMode.SOLID)
+        _flush_events()
+        self.assertIn("1px solid", grid._header.styleSheet())
+        self.assertFalse(grid.view().itemDelegate().lightCheckedColor.isValid())
+        grid.deleteLater()
+
+    # ------------------------------------------------------------------
+    # 18. P1-5: QSS color literal exemption manifest regression guard
+    # ------------------------------------------------------------------
+    def test_qss_color_exemption_manifest_no_regression(self):
+        import re
+
+        manifest_path = Path(REPO_ROOT) / "tests" / "m13_qss_color_exemptions.json"
+        self.assertTrue(manifest_path.exists(), "Missing QSS exemption manifest")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        files = manifest["files"]
+
+        rx_hex = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+        rx_rgba = re.compile(r"rgba\([^)]+\)")
+        rx_rgb = re.compile(r"\brgb\([^)]+\)")
+
+        qss_root = Path(REPO_ROOT) / "qfluentwidgets" / "_rc" / "qss"
+        unregistered = []
+        regressed = []
+        missing_meta = []
+
+        for p in sorted(qss_root.rglob("*.qss")):
+            txt = p.read_text(encoding="utf-8")
+            n_hex = len(rx_hex.findall(txt))
+            n_rgba = len(rx_rgba.findall(txt))
+            n_rgb = len(rx_rgb.findall(txt))
+            if n_hex + n_rgba + n_rgb == 0:
+                continue
+            rel = p.relative_to(REPO_ROOT).as_posix()
+            entry = files.get(rel)
+            if entry is None:
+                unregistered.append((rel, n_hex, n_rgba, n_rgb))
+                continue
+            if not entry.get("reason") or not entry.get("impact"):
+                missing_meta.append(rel)
+            if (
+                n_hex > entry["hex"]
+                or n_rgba > entry["rgba"]
+                or n_rgb > entry["rgb"]
+            ):
+                regressed.append((rel, (n_hex, n_rgba, n_rgb), (entry["hex"], entry["rgba"], entry["rgb"])))
+
+        self.assertEqual(unregistered, [], f"Unregistered QSS files with color literals: {unregistered}")
+        self.assertEqual(regressed, [], f"QSS hardcoded color count increased: {regressed}")
+        self.assertEqual(missing_meta, [], f"Exemption entries missing reason/impact: {missing_meta}")
+
+    # ------------------------------------------------------------------
+    # 19. 24-combo state matrix archive integrity
+    # ------------------------------------------------------------------
+    def test_state_matrix_archive_manifest_integrity(self):
+        import hashlib
+
+        archive_dir = Path(REPO_ROOT) / "docs" / "设计文档" / "assets" / "m13_state_matrix"
+        manifest_path = archive_dir / "manifest.json"
+        self.assertTrue(manifest_path.exists(), "Missing 24-combo state matrix manifest.json")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["combinationCount"], 24)
+        self.assertTrue(manifest["isLogicalDprOnly"])
+        self.assertEqual(len(manifest["entries"]), 24)
+
+        seen = set()
+        for entry in manifest["entries"]:
+            key = (entry["theme"], entry["density"], entry["dprPercent"])
+            seen.add(key)
+            fpath = archive_dir / entry["file"]
+            self.assertTrue(fpath.exists(), f"Missing archived screenshot: {fpath}")
+            raw = fpath.read_bytes()
+            self.assertEqual(len(raw), entry["bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["sha256"])
+            self.assertTrue(entry["contrastPassed"], f"Contrast failed in {entry['file']}")
+            self.assertEqual(entry["a11yWarningCount"], 0, f"A11y warnings in {entry['file']}")
+        self.assertEqual(len(seen), 24)
+
 
 if __name__ == "__main__":
     unittest.main()

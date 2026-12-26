@@ -726,9 +726,11 @@ class DesignTokensManager(QObject):
         self._ensureCfgSignalsConnected()
 
     def _ensureCfgSignalsConnected(self):
-        """Also observe qconfig._cfg.themeColorChanged when qconfig.load() swaps _cfg."""
+        """Fallback for qconfig._cfg.themeColorChanged when _cfg is swapped without qconfig.load()."""
         cfg = getattr(qconfig, "_cfg", None)
         if cfg is None or cfg is qconfig:
+            return
+        if getattr(qconfig, "_forwardedThemeColorCfg", None) is cfg:
             return
         try:
             if cfg in self._connectedCfgRefs:

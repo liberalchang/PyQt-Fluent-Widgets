@@ -64,7 +64,13 @@ from ...common.style_sheet import FluentStyleSheet, themeColor
 from ...common.screen import getCurrentScreenGeometry
 from ...common.font import getFont
 from ...common.config import isDarkTheme
-from ...common.design_tokens import MotionToken, motionDuration, widgetReducedMotion
+from ...common.design_tokens import (
+    MotionToken,
+    SemanticColor,
+    motionDuration,
+    semanticColor,
+    widgetReducedMotion,
+)
 from .scroll_bar import SmoothScrollDelegate
 from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
 from ._menu.animation import (
@@ -286,12 +292,19 @@ class RoundMenu(QMenu):
         self.itemHeight = height
         self.view.setItemHeight(height)
 
-    def setShadowEffect(self, blurRadius=30, offset=(0, 8), color=QColor(0, 0, 0, 30)):
+    def _defaultShadowColor(self) -> QColor:
+        """Derive a subtle menu shadow color from SemanticColor.BG_MASK."""
+        base = QColor(semanticColor(SemanticColor.BG_MASK, widget=self))
+        base.setAlpha(max(0, min(255, round(base.alpha() * 30 / 77))))
+        return base
+
+    def setShadowEffect(self, blurRadius=30, offset=(0, 8), color=None):
         """ add shadow to dialog """
         self.shadowEffect = QGraphicsDropShadowEffect(self.view)
         self.shadowEffect.setBlurRadius(blurRadius)
         self.shadowEffect.setOffset(*offset)
-        self.shadowEffect.setColor(color)
+        shadowColor = self._defaultShadowColor() if color is None else QColor(color)
+        self.shadowEffect.setColor(shadowColor)
         self.view.setGraphicsEffect(None)
         self.view.setGraphicsEffect(self.shadowEffect)
 
