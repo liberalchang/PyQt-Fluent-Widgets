@@ -641,60 +641,207 @@ class InteractiveDrawingWidget(QWidget):
             return self.canvas.getDefaultStyle()
         return StyleData()
         
+    def applyCommonStyleChanges(self, changes: dict) -> int:
+        """按公共字段更新当前选中对象（如异类多选改 strokeColor 自动映射 lineColor / borderColor）。"""
+        if not self.canvas or not changes:
+            return 0
+        ids = self.getSelectedPrimitives()
+        if not ids:
+            return 0
+        allowed = {"strokeColor", "strokeWidth", "fillColor", "filled", "showBorder", "pointSize"}
+        unknown = [k for k in changes.keys() if k not in allowed]
+        if unknown:
+            raise ValueError(f"不支持的公共样式字段: {unknown}")
+        from .document import clone_primitive_snapshot
+        updates = {}
+        line_types = {"line", "bezier", "arc"}
+        shape_types = {"rectangle", "circle", "polygon"}
+        for pid in ids:
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            lyr = self.canvas.layer_manager.getLayer(prim.layer_id)
+            if prim.data.locked or (lyr is not None and lyr.locked):
+                continue
+            snap = clone_primitive_snapshot(prim.data)
+            t = snap.type_name
+            modified = False
+            if "strokeColor" in changes:
+                c = tuple(changes["strokeColor"])
+                if t in line_types:
+                    snap.style.lineColor = c
+                else:
+                    snap.style.borderColor = c
+                modified = True
+            if "strokeWidth" in changes:
+                w = float(changes["strokeWidth"])
+                if t in line_types:
+                    snap.style.lineWidth = w
+                else:
+                    snap.style.borderWidth = w
+                modified = True
+            if "fillColor" in changes and t not in line_types:
+                snap.style.fillColor = tuple(changes["fillColor"])
+                modified = True
+            if "filled" in changes and t in shape_types:
+                snap.style.filled = bool(changes["filled"])
+                modified = True
+            if "showBorder" in changes and t not in line_types:
+                snap.style.showBorder = bool(changes["showBorder"])
+                modified = True
+            if "pointSize" in changes and t in ("point", "markers"):
+                snap.style.pointSize = float(changes["pointSize"])
+                modified = True
+            if modified:
+                updates[pid] = (snap, ["style"])
+        if not updates:
+            return 0
+        op = self.canvas.document.make_batch_update_operation(updates, label=f"修改 {len(updates)} 个对象样式")
+        self.canvas.document.commit(op, source="style_panel")
+        for pid, (ndata, _) in updates.items():
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            self.canvas._sync_visual_from_data(prim, fields=["style"])
+            ent = self.canvas.document.entities.get(pid)
+            self.canvas.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return len(updates)
+
     # ==================== 图层管理 ====================
     
     def addLayer(self, name: str = "", zorder: int = None):
-        """添加新图层
-        
-        Args:
-            name: 图层名称
-            zorder: 图层顺序
-            
-        Returns:
-            Layer对象
-        """
+        """添加新图层"""
         if not self.canvas:
             return None
-            
-        return self.canvas.layer_manager.addLayer(name, zorder)
+        lyr = self.canvas.layer_manager.addLayer(name, zorder)
+        self.canvas.document.ensure_layer(lyr.id, name=lyr.name, zorder=lyr.zorder, visible=lyr.visible, locked=lyr.locked)
+        return lyr
+
+    def setLayerVisible(self, layer_id: str, visible: bool) -> bool:
+        """设置图层可见性并同步文档、选择集与空间索引。"""
+        if not self.canvas:
+            return False
+        lyr = self.canvas.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return False
+        lyr.setVisible(bool(visible))
+        if layer_id in self.canvas.document.layers:
+            self.canvas.document.layers[layer_id].visible = bool(visible)
+        self.canvas.selection_manager.trimSelection()
+        self.canvas.selection_manager.invalidateSpatialIndex()
+        self.canvas._updateHandleOverlay()
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return True
+
+    def setLayerLocked(self, layer_id: str, locked: bool) -> bool:
+        """设置图层锁定状态并同步文档、选择集与编辑手柄。"""
+        if not self.canvas:
+            return False
+        lyr = self.canvas.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return False
+        lyr.locked = bool(locked)
+        if layer_id in self.canvas.document.layers:
+            self.canvas.document.layers[layer_id].locked = bool(locked)
+        self.canvas.selection_manager.trimSelection()
+        self.canvas._updateHandleOverlay()
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return True
         
     def removeLayer(self, layer_id: str):
-        """移除图层
-        
-        Args:
-            layer_id: 图层ID
-            
-        Returns:
-            被移除的Layer对象
-        """
+        """移除图层（同步销毁含隐藏对象在内的 Visual、清理文档、缓存与选择）。"""
         if not self.canvas:
             return None
-            
-        return self.canvas.layer_manager.removeLayer(layer_id)
+        target = self.canvas.layer_manager.getLayer(layer_id)
+        if target is None:
+            return None
+        removed_ids = [p.id for p in target.getAllPrimitives()]
+        for prim in target.getAllPrimitives():
+            if prim.visual:
+                try:
+                    prim.visual.destroy()
+                except Exception:
+                    pass
+            self.canvas.view_cache.remove(prim.id)
+        removed_layer = self.canvas.layer_manager.removeLayer(layer_id)
+        if removed_layer is None:
+            return None
+        for pid in removed_ids:
+            self.canvas.document._pop_entity(pid)
+        for rid in [k for k, rel in self.canvas.document.relations.items() if rel.source_id in removed_ids or rel.target_id in removed_ids]:
+            del self.canvas.document.relations[rid]
+        self.canvas.document.layers.pop(layer_id, None)
+        if layer_id in self.canvas.document._layer_order:
+            self.canvas.document._layer_order.remove(layer_id)
+        self.canvas.document._layer_entity_order.pop(layer_id, None)
+        self.canvas.selection_manager.trimSelection()
+        self.canvas.selection_manager.invalidateSpatialIndex()
+        self.canvas._updateHandleOverlay()
+        for pid in removed_ids:
+            self.primitiveRemoved.emit(pid)
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return removed_layer
         
     def getAllLayers(self):
-        """获取所有图层
-        
-        Returns:
-            图层列表
-        """
+        """获取所有图层"""
         if not self.canvas:
             return []
-            
         return self.canvas.layer_manager.getAllLayers()
         
-    # ==================== 数据导出 ====================
+    # ==================== 数据导出与版本化快照 ====================
     
     def exportLayerData(self) -> dict:
-        """导出所有图层数据
-        
-        Returns:
-            包含所有数据的字典
-        """
+        """保留旧运行时导出字典格式。"""
         if not self.canvas:
             return {'layers': []}
-            
         return self.canvas.layer_manager.exportData()
+
+    def saveDocumentSnapshot(self) -> dict:
+        """导出版本化 JSON 安全文档快照。"""
+        if not self.canvas:
+            return {}
+        return self.canvas.document.to_snapshot()
+
+    def loadDocumentSnapshot(self, snapshot: dict) -> bool:
+        """原子加载版本化文档快照：先构建并校验临时文档，全部通过后才替换活动文档。"""
+        if not self.canvas:
+            return False
+        from .document import DrawingDocument, clone_primitive_snapshot
+        temp_doc = DrawingDocument.from_snapshot(snapshot)
+        # 校验通过后才清空并重建活动视口
+        self.clearAll()
+        self.canvas.document = temp_doc
+        self.canvas.document.changeCommitted.connect(self.canvas._onDocumentChangeCommitted)
+        self.canvas.layer_manager.layers.clear()
+        self.canvas.layer_manager._order.clear()
+        self.canvas.layer_manager._primitive_index.clear()
+        from .layer_manager import Layer, Primitive
+        for dlyr in temp_doc.ordered_layers():
+            lyr = Layer(layer_id=dlyr.id, name=dlyr.name, zorder=dlyr.zorder)
+            lyr.visible = dlyr.visible
+            lyr.locked = dlyr.locked
+            self.canvas.layer_manager.layers[lyr.id] = lyr
+            self.canvas.layer_manager._order.append(lyr.id)
+        for ent in temp_doc.ordered_entities(include_hidden=True):
+            data_copy = clone_primitive_snapshot(ent.data)
+            vis = self.canvas._createVisual(data_copy)
+            prim = Primitive(id=ent.id, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=ent.layer_id)
+            self.canvas.layer_manager.addPrimitive(prim, ent.layer_id)
+            lyr = self.canvas.layer_manager.getLayer(ent.layer_id)
+            if vis is not None and lyr is not None:
+                vis.set_visible(lyr.visible and data_copy.visible)
+            self.canvas.view_cache.put(ent.id, vis, ent.geom_revision, ent.style_revision)
+        self.canvas.selection_manager.invalidateSpatialIndex()
+        self.canvas.selection_manager.clearSelection()
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return True
         
     # ==================== 视图控制 ====================
     
