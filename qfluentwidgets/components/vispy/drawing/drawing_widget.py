@@ -831,13 +831,46 @@ class InteractiveDrawingWidget(QWidget):
         return True
         
     def removeLayer(self, layer_id: str):
-        """移除图层（同步销毁含隐藏对象在内的 Visual、清理文档、缓存与选择）。"""
+        """移除图层（销毁前校验末层与跨层引用，随后同步清理 Visual、文档、缓存与选择）。"""
         if not self.canvas:
             return None
         target = self.canvas.layer_manager.getLayer(layer_id)
         if target is None:
             return None
+        # 破坏前校验：禁止删除最后一个图层
+        if len(self.canvas.layer_manager.layers) <= 1:
+            raise ValueError("不能删除最后一个图层")
         removed_ids = [p.id for p in target.getAllPrimitives()]
+        removed_set = set(removed_ids)
+        if removed_ids:
+            issues = self.canvas.extensions.validate_delete(self.canvas.document, removed_ids)
+            if not issues:
+                # 即使扩展关闭，也不允许移除站点层破坏跨层路径引用
+                from .extensions import ValidationIssue
+                dangling = []
+                for eid in removed_ids:
+                    refs = [
+                        rel.metadata.get("pathId", rel.id)
+                        for rel in self.canvas.document.relations.values()
+                        if rel.kind == "path_endpoints"
+                        and (rel.source_id == eid or rel.target_id == eid)
+                        and rel.metadata.get("pathId") not in removed_set
+                    ]
+                    if refs:
+                        dangling.append(
+                            ValidationIssue(
+                                "error",
+                                "STATION_REFERENCED",
+                                f"站点 {eid} 被跨层路径引用: {', '.join(refs)}",
+                                entity_ids=(eid, *refs),
+                                options=("取消删除", "先删除关联路径"),
+                            )
+                        )
+                issues = dangling
+            if issues:
+                self.deleteBlocked.emit(issues)
+                return None
+
         for prim in target.getAllPrimitives():
             if prim.visual:
                 try:
@@ -852,7 +885,12 @@ class InteractiveDrawingWidget(QWidget):
             return None
         for pid in removed_ids:
             self.canvas.document._pop_entity(pid)
-        for rid in [k for k, rel in self.canvas.document.relations.items() if rel.source_id in removed_ids or rel.target_id in removed_ids]:
+        for rid in [
+            k for k, rel in self.canvas.document.relations.items()
+            if rel.source_id in removed_set
+            or rel.target_id in removed_set
+            or rel.metadata.get("pathId") in removed_set
+        ]:
             del self.canvas.document.relations[rid]
         self.canvas.document.layers.pop(layer_id, None)
         if layer_id in self.canvas.document._layer_order:
@@ -888,36 +926,70 @@ class InteractiveDrawingWidget(QWidget):
         return self.canvas.document.to_snapshot()
 
     def loadDocumentSnapshot(self, snapshot: dict) -> bool:
-        """原子加载版本化文档快照：先构建并校验临时文档，全部通过后才替换活动文档。"""
+        """原子加载版本化文档快照：先校验临时文档，再原地替换原文档实例以保持全部引用一致。"""
         if not self.canvas:
             return False
-        from .document import DrawingDocument, clone_primitive_snapshot
+        from .document import ChangeSet, DrawingDocument, clone_primitive_snapshot
+        from .layer_manager import Layer, Primitive
+        from .map_extension import BasemapCalibration
+
         temp_doc = DrawingDocument.from_snapshot(snapshot)
-        # 校验通过后才清空并重建活动视口
+        # 校验通过后才取消活动手势并清空重建活动视口
+        if hasattr(self.canvas, 'interaction_manager') and self.canvas.interaction_manager is not None:
+            self.canvas.interaction_manager.cancelCurrentOperation()
+        self.canvas._drag_preview_snapshots.clear()
         self.clearAll()
-        self.canvas.document = temp_doc
-        self.canvas.document.changeCommitted.connect(self.canvas._onDocumentChangeCommitted)
+
+        # 原地替换原 DrawingDocument 实例内容，确保 workbench / canvas / interaction_manager 引用一致且信号连接不断开
+        doc = self.canvas.document
+        doc.replace_from(temp_doc)
+
+        # 同步底图配准元数据
+        cal_raw = doc.metadata.get("basemapCalibration")
+        self.canvas._basemap_calibration = BasemapCalibration.from_dict(cal_raw) if cal_raw is not None else None
+
         self.canvas.layer_manager.layers.clear()
         self.canvas.layer_manager._order.clear()
         self.canvas.layer_manager._primitive_index.clear()
-        from .layer_manager import Layer, Primitive
-        for dlyr in temp_doc.ordered_layers():
-            lyr = Layer(layer_id=dlyr.id, name=dlyr.name, zorder=dlyr.zorder)
-            lyr.visible = dlyr.visible
-            lyr.locked = dlyr.locked
-            self.canvas.layer_manager.layers[lyr.id] = lyr
-            self.canvas.layer_manager._order.append(lyr.id)
-        for ent in temp_doc.ordered_entities(include_hidden=True):
-            data_copy = clone_primitive_snapshot(ent.data)
-            vis = self.canvas._createVisual(data_copy)
-            prim = Primitive(id=ent.id, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=ent.layer_id)
-            self.canvas.layer_manager.addPrimitive(prim, ent.layer_id)
-            lyr = self.canvas.layer_manager.getLayer(ent.layer_id)
-            if vis is not None and lyr is not None:
-                vis.set_visible(lyr.visible and data_copy.visible)
-            self.canvas.view_cache.put(ent.id, vis, ent.geom_revision, ent.style_revision)
+        with self.canvas.batch_build():
+            for dlyr in doc.ordered_layers():
+                lyr = Layer(layer_id=dlyr.id, name=dlyr.name, zorder=dlyr.zorder)
+                lyr.visible = dlyr.visible
+                lyr.locked = dlyr.locked
+                self.canvas.layer_manager.layers[lyr.id] = lyr
+                self.canvas.layer_manager._order.append(lyr.id)
+                if self.canvas.batch_renderer is not None:
+                    self.canvas.batch_renderer.set_layer_meta(dlyr.id, dlyr.zorder, dlyr.visible)
+            self.canvas.layer_manager._sortLayers()
+            for ent in doc.ordered_entities(include_hidden=True):
+                data_copy = clone_primitive_snapshot(ent.data)
+                vis = self.canvas._createVisual(data_copy, layer_id=ent.layer_id)
+                prim = Primitive(id=ent.id, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=ent.layer_id)
+                self.canvas.layer_manager.addPrimitive(prim, ent.layer_id)
+                lyr = self.canvas.layer_manager.getLayer(ent.layer_id)
+                if vis is not None and lyr is not None:
+                    vis.set_visible(lyr.visible and data_copy.visible)
+                self.canvas.view_cache.put(ent.id, vis, ent.geom_revision, ent.style_revision)
+            for dlyr in doc.ordered_layers():
+                ord_ids = list(doc._layer_entity_order.get(dlyr.id, []))
+                lyr = self.canvas.layer_manager.getLayer(dlyr.id)
+                if lyr is not None:
+                    lyr._entity_order = ord_ids
+                if self.canvas.batch_renderer is not None:
+                    self.canvas.batch_renderer.set_layer_order(dlyr.id, ord_ids)
+
         self.canvas.selection_manager.invalidateSpatialIndex()
         self.canvas.selection_manager.clearSelection()
+        self.canvas._updateHandleOverlay()
+        doc.changeCommitted.emit(
+            ChangeSet(
+                revision=doc.revision,
+                source="snapshot",
+                label="加载快照",
+                added=list(doc.entities.keys()),
+                affected_layers=list(doc._layer_order),
+            )
+        )
         if self.canvas.canvas:
             self.canvas.canvas.update()
         return True

@@ -51,6 +51,9 @@ from .map_extension import (
     MapDocumentAdapter,
     add_station as map_add_station,
     add_path as map_add_path,
+    commit_linked_move,
+    find_linked_path_relations,
+    find_path_relation_for_entity,
     move_station_with_linked_paths,
     delete_station as map_delete_station,
     plan_basemap_replacement,
@@ -123,6 +126,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self._eng_enabled = True
         self._map_enabled = True
         self._basemap_calibration: Optional[BasemapCalibration] = None
+        self.default_drawing_layer_id: Optional[str] = None
         self._sync_extensions()
         _LIVE_DRAWING_CANVASES.add(self)
 
@@ -225,6 +229,29 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             
     # ==================== 图元CRUD接口 ====================
 
+    def _is_layer_locked(self, layer_id: str) -> bool:
+        lm_lyr = self.layer_manager.getLayer(layer_id) if hasattr(self, 'layer_manager') else None
+        doc_lyr = self.document.layers.get(layer_id) if hasattr(self, 'document') else None
+        return bool((lm_lyr is not None and lm_lyr.locked) or (doc_lyr is not None and doc_lyr.locked))
+
+    def _is_layer_visible(self, layer_id: str) -> bool:
+        lm_lyr = self.layer_manager.getLayer(layer_id) if hasattr(self, 'layer_manager') else None
+        doc_lyr = self.document.layers.get(layer_id) if hasattr(self, 'document') else None
+        if lm_lyr is not None and not lm_lyr.visible:
+            return False
+        if doc_lyr is not None and not doc_lyr.visible:
+            return False
+        return True
+
+    def _is_layer_editable(self, layer_id: str) -> bool:
+        return self._is_layer_visible(layer_id) and not self._is_layer_locked(layer_id)
+
+    def _emit_constraint_error(self, code: str, message: str, entity_ids: Tuple[str, ...] = ()) -> None:
+        from .extensions import ConstraintResult, ValidationIssue
+        self.constraintConflict.emit(
+            ConstraintResult(ok=False, issues=[ValidationIssue("error", code, message, entity_ids=entity_ids)])
+        )
+
     def _sync_layer_to_document(self, layer_id: Optional[str]) -> str:
         """Ensure target layer exists in both LayerManager and DrawingDocument."""
         if layer_id is None:
@@ -321,7 +348,10 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.primitiveUpdated.emit(eid)
 
         if hasattr(self, 'selection_manager'):
+            self.selection_manager.invalidateSpatialIndex()
+            self.selection_manager.trimSelection()
             self.selection_manager.updateHighlights()
+        self._updateHandleOverlay()
         if self.canvas:
             self.canvas.update()
 
@@ -370,7 +400,19 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
     def addPrimitive(self, data: PrimitiveData, layer_id: str = None, record_history: bool = True) -> str:
         """添加图元（统一提交链路，触发一次 primitiveAdded）"""
         validate_primitive_data(data)
-        target_layer_id = self._sync_layer_to_document(layer_id)
+        if layer_id is None and self.default_drawing_layer_id is not None:
+            target_layer_id = self.default_drawing_layer_id
+            if self.layer_manager.getLayer(target_layer_id) is None:
+                raise ValueError(f"默认绘图图层不存在: {target_layer_id}")
+            if not self._is_layer_editable(target_layer_id):
+                self._emit_constraint_error(
+                    "TARGET_LAYER_UNAVAILABLE",
+                    f"目标图层 {target_layer_id} 已隐藏或锁定，无法创建对象",
+                )
+                return ""
+            target_layer_id = self._sync_layer_to_document(target_layer_id)
+        else:
+            target_layer_id = self._sync_layer_to_document(layer_id)
         data.layer_id = target_layer_id
 
         # 同步图层元数据到批渲染器（zorder / visible）
@@ -589,21 +631,45 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.deleteBlocked.emit(issues)
             return 0
 
-        # cascade=True 时把关联路径一并加入同一撤销事务
+        # cascade=True 时把关联路径一并加入同一撤销事务（若级联目标锁定则整批拒绝）
         if issues and cascade:
             extra = []
+            locked_cascade = []
             for iss in issues:
                 for eid in iss.entity_ids:
-                    if eid not in editable_ids and self.layer_manager.getPrimitive(eid) is not None:
+                    if eid in editable_ids:
+                        continue
+                    prim = self.layer_manager.getPrimitive(eid)
+                    if prim is None:
+                        continue
+                    if prim.data.locked or self._is_layer_locked(prim.layer_id):
+                        if eid not in locked_cascade:
+                            locked_cascade.append(eid)
+                    elif eid not in extra:
                         extra.append(eid)
+            if locked_cascade:
+                self._emit_constraint_error(
+                    "CASCADE_TARGET_LOCKED",
+                    f"级联目标对象或其所在图层已锁定，已拒绝删除: {', '.join(locked_cascade)}",
+                    entity_ids=tuple(locked_cascade),
+                )
+                return 0
             editable_ids.extend(extra)
 
         if record_history:
             op = self.document.make_remove_operation(editable_ids, label=f"删除 {len(editable_ids)} 个对象")
             self.document.commit(op, source="user")
         else:
+            rm_set = set(editable_ids)
             for pid in editable_ids:
                 self.document._pop_entity(pid)
+            for rid in [
+                k for k, rel in self.document.relations.items()
+                if rel.source_id in rm_set
+                or rel.target_id in rm_set
+                or rel.metadata.get("pathId") in rm_set
+            ]:
+                del self.document.relations[rid]
             self.document.revision += 1
 
         if hasattr(self, 'selection_manager'):
@@ -625,7 +691,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         return len(editable_ids)
 
     def updatePrimitive(self, primitive_id: str, **kwargs) -> bool:
-        """更新图元数据与 Visual（校验字段与数值合法性，D06）。"""
+        """更新图元数据与 Visual（校验字段与数值合法性，D06；维护站点与路径绑定约束）。"""
         primitive = self.layer_manager.getPrimitive(primitive_id)
         if primitive is None:
             return False
@@ -654,6 +720,51 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             changed_fields.append(key)
 
         validate_primitive_data(candidate)
+
+        doc_ent = self.document.entities.get(primitive_id)
+        # 禁止直接修改绑定路径的 points 使其脱离站点
+        bound_rel = find_path_relation_for_entity(self.document, primitive_id)
+        if bound_rel is not None and 'points' in changed_fields:
+            src_ent = self.document.entities.get(bound_rel.source_id)
+            dst_ent = self.document.entities.get(bound_rel.target_id or "")
+            if src_ent is not None and dst_ent is not None:
+                pts = np.asarray(candidate.points, dtype=np.float64)
+                expected = np.array(
+                    [[float(src_ent.data.x), float(src_ent.data.y)], [float(dst_ent.data.x), float(dst_ent.data.y)]],
+                    dtype=np.float64,
+                )
+                if pts.shape != expected.shape or not np.allclose(pts, expected, atol=1e-6, rtol=0.0):
+                    raise ValueError(
+                        f"绑定路径 {primitive_id} 端点受站点约束 ({bound_rel.source_id}, {bound_rel.target_id})，禁止脱离站点"
+                    )
+
+        # 站点位置更新统一走联动事务（一步撤销 + 持续定长/路径锁定校验）
+        if doc_ent is not None and doc_ent.kind == "station" and ('x' in changed_fields or 'y' in changed_fields):
+            cs = commit_linked_move(
+                self.document,
+                {primitive_id: (float(candidate.x), float(candidate.y))},
+                label="更新属性",
+                source="api",
+                station_data_overrides={primitive_id: candidate},
+                station_changed_fields={primitive_id: changed_fields},
+                layer_locked_fn=self._is_layer_locked,
+            )
+            for eid in cs.updated:
+                ent = self.document.entities.get(eid)
+                prim = self.layer_manager.getPrimitive(eid)
+                if ent is not None and prim is not None:
+                    prim.data = clone_primitive_snapshot(ent.data)
+                    self._sync_visual_from_data(prim, fields=cs.affected_fields.get(eid))
+                    self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
+            if hasattr(self, 'selection_manager'):
+                self.selection_manager.invalidateSpatialIndex()
+                self.selection_manager.updateHighlights()
+            self._updateHandleOverlay()
+            if self.canvas:
+                self.canvas.update()
+            for eid in cs.updated:
+                self.primitiveUpdated.emit(eid)
+            return True
 
         # 提交到文档并记录一步历史
         op = self.document.make_update_operation(primitive_id, candidate, changed_fields=changed_fields, label="更新属性")
@@ -1212,36 +1323,107 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         except Exception as e:
             print(f"添加图元失败: {e}")
 
+    def _classify_move_targets(self, primitive_ids: List[str]):
+        """Split unique selected IDs into moving stations, moving unbound entities, and bound paths."""
+        moving_station_ids: List[str] = []
+        moving_unbound_ids: List[str] = []
+        bound_paths_selected: List[str] = []
+        for pid in dict.fromkeys(primitive_ids):
+            primitive = self.layer_manager.getPrimitive(pid)
+            if primitive is None:
+                continue
+            if find_path_relation_for_entity(self.document, pid) is not None:
+                bound_paths_selected.append(pid)
+                continue
+            if primitive.data.locked or self._is_layer_locked(primitive.layer_id):
+                continue
+            ent = self.document.entities.get(pid)
+            if ent is not None and ent.kind == "station":
+                moving_station_ids.append(pid)
+            else:
+                moving_unbound_ids.append(pid)
+        station_set = set(moving_station_ids)
+        unattached_bound_paths = []
+        for pid in bound_paths_selected:
+            rel = find_path_relation_for_entity(self.document, pid)
+            if rel is None:
+                continue
+            if rel.source_id not in station_set and (rel.target_id not in station_set):
+                unattached_bound_paths.append(pid)
+        return moving_station_ids, moving_unbound_ids, bound_paths_selected, unattached_bound_paths
+
     def _onDragPreviewMoved(self, primitive_ids: List[str], total_dx: float, total_dy: float):
-        """拖动预览：仅从冻结快照平移 Visual，不写模型或历史（D03）。"""
+        """拖动预览：仅从冻结快照平移 Visual（含绑定站点联动路径），不写模型或历史（D03）。"""
+        moving_station_ids, moving_unbound_ids, _bound_sel, _unattached = self._classify_move_targets(primitive_ids)
+        if not moving_station_ids and not moving_unbound_ids:
+            return
+
+        linked_rels = find_linked_path_relations(self.document, moving_station_ids) if moving_station_ids else []
+        # 如果任意联动路径已锁定，整组手势禁止预览偏移（与原子提交拒绝保持一致）
+        for rel in linked_rels:
+            pid = rel.metadata.get("pathId")
+            if pid and pid in self.document.entities:
+                pe = self.document.entities[pid]
+                if pe.data.locked or self._is_layer_locked(pe.layer_id):
+                    return
+
+        batch_updates = {}
+        proposed_station_pos = {}
+
+        for sid in moving_station_ids:
+            primitive = self.layer_manager.getPrimitive(sid)
+            if primitive is None:
+                continue
+            if sid not in self._drag_preview_snapshots:
+                self._drag_preview_snapshots[sid] = clone_primitive_snapshot(primitive.data)
+            orig = self._drag_preview_snapshots[sid]
+            preview = translate_primitive_data(orig, total_dx, total_dy)
+            batch_updates[sid] = preview
+            proposed_station_pos[sid] = (float(preview.x), float(preview.y))
+
+        for rel in linked_rels:
+            pid = rel.metadata.get("pathId")
+            if not pid:
+                continue
+            path_prim = self.layer_manager.getPrimitive(pid)
+            if path_prim is None:
+                continue
+            if pid not in self._drag_preview_snapshots:
+                self._drag_preview_snapshots[pid] = clone_primitive_snapshot(path_prim.data)
+            src_pos = proposed_station_pos.get(rel.source_id)
+            if src_pos is None:
+                src_ent = self.document.entities.get(rel.source_id)
+                if src_ent is None:
+                    continue
+                src_pos = (float(src_ent.data.x), float(src_ent.data.y))
+            dst_pos = proposed_station_pos.get(rel.target_id or "")
+            if dst_pos is None and rel.target_id:
+                dst_ent = self.document.entities.get(rel.target_id)
+                if dst_ent is None:
+                    continue
+                dst_pos = (float(dst_ent.data.x), float(dst_ent.data.y))
+            elif dst_pos is None:
+                dst_pos = src_pos
+            path_preview = clone_primitive_snapshot(self._drag_preview_snapshots[pid])
+            path_preview.points = np.array([[src_pos[0], src_pos[1]], [dst_pos[0], dst_pos[1]]], dtype=np.float64)
+            batch_updates[pid] = path_preview
+
+        for primitive_id in moving_unbound_ids:
+            primitive = self.layer_manager.getPrimitive(primitive_id)
+            if primitive is None:
+                continue
+            if primitive_id not in self._drag_preview_snapshots:
+                self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
+            orig = self._drag_preview_snapshots[primitive_id]
+            batch_updates[primitive_id] = translate_primitive_data(orig, total_dx, total_dy)
+
         if self.batch_renderer is not None:
-            batch_updates = {}
-            for primitive_id in primitive_ids:
-                primitive = self.layer_manager.getPrimitive(primitive_id)
-                if primitive is None:
-                    continue
-                lyr = self.layer_manager.getLayer(primitive.layer_id)
-                if primitive.data.locked or (lyr is not None and lyr.locked):
-                    continue
-                if primitive_id not in self._drag_preview_snapshots:
-                    self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
-                orig = self._drag_preview_snapshots[primitive_id]
-                batch_updates[primitive_id] = translate_primitive_data(orig, total_dx, total_dy)
             if batch_updates:
                 self.batch_renderer.batch_update_drag_preview(batch_updates)
         else:
-            for primitive_id in primitive_ids:
+            for primitive_id, preview in batch_updates.items():
                 primitive = self.layer_manager.getPrimitive(primitive_id)
-                if primitive is None:
-                    continue
-                lyr = self.layer_manager.getLayer(primitive.layer_id)
-                if primitive.data.locked or (lyr is not None and lyr.locked):
-                    continue
-                if primitive_id not in self._drag_preview_snapshots:
-                    self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
-                orig = self._drag_preview_snapshots[primitive_id]
-                preview = translate_primitive_data(orig, total_dx, total_dy)
-                if primitive.visual:
+                if primitive is not None and primitive.visual:
                     try:
                         primitive.visual.update_data(**self._geometry_visual_kwargs(preview))
                     except Exception:
@@ -1270,17 +1452,22 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.canvas.update()
 
     def _onStationRequested(self, wx: float, wy: float) -> None:
+        if "stations" in self.layer_manager.layers and not self._is_layer_editable("stations"):
+            self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", "目标图层 stations 已隐藏或锁定，无法创建站点")
+            return
         try:
             self.addStation(wx, wy)
         except Exception as e:
             print(f"添加站点失败: {e}")
 
     def _onPathRequested(self, start_id: str, end_id: str, fixed_len_m) -> None:
+        if "paths" in self.layer_manager.layers and not self._is_layer_editable("paths"):
+            self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", "目标图层 paths 已隐藏或锁定，无法创建路径")
+            return
         try:
             self.addPath(start_id, end_id)
         except Exception as e:
-            from .extensions import ConstraintResult, ValidationIssue
-            self.constraintConflict.emit(ConstraintResult(ok=False, issues=[ValidationIssue("error", "PATH_ERROR", str(e))]))
+            self._emit_constraint_error("PATH_ERROR", str(e))
 
     def _onPanDeltaRequested(self, dsx: float, dsy: float) -> None:
         """空格或中键临时平移：平移相机 rect，保留当前多点草稿。"""
@@ -1294,76 +1481,90 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.canvas.update()
 
     def _onPrimitiveMoved(self, primitive_ids: List[str], dx: float, dy: float):
-        """提交移动：基于总位移一次性更新文档模型（含绑定站点联动路径）、Visual 与撤销栈。"""
+        """提交移动：一手势一次原子提交与撤销（含混合选择、共用路径、定长冲突回滚与锁定约束）。"""
         if abs(dx) <= 1e-12 and abs(dy) <= 1e-12:
-            self._drag_preview_snapshots.clear()
+            self._onDragCancelled(primitive_ids)
             return
-        # 若包含绑定站点，走联动路径更新（一步撤销，持续定长冲突则拒绝提交）
-        station_ids = [
-            pid for pid in primitive_ids
-            if pid in self.document.entities and self.document.entities[pid].kind == "station"
-        ]
-        if station_ids:
-            for sid in station_ids:
-                base = self._drag_preview_snapshots.get(sid) or self.document.entities[sid].data
-                try:
-                    cs = move_station_with_linked_paths(self.document, sid, float(base.x) + dx, float(base.y) + dy)
-                except ValueError as exc:
-                    from .extensions import ConstraintResult, ValidationIssue
-                    self._onDragCancelled(primitive_ids)
-                    self.constraintConflict.emit(
-                        ConstraintResult(ok=False, issues=[ValidationIssue("error", "PERSISTENT_LENGTH_CONFLICT", str(exc))])
-                    )
-                    return
-                for eid in cs.updated:
-                    ent = self.document.entities.get(eid)
-                    prim = self.layer_manager.getPrimitive(eid)
-                    if ent and prim:
-                        prim.data = clone_primitive_snapshot(ent.data)
-                        self._sync_visual_from_data(prim)
-                        self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
-            remaining = [pid for pid in primitive_ids if pid not in station_ids]
-            if not remaining:
-                self._drag_preview_snapshots.clear()
-                self.selection_manager.invalidateSpatialIndex()
-                self.selection_manager.updateHighlights()
-                self._updateHandleOverlay()
-                if self.canvas:
-                    self.canvas.update()
-                return
-            primitive_ids = remaining
 
-        updates = {}
-        for primitive_id in primitive_ids:
+        moving_station_ids, moving_unbound_ids, _bound_sel, unattached_bound_paths = self._classify_move_targets(primitive_ids)
+        if not moving_station_ids and not moving_unbound_ids:
+            self._onDragCancelled(primitive_ids)
+            if unattached_bound_paths:
+                self._emit_constraint_error(
+                    "BOUND_PATH_MOVE_BLOCKED",
+                    f"绑定路径受站点约束，不能单独移动: {', '.join(unattached_bound_paths)}",
+                    entity_ids=tuple(unattached_bound_paths),
+                )
+            return
+
+        other_updates = {}
+        for primitive_id in moving_unbound_ids:
             primitive = self.layer_manager.getPrimitive(primitive_id)
             if primitive is None:
                 continue
-            lyr = self.layer_manager.getLayer(primitive.layer_id)
-            if primitive.data.locked or (lyr is not None and lyr.locked):
-                continue
             base = self._drag_preview_snapshots.get(primitive_id) or primitive.data
             moved = translate_primitive_data(base, dx, dy)
-            updates[primitive_id] = (moved, ['position'])
+            other_updates[primitive_id] = (moved, ['position'])
 
-        self._drag_preview_snapshots.clear()
-        if not updates:
-            return
+        if moving_station_ids:
+            station_positions = {}
+            for sid in moving_station_ids:
+                base = self._drag_preview_snapshots.get(sid) or self.document.entities[sid].data
+                station_positions[sid] = (float(base.x) + dx, float(base.y) + dy)
+            try:
+                cs = commit_linked_move(
+                    self.document,
+                    station_positions,
+                    other_updates=other_updates,
+                    label=f"移动 {len(station_positions) + len(other_updates)} 个对象",
+                    source="user",
+                    layer_locked_fn=self._is_layer_locked,
+                )
+            except ValueError as exc:
+                self._onDragCancelled(primitive_ids)
+                code = "LINKED_PATH_LOCKED" if "已锁定" in str(exc) else "PERSISTENT_LENGTH_CONFLICT"
+                self._emit_constraint_error(code, str(exc), entity_ids=tuple(moving_station_ids))
+                return
 
-        op = self.document.make_batch_update_operation(updates, label=f"移动 {len(updates)} 个对象")
-        self.document.commit(op, source="user")
+            self._drag_preview_snapshots.clear()
+            for eid in cs.updated:
+                ent = self.document.entities.get(eid)
+                prim = self.layer_manager.getPrimitive(eid)
+                if ent is not None and prim is not None:
+                    prim.data = clone_primitive_snapshot(ent.data)
+                    self._sync_visual_from_data(prim)
+                    self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
+        else:
+            self._drag_preview_snapshots.clear()
+            if not other_updates:
+                if unattached_bound_paths:
+                    self._emit_constraint_error(
+                        "BOUND_PATH_MOVE_BLOCKED",
+                        f"绑定路径受站点约束，不能单独移动: {', '.join(unattached_bound_paths)}",
+                        entity_ids=tuple(unattached_bound_paths),
+                    )
+                return
+            op = self.document.make_batch_update_operation(other_updates, label=f"移动 {len(other_updates)} 个对象")
+            self.document.commit(op, source="user")
+            for pid, (moved_data, _) in other_updates.items():
+                primitive = self.layer_manager.getPrimitive(pid)
+                if primitive is None:
+                    continue
+                primitive.data = moved_data
+                if primitive.visual:
+                    try:
+                        primitive.visual.update_data(**self._geometry_visual_kwargs(moved_data))
+                    except Exception as e:
+                        print(f"更新visual失败: {e}")
+                ent = self.document.entities.get(pid)
+                self.view_cache.put(pid, primitive.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
 
-        for pid, (moved_data, _) in updates.items():
-            primitive = self.layer_manager.getPrimitive(pid)
-            if primitive is None:
-                continue
-            primitive.data = moved_data
-            if primitive.visual:
-                try:
-                    primitive.visual.update_data(**self._geometry_visual_kwargs(moved_data))
-                except Exception as e:
-                    print(f"更新visual失败: {e}")
-            ent = self.document.entities.get(pid)
-            self.view_cache.put(pid, primitive.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if unattached_bound_paths:
+            self._emit_constraint_error(
+                "BOUND_PATH_MOVE_BLOCKED",
+                f"绑定路径受站点约束，不能单独移动: {', '.join(unattached_bound_paths)}",
+                entity_ids=tuple(unattached_bound_paths),
+            )
 
         # 更新高亮与空间索引
         self.selection_manager.invalidateSpatialIndex()
@@ -1382,6 +1583,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self._updateHandleOverlay()
 
     def _onHandlePreviewUpdated(self, entity_id: str, preview_data: PrimitiveData) -> None:
+        if find_path_relation_for_entity(self.document, entity_id) is not None:
+            return
         prim = self.layer_manager.getPrimitive(entity_id)
         if prim is not None and prim.visual:
             try:
@@ -1392,6 +1595,13 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.canvas.update()
 
     def _onHandleCommitted(self, entity_id: str, new_data: PrimitiveData) -> None:
+        if find_path_relation_for_entity(self.document, entity_id) is not None:
+            self._emit_constraint_error(
+                "BOUND_PATH_MOVE_BLOCKED",
+                f"绑定路径 {entity_id} 端点受站点约束，禁止直接拖动端点手柄",
+                entity_ids=(entity_id,),
+            )
+            return
         prim = self.layer_manager.getPrimitive(entity_id)
         if prim is None:
             return
