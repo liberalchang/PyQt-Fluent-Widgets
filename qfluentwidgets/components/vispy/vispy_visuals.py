@@ -783,6 +783,43 @@ class MeshEntry(VisualEntry):
                 pass
         self._shading_filter = None
 
+    def _rebuild_visual(self) -> None:
+        """重建 MeshVisual 并按正确顺序重新挂载滤镜，避免 Vispy 0.17 首绘后挂/卸滤镜触发属性缓冲失配。"""
+        if not VISPY_AVAILABLE:
+            return
+        old_visible = self.visible
+        if self.visual is not None:
+            self._detach_wireframe()
+            self._detach_shading()
+            self._detach_texture()
+            self.visual.parent = None
+            self.visual = None
+
+        eff_shading = None if (self.texture is not None or self.lighting_enabled or self.shading == 'none') else self.shading
+        mesh_kwargs = {
+            'vertices': self.vertices,
+            'faces': self.faces,
+            'shading': eff_shading,
+            'parent': self.view.scene,
+        }
+        if self.vertex_colors is not None:
+            mesh_kwargs['vertex_colors'] = self.vertex_colors
+        else:
+            mesh_kwargs['color'] = self.color
+        self.visual = visuals.Mesh(**mesh_kwargs)
+        self.visual.order = self.render_order
+        self.visual.visible = old_visible
+
+        if self.texture is not None and self.texcoords is not None:
+            self._attach_texture(self.texture, self.texcoords)
+        if self.lighting_enabled and self.shading != 'none' and self.texture is None:
+            self._attach_shading()
+        if self.render_mode != 'solid':
+            self._attach_wireframe()
+        self._apply_gl_state()
+        if self._transform_matrix is not None:
+            self.visual.transform = MatrixTransform(matrix=self._transform_matrix.T)
+
     def set_render_mode(
         self,
         mode: str,
@@ -801,10 +838,7 @@ class MeshEntry(VisualEntry):
             self.wireframe_width = max(0.5, float(width))
         if not self.visual:
             return
-        if self.render_mode == 'solid':
-            self._detach_wireframe()
-        else:
-            self._attach_wireframe()
+        self._rebuild_visual()
 
     def set_lighting(
         self,
@@ -824,14 +858,7 @@ class MeshEntry(VisualEntry):
             self.light_dir = tuple(float(v) for v in light_dir)
         if not self.visual:
             return
-        self._detach_shading()
-        if self.texture is not None or self.shading == 'none':
-            self.visual.shading = None
-        elif self.lighting_enabled:
-            self.visual.shading = None
-            self._attach_shading()
-        else:
-            self.visual.shading = self.shading
+        self._rebuild_visual()
 
     def _apply_gl_state(self) -> None:
         if not VISPY_AVAILABLE or not self.visual:
@@ -862,14 +889,16 @@ class MeshEntry(VisualEntry):
             self.translucent = bool(translucent)
         if shading is not None:
             self.shading = shading
-        self._detach_texture()
-        self._detach_shading()
         self.texture = texture
         self.texcoords = texcoords
         self.vertex_colors = vertex_colors
         if color is not None:
             self.color = color
-        eff_shading = None if (texture is not None or self.lighting_enabled or self.shading == 'none') else self.shading
+        if self._wireframe_filter is not None or self._shading_filter is not None or self.lighting_enabled or self.render_mode != 'solid':
+            self._rebuild_visual()
+            return
+        self._detach_texture()
+        eff_shading = None if (texture is not None or self.shading == 'none') else self.shading
         if vertex_colors is not None:
             self.visual.set_data(vertices=self.vertices, faces=self.faces, vertex_colors=vertex_colors)
             self.visual.shading = eff_shading
@@ -878,10 +907,6 @@ class MeshEntry(VisualEntry):
             self.visual.shading = eff_shading
         if texture is not None and texcoords is not None:
             self._attach_texture(texture, texcoords)
-        if self.lighting_enabled and self.shading != 'none' and texture is None:
-            self._attach_shading()
-        if self.render_mode != 'solid':
-            self._attach_wireframe()
         self._apply_gl_state()
 
     def set_visible(self, visible: bool) -> None:
