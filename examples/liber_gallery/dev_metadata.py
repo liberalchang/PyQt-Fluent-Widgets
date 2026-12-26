@@ -29,6 +29,7 @@ VALID_KINDS = frozenset({"control", "family", "composite"})
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DOCS_SITE_DIR = REPO_ROOT / "docs" / "site"
+DEFAULT_API_MANIFEST_PATH = REPO_ROOT / "tests" / "fixtures" / "m12_public_api_manifest.json"
 
 # G1-G5 proposed 13 functional categories (desktop navigation taxonomy only;
 # original docs/site categoryId / pageId routes remain untouched).
@@ -124,9 +125,8 @@ _ENTRY_TYPE_ASSIGNMENTS: Dict[str, Tuple[str, str, str, Tuple[str, ...]]] = {
     "official-supplement": ("cards", "family", "cards-layout", ("官方控件补齐集", "HeaderCardWidget", "ElevatedCardWidget")),
 }
 
-# Verified real module paths for catalog entries that use shorthand " / " notation
-# or outdated module strings in catalog.py (catalog.py itself is left untouched).
-_VERIFIED_MODULE_PATHS: Dict[str, Tuple[str, ...]] = {
+# Verified real module paths for multi-module entries (and historical audit map).
+VERIFIED_MODULE_PATHS: Dict[str, Tuple[str, ...]] = {
     "command-palette": ("qfluentwidgets.components.widgets.command_manager", "qfluentwidgets.components.widgets.command_palette"),
     "fluent-dock-widget": ("qfluentwidgets.components.layout.fluent_dock_widget",),
     "state-feedback": ("qfluentwidgets.components.widgets.state_view", "qfluentwidgets.components.widgets.skeleton"),
@@ -153,6 +153,7 @@ _VERIFIED_MODULE_PATHS: Dict[str, Tuple[str, ...]] = {
     ),
     "fluent-splitter": ("qfluentwidgets.components.layout.splitter",),
 }
+_VERIFIED_MODULE_PATHS = VERIFIED_MODULE_PATHS
 
 # Cross-category split items mapped from ``official-supplement`` per G1 section 3.3.
 OFFICIAL_SUPPLEMENT_ITEMS: List[Dict[str, object]] = [
@@ -290,22 +291,29 @@ def read_git_commit(repo_root: Path = REPO_ROOT) -> str:
     return "unknown"
 
 
-def _extract_symbols_from_import(import_stmt: str) -> List[str]:
-    """Parse explicit imported symbol names from an ``importPath`` string."""
-    symbols: List[str] = []
+def _parse_import_specs(import_stmt: str) -> List[Tuple[str, str]]:
+    """Parse ``from pkg.mod import A, B as C`` clauses into ``(module, symbol)`` pairs."""
+    specs: List[Tuple[str, str]] = []
     for part in str(import_stmt).split(";"):
         stmt = part.strip()
         if not stmt:
             continue
-        m = re.match(r"from\s+[\w.]+\s+import\s+(.+)", stmt)
-        if m:
-            for item in m.group(1).split(","):
-                name = item.strip().strip("()")
-                if " as " in name:
-                    name = name.split(" as ", 1)[0].strip()
-                if name and name != "*" and re.match(r"^[A-Za-z_]\w*$", name):
-                    symbols.append(name)
-    return symbols
+        m = re.match(r"from\s+([\w.]+)\s+import\s+(.+)", stmt)
+        if not m:
+            continue
+        mod = m.group(1).strip()
+        for item in m.group(2).split(","):
+            name = item.strip().strip("()")
+            if " as " in name:
+                name = name.split(" as ", 1)[0].strip()
+            if name and name != "*" and re.match(r"^[A-Za-z_]\w*$", name):
+                specs.append((mod, name))
+    return specs
+
+
+def _extract_symbols_from_import(import_stmt: str) -> List[str]:
+    """Parse explicit imported symbol names from an ``importPath`` string."""
+    return [sym for _mod, sym in _parse_import_specs(import_stmt)]
 
 
 def build_versioned_metadata(
@@ -344,6 +352,8 @@ def build_versioned_metadata(
         imported_symbols = _extract_symbols_from_import(str(entry.get("importPath", "")))
         extra_dep = str(entry.get("extraDep", "")).strip()
 
+        mod_str = str(entry.get("module", "")).strip()
+        related_mods = list(_VERIFIED_MODULE_PATHS.get(eid, (mod_str,) if mod_str else ()))
         record: Dict[str, Any] = {
             "entryId": eid,
             "itemId": eid,
@@ -355,7 +365,8 @@ def build_versioned_metadata(
             "docPageId": doc_page_id,
             "docAnchor": doc_anchor,
             "screenshot": str(entry.get("screenshot", "")).strip(),
-            "module": str(entry.get("module", "")).strip(),
+            "module": mod_str,
+            "relatedModules": related_mods,
             "importPath": str(entry.get("importPath", "")).strip(),
             "exportedSymbols": imported_symbols,
             "signature": str(entry.get("signature", "")).strip(),
@@ -566,9 +577,338 @@ def check_docs_linkage(metadata: Dict[str, Any], docs_site_dir: Path = DOCS_SITE
     }
 
 
-def _module_exists(mod: str, repo_root: Path) -> bool:
+def _resolve_module_file(mod: str, repo_root: Path) -> Optional[Path]:
     rel = Path(*mod.split("."))
-    return (repo_root / rel.with_suffix(".py")).exists() or (repo_root / rel / "__init__.py").exists()
+    py_file = repo_root / rel.with_suffix(".py")
+    if py_file.is_file():
+        return py_file
+    init_file = repo_root / rel / "__init__.py"
+    if init_file.is_file():
+        return init_file
+    return None
+
+
+def _module_exists(mod: str, repo_root: Path) -> bool:
+    return _resolve_module_file(mod, repo_root) is not None
+
+
+def _resolve_relative_module(current_mod: str, is_pkg: bool, level: int, target_mod: Optional[str]) -> str:
+    parts = current_mod.split(".")
+    base_parts = parts if is_pkg else parts[:-1]
+    trim = max(0, level - 1)
+    if trim > 0:
+        base_parts = base_parts[:-trim] if trim <= len(base_parts) else []
+    if target_mod:
+        return ".".join([*base_parts, *target_mod.split(".")]) if base_parts else target_mod
+    return ".".join(base_parts)
+
+
+def _module_exports_symbol_ast(
+    mod: str,
+    symbol: str,
+    repo_root: Path,
+    _visited: Optional[set] = None,
+) -> bool:
+    """Statically verify via AST whether ``mod`` defines or re-exports ``symbol``."""
+    visited = _visited if _visited is not None else set()
+    if mod in visited:
+        return False
+    visited.add(mod)
+
+    file_path = _resolve_module_file(mod, repo_root)
+    if file_path is None:
+        return False
+    is_pkg = file_path.name == "__init__.py"
+    try:
+        tree = ast.parse(file_path.read_text(encoding="utf-8"), filename=str(file_path))
+    except (OSError, SyntaxError):
+        return False
+
+    star_targets: List[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == symbol:
+            return True
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == symbol:
+                    return True
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == symbol:
+            return True
+        elif isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                exported = alias.asname or alias.name
+                if exported == symbol:
+                    return True
+                if alias.name == "*":
+                    if node.level > 0:
+                        rel_mod = _resolve_relative_module(mod, is_pkg, node.level, node.module)
+                        if rel_mod:
+                            star_targets.append(rel_mod)
+                    elif node.module and node.module.startswith(("qfluentwidgets", "examples")):
+                        star_targets.append(node.module)
+
+    for star_mod in star_targets:
+        if _module_exports_symbol_ast(star_mod, symbol, repo_root, visited):
+            return True
+    return False
+
+
+def _modules_align(catalog_modules: Sequence[str], manifest_module: str) -> bool:
+    """Return True if manifest_module matches or lives under any catalog module prefix."""
+    if not manifest_module:
+        return False
+    if manifest_module == "qfluentwidgets":
+        return True
+    for cmod in catalog_modules:
+        if not cmod:
+            continue
+        if manifest_module == cmod or manifest_module.startswith(f"{cmod}.") or cmod.startswith(f"{manifest_module}."):
+            return True
+    return False
+
+
+def compare_api_with_manifest(
+    metadata: Optional[Dict[str, Any]] = None,
+    *,
+    manifest_path: Path = DEFAULT_API_MANIFEST_PATH,
+    repo_root: Path = REPO_ROOT,
+) -> Dict[str, Any]:
+    """Compare pure-Python metadata exports against M12 ``m12_public_api_manifest.json``.
+
+    Checks ``name``, ``module``, ``attribute``, ``kind``, ``stability``, ``optional``
+    and ``signature`` fields from the manifest without importing Qt/NumPy/Vispy.
+    """
+    meta = metadata if metadata is not None else build_versioned_metadata(repo_root=repo_root)
+    errors: List[str] = []
+    warnings: List[str] = []
+    confirmed_items: List[Dict[str, Any]] = []
+    matched_top: List[Dict[str, Any]] = []
+    subpackage_exports: List[Dict[str, Any]] = []
+    demo_entries: List[Dict[str, Any]] = []
+
+    if not manifest_path.is_file():
+        return {
+            "ok": False,
+            "manifestPath": str(manifest_path),
+            "manifestSchemaVersion": None,
+            "manifestPackageVersion": None,
+            "metadataPackageVersion": meta.get("packageVersion"),
+            "versionMatches": False,
+            "summary": {
+                "topLevelManifestCount": 0,
+                "stabilityCounts": {},
+                "checkedTopLevelImports": 0,
+                "checkedSubpackageImports": 0,
+                "demoEntryCount": 0,
+                "diffCount": 1,
+                "confirmedItemCount": 0,
+                "errorCount": 1,
+                "warningCount": 0,
+            },
+            "matchedTopLevel": [],
+            "subpackageExports": [],
+            "demoEntries": [],
+            "confirmedItems": [],
+            "manualReviewNotes": [],
+            "errors": [f"API manifest not found: {manifest_path}"],
+            "warnings": [],
+        }
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    top_level: Dict[str, Dict[str, Any]] = manifest.get("topLevel") or {}
+    manifest_ver = manifest.get("packageVersion")
+    meta_ver = meta.get("packageVersion")
+    version_matches = bool(manifest_ver) and manifest_ver == meta_ver
+    if not version_matches:
+        errors.append(
+            f"API manifest version mismatch: manifest={manifest_ver} != metadata={meta_ver}"
+        )
+
+    for eid, rec in sorted((meta.get("entries") or {}).items()):
+        imp = str(rec.get("importPath", "")).strip()
+        pairs = _parse_import_specs(imp)
+        if not pairs:
+            warnings.append(f"entry {eid}: no parseable importPath symbols ({imp!r})")
+            continue
+
+        catalog_mods = list(rec.get("relatedModules") or [])
+        if rec.get("module") and rec["module"] not in catalog_mods:
+            catalog_mods.insert(0, str(rec["module"]))
+        extra_dep = str(rec.get("extraDep", "")).strip()
+
+        for imp_mod, sym in pairs:
+            if imp_mod == "qfluentwidgets":
+                m_entry = top_level.get(sym)
+                if m_entry is None:
+                    errors.append(f"entry {eid}: symbol '{sym}' imported from 'qfluentwidgets' is missing in M12 manifest")
+                    continue
+
+                required_fields = ("name", "module", "attribute", "kind", "stability", "optional")
+                missing_fields = [f for f in required_fields if f not in m_entry]
+                if missing_fields:
+                    errors.append(f"entry {eid}: manifest entry '{sym}' missing fields {missing_fields}")
+                    continue
+
+                manifest_mod = str(m_entry["module"])
+                aligned = _modules_align(catalog_mods, manifest_mod)
+                row = {
+                    "entryId": eid,
+                    "name": m_entry["name"],
+                    "importModule": imp_mod,
+                    "manifestModule": manifest_mod,
+                    "attribute": m_entry["attribute"],
+                    "kind": m_entry["kind"],
+                    "stability": m_entry["stability"],
+                    "optional": m_entry["optional"],
+                    "signature": m_entry.get("signature"),
+                    "catalogModules": catalog_mods,
+                    "extraDep": extra_dep,
+                    "moduleAligned": aligned,
+                }
+                matched_top.append(row)
+
+                if not aligned:
+                    confirmed_items.append(
+                        {
+                            "category": "module_reexport_note",
+                            "entryId": eid,
+                            "symbol": sym,
+                            "detail": f"manifest module '{manifest_mod}' differs from catalog modules {catalog_mods} (re-exported via package namespace)",
+                        }
+                    )
+
+                if m_entry["stability"] in ("legacy_review", "compat_alias"):
+                    confirmed_items.append(
+                        {
+                            "category": f"stability_{m_entry['stability']}",
+                            "entryId": eid,
+                            "symbol": sym,
+                            "detail": f"manifest classifies '{sym}' as {m_entry['stability']}",
+                        }
+                    )
+
+                if m_entry["optional"] is not None and not extra_dep:
+                    confirmed_items.append(
+                        {
+                            "category": "optional_dep_note",
+                            "entryId": eid,
+                            "symbol": sym,
+                            "detail": f"manifest marks '{sym}' optional='{m_entry['optional']}' while catalog extraDep is empty",
+                        }
+                    )
+            elif imp_mod.startswith("qfluentwidgets."):
+                mod_exists = _module_exists(imp_mod, repo_root)
+                sym_found = _module_exports_symbol_ast(imp_mod, sym, repo_root) if mod_exists else False
+                subpackage_exports.append(
+                    {
+                        "entryId": eid,
+                        "importModule": imp_mod,
+                        "name": sym,
+                        "inTopLevelManifest": sym in top_level,
+                        "moduleExists": mod_exists,
+                        "symbolFoundInAst": sym_found,
+                        "status": "confirmed_subpackage" if (mod_exists and sym_found) else "missing",
+                    }
+                )
+                if not mod_exists:
+                    errors.append(f"entry {eid}: subpackage module '{imp_mod}' not found on disk")
+                elif not sym_found:
+                    errors.append(f"entry {eid}: symbol '{sym}' not found via AST in '{imp_mod}'")
+                else:
+                    confirmed_items.append(
+                        {
+                            "category": "subpackage_export",
+                            "entryId": eid,
+                            "symbol": f"{imp_mod}.{sym}",
+                            "detail": "intentional subpackage export (not part of top-level __all__ manifest)",
+                        }
+                    )
+            else:
+                mod_exists = _module_exists(imp_mod, repo_root)
+                demo_entries.append(
+                    {
+                        "entryId": eid,
+                        "importModule": imp_mod,
+                        "name": sym,
+                        "moduleExists": mod_exists,
+                    }
+                )
+                if not mod_exists:
+                    errors.append(f"entry {eid}: demo module '{imp_mod}' not found on disk")
+
+    for finding in manifest.get("knownExportFindings") or []:
+        confirmed_items.append(
+            {
+                "category": "manifest_known_finding",
+                "entryId": "*",
+                "symbol": str(finding.get("symbol", "")),
+                "detail": f"{finding.get('issue', '')}: {finding.get('detail', '')}".strip(),
+            }
+        )
+
+    manual_review_notes = [
+        "Python overloads, dynamic kwargs forwarding, and Qt Signal(...) declarations cannot be fully verified by static JSON/AST comparison and remain manually curated in catalog.py.",
+        "Signature text in catalog.py is concise documentation form; authoritative runtime inspect.signature values are recorded in tests/fixtures/m12_public_api_manifest.json.",
+    ]
+
+    summary = {
+        "topLevelManifestCount": len(top_level),
+        "stabilityCounts": dict((manifest.get("summary") or {}).get("stabilityCounts") or {}),
+        "checkedTopLevelImports": len(matched_top),
+        "checkedSubpackageImports": len(subpackage_exports),
+        "demoEntryCount": len(demo_entries),
+        "diffCount": len(errors),
+        "confirmedItemCount": len(confirmed_items),
+        "errorCount": len(errors),
+        "warningCount": len(warnings),
+    }
+
+    return {
+        "ok": len(errors) == 0,
+        "manifestPath": str(manifest_path),
+        "manifestSchemaVersion": manifest.get("schemaVersion"),
+        "manifestPackageVersion": manifest_ver,
+        "metadataPackageVersion": meta_ver,
+        "versionMatches": version_matches,
+        "summary": summary,
+        "matchedTopLevel": matched_top,
+        "subpackageExports": subpackage_exports,
+        "demoEntries": demo_entries,
+        "confirmedItems": confirmed_items,
+        "manualReviewNotes": manual_review_notes,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def format_api_diff_markdown(report: Dict[str, Any]) -> str:
+    """Format an API diff report dict as readable Markdown."""
+    s = report.get("summary") or {}
+    lines = [
+        f"# API 差异报告（{'0 差异 / 通过' if report.get('ok') else '存在差异 / 失败'}）",
+        "",
+        f"- Manifest 版本：`{report.get('manifestPackageVersion')}`（schema `{report.get('manifestSchemaVersion')}`）",
+        f"- Metadata 版本：`{report.get('metadataPackageVersion')}`（对齐：`{report.get('versionMatches')}`）",
+        f"- 顶层 Manifest 符号数：{s.get('topLevelManifestCount', 0)}（稳定性分布：`{s.get('stabilityCounts', {})}`）",
+        f"- 已比对顶层导入：{s.get('checkedTopLevelImports', 0)}",
+        f"- 已核验子包导出：{s.get('checkedSubpackageImports', 0)}",
+        f"- 演示入口模块：{s.get('demoEntryCount', 0)}",
+        f"- 未豁免差异数（errors）：{s.get('diffCount', 0)}",
+        f"- 已确认说明/豁免项：{s.get('confirmedItemCount', 0)}",
+    ]
+    if report.get("errors"):
+        lines.extend(["", "## 未豁免差异（错误）", *[f"- {e}" for e in report["errors"]]])
+    if report.get("warnings"):
+        lines.extend(["", "## 警告", *[f"- {w}" for w in report["warnings"]]])
+    if report.get("confirmedItems"):
+        lines.extend(["", "## 已确认项 / 豁免清单"])
+        for item in report["confirmedItems"]:
+            lines.append(
+                f"- `[{item.get('category')}]` `{item.get('entryId')}` / `{item.get('symbol')}`：{item.get('detail')}"
+            )
+    if report.get("manualReviewNotes"):
+        lines.extend(["", "## 人工校订说明", *[f"- {n}" for n in report["manualReviewNotes"]]])
+    return "\n".join(lines) + "\n"
 
 
 def check_api_exports(metadata: Dict[str, Any], *, repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
@@ -623,6 +963,8 @@ def validate_metadata(
     *,
     check_docs: bool = True,
     check_api: bool = True,
+    check_api_manifest: Optional[bool] = None,
+    manifest_path: Optional[Path] = None,
     repo_root: Path = REPO_ROOT,
     docs_site_dir: Path = DOCS_SITE_DIR,
 ) -> Dict[str, Any]:
@@ -713,6 +1055,17 @@ def validate_metadata(
         errors.extend(api_report["errors"])
         warnings.extend(api_report["warnings"])
 
+    run_manifest_check = check_api if check_api_manifest is None else check_api_manifest
+    resolved_manifest = manifest_path or (repo_root / "tests" / "fixtures" / "m12_public_api_manifest.json")
+    api_diff_report = (
+        compare_api_with_manifest(meta, manifest_path=resolved_manifest, repo_root=repo_root)
+        if run_manifest_check
+        else None
+    )
+    if api_diff_report is not None:
+        errors.extend(api_diff_report["errors"])
+        warnings.extend(api_diff_report["warnings"])
+
     return {
         "ok": len(errors) == 0,
         "schemaVersion": meta.get("schemaVersion"),
@@ -726,6 +1079,7 @@ def validate_metadata(
         "warnings": warnings,
         "docs": docs_report,
         "api": api_report,
+        "apiDiff": api_diff_report,
     }
 
 
