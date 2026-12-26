@@ -575,6 +575,33 @@ class PointCloudStreamController(QObject):
             rec.point_size = max(0.5, float(point_size))
         rec.color_mode = cm
 
+        # 记录当前标量场范围（供 ColorBar 自动同步）
+        s_field: Optional[str] = None
+        s_min: Optional[float] = None
+        s_max: Optional[float] = None
+        if cm == ColorMode.HEIGHT or (cm == ColorMode.ORIGINAL and not rec.has_rgb and not rec.has_intensity):
+            s_field = "height"
+            if rec.local_bounds is not None and np.isfinite(rec.local_bounds[:, 2]).all():
+                s_min = float(rec.local_bounds[0, 2])
+                s_max = float(rec.local_bounds[1, 2])
+        elif cm == ColorMode.INTENSITY or (cm == ColorMode.ORIGINAL and not rec.has_rgb and rec.has_intensity):
+            s_field = "intensity"
+            vals = [
+                crec.chunk.intensity
+                for crec in (self._chunks.get(k) for k in rec.chunk_keys)
+                if crec is not None and crec.chunk is not None and not crec.chunk.released and crec.chunk.intensity is not None and crec.chunk.intensity.size > 0
+            ]
+            if vals:
+                s_min = float(min(np.nanmin(v) for v in vals))
+                s_max = float(max(np.nanmax(v) for v in vals))
+        if s_field is not None and s_min is not None and s_max is not None and math.isfinite(s_min) and math.isfinite(s_max):
+            rec.metadata["scalar_field"] = s_field
+            rec.metadata["scalar_range"] = (s_min, s_max)
+            rec.metadata["colormap"] = "jet_simple"
+        else:
+            rec.metadata.pop("scalar_field", None)
+            rec.metadata.pop("scalar_range", None)
+
         canvas = self._get_live_canvas()
         for ckey in rec.chunk_keys:
             crec = self._chunks.get(ckey)
@@ -1835,6 +1862,33 @@ class StreamingSceneView(VispySceneView):
         if self.streamController.has_layer(layer_id):
             return self.streamController.set_color_mode(layer_id, mode, color=color, point_size=point_size)
         return super().set_color_mode(layer_id, mode, color=color, point_size=point_size)
+
+    def set_render_mode(
+        self,
+        layer_id: str,
+        mode: str,
+        *,
+        color: Optional[Union[str, Sequence[float]]] = None,
+        width: Optional[float] = None,
+    ) -> bool:
+        if self.streamController.has_layer(layer_id):
+            raise ValueError("流式点云图层不支持网格线框/实体模式切换")
+        return super().set_render_mode(layer_id, mode, color=color, width=width)
+
+    def set_lighting(
+        self,
+        layer_id: str,
+        enabled: bool,
+        *,
+        shading: Optional[str] = None,
+        light_dir: Optional[Sequence[float]] = None,
+        ambient: float = 0.28,
+    ) -> bool:
+        if self.streamController.has_layer(layer_id):
+            if enabled:
+                raise ValueError("流式点云图层当前不含逐点法线数据，暂不支持法线光照")
+            return True
+        return super().set_lighting(layer_id, enabled, shading=shading, light_dir=light_dir, ambient=ambient)
 
     def reset_material(self, layer_id: str) -> bool:
         if self.streamController.has_layer(layer_id):
