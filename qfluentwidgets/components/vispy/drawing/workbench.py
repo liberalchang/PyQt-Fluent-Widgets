@@ -802,6 +802,7 @@ class DrawingViewWorkbench(QWidget):
         self._has_user_view: bool = False
         self._initial_fit_pending: bool = True
         self._fit_rect_width: float = 25.0
+        self._last_canvas_size: Optional[Tuple[int, int]] = None
 
         # Single real Vispy editor widget & document
         self.drawingWidget = InteractiveDrawingWidget(
@@ -1012,6 +1013,9 @@ class DrawingViewWorkbench(QWidget):
         self._notice_timer = QTimer(self)
         self._notice_timer.setSingleShot(True)
         self._notice_timer.timeout.connect(self.noticeLabel.hide)
+        self._fit_timer = QTimer(self)
+        self._fit_timer.setSingleShot(True)
+        self._fit_timer.timeout.connect(self._on_settled_canvas_resize)
 
         mid.addWidget(self.canvasHost, 1)
 
@@ -1459,6 +1463,49 @@ class DrawingViewWorkbench(QWidget):
             min_y -= 1.0; max_y += 1.0
         return (min_x, min_y, max_x, max_y)
 
+    def _current_canvas_size(self) -> Tuple[int, int]:
+        cv = self.drawingWidget.canvas
+        if cv is not None and cv.canvas is not None and cv.canvas.size and len(cv.canvas.size) == 2:
+            sw, sh = int(cv.canvas.size[0]), int(cv.canvas.size[1])
+            if sw > 40 and sh > 40:
+                return (sw, sh)
+        return (int(self.canvasStage.width()), int(self.canvasStage.height()))
+
+    def _on_settled_canvas_resize(self):
+        if self._is_shutdown:
+            return
+        cw, ch = self._current_canvas_size()
+        if cw <= 60 or ch <= 60:
+            return
+        if not self._has_user_view:
+            self._apply_fit_rect()
+        else:
+            self._preserve_user_view_on_resize(cw, ch)
+        self._position_overlays()
+
+    def _preserve_user_view_on_resize(self, new_w: int, new_h: int):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None or new_w <= 60 or new_h <= 60:
+            return
+        r = cv.view.camera.rect
+        cx = float(r.left) + float(r.width) * 0.5
+        cy = float(r.bottom) + float(r.height) * 0.5
+        old_size = self._last_canvas_size
+        if old_size is not None and old_size[0] > 40 and old_size[1] > 40:
+            scale = float(r.width) / float(old_size[0])
+        else:
+            scale = float(r.width) / float(new_w)
+        if not (math.isfinite(scale) and scale > 1e-9):
+            return
+        nw = float(new_w) * scale
+        nh = float(new_h) * scale
+        cv.view.camera.rect = (cx - nw * 0.5, cy - nh * 0.5, nw, nh)
+        self._last_canvas_size = (int(new_w), int(new_h))
+        if cv.canvas:
+            cv.canvas.update()
+        self.refresh_ui()
+        self.overlay.update()
+
     def _apply_fit_rect(self):
         cv = self.drawingWidget.canvas
         if cv is None or cv.view is None:
@@ -1474,10 +1521,7 @@ class DrawingViewWorkbench(QWidget):
         target_w = bw + pad_x * 2.0
         target_h = bh + pad_y * 2.0
 
-        cw, ch = self.canvasStage.width(), self.canvasStage.height()
-        if cv.canvas is not None and cv.canvas.size and len(cv.canvas.size) == 2:
-            if cv.canvas.size[0] > 40 and cv.canvas.size[1] > 40:
-                cw, ch = int(cv.canvas.size[0]), int(cv.canvas.size[1])
+        cw, ch = self._current_canvas_size()
         ruler_px = 24.0 if self.flag_eng else 0.0
         if cw > 80 and ch > 80:
             avail_w = max(40.0, cw - ruler_px)
@@ -1488,6 +1532,7 @@ class DrawingViewWorkbench(QWidget):
             rect_h = ch * scale
             left = cx - (avail_w * 0.5 + ruler_px) * scale
             bottom = cy - (avail_h * 0.5) * scale
+            self._last_canvas_size = (cw, ch)
         else:
             rect_w = max(25.0, target_w)
             rect_h = max(18.0, target_h)
@@ -2301,10 +2346,14 @@ class DrawingViewWorkbench(QWidget):
 
     def eventFilter(self, obj, event):
         if obj is self.canvasStage and event.type() in (QEvent.Resize, QEvent.Show):
-            if self._initial_fit_pending and not self._has_user_view:
-                if self.canvasStage.width() > 60 and self.canvasStage.height() > 60:
-                    self._initial_fit_pending = False
+            cw, ch = self._current_canvas_size()
+            if cw > 60 and ch > 60:
+                if not self._has_user_view:
                     self._apply_fit_rect()
+                else:
+                    self._preserve_user_view_on_resize(cw, ch)
+                # Coalesce deferred layout passes (e.g. Gallery initial sizing, engInputBar toggle)
+                self._fit_timer.start(0)
             self._position_overlays()
         elif event.type() == QEvent.ShortcutOverride and event.key() == Qt.Key_Escape:
             nw = self.drawingWidget.canvas.native_widget if self.drawingWidget.canvas else None
@@ -2576,6 +2625,7 @@ class DrawingViewWorkbench(QWidget):
             pass
         try:
             self._notice_timer.stop()
+            self._fit_timer.stop()
         except Exception:
             pass
         try:

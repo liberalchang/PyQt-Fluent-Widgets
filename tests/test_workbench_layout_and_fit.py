@@ -48,6 +48,20 @@ def _is_world_rect_visible(wb, x0: float, y0: float, x1: float, y1: float) -> bo
     )
 
 
+def _assert_isotropic(test_case, wb, label: str) -> None:
+    cv = wb.drawingWidget.canvas
+    r = cv.view.camera.rect
+    cw, ch = wb._current_canvas_size()
+    wpp_x = float(r.width) / max(1.0, float(cw))
+    wpp_y = float(r.height) / max(1.0, float(ch))
+    test_case.assertAlmostEqual(
+        wpp_x / max(1e-9, wpp_y),
+        1.0,
+        delta=0.02,
+        msg=f"Aspect distortion at {label}: canvas={cw}x{ch}, rect={r.width:.3f}x{r.height:.3f}",
+    )
+
+
 @unittest.skipUnless(HAS_VISPY, "需要 vispy 可选依赖")
 class TestWorkbenchLayoutAndFit(unittest.TestCase):
     @classmethod
@@ -111,6 +125,14 @@ class TestWorkbenchLayoutAndFit(unittest.TestCase):
                     )
                     # Data layer contract attribute is set
                     self.assertEqual(getattr(wb.drawingWidget.canvas, "default_drawing_layer_id", None), "zones")
+                    # Isotropic metric scale (no horizontal/vertical distortion) at settled size
+                    _assert_isotropic(self, wb, f"{w}x{h} initial")
+
+                    # Toggling rect tool shows engInputBar & shrinks canvas height -> stays isotropic!
+                    wb.set_tool("rect")
+                    _flush(60)
+                    _assert_isotropic(self, wb, f"{w}x{h} rect tool")
+                    self.assertTrue(_is_world_rect_visible(wb, 0.0, 0.0, 22.0, 15.05))
                 finally:
                     self._close_win(win)
 
@@ -131,20 +153,41 @@ class TestWorkbenchLayoutAndFit(unittest.TestCase):
             wb._zoom_by(2.0)
             _flush()
             zoomed_rect = cv.view.camera.rect
+            zoomed_cw, zoomed_ch = wb._current_canvas_size()
+            zoomed_cx = float(zoomed_rect.left) + float(zoomed_rect.width) * 0.5
+            zoomed_cy = float(zoomed_rect.bottom) + float(zoomed_rect.height) * 0.5
+            zoomed_wpp = float(zoomed_rect.width) / max(1.0, float(zoomed_cw))
             self.assertLess(float(zoomed_rect.width), before_w * 0.6)
 
-            # Resize window -> user zoom AND edit must be preserved!
+            # Resize window -> user center, zoom level, isotropic aspect, AND edit must be preserved!
             win.resize(1280, 800)
-            _flush(60)
+            _flush(80)
             after_rect = cv.view.camera.rect
-            self.assertAlmostEqual(float(after_rect.left), float(zoomed_rect.left), places=3)
-            self.assertAlmostEqual(float(after_rect.width), float(zoomed_rect.width), places=3)
+            after_cw, after_ch = wb._current_canvas_size()
+            after_cx = float(after_rect.left) + float(after_rect.width) * 0.5
+            after_cy = float(after_rect.bottom) + float(after_rect.height) * 0.5
+            after_wpp = float(after_rect.width) / max(1.0, float(after_cw))
+            self.assertAlmostEqual(after_cx, zoomed_cx, places=3)
+            self.assertAlmostEqual(after_cy, zoomed_cy, places=3)
+            self.assertAlmostEqual(after_wpp, zoomed_wpp, delta=zoomed_wpp * 0.02)
+            _assert_isotropic(self, wb, "after user zoom resize")
             self.assertEqual(wb.drawingWidget.getPrimitiveSnapshot("zone_a").pos, (2.25, 3.00))
+
+            # Toggling rect tool after user zoom also keeps center + zoom level + isotropic scale
+            wb.set_tool("rect")
+            _flush(60)
+            after_tool_rect = cv.view.camera.rect
+            t_cw, t_ch = wb._current_canvas_size()
+            self.assertAlmostEqual(float(after_tool_rect.left) + float(after_tool_rect.width) * 0.5, zoomed_cx, places=3)
+            self.assertAlmostEqual(float(after_tool_rect.bottom) + float(after_tool_rect.height) * 0.5, zoomed_cy, places=3)
+            self.assertAlmostEqual(float(after_tool_rect.width) / max(1.0, float(t_cw)), zoomed_wpp, delta=zoomed_wpp * 0.02)
+            _assert_isotropic(self, wb, "after user zoom + rect tool")
 
             # Explicit fit_view brings everything back in view without resetting edit
             wb.fit_view()
             _flush()
             self.assertTrue(_is_world_rect_visible(wb, 0.0, 0.0, 22.0, 15.05))
+            _assert_isotropic(self, wb, "explicit fit_view")
             self.assertEqual(wb.drawingWidget.getPrimitiveSnapshot("zone_a").pos, (2.25, 3.00))
         finally:
             self._close_win(win)
