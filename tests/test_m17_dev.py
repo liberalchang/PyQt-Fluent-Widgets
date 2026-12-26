@@ -26,10 +26,13 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 from examples.liber_gallery.catalog import ALL_ENTRIES, CATALOG, OFFICIAL_DEMOS
 from examples.liber_gallery.dev_metadata import (
+    DEFAULT_API_MANIFEST_PATH,
     FUNCTIONAL_TYPES,
     METADATA_SCHEMA_VERSION,
     OFFICIAL_SUPPLEMENT_ITEMS,
     build_versioned_metadata,
+    compare_api_with_manifest,
+    format_api_diff_markdown,
     read_static_version,
     validate_metadata,
 )
@@ -52,6 +55,8 @@ from examples.qt_designer.register_plugins import load_ui_xml
 from qfluentwidgets import FluentDataGrid, NumberBox, Theme, resetDesignTokens, setTheme, setThemeColor
 from scripts.m17_devtools import (
     TEMPLATE_BATCHES,
+    inspect_installer_plan,
+    run_api_diff,
     run_docs_check,
     run_examples,
     run_release_dry_run,
@@ -147,6 +152,63 @@ class TestM17Metadata(unittest.TestCase):
         self.assertTrue(report["ok"], report["errors"])
         self.assertTrue(report["docs"]["ok"])
         self.assertTrue(report["api"]["ok"])
+        self.assertEqual(report["warnings"], [], f"expected zero warnings after catalog cleanup, got: {report['warnings']}")
+        self.assertIsNotNone(report["apiDiff"])
+        self.assertTrue(report["apiDiff"]["ok"], report["apiDiff"]["errors"])
+        self.assertEqual(report["apiDiff"]["summary"]["diffCount"], 0)
+
+    def test_catalog_module_paths_have_no_shorthand_and_exist(self):
+        from examples.liber_gallery.dev_metadata import _module_exists
+
+        for entry in ALL_ENTRIES:
+            mod = str(entry.get("module", "")).strip()
+            self.assertNotIn(" / ", mod, f"{entry['id']} still uses shorthand module path: {mod}")
+            self.assertNotIn("*", mod, f"{entry['id']} still uses wildcard module path: {mod}")
+            if mod.startswith(("qfluentwidgets", "examples")):
+                self.assertTrue(_module_exists(mod, REPO_ROOT), f"{entry['id']} module missing on disk: {mod}")
+
+    def test_api_diff_against_m12_manifest_and_anomaly_detection(self):
+        meta = build_versioned_metadata()
+        diff = compare_api_with_manifest(meta, manifest_path=DEFAULT_API_MANIFEST_PATH, repo_root=REPO_ROOT)
+        self.assertTrue(diff["ok"], diff["errors"])
+        self.assertTrue(diff["versionMatches"])
+        self.assertEqual(diff["summary"]["diffCount"], 0)
+        self.assertGreater(diff["summary"]["checkedTopLevelImports"], 40)
+        self.assertGreaterEqual(diff["summary"]["checkedSubpackageImports"], 4)
+        self.assertGreater(diff["summary"]["confirmedItemCount"], 0)
+        self.assertTrue(diff["manualReviewNotes"])
+
+        md = format_api_diff_markdown(diff)
+        self.assertIn("0 差异 / 通过", md)
+        self.assertIn("人工校订说明", md)
+
+        # CLI helper produces same passing report
+        cli_diff = run_api_diff()
+        self.assertTrue(cli_diff["ok"])
+
+        # Anomaly 1: missing top-level symbol in manifest
+        bad_meta = build_versioned_metadata()
+        bad_meta["entries"]["number-box"]["importPath"] = "from qfluentwidgets import NonExistentM17Widget"
+        bad_diff = compare_api_with_manifest(bad_meta, manifest_path=DEFAULT_API_MANIFEST_PATH, repo_root=REPO_ROOT)
+        self.assertFalse(bad_diff["ok"])
+        self.assertTrue(any("NonExistentM17Widget" in e for e in bad_diff["errors"]))
+
+        # Anomaly 2: missing subpackage symbol in AST
+        bad_sub = build_versioned_metadata()
+        bad_sub["entries"]["echarts-chart"]["importPath"] = "from qfluentwidgets.components.charts import MissingChartSymbol"
+        bad_sub_diff = compare_api_with_manifest(bad_sub, manifest_path=DEFAULT_API_MANIFEST_PATH, repo_root=REPO_ROOT)
+        self.assertFalse(bad_sub_diff["ok"])
+        self.assertTrue(any("MissingChartSymbol" in e for e in bad_sub_diff["errors"]))
+
+        # Anomaly 3: version mismatch with manifest
+        with tempfile.TemporaryDirectory(prefix="m17_manifest_") as tmp:
+            fake_manifest = Path(tmp) / "manifest.json"
+            data = json.loads(DEFAULT_API_MANIFEST_PATH.read_text(encoding="utf-8"))
+            data["packageVersion"] = "0.0.1"
+            fake_manifest.write_text(json.dumps(data), encoding="utf-8")
+            ver_diff = compare_api_with_manifest(meta, manifest_path=fake_manifest, repo_root=REPO_ROOT)
+            self.assertFalse(ver_diff["ok"])
+            self.assertFalse(ver_diff["versionMatches"])
 
     def test_static_version_supports_m10_version_module_and_legacy_literal(self):
         with tempfile.TemporaryDirectory(prefix="m17_ver_") as tmp:
@@ -211,6 +273,28 @@ class TestM17DocsCheck(unittest.TestCase):
         self.assertTrue(report["idempotent"])
         self.assertEqual(report["brokenLinkCount"], 0)
         self.assertGreaterEqual(report["checkedFiles"], 48)
+
+    def test_sync_liber_docs_consumes_dev_metadata_and_keeps_routes(self):
+        from scripts import sync_liber_docs
+
+        meta = build_versioned_metadata()
+        pages = sync_liber_docs.build_docs_liber_pages(metadata=meta)
+        self.assertEqual(len(pages), 11)
+        crossref = sync_liber_docs.build_metadata_crossref(metadata=meta)
+        self.assertTrue(crossref["validationOk"], crossref["validationErrors"])
+        self.assertEqual(crossref["schemaVersion"], METADATA_SCHEMA_VERSION)
+        self.assertEqual(crossref["entryCount"], len(ALL_ENTRIES))
+
+        summary = sync_liber_docs.collect_gallery_summary(metadata=meta)
+        self.assertEqual(summary["metadataSchemaVersion"], METADATA_SCHEMA_VERSION)
+        self.assertEqual(summary["metadataFunctionalTypeCount"], 13)
+        self.assertEqual(summary["metadataNavItemCount"], len(ALL_ENTRIES) + len(OFFICIAL_SUPPLEMENT_ITEMS))
+
+        # Mismatched dev_metadata categoryId must raise instead of silently drifting
+        broken_meta = build_versioned_metadata()
+        broken_meta["entries"]["number-box"]["legacyCategoryId"] = "wrong-category"
+        with self.assertRaises(ValueError):
+            sync_liber_docs.build_docs_liber_pages(metadata=broken_meta)
 
 
 class TestM17PropertyEditor(unittest.TestCase):
@@ -572,6 +656,10 @@ class TestM17ReleaseDryRun(unittest.TestCase):
         wf = (REPO_ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
         self.assertIn("dry_run", wf)
         self.assertIn("m17_devtools.py", wf)
+        self.assertIn("api-diff", wf)
+        self.assertIn("build_gallery_installer.py --dry-run", wf)
+        self.assertIn("INPUT_RUN_GALLERY_SMOKE", wf)
+        self.assertIn("PYTHONUTF8", wf)
         self.assertIn("INPUT_WHEEL_ARTIFACT_PATH", wf)
         self.assertIn("Test-Path", wf)
         self.assertNotIn("twine upload", wf)
@@ -626,10 +714,31 @@ class TestM17ReleaseDryRun(unittest.TestCase):
             self.assertFalse(res["manifest"]["published"])
             self.assertEqual(res["manifest"]["status"], "发布演练通过")
             self.assertTrue(res["manifest"]["wheel"]["smokeImportOk"])
+            self.assertEqual(res["manifest"]["metadataValidation"]["apiDiffSummary"]["diffCount"], 0)
+            self.assertIn(
+                res["manifest"]["installer"]["status"],
+                ("dry_run_ready", "degraded_missing_nuitka", "degraded_missing_iscc"),
+            )
+            self.assertFalse(res["manifest"]["installer"]["built"])
+            self.assertFalse(res["manifest"]["installer"]["installed"])
+            self.assertTrue(res["manifest"]["installer"]["versionAligned"])
+            self.assertTrue(res["manifest"]["installer"]["dryRunOk"])
+            self.assertEqual(res["manifest"]["gallerySmoke"]["status"], "not_run")
+            self.assertFalse(res["manifest"]["gallerySmoke"]["ran"])
             self.assertEqual(res["rollback"]["previousSnapshot"]["version"], "1.11.2")
             self.assertTrue((out_dir / "release-manifest.json").exists())
             self.assertTrue((out_dir / "rollback-checklist.json").exists())
             self.assertTrue((out_dir / "RELEASE_DRY_RUN.md").exists())
+            md_text = (out_dir / "RELEASE_DRY_RUN.md").read_text(encoding="utf-8")
+            self.assertIn("API 差异比对", md_text)
+            self.assertIn("安装程序检查", md_text)
+            self.assertIn("Gallery 冒烟入口", md_text)
+
+            # Direct installer plan inspection reports accurate dry-run status
+            inst = inspect_installer_plan(REPO_ROOT, expected_version=ver)
+            self.assertEqual(inst["errors"], [])
+            self.assertTrue(inst["dryRunOk"])
+            self.assertFalse(inst["built"])
 
             # Version mismatch must fail
             bad_tag = run_release_dry_run(tag="v9.9.9")

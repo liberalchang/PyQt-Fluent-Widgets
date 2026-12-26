@@ -1083,6 +1083,13 @@ class TestM9DocGaps(unittest.TestCase):
             sync_liber_docs.sync_asset_dims(tmp_dims, REPO_ROOT / "docs" / "site" / "assets" / "liber")
             self.assertEqual(tmp_dims.read_text(encoding="utf-8"), dims_js)
 
+            # dev_metadata crossref consumed by sync_liber_docs matches all 11 docs pages
+            crossref = sync_liber_docs.build_metadata_crossref()
+            self.assertTrue(crossref["validationOk"], crossref["validationErrors"])
+            self.assertEqual(crossref["validationWarnings"], [])
+            self.assertEqual(crossref["liberPageCount"], 11)
+            self.assertEqual(crossref["entryCount"], len(ALL_ENTRIES))
+
         # index.html & app.js integration check (merged into existing nav groups, no standalone Gallery tab)
         index_html = (REPO_ROOT / "docs" / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn('src="data-liber.js"', index_html)
