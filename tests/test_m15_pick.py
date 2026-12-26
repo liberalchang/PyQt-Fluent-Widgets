@@ -683,9 +683,20 @@ class TestM15SurfacePicking(unittest.TestCase):
             self.assertAlmostEqual(win.sceneView.get_layer(win.front_layer_id).transform.position[0], 0.5, places=4)
             win.btnUndoGizmo.click()
             self.assertAlmostEqual(win.sceneView.get_layer(win.front_layer_id).transform.position[0], 0.0, places=4)
-            # 切换主题不报错
+            # 切换主题不报错，且页面/主从视口同步深色适配
             win.btnTheme.click()
             _flush_events(10)
+            from qfluentwidgets import SemanticColor, colorToQss, isDarkThemeMode, semanticColor
+
+            expected_bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=win))
+            self.assertIn(f"background-color: {expected_bg}", win.styleSheet())
+            expected_canvas_level = 0x20 / 255.0 if isDarkThemeMode() else 0xF5 / 255.0
+            for view in (win.sceneView, win.secondaryView):
+                inner_canvas = getattr(getattr(view, "canvas", None), "canvas", None)
+                if inner_canvas is not None:
+                    rgba = tuple(float(c) for c in inner_canvas.bgcolor.rgba)
+                    for channel in rgba[:3]:
+                        self.assertAlmostEqual(channel, expected_canvas_level, places=3)
         finally:
             win.close()
             _flush_events(10)

@@ -303,6 +303,7 @@ class WorkspaceDemoWindow(QWidget):
         border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
         hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))
         accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
+        selected = colorToQss(semanticColor(SemanticColor.BG_SELECTED, widget=self))
         radius = designMetric("controlRadius", self, 4)
 
         self.setStyleSheet(
@@ -314,6 +315,26 @@ class WorkspaceDemoWindow(QWidget):
             QWidget#m14TopBar {{
                 background-color: {alt};
                 border-bottom: 1px solid {border};
+            }}
+            QListWidget#m14NavList {{
+                background-color: {surface};
+                color: {fg};
+                border: 1px solid {border};
+                border-radius: {radius}px;
+                outline: none;
+                padding: 4px;
+            }}
+            QListWidget#m14NavList::item {{
+                padding: 5px 8px;
+                border-radius: {radius}px;
+            }}
+            QListWidget#m14NavList::item:hover {{
+                background-color: {hover};
+                color: {fg};
+            }}
+            QListWidget#m14NavList::item:selected {{
+                background-color: {selected};
+                color: {fg};
             }}
             QTabWidget#m14BottomTabs::pane {{
                 background-color: {bg};

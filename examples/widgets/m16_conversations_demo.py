@@ -21,7 +21,16 @@ from PySide6.QtGui import QColor, QImage
 from PySide6.QtCore import QBuffer, QIODevice
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
-from qfluentwidgets import PushButton, Theme, isDarkTheme, setTheme
+from qfluentwidgets import (
+    PushButton,
+    SemanticColor,
+    Theme,
+    colorToQss,
+    designTokens,
+    isDarkTheme,
+    semanticColor,
+    setTheme,
+)
 from qfluentwidgets.components.conversations import (
     AttachmentRef,
     ConversationCoordinator,
@@ -52,6 +61,8 @@ class M16ConversationsDemoWindow(QWidget):
         super().__init__(parent)
         self.setWindowTitle("M16 AI 交互组件 2.0 离线组合示例")
         self.resize(1180, 760)
+        self.setObjectName("m16ConversationsDemo")
+        self.setAttribute(Qt.WA_StyledBackground, True)
 
         self._tmpDir = tempfile.TemporaryDirectory(prefix="m16_demo_")
         self._snapshotPath = Path(self._tmpDir.name) / "conversations.json"
@@ -107,6 +118,8 @@ class M16ConversationsDemoWindow(QWidget):
 
         self.workspace = ConversationWorkspace(self.coordinator, parent=self)
         root.addWidget(self.workspace, 1)
+        designTokens.subscribe(self, self._applyTheme)
+        self._applyTheme()
 
         self.replayBtn.clicked.connect(self._onReplay)
         self.load100Btn.clicked.connect(lambda: self._loadLong(100))
@@ -158,6 +171,13 @@ class M16ConversationsDemoWindow(QWidget):
             previewText="内存示例预览图",
         )
         self.workspace.addDraftAttachment(att)
+
+    def _applyTheme(self, *_args) -> None:
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        self.setStyleSheet(
+            f"QWidget#m16ConversationsDemo {{ background-color: {bg}; color: {fg}; }}"
+        )
 
     def _onToggleTheme(self):
         setTheme(Theme.LIGHT if isDarkTheme() else Theme.DARK)

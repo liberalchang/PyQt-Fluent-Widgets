@@ -890,5 +890,35 @@ class TestM15Stream(unittest.TestCase):
             view.shutdown()
 
 
+    def test_17_stream_demo_theme_tokens(self):
+        from qfluentwidgets import SemanticColor, colorToQss, isDarkThemeMode, semanticColor, setTheme, Theme
+        from qfluentwidgets.components.vispy.streaming import StreamingSceneView
+        from examples.vispy.m15_stream_demo import M15StreamDemoWindow
+
+        app = _ensure_qapp()
+        previous_theme = Theme.DARK if isDarkThemeMode() else Theme.LIGHT
+        try:
+            setTheme(Theme.DARK)
+            win = M15StreamDemoWindow(sample_points=1_000)
+            try:
+                win.show()
+                app.processEvents()
+                expected_bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=win))
+                self.assertIn(f"background-color: {expected_bg}", win.styleSheet())
+                self.assertIsInstance(win.sceneView, StreamingSceneView)
+                inner = getattr(getattr(win.sceneView, "canvas", None), "canvas", None)
+                if inner is not None:
+                    rgba = tuple(float(c) for c in inner.bgcolor.rgba)
+                    for channel in rgba[:3]:
+                        self.assertAlmostEqual(channel, 0x20 / 255.0, places=3)
+                self.assertEqual(type(win.btnLoad).__name__, "PushButton")
+                self.assertEqual(type(win.statusLabel).__name__, "CaptionLabel")
+            finally:
+                win.close()
+                app.processEvents()
+        finally:
+            setTheme(previous_theme)
+
+
 if __name__ == "__main__":
     unittest.main()

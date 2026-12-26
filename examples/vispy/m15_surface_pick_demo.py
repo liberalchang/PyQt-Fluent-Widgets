@@ -30,12 +30,7 @@ import numpy as np
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
-    QCheckBox,
-    QComboBox,
     QHBoxLayout,
-    QLabel,
-    QPushButton,
-    QSlider,
     QSplitter,
     QVBoxLayout,
     QWidget,
@@ -44,6 +39,10 @@ from PySide6.QtWidgets import (
 from qfluentwidgets import (
     AssetFormat,
     AxisIndicator,
+    BodyLabel,
+    CaptionLabel,
+    CheckBox,
+    ComboBox,
     DensityMode,
     ImagePlaneData,
     LayerPanel,
@@ -51,8 +50,11 @@ from qfluentwidgets import (
     MeasureTool,
     MeshData,
     PointCloudData,
+    PushButton,
     ScaleBar,
     SceneAsset,
+    SemanticColor,
+    Slider,
     StatusBadge,
     StatusBar,
     StatusLevel,
@@ -60,7 +62,10 @@ from qfluentwidgets import (
     Theme,
     ViewCube,
     VispySceneView,
+    colorToQss,
+    designTokens,
     isDarkThemeMode,
+    semanticColor,
     setDensity,
     setTheme,
 )
@@ -151,6 +156,8 @@ class M15SurfacePickDemo(QWidget):
         super().__init__(parent)
         self.setWindowTitle("M15 真实表面拾取与测量交互示例")
         self.resize(1360, 820)
+        self.setObjectName("m15SurfacePickDemo")
+        self.setAttribute(Qt.WA_StyledBackground, True)
 
         # 主/从双视口
         self.sceneView = VispySceneView(self)
@@ -197,7 +204,7 @@ class M15SurfacePickDemo(QWidget):
             StatusLevel.WARNING if self.sceneView.is_degraded else StatusLevel.SUCCESS,
             parent=self.statusBar,
         )
-        self.infoLabel = QLabel("", self.statusBar)
+        self.infoLabel = CaptionLabel("", self.statusBar)
         self.statusBar.addWidget(self.backendBadge)
         self.statusBar.addWidget(self.infoLabel, stretch=1)
 
@@ -208,6 +215,8 @@ class M15SurfacePickDemo(QWidget):
         self.image_layer_id = ""
 
         self._build_ui()
+        designTokens.subscribe(self, self._apply_theme)
+        self._apply_theme()
         self._populate_scene()
         self._bind_signals()
         self._setup_viewport_sync()
@@ -222,47 +231,47 @@ class M15SurfacePickDemo(QWidget):
         toolbar = QHBoxLayout()
         toolbar.setSpacing(8)
 
-        toolbar.addWidget(QLabel("拾取:"))
-        self.pickModeCombo = QComboBox(self)
-        self.pickModeCombo.addItem("自动 (网格/点云)", PickMode.AUTO.value)
-        self.pickModeCombo.addItem("水平面 Z=0", PickMode.PLANE.value)
-        self.pickModeCombo.addItem("仅网格表面", PickMode.MESH.value)
-        self.pickModeCombo.addItem("仅点云", PickMode.POINTCLOUD.value)
+        toolbar.addWidget(CaptionLabel("拾取:", self))
+        self.pickModeCombo = ComboBox(self)
+        self.pickModeCombo.addItem("自动 (网格/点云)", userData=PickMode.AUTO.value)
+        self.pickModeCombo.addItem("水平面 Z=0", userData=PickMode.PLANE.value)
+        self.pickModeCombo.addItem("仅网格表面", userData=PickMode.MESH.value)
+        self.pickModeCombo.addItem("仅点云", userData=PickMode.POINTCLOUD.value)
         toolbar.addWidget(self.pickModeCombo)
 
-        toolbar.addWidget(QLabel("测量:"))
-        self.measureModeCombo = QComboBox(self)
-        self.measureModeCombo.addItem("距离", "distance")
-        self.measureModeCombo.addItem("夹角", "angle")
-        self.measureModeCombo.addItem("面积", "area")
+        toolbar.addWidget(CaptionLabel("测量:", self))
+        self.measureModeCombo = ComboBox(self)
+        self.measureModeCombo.addItem("距离", userData="distance")
+        self.measureModeCombo.addItem("夹角", userData="angle")
+        self.measureModeCombo.addItem("面积", userData="area")
         toolbar.addWidget(self.measureModeCombo)
 
-        toolbar.addWidget(QLabel("交互:"))
-        self.interactionModeCombo = QComboBox(self)
-        self.interactionModeCombo.addItem("单选/多选", "select")
-        self.interactionModeCombo.addItem("框选", "box_select")
-        self.interactionModeCombo.addItem("测量加点", "measure")
-        self.interactionModeCombo.addItem("三维标注", "annotate")
-        self.interactionModeCombo.addItem("漫游", "orbit")
+        toolbar.addWidget(CaptionLabel("交互:", self))
+        self.interactionModeCombo = ComboBox(self)
+        self.interactionModeCombo.addItem("单选/多选", userData="select")
+        self.interactionModeCombo.addItem("框选", userData="box_select")
+        self.interactionModeCombo.addItem("测量加点", userData="measure")
+        self.interactionModeCombo.addItem("三维标注", userData="annotate")
+        self.interactionModeCombo.addItem("漫游", userData="orbit")
         toolbar.addWidget(self.interactionModeCombo)
 
-        self.translucentCheck = QCheckBox("允许拾取透明层", self)
+        self.translucentCheck = CheckBox("允许拾取透明层", self)
         toolbar.addWidget(self.translucentCheck)
 
-        self.clipCheck = QCheckBox("启用 Z 剖切", self)
+        self.clipCheck = CheckBox("启用 Z 剖切", self)
         toolbar.addWidget(self.clipCheck)
-        self.clipSlider = QSlider(Qt.Horizontal, self)
+        self.clipSlider = Slider(Qt.Horizontal, self)
         self.clipSlider.setRange(-20, 40)
         self.clipSlider.setValue(30)
         self.clipSlider.setFixedWidth(120)
         toolbar.addWidget(self.clipSlider)
-        self.clipValueLabel = QLabel("Z >= 3.0m", self)
+        self.clipValueLabel = CaptionLabel("Z >= 3.0m", self)
         toolbar.addWidget(self.clipValueLabel)
 
-        self.btnMoveX = QPushButton("前层 +X", self)
-        self.btnUndoGizmo = QPushButton("撤销变换", self)
-        self.btnClearMeasure = QPushButton("清空测量", self)
-        self.btnTheme = QPushButton("切换主题", self)
+        self.btnMoveX = PushButton("前层 +X", self)
+        self.btnUndoGizmo = PushButton("撤销变换", self)
+        self.btnClearMeasure = PushButton("清空测量", self)
+        self.btnTheme = PushButton("切换主题", self)
         for btn in (self.btnMoveX, self.btnUndoGizmo, self.btnClearMeasure, self.btnTheme):
             toolbar.addWidget(btn)
         toolbar.addStretch(1)
@@ -270,9 +279,12 @@ class M15SurfacePickDemo(QWidget):
 
         # 中部拆分：图层面板 + 主视口 + 从视口
         splitter = QSplitter(Qt.Horizontal, self)
+        splitter.setObjectName("m15Splitter")
+        splitter.setHandleWidth(4)
         splitter.addWidget(self.layerPanel)
 
         mainWrap = QWidget(self)
+        mainWrap.setObjectName("m15MainWrap")
         mainLayout = QVBoxLayout(mainWrap)
         mainLayout.setContentsMargins(0, 0, 0, 0)
         mainLayout.addWidget(self.sceneView, 1)
@@ -285,9 +297,10 @@ class M15SurfacePickDemo(QWidget):
         splitter.addWidget(mainWrap)
 
         secWrap = QWidget(self)
+        secWrap.setObjectName("m15SecWrap")
         secLayout = QVBoxLayout(secWrap)
         secLayout.setContentsMargins(0, 0, 0, 0)
-        secLayout.addWidget(QLabel("联动从视口（顶视：同步中心与距离）", secWrap))
+        secLayout.addWidget(CaptionLabel("联动从视口（顶视：同步中心与距离）", secWrap))
         secLayout.addWidget(self.secondaryView, 1)
         splitter.addWidget(secWrap)
 
@@ -295,9 +308,30 @@ class M15SurfacePickDemo(QWidget):
         root.addWidget(splitter, 1)
 
         # 底部状态与读数
-        self.readoutLabel = QLabel("拾取结果: - | 测量: -", self)
+        self.readoutLabel = BodyLabel("拾取结果: - | 测量: -", self)
         root.addWidget(self.readoutLabel)
         root.addWidget(self.statusBar)
+
+    def _apply_theme(self, *_args) -> None:
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        handle = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
+        self.setStyleSheet(
+            f"""
+            QWidget#m15SurfacePickDemo {{
+                background-color: {bg};
+                color: {fg};
+            }}
+            QWidget#m15MainWrap, QWidget#m15SecWrap {{
+                background-color: transparent;
+            }}
+            QSplitter#m15Splitter::handle {{
+                background-color: {handle};
+            }}
+            """
+        )
+        self.sceneView.set_theme(isDarkThemeMode())
+        self.secondaryView.set_theme(isDarkThemeMode())
 
     def _populate_scene(self) -> None:
         rear_asset = _make_quad_mesh("后层网格", z=0.0, half=2.2, color=(0.25, 0.55, 0.90, 1.0))

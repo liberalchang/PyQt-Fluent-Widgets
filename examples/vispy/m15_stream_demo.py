@@ -11,8 +11,17 @@ import sys
 import tempfile
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
+from qfluentwidgets import (
+    CaptionLabel,
+    PushButton,
+    SemanticColor,
+    colorToQss,
+    designTokens,
+    isDarkThemeMode,
+    semanticColor,
+)
 from qfluentwidgets.components.vispy.scene_assets import ReadOptions
 from qfluentwidgets.components.vispy.streaming import (
     LoadTicket,
@@ -30,6 +39,8 @@ class M15StreamDemoWindow(QWidget):
         super().__init__()
         self.setWindowTitle("M15 分块点云流式加载与渲染预算演示")
         self.resize(1080, 720)
+        self.setObjectName("m15StreamDemo")
+        self.setAttribute(Qt.WA_StyledBackground, True)
 
         self._sample_points = int(sample_points)
         self._temp_dir = tempfile.TemporaryDirectory(prefix="qfw_m15_demo_")
@@ -41,11 +52,11 @@ class M15StreamDemoWindow(QWidget):
         root.setSpacing(8)
 
         toolbar = QHBoxLayout()
-        self.btnLoad = QPushButton("分块加载点云", self)
-        self.btnCancel = QPushButton("取消加载", self)
-        self.btnClear = QPushButton("清空场景", self)
-        self.btnToggleLod = QPushButton("LOD: 开", self)
-        self.btnToggleFrustum = QPushButton("视锥裁剪: 开", self)
+        self.btnLoad = PushButton("分块加载点云", self)
+        self.btnCancel = PushButton("取消加载", self)
+        self.btnClear = PushButton("清空场景", self)
+        self.btnToggleLod = PushButton("LOD: 开", self)
+        self.btnToggleFrustum = PushButton("视锥裁剪: 开", self)
         self.btnLoad.clicked.connect(self.startDemoLoad)
         self.btnCancel.clicked.connect(self.cancelDemoLoad)
         self.btnClear.clicked.connect(self.clearScene)
@@ -75,12 +86,27 @@ class M15StreamDemoWindow(QWidget):
         self.sceneView.streamFailed.connect(self._on_failed)
         root.addWidget(self.sceneView, 1)
 
-        self.statusLabel = QLabel("就绪：点击「分块加载点云」生成并流式载入样本", self)
+        self.statusLabel = CaptionLabel("就绪：点击「分块加载点云」生成并流式载入样本", self)
         self.statusLabel.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         root.addWidget(self.statusLabel)
 
         self._lod_enabled = True
         self._frustum_enabled = True
+        designTokens.subscribe(self, self._apply_theme)
+        self._apply_theme()
+
+    def _apply_theme(self, *_args) -> None:
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        self.setStyleSheet(
+            f"""
+            QWidget#m15StreamDemo {{
+                background-color: {bg};
+                color: {fg};
+            }}
+            """
+        )
+        self.sceneView.set_theme(isDarkThemeMode())
 
     def ensure_sample(self) -> Path:
         if not self._pcd_path.exists():

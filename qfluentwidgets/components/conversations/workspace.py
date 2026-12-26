@@ -782,12 +782,33 @@ class ConversationWorkspace(QFrame):
         surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
         border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
         warn_bg = colorToQss(semanticColor(SemanticColor.WARNING_BG, widget=self))
+        text = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        secondary = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))
+        selected = colorToQss(semanticColor(SemanticColor.BG_SELECTED, widget=self))
+        accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
         self.setStyleSheet(
-            f"ConversationWorkspace {{ background-color: {base}; }}"
+            f"ConversationWorkspace {{ background-color: {base}; color: {text}; }}"
             f"QFrame#cwSidebar, QFrame#cwDetails {{ background-color: {surface}; border: 1px solid {border}; }}"
             f"QWidget#cwHeader {{ background-color: {surface}; border-bottom: 1px solid {border}; }}"
             f"QWidget#cwFooter {{ background-color: {surface}; border-top: 1px solid {border}; }}"
             f"QFrame#cwTimeoutBar {{ background-color: {warn_bg}; border-bottom: 1px solid {border}; }}"
+            f"QLineEdit#cwSearchEdit {{ background-color: {base}; color: {text}; border: 1px solid {border}; "
+            f" border-radius: 4px; padding: 4px 8px; selection-background-color: {accent}; }}"
+            f"QListWidget#cwConvList {{ background-color: {base}; color: {text}; border: 1px solid {border}; "
+            f" border-radius: 4px; outline: none; padding: 4px; }}"
+            f"QListWidget#cwConvList::item {{ padding: 5px 8px; border-radius: 4px; }}"
+            f"QListWidget#cwConvList::item:hover {{ background-color: {hover}; color: {text}; }}"
+            f"QListWidget#cwConvList::item:selected {{ background-color: {selected}; color: {text}; }}"
+            f"QTabWidget#cwDetailsTabs::pane {{ background-color: {base}; border: 1px solid {border}; top: -1px; }}"
+            f"QTabWidget#cwDetailsTabs QTabBar::tab {{ background-color: transparent; color: {secondary}; "
+            f" border: none; border-bottom: 2px solid transparent; padding: 5px 10px; margin-right: 2px; }}"
+            f"QTabWidget#cwDetailsTabs QTabBar::tab:hover {{ background-color: {hover}; color: {text}; }}"
+            f"QTabWidget#cwDetailsTabs QTabBar::tab:selected {{ background-color: {surface}; color: {text}; "
+            f" border-bottom: 2px solid {accent}; }}"
+            f"QTabWidget#cwDetailsTabs QScrollArea {{ background-color: transparent; border: none; }}"
+            f"QTabWidget#cwDetailsTabs QScrollArea > QWidget > QWidget {{ background-color: transparent; }}"
+            f"QTabWidget#cwDetailsTabs QWidget#qt_scrollarea_viewport {{ background-color: transparent; }}"
         )
 
     def dispose(self) -> None:

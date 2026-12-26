@@ -933,5 +933,51 @@ class TestM16AI(unittest.TestCase):
         ws.close()
 
 
+    def test_workspace_dark_theme_styles_list_and_details(self):
+        from qfluentwidgets import (
+            SemanticColor,
+            colorToQss,
+            isDarkThemeMode,
+            semanticColor,
+            setTheme,
+            Theme,
+        )
+
+        app = QApplication.instance() or QApplication([])
+        prev_theme = Theme.DARK if isDarkThemeMode() else Theme.LIGHT
+        try:
+            setTheme(Theme.DARK)
+            host = RecordingHostAdapter()
+            coord = ConversationCoordinator(host=host)
+            coord.createConversation("深色会话", conversationId="D1")
+            ws = ConversationWorkspace(coord)
+            try:
+                ws.resize(1000, 680)
+                ws.show()
+                _flush()
+                style = ws.styleSheet()
+                for selector in (
+                    "QListWidget#cwConvList",
+                    "QListWidget#cwConvList::item:selected",
+                    "QTabWidget#cwDetailsTabs::pane",
+                    "QTabWidget#cwDetailsTabs QTabBar::tab:selected",
+                    "QTabWidget#cwDetailsTabs QScrollArea",
+                ):
+                    self.assertIn(selector, style)
+                expected_bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=ws))
+                self.assertIn(f"background-color: {expected_bg}", style)
+                # Rendered conversation list must not remain default white
+                img = ws.grab().toImage()
+                center = ws.convListWidget.mapTo(ws, ws.convListWidget.rect().center())
+                px = img.pixelColor(center.x(), center.y())
+                if px.isValid():
+                    self.assertLess(px.lightness(), 128, f"convList still light: {px.name()}")
+            finally:
+                ws.close()
+                app.processEvents()
+        finally:
+            setTheme(prev_theme)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -968,6 +968,10 @@ class TestM14DemoSmoke(unittest.TestCase):
         # Load preset
         report = win.workspaceManager.loadPreset("standard")
         self.assertTrue(report.ok)
+        # Dark-theme navigation list must be token-styled (not default white QListWidget)
+        style = win.styleSheet()
+        self.assertIn("QListWidget#m14NavList", style)
+        self.assertIn("item:selected", style)
         win.close()
 
 
