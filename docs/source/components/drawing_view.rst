@@ -2,6 +2,9 @@ Drawing View 绘图视图模块
 ===============================
 
 Drawing View 模块提供完整的绘图视图界面，集成工具面板、配置面板和交互式绘图控件。
+新版默认激活「选择」工具（``InteractionMode.MOVE``），显式 ``InteractionMode.DEFAULT`` 仍保持平移；
+如需恢复旧版启动时默认激活平移工具的行为，可传入 ``DrawingView(legacy_defaults=True)``。
+需要工程辅助与地图标注综合体验时，可使用 ``from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench``。
 该模块提供用户友好的绘图界面，支持多种绘图工具和样式配置。
 
 主要功能
