@@ -21,6 +21,7 @@ from .notification_center import (
     NotificationItem,
     NotificationLevel,
 )
+from .responsive_workspace import CompactPane, ResponsiveWorkspace
 from .snapshot import (
     WORKSPACE_SCHEMA_VERSION,
     DataViewSnapshot,
@@ -53,6 +54,9 @@ __all__ = [
     "RestoreReport",
     "WorkspaceManager",
     "resolveDataViewAnchor",
+    # M14.1 responsive workspace
+    "CompactPane",
+    "ResponsiveWorkspace",
     # M14.4 D workspace extensions
     "AutoHideSide",
     "AutoHideEntry",

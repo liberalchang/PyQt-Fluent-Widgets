@@ -34,6 +34,7 @@ from qfluentwidgets.components.workspace import (
     AutoHideDockManager,
     AutoHideSide,
     CloseDecision,
+    CompactPane,
     DataViewSnapshot,
     DocumentSnapshot,
     DocumentTabView,
@@ -42,6 +43,7 @@ from qfluentwidgets.components.workspace import (
     NotificationCenter,
     NotificationLevel,
     PresetStore,
+    ResponsiveWorkspace,
     ScreenReference,
     SnapshotValidationError,
     TaskCancelToken,
@@ -772,6 +774,165 @@ class TestM14ExtensionsD(unittest.TestCase):
         self.assertEqual(nc.count(), 0)
 
 
+class TestM14ResponsiveWorkspace(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        _get_app()
+
+    def test_breakpoints_state_preservation_and_preset_isolation(self):
+        from PySide6.QtWidgets import QListWidget
+        from qfluentwidgets.components.layout._m5_utils import Breakpoint
+
+        nav = QWidget()
+        nav_lay = QVBoxLayout(nav)
+        nav_filter = QLineEdit("type:scan", nav)
+        nav_filter.setObjectName("navFilter")
+        nav_list = QListWidget(nav)
+        nav_list.addItems(["item-0", "item-1", "item-2"])
+        nav_list.setCurrentRow(1)
+        nav_lay.addWidget(nav_filter)
+        nav_lay.addWidget(nav_list)
+
+        tabs = DocumentTabView()
+        tabs.setDraftHandlers(
+            capture=lambda rec: rec.widget.capture(),
+            apply=lambda rec, d: rec.widget.apply(d),
+        )
+        doc_a = _DocPage("a", "draft-alpha", "status:open")
+        doc_b = _DocPage("b", "draft-beta", "status:done")
+        tabs.openDocument("a", doc_a, "文档 A")
+        tabs.openDocument("b", doc_b, "文档 B")
+        tabs.activateDocument("a")
+        tabs.setDocumentDirty("a", True)
+
+        inspector = QWidget()
+        ins_lay = QVBoxLayout(inspector)
+        ins_note = QLineEdit("initial-note", inspector)
+        ins_note.setObjectName("insNote")
+        ins_lay.addWidget(ins_note)
+
+        ws_view = ResponsiveWorkspace(
+            navigationWidget=nav,
+            documentWidget=tabs,
+            inspectorWidget=inspector,
+            documentTabs=tabs,
+        )
+        selection_state = {"id": "rec-2"}
+        ws_view.setContextHandlers(
+            capture=lambda: {"selectedId": selection_state["id"]},
+            restore=lambda ctx: selection_state.__setitem__("id", ctx["selectedId"]),
+        )
+
+        # EXPANDED (>=1008): nav, doc, inspector side-by-side
+        ws_view.resize(1200, 700)
+        ws_view.show()
+        _pump(20)
+        self.assertEqual(ws_view.breakpoint(), Breakpoint.EXPANDED)
+        self.assertTrue(ws_view.isNavigationVisible())
+        self.assertTrue(ws_view.isInspectorVisible())
+        self.assertEqual(ws_view.expandedPreset()["inspectorVisible"], True)
+        self.assertEqual(ws_view.expandedPreset()["navigationVisible"], True)
+
+        # Edit document draft & inspector note before breakpoint changes
+        doc_a.filter_edit.setText("status:pending")
+        doc_a.text_edit.setPlainText("edited-alpha")
+        ins_note.setText("kept-across-breakpoints")
+
+        # MEDIUM (641-1007): inspector auto-collapses, wide preset untouched
+        ws_view.resize(840, 700)
+        _pump(20)
+        self.assertEqual(ws_view.breakpoint(), Breakpoint.MEDIUM)
+        self.assertTrue(ws_view.isNavigationVisible())
+        self.assertFalse(ws_view.isInspectorVisible())
+        self.assertTrue(ws_view.expandedPreset()["inspectorVisible"])
+
+        # Temporarily expand inspector in MEDIUM, does not overwrite wide preset
+        ws_view.openDetails()
+        _pump(15)
+        self.assertTrue(ws_view.isInspectorVisible())
+        self.assertTrue(ws_view.expandedPreset()["inspectorVisible"])
+
+        # COMPACT (<=640): single-page view; focus on doc filter, open detail, then return
+        ws_view.resize(520, 700)
+        _pump(20)
+        self.assertEqual(ws_view.breakpoint(), Breakpoint.COMPACT)
+        self.assertEqual(ws_view.compactPane(), CompactPane.DOCUMENT)
+        self.assertFalse(ws_view.isNavigationVisible())
+        self.assertFalse(ws_view.isInspectorVisible())
+        # Wide preset still says both visible!
+        self.assertTrue(ws_view.expandedPreset()["navigationVisible"])
+        self.assertTrue(ws_view.expandedPreset()["inspectorVisible"])
+
+        doc_a.filter_edit.setFocus()
+        _pump(10)
+        self.assertIs(ws_view.focusWidget(), doc_a.filter_edit)
+
+        ws_view.openDetails()
+        _pump(20)
+        self.assertEqual(ws_view.compactPane(), CompactPane.INSPECTOR)
+        self.assertTrue(ws_view.isInspectorVisible())
+        # Mutate selection while in detail view, confirm return restores pre-detail selection & focus
+        selection_state["id"] = "rec-99"
+        ws_view.closeDetails()
+        _pump(20)
+        self.assertEqual(ws_view.compactPane(), CompactPane.DOCUMENT)
+        self.assertEqual(selection_state["id"], "rec-2")
+        self.assertIs(ws_view.focusWidget(), doc_a.filter_edit)
+
+        # Open compact navigation page & return via Esc
+        ws_view.openNavigation()
+        _pump(15)
+        self.assertEqual(ws_view.compactPane(), CompactPane.NAVIGATION)
+        QTest.keyClick(nav_filter, Qt.Key.Key_Escape)
+        _pump(15)
+        self.assertEqual(ws_view.compactPane(), CompactPane.DOCUMENT)
+        self.assertIs(ws_view.focusWidget(), doc_a.filter_edit)
+
+        # Resize back to EXPANDED: both panels restored & exact same state preserved
+        ws_view.resize(1200, 700)
+        _pump(20)
+        self.assertEqual(ws_view.breakpoint(), Breakpoint.EXPANDED)
+        self.assertTrue(ws_view.isNavigationVisible())
+        self.assertTrue(ws_view.isInspectorVisible())
+        self.assertEqual(tabs.activeDocumentId(), "a")
+        self.assertEqual(doc_a.filter_edit.text(), "status:pending")
+        self.assertEqual(doc_a.text_edit.toPlainText(), "edited-alpha")
+        self.assertEqual(ins_note.text(), "kept-across-breakpoints")
+        self.assertEqual(nav_filter.text(), "type:scan")
+        self.assertEqual(nav_list.currentRow(), 1)
+
+        # Manual collapse in EXPANDED persists across narrow roundtrip
+        ws_view.setInspectorVisible(False)
+        self.assertFalse(ws_view.expandedPreset()["inspectorVisible"])
+        ws_view.resize(520, 700)
+        _pump(15)
+        ws_view.resize(1200, 700)
+        _pump(15)
+        self.assertFalse(ws_view.isInspectorVisible())
+
+        # WorkspaceManager saves wide preset untouched even while window is COMPACT
+        host = FluentDockHost()
+        ws_view.setParent(None)
+        host.setCentralWidget(ws_view)
+        mgr = WorkspaceManager(host, documentTabs=tabs, responsiveWorkspace=ws_view)
+        ws_view.resize(1200, 700)
+        _pump(10)
+        ws_view.setInspectorVisible(True)
+        wide_snap = mgr.savePreset("main")
+        self.assertTrue(wide_snap.metadata["responsivePreset"]["inspectorVisible"])
+
+        ws_view.resize(520, 700)
+        _pump(10)
+        narrow_saved = mgr.savePreset("main")
+        self.assertTrue(narrow_saved.metadata["responsivePreset"]["inspectorVisible"])
+        self.assertTrue(narrow_saved.metadata["responsivePreset"]["navigationVisible"])
+
+        # Cleanup dispose runs cleanly and is idempotent
+        ws_view.dispose()
+        ws_view.dispose()
+        host.close()
+
+
 class TestM14DemoSmoke(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -779,6 +940,7 @@ class TestM14DemoSmoke(unittest.TestCase):
 
     def test_workspace_demo_window_smoke(self):
         from examples.workspace.m14_workspace_demo import WorkspaceDemoWindow
+        from qfluentwidgets.components.layout._m5_utils import Breakpoint
 
         win = WorkspaceDemoWindow()
         win.show()
@@ -786,6 +948,19 @@ class TestM14DemoSmoke(unittest.TestCase):
         self.assertEqual(win.documentTabs.count(), 2)
         self.assertTrue(win.logConsole.isTruncated())
         self.assertEqual(win.notificationCenter.count(), 2)
+        # Verify responsive workspace breakpoints inside demo
+        win.resize(1280, 760)
+        _pump(15)
+        self.assertEqual(win.responsiveWorkspace.breakpoint(), Breakpoint.EXPANDED)
+        win.resize(860, 760)
+        _pump(15)
+        self.assertEqual(win.responsiveWorkspace.breakpoint(), Breakpoint.MEDIUM)
+        win.resize(540, 760)
+        _pump(15)
+        self.assertEqual(win.responsiveWorkspace.breakpoint(), Breakpoint.COMPACT)
+        win.resize(1280, 760)
+        _pump(15)
+        self.assertEqual(win.responsiveWorkspace.breakpoint(), Breakpoint.EXPANDED)
         # Toggle auto-hide panel
         self.assertTrue(win.autoHideManager.toggleDock("outline"))
         self.assertEqual(win.autoHideManager.activeDockId(), "outline")

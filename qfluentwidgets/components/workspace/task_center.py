@@ -404,6 +404,8 @@ class TaskCenter(QWidget):
             row = self._rows.pop(tid, None)
             if row is not None and isQtValid(row):
                 self._listLayout.removeWidget(row)
+                row.hide()
+                row.setParent(None)
                 row.deleteLater()
         self._refreshVisibility()
         return len(finished_ids)
