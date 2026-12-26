@@ -125,6 +125,7 @@ class WorkspaceManager(QObject):
         commandManager: Optional[CommandManager] = None,
         undoManager: Optional[UndoRedoManager] = None,
         autoHideManager: Optional[Any] = None,
+        responsiveWorkspace: Optional[Any] = None,
         presetStore: Optional[PresetStore] = None,
         window: Optional[QWidget] = None,
         parent: Optional[QObject] = None,
@@ -135,6 +136,7 @@ class WorkspaceManager(QObject):
         self.commandManager = commandManager
         self.undoManager = undoManager
         self.autoHideManager = autoHideManager
+        self.responsiveWorkspace = responsiveWorkspace
         self.presetStore = presetStore if presetStore is not None else PresetStore()
         self._window = window
 
@@ -213,6 +215,9 @@ class WorkspaceManager(QObject):
 
     def setAutoHideManager(self, manager: Optional[Any]):
         self.autoHideManager = manager
+
+    def setResponsiveWorkspace(self, workspace: Optional[Any]):
+        self.responsiveWorkspace = workspace
 
     def commandRefreshCount(self) -> int:
         return self._commandRefreshCount
@@ -293,6 +298,14 @@ class WorkspaceManager(QObject):
         if self.autoHideManager is not None and hasattr(self.autoHideManager, "exportState"):
             auto_hide_states = deepcopy(self.autoHideManager.exportState())
 
+        meta = deepcopy(metadata) if metadata else {}
+        if (
+            self.responsiveWorkspace is not None
+            and hasattr(self.responsiveWorkspace, "exportExpandedPreset")
+            and "responsivePreset" not in meta
+        ):
+            meta["responsivePreset"] = self.responsiveWorkspace.exportExpandedPreset()
+
         snap = WorkspaceSnapshot(
             presetId=pid,
             presetName=pname,
@@ -306,7 +319,7 @@ class WorkspaceManager(QObject):
             activeDocumentId=active_doc_id,
             focusedDockOrWidget=focus_name,
             autoHideStates=auto_hide_states,
-            metadata=deepcopy(metadata) if metadata else {},
+            metadata=meta,
         )
         snap.setLayoutStateBytes(layout_state)
         if win_geom is not None:
@@ -321,8 +334,26 @@ class WorkspaceManager(QObject):
         *,
         filePath: Optional[Union[str, os.PathLike]] = None,
         metadata: Optional[Dict[str, Any]] = None,
+        preserveWidePreset: bool = True,
     ) -> WorkspaceSnapshot:
         snap = self.captureSnapshot(presetId, presetName, metadata=metadata)
+        if (
+            preserveWidePreset
+            and self.responsiveWorkspace is not None
+            and hasattr(self.responsiveWorkspace, "isNarrowMode")
+            and self.responsiveWorkspace.isNarrowMode()
+        ):
+            existing = self.presetStore.getPreset(snap.presetId)
+            if existing is not None:
+                # Preserve wide-screen geometry/dock layout & responsivePreset when saving while narrowed
+                snap.layoutStateB64 = existing.layoutStateB64
+                snap.windowGeometryB64 = existing.windowGeometryB64
+                snap.windowRect = deepcopy(existing.windowRect)
+                snap.floatingDockRects = deepcopy(existing.floatingDockRects)
+                if "responsivePreset" in existing.metadata:
+                    snap.metadata["responsivePreset"] = deepcopy(
+                        existing.metadata["responsivePreset"]
+                    )
         self.presetStore.savePreset(snap)
         self._activePresetId = snap.presetId
         if filePath is not None:
@@ -629,6 +660,14 @@ class WorkspaceManager(QObject):
                 and hasattr(self.autoHideManager, "restoreState")
             ):
                 self.autoHideManager.restoreState(deepcopy(snap.autoHideStates))
+            if (
+                "responsivePreset" in snap.metadata
+                and self.responsiveWorkspace is not None
+                and hasattr(self.responsiveWorkspace, "restoreExpandedPreset")
+            ):
+                self.responsiveWorkspace.restoreExpandedPreset(
+                    deepcopy(snap.metadata["responsivePreset"])
+                )
 
             # Step 5: Load documents (never auto-discard dirty drafts)
             steps.append("load_documents")

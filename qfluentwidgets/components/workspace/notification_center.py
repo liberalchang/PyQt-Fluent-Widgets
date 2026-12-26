@@ -305,6 +305,8 @@ class NotificationCenter(QWidget):
             old_row = self._rows.pop(dropped.notificationId, None)
             if old_row is not None and isQtValid(old_row):
                 self._listLayout.removeWidget(old_row)
+                old_row.hide()
+                old_row.setParent(None)
                 old_row.deleteLater()
 
         self._refreshUi()
@@ -347,6 +349,8 @@ class NotificationCenter(QWidget):
         row = self._rows.pop(nid, None)
         if row is not None and isQtValid(row):
             self._listLayout.removeWidget(row)
+            row.hide()
+            row.setParent(None)
             row.deleteLater()
         self._refreshUi()
         return True
@@ -355,6 +359,8 @@ class NotificationCenter(QWidget):
         for row in self._rows.values():
             if isQtValid(row):
                 self._listLayout.removeWidget(row)
+                row.hide()
+                row.setParent(None)
                 row.deleteLater()
         self._rows.clear()
         self._items.clear()

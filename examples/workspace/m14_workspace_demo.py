@@ -25,6 +25,7 @@ from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
+    QListWidget,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -58,6 +59,7 @@ from qfluentwidgets.components.workspace import (
     AutoHideDockManager,
     AutoHideSide,
     CloseDecision,
+    CompactPane,
     DataViewSnapshot,
     DocumentRecord,
     DocumentSnapshot,
@@ -66,6 +68,7 @@ from qfluentwidgets.components.workspace import (
     LogLevel,
     NotificationCenter,
     NotificationLevel,
+    ResponsiveWorkspace,
     TaskCenter,
     UndoRedoManager,
     WorkspaceManager,
@@ -173,8 +176,27 @@ class WorkspaceDemoWindow(QWidget):
         self.documentTabs.setCloseConfirmHandler(self._confirmCloseDirty)
         self.documentTabs.documentAddRequested.connect(self._createNewDocument)
 
+        # M14.1 响应式三栏工作区（宽屏并排 / 中屏折叠属性栏 / 窄屏单页详情并返回恢复焦点）
+        self.navWidget = self._buildNavWidget()
+        self.inspectorWidget = self._buildInspectorWidget()
+        self.responsiveWorkspace = ResponsiveWorkspace(
+            self.dockHost,
+            navigationWidget=self.navWidget,
+            documentWidget=self.documentTabs,
+            inspectorWidget=self.inspectorWidget,
+            documentTabs=self.documentTabs,
+            navigationTitle="目录与筛选",
+            inspectorTitle="文档属性",
+        )
+        self.responsiveWorkspace.setContextHandlers(
+            capture=self._captureWorkspaceContext,
+            restore=self._restoreWorkspaceContext,
+        )
+        self.responsiveWorkspace.breakpointChanged.connect(self._onBreakpointChanged)
+        self.documentTabs.documentActivated.connect(self._syncInspectorFromActiveDoc)
+
         self.autoHideManager = AutoHideDockManager(
-            centralWidget=self.documentTabs,
+            centralWidget=self.responsiveWorkspace,
             parent=self.dockHost,
             dockHost=self.dockHost,
         )
@@ -186,6 +208,7 @@ class WorkspaceDemoWindow(QWidget):
             commandManager=self.commandManager,
             undoManager=self.undoManager,
             autoHideManager=self.autoHideManager,
+            responsiveWorkspace=self.responsiveWorkspace,
             window=self,
         )
         self.workspaceManager.setDocumentResolver(self._resolveDocument)
@@ -198,9 +221,78 @@ class WorkspaceDemoWindow(QWidget):
         self.dockHost.captureDefaultLayout()
         self.workspaceManager.savePreset("standard", "标准工作区")
         self.workspaceManager.refreshCommands()
+        self._onBreakpointChanged(self.responsiveWorkspace.breakpoint())
 
         designTokens.subscribe(self, self._applyStyle)
         self._applyStyle()
+
+    def _buildNavWidget(self) -> QWidget:
+        box = QWidget(self.dockHost)
+        box.setObjectName("m14NavWidget")
+        lay = QVBoxLayout(box)
+        lay.setContentsMargins(8, 8, 8, 8)
+        lay.setSpacing(6)
+        self.navFilterEdit = LineEdit(box)
+        self.navFilterEdit.setObjectName("m14NavFilterEdit")
+        self.navFilterEdit.setPlaceholderText("筛选目录...")
+        lay.addWidget(self.navFilterEdit)
+        self.navList = QListWidget(box)
+        self.navList.setObjectName("m14NavList")
+        self.navList.addItems(["全部文档", "设计稿 (doc-a)", "日志分析 (doc-b)"])
+        self.navList.setCurrentRow(1)
+        self.navList.currentRowChanged.connect(self._onNavRowChanged)
+        lay.addWidget(self.navList, 1)
+        return box
+
+    def _buildInspectorWidget(self) -> QWidget:
+        box = QWidget(self.dockHost)
+        box.setObjectName("m14InspectorWidget")
+        lay = QVBoxLayout(box)
+        lay.setContentsMargins(10, 10, 10, 10)
+        lay.setSpacing(6)
+        lay.addWidget(StrongBodyLabel("当前文档属性", box))
+        self.inspectorDocLabel = BodyLabel("未选择文档", box)
+        self.inspectorDocLabel.setObjectName("m14InspectorDocLabel")
+        self.inspectorDocLabel.setWordWrap(True)
+        lay.addWidget(self.inspectorDocLabel)
+        self.inspectorNoteEdit = LineEdit(box)
+        self.inspectorNoteEdit.setObjectName("m14InspectorNoteEdit")
+        self.inspectorNoteEdit.setPlaceholderText("属性备注（跨断点保留）")
+        lay.addWidget(self.inspectorNoteEdit)
+        lay.addStretch(1)
+        return box
+
+    def _onNavRowChanged(self, row: int):
+        if row == 1 and self.documentTabs.hasDocument("doc-a"):
+            self.documentTabs.activateDocument("doc-a")
+        elif row == 2 and self.documentTabs.hasDocument("doc-b"):
+            self.documentTabs.activateDocument("doc-b")
+
+    def _syncInspectorFromActiveDoc(self, docId: str):
+        rec = self.documentTabs.document(docId) if docId else None
+        if rec is None:
+            self.inspectorDocLabel.setText("未选择文档")
+            self.responsiveWorkspace.setCompactTitle("工作区")
+            return
+        state_text = "未保存" if rec.dirty else "已保存"
+        self.inspectorDocLabel.setText(f"ID：{rec.documentId}\n标题：{rec.title}\n状态：{state_text}")
+        self.responsiveWorkspace.setCompactTitle(rec.title)
+
+    def _captureWorkspaceContext(self) -> dict:
+        return {
+            "navRow": self.navList.currentRow(),
+            "navFilter": self.navFilterEdit.text(),
+        }
+
+    def _restoreWorkspaceContext(self, ctx: dict):
+        if "navRow" in ctx and 0 <= int(ctx["navRow"]) < self.navList.count():
+            self.navList.setCurrentRow(int(ctx["navRow"]))
+        if "navFilter" in ctx:
+            self.navFilterEdit.setText(str(ctx["navFilter"]))
+
+    def _onBreakpointChanged(self, bp):
+        if hasattr(self, "breakpointLabel"):
+            self.breakpointLabel.setText(f"当前断点：{bp.value.upper()}")
 
     def _applyStyle(self, *_args):
         bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
@@ -274,20 +366,29 @@ class WorkspaceDemoWindow(QWidget):
             pinned=False,
         )
 
-        # 右侧属性原生停靠面板
+        # 右侧工作区状态与预设停靠面板
         prop_widget = QWidget(self.dockHost)
         prop_widget.setObjectName("m14PropsWidget")
         prop_widget.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         prop_layout = QVBoxLayout(prop_widget)
         prop_layout.setContentsMargins(10, 10, 10, 10)
-        prop_layout.addWidget(StrongBodyLabel("工作区状态与属性", prop_widget))
+        prop_layout.setSpacing(6)
+        prop_layout.addWidget(StrongBodyLabel("工作区状态与预设", prop_widget))
         self.statusLabel = BodyLabel("就绪", prop_widget)
         self.statusLabel.setWordWrap(True)
         prop_layout.addWidget(self.statusLabel)
+        self.breakpointLabel = CaptionLabel("当前断点：EXPANDED", prop_widget)
+        prop_layout.addWidget(self.breakpointLabel)
+        bp_row = QHBoxLayout()
+        for label, w in (("宽屏", 1280), ("中屏", 880), ("窄屏", 560)):
+            btn = PushButton(label, prop_widget)
+            btn.clicked.connect(lambda _c=False, width=w: self.resize(width, self.height()))
+            bp_row.addWidget(btn)
+        prop_layout.addLayout(bp_row)
         prop_layout.addStretch(1)
 
         self.propsDock = FluentDockWidget(
-            "属性",
+            "预设与状态",
             self.dockHost,
             objectName="dock_props",
             widget=prop_widget,
