@@ -463,6 +463,7 @@ def _run_load_worker(
             asset = read_asset_fn(job.source, job.options)
             final_state = LoadJobState.COMPLETED
         except Exception as exc:
+            exc.__traceback__ = None
             error = exc
             final_state = LoadJobState.FAILED
     finally:
@@ -495,12 +496,14 @@ def _make_done_callback(
         else:
             exc = fut.exception()
             if exc is not None:
+                exc.__traceback__ = None
                 error = exc
                 final_state = LoadJobState.FAILED
             elif outcome is not None:
                 final_state, asset, error = outcome
             else:
                 final_state = LoadJobState.CANCELLED
+        outcome = None
 
         with job.lock:
             if job.cancelled:
@@ -509,15 +512,49 @@ def _make_done_callback(
                 error = None
             skip_result_emit = job.cancel_emitted
 
-        error_reason = str(error) if error is not None else None
+        error_payload = (
+            _load_error_to_dict(job.job_id, job.source, error)
+            if error is not None
+            else None
+        )
+        error_reason = error_payload["reason"] if error_payload is not None else None
+        # 立即释放原始异常对象引用，避免经 Qt 队列信号继续滞留异常或回溯栈
+        error = None
         drained_epoch = tracker.finalize_job(job, final_state, error_reason=error_reason)
 
-        if not skip_result_emit:
-            bridge.emit_result(job.job_id, job.generation, asset, error)
+        try:
+            if not skip_result_emit:
+                bridge.emit_result(job.job_id, job.generation, asset, error_payload)
+        finally:
+            asset = None
+            error_payload = None
         if drained_epoch is not None:
             bridge.emit_drained(drained_epoch)
 
     return _on_done
+
+
+def _load_error_to_dict(job_id: str, source: str, error: Any) -> Dict[str, str]:
+    """将异常或已归一化错误字典转换为纯字符串字典，避免跨线程传递异常回溯"""
+    if isinstance(error, dict):
+        err_dict = dict(error)
+        err_dict.setdefault("job_id", job_id)
+        err_dict.setdefault("source", source)
+        err_dict.setdefault("reason", "")
+        err_dict.setdefault("hint", "")
+        return err_dict
+    if isinstance(error, SceneError):
+        err_dict = error.to_dict()
+        err_dict["job_id"] = job_id
+        return err_dict
+    return {
+        "code": "LOAD_ERROR",
+        "source": source,
+        "format": "",
+        "reason": str(error),
+        "hint": "",
+        "job_id": job_id,
+    }
 
 
 def _wait_for_handles(handles: Sequence[LoadTaskHandle], timeout: Optional[float]) -> bool:
@@ -949,18 +986,7 @@ class VispySceneView(VispyWidget3D):
         return f"fallback_visual_{self._fallback_visual_counter}"
 
     def _record_load_error(self, job_id: str, source: str, error: Any) -> Dict[str, str]:
-        if isinstance(error, SceneError):
-            err_dict = error.to_dict()
-            err_dict["job_id"] = job_id
-        else:
-            err_dict = {
-                "code": "LOAD_ERROR",
-                "source": source,
-                "format": "",
-                "reason": str(error),
-                "hint": "",
-                "job_id": job_id,
-            }
+        err_dict = _load_error_to_dict(job_id, source, error)
         self._last_error = err_dict
         self._error_history.append(err_dict)
         return err_dict

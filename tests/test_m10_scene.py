@@ -918,6 +918,63 @@ class TestM10SceneLifecycle(unittest.TestCase):
         self.assertTrue(_wait_for_handles([h_done, _FakeHandle(True)], timeout=0.0))
         self.assertTrue(_wait_for_handles([], timeout=0.0))
 
+    # ------------------------------------------------------------------
+    # 14. 30 create/destroy cycles with failed async load, destroyed & weakref
+    # ------------------------------------------------------------------
+    def test_14_stress_30_create_destroy_error_weakref_gc(self):
+        loops = 30
+        with _force_no_vispy():
+            pcd = self.tmp_dir / "destroy_err_cycle.pcd"
+            _write_pcd(pcd, count=8)
+
+            class _TrackedCycleError(RuntimeError):
+                pass
+
+            err_refs = []
+            view_refs = []
+            destroyed_flags = []
+
+            for i in range(loops):
+                destroyed = []
+
+                def raise_err(path, opts=None, _idx=i):
+                    err = _TrackedCycleError(f"cycle failure {_idx}")
+                    err_refs.append(weakref.ref(err))
+                    raise err
+
+                view = self._new_view(max_workers=1)
+                view_refs.append(weakref.ref(view))
+                view.destroyed.connect(lambda *_a, _d=destroyed: _d.append(True))
+                destroyed_flags.append(destroyed)
+
+                with mock.patch(
+                    "qfluentwidgets.components.vispy.scene_view.read_asset",
+                    side_effect=raise_err,
+                ):
+                    jid = view.load_file(pcd, name=f"err_{i}")
+                    handle = view.get_load_handle(jid)
+                    self.assertTrue(handle.wait(timeout=5.0), msg=_format_diag(handle, f"cycle_{i}"))
+                    self.assertEqual(handle.state, LoadJobState.FAILED)
+                    self.assertTrue(_wait_until(lambda _v=view: len(_v.error_history) == 1))
+                    self.assertIsNone(handle._job.outcome)
+                    self.assertIsNone(handle._job.future)
+
+                view.deleteLater()
+                _flush_events()
+                self.assertTrue(_wait_until(lambda _v=view: not is_scene_alive(_v)))
+                del view, handle
+
+            _flush_events(10)
+            gc.collect()
+
+            for idx, destroyed in enumerate(destroyed_flags):
+                self.assertTrue(destroyed, f"cycle {idx}: destroyed signal did not fire")
+            alive_views = [r() for r in view_refs if r() is not None]
+            alive_errs = [r() for r in err_refs if r() is not None]
+            self.assertEqual(alive_views, [], f"Leaked VispySceneView instances: {len(alive_views)}")
+            self.assertEqual(alive_errs, [], f"Leaked exception instances: {len(alive_errs)}")
+            _replace_and_delete(pcd, "destroy_err_done")
+
 
 if __name__ == "__main__":
     unittest.main()
