@@ -465,6 +465,11 @@ class ConversationWorkspace(QFrame):
     # Public Helpers
     # ------------------------------------------------------------------
     def createConversation(self, title: str = "", *, conversationId: Optional[str] = None) -> ConversationRecord:
+        prev_id = self.coordinator.activeConversationId()
+        if prev_id:
+            self.coordinator.repository.setDraft(prev_id, self.chatInput.text())
+            self.coordinator.repository.setScrollAnchor(prev_id, self.messageList.captureAnchor())
+            self.coordinator.repository.setSelectedMessageId(prev_id, self.messageList.selectedMessageId())
         count = len(self.coordinator.repository.listConversations()) + 1
         rec = self.coordinator.createConversation(title or f"会话 {count}", conversationId=conversationId)
         self._refreshSidebar()

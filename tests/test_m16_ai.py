@@ -19,7 +19,7 @@ import unittest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QBuffer, QCoreApplication, QEvent, QIODevice, Qt
-from PySide6.QtGui import QColor, QImage, QInputMethodEvent
+from PySide6.QtGui import QAccessible, QColor, QImage, QInputMethodEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -655,6 +655,281 @@ class TestM16AI(unittest.TestCase):
         setTheme(Theme.DARK)
         setDensity(DensityMode.COMPACT)
         _flush()
+        ws.close()
+
+    # ------------------------------------------------------------------
+    # Additional P1-10 coverage: bridges, cleanup, IME/Esc/A11y, fallback
+    # ------------------------------------------------------------------
+    def test_m14_task_bridge_m15_citation_bridge_and_no_hard_deps(self):
+        # Verify conversations subpackage loads without numpy/vispy/WebEngine/M14/M15 hard deps
+        env = dict(os.environ)
+        env["PYTHONPATH"] = REPO_ROOT
+        env["QT_QPA_PLATFORM"] = "offscreen"
+        code = "\n".join([
+            "import sys",
+            "for blocked in ('numpy', 'vispy', 'PySide6.QtWebEngineWidgets', 'PySide6.QtWebEngineCore'):",
+            "    sys.modules[blocked] = None",
+            "import qfluentwidgets.components.conversations as m",
+            "assert hasattr(m, 'ConversationCoordinator')",
+            "loaded = [k for k in sys.modules if 'point_cloud' in k or 'viewport3d' in k or 'task_center' in k]",
+            "assert not loaded, f'unexpected hard deps: {loaded}'",
+            "print('OK')",
+        ])
+        proc = subprocess.run([sys.executable, "-B", "-c", code], env=env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+        self.assertIn("OK", proc.stdout)
+
+        # M14 TaskCenterBridge lifecycle sync & cancel on delete
+        task_bridge = InMemoryTaskCenterBridge()
+        scene_bridge = InMemorySceneCitationBridge(projectOpen=True)
+        scene_bridge.registerLayer("s1", "ground", revision=2, cameraState={"distance": 8})
+        host = RecordingHostAdapter(taskBridge=task_bridge, sceneBridge=scene_bridge)
+        coord = ConversationCoordinator(host=host)
+        coord.createConversation("M14任务", conversationId="M14")
+        coord.sendMessage("M14", "执行网格任务", assistantMessageId="m1", attemptId="a1")
+        self.assertEqual(task_bridge.tasks["M14:a1"]["status"], "running")
+
+        coord.ingestEvent({
+            "conversationId": "M14", "messageId": "m1", "attemptId": "a1", "sequence": 1,
+            "kind": "tool_call",
+            "payload": {"callId": "tc1", "toolName": "voxelize", "status": "running", "progress": 0.3},
+        })
+        self.assertEqual(task_bridge.tasks["M14:tool:tc1"]["status"], "running")
+        self.assertEqual(task_bridge.tasks["M14:tool:tc1"]["progress"], 0.3)
+
+        coord.ingestEvent({
+            "conversationId": "M14", "messageId": "m1", "attemptId": "a1", "sequence": 2,
+            "kind": "tool_progress",
+            "payload": {"callId": "tc1", "status": "succeeded", "progress": 1.0, "progressText": "完成"},
+        })
+        self.assertEqual(task_bridge.tasks["M14:tool:tc1"]["status"], "succeeded")
+
+        coord.ingestEvent({
+            "conversationId": "M14", "messageId": "m1", "attemptId": "a1", "sequence": 3,
+            "kind": "error", "payload": {"error": "模拟失败"},
+        })
+        self.assertEqual(task_bridge.tasks["M14:a1"]["status"], "failed")
+
+        # Delete during active stream cancels M14 task
+        coord.createConversation("待删任务", conversationId="DEL")
+        coord.sendMessage("DEL", "运行中删除", assistantMessageId="md", attemptId="ad")
+        self.assertEqual(task_bridge.tasks["DEL:ad"]["status"], "running")
+        self.assertTrue(coord.deleteConversation("DEL"))
+        self.assertEqual(task_bridge.tasks["DEL:ad"]["status"], "cancelled")
+
+        # M15 removeLayer degrades cleanly and default host without M15 bridge degrades to unavailable
+        cite = SceneCitationRef(1, "地面层", citationId="c1", kind="scene", sceneId="s1", layerId="ground", revision=2)
+        self.assertTrue(host.locateCitation(cite).ok)
+        scene_bridge.removeLayer("s1", "ground")
+        removed_res = host.locateCitation(cite)
+        self.assertFalse(removed_res.ok)
+        self.assertEqual(removed_res.status, "deleted")
+
+        bare_host = RecordingHostAdapter()  # no M15 bridge injected
+        bare_res = bare_host.locateCitation(cite)
+        self.assertFalse(bare_res.ok)
+        self.assertEqual(bare_res.status, "unavailable")
+        self.assertIn("ground", cite.formatCopyText())
+        coord.close()
+
+    def test_cross_conversation_state_cleanup_and_tombstone_reopen(self):
+        with tempfile.TemporaryDirectory(prefix="m16_xconv_") as tmp:
+            path = Path(tmp) / "store.json"
+            repo = ConversationRepository(JsonFilePersistenceAdapter(path))
+            coord = ConversationCoordinator(repository=repo, host=RecordingHostAdapter())
+            ws = ConversationWorkspace(coord)
+            ws.resize(1000, 680)
+            ws.show()
+            _flush()
+
+            ws.createConversation("会话A", conversationId="A")
+            populateLongConversation(repo.getConversation("A"), 30)
+            ws.adapter.renderConversation(repo.getConversation("A"))
+            ws.chatInput.setText("草稿A")
+            att_a = AttachmentRef("att-a", "a.png", "image/png", 128, kind="image", previewText="A附件")
+            ws.addDraftAttachment(att_a)
+            ws.messageList.scrollToIndex(12, 6)
+            ws.messageList.setSelectedMessageId("msg-00012")
+            _flush()
+
+            ws.createConversation("会话B", conversationId="B")
+            ws.chatInput.setText("草稿B")
+            _flush()
+            self.assertEqual(repo.getDraft("A"), "草稿A")
+            self.assertEqual(len(repo.getDraftAttachments("A")), 1)
+            self.assertEqual(repo.getDraft("B"), "草稿B")
+
+            # Switch back to A -> draft, attachment, selection, and scroll anchor restored
+            ws.switchConversation("A")
+            _flush()
+            self.assertEqual(ws.chatInput.text(), "草稿A")
+            self.assertEqual(len(ws.draftAttachmentStrip.chips()), 1)
+            self.assertEqual(ws.messageList.selectedMessageId(), "msg-00012")
+            self.assertFalse(ws.messageList.isFollowingBottom())
+
+            # Unbinding a pooled row clears accessible metadata and raw text
+            row = next(iter(ws.messageList._activeRows.values()))
+            self.assertTrue(row.accessibleName())
+            row.unbind()
+            self.assertEqual(row.accessibleName(), "")
+            self.assertEqual(row.accessibleDescription(), "")
+            self.assertEqual(row.rawText(), "")
+
+            # Delete B, persist snapshot, reopen -> tombstone prevents resurrection
+            coord.deleteConversation("B")
+            self.assertTrue(repo.saveToPersistence())
+            ws.close()
+
+            repo2 = ConversationRepository(JsonFilePersistenceAdapter(path))
+            repo2.loadFromPersistence()
+            coord2 = ConversationCoordinator(repository=repo2, host=RecordingHostAdapter())
+            self.assertIsNotNone(repo2.getConversation("A"))
+            self.assertIsNone(repo2.getConversation("B"))
+            res = coord2.ingestEvent({
+                "conversationId": "B", "messageId": "mb", "attemptId": "rb",
+                "sequence": 1, "kind": "delta", "payload": {"text": "幽灵消息"},
+            })
+            self.assertEqual(res.status, IngestStatus.DELETED_CONVERSATION)
+            coord2.close()
+
+    def test_approval_supersede_event_virtual_fallback_and_attachment_token(self):
+        host = RecordingHostAdapter()
+        coord = ConversationCoordinator(host=host)
+        coord.createConversation("审批与回退", conversationId="F")
+        coord.ingestEvent({
+            "conversationId": "F", "messageId": "mf", "attemptId": "rf", "sequence": 1,
+            "kind": "approval_request",
+            "payload": {"approvalId": "ap-sup", "revision": 1, "title": "旧版审批", "diffText": SAMPLE_DIFF},
+        })
+        coord.ingestEvent({
+            "conversationId": "F", "messageId": "mf", "attemptId": "rf", "sequence": 2,
+            "kind": "approval_supersede",
+            "payload": {"approvalId": "ap-sup", "newRevision": 3},
+        })
+        ap = coord.repository.findApproval("F", "ap-sup", 1)
+        self.assertTrue(ap.superseded)
+        self.assertEqual(ap.supersededByRevision, 3)
+        self.assertFalse(coord.submitApprovalDecision("F", "ap-sup", 1, "approved", "stale"))
+        self.assertEqual(len(host.approvalRequests), 0)
+
+        # VirtualMessageList fallback (virtualization disabled -> all rows materialized)
+        vlist = VirtualMessageList(virtualizationEnabled=True)
+        vlist.resize(640, 320)
+        vlist.show()
+        rec = ConversationRecord("vfb")
+        populateLongConversation(rec, 25)
+        vlist.setMessages(rec.messages)
+        _flush()
+        vis_virt = vlist.activeRowCount()
+        vlist.setVirtualizationEnabled(False)
+        _flush()
+        self.assertEqual(vlist.activeRowCount(), 25)
+        self.assertGreater(vlist.activeRowCount(), vis_virt)
+        vlist.setVirtualizationEnabled(True)
+        _flush()
+        self.assertLess(vlist.activeRowCount(), 25)
+        vlist.close()
+
+        # AttachmentChip stale resolve token rejection
+        from qfluentwidgets.components.conversations import AttachmentChip, AttachmentResolveResult
+        chip = AttachmentChip(AttachmentRef("att-tok", "preview.png", "image/png", 512, kind="image"))
+        tok1 = chip.nextResolveToken()
+        tok2 = chip.nextResolveToken()
+        res = AttachmentResolveResult(True, "att-tok", previewBytes=_make_png_bytes(), mimeType="image/png")
+        self.assertFalse(chip.applyResolvedPreview(res, tok1))
+        self.assertTrue(chip.applyResolvedPreview(res, tok2))
+        chip.close()
+        coord.close()
+
+    def test_ime_lifecycle_esc_search_priority_and_a11y_interfaces(self):
+        host = RecordingHostAdapter()
+        coord = ConversationCoordinator(host=host)
+        coord.createConversation("无障碍会话", conversationId="A11Y")
+        ws = ConversationWorkspace(coord, shortcutMode=SendShortcutMode.ENTER)
+        ws.resize(1100, 700)
+        ws.show()
+        _flush()
+
+        # Multi-step Chinese IME composition + commitString + focusOut reset
+        ws.chatInput.editor.setFocus()
+        _flush()
+        QCoreApplication.sendEvent(ws.chatInput.editor, QInputMethodEvent("z", []))
+        self.assertTrue(ws.chatInput.isComposing())
+        QCoreApplication.sendEvent(ws.chatInput.editor, QInputMethodEvent("zhongwen", []))
+        self.assertTrue(ws.chatInput.isComposing())
+        QTest.keyClick(ws.chatInput.editor, Qt.Key_Return)
+        self.assertEqual(len(host.sendRequests), 0)
+
+        commit_ev = QInputMethodEvent("", [])
+        commit_ev.setCommitString("中文")
+        QCoreApplication.sendEvent(ws.chatInput.editor, commit_ev)
+        self.assertFalse(ws.chatInput.isComposing())
+        # Synthetic Key_Return under offscreen (no OS IME intercepting Return) still reaches
+        # QPlainTextEdit and inserts a newline; sendRequested remains strictly blocked.
+        self.assertEqual(ws.chatInput.text().lstrip("\n"), "中文")
+
+        # focusOut while composing clears composing state so later submits are not stuck
+        QCoreApplication.sendEvent(ws.chatInput.editor, QInputMethodEvent("pi", []))
+        self.assertTrue(ws.chatInput.isComposing())
+        ws.searchEdit.setFocus()
+        _flush()
+        self.assertFalse(ws.chatInput.isComposing())
+
+        # Shift+Enter inserts newline without sending in ENTER mode
+        ws.chatInput.editor.setFocus()
+        _flush()
+        QTest.keyClick(ws.chatInput.editor, Qt.Key_Return, Qt.ShiftModifier)
+        self.assertEqual(len(host.sendRequests), 0)
+        self.assertIn("\n", ws.chatInput.text())
+
+        # CTRL_ENTER mode requires Ctrl modifier
+        ws.chatInput.setShortcutMode(SendShortcutMode.CTRL_ENTER)
+        QTest.keyClick(ws.chatInput.editor, Qt.Key_Return)
+        self.assertEqual(len(host.sendRequests), 0)
+        QTest.keyClick(ws.chatInput.editor, Qt.Key_Return, Qt.ControlModifier)
+        self.assertEqual(len(host.sendRequests), 1)
+
+        # Esc priority step 2: active search filter clears & unfocuses BEFORE stop fires
+        ws.searchEdit.setText("筛选")
+        ws.searchEdit.setFocus()
+        _flush()
+        QTest.keyClick(ws, Qt.Key_Escape)
+        self.assertEqual(ws.searchEdit.text(), "")
+        self.assertEqual(len(host.stopRequests), 0)
+        self.assertEqual(coord.repository.getConversation("A11Y").state, ConversationState.STREAMING)
+
+        # Esc priority step 3: now stops the active stream
+        QTest.keyClick(ws, Qt.Key_Escape)
+        self.assertEqual(len(host.stopRequests), 1)
+        self.assertEqual(coord.repository.getConversation("A11Y").state, ConversationState.STOPPING)
+
+        # QAccessible interface & non-empty names on key interactive controls
+        for widget in (
+            ws,
+            ws.convListWidget,
+            ws.searchEdit,
+            ws.messageList,
+            ws.chatInput.editor,
+            ws.chatInput.sendButton,
+            ws.chatInput.stopButton,
+            ws.newConvBtn,
+            ws.detailsToggleBtn,
+        ):
+            iface = QAccessible.queryAccessibleInterface(widget)
+            self.assertIsNotNone(iface, f"Missing QAccessibleInterface for {widget.objectName()}")
+            self.assertTrue(bool(widget.accessibleName()), f"Missing accessibleName for {widget.objectName()}")
+
+        # Card accessible interfaces
+        ap_card = EditableApprovalCard(ApprovalRecord("ap-a11y", 1, title="审批无障碍"))
+        tc_card = ExtendedToolCallCard(ToolCallRecord("tc-a11y", "tool_a11y", status="running", progress=0.5))
+        sc_list = SceneCitationList()
+        sc_list.setCitations([SceneCitationRef(1, "引用无障碍", kind="scene", sceneId="s1", layerId="l1")])
+        sc_card = sc_list.cards()[0]
+        for card in (ap_card, tc_card, sc_card):
+            self.assertIsNotNone(QAccessible.queryAccessibleInterface(card))
+            self.assertTrue(bool(card.accessibleName()))
+            card.close()
+        sc_list.close()
         ws.close()
 
 

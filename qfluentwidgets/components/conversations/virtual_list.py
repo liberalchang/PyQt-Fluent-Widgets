@@ -265,6 +265,8 @@ class VirtualMessageRowWidget(QFrame):
         self.errorLabel.setVisible(False)
         self.statusBadge.setVisible(False)
         self.retryButton.setVisible(False)
+        self.setAccessibleName("")
+        self.setAccessibleDescription("")
         self._parser.clearCache()
 
     def bind(
