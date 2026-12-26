@@ -37,6 +37,8 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QPlainTextEdit,
+    QScrollArea,
+    QSizePolicy,
     QSlider,
     QTextEdit,
     QVBoxLayout,
@@ -242,7 +244,7 @@ class _ToolRailButton(QWidget):
         self._checked = False
         self._hovered = False
         self._dark = isDarkTheme()
-        self.setFixedSize(64, 52)
+        self.setFixedSize(62, 48)
         self.setCursor(Qt.PointingHandCursor)
 
     def setChecked(self, checked: bool):
@@ -290,13 +292,13 @@ class _ToolRailButton(QWidget):
         if self._icon is not None:
             ic = self._icon.icon(color=fg) if hasattr(self._icon, "icon") else self._icon
             if hasattr(ic, "paint"):
-                ic.paint(p, 22, 6, 20, 20)
+                ic.paint(p, (self.width() - 20) // 2, 5, 20, 20)
         f = p.font()
         f.setPointSize(8)
         f.setBold(self._checked)
         p.setFont(f)
         p.setPen(fg)
-        p.drawText(QRectF(0, 28, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter, self._label)
+        p.drawText(QRectF(0, 26, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter, self._label)
 
 
 class _ColorSwatchButton(QWidget):
@@ -310,6 +312,8 @@ class _ColorSwatchButton(QWidget):
         self._mixed = mixed
         self._dark = isDarkTheme()
         self.setFixedHeight(32)
+        self.setMinimumHeight(32)
+        self.setMinimumWidth(96)
         self.setCursor(Qt.PointingHandCursor)
 
     def setColorState(self, rgba, mixed: bool = False, dark: bool = False):
@@ -777,6 +781,9 @@ class DrawingViewWorkbench(QWidget):
         self._signal_counts: Dict[str, int] = {"added": 0, "removed": 0, "selection": 0, "conflict": 0, "blocked": 0}
         self._log_lines: List[str] = []
         self._pending_conflict = None
+        self._has_user_view: bool = False
+        self._initial_fit_pending: bool = True
+        self._fit_rect_width: float = 25.0
 
         # Single real Vispy editor widget & document
         self.drawingWidget = InteractiveDrawingWidget(
@@ -800,60 +807,71 @@ class DrawingViewWorkbench(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        # ---- Header bar ----
+        # ---- Header bar (horizontally scrollable on narrow Gallery viewports) ----
         self.header = QFrame(self)
-        self.header.setFixedHeight(56)
-        hl = QHBoxLayout(self.header)
-        hl.setContentsMargins(16, 0, 16, 0)
-        hl.setSpacing(8)
-        brandIcon = QLabel(self.header)
-        brandIcon.setPixmap(_make_brand_icon(24).pixmap(24, 24))
+        self.header.setFixedHeight(52)
+        hdr_outer = QHBoxLayout(self.header)
+        hdr_outer.setContentsMargins(0, 0, 0, 0)
+        hdr_outer.setSpacing(0)
+        self.headerScroll = QScrollArea(self.header)
+        self.headerScroll.setWidgetResizable(True)
+        self.headerScroll.setFrameShape(QFrame.NoFrame)
+        self.headerScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.headerScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self._headerInner = QWidget(self.headerScroll)
+        hl = QHBoxLayout(self._headerInner)
+        hl.setContentsMargins(12, 0, 12, 0)
+        hl.setSpacing(6)
+        brandIcon = QLabel(self._headerInner)
+        brandIcon.setPixmap(_make_brand_icon(22).pixmap(22, 22))
         hl.addWidget(brandIcon)
-        self.brandLabel = StrongBodyLabel("DrawingView", self.header)
-        self.docTitleLabel = CaptionLabel("一号仓库布局", self.header)
+        self.brandLabel = StrongBodyLabel("DrawingView", self._headerInner)
+        self.docTitleLabel = CaptionLabel("一号仓库布局", self._headerInner)
         hl.addWidget(self.brandLabel)
-        hl.addWidget(self._vsep(self.header))
+        hl.addWidget(self._vsep(self._headerInner))
         hl.addWidget(self.docTitleLabel)
-        hl.addWidget(self._vsep(self.header))
+        hl.addWidget(self._vsep(self._headerInner))
 
-        self.undoBtn = ToolButton(FluentIcon.RETURN, self.header)
+        self.undoBtn = ToolButton(FluentIcon.RETURN, self._headerInner)
         self.undoBtn.setToolTip("撤销 Ctrl+Z")
-        self.redoBtn = ToolButton(FluentIcon.SYNC, self.header)
+        self.redoBtn = ToolButton(FluentIcon.SYNC, self._headerInner)
         self.redoBtn.setToolTip("重做 Ctrl+Y")
-        self.resetBtn = ToolButton(FluentIcon.HISTORY, self.header)
+        self.resetBtn = ToolButton(FluentIcon.HISTORY, self._headerInner)
         self.resetBtn.setToolTip("恢复演示场景")
         hl.addWidget(self.undoBtn)
         hl.addWidget(self.redoBtn)
         hl.addWidget(self.resetBtn)
         hl.addStretch(1)
 
-        hl.addWidget(CaptionLabel("单位", self.header))
-        self.unitCombo = QComboBox(self.header)
+        hl.addWidget(CaptionLabel("单位", self._headerInner))
+        self.unitCombo = QComboBox(self._headerInner)
         self.unitCombo.addItems(["m", "mm"])
-        self.unitCombo.setFixedWidth(56)
+        self.unitCombo.setFixedWidth(52)
         hl.addWidget(self.unitCombo)
 
-        hl.addWidget(CaptionLabel("工程辅助", self.header))
-        self.engSwitch = SwitchButton(self.header)
+        hl.addWidget(CaptionLabel("工程辅助", self._headerInner))
+        self.engSwitch = SwitchButton(self._headerInner)
         self.engSwitch.setChecked(True)
         self.engSwitch.setOnText("")
         self.engSwitch.setOffText("")
         hl.addWidget(self.engSwitch)
 
-        hl.addWidget(CaptionLabel("地图标注", self.header))
-        self.agvSwitch = SwitchButton(self.header)
+        hl.addWidget(CaptionLabel("地图标注", self._headerInner))
+        self.agvSwitch = SwitchButton(self._headerInner)
         self.agvSwitch.setChecked(True)
         self.agvSwitch.setOnText("")
         self.agvSwitch.setOffText("")
         hl.addWidget(self.agvSwitch)
 
-        hl.addWidget(self._vsep(self.header))
-        self.logToggleBtn = PushButton("记录", self.header)
+        hl.addWidget(self._vsep(self._headerInner))
+        self.logToggleBtn = PushButton("记录", self._headerInner)
         self.logToggleBtn.setCheckable(True)
         self.logToggleBtn.setToolTip("显示/隐藏交互记录 (§9.2)")
         hl.addWidget(self.logToggleBtn)
-        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, "导出 SVG", self.header)
+        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, "导出 SVG", self._headerInner)
         hl.addWidget(self.exportSvgBtn)
+        self.headerScroll.setWidget(self._headerInner)
+        hdr_outer.addWidget(self.headerScroll)
         root.addWidget(self.header)
 
         # ---- Middle 3-column body ----
@@ -861,24 +879,34 @@ class DrawingViewWorkbench(QWidget):
         mid.setContentsMargins(0, 0, 0, 0)
         mid.setSpacing(0)
 
-        # Left tool rail (vertical icon + text, zero clipping)
+        # Left tool rail (vertically scrollable so icon + label never overlap on compact heights)
         self.toolRail = QFrame(self)
-        self.toolRail.setFixedWidth(78)
-        tl = QVBoxLayout(self.toolRail)
-        tl.setContentsMargins(7, 8, 7, 8)
+        self.toolRail.setFixedWidth(82)
+        tr_outer = QVBoxLayout(self.toolRail)
+        tr_outer.setContentsMargins(0, 0, 0, 0)
+        tr_outer.setSpacing(0)
+        self.toolRailScroll = QScrollArea(self.toolRail)
+        self.toolRailScroll.setWidgetResizable(True)
+        self.toolRailScroll.setFrameShape(QFrame.NoFrame)
+        self.toolRailScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.toolRailScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self._toolRailInner = QWidget(self.toolRailScroll)
+        tl = QVBoxLayout(self._toolRailInner)
+        tl.setContentsMargins(5, 6, 5, 6)
         tl.setSpacing(2)
+        tl.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
         self.toolButtons: Dict[str, _ToolRailButton] = {}
         self.agvToolWidgets: List[QWidget] = []
         for tid, label, key, _mode, icon in _TOOL_SPECS:
             if tid == "---":
-                sep = QFrame(self.toolRail)
+                sep = QFrame(self._toolRailInner)
                 sep.setFrameShape(QFrame.HLine)
                 sep.setFixedHeight(1)
                 tl.addWidget(sep)
                 if len(self.toolButtons) >= 8:
                     self.agvToolWidgets.append(sep)
                 continue
-            btn = _ToolRailButton(icon, label, self.toolRail)
+            btn = _ToolRailButton(icon, label, self._toolRailInner)
             btn.setToolTip(f"{label} ({key})")
             btn.clicked.connect(lambda t=tid: self.set_tool(t))
             tl.addWidget(btn)
@@ -886,10 +914,12 @@ class DrawingViewWorkbench(QWidget):
             if tid in ("station", "path"):
                 self.agvToolWidgets.append(btn)
         tl.addStretch(1)
-        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self.toolRail)
+        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self._toolRailInner)
         self.helpBtn.setToolTip("快捷键与操作提示")
         self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
         tl.addWidget(self.helpBtn)
+        self.toolRailScroll.setWidget(self._toolRailInner)
+        tr_outer.addWidget(self.toolRailScroll)
         mid.addWidget(self.toolRail)
 
         # Center canvas host: real InteractiveDrawingWidget + passive overlay
@@ -967,17 +997,26 @@ class DrawingViewWorkbench(QWidget):
 
         mid.addWidget(self.canvasHost, 1)
 
-        # Right panel: Properties + Layers + Object tree
+        # Right panel: Properties + Layers + Object tree (vertically scrollable to avoid squishing)
         self.sidePanel = QFrame(self)
-        self.sidePanel.setFixedWidth(304)
-        sl = QVBoxLayout(self.sidePanel)
+        self.sidePanel.setFixedWidth(308)
+        sp_outer = QVBoxLayout(self.sidePanel)
+        sp_outer.setContentsMargins(0, 0, 0, 0)
+        sp_outer.setSpacing(0)
+        self.sidePanelScroll = QScrollArea(self.sidePanel)
+        self.sidePanelScroll.setWidgetResizable(True)
+        self.sidePanelScroll.setFrameShape(QFrame.NoFrame)
+        self.sidePanelScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.sidePanelScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self._sidePanelInner = QWidget(self.sidePanelScroll)
+        sl = QVBoxLayout(self._sidePanelInner)
         sl.setContentsMargins(0, 0, 0, 0)
         sl.setSpacing(0)
 
-        self.propsSection = QFrame(self.sidePanel)
+        self.propsSection = QFrame(self._sidePanelInner)
         pl = QVBoxLayout(self.propsSection)
-        pl.setContentsMargins(14, 12, 14, 12)
-        pl.setSpacing(8)
+        pl.setContentsMargins(12, 10, 12, 10)
+        pl.setSpacing(6)
         ph = QHBoxLayout()
         ph.addWidget(StrongBodyLabel("属性", self.propsSection))
         ph.addStretch(1)
@@ -999,8 +1038,8 @@ class DrawingViewWorkbench(QWidget):
         gl = QVBoxLayout(self.geomGroup)
         gl.setContentsMargins(0, 2, 0, 0)
         gl.setSpacing(4)
-        r1 = QHBoxLayout(); self.spinX = self._make_num_spin("X", r1); self.spinY = self._make_num_spin("Y", r1); gl.addLayout(r1)
-        r2 = QHBoxLayout(); self.spinW = self._make_num_spin("宽", r2); self.spinH = self._make_num_spin("高", r2); gl.addLayout(r2)
+        r1 = QHBoxLayout(); r1.setSpacing(4); self.spinX = self._make_num_spin("X", r1); self.spinY = self._make_num_spin("Y", r1); gl.addLayout(r1)
+        r2 = QHBoxLayout(); r2.setSpacing(4); self.spinW = self._make_num_spin("宽", r2); self.spinH = self._make_num_spin("高", r2); gl.addLayout(r2)
         pl.addWidget(self.geomGroup)
 
         self.connLabel = CaptionLabel("", self.propsSection)
@@ -1012,36 +1051,42 @@ class DrawingViewWorkbench(QWidget):
         stl.setContentsMargins(0, 2, 0, 0)
         stl.setSpacing(6)
         st_row = QHBoxLayout()
-        st_row.addWidget(CaptionLabel("描边", self.styleGroup))
+        st_row.setSpacing(6)
+        st_lbl = CaptionLabel("描边", self.styleGroup)
+        st_lbl.setFixedWidth(28)
+        st_row.addWidget(st_lbl)
         self.strokeSwatch = _ColorSwatchButton(parent=self.styleGroup)
         self.strokeWidthSpin = QDoubleSpinBox(self.styleGroup)
-        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(78)
+        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(74); self.strokeWidthSpin.setMinimumHeight(28)
         st_row.addWidget(self.strokeSwatch, 1); st_row.addWidget(self.strokeWidthSpin)
         stl.addLayout(st_row)
 
         self.fillRow = QWidget(self.styleGroup)
-        fl = QHBoxLayout(self.fillRow); fl.setContentsMargins(0, 0, 0, 0)
-        fl.addWidget(CaptionLabel("填充", self.fillRow))
+        fl = QHBoxLayout(self.fillRow); fl.setContentsMargins(0, 0, 0, 0); fl.setSpacing(6)
+        fl_lbl = CaptionLabel("填充", self.fillRow)
+        fl_lbl.setFixedWidth(28)
+        fl.addWidget(fl_lbl)
         self.fillSwatch = _ColorSwatchButton(parent=self.fillRow)
         self.alphaSpin = QDoubleSpinBox(self.fillRow)
-        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setFixedWidth(70)
+        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setFixedWidth(74); self.alphaSpin.setMinimumHeight(28)
         fl.addWidget(self.fillSwatch, 1); fl.addWidget(self.alphaSpin)
         stl.addWidget(self.fillRow)
 
         self.opacitySliderRow = QWidget(self.styleGroup)
-        ol = QHBoxLayout(self.opacitySliderRow); ol.setContentsMargins(0, 0, 0, 0)
+        ol = QHBoxLayout(self.opacitySliderRow); ol.setContentsMargins(0, 0, 0, 0); ol.setSpacing(6)
         ol.addWidget(CaptionLabel("不透明度", self.opacitySliderRow))
         self.opacitySlider = QSlider(Qt.Horizontal, self.opacitySliderRow)
         self.opacitySlider.setRange(0, 100)
+        self.opacitySlider.setMinimumHeight(22)
         ol.addWidget(self.opacitySlider, 1)
         stl.addWidget(self.opacitySliderRow)
         pl.addWidget(self.styleGroup)
         sl.addWidget(self.propsSection)
 
         # Layer section
-        self.layersSection = QFrame(self.sidePanel)
+        self.layersSection = QFrame(self._sidePanelInner)
         ll = QVBoxLayout(self.layersSection)
-        ll.setContentsMargins(14, 10, 14, 10)
+        ll.setContentsMargins(12, 8, 12, 8)
         ll.setSpacing(4)
         ll.addWidget(StrongBodyLabel("图层", self.layersSection))
         self.layerRows: Dict[str, Tuple[QWidget, CaptionLabel, ToolButton, ToolButton]] = {}
@@ -1065,24 +1110,29 @@ class DrawingViewWorkbench(QWidget):
         sl.addWidget(self.layersSection)
 
         # Object list/tree (allows locating hidden/locked entities!)
-        self.objectTreeSection = QFrame(self.sidePanel)
+        self.objectTreeSection = QFrame(self._sidePanelInner)
         otl = QVBoxLayout(self.objectTreeSection)
-        otl.setContentsMargins(14, 8, 14, 10)
+        otl.setContentsMargins(12, 8, 12, 10)
         otl.setSpacing(4)
         otl.addWidget(StrongBodyLabel("对象列表", self.objectTreeSection))
         self.objectList = QListWidget(self.objectTreeSection)
+        self.objectList.setMinimumHeight(140)
         self.objectList.itemClicked.connect(self._on_object_list_clicked)
         otl.addWidget(self.objectList, 1)
         sl.addWidget(self.objectTreeSection, 1)
+        self.sidePanelScroll.setWidget(self._sidePanelInner)
+        sp_outer.addWidget(self.sidePanelScroll)
         mid.addWidget(self.sidePanel)
         root.addLayout(mid, 1)
 
         # ---- Footer status bar ----
         self.footer = QFrame(self)
-        self.footer.setFixedHeight(36)
-        ftl = QHBoxLayout(self.footer); ftl.setContentsMargins(14, 0, 14, 0); ftl.setSpacing(8)
+        self.footer.setFixedHeight(34)
+        ftl = QHBoxLayout(self.footer); ftl.setContentsMargins(12, 0, 12, 0); ftl.setSpacing(6)
         self.modeStatusLabel = StrongBodyLabel("选择", self.footer)
         self.hintStatusLabel = CaptionLabel(_TOOL_HINTS["select"], self.footer)
+        self.hintStatusLabel.setMinimumWidth(0)
+        self.hintStatusLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.xyLabel = CaptionLabel("X 0.00  Y 0.00 m", self.footer)
         self.snapBtn = PushButton("吸附", self.footer); self.snapBtn.setCheckable(True); self.snapBtn.setChecked(True)
         self.gridBtn = PushButton("网格", self.footer); self.gridBtn.setCheckable(True); self.gridBtn.setChecked(True)
@@ -1143,6 +1193,28 @@ class DrawingViewWorkbench(QWidget):
             dw.canvas.interaction_manager.setPopoverCloser(self._close_popover_if_open)
             dw.canvas.interaction_manager.snapChanged.connect(lambda _s: self.overlay.update())
             dw.canvas.interaction_manager.interactionStateChanged.connect(lambda _i: self.refresh_ui())
+            dw.canvas.interaction_manager.panDeltaRequested.connect(lambda _dx, _dy: self._mark_user_view())
+            if dw.canvas.canvas is not None and hasattr(dw.canvas.canvas, "events"):
+                try:
+                    dw.canvas.canvas.events.mouse_wheel.connect(lambda _e: self._mark_user_view())
+                except Exception:
+                    pass
+            if dw.canvas.view is not None and hasattr(dw.canvas.view, "events"):
+                try:
+                    dw.canvas.view.events.mouse_move.connect(self._on_view_mouse_move_mark_user)
+                except Exception:
+                    pass
+
+    def _mark_user_view(self):
+        self._has_user_view = True
+        self._initial_fit_pending = False
+
+    def _on_view_mouse_move_mark_user(self, event):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None or not getattr(cv.view.camera, "interactive", False):
+            return
+        if getattr(event, "is_dragging", False) or getattr(event, "button", None) is not None:
+            self._mark_user_view()
 
     def _make_num_spin(self, label: str, layout: QHBoxLayout) -> QDoubleSpinBox:
         layout.addWidget(CaptionLabel(label, self.geomGroup))
@@ -1151,6 +1223,8 @@ class DrawingViewWorkbench(QWidget):
         sp.setDecimals(2)
         sp.setSingleStep(0.1)
         sp.setSuffix(" m")
+        sp.setMinimumHeight(28)
+        sp.setMinimumWidth(78)
         layout.addWidget(sp, 1)
         return sp
 
@@ -1184,6 +1258,8 @@ class DrawingViewWorkbench(QWidget):
         # Keep only our 4 semantic layers
         for lid, lname, z, _col, readonly in _LAYER_SPECS:
             self._ensure_layer_id(lid, lname, z, locked=readonly)
+        # Contract with data layer branch: new drawing primitives land on manageable 'zones' layer
+        cv.default_drawing_layer_id = "zones"
 
         # Register calibrated floorplan basemap metadata (§7.1)
         self.drawingWidget.setBasemapCalibration(
@@ -1236,7 +1312,9 @@ class DrawingViewWorkbench(QWidget):
         cv.document.clear_history()
         self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
         cv.selection_manager.setSelection(["zone_a"])
-        self.fit_view()
+        self._has_user_view = False
+        self._initial_fit_pending = True
+        self._apply_fit_rect()
         self.overlay.update()
 
     def reset_demo_scene(self):
@@ -1331,20 +1409,89 @@ class DrawingViewWorkbench(QWidget):
         self.refresh_ui()
         self.overlay.update()
 
-    def fit_view(self):
+    def _compute_scene_bounds(self) -> Tuple[float, float, float, float]:
+        cv = self.drawingWidget.canvas
+        doc = cv.document if cv else self.document
+        min_x = math.inf
+        min_y = math.inf
+        max_x = -math.inf
+        max_y = -math.inf
+        for ent in doc.ordered_entities(include_hidden=False):
+            lyr = doc.layers.get(ent.layer_id)
+            if lyr is None or not lyr.visible:
+                continue
+            try:
+                b = np.asarray(ent.data.bounds, dtype=float)
+            except Exception:
+                continue
+            if b.shape == (2, 2) and np.all(np.isfinite(b)):
+                min_x = min(min_x, float(b[0, 0]))
+                min_y = min(min_y, float(b[0, 1]))
+                max_x = max(max_x, float(b[1, 0]))
+                max_y = max(max_y, float(b[1, 1]))
+        if not (math.isfinite(min_x) and math.isfinite(min_y) and math.isfinite(max_x) and math.isfinite(max_y)):
+            return (0.0, 0.0, 22.0, 15.05)
+        if max_x - min_x < 1e-3:
+            min_x -= 1.0; max_x += 1.0
+        if max_y - min_y < 1e-3:
+            min_y -= 1.0; max_y += 1.0
+        return (min_x, min_y, max_x, max_y)
+
+    def _apply_fit_rect(self):
         cv = self.drawingWidget.canvas
         if cv is None or cv.view is None:
             return
-        cv.view.camera.rect = (-1.5, -1.5, 25.0, 18.0)
+        min_x, min_y, max_x, max_y = self._compute_scene_bounds()
+        bw = max_x - min_x
+        bh = max_y - min_y
+        # Add generous world padding so borders, labels, and axis triad stay comfortably inside viewport
+        pad_x = max(0.8, bw * 0.06)
+        pad_y = max(0.8, bh * 0.08)
+        cx = (min_x + max_x) * 0.5
+        cy = (min_y + max_y) * 0.5
+        target_w = bw + pad_x * 2.0
+        target_h = bh + pad_y * 2.0
+
+        cw, ch = self.canvasStage.width(), self.canvasStage.height()
+        if cv.canvas is not None and cv.canvas.size and len(cv.canvas.size) == 2:
+            if cv.canvas.size[0] > 40 and cv.canvas.size[1] > 40:
+                cw, ch = int(cv.canvas.size[0]), int(cv.canvas.size[1])
+        ruler_px = 24.0 if self.flag_eng else 0.0
+        if cw > 80 and ch > 80:
+            avail_w = max(40.0, cw - ruler_px)
+            avail_h = max(40.0, ch - ruler_px)
+            # Equal x/y scale (no distortion) fitting content inside ruler-free area
+            scale = max(target_w / avail_w, target_h / avail_h)
+            rect_w = cw * scale
+            rect_h = ch * scale
+            left = cx - (avail_w * 0.5 + ruler_px) * scale
+            bottom = cy - (avail_h * 0.5) * scale
+        else:
+            rect_w = max(25.0, target_w)
+            rect_h = max(18.0, target_h)
+            left = cx - rect_w * 0.5
+            bottom = cy - rect_h * 0.5
+
+        cv.view.camera.rect = (left, bottom, rect_w, rect_h)
+        if cv.coordinate_system is not None:
+            # Prevent Vispy's first _onResize -> initialize_view() from clobbering fitted rect
+            cv.coordinate_system._initialized = True
+        self._fit_rect_width = rect_w
         if cv.canvas:
             cv.canvas.update()
         self.refresh_ui()
         self.overlay.update()
 
+    def fit_view(self, *_args):
+        self._initial_fit_pending = False
+        self._has_user_view = True
+        self._apply_fit_rect()
+
     def _zoom_by(self, factor: float):
         cv = self.drawingWidget.canvas
         if cv is None or cv.view is None:
             return
+        self._mark_user_view()
         r = cv.view.camera.rect
         cx, cy = r.left + r.width * 0.5, r.bottom + r.height * 0.5
         nw, nh = max(1.0, r.width / factor), max(1.0, r.height / factor)
@@ -1818,7 +1965,11 @@ class DrawingViewWorkbench(QWidget):
             self.noticeLabel.raise_()
 
     def eventFilter(self, obj, event):
-        if obj is self.canvasStage and event.type() == QEvent.Resize:
+        if obj is self.canvasStage and event.type() in (QEvent.Resize, QEvent.Show):
+            if self._initial_fit_pending and not self._has_user_view:
+                if self.canvasStage.width() > 60 and self.canvasStage.height() > 60:
+                    self._initial_fit_pending = False
+                    self._apply_fit_rect()
             self._position_overlays()
         return super().eventFilter(obj, event)
 
@@ -1848,7 +1999,8 @@ class DrawingViewWorkbench(QWidget):
         self.hintStatusLabel.setText(_TOOL_HINTS.get(tool, ""))
 
         if cv is not None and cv.view is not None:
-            pct = int(round((25.0 / max(1e-3, cv.view.camera.rect.width)) * 100))
+            base_w = max(1e-3, float(getattr(self, "_fit_rect_width", 25.0)))
+            pct = int(round((base_w / max(1e-3, cv.view.camera.rect.width)) * 100))
             self.zoomLabelBtn.setText(f"{pct}%")
 
         # Contextual properties
@@ -1970,8 +2122,14 @@ class DrawingViewWorkbench(QWidget):
             f"QPlainTextEdit {{ background: {pal['input_bg']}; color: {pal['ink']}; border: 1px solid {pal['border']}; border-radius: 6px; font-family: Consolas, monospace; font-size: 11px; }}"
         )
         self.header.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
+        self._headerInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
+        self.headerScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.toolRail.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-right: 1px solid {pal['border']}; }}")
+        self._toolRailInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
+        self.toolRailScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.sidePanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-left: 1px solid {pal['border']}; }}")
+        self._sidePanelInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
+        self.sidePanelScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.propsSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.layersSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.objectTreeSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border: 0; }}")
