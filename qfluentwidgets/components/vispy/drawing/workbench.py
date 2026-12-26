@@ -1338,6 +1338,7 @@ class DrawingViewWorkbench(QWidget):
         cv.document.clear_history()
         self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
         cv.selection_manager.setSelection(["zone_a"])
+        self._sync_active_handles()
         self._has_user_view = False
         self._initial_fit_pending = True
         self._apply_fit_rect()
@@ -1352,6 +1353,27 @@ class DrawingViewWorkbench(QWidget):
 
     # -------------------- actions & history --------------------
 
+    def _sync_active_handles(self):
+        """Enable temporary edit handles only for a single editable non-AGV/non-basemap geometry."""
+        cv = self.drawingWidget.canvas
+        want = False
+        if cv is not None and self.current_tool() == "select":
+            sel_ids = self.drawingWidget.getSelectedPrimitives()
+            if len(sel_ids) == 1:
+                ent = cv.document.entities.get(sel_ids[0])
+                if ent is not None and ent.layer_id != "basemap" and not ent.data.locked:
+                    lyr = cv.layer_manager.getLayer(ent.layer_id)
+                    if (
+                        lyr is not None
+                        and lyr.visible
+                        and not lyr.locked
+                        and ent.kind not in ("station", "path")
+                        and ent.data.type_name in ("rectangle", "circle", "polygon", "line", "bezier", "arc")
+                    ):
+                        want = True
+        if self.drawingWidget.getCreateHandles() != want:
+            self.drawingWidget.setCreateHandles(want)
+
     def set_tool(self, tool: str):
         if self.color_popover.is_open:
             self.color_popover.cancel()
@@ -1360,6 +1382,7 @@ class DrawingViewWorkbench(QWidget):
         self._pending_conflict = None
         self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn.hide()
+        self._sync_active_handles()
         self.refresh_ui()
 
     def current_tool(self) -> str:
@@ -1419,6 +1442,7 @@ class DrawingViewWorkbench(QWidget):
         if lyr is None:
             return
         self.drawingWidget.setLayerVisible(layer_id, not lyr.visible)
+        self._sync_active_handles()
         self.refresh_ui()
         self.overlay.update()
 
@@ -1432,6 +1456,7 @@ class DrawingViewWorkbench(QWidget):
         if lyr is None:
             return
         self.drawingWidget.setLayerLocked(layer_id, not lyr.locked)
+        self._sync_active_handles()
         self.refresh_ui()
         self.overlay.update()
 
@@ -2273,6 +2298,7 @@ class DrawingViewWorkbench(QWidget):
     # -------------------- signals, logging, overlays, theme --------------------
 
     def _on_selection_changed(self, ids: List[str]):
+        self._sync_active_handles()
         self._record_event("selection", f"选中 {len(ids)} 项: {ids}")
         self.refresh_ui()
         self.overlay.update()
