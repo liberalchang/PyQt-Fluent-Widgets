@@ -7,7 +7,7 @@ import threading
 from typing import Callable, Dict, Iterable, Optional, Tuple, Union
 
 from .errors import SceneError
-from .models import AssetFormat, SceneAsset
+from .models import AssetChunk, AssetFormat, SceneAsset
 from .options import ReadOptions
 from .readers.glb import _read_glb
 from .readers.image import _read_image
@@ -17,8 +17,61 @@ from .readers.stl import _read_stl
 
 FormatKey = Union[AssetFormat, str]
 ReaderFn = Callable[[Path, ReadOptions], SceneAsset]
-# 预留给 M15：可选分块读取器签名 (path, options, ...) -> Iterable[AssetChunk]
+# M15 可选分块读取器签名 (path, options, ...) -> Iterable[AssetChunk]
 ChunkReaderFn = Callable[..., Iterable]
+
+
+def _read_pcd_chunks(
+    path: Union[str, Path],
+    options: Optional[ReadOptions] = None,
+    *,
+    chunk_points: int = 100_000,
+    first_frame_points: int = 0,
+    job_id: str = "",
+    generation: int = 0,
+    layer_id: str = "",
+    stop_event: Optional[threading.Event] = None,
+    include_raw_indices: bool = False,
+    on_header: Optional[Callable[..., None]] = None,
+    on_file_closed: Optional[Callable[[], None]] = None,
+) -> Iterable[AssetChunk]:
+    """未压缩二进制 PCD 分块读取器适配器（延迟导入，保持 assets 层零 Qt/Vispy 依赖）"""
+    from ..streaming.pcd_stream import iter_pcd_chunks
+
+    for chunk in iter_pcd_chunks(
+        path,
+        options,
+        chunk_points=chunk_points,
+        first_frame_points=first_frame_points,
+        job_id=job_id,
+        generation=generation,
+        layer_id=layer_id,
+        stop_event=stop_event,
+        include_raw_indices=include_raw_indices,
+        on_header=on_header,
+        on_file_closed=on_file_closed,
+    ):
+        meta = chunk.meta
+        yield AssetChunk(
+            task_id=meta.job_id,
+            generation=meta.generation,
+            layer_id=meta.layer_id,
+            chunk_index=meta.chunk_index,
+            raw_index_range=(meta.raw_start, meta.raw_end),
+            payload=chunk,
+            bounds=meta.bounds.copy() if meta.bounds is not None else None,
+            attributes={
+                "attributes": tuple(meta.attributes),
+                "sample_step": meta.sample_step,
+                "raw_count": meta.raw_count,
+                "sampled_count": meta.sampled_count,
+                "lod_level": meta.lod_level,
+                "is_first_frame": meta.is_first_frame,
+                "filtered_non_finite": meta.filtered_non_finite,
+            },
+            nbytes=chunk.actual_nbytes,
+            ownership=meta.ownership.value,
+        )
 
 
 def _normalize_suffix(suffix: str) -> str:
@@ -245,7 +298,8 @@ def create_default_registry() -> AssetRegistry:
         AssetFormat.PCD,
         (".pcd",),
         _read_pcd,
-        description="PCD 点云（ASCII / Binary；binary_compressed 可选 Open3D）",
+        chunk_reader=_read_pcd_chunks,
+        description="PCD 点云（ASCII / Binary；未压缩 binary 支持分块流式；binary_compressed 可选 Open3D）",
     )
     registry.register(
         AssetFormat.GLB,

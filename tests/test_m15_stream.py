@@ -829,6 +829,66 @@ class TestM15Stream(unittest.TestCase):
         self.assertEqual(stress_q.stats()["current_chunks"], 0)
         self.assertEqual(stress_q.stats()["current_bytes"], 0)
 
+    def test_16_unified_m10_tracker_pending_count_and_single_drained(self):
+        """验证 M15 流式任务接入 M10 _LoadTracker：并发 load_file + stream 统一计数且仅排空触发一次。"""
+        stream_pcd = generate_synthetic_binary_pcd(self.tmp_dir / "unified_stream.pcd", 4_000, seed=31)
+        ascii_pcd = _write_ascii_pcd(self.tmp_dir / "unified_m10.pcd", count=12)
+
+        view = StreamingSceneView(budget=RenderBudget(chunk_points=2_000, max_queue_chunks=2))
+        drained = []
+        stream_done = []
+        m10_done = []
+        view.loadsDrained.connect(lambda: drained.append(time.monotonic()))
+        view.streamFinished.connect(lambda jid, lid, m: stream_done.append(jid))
+        view.loadFinished.connect(lambda jid, lid: m10_done.append(jid))
+
+        m10_entered = threading.Event()
+        m10_gate = threading.Event()
+        real_read = read_asset
+
+        def _gated_read(path, opts=None):
+            m10_entered.set()
+            m10_gate.wait(timeout=4.0)
+            return real_read(path, opts)
+
+        try:
+            with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=_gated_read):
+                m10_job = view.load_file(ascii_pcd)
+                self.assertTrue(m10_entered.wait(timeout=2.0))
+                ticket = view.load_pointcloud_stream(stream_pcd)
+
+                # M10 与 M15 在途任务统一计入 pending_load_count 与 get_load_handle / wait_for_path
+                self.assertEqual(view.pending_load_count(), 2)
+                h_stream = view.get_load_handle(ticket.job_id)
+                self.assertIsNotNone(h_stream)
+                self.assertEqual(h_stream.job_id, ticket.job_id)
+                self.assertEqual(len(view.get_path_load_handles(stream_pcd)), 1)
+
+                # 等待流式任务先完成：M10 任务仍在途，loadsDrained 不得提前触发
+                self.assertTrue(
+                    _pump_events_until(
+                        lambda: len(stream_done) == 1,
+                        timeout=5.0,
+                        flush_fn=lambda: view.flush_stream_pending(),
+                    )
+                )
+                self.assertTrue(view.wait_for_path(stream_pcd, timeout=2.0))
+                self.assertTrue(h_stream.is_released)
+                self.assertEqual(view.pending_load_count(), 1)
+                self.assertEqual(len(drained), 0)
+
+                # 放行 M10 任务后，loadsDrained 恰好触发一次
+                m10_gate.set()
+                self.assertTrue(view.wait_for_loads(timeout=5.0))
+                self.assertTrue(
+                    _pump_events_until(lambda: len(m10_done) == 1 and len(drained) >= 1, timeout=5.0)
+                )
+                self.assertEqual(view.pending_load_count(), 0)
+                self.assertEqual(len(drained), 1)
+        finally:
+            m10_gate.set()
+            view.shutdown()
+
 
 if __name__ == "__main__":
     unittest.main()

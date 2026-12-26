@@ -324,6 +324,8 @@ class _LoadTracker:
         self._max_recent_handles = max(0, int(max_recent_handles))
         self._inflight: Dict[str, _LoadJob] = {}
         self._inflight_handles: Dict[str, LoadTaskHandle] = {}
+        self._external_handles: Dict[str, Any] = {}
+        self._external_source_keys: Dict[str, str] = {}
         self._recent_handles: "OrderedDict[str, LoadTaskHandle]" = OrderedDict()
         self._drain_epoch = 0
         self._last_emitted_drain_epoch = -1
@@ -344,32 +346,67 @@ class _LoadTracker:
             self._inflight_handles[job.job_id] = handle
         return handle
 
+    def register_external(self, handle: Any) -> None:
+        """登记外部在途读取任务（如 M15 分块流式加载）以统一跟踪在途计数与排空状态"""
+        jid = str(handle.job_id)
+        skey = _normalize_source_key(handle.source)
+        with self._lock:
+            self._drain_epoch += 1
+            self._external_handles[jid] = handle
+            self._external_source_keys[jid] = skey
+
+    def finalize_external(self, job_id: str) -> Optional[int]:
+        """标记外部读取任务已退出并释放资源；所有在途任务归零时返回 drain_epoch"""
+        jid = str(job_id)
+        drained_epoch: Optional[int] = None
+        with self._lock:
+            handle = self._external_handles.pop(jid, None)
+            self._external_source_keys.pop(jid, None)
+            if handle is not None:
+                if self._max_recent_handles > 0:
+                    self._recent_handles[jid] = handle
+                    self._recent_handles.move_to_end(jid)
+                    while len(self._recent_handles) > self._max_recent_handles:
+                        self._recent_handles.popitem(last=False)
+                if not self._inflight and not self._external_handles:
+                    drained_epoch = self._drain_epoch
+        return drained_epoch
+
     def pending_count(self) -> int:
         with self._lock:
-            return len(self._inflight)
+            return len(self._inflight) + len(self._external_handles)
 
     def get_handle(self, job_id: str) -> Optional[LoadTaskHandle]:
         with self._lock:
             handle = self._inflight_handles.get(job_id)
             if handle is not None:
                 return handle
+            ext = self._external_handles.get(job_id)
+            if ext is not None:
+                return ext
             return self._recent_handles.get(job_id)
 
     def get_path_handles(self, path: Union[str, Path]) -> List[LoadTaskHandle]:
         key = _normalize_source_key(path)
         with self._lock:
-            return [
+            res: List[Any] = [
                 self._inflight_handles.get(jid) or LoadTaskHandle(job)
                 for jid, job in self._inflight.items()
                 if job.source_key == key
             ]
+            for jid, handle in self._external_handles.items():
+                if self._external_source_keys.get(jid) == key:
+                    res.append(handle)
+            return res
 
     def get_inflight_handles(self) -> List[LoadTaskHandle]:
         with self._lock:
-            return [
+            res: List[Any] = [
                 self._inflight_handles.get(jid) or LoadTaskHandle(job)
                 for jid, job in self._inflight.items()
             ]
+            res.extend(self._external_handles.values())
+            return res
 
     def finalize_job(
         self,
@@ -398,7 +435,7 @@ class _LoadTracker:
                     self._recent_handles.move_to_end(job.job_id)
                     while len(self._recent_handles) > self._max_recent_handles:
                         self._recent_handles.popitem(last=False)
-                if not self._inflight:
+                if not self._inflight and not self._external_handles:
                     drained_epoch = self._drain_epoch
 
         job.done_event.set()
@@ -410,6 +447,7 @@ class _LoadTracker:
             if (
                 epoch != self._drain_epoch
                 or self._inflight
+                or self._external_handles
                 or epoch <= self._last_emitted_drain_epoch
             ):
                 return False
