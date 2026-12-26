@@ -136,9 +136,14 @@ pip install -e .
 | M7 工程可视化 | `.\.venv\Scripts\python.exe -B examples\vispy\m7_scene_viewer_demo.py` | 三维查看器（图层、视角、测量、属性） |
 | M8 AI 辅助 | `.\.venv\Scripts\python.exe -B examples\widgets\ai_assistant_demo.py` | 模拟流式、工具调用、Diff、审批、引用 |
 | M9 统一 Gallery | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` | 13 个功能类别、控件级导航（兼容 53 个原始演示：17 官方 + 5 增强 + 31 二开） |
-| M14 多文档与数据工作区 | `.\.venv\Scripts\python.exe -B -m examples.workspace.m14_workspace_demo` / `examples\data_workspace\m14_data_workspace_demo.py` | 快照恢复、多文档、异步分页、筛选器与冻结列 |
-| M15 三维流式/工程/拾取 | `.\.venv\Scripts\python.exe -B examples\vispy\m15_stream_demo.py` / `m15_project_demo.py` / `m15_surface_pick_demo.py` | 分块点云、场景工程与 OBJ/XYZ/LAS、表面拾取测量 |
-| M16 AI 交互 2.0 | `.\.venv\Scripts\python.exe -B examples\widgets\m16_conversations_demo.py` | 多会话事件流、虚拟化消息列表与离线回放 |
+| M10 治理与稳定性 | `.\.venv\Scripts\python.exe -B scripts\check_resources.py` / `tests\test_m10_scene.py` | 资源一致性、干净构建、Vispy 异步取消与句柄释放；[Vispy 指南](docs/设计文档/M10Vispy异步取消与文件释放使用指南.md)、[资源与治理指南](docs/设计文档/M10资源安装与工程治理使用指南.md) |
+| M11 启动性能与缓存 | `.\.venv\Scripts\python.exe -B scripts\benchmark_gallery.py --samples 5` | 图像懒加载、`prewarmAcrylicBlur`、QSS/SVG 缓存与多进程基准；[M11 指南](docs/设计文档/M11启动性能与资源优化使用指南.md)、[优化后样本](docs/设计文档/M11优化后性能样本.json) |
+| M12 核心架构与兼容 | `.\.venv\Scripts\python.exe -B scripts\check_public_api.py --verify tests\fixtures\m12_public_api_manifest.json` / `scripts\scaffold_component.py` | `py.typed`、公开 API 清单、废弃提示与组件脚手架；[核心架构指南](docs/设计文档/M12核心架构与兼容迁移使用指南.md)、[控件模块化指南](docs/设计文档/M12数据网格与复杂控件模块化使用指南.md)、[回归与生命周期指南](docs/设计文档/M12集成回归与控件生命周期指南.md) |
+| M13 设计体系与主题设计器 | `.\.venv\Scripts\python.exe -B examples\layout\theme_designer_demo.py` | 双区主题设计器、令牌迁色、无障碍与 24 组合矩阵；[M13 指南](docs/设计文档/M13Fluent设计体系与主题设计器使用指南.md)、[原生验证记录](docs/设计文档/M13原生验证记录.md) |
+| M14 多文档与数据工作区 | `.\.venv\Scripts\python.exe -B -m examples.workspace.m14_workspace_demo` / `examples\data_workspace\m14_data_workspace_demo.py` | 快照恢复、响应式工作区、多文档、异步分页、筛选器与冻结列；[多文档与工作区指南](docs/设计文档/M14多文档与工作区使用指南.md)、[数据与表单工作区指南](docs/设计文档/M14数据与表单工作区使用指南.md) |
+| M15 三维流式/工程/拾取 | `.\.venv\Scripts\python.exe -B examples\vispy\m15_stream_demo.py` / `m15_project_demo.py` / `m15_surface_pick_demo.py` | 分块点云、场景工程与 OBJ/XYZ/LAS、表面拾取测量；[分块点云指南](docs/设计文档/M15分块点云与渲染预算使用指南.md)、[场景工程指南](docs/设计文档/M15场景工程与扩展格式使用指南.md)、[表面拾取指南](docs/设计文档/M15真实表面拾取与测量使用指南.md) |
+| M16 AI 交互 2.0 | `.\.venv\Scripts\python.exe -B examples\widgets\m16_conversations_demo.py` | 多会话事件流、虚拟化消息列表与离线回放；[M16 指南](docs/设计文档/M16AI交互组件2.0使用指南.md)、[原生验证记录](docs/设计文档/M16原生验证记录.md) |
+| M17 开发者工具与离线交付 | `.\.venv\Scripts\python.exe -B scripts\m17_devtools.py validate` / `api-diff` / `release-dry-run` | 元数据校验、API 差异报告、站点同步、脚手架与发布演练；[M17 指南](docs/设计文档/M17开发者工具与离线交付使用指南.md)、[长期支持与兼容矩阵](docs/设计文档/M17长期支持与兼容矩阵.md) |
 
 > [!NOTE]
 > 真实三维渲染需安装完整依赖（`pip install -e ".[full]"`，含 vispy；压缩 PCD 另需可选 `open3d`），图表页需 QtWebEngine（PySide6-Addons）；缺少对应依赖时 Gallery 与示例会自动降级提示，其余示例仍可正常使用。
@@ -157,6 +162,14 @@ build_docs.bat
 ```
 
 更多说明见 [`docs/README.md`](docs/README.md)。上游用法也可参考 [qfluentwidgets.com](https://qfluentwidgets.com/zh/)。
+
+M10–M17 规划、验收与追踪入口：
+
+- 设计索引与状态总览：[`docs/设计文档/M10-M17/README.md`](docs/设计文档/M10-M17/README.md)
+- 后续优化计划：[`docs/设计文档/M10-M17后续优化计划.md`](docs/设计文档/M10-M17后续优化计划.md)
+- 后续优化追踪表：[`docs/设计文档/M10-M17后续优化追踪表.md`](docs/设计文档/M10-M17后续优化追踪表.md)
+- 集成验收记录：[`docs/设计文档/M10-M17集成验收记录.md`](docs/设计文档/M10-M17集成验收记录.md)
+- 长期支持与兼容矩阵：[`docs/设计文档/M17长期支持与兼容矩阵.md`](docs/设计文档/M17长期支持与兼容矩阵.md)
 
 ## pip 打包
 
