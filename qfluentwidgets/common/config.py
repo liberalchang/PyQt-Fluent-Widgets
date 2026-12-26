@@ -285,6 +285,7 @@ class QConfig(QObject):
         self.file = Path("config/config.json")
         self._theme = Theme.LIGHT
         self._cfg = self
+        self._forwardedThemeColorCfg = None
 
     def get(self, item):
         """ get the value of config item """
@@ -368,8 +369,27 @@ class QConfig(QObject):
             config object to be initialized
         """
         if isinstance(config, QConfig):
-            self._cfg = config
-            self._cfg.themeChanged.connect(self.themeChanged)
+            prev_cfg = self._cfg
+            if prev_cfg is not config:
+                if prev_cfg is not self and prev_cfg is self._forwardedThemeColorCfg:
+                    try:
+                        prev_cfg.themeChanged.disconnect(self.themeChanged)
+                    except (RuntimeError, TypeError):
+                        pass
+                    try:
+                        prev_cfg.themeColorChanged.disconnect(self.themeColorChanged)
+                    except (RuntimeError, TypeError):
+                        pass
+                self._cfg = config
+                if config is not self:
+                    self._cfg.themeChanged.connect(self.themeChanged)
+                    self._cfg.themeColorChanged.connect(self.themeColorChanged)
+                    self._forwardedThemeColorCfg = self._cfg
+                else:
+                    self._forwardedThemeColorCfg = None
+            elif config is not self and self._forwardedThemeColorCfg is not config:
+                self._cfg.themeColorChanged.connect(self.themeColorChanged)
+                self._forwardedThemeColorCfg = self._cfg
 
         if isinstance(file, (str, Path)):
             self._cfg.file = Path(file)

@@ -1,0 +1,180 @@
+{
+  "timestamp": "2026-12-26T19:29:43.486714+08:00",
+  "environment": {
+    "platform": "windows",
+    "sysPlatform": "win32",
+    "windowsBuild": 26300,
+    "supportsMica": true,
+    "supportsAcrylic": true,
+    "systemHighContrast": {
+      "supported": true,
+      "queryOk": true,
+      "active": false,
+      "flags": 126
+    },
+    "inputDesktop": {
+      "available": false,
+      "winError": 5,
+      "reason": "OpenInputDesktop returned NULL"
+    },
+    "screens": [
+      {
+        "name": "\\\\.\\DISPLAY1",
+        "geometry": [
+          0,
+          0,
+          1707,
+          960
+        ],
+        "devicePixelRatio": 1.5,
+        "logicalDpiX": 96.0,
+        "logicalDpiY": 96.0,
+        "physicalDpiX": 126.0,
+        "physicalDpiY": 125.7
+      },
+      {
+        "name": "PHL 243i7Q",
+        "geometry": [
+          -1920,
+          104,
+          1920,
+          1080
+        ],
+        "devicePixelRatio": 1.0,
+        "logicalDpiX": 96.0,
+        "logicalDpiY": 96.0,
+        "physicalDpiX": 92.5,
+        "physicalDpiY": 92.7
+      }
+    ]
+  },
+  "checks": {
+    "dwmTitleBarSync": {
+      "status": "passed_api",
+      "darkCallOk": true,
+      "darkAttr20": {
+        "ok": true,
+        "hresult": 0,
+        "value": 1
+      },
+      "lightCallOk": true,
+      "lightAttr20": {
+        "ok": true,
+        "hresult": 0,
+        "value": 0
+      },
+      "note": "API/DWM attribute check only; visual focus/unfocus appearance requires interactive desktop."
+    },
+    "dwmMaterialBackdrop": {
+      "status": "passed_api",
+      "results": [
+        {
+          "requested": "mica",
+          "effective": "mica",
+          "appliedToWindow": true,
+          "backend": "window-effect-mica",
+          "note": "已启用原生云母 (Mica) 窗口背景（Build 26300；云母采样桌面壁纸，非下方窗口）",
+          "dwmBackdropType": {
+            "ok": true,
+            "hresult": 0,
+            "value": 2
+          }
+        },
+        {
+          "requested": "acrylic",
+          "effective": "acrylic",
+          "appliedToWindow": true,
+          "backend": "window-effect-acrylic",
+          "note": "已启用原生亚克力 (Acrylic) 毛玻璃背景（Build 26300）",
+          "dwmBackdropType": {
+            "ok": true,
+            "hresult": 0,
+            "value": 1
+          }
+        },
+        {
+          "requested": "high_contrast",
+          "effective": "high_contrast",
+          "appliedToWindow": false,
+          "backend": "high_contrast",
+          "note": "高对比度实色模式已启用（保留清晰边框与焦点环）",
+          "dwmBackdropType": {
+            "ok": true,
+            "hresult": 0,
+            "value": 1
+          }
+        },
+        {
+          "requested": "solid",
+          "effective": "solid",
+          "appliedToWindow": false,
+          "backend": "solid",
+          "note": "使用标准实色分层背景",
+          "dwmBackdropType": {
+            "ok": true,
+            "hresult": 0,
+            "value": 1
+          }
+        }
+      ],
+      "restoreBackend": "solid",
+      "visualVerification": "blocked_no_interactive_desktop_capture"
+    },
+    "highContrastTokens": {
+      "status": "passed",
+      "lightFailures": [],
+      "darkFailures": [],
+      "systemHighContrastToggle": "blocked_requires_manual_os_setting"
+    },
+    "dpiMetrics": {
+      "status": "partial",
+      "screenCount": 2,
+      "primarySnapshot": {
+        "dpr": 1.5,
+        "logicalDpiX": 96.0,
+        "logicalDpiY": 96.0,
+        "lineHeightPx": 17.27,
+        "elidedSample": "中文English混排 -123.…"
+      },
+      "observedHardwareDprs": [
+        1.0,
+        1.5
+      ],
+      "missingHardwareDprs": [
+        1.25,
+        2.0
+      ],
+      "crossMonitorLiveDrag": "blocked_requires_interactive_desktop"
+    },
+    "accessibilityBridge": {
+      "status": "partial",
+      "formInvalidAsExpected": true,
+      "fluentFormErrorExposed": {
+        "hasInterface": true,
+        "name": "设备编号，必填，错误：设备编号为必填项",
+        "description": "错误：设备编号为必填项"
+      },
+      "fluentFormCleared": {
+        "name": "设备编号，必填",
+        "description": ""
+      },
+      "specimenWarningCount": 0,
+      "narratorOrNvdaLiveSpeech": "blocked_requires_manual_screen_reader"
+    },
+    "designerResponsiveAndMotion": {
+      "status": "partial",
+      "layoutModes": {
+        "760x680": "narrow",
+        "960x700": "medium",
+        "1180x740": "wide"
+      },
+      "isolatedGlobalReducedMotionPageMs": 250,
+      "designerReducedMotionEffectivePageMs": 0,
+      "tokenSearchImeEnabled": true,
+      "tokenSearchInputMethodHints": 0,
+      "colorDialogCreated": true,
+      "manualDrawerSliderAndColorPicker": "blocked_requires_interactive_desktop",
+      "chineseImeCandidateWindow": "blocked_requires_interactive_ime"
+    }
+  }
+}

@@ -20,6 +20,13 @@ class ArrowButton(QToolButton):
         self.darkColor = QColor(255, 255, 255, 139)
         self._icon = icon
         self.opacity = 1
+        _labels = {
+            FluentIcon.CARE_UP_SOLID: "向上滚动",
+            FluentIcon.CARE_DOWN_SOLID: "向下滚动",
+            FluentIcon.CARE_LEFT_SOLID: "向左滚动",
+            FluentIcon.CARE_RIGHT_SOLID: "向右滚动",
+        }
+        self.setAccessibleName(_labels.get(icon, getattr(icon, "value", "滚动")))
 
     def setOpacity(self, opacity):
         self.opacity = opacity

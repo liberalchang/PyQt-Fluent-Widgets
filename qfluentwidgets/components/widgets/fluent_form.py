@@ -159,6 +159,7 @@ class _FormFieldRow(QWidget):
         self.control = control
         self._required = bool(spec.required)
         self._error = ""
+        self._baseAccessibleDesc = control.accessibleDescription() or ""
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -209,10 +210,12 @@ class _FormFieldRow(QWidget):
             self._errorLabel.setText(f"⚠ {self._error}")
             self._errorLabel.show()
             self._errorLabel.setAccessibleName(f"{self.spec.label}错误：{self._error}")
+            self.control.setAccessibleDescription(f"错误：{self._error}")
         else:
             self._errorLabel.clear()
             self._errorLabel.hide()
             self._errorLabel.setAccessibleName("")
+            self.control.setAccessibleDescription(self._baseAccessibleDesc)
         self._updateAccessibleName()
         # Propagate error visual border to supported M3 inputs
         if hasattr(self.control, "setValidationError") and not isinstance(self.control, (NumberBox, PathPicker)):

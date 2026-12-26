@@ -1098,7 +1098,7 @@ class CommandViewBar(CommandBar):
             y = self.moreButton.height()
         else:
             y = -13
-            menu.setShadowEffect(0, (0, 0), QColor(0, 0, 0, 0))
+            menu.setShadowEffect(0, (0, 0), QColor(Qt.transparent))
             menu.layout().setContentsMargins(12, 20, 12, 8)
 
         pos = self.moreButton.mapToGlobal(QPoint(x, y))

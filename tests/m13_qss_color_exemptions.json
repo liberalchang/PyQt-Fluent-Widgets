@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "description": "Explicit QSS color literal baseline & exemption manifest for M13 P1-5 regression guard. Prevents unregistered files or growing hardcoded color counts without altering compiled QRC parity.",
+  "totals": {
+    "files": 62,
+    "hex": 16,
+    "rgba": 433,
+    "rgb": 214,
+    "hex_or_rgba": 449,
+    "total": 663
+  },
+  "files": {
+    "qfluentwidgets/_rc/qss/dark/button.qss": {
+      "hex": 3,
+      "rgba": 25,
+      "rgb": 15,
+      "total": 43,
+      "status": "adapter_covered",
+      "coverage": "render_legacy_compat_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via render_legacy_compat_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/calendar_picker.qss": {
+      "hex": 0,
+      "rgba": 15,
+      "rgb": 3,
+      "total": 18,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/chat.qss": {
+      "hex": 0,
+      "rgba": 5,
+      "rgb": 4,
+      "total": 9,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/check_box.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 0,
+      "total": 1,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/circle_color_picker.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 0,
+      "total": 2,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/color_dialog.qss": {
+      "hex": 2,
+      "rgba": 3,
+      "rgb": 17,
+      "total": 22,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/color_palette.qss": {
+      "hex": 0,
+      "rgba": 3,
+      "rgb": 0,
+      "total": 3,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/combo_box.qss": {
+      "hex": 0,
+      "rgba": 12,
+      "rgb": 0,
+      "total": 12,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/dialog.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 14,
+      "total": 16,
+      "status": "adapter_covered",
+      "coverage": "build_surface_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_surface_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/expand_setting_card.qss": {
+      "hex": 0,
+      "rgba": 13,
+      "rgb": 1,
+      "total": 14,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/fluent_window.qss": {
+      "hex": 0,
+      "rgba": 8,
+      "rgb": 2,
+      "total": 10,
+      "status": "adapter_covered",
+      "coverage": "build_surface_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_surface_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/folder_list_dialog.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 8,
+      "total": 9,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/info_bar.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 6,
+      "total": 8,
+      "status": "adapter_covered",
+      "coverage": "build_state_feedback_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_state_feedback_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/label_line_edit.qss": {
+      "hex": 1,
+      "rgba": 2,
+      "rgb": 0,
+      "total": 3,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/line_edit.qss": {
+      "hex": 0,
+      "rgba": 12,
+      "rgb": 1,
+      "total": 13,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/menu.qss": {
+      "hex": 0,
+      "rgba": 6,
+      "rgb": 1,
+      "total": 7,
+      "status": "partial_python_migrated",
+      "coverage": "menu.py/delegates.py migrated to SemanticColor; QSS background/border retained",
+      "reason": "QSS source frozen to preserve QRC parity; menu.py/delegates.py migrated to SemanticColor; QSS background/border retained.",
+      "impact": "Menu separator/shortcut/radio/shadow follow design tokens; container fill/border still read static QSS until QRC token pipeline exists."
+    },
+    "qfluentwidgets/_rc/qss/dark/menu_bar.qss": {
+      "hex": 0,
+      "rgba": 4,
+      "rgb": 1,
+      "total": 5,
+      "status": "partial_python_migrated",
+      "coverage": "menu.py/delegates.py migrated to SemanticColor; QSS background/border retained",
+      "reason": "QSS source frozen to preserve QRC parity; menu.py/delegates.py migrated to SemanticColor; QSS background/border retained.",
+      "impact": "Menu separator/shortcut/radio/shadow follow design tokens; container fill/border still read static QSS until QRC token pipeline exists."
+    },
+    "qfluentwidgets/_rc/qss/dark/message_dialog.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 7,
+      "total": 8,
+      "status": "adapter_covered",
+      "coverage": "build_surface_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_surface_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/navigation_interface.qss": {
+      "hex": 0,
+      "rgba": 0,
+      "rgb": 3,
+      "total": 3,
+      "status": "adapter_covered",
+      "coverage": "build_navigation_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_navigation_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/pivot.qss": {
+      "hex": 0,
+      "rgba": 7,
+      "rgb": 0,
+      "total": 7,
+      "status": "adapter_covered",
+      "coverage": "build_navigation_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_navigation_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/screen_color_picker.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 0,
+      "total": 1,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/setting_card.qss": {
+      "hex": 0,
+      "rgba": 15,
+      "rgb": 2,
+      "total": 17,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/slider.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 17,
+      "total": 19,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/spin_box.qss": {
+      "hex": 0,
+      "rgba": 11,
+      "rgb": 1,
+      "total": 12,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/splitter.qss": {
+      "hex": 0,
+      "rgba": 8,
+      "rgb": 0,
+      "total": 8,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/switch_button.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 0,
+      "total": 1,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/table_view.qss": {
+      "hex": 0,
+      "rgba": 11,
+      "rgb": 2,
+      "total": 13,
+      "status": "adapter_covered",
+      "coverage": "build_data_grid_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_data_grid_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/dark/time_picker.qss": {
+      "hex": 0,
+      "rgba": 21,
+      "rgb": 3,
+      "total": 24,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/tool_panel.qss": {
+      "hex": 0,
+      "rgba": 15,
+      "rgb": 0,
+      "total": 15,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/tool_tip.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 2,
+      "total": 3,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/dark/tree_view.qss": {
+      "hex": 0,
+      "rgba": 5,
+      "rgb": 1,
+      "total": 6,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/button.qss": {
+      "hex": 3,
+      "rgba": 25,
+      "rgb": 15,
+      "total": 43,
+      "status": "adapter_covered",
+      "coverage": "render_legacy_compat_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via render_legacy_compat_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/calendar_picker.qss": {
+      "hex": 0,
+      "rgba": 15,
+      "rgb": 2,
+      "total": 17,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/chat.qss": {
+      "hex": 0,
+      "rgba": 5,
+      "rgb": 4,
+      "total": 9,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/check_box.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 0,
+      "total": 1,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/circle_color_picker.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 0,
+      "total": 2,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/color_dialog.qss": {
+      "hex": 2,
+      "rgba": 3,
+      "rgb": 16,
+      "total": 21,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/color_palette.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 0,
+      "total": 2,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/combo_box.qss": {
+      "hex": 0,
+      "rgba": 12,
+      "rgb": 0,
+      "total": 12,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/dialog.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 12,
+      "total": 14,
+      "status": "adapter_covered",
+      "coverage": "build_surface_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_surface_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/expand_setting_card.qss": {
+      "hex": 0,
+      "rgba": 13,
+      "rgb": 1,
+      "total": 14,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/fluent_window.qss": {
+      "hex": 0,
+      "rgba": 8,
+      "rgb": 2,
+      "total": 10,
+      "status": "adapter_covered",
+      "coverage": "build_surface_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_surface_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/folder_list_dialog.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 6,
+      "total": 7,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/info_bar.qss": {
+      "hex": 0,
+      "rgba": 2,
+      "rgb": 6,
+      "total": 8,
+      "status": "adapter_covered",
+      "coverage": "build_state_feedback_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_state_feedback_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/label_line_edit.qss": {
+      "hex": 1,
+      "rgba": 2,
+      "rgb": 0,
+      "total": 3,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/line_edit.qss": {
+      "hex": 0,
+      "rgba": 13,
+      "rgb": 0,
+      "total": 13,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/menu.qss": {
+      "hex": 0,
+      "rgba": 6,
+      "rgb": 2,
+      "total": 8,
+      "status": "partial_python_migrated",
+      "coverage": "menu.py/delegates.py migrated to SemanticColor; QSS background/border retained",
+      "reason": "QSS source frozen to preserve QRC parity; menu.py/delegates.py migrated to SemanticColor; QSS background/border retained.",
+      "impact": "Menu separator/shortcut/radio/shadow follow design tokens; container fill/border still read static QSS until QRC token pipeline exists."
+    },
+    "qfluentwidgets/_rc/qss/light/menu_bar.qss": {
+      "hex": 0,
+      "rgba": 4,
+      "rgb": 1,
+      "total": 5,
+      "status": "partial_python_migrated",
+      "coverage": "menu.py/delegates.py migrated to SemanticColor; QSS background/border retained",
+      "reason": "QSS source frozen to preserve QRC parity; menu.py/delegates.py migrated to SemanticColor; QSS background/border retained.",
+      "impact": "Menu separator/shortcut/radio/shadow follow design tokens; container fill/border still read static QSS until QRC token pipeline exists."
+    },
+    "qfluentwidgets/_rc/qss/light/message_dialog.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 6,
+      "total": 7,
+      "status": "adapter_covered",
+      "coverage": "build_surface_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_surface_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/navigation_interface.qss": {
+      "hex": 0,
+      "rgba": 0,
+      "rgb": 3,
+      "total": 3,
+      "status": "adapter_covered",
+      "coverage": "build_navigation_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_navigation_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/pivot.qss": {
+      "hex": 0,
+      "rgba": 7,
+      "rgb": 0,
+      "total": 7,
+      "status": "adapter_covered",
+      "coverage": "build_navigation_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_navigation_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/screen_color_picker.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 0,
+      "total": 1,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/setting_card.qss": {
+      "hex": 0,
+      "rgba": 13,
+      "rgb": 4,
+      "total": 17,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/slider.qss": {
+      "hex": 4,
+      "rgba": 6,
+      "rgb": 15,
+      "total": 25,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/spin_box.qss": {
+      "hex": 0,
+      "rgba": 13,
+      "rgb": 0,
+      "total": 13,
+      "status": "adapter_covered",
+      "coverage": "build_input_form_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_input_form_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/splitter.qss": {
+      "hex": 0,
+      "rgba": 8,
+      "rgb": 0,
+      "total": 8,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/switch_button.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 0,
+      "total": 1,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/table_view.qss": {
+      "hex": 0,
+      "rgba": 11,
+      "rgb": 2,
+      "total": 13,
+      "status": "adapter_covered",
+      "coverage": "build_data_grid_qss",
+      "reason": "QSS source frozen to preserve QRC parity (checkCompiledQssDrift); renderQss() only substitutes --ThemeColor*/--FontFamilies. Scoped semantic-token override available via build_data_grid_qss.",
+      "impact": "Default global QSS uses static neutral colors; SemanticColor overrides apply when ThemeQssAdapter is attached."
+    },
+    "qfluentwidgets/_rc/qss/light/time_picker.qss": {
+      "hex": 0,
+      "rgba": 20,
+      "rgb": 4,
+      "total": 24,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/tool_panel.qss": {
+      "hex": 0,
+      "rgba": 15,
+      "rgb": 0,
+      "total": 15,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/tool_tip.qss": {
+      "hex": 0,
+      "rgba": 1,
+      "rgb": 1,
+      "total": 2,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    },
+    "qfluentwidgets/_rc/qss/light/tree_view.qss": {
+      "hex": 0,
+      "rgba": 5,
+      "rgb": 1,
+      "total": 6,
+      "status": "exempt_legacy_qss",
+      "coverage": "none",
+      "reason": "QSS source frozen to preserve QRC parity (84 files compiled in resource.py); renderQss() only substitutes --ThemeColor*/--FontFamilies.",
+      "impact": "Neutral/overlay/picker literals do not react to custom SemanticColor overrides; still react to light/dark theme switch and ThemeColor accent variables."
+    }
+  }
+}
