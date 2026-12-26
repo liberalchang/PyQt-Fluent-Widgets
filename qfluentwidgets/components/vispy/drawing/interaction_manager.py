@@ -52,6 +52,8 @@ class InteractionMode(Enum):
     DRAW_BEZIER = auto()        # 绘制贝塞尔曲线
     DRAW_POLYGON = auto()       # 绘制多边形
     DRAW_POINT = auto()         # 绘制点
+    DRAW_STATION = auto()       # 放置站点（地图扩展）
+    DRAW_PATH = auto()          # 绘制站点路径（地图扩展）
 
     # 高级模式
     EDIT_BEZIER = auto()        # 编辑贝塞尔曲线控制点
@@ -76,21 +78,30 @@ class InteractionManager(QObject):
     """交互管理器类（状态机 + 临时手势 + 分层 Esc）。"""
 
     primitiveCreated = Signal(PrimitiveData)        # 图元创建完成
-    primitiveMoved = Signal(list, float, float)     # 提交移动 (ids, total_dx, total_dy)
+    primitiveMoved = Signal(list, float, float)     # 提交移动 (ids, total_dx, total_dy)（兼容模式下为增量并反向补偿）
     dragPreviewMoved = Signal(list, float, float)   # 拖动预览总位移 (ids, total_dx, total_dy)
     dragCancelled = Signal(list)                    # 拖动取消 (ids)
     handlePreviewUpdated = Signal(str, object)      # 手柄拖动预览 (entity_id, preview_data)
     handleCommitted = Signal(str, object)           # 手柄拖动提交 (entity_id, new_data)
+    stationRequested = Signal(float, float)         # 请求创建站点 (wx, wy)
+    pathRequested = Signal(str, str, object)        # 请求创建路径 (start_id, end_id, fixed_len_m_or_None)
+    constraintConflict = Signal(object)             # ConstraintResult
+    snapChanged = Signal(object)                    # Optional[SnapCandidate]
+    panDeltaRequested = Signal(float, float)        # 临时平移屏幕位移 (dsx, dsy)
     interactionStateChanged = Signal(dict)          # 交互状态改变
 
     def __init__(
         self,
         coordinate_system: CoordinateSystem,
         selection_manager: SelectionManager,
+        document=None,
+        extension_registry=None,
     ):
         super().__init__()
         self.coordinate_system = coordinate_system
         self.selection_manager = selection_manager
+        self.document = document
+        self.extension_registry = extension_registry
 
         self._current_mode = InteractionMode.DEFAULT
         self._default_style = StyleData()
@@ -99,6 +110,14 @@ class InteractionManager(QObject):
         self._drag_threshold_px = 4.0               # 拖动判定阈值（逻辑像素）
         self._polygon_close_px = 6.0                # 多边形首点闭合半径（逻辑像素，D10）
         self._handle_hit_px = 8.0                   # 手柄命中半径（逻辑像素）
+        self._snap_radius_px = 22.0                 # 捕捉半径（逻辑像素，对齐原型）
+        self._snap_enabled = True
+        self._ortho_enabled = False
+        self._space_pressed = False
+        self._legacy_incremental_move = False       # §8.1 旧实时增量兼容通道
+        self._fixed_length_mm: Optional[float] = None
+        self._fixed_angle_deg: Optional[float] = None
+        self._world_unit = "m"
         self._on_close_popover: Optional[Callable[[], bool]] = None
 
         self._gesture_id = 0
@@ -110,6 +129,7 @@ class InteractionManager(QObject):
         self._is_dragging = False
         self._is_box_selecting = False
         self._press_screen_pos: Optional[Tuple[float, float]] = None
+        self._last_pan_screen: Optional[Tuple[float, float]] = None
         self._drag_start_pos: Optional[Tuple[float, float]] = None
         self._last_move_pos: Optional[Tuple[float, float]] = None
         self._current_pos: Optional[Tuple[float, float]] = None
@@ -120,6 +140,12 @@ class InteractionManager(QObject):
         self._handle_orig_data: Optional[PrimitiveData] = None
         self._orig_selection: List[str] = []
         self._points: List[Tuple[float, float]] = []
+        self._path_start_station_id: Optional[str] = None
+        self._snap_candidates: List[object] = []
+        self._snap_index: int = 0
+        self._active_snap = None
+        self._last_emitted_delta: Tuple[float, float] = (0.0, 0.0)
+        self._saved_state_before_pan: str = "idle"
         self._last_click_was_double_finish = False
 
     def _begin_gesture(self, state: str) -> int:
@@ -182,6 +208,104 @@ class InteractionManager(QObject):
     def setPopoverCloser(self, fn: Optional[Callable[[], bool]]) -> None:
         self._on_close_popover = fn
 
+    def setDocumentAndExtensions(self, document, extension_registry) -> None:
+        self.document = document
+        self.extension_registry = extension_registry
+
+    def setSnapEnabled(self, enabled: bool) -> None:
+        self._snap_enabled = bool(enabled)
+        if not self._snap_enabled:
+            self._snap_candidates = []
+            self._active_snap = None
+            self.snapChanged.emit(None)
+
+    def getSnapEnabled(self) -> bool:
+        return self._snap_enabled
+
+    def setOrthoEnabled(self, enabled: bool) -> None:
+        self._ortho_enabled = bool(enabled)
+
+    def getOrthoEnabled(self) -> bool:
+        return self._ortho_enabled
+
+    def setSnapRadiusPx(self, px: float) -> None:
+        self._snap_radius_px = max(2.0, float(px))
+
+    def setSpacePressed(self, pressed: bool) -> None:
+        self._space_pressed = bool(pressed)
+        if not self._space_pressed and self._gesture_state == "temp_pan":
+            self._gesture_state = self._saved_state_before_pan
+            self._last_pan_screen = None
+
+    def setLegacyIncrementalMove(self, enabled: bool) -> None:
+        """§8.1 兼容开关：True 时拖动发送增量并按累计预览量在提交时反向补偿，不重复总量。"""
+        self._legacy_incremental_move = bool(enabled)
+
+    def setPathConstraints(self, fixed_length_mm: Optional[float] = None, fixed_angle_deg: Optional[float] = None) -> None:
+        self._fixed_length_mm = float(fixed_length_mm) if fixed_length_mm is not None else None
+        self._fixed_angle_deg = float(fixed_angle_deg) if fixed_angle_deg is not None else None
+
+    @property
+    def active_snap(self):
+        return self._active_snap
+
+    @property
+    def snap_candidates(self) -> List[object]:
+        return list(self._snap_candidates)
+
+    @property
+    def path_start_station_id(self) -> Optional[str]:
+        return self._path_start_station_id
+
+    def querySnaps(self, world_x: float, world_y: float, exclude_ids: Tuple[str, ...] = ()):
+        if not self._snap_enabled or self.extension_registry is None or self.document is None:
+            self._snap_candidates = []
+            self._active_snap = None
+            self._snap_index = 0
+            return None
+        px_to_world = max(float(self.coordinate_system.distanceScreenToWorld(1.0)), 1e-12)
+        cands = self.extension_registry.query_snaps(
+            self.document,
+            (world_x, world_y),
+            px_to_world=px_to_world,
+            radius_px=self._snap_radius_px,
+            context={"exclude_ids": exclude_ids},
+        )
+        self._snap_candidates = cands
+        self._snap_index = 0
+        self._active_snap = cands[0] if cands else None
+        self.snapChanged.emit(self._active_snap)
+        return self._active_snap
+
+    def cycleSnapCandidate(self):
+        """Tab 循环当前捕捉半径内的候选点。"""
+        if not self._snap_candidates:
+            return None
+        self._snap_index = (self._snap_index + 1) % len(self._snap_candidates)
+        self._active_snap = self._snap_candidates[self._snap_index]
+        if self._active_snap is not None:
+            self._current_pos = self._active_snap.world_pos
+        self.snapChanged.emit(self._active_snap)
+        self.interactionStateChanged.emit({"snap_cycled": True, "snap": self._active_snap})
+        return self._active_snap
+
+    def _apply_snap_and_ortho(self, world_x: float, world_y: float, origin: Optional[Tuple[float, float]] = None) -> Tuple[float, float]:
+        px, py = world_x, world_y
+        if self._snap_enabled:
+            cand = self.querySnaps(world_x, world_y)
+            if cand is not None:
+                px, py = cand.world_pos
+        if self._ortho_enabled and origin is not None:
+            from .engineering import apply_ortho_constraint
+            px, py = apply_ortho_constraint(origin, (px, py))
+        return (px, py)
+
+    def _polar_target(self, origin: Tuple[float, float]) -> Optional[Tuple[float, float]]:
+        if self._fixed_length_mm is None or self._fixed_angle_deg is None:
+            return None
+        from .engineering import parse_polar_endpoint
+        return parse_polar_endpoint(origin, self._fixed_length_mm, self._fixed_angle_deg, length_unit="mm", world_unit=self._world_unit)
+
     # ==================== 手柄查询 ====================
 
     def getActiveHandles(self) -> List[HandleRef]:
@@ -227,9 +351,11 @@ class InteractionManager(QObject):
         self._current_pos = (world_x, world_y)
         self._last_click_was_double_finish = False
 
-        if button == "middle":
+        if button == "middle" or (button == "left" and self._space_pressed):
+            self._saved_state_before_pan = self._gesture_state if self._gesture_state != "temp_pan" else self._saved_state_before_pan
             self._begin_gesture("temp_pan")
             self._press_screen_pos = (screen_x, screen_y)
+            self._last_pan_screen = (screen_x, screen_y)
             return {"handled": True, "action": "temp_pan_start"}
 
         if button != "left":
@@ -246,24 +372,39 @@ class InteractionManager(QObject):
             InteractionMode.DRAW_CIRCLE,
             InteractionMode.DRAW_ELLIPSE,
         ):
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            self._current_pos = (wx, wy)
             self._begin_gesture("draw_drag")
             self._is_dragging = True
             self._press_screen_pos = (screen_x, screen_y)
-            self._drag_start_pos = (world_x, world_y)
-            self._points = [(world_x, world_y)]
+            self._drag_start_pos = (wx, wy)
+            self._points = [(wx, wy)]
             return {"handled": True, "action": "start_draw_drag", "gesture_id": self._active_gesture_id}
 
         if self._current_mode in (InteractionMode.DRAW_LINE, InteractionMode.DRAW_BEZIER):
+            origin = self._points[-1] if self._points else None
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y, origin=origin)
+            self._current_pos = (wx, wy)
             if not self._points:
                 self._begin_gesture("draw_multi")
-            self._points.append((world_x, world_y))
+            self._points.append((wx, wy))
             return {"handled": True, "action": "add_point"}
 
         if self._current_mode == InteractionMode.DRAW_POLYGON:
-            return self._handlePolygonPress(world_x, world_y)
+            origin = self._points[-1] if self._points else None
+            return self._handlePolygonPress(world_x, world_y, origin=origin)
 
         if self._current_mode == InteractionMode.DRAW_POINT:
-            return self._createPoint(world_x, world_y)
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            return self._createPoint(wx, wy)
+
+        if self._current_mode == InteractionMode.DRAW_STATION:
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            self.stationRequested.emit(wx, wy)
+            return {"handled": True, "created": True, "type": "station", "pos": (wx, wy)}
+
+        if self._current_mode == InteractionMode.DRAW_PATH:
+            return self._handlePathPress(world_x, world_y)
 
         return {"handled": False}
 
@@ -315,6 +456,12 @@ class InteractionManager(QObject):
             return {"handled": False}
 
         if self._gesture_state == "temp_pan":
+            if self._last_pan_screen is not None:
+                dsx = screen_x - self._last_pan_screen[0]
+                dsy = screen_y - self._last_pan_screen[1]
+                self._last_pan_screen = (screen_x, screen_y)
+                if abs(dsx) > 1e-6 or abs(dsy) > 1e-6:
+                    self.panDeltaRequested.emit(dsx, dsy)
             return {"handled": True, "temp_pan": True}
 
         if self._gesture_state == "node_editing" and self._press_handle and self._handle_orig_data:
@@ -344,7 +491,14 @@ class InteractionManager(QObject):
             self._last_move_pos = (world_x, world_y)
             selected_ids = self.selection_manager.getSelectedPrimitives()
             if selected_ids and (abs(total_dx) > 1e-9 or abs(total_dy) > 1e-9):
-                self.dragPreviewMoved.emit(selected_ids, total_dx, total_dy)
+                if self._legacy_incremental_move:
+                    inc_dx = total_dx - self._last_emitted_delta[0]
+                    inc_dy = total_dy - self._last_emitted_delta[1]
+                    if abs(inc_dx) > 1e-9 or abs(inc_dy) > 1e-9:
+                        self._last_emitted_delta = (total_dx, total_dy)
+                        self.primitiveMoved.emit(selected_ids, inc_dx, inc_dy)
+                else:
+                    self.dragPreviewMoved.emit(selected_ids, total_dx, total_dy)
             return {"handled": True, "moving": True, "dx": total_dx, "dy": total_dy, "preview": True}
 
         if self._gesture_state == "box_selecting" and self._drag_start_pos:
@@ -353,11 +507,29 @@ class InteractionManager(QObject):
         if self._gesture_state == "draw_drag" and self._is_dragging:
             return {"handled": True, "preview": True}
 
+        if self._current_mode == InteractionMode.DRAW_PATH:
+            excl = (self._path_start_station_id,) if self._path_start_station_id else ()
+            if self._path_start_station_id and self._points and self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
+                try:
+                    target = self._polar_target(self._points[0])
+                    if target is not None:
+                        self._current_pos = target
+                        self.querySnaps(target[0], target[1], exclude_ids=excl)
+                        return {"handled": True, "preview": True, "polar": True}
+                except ValueError:
+                    pass
+            cand = self.querySnaps(world_x, world_y, exclude_ids=excl)
+            if cand is not None:
+                self._current_pos = cand.world_pos
+            return {"handled": True, "preview": True}
+
         if self._current_mode in (
             InteractionMode.DRAW_LINE,
             InteractionMode.DRAW_BEZIER,
             InteractionMode.DRAW_POLYGON,
         ) and self._points:
+            px, py = self._apply_snap_and_ortho(world_x, world_y, origin=self._points[-1])
+            self._current_pos = (px, py)
             return {"handled": True, "preview": True}
 
         return {"handled": False}
@@ -377,9 +549,10 @@ class InteractionManager(QObject):
         self._current_pos = (world_x, world_y)
         mods = _normalize_modifiers(modifiers) if modifiers is not None else self._press_modifiers
 
-        if button == "middle" and self._gesture_state == "temp_pan":
-            self._gesture_state = "draw_multi" if self._points else "idle"
+        if (button == "middle" or self._space_pressed) and self._gesture_state == "temp_pan":
+            self._gesture_state = self._saved_state_before_pan if self._points else "idle"
             self._press_screen_pos = None
+            self._last_pan_screen = None
             return {"handled": True, "action": "temp_pan_end"}
 
         if button != "left":
@@ -415,7 +588,15 @@ class InteractionManager(QObject):
             total_dx = world_x - self._drag_start_pos[0]
             total_dy = world_y - self._drag_start_pos[1]
             selected_ids = self.selection_manager.getSelectedPrimitives()
+            emitted_prev = self._last_emitted_delta
+            legacy_inc = self._legacy_incremental_move
             self._resetState()
+            if legacy_inc:
+                rem_dx = total_dx - emitted_prev[0]
+                rem_dy = total_dy - emitted_prev[1]
+                if selected_ids and (abs(rem_dx) > 1e-6 or abs(rem_dy) > 1e-6):
+                    self.primitiveMoved.emit(selected_ids, rem_dx, rem_dy)
+                return {"handled": True, "moved": abs(total_dx) > 1e-6 or abs(total_dy) > 1e-6, "dx": total_dx, "dy": total_dy}
             if selected_ids and (abs(total_dx) > 1e-6 or abs(total_dy) > 1e-6):
                 self.primitiveMoved.emit(selected_ids, total_dx, total_dy)
                 return {"handled": True, "moved": True, "dx": total_dx, "dy": total_dy}
@@ -567,14 +748,103 @@ class InteractionManager(QObject):
             return {"type": "bezier", "points": self._points + [self._current_pos]}
         if self._current_mode == InteractionMode.DRAW_POLYGON and self._points:
             return {"type": "polygon", "points": self._points + [self._current_pos]}
+        if self._current_mode == InteractionMode.DRAW_PATH and self._points:
+            return {
+                "type": "path",
+                "points": [self._points[0], self._current_pos],
+                "start_station_id": self._path_start_station_id,
+                "snap": self._active_snap,
+            }
         return None
 
     # ==================== 内部绘制完成 ====================
 
-    def _handlePolygonPress(self, world_x: float, world_y: float) -> dict:
-        if not self._points:
+    def _handlePathPress(self, world_x: float, world_y: float) -> dict:
+        """路径工具：优先捕捉合法站点，结合定长/定角约束校验后提交路径请求。"""
+        from .extensions import ConstraintResult
+        from .engineering import convert_length
+
+        excl = (self._path_start_station_id,) if self._path_start_station_id else ()
+        cand = self.querySnaps(world_x, world_y, exclude_ids=excl)
+
+        if self._path_start_station_id is None:
+            if cand is None or cand.source != "station" or not cand.target_entity_id:
+                return {"handled": False, "error": "请先点击合法站点作为路径起点"}
+            self._path_start_station_id = cand.target_entity_id
+            self._points = [cand.world_pos]
+            self._current_pos = cand.world_pos
             self._begin_gesture("draw_multi")
-            self._points.append((world_x, world_y))
+            self.interactionStateChanged.emit({"path_start": cand.target_entity_id, "snap": cand})
+            return {"handled": True, "action": "path_start", "start_station_id": cand.target_entity_id, "snap": cand}
+
+        # 已选起点：若已设置定长+定角，先按极坐标求候选终点再核查站点捕捉
+        fixed_len_m = (
+            convert_length(self._fixed_length_mm, "mm", self._world_unit)
+            if self._fixed_length_mm is not None
+            else None
+        )
+        end_station_id: Optional[str] = None
+        if cand is not None and cand.source == "station" and cand.target_entity_id:
+            end_station_id = cand.target_entity_id
+        elif self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
+            target = self._polar_target(self._points[0])
+            if target is not None:
+                c2 = self.querySnaps(target[0], target[1], exclude_ids=excl)
+                if c2 is not None and c2.source == "station" and c2.target_entity_id:
+                    cand = c2
+                    end_station_id = c2.target_entity_id
+
+        if not end_station_id:
+            return {"handled": False, "error": "未捕捉到合法终点站点"}
+
+        # 调用全部注册的 ConstraintProvider 进行校验
+        if self.extension_registry is not None and self.document is not None:
+            all_issues = []
+            for cp in self.extension_registry.constraints:
+                cres = cp.evaluate(
+                    self.document,
+                    {
+                        "start_station_id": self._path_start_station_id,
+                        "end_station_id": end_station_id,
+                        "origin": self._points[0],
+                        "point": cand.world_pos if cand else (world_x, world_y),
+                        "fixed_length_m": fixed_len_m,
+                        "fixed_angle_deg": self._fixed_angle_deg,
+                    },
+                )
+                if not cres.ok:
+                    all_issues.extend(cres.issues)
+            if all_issues:
+                conflict = ConstraintResult(ok=False, issues=all_issues)
+                self.constraintConflict.emit(conflict)
+                return {"handled": True, "created": False, "conflict": conflict}
+
+        start_id = self._path_start_station_id
+        self._resetState()
+        self.pathRequested.emit(start_id, end_id := end_station_id, fixed_len_m)
+        return {"handled": True, "created": True, "type": "path", "start_station_id": start_id, "end_station_id": end_id}
+
+    def confirmPathWithConstraint(self, override_length_m: Optional[float] = None) -> dict:
+        """在当前路径起点与已输入定长/定角条件下确认终点（支持 §7.3 键盘 Enter 确认）。"""
+        if self._current_mode != InteractionMode.DRAW_PATH or not self._path_start_station_id or not self._points:
+            return {"handled": False}
+        orig_len = self._fixed_length_mm
+        if override_length_m is not None:
+            self._fixed_length_mm = float(override_length_m) * 1000.0
+        try:
+            target = self._polar_target(self._points[0]) if self._fixed_length_mm is not None and self._fixed_angle_deg is not None else self._current_pos
+            if target is None:
+                return {"handled": False, "error": "缺少目标位置或定长/定角参数"}
+            sx, sy = self.coordinate_system.worldToScreen(target[0], target[1])
+            return self._handlePathPress(target[0], target[1])
+        finally:
+            self._fixed_length_mm = orig_len
+
+    def _handlePolygonPress(self, world_x: float, world_y: float, origin: Optional[Tuple[float, float]] = None) -> dict:
+        if not self._points:
+            wx, wy = self._apply_snap_and_ortho(world_x, world_y)
+            self._begin_gesture("draw_multi")
+            self._points.append((wx, wy))
             return {"handled": True, "action": "start_polygon"}
 
         start_point = self._points[0]
@@ -584,7 +854,8 @@ class InteractionManager(QObject):
         if dist <= close_tol and len(self._points) >= 3:
             return self._finishPolygon()
 
-        self._points.append((world_x, world_y))
+        wx, wy = self._apply_snap_and_ortho(world_x, world_y, origin=origin)
+        self._points.append((wx, wy))
         return {"handled": True, "action": "add_vertex"}
 
     def _createPoint(self, x: float, y: float) -> dict:

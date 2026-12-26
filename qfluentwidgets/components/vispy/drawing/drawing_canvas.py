@@ -35,6 +35,33 @@ from .document import (
     clone_primitive_snapshot, validate_primitive_data
 )
 from .geometry import translate_primitive_data
+from .extensions import ExtensionRegistry
+from .engineering import (
+    EngineeringSnapProvider,
+    EngineeringConstraintProvider,
+    EngineeringRelationProvider,
+    parse_size_input,
+)
+from .map_extension import (
+    BasemapCalibration,
+    MapSnapProvider,
+    MapConstraintProvider,
+    MapRelationProvider,
+    MapDocumentAdapter,
+    add_station as map_add_station,
+    add_path as map_add_path,
+    move_station_with_linked_paths,
+    delete_station as map_delete_station,
+    plan_basemap_replacement,
+)
+import weakref
+
+_LIVE_DRAWING_CANVASES = weakref.WeakSet()
+
+
+def active_drawing_canvas_count() -> int:
+    """Return count of currently live (non-shutdown) InteractiveDrawingCanvas instances."""
+    return sum(1 for c in list(_LIVE_DRAWING_CANVASES) if not getattr(c, '_is_shutdown', False))
 
 
 class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
@@ -53,6 +80,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
     primitiveRemoved = Signal(str)
     primitiveUpdated = Signal(str)
     changeSetCommitted = Signal(object)  # ChangeSet
+    constraintConflict = Signal(object)  # ConstraintResult
+    deleteBlocked = Signal(object)       # List[ValidationIssue]
 
     def __init__(self, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Canvas
@@ -77,10 +106,23 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if not VISPY_AVAILABLE:
             return
             
-        # 创建核心文档、会话与渲染缓存
+        # 创建核心文档、会话、渲染缓存与扩展注册表
         self.document = DrawingDocument()
         self.session = EditorSession(initial_tool="pan")
         self.view_cache = ViewCache()
+        self.extensions = ExtensionRegistry()
+        self._eng_snap = EngineeringSnapProvider(grid_spacing=grid_spacing)
+        self._eng_constraint = EngineeringConstraintProvider()
+        self._eng_relation = EngineeringRelationProvider()
+        self._map_snap = MapSnapProvider()
+        self._map_constraint = MapConstraintProvider()
+        self._map_relation = MapRelationProvider()
+        self._map_adapter = MapDocumentAdapter()
+        self._eng_enabled = True
+        self._map_enabled = True
+        self._basemap_calibration: Optional[BasemapCalibration] = None
+        self._sync_extensions()
+        _LIVE_DRAWING_CANVASES.add(self)
 
         # 创建管理器
         self.coordinate_system = CoordinateSystem(
@@ -100,7 +142,9 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         )
         self.interaction_manager = InteractionManager(
             self.coordinate_system,
-            self.selection_manager
+            self.selection_manager,
+            document=self.document,
+            extension_registry=self.extensions,
         )
         
         # 连接交互信号
@@ -110,12 +154,17 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.interaction_manager.dragCancelled.connect(self._onDragCancelled)
         self.interaction_manager.handlePreviewUpdated.connect(self._onHandlePreviewUpdated)
         self.interaction_manager.handleCommitted.connect(self._onHandleCommitted)
+        self.interaction_manager.stationRequested.connect(self._onStationRequested)
+        self.interaction_manager.pathRequested.connect(self._onPathRequested)
+        self.interaction_manager.constraintConflict.connect(self.constraintConflict.emit)
+        self.interaction_manager.panDeltaRequested.connect(self._onPanDeltaRequested)
         self.interaction_manager.interactionStateChanged.connect(self._onInteractionStateChanged)
         self.selection_manager.selectionChanged.connect(lambda _: self._updateHandleOverlay())
         self.document.changeCommitted.connect(self._onDocumentChangeCommitted)
         self._drag_preview_snapshots = {}
         self._preview_active = False
         self._handle_overlay_visual = None
+        self._is_shutdown = False
         
         # 启用鼠标追踪，确保移动事件在未按键时也能触发（用于预览）
         if self.native_widget:
@@ -355,13 +404,122 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         """移除图元（统一提交链路，触发一次 primitiveRemoved）"""
         return self.removePrimitives([primitive_id], record_history=record_history) > 0
 
-    def removePrimitives(self, primitive_ids: List[str], record_history: bool = True) -> int:
-        """批量移除图元（一次删除一步历史）"""
+    def _sync_extensions(self) -> None:
+        self.extensions.snaps.clear()
+        self.extensions.constraints.clear()
+        self.extensions.relations.clear()
+        self.extensions.adapters.clear()
+        if self._map_enabled:
+            self.extensions.register_snap(self._map_snap)
+            self.extensions.register_constraint(self._map_constraint)
+            self.extensions.register_relation(self._map_relation)
+            self.extensions.register_adapter(self._map_adapter)
+        if self._eng_enabled:
+            self.extensions.register_snap(self._eng_snap)
+            self.extensions.register_constraint(self._eng_constraint)
+            self.extensions.register_relation(self._eng_relation)
+
+    def setEngineeringEnabled(self, enabled: bool) -> None:
+        self._eng_enabled = bool(enabled)
+        self._sync_extensions()
+
+    def setMapEnabled(self, enabled: bool) -> None:
+        self._map_enabled = bool(enabled)
+        self._sync_extensions()
+
+    def setBasemapCalibration(self, calibration: Optional[BasemapCalibration]) -> None:
+        self._basemap_calibration = calibration
+        if calibration is not None:
+            self.document.metadata["basemapCalibration"] = calibration.to_dict()
+        else:
+            self.document.metadata.pop("basemapCalibration", None)
+
+    def getBasemapCalibration(self) -> Optional[BasemapCalibration]:
+        return self._basemap_calibration
+
+    def planBasemapReplacement(self, new_cal: BasemapCalibration, check_pixels=((0, 0), (10, 10))) -> dict:
+        if self._basemap_calibration is None:
+            raise ValueError("当前文档未设置底图配准元数据")
+        return plan_basemap_replacement(self._basemap_calibration, new_cal, check_pixels=check_pixels)
+
+    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
+        import uuid
+        sid = station_id or f"st_{uuid.uuid4().hex[:6]}"
+        st_name = name or sid
+        if self.layer_manager.getLayer(layer_id) is None:
+            lyr = self.layer_manager.addLayer("站点", zorder=3)
+            self.layer_manager.layers.pop(lyr.id, None)
+            if lyr.id in self.layer_manager._order:
+                self.layer_manager._order.remove(lyr.id)
+            lyr.id = layer_id
+            self.layer_manager.layers[layer_id] = lyr
+            self.layer_manager._order.append(layer_id)
+            self.layer_manager._sortLayers()
+        map_add_station(self.document, sid, st_name, float(x), float(y), yaw_deg=yaw_deg, layer_id=layer_id)
+        ent = self.document.entities[sid]
+        data_copy = clone_primitive_snapshot(ent.data)
+        vis = self._createVisual(data_copy)
+        prim = Primitive(id=sid, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=layer_id)
+        self.layer_manager.addPrimitive(prim, layer_id)
+        self.view_cache.put(sid, vis, ent.geom_revision, ent.style_revision)
+        self.selection_manager.invalidateSpatialIndex()
+        self.selection_manager.selectPrimitive(sid, append=False)
+        if self.canvas:
+            self.canvas.update()
+        self.primitiveAdded.emit(sid)
+        return sid
+
+    def addPath(
+        self,
+        start_station_id: str,
+        end_station_id: str,
+        path_id: str = None,
+        layer_id: str = "paths",
+        direction: str = "forward",
+        persistent_fixed_length_m: float = None,
+    ) -> str:
+        if self.layer_manager.getLayer(layer_id) is None:
+            lyr = self.layer_manager.addLayer("路径", zorder=2)
+            self.layer_manager.layers.pop(lyr.id, None)
+            if lyr.id in self.layer_manager._order:
+                self.layer_manager._order.remove(lyr.id)
+            lyr.id = layer_id
+            self.layer_manager.layers[layer_id] = lyr
+            self.layer_manager._order.append(layer_id)
+            self.layer_manager._sortLayers()
+        pid = map_add_path(
+            self.document,
+            start_station_id,
+            end_station_id,
+            path_id=path_id,
+            layer_id=layer_id,
+            direction=direction,
+            persistent_fixed_length_m=persistent_fixed_length_m,
+        )
+        ent = self.document.entities[pid]
+        data_copy = clone_primitive_snapshot(ent.data)
+        vis = self._createVisual(data_copy)
+        prim = Primitive(id=pid, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=layer_id)
+        self.layer_manager.addPrimitive(prim, layer_id)
+        self.view_cache.put(pid, vis, ent.geom_revision, ent.style_revision)
+        self.selection_manager.invalidateSpatialIndex()
+        self.selection_manager.selectPrimitive(pid, append=False)
+        if self.canvas:
+            self.canvas.update()
+        self.primitiveAdded.emit(pid)
+        return pid
+
+    def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
+        w, h = parse_size_input(width_text, height_text, default_unit=default_unit, target_unit=self.document.unit)
+        data = RectangleData(pos=(float(pos[0]), float(pos[1])), size=(w, h), style=self.getDefaultStyle())
+        return self.addPrimitive(data, layer_id=layer_id)
+
+    def removePrimitives(self, primitive_ids: List[str], record_history: bool = True, cascade: bool = False) -> int:
+        """批量移除图元（一次删除一步历史；若站点被路径引用且 cascade=False 则阻止并发出 deleteBlocked）。"""
         valid_ids = [pid for pid in dict.fromkeys(primitive_ids) if self.layer_manager.getPrimitive(pid) is not None]
         if not valid_ids:
             return 0
 
-        # 检查图层锁
         editable_ids = []
         for pid in valid_ids:
             prim = self.layer_manager.getPrimitive(pid)
@@ -371,6 +529,21 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if not editable_ids:
             return 0
 
+        # 扩展依赖校验（如删除被路径引用的站点）
+        issues = self.extensions.validate_delete(self.document, editable_ids)
+        if issues and not cascade:
+            self.deleteBlocked.emit(issues)
+            return 0
+
+        # cascade=True 时把关联路径一并加入同一撤销事务
+        if issues and cascade:
+            extra = []
+            for iss in issues:
+                for eid in iss.entity_ids:
+                    if eid not in editable_ids and self.layer_manager.getPrimitive(eid) is not None:
+                        extra.append(eid)
+            editable_ids.extend(extra)
+
         if record_history:
             op = self.document.make_remove_operation(editable_ids, label=f"删除 {len(editable_ids)} 个对象")
             self.document.commit(op, source="user")
@@ -379,15 +552,10 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                 self.document._pop_entity(pid)
             self.document.revision += 1
 
-        # 一次性更新选择集（避免多次 selectionChanged）
         if hasattr(self, 'selection_manager'):
             remaining = [pid for pid in self.selection_manager.getSelectedPrimitives() if pid not in editable_ids]
             if len(remaining) != len(self.selection_manager.getSelectedPrimitives()):
-                if hasattr(self.selection_manager, 'setSelection'):
-                    self.selection_manager.setSelection(remaining)
-                else:
-                    for pid in editable_ids:
-                        self.selection_manager.deselectPrimitive(pid)
+                self.selection_manager.setSelection(remaining)
 
         for pid in editable_ids:
             prim = self.layer_manager.removePrimitive(pid)
@@ -476,14 +644,15 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         return self.layer_manager.getAllPrimitives(include_hidden=include_hidden)
 
     def clearAll(self) -> None:
-        """清空所有图元（包含隐藏图层中的对象）"""
+        """清空所有图元（包含隐藏图层中的对象，并按 §8.1 对每个移除 ID 发一次 primitiveRemoved）。"""
+        removed_ids = []
         for primitive in self.layer_manager.getAllPrimitives(include_hidden=True):
+            removed_ids.append(primitive.id)
             if primitive.visual:
                 primitive.visual.destroy()
 
         self.view_cache.clear()
         self.layer_manager.clear()
-        # Reset document layers & entities cleanly
         self.document.entities.clear()
         self.document.relations.clear()
         self.document.layers.clear()
@@ -496,6 +665,9 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.selection_manager.clearSelection()
         self.selection_manager.invalidateSpatialIndex()
         self._clearHandleOverlay()
+
+        for pid in removed_ids:
+            self.primitiveRemoved.emit(pid)
 
         if self.canvas:
             self.canvas.update()
@@ -519,11 +691,12 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         
         try:
             if isinstance(data, PointData):
+                sz_px = max(float(style.pointSize), float(data.radius) * 2.0)
                 return MarkersEntry(
                     self.view, visual_id,
                     pos=np.array([[data.x, data.y]], dtype=np.float32),
-                    colors=style.fillColor,  # 使用填充颜色作为点的主颜色
-                    sizes=[data.radius * 2],  # MarkersEntry使用直径
+                    colors=style.fillColor,
+                    sizes=[sz_px],
                     symbol='disc',
                     edge_color=style.borderColor if style.showBorder else None,
                     edge_width=style.borderWidth if style.showBorder else 0.0
@@ -813,6 +986,13 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                         width=1.0,
                         parent=self.view.scene
                     )
+                elif preview_type == 'path':
+                    self._preview_visual = visuals.Line(
+                        pos=np.zeros((0, 2), dtype=np.float32),
+                        color=(0.07, 0.42, 0.95, 0.9),
+                        width=2.5,
+                        parent=self.view.scene
+                    )
                 elif preview_type == 'rectangle':
                     # 使用Line绘制矩形边框作为预览
                     self._preview_visual = visuals.Line(
@@ -867,7 +1047,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                     )
 
             # 更新数据
-            if preview_type == 'line':
+            if preview_type in ('line', 'path'):
                 points = np.array(preview_data['points'], dtype=np.float32)
                 self._preview_visual.set_data(pos=points)
                 
@@ -1035,11 +1215,70 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if self.canvas:
             self.canvas.update()
 
+    def _onStationRequested(self, wx: float, wy: float) -> None:
+        try:
+            self.addStation(wx, wy)
+        except Exception as e:
+            print(f"添加站点失败: {e}")
+
+    def _onPathRequested(self, start_id: str, end_id: str, fixed_len_m) -> None:
+        try:
+            self.addPath(start_id, end_id)
+        except Exception as e:
+            from .extensions import ConstraintResult, ValidationIssue
+            self.constraintConflict.emit(ConstraintResult(ok=False, issues=[ValidationIssue("error", "PATH_ERROR", str(e))]))
+
+    def _onPanDeltaRequested(self, dsx: float, dsy: float) -> None:
+        """空格或中键临时平移：平移相机 rect，保留当前多点草稿。"""
+        if not self.view or not hasattr(self.view, 'camera') or not hasattr(self.view.camera, 'rect'):
+            return
+        dx_w = self.coordinate_system.distanceScreenToWorld(dsx)
+        dy_w = self.coordinate_system.distanceScreenToWorld(dsy)
+        r = self.view.camera.rect
+        self.view.camera.rect = (r.left - dx_w, r.bottom + dy_w, r.width, r.height)
+        if self.canvas:
+            self.canvas.update()
+
     def _onPrimitiveMoved(self, primitive_ids: List[str], dx: float, dy: float):
-        """提交移动：基于总位移一次性更新文档模型、Visual 与撤销栈。"""
+        """提交移动：基于总位移一次性更新文档模型（含绑定站点联动路径）、Visual 与撤销栈。"""
         if abs(dx) <= 1e-12 and abs(dy) <= 1e-12:
             self._drag_preview_snapshots.clear()
             return
+        # 若包含绑定站点，走联动路径更新（一步撤销，持续定长冲突则拒绝提交）
+        station_ids = [
+            pid for pid in primitive_ids
+            if pid in self.document.entities and self.document.entities[pid].kind == "station"
+        ]
+        if station_ids:
+            for sid in station_ids:
+                base = self._drag_preview_snapshots.get(sid) or self.document.entities[sid].data
+                try:
+                    cs = move_station_with_linked_paths(self.document, sid, float(base.x) + dx, float(base.y) + dy)
+                except ValueError as exc:
+                    from .extensions import ConstraintResult, ValidationIssue
+                    self._onDragCancelled(primitive_ids)
+                    self.constraintConflict.emit(
+                        ConstraintResult(ok=False, issues=[ValidationIssue("error", "PERSISTENT_LENGTH_CONFLICT", str(exc))])
+                    )
+                    return
+                for eid in cs.updated:
+                    ent = self.document.entities.get(eid)
+                    prim = self.layer_manager.getPrimitive(eid)
+                    if ent and prim:
+                        prim.data = clone_primitive_snapshot(ent.data)
+                        self._sync_visual_from_data(prim)
+                        self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
+            remaining = [pid for pid in primitive_ids if pid not in station_ids]
+            if not remaining:
+                self._drag_preview_snapshots.clear()
+                self.selection_manager.invalidateSpatialIndex()
+                self.selection_manager.updateHighlights()
+                self._updateHandleOverlay()
+                if self.canvas:
+                    self.canvas.update()
+                return
+            primitive_ids = remaining
+
         updates = {}
         for primitive_id in primitive_ids:
             primitive = self.layer_manager.getPrimitive(primitive_id)
@@ -1191,6 +1430,26 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         try:
             if hasattr(self, 'view_cache') and self.view_cache:
                 self.view_cache.clear()
+        except Exception:
+            pass
+        # 断开事件连接，确保 shutdown 后不再触发已销毁对象
+        try:
+            if self.view:
+                self.view.events.mouse_press.disconnect(self._onMousePress)
+                self.view.events.mouse_move.disconnect(self._onMouseMove)
+                self.view.events.mouse_release.disconnect(self._onMouseRelease)
+                self.view.events.mouse_wheel.disconnect(self._onMouseWheel)
+        except Exception:
+            pass
+        try:
+            if self.canvas:
+                self.canvas.events.mouse_double_click.disconnect(self._onMouseDoubleClick)
+                self.canvas.events.mouse_move.disconnect(self._onCanvasMouseMove)
+                self.canvas.events.resize.disconnect(self._onResize)
+        except Exception:
+            pass
+        try:
+            _LIVE_DRAWING_CANVASES.discard(self)
         except Exception:
             pass
         try:

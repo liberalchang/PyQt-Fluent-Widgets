@@ -21,7 +21,16 @@ except ImportError:
 
 from .layer_manager import LayerManager, Primitive
 from .coordinate_system import CoordinateSystem
-from .data_models import PointData
+from .data_models import (
+    ArcData,
+    BezierData,
+    CircleData,
+    LineData,
+    MarkersData,
+    PointData,
+    PolygonData,
+    RectangleData,
+)
 from .geometry import (
     box_test_primitive,
     hit_test_primitive,
@@ -57,8 +66,8 @@ class SelectionManager(QObject):
         self._cycle_candidates: List[str] = []
         self._cycle_index: int = 0
 
-        # 按图层的 NumPy bbox 粗筛缓存: layer_id -> (ids, mins_xy, maxs_xy, prims)
-        self._bbox_cache: Dict[str, Tuple[List[str], np.ndarray, np.ndarray, List[Primitive]]] = {}
+        # 按图层的 NumPy bbox 粗筛缓存: layer_id -> (ids, mins_xy, maxs_xy, extra_px, prims)
+        self._bbox_cache: Dict[str, Tuple[List[str], np.ndarray, np.ndarray, np.ndarray, List[Primitive]]] = {}
         self._bbox_cache_dirty: bool = True
 
     def invalidateSpatialIndex(self) -> None:
@@ -67,12 +76,33 @@ class SelectionManager(QObject):
         self._cycle_anchor = None
         self._cycle_candidates.clear()
 
-    def _rebuild_layer_index(self, layer) -> Tuple[List[str], np.ndarray, np.ndarray, List[Primitive]]:
+    @staticmethod
+    def _primitive_extra_px(prim: Primitive) -> float:
+        """返回图元在世界 bbox 之外还需按屏幕逻辑像素扩展的半径（避免大点/大 marker/粗线漏检）。"""
+        d = prim.data
+        st = getattr(d, "style", None)
+        if isinstance(d, PointData):
+            ps = float(st.pointSize) * 0.5 if st is not None else 0.0
+            return max(ps, float(d.radius))
+        if isinstance(d, MarkersData):
+            sizes = d.sizes
+            if np.isscalar(sizes):
+                return max(0.0, float(sizes) * 0.5)
+            arr = np.asarray(sizes, dtype=np.float64)
+            return max(0.0, float(np.max(arr)) * 0.5) if len(arr) else 0.0
+        if isinstance(d, (LineData, BezierData, ArcData)):
+            return max(0.0, float(st.lineWidth) * 0.5) if st is not None else 0.0
+        if isinstance(d, (RectangleData, CircleData, PolygonData)):
+            return max(0.0, float(st.borderWidth) * 0.5) if st is not None else 0.0
+        return 0.0
+
+    def _rebuild_layer_index(self, layer) -> Tuple[List[str], np.ndarray, np.ndarray, np.ndarray, List[Primitive]]:
         prims = layer.getAllPrimitives()
         ids: List[str] = []
         kept: List[Primitive] = []
         mins: List[Tuple[float, float]] = []
         maxs: List[Tuple[float, float]] = []
+        extra_px: List[float] = []
         for p in prims:
             b = primitive_world_bbox(p.data)
             if b is None:
@@ -81,22 +111,25 @@ class SelectionManager(QObject):
             kept.append(p)
             mins.append((b[0], b[1]))
             maxs.append((b[2], b[3]))
+            extra_px.append(self._primitive_extra_px(p))
         if not ids:
             empty = np.zeros((0, 2), dtype=np.float64)
-            return ([], empty, empty, [])
+            empty1 = np.zeros((0,), dtype=np.float64)
+            return ([], empty, empty, empty1, [])
         return (
             ids,
             np.asarray(mins, dtype=np.float64),
             np.asarray(maxs, dtype=np.float64),
+            np.asarray(extra_px, dtype=np.float64),
             kept,
         )
 
-    def _get_layer_index(self, layer) -> Tuple[List[str], np.ndarray, np.ndarray, List[Primitive]]:
+    def _get_layer_index(self, layer) -> Tuple[List[str], np.ndarray, np.ndarray, np.ndarray, List[Primitive]]:
         if self._bbox_cache_dirty:
             self._bbox_cache.clear()
             self._bbox_cache_dirty = False
         cached = self._bbox_cache.get(layer.id)
-        if cached is not None and len(cached[3]) == len(layer):
+        if cached is not None and len(cached[4]) == len(layer):
             return cached
         built = self._rebuild_layer_index(layer)
         self._bbox_cache[layer.id] = built
@@ -226,11 +259,11 @@ class SelectionManager(QObject):
         for layer in reversed(layers):
             if not layer.visible or layer.locked:
                 continue
-            ids, mins, maxs, prims = self._get_layer_index(layer)
+            ids, mins, maxs, extra_px, prims = self._get_layer_index(layer)
             if not ids:
                 continue
-            # 向量化 bbox + 容差粗筛（对点图元放大点径容差）
-            pad = threshold
+            # 向量化 bbox + 每个实体自身可视半径/半线宽 + 选择容差粗筛（修复大点/大 marker 漏检）
+            pad = np.maximum(threshold, extra_px * px_to_world)
             mask = (
                 (mins[:, 0] - pad <= world_x)
                 & (maxs[:, 0] + pad >= world_x)
@@ -248,7 +281,6 @@ class SelectionManager(QObject):
                 if hit_test_primitive(prim.data, world_x, world_y, threshold, px_to_world=px_to_world):
                     hits.append(prim.id)
 
-        # 同时检查半径大于普通容差的点/标记（不在上述 pad 范围内的极小概率情况）
         return hits
 
     def pickPrimitive(self, world_x: float, world_y: float) -> Optional[str]:
@@ -313,15 +345,16 @@ class SelectionManager(QObject):
         for layer in self.layer_manager.getAllLayers():
             if not layer.visible or layer.locked:
                 continue
-            ids, mins, maxs, prims = self._get_layer_index(layer)
+            ids, mins, maxs, extra_px, prims = self._get_layer_index(layer)
             if not ids:
                 continue
-            # bbox 粗筛
+            # bbox 粗筛（考虑可视化点径/半线宽）
+            pad_w = extra_px * self._px_to_world()
             mask = (
-                (maxs[:, 0] >= box[0])
-                & (mins[:, 0] <= box[2])
-                & (maxs[:, 1] >= box[1])
-                & (mins[:, 1] <= box[3])
+                (maxs[:, 0] + pad_w >= box[0])
+                & (mins[:, 0] - pad_w <= box[2])
+                & (maxs[:, 1] + pad_w >= box[1])
+                & (mins[:, 1] - pad_w <= box[3])
             )
             for idx in np.nonzero(mask)[0]:
                 prim = prims[int(idx)]

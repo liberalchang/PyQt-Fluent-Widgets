@@ -45,6 +45,8 @@ class InteractiveDrawingWidget(QWidget):
     interactionModeChanged = Signal(InteractionMode)  # 交互模式改变
     primitiveMoved = Signal(list, float, float)     # 图元移动 (ids, dx, dy)
     changeSetCommitted = Signal(object)             # 统一提交变更集 (ChangeSet)
+    constraintConflict = Signal(object)             # 约束/业务冲突 (ConstraintResult)
+    deleteBlocked = Signal(object)                  # 删除被引用阻止 (List[ValidationIssue])
     
     def __init__(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Widget
@@ -92,6 +94,8 @@ class InteractiveDrawingWidget(QWidget):
         self.canvas.primitiveAdded.connect(self.primitiveAdded.emit)
         self.canvas.primitiveRemoved.connect(self.primitiveRemoved.emit)
         self.canvas.changeSetCommitted.connect(self.changeSetCommitted.emit)
+        self.canvas.constraintConflict.connect(self.constraintConflict.emit)
+        self.canvas.deleteBlocked.connect(self.deleteBlocked.emit)
         self.canvas.interaction_manager.primitiveMoved.connect(self._onPrimitiveMoved)
         self.canvas.mouseMoved.connect(self._onMouseMoved)
         
@@ -109,10 +113,21 @@ class InteractiveDrawingWidget(QWidget):
                 if im.isBusy():
                     im.cancelCurrentOperation()
                 return False
+            if event.type() == QEvent.KeyRelease:
+                if event.key() == Qt.Key_Space and not event.isAutoRepeat():
+                    im.setSpacePressed(False)
+                    return True
             if event.type() == QEvent.KeyPress:
                 key = event.key()
                 mods = event.modifiers()
-                if key == Qt.Key_Delete:
+                if key == Qt.Key_Space and not event.isAutoRepeat():
+                    im.setSpacePressed(True)
+                    return True
+                elif key == Qt.Key_Tab:
+                    if im.cycleSnapCandidate() is not None:
+                        self.canvas._updatePreview()
+                        return True
+                elif key == Qt.Key_Delete:
                     if not im.isBusy():
                         selected_ids = self.canvas.selection_manager.getSelectedPrimitives()
                         if selected_ids:
@@ -123,9 +138,10 @@ class InteractiveDrawingWidget(QWidget):
                         self.canvas._updatePreview()
                         return True
                 elif key in (Qt.Key_Return, Qt.Key_Enter):
-                    res = im.handleEnter()
+                    res = im.confirmPathWithConstraint() if im.getMode() == InteractionMode.DRAW_PATH else im.handleEnter()
                     if res.get('handled'):
-                        self.canvas._clearPreview()
+                        if res.get('created'):
+                            self.canvas._clearPreview()
                         return True
                 elif key == Qt.Key_Z and (mods & Qt.ControlModifier):
                     # 多点绘制中 Ctrl+Z 优先撤回草稿点；拖动中禁用撤销（Esc 取消）
@@ -436,11 +452,59 @@ class InteractiveDrawingWidget(QWidget):
             return False
         return self.canvas.removePrimitive(primitive_id)
 
-    def removePrimitives(self, primitive_ids: List[str]) -> int:
-        """批量移除图元（一次删除一步历史）"""
+    def removePrimitives(self, primitive_ids: List[str], cascade: bool = False) -> int:
+        """批量移除图元（一次删除一步历史；站点被引用时默认阻止，cascade=True 级联删除）。"""
         if not self.canvas:
             return 0
-        return self.canvas.removePrimitives(primitive_ids)
+        return self.canvas.removePrimitives(primitive_ids, cascade=cascade)
+
+    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
+        return self.canvas.addStation(x, y, name=name, station_id=station_id, layer_id=layer_id, yaw_deg=yaw_deg) if self.canvas else ""
+
+    def addPath(self, start_station_id: str, end_station_id: str, path_id: str = None, layer_id: str = "paths", direction: str = "forward", persistent_fixed_length_m: float = None) -> str:
+        return self.canvas.addPath(start_station_id, end_station_id, path_id=path_id, layer_id=layer_id, direction=direction, persistent_fixed_length_m=persistent_fixed_length_m) if self.canvas else ""
+
+    def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
+        return self.canvas.createRectangleWithSize(pos, width_text, height_text, default_unit=default_unit, layer_id=layer_id) if self.canvas else ""
+
+    def setEngineeringEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.setEngineeringEnabled(enabled)
+
+    def setMapEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.setMapEnabled(enabled)
+
+    def setSnapEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setSnapEnabled(enabled)
+
+    def setOrthoEnabled(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setOrthoEnabled(enabled)
+
+    def setLegacyIncrementalMove(self, enabled: bool) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setLegacyIncrementalMove(enabled)
+
+    def setBasemapCalibration(self, calibration) -> None:
+        if self.canvas:
+            self.canvas.setBasemapCalibration(calibration)
+
+    def planBasemapReplacement(self, new_cal, check_pixels=((0, 0), (10, 10))) -> dict:
+        if not self.canvas:
+            raise ValueError("画布不可用")
+        return self.canvas.planBasemapReplacement(new_cal, check_pixels=check_pixels)
+
+    def setPathConstraints(self, fixed_length_mm: Optional[float] = None, fixed_angle_deg: Optional[float] = None) -> None:
+        if self.canvas:
+            self.canvas.interaction_manager.setPathConstraints(fixed_length_mm, fixed_angle_deg)
+
+    def exportMapSnapshot(self) -> dict:
+        """通过 MapDocumentAdapter 导出（校验底图配准元数据完整性）。"""
+        if not self.canvas:
+            return {}
+        return self.canvas._map_adapter.export_payload(self.canvas.document)
 
     def getPrimitiveSnapshot(self, primitive_id: str) -> Optional[PrimitiveData]:
         """获取图元数据的只读/隔离快照"""
