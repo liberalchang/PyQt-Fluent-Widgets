@@ -5,17 +5,20 @@ Purely offline by default: never uploads packages, creates git tags, or mutates
 the repository's tracked ``docs/site/`` directory unless explicitly asked.
 
 Subcommands:
-    validate          Validate versioned metadata, docs linkage, and API module/snippet checks.
+    validate          Validate versioned metadata, docs linkage, API modules/snippets & M12 manifest diff.
+    api-diff          Generate API comparison / diff report against tests/fixtures/m12_public_api_manifest.json.
     docs-check        Run docs sync + SEO static generator twice in a temp copy & verify idempotency + links.
     run-examples      Execute generated runnable programs in isolated offscreen subprocesses.
     scaffold          Generate runnable project templates (minimal, file-manager, scene-3d, ai-assistant).
-    release-dry-run   Build candidate release manifest, verify optional M10 wheel, emit rollback checklist.
+    release-dry-run   Build candidate release manifest, verify optional M10 wheel, installer dry-run & optional smoke.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -32,8 +35,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.liber_gallery.dev_metadata import (
+    DEFAULT_API_MANIFEST_PATH,
     DOCS_SITE_DIR,
     build_versioned_metadata,
+    compare_api_with_manifest,
+    format_api_diff_markdown,
     read_git_commit,
     read_static_version,
     validate_metadata,
@@ -79,11 +85,233 @@ def _write_json(path: Path, data: Any) -> Path:
 
 
 # ---------------------------------------------------------------------------
-# Subcommand 1: validate
+# Subcommand 1: validate & api-diff
 # ---------------------------------------------------------------------------
-def run_validate(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
+def run_validate(
+    repo_root: Path = REPO_ROOT,
+    *,
+    manifest_path: Optional[Path] = None,
+) -> Dict[str, Any]:
     meta = build_versioned_metadata(repo_root=repo_root)
-    return validate_metadata(meta, check_docs=True, check_api=True, repo_root=repo_root)
+    return validate_metadata(
+        meta,
+        check_docs=True,
+        check_api=True,
+        check_api_manifest=True,
+        manifest_path=manifest_path,
+        repo_root=repo_root,
+    )
+
+
+def run_api_diff(
+    repo_root: Path = REPO_ROOT,
+    *,
+    manifest_path: Path = DEFAULT_API_MANIFEST_PATH,
+) -> Dict[str, Any]:
+    meta = build_versioned_metadata(repo_root=repo_root)
+    return compare_api_with_manifest(meta, manifest_path=manifest_path, repo_root=repo_root)
+
+
+# ---------------------------------------------------------------------------
+# Installer plan inspection & optional gallery_entry smoke (P1-9 / M17.4)
+# ---------------------------------------------------------------------------
+def _read_installer_constants(installer_script: Path) -> Dict[str, Optional[str]]:
+    constants: Dict[str, Optional[str]] = {
+        "APP_DISPLAY_VERSION": None,
+        "APP_NUMERIC_VERSION": None,
+        "EXE_NAME": None,
+    }
+    if not installer_script.is_file():
+        return constants
+    try:
+        tree = ast.parse(installer_script.read_text(encoding="utf-8"), filename=str(installer_script))
+    except (OSError, SyntaxError):
+        return constants
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id in constants:
+                    if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                        constants[tgt.id] = node.value.value
+    return constants
+
+
+def inspect_installer_plan(
+    repo_root: Path = REPO_ROOT,
+    *,
+    python_exe: Optional[str] = None,
+    expected_version: Optional[str] = None,
+    timeout: int = 30,
+) -> Dict[str, Any]:
+    """Inspect packaging/build_gallery_installer.py and run its safe --dry-run check."""
+    py = python_exe or sys.executable
+    installer_script = repo_root / "packaging" / "build_gallery_installer.py"
+    entry_script = repo_root / "packaging" / "gallery_entry.py"
+    iss_script = repo_root / "packaging" / "installer" / "gallery.iss"
+
+    exists_map = {
+        "buildScript": installer_script.is_file(),
+        "entryScript": entry_script.is_file(),
+        "issScript": iss_script.is_file(),
+    }
+    nuitka_available = importlib.util.find_spec("nuitka") is not None
+    constants = _read_installer_constants(installer_script)
+    installer_ver = constants.get("APP_DISPLAY_VERSION")
+    version_aligned = (expected_version is None) or (installer_ver == expected_version)
+
+    iscc_path: Optional[str] = None
+    dry_run_ok = False
+    dry_run_rc: Optional[int] = None
+    dry_run_tail = ""
+    errors: List[str] = []
+
+    if not all(exists_map.values()):
+        missing = [k for k, ok in exists_map.items() if not ok]
+        errors.append(f"missing packaging files: {missing}")
+    else:
+        try:
+            proc = subprocess.run(
+                [py, "-B", str(installer_script), "--dry-run", "--python", py],
+                cwd=str(repo_root),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                check=False,
+            )
+            dry_run_rc = proc.returncode
+            dry_run_ok = proc.returncode == 0
+            combined = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
+            dry_run_tail = combined.strip()[-800:]
+            m = re.search(r"(?m)^ISCC\s*:\s*(.+)$", proc.stdout or "")
+            if m:
+                val = m.group(1).strip()
+                if val and val != "(not found)":
+                    iscc_path = val
+            if not dry_run_ok:
+                errors.append(f"build_gallery_installer.py --dry-run failed (rc={proc.returncode})")
+        except Exception as exc:
+            errors.append(f"build_gallery_installer.py --dry-run error: {exc}")
+
+    if not version_aligned:
+        errors.append(
+            f"installer APP_DISPLAY_VERSION '{installer_ver}' != package version '{expected_version}'"
+        )
+
+    iscc_available = bool(iscc_path)
+    if errors:
+        status = "error"
+    elif nuitka_available and iscc_available:
+        status = "dry_run_ready"
+    elif not nuitka_available:
+        status = "degraded_missing_nuitka"
+    else:
+        status = "degraded_missing_iscc"
+
+    return {
+        "status": status,
+        "built": False,
+        "installed": False,
+        "filesPresent": exists_map,
+        "displayVersion": installer_ver,
+        "numericVersion": constants.get("APP_NUMERIC_VERSION"),
+        "exeName": constants.get("EXE_NAME"),
+        "versionAligned": version_aligned,
+        "nuitkaAvailable": nuitka_available,
+        "isccAvailable": iscc_available,
+        "isccPath": iscc_path,
+        "dryRunOk": dry_run_ok,
+        "dryRunReturnCode": dry_run_rc,
+        "dryRunExcerpt": dry_run_tail,
+        "errors": errors,
+        "note": "Only --dry-run command inspection was executed; Nuitka compilation and Inno Setup packaging were not run.",
+    }
+
+
+def run_gallery_entry_smoke(
+    repo_root: Path = REPO_ROOT,
+    *,
+    python_exe: Optional[str] = None,
+    items_only: bool = False,
+    output_report: Optional[Path] = None,
+    timeout: int = 180,
+) -> Dict[str, Any]:
+    """Run packaging/gallery_entry.py --smoke-report in an isolated offscreen subprocess."""
+    py = python_exe or sys.executable
+    entry_script = repo_root / "packaging" / "gallery_entry.py"
+    if not entry_script.is_file():
+        return {
+            "status": "error",
+            "ok": False,
+            "ran": False,
+            "error": f"gallery_entry.py not found: {entry_script}",
+        }
+
+    with tempfile.TemporaryDirectory(prefix="m17_gallery_smoke_") as tmp:
+        report_path = output_report if output_report is not None else (Path(tmp) / "gallery-smoke.json")
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [py, "-B", str(entry_script), "--smoke-report", str(report_path)]
+        if items_only:
+            cmd.append("--smoke-items-only")
+        env = os.environ.copy()
+        env["QT_QPA_PLATFORM"] = "offscreen"
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONPATH"] = str(repo_root)
+        try:
+            proc = subprocess.run(
+                cmd,
+                cwd=str(Path(tmp)),
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            return {
+                "status": "timeout",
+                "ok": False,
+                "ran": True,
+                "itemsOnly": items_only,
+                "error": f"gallery_entry.py smoke timed out after {timeout}s",
+            }
+        except Exception as exc:
+            return {
+                "status": "error",
+                "ok": False,
+                "ran": False,
+                "error": str(exc),
+            }
+
+        payload: Dict[str, Any] = {}
+        if report_path.is_file():
+            try:
+                payload = json.loads(report_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                payload = {}
+
+        ok = proc.returncode == 0 and bool(payload) and not (payload.get("errors") or [])
+        return {
+            "status": "passed" if ok else "failed_or_partial",
+            "ok": ok,
+            "ran": True,
+            "itemsOnly": items_only,
+            "returncode": proc.returncode,
+            "mode": payload.get("mode"),
+            "totalEntries": payload.get("total_entries"),
+            "switchedOk": payload.get("switched_ok"),
+            "officialEmbeddedOk": payload.get("official_embedded_ok"),
+            "itemsCheck": payload.get("items_check"),
+            "vispy": payload.get("vispy"),
+            "echarts": payload.get("echarts"),
+            "errors": list(payload.get("errors") or []),
+            "stderrTail": (proc.stderr or "").strip()[-400:],
+            "reportPath": str(output_report) if output_report is not None else None,
+        }
 
 
 # ---------------------------------------------------------------------------
@@ -590,6 +818,10 @@ def run_release_dry_run(
     output_dir: Optional[Path] = None,
     prev_manifest: Optional[Path] = None,
     verify_wheel_examples: bool = False,
+    check_installer: bool = True,
+    run_gallery_smoke: bool = False,
+    gallery_smoke_items_only: bool = False,
+    manifest_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Perform an offline release dry-run producing candidate manifest & rollback checklist."""
     errors: List[str] = []
@@ -617,9 +849,47 @@ def run_release_dry_run(
             f"CHANGELOG.md head ({versions['changelog_head']}) differs from package version ({pkg_version})"
         )
 
-    meta_report = run_validate(repo_root=repo_root)
+    meta_report = run_validate(repo_root=repo_root, manifest_path=manifest_path)
     if not meta_report["ok"]:
         errors.extend(meta_report["errors"])
+
+    installer_report: Dict[str, Any]
+    if check_installer:
+        installer_report = inspect_installer_plan(repo_root=repo_root, expected_version=pkg_version or None)
+        if installer_report["errors"]:
+            errors.extend(installer_report["errors"])
+        elif installer_report["status"].startswith("degraded_"):
+            warnings.append(
+                f"Gallery installer packaging degraded ({installer_report['status']}); --dry-run inspection passed."
+            )
+    else:
+        installer_report = {
+            "status": "skipped",
+            "built": False,
+            "installed": False,
+            "note": "Skipped via --skip-installer-check",
+        }
+
+    gallery_smoke_report: Dict[str, Any]
+    if run_gallery_smoke:
+        smoke_out = (output_dir / "gallery-smoke-report.json") if output_dir is not None else None
+        gallery_smoke_report = run_gallery_entry_smoke(
+            repo_root=repo_root,
+            items_only=gallery_smoke_items_only,
+            output_report=smoke_out,
+        )
+        if not gallery_smoke_report["ok"]:
+            warnings.append(
+                f"gallery_entry offscreen smoke did not fully pass (status={gallery_smoke_report['status']}, "
+                f"errors={len(gallery_smoke_report.get('errors') or [])}); see gallerySmoke report."
+            )
+    else:
+        gallery_smoke_report = {
+            "status": "not_run",
+            "ok": None,
+            "ran": False,
+            "reason": "opt-in; pass --gallery-smoke to execute offscreen packaging/gallery_entry.py smoke check",
+        }
 
     wheel_report: Optional[Dict[str, Any]] = None
     wheel_examples_report: Optional[Dict[str, Any]] = None
@@ -700,19 +970,24 @@ def run_release_dry_run(
             "navItemCount": meta_report["navItemCount"],
             "functionalTypeCount": meta_report["functionalTypeCount"],
             "originCounts": meta_report["originCounts"],
+            "warningCount": len(meta_report.get("warnings") or []),
+            "apiDiffSummary": (meta_report.get("apiDiff") or {}).get("summary"),
         },
         "wheel": wheel_report,
         "wheelExamples": wheel_examples_report,
+        "installer": installer_report,
+        "gallerySmoke": gallery_smoke_report,
         "compatibility": {
             "python": ">=3.9 (verified on 3.11.9)",
             "pyside6": "6.x (verified on 6.12.1)",
             "os": "Windows (primary), Linux offscreen (portable subset)",
+            "ltsMatrixDoc": "docs/设计文档/M17长期支持与兼容矩阵.md",
             "optionalDeps": ["scipy", "pillow", "colorthief", "PySide6-Addons", "vispy>=0.9.0", "numpy>=1.20.0", "PyOpenGL>=3.1.0"],
         },
         "untestedBoundaries": [
-            "未上传 PyPI，未创建远端 Tag，未部署 GitHub Pages",
-            "真实 GPU / 多屏 DPI / 读屏器 / IME 需原生 Windows 桌面复测",
-            "Nuitka 安装程序打包与实际安装验证需独立构建环境执行",
+            "未上传 PyPI，未创建远端 Tag，未在本次任务中部署 GitHub Pages",
+            "真实 GPU / Open3D / QtWebEngine / 多屏 DPI / 读屏器 / IME 需原生 Windows 桌面复测",
+            "Nuitka 安装程序完整编译与实机安装/卸载未执行（仅执行 --dry-run 命令与版本对齐检查）",
         ],
         "errors": errors,
         "warnings": warnings,
@@ -737,6 +1012,7 @@ def run_release_dry_run(
         output_dir.mkdir(parents=True, exist_ok=True)
         _write_json(output_dir / "release-manifest.json", manifest)
         _write_json(output_dir / "rollback-checklist.json", rollback)
+        api_diff_sum = (meta_report.get("apiDiff") or {}).get("summary") or {}
         md_lines = [
             f"# 发布演练报告（{manifest['status']}）",
             "",
@@ -744,7 +1020,10 @@ def run_release_dry_run(
             f"- 版本：`{pkg_version}`（Tag 计划：`{manifest['tagPlan']}`）",
             f"- 提交：`{manifest['gitCommit']}`",
             f"- 模式：`dry_run`（已发布：`False`）",
-            f"- 元数据校验：`{'通过' if meta_report['ok'] else '失败'}`（{meta_report['entryCount']} 演示 / {meta_report['navItemCount']} 入口 / {meta_report['functionalTypeCount']} 功能类）",
+            f"- 元数据校验：`{'通过' if meta_report['ok'] else '失败'}`（{meta_report['entryCount']} 演示 / {meta_report['navItemCount']} 入口 / {meta_report['functionalTypeCount']} 功能类 / {len(meta_report.get('warnings') or [])} 警告）",
+            f"- API 差异比对：未豁免差异 {api_diff_sum.get('diffCount', 'N/A')}，已确认项 {api_diff_sum.get('confirmedItemCount', 'N/A')}",
+            f"- 安装程序检查：`{installer_report.get('status')}`（Nuitka 已编译：`{installer_report.get('built')}`，版本对齐：`{installer_report.get('versionAligned')}`）",
+            f"- Gallery 冒烟入口：`{gallery_smoke_report.get('status')}`（已运行：`{gallery_smoke_report.get('ran')}`）",
             f"- 候选 wheel：`{wheel_report['filename']}` SHA-256 `{wheel_report['sha256']}`" if wheel_report else "- 候选 wheel：未提供（由 M10 构建作业传入）",
             "",
             "## 未验证边界",
@@ -766,8 +1045,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="M17 developer tools CLI (offline-first)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_val = sub.add_parser("validate", help="Validate versioned metadata, docs linkage, and API checks")
+    p_val = sub.add_parser("validate", help="Validate versioned metadata, docs linkage, API checks & M12 manifest diff")
+    p_val.add_argument("--manifest", type=Path, default=None)
     p_val.add_argument("--output", type=Path, default=None)
+
+    p_diff = sub.add_parser("api-diff", help="Compare catalog/dev_metadata exports with M12 public API manifest")
+    p_diff.add_argument("--manifest", type=Path, default=DEFAULT_API_MANIFEST_PATH)
+    p_diff.add_argument("--format", choices=("json", "markdown"), default="json")
+    p_diff.add_argument("--output", type=Path, default=None)
 
     p_doc = sub.add_parser("docs-check", help="Run docs generation twice in temp copy and check idempotency/links")
     p_doc.add_argument("--output", type=Path, default=None)
@@ -790,14 +1075,32 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_rel.add_argument("--output-dir", type=Path, default=None)
     p_rel.add_argument("--prev-manifest", type=Path, default=None)
     p_rel.add_argument("--verify-wheel-examples", action="store_true")
+    p_rel.add_argument("--skip-installer-check", action="store_true")
+    p_rel.add_argument("--gallery-smoke", action="store_true")
+    p_rel.add_argument("--gallery-smoke-items-only", action="store_true")
+    p_rel.add_argument("--manifest", type=Path, default=None)
 
     args = parser.parse_args(argv)
 
     if args.cmd == "validate":
-        report = run_validate()
+        report = run_validate(manifest_path=args.manifest)
         if args.output:
             _write_json(args.output, report)
         print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if report["ok"] else 1
+
+    if args.cmd == "api-diff":
+        report = run_api_diff(manifest_path=args.manifest)
+        if args.format == "markdown":
+            text = format_api_diff_markdown(report)
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(text, encoding="utf-8", newline="\n")
+            print(text)
+        else:
+            if args.output:
+                _write_json(args.output, report)
+            print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if report["ok"] else 1
 
     if args.cmd == "docs-check":
@@ -827,6 +1130,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             output_dir=args.output_dir,
             prev_manifest=args.prev_manifest,
             verify_wheel_examples=args.verify_wheel_examples,
+            check_installer=not args.skip_installer_check,
+            run_gallery_smoke=args.gallery_smoke,
+            gallery_smoke_items_only=args.gallery_smoke_items_only,
+            manifest_path=args.manifest,
         )
         print(json.dumps(report["manifest"], ensure_ascii=False, indent=2))
         return 0 if report["ok"] else 1
