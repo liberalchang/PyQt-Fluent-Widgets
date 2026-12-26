@@ -103,7 +103,7 @@ view.loadsDrained.connect(on_drained)
 1. **先登记后提交**：`load_file()` 在发出 `loadStarted` 前先向 `_active_jobs` 与独立 `_LoadTracker` 登记；若 `loadStarted` 回调中同步调用了 `cancel_load()`、`clear_scene()` 或 `shutdown()`，任务不会再提交到线程池，且立即完成收尾。
 2. **提交失败回滚**：`executor.submit()` 抛异常时自动移出活跃表与在途表、标记 `FAILED` 并释放凭据、发出 `loadFailed` 并重新抛出原异常。
 3. **统一完成回调**：`Future.add_done_callback()` 统一处理正常完成、异常、排队取消与运行中取消，在锁外发送信号。
-4. **轻量历史与及时释放大对象**：完成回调立即转移并清空 `job.outcome` 与 `job.future`，已完成句柄只保留 ID、路径、代次、状态、时间戳和错误摘要字符串，避免持有大型 `SceneAsset`、异常 traceback 或 `Future` 闭包引用。
+4. **轻量历史与及时释放大对象**：`_run_load_worker` 捕获异常后立即清除 `exc.__traceback__ = None`；完成回调立即转移并清空 `job.outcome` 与局部变量 `outcome`、`job.future`，通过 `_load_error_to_dict()` 将错误归一化为纯字符串字典后再经 `Qt.QueuedConnection` 回传（不在跨线程队列信号中传递原始异常对象），已完成句柄只保留 ID、路径、代次、状态、时间戳和错误摘要字符串，避免持有大型 `SceneAsset`、异常 traceback 或 `Future` 闭包引用。
 5. **在途与历史分离**：`_inflight_handles` 保存全部在途凭据，`_recent_handles` 仅缓存已完成历史（默认上限 512），不会因最老任务长时间阻塞而导致历史表无限增长。
 6. **无循环引用**：`_LoadTracker`、`_AsyncResultBridge`、后台 worker 与销毁钩子均不持有 `VispySceneView` 强引用；`destroyed` 时立即 `detach()` 桥接对象并取消在途任务，避免销毁后回调异常。
 
@@ -116,7 +116,7 @@ $env:PYTHONPATH = '.'
 ./.venv/Scripts/python.exe -B -m unittest tests/test_m7_engineering_visualization.py -v
 ```
 
-`tests/test_m10_scene.py` 覆盖：排队取消、重复取消、运行中真实文件句柄取消、读取异常/取消后抛错/提交失败回滚、`loadStarted` 同步重入取消/清空/关闭、非阻塞关闭后完成、控件先销毁后完成、同路径双任务重入、清空后立即重载代次隔离、过期 `loadsDrained` 代次抑制、Windows 每路径 30 次压力循环 + 真实 PCD 循环、`weakref + gc` 内存释放、在途最老任务阻塞下的有界历史淘汰以及 `_wait_for_handles` 超时多凭据校验。
+`tests/test_m10_scene.py` 覆盖：排队取消、重复取消、运行中真实文件句柄取消、读取异常/取消后抛错/提交失败回滚、`loadStarted` 同步重入取消/清空/关闭、非阻塞关闭后完成、控件先销毁后完成、同路径双任务重入、清空后立即重载代次隔离、过期 `loadsDrained` 代次抑制、Windows 每路径 30 次压力循环 + 真实 PCD 循环、`weakref + gc` 内存释放、在途最老任务阻塞下的有界历史淘汰、`_wait_for_handles` 超时多凭据校验以及 30 次创建/异步失败/销毁/`destroyed` 与弱引用回收回归。
 
 ## 6. 兼容性与未验边界
 
