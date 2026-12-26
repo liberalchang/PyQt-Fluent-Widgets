@@ -26,6 +26,16 @@ on:
           - none
           - state
           - lru
+      enforce_gates:
+        description: "Fail workflow when hard invariants or tolerance gates are exceeded"
+        required: false
+        type: boolean
+        default: true
+      tolerance_factor:
+        description: "Multiplier applied to M11 timing targets on CI runners (1.0-3.0)"
+        required: false
+        type: string
+        default: "1.25"
 
 jobs:
   benchmark:
@@ -77,7 +87,83 @@ jobs:
           }
           python @benchArgs
 
+      - name: Evaluate M11 tolerance gates
+        env:
+          BENCH_ENFORCE_GATES: ${{ inputs.enforce_gates }}
+          BENCH_TOLERANCE_FACTOR: ${{ inputs.tolerance_factor }}
+        shell: pwsh
+        run: |
+          $report = Get-Content "benchmark-report.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+          $grp = $report.groups."ci-candidate"
+          if (-not $grp) {
+            throw "Missing 'ci-candidate' group in benchmark-report.json."
+          }
+
+          $rawFactor = if ([string]::IsNullOrWhiteSpace($env:BENCH_TOLERANCE_FACTOR)) { "1.25" } else { $env:BENCH_TOLERANCE_FACTOR }
+          $factor = 1.25
+          if (-not [double]::TryParse($rawFactor, [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$factor) -or $factor -lt 1.0 -or $factor -gt 3.0) {
+            throw "Invalid BENCH_TOLERANCE_FACTOR='$rawFactor': expected number in range 1.0..3.0."
+          }
+
+          $enforce = ($env:BENCH_ENFORCE_GATES -ne "false")
+          $sum = $grp.summary
+          $failures = New-Object System.Collections.Generic.List[string]
+          $lines = New-Object System.Collections.Generic.List[string]
+          $lines.Add("### M11 Performance Gate Summary (tolerance factor = ${factor}x)")
+          $lines.Add("")
+          $lines.Add("| Check | Measured | M11 Target | Gate Limit | Status |")
+          $lines.Add("|---|---:|---:|---:|---|")
+
+          # Hard lazy-import invariants (always strict)
+          $loaded = $sum.loaded_after_base_import
+          foreach ($mod in @("numpy", "PIL", "scipy", "colorthief", "vispy", "PySide6.QtWebEngineWidgets")) {
+            $isLoaded = [bool]$loaded.$mod
+            $status = if (-not $isLoaded) { "PASS" } else { "FAIL" }
+            if ($isLoaded) { $failures.Add("Base import loaded forbidden module: $mod") }
+            $lines.Add("| lazy_import:$mod | $isLoaded | false | false | $status |")
+          }
+
+          # Strict memory target (no multiplier)
+          $ws = $sum.ws_after_import_mib.median
+          if ($null -ne $ws) {
+            $wsLimit = 80.0
+            $wsOk = ([double]$ws -le $wsLimit)
+            if (-not $wsOk) { $failures.Add("ws_after_import_mib median $ws > $wsLimit") }
+            $lines.Add("| ws_after_import_mib | $ws MiB | <= 80.0 MiB | <= $wsLimit MiB | $(if ($wsOk) { 'PASS' } else { 'FAIL' }) |")
+          }
+
+          # Timing targets with explicit CI runner tolerance factor
+          $timingChecks = @(
+            @{ Key = "base_import_ms"; Target = 1500.0 },
+            @{ Key = "gallery_construct_ms"; Target = 800.0 },
+            @{ Key = "theme_switch_ms"; Target = 200.0 },
+            @{ Key = "page_number_box_ms"; Target = 80.0 },
+            @{ Key = "page_file_manager_ms"; Target = 200.0 }
+          )
+          foreach ($chk in $timingChecks) {
+            $val = $sum.($chk.Key).median
+            $limit = [math]::Round($chk.Target * $factor, 2)
+            $ok = ($null -ne $val -and [double]$val -le $limit)
+            if (-not $ok) { $failures.Add("$($chk.Key) median $val ms > $limit ms (target $($chk.Target) ms)") }
+            $lines.Add("| $($chk.Key) | $val ms | <= $($chk.Target) ms | <= $limit ms | $(if ($ok) { 'PASS' } else { 'FAIL' }) |")
+          }
+
+          $table = ($lines -join "`n")
+          Write-Host $table
+          if ($env:GITHUB_STEP_SUMMARY) {
+            Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $table -Encoding UTF8
+          }
+          if ($failures.Count -gt 0) {
+            $msg = "M11 performance gates failed:`n - " + ($failures -join "`n - ")
+            if ($enforce) {
+              throw $msg
+            } else {
+              Write-Warning $msg
+            }
+          }
+
       - name: Upload benchmark report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: m11-benchmark-report

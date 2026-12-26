@@ -1,0 +1,1287 @@
+{
+  "timestamp": "2026-12-26T19:24:10+0800",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "seed": 20261226,
+  "samples_per_group": 5,
+  "theme_switches": 3,
+  "page_rounds": 4,
+  "measurement_policy": {
+    "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+    "deferred_delete_flush_points": [
+      "after_first_button_delete_later",
+      "before_page_switch_complete",
+      "after_window_close_before_gc"
+    ],
+    "working_set_metric": "windows_working_set_size_mib",
+    "symmetric_for_baseline": true
+  },
+  "groups": {
+    "baseline": {
+      "path": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec",
+      "commit": "unknown",
+      "summary": {
+        "sample_count": 5,
+        "base_import_ms": {
+          "count": 5,
+          "median": 1391.18,
+          "min": 1205.48,
+          "max": 3061.85,
+          "first": 3061.85
+        },
+        "ws_after_import_mib": {
+          "count": 5,
+          "median": 115.93,
+          "min": 115.09,
+          "max": 116.03,
+          "first": 116.02
+        },
+        "ws_after_first_show_mib": {
+          "count": 5,
+          "median": 162.92,
+          "min": 162.84,
+          "max": 163.64,
+          "first": 162.88
+        },
+        "ws_after_switches_mib": {
+          "count": 5,
+          "median": 169.01,
+          "min": 168.68,
+          "max": 169.5,
+          "first": 169.01
+        },
+        "first_button_ms": {
+          "count": 5,
+          "median": 4.92,
+          "min": 4.52,
+          "max": 7.9,
+          "first": 4.92
+        },
+        "first_svg_ms": {
+          "count": 5,
+          "median": 2.33,
+          "min": 1.8,
+          "max": 2.74,
+          "first": 2.01
+        },
+        "repeat_svg_20_ms": {
+          "count": 5,
+          "median": 1.51,
+          "min": 1.25,
+          "max": 3.5,
+          "first": 1.51
+        },
+        "gallery_import_ms": {
+          "count": 5,
+          "median": 33.46,
+          "min": 22.65,
+          "max": 84.8,
+          "first": 84.8
+        },
+        "gallery_construct_ms": {
+          "count": 5,
+          "median": 647.9,
+          "min": 485.15,
+          "max": 1099.39,
+          "first": 1099.39
+        },
+        "gallery_first_show_ms": {
+          "count": 5,
+          "median": 117.36,
+          "min": 83.11,
+          "max": 137.91,
+          "first": 83.11
+        },
+        "theme_first_ms": {
+          "count": 5,
+          "median": 155.4,
+          "min": 126.09,
+          "max": 224.62,
+          "first": 138.77
+        },
+        "theme_switch_ms": {
+          "count": 15,
+          "median": 157.38,
+          "min": 118.24,
+          "max": 224.62,
+          "first": 138.77
+        },
+        "page_number_box_ms": {
+          "count": 20,
+          "median": 37.78,
+          "min": 28.25,
+          "max": 49.03,
+          "first": 28.75
+        },
+        "page_fluent_data_grid_ms": {
+          "count": 20,
+          "median": 76.54,
+          "min": 56.16,
+          "max": 105.42,
+          "first": 56.16
+        },
+        "page_file_manager_ms": {
+          "count": 20,
+          "median": 222.56,
+          "min": 163.1,
+          "max": 290.63,
+          "first": 163.1
+        },
+        "first_blur_ms": {
+          "count": 5,
+          "median": 18.26,
+          "min": 13.23,
+          "max": 21.81,
+          "first": 18.93
+        },
+        "repeat_blur_ms": {
+          "count": 5,
+          "median": 1.81,
+          "min": 1.6,
+          "max": 2.95,
+          "first": 1.6
+        },
+        "close_cleanup_ms": {
+          "count": 5,
+          "median": 44.97,
+          "min": 39.41,
+          "max": 53.27,
+          "first": 39.41
+        },
+        "loaded_after_base_import": {
+          "numpy": true,
+          "PIL": true,
+          "scipy": true,
+          "colorthief": true,
+          "vispy": false,
+          "PySide6.QtWebEngineWidgets": false
+        }
+      },
+      "samples": [
+        {
+          "label": "baseline",
+          "target_path": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec",
+          "package_file": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 3061.85,
+            "first_button": 4.92,
+            "first_svg": 2.01,
+            "repeat_svg_20": 1.51,
+            "gallery_import": 84.8,
+            "gallery_construct": 1099.39,
+            "gallery_first_show": 83.11,
+            "theme_switches": [
+              138.77,
+              120.75,
+              118.24
+            ],
+            "theme_first": 138.77,
+            "page_number_box": [
+              28.75,
+              33.04,
+              28.25,
+              32.49
+            ],
+            "page_fluent_data_grid": [
+              56.16,
+              76.2,
+              59.14,
+              68.35
+            ],
+            "page_file_manager": [
+              163.1,
+              189.71,
+              196.26,
+              208.2
+            ],
+            "first_blur": 18.93,
+            "repeat_blur": 1.6,
+            "close_cleanup": 39.41
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 116.02,
+            "after_first_show": 162.88,
+            "after_switches": 169.01
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "baseline",
+          "target_path": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec",
+          "package_file": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 1412.27,
+            "first_button": 5.43,
+            "first_svg": 2.35,
+            "repeat_svg_20": 1.37,
+            "gallery_import": 33.46,
+            "gallery_construct": 647.9,
+            "gallery_first_show": 117.36,
+            "theme_switches": [
+              155.4,
+              163.07,
+              149.63
+            ],
+            "theme_first": 155.4,
+            "page_number_box": [
+              35.37,
+              36.31,
+              48.25,
+              41.5
+            ],
+            "page_fluent_data_grid": [
+              83.51,
+              79.68,
+              88.16,
+              91.85
+            ],
+            "page_file_manager": [
+              247.71,
+              290.63,
+              273.91,
+              281.6
+            ],
+            "first_blur": 18.1,
+            "repeat_blur": 2.95,
+            "close_cleanup": 53.27
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 115.54,
+            "after_first_show": 163.28,
+            "after_switches": 169.06
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "baseline",
+          "target_path": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec",
+          "package_file": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 1355.8,
+            "first_button": 4.62,
+            "first_svg": 2.33,
+            "repeat_svg_20": 3.5,
+            "gallery_import": 28.47,
+            "gallery_construct": 579.39,
+            "gallery_first_show": 124.61,
+            "theme_switches": [
+              171.39,
+              180.77,
+              174.84
+            ],
+            "theme_first": 171.39,
+            "page_number_box": [
+              44.05,
+              34.84,
+              39.01,
+              43.59
+            ],
+            "page_fluent_data_grid": [
+              76.88,
+              74.19,
+              88.32,
+              83.36
+            ],
+            "page_file_manager": [
+              249.08,
+              209.96,
+              227.05,
+              246.1
+            ],
+            "first_blur": 21.81,
+            "repeat_blur": 2.56,
+            "close_cleanup": 44.97
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 116.03,
+            "after_first_show": 163.64,
+            "after_switches": 169.5
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "baseline",
+          "target_path": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec",
+          "package_file": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 1391.18,
+            "first_button": 7.9,
+            "first_svg": 2.74,
+            "repeat_svg_20": 2.91,
+            "gallery_import": 34.11,
+            "gallery_construct": 700.91,
+            "gallery_first_show": 137.91,
+            "theme_switches": [
+              224.62,
+              169.79,
+              188.85
+            ],
+            "theme_first": 224.62,
+            "page_number_box": [
+              41.23,
+              42.22,
+              49.03,
+              40.12
+            ],
+            "page_fluent_data_grid": [
+              77.21,
+              75.37,
+              105.42,
+              69.76
+            ],
+            "page_file_manager": [
+              236.38,
+              247.91,
+              235.48,
+              218.06
+            ],
+            "first_blur": 18.26,
+            "repeat_blur": 1.78,
+            "close_cleanup": 44.55
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 115.09,
+            "after_first_show": 162.84,
+            "after_switches": 168.77
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "baseline",
+          "target_path": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec",
+          "package_file": "C:\\Users\\Administrator\\AppData\\Roaming\\orca\\acp-temp\\antigravity\\run-zzBLLn\\m11_baseline_32106e2_64a183ec\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "default",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": true,
+            "PIL": true,
+            "scipy": true,
+            "colorthief": true,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 1205.48,
+            "first_button": 4.52,
+            "first_svg": 1.8,
+            "repeat_svg_20": 1.25,
+            "gallery_import": 22.65,
+            "gallery_construct": 485.15,
+            "gallery_first_show": 83.33,
+            "theme_switches": [
+              126.09,
+              157.38,
+              129.32
+            ],
+            "theme_first": 126.09,
+            "page_number_box": [
+              29.84,
+              36.55,
+              41.73,
+              31.64
+            ],
+            "page_fluent_data_grid": [
+              59.5,
+              60.23,
+              87.81,
+              57.0
+            ],
+            "page_file_manager": [
+              170.32,
+              182.69,
+              186.55,
+              202.02
+            ],
+            "first_blur": 13.23,
+            "repeat_blur": 1.81,
+            "close_cleanup": 48.87
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 115.93,
+            "after_first_show": 162.92,
+            "after_switches": 168.68
+          },
+          "cache_stats": {
+            "qss": null,
+            "svg": null
+          },
+          "lifecycle_stats": null,
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        }
+      ]
+    },
+    "candidate_after_fix": {
+      "path": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf",
+      "commit": "4bf24f7",
+      "summary": {
+        "sample_count": 5,
+        "base_import_ms": {
+          "count": 5,
+          "median": 542.65,
+          "min": 489.87,
+          "max": 559.35,
+          "first": 542.65
+        },
+        "ws_after_import_mib": {
+          "count": 5,
+          "median": 69.81,
+          "min": 69.74,
+          "max": 70.09,
+          "first": 69.74
+        },
+        "ws_after_first_show_mib": {
+          "count": 5,
+          "median": 105.34,
+          "min": 105.21,
+          "max": 105.47,
+          "first": 105.32
+        },
+        "ws_after_switches_mib": {
+          "count": 5,
+          "median": 116.26,
+          "min": 116.05,
+          "max": 116.4,
+          "first": 116.4
+        },
+        "first_button_ms": {
+          "count": 5,
+          "median": 4.81,
+          "min": 4.59,
+          "max": 5.34,
+          "first": 4.81
+        },
+        "first_svg_ms": {
+          "count": 5,
+          "median": 2.22,
+          "min": 1.97,
+          "max": 2.53,
+          "first": 2.22
+        },
+        "repeat_svg_20_ms": {
+          "count": 5,
+          "median": 0.26,
+          "min": 0.22,
+          "max": 0.28,
+          "first": 0.26
+        },
+        "gallery_import_ms": {
+          "count": 5,
+          "median": 68.74,
+          "min": 64.42,
+          "max": 85.83,
+          "first": 68.74
+        },
+        "gallery_construct_ms": {
+          "count": 5,
+          "median": 228.27,
+          "min": 220.1,
+          "max": 251.15,
+          "first": 228.27
+        },
+        "gallery_first_show_ms": {
+          "count": 5,
+          "median": 82.83,
+          "min": 74.38,
+          "max": 96.0,
+          "first": 77.67
+        },
+        "theme_first_ms": {
+          "count": 5,
+          "median": 162.77,
+          "min": 141.08,
+          "max": 192.07,
+          "first": 141.08
+        },
+        "theme_switch_ms": {
+          "count": 15,
+          "median": 155.73,
+          "min": 137.0,
+          "max": 203.23,
+          "first": 141.08
+        },
+        "page_number_box_ms": {
+          "count": 20,
+          "median": 28.54,
+          "min": 23.35,
+          "max": 41.23,
+          "first": 28.45
+        },
+        "page_fluent_data_grid_ms": {
+          "count": 20,
+          "median": 73.62,
+          "min": 52.82,
+          "max": 104.64,
+          "first": 75.62
+        },
+        "page_file_manager_ms": {
+          "count": 20,
+          "median": 159.37,
+          "min": 133.43,
+          "max": 268.59,
+          "first": 183.29
+        },
+        "first_blur_ms": {
+          "count": 5,
+          "median": 503.25,
+          "min": 415.83,
+          "max": 525.36,
+          "first": 523.63
+        },
+        "repeat_blur_ms": {
+          "count": 5,
+          "median": 1.93,
+          "min": 1.54,
+          "max": 3.43,
+          "first": 2.93
+        },
+        "close_cleanup_ms": {
+          "count": 5,
+          "median": 45.6,
+          "min": 44.22,
+          "max": 53.23,
+          "first": 44.56
+        },
+        "loaded_after_base_import": {
+          "numpy": false,
+          "PIL": false,
+          "scipy": false,
+          "colorthief": false,
+          "vispy": false,
+          "PySide6.QtWebEngineWidgets": false
+        }
+      },
+      "samples": [
+        {
+          "label": "candidate_after_fix",
+          "target_path": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf",
+          "package_file": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "lru",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 542.65,
+            "first_button": 4.81,
+            "first_svg": 2.22,
+            "repeat_svg_20": 0.26,
+            "gallery_import": 68.74,
+            "gallery_construct": 228.27,
+            "gallery_first_show": 77.67,
+            "theme_switches": [
+              141.08,
+              155.73,
+              149.98
+            ],
+            "theme_first": 141.08,
+            "page_number_box": [
+              28.45,
+              27.62,
+              27.26,
+              38.96
+            ],
+            "page_fluent_data_grid": [
+              75.62,
+              77.92,
+              77.31,
+              94.4
+            ],
+            "page_file_manager": [
+              183.29,
+              161.53,
+              224.36,
+              208.34
+            ],
+            "first_blur": 523.63,
+            "repeat_blur": 2.93,
+            "close_cleanup": 44.56
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 69.74,
+            "after_first_show": 105.32,
+            "after_switches": 116.4
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 16,
+              "raw_max_entries": 128,
+              "rendered_size": 40,
+              "rendered_max_entries": 256,
+              "raw_hits": 24,
+              "raw_misses": 16,
+              "rendered_hits": 697,
+              "rendered_misses": 40,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 534,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "candidate_after_fix",
+          "target_path": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf",
+          "package_file": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "lru",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 489.87,
+            "first_button": 5.09,
+            "first_svg": 1.97,
+            "repeat_svg_20": 0.22,
+            "gallery_import": 64.42,
+            "gallery_construct": 220.1,
+            "gallery_first_show": 74.38,
+            "theme_switches": [
+              144.78,
+              137.25,
+              152.93
+            ],
+            "theme_first": 144.78,
+            "page_number_box": [
+              33.07,
+              28.62,
+              29.77,
+              29.71
+            ],
+            "page_fluent_data_grid": [
+              57.06,
+              86.83,
+              96.63,
+              68.09
+            ],
+            "page_file_manager": [
+              166.17,
+              174.48,
+              189.35,
+              159.32
+            ],
+            "first_blur": 525.36,
+            "repeat_blur": 1.93,
+            "close_cleanup": 45.6
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 70.09,
+            "after_first_show": 105.47,
+            "after_switches": 116.26
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 16,
+              "raw_max_entries": 128,
+              "rendered_size": 40,
+              "rendered_max_entries": 256,
+              "raw_hits": 24,
+              "raw_misses": 16,
+              "rendered_hits": 697,
+              "rendered_misses": 40,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 534,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "candidate_after_fix",
+          "target_path": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf",
+          "package_file": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "lru",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 546.01,
+            "first_button": 5.34,
+            "first_svg": 2.04,
+            "repeat_svg_20": 0.26,
+            "gallery_import": 73.7,
+            "gallery_construct": 240.89,
+            "gallery_first_show": 82.83,
+            "theme_switches": [
+              192.07,
+              144.66,
+              137.0
+            ],
+            "theme_first": 192.07,
+            "page_number_box": [
+              28.17,
+              26.48,
+              30.35,
+              24.01
+            ],
+            "page_fluent_data_grid": [
+              58.28,
+              71.61,
+              79.99,
+              59.91
+            ],
+            "page_file_manager": [
+              157.18,
+              145.12,
+              145.68,
+              148.48
+            ],
+            "first_blur": 503.25,
+            "repeat_blur": 1.79,
+            "close_cleanup": 53.23
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 69.79,
+            "after_first_show": 105.21,
+            "after_switches": 116.3
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 16,
+              "raw_max_entries": 128,
+              "rendered_size": 40,
+              "rendered_max_entries": 256,
+              "raw_hits": 24,
+              "raw_misses": 16,
+              "rendered_hits": 697,
+              "rendered_misses": 40,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 534,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "candidate_after_fix",
+          "target_path": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf",
+          "package_file": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "lru",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 559.35,
+            "first_button": 4.66,
+            "first_svg": 2.5,
+            "repeat_svg_20": 0.28,
+            "gallery_import": 85.83,
+            "gallery_construct": 251.15,
+            "gallery_first_show": 96.0,
+            "theme_switches": [
+              174.12,
+              191.93,
+              187.45
+            ],
+            "theme_first": 174.12,
+            "page_number_box": [
+              34.4,
+              41.23,
+              28.35,
+              33.51
+            ],
+            "page_fluent_data_grid": [
+              78.13,
+              104.64,
+              67.22,
+              93.14
+            ],
+            "page_file_manager": [
+              268.59,
+              204.39,
+              152.08,
+              159.42
+            ],
+            "first_blur": 478.95,
+            "repeat_blur": 3.43,
+            "close_cleanup": 49.97
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 69.95,
+            "after_first_show": 105.45,
+            "after_switches": 116.22
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 16,
+              "raw_max_entries": 128,
+              "rendered_size": 40,
+              "rendered_max_entries": 256,
+              "raw_hits": 24,
+              "raw_misses": 16,
+              "rendered_hits": 697,
+              "rendered_misses": 40,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 534,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        },
+        {
+          "label": "candidate_after_fix",
+          "target_path": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf",
+          "package_file": "C:\\Users\\Administrator\\orca\\workspaces\\PyQt-Fluent-Widgets\\m11-perf\\qfluentwidgets\\__init__.py",
+          "python": "3.11.9",
+          "qt": "6.12.1",
+          "platform": "offscreen",
+          "cache_mode": "lru",
+          "lazy_theme": false,
+          "disable_qss_cache": false,
+          "disable_svg_cache": false,
+          "loaded_after_base_import": {
+            "numpy": false,
+            "PIL": false,
+            "scipy": false,
+            "colorthief": false,
+            "vispy": false,
+            "PySide6.QtWebEngineWidgets": false
+          },
+          "metrics_ms": {
+            "base_import": 502.22,
+            "first_button": 4.59,
+            "first_svg": 2.53,
+            "repeat_svg_20": 0.26,
+            "gallery_import": 68.29,
+            "gallery_construct": 224.57,
+            "gallery_first_show": 83.06,
+            "theme_switches": [
+              162.77,
+              203.23,
+              163.32
+            ],
+            "theme_first": 162.77,
+            "page_number_box": [
+              38.37,
+              27.61,
+              24.61,
+              23.35
+            ],
+            "page_fluent_data_grid": [
+              52.82,
+              62.31,
+              58.8,
+              59.01
+            ],
+            "page_file_manager": [
+              145.9,
+              139.31,
+              157.76,
+              133.43
+            ],
+            "first_blur": 415.83,
+            "repeat_blur": 1.54,
+            "close_cleanup": 44.22
+          },
+          "blur_available": true,
+          "working_set_mib": {
+            "after_import": 69.81,
+            "after_first_show": 105.34,
+            "after_switches": 116.05
+          },
+          "cache_stats": {
+            "qss": {
+              "enabled": true,
+              "dev_mode": false,
+              "resource_version": 0,
+              "raw_size": 16,
+              "raw_max_entries": 128,
+              "rendered_size": 40,
+              "rendered_max_entries": 256,
+              "raw_hits": 24,
+              "raw_misses": 16,
+              "rendered_hits": 697,
+              "rendered_misses": 40,
+              "bypasses": 0
+            },
+            "svg": {
+              "enabled": true,
+              "version": 0,
+              "entries": 25,
+              "bytes": 22464,
+              "max_bytes": 8388608,
+              "max_single_bytes": 1048576,
+              "hits": 534,
+              "misses": 25,
+              "evictions": 0,
+              "bypasses": 0
+            }
+          },
+          "lifecycle_stats": {
+            "created": 13,
+            "reused": 0,
+            "destroyed": 10,
+            "heavy_destroyed": 0,
+            "evicted": 10,
+            "state_saved": 4,
+            "state_restored": 4,
+            "cache_mode": "lru",
+            "max_cached_pages": 2,
+            "cached_entry_ids": [
+              "number-box",
+              "fluent-data-grid"
+            ],
+            "saved_state_ids": [
+              "file-manager-page"
+            ],
+            "entry_generation": 13
+          },
+          "measurement_policy": {
+            "event_flush": "processEvents + sendPostedEvents(DeferredDelete) x2",
+            "deferred_delete_flush_points": [
+              "after_first_button_delete_later",
+              "before_page_switch_complete",
+              "after_window_close_before_gc"
+            ],
+            "working_set_metric": "windows_working_set_size_mib",
+            "symmetric_for_baseline": true
+          }
+        }
+      ]
+    }
+  }
+}

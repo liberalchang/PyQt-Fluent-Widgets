@@ -469,9 +469,9 @@ class CategoryGridWidget(ScrollArea):
             tile._sync_metrics()
             tile.update()
         self._relayout(force=True)
-        self.setStyleSheet(
-            "#GalleryCategoryGrid, #GalleryCategoryGridInner { background: transparent; border: none; }"
-        )
+        static_qss = "#GalleryCategoryGrid, #GalleryCategoryGridInner { background: transparent; border: none; }"
+        if self.styleSheet() != static_qss:
+            self.setStyleSheet(static_qss)
         self._inner.update()
 
 
