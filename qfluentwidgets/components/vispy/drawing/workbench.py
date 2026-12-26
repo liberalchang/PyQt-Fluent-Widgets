@@ -1079,7 +1079,7 @@ class DrawingViewWorkbench(QWidget):
         st_row.addWidget(st_lbl)
         self.strokeSwatch = _ColorSwatchButton(parent=self.styleGroup)
         self.strokeWidthSpin = QDoubleSpinBox(self.styleGroup)
-        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(74); self.strokeWidthSpin.setMinimumHeight(28)
+        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setMinimumHeight(28)
         st_row.addWidget(self.strokeSwatch, 1); st_row.addWidget(self.strokeWidthSpin)
         stl.addLayout(st_row)
 
@@ -1090,7 +1090,10 @@ class DrawingViewWorkbench(QWidget):
         fl.addWidget(fl_lbl)
         self.fillSwatch = _ColorSwatchButton(parent=self.fillRow)
         self.alphaSpin = QDoubleSpinBox(self.fillRow)
-        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setFixedWidth(74); self.alphaSpin.setMinimumHeight(28)
+        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setMinimumHeight(28)
+        field_width = max(94, self.strokeWidthSpin.sizeHint().width(), self.alphaSpin.sizeHint().width())
+        self.strokeWidthSpin.setFixedWidth(field_width)
+        self.alphaSpin.setFixedWidth(field_width)
         fl.addWidget(self.fillSwatch, 1); fl.addWidget(self.alphaSpin)
         stl.addWidget(self.fillRow)
 
@@ -1168,10 +1171,6 @@ class DrawingViewWorkbench(QWidget):
         self.color_popover.previewChanged.connect(self._on_color_preview)
         self.color_popover.committed.connect(self._on_color_commit)
         self.color_popover.cancelled.connect(self._on_color_cancel)
-        self.color_popover.hexEdit.installEventFilter(self)
-        self.drawingWidget.installEventFilter(self)
-        if self.drawingWidget.canvas is not None and self.drawingWidget.canvas.native_widget is not None:
-            self.drawingWidget.canvas.native_widget.installEventFilter(self)
 
         # Wire UI signals
         self.undoBtn.clicked.connect(self.undo)
@@ -1551,12 +1550,15 @@ class DrawingViewWorkbench(QWidget):
         if cw > 80 and ch > 80:
             avail_w = max(40.0, cw - ruler_px)
             avail_h = max(40.0, ch - ruler_px)
-            # Equal x/y scale (no distortion) fitting content inside ruler-free area
-            scale = max(target_w / avail_w, target_h / avail_h)
+            # Keep the bottom of the scene above the floating zoom controls.
+            # Reuse existing world padding when there is already enough space.
+            clearance = self.zoomBar.sizeHint().height() + 16.0 + 6.0
+            usable_h = max(40.0, avail_h - clearance - 12.0)
+            scale = max(target_w / avail_w, target_h / avail_h, bh / usable_h)
             rect_w = cw * scale
             rect_h = ch * scale
             left = cx - (avail_w * 0.5 + ruler_px) * scale
-            bottom = cy - (avail_h * 0.5) * scale
+            bottom = min(cy - (avail_h * 0.5) * scale, min_y - clearance * scale)
             self._last_canvas_size = (cw, ch)
         else:
             rect_w = max(25.0, target_w)
@@ -1928,22 +1930,30 @@ class DrawingViewWorkbench(QWidget):
                 rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
                 if rid:
                     self.drawingWidget.selectPrimitive(rid, append=False)
-                self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建精确矩形")
-                self._record_event("added", f"精确矩形 {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
+                    self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建精确矩形")
+                    self._record_event("added", f"精确矩形 {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
             elif tool == "path":
                 length_val = float(self.engEdit1.text())
                 angle_val = float(self.engEdit2.text())
                 length_mm = convert_length(length_val, unit, "mm")
                 self.drawingWidget.setPathConstraints(length_mm, angle_val)
-                if self.drawingWidget.canvas:
-                    res = self.drawingWidget.canvas.interaction_manager.confirmPathWithConstraint()
-                    if res.get("created"):
-                        self.show_toast("已创建定长路径")
-                        self.conflictOpt1Btn.hide()
-                        self.conflictOpt2Btn.hide()
+                if self._confirm_path():
+                    self.show_toast("已创建定长路径")
+                    self.conflictOpt1Btn.hide()
+                    self.conflictOpt2Btn.hide()
         except ValueError as exc:
             self.show_toast(f"输入无效: {exc}")
         self.refresh_ui()
+
+    def _confirm_path(self, override_length_m=None) -> bool:
+        # pathRequested is synchronous. The canvas may reject the request after snapping.
+        before = self.document.revision
+        result = self.drawingWidget.canvas.interaction_manager.confirmPathWithConstraint(
+            override_length_m=override_length_m
+        )
+        if not result.get("handled"):
+            self.show_toast(result.get("error") or "请先选择起点站点")
+        return bool(result.get("created") and self.document.revision != before)
 
     def _on_constraint_conflict(self, conflict):
         self._pending_conflict = conflict
@@ -1966,11 +1976,10 @@ class DrawingViewWorkbench(QWidget):
             return
         iss = conflict.issues[0]
         if idx == 0 and iss.metadata.get("actual_length_m") is not None and self.drawingWidget.canvas:
-            self.drawingWidget.canvas.interaction_manager.confirmPathWithConstraint(
-                override_length_m=float(iss.metadata["actual_length_m"])
-            )
-            self.show_toast(f"已采用实际距离 {float(iss.metadata['actual_length_m']):.2f} m 创建路径")
-            self._record_event("conflict_resolved", f"采用实际距离 {float(iss.metadata['actual_length_m']):.2f} m")
+            length_m = float(iss.metadata["actual_length_m"])
+            if self._confirm_path(length_m):
+                self.show_toast(f"已采用实际距离 {length_m:.2f} m 创建路径")
+                self._record_event("conflict_resolved", f"采用实际距离 {length_m:.2f} m")
         elif idx == 1:
             self.show_toast("已保留约束长度，请重新选择终点")
             self._record_event("conflict_resolved", "保留约束长度并等待重新选点")
@@ -2340,7 +2349,7 @@ class DrawingViewWorkbench(QWidget):
         self.noticeLabel.setText(message)
         self.noticeLabel.adjustSize()
         self.noticeLabel.setFixedHeight(32)
-        self.noticeLabel.setFixedWidth(max(180, self.noticeLabel.width() + 28))
+        self.noticeLabel.setFixedWidth(max(180, self.noticeLabel.sizeHint().width() + 8))
         self._position_overlays()
         self.noticeLabel.show()
         self.noticeLabel.raise_()
@@ -2357,18 +2366,15 @@ class DrawingViewWorkbench(QWidget):
             self.noticeLabel.move(max(12, (cw - self.noticeLabel.width()) // 2), max(12, ch - self.noticeLabel.height() - 22))
             self.noticeLabel.raise_()
 
-    def _can_handle_local_escape(self) -> bool:
-        if self.color_popover.is_open:
-            return True
-        cv = self.drawingWidget.canvas
-        if cv is None:
-            return False
-        im = cv.interaction_manager
-        return bool(
-            im.isBusy()
-            or im.getMode() not in (InteractionMode.DEFAULT, InteractionMode.MOVE)
-            or im.selection_manager.getSelectedPrimitives()
-        )
+    def event(self, event):
+        if event.type() in (QEvent.ShortcutOverride, QEvent.KeyPress) and event.key() == Qt.Key_Escape:
+            popover = getattr(self, 'color_popover', None)
+            if popover is not None and popover.is_open:
+                if event.type() == QEvent.KeyPress:
+                    popover.cancel()
+                event.accept()
+                return True
+        return super().event(event)
 
     def eventFilter(self, obj, event):
         if obj is self.canvasStage and event.type() in (QEvent.Resize, QEvent.Show):
@@ -2381,19 +2387,6 @@ class DrawingViewWorkbench(QWidget):
                 # Coalesce deferred layout passes (e.g. Gallery initial sizing, engInputBar toggle)
                 self._fit_timer.start(0)
             self._position_overlays()
-        elif event.type() == QEvent.ShortcutOverride and event.key() == Qt.Key_Escape:
-            nw = self.drawingWidget.canvas.native_widget if self.drawingWidget.canvas else None
-            if obj is self.color_popover.hexEdit and self.color_popover.is_open:
-                event.accept()
-                return True
-            if (obj is nw or obj is self.drawingWidget) and self._can_handle_local_escape():
-                event.accept()
-                return True
-        elif event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
-            if obj is self.color_popover.hexEdit and self.color_popover.is_open:
-                self.color_popover.cancel()
-                event.accept()
-                return True
         return super().eventFilter(obj, event)
 
     def refresh_ui(self):

@@ -105,6 +105,19 @@ class InteractiveDrawingWidget(QWidget):
         # 启用键盘事件
         self.setFocusPolicy(Qt.StrongFocus)
         
+    def event(self, event):
+        # Reserve Esc ahead of window shortcuts only while the editor can consume it.
+        if event.type() == QEvent.ShortcutOverride and event.key() == Qt.Key_Escape:
+            im = getattr(getattr(self, "canvas", None), "interaction_manager", None)
+            if im is not None and (
+                im.isBusy()
+                or im.getMode() not in (InteractionMode.DEFAULT, InteractionMode.MOVE)
+                or im.selection_manager.getSelectedPrimitives()
+            ):
+                event.accept()
+                return True
+        return super().event(event)
+
     def eventFilter(self, obj, event):
         """事件过滤器：处理 Delete / Enter / Backspace / Ctrl+Z / Ctrl+Y / Esc / FocusOut。"""
         if self.canvas and obj is self.canvas.native_widget:

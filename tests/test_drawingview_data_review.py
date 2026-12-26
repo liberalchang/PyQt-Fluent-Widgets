@@ -14,6 +14,7 @@ Covers:
 7. removeLayer validates last-layer & cross-layer path references before destroying visuals.
 """
 import copy
+import importlib.util
 import json
 import math
 import unittest
@@ -36,6 +37,7 @@ def _w2s_qpoint(cs, wx: float, wy: float) -> QPoint:
     return QPoint(int(round(sx)), int(round(sy)))
 
 
+@unittest.skipUnless(importlib.util.find_spec("vispy"), "Requires Vispy")
 class TestDrawingViewDataReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -379,9 +381,7 @@ class TestDrawingViewDataReview(unittest.TestCase):
             cv = w.canvas
             conflicts = SignalRecorder().connect(w.constraintConflict)
 
-            # Default attribute is None
-            self.assertIsNone(cv.default_drawing_layer_id)
-            cv.default_drawing_layer_id = "zones"
+            self.assertEqual(cv.default_drawing_layer_id, "zones")
 
             # Normal creation goes to zones
             rid = w.createRectangleWithSize((2.0, 2.0), "1000mm", "1000mm")
@@ -439,6 +439,7 @@ class TestDrawingViewDataReview(unittest.TestCase):
         try:
             cv = w.canvas
             sm = cv.selection_manager
+            self.assertIsNone(cv.default_drawing_layer_id)
             rid = w.addRectangle((1.0, 1.0), (3.0, 3.0))
             sm.selectPrimitive(rid, append=False)
             w.setCreateHandles(True)

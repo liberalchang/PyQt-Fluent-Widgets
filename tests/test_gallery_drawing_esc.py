@@ -43,6 +43,7 @@ class TestGalleryDrawingEscape(unittest.TestCase):
         win = LiberGalleryWindow(initialEntryId="number-box", cacheMode="none")
         win.resize(1440, 900)
         win.show()
+        win.activateWindow()
         _flush(30)
         return win
 

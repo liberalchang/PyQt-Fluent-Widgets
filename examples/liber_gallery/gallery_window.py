@@ -653,65 +653,9 @@ class LiberGalleryWindow(QWidget):
         self.searchEdit.setFocus()
         self.searchEdit.selectAll()
 
-    def _dispatch_preview_escape(self, focus: QWidget) -> bool:
-        """Fallback: route Esc to the outermost embedded drawing host if ShortcutOverride did not fire."""
-        preview = self._current_preview
-        if preview is None or (not preview.isAncestorOf(focus) and focus is not preview):
-            return False
-        # Walk up to preview so outer hosts (DrawingView / DrawingViewWorkbench) win over inner InteractiveDrawingWidget.
-        popover_host: Optional[QWidget] = None
-        outer_host: Optional[QWidget] = None
-        inner_canvas_widget: Optional[QWidget] = None
-        node: Optional[QWidget] = focus
-        while node is not None:
-            popover = getattr(node, "color_popover", None)
-            if popover is not None and getattr(popover, "is_open", False):
-                popover_host = node
-            if getattr(node, "drawingWidget", None) is not None:
-                outer_host = node
-            elif inner_canvas_widget is None and getattr(node, "canvas", None) is not None and hasattr(getattr(node, "canvas", None), "interaction_manager"):
-                inner_canvas_widget = node
-            if node is preview:
-                break
-            node = node.parentWidget()
-
-        if popover_host is not None:
-            popover_host.color_popover.cancel()
-            return True
-
-        target_host = outer_host or inner_canvas_widget
-        if target_host is None:
-            return False
-        dw = getattr(target_host, "drawingWidget", None) or target_host
-        if getattr(dw, "canvas", None) is None:
-            return False
-        nw = dw.canvas.native_widget
-        if nw is not None and (focus is nw or nw.isAncestorOf(focus) or focus is dw):
-            im = dw.canvas.interaction_manager
-            if im.handleEscape():
-                if hasattr(dw.canvas, "_clearPreview"):
-                    dw.canvas._clearPreview()
-                if dw.canvas.canvas:
-                    dw.canvas.canvas.update()
-                tool_panel = getattr(target_host, "toolPanel", None)
-                config_panel = getattr(target_host, "configPanel", None)
-                if tool_panel is not None and config_panel is not None:
-                    from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-
-                    if im.getMode() == InteractionMode.MOVE and len(getattr(tool_panel, "toolButtons", ())) > 1:
-                        tool_panel.toolButtons[1].setChecked(True)
-                        config_panel.stack.setCurrentIndex(1)
-                refresh = getattr(target_host, "refresh_ui", None)
-                if callable(refresh):
-                    refresh()
-                return True
-        return False
-
     def _handle_escape(self) -> None:
         focus = QApplication.focusWidget()
         if focus is not None and focus is not self.searchEdit and not self.searchEdit.isAncestorOf(focus):
-            if self._dispatch_preview_escape(focus):
-                return
             if isinstance(focus, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)):
                 return
         if self._search_text.strip() or self.searchEdit.text().strip():
