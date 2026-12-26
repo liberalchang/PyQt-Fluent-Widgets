@@ -1,0 +1,269 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DrawingView · 一号仓库布局</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#1d2c3d;--sub:#627185;--line:#dfe5eb;--blue:#1664d8;--soft:#e9f2ff;color:var(--ink);font:14px "Segoe UI","Microsoft YaHei UI",sans-serif;user-select:none;display:grid;grid-template-columns:76px minmax(480px,1fr) 306px;grid-template-rows:64px minmax(570px,1fr) 38px;height:100dvh;background:white}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:6px;cursor:pointer;padding:7px 9px;white-space:nowrap}
+button:hover{background:#eff3f8}button:disabled{opacity:.32;pointer-events:none}button.active{color:var(--blue);background:var(--soft)}button:focus-visible,input:focus-visible{outline:2px solid #4286ec}
+.i{width:18px;height:18px;stroke-width:1.8;flex-shrink:0;vertical-align:middle}header,footer{grid-column:1/-1;display:flex;align-items:center;gap:5px;background:#fff;z-index:2;padding:0 19px;border-bottom:1px solid var(--line)}header{box-shadow:0 1px 4px #162a4605}
+h1{font-size:19px;letter-spacing:-.5px;margin:0 6px 0 4px}header .name{font-size:15px;font-weight:500}header .name .i{color:#76879b;width:16px}.sep{height:22px;width:1px;background:var(--line);margin:0 10px}.grow{flex:1}.primary{background:var(--blue);color:white;padding:9px 16px}.primary:hover{background:#0b54ba}.outline{border:1px solid var(--line);padding:8px 12px}header .opt{color:#465970;gap:8px}header .opt.active{background:#f4f8ff;color:#174f9e}.switch{display:inline-block;width:26px;height:15px;border-radius:10px;background:#c0c9d2;padding:3px}.switch:before{content:"";display:block;background:white;width:9px;height:9px;border-radius:50%}.active .switch{background:var(--blue)}.active .switch:before{margin-left:11px}
+nav{border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;overflow:auto}nav button{flex-direction:column;gap:4px;width:56px;height:56px;font-size:12px;flex-shrink:0;color:#425369}nav .i{width:21px;height:21px}nav hr{width:38px;border:0;border-top:1px solid var(--line);margin:6px 0}nav button.active{font-weight:600}nav button:last-child{margin-top:auto}
+main{position:relative;overflow:hidden;background:#f8fafc;touch-action:none}#paper{display:block;width:100%;height:100%}#paper text{pointer-events:none}#paper [data-id]{cursor:move}#paper [data-id]:hover .shape{filter:brightness(.93)}#paper.draw [data-id],#paper.draw{cursor:crosshair}#paper.pan * ,#paper.pan{cursor:grab}#paper.pan:active{cursor:grabbing}
+.float{position:absolute;display:flex;align-items:center;gap:2px;background:white;border:1px solid #dce3eb;border-radius:9px;padding:4px;box-shadow:0 3px 12px #18325010,0 1px 3px #20385608}.zoom{right:20px;bottom:18px}.zoom .sep{margin:0 3px;height:17px}.zoom button{padding:7px}.zoom .i{width:16px;height:16px}#bubble{top:36px;left:50%;transform:translateX(-50%);padding:6px;gap:7px;white-space:nowrap;font-size:13px}#bubble b{padding:0 8px;color:#1260c8}#bubble:empty{display:none}#bubble input{width:78px;border:1px solid var(--line);border-radius:5px;padding:6px}#bubble .primary{padding:7px 10px}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:auto;position:relative}aside h2{font-size:15px;font-weight:600;margin:0;display:flex;align-items:center;gap:8px}aside h2 .i{color:var(--sub)}aside section{padding:18px 20px;border-bottom:1px solid #e7ecf1}aside section:last-child{border:0}aside button .i{width:16px;height:16px}aside h2 button{padding:4px}h3{font-size:14px;margin:0 0 14px;font-weight:600}#props{min-height:0;flex:auto;display:flex;flex-direction:column}#properties{flex:1}aside .identity{display:flex;gap:10px;align-items:center;margin-top:14px}aside .identity strong{font-size:16px;font-weight:600}aside .identity .badge{font-size:12px;background:#f1f4f8;color:var(--sub);padding:3px 7px;border-radius:4px}
+.sym{display:grid;place-items:center;width:32px;height:32px;border-radius:7px}.sym .i{width:20px;height:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field,.colorbtn{height:35px;border:1px solid #dbe2e9;border-radius:6px;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}.field span,.unit{color:#77879b;font-size:12px}.field input{background:none;min-width:0;width:100%;border:0;outline:none;padding:0;font-size:14px}.field:focus-within{border-color:#3578e7}.field input::-webkit-inner-spin-button{display:none}
+.colorrow{display:flex;gap:10px;align-items:center;margin-bottom:12px}.colorrow label:not(.field){width:42px;color:#526176;font-size:13px}.colorbtn{flex:1;justify-content:flex-start}.sw{width:18px;height:18px;border-radius:4px;border:1px solid #0000000c}.colorbtn .i{margin-left:auto;color:#6e7d8e;width:14px}.colorrow label:not(.field){flex:0 0 38px}.colorbtn{flex:1 1 0;min-width:0}.short{flex:0 0 67px;width:67px;padding:0 8px;gap:3px}.opacity{font-size:13px;color:#526176;display:flex;align-items:center;gap:14px}input[type=range]{accent-color:var(--blue);height:4px;min-width:0;flex:1}#layers{border-top:1px solid var(--line);padding:17px 12px 12px}#layers h2{padding:0 8px 12px}.layer{display:flex;align-items:center;padding:3px 5px 3px 10px;border-radius:6px;gap:4px;font-size:13px;height:40px}.layer .i{width:16px;height:16px}.layer button{padding:5px;color:var(--sub)}.layer .title{flex:1;justify-content:start;color:inherit;gap:10px}.layer.hl{background:#edf4ff;color:#185bb4}.layer .count{color:#8896a8;font-size:12px;margin-right:8px}.muted{color:#8290a2}.layer .muted{opacity:.5}
+footer{border:0;border-top:1px solid var(--line);gap:9px;font-size:12px;color:#526377;padding:0 16px}footer button{padding:4px 8px}footer .i{width:15px;height:15px}footer .sep{height:15px;margin:0 4px}footer #xy{font-variant-numeric:tabular-nums}#mode{color:var(--blue);font-weight:600;display:flex;align-items:center;gap:8px}#hint{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#xy{white-space:nowrap}
+#palette{position:fixed;z-index:10;background:#fff;box-shadow:0 12px 42px #0b234226,0 2px 8px #0b234216;border-radius:12px;padding:18px;width:278px;border:1px solid #dce2eb}#palette h3{display:flex;align-items:center;margin-bottom:12px}#palette h3 button{padding:3px}#palette .sample{height:62px;border-radius:6px;margin-bottom:12px;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0/16px 16px;overflow:hidden}.sample div{height:100%}#swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:15px 0}#swatches button{height:26px;padding:0;border:1px solid #00000012}.actions{display:flex;justify-content:end;gap:8px;margin-top:20px}#notice{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#233448;color:white;padding:10px 18px;border-radius:7px;pointer-events:none;font-size:13px}#notice:empty{display:none}.empty{line-height:1.9;color:#64778d;font-size:13px}
+@media(max-height:845px){aside section{padding:13px 17px}.layer{height:34px}#layers{padding-top:10px}nav button{height:49px}nav{gap:2px}nav hr{margin:4px}aside .identity{margin-top:9px}}
+@media(max-width:1180px){body{grid-template-columns:66px minmax(440px,1fr) 272px}header{padding:0 10px;gap:2px}.sep{margin:0 4px}header .name{font-size:13px}.opt .i{display:none}#xy{display:none}aside section{padding:14px}.colorrow{gap:5px}.colorbtn{padding:0 6px}}
+</style>
+<body>
+<header><svg width="32" height="32" viewBox="0 0 32 32"><path fill="#1665dc" d="M2 8 16 1l14 7-14 7z"/><path fill="#75b9ff" d="M2 11l12.5 6.4V31L2 24z"/><path fill="#124bb0" d="M30 11l-12.5 6.4V31L30 24z"/><path fill="white" d="m16 5 6.5 3-6.5 3.2L9.5 8z"/></svg><h1>DrawingView</h1><div class="sep"></div><span class="name">一号仓库布局</span><div class="sep"></div>
+<button id="undo" title="撤销 Ctrl+Z" data-i="undo-2"></button><button id="redo" title="重做 Ctrl+Y" data-i="redo-2"></button>
+<button id="reset" title="恢复演示场景" data-i="rotate-ccw"></button>
+<div class="grow"></div>
+<button class="opt" id="eng"><i data-i="ruler"></i>工程辅助<span class="switch"></span></button>
+<button class="opt" id="agv"><i data-i="map"></i>地图标注<span class="switch"></span></button>
+<div class="sep"></div><button id="save" class="primary"><i data-i="download"></i>导出 SVG</button></header>
+<nav></nav><main><svg id="paper" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="bubble" class="float"></div><div class="zoom float"><button id="out" data-i="minus" title="缩小"></button><button id="scale" title="重置缩放">100%</button><button id="in" data-i="plus" title="放大"></button><span class="sep"></span><button id="fit" data-i="scan" title="适应画布"></button></div>
+<div id="notice"></div></main><aside><div id="props"><div id="properties"></div><div id="layers"></div></div></aside>
+<footer><span id="mode"></span><span class="sep"></span><span id="hint"></span><span class="grow"></span><span id="xy">X　0.00　 Y　0.00 m</span><span class="sep"></span><button id="snap"><i data-i="magnet"></i>吸附</button><button id="grid"><i data-i="grid-3x3"></i>网格</button><button id="ortho"><i data-i="axis-3d"></i>正交</button></footer>
+<div hidden id="palette"></div>
+<script>
+const icons={"undo-2":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" /> </svg>","redo-2":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"m15 14 5-5-5-5\" /> <path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13\" /> </svg>","rotate-ccw":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> </svg>","ruler":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" /> </svg>","map":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /> <path d=\"M15 5.764v15\" /> <path d=\"M9 3.236v15\" /> </svg>","download":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" /> </svg>","minus":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M5 12h14\" /> </svg>","plus":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> </svg>","scan":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> </svg>","magnet":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"m12 15 4 4\" /> <path d=\"M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z\" /> <path d=\"m5 8 4 4\" /> </svg>","grid-3x3":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" /> <path d=\"M9 3v18\" /> <path d=\"M15 3v18\" /> </svg>","axis-3d":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M13.5 10.5 15 9\" /> <path d=\"M4 4v15a1 1 0 0 0 1 1h15\" /> <path d=\"M4.293 19.707 6 18\" /> <path d=\"m9 15 1.5-1.5\" /> </svg>","mouse-pointer-2":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z\" /> </svg>","hand":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" /> </svg>","circle-dot":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" /> </svg>","spline":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"19\" cy=\"5\" r=\"2\" /> <circle cx=\"5\" cy=\"19\" r=\"2\" /> <path d=\"M5 17A12 12 0 0 1 17 5\" /> </svg>","square":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> </svg>","circle":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"12\" cy=\"12\" r=\"10\" /> </svg>","pentagon":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z\" /> </svg>","map-pin":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> </svg>","route":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" /> </svg>","shapes":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" /> </svg>","package":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" /> </svg>","clipboard-check":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" /> </svg>","battery-charging":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"m11 7-3 5h4l-3 5\" /> <path d=\"M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935\" /> <path d=\"M22 14v-4\" /> <path d=\"M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936\" /> </svg>","sliders-horizontal":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" /> </svg>","trash-2":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" /> </svg>","x":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> </svg>","chevron-down":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"m6 9 6 6 6-6\" /> </svg>","layers":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /> </svg>","eye":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> </svg>","eye-off":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" /> </svg>","lock-keyhole":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"12\" cy=\"16\" r=\"1\" /> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" /> </svg>","lock-keyhole-open":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"12\" cy=\"16\" r=\"1\" /> <rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\" /> <path d=\"M7 10V7a5 5 0 0 1 9.33-2.5\" /> </svg>","circle-question-mark":"<svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" /> </svg>"},icon=(k)=>icons[k]||'', $=id=>document.getElementById(id),paper=$('paper'),fmt=n=>Number(n).toFixed(2),button=(name,tip,attr='')=>'<button title="'+tip+'" '+attr+'>'+icon(name)+'</button>';
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
+const tools={select:['mouse-pointer-2','选择','V'],pan:['hand','平移','H'],point:['circle-dot','点','P'],line:['spline','折线','L'],rect:['square','矩形','R'],ellipse:['circle','椭圆','O'],poly:['pentagon','多边形','G'],station:['map-pin','站点','S'],path:['route','路径','A']},
+layers=[['站点','map-pin','#008b86'],['路径','route','#009d93'],['功能区域','shapes','#246ce5'],['仓库底图','map','#74869a']];
+let objs,selected,tool='select',locked=[false,false,false,true],visible=[true,true,true,true],hist=[],future=[],draft=null,drag=null,editing=null,zoom=1,tx=0,ty=0,s=1,W,H,X,Y,uid=50,flags={eng:true,agv:true,snap:true,grid:true,ortho:false},time,space=false;
+const pos=(x,y)=>({x,y}),pt=(a)=>a.x+','+a.y,get=id=>objs.find(o=>o.id===id),items=()=>selected.map(get).filter(Boolean),copy=structuredClone,
+ area=(id,name,x,y,w,h,color,fill,alpha)=>({id,name,x,y,w,h,color,fill,alpha,stroke:2,type:'rect',layer:2}),
+ station=(id,name,x,y)=>({id,name,x,y,type:'station',layer:0,color:'#078B83',stroke:2}),
+ route=(id,a,b)=>({id,a,b,name:get(a).name+' → '+get(b).name,type:'path',layer:1,color:'#0D9488',stroke:3});
+function demo(){
+ objs=[area(1,'备货区 A',130,426,240,144,'#2372EA','#468CFF',18),area(2,'复核区',630,405,240,105,'#D58924','#F6AC38',15),area(3,'充电区',630,550,240,75,'#169674','#45C79B',14),
+ station(4,'A01',250,314),station(5,'A02',500,314),station(6,'A03',750,314),station(7,'B01',500,500),station(8,'B02',500,616)];
+ objs.push(route(9,4,5),route(10,5,6),route(11,5,7),route(12,7,8));selected=[1]
+}
+const state=()=>copy({objs,selected}),restore=v=>{objs=v.objs;selected=v.selected;trim()},allowed=l=>visible[l]&&(l>=2||flags.agv),trim=()=>selected=selected.filter(id=>get(id)&&allowed(get(id).layer)&&!locked[get(id).layer]);
+function record(v){if(JSON.stringify(v.objs)!==JSON.stringify(objs)){hist.push(v);future=[]}}
+function msg(str){$('notice').textContent=str;clearTimeout(time);time=setTimeout(()=>$('notice').textContent='',1900)}
+function action(fn){let old=state();fn();record(old);render()}
+function cancel(){if(editing){restore(editing.old);editing=null;$('palette').hidden=true}else if(drag){restore(drag.old);drag=null}else if(draft)draft=null;else if(tool!=='select')tool='select';else selected=[];render()}
+function change(t){if(editing||drag)cancel();draft=null;tool=t;if(!['select','pan'].includes(t))selected=[];render()}
+function undo(dir=false){if(editing||drag||draft){cancel();return}let a=dir?future:hist,b=dir?hist:future;if(a.length){b.push(state());restore(a.pop());tool='select';render()}}
+function del(){if(!selected.length)return;if(objs.some(o=>[o.a,o.b].some(id=>selected.includes(id))&&!selected.includes(o.id)))return msg('请先删除与该站点相连的路径');action(()=>{objs=objs.filter(o=>!selected.includes(o.id));selected=[]})}
+function txt(x,y,t,size=14,c='#65778b',bold=500,anchor='middle'){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+bold+'" text-anchor="'+anchor+'" dominant-baseline="central">'+t+'</text>'}
+const path=(d,color='#aebfce',width=1,more='')=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" '+more+'/>',
+ box=(x,y,w,h,fill,line='none',r=0,more='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+line+'" '+more+'/>',
+ dot=(x,y,r,c,edge='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>',
+ symbol=(x,y,k,c,size=18)=>icon(k).replace('<svg ','<svg x="'+(x-size/2)+'" y="'+(y-size/2)+'" color="'+c+'" style="width:'+size+'px;height:'+size+'px" ');
+function floorPlan(){
+ let a=box(60,68,880,602,'#ffffff66')+path('M395 670H60V68H940V670H605 M450 68H550','#8392a6',5)+path('M395 671V590 M605 671V590 M395 590A80 80 0 0 1 475 670 M605 590A80 80 0 0 0 525 670','#acb9cb',1.5)+path('M395 670H605','#b6c3d2',1.3,'stroke-dasharray="6 5"');
+ for(let x of [60,380,620,940])for(let y of [68,670])a+=box(x-6,y-6,12,12,'#7d8da1','#738599',1)
+ for(let y of [261,366,521])for(let x of [60,940])a+=box(x-6,y-6,12,12,'#7d8da1','#738599',1)
+ for(let j=0;j<3;j++){
+ let x=126+j*263;
+ a+=txt(x+110,110,'货架区  0'+(j+1),15,'#607085',600)
+ for(let k=0;k<2;k++){
+ let y=135+k*55;
+ a+=box(x,y,221,43,'#ecf1f7','#9eadbf',2)
+ for(let i=0;i<5;i++){let xx=x+4+i*43;a+=box(xx,y+4,40,35,'#dae3ed','#b6c4d3',1)+path('M'+(xx+1)+' '+(y+5)+'l38 33m0 -33l-38 33','#bccada',.85)}
+ }
+ }
+ a+=path('M80 262H920M80 365H920M435 380V578M565 380V578','#bcc9d6',1.2,'stroke-dasharray="8 7"')
+ return a
+}
+function shape(o,show=true){
+ let {id,type:t,x,y,w,h,color:c,fill,alpha,stroke}=o,sel=selected.includes(id)&&show,a='',l=locked[o.layer],add='class="shape" stroke-width="'+stroke+'" fill-opacity="'+(alpha/100)+'" '+(o.id===2?'stroke-dasharray="8 5"':'');
+ if(t==='station'){a=dot(x,y,14,'white',c,3)+dot(x,y,6,c)+txt(x+(x===500&&y>320?35:0),y+(x===500&&y>320?0:-27),o.name,14,'#126961',600)}
+ if(t==='point')a=dot(x,y,6,c)
+ if(t==='rect'||t==='ellipse'){
+ a=t==='rect'?box(x,y,w,h,fill,c,0,add):'<ellipse cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" rx="'+w/2+'" ry="'+h/2+'" fill="'+fill+'" stroke="'+c+'" '+add+'/>'
+ if(id<=3&&w>125&&h>42){const cx=x+w/2,cy=y+h/2
+ a+=symbol(cx-44,cy,['','package','clipboard-check','battery-charging'][id],c,22)+txt(cx+13,cy,o.name,17,c,600)}
+ }
+ if(t==='path'||t==='line'||t==='poly'){
+ let pts=t==='path'?[get(o.a),get(o.b)]:o.pts,d='M'+pts.map(pt).join('L')+(t==='poly'?'Z':'');
+ a=path(d,'transparent',16)+path(d,c,stroke,'stroke-linejoin="round" '+(t==='poly'?'style="fill:'+o.fill+';fill-opacity:'+alpha/100+'"':''));
+ if(t==='path'){let [p,q]=pts,mx=(p.x+q.x)/2,my=(p.y+q.y)/2;a+='<g transform="translate('+mx+' '+my+') rotate('+(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI)+')">'+path('M-5 -6L3 0L-5 6',c,3,'stroke-linecap="round"')+'</g>'}
+ }
+ if(sel&&t!=='rect'&&t!=='ellipse'){
+ if(t==='station'||t==='point')a+=dot(x,y,t==='point'?10:20,'none','#236cec',2)
+ else{let pts=t==='path'?[get(o.a),get(o.b)]:o.pts;a+=path('M'+pts.map(pt).join('L')+(t==='poly'?'Z':''),'#2372ea',stroke+6,'opacity=".28"')+pts.map(p=>dot(p.x,p.y,4,'white','#1b69ea',2)).join('')}
+ }
+ return '<g '+(!l?'data-id="'+id+'"':'')+'>'+a+'</g>'
+}
+function handles(o){if(!o.w)return '';let {x,y,w,h}=o,a=box(x,y,w,h,'none','#1869ed',0,'stroke-width="1.6" pointer-events="none"');
+ if(selected.length===1){for(let k of ['00','10','20','21','22','12','02','01'])a+=box(x+w*k[0]/2-4.5,y+h*k[1]/2-4.5,9,9,'white','#1767e2',1,'stroke-width="1.6" data-h="'+k+'" cursor="'+({'00':'nwse','22':'nwse','02':'nesw','20':'nesw','01':'ew','21':'ew','12':'ns','10':'ns'}[k])+'-resize"')
+ if(flags.eng)a+=box(x+w/2-62,y+h+12,124,26,'#e5efff','#c3daff',5)+txt(x+w/2,y+h+25,fmt(w/40)+' × '+fmt(h/40)+' m',13,'#195ac0',600)
+ }return a}
+function rulers(){
+ let a=box(0,0,W,23,'#f7f9fc')+box(0,0,23,H,'#f7f9fc')+path('M23 0V'+H+'M0 23H'+W,'#dfe6ee')
+ let step=s<.65?2:1;for(let i=-200;i<=200;i+=step){
+ let xx=X+(60+i*40)*s,yy=Y+(670-i*40)*s,major=i%(2*step)===0
+ if(xx>32&&xx<W){a+=path('M'+xx+' 22v-'+(major?6:3),'#acb9c9');if(major)a+=txt(xx,9,i,10,'#738398')}
+ if(yy>32&&yy<H){a+=path('M22 '+yy+'h-'+(major?6:3),'#acb9c9');if(major)a+=txt(9,yy,i,10,'#738398')}}
+ return a+txt(11,11,'m',11)
+}
+function paint(){
+ W=paper.clientWidth;H=paper.clientHeight;s=Math.min((W-30)/1000,(H-24)/740)*zoom;X=(W-1000*s+22)/2+tx;Y=(H-740*s+22)/2+ty;
+ let pitch=(s<.7?40:20)*s,grid='<defs><pattern id="dots" width="'+pitch+'" height="'+pitch+'" x="'+(X+60*s)+'" y="'+(Y+670*s)+'" patternUnits="userSpaceOnUse">'+dot(1,1,.85,'#cbd6e3')+'</pattern></defs>'+box(0,0,W,H,'#f8fafc')+(flags.grid?box(0,0,W,H,'url(#dots)'):'')
+ let a=visible[3]?floorPlan():'';
+ for(let layer of [2,1,0])if(allowed(layer))a+=objs.filter(o=>o.layer===layer).map(o=>shape(o)).join('')
+ let ov=items().map(handles).join('')
+ if(drag?.kind==='box'){let b=bounds(drag.start,drag.p);ov+=box(b.x,b.y,b.w,b.h,'#2477ed16','#2477ed',0,'stroke-dasharray="5 4"')}
+ if(drag?.kind==='draw'){let b=bounds(drag.start,drag.p);ov+=shape({...area(-1,'',b.x,b.y,b.w,b.h,'#246ee9','#4287ff',20),type:tool},false)}
+ if(draft){
+ let pts=[...draft.pts,draft.p],p=draft.p,f=pts.at(-2),cx=(p.x+f.x)/2,cy=(p.y+f.y)/2;
+ ov+=path('M'+pts.map(pt).join('L'),'#136cf2',3,'stroke-dasharray="8 4"')+draft.pts.map(v=>dot(v.x,v.y,5,'white','#1768dc',2)).join('')
+ if(flags.eng){ov+=box(cx-42,cy-39,84,25,'#155bd1','none',5)+txt(cx,cy-27,fmt(dist(f,p)/40)+' m',13,'white',600)}
+ if(draft.target)ov+=dot(p.x,p.y,20,'#1869ff20','#176be9',2)+box(p.x+23,p.y-16,113,31,'#fff','#b3cffa',6)+txt(p.x+80,p.y,'吸附 · '+draft.target.name,14,'#1b63d4',600)
+ }
+ let tr='translate('+X+' '+Y+') scale('+s+')';
+ paper.innerHTML=grid+'<g id="drawing" transform="'+tr+'">'+a+'</g><g transform="'+tr+'">'+ov+'</g>'+(flags.eng?rulers():'')+'<g transform="translate(56 '+(H-36)+')">'+path('M0 0h28m-5 -4 5 4-5 4','#d16c6c',1.5)+path('M0 0v-28m-4 5 4-5 4 5','#339885',1.5)+txt(38,0,'X',11,'#c85151')+txt(0,-37,'Y',11,'#278679')+dot(0,0,2.5,'#74869e')+'</g>'
+ $('scale').textContent=Math.round(zoom*100)+'%';paper.setAttribute('class',space||tool==='pan'?'pan':tool!=='select'?'draw':'')
+}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),bounds=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)}),data=(o,k)=>({x:(o.x-60)/40,y:(670-o.y-(o.h||0))/40,w:o.w/40,h:o.h/40}[k]??o[k]);
+function side(){
+ let arr=items(),o=arr[0],multi=arr.length>1,typ=multi?'多选':o?tools[o.type][1]:'画布',title=multi?'已选 '+arr.length+' 个对象':o?o.name:'未选择对象',color=o?.color||'#68788a'
+ let field=(k,lb,unit='m')=>'<label class="field '+(!lb?'short':'')+'">'+(lb?'<span>'+lb+'</span>':'')+'<input type="number" step="'+(lb?'.1':'1')+'" aria-label="'+k+'" data-k="'+k+'" value="'+(lb?fmt(data(o,k)):o[k])+'"><span>'+unit+'</span></label>'
+ let t='<section><h2>'+icon('sliders-horizontal')+'属性<span class="grow"></span>'+(o?button('trash-2','删除 Delete','id="delete"')+button('x','取消选择 Esc','id="clear"'):'')+'</h2><div class="identity"><span class="sym" style="background:'+color+'18;color:'+color+'">'+icon(multi?'shapes':o?tools[o.type][0]:'mouse-pointer-2')+'</span><strong>'+title+'</strong><span class="grow"></span><span class="badge">'+typ+'</span></div></section>'
+ if(o&&!multi&&o.x!=null)t+='<section><h3>'+(o.w?'位置与尺寸':'位置')+'</h3><div class="fields">'+field('x','X')+field('y','Y')+(o.w?field('w','宽')+field('h','高'):'')+'</div></section>'
+ if(o&&!multi&&o.type==='path')t+='<section><h3>连接信息</h3><div class="empty">起点　'+get(o.a).name+'　　 终点　'+get(o.b).name+'<br>长度　'+fmt(dist(get(o.a),get(o.b))/40)+' m</div></section>'
+ const row=(k,label,v)=>'<div class="colorrow"><label>'+label+'</label><button class="colorbtn" data-color="'+k+'"><span class="sw" style="background:'+o[k]+'"></span>'+(arr.every(p=>p[k]===o[k])?o[k]:'多种值')+icon('chevron-down')+'</button>'+v+'</div>'
+ if(o)t+='<section><h3>外观</h3>'+row('color','描边',arr.some(p=>['station','point'].includes(p.type))?'':field('stroke','','px'))+(arr.every(p=>p.fill)?row('fill','填充',field('alpha','','%'))+'<label class="opacity">不透明度<input type="range" min="0" max="100" value="'+o.alpha+'" id="alpha"></label>':'')+'</section>'
+ else t+='<section class="empty">'+(tool==='select'?'单击图形查看属性，拖动空白处可框选多个对象。':hints[tool])+'</section>'
+ if(tool==='path'){
+  t='<section><h2>'+icon('sliders-horizontal')+'路径属性</h2><div class="identity"><span class="sym" style="background:#e8f2ff;color:#2567cb">'+icon('route')+'</span><strong>新建路径</strong><span class="grow"></span><span class="badge">绘制中</span></div></section><section><h3>连接信息</h3><div class="fields"><div class="field"><span>起点</span>'+(draft?get(draft.start).name:'待选择')+'</div><div class="field"><span>终点</span><b id="dstValue">待选择</b></div></div><div class="field" style="margin-top:10px"><span>路径长度</span><b id="distance">—</b><span>m</span></div></section><section><h3>绘制提示</h3><div class="empty">'+(draft?'靠近目标站点可预览连接距离。<br>单击终点完成绘制，Esc 取消。':'单击画布上的站点作为起点。')+'</div></section>'
+ }
+ $('properties').innerHTML=t
+ if(o){$('delete').onclick=del;$('clear').onclick=()=>{selected=[];render()}}
+ document.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{let k=el.dataset.k,n=Number(el.value);if(!el.value||!isFinite(n))return side()
+ action(()=>arr.forEach(p=>{if(k==='x')p.x=60+n*40;else if(k==='y')p.y=670-n*40-(p.h||0);else if(k==='h'){let h=Math.max(n*40,4);p.y+=p.h-h;p.h=h}else if(k==='w')p.w=Math.max(n*40,4);else p[k]=Math.max(0,Math.min(k==='stroke'?18:100,n))}))})
+ document.querySelectorAll('[data-color]').forEach(el=>el.onclick=()=>palette(el))
+ if($('alpha')){let old=state();$('alpha').oninput=e=>{arr.forEach(p=>p.alpha=+e.target.value);document.querySelector('[data-k="alpha"]').value=e.target.value;paint()};$('alpha').onchange=()=>{record(old);render()}}
+ $('layers').innerHTML='<h2>'+icon('layers')+'图层<span class="grow"></span></h2>'+layers.map(([name,key,c],i)=>i<2&&!flags.agv?'':'<div class="layer '+(arr.some(p=>p.layer===i)?'hl':'')+'"><button class="title" data-layer="'+i+'"><span style="color:'+c+'">'+icon(key)+'</span>'+name+'</button><span class="count">'+(i===3?'':objs.filter(p=>p.layer===i).length)+'</span>'+button(visible[i]?'eye':'eye-off','切换可见性','data-eye="'+i+'"')+button(locked[i]?'lock-keyhole':'lock-keyhole-open',i===3?'底图只读':'锁定 / 解锁','data-lock="'+i+'" '+(i===3?'disabled':''))+'</div>').join('')
+ document.querySelectorAll('[data-layer],[data-lock],[data-eye]').forEach(el=>el.onclick=()=>{let d=el.dataset,i=+(d.layer??d.lock??d.eye);if(d.eye!=null)visible[i]=!visible[i];else if(d.lock!=null)locked[i]=!locked[i];else if(locked[i]||!visible[i])return msg('该层已锁定或隐藏');else{tool='select';selected=objs.filter(o=>o.layer===i).map(o=>o.id)}draft=null;trim();render()})
+}
+function palette(el){
+ let pal=$('palette'),k=el.dataset.color,o=items()[0];editing={old:state()};pal.hidden=false;pal.style.left=document.querySelector("aside").getBoundingClientRect().left-290+'px';pal.style.top=Math.max(20,Math.min(innerHeight-390,el.getBoundingClientRect().top-30))+'px'
+ pal.innerHTML='<h3>'+(k==='fill'?'填充颜色':'描边颜色')+'<span class="grow"></span>'+button('x','关闭','id="close"')+'</h3><div class="sample"><div id="shade"></div></div><label class="field">HEX<input id="hex" maxlength="7" value="'+o[k]+'"></label><div id="swatches">'+('19283B 64748B 2372EA 6C56D9 D7476B E57B19 0A9479 AAB8C9 C5DBFC 468CFF A085ED F68498 F8B242 3AB994').split(' ').map(c=>'<button style="background:#'+c+'" title="#'+c+'"></button>').join('')+'</div>'+(k==='fill'?'<label class="opacity">不透明度<input type="range" min="0" max="100" id="a" value="'+o.alpha+'"><span id="av"></span></label>':'')+'<div class="actions"><button class="outline" id="cancel">取消</button><button class="primary" id="ok">确定</button></div>'
+ function update(set=false){let col=$('hex').value.toUpperCase();$('ok').disabled=!/^#[A-F0-9]{6}$/.test(col);if($('ok').disabled)return;let a=$('a')?+$('a').value:100;if($('a'))$('av').textContent=a+'%';$('shade').style.cssText='background:'+col+';opacity:'+a/100;if(set){items().forEach(p=>{p[k]=col;if($('a'))p.alpha=a});paint();side()}}
+ $('hex').oninput=()=>update(true);if($('a'))$('a').oninput=()=>update(true)
+ document.querySelectorAll('#swatches button').forEach(b=>b.onclick=()=>{$('hex').value=b.title;update(true)})
+ $('cancel').onclick=$('close').onclick=cancel;$('ok').onclick=()=>{record(editing.old);editing=null;pal.hidden=true;render()};update()
+}
+const hints={select:'拖动移动　·　Ctrl 多选　·　Esc 取消选择',pan:'拖动平移画布，滚轮缩放',point:'单击放置点',line:'单击添加顶点，Enter 或双击完成',rect:'拖动绘制矩形，Esc 取消',ellipse:'拖动绘制椭圆，Esc 取消',poly:'单击添加顶点，Enter 或双击闭合',station:'单击放置站点',path:'单击起点站，再选择终点站'}
+function render(){
+ document.querySelector('nav').innerHTML=Object.entries(tools).map(([k,[i,n,key]])=>!flags.agv&&['path','station'].includes(k)?'':(['point','station'].includes(k)?'<hr>':'')+'<button data-tool="'+k+'" class="'+(tool===k?'active':'')+'" title="'+n+' ('+key+')">'+icon(i)+n+'</button>').join('')+'<button id="help" title="快捷键">'+icon('circle-question-mark')+'帮助</button>'
+ document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>change(b.dataset.tool));$('help').onclick=()=>msg('V 选择 · H 平移 · R 矩形 · Ctrl+Z 撤销 · Esc 取消')
+ for(let f in flags)$(f).classList.toggle('active',flags[f]);$('mode').innerHTML=icon(tools[tool][0])+tools[tool][1];$('hint').textContent=hints[tool];$('undo').disabled=!hist.length;$('redo').disabled=!future.length
+ $('bubble').innerHTML=tool==='path'?'<b>绘制路径</b>'+(draft?'起点 '+get(draft.start).name+'　 →　 <span id="dst">选择终点</span>':'选择起点站')+'<button id="stop">取消 Esc</button>':draft?'<b>'+tools[tool][1]+'</b><span>已放置 '+draft.pts.length+' 点</span><button class="primary" id="finish">完成 ↵</button>':''
+ if($('stop'))$('stop').onclick=()=>change('select');if($('finish'))$('finish').onclick=finish
+ side();paint()
+}
+function point(e){let r=paper.getBoundingClientRect();return pos((e.clientX-r.x-X)/s,(e.clientY-r.y-Y)/s)}
+function snap(p){return flags.snap&&flags.eng?pos(Math.round(p.x/10)*10,Math.round(p.y/10)*10):p}
+function near(p){return objs.find(o=>o.type==='station'&&allowed(0)&&dist(o,p)*s<22)}
+function create(o){action(()=>{objs.push(o);selected=[o.id];draft=null;tool='select'})}
+function finish(){if(!draft||tool==='path')return;let pts=draft.pts;if(pts.length<(tool==='poly'?3:2))return msg('请继续添加顶点');create({id:++uid,name:tools[tool][1],layer:2,type:tool,pts,color:'#2472EA',stroke:2,...(tool==='poly'?{fill:'#468CFF',alpha:15}:{})})}
+function constrain(p){p=snap(p);if(flags.ortho&&draft){let q=draft.pts.at(-1);if(Math.abs(q.x-p.x)>Math.abs(q.y-p.y))p.y=q.y;else p.x=q.x}return p}
+paper.onpointerdown=e=>{
+ if(editing||e.button===2||drag)return
+ let p=point(e),id=+e.target.closest('[data-id]')?.dataset.id,h=e.target.dataset.h
+ let kind=space||e.button===1||tool==='pan'?'pan':null;
+ if(!kind&&tool==='select'){
+ if(h)kind='resize';else if(id){if(e.ctrlKey||e.shiftKey){selected=selected.includes(id)?selected.filter(i=>i!==id):selected.concat(id);render();return}kind='move'}else kind='box'
+ }else if(!kind){
+ if(locked[tool==='station'?0:tool==='path'?1:2]||!visible[tool==='station'?0:tool==='path'?1:2])return msg('请先显示并解锁目标图层')
+ if(tool==='path'){let o=near(p);if(!o)return msg('请选择站点');if(draft){if(o.id===draft.start)return;if(objs.some(a=>a.a===draft.start&&a.b===o.id))return msg('该路径已存在');create(route(++uid,draft.start,o.id))}else{draft={start:o.id,pts:[o],p:o};render()}return}
+ p=constrain(p)
+ if(tool==='point'||tool==='station'){if(tool==='station')create(station(++uid,'S'+uid,p.x,p.y));else create({...station(++uid,'点',p.x,p.y),layer:2,type:'point',color:'#2372EA'});return}
+ if(tool==='line'||tool==='poly'){if(!draft)draft={pts:[p],p};else if(tool==='poly'&&dist(p,draft.pts[0])<7&&draft.pts.length>=3)return finish();else if(dist(p,draft.pts.at(-1))>1)draft.pts.push(p);render();return}
+ kind='draw'
+ }
+ paper.setPointerCapture(e.pointerId);drag={kind,p,start:p,old:state(),id,h,tx,ty,x:e.clientX,y:e.clientY}
+ if(kind==='move'&&!selected.includes(id))selected=[id];paint()
+}
+paper.onpointermove=e=>{
+ let p=point(e);$('xy').textContent='X　'+fmt((p.x-60)/40)+'　 Y　'+fmt((670-p.y)/40)+' m'
+ if(!drag){if(draft){if(tool==='path'){draft.target=near(p);draft.p=draft.target||p;if($('dst')){$('dst').textContent=draft.target?.name||'选择终点';$('dstValue').textContent=draft.target?.name||'待选择';$('distance').textContent=fmt(dist(draft.pts[0],draft.p)/40)}}else draft.p=constrain(p);paint()}return}
+ let d=drag,b=d.start;d.p=(d.kind==='draw'||d.kind==='resize')?snap(p):p;
+ if(d.kind==='pan'){tx=d.tx+e.clientX-d.x;ty=d.ty+e.clientY-d.y}
+ if(d.kind==='move'){
+ let v=snap(pos(p.x-b.x,p.y-b.y));if(dist(b,p)*s<3)v=pos(0,0)
+ for(let o of items()){let src=d.old.objs.find(t=>t.id===o.id);if(o.pts)o.pts=src.pts.map(q=>pos(q.x+v.x,q.y+v.y));if(src.x!=null){o.x=src.x+v.x;o.y=src.y+v.y}}
+ $('hint').textContent='松开确认移动　·　Esc 恢复原位置';side()}
+ if(d.kind==='resize'){let o=items()[0],a=d.old.objs.find(t=>t.id===o.id),r=d.p
+ if(d.h[0]==='0'){o.x=Math.min(r.x,a.x+a.w-8);o.w=a.x+a.w-o.x}if(d.h[0]==='2')o.w=Math.max(8,r.x-a.x)
+ if(d.h[1]==='0'){o.y=Math.min(r.y,a.y+a.h-8);o.h=a.y+a.h-o.y}if(d.h[1]==='2')o.h=Math.max(8,r.y-a.y);side()}
+ paint()
+}
+paper.onpointerup=e=>{
+ if(!drag)return;paper.onpointermove(e);let d=drag,b=bounds(d.start,d.p);drag=null
+ if(d.kind==='box'){let inside=o=>o.x>=b.x&&o.y>=b.y&&o.x+(o.w||0)<=b.x+b.w&&o.y+(o.h||0)<=b.y+b.h,ids=objs.filter(o=>allowed(o.layer)&&!locked[o.layer]&&(o.pts?o.pts.every(inside):o.type==='path'?inside(get(o.a))&&inside(get(o.b)):inside(o))).map(o=>o.id);selected=e.ctrlKey||e.shiftKey?[...new Set([...selected,...ids])]:ids}
+ if(d.kind==='draw'&&b.w>3&&b.h>3)return create({...area(++uid,tools[tool][1],b.x,b.y,b.w,b.h,'#2372EA','#468CFF',18),type:tool})
+ record(d.old);render()
+}
+paper.onpointercancel=()=>{if(drag)cancel()};paper.ondblclick=finish;window.onblur=()=>{if(drag)cancel()}
+function magnify(k,x=W/2,y=H/2){let z=Math.min(4,Math.max(.35,zoom*k));tx=(tx+W/2+11-x)*z/zoom+x-W/2-11;ty=(ty+H/2+11-y)*z/zoom+y-H/2-11;zoom=z;paint()}
+paper.onwheel=e=>{e.preventDefault();if(!drag){let r=paper.getBoundingClientRect();magnify(e.deltaY<0?1.1:1/1.1,e.clientX-r.x,e.clientY-r.y)}}
+$('fit').onclick=$('scale').onclick=()=>{zoom=1;tx=ty=0;paint()};$('in').onclick=()=>magnify(1.2);$('out').onclick=()=>magnify(1/1.2)
+$('undo').onclick=()=>undo();$('redo').onclick=()=>undo(true);$('reset').onclick=()=>{if(editing)cancel();recordReset()}
+function recordReset(){let old=state();demo();record(old);locked=[false,false,false,true];visible.fill(true);flags.agv=true;flags.eng=true;change('select');$('fit').click();msg('已恢复演示场景')}
+for(let f in flags)$(f).onclick=()=>{flags[f]=!flags[f];if(!flags.agv&&['path','station'].includes(tool))change('select');trim();render()}
+document.addEventListener('pointerdown',e=>{if(editing&&!$('palette').contains(e.target))cancel()},true)
+document.onkeydown=e=>{if(e.key==='Escape'){if(e.target.tagName==='INPUT'&&!editing){render();return}cancel();return}if(editing||e.target.tagName==='INPUT'||drag)return;
+ let key=e.key.toUpperCase();if(e.ctrlKey||e.metaKey){if(['Z','Y'].includes(key)){e.preventDefault();undo(key==='Y'||e.shiftKey)}return}
+ if(key==='DELETE')del();if(key==='ENTER')finish();if(key==='BACKSPACE'&&draft){if(draft.pts.length>1)draft.pts.pop();else draft=null;render()}
+ if(key===' '){e.preventDefault();space=true;paint()}
+ for(let k in tools)if(tools[k][2]===key&&(flags.agv||!['station','path'].includes(k)))change(k)}
+document.onkeyup=e=>{if(e.key===' '){space=false;paint()}}
+$('save').onclick=()=>{let a=document.createElement('a'),flat=objs.filter(o=>allowed(o.layer)).sort((a,b)=>b.layer-a.layer).map(o=>shape(o,false)).join('');a.href=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" font-family="Microsoft YaHei">'+'<g transform="'+$('drawing').getAttribute('transform')+'">'+(visible[3]?floorPlan():'')+flat+'</g>'+'</svg>'],{type:'image/svg+xml'}));a.download='一号仓库布局.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+demo();render();new ResizeObserver(paint).observe(paper)
+</script></body><!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--></html>
