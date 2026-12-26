@@ -163,70 +163,69 @@ class CoordinateSystem:
             print(f"screenToWorld 转换错误: {e}")
             return (x, y)
             
-    def worldToScreen(self, world_x: float, world_y: float) -> Tuple[float, float]:
-        """将世界坐标转换为屏幕坐标
-        
-        Args:
-            world_x: 世界 X 坐标
-            world_y: 世界 Y 坐标
-            
-        Returns:
-            屏幕坐标 (screen_x, screen_y)
-        """
+    def is_transform_valid(self) -> bool:
+        """检查当前视口与相机坐标变换是否有效（可用于提交校验）。"""
         if self.view is None or self.canvas is None:
-            # 降级处理：直接返回世界坐标
-            return (world_x, world_y)
-            
+            return True
+        canvas_size = self.canvas.size
+        if canvas_size is None or len(canvas_size) != 2:
+            return False
+        w, h = float(canvas_size[0]), float(canvas_size[1])
+        if w <= 0 or h <= 0 or not (np.isfinite(w) and np.isfinite(h)):
+            return False
+        if hasattr(self.view, 'camera') and hasattr(self.view.camera, 'rect'):
+            rect = self.view.camera.rect
+            if hasattr(rect, 'width') and hasattr(rect, 'height'):
+                rw, rh = float(rect.width), float(rect.height)
+                if not (np.isfinite(rw) and np.isfinite(rh)) or abs(rw) <= 1e-12 or abs(rh) <= 1e-12:
+                    return False
+        return True
+
+    def worldToScreen(self, world_x: float, world_y: float) -> Tuple[float, float]:
+        """将世界坐标转换为屏幕坐标（与 screenToWorld 严格互逆）。"""
+        if self.view is None or self.canvas is None:
+            return (float(world_x), float(world_y))
+
         try:
-            # 获取 Canvas 尺寸
             canvas_size = self.canvas.size
             if canvas_size is None or len(canvas_size) != 2:
-                return (world_x, world_y)
-                
-            canvas_width, canvas_height = canvas_size
-            
-            # 使用相机的变换矩阵
-            if hasattr(self.view, 'camera') and hasattr(self.view.camera, 'transform'):
-                transform = self.view.camera.transform
-                
-                # 创建世界坐标的齐次坐标 (x, y, 0, 1)
-                world_point = np.array([world_x, world_y, 0.0, 1.0])
-                
-                # 应用变换
-                try:
-                    ndc_point = transform.map(world_point)
-                    ndc_x = ndc_point[0]
-                    ndc_y = ndc_point[1]
-                    
-                    # NDC 转屏幕坐标
-                    screen_x = (ndc_x + 1.0) * canvas_width / 2.0
-                    screen_y = (1.0 - ndc_y) * canvas_height / 2.0  # 翻转 Y 轴
-                    
-                    return (float(screen_x), float(screen_y))
-                except Exception:
-                    pass
-            
-            # 降级方法：使用相机的 center 和 scale_factor
-            if hasattr(self.view.camera, 'center') and hasattr(self.view.camera, 'scale_factor'):
-                center = self.view.camera.center
-                scale = self.view.camera.scale_factor if hasattr(self.view.camera, 'scale_factor') else 1.0
-                
-                # 世界坐标转 NDC
-                ndc_x = (world_x - center[0]) / scale
-                ndc_y = (world_y - center[1]) / scale
-                
-                # NDC 转屏幕坐标
-                screen_x = (ndc_x + 1.0) * canvas_width / 2.0
-                screen_y = (1.0 - ndc_y) * canvas_height / 2.0
-                
-                return (screen_x, screen_y)
-            
-            # 最终降级：假设简单的比例关系
-            return (world_x, world_y)
-            
+                return (float(world_x), float(world_y))
+
+            canvas_width, canvas_height = float(canvas_size[0]), float(canvas_size[1])
+            if canvas_width <= 0 or canvas_height <= 0:
+                return (float(world_x), float(world_y))
+
+            # 优先使用与 screenToWorld 完全一致的 camera.rect 线性映射
+            if hasattr(self.view, 'camera'):
+                camera = self.view.camera
+                if hasattr(camera, 'rect'):
+                    rect = camera.rect
+                    if hasattr(rect, 'left') and hasattr(rect, 'width') and hasattr(rect, 'bottom') and hasattr(rect, 'height'):
+                        rw = float(rect.width)
+                        rh = float(rect.height)
+                        if abs(rw) > 1e-12 and abs(rh) > 1e-12 and np.isfinite(rw) and np.isfinite(rh):
+                            screen_x = ((float(world_x) - float(rect.left)) / rw) * canvas_width
+                            screen_y = (1.0 - (float(world_y) - float(rect.bottom)) / rh) * canvas_height
+                            return (float(screen_x), float(screen_y))
+
+                # 备用：使用 center + scale_factor，与 screenToWorld 互逆
+                if hasattr(camera, 'center') and hasattr(camera, 'scale_factor'):
+                    center = camera.center
+                    scale = camera.scale_factor
+                    if isinstance(scale, (tuple, list)) and len(scale) >= 2:
+                        scale_x, scale_y = float(scale[0]), float(scale[1])
+                    else:
+                        scale_x = scale_y = float(scale)
+                    if abs(scale_x) > 1e-12 and abs(scale_y) > 1e-12:
+                        base_x = (float(world_x) - float(center[0])) / scale_x
+                        base_y = (float(world_y) - float(center[1])) / scale_y
+                        return (base_x + canvas_width / 2.0, canvas_height / 2.0 - base_y)
+
+            return (float(world_x) + canvas_width / 2.0, canvas_height / 2.0 - float(world_y))
+
         except Exception as e:
             print(f"worldToScreen 转换错误: {e}")
-            return (world_x, world_y)
+            return (float(world_x), float(world_y))
             
     def screenToWorldArray(self, points: np.ndarray) -> np.ndarray:
         """批量将屏幕坐标转换为世界坐标

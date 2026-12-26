@@ -47,7 +47,9 @@ class InteractionManager(QObject):
     
     # 信号
     primitiveCreated = Signal(PrimitiveData)        # 图元创建完成
-    primitiveMoved = Signal(list, float, float)     # 图元移动 (ids, dx, dy)
+    primitiveMoved = Signal(list, float, float)     # 图元提交移动 (ids, total_dx, total_dy)
+    dragPreviewMoved = Signal(list, float, float)   # 拖动预览总位移 (ids, total_dx, total_dy)
+    dragCancelled = Signal(list)                    # 拖动取消 (ids)
     interactionStateChanged = Signal(dict)          # 交互状态改变
     
     def __init__(self, coordinate_system: CoordinateSystem, 
@@ -153,24 +155,19 @@ class InteractionManager(QObject):
             return {'handled': False}
             
         elif self._current_mode == InteractionMode.MOVE:
-            if self._is_dragging and self._last_move_pos:
-                dx = world_x - self._last_move_pos[0]
-                dy = world_y - self._last_move_pos[1]
-                
-                # 更新上一次移动的位置
+            if self._is_dragging and self._drag_start_pos:
+                total_dx = world_x - self._drag_start_pos[0]
+                total_dy = world_y - self._drag_start_pos[1]
                 self._last_move_pos = (world_x, world_y)
-                
-                # 实时发送移动信号
-                if abs(dx) > 1e-6 or abs(dy) > 1e-6:
-                    selected_ids = self.selection_manager.getSelectedPrimitives()
-                    if selected_ids:
-                        self.primitiveMoved.emit(selected_ids, dx, dy)
-
+                selected_ids = self.selection_manager.getSelectedPrimitives()
+                if selected_ids and (abs(total_dx) > 1e-9 or abs(total_dy) > 1e-9):
+                    # D03: 拖动期间只发预览，不写模型或历史，Esc 可完整回滚
+                    self.dragPreviewMoved.emit(selected_ids, total_dx, total_dy)
                 return {
-                    'handled': True, 
-                    'moving': True, 
-                    'dx': dx, 
-                    'dy': dy, 
+                    'handled': True,
+                    'moving': True,
+                    'dx': total_dx,
+                    'dy': total_dy,
                     'preview': True
                 }
             elif self._is_box_selecting and self._drag_start_pos:
@@ -193,26 +190,20 @@ class InteractionManager(QObject):
                           button: str = 'left') -> dict:
         """处理鼠标释放事件"""
         world_x, world_y = self.coordinate_system.screenToWorld(screen_x, screen_y)
+        # D12: 总是使用释放点作为最终坐标（即便没有中间 Move 事件）
+        self._current_pos = (world_x, world_y)
         
         if button == 'left':
             if self._current_mode == InteractionMode.MOVE:
                 if self._is_dragging and self._drag_start_pos:
                     self._is_dragging = False
-                    
-                    # 使用上次移动位置计算增量，避免重复移动
-                    if self._last_move_pos:
-                        dx = world_x - self._last_move_pos[0]
-                        dy = world_y - self._last_move_pos[1]
-                    else:
-                        dx = world_x - self._drag_start_pos[0]
-                        dy = world_y - self._drag_start_pos[1]
-                    
-                    # 只有发生实质移动才发送信号
-                    if abs(dx) > 1e-6 or abs(dy) > 1e-6:
+                    # D03: 使用相对按下起点的总位移一次提交
+                    total_dx = world_x - self._drag_start_pos[0]
+                    total_dy = world_y - self._drag_start_pos[1]
+                    if abs(total_dx) > 1e-6 or abs(total_dy) > 1e-6:
                         selected_ids = self.selection_manager.getSelectedPrimitives()
                         if selected_ids:
-                            self.primitiveMoved.emit(selected_ids, dx, dy)
-                            
+                            self.primitiveMoved.emit(selected_ids, total_dx, total_dy)
                     self._drag_start_pos = None
                     self._last_move_pos = None
                     return {'handled': True, 'moved': True}
@@ -299,8 +290,12 @@ class InteractionManager(QObject):
         return None
 
     def cancelCurrentOperation(self) -> None:
-        """取消当前操作"""
+        """取消当前操作（可重复调用；若正在拖动则回滚预览并保持原选择）。"""
+        was_dragging = self._is_dragging
+        selected_ids = self.selection_manager.getSelectedPrimitives() if was_dragging else []
         self._resetState()
+        if was_dragging:
+            self.dragCancelled.emit(selected_ids)
         self.interactionStateChanged.emit({'cancelled': True})
 
     # ==================== 内部处理方法 ====================

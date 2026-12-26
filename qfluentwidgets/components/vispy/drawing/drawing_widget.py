@@ -44,6 +44,7 @@ class InteractiveDrawingWidget(QWidget):
     selectionChanged = Signal(list)                 # 选择改变 (selected_ids)
     interactionModeChanged = Signal(InteractionMode)  # 交互模式改变
     primitiveMoved = Signal(list, float, float)     # 图元移动 (ids, dx, dy)
+    changeSetCommitted = Signal(object)             # 统一提交变更集 (ChangeSet)
     
     def __init__(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Widget
@@ -88,7 +89,9 @@ class InteractiveDrawingWidget(QWidget):
         
         # 连接信号
         self.canvas.selection_manager.selectionChanged.connect(self._onSelectionChanged)
-        self.canvas.interaction_manager.primitiveCreated.connect(self._onPrimitiveCreated)
+        self.canvas.primitiveAdded.connect(self.primitiveAdded.emit)
+        self.canvas.primitiveRemoved.connect(self.primitiveRemoved.emit)
+        self.canvas.changeSetCommitted.connect(self.changeSetCommitted.emit)
         self.canvas.interaction_manager.primitiveMoved.connect(self._onPrimitiveMoved)
         self.canvas.mouseMoved.connect(self._onMouseMoved)
         
@@ -102,14 +105,14 @@ class InteractiveDrawingWidget(QWidget):
         """事件过滤器"""
         if self.canvas and obj is self.canvas.native_widget:
             if event.type() == QEvent.KeyPress:
-                # 处理删除键
+                # 处理删除键（空闲时删除选中对象，一次删除一步历史，并转发 primitiveRemoved）
                 if event.key() == Qt.Key_Delete:
-                    if self.canvas.interaction_manager.getMode() == InteractionMode.MOVE:
+                    im = self.canvas.interaction_manager
+                    is_idle = not getattr(im, '_is_dragging', False) and not getattr(im, '_is_box_selecting', False)
+                    if is_idle and im.getMode() == InteractionMode.MOVE:
                         selected_ids = self.canvas.selection_manager.getSelectedPrimitives()
                         if selected_ids:
-                            for pid in selected_ids:
-                                self.canvas.removePrimitive(pid)
-                            self.canvas.selection_manager.clearSelection()
+                            self.canvas.removePrimitives(selected_ids)
                             return True
         
         return super().eventFilter(obj, event)
@@ -182,9 +185,7 @@ class InteractiveDrawingWidget(QWidget):
             points=points,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addBezierCurve(self, control_points: np.ndarray, degree: int = 2, 
                        style: StyleData = None) -> str:
@@ -206,9 +207,7 @@ class InteractiveDrawingWidget(QWidget):
             degree=degree,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addArc(self, center: Tuple[float, float], radius: float,
                start_angle: float, end_angle: float, style: StyleData = None) -> str:
@@ -234,9 +233,7 @@ class InteractiveDrawingWidget(QWidget):
             end_angle=end_angle,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addCircle(self, center: Tuple[float, float], radius: Union[float, Tuple[float, float]],
                   style: StyleData = None) -> str:
@@ -258,9 +255,7 @@ class InteractiveDrawingWidget(QWidget):
             radius=radius if isinstance(radius, tuple) else (radius, radius),
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addRectangle(self, pos: Tuple[float, float], size: Tuple[float, float],
                      style: StyleData = None) -> str:
@@ -282,9 +277,7 @@ class InteractiveDrawingWidget(QWidget):
             size=size,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addPolygon(self, vertices: np.ndarray, style: StyleData = None) -> str:
         """添加多边形
@@ -303,9 +296,7 @@ class InteractiveDrawingWidget(QWidget):
             vertices=vertices,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addMarkers(self, positions: np.ndarray, sizes: np.ndarray = None, 
                    symbol: str = 'o', style: StyleData = None) -> str:
@@ -332,9 +323,7 @@ class InteractiveDrawingWidget(QWidget):
             symbol=symbol,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(data)
         
     def addImage(self, data: np.ndarray, pos: Tuple[float, float] = (0, 0),
                  interpolation: str = 'nearest', image_path: str = None,
@@ -361,9 +350,7 @@ class InteractiveDrawingWidget(QWidget):
             image_path=image_path,
             style=style if style else self.canvas.getDefaultStyle()
         )
-        primitive_id = self.canvas.addPrimitive(image_data)
-        self.primitiveAdded.emit(primitive_id)
-        return primitive_id
+        return self.canvas.addPrimitive(image_data)
         
     def addImageFromFile(self, file_path: str = None, pos: Tuple[float, float] = None) -> str:
         """从文件添加图像
@@ -415,21 +402,82 @@ class InteractiveDrawingWidget(QWidget):
     # ==================== 图元管理接口 ====================
     
     def removePrimitive(self, primitive_id: str) -> bool:
-        """移除图元
-        
-        Args:
-            primitive_id: 图元ID
-            
-        Returns:
-            是否成功移除
-        """
+        """移除图元（由 canvas 统一触发 primitiveRemoved）"""
         if not self.canvas:
             return False
-            
-        result = self.canvas.removePrimitive(primitive_id)
-        if result:
-            self.primitiveRemoved.emit(primitive_id)
-        return result
+        return self.canvas.removePrimitive(primitive_id)
+
+    def removePrimitives(self, primitive_ids: List[str]) -> int:
+        """批量移除图元（一次删除一步历史）"""
+        if not self.canvas:
+            return 0
+        return self.canvas.removePrimitives(primitive_ids)
+
+    def getPrimitiveSnapshot(self, primitive_id: str) -> Optional[PrimitiveData]:
+        """获取图元数据的只读/隔离快照"""
+        if not self.canvas:
+            return None
+        return self.canvas.getPrimitiveSnapshot(primitive_id)
+
+    def generateHandlePoints(self, primitive_id: str, layer_id: str = None) -> List[str]:
+        """显式生成独立端点图元（不自动绑定/删除）"""
+        if not self.canvas:
+            return []
+        return self.canvas.generateHandlePoints(primitive_id, layer_id=layer_id)
+
+    def undo(self) -> bool:
+        """撤销上一步文档操作"""
+        return self.canvas.undo() if self.canvas else False
+
+    def redo(self) -> bool:
+        """重做下一步文档操作"""
+        return self.canvas.redo() if self.canvas else False
+
+    def canUndo(self) -> bool:
+        return self.canvas.canUndo() if self.canvas else False
+
+    def canRedo(self) -> bool:
+        return self.canvas.canRedo() if self.canvas else False
+
+    def updateSelectedStyle(self, **style_fields) -> int:
+        """按字段更新当前选中对象的样式（仅写入显式指定的字段，一步历史）。"""
+        if not self.canvas:
+            return 0
+        ids = self.getSelectedPrimitives()
+        if not ids:
+            return 0
+        allowed = set(StyleData.__dataclass_fields__.keys())
+        unknown = [k for k in style_fields.keys() if k not in allowed]
+        if unknown:
+            raise ValueError(f"不支持的样式字段: {unknown}")
+        updates = {}
+        for pid in ids:
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            lyr = self.canvas.layer_manager.getLayer(prim.layer_id)
+            if prim.data.locked or (lyr is not None and lyr.locked):
+                continue
+            from .document import clone_primitive_snapshot
+            snap = clone_primitive_snapshot(prim.data)
+            for k, v in style_fields.items():
+                setattr(snap.style, k, tuple(v) if isinstance(v, list) else v)
+            updates[pid] = (snap, ['style'])
+        if not updates:
+            return 0
+        op = self.canvas.document.make_batch_update_operation(updates, label=f"修改 {len(updates)} 个对象样式")
+        self.canvas.document.commit(op, source="style_panel")
+        for pid, (ndata, _) in updates.items():
+            prim = self.canvas.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            self.canvas._sync_visual_from_data(prim, fields=['style'])
+            ent = self.canvas.document.entities.get(pid)
+            self.canvas.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if self.canvas.canvas:
+            self.canvas.canvas.update()
+        return len(updates)
         
     def updatePrimitive(self, primitive_id: str, **kwargs) -> bool:
         """更新图元

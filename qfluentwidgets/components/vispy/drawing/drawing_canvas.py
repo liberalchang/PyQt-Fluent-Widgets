@@ -27,8 +27,14 @@ from .drawing_visuals import (
 )
 from .data_models import (
     PrimitiveData, PointData, LineData, BezierData, ArcData, CircleData,
-    RectangleData, PolygonData, MarkersData, ImageData, StyleData
+    RectangleData, PolygonData, MarkersData, ImageData, StyleData,
+    style_to_visual_kwargs
 )
+from .document import (
+    DrawingDocument, EditorSession, ViewCache, ChangeSet,
+    clone_primitive_snapshot, validate_primitive_data
+)
+from .geometry import translate_primitive_data
 
 
 class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
@@ -43,6 +49,10 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
     
     # 信号
     mouseMoved = Signal(object, object)  # 鼠标移动 (screen_pos, world_pos)
+    primitiveAdded = Signal(str)
+    primitiveRemoved = Signal(str)
+    primitiveUpdated = Signal(str)
+    changeSetCommitted = Signal(object)  # ChangeSet
 
     def __init__(self, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Canvas
@@ -67,6 +77,11 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if not VISPY_AVAILABLE:
             return
             
+        # 创建核心文档、会话与渲染缓存
+        self.document = DrawingDocument()
+        self.session = EditorSession(initial_tool="pan")
+        self.view_cache = ViewCache()
+
         # 创建管理器
         self.coordinate_system = CoordinateSystem(
             self.view, 
@@ -75,6 +90,9 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             origin_offset=origin_offset
         )
         self.layer_manager = LayerManager()
+        # 同步默认图层到 document
+        for lyr in self.layer_manager.getAllLayers():
+            self.document.ensure_layer(lyr.id, name=lyr.name, zorder=lyr.zorder, visible=lyr.visible, locked=lyr.locked)
         self.selection_manager = SelectionManager(
             self.layer_manager,
             self.coordinate_system,
@@ -88,6 +106,13 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         # 连接交互信号
         self.interaction_manager.primitiveCreated.connect(self._onPrimitiveCreated)
         self.interaction_manager.primitiveMoved.connect(self._onPrimitiveMoved)
+        if hasattr(self.interaction_manager, 'dragPreviewMoved'):
+            self.interaction_manager.dragPreviewMoved.connect(self._onDragPreviewMoved)
+        if hasattr(self.interaction_manager, 'dragCancelled'):
+            self.interaction_manager.dragCancelled.connect(self._onDragCancelled)
+        self.document.changeCommitted.connect(self._onDocumentChangeCommitted)
+        self._drag_preview_snapshots = {}
+        self._preview_active = False
         
         # 启用鼠标追踪，确保移动事件在未按键时也能触发（用于预览）
         if self.native_widget:
@@ -125,169 +150,343 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.coordinate_system.initialize_view()
             
     # ==================== 图元CRUD接口 ====================
-    
-    def addPrimitive(self, data: PrimitiveData, layer_id: str = None) -> str:
-        """添加图元
-        
-        Args:
-            data: 图元数据
-            layer_id: 图层ID，如果为None则添加到默认图层
-            
-        Returns:
-            图元ID
-        """
+
+    def _sync_layer_to_document(self, layer_id: Optional[str]) -> str:
+        """Ensure target layer exists in both LayerManager and DrawingDocument."""
+        if layer_id is None:
+            layers = self.layer_manager.getAllLayers()
+            layer_id = layers[0].id
+        lyr = self.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            raise ValueError(f"图层不存在: {layer_id}")
+        self.document.ensure_layer(lyr.id, name=lyr.name, zorder=lyr.zorder, visible=lyr.visible, locked=lyr.locked)
+        return layer_id
+
+    def _onDocumentChangeCommitted(self, changeset: ChangeSet) -> None:
+        """Sync LayerManager, Visuals, ViewCache, and selection from committed ChangeSet."""
+        if changeset.source in ("undo", "redo"):
+            self._sync_from_document_changeset(changeset)
+        self.changeSetCommitted.emit(changeset)
+
+    def _sync_from_document_changeset(self, changeset: ChangeSet) -> None:
+        """Apply undo/redo changeset to LayerManager and Visuals keeping IDs & order."""
+        # Remove deleted entities
+        for eid in changeset.removed:
+            if hasattr(self, 'selection_manager'):
+                self.selection_manager.deselectPrimitive(eid)
+            prim = self.layer_manager.removePrimitive(eid)
+            if prim and prim.visual:
+                prim.visual.destroy()
+            self.view_cache.remove(eid)
+            self.primitiveRemoved.emit(eid)
+
+        # Re-add restored entities
+        for eid in changeset.added:
+            ent = self.document.entities.get(eid)
+            if ent is None:
+                continue
+            lyr = self.layer_manager.getLayer(ent.layer_id)
+            if lyr is None:
+                doc_lyr = self.document.layers.get(ent.layer_id)
+                lyr = self.layer_manager.addLayer(
+                    name=doc_lyr.name if doc_lyr else ent.layer_id,
+                    zorder=doc_lyr.zorder if doc_lyr else 0,
+                )
+            data_copy = clone_primitive_snapshot(ent.data)
+            visual = self._createVisual(data_copy)
+            prim = Primitive(id=eid, data=data_copy, visual=visual, type_name=data_copy.type_name, layer_id=ent.layer_id)
+            if self.layer_manager.getPrimitive(eid) is None:
+                self.layer_manager.addPrimitive(prim, ent.layer_id)
+            if visual is not None:
+                visual.set_visible(lyr.visible and data_copy.visible)
+            self.view_cache.put(eid, visual, ent.geom_revision, ent.style_revision)
+            self.primitiveAdded.emit(eid)
+
+        # Reorder layers to match document order
+        for lid in changeset.affected_layers:
+            lyr = self.layer_manager.getLayer(lid)
+            if lyr is not None and lid in self.document._layer_entity_order:
+                lyr._entity_order = list(self.document._layer_entity_order[lid])
+
+        # Refresh updated entities
+        for eid in changeset.updated:
+            ent = self.document.entities.get(eid)
+            prim = self.layer_manager.getPrimitive(eid)
+            if ent is None or prim is None:
+                continue
+            prim.data = clone_primitive_snapshot(ent.data)
+            self._sync_visual_from_data(prim)
+            self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
+            self.primitiveUpdated.emit(eid)
+
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.updateHighlights()
+        if self.canvas:
+            self.canvas.update()
+
+    def _geometry_visual_kwargs(self, data: PrimitiveData) -> dict:
+        if isinstance(data, PointData):
+            return {'pos': np.array([[data.x, data.y]], dtype=np.float32)}
+        if isinstance(data, LineData):
+            return {'pos': np.asarray(data.points, dtype=np.float32)}
+        if isinstance(data, BezierData):
+            return {'control_points': np.asarray(data.control_points, dtype=np.float32), 'degree': data.degree}
+        if isinstance(data, ArcData):
+            return {'center': data.center, 'radius': data.radius, 'start_angle': data.start_angle, 'end_angle': data.end_angle}
+        if isinstance(data, CircleData):
+            return {'center': data.center, 'radius': data.radius}
+        if isinstance(data, RectangleData):
+            return {'pos': data.pos, 'size': data.size}
+        if isinstance(data, PolygonData):
+            return {'vertices': np.asarray(data.vertices, dtype=np.float32)}
+        if isinstance(data, MarkersData):
+            return {'pos': np.asarray(data.positions, dtype=np.float32), 'sizes': data.sizes}
+        if isinstance(data, ImageData):
+            return {'pos': data.pos}
+        return {}
+
+    def _sync_visual_from_data(self, primitive: Primitive, fields: Optional[List[str]] = None) -> None:
+        if not primitive.visual:
+            return
+        kwargs = {}
+        kwargs.update(self._geometry_visual_kwargs(primitive.data))
+        kwargs.update(style_to_visual_kwargs(primitive.data))
+        try:
+            primitive.visual.update_data(**kwargs)
+            primitive.visual.set_visible(bool(primitive.data.visible))
+        except Exception as exc:
+            # GPU update failed -> try rebuild from committed model
+            new_vis = self._createVisual(primitive.data)
+            if new_vis is not None:
+                try:
+                    primitive.visual.destroy()
+                except Exception:
+                    pass
+                primitive.visual = new_vis
+            else:
+                raise RuntimeError(f"无法同步图元 Visual ({primitive.id}): {exc}") from exc
+
+    def addPrimitive(self, data: PrimitiveData, layer_id: str = None, record_history: bool = True) -> str:
+        """添加图元（统一提交链路，触发一次 primitiveAdded）"""
+        validate_primitive_data(data)
+        target_layer_id = self._sync_layer_to_document(layer_id)
+        data.layer_id = target_layer_id
+
         # 创建visual
         visual = self._createVisual(data)
         if visual is None:
-            raise ValueError(f"无法创建visual: {data.type_name}")
-            
-        # 创建Primitive对象
+            if VISPY_AVAILABLE and self.view:
+                raise ValueError(f"无法创建visual: {data.type_name}")
+
+        # 创建Primitive对象（深拷贝避免外部修改绕过提交入口）
+        data_copy = clone_primitive_snapshot(data)
         primitive = Primitive(
-            id=data.id,
-            data=data,
+            id=data_copy.id,
+            data=data_copy,
             visual=visual,
-            type_name=data.type_name
+            type_name=data_copy.type_name,
+            layer_id=target_layer_id,
         )
-        
-        # 添加到图层
-        self.layer_manager.addPrimitive(primitive, layer_id)
-        
-        # 如果需要创建控制端点
-        if data.with_handles:
-            self._createHandles(data, layer_id)
-        
+
+        # 添加到图层管理器
+        self.layer_manager.addPrimitive(primitive, target_layer_id)
+
+        # 同步到 DrawingDocument
+        if record_history:
+            op = self.document.make_add_operation(data_copy, target_layer_id, label=f"添加 {data_copy.type_name}")
+            self.document.commit(op, source="user")
+        else:
+            from .document import EntityRecord
+            self.document._put_entity(EntityRecord(id=data_copy.id, kind=data_copy.type_name, data=clone_primitive_snapshot(data_copy), layer_id=target_layer_id))
+            self.document.revision += 1
+
+        ent = self.document.entities.get(data_copy.id)
+        self.view_cache.put(data_copy.id, visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+
         # 更新Canvas
         if self.canvas:
             self.canvas.update()
-            
-        return data.id
 
-    def _createHandles(self, data: PrimitiveData, layer_id: str = None):
-        """为图元创建控制端点"""
+        self.primitiveAdded.emit(data_copy.id)
+        return data_copy.id
+
+    def generateHandlePoints(self, primitive_id: str, layer_id: str = None) -> List[str]:
+        """显式命令：为指定图元生成独立的端点图元（不自动绑定/删除）。"""
+        prim = self.layer_manager.getPrimitive(primitive_id)
+        if prim is None:
+            return []
+        data = prim.data
         points = []
         if isinstance(data, LineData):
-            points = data.points
+            points = list(data.points)
         elif isinstance(data, RectangleData):
             x, y = data.pos
             w, h = data.size
-            points = [(x, y), (x+w, y), (x+w, y+h), (x, y+h)]
+            points = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
         elif isinstance(data, CircleData):
             cx, cy = data.center
-            # 圆心和右侧边缘点
-            points = [(cx, cy), (cx + data.radius, cy)]
+            rx, ry = data.radius if isinstance(data.radius, tuple) else (data.radius, data.radius)
+            points = [(cx, cy), (cx + float(rx), cy)]
         elif isinstance(data, BezierData):
-            points = data.control_points
+            points = list(data.control_points)
         elif isinstance(data, PolygonData):
-            points = data.vertices
-            
-        # 创建端点图元
-        # 使用默认样式，但颜色不同以示区分
+            points = list(data.vertices)
+
+        target_layer = layer_id or prim.layer_id
         handle_style = data.style.copy()
-        handle_style.lineColor = (1.0, 0.5, 0.0, 1.0)  # 橙色端点
+        handle_style.lineColor = (1.0, 0.5, 0.0, 1.0)
         handle_style.fillColor = (1.0, 1.0, 1.0, 1.0)
-        
+        created_ids: List[str] = []
         for pt in points:
-            # 确保点是(x, y)格式
-            x, y = float(pt[0]), float(pt[1])
-            
-            point_data = PointData(
-                x=x, y=y,
-                radius=4.0,
-                style=handle_style,
-                with_handles=False  # 端点本身不再有端点
-            )
-            self.addPrimitive(point_data, layer_id)
+            pd = PointData(x=float(pt[0]), y=float(pt[1]), radius=4.0, style=handle_style.copy(), with_handles=False)
+            created_ids.append(self.addPrimitive(pd, target_layer))
+        return created_ids
 
-        
-    def removePrimitive(self, primitive_id: str) -> bool:
-        """移除图元
-        
-        Args:
-            primitive_id: 图元ID
-            
-        Returns:
-            是否成功移除
-        """
-        # 清除选中状态（防止高亮残留）
+    def _createHandles(self, data: PrimitiveData, layer_id: str = None):
+        """编辑辅助层开关不再生成独立 PointData 图元（D07）。"""
+        return None
+
+    def removePrimitive(self, primitive_id: str, record_history: bool = True) -> bool:
+        """移除图元（统一提交链路，触发一次 primitiveRemoved）"""
+        return self.removePrimitives([primitive_id], record_history=record_history) > 0
+
+    def removePrimitives(self, primitive_ids: List[str], record_history: bool = True) -> int:
+        """批量移除图元（一次删除一步历史）"""
+        valid_ids = [pid for pid in dict.fromkeys(primitive_ids) if self.layer_manager.getPrimitive(pid) is not None]
+        if not valid_ids:
+            return 0
+
+        # 检查图层锁
+        editable_ids = []
+        for pid in valid_ids:
+            prim = self.layer_manager.getPrimitive(pid)
+            lyr = self.layer_manager.getLayer(prim.layer_id) if prim else None
+            if prim and not prim.data.locked and (lyr is None or not lyr.locked):
+                editable_ids.append(pid)
+        if not editable_ids:
+            return 0
+
+        if record_history:
+            op = self.document.make_remove_operation(editable_ids, label=f"删除 {len(editable_ids)} 个对象")
+            self.document.commit(op, source="user")
+        else:
+            for pid in editable_ids:
+                self.document._pop_entity(pid)
+            self.document.revision += 1
+
+        # 一次性更新选择集（避免多次 selectionChanged）
         if hasattr(self, 'selection_manager'):
-            self.selection_manager.deselectPrimitive(primitive_id)
+            remaining = [pid for pid in self.selection_manager.getSelectedPrimitives() if pid not in editable_ids]
+            if len(remaining) != len(self.selection_manager.getSelectedPrimitives()):
+                if hasattr(self.selection_manager, 'setSelection'):
+                    self.selection_manager.setSelection(remaining)
+                else:
+                    for pid in editable_ids:
+                        self.selection_manager.deselectPrimitive(pid)
 
-        primitive = self.layer_manager.removePrimitive(primitive_id)
-        if primitive is None:
-            return False
-            
-        # 销毁visual
-        if primitive.visual:
-            primitive.visual.destroy()
-            
-        # 更新Canvas
+        for pid in editable_ids:
+            prim = self.layer_manager.removePrimitive(pid)
+            if prim and prim.visual:
+                prim.visual.destroy()
+            self.view_cache.remove(pid)
+            self.primitiveRemoved.emit(pid)
+
         if self.canvas:
             self.canvas.update()
-            
-        return True
-        
+        return len(editable_ids)
+
     def updatePrimitive(self, primitive_id: str, **kwargs) -> bool:
-        """更新图元数据
-        
-        Args:
-            primitive_id: 图元ID
-            **kwargs: 更新参数
-            
-        Returns:
-            是否成功更新
-        """
+        """更新图元数据与 Visual（校验字段与数值合法性，D06）。"""
         primitive = self.layer_manager.getPrimitive(primitive_id)
         if primitive is None:
             return False
-            
-        # 更新data
+        if not kwargs:
+            return True
+
+        lyr = self.layer_manager.getLayer(primitive.layer_id)
+        if primitive.data.locked or (lyr is not None and lyr.locked):
+            return False
+
+        # 校验未知字段，明确失败
+        allowed_fields = set(primitive.data.__dataclass_fields__.keys()) - {'id', 'type_name', 'layer_id'}
+        unknown = [k for k in kwargs.keys() if k not in allowed_fields]
+        if unknown:
+            raise ValueError(f"图元 {primitive.data.type_name} 不支持的字段: {unknown}")
+
+        candidate = clone_primitive_snapshot(primitive.data)
+        changed_fields: List[str] = []
         for key, value in kwargs.items():
-            if hasattr(primitive.data, key):
-                setattr(primitive.data, key, value)
-                
-        # 更新visual
-        if primitive.visual:
-            primitive.visual.update_data(**kwargs)
-            
-        # 更新Canvas
+            if key == 'style':
+                if not isinstance(value, StyleData):
+                    raise TypeError(f"style 必须是 StyleData 实例，实际: {type(value).__name__}")
+                candidate.style = value.copy()
+            else:
+                setattr(candidate, key, value)
+            changed_fields.append(key)
+
+        validate_primitive_data(candidate)
+
+        # 提交到文档并记录一步历史
+        op = self.document.make_update_operation(primitive_id, candidate, changed_fields=changed_fields, label="更新属性")
+        self.document.commit(op, source="api")
+
+        primitive.data = candidate
+        self._sync_visual_from_data(primitive, fields=changed_fields)
+        ent = self.document.entities.get(primitive_id)
+        self.view_cache.put(primitive_id, primitive.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.updateHighlights()
         if self.canvas:
             self.canvas.update()
-            
+        self.primitiveUpdated.emit(primitive_id)
         return True
-        
+
+    def getPrimitiveSnapshot(self, primitive_id: str) -> Optional[PrimitiveData]:
+        """返回图元数据的隔离快照（不暴露内部可变引用）。"""
+        prim = self.layer_manager.getPrimitive(primitive_id)
+        return clone_primitive_snapshot(prim.data) if prim else None
+
+    def undo(self) -> bool:
+        return self.document.undo()
+
+    def redo(self) -> bool:
+        return self.document.redo()
+
+    def canUndo(self) -> bool:
+        return self.document.can_undo()
+
+    def canRedo(self) -> bool:
+        return self.document.can_redo()
+
     def getPrimitive(self, primitive_id: str) -> Optional[Primitive]:
-        """获取图元
-        
-        Args:
-            primitive_id: 图元ID
-            
-        Returns:
-            Primitive对象，如果不存在返回None
-        """
+        """获取图元"""
         return self.layer_manager.getPrimitive(primitive_id)
-        
-    def getAllPrimitives(self) -> List[Primitive]:
-        """获取所有图元
-        
-        Returns:
-            Primitive列表
-        """
-        return self.layer_manager.getAllPrimitives()
-        
+
+    def getAllPrimitives(self, include_hidden: bool = False) -> List[Primitive]:
+        """获取所有图元"""
+        return self.layer_manager.getAllPrimitives(include_hidden=include_hidden)
+
     def clearAll(self) -> None:
-        """清空所有图元"""
-        # 销毁所有visual
-        for primitive in self.layer_manager.getAllPrimitives():
+        """清空所有图元（包含隐藏图层中的对象）"""
+        for primitive in self.layer_manager.getAllPrimitives(include_hidden=True):
             if primitive.visual:
                 primitive.visual.destroy()
-                
-        # 清空图层管理器
+
+        self.view_cache.clear()
         self.layer_manager.clear()
-        
-        # 清空选择
+        # Reset document layers & entities cleanly
+        self.document.entities.clear()
+        self.document.relations.clear()
+        self.document.layers.clear()
+        self.document._layer_order.clear()
+        self.document._layer_entity_order.clear()
+        self.document.clear_history()
+        for lyr in self.layer_manager.getAllLayers():
+            self.document.ensure_layer(lyr.id, name=lyr.name, zorder=lyr.zorder, visible=lyr.visible, locked=lyr.locked)
+
         self.selection_manager.clearSelection()
-        
-        # 更新Canvas
+
         if self.canvas:
             self.canvas.update()
             
@@ -743,76 +942,92 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
     # ==================== 信号处理 ====================
     
     def _onPrimitiveCreated(self, data: PrimitiveData):
-        """处理图元创建信号"""
+        """处理交互式图元创建信号：统一提交并自动选中新对象。"""
         try:
-            self.addPrimitive(data)
+            pid = self.addPrimitive(data)
+            if pid and hasattr(self, 'selection_manager'):
+                self.selection_manager.selectPrimitive(pid, append=False)
         except Exception as e:
             print(f"添加图元失败: {e}")
-            
-    def _onPrimitiveMoved(self, primitive_ids: List[str], dx: float, dy: float):
-        """处理图元移动信号"""
+
+    def _onDragPreviewMoved(self, primitive_ids: List[str], total_dx: float, total_dy: float):
+        """拖动预览：仅从冻结快照平移 Visual，不写模型或历史（D03）。"""
         for primitive_id in primitive_ids:
             primitive = self.layer_manager.getPrimitive(primitive_id)
-            if primitive is None or primitive.data.locked:
+            if primitive is None:
                 continue
-                
-            # 更新数据
-            data = primitive.data
-            if isinstance(data, (LineData, BezierData, PolygonData, MarkersData)):
-                # 有顶点/位置的图元
-                if hasattr(data, 'points'):
-                    data.points = data.points + np.array([dx, dy])
-                elif hasattr(data, 'control_points'):
-                    data.control_points = data.control_points + np.array([dx, dy])
-                elif hasattr(data, 'vertices'):
-                    data.vertices = data.vertices + np.array([dx, dy])
-                elif hasattr(data, 'positions'):
-                    data.positions = data.positions + np.array([dx, dy])
-                    
-            elif isinstance(data, (CircleData, ArcData)):
-                # 有中心点的图元
-                cx, cy = data.center
-                data.center = (cx + dx, cy + dy)
-                
-            elif isinstance(data, RectangleData):
-                # 矩形
-                x, y = data.pos
-                data.pos = (x + dx, y + dy)
-                
-            elif isinstance(data, ImageData):
-                # 图像
-                x, y = data.pos
-                data.pos = (x + dx, y + dy)
-                
-            elif isinstance(data, PointData):
-                # 点
-                data.x += dx
-                data.y += dy
-                
-            # 更新visual
+            lyr = self.layer_manager.getLayer(primitive.layer_id)
+            if primitive.data.locked or (lyr is not None and lyr.locked):
+                continue
+            if primitive_id not in self._drag_preview_snapshots:
+                self._drag_preview_snapshots[primitive_id] = clone_primitive_snapshot(primitive.data)
+            orig = self._drag_preview_snapshots[primitive_id]
+            preview = translate_primitive_data(orig, total_dx, total_dy)
             if primitive.visual:
                 try:
-                    if isinstance(data, (LineData, BezierData, PolygonData, MarkersData)):
-                        if hasattr(data, 'points'):
-                            primitive.visual.update_data(pos=data.points)
-                        elif hasattr(data, 'control_points'):
-                            primitive.visual.update_data(control_points=data.control_points)
-                        elif hasattr(data, 'vertices'):
-                            primitive.visual.update_data(vertices=data.vertices)
-                        elif hasattr(data, 'positions'):
-                            primitive.visual.update_data(pos=data.positions)
-                    elif isinstance(data, (CircleData, ArcData)):
-                        primitive.visual.update_data(center=data.center)
-                    elif isinstance(data, RectangleData):
-                        primitive.visual.update_data(pos=data.pos)
-                    elif isinstance(data, ImageData):
-                        primitive.visual.update_data(pos=data.pos)
+                    primitive.visual.update_data(**self._geometry_visual_kwargs(preview))
+                except Exception:
+                    pass
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.updateHighlights()
+        if self.canvas:
+            self.canvas.update()
+
+    def _onDragCancelled(self, primitive_ids: List[str]):
+        """取消拖动：从快照恢复 Visual，不改模型、不产生历史（D03）。"""
+        for primitive_id, orig in list(self._drag_preview_snapshots.items()):
+            primitive = self.layer_manager.getPrimitive(primitive_id)
+            if primitive is not None and primitive.visual:
+                try:
+                    primitive.visual.update_data(**self._geometry_visual_kwargs(orig))
+                except Exception:
+                    pass
+        self._drag_preview_snapshots.clear()
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.updateHighlights()
+        if self.canvas:
+            self.canvas.update()
+
+    def _onPrimitiveMoved(self, primitive_ids: List[str], dx: float, dy: float):
+        """提交移动：基于总位移一次性更新文档模型、Visual 与撤销栈。"""
+        if abs(dx) <= 1e-12 and abs(dy) <= 1e-12:
+            self._drag_preview_snapshots.clear()
+            return
+        updates = {}
+        for primitive_id in primitive_ids:
+            primitive = self.layer_manager.getPrimitive(primitive_id)
+            if primitive is None:
+                continue
+            lyr = self.layer_manager.getLayer(primitive.layer_id)
+            if primitive.data.locked or (lyr is not None and lyr.locked):
+                continue
+            base = self._drag_preview_snapshots.get(primitive_id) or primitive.data
+            moved = translate_primitive_data(base, dx, dy)
+            updates[primitive_id] = (moved, ['position'])
+
+        self._drag_preview_snapshots.clear()
+        if not updates:
+            return
+
+        op = self.document.make_batch_update_operation(updates, label=f"移动 {len(updates)} 个对象")
+        self.document.commit(op, source="user")
+
+        for pid, (moved_data, _) in updates.items():
+            primitive = self.layer_manager.getPrimitive(pid)
+            if primitive is None:
+                continue
+            primitive.data = moved_data
+            if primitive.visual:
+                try:
+                    primitive.visual.update_data(**self._geometry_visual_kwargs(moved_data))
                 except Exception as e:
                     print(f"更新visual失败: {e}")
-                    
+            ent = self.document.entities.get(pid)
+            self.view_cache.put(pid, primitive.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+
         # 更新高亮
         self.selection_manager.updateHighlights()
-        
+
         # 更新Canvas
         if self.canvas:
             self.canvas.update()
