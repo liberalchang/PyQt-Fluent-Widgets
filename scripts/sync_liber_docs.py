@@ -2,7 +2,7 @@
 """Synchronize Liber Gallery catalog metadata & screenshots to docs/site/.
 
 Single source of truth for docs/site groups, routes, and screenshots:
-    examples/liber_gallery/catalog.py
+    examples/liber_gallery/catalog.py (validated & enriched via dev_metadata.py)
 
 Desktop Gallery functional navigation (13 functional types + control-level
 items) lives in examples/liber_gallery/gallery_navigation.py and intentionally
@@ -12,8 +12,9 @@ Pure Python at module import time: importing this module must never import
 PySide6, NumPy, Vispy, or WebEngine.
 
 Usage (from repo root):
-    python scripts/sync_liber_docs.py                 # generate docs/site/data-liber.js & sync existing asset dims
-    python scripts/sync_liber_docs.py --screenshots   # also render offscreen Gallery PNG screenshots
+    python scripts/sync_liber_docs.py                     # generate docs/site/data-liber.js & sync existing asset dims
+    python scripts/sync_liber_docs.py --screenshots       # also render offscreen Gallery PNG screenshots
+    python scripts/sync_liber_docs.py --metadata-report p # optionally write dev_metadata crossref JSON
 
 Idempotent: repeated runs with the same catalog and PNGs produce byte-identical outputs.
 """
@@ -32,6 +33,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from examples.liber_gallery.catalog import CATALOG, CATEGORIES
+from examples.liber_gallery.dev_metadata import (
+    METADATA_SCHEMA_VERSION,
+    build_versioned_metadata,
+    validate_metadata,
+)
 
 DOCS_SITE_DIR = REPO_ROOT / "docs" / "site"
 DATA_LIBER_PATH = DOCS_SITE_DIR / "data-liber.js"
@@ -55,12 +61,15 @@ _DOCS_PAGE_META: Dict[str, Tuple[str, str, str]] = {
 }
 
 
-def build_docs_liber_pages() -> List[Dict[str, object]]:
-    """Transform single-source catalog entries into docs/site page schema.
+def build_docs_liber_pages(metadata: Optional[Dict[str, Any]] = None) -> List[Dict[str, object]]:
+    """Transform catalog entries (validated via dev_metadata) into docs/site page schema.
 
     Pages are mapped directly into the existing docs/site navigation groups
-    (no standalone top-level 'liber'/'Gallery' tab).
+    (no standalone top-level 'liber'/'Gallery' tab). Legacy routes, categoryId,
+    and pageId remain unchanged.
     """
+    meta = metadata if metadata is not None else build_versioned_metadata(repo_root=REPO_ROOT)
+    meta_entries: Dict[str, Dict[str, Any]] = meta.get("entries") or {}
     pages: List[Dict[str, object]] = []
 
     for cat in CATEGORIES:
@@ -71,16 +80,28 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
         items = [item for item in CATALOG if item["categoryId"] == cid]
         widgets = []
         for item in items:
+            eid = str(item["id"])
+            rec = meta_entries.get(eid)
+            if rec is None:
+                raise ValueError(f"catalog entry '{eid}' missing from dev_metadata.build_versioned_metadata()")
+            if rec.get("legacyCategoryId") != cid:
+                raise ValueError(
+                    f"catalog entry '{eid}' categoryId mismatch: catalog='{cid}', dev_metadata='{rec.get('legacyCategoryId')}'"
+                )
+            if rec.get("docPageId") and rec.get("docPageId") != cat["pageId"]:
+                raise ValueError(
+                    f"catalog entry '{eid}' docPageId mismatch: category='{cat['pageId']}', dev_metadata='{rec.get('docPageId')}'"
+                )
             api: Dict[str, str] = {
-                "importPath": str(item["importPath"]),
-                "signature": str(item["signature"]),
-                "methods": str(item["methods"]),
-                "signals": str(item["signals"]),
+                "importPath": str(rec.get("importPath") or item["importPath"]),
+                "signature": str(rec.get("signature") or item["signature"]),
+                "methods": str(rec.get("methods") or item["methods"]),
+                "signals": str(rec.get("signals") or item["signals"]),
             }
             entry_doc: Dict[str, object] = {
-                "id": str(item["id"]),
-                "name": str(item["title"]),
-                "origin": str(item.get("origin", "custom")),
+                "id": eid,
+                "name": str(rec.get("title") or item["title"]),
+                "origin": str(rec.get("origin") or item.get("origin", "custom")),
                 "summary": str(item["summary"]),
                 "api": api,
                 "keywords": str(item.get("keywords", "")),
@@ -88,10 +109,10 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
                 "codeKind": "snippet",
                 "codeTitle": f"{item['title']} 示例",
             }
-            extra_dep = str(item.get("extraDep", "")).strip()
+            extra_dep = str(rec.get("extraDep") if rec.get("extraDep") is not None else item.get("extraDep", "")).strip()
             if extra_dep:
                 entry_doc["extraDep"] = extra_dep
-            shot = str(item.get("screenshot", "")).strip()
+            shot = str(rec.get("screenshot") if rec.get("screenshot") is not None else item.get("screenshot", "")).strip()
             if shot:
                 entry_doc["images"] = [
                     {
@@ -123,8 +144,12 @@ def build_docs_liber_pages() -> List[Dict[str, object]]:
     return pages
 
 
-def write_data_liber_js(output_path: Path = DATA_LIBER_PATH) -> str:
-    pages = build_docs_liber_pages()
+def write_data_liber_js(
+    output_path: Path = DATA_LIBER_PATH,
+    *,
+    metadata: Optional[Dict[str, Any]] = None,
+) -> str:
+    pages = build_docs_liber_pages(metadata=metadata)
     payload = json.dumps(pages, ensure_ascii=False, indent=2)
     content = (
         "// Auto-generated by scripts/sync_liber_docs.py from examples/liber_gallery/catalog.py\n"
@@ -134,6 +159,44 @@ def write_data_liber_js(output_path: Path = DATA_LIBER_PATH) -> str:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(content, encoding="utf-8", newline="\n")
     return content
+
+
+def build_metadata_crossref(metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Build deterministic mapping table between docs/site pages and dev_metadata entries."""
+    meta = metadata if metadata is not None else build_versioned_metadata(repo_root=REPO_ROOT)
+    pages = build_docs_liber_pages(metadata=meta)
+    page_by_id = {str(p["id"]): p for p in pages}
+
+    rows: List[Dict[str, Any]] = []
+    for eid in sorted((meta.get("entries") or {}).keys()):
+        rec = meta["entries"][eid]
+        doc_page_id = str(rec.get("docPageId", ""))
+        rows.append(
+            {
+                "entryId": eid,
+                "origin": rec.get("origin"),
+                "legacyCategoryId": rec.get("legacyCategoryId"),
+                "typeId": rec.get("typeId"),
+                "docPageId": doc_page_id,
+                "inDocsLiber": doc_page_id in page_by_id,
+                "module": rec.get("module"),
+                "relatedModules": list(rec.get("relatedModules") or []),
+                "sinceVersion": rec.get("sinceVersion"),
+            }
+        )
+
+    validation = validate_metadata(meta, check_docs=True, check_api=True, repo_root=REPO_ROOT)
+    return {
+        "schemaVersion": meta.get("schemaVersion", METADATA_SCHEMA_VERSION),
+        "packageVersion": meta.get("packageVersion"),
+        "docsGroupCount": len(CATEGORIES),
+        "liberPageCount": len(pages),
+        "entryCount": len(rows),
+        "validationOk": validation["ok"],
+        "validationErrors": validation["errors"],
+        "validationWarnings": validation["warnings"],
+        "entries": rows,
+    }
 
 
 def _read_png_dimensions(path: Path) -> Tuple[int, int]:
@@ -255,20 +318,27 @@ def generate_screenshots(
     return saved
 
 
-def collect_gallery_summary() -> Dict[str, Any]:
-    """Return a pure-Python summary of docs catalog counts and optional G1 nav counts."""
+def collect_gallery_summary(metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Return a pure-Python summary of docs catalog counts, dev_metadata schema, and G1 nav counts."""
     from examples.liber_gallery.catalog import ALL_ENTRIES, OFFICIAL_DEMOS
+
+    meta = metadata if metadata is not None else build_versioned_metadata(repo_root=REPO_ROOT)
+    type_counts: Dict[str, int] = {}
+    for rec in (meta.get("entries") or {}).values():
+        tid = str(rec.get("typeId", ""))
+        type_counts[tid] = type_counts.get(tid, 0) + 1
 
     summary: Dict[str, Any] = {
         "docsGroupCount": len(CATEGORIES),
         "liberEntryCount": len(CATALOG),
         "officialEntryCount": len(OFFICIAL_DEMOS),
         "totalEntryCount": len(ALL_ENTRIES),
-        "originCounts": {
-            "official": sum(1 for e in ALL_ENTRIES if str(e.get("origin")) == "official"),
-            "enhanced": sum(1 for e in ALL_ENTRIES if str(e.get("origin")) == "enhanced"),
-            "custom": sum(1 for e in ALL_ENTRIES if str(e.get("origin")) == "custom"),
-        },
+        "originCounts": dict(meta.get("originCounts") or {}),
+        "metadataSchemaVersion": meta.get("schemaVersion", METADATA_SCHEMA_VERSION),
+        "packageVersion": meta.get("packageVersion"),
+        "metadataFunctionalTypeCount": meta.get("functionalTypeCount"),
+        "metadataNavItemCount": meta.get("navItemCount"),
+        "typeIdCounts": dict(sorted(type_counts.items())),
         "navigationAvailable": False,
         "functionalTypeCount": None,
         "navItemCount": None,
@@ -290,17 +360,19 @@ def collect_gallery_summary() -> Dict[str, Any]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Sync Liber Gallery metadata & screenshots to docs/site/")
     parser.add_argument("--screenshots", action="store_true", help="Render offscreen PNG screenshots to docs/site/assets/liber/")
+    parser.add_argument("--metadata-report", type=Path, default=None, help="Optionally write dev_metadata crossref JSON")
     args = parser.parse_args(argv)
 
     if args.screenshots:
         shots = generate_screenshots()
         print(f"Generated {len(shots)} screenshots in {LIBER_ASSETS_DIR}")
 
-    write_data_liber_js()
-    summary = collect_gallery_summary()
+    meta = build_versioned_metadata(repo_root=REPO_ROOT)
+    write_data_liber_js(metadata=meta)
+    summary = collect_gallery_summary(metadata=meta)
     print(
         f"Wrote {DATA_LIBER_PATH} ({len(CATALOG)} catalog entries across {len(CATEGORIES)} docs groups; "
-        f"{summary['totalEntryCount']} total desktop entries)"
+        f"{summary['totalEntryCount']} total desktop entries; dev_metadata v{summary['metadataSchemaVersion']})"
     )
     if summary["navigationAvailable"]:
         print(
@@ -311,6 +383,16 @@ def main(argv=None) -> int:
     dims = sync_asset_dims()
     liber_count = sum(1 for k in dims if k.startswith("assets/liber/"))
     print(f"Synced {ASSET_DIMS_PATH} ({len(dims)} total entries, {liber_count} under assets/liber/)")
+
+    if args.metadata_report is not None:
+        crossref = build_metadata_crossref(metadata=meta)
+        args.metadata_report.parent.mkdir(parents=True, exist_ok=True)
+        args.metadata_report.write_text(
+            json.dumps(crossref, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        print(f"Wrote metadata crossref report: {args.metadata_report}")
     return 0
 
 
