@@ -120,7 +120,7 @@ $env:PYTHONPATH = '.'
 
 ## 6. 兼容性与未验边界
 
-- 保留 `VispySceneView` 原有全部公开方法、信号签名及 `qfluentwidgets.components.vispy.scene_view.read_asset` patch 点；未修改 `scene_assets.py` 与 `vispy/__init__.py`。
+- 保留 `VispySceneView` 原有全部公开方法、信号签名及 `qfluentwidgets.components.vispy.scene_view.read_asset` patch 点；M10 本身未修改 `scene_assets.py` 与 `vispy/__init__.py`（后续 M15 集成 `09cede3` 在 `vispy/__init__.py` 补充了 D 批渲染导出，仍未修改 `scene_assets.py`）。
 - 未在真实 OpenGL 桌面窗口下重跑 `test_17_real_gl_window_maximize_resize_smoke`（当前环境为 Qt offscreen）。
 - 可选依赖 Open3D（压缩 PCD）在当前 `.venv` 中未安装，未验证其底层 C++ 文件句柄释放行为。
 - `LoadTaskHandle` 与 `LoadJobState` 目前从 `qfluentwidgets.components.vispy.scene_view` 导出，按范围约定未改动 `vispy/__init__.py`。
