@@ -398,6 +398,7 @@ class TestM10VersionAndBuild(unittest.TestCase):
                     zf.writestr("qfluentwidgets/_version.py", f'__version__ = "{expected_version}"{eol}')
                     zf.writestr("qfluentwidgets/_rc/resource.py", "")
                     zf.writestr("qfluentwidgets/hybrid/resource_qml.py", "")
+                    zf.writestr("qfluentwidgets/py.typed", "")
                     for idx in range(31):
                         zf.writestr(f"qfluentwidgets/components/chat_web/web/f{idx}.js", "")
 

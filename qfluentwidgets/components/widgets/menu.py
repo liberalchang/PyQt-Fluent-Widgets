@@ -66,9 +66,9 @@ from ...common.font import getFont
 from ...common.config import isDarkTheme
 from ...common.design_tokens import (
     MotionToken,
-    SemanticColor,
+    SemanticColor as _SemanticColor,
     motionDuration,
-    semanticColor,
+    semanticColor as _semanticColor,
     widgetReducedMotion,
 )
 from .scroll_bar import SmoothScrollDelegate
@@ -294,7 +294,7 @@ class RoundMenu(QMenu):
 
     def _defaultShadowColor(self) -> QColor:
         """Derive a subtle menu shadow color from SemanticColor.BG_MASK."""
-        base = QColor(semanticColor(SemanticColor.BG_MASK, widget=self))
+        base = QColor(_semanticColor(_SemanticColor.BG_MASK, widget=self))
         base.setAlpha(max(0, min(255, round(base.alpha() * 30 / 77))))
         return base
 

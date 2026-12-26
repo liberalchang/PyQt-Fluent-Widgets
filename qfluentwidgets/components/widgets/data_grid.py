@@ -51,13 +51,13 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.design_tokens import (
-    MaterialMode,
+    MaterialMode as _MaterialMode,
     SemanticColor,
     colorToQss,
     designMetric,
     designTokens,
     semanticColor,
-    widgetMaterialMode,
+    widgetMaterialMode as _widgetMaterialMode,
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon as FIF
@@ -335,7 +335,7 @@ class FluentDataGrid(QWidget):
         self._countSummaryLabel.setFont(summary_font)
 
     def _applyColors(self):
-        high_contrast = widgetMaterialMode(self) == MaterialMode.HIGH_CONTRAST
+        high_contrast = _widgetMaterialMode(self) == _MaterialMode.HIGH_CONTRAST
         sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
         fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
         bg = semanticColor(SemanticColor.BG_SURFACE, widget=self)
