@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "platform": "windows",
+  "isLogicalDprOnly": true,
+  "usesNativeFonts": true,
+  "logicalSize": [
+    900,
+    820
+  ],
+  "maxSaveWidth": 720,
+  "combinationCount": 24,
+  "totalImageBytes": 2404448,
+  "note": "Logical DPR renders via QImage.setDevicePixelRatio() (WA_DontShowOnScreen when using the Windows platform plugin for real system fonts). Does not substitute for physical Windows multi-monitor DPI drag verification.",
+  "entries": [
+    {
+      "file": "light_compact_dpr100.png",
+      "theme": "light",
+      "density": "compact",
+      "logicalDpr": 1.0,
+      "dprPercent": 100,
+      "renderedSize": [
+        900,
+        820
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 97696,
+      "sha256": "a13a65609a71bb09626b0cfb8d3e5da8e5afb03387f4fd66e10ef629a51fedb5",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_compact_dpr125.png",
+      "theme": "light",
+      "density": "compact",
+      "logicalDpr": 1.25,
+      "dprPercent": 125,
+      "renderedSize": [
+        1125,
+        1025
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 100025,
+      "sha256": "b6ccd12d2e737ded1e5a626f14f23029c9777b53b34cb3958b19be99ba6aea85",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_compact_dpr150.png",
+      "theme": "light",
+      "density": "compact",
+      "logicalDpr": 1.5,
+      "dprPercent": 150,
+      "renderedSize": [
+        1350,
+        1230
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 99677,
+      "sha256": "162318a37ac271ad69127ae97f868c7e7e4ec8f99454d4f8bb04dc00e2a90813",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_compact_dpr200.png",
+      "theme": "light",
+      "density": "compact",
+      "logicalDpr": 2.0,
+      "dprPercent": 200,
+      "renderedSize": [
+        1800,
+        1640
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 95101,
+      "sha256": "b45231537091fa5c5cfd97a354a1abb85e5eb8deaed9f73835f96af046590e97",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_standard_dpr100.png",
+      "theme": "light",
+      "density": "standard",
+      "logicalDpr": 1.0,
+      "dprPercent": 100,
+      "renderedSize": [
+        900,
+        820
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 101512,
+      "sha256": "a46d707a59d1b22c904876a7aec77898edc32bf7b9357de0586a6d3196396972",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_standard_dpr125.png",
+      "theme": "light",
+      "density": "standard",
+      "logicalDpr": 1.25,
+      "dprPercent": 125,
+      "renderedSize": [
+        1125,
+        1025
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 103955,
+      "sha256": "dc2c3033ae40e6e907a98388a6e79f0f3ba709b8c9067205e901e7956e54815f",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_standard_dpr150.png",
+      "theme": "light",
+      "density": "standard",
+      "logicalDpr": 1.5,
+      "dprPercent": 150,
+      "renderedSize": [
+        1350,
+        1230
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 104093,
+      "sha256": "394b36a4b8d8b5f47937b96bfe724d4fd7d2942d06d9fb65a2067807239de558",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_standard_dpr200.png",
+      "theme": "light",
+      "density": "standard",
+      "logicalDpr": 2.0,
+      "dprPercent": 200,
+      "renderedSize": [
+        1800,
+        1640
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 98910,
+      "sha256": "ba483c5e4213d71416f87e3b943bfac1641cfd9ac56802eee19848570f1ec780",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_comfortable_dpr100.png",
+      "theme": "light",
+      "density": "comfortable",
+      "logicalDpr": 1.0,
+      "dprPercent": 100,
+      "renderedSize": [
+        900,
+        820
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 102235,
+      "sha256": "b82077514695afa813746e17add56b63e650231b11be04d6242656da734370be",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_comfortable_dpr125.png",
+      "theme": "light",
+      "density": "comfortable",
+      "logicalDpr": 1.25,
+      "dprPercent": 125,
+      "renderedSize": [
+        1125,
+        1025
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 107084,
+      "sha256": "9ccee272cf61f2481fd15057590b57f3a2fa63afcdb43b2707c935491ef6a439",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_comfortable_dpr150.png",
+      "theme": "light",
+      "density": "comfortable",
+      "logicalDpr": 1.5,
+      "dprPercent": 150,
+      "renderedSize": [
+        1350,
+        1230
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 103865,
+      "sha256": "3ad05f53960da4ea02a81ec36fee046f8a96b384632e642b3a95afda258b1acd",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "light_comfortable_dpr200.png",
+      "theme": "light",
+      "density": "comfortable",
+      "logicalDpr": 2.0,
+      "dprPercent": 200,
+      "renderedSize": [
+        1800,
+        1640
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 99998,
+      "sha256": "a32e79eace2e4c865d093f985f7b1d587e452239b6435b5d6b5dc966ed4054ce",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_compact_dpr100.png",
+      "theme": "dark",
+      "density": "compact",
+      "logicalDpr": 1.0,
+      "dprPercent": 100,
+      "renderedSize": [
+        900,
+        820
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 96371,
+      "sha256": "7d4cdf9e2a1f6351a70089acd0f70964e5d9505564a18010e941fef37d8e0088",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_compact_dpr125.png",
+      "theme": "dark",
+      "density": "compact",
+      "logicalDpr": 1.25,
+      "dprPercent": 125,
+      "renderedSize": [
+        1125,
+        1025
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 97353,
+      "sha256": "04f7e3129c960c50cf9179f059d576f518771d6184ba474f7558c6f03657f95d",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_compact_dpr150.png",
+      "theme": "dark",
+      "density": "compact",
+      "logicalDpr": 1.5,
+      "dprPercent": 150,
+      "renderedSize": [
+        1350,
+        1230
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 97356,
+      "sha256": "db712549b02b6f6171d4ae2a00f401d38178050647bb4f9d9646a9eb23fb46f0",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_compact_dpr200.png",
+      "theme": "dark",
+      "density": "compact",
+      "logicalDpr": 2.0,
+      "dprPercent": 200,
+      "renderedSize": [
+        1800,
+        1640
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 94062,
+      "sha256": "f908019527282fc13b0deffa026861327cf69b20483ae64be1331f9cb46c7e4a",
+      "metrics": {
+        "tableRowHeight": 28,
+        "navItemHeight": 36,
+        "commandBarHeight": 28,
+        "controlHeight": 28
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_standard_dpr100.png",
+      "theme": "dark",
+      "density": "standard",
+      "logicalDpr": 1.0,
+      "dprPercent": 100,
+      "renderedSize": [
+        900,
+        820
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 100366,
+      "sha256": "8267b7233daad7f94fd8e60c9e158ad2d051e49f66153d0cc590b3288e5227ff",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_standard_dpr125.png",
+      "theme": "dark",
+      "density": "standard",
+      "logicalDpr": 1.25,
+      "dprPercent": 125,
+      "renderedSize": [
+        1125,
+        1025
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 101398,
+      "sha256": "17e174baec9e7df9715aabb071ac078d5fbdb4ee9d3e5425a85dc78990366891",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_standard_dpr150.png",
+      "theme": "dark",
+      "density": "standard",
+      "logicalDpr": 1.5,
+      "dprPercent": 150,
+      "renderedSize": [
+        1350,
+        1230
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 101715,
+      "sha256": "a29d36cde1d8a7c90cde548033ffbcaa0aa158e995c74a126722716f45e4e2c6",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_standard_dpr200.png",
+      "theme": "dark",
+      "density": "standard",
+      "logicalDpr": 2.0,
+      "dprPercent": 200,
+      "renderedSize": [
+        1800,
+        1640
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 96999,
+      "sha256": "e2c79501d3c8abded37e08cb9982e8b77407c2c7d5af34a8a1534baead484366",
+      "metrics": {
+        "tableRowHeight": 36,
+        "navItemHeight": 48,
+        "commandBarHeight": 34,
+        "controlHeight": 32
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_comfortable_dpr100.png",
+      "theme": "dark",
+      "density": "comfortable",
+      "logicalDpr": 1.0,
+      "dprPercent": 100,
+      "renderedSize": [
+        900,
+        820
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 101524,
+      "sha256": "8dd5622ffadbe1688c90e50e43beb0739d38107d806a7ea9a6fdb84f6650e849",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_comfortable_dpr125.png",
+      "theme": "dark",
+      "density": "comfortable",
+      "logicalDpr": 1.25,
+      "dprPercent": 125,
+      "renderedSize": [
+        1125,
+        1025
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 104299,
+      "sha256": "0b6124bda92a724d9aa78654bc22813003bb7b1b196d022d9255a7a886275250",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_comfortable_dpr150.png",
+      "theme": "dark",
+      "density": "comfortable",
+      "logicalDpr": 1.5,
+      "dprPercent": 150,
+      "renderedSize": [
+        1350,
+        1230
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 101399,
+      "sha256": "94c615540a00644928cdd64107f1b2129d79ce106b6cc81d24010f51dd9a7a49",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    },
+    {
+      "file": "dark_comfortable_dpr200.png",
+      "theme": "dark",
+      "density": "comfortable",
+      "logicalDpr": 2.0,
+      "dprPercent": 200,
+      "renderedSize": [
+        1800,
+        1640
+      ],
+      "savedSize": [
+        720,
+        656
+      ],
+      "bytes": 97455,
+      "sha256": "e5d5013ec9cf5f6ef749b8401605b4eefe50aa505f5aee9121bad081fdc1b298",
+      "metrics": {
+        "tableRowHeight": 44,
+        "navItemHeight": 56,
+        "commandBarHeight": 42,
+        "controlHeight": 40
+      },
+      "fontLineHeightPx": 17.27,
+      "contrastPassed": true,
+      "contrastFailedPairs": [],
+      "a11yWarningCount": 0
+    }
+  ]
+}
