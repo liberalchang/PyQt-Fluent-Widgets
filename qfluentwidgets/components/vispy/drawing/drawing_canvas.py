@@ -106,13 +106,16 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         # 连接交互信号
         self.interaction_manager.primitiveCreated.connect(self._onPrimitiveCreated)
         self.interaction_manager.primitiveMoved.connect(self._onPrimitiveMoved)
-        if hasattr(self.interaction_manager, 'dragPreviewMoved'):
-            self.interaction_manager.dragPreviewMoved.connect(self._onDragPreviewMoved)
-        if hasattr(self.interaction_manager, 'dragCancelled'):
-            self.interaction_manager.dragCancelled.connect(self._onDragCancelled)
+        self.interaction_manager.dragPreviewMoved.connect(self._onDragPreviewMoved)
+        self.interaction_manager.dragCancelled.connect(self._onDragCancelled)
+        self.interaction_manager.handlePreviewUpdated.connect(self._onHandlePreviewUpdated)
+        self.interaction_manager.handleCommitted.connect(self._onHandleCommitted)
+        self.interaction_manager.interactionStateChanged.connect(self._onInteractionStateChanged)
+        self.selection_manager.selectionChanged.connect(lambda _: self._updateHandleOverlay())
         self.document.changeCommitted.connect(self._onDocumentChangeCommitted)
         self._drag_preview_snapshots = {}
         self._preview_active = False
+        self._handle_overlay_visual = None
         
         # 启用鼠标追踪，确保移动事件在未按键时也能触发（用于预览）
         if self.native_widget:
@@ -303,6 +306,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         ent = self.document.entities.get(data_copy.id)
         self.view_cache.put(data_copy.id, visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
 
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.invalidateSpatialIndex()
         # 更新Canvas
         if self.canvas:
             self.canvas.update()
@@ -391,6 +396,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.view_cache.remove(pid)
             self.primitiveRemoved.emit(pid)
 
+        if hasattr(self, 'selection_manager'):
+            self.selection_manager.invalidateSpatialIndex()
         if self.canvas:
             self.canvas.update()
         return len(editable_ids)
@@ -436,6 +443,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.view_cache.put(primitive_id, primitive.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
 
         if hasattr(self, 'selection_manager'):
+            self.selection_manager.invalidateSpatialIndex()
             self.selection_manager.updateHighlights()
         if self.canvas:
             self.canvas.update()
@@ -486,6 +494,8 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.document.ensure_layer(lyr.id, name=lyr.name, zorder=lyr.zorder, visible=lyr.visible, locked=lyr.locked)
 
         self.selection_manager.clearSelection()
+        self.selection_manager.invalidateSpatialIndex()
+        self._clearHandleOverlay()
 
         if self.canvas:
             self.canvas.update()
@@ -689,13 +699,26 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if event.pos is None:
             return
             
+        # 移除图元
+        # ... ensure removeLayer cleans visuals & selection too (done in drawing_widget.removeLayer)
         button_map = {1: 'left', 2: 'right', 3: 'middle'}
         button = button_map.get(event.button, 'left')
-        
+
         # 处理事件
+        if button == 'left':
+            self._updatePreview()
+        # 获取释放时的修饰键
+        modifiers = set()
+        event_modifiers = getattr(event, 'modifiers', None)
+        if event_modifiers:
+            if hasattr(event_modifiers, '__iter__'):
+                for mod in event_modifiers:
+                    if hasattr(mod, 'name'):
+                        modifiers.add(mod.name.lower())
         result = self.interaction_manager.handleMouseRelease(
             event.pos[0], event.pos[1],
-            button=button
+            button=button,
+            modifiers=modifiers,
         )
         
         # 更新预览
@@ -871,10 +894,34 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             elif preview_type == 'box_select':
                 x1, y1 = preview_data['x1'], preview_data['y1']
                 x2, y2 = preview_data['x2'], preview_data['y2']
+                mode = preview_data.get('mode', 'contain')
                 vertices = np.array([
                     [x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]
                 ], dtype=np.float32)
-                self._preview_visual.set_data(pos=vertices)
+                # 左→右包含用蓝实线，右→左相交用绿/青色虚线效果（通过分段点模拟虚线兼容所有 GL）
+                if mode == 'intersect':
+                    color = (0.05, 0.58, 0.53, 0.9)
+                    dash_pts = []
+                    segs = [(vertices[i], vertices[i + 1]) for i in range(4)]
+                    for a, b in segs:
+                        length = float(np.linalg.norm(b - a))
+                        steps = max(2, int(length / max(self.coordinate_system.distanceScreenToWorld(10.0), 1e-4)))
+                        for s in range(0, steps, 2):
+                            t0 = s / steps
+                            t1 = min(1.0, (s + 1) / steps)
+                            dash_pts.append(a + (b - a) * t0)
+                            dash_pts.append(a + (b - a) * t1)
+                    self._preview_visual.set_data(
+                        pos=np.array(dash_pts, dtype=np.float32) if dash_pts else vertices,
+                        color=color,
+                        connect='segments',
+                    )
+                else:
+                    self._preview_visual.set_data(
+                        pos=vertices,
+                        color=(0.14, 0.47, 0.93, 0.95),
+                        connect='strip',
+                    )
                 
             elif preview_type == 'bezier':
                 points = np.array(preview_data['points'], dtype=np.float32)
@@ -1025,12 +1072,132 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             ent = self.document.entities.get(pid)
             self.view_cache.put(pid, primitive.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
 
-        # 更新高亮
+        # 更新高亮与空间索引
+        self.selection_manager.invalidateSpatialIndex()
         self.selection_manager.updateHighlights()
+        self._updateHandleOverlay()
 
         # 更新Canvas
         if self.canvas:
             self.canvas.update()
+
+    def _onInteractionStateChanged(self, info: dict) -> None:
+        if info.get("handles_enabled") is not None:
+            self._updateHandleOverlay()
+        if info.get("cancelled") or info.get("box_select_end"):
+            self._clearPreview()
+            self._updateHandleOverlay()
+
+    def _onHandlePreviewUpdated(self, entity_id: str, preview_data: PrimitiveData) -> None:
+        prim = self.layer_manager.getPrimitive(entity_id)
+        if prim is not None and prim.visual:
+            try:
+                prim.visual.update_data(**self._geometry_visual_kwargs(preview_data))
+            except Exception:
+                pass
+        if self.canvas:
+            self.canvas.update()
+
+    def _onHandleCommitted(self, entity_id: str, new_data: PrimitiveData) -> None:
+        prim = self.layer_manager.getPrimitive(entity_id)
+        if prim is None:
+            return
+        op = self.document.make_update_operation(entity_id, new_data, changed_fields=['geometry'], label="编辑节点")
+        self.document.commit(op, source="handle")
+        prim.data = clone_primitive_snapshot(new_data)
+        self._sync_visual_from_data(prim)
+        ent = self.document.entities.get(entity_id)
+        self.view_cache.put(entity_id, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        self.selection_manager.invalidateSpatialIndex()
+        self.selection_manager.updateHighlights()
+        self._updateHandleOverlay()
+        if self.canvas:
+            self.canvas.update()
+        self.primitiveUpdated.emit(entity_id)
+
+    def _updateHandleOverlay(self) -> None:
+        if not VISPY_AVAILABLE or not self.view:
+            return
+        handles = self.interaction_manager.getActiveHandles() if hasattr(self, 'interaction_manager') else []
+        if not handles:
+            self._clearHandleOverlay()
+            return
+        pts = np.array([h.world_pos for h in handles], dtype=np.float32)
+        if self._handle_overlay_visual is None:
+            try:
+                from vispy.scene import visuals
+                self._handle_overlay_visual = visuals.Markers(
+                    pos=pts,
+                    face_color=(1.0, 1.0, 1.0, 1.0),
+                    edge_color=(0.09, 0.40, 0.89, 1.0),
+                    edge_width=1.8,
+                    size=8.0,
+                    symbol='square',
+                    parent=self.view.scene,
+                )
+                self._handle_overlay_visual.order = 1100
+            except Exception:
+                self._handle_overlay_visual = None
+                return
+        else:
+            self._handle_overlay_visual.set_data(
+                pos=pts,
+                face_color=(1.0, 1.0, 1.0, 1.0),
+                edge_color=(0.09, 0.40, 0.89, 1.0),
+                edge_width=1.8,
+                size=8.0,
+                symbol='square',
+            )
+            self._handle_overlay_visual.visible = True
+        if self.canvas:
+            self.canvas.update()
+
+    def _clearHandleOverlay(self) -> None:
+        if self._handle_overlay_visual is not None:
+            try:
+                self._handle_overlay_visual.parent = None
+            except Exception:
+                pass
+            self._handle_overlay_visual = None
+
+    def shutdown(self) -> None:
+        """幂等释放全部覆盖层、图层 Visual（含隐藏对象）与画布资源。"""
+        if getattr(self, '_is_shutdown', False):
+            return
+        self._is_shutdown = True
+        try:
+            if hasattr(self, 'interaction_manager') and self.interaction_manager:
+                self.interaction_manager.cancelCurrentOperation()
+        except Exception:
+            pass
+        try:
+            self._clearPreview()
+            self._clearHandleOverlay()
+            if hasattr(self, 'selection_manager') and self.selection_manager:
+                self.selection_manager.clearHighlights()
+        except Exception:
+            pass
+        try:
+            if hasattr(self, 'layer_manager') and self.layer_manager:
+                for prim in self.layer_manager.getAllPrimitives(include_hidden=True):
+                    if prim.visual:
+                        try:
+                            prim.visual.destroy()
+                        except Exception:
+                            pass
+                self.layer_manager.clear()
+        except Exception:
+            pass
+        try:
+            if hasattr(self, 'view_cache') and self.view_cache:
+                self.view_cache.clear()
+        except Exception:
+            pass
+        try:
+            if hasattr(self, 'canvas') and self.canvas:
+                self.canvas.close()
+        except Exception:
+            pass
             
     # ==================== 交互模式 ====================
     

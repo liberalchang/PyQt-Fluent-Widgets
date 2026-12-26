@@ -457,16 +457,19 @@ class DrawingView(QWidget):
     3. 中央绘图画布 (InteractiveDrawingWidget)
     """
     
-    def __init__(self, parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0):
+    def __init__(self, parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0,
+                 legacy_defaults: bool = False):
         """
         Args:
             parent: 父组件
             scale_factor: 缩放比例
             grid_size: 网格大小
             grid_spacing: 网格间距
+            legacy_defaults: 为 True 时默认激活旧版光标(平移)工具；默认 False 激活「选择」工具 (D01)
         """
         super().__init__(parent)
         self.setObjectName('drawingView')
+        self._legacy_defaults = bool(legacy_defaults)
         
         # 主布局
         vlayout = QVBoxLayout(self)
@@ -507,9 +510,12 @@ class DrawingView(QWidget):
         self._applyTheme()
         qconfig.themeChangedFinished.connect(self._onThemeChanged)
         
-        # 默认选中第一个工具
+        # D01: 新版默认激活「选择」工具；显式 legacy_defaults=True 时保留旧版平移启动行为
         if self.toolPanel.toolButtons:
-            self.toolPanel.toolButtons[0].click()
+            if not self._legacy_defaults and len(self.toolPanel.toolButtons) > 1:
+                self.toolPanel.toolButtons[1].click()
+            else:
+                self.toolPanel.toolButtons[0].click()
 
     def _onThemeChanged(self):
         self._applyTheme()
@@ -517,6 +523,15 @@ class DrawingView(QWidget):
     def _applyTheme(self):
         if hasattr(self.drawingWidget, 'set_theme'):
             self.drawingWidget.set_theme(isDarkTheme())
+
+    def shutdown(self):
+        """幂等释放主题订阅与画布资源。"""
+        try:
+            qconfig.themeChangedFinished.disconnect(self._onThemeChanged)
+        except Exception:
+            pass
+        if hasattr(self.drawingWidget, 'shutdown'):
+            self.drawingWidget.shutdown()
             
     def eventFilter(self, obj, e):
         is_target = (obj is self.drawingWidget)
@@ -526,14 +541,12 @@ class DrawingView(QWidget):
 
         if is_target and e.type() == QEvent.KeyPress:
             if e.key() == Qt.Key_Escape:
-                # 显式取消当前操作，确保状态正确重置
-                if hasattr(self.drawingWidget.canvas, 'interaction_manager'):
-                    self.drawingWidget.canvas.interaction_manager.cancelCurrentOperation()
-                
-                # 切换回光标模式
-                if self.toolPanel.toolButtons:
-                    self.toolPanel.toolButtons[0].click()
-                return True
+                im = getattr(self.drawingWidget.canvas, 'interaction_manager', None)
+                if im is not None and im.handleEscape():
+                    if im.getMode() == InteractionMode.MOVE and len(self.toolPanel.toolButtons) > 1:
+                        self.toolPanel.toolButtons[1].setChecked(True)
+                        self.configPanel.stack.setCurrentIndex(1)
+                    return True
         return super().eventFilter(obj, e)
 
     def _initTools(self):

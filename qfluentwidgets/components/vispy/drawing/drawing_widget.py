@@ -102,20 +102,49 @@ class InteractiveDrawingWidget(QWidget):
         self.setFocusPolicy(Qt.StrongFocus)
         
     def eventFilter(self, obj, event):
-        """事件过滤器"""
+        """事件过滤器：处理 Delete / Enter / Backspace / Ctrl+Z / Ctrl+Y / Esc / FocusOut。"""
         if self.canvas and obj is self.canvas.native_widget:
+            im = self.canvas.interaction_manager
+            if event.type() == QEvent.FocusOut:
+                if im.isBusy():
+                    im.cancelCurrentOperation()
+                return False
             if event.type() == QEvent.KeyPress:
-                # 处理删除键（空闲时删除选中对象，一次删除一步历史，并转发 primitiveRemoved）
-                if event.key() == Qt.Key_Delete:
-                    im = self.canvas.interaction_manager
-                    is_idle = not getattr(im, '_is_dragging', False) and not getattr(im, '_is_box_selecting', False)
-                    if is_idle and im.getMode() == InteractionMode.MOVE:
+                key = event.key()
+                mods = event.modifiers()
+                if key == Qt.Key_Delete:
+                    if not im.isBusy():
                         selected_ids = self.canvas.selection_manager.getSelectedPrimitives()
                         if selected_ids:
                             self.canvas.removePrimitives(selected_ids)
                             return True
-        
+                elif key == Qt.Key_Backspace:
+                    if im.handleBackspace():
+                        self.canvas._updatePreview()
+                        return True
+                elif key in (Qt.Key_Return, Qt.Key_Enter):
+                    res = im.handleEnter()
+                    if res.get('handled'):
+                        self.canvas._clearPreview()
+                        return True
+                elif key == Qt.Key_Z and (mods & Qt.ControlModifier):
+                    # 多点绘制中 Ctrl+Z 优先撤回草稿点；拖动中禁用撤销（Esc 取消）
+                    if im.handleBackspace():
+                        self.canvas._updatePreview()
+                        return True
+                    if im.isBusy():
+                        return True
+                    if self.canvas.undo():
+                        return True
+                elif key == Qt.Key_Y and (mods & Qt.ControlModifier):
+                    if not im.isBusy() and self.canvas.redo():
+                        return True
         return super().eventFilter(obj, event)
+
+    def shutdown(self) -> None:
+        """幂等释放画布与资源。"""
+        if self.canvas and hasattr(self.canvas, 'shutdown'):
+            self.canvas.shutdown()
 
     def _init_fallback_ui(self):
         """Vispy 不可用时的降级 UI"""
@@ -779,25 +808,16 @@ class InteractiveDrawingWidget(QWidget):
         """
         key = event.key()
         
-        # ESC键：取消当前操作
+        # ESC键：严格分层取消
         if key == Qt.Key_Escape:
             if self.canvas and hasattr(self.canvas, 'interaction_manager'):
-                # 取消当前操作
-                self.canvas.interaction_manager.cancelCurrentOperation()
-                
-                # 清除预览
-                if hasattr(self.canvas, '_clearPreview'):
-                    self.canvas._clearPreview()
-                
-                # 强制更新画布，确保不会消失
-                if self.canvas.canvas:
-                    self.canvas.canvas.update()
-                    # 确保画布可见
-                    self.canvas.canvas.show()
-                
-                # 确保native_widget可见
-                if hasattr(self.canvas, 'native_widget') and self.canvas.native_widget:
-                    self.canvas.native_widget.show()
+                if self.canvas.interaction_manager.handleEscape():
+                    if hasattr(self.canvas, '_clearPreview'):
+                        self.canvas._clearPreview()
+                    if self.canvas.canvas:
+                        self.canvas.canvas.update()
+                    event.accept()
+                    return
         
         # 调用父类方法
         super().keyPressEvent(event)
