@@ -216,6 +216,7 @@ def inspect_wheel(
         "extra_python_files": extra_py_files,
         "python_files": py_files,
         "chat_web_files_count": len(chat_web_files),
+        "has_py_typed": "qfluentwidgets/py.typed" in name_set,
         "has_version_module": "qfluentwidgets/_version.py" in name_set,
         "has_main_qrc": "qfluentwidgets/_rc/resource.py" in name_set,
         "has_hybrid_qrc": "qfluentwidgets/hybrid/resource_qml.py" in name_set,
@@ -224,6 +225,7 @@ def inspect_wheel(
             version_ok
             and sha256_ok
             and py_set_ok
+            and "qfluentwidgets/py.typed" in name_set
             and "qfluentwidgets/_version.py" in name_set
             and "qfluentwidgets/_rc/resource.py" in name_set
             and "qfluentwidgets/hybrid/resource_qml.py" in name_set

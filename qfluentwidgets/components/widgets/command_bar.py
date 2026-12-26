@@ -15,6 +15,7 @@ from PySide6.QtCore import Qt, QSize, QRectF, QRect, QPoint, QEvent
 from PySide6.QtGui import QAction, QPainter, QColor, QFont, QHoverEvent, QPainterPath, QMouseEvent, QPen
 from PySide6.QtWidgets import QWidget, QFrame, QHBoxLayout, QApplication, QStyle
 
+from ...common.deprecation import warn_deprecated as _warn_deprecated
 from ...common.design_tokens import (
     MotionToken,
     SemanticColor,
@@ -537,6 +538,12 @@ class CommandBar(QFrame):
 
     def setSpaing(self, spacing: int):
         """Deprecated alias for setSpacing, kept for backward compatibility."""
+        _warn_deprecated(
+            "CommandBar.setSpaing",
+            "CommandBar.setSpacing",
+            details="拼写兼容别名，建议改为 setSpacing。",
+            stacklevel=3,
+        )
         self.setSpacing(spacing)
 
     def spacing(self):
@@ -1129,6 +1136,12 @@ class CommandBarView(FlyoutViewBase):
 
     def setSpaing(self, spacing: int):
         """Deprecated alias for setSpacing, kept for backward compatibility."""
+        _warn_deprecated(
+            "CommandBarView.setSpaing",
+            "CommandBarView.setSpacing",
+            details="拼写兼容别名，建议改为 setSpacing。",
+            stacklevel=3,
+        )
         self.setSpacing(spacing)
 
     def spacing(self):

@@ -34,6 +34,9 @@ setuptools.setup(
     url="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
     packages=setuptools.find_packages(),
     package_data={
+        "qfluentwidgets": [
+            "py.typed",
+        ],
         "qfluentwidgets.components.chat_web": [
             "web/*.html",
             "web/*.css",

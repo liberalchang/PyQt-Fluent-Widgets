@@ -6,8 +6,11 @@ M12.1 公共兼容清单生成与回归校验脚本
     # 生成清单快照
     python -B scripts/check_public_api.py --write tests/fixtures/m12_public_api_manifest.json
 
-    # 校验当前代码（完整环境 + 子进程模拟精简环境）
+    # 校验当前代码（完整环境 + 子进程模拟精简环境 + PEP 561 类型声明检查）
     python -B scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json
+
+    # 导出完整类型覆盖率报告
+    python -B scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json --typing-report typing.json
 """
 
 import argparse
@@ -308,7 +311,297 @@ def _check_dependency_direction() -> List[str]:
     return errors
 
 
-def verify_manifest(manifest: Dict[str, Any], *, check_minimal: bool = True) -> Dict[str, Any]:
+def _parse_setup_package_data(setup_path: Path) -> Dict[str, Any]:
+    """静态解析 setup.py 中 package_data / exclude_package_data 配置，不执行 setup()。"""
+    tree = ast.parse(setup_path.read_text(encoding="utf-8"), filename=str(setup_path))
+    result: Dict[str, Any] = {
+        "packageData": {},
+        "excludePackageData": {},
+        "hasIncludePackageData": None,
+    }
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        is_setup_call = (
+            (isinstance(func, ast.Name) and func.id == "setup")
+            or (isinstance(func, ast.Attribute) and func.attr == "setup")
+        )
+        if not is_setup_call:
+            continue
+        for kw in node.keywords:
+            if kw.arg == "package_data":
+                try:
+                    result["packageData"] = ast.literal_eval(kw.value)
+                except (ValueError, SyntaxError):
+                    result["packageData"] = {}
+            elif kw.arg == "exclude_package_data":
+                try:
+                    result["excludePackageData"] = ast.literal_eval(kw.value)
+                except (ValueError, SyntaxError):
+                    result["excludePackageData"] = {}
+            elif kw.arg == "include_package_data":
+                try:
+                    result["hasIncludePackageData"] = ast.literal_eval(kw.value)
+                except (ValueError, SyntaxError):
+                    result["hasIncludePackageData"] = None
+    return result
+
+
+def _collect_pyi_stubs() -> Tuple[Dict[str, set], List[str], List[str]]:
+    """扫描 qfluentwidgets/ 下所有 .pyi 存根文件，校验语法并提取顶层声明符号。"""
+    pkg_root = REPO_ROOT / "qfluentwidgets"
+    stubs_by_module: Dict[str, set] = {}
+    stub_files: List[str] = []
+    errors: List[str] = []
+
+    for pyi_path in sorted(pkg_root.rglob("*.pyi")):
+        rel_posix = pyi_path.relative_to(REPO_ROOT).as_posix()
+        stub_files.append(rel_posix)
+        try:
+            tree = ast.parse(pyi_path.read_text(encoding="utf-8"), filename=str(pyi_path))
+        except (OSError, SyntaxError, UnicodeDecodeError) as exc:
+            errors.append(f"类型存根解析失败 {rel_posix}: {exc}")
+            continue
+
+        rel_no_suffix = pyi_path.relative_to(REPO_ROOT).with_suffix("")
+        parts = list(rel_no_suffix.parts)
+        if parts and parts[-1] == "__init__":
+            parts = parts[:-1]
+        mod_name = ".".join(parts)
+
+        declared = set()
+        for node in tree.body:
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                declared.add(node.name)
+            elif isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        declared.add(target.id)
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                declared.add(node.target.id)
+            elif isinstance(node, ast.ImportFrom):
+                for alias in node.names:
+                    declared.add(alias.asname or alias.name)
+        stubs_by_module[mod_name] = declared
+
+    return stubs_by_module, stub_files, errors
+
+
+def _check_py_typed_and_packaging() -> Tuple[Dict[str, Any], List[str]]:
+    """检查 PEP 561 py.typed 标记存在且被 setup.py package_data 打包。"""
+    errors: List[str] = []
+    py_typed_path = REPO_ROOT / "qfluentwidgets" / "py.typed"
+    exists = py_typed_path.is_file()
+    valid_marker = False
+    marker_text = ""
+
+    if not exists:
+        errors.append("缺少 PEP 561 标记文件: qfluentwidgets/py.typed")
+    else:
+        try:
+            marker_text = py_typed_path.read_text(encoding="utf-8")
+            stripped_lines = [
+                line.strip()
+                for line in marker_text.splitlines()
+                if line.strip() and not line.strip().startswith("#")
+            ]
+            # PEP 561 允许空文件或仅含 "partial"
+            if not stripped_lines or stripped_lines == ["partial"]:
+                valid_marker = True
+            else:
+                errors.append(
+                    f"qfluentwidgets/py.typed 内容不符合 PEP 561 约定: {stripped_lines!r}"
+                )
+        except (OSError, UnicodeDecodeError) as exc:
+            errors.append(f"无法读取 qfluentwidgets/py.typed: {exc}")
+
+    setup_path = REPO_ROOT / "setup.py"
+    pkg_info = _parse_setup_package_data(setup_path) if setup_path.is_file() else {}
+    qfw_data = list(pkg_info.get("packageData", {}).get("qfluentwidgets", []))
+    qfw_exclude = list(pkg_info.get("excludePackageData", {}).get("qfluentwidgets", []))
+    all_exclude = list(pkg_info.get("excludePackageData", {}).get("", []))
+
+    packaged = "py.typed" in qfw_data or any(p in qfw_data for p in ("*.typed", "*"))
+    excluded = any(
+        pat in ("py.typed", "*.typed", "*")
+        for pat in (qfw_exclude + all_exclude)
+    )
+    if not packaged:
+        errors.append("setup.py 的 package_data['qfluentwidgets'] 未声明 'py.typed'")
+    if excluded:
+        errors.append("setup.py 的 exclude_package_data 排除了 'py.typed'")
+
+    return {
+        "path": "qfluentwidgets/py.typed",
+        "exists": exists,
+        "validMarker": valid_marker,
+        "isPartial": marker_text.strip() == "partial",
+        "packagedInSetupPy": packaged and not excluded,
+        "includePackageData": pkg_info.get("hasIncludePackageData"),
+    }, errors
+
+
+def _classify_symbol_typing(
+    name: str,
+    obj: Any,
+    meta: Dict[str, Any],
+    stubs_by_module: Dict[str, set],
+) -> Tuple[str, str]:
+    """返回 (status, detail_reason) 以统计公开 API 类型声明覆盖率。"""
+    mod_name = meta.get("module", "")
+    attr_name = meta.get("attribute", name)
+    if name in stubs_by_module.get("qfluentwidgets", set()):
+        return "stubbed", "top_level_pyi"
+    if attr_name in stubs_by_module.get(mod_name, set()):
+        return "stubbed", "module_pyi"
+
+    kind = meta.get("kind", _symbol_kind(obj))
+    if kind in ("enum", "module", "value"):
+        return "exempt_non_callable", kind
+
+    is_cls = kind == "class" and inspect.isclass(obj)
+    if is_cls:
+        if obj is object or obj.__init__ is object.__init__:
+            return "exempt_no_custom_init", "object_init"
+        target = obj.__init__
+    else:
+        target = obj
+
+    try:
+        sig = inspect.signature(target)
+    except (TypeError, ValueError):
+        return "exempt_uninspectable", "c_or_qt_signature_unavailable"
+
+    params = [
+        p for i, p in enumerate(sig.parameters.values())
+        if not (i == 0 and p.name in ("self", "cls"))
+    ]
+    annotated_params = sum(
+        1 for p in params if p.annotation is not inspect.Parameter.empty
+    )
+    has_return = sig.return_annotation is not inspect.Signature.empty
+
+    if is_cls:
+        if len(params) == 0:
+            if has_return:
+                return "annotated_full", "init_return_annotated"
+            return "unannotated", "init_no_params_unannotated"
+        if annotated_params == len(params):
+            return "annotated_full", "init_all_params_annotated"
+        if annotated_params > 0 or has_return:
+            return "annotated_partial", f"init_{annotated_params}/{len(params)}_params"
+        return "unannotated", f"init_0/{len(params)}_params"
+
+    if annotated_params == len(params) and has_return:
+        return "annotated_full", "func_full"
+    if annotated_params > 0 or has_return:
+        return "annotated_partial", f"func_{annotated_params}/{len(params)}_params_ret={int(has_return)}"
+    return "unannotated", f"func_0/{len(params)}_params"
+
+
+def check_typing_coverage(
+    manifest: Optional[Dict[str, Any]] = None,
+    *,
+    include_details: bool = False,
+) -> Dict[str, Any]:
+    """执行 PEP 561 py.typed、打包配置、存根语法与公开 API 注解覆盖率检查。"""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+    if manifest is None:
+        manifest = build_manifest()
+
+    import qfluentwidgets as q
+
+    py_typed_info, errors = _check_py_typed_and_packaging()
+    stubs_by_module, stub_files, stub_errors = _collect_pyi_stubs()
+    errors.extend(stub_errors)
+
+    counts: Dict[str, int] = {
+        "stubbed": 0,
+        "annotated_full": 0,
+        "annotated_partial": 0,
+        "unannotated": 0,
+        "exempt_non_callable": 0,
+        "exempt_no_custom_init": 0,
+        "exempt_uninspectable": 0,
+    }
+    unannotated_by_module: Dict[str, int] = {}
+    details: Dict[str, Dict[str, str]] = {}
+
+    for name, meta in sorted(manifest.get("topLevel", {}).items()):
+        if not hasattr(q, name):
+            continue
+        obj = getattr(q, name)
+        status, reason = _classify_symbol_typing(name, obj, meta, stubs_by_module)
+        counts[status] = counts.get(status, 0) + 1
+        if status == "unannotated":
+            mod = meta.get("module", "qfluentwidgets")
+            unannotated_by_module[mod] = unannotated_by_module.get(mod, 0) + 1
+        if include_details:
+            details[name] = {
+                "status": status,
+                "reason": reason,
+                "module": meta.get("module", ""),
+                "kind": meta.get("kind", ""),
+                "stability": meta.get("stability", ""),
+            }
+
+    inspectable_count = (
+        counts["stubbed"]
+        + counts["annotated_full"]
+        + counts["annotated_partial"]
+        + counts["unannotated"]
+    )
+    any_annotated_count = (
+        counts["stubbed"] + counts["annotated_full"] + counts["annotated_partial"]
+    )
+    top_unannotated = [
+        {"module": mod, "count": cnt}
+        for mod, cnt in sorted(
+            unannotated_by_module.items(), key=lambda kv: (-kv[1], kv[0])
+        )[:10]
+    ]
+
+    report: Dict[str, Any] = {
+        "ok": len(errors) == 0,
+        "errors": errors,
+        "pyTyped": py_typed_info,
+        "stubFiles": stub_files,
+        "counts": counts,
+        "inspectableCount": inspectable_count,
+        "anyAnnotatedCount": any_annotated_count,
+        "anyAnnotatedRatio": round(any_annotated_count / inspectable_count, 4) if inspectable_count else 1.0,
+        "fullAnnotatedRatio": round((counts["stubbed"] + counts["annotated_full"]) / inspectable_count, 4) if inspectable_count else 1.0,
+        "exemptions": {
+            "nonCallable": counts["exempt_non_callable"],
+            "noCustomInit": counts["exempt_no_custom_init"],
+            "uninspectable": counts["exempt_uninspectable"],
+            "legacyUnannotatedNote": "历史迁移期未注解公开符号允许保留，后续按模块增量补齐注解或 .pyi 存根",
+        },
+        "topUnannotatedModules": top_unannotated,
+        "rules": {
+            "pyTyped": "qfluentwidgets/py.typed 存在、符合 PEP 561 且在 setup.py package_data['qfluentwidgets'] 中声明",
+            "stubbed": "同名 .pyi 存根包含该符号的顶层声明且通过 AST 语法检查",
+            "annotated_full": "函数需全部非 self/cls 参数与返回值均有注解；类 __init__ 有参时需全部非 self 参数有注解，无参时需 -> None",
+            "annotated_partial": "至少存在一个参数或返回值注解但未达 annotated_full",
+            "unannotated": "可检查签名但无任何类型注解（纳入历史豁免统计，不阻断既有兼容回归）",
+            "exempt": "enum/module/value、继承 object.__init__ 的类、以及 C/Qt 扩展无法 inspect.signature 的符号",
+        },
+    }
+    if include_details:
+        report["details"] = details
+    return report
+
+
+def verify_manifest(
+    manifest: Dict[str, Any],
+    *,
+    check_minimal: bool = True,
+    check_typing: bool = True,
+) -> Dict[str, Any]:
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -394,6 +687,12 @@ def verify_manifest(manifest: Dict[str, Any], *, check_minimal: bool = True) -> 
     else:
         warnings.append("未能采集基础控件导入依赖快照")
 
+    # 7. PEP 561 py.typed 与公开 API 类型声明覆盖检查
+    typing_report: Optional[Dict[str, Any]] = None
+    if check_typing:
+        typing_report = check_typing_coverage(manifest, include_details=False)
+        errors.extend(typing_report["errors"])
+
     return {
         "ok": len(errors) == 0,
         "errors": errors,
@@ -401,6 +700,7 @@ def verify_manifest(manifest: Dict[str, Any], *, check_minimal: bool = True) -> 
         "checkedTopLevel": len(expected_top),
         "checkedIdentity": len(identity_required),
         "eagerLoadedOnBaseImport": eager_loaded,
+        "typing": typing_report,
     }
 
 
@@ -410,6 +710,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     group.add_argument("--write", type=Path, help="生成清单 JSON 文件")
     group.add_argument("--verify", type=Path, help="依据清单 JSON 文件执行校验")
     parser.add_argument("--skip-minimal", action="store_true", help="跳过精简环境子进程校验")
+    parser.add_argument("--skip-typing", action="store_true", help="跳过 py.typed 与类型覆盖率检查")
+    parser.add_argument("--typing-report", type=Path, help="输出含逐项明细的类型覆盖率 JSON 报告")
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式结果")
     args = parser.parse_args(argv)
 
@@ -432,7 +734,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     manifest = json.loads(args.verify.read_text(encoding="utf-8"))
-    report = verify_manifest(manifest, check_minimal=not args.skip_minimal)
+    report = verify_manifest(
+        manifest,
+        check_minimal=not args.skip_minimal,
+        check_typing=not args.skip_typing,
+    )
+    if args.typing_report is not None:
+        detailed_typing = check_typing_coverage(manifest, include_details=True)
+        args.typing_report.parent.mkdir(parents=True, exist_ok=True)
+        args.typing_report.write_text(
+            json.dumps(detailed_typing, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
@@ -442,6 +755,19 @@ def main(argv: Optional[List[str]] = None) -> int:
             f"身份一致 {report['checkedIdentity']} 项，"
             f"基础导入预热={report['eagerLoadedOnBaseImport']}"
         )
+        typing_info = report.get("typing")
+        if typing_info is not None:
+            c = typing_info["counts"]
+            print(
+                f"类型声明检查{'通过' if typing_info['ok'] else '失败'}："
+                f"py.typed={typing_info['pyTyped']['exists']} "
+                f"(packaged={typing_info['pyTyped']['packagedInSetupPy']})，"
+                f"可检调用项={typing_info['inspectableCount']}，"
+                f"完整={c['annotated_full']}，部分={c['annotated_partial']}，"
+                f"存根={c['stubbed']}，未注解={c['unannotated']}，"
+                f"豁免(非调用/无自定义init/不可检)="
+                f"{c['exempt_non_callable']}/{c['exempt_no_custom_init']}/{c['exempt_uninspectable']}"
+            )
         for w in report["warnings"]:
             print(f"[警告] {w}")
         for e in report["errors"]:
