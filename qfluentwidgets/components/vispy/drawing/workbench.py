@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (
+    QAbstractSpinBox,
     QApplication,
     QComboBox,
     QDoubleSpinBox,
@@ -36,7 +37,10 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QPlainTextEdit,
+    QScrollArea,
+    QSizePolicy,
     QSlider,
+    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -55,6 +59,7 @@ from .color_utils import (
     rgba_to_qcolor,
 )
 from .data_models import (
+    ArcData,
     BezierData,
     CircleData,
     LineData,
@@ -69,6 +74,7 @@ from .document import DrawingDocument, EntityRecord, clone_primitive_snapshot
 from .drawing_widget import InteractiveDrawingWidget, VISPY_AVAILABLE
 from .engineering import convert_length, format_length, parse_size_input
 from .extensions import MIXED_VALUE, summarize_selection_styles
+from .geometry import sample_arc_points, sample_bezier_points
 from .interaction_manager import InteractionMode
 from .map_extension import BasemapCalibration
 
@@ -240,7 +246,7 @@ class _ToolRailButton(QWidget):
         self._checked = False
         self._hovered = False
         self._dark = isDarkTheme()
-        self.setFixedSize(64, 52)
+        self.setFixedSize(62, 48)
         self.setCursor(Qt.PointingHandCursor)
 
     def setChecked(self, checked: bool):
@@ -288,13 +294,13 @@ class _ToolRailButton(QWidget):
         if self._icon is not None:
             ic = self._icon.icon(color=fg) if hasattr(self._icon, "icon") else self._icon
             if hasattr(ic, "paint"):
-                ic.paint(p, 22, 6, 20, 20)
+                ic.paint(p, (self.width() - 20) // 2, 5, 20, 20)
         f = p.font()
         f.setPointSize(8)
         f.setBold(self._checked)
         p.setFont(f)
         p.setPen(fg)
-        p.drawText(QRectF(0, 28, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter, self._label)
+        p.drawText(QRectF(0, 26, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter, self._label)
 
 
 class _ColorSwatchButton(QWidget):
@@ -308,6 +314,8 @@ class _ColorSwatchButton(QWidget):
         self._mixed = mixed
         self._dark = isDarkTheme()
         self.setFixedHeight(32)
+        self.setMinimumHeight(32)
+        self.setMinimumWidth(96)
         self.setCursor(Qt.PointingHandCursor)
 
     def setColorState(self, rgba, mixed: bool = False, dark: bool = False):
@@ -400,6 +408,11 @@ class ColorPopover(QFrame):
         self._current_rgba = self._orig_rgba
         self._enable_alpha = True
         self._dirty = False
+        self._rgb_dirty = False
+        self._alpha_dirty = False
+        self.last_dirty = False
+        self.last_rgb_dirty = False
+        self.last_alpha_dirty = False
         self._is_open = False
 
         lay = QVBoxLayout(self)
@@ -478,6 +491,11 @@ class ColorPopover(QFrame):
         self._current_rgba = self._orig_rgba
         self._enable_alpha = enable_alpha
         self._dirty = False
+        self._rgb_dirty = False
+        self._alpha_dirty = False
+        self.last_dirty = False
+        self.last_rgb_dirty = False
+        self.last_alpha_dirty = False
         self._is_open = True
 
         self.alphaRow.setVisible(enable_alpha)
@@ -524,6 +542,7 @@ class ColorPopover(QFrame):
             self.okBtn.setEnabled(True)
             self._current_rgba = rgb
             self._dirty = True
+            self._rgb_dirty = True
             self.previewBox.setRgba(self._current_rgba)
             self.previewChanged.emit(self._current_rgba)
         else:
@@ -534,11 +553,15 @@ class ColorPopover(QFrame):
         r, g, b, _ = self._current_rgba
         self._current_rgba = (r, g, b, value / 100.0)
         self._dirty = True
+        self._alpha_dirty = True
         self.previewBox.setRgba(self._current_rgba)
         self.previewChanged.emit(self._current_rgba)
 
     def accept(self):
         self._is_open = False
+        self.last_dirty = self._dirty
+        self.last_rgb_dirty = self._rgb_dirty
+        self.last_alpha_dirty = self._alpha_dirty
         self.hide()
         if not self._dirty:
             self.committed.emit(self._orig_rgba)
@@ -772,9 +795,14 @@ class DrawingViewWorkbench(QWidget):
         self._is_shutdown = False
         self._color_edit_backup: Optional[Tuple[str, Dict[str, StyleData]]] = None
         self._opacity_drag_backup: Optional[Dict[str, StyleData]] = None
+        self._opacity_slider_dragging: bool = False
         self._signal_counts: Dict[str, int] = {"added": 0, "removed": 0, "selection": 0, "conflict": 0, "blocked": 0}
         self._log_lines: List[str] = []
         self._pending_conflict = None
+        self._has_user_view: bool = False
+        self._initial_fit_pending: bool = True
+        self._fit_rect_width: float = 25.0
+        self._last_canvas_size: Optional[Tuple[int, int]] = None
 
         # Single real Vispy editor widget & document
         self.drawingWidget = InteractiveDrawingWidget(
@@ -798,60 +826,71 @@ class DrawingViewWorkbench(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        # ---- Header bar ----
+        # ---- Header bar (horizontally scrollable on narrow Gallery viewports) ----
         self.header = QFrame(self)
-        self.header.setFixedHeight(56)
-        hl = QHBoxLayout(self.header)
-        hl.setContentsMargins(16, 0, 16, 0)
-        hl.setSpacing(8)
-        brandIcon = QLabel(self.header)
-        brandIcon.setPixmap(_make_brand_icon(24).pixmap(24, 24))
+        self.header.setFixedHeight(52)
+        hdr_outer = QHBoxLayout(self.header)
+        hdr_outer.setContentsMargins(0, 0, 0, 0)
+        hdr_outer.setSpacing(0)
+        self.headerScroll = QScrollArea(self.header)
+        self.headerScroll.setWidgetResizable(True)
+        self.headerScroll.setFrameShape(QFrame.NoFrame)
+        self.headerScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.headerScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self._headerInner = QWidget(self.headerScroll)
+        hl = QHBoxLayout(self._headerInner)
+        hl.setContentsMargins(12, 0, 12, 0)
+        hl.setSpacing(6)
+        brandIcon = QLabel(self._headerInner)
+        brandIcon.setPixmap(_make_brand_icon(22).pixmap(22, 22))
         hl.addWidget(brandIcon)
-        self.brandLabel = StrongBodyLabel("DrawingView", self.header)
-        self.docTitleLabel = CaptionLabel("一号仓库布局", self.header)
+        self.brandLabel = StrongBodyLabel("DrawingView", self._headerInner)
+        self.docTitleLabel = CaptionLabel("一号仓库布局", self._headerInner)
         hl.addWidget(self.brandLabel)
-        hl.addWidget(self._vsep(self.header))
+        hl.addWidget(self._vsep(self._headerInner))
         hl.addWidget(self.docTitleLabel)
-        hl.addWidget(self._vsep(self.header))
+        hl.addWidget(self._vsep(self._headerInner))
 
-        self.undoBtn = ToolButton(FluentIcon.RETURN, self.header)
+        self.undoBtn = ToolButton(FluentIcon.RETURN, self._headerInner)
         self.undoBtn.setToolTip("撤销 Ctrl+Z")
-        self.redoBtn = ToolButton(FluentIcon.SYNC, self.header)
+        self.redoBtn = ToolButton(FluentIcon.SYNC, self._headerInner)
         self.redoBtn.setToolTip("重做 Ctrl+Y")
-        self.resetBtn = ToolButton(FluentIcon.HISTORY, self.header)
+        self.resetBtn = ToolButton(FluentIcon.HISTORY, self._headerInner)
         self.resetBtn.setToolTip("恢复演示场景")
         hl.addWidget(self.undoBtn)
         hl.addWidget(self.redoBtn)
         hl.addWidget(self.resetBtn)
         hl.addStretch(1)
 
-        hl.addWidget(CaptionLabel("单位", self.header))
-        self.unitCombo = QComboBox(self.header)
+        hl.addWidget(CaptionLabel("单位", self._headerInner))
+        self.unitCombo = QComboBox(self._headerInner)
         self.unitCombo.addItems(["m", "mm"])
-        self.unitCombo.setFixedWidth(56)
+        self.unitCombo.setFixedWidth(52)
         hl.addWidget(self.unitCombo)
 
-        hl.addWidget(CaptionLabel("工程辅助", self.header))
-        self.engSwitch = SwitchButton(self.header)
+        hl.addWidget(CaptionLabel("工程辅助", self._headerInner))
+        self.engSwitch = SwitchButton(self._headerInner)
         self.engSwitch.setChecked(True)
         self.engSwitch.setOnText("")
         self.engSwitch.setOffText("")
         hl.addWidget(self.engSwitch)
 
-        hl.addWidget(CaptionLabel("地图标注", self.header))
-        self.agvSwitch = SwitchButton(self.header)
+        hl.addWidget(CaptionLabel("地图标注", self._headerInner))
+        self.agvSwitch = SwitchButton(self._headerInner)
         self.agvSwitch.setChecked(True)
         self.agvSwitch.setOnText("")
         self.agvSwitch.setOffText("")
         hl.addWidget(self.agvSwitch)
 
-        hl.addWidget(self._vsep(self.header))
-        self.logToggleBtn = PushButton("记录", self.header)
+        hl.addWidget(self._vsep(self._headerInner))
+        self.logToggleBtn = PushButton("记录", self._headerInner)
         self.logToggleBtn.setCheckable(True)
         self.logToggleBtn.setToolTip("显示/隐藏交互记录 (§9.2)")
         hl.addWidget(self.logToggleBtn)
-        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, "导出 SVG", self.header)
+        self.exportSvgBtn = PrimaryPushButton(FluentIcon.DOWNLOAD, "导出 SVG", self._headerInner)
         hl.addWidget(self.exportSvgBtn)
+        self.headerScroll.setWidget(self._headerInner)
+        hdr_outer.addWidget(self.headerScroll)
         root.addWidget(self.header)
 
         # ---- Middle 3-column body ----
@@ -859,24 +898,34 @@ class DrawingViewWorkbench(QWidget):
         mid.setContentsMargins(0, 0, 0, 0)
         mid.setSpacing(0)
 
-        # Left tool rail (vertical icon + text, zero clipping)
+        # Left tool rail (vertically scrollable so icon + label never overlap on compact heights)
         self.toolRail = QFrame(self)
-        self.toolRail.setFixedWidth(78)
-        tl = QVBoxLayout(self.toolRail)
-        tl.setContentsMargins(7, 8, 7, 8)
+        self.toolRail.setFixedWidth(82)
+        tr_outer = QVBoxLayout(self.toolRail)
+        tr_outer.setContentsMargins(0, 0, 0, 0)
+        tr_outer.setSpacing(0)
+        self.toolRailScroll = QScrollArea(self.toolRail)
+        self.toolRailScroll.setWidgetResizable(True)
+        self.toolRailScroll.setFrameShape(QFrame.NoFrame)
+        self.toolRailScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.toolRailScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self._toolRailInner = QWidget(self.toolRailScroll)
+        tl = QVBoxLayout(self._toolRailInner)
+        tl.setContentsMargins(5, 6, 5, 6)
         tl.setSpacing(2)
+        tl.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
         self.toolButtons: Dict[str, _ToolRailButton] = {}
         self.agvToolWidgets: List[QWidget] = []
         for tid, label, key, _mode, icon in _TOOL_SPECS:
             if tid == "---":
-                sep = QFrame(self.toolRail)
+                sep = QFrame(self._toolRailInner)
                 sep.setFrameShape(QFrame.HLine)
                 sep.setFixedHeight(1)
                 tl.addWidget(sep)
                 if len(self.toolButtons) >= 8:
                     self.agvToolWidgets.append(sep)
                 continue
-            btn = _ToolRailButton(icon, label, self.toolRail)
+            btn = _ToolRailButton(icon, label, self._toolRailInner)
             btn.setToolTip(f"{label} ({key})")
             btn.clicked.connect(lambda t=tid: self.set_tool(t))
             tl.addWidget(btn)
@@ -884,10 +933,12 @@ class DrawingViewWorkbench(QWidget):
             if tid in ("station", "path"):
                 self.agvToolWidgets.append(btn)
         tl.addStretch(1)
-        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self.toolRail)
+        self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self._toolRailInner)
         self.helpBtn.setToolTip("快捷键与操作提示")
         self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
         tl.addWidget(self.helpBtn)
+        self.toolRailScroll.setWidget(self._toolRailInner)
+        tr_outer.addWidget(self.toolRailScroll)
         mid.addWidget(self.toolRail)
 
         # Center canvas host: real InteractiveDrawingWidget + passive overlay
@@ -962,20 +1013,32 @@ class DrawingViewWorkbench(QWidget):
         self._notice_timer = QTimer(self)
         self._notice_timer.setSingleShot(True)
         self._notice_timer.timeout.connect(self.noticeLabel.hide)
+        self._fit_timer = QTimer(self)
+        self._fit_timer.setSingleShot(True)
+        self._fit_timer.timeout.connect(self._on_settled_canvas_resize)
 
         mid.addWidget(self.canvasHost, 1)
 
-        # Right panel: Properties + Layers + Object tree
+        # Right panel: Properties + Layers + Object tree (vertically scrollable to avoid squishing)
         self.sidePanel = QFrame(self)
-        self.sidePanel.setFixedWidth(304)
-        sl = QVBoxLayout(self.sidePanel)
+        self.sidePanel.setFixedWidth(308)
+        sp_outer = QVBoxLayout(self.sidePanel)
+        sp_outer.setContentsMargins(0, 0, 0, 0)
+        sp_outer.setSpacing(0)
+        self.sidePanelScroll = QScrollArea(self.sidePanel)
+        self.sidePanelScroll.setWidgetResizable(True)
+        self.sidePanelScroll.setFrameShape(QFrame.NoFrame)
+        self.sidePanelScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.sidePanelScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self._sidePanelInner = QWidget(self.sidePanelScroll)
+        sl = QVBoxLayout(self._sidePanelInner)
         sl.setContentsMargins(0, 0, 0, 0)
         sl.setSpacing(0)
 
-        self.propsSection = QFrame(self.sidePanel)
+        self.propsSection = QFrame(self._sidePanelInner)
         pl = QVBoxLayout(self.propsSection)
-        pl.setContentsMargins(14, 12, 14, 12)
-        pl.setSpacing(8)
+        pl.setContentsMargins(12, 10, 12, 10)
+        pl.setSpacing(6)
         ph = QHBoxLayout()
         ph.addWidget(StrongBodyLabel("属性", self.propsSection))
         ph.addStretch(1)
@@ -997,8 +1060,8 @@ class DrawingViewWorkbench(QWidget):
         gl = QVBoxLayout(self.geomGroup)
         gl.setContentsMargins(0, 2, 0, 0)
         gl.setSpacing(4)
-        r1 = QHBoxLayout(); self.spinX = self._make_num_spin("X", r1); self.spinY = self._make_num_spin("Y", r1); gl.addLayout(r1)
-        r2 = QHBoxLayout(); self.spinW = self._make_num_spin("宽", r2); self.spinH = self._make_num_spin("高", r2); gl.addLayout(r2)
+        r1 = QHBoxLayout(); r1.setSpacing(4); self.spinX = self._make_num_spin("X", r1); self.spinY = self._make_num_spin("Y", r1); gl.addLayout(r1)
+        r2 = QHBoxLayout(); r2.setSpacing(4); self.spinW = self._make_num_spin("宽", r2); self.spinH = self._make_num_spin("高", r2); gl.addLayout(r2)
         pl.addWidget(self.geomGroup)
 
         self.connLabel = CaptionLabel("", self.propsSection)
@@ -1010,36 +1073,42 @@ class DrawingViewWorkbench(QWidget):
         stl.setContentsMargins(0, 2, 0, 0)
         stl.setSpacing(6)
         st_row = QHBoxLayout()
-        st_row.addWidget(CaptionLabel("描边", self.styleGroup))
+        st_row.setSpacing(6)
+        st_lbl = CaptionLabel("描边", self.styleGroup)
+        st_lbl.setFixedWidth(28)
+        st_row.addWidget(st_lbl)
         self.strokeSwatch = _ColorSwatchButton(parent=self.styleGroup)
         self.strokeWidthSpin = QDoubleSpinBox(self.styleGroup)
-        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(78)
+        self.strokeWidthSpin.setRange(0.5, 18.0); self.strokeWidthSpin.setDecimals(1); self.strokeWidthSpin.setSingleStep(0.5); self.strokeWidthSpin.setSuffix(" px"); self.strokeWidthSpin.setFixedWidth(74); self.strokeWidthSpin.setMinimumHeight(28)
         st_row.addWidget(self.strokeSwatch, 1); st_row.addWidget(self.strokeWidthSpin)
         stl.addLayout(st_row)
 
         self.fillRow = QWidget(self.styleGroup)
-        fl = QHBoxLayout(self.fillRow); fl.setContentsMargins(0, 0, 0, 0)
-        fl.addWidget(CaptionLabel("填充", self.fillRow))
+        fl = QHBoxLayout(self.fillRow); fl.setContentsMargins(0, 0, 0, 0); fl.setSpacing(6)
+        fl_lbl = CaptionLabel("填充", self.fillRow)
+        fl_lbl.setFixedWidth(28)
+        fl.addWidget(fl_lbl)
         self.fillSwatch = _ColorSwatchButton(parent=self.fillRow)
         self.alphaSpin = QDoubleSpinBox(self.fillRow)
-        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setFixedWidth(70)
+        self.alphaSpin.setRange(0.0, 100.0); self.alphaSpin.setDecimals(0); self.alphaSpin.setSuffix(" %"); self.alphaSpin.setFixedWidth(74); self.alphaSpin.setMinimumHeight(28)
         fl.addWidget(self.fillSwatch, 1); fl.addWidget(self.alphaSpin)
         stl.addWidget(self.fillRow)
 
         self.opacitySliderRow = QWidget(self.styleGroup)
-        ol = QHBoxLayout(self.opacitySliderRow); ol.setContentsMargins(0, 0, 0, 0)
+        ol = QHBoxLayout(self.opacitySliderRow); ol.setContentsMargins(0, 0, 0, 0); ol.setSpacing(6)
         ol.addWidget(CaptionLabel("不透明度", self.opacitySliderRow))
         self.opacitySlider = QSlider(Qt.Horizontal, self.opacitySliderRow)
         self.opacitySlider.setRange(0, 100)
+        self.opacitySlider.setMinimumHeight(22)
         ol.addWidget(self.opacitySlider, 1)
         stl.addWidget(self.opacitySliderRow)
         pl.addWidget(self.styleGroup)
         sl.addWidget(self.propsSection)
 
         # Layer section
-        self.layersSection = QFrame(self.sidePanel)
+        self.layersSection = QFrame(self._sidePanelInner)
         ll = QVBoxLayout(self.layersSection)
-        ll.setContentsMargins(14, 10, 14, 10)
+        ll.setContentsMargins(12, 8, 12, 8)
         ll.setSpacing(4)
         ll.addWidget(StrongBodyLabel("图层", self.layersSection))
         self.layerRows: Dict[str, Tuple[QWidget, CaptionLabel, ToolButton, ToolButton]] = {}
@@ -1063,24 +1132,29 @@ class DrawingViewWorkbench(QWidget):
         sl.addWidget(self.layersSection)
 
         # Object list/tree (allows locating hidden/locked entities!)
-        self.objectTreeSection = QFrame(self.sidePanel)
+        self.objectTreeSection = QFrame(self._sidePanelInner)
         otl = QVBoxLayout(self.objectTreeSection)
-        otl.setContentsMargins(14, 8, 14, 10)
+        otl.setContentsMargins(12, 8, 12, 10)
         otl.setSpacing(4)
         otl.addWidget(StrongBodyLabel("对象列表", self.objectTreeSection))
         self.objectList = QListWidget(self.objectTreeSection)
+        self.objectList.setMinimumHeight(140)
         self.objectList.itemClicked.connect(self._on_object_list_clicked)
         otl.addWidget(self.objectList, 1)
         sl.addWidget(self.objectTreeSection, 1)
+        self.sidePanelScroll.setWidget(self._sidePanelInner)
+        sp_outer.addWidget(self.sidePanelScroll)
         mid.addWidget(self.sidePanel)
         root.addLayout(mid, 1)
 
         # ---- Footer status bar ----
         self.footer = QFrame(self)
-        self.footer.setFixedHeight(36)
-        ftl = QHBoxLayout(self.footer); ftl.setContentsMargins(14, 0, 14, 0); ftl.setSpacing(8)
+        self.footer.setFixedHeight(34)
+        ftl = QHBoxLayout(self.footer); ftl.setContentsMargins(12, 0, 12, 0); ftl.setSpacing(6)
         self.modeStatusLabel = StrongBodyLabel("选择", self.footer)
         self.hintStatusLabel = CaptionLabel(_TOOL_HINTS["select"], self.footer)
+        self.hintStatusLabel.setMinimumWidth(0)
+        self.hintStatusLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.xyLabel = CaptionLabel("X 0.00  Y 0.00 m", self.footer)
         self.snapBtn = PushButton("吸附", self.footer); self.snapBtn.setCheckable(True); self.snapBtn.setChecked(True)
         self.gridBtn = PushButton("网格", self.footer); self.gridBtn.setCheckable(True); self.gridBtn.setChecked(True)
@@ -1094,6 +1168,10 @@ class DrawingViewWorkbench(QWidget):
         self.color_popover.previewChanged.connect(self._on_color_preview)
         self.color_popover.committed.connect(self._on_color_commit)
         self.color_popover.cancelled.connect(self._on_color_cancel)
+        self.color_popover.hexEdit.installEventFilter(self)
+        self.drawingWidget.installEventFilter(self)
+        if self.drawingWidget.canvas is not None and self.drawingWidget.canvas.native_widget is not None:
+            self.drawingWidget.canvas.native_widget.installEventFilter(self)
 
         # Wire UI signals
         self.undoBtn.clicked.connect(self.undo)
@@ -1141,6 +1219,28 @@ class DrawingViewWorkbench(QWidget):
             dw.canvas.interaction_manager.setPopoverCloser(self._close_popover_if_open)
             dw.canvas.interaction_manager.snapChanged.connect(lambda _s: self.overlay.update())
             dw.canvas.interaction_manager.interactionStateChanged.connect(lambda _i: self.refresh_ui())
+            dw.canvas.interaction_manager.panDeltaRequested.connect(lambda _dx, _dy: self._mark_user_view())
+            if dw.canvas.canvas is not None and hasattr(dw.canvas.canvas, "events"):
+                try:
+                    dw.canvas.canvas.events.mouse_wheel.connect(lambda _e: self._mark_user_view())
+                except Exception:
+                    pass
+            if dw.canvas.view is not None and hasattr(dw.canvas.view, "events"):
+                try:
+                    dw.canvas.view.events.mouse_move.connect(self._on_view_mouse_move_mark_user)
+                except Exception:
+                    pass
+
+    def _mark_user_view(self):
+        self._has_user_view = True
+        self._initial_fit_pending = False
+
+    def _on_view_mouse_move_mark_user(self, event):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None or not getattr(cv.view.camera, "interactive", False):
+            return
+        if getattr(event, "is_dragging", False) or getattr(event, "button", None) is not None:
+            self._mark_user_view()
 
     def _make_num_spin(self, label: str, layout: QHBoxLayout) -> QDoubleSpinBox:
         layout.addWidget(CaptionLabel(label, self.geomGroup))
@@ -1149,6 +1249,8 @@ class DrawingViewWorkbench(QWidget):
         sp.setDecimals(2)
         sp.setSingleStep(0.1)
         sp.setSuffix(" m")
+        sp.setMinimumHeight(28)
+        sp.setMinimumWidth(78)
         layout.addWidget(sp, 1)
         return sp
 
@@ -1182,6 +1284,8 @@ class DrawingViewWorkbench(QWidget):
         # Keep only our 4 semantic layers
         for lid, lname, z, _col, readonly in _LAYER_SPECS:
             self._ensure_layer_id(lid, lname, z, locked=readonly)
+        # Contract with data layer branch: new drawing primitives land on manageable 'zones' layer
+        cv.default_drawing_layer_id = "zones"
 
         # Register calibrated floorplan basemap metadata (§7.1)
         self.drawingWidget.setBasemapCalibration(
@@ -1234,7 +1338,10 @@ class DrawingViewWorkbench(QWidget):
         cv.document.clear_history()
         self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
         cv.selection_manager.setSelection(["zone_a"])
-        self.fit_view()
+        self._sync_active_handles()
+        self._has_user_view = False
+        self._initial_fit_pending = True
+        self._apply_fit_rect()
         self.overlay.update()
 
     def reset_demo_scene(self):
@@ -1246,6 +1353,27 @@ class DrawingViewWorkbench(QWidget):
 
     # -------------------- actions & history --------------------
 
+    def _sync_active_handles(self):
+        """Enable temporary edit handles only for a single editable non-AGV/non-basemap geometry."""
+        cv = self.drawingWidget.canvas
+        want = False
+        if cv is not None and self.current_tool() == "select":
+            sel_ids = self.drawingWidget.getSelectedPrimitives()
+            if len(sel_ids) == 1:
+                ent = cv.document.entities.get(sel_ids[0])
+                if ent is not None and ent.layer_id != "basemap" and not ent.data.locked:
+                    lyr = cv.layer_manager.getLayer(ent.layer_id)
+                    if (
+                        lyr is not None
+                        and lyr.visible
+                        and not lyr.locked
+                        and ent.kind not in ("station", "path")
+                        and ent.data.type_name in ("rectangle", "circle", "polygon", "line", "bezier", "arc")
+                    ):
+                        want = True
+        if self.drawingWidget.getCreateHandles() != want:
+            self.drawingWidget.setCreateHandles(want)
+
     def set_tool(self, tool: str):
         if self.color_popover.is_open:
             self.color_popover.cancel()
@@ -1254,6 +1382,7 @@ class DrawingViewWorkbench(QWidget):
         self._pending_conflict = None
         self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn.hide()
+        self._sync_active_handles()
         self.refresh_ui()
 
     def current_tool(self) -> str:
@@ -1313,6 +1442,7 @@ class DrawingViewWorkbench(QWidget):
         if lyr is None:
             return
         self.drawingWidget.setLayerVisible(layer_id, not lyr.visible)
+        self._sync_active_handles()
         self.refresh_ui()
         self.overlay.update()
 
@@ -1326,23 +1456,134 @@ class DrawingViewWorkbench(QWidget):
         if lyr is None:
             return
         self.drawingWidget.setLayerLocked(layer_id, not lyr.locked)
+        self._sync_active_handles()
         self.refresh_ui()
         self.overlay.update()
 
-    def fit_view(self):
+    def _compute_scene_bounds(self) -> Tuple[float, float, float, float]:
         cv = self.drawingWidget.canvas
-        if cv is None or cv.view is None:
+        doc = cv.document if cv else self.document
+        min_x = math.inf
+        min_y = math.inf
+        max_x = -math.inf
+        max_y = -math.inf
+        for ent in doc.ordered_entities(include_hidden=False):
+            lyr = doc.layers.get(ent.layer_id)
+            if lyr is None or not lyr.visible:
+                continue
+            try:
+                b = np.asarray(ent.data.bounds, dtype=float)
+            except Exception:
+                continue
+            if b.shape == (2, 2) and np.all(np.isfinite(b)):
+                min_x = min(min_x, float(b[0, 0]))
+                min_y = min(min_y, float(b[0, 1]))
+                max_x = max(max_x, float(b[1, 0]))
+                max_y = max(max_y, float(b[1, 1]))
+        if not (math.isfinite(min_x) and math.isfinite(min_y) and math.isfinite(max_x) and math.isfinite(max_y)):
+            return (0.0, 0.0, 22.0, 15.05)
+        if max_x - min_x < 1e-3:
+            min_x -= 1.0; max_x += 1.0
+        if max_y - min_y < 1e-3:
+            min_y -= 1.0; max_y += 1.0
+        return (min_x, min_y, max_x, max_y)
+
+    def _current_canvas_size(self) -> Tuple[int, int]:
+        cv = self.drawingWidget.canvas
+        if cv is not None and cv.canvas is not None and cv.canvas.size and len(cv.canvas.size) == 2:
+            sw, sh = int(cv.canvas.size[0]), int(cv.canvas.size[1])
+            if sw > 40 and sh > 40:
+                return (sw, sh)
+        return (int(self.canvasStage.width()), int(self.canvasStage.height()))
+
+    def _on_settled_canvas_resize(self):
+        if self._is_shutdown:
             return
-        cv.view.camera.rect = (-1.5, -1.5, 25.0, 18.0)
+        cw, ch = self._current_canvas_size()
+        if cw <= 60 or ch <= 60:
+            return
+        if not self._has_user_view:
+            self._apply_fit_rect()
+        else:
+            self._preserve_user_view_on_resize(cw, ch)
+        self._position_overlays()
+
+    def _preserve_user_view_on_resize(self, new_w: int, new_h: int):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None or new_w <= 60 or new_h <= 60:
+            return
+        r = cv.view.camera.rect
+        cx = float(r.left) + float(r.width) * 0.5
+        cy = float(r.bottom) + float(r.height) * 0.5
+        old_size = self._last_canvas_size
+        if old_size is not None and old_size[0] > 40 and old_size[1] > 40:
+            scale = float(r.width) / float(old_size[0])
+        else:
+            scale = float(r.width) / float(new_w)
+        if not (math.isfinite(scale) and scale > 1e-9):
+            return
+        nw = float(new_w) * scale
+        nh = float(new_h) * scale
+        cv.view.camera.rect = (cx - nw * 0.5, cy - nh * 0.5, nw, nh)
+        self._last_canvas_size = (int(new_w), int(new_h))
         if cv.canvas:
             cv.canvas.update()
         self.refresh_ui()
         self.overlay.update()
 
+    def _apply_fit_rect(self):
+        cv = self.drawingWidget.canvas
+        if cv is None or cv.view is None:
+            return
+        min_x, min_y, max_x, max_y = self._compute_scene_bounds()
+        bw = max_x - min_x
+        bh = max_y - min_y
+        # Add generous world padding so borders, labels, and axis triad stay comfortably inside viewport
+        pad_x = max(0.8, bw * 0.06)
+        pad_y = max(0.8, bh * 0.08)
+        cx = (min_x + max_x) * 0.5
+        cy = (min_y + max_y) * 0.5
+        target_w = bw + pad_x * 2.0
+        target_h = bh + pad_y * 2.0
+
+        cw, ch = self._current_canvas_size()
+        ruler_px = 24.0 if self.flag_eng else 0.0
+        if cw > 80 and ch > 80:
+            avail_w = max(40.0, cw - ruler_px)
+            avail_h = max(40.0, ch - ruler_px)
+            # Equal x/y scale (no distortion) fitting content inside ruler-free area
+            scale = max(target_w / avail_w, target_h / avail_h)
+            rect_w = cw * scale
+            rect_h = ch * scale
+            left = cx - (avail_w * 0.5 + ruler_px) * scale
+            bottom = cy - (avail_h * 0.5) * scale
+            self._last_canvas_size = (cw, ch)
+        else:
+            rect_w = max(25.0, target_w)
+            rect_h = max(18.0, target_h)
+            left = cx - rect_w * 0.5
+            bottom = cy - rect_h * 0.5
+
+        cv.view.camera.rect = (left, bottom, rect_w, rect_h)
+        if cv.coordinate_system is not None:
+            # Prevent Vispy's first _onResize -> initialize_view() from clobbering fitted rect
+            cv.coordinate_system._initialized = True
+        self._fit_rect_width = rect_w
+        if cv.canvas:
+            cv.canvas.update()
+        self.refresh_ui()
+        self.overlay.update()
+
+    def fit_view(self, *_args):
+        self._initial_fit_pending = False
+        self._has_user_view = True
+        self._apply_fit_rect()
+
     def _zoom_by(self, factor: float):
         cv = self.drawingWidget.canvas
         if cv is None or cv.view is None:
             return
+        self._mark_user_view()
         r = cv.view.camera.rect
         cx, cy = r.left + r.width * 0.5, r.bottom + r.height * 0.5
         nw, nh = max(1.0, r.width / factor), max(1.0, r.height / factor)
@@ -1399,19 +1640,89 @@ class DrawingViewWorkbench(QWidget):
         self.drawingWidget.applyCommonStyleChanges({"strokeWidth": new_w})
         self.refresh_ui()
 
+    def _commit_per_entity_style(
+        self,
+        ids: List[str],
+        *,
+        field_key: str,
+        update_rgb: Optional[Tuple[float, float, float]] = None,
+        update_alpha: Optional[float] = None,
+        backups: Optional[Dict[str, StyleData]] = None,
+        label: str = "修改对象样式",
+    ) -> bool:
+        """Commit RGB and/or alpha independently per entity in ONE undo step.
+
+        Preserves every entity's existing RGB when updating only alpha, and
+        every entity's existing alpha when updating only RGB.
+        """
+        cv = self.drawingWidget.canvas
+        if cv is None or not ids or (update_rgb is None and update_alpha is None):
+            return False
+        line_types = {"line", "bezier", "arc"}
+        updates = {}
+        for pid in ids:
+            prim = cv.getPrimitive(pid)
+            if prim is None:
+                continue
+            lyr = cv.layer_manager.getLayer(prim.layer_id)
+            if prim.data.locked or (lyr is not None and lyr.locked):
+                continue
+            if field_key == "fillColor" and prim.data.type_name in line_types:
+                continue
+            base_style = backups[pid] if (backups is not None and pid in backups) else prim.data.style
+            if field_key == "fillColor":
+                cur = tuple(float(c) for c in base_style.fillColor)
+            elif prim.data.type_name in line_types:
+                cur = tuple(float(c) for c in base_style.lineColor)
+            else:
+                cur = tuple(float(c) for c in base_style.borderColor)
+            new_c = (
+                float(update_rgb[0]) if update_rgb is not None else cur[0],
+                float(update_rgb[1]) if update_rgb is not None else cur[1],
+                float(update_rgb[2]) if update_rgb is not None else cur[2],
+                max(0.0, min(1.0, float(update_alpha))) if update_alpha is not None else cur[3],
+            )
+            if all(abs(a - b) <= 1e-5 for a, b in zip(cur, new_c)):
+                continue
+            snap = clone_primitive_snapshot(prim.data)
+            if field_key == "fillColor":
+                snap.style.fillColor = new_c
+            elif snap.type_name in line_types:
+                snap.style.lineColor = new_c
+            else:
+                snap.style.borderColor = new_c
+            updates[pid] = (snap, ["style"])
+        if not updates:
+            return False
+        op = cv.document.make_batch_update_operation(updates, label=label)
+        cv.document.commit(op, source="style_panel")
+        for pid, (ndata, _) in updates.items():
+            prim = cv.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            cv._sync_visual_from_data(prim, fields=["style"])
+            ent = cv.document.entities.get(pid)
+            cv.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if cv.canvas:
+            cv.canvas.update()
+        return True
+
     def _on_alpha_spin_committed(self):
         ids = self.drawingWidget.getSelectedPrimitives()
         if not ids:
             return
         new_a = max(0.0, min(1.0, float(self.alphaSpin.value()) / 100.0))
-        first = self.drawingWidget.getPrimitiveSnapshot(ids[0])
-        if first is None or abs(first.style.fillColor[3] - new_a) <= 1e-4:
-            return
-        r, g, b, _ = first.style.fillColor
-        self.drawingWidget.applyCommonStyleChanges({"fillColor": (r, g, b, new_a)})
+        self._commit_per_entity_style(
+            ids,
+            field_key="fillColor",
+            update_alpha=new_a,
+            label=f"修改 {len(ids)} 个对象不透明度",
+        )
         self.refresh_ui()
 
     def _on_opacity_slider_pressed(self):
+        self._opacity_slider_dragging = True
         ids = self.drawingWidget.getSelectedPrimitives()
         self._opacity_drag_backup = {}
         for pid in ids:
@@ -1426,11 +1737,24 @@ class DrawingViewWorkbench(QWidget):
         ids = self.drawingWidget.getSelectedPrimitives()
         if not ids:
             return
-        alpha = value / 100.0
-        # Live visual-only preview (does NOT mutate document or push undo stack!)
+        alpha = max(0.0, min(1.0, value / 100.0))
+        self.alphaSpin.blockSignals(True)
+        self.alphaSpin.setValue(float(value))
+        self.alphaSpin.blockSignals(False)
+        if not self._opacity_slider_dragging:
+            # Non-drag edits (keyboard Right/Left/Home/End, wheel, track click) commit immediately
+            self._commit_per_entity_style(
+                ids,
+                field_key="fillColor",
+                update_alpha=alpha,
+                label=f"修改 {len(ids)} 个对象不透明度",
+            )
+            self.refresh_ui()
+            return
+        # Live visual-only preview during drag (does NOT mutate document or push undo stack!)
         for pid in ids:
             prim = cv.getPrimitive(pid)
-            if prim is None or prim.visual is None:
+            if prim is None or prim.visual is None or prim.data.type_name in ("line", "bezier", "arc"):
                 continue
             st = prim.data.style.copy()
             r, g, b, _ = st.fillColor
@@ -1443,23 +1767,23 @@ class DrawingViewWorkbench(QWidget):
                 pass
         if cv.canvas:
             cv.canvas.update()
-        self.alphaSpin.blockSignals(True)
-        self.alphaSpin.setValue(float(value))
-        self.alphaSpin.blockSignals(False)
 
     def _on_opacity_slider_released(self):
+        self._opacity_slider_dragging = False
         backup = self._opacity_drag_backup
         self._opacity_drag_backup = None
         if not backup:
             return
-        alpha = self.opacitySlider.value() / 100.0
-        changed = any(abs(st.fillColor[3] - alpha) > 1e-4 for st in backup.values())
+        alpha = max(0.0, min(1.0, self.opacitySlider.value() / 100.0))
+        changed = self._commit_per_entity_style(
+            list(backup.keys()),
+            field_key="fillColor",
+            update_alpha=alpha,
+            backups=backup,
+            label=f"修改 {len(backup)} 个对象不透明度",
+        )
         if not changed:
-            return
-        # Restore backup visual state cleanly then commit ONE undoable command
-        first = next(iter(backup.values()))
-        r, g, b, _ = first.fillColor
-        self.drawingWidget.applyCommonStyleChanges({"fillColor": (r, g, b, alpha)})
+            self._restore_backup_visuals(backup)
         self.refresh_ui()
 
     def _close_popover_if_open(self) -> bool:
@@ -1477,8 +1801,12 @@ class DrawingViewWorkbench(QWidget):
             snap = self.drawingWidget.getPrimitiveSnapshot(pid)
             if snap is not None:
                 self._color_edit_backup[1][pid] = snap.style.copy()
-        first = next(iter(self._color_edit_backup[1].values()))
-        is_line = self.drawingWidget.getPrimitiveSnapshot(ids[0]).type_name in ("line", "bezier", "arc")
+        if not self._color_edit_backup[1]:
+            self._color_edit_backup = None
+            return
+        first_pid, first = next(iter(self._color_edit_backup[1].items()))
+        first_snap = self.drawingWidget.getPrimitiveSnapshot(first_pid)
+        is_line = first_snap is not None and first_snap.type_name in ("line", "bezier", "arc")
         rgba = first.fillColor if field_key == "fillColor" else (first.lineColor if is_line else first.borderColor)
         anchor = self.fillSwatch if field_key == "fillColor" else self.strokeSwatch
         self.color_popover.openFor(
@@ -1492,17 +1820,40 @@ class DrawingViewWorkbench(QWidget):
         if not self._color_edit_backup or self.drawingWidget.canvas is None:
             return
         field_key, backups = self._color_edit_backup
-        for pid in backups:
+        rgb_dirty = bool(getattr(self.color_popover, "_rgb_dirty", True))
+        alpha_dirty = bool(getattr(self.color_popover, "_alpha_dirty", True)) and field_key == "fillColor"
+        line_types = {"line", "bezier", "arc"}
+        for pid, orig in backups.items():
             prim = self.drawingWidget.canvas.getPrimitive(pid)
             if prim is None or prim.visual is None:
                 continue
+            if field_key == "fillColor" and prim.data.type_name in line_types:
+                continue
             tmp = clone_primitive_snapshot(prim.data)
             if field_key == "fillColor":
-                tmp.style.fillColor = tuple(rgba)
-            elif tmp.type_name in ("line", "bezier", "arc"):
-                tmp.style.lineColor = tuple(rgba)
+                cur = orig.fillColor
+                tmp.style.fillColor = (
+                    rgba[0] if rgb_dirty else cur[0],
+                    rgba[1] if rgb_dirty else cur[1],
+                    rgba[2] if rgb_dirty else cur[2],
+                    rgba[3] if alpha_dirty else cur[3],
+                )
+            elif tmp.type_name in line_types:
+                cur = orig.lineColor
+                tmp.style.lineColor = (
+                    rgba[0] if rgb_dirty else cur[0],
+                    rgba[1] if rgb_dirty else cur[1],
+                    rgba[2] if rgb_dirty else cur[2],
+                    cur[3],
+                )
             else:
-                tmp.style.borderColor = tuple(rgba)
+                cur = orig.borderColor
+                tmp.style.borderColor = (
+                    rgba[0] if rgb_dirty else cur[0],
+                    rgba[1] if rgb_dirty else cur[1],
+                    rgba[2] if rgb_dirty else cur[2],
+                    cur[3],
+                )
             try:
                 prim.visual.update_data(**style_to_visual_kwargs(tmp))
             except Exception:
@@ -1515,19 +1866,22 @@ class DrawingViewWorkbench(QWidget):
             return
         field_key, backups = self._color_edit_backup
         self._color_edit_backup = None
-        # Check if actually changed (unchanged OK commits zero history, preserves original alpha!)
-        changed = False
-        for pid, orig in backups.items():
-            snap = self.drawingWidget.getPrimitiveSnapshot(pid)
-            if snap is None:
-                continue
-            cur = orig.fillColor if field_key == "fillColor" else (orig.lineColor if snap.type_name in ("line", "bezier", "arc") else orig.borderColor)
-            if any(abs(a - b) > 1e-6 for a, b in zip(cur, rgba)):
-                changed = True
-                break
-        if changed:
-            self.drawingWidget.applyCommonStyleChanges({field_key: tuple(rgba)})
-        else:
+        if not getattr(self.color_popover, "last_dirty", False):
+            # Unchanged OK on single or mixed selection must make ZERO edits and push ZERO history
+            self._restore_backup_visuals(backups)
+            self.refresh_ui()
+            return
+        rgb_dirty = bool(getattr(self.color_popover, "last_rgb_dirty", False))
+        alpha_dirty = bool(getattr(self.color_popover, "last_alpha_dirty", False)) and field_key == "fillColor"
+        changed = self._commit_per_entity_style(
+            list(backups.keys()),
+            field_key=field_key,
+            update_rgb=tuple(rgba[:3]) if rgb_dirty else None,
+            update_alpha=float(rgba[3]) if alpha_dirty else None,
+            backups=backups,
+            label=f"修改 {len(backups)} 个对象颜色",
+        )
+        if not changed:
             self._restore_backup_visuals(backups)
         self.refresh_ui()
 
@@ -1678,35 +2032,106 @@ class DrawingViewWorkbench(QWidget):
         cv.selection_manager.setSelection([eid])
         self.refresh_ui()
 
-    # -------------------- SVG export (full basemap + path arrows!) --------------------
+    # -------------------- SVG export (vector primitives, styles, dynamic viewBox) --------------------
+
+    @staticmethod
+    def _svg_fill_attrs(style: StyleData) -> str:
+        if not getattr(style, "filled", True):
+            return 'fill="none"'
+        rgba = normalize_legacy_color(style.fillColor)
+        return f'fill="{rgba_to_hex(rgba)}" fill-opacity="{rgba[3]:.3f}"'
+
+    @staticmethod
+    def _svg_stroke_attrs(style: StyleData, *, is_line: bool = False) -> str:
+        if is_line:
+            w = float(style.lineWidth)
+            if w <= 0.0:
+                return 'stroke="none"'
+            rgba = normalize_legacy_color(style.lineColor)
+            return f'stroke="{rgba_to_hex(rgba)}" stroke-opacity="{rgba[3]:.3f}" stroke-width="{w:g}"'
+        if not getattr(style, "showBorder", True):
+            return 'stroke="none"'
+        w = float(style.borderWidth)
+        if w <= 0.0:
+            return 'stroke="none"'
+        rgba = normalize_legacy_color(style.borderColor)
+        return f'stroke="{rgba_to_hex(rgba)}" stroke-opacity="{rgba[3]:.3f}" stroke-width="{w:g}"'
+
+    @classmethod
+    def _svg_marker_element(cls, cx: float, cy: float, size_px: float, symbol: str, style: StyleData) -> str:
+        r = max(1.5, float(size_px) * 0.5)
+        f_attr = cls._svg_fill_attrs(style)
+        s_attr = cls._svg_stroke_attrs(style, is_line=False)
+        sym = str(symbol or "o").strip()
+        if sym in ("s", "square"):
+            return f'<rect x="{cx - r:.2f}" y="{cy - r:.2f}" width="{r * 2:.2f}" height="{r * 2:.2f}" {f_attr} {s_attr}/>'
+        if sym in ("d", "D", "diamond"):
+            pts = f"{cx:.2f},{cy - r:.2f} {cx + r:.2f},{cy:.2f} {cx:.2f},{cy + r:.2f} {cx - r:.2f},{cy:.2f}"
+            return f'<polygon points="{pts}" {f_attr} {s_attr}/>'
+        if sym in ("^", "triangle_up"):
+            pts = f"{cx:.2f},{cy - r:.2f} {cx + r:.2f},{cy + r:.2f} {cx - r:.2f},{cy + r:.2f}"
+            return f'<polygon points="{pts}" {f_attr} {s_attr}/>'
+        if sym in ("v", "triangle_down"):
+            pts = f"{cx - r:.2f},{cy - r:.2f} {cx + r:.2f},{cy - r:.2f} {cx:.2f},{cy + r:.2f}"
+            return f'<polygon points="{pts}" {f_attr} {s_attr}/>'
+        return f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" {f_attr} {s_attr}/>'
 
     def export_svg_string(self) -> str:
+        """Export visible document entities as SVG.
+
+        Supported vector primitives:
+        - ``RectangleData``, ``CircleData`` (circle/ellipse), ``PolygonData``
+        - ``LineData`` (polylines and bound AGV ``path`` arrows)
+        - ``BezierData`` (native Q/C for degree 2/3, sampled path otherwise)
+        - ``ArcData`` (sampled polyline path matching canvas geometry)
+        - ``PointData`` (plain points and AGV ``station`` circles + labels)
+        - ``MarkersData`` (circle/square/diamond/triangle symbols)
+
+        Respects ``filled``, ``showBorder``, stroke/border widths, and RGBA
+        alpha (``fill-opacity`` / ``stroke-opacity``). Expands ``viewBox``
+        dynamically so out-of-bounds entities are never clipped.
+
+        Unsupported: raster ``ImageData`` layers and interactive overlays
+        (rulers, grid dots, snap badges, selection highlights).
+        """
         cv = self.drawingWidget.canvas
         doc = cv.document if cv else self.document
-        W, H = 1000, 740
-        sx = lambda wx: _ORIGIN_X + wx * _PX_PER_METER
-        sy = lambda wy: _ORIGIN_Y - wy * _PX_PER_METER
-        parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">']
-        parts.append(
-            '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
-            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker></defs>'
-        )
-        parts.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#f8fafc"/>')
+        base_w, base_h = 1000.0, 740.0
+        sx = lambda wx: _ORIGIN_X + float(wx) * _PX_PER_METER
+        sy = lambda wy: _ORIGIN_Y - float(wy) * _PX_PER_METER
+
+        min_x = math.inf
+        min_y = math.inf
+        max_x = -math.inf
+        max_y = -math.inf
+
+        def _expand_xy(x: float, y: float, pad: float = 0.0) -> None:
+            nonlocal min_x, min_y, max_x, max_y
+            if math.isfinite(x) and math.isfinite(y):
+                min_x = min(min_x, x - pad)
+                min_y = min(min_y, y - pad)
+                max_x = max(max_x, x + pad)
+                max_y = max(max_y, y + pad)
+
+        body: List[str] = []
         bm_lyr = doc.layers.get("basemap")
         if bm_lyr is not None and bm_lyr.visible:
-            parts.append('<rect x="60" y="68" width="880" height="602" fill="#ffffff" stroke="#8392a6" stroke-width="4"/>')
+            _expand_xy(0.0, 0.0)
+            _expand_xy(base_w, base_h)
+            body.append('<rect x="60" y="68" width="880" height="602" fill="#ffffff" stroke="#8392a6" stroke-width="4"/>')
             # Structural pillars
             for px_m in (0.0, 8.0, 14.0, 22.0):
                 for py_m in (0.0, 15.05):
-                    parts.append(f'<rect x="{sx(px_m)-5:.1f}" y="{sy(py_m)-5:.1f}" width="10" height="10" fill="#7d8da1"/>')
+                    body.append(f'<rect x="{sx(px_m)-5:.1f}" y="{sy(py_m)-5:.1f}" width="10" height="10" fill="#7d8da1"/>')
             # Door swing arcs
-            parts.append('<path d="M395 670 V590 M605 670 V590 M395 590 A80 80 0 0 1 475 670 M605 590 A80 80 0 0 0 525 670" fill="none" stroke="#acb9cb" stroke-width="1.4"/>')
+            body.append('<path d="M395 670 V590 M605 670 V590 M395 590 A80 80 0 0 1 475 670 M605 590 A80 80 0 0 0 525 670" fill="none" stroke="#acb9cb" stroke-width="1.4"/>')
             # Racks
             for j in range(3):
                 rx_m = 1.65 + j * 6.575
                 for k in range(2):
                     ry_m = 12.3 - k * 1.375
-                    parts.append(f'<rect x="{sx(rx_m):.1f}" y="{sy(ry_m+1.075):.1f}" width="{5.525*_PX_PER_METER:.1f}" height="{1.075*_PX_PER_METER:.1f}" fill="#ecf1f7" stroke="#9eadbf"/>')
+                    body.append(f'<rect x="{sx(rx_m):.1f}" y="{sy(ry_m+1.075):.1f}" width="{5.525*_PX_PER_METER:.1f}" height="{1.075*_PX_PER_METER:.1f}" fill="#ecf1f7" stroke="#9eadbf"/>')
+
         for ent in doc.ordered_entities(include_hidden=False):
             if ent.layer_id == "basemap":
                 continue
@@ -1714,49 +2139,166 @@ class DrawingViewWorkbench(QWidget):
             if lyr is None or not lyr.visible:
                 continue
             d = ent.data
+            st = d.style
             if isinstance(d, RectangleData):
-                sc = rgba_to_hex(d.style.borderColor)
-                fc = rgba_to_hex(d.style.fillColor)
-                parts.append(
-                    f'<rect x="{sx(d.pos[0]):.2f}" y="{sy(d.pos[1]+d.size[1]):.2f}" width="{d.size[0]*_PX_PER_METER:.2f}" '
-                    f'height="{d.size[1]*_PX_PER_METER:.2f}" stroke="{sc}" stroke-width="{d.style.borderWidth}" fill="{fc}" fill-opacity="{d.style.fillColor[3]:.3f}"/>'
+                rx = sx(d.pos[0])
+                ry = sy(d.pos[1] + d.size[1])
+                rw = float(d.size[0]) * _PX_PER_METER
+                rh = float(d.size[1]) * _PX_PER_METER
+                sw_pad = float(st.borderWidth) if getattr(st, "showBorder", True) else 0.0
+                _expand_xy(rx, ry, pad=sw_pad)
+                _expand_xy(rx + rw, ry + rh, pad=sw_pad)
+                body.append(
+                    f'<rect x="{rx:.2f}" y="{ry:.2f}" width="{rw:.2f}" height="{rh:.2f}" '
+                    f'{self._svg_stroke_attrs(st, is_line=False)} {self._svg_fill_attrs(st)}/>'
                 )
             elif isinstance(d, CircleData):
                 r = d.radius if isinstance(d.radius, tuple) else (d.radius, d.radius)
-                parts.append(
-                    f'<ellipse cx="{sx(d.center[0]):.2f}" cy="{sy(d.center[1]):.2f}" rx="{r[0]*_PX_PER_METER:.2f}" ry="{r[1]*_PX_PER_METER:.2f}" '
-                    f'stroke="{rgba_to_hex(d.style.borderColor)}" stroke-width="{d.style.borderWidth}" fill="{rgba_to_hex(d.style.fillColor)}" fill-opacity="{d.style.fillColor[3]:.3f}"/>'
+                cx, cy = sx(d.center[0]), sy(d.center[1])
+                rx, ry = float(r[0]) * _PX_PER_METER, float(r[1]) * _PX_PER_METER
+                sw_pad = float(st.borderWidth) if getattr(st, "showBorder", True) else 0.0
+                _expand_xy(cx - rx, cy - ry, pad=sw_pad)
+                _expand_xy(cx + rx, cy + ry, pad=sw_pad)
+                body.append(
+                    f'<ellipse cx="{cx:.2f}" cy="{cy:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" '
+                    f'{self._svg_stroke_attrs(st, is_line=False)} {self._svg_fill_attrs(st)}/>'
                 )
             elif ent.kind == "station" and isinstance(d, PointData):
-                parts.append(
-                    f'<circle cx="{sx(d.x):.2f}" cy="{sy(d.y):.2f}" r="12" fill="#ffffff" stroke="{rgba_to_hex(d.style.fillColor)}" stroke-width="3"/>'
-                    f'<text x="{sx(d.x):.2f}" y="{sy(d.y)-18:.2f}" text-anchor="middle" font-size="13" fill="#126961">{html.escape(d.name)}</text>'
+                cx, cy = sx(d.x), sy(d.y)
+                _expand_xy(cx, cy, pad=24.0)
+                fill_rgba = normalize_legacy_color(st.fillColor)
+                body.append(
+                    f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="12" fill="#ffffff" '
+                    f'stroke="{rgba_to_hex(fill_rgba)}" stroke-opacity="{fill_rgba[3]:.3f}" stroke-width="3"/>'
+                    f'<text x="{cx:.2f}" y="{cy-18:.2f}" text-anchor="middle" font-size="13" fill="#126961">{html.escape(d.name)}</text>'
                 )
+            elif isinstance(d, PointData):
+                cx, cy = sx(d.x), sy(d.y)
+                size_px = max(float(getattr(d, "radius", 3.0)) * 2.0, float(getattr(st, "pointSize", 6.0)))
+                sw_pad = float(st.borderWidth) if getattr(st, "showBorder", True) else 0.0
+                _expand_xy(cx, cy, pad=max(2.0, size_px * 0.5) + sw_pad)
+                body.append(self._svg_marker_element(cx, cy, size_px, "o", st))
+            elif isinstance(d, MarkersData):
+                pos_arr = np.asarray(d.positions, dtype=float).reshape(-1, 2) if len(d.positions) else np.zeros((0, 2))
+                raw_sizes = d.sizes
+                sw_pad = float(st.borderWidth) if getattr(st, "showBorder", True) else 0.0
+                for idx, pt in enumerate(pos_arr):
+                    cx, cy = sx(pt[0]), sy(pt[1])
+                    if np.isscalar(raw_sizes):
+                        sz = float(raw_sizes)
+                    elif len(raw_sizes) > idx:
+                        sz = float(raw_sizes[idx])
+                    else:
+                        sz = float(getattr(st, "pointSize", 6.0))
+                    _expand_xy(cx, cy, pad=max(2.0, sz * 0.5) + sw_pad)
+                    body.append(self._svg_marker_element(cx, cy, sz, d.symbol, st))
             elif ent.kind == "path" and isinstance(d, LineData) and len(d.points) >= 2:
-                parts.append(
-                    f'<line x1="{sx(d.points[0][0]):.2f}" y1="{sy(d.points[0][1]):.2f}" x2="{sx(d.points[-1][0]):.2f}" y2="{sy(d.points[-1][1]):.2f}" '
-                    f'stroke="{rgba_to_hex(d.style.lineColor)}" stroke-width="{d.style.lineWidth}" marker-end="url(#arrow)"/>'
+                pts = np.asarray(d.points, dtype=float)
+                sw_pad = max(6.0, float(st.lineWidth))
+                for pt in pts:
+                    _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                if len(pts) == 2:
+                    body.append(
+                        f'<line x1="{sx(pts[0][0]):.2f}" y1="{sy(pts[0][1]):.2f}" x2="{sx(pts[1][0]):.2f}" y2="{sy(pts[1][1]):.2f}" '
+                        f'{self._svg_stroke_attrs(st, is_line=True)} marker-end="url(#arrow)"/>'
+                    )
+                else:
+                    pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in pts)
+                    body.append(
+                        f'<polyline points="{pstr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)} marker-end="url(#arrow)"/>'
+                    )
+            elif isinstance(d, LineData) and len(d.points) >= 2:
+                pts = np.asarray(d.points, dtype=float)
+                sw_pad = float(st.lineWidth)
+                for pt in pts:
+                    _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in pts)
+                body.append(f'<polyline points="{pstr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)}/>')
+            elif isinstance(d, BezierData) and len(d.control_points) >= 2:
+                cp = np.asarray(d.control_points, dtype=float)
+                sw_pad = float(st.lineWidth)
+                sampled = sample_bezier_points(d)
+                for pt in sampled:
+                    _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                if d.degree == 2 and len(cp) >= 3:
+                    d_attr = (
+                        f"M {sx(cp[0][0]):.2f},{sy(cp[0][1]):.2f} "
+                        f"Q {sx(cp[1][0]):.2f},{sy(cp[1][1]):.2f} {sx(cp[2][0]):.2f},{sy(cp[2][1]):.2f}"
+                    )
+                elif d.degree == 3 and len(cp) >= 4:
+                    d_attr = (
+                        f"M {sx(cp[0][0]):.2f},{sy(cp[0][1]):.2f} "
+                        f"C {sx(cp[1][0]):.2f},{sy(cp[1][1]):.2f} {sx(cp[2][0]):.2f},{sy(cp[2][1]):.2f} {sx(cp[3][0]):.2f},{sy(cp[3][1]):.2f}"
+                    )
+                else:
+                    coords = [f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in sampled]
+                    d_attr = f"M {coords[0]} " + " ".join(f"L {c}" for c in coords[1:])
+                body.append(f'<path d="{d_attr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)}/>')
+            elif isinstance(d, ArcData):
+                sampled = sample_arc_points(d, num_samples=64)
+                if len(sampled) >= 2:
+                    sw_pad = float(st.lineWidth)
+                    for pt in sampled:
+                        _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                    coords = [f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in sampled]
+                    d_attr = f"M {coords[0]} " + " ".join(f"L {c}" for c in coords[1:])
+                    body.append(f'<path d="{d_attr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)}/>')
+            elif isinstance(d, PolygonData) and len(d.vertices) >= 2:
+                verts = np.asarray(d.vertices, dtype=float)
+                sw_pad = float(st.borderWidth) if getattr(st, "showBorder", True) else 0.0
+                for pt in verts:
+                    _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in verts)
+                body.append(
+                    f'<polygon points="{pstr}" {self._svg_fill_attrs(st)} {self._svg_stroke_attrs(st, is_line=False)}/>'
                 )
-            elif isinstance(d, LineData):
-                pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in d.points)
-                parts.append(f'<polyline points="{pstr}" fill="none" stroke="{rgba_to_hex(d.style.lineColor)}" stroke-width="{d.style.lineWidth}"/>')
-            elif isinstance(d, PolygonData):
-                pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in d.vertices)
-                parts.append(f'<polygon points="{pstr}" fill="{rgba_to_hex(d.style.fillColor)}" fill-opacity="{d.style.fillColor[3]:.3f}" stroke="{rgba_to_hex(d.style.borderColor)}" stroke-width="{d.style.borderWidth}"/>')
+
+        if not (math.isfinite(min_x) and math.isfinite(min_y) and math.isfinite(max_x) and math.isfinite(max_y)):
+            vx, vy, vw, vh = 0.0, 0.0, base_w, base_h
+        else:
+            pad = 20.0
+            vx = min(0.0, min_x - pad) if bm_lyr is not None and bm_lyr.visible else (min_x - pad)
+            vy = min(0.0, min_y - pad) if bm_lyr is not None and bm_lyr.visible else (min_y - pad)
+            right = max(base_w, max_x + pad) if bm_lyr is not None and bm_lyr.visible else (max_x + pad)
+            bottom = max(base_h, max_y + pad) if bm_lyr is not None and bm_lyr.visible else (max_y + pad)
+            vw = max(100.0, right - vx)
+            vh = max(100.0, bottom - vy)
+
+        parts = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.2f} {vy:.2f} {vw:.2f} {vh:.2f}" width="{vw:.0f}" height="{vh:.0f}">',
+            '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
+            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker></defs>',
+            f'<rect x="{vx:.2f}" y="{vy:.2f}" width="{vw:.2f}" height="{vh:.2f}" fill="#f8fafc"/>',
+        ]
+        parts.extend(body)
         parts.append("</svg>")
         return "\n".join(parts)
+
+    def export_svg_to_file(self, path: str) -> bool:
+        """Write SVG export to ``path``; returns False and shows an error toast on I/O failure."""
+        try:
+            content = self.export_svg_string()
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
+        except OSError as exc:
+            self._last_export_error = str(exc)
+            self._record_event("export_error", f"导出 SVG 失败: {exc}")
+            self.show_toast(f"导出 SVG 失败: {exc}")
+            return False
+        self._last_export_error = ""
+        self.show_toast("已导出 SVG")
+        return True
 
     def _on_export_svg_clicked(self):
         path, _ = QFileDialog.getSaveFileName(self, "导出 SVG", "warehouse_layout.svg", "SVG (*.svg)")
         if not path:
             return
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(self.export_svg_string())
-        self.show_toast("已导出 SVG")
+        self.export_svg_to_file(path)
 
     # -------------------- signals, logging, overlays, theme --------------------
 
     def _on_selection_changed(self, ids: List[str]):
+        self._sync_active_handles()
         self._record_event("selection", f"选中 {len(ids)} 项: {ids}")
         self.refresh_ui()
         self.overlay.update()
@@ -1815,9 +2357,43 @@ class DrawingViewWorkbench(QWidget):
             self.noticeLabel.move(max(12, (cw - self.noticeLabel.width()) // 2), max(12, ch - self.noticeLabel.height() - 22))
             self.noticeLabel.raise_()
 
+    def _can_handle_local_escape(self) -> bool:
+        if self.color_popover.is_open:
+            return True
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return False
+        im = cv.interaction_manager
+        return bool(
+            im.isBusy()
+            or im.getMode() not in (InteractionMode.DEFAULT, InteractionMode.MOVE)
+            or im.selection_manager.getSelectedPrimitives()
+        )
+
     def eventFilter(self, obj, event):
-        if obj is self.canvasStage and event.type() == QEvent.Resize:
+        if obj is self.canvasStage and event.type() in (QEvent.Resize, QEvent.Show):
+            cw, ch = self._current_canvas_size()
+            if cw > 60 and ch > 60:
+                if not self._has_user_view:
+                    self._apply_fit_rect()
+                else:
+                    self._preserve_user_view_on_resize(cw, ch)
+                # Coalesce deferred layout passes (e.g. Gallery initial sizing, engInputBar toggle)
+                self._fit_timer.start(0)
             self._position_overlays()
+        elif event.type() == QEvent.ShortcutOverride and event.key() == Qt.Key_Escape:
+            nw = self.drawingWidget.canvas.native_widget if self.drawingWidget.canvas else None
+            if obj is self.color_popover.hexEdit and self.color_popover.is_open:
+                event.accept()
+                return True
+            if (obj is nw or obj is self.drawingWidget) and self._can_handle_local_escape():
+                event.accept()
+                return True
+        elif event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
+            if obj is self.color_popover.hexEdit and self.color_popover.is_open:
+                self.color_popover.cancel()
+                event.accept()
+                return True
         return super().eventFilter(obj, event)
 
     def refresh_ui(self):
@@ -1846,7 +2422,8 @@ class DrawingViewWorkbench(QWidget):
         self.hintStatusLabel.setText(_TOOL_HINTS.get(tool, ""))
 
         if cv is not None and cv.view is not None:
-            pct = int(round((25.0 / max(1e-3, cv.view.camera.rect.width)) * 100))
+            base_w = max(1e-3, float(getattr(self, "_fit_rect_width", 25.0)))
+            pct = int(round((base_w / max(1e-3, cv.view.camera.rect.width)) * 100))
             self.zoomLabelBtn.setText(f"{pct}%")
 
         # Contextual properties
@@ -1869,12 +2446,30 @@ class DrawingViewWorkbench(QWidget):
             self.styleGroup.show()
             sc = summary.get("strokeColor")
             self.strokeSwatch.setColorState(sc if sc not in (None, MIXED_VALUE) else (0.5, 0.5, 0.5, 1.0), mixed=(sc is MIXED_VALUE), dark=self.is_dark)
+            sw = summary.get("strokeWidth")
+            if sw is MIXED_VALUE:
+                self.strokeWidthSpin.setToolTip("多种线宽")
+            elif sw is not None:
+                self.strokeWidthSpin.setToolTip("")
+                self.strokeWidthSpin.blockSignals(True)
+                self.strokeWidthSpin.setValue(float(sw))
+                self.strokeWidthSpin.blockSignals(False)
             fc = summary.get("fillColor")
             has_fill = fc is not None
             self.fillRow.setVisible(has_fill)
             self.opacitySliderRow.setVisible(has_fill)
             if has_fill:
                 self.fillSwatch.setColorState(fc if fc is not MIXED_VALUE else (0.5, 0.5, 0.5, 0.5), mixed=(fc is MIXED_VALUE), dark=self.is_dark)
+                alphas = {int(round(p.data.style.fillColor[3] * 100)) for p in prims if p.data.type_name not in ("line", "bezier", "arc")}
+                if len(alphas) == 1:
+                    pct = next(iter(alphas))
+                    self.alphaSpin.setToolTip("")
+                    self.opacitySlider.setToolTip("")
+                    self.alphaSpin.blockSignals(True); self.alphaSpin.setValue(float(pct)); self.alphaSpin.blockSignals(False)
+                    self.opacitySlider.blockSignals(True); self.opacitySlider.setValue(pct); self.opacitySlider.blockSignals(False)
+                else:
+                    self.alphaSpin.setToolTip("多种不透明度")
+                    self.opacitySlider.setToolTip("多种不透明度")
         else:
             ent = cv.document.entities.get(sel_ids[0])
             if ent is not None:
@@ -1968,8 +2563,14 @@ class DrawingViewWorkbench(QWidget):
             f"QPlainTextEdit {{ background: {pal['input_bg']}; color: {pal['ink']}; border: 1px solid {pal['border']}; border-radius: 6px; font-family: Consolas, monospace; font-size: 11px; }}"
         )
         self.header.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
+        self._headerInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
+        self.headerScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.toolRail.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-right: 1px solid {pal['border']}; }}")
+        self._toolRailInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
+        self.toolRailScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.sidePanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-left: 1px solid {pal['border']}; }}")
+        self._sidePanelInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
+        self.sidePanelScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.propsSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.layersSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.objectTreeSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border: 0; }}")
@@ -2011,7 +2612,7 @@ class DrawingViewWorkbench(QWidget):
 
     def keyPressEvent(self, event):
         focus = QApplication.focusWidget()
-        if isinstance(focus, (QLineEdit, QDoubleSpinBox, QPlainTextEdit)):
+        if isinstance(focus, (QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox)):
             super().keyPressEvent(event)
             return
         if event.modifiers() & Qt.ControlModifier:
@@ -2050,6 +2651,7 @@ class DrawingViewWorkbench(QWidget):
             pass
         try:
             self._notice_timer.stop()
+            self._fit_timer.stop()
         except Exception:
             pass
         try:

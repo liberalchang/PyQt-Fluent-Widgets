@@ -1097,8 +1097,8 @@ measure.add_point((3, 4, 0))
             "module": "qfluentwidgets.components.vispy.vispy_widget",
             "importPath": "from qfluentwidgets import VispyWidget2D",
             "signature": "VispyWidget2D(parent=None)",
-            "methods": "add_line(pos, color='white', width=1.0), clear_all(), auto_range()",
-            "signals": "画布交互信号",
+            "methods": "add_line(pos, color='white', width=1.0), add_polygon(pos, color='white', border_color=None), clear_all(), auto_range()",
+            "signals": "visualAdded(str), visualRemoved(str)",
             "code": """import numpy as np
 from qfluentwidgets import VispyWidget2D
 
@@ -1119,8 +1119,8 @@ w2d.add_line(np.column_stack([xs, np.sin(xs)]), color="#009faa", width=2.5)
             "module": "qfluentwidgets.components.vispy.vispy_widget",
             "importPath": "from qfluentwidgets import VispyWidget3D",
             "signature": "VispyWidget3D(parent=None, camera_mode='turntable')",
-            "methods": "add_axes(length), add_line3d(pos, color, width), add_points(pos, colors, sizes), auto_range()",
-            "signals": "画布交互信号",
+            "methods": "add_axes(size=1.0), add_line3d(pos, color='white', width=1.0), add_points(xyz, colors='white', sizes=5.0, symbol='disc'), auto_range()",
+            "signals": "visualAdded(str), visualRemoved(str)",
             "code": """import numpy as np
 from qfluentwidgets import VispyWidget3D
 
@@ -1143,8 +1143,8 @@ w3d.auto_range()
             "module": "qfluentwidgets.components.vispy.drawing.workbench",
             "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
             "signature": "DrawingViewWorkbench(parent=None)",
-            "methods": "set_tool(), reset_demo_scene(), export_svg_string(), undo(), redo(), shutdown()",
-            "signals": "内部画布 stateChanged / cursorMoved / toastRequested",
+            "methods": "set_tool(tool), current_tool(), fit_view(), reset_demo_scene(), export_svg_string(), undo(), redo(), shutdown()",
+            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved）",
             "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
 
 workbench = DrawingViewWorkbench()
@@ -1161,9 +1161,9 @@ workbench = DrawingViewWorkbench()
             "summary": "带缩放标尺与网格背景的 Vispy 二维绘图视图容器。",
             "module": "qfluentwidgets.components.vispy.drawing_view",
             "importPath": "from qfluentwidgets import DrawingView",
-            "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0)",
-            "methods": "视口缩放与平移方法",
-            "signals": "画布交互信号",
+            "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False)",
+            "methods": "setCreateHandles(enabled), shutdown()（内部 drawingWidget 提供图元/图层/选择/撤销接口）",
+            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked）",
             "code": """from qfluentwidgets import DrawingView
 
 view = DrawingView(scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0)
@@ -1181,8 +1181,8 @@ view = DrawingView(scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0)
             "module": "qfluentwidgets.components.vispy.drawing.drawing_widget",
             "importPath": "from qfluentwidgets import InteractiveDrawingWidget",
             "signature": "InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)",
-            "methods": "addRectangle(p1, p2), addCircle(center, radius), addLine(pts), addPolygon(pts)",
-            "signals": "图元编辑信号",
+            "methods": "addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addLine(points, style=None), addPolygon(vertices, style=None), addBezierCurve(control_points, degree=2, style=None), addArc(center, radius, start_angle, end_angle, style=None), addMarkers(positions, sizes=None, symbol='o', style=None)",
+            "signals": "primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)",
             "code": """import numpy as np
 from qfluentwidgets import InteractiveDrawingWidget
 
