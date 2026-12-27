@@ -213,3 +213,43 @@
 - 原生 `scripts/verify_drawingview_native.py`：通过（`VERIFY_EXIT=0`）。
 - 公开 API 校验（619 项）：通过（`API_EXIT=0`）。
 - `scripts/m17_devtools.py validate` & `docs-check`：`ok: true`、`errors: []`、`brokenLinkCount: 0`、`idempotent: true`（53 files）。
+
+## 8. 交互修复：滚轮同步、右下角重叠、路径自动建站与方向支持（2026-12-27）
+
+基线：`378f63b`（本地 `PySide6` HEAD） · 工作分支：`task/drawingview-interaction-fixes`
+
+### 8.1 提交清单
+
+| 阶段 | 提交 | 主要内容 |
+|---|---|---|
+| 滚轮缩放与重叠修复 | `fb64ee2` | 修复 `InteractiveDrawingCanvas` 错误连接 `camera.transform.events.changed`（`STTransform` 实为 `.changed`）导致缩放/平移事件静默失效的问题；新增 `cameraChanged` 信号并在 `zoom`/`pan`/`rect`/临时平移/`setRenderOrigin`/resize 变更时去重通知；`DrawingViewWorkbench._on_camera_changed` 轻量同步 `zoomLabelBtn`、光标世界读数与 `overlay.update()`（空闲 hover 仍跳过全量覆盖层重绘）；`InteractiveDrawingWidget` 新增 `show_coord_label` / `setCoordLabelVisible()` / `isCoordLabelVisible()`，工作台默认禁用旧 `coordLabel` 消除右下角重叠；修复 `show_toast()` 首次显示定位与宽度计算并避让 `zoomBar`；点阵缓存 key 细化到 6 位小数并显式包含 `is_dark` |
+| 路径自动建站 | `bd86def` | `map_extension.py` 新增 `next_station_name()` 与 `add_path_with_auto_stations()`（单步原子事务创建缺失的起点/终点站 + 路径 + 关系，撤销仅移除本次自动建站并保留既有站点）；`InteractionManager` 支持 `setPathAutoCommitHandler()` / `setAutoStationOnPath()`，首击空白为延迟草稿态（Esc 零残留），支持既有站吸附、混合端点、定长定角自动建终点站、重合拒绝、冲突校验与 `stations`/`paths` 锁定/隐藏守卫；提取 `drawing_canvas._ensure_semantic_layer()` 与 `_commit_auto_station_path()`；覆盖层新增「新起点」虚线预览标记与新版路径提示文案 |
+| 路径方向支持 | `f490773` | `map_extension.py` 新增 `PATH_DIRECTION_FORWARD` / `PATH_DIRECTION_REVERSE` / `PATH_DIRECTION_BIDIRECTIONAL` / `PATH_DIRECTIONS` / `PATH_DIRECTION_LABELS`、`validate_path_direction()`、`get_path_direction()`、`set_path_direction()`（同步更新 relation.metadata 与 entity.extensions["map"]，单步撤销，无变化/锁定返回 False，非法值/缺失路径抛 `ValueError`）；重复路径校验改为无向站点对唯一（已有 A→B 再画 B→A 提示修改方向）；`drawing_canvas`/`drawing_widget` 透传 `getPathDirection`/`setPathDirection` 并从子包导出；工作台属性面板单选路径显示「方向」下拉框（锁定禁用、多选/非路径隐藏）、连接信息与对象列表同步方向；提取 `_compute_path_arrow_segments()` 渲染正向/反向/双向双箭头；SVG 导出新增 `<marker id="arrow-start">` 按方向输出 `marker-end` / `marker-start` / 双端标记 |
+| 测试与文档 | 本次提交 | 新增 `tests/test_drawingview_interaction_fixes.py`（6 项全面回归）并在 `tests/test_drawingview_gallery_integration.py` 增加原生 Gallery 滚轮同步/无重叠/空白自动建站与方向端到端用例；同步更新 `drawing_view.rst`、`drawing_widget.rst`、`vispy_drawing.rst`、`examples/liber_gallery/custom_items.py` 与本验收记录 |
+
+### 8.2 四项问题根因与验收对照
+
+| 问题 | 根因证据 | 修复结果 |
+|---|---|---|
+| 1. 滚轮缩放后不刷新导致元素错位 | `drawing_canvas.py` 原先检查 `camera.transform.events.changed`，而 Vispy `STTransform` 仅提供 `.changed`（无 `.events` 属性），且 `PanZoomCamera.events.transform_change` 在 `rect`/`zoom`/`pan` 时不触发；`workbench` 未监听相机变化同步 `overlay` 与 `zoomLabelBtn` | 改连 `camera.transform.changed` 并经 `cameraChanged` 信号轻量刷新 `overlay`、`zoomLabelBtn` 与底部 `X/Y`；实测 `MOVE` 模式 5 次真实 `QWheelEvent` 后 `zoomLabelBtn` `100%→161%`、`overlay` 立即重绘 1 次（对齐标尺/点阵/区域/站点/路径箭头），`PAN` 模式滚轮与临时平移均即时刷新；空闲 hover 仍为 `0` 次重绘 |
+| 2. 画布右下角两个区域重合 | `InteractiveDrawingWidget.coordLabel` 在鼠标移动时显示并移至右下角，与工作台浮动 `zoomBar` 重叠；且 `show_toast()` 在 `show()` 前调用 `_position_overlays()` 导致首次提示未避让 `zoomBar` | 工作台传 `show_coord_label=False` 永久禁用旧 `coordLabel`（独立 `InteractiveDrawingWidget` 默认保留兼容）；`show_toast()` 先 `show()` 再定位并对与 `zoomBar` 相交的长提示自动上移避让；1280×800 / 1440×900 / Gallery 嵌入均无重叠 |
+| 3. 路径绘制必须连接已有站点 | `InteractionManager._handlePathPress` 在起点/终点未命中 `source=="station"` 时直接报错返回，空白画布无法起笔 | 空白处首击记录延迟草稿（Esc 零残留），次击或定长定角输入自动建站并经 `add_path_with_auto_stations()` 与路径/关系同事务原子提交（一次 Ctrl+Z 同时清理）；已有站点仍优先吸附且保留 B=(3.52,2) vs 2.50m 冲突双选项；`stations`/`paths` 锁定/隐藏拒绝且零半成品；自动站点支持联动移动、重命名与引用删除保护 |
+| 4. 不支持正向/反向/双向路径 | 模型虽预留 `direction` 参数，但缺取值校验、更新 API/撤销、属性面板控件、覆盖层箭头差异与 SVG 起点标记，重复判定也仅为有向 | 完整支持 `forward`/`reverse`/`bidirectional`：入口校验、无向站点对判重、单步撤销 API、属性面板下拉框、对象列表标签、覆盖层正向/反向/双向双箭头及 SVG `marker-end`/`marker-start` 双端标记；快照往返与站点移动均保留方向 |
+
+### 8.3 验证结果
+
+- 离屏综合回归（`test_drawingview_baseline`、`phase_b`–`phase_g`、`rework`、`data_review`、`zones_and_blank`、`test_workbench_layout_and_fit`、`test_workbench_color_opacity`、`test_workbench_handles`、`test_workbench_svg_export`、`test_gallery_drawing_esc`、`test_gallery_custom_targets`、`test_m1_stability`、`test_m9_doc_gaps`、`test_drawingview_interaction_fixes` 共 133 项）：132/133 通过（唯一失败为新用例 `test_workbench_direction_ui_arrows_and_svg_markers` 中 `addLine` 后多计一步撤销；修正测试顺序后 `tests.test_drawingview_interaction_fixes` 独立复跑 **6/6 通过**，2.830s）。
+- `test_m17_dev` 独立进程：**16/16 通过**（12.910s）。
+- 原生 Windows OpenGL `test_drawingview_gallery_integration`：**5/5 通过**（12.295s，新增真实 Gallery 滚轮同步、无 `coordLabel` 重叠、空白画布自动建站绘制与双向路径撤销用例）。
+- 原生 Windows OpenGL `test_drawingview_round2`：**7/7 通过**（41.411s）。
+- 原生 `scripts/verify_drawingview_native.py`：通过（`OVERLAP_OK: red_px=19481 blue_px=109240`、`ESC_IW_OK`、`SCALE_100%/125%/150%/200%` 误差 `0.00e+00`、`WB_OK: light_colors=387 dark_colors=370 dark_floor_rgb=[32, 36, 43] esc_visible=True`、`VERIFY_EXIT=0`）。
+- 公开 API 校验：`scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json` 通过（619 项，`API_EXIT=0`）。
+- 元数据与文档校验：`scripts/m17_devtools.py validate`（`ok: true`、`errors: []`、`warnings: []`）与 `docs-check`（`ok: true`、`idempotent: true`、`checkedFiles: 53`、`brokenLinkCount: 0`、`DOC_EXIT=0`）均通过。
+- 原生 1280×800 滚轮缩放 5 次（161%）后截图人工核验：标尺、点阵、货架交叉线、区域、站点与正向/反向/双向箭头全部与 Vispy 画布严格对齐，右下角仅显示 `161%` 缩放条无任何重叠，属性面板与对象列表同步显示方向。
+
+### 8.4 已知限制与待人工确认项
+
+- 既有基线无关问题保持不变：2 项独立脚本导入错误（`test_tool_panel`、`test_tool_panel_with_text`）及 3 项同进程模块污染用例（`test_m17_dev` 独立进程通过）。
+- 退出期 Vispy Qt 后端仍输出既有的 `QMouseEvent.pos()` 弃用警告与 `gc: 21–39 uncollectable objects`，不影响功能与运行期生命周期归零。
+- 仍需人工在真实多显示器异构 DPI（100%/125%/150%/200%）环境下复测滚轮手感、缩放条与长提示避让及路径双向箭头视觉清晰度。
+- 若自定义路径颜色偏离默认青绿 `#0D9488`，SVG `<marker>` 箭头目前固定使用 `#0D9488`（兼顾 SVG 1.1 查看器兼容性，未使用 SVG 2 `context-stroke`）。

@@ -1144,7 +1144,7 @@ w3d.auto_range()
             "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
             "signature": "DrawingViewWorkbench(parent=None, *, blank=False)",
             "methods": "set_tool(tool), current_tool(), set_zone_shape(shape), set_zone_preset(key), new_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), fit_view(), export_svg_string(), undo(), redo(), shutdown()",
-            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved）",
+            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved / cameraChanged）",
             "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
 
 workbench = DrawingViewWorkbench()
@@ -1163,7 +1163,7 @@ workbench = DrawingViewWorkbench()
             "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
             "signature": "DrawingViewWorkbench(parent=None, *, blank=True)",
             "methods": "new_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), set_tool(tool), set_zone_shape(shape), set_zone_preset(key), export_svg_string(), undo(), redo(), shutdown()",
-            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved）",
+            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved / cameraChanged）",
             "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
 
 workbench = DrawingViewWorkbench(blank=True)
@@ -1199,8 +1199,8 @@ view = DrawingView(scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0)
             "summary": "支持添加并交互编辑矩形、圆、折线与多边形的 Vispy 绘图控件。",
             "module": "qfluentwidgets.components.vispy.drawing.drawing_widget",
             "importPath": "from qfluentwidgets import InteractiveDrawingWidget",
-            "signature": "InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)",
-            "methods": "addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addLine(points, style=None), addPolygon(vertices, style=None), addBezierCurve(control_points, degree=2, style=None), addArc(center, radius, start_angle, end_angle, style=None), addMarkers(positions, sizes=None, symbol='o', style=None)",
+            "signature": "InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
+            "methods": "addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addLine(points, style=None), addPolygon(vertices, style=None), addBezierCurve(control_points, degree=2, style=None), addArc(center, radius, start_angle, end_angle, style=None), addMarkers(positions, sizes=None, symbol='o', style=None), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible()",
             "signals": "primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)",
             "code": """import numpy as np
 from qfluentwidgets import InteractiveDrawingWidget
