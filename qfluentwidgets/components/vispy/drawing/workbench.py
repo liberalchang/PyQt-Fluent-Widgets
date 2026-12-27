@@ -984,7 +984,7 @@ class DrawingViewWorkbench(QWidget):
         hl.addWidget(CaptionLabel("单位", self._headerInner))
         self.unitCombo = QComboBox(self._headerInner)
         self.unitCombo.addItems(["m", "mm"])
-        self.unitCombo.setFixedWidth(52)
+        self.unitCombo.setFixedWidth(66)
         hl.addWidget(self.unitCombo)
 
         hl.addWidget(CaptionLabel("工程辅助", self._headerInner))
@@ -1091,7 +1091,7 @@ class DrawingViewWorkbench(QWidget):
         self.zonePresetCombo = QComboBox(self.zoneOptionBar)
         for pkey, (plabel, _bhex, _fhex, _fa) in _ZONE_PRESETS.items():
             self.zonePresetCombo.addItem(plabel, pkey)
-        self.zonePresetCombo.setFixedWidth(84)
+        self.zonePresetCombo.setFixedWidth(98)
         zbl.addWidget(self.zonePresetCombo)
         zbl.addWidget(CaptionLabel("目标图层：功能区域", self.zoneOptionBar))
         zbl.addStretch(1)
@@ -1108,7 +1108,7 @@ class DrawingViewWorkbench(QWidget):
         self.engEdit1 = QLineEdit("2400", self.engInputBar); self.engEdit1.setFixedWidth(68)
         self.engEdit2Label = CaptionLabel("高", self.engInputBar)
         self.engEdit2 = QLineEdit("1200", self.engInputBar); self.engEdit2.setFixedWidth(68)
-        self.engUnitCombo = QComboBox(self.engInputBar); self.engUnitCombo.addItems(["mm", "m"]); self.engUnitCombo.setFixedWidth(56)
+        self.engUnitCombo = QComboBox(self.engInputBar); self.engUnitCombo.addItems(["mm", "m"]); self.engUnitCombo.setFixedWidth(68)
         self.engApplyBtn = PrimaryPushButton("应用", self.engInputBar)
         self.conflictOpt1Btn = PushButton("", self.engInputBar); self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn = PushButton("", self.engInputBar); self.conflictOpt2Btn.hide()

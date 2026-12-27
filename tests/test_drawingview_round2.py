@@ -370,7 +370,9 @@ class TestDrawingViewRound2Events(unittest.TestCase):
                 setup_fn(w, cv)
                 img = cv.canvas.render()
                 sx, sy = cv.coordinate_system.worldToScreen(8.0, -7.0)
-                return img[int(round(sy)), int(round(sx)), :3].astype(int), img
+                dpr_x = img.shape[1] / max(1.0, float(cv.canvas.size[0]))
+                dpr_y = img.shape[0] / max(1.0, float(cv.canvas.size[1]))
+                return img[int(round(sy * dpr_y)), int(round(sx * dpr_x)), :3].astype(int), img
             finally:
                 w.shutdown(); w.close(); w.deleteLater()
 

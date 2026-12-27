@@ -155,6 +155,141 @@ def bench_gl_drag_20_of_1000(warmup: int = 10, trials: int = 60):
         app.processEvents()
 
 
+def bench_large_layer_ops(count: int = 1000):
+    """Benchmark batch add, non-batch add (100), select, multi-style update, layer toggle, and bulk delete."""
+    from PySide6.QtWidgets import QApplication
+    from PySide6.QtTest import QTest
+    from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+
+    app = QApplication.instance() or QApplication([])
+    w = InteractiveDrawingWidget(scale_factor=0.05)
+    w.resize(1024, 640)
+    w.show()
+    QTest.qWait(80)
+    results = {}
+    try:
+        cv = w.canvas
+        st = StyleData(fillColor=(0.2, 0.5, 0.9, 0.4), borderColor=(0.1, 0.4, 0.8, 1.0))
+
+        # Non-batch add 100
+        nb_ids = []
+        t0 = time.perf_counter()
+        for i in range(100):
+            x, y = float((i % 20) * 3), float((i // 20) * 3)
+            nb_ids.append(cv.addPrimitive(RectangleData(pos=(x, y), size=(2.0, 1.5), style=st.copy()), record_history=False))
+        results["non_batch_add_100_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        t0 = time.perf_counter()
+        cv.removePrimitives(nb_ids, record_history=False)
+        results["delete_100_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        # Batch add 1,000 mixed
+        ids = []
+        t0 = time.perf_counter()
+        with cv.batch_build():
+            for i in range(count):
+                x, y = float((i % 40) * 3), float((i // 40) * 3)
+                if i % 2 == 0:
+                    ids.append(cv.addPrimitive(RectangleData(pos=(x, y), size=(2.0, 1.5), style=st.copy()), record_history=False))
+                else:
+                    ids.append(cv.addPrimitive(LineData(points=np.array([[x, y], [x + 2.0, y + 1.0]], dtype=np.float32), style=st.copy()), record_history=False))
+        results[f"batch_add_{count}_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        t0 = time.perf_counter()
+        cv.selection_manager.setSelection(ids)
+        results[f"select_{count}_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        rect_ids = [ids[i] for i in range(0, min(count, 100), 2)]
+        cv.selection_manager.setSelection(rect_ids)
+        t0 = time.perf_counter()
+        w.applyCommonStyleChanges({"fillColor": (0.8, 0.2, 0.3, 0.6)})
+        results["style_update_50_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        lid = cv.layer_manager.getAllLayers()[0].id
+        t0 = time.perf_counter()
+        w.setLayerVisible(lid, False)
+        results[f"layer_hide_{count}_ms"] = (time.perf_counter() - t0) * 1000.0
+        t0 = time.perf_counter()
+        w.setLayerVisible(lid, True)
+        results[f"layer_show_{count}_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        t0 = time.perf_counter()
+        cv.removePrimitives(ids, record_history=False)
+        results[f"delete_{count}_ms"] = (time.perf_counter() - t0) * 1000.0
+    finally:
+        w.shutdown()
+        w.close()
+        w.deleteLater()
+        app.processEvents()
+    return results
+
+
+def bench_workbench_ops():
+    """Benchmark demo/blank switch, idle mousemove, overlay repaint, theme switch, and SVG export (1,000 objs)."""
+    from PySide6.QtWidgets import QApplication
+    from PySide6.QtTest import QTest
+    from qfluentwidgets.common.config import Theme
+    from qfluentwidgets.common.style_sheet import setTheme
+    from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+
+    app = QApplication.instance() or QApplication([])
+    wb = DrawingViewWorkbench()
+    wb.resize(1280, 800)
+    wb.show()
+    QTest.qWait(100)
+    out = {}
+    try:
+        t0 = time.perf_counter()
+        wb.new_blank_scene()
+        out["demo_to_blank_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        t0 = time.perf_counter()
+        wb.reset_demo_scene()
+        out["blank_to_demo_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        idle_mv = []
+        for k in range(30):
+            t0 = time.perf_counter()
+            wb._on_canvas_mouse_moved((300 + k * 5, 300), (5.0 + k * 0.1, 6.0))
+            idle_mv.append((time.perf_counter() - t0) * 1000.0)
+        out["idle_mousemove_p95_ms"] = _percentile(idle_mv, 95)
+
+        ov_times = []
+        for k in range(15):
+            t0 = time.perf_counter()
+            wb.overlay.repaint()
+            ov_times.append((time.perf_counter() - t0) * 1000.0)
+        out["overlay_repaint_median_ms"] = statistics.median(ov_times)
+        out["overlay_repaint_p95_ms"] = _percentile(ov_times, 95)
+
+        t0 = time.perf_counter()
+        setTheme(Theme.DARK)
+        app.processEvents()
+        out["theme_dark_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        t0 = time.perf_counter()
+        setTheme(Theme.LIGHT)
+        app.processEvents()
+        out["theme_light_ms"] = (time.perf_counter() - t0) * 1000.0
+
+        cv = wb.drawingWidget.canvas
+        st = StyleData(fillColor=(0.2, 0.5, 0.9, 0.4), borderColor=(0.1, 0.4, 0.8, 1.0))
+        with cv.batch_build():
+            for i in range(1000):
+                x, y = float((i % 40) * 3), float((i // 40) * 3)
+                cv.addPrimitive(RectangleData(pos=(x, y), size=(2.0, 1.5), style=st.copy()), layer_id="zones", record_history=False)
+        t0 = time.perf_counter()
+        svg = wb.export_svg_string()
+        out["svg_export_1000_ms"] = (time.perf_counter() - t0) * 1000.0
+        out["svg_len"] = float(len(svg))
+    finally:
+        wb.shutdown()
+        wb.close()
+        wb.deleteLater()
+        app.processEvents()
+    return out
+
+
 def main():
     print(f"ENV: Python {platform.python_version()} | NumPy {np.__version__} | OS {platform.platform()} | CPU {platform.processor() or os.cpu_count()}")
     print("Blank pick benchmark (warmup=10, trials=120, scale=0.05):")
@@ -167,6 +302,12 @@ def main():
         res = bench_gl_drag_20_of_1000()
         for k, (md, p95, mx) in res.items():
             print(f"Batched GL drag (20 of 1000 mixed) [{k}] | median={md:.2f} ms | p95={p95:.2f} ms | max={mx:.2f} ms")
+        print("Large layer ops (1,000 mixed):")
+        for k, v in bench_large_layer_ops(1000).items():
+            print(f"  {k}={v:.2f}")
+        print("Workbench ops:")
+        for k, v in bench_workbench_ops().items():
+            print(f"  {k}={v:.2f}")
     else:
         print("Skipping GL drag+render benchmark on offscreen platform.")
 
