@@ -86,6 +86,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
     changeSetCommitted = Signal(object)  # ChangeSet
     constraintConflict = Signal(object)  # ConstraintResult
     deleteBlocked = Signal(object)       # List[ValidationIssue]
+    cameraChanged = Signal()             # 相机变换/视口矩形变化
 
     def __init__(self, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Canvas
@@ -139,6 +140,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         )
         if self.batch_renderer is not None:
             self.batch_renderer.coord_system = self.coordinate_system
+        self._last_camera_state = None
         if self.canvas is not None and hasattr(self.canvas, 'events') and hasattr(self.canvas.events, 'draw'):
             try:
                 self.canvas.events.draw.connect(self._onCameraTransformChanged)
@@ -146,8 +148,11 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                 pass
         if self.view is not None and hasattr(self.view, 'camera'):
             try:
-                if hasattr(self.view.camera, 'transform') and hasattr(self.view.camera.transform, 'events'):
-                    self.view.camera.transform.events.changed.connect(self._onCameraTransformChanged)
+                cam_tf = getattr(self.view.camera, 'transform', None)
+                if cam_tf is not None and hasattr(cam_tf, 'changed'):
+                    cam_tf.changed.connect(self._onCameraTransformChanged)
+                elif cam_tf is not None and hasattr(cam_tf, 'events') and hasattr(cam_tf.events, 'changed'):
+                    cam_tf.events.changed.connect(self._onCameraTransformChanged)
             except Exception:
                 pass
             try:
@@ -226,6 +231,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         """处理Canvas大小改变"""
         if self.coordinate_system:
             self.coordinate_system.initialize_view()
+        self._onCameraTransformChanged()
             
     # ==================== 图元CRUD接口 ====================
 
@@ -1058,6 +1064,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             
             # 应用缩放
             self.view.camera.zoom(scale, center)
+            self._onCameraTransformChanged()
             event.handled = True
             if self.canvas:
                 self.canvas.update()
@@ -1268,11 +1275,33 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             import traceback
             traceback.print_exc()
             
+    def _camera_state_key(self) -> Optional[tuple]:
+        if self.view is None or not hasattr(self.view, 'camera'):
+            return None
+        cam = self.view.camera
+        rect = getattr(cam, 'rect', None)
+        if rect is None or not hasattr(rect, 'left') or not hasattr(rect, 'width'):
+            return None
+        ox, oy = self.getRenderOrigin()
+        cs = self.canvas.size if (self.canvas is not None and self.canvas.size is not None and len(self.canvas.size) == 2) else (0, 0)
+        return (
+            round(float(rect.left) + ox, 9),
+            round(float(rect.bottom) + oy, 9),
+            round(float(rect.width), 9),
+            round(float(rect.height), 9),
+            int(cs[0]),
+            int(cs[1]),
+        )
+
     def _onCameraTransformChanged(self, _event=None) -> None:
         if getattr(self, '_is_shutdown', False):
             return
         if self.batch_renderer is not None:
             self.batch_renderer.sync_camera_scale()
+        state = self._camera_state_key()
+        if state != getattr(self, '_last_camera_state', None):
+            self._last_camera_state = state
+            self.cameraChanged.emit()
 
     def setRenderOrigin(self, ox: float, oy: float) -> None:
         """Set float64 local rendering origin while keeping world coordinates exact."""
@@ -1283,6 +1312,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if hasattr(self, 'selection_manager'):
             self.selection_manager.updateHighlights()
         self._updateHandleOverlay()
+        self._onCameraTransformChanged()
         if self.canvas:
             self.canvas.update()
 
@@ -1512,6 +1542,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         dy_w = self.coordinate_system.distanceScreenToWorld(dsy)
         r = self.view.camera.rect
         self.view.camera.rect = (r.left - dx_w, r.bottom + dy_w, r.width, r.height)
+        self._onCameraTransformChanged()
         if self.canvas:
             self.canvas.update()
 
@@ -1710,8 +1741,13 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             pass
         try:
             if self.view is not None and hasattr(self.view, 'camera'):
-                if hasattr(self.view.camera, 'transform') and hasattr(self.view.camera.transform, 'events'):
-                    self.view.camera.transform.events.changed.disconnect(self._onCameraTransformChanged)
+                cam_tf = getattr(self.view.camera, 'transform', None)
+                if cam_tf is not None and hasattr(cam_tf, 'changed'):
+                    cam_tf.changed.disconnect(self._onCameraTransformChanged)
+                elif cam_tf is not None and hasattr(cam_tf, 'events') and hasattr(cam_tf.events, 'changed'):
+                    cam_tf.events.changed.disconnect(self._onCameraTransformChanged)
+                if hasattr(self.view.camera, 'events') and hasattr(self.view.camera.events, 'transform_change'):
+                    self.view.camera.events.transform_change.disconnect(self._onCameraTransformChanged)
         except Exception:
             pass
         try:

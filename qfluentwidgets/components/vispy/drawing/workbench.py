@@ -653,7 +653,7 @@ class _WorkbenchOverlayWidget(QWidget):
     def _draw_cached_dot_grid(self, p: QPainter, cs, W: int, H: int, step: float, color_hex: str) -> None:
         x0, y_max = cs.screenToWorld(0, 0)
         x_max, y0 = cs.screenToWorld(W, H)
-        key = (W, H, round(x0, 4), round(y0, 4), round(x_max, 4), round(y_max, 4), step, color_hex)
+        key = (W, H, round(x0, 6), round(y0, 6), round(x_max, 6), round(y_max, 6), step, color_hex, self.wb.is_dark)
         if key != self._dot_cache_key or self._dot_cache_pixmap is None:
             pm = QPixmap(W, H)
             pm.fill(Qt.transparent)
@@ -901,6 +901,7 @@ class DrawingViewWorkbench(QWidget):
         self.flag_agv: bool = True
         self.show_dot_grid: bool = True
         self._last_cursor_world: Optional[Tuple[float, float]] = None
+        self._last_cursor_screen: Optional[Tuple[float, float]] = None
         self._is_shutdown = False
         self._color_edit_backup: Optional[Tuple[str, Dict[str, StyleData]]] = None
         self._opacity_drag_backup: Optional[Dict[str, StyleData]] = None
@@ -920,13 +921,14 @@ class DrawingViewWorkbench(QWidget):
         self._is_blank_scene: bool = bool(blank)
         self._suppress_refresh: bool = False
 
-        # Single real Vispy editor widget & document
+        # Single real Vispy editor widget & document (disable floating coordLabel; footer status bar already shows X/Y)
         self.drawingWidget = InteractiveDrawingWidget(
             self,
             scale_factor=1.0 / _PX_PER_METER,
             origin_offset=(-1.5, 16.5),
             grid_size=200.0,
             grid_spacing=1.0,
+            show_coord_label=False,
         )
         self.document: DrawingDocument = self.drawingWidget.canvas.document if self.drawingWidget.canvas else DrawingDocument()
         self._base_default_style: StyleData = self.drawingWidget.getDefaultStyle()
@@ -1407,6 +1409,7 @@ class DrawingViewWorkbench(QWidget):
         dw.mouseMoved.connect(self._on_mouse_moved) if hasattr(dw, "mouseMoved") else None
         if dw.canvas is not None:
             dw.canvas.mouseMoved.connect(self._on_canvas_mouse_moved)
+            dw.canvas.cameraChanged.connect(self._on_camera_changed)
             dw.canvas.interaction_manager.setPopoverCloser(self._close_popover_if_open)
             dw.canvas.interaction_manager.setPrimitiveInitializer(self._initialize_created_primitive)
             dw.canvas.interaction_manager.snapChanged.connect(lambda _s: self.overlay.update())
@@ -2857,13 +2860,37 @@ class DrawingViewWorkbench(QWidget):
         self.refresh_ui()
         self.overlay.update()
 
-    def _on_canvas_mouse_moved(self, _screen, world):
+    def _update_zoom_label(self):
+        cv = self.drawingWidget.canvas
+        if cv is not None and cv.view is not None and hasattr(cv.view.camera, "rect"):
+            base_w = max(1e-3, float(getattr(self, "_fit_rect_width", 25.0)))
+            pct = int(round((base_w / max(1e-3, float(cv.view.camera.rect.width))) * 100))
+            txt = f"{pct}%"
+            if self.zoomLabelBtn.text() != txt:
+                self.zoomLabelBtn.setText(txt)
+
+    def _on_camera_changed(self):
+        if self._is_shutdown:
+            return
+        self._update_zoom_label()
+        cv = self.drawingWidget.canvas
+        if cv is not None and self._last_cursor_screen is not None and cv.coordinate_system.is_transform_valid():
+            wx, wy = cv.coordinate_system.screenToWorld(self._last_cursor_screen[0], self._last_cursor_screen[1])
+            self._last_cursor_world = (float(wx), float(wy))
+            dx = convert_length(wx, self.document.unit, self.display_unit)
+            dy = convert_length(wy, self.document.unit, self.display_unit)
+            self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
+        self.overlay.update()
+
+    def _on_canvas_mouse_moved(self, screen, world):
+        if screen is not None and len(screen) >= 2:
+            self._last_cursor_screen = (float(screen[0]), float(screen[1]))
         wx, wy = float(world[0]), float(world[1])
         self._last_cursor_world = (wx, wy)
         dx = convert_length(wx, self.document.unit, self.display_unit)
         dy = convert_length(wy, self.document.unit, self.display_unit)
         self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
-        # Skip full overlay repaint during idle mouse hover (snapChanged already repaints overlay)
+        # Skip full overlay repaint during idle mouse hover (snapChanged & cameraChanged already repaint overlay)
         cv = self.drawingWidget.canvas
         if cv is not None:
             im = cv.interaction_manager
@@ -2892,11 +2919,11 @@ class DrawingViewWorkbench(QWidget):
 
     def show_toast(self, message: str):
         self.noticeLabel.setText(message)
-        self.noticeLabel.adjustSize()
-        self.noticeLabel.setFixedHeight(32)
-        self.noticeLabel.setFixedWidth(max(180, self.noticeLabel.sizeHint().width() + 8))
-        self._position_overlays()
+        max_w = max(180, self.canvasStage.width() - 40) if self.canvasStage.width() > 0 else 640
+        target_w = min(max_w, max(180, self.noticeLabel.fontMetrics().horizontalAdvance(message) + 36))
+        self.noticeLabel.setFixedSize(target_w, 32)
         self.noticeLabel.show()
+        self._position_overlays()
         self.noticeLabel.raise_()
         self._notice_timer.start(2200)
 
@@ -2918,7 +2945,13 @@ class DrawingViewWorkbench(QWidget):
         self.zoomBar.move(max(12, cw - self.zoomBar.width() - 18), max(12, ch - self.zoomBar.height() - 16))
         self.zoomBar.raise_()
         if self.noticeLabel.isVisible():
-            self.noticeLabel.move(max(12, (cw - self.noticeLabel.width()) // 2), max(12, ch - self.noticeLabel.height() - 22))
+            nx = max(12, (cw - self.noticeLabel.width()) // 2)
+            ny = max(12, ch - self.noticeLabel.height() - 22)
+            nrect = QRectF(nx, ny, self.noticeLabel.width(), self.noticeLabel.height())
+            zrect = QRectF(self.zoomBar.geometry()).adjusted(-10, -6, 10, 6)
+            if nrect.intersects(zrect):
+                ny = max(12, self.zoomBar.y() - self.noticeLabel.height() - 10)
+            self.noticeLabel.move(nx, ny)
             self.noticeLabel.raise_()
 
     def event(self, event):
@@ -2980,10 +3013,7 @@ class DrawingViewWorkbench(QWidget):
         self.modeStatusLabel.setText(next((lbl for tid, lbl, _, _, _ in _TOOL_SPECS if tid == tool), tool))
         self.hintStatusLabel.setText(_TOOL_HINTS.get(tool, ""))
 
-        if cv is not None and cv.view is not None:
-            base_w = max(1e-3, float(getattr(self, "_fit_rect_width", 25.0)))
-            pct = int(round((base_w / max(1e-3, cv.view.camera.rect.width)) * 100))
-            self.zoomLabelBtn.setText(f"{pct}%")
+        self._update_zoom_label()
 
         # Contextual properties
         sel_ids = self.drawingWidget.getSelectedPrimitives()
