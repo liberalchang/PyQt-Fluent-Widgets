@@ -13,7 +13,8 @@ Vispy Drawing 模块提供基于 Vispy 的交互式 2D 绘图功能，支持多�
 - **图层管理** - 提供三级层级结构的图层管理功能
 - **坐标系统** - 支持屏幕坐标与世界坐标的严格互逆转换
 - **重构扩展导出** - ``qfluentwidgets.components.vispy.drawing`` 子包导出 ``DrawingDocument``、``EditorSession``、``rgba_float``/``rgba_u8``、``ExtensionRegistry``、``EngineeringSnapProvider``、``MapSnapProvider``、``BasemapCalibration`` 等；顶层 ``qfluentwidgets`` 保持既有公开 API 兼容。
-- **性能与渲染说明** - 10,000 线段空白拾取采用按图层 NumPy bbox 粗筛 + 精确几何检测；1,000 个以上独立对象同时渲染建议后续引入批次合并（Batching）。
+- **性能与渲染说明** - 10,000 线段空白拾取采用按图层 NumPy bbox 粗筛 + 精确几何检测（P95 ≈ 0.036 ms）；合批 2D 渲染（``Batched2DRenderer``）已落地，1,000 混合对象拖动 20 个 P95 纯绘制 ≈ 11.12 ms、含回读 ≈ 22.54 ms；批量创建请使用 ``with canvas.batch_build():``，批量删除、图层显隐切换与多选颜色/透明度更新均为 O(1)/O(N) 单次上传。
+- **工作台与空白画布** - ``DrawingViewWorkbench`` 提供专用「功能区域」工具（快捷键 ``Z``，支持矩形/多边形与区域预设）以及 ``blank=True`` / ``new_blank_scene()`` / ``load_demo_basemap_only()`` 从零绘制流程；详见 :doc:`drawing_view`。
 
 核心组件
 --------

@@ -109,3 +109,78 @@
 ### 实测截图
 
 [旧版双选](assets/drawing-view/review-legacy.png) · [工作台浅色 1440×900](assets/drawing-view/review-gallery-light.png) · [工作台深色 1280×800](assets/drawing-view/review-gallery-dark.png)
+
+## 7. 功能区域绘制、空白画布与功能/性能优化（2026-12-27）
+
+基线：`b2e78bbe332ae277745cbd0d73fd1374463549cb`（`PySide6` HEAD） · 工作分支：`task/drawingview-workbench-zones`
+
+### 7.1 提交清单
+
+| 阶段 | 提交 | 主要内容 |
+|---|---|---|
+| 功能实现 | `e63d9df` | `InteractionManager.setPrimitiveInitializer` 创建前语义注入钩子；`DrawingViewWorkbench` 新增左侧「功能区域」专用绘制工具（快捷键 `Z`，自定义虚线圆角锚点图标）、上下文栏（矩形/多边形切换 + 功能区/备货区/库位/复核区/充电区预设 + 精确尺寸创建）、`blank=True` / `new_blank_scene()` / 顶栏「空白」按钮、`load_demo_basemap_only()` / 图层栏「示例底图」、属性面板对象重命名（`nameEdit`）、空态引导、真实底图存在性门控（消除空白画布覆盖层/SVG 示例残留）、全部区域中心标签（含多边形质心）；Gallery 新增 `drawing-view-workbench-blank` |
+| 性能优化与缺陷修复 | `0e019df` | 移除 `PrimitiveGroup.removePrimitive` 冗余全量 `StyleData.copy()` 并新增 `removePrimitives` O(N) 批删；`Layer.setVisible` 对合批图层走 O(1) `batch.visible` 且保留单图元自身 `visible` 状态；`Batched2DRenderer` 新增 `remove_entities`、`batch_update_entities(..., style_only=True)`（跳过重新三角剖分，单次 GPU 上传）及 `set_layer_meta` 短路；`drawing_canvas` 批量删除/撤销重做/样式更新统一走 `batch_build` 与单次 GPU 上传；`workbench` 点阵网格 `QPixmap` + `drawPoints` 缓存并跳过空闲 hover 全覆盖层重绘；修复 `clearAll()` 后残留未命名默认空层与空白画布首图元创建后切换工具栏触发自动缩放跳变两项真实缺陷 |
+| 测试与基准 | `1fb436c` | 新增 `tests/test_drawingview_zones_and_blank.py`（6 项端到端与性能回归）；扩展 `scripts/benchmark_drawingview.py` 增加大图层与工作台操作基准；修复 `test_drawingview_round2.py` 在 150% DPR 下的帧缓冲采样坐标缩放；加宽 150% DPR 下略紧的 `QComboBox`（`unitCombo` / `zonePresetCombo` / `engUnitCombo`） |
+| 文档与验收 | 本次提交 | 更新 `drawing_view.rst`、`drawing_widget.rst`、`vispy_drawing.rst` 与本节验收记录 |
+
+### 7.2 功能侧审计清单
+
+| 维度 | 问题与证据 | 处理 |
+|---|---|---|
+| 功能区域入口 | `workbench.py` 左侧工具栏仅有普通基础图形与站点/路径，无「功能区域」专用按钮；普通矩形虽落入 `zones` 层但用户无法感知 | **已修复**（`e63d9df`）：新增「功能区域(Z)」独立按钮与上下文选项栏（矩形/多边形 + 5 类预设 + 精确宽高创建），走真实 `DrawingDocument` 与单步撤销 |
+| 空白画布流程 | 仅有 `_load_demo_scene()` 与 `reset_demo_scene()`，无新建空白 API、按钮、Gallery 入口与空态引导 | **已修复**（`e63d9df`）：新增 `DrawingViewWorkbench(blank=True)`、`new_blank_scene()`、顶栏「空白」、图层栏「示例底图」（`load_demo_basemap_only()`）、空画布引导提示与 Gallery `drawing-view-workbench-blank`（默认 `DrawingViewWorkbench()` 与 `drawing-view-workbench` 行为不变） |
+| 空白画布底图残留 | `_WorkbenchOverlayWidget` 与 `export_svg_string()` 原先只要 `basemap.visible` 为真就绘制硬编码仓库墙/货架/门弧/柱子 | **已修复**（`e63d9df`）：两者均按 `"bm_walls" in doc.entities` 门控；空白画布导出 SVG 零示例残留 |
+| 区域中心标签 | 覆盖层仅对硬编码 `("zone_a", "zone_review", "zone_charge")` 绘制居中名称，新建矩形/多边形区域不显示名称 | **已修复**（`e63d9df`）：对所有 `role=="zone"` 矩形与多边形（质心）渲染画布居中标签与 SVG `<text>` |
+| 对象重命名 | 属性面板仅支持 X/Y/W/H 与颜色/透明度，无法修改区域/站点名称 | **已修复**（`e63d9df`）：单选新增 `nameEdit`（一步撤销、空名/无变化跳过、锁定禁用、输入框内按 `Z/R/V` 不切工具） |
+| 工具与目标图层提示 | `_TOOL_HINTS` 与工具按钮未说明写入图层；切换至锁定/隐藏目标层工具时仅在画布点击后才报错 | **已修复**（`e63d9df`）：补齐目标图层文案并在 `set_tool()` 时主动弹出锁定/隐藏提示（保留画布写入守卫） |
+| 默认空层残留 | `clearAll()` 调用 `LayerManager.clear()` 会自动重建未命名 UUID 默认层，导致 `document.layers` 多出第 5 个空层 | **已修复**（`0e019df`）：`_clear_and_init_semantic_layers()` 清理空默认层，确保仅保留 `stations`/`paths`/`zones`/`basemap` |
+| 空白画布首图元跳变 | 空白画布 `_has_user_view=False`，画完首个区域后切换工具引起工具栏显隐 resize，误触发 `_apply_fit_rect()` 放大跳离目标区 | **已修复**（`0e019df`）：空白画布首个用户图元提交后锁定当前视口（`_mark_user_view()`） |
+| 下拉框 150% DPR 裁切 | `unitCombo(52)`、`engUnitCombo(56)` 在 150% DPR 下 `"mm"` 右缘轻度裁切 | **已修复**（`1fb436c`）：分别加宽至 `66`/`68`、`zonePresetCombo` 加宽至 `98` |
+| 宿主底图导入与配准向导 | 仓库底图（PGM/YAML/PNG 栅格）导入与标定 UI 属于宿主职责 | **建议后续**：底层已具备 `BasemapCalibration` 与 `planBasemapReplacement`，UI 端暂保留「示例底图」占位 |
+| Z 序调整 / 对象搜索 / 复制粘贴 / 曲线数值编辑 / SVG 栅格内嵌 | 属于通用绘图增强能力，与本轮核心目标无强阻塞 | **建议后续**：按需分期迭代，避免扩大本轮变更面 |
+
+### 7.3 性能实测（优化前后对比，真实 Windows 原生环境）
+
+环境：`Python 3.11.9` · `NumPy 2.4.6` · `Windows-10-10.0.26300-SP0` · `Intel64 Family 6 Model 154 Stepping 3, GenuineIntel` · 显示器 DPR = `1.5`（150%）。
+
+| 场景 | 基线 / 优化前 (`b2e78bb`) | 优化后 (`0e019df`+) | 变化说明 |
+|---|---:|---:|---|
+| 100 线段空白拾取（120 次 P95） | 0.010 ms | 0.010 ms | 持平 |
+| 1,000 线段空白拾取（120 次 P95） | 0.011 ms | 0.014 ms | 持平 |
+| 10,000 线段空白拾取（120 次 P95） | 0.048 ms | **0.036 ms** | **达标（≤ 5 ms）** |
+| 1,000 密集重叠线段拾取（120 次 P95） | 2.722 ms | 2.563 ms | 略有下降 |
+| 1,000 混合对象拖动 20 个 `[preview_only]` P95 | 5.00 ms | **2.98 ms** | 降低 40% |
+| 1,000 混合对象拖动 20 个 `[preview_plus_draw]` P95 | 16.55 ms | **11.12 ms** | **达标（≤ 33 ms）** |
+| 1,000 混合对象拖动 20 个 `[preview_plus_render]` P95 | 18.70 ms | **22.54 ms** | **达标（≤ 33 ms）** |
+| 逐个 `addPrimitive` 100 对象（非 `batch_build`） | 475.29 ms | 494.40 ms | 仍为 O(n²) 同步重建；大批量请用 `with canvas.batch_build():` |
+| `batch_build` 添加 1,000 混合对象 | 185.99 ms | 203.57 ms | 稳定在 ~0.2 s |
+| 选择 1,000 对象 | 20.68 ms | 24.71 ms | 稳定 |
+| 批量删除 100 对象 | 446.37 ms | **0.90 ms** | **提速 ~496×**（消除 O(n²) `StyleData.copy()` 与逐个重建） |
+| 批量删除 200 / 1,000 对象 | 1,874.57 ms（仅 200） | **1.30 ms（200）/ 5.80 ms（1,000）** | **提速 >1,400×** |
+| 多选修改 50 个对象颜色（共 1,000 对象） | 2,682.12 ms | **6.45 ms** | **提速 ~416×**（颜色子切片原地更新 + 单次 GPU 上传） |
+| 图层隐藏切换（200 / 1,000 对象） | 1,795.52 ms（仅 200） | **0.17 ms（200）/ 0.72 ms（1,000）** | **提速 >10,000×**（O(1) 切换 `batch.visible`） |
+| 图层显示切换（200 / 1,000 对象） | 1,799.64 ms（仅 200） | **0.11 ms（200）/ 0.41 ms（1,000）** | **提速 >16,000×** |
+| 演示↔空白画布切换 | 10.57 ms / 18.59 ms | **11.70 ms / 22.79 ms** | 瞬时切换 |
+| 工作台空闲鼠标移动（hover）P95 | 76.13 ms（每次触发覆盖层重绘） | **0.01 ms** | 空闲 hover 跳过无效覆盖层重绘 |
+| 强制覆盖层全量 `overlay.repaint()` 中位数 | 60.75 ms | 45.59 ms | 点阵缓存省去 ~15 ms；剩余 ~45 ms 为 Qt `WA_NoSystemBackground` 透明子控件叠盖 `QOpenGLWidget` 的软件合成固有开销 |
+| 主题切换（暗 / 亮） | 255.37 ms / 220.70 ms | 225.27 ms / 222.91 ms | 稳定 |
+| SVG 导出（1,000 对象，158 KB） | 13.70 ms | 12.83 ms | 稳定 |
+| 工作台 10 次创建+销毁生命周期 | 2,815.08 ms | 2,945.79 ms | ~295 ms/次（30 次归零测试通过） |
+
+### 7.4 验证矩阵与已知项
+
+- **离屏综合回归**（`test_drawingview_baseline`、`phase_b`–`phase_g`、`rework`、`data_review`、`zones_and_blank`、`test_workbench_layout_and_fit`、`test_gallery_drawing_esc`、`test_gallery_custom_targets`、`test_m1_stability`、`test_m9_doc_gaps`）：**116/116 通过**（45.848s）。
+- **`test_m17_dev` 独立进程**：**16/16 通过**（10.597s）。
+- **原生 Windows OpenGL 测试**：
+  - `test_drawingview_round2`（独立进程，150% DPR）：**7/7 通过**（40.456s）；
+  - `test_drawingview_gallery_integration`（独立进程，原生 OpenGL）：**3/3 通过**（5.577s）；
+  - `test_drawingview_gallery_integration` + `test_drawingview_zones_and_blank` + `test_gallery_drawing_esc` 同进程：**12/12 通过**（5.983s）；
+  - `scripts/verify_drawingview_native.py`：**通过**（`OVERLAP_OK: red_px=44044 blue_px=246120`、`ESC_IW_OK`、`SCALE_100%/125%/150%/200%` 误差 `0.00e+00`、`WB_OK: light_colors=430 dark_colors=412 dark_floor_rgb=[32, 36, 43] esc_visible=True`）。
+- **公开 API 与文档/元数据校验**：
+  - `scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json`：通过（619 项，exit 0）。
+  - `scripts/m17_devtools.py validate` & `docs-check`：`ok: true`、`errors: []`、`warnings: []`、`brokenLinkCount: 0`、`idempotent: true`（53 files checked）。
+- **已知限制 / 基线无关问题**：
+  - 既有基线 2 项独立脚本导入错误（`test_tool_panel`、`test_tool_panel_with_text`）及 3 项同进程模块污染用例（如 `test_m17_dev` 独立进程通过），与本轮无关且未改动。
+  - 若需进一步降低拖拽/缩放时 `overlay.repaint()` 的 ~45 ms 合成耗时，建议后续将点阵网格/标尺/标签迁移至 Vispy GPU 覆盖节点或 `paintGL` 钩子。
+  - 仍需人工实机确认：多显示器异构 DPI（100%/125%/150%/200%）真实拖拽手感、Mica 效果与宿主真实 AGV 地图格式导入适配器。
+  - 退出期 Vispy Qt 后端仍输出既有的 `QMouseEvent.pos()` 弃用警告与 `gc: 21–31 uncollectable objects`（运行期 30 次开关 `active_drawing_canvas_count()` 严格归零）。

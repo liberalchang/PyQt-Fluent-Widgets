@@ -541,6 +541,30 @@ DrawingView
 - 样式变化会实时应用到新创建的图元
 - 大量图元可能影响性能
 
+DrawingViewWorkbench 功能区域工具与空白画布
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+工作台（``from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench``）支持从演示场景或空白画布启动，并提供专用的「功能区域」绘制工具：
+
+- **功能区域工具（快捷键 ``Z``）**：左侧工具栏提供独立「功能区域」按钮，激活后画布上方显示上下文选项栏，可切换 **矩形区域 / 多边形区域** 以及 **功能区 / 备货区 / 库位 / 复核区 / 充电区** 类型预设（自动赋予区分配色、递增语义名称与 ``userData={"role": "zone", "zoneType": ...}``，一步撤销并写入「功能区域」图层 ``zones``；矩形区域同时支持上方精确宽高输入创建）。
+- **空白画布与从零绘制**：传入 ``DrawingViewWorkbench(blank=True)``、调用 ``new_blank_scene()`` 或点击顶栏「空白」按钮即可清空全部示例对象/关系/底图配准/历史，保留 ``stations``、``paths``、``zones``、``basemap`` 四个语义图层（空画布 SVG 与覆盖层不包含任何示例底图残留）。默认 ``DrawingViewWorkbench()`` 仍加载一号仓库示例场景并选中 ``zone_a``。
+- **可选示例底图**：在空白画布的「图层」标题栏可点击「示例底图」（或调用 ``load_demo_basemap_only()``），按需向空的 ``basemap`` 层载入仓库底图而不影响已有区域/站点/路径。
+- **对象重命名**：单选任意未锁定对象后，可在右侧属性面板「名称」输入框直接重命名（一步撤销，同步更新对象列表、画布区域标签与 SVG 导出）。
+- **Gallery 入口**：桌面 Gallery 保留 ``vispy-2d-3d-drawing/drawing-view-workbench``（默认演示场景），并新增 ``vispy-2d-3d-drawing/drawing-view-workbench-blank``（直接打开空白画布）。
+
+.. code-block:: python
+
+   from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+
+   # 默认加载示例场景
+   wb_demo = DrawingViewWorkbench()
+
+   # 从空白画布开始绘制功能区域
+   wb_blank = DrawingViewWorkbench(blank=True)
+   wb_blank.set_tool("zone")
+   wb_blank.set_zone_shape("polygon")   # "rect" | "polygon"
+   wb_blank.set_zone_preset("slot")     # "zone" | "staging" | "slot" | "review" | "charge"
+
 相关模块
 --------
 
