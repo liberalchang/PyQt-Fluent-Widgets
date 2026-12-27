@@ -51,6 +51,9 @@ from .map_extension import (
     MapDocumentAdapter,
     add_station as map_add_station,
     add_path as map_add_path,
+    add_path_with_auto_stations as map_add_path_with_auto_stations,
+    get_path_direction as map_get_path_direction,
+    set_path_direction as map_set_path_direction,
     commit_linked_move,
     find_linked_path_relations,
     find_path_relation_for_entity,
@@ -86,6 +89,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
     changeSetCommitted = Signal(object)  # ChangeSet
     constraintConflict = Signal(object)  # ConstraintResult
     deleteBlocked = Signal(object)       # List[ValidationIssue]
+    cameraChanged = Signal()             # 相机变换/视口矩形变化
 
     def __init__(self, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
         """初始化交互式绘图Canvas
@@ -139,6 +143,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         )
         if self.batch_renderer is not None:
             self.batch_renderer.coord_system = self.coordinate_system
+        self._last_camera_state = None
         if self.canvas is not None and hasattr(self.canvas, 'events') and hasattr(self.canvas.events, 'draw'):
             try:
                 self.canvas.events.draw.connect(self._onCameraTransformChanged)
@@ -146,8 +151,11 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
                 pass
         if self.view is not None and hasattr(self.view, 'camera'):
             try:
-                if hasattr(self.view.camera, 'transform') and hasattr(self.view.camera.transform, 'events'):
-                    self.view.camera.transform.events.changed.connect(self._onCameraTransformChanged)
+                cam_tf = getattr(self.view.camera, 'transform', None)
+                if cam_tf is not None and hasattr(cam_tf, 'changed'):
+                    cam_tf.changed.connect(self._onCameraTransformChanged)
+                elif cam_tf is not None and hasattr(cam_tf, 'events') and hasattr(cam_tf.events, 'changed'):
+                    cam_tf.events.changed.connect(self._onCameraTransformChanged)
             except Exception:
                 pass
             try:
@@ -180,6 +188,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.interaction_manager.handleCommitted.connect(self._onHandleCommitted)
         self.interaction_manager.stationRequested.connect(self._onStationRequested)
         self.interaction_manager.pathRequested.connect(self._onPathRequested)
+        self.interaction_manager.setPathAutoCommitHandler(self._commit_auto_station_path)
         self.interaction_manager.constraintConflict.connect(self.constraintConflict.emit)
         self.interaction_manager.panDeltaRequested.connect(self._onPanDeltaRequested)
         self.interaction_manager.interactionStateChanged.connect(self._onInteractionStateChanged)
@@ -226,6 +235,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         """处理Canvas大小改变"""
         if self.coordinate_system:
             self.coordinate_system.initialize_view()
+        self._onCameraTransformChanged()
             
     # ==================== 图元CRUD接口 ====================
 
@@ -570,12 +580,9 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             raise ValueError("当前文档未设置底图配准元数据")
         return plan_basemap_replacement(self._basemap_calibration, new_cal, check_pixels=check_pixels)
 
-    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
-        import uuid
-        sid = station_id or f"st_{uuid.uuid4().hex[:6]}"
-        st_name = name or sid
+    def _ensure_semantic_layer(self, layer_id: str, name: str, zorder: int) -> None:
         if self.layer_manager.getLayer(layer_id) is None:
-            lyr = self.layer_manager.addLayer("站点", zorder=3)
+            lyr = self.layer_manager.addLayer(name, zorder=zorder)
             self.layer_manager.layers.pop(lyr.id, None)
             if lyr.id in self.layer_manager._order:
                 self.layer_manager._order.remove(lyr.id)
@@ -583,6 +590,12 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.layer_manager.layers[layer_id] = lyr
             self.layer_manager._order.append(layer_id)
             self.layer_manager._sortLayers()
+
+    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
+        import uuid
+        sid = station_id or f"st_{uuid.uuid4().hex[:6]}"
+        st_name = name or sid
+        self._ensure_semantic_layer(layer_id, "站点", zorder=3)
         map_add_station(self.document, sid, st_name, float(x), float(y), yaw_deg=yaw_deg, layer_id=layer_id)
         ent = self.document.entities[sid]
         data_copy = clone_primitive_snapshot(ent.data)
@@ -606,15 +619,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         direction: str = "forward",
         persistent_fixed_length_m: float = None,
     ) -> str:
-        if self.layer_manager.getLayer(layer_id) is None:
-            lyr = self.layer_manager.addLayer("路径", zorder=2)
-            self.layer_manager.layers.pop(lyr.id, None)
-            if lyr.id in self.layer_manager._order:
-                self.layer_manager._order.remove(lyr.id)
-            lyr.id = layer_id
-            self.layer_manager.layers[layer_id] = lyr
-            self.layer_manager._order.append(layer_id)
-            self.layer_manager._sortLayers()
+        self._ensure_semantic_layer(layer_id, "路径", zorder=2)
         pid = map_add_path(
             self.document,
             start_station_id,
@@ -636,6 +641,24 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.canvas.update()
         self.primitiveAdded.emit(pid)
         return pid
+
+    def getPathDirection(self, path_id: str) -> Optional[str]:
+        """获取路径方向（'forward' | 'reverse' | 'bidirectional'），非路径返回 None。"""
+        return map_get_path_direction(self.document, path_id)
+
+    def setPathDirection(self, path_id: str, direction: str) -> bool:
+        """设置路径方向（单步可撤销，无变化或锁定时返回 False）。"""
+        changed = map_set_path_direction(
+            self.document,
+            path_id,
+            direction,
+            layer_locked_fn=self._is_layer_locked,
+        )
+        if changed:
+            if self.canvas:
+                self.canvas.update()
+            self.primitiveUpdated.emit(path_id)
+        return changed
 
     def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
         w, h = parse_size_input(width_text, height_text, default_unit=default_unit, target_unit=self.document.unit)
@@ -1058,6 +1081,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             
             # 应用缩放
             self.view.camera.zoom(scale, center)
+            self._onCameraTransformChanged()
             event.handled = True
             if self.canvas:
                 self.canvas.update()
@@ -1268,11 +1292,33 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             import traceback
             traceback.print_exc()
             
+    def _camera_state_key(self) -> Optional[tuple]:
+        if self.view is None or not hasattr(self.view, 'camera'):
+            return None
+        cam = self.view.camera
+        rect = getattr(cam, 'rect', None)
+        if rect is None or not hasattr(rect, 'left') or not hasattr(rect, 'width'):
+            return None
+        ox, oy = self.getRenderOrigin()
+        cs = self.canvas.size if (self.canvas is not None and self.canvas.size is not None and len(self.canvas.size) == 2) else (0, 0)
+        return (
+            round(float(rect.left) + ox, 9),
+            round(float(rect.bottom) + oy, 9),
+            round(float(rect.width), 9),
+            round(float(rect.height), 9),
+            int(cs[0]),
+            int(cs[1]),
+        )
+
     def _onCameraTransformChanged(self, _event=None) -> None:
         if getattr(self, '_is_shutdown', False):
             return
         if self.batch_renderer is not None:
             self.batch_renderer.sync_camera_scale()
+        state = self._camera_state_key()
+        if state != getattr(self, '_last_camera_state', None):
+            self._last_camera_state = state
+            self.cameraChanged.emit()
 
     def setRenderOrigin(self, ox: float, oy: float) -> None:
         """Set float64 local rendering origin while keeping world coordinates exact."""
@@ -1283,6 +1329,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         if hasattr(self, 'selection_manager'):
             self.selection_manager.updateHighlights()
         self._updateHandleOverlay()
+        self._onCameraTransformChanged()
         if self.canvas:
             self.canvas.update()
 
@@ -1495,6 +1542,60 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         except Exception as e:
             print(f"添加站点失败: {e}")
 
+    def _commit_auto_station_path(
+        self,
+        start_station_id: Optional[str],
+        start_pos: Optional[Tuple[float, float]],
+        end_station_id: Optional[str],
+        end_pos: Optional[Tuple[float, float]],
+        fixed_len_m,
+    ) -> dict:
+        """Atomically create missing endpoint station(s) + path + relation in ONE undo step."""
+        need_station = (start_station_id is None) or (end_station_id is None)
+        if need_station and "stations" in self.layer_manager.layers and not self._is_layer_editable("stations"):
+            msg = "目标图层 stations 已隐藏或锁定，无法自动创建站点"
+            self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", msg)
+            return {"created": False, "error": msg}
+        if "paths" in self.layer_manager.layers and not self._is_layer_editable("paths"):
+            msg = "目标图层 paths 已隐藏或锁定，无法创建路径"
+            self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", msg)
+            return {"created": False, "error": msg}
+        try:
+            if need_station:
+                self._ensure_semantic_layer("stations", "站点", zorder=3)
+            self._ensure_semantic_layer("paths", "路径", zorder=2)
+            result = map_add_path_with_auto_stations(
+                self.document,
+                start_station_id=start_station_id,
+                start_pos=start_pos,
+                end_station_id=end_station_id,
+                end_pos=end_pos,
+                station_layer_id="stations",
+                path_layer_id="paths",
+            )
+        except Exception as e:
+            self._emit_constraint_error("PATH_ERROR", str(e))
+            return {"created": False, "error": str(e)}
+
+        auto_ids = result["auto_created_station_ids"]
+        pid = result["path_id"]
+        created_ids = list(auto_ids) + [pid]
+        with self.batch_build():
+            for eid in created_ids:
+                ent = self.document.entities[eid]
+                data_copy = clone_primitive_snapshot(ent.data)
+                vis = self._createVisual(data_copy, layer_id=ent.layer_id)
+                prim = Primitive(id=eid, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=ent.layer_id)
+                self.layer_manager.addPrimitive(prim, ent.layer_id)
+                self.view_cache.put(eid, vis, ent.geom_revision, ent.style_revision)
+        self.selection_manager.invalidateSpatialIndex()
+        self.selection_manager.selectPrimitive(pid, append=False)
+        if self.canvas:
+            self.canvas.update()
+        for eid in created_ids:
+            self.primitiveAdded.emit(eid)
+        return {"created": True, **result}
+
     def _onPathRequested(self, start_id: str, end_id: str, fixed_len_m) -> None:
         if "paths" in self.layer_manager.layers and not self._is_layer_editable("paths"):
             self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", "目标图层 paths 已隐藏或锁定，无法创建路径")
@@ -1512,6 +1613,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         dy_w = self.coordinate_system.distanceScreenToWorld(dsy)
         r = self.view.camera.rect
         self.view.camera.rect = (r.left - dx_w, r.bottom + dy_w, r.width, r.height)
+        self._onCameraTransformChanged()
         if self.canvas:
             self.canvas.update()
 
@@ -1710,8 +1812,13 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             pass
         try:
             if self.view is not None and hasattr(self.view, 'camera'):
-                if hasattr(self.view.camera, 'transform') and hasattr(self.view.camera.transform, 'events'):
-                    self.view.camera.transform.events.changed.disconnect(self._onCameraTransformChanged)
+                cam_tf = getattr(self.view.camera, 'transform', None)
+                if cam_tf is not None and hasattr(cam_tf, 'changed'):
+                    cam_tf.changed.disconnect(self._onCameraTransformChanged)
+                elif cam_tf is not None and hasattr(cam_tf, 'events') and hasattr(cam_tf.events, 'changed'):
+                    cam_tf.events.changed.disconnect(self._onCameraTransformChanged)
+                if hasattr(self.view.camera, 'events') and hasattr(self.view.camera.events, 'transform_change'):
+                    self.view.camera.events.transform_change.disconnect(self._onCameraTransformChanged)
         except Exception:
             pass
         try:

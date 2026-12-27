@@ -199,6 +199,202 @@ def add_station(
     return station_id
 
 
+PATH_DIRECTION_FORWARD = "forward"
+PATH_DIRECTION_REVERSE = "reverse"
+PATH_DIRECTION_BIDIRECTIONAL = "bidirectional"
+PATH_DIRECTIONS = (
+    PATH_DIRECTION_FORWARD,
+    PATH_DIRECTION_REVERSE,
+    PATH_DIRECTION_BIDIRECTIONAL,
+)
+PATH_DIRECTION_LABELS: Dict[str, str] = {
+    PATH_DIRECTION_FORWARD: "正向",
+    PATH_DIRECTION_REVERSE: "反向",
+    PATH_DIRECTION_BIDIRECTIONAL: "双向",
+}
+
+
+def validate_path_direction(direction: str) -> str:
+    """Validate and return a canonical path direction ('forward' | 'reverse' | 'bidirectional')."""
+    if not isinstance(direction, str) or direction not in PATH_DIRECTIONS:
+        raise ValueError(
+            f"不支持的路径方向: {direction!r}（仅支持 {', '.join(PATH_DIRECTIONS)}）"
+        )
+    return direction
+
+
+def next_station_name(doc: DrawingDocument, prefix: str = "S", extra_used: Optional[Sequence[str]] = None) -> str:
+    """Return the smallest collision-free readable station name (e.g. S1, S2, ...)."""
+    existing = {ent.data.name for ent in doc.entities.values() if getattr(ent.data, "name", None)}
+    if extra_used:
+        existing.update(extra_used)
+    idx = 1
+    while f"{prefix}{idx}" in existing:
+        idx += 1
+    return f"{prefix}{idx}"
+
+
+def add_path_with_auto_stations(
+    doc: DrawingDocument,
+    start_station_id: Optional[str] = None,
+    start_pos: Optional[Tuple[float, float]] = None,
+    end_station_id: Optional[str] = None,
+    end_pos: Optional[Tuple[float, float]] = None,
+    path_id: Optional[str] = None,
+    station_layer_id: str = "stations",
+    path_layer_id: str = "paths",
+    direction: str = "forward",
+    persistent_fixed_length_m: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Create a path and any missing endpoint station(s) in ONE atomic undoable operation.
+
+    Pre-existing stations are preserved on undo; only stations auto-created by this
+    operation are removed together with the path and its relation.
+    """
+    direction = validate_path_direction(direction)
+    auto_stations: List[Tuple[str, EntityRecord]] = []
+    used_names: List[str] = []
+
+    if start_station_id is not None:
+        if start_station_id not in doc.entities:
+            raise ValueError("起点站不存在")
+        sa_data = doc.entities[start_station_id].data
+        a_xy = (float(sa_data.x), float(sa_data.y))
+        a_name = sa_data.name
+        sid = start_station_id
+    else:
+        if start_pos is None or len(start_pos) != 2 or not all(math.isfinite(float(c)) for c in start_pos):
+            raise ValueError("自动创建起点站需要有效坐标")
+        sid = f"st_{uuid.uuid4().hex[:6]}"
+        while sid in doc.entities:
+            sid = f"st_{uuid.uuid4().hex[:6]}"
+        a_name = next_station_name(doc, extra_used=used_names)
+        used_names.append(a_name)
+        a_xy = (float(start_pos[0]), float(start_pos[1]))
+        pd_a = PointData(
+            id=sid,
+            name=a_name,
+            x=a_xy[0],
+            y=a_xy[1],
+            radius=0.35,
+            style=StyleData(
+                fillColor=(1.0, 1.0, 1.0, 1.0),
+                borderColor=(0.03, 0.55, 0.51, 1.0),
+                borderWidth=3.0,
+                showBorder=True,
+                pointSize=16.0,
+            ),
+        )
+        auto_stations.append((
+            sid,
+            EntityRecord(id=sid, kind="station", data=clone_primitive_snapshot(pd_a), layer_id=station_layer_id, extensions={"map": {"role": "station", "yawDeg": 0.0, "autoCreated": True}}),
+        ))
+
+    if end_station_id is not None:
+        if end_station_id not in doc.entities:
+            raise ValueError("终点站不存在")
+        sb_data = doc.entities[end_station_id].data
+        b_xy = (float(sb_data.x), float(sb_data.y))
+        b_name = sb_data.name
+        eid = end_station_id
+    else:
+        if end_pos is None or len(end_pos) != 2 or not all(math.isfinite(float(c)) for c in end_pos):
+            raise ValueError("自动创建终点站需要有效坐标")
+        eid = f"st_{uuid.uuid4().hex[:6]}"
+        while eid in doc.entities or eid == sid:
+            eid = f"st_{uuid.uuid4().hex[:6]}"
+        b_name = next_station_name(doc, extra_used=used_names)
+        used_names.append(b_name)
+        b_xy = (float(end_pos[0]), float(end_pos[1]))
+        pd_b = PointData(
+            id=eid,
+            name=b_name,
+            x=b_xy[0],
+            y=b_xy[1],
+            radius=0.35,
+            style=StyleData(
+                fillColor=(1.0, 1.0, 1.0, 1.0),
+                borderColor=(0.03, 0.55, 0.51, 1.0),
+                borderWidth=3.0,
+                showBorder=True,
+                pointSize=16.0,
+            ),
+        )
+        auto_stations.append((
+            eid,
+            EntityRecord(id=eid, kind="station", data=clone_primitive_snapshot(pd_b), layer_id=station_layer_id, extensions={"map": {"role": "station", "yawDeg": 0.0, "autoCreated": True}}),
+        ))
+
+    if sid == eid:
+        raise ValueError("路径起点和终点不能相同")
+    length_m = math.hypot(b_xy[0] - a_xy[0], b_xy[1] - a_xy[1])
+    if length_m < 1e-4:
+        raise ValueError("起点和终点位置重合，无法创建路径")
+
+    if start_station_id is not None and end_station_id is not None:
+        pair = {sid, eid}
+        for rel in doc.relations.values():
+            if rel.kind == "path_endpoints" and {rel.source_id, rel.target_id} == pair:
+                raise ValueError(f"重复路径: {sid} 与 {eid} 之间已存在路径，请直接修改其方向")
+
+    if auto_stations:
+        doc.ensure_layer(station_layer_id, name="站点", zorder=3)
+    doc.ensure_layer(path_layer_id, name="路径", zorder=2)
+
+    pid = path_id or f"path_{uuid.uuid4().hex[:6]}"
+    while pid in doc.entities:
+        pid = f"path_{uuid.uuid4().hex[:6]}"
+    pts = np.array([[a_xy[0], a_xy[1]], [b_xy[0], b_xy[1]]], dtype=np.float64) if np is not None else [[a_xy[0], a_xy[1]], [b_xy[0], b_xy[1]]]
+    ld = LineData(id=pid, name=f"{a_name} → {b_name}", points=pts, style=StyleData(lineColor=(0.05, 0.58, 0.53, 1.0), lineWidth=3.0))
+    rel = RelationRecord(
+        id=f"rel:{pid}",
+        kind="path_endpoints",
+        source_id=sid,
+        target_id=eid,
+        metadata={
+            "pathId": pid,
+            "direction": direction,
+            "lengthM": length_m,
+            "persistentFixedLengthM": persistent_fixed_length_m,
+        },
+    )
+    ext = {"map": {"role": "path", "startId": sid, "endId": eid, "direction": direction, "lengthM": length_m}}
+    auto_ids = [aid for aid, _ in auto_stations]
+    affected = list(dict.fromkeys(([station_layer_id] if auto_stations else []) + [path_layer_id]))
+
+    def _apply(d: DrawingDocument) -> ChangeSet:
+        added_ids: List[str] = []
+        for aid, aent in auto_stations:
+            d._put_entity(aent.clone())
+            added_ids.append(aid)
+        ent = EntityRecord(id=pid, kind="path", data=clone_primitive_snapshot(ld), layer_id=path_layer_id, extensions=copy.deepcopy(ext))
+        d._put_entity(ent)
+        d.relations[rel.id] = rel.clone()
+        added_ids.append(pid)
+        return ChangeSet(revision=d.revision, added=added_ids, affected_layers=list(affected), added_relations=[rel.id])
+
+    def _revert(d: DrawingDocument) -> ChangeSet:
+        removed_ids: List[str] = []
+        removed_p, _ = d._pop_entity(pid)
+        if removed_p:
+            removed_ids.append(pid)
+        d.relations.pop(rel.id, None)
+        for aid, _aent in reversed(auto_stations):
+            rm_a, _ = d._pop_entity(aid)
+            if rm_a:
+                removed_ids.append(aid)
+        return ChangeSet(revision=d.revision, removed=removed_ids, affected_layers=list(affected), removed_relations=[rel.id])
+
+    label = f"创建路径 {a_name}→{b_name}" + (f"（含 {len(auto_ids)} 个自动站点）" if auto_ids else "")
+    doc.commit(EditOperation(label=label, apply_fn=_apply, revert_fn=_revert, target_ids=tuple(auto_ids + [pid])))
+    return {
+        "path_id": pid,
+        "start_station_id": sid,
+        "end_station_id": eid,
+        "auto_created_station_ids": auto_ids,
+    }
+
+
 def add_path(
     doc: DrawingDocument,
     start_station_id: str,
@@ -208,14 +404,16 @@ def add_path(
     direction: str = "forward",
     persistent_fixed_length_m: Optional[float] = None,
 ) -> str:
+    direction = validate_path_direction(direction)
     if start_station_id not in doc.entities or end_station_id not in doc.entities:
         raise ValueError("起点或终点站不存在")
     if start_station_id == end_station_id:
         raise ValueError("路径起点和终点不能相同")
-    # Prevent duplicate directed path
+    # Prevent duplicate undirected path between the same station pair (use direction instead)
+    pair = {start_station_id, end_station_id}
     for rel in doc.relations.values():
-        if rel.kind == "path_endpoints" and rel.source_id == start_station_id and rel.target_id == end_station_id:
-            raise ValueError(f"重复路径: {start_station_id} -> {end_station_id}")
+        if rel.kind == "path_endpoints" and {rel.source_id, rel.target_id} == pair:
+            raise ValueError(f"重复路径: {start_station_id} 与 {end_station_id} 之间已存在路径，请直接修改其方向")
 
     doc.ensure_layer(layer_id, name="路径", zorder=2)
     a = doc.entities[start_station_id].data
@@ -264,6 +462,99 @@ def find_path_relation_for_entity(doc: DrawingDocument, path_id: str) -> Optiona
         if candidate.kind == "path_endpoints" and candidate.metadata.get("pathId") == path_id:
             return candidate
     return None
+
+
+def get_path_direction(doc: DrawingDocument, path_id: str) -> Optional[str]:
+    """Return the current path direction, or None if ``path_id`` is not a path."""
+    if doc is None:
+        return None
+    ent = doc.entities.get(path_id)
+    rel = find_path_relation_for_entity(doc, path_id)
+    if ent is None or (ent.kind != "path" and rel is None):
+        return None
+    if rel is not None and rel.metadata.get("direction") in PATH_DIRECTIONS:
+        return str(rel.metadata["direction"])
+    ext_dir = ent.extensions.get("map", {}).get("direction")
+    if ext_dir in PATH_DIRECTIONS:
+        return str(ext_dir)
+    return PATH_DIRECTION_FORWARD
+
+
+def set_path_direction(
+    doc: DrawingDocument,
+    path_id: str,
+    direction: str,
+    layer_locked_fn=None,
+) -> bool:
+    """Update a path's direction atomically in ONE undoable step.
+
+    Updates both ``relation.metadata['direction']`` and
+    ``entity.extensions['map']['direction']``. Returns ``False`` (without
+    pushing history) if the direction is unchanged or the path/layer is locked.
+    Raises ``ValueError`` for invalid directions or missing/non-path entities.
+    """
+    direction = validate_path_direction(direction)
+    ent = doc.entities.get(path_id)
+    rel = find_path_relation_for_entity(doc, path_id)
+    if ent is None or (ent.kind != "path" and rel is None):
+        raise ValueError(f"路径不存在: {path_id}")
+    if _is_entity_or_layer_locked(doc, ent, layer_locked_fn=layer_locked_fn):
+        return False
+
+    old_rel_dir = rel.metadata.get("direction") if rel is not None else None
+    old_ext_dir = ent.extensions.get("map", {}).get("direction")
+    if (rel is None or old_rel_dir == direction) and old_ext_dir == direction:
+        return False
+
+    rel_id = rel.id if rel is not None else None
+    layer_id = ent.layer_id
+    dir_lbl = PATH_DIRECTION_LABELS.get(direction, direction)
+
+    def _apply(d: DrawingDocument) -> ChangeSet:
+        pe = d.entities.get(path_id)
+        if pe is not None:
+            pe.extensions.setdefault("map", {})["direction"] = direction
+            pe.style_revision += 1
+        if rel_id is not None and rel_id in d.relations:
+            d.relations[rel_id].metadata["direction"] = direction
+        return ChangeSet(
+            revision=d.revision,
+            updated=[path_id],
+            affected_layers=[layer_id],
+            affected_fields={path_id: ["direction"]},
+        )
+
+    def _revert(d: DrawingDocument) -> ChangeSet:
+        pe = d.entities.get(path_id)
+        if pe is not None:
+            map_ext = pe.extensions.setdefault("map", {})
+            if old_ext_dir is None:
+                map_ext.pop("direction", None)
+            else:
+                map_ext["direction"] = old_ext_dir
+            pe.style_revision += 1
+        if rel_id is not None and rel_id in d.relations:
+            if old_rel_dir is None:
+                d.relations[rel_id].metadata.pop("direction", None)
+            else:
+                d.relations[rel_id].metadata["direction"] = old_rel_dir
+        return ChangeSet(
+            revision=d.revision,
+            updated=[path_id],
+            affected_layers=[layer_id],
+            affected_fields={path_id: ["direction"]},
+        )
+
+    doc.commit(
+        EditOperation(
+            label=f"修改路径方向为{dir_lbl}",
+            apply_fn=_apply,
+            revert_fn=_revert,
+            target_ids=(path_id,),
+        ),
+        source="map",
+    )
+    return True
 
 
 def find_linked_path_relations(doc: DrawingDocument, station_ids: Sequence[str]) -> List[RelationRecord]:
@@ -579,17 +870,30 @@ class MapConstraintProvider(ConstraintProvider):
             if src == dst:
                 issues.append(ValidationIssue("error", "SELF_PATH", "路径起点和终点不能为同一站点"))
             elif document is not None:
+                pair = {src, dst}
                 for rel in document.relations.values():
-                    if rel.kind == "path_endpoints" and rel.source_id == src and rel.target_id == dst:
-                        issues.append(ValidationIssue("error", "DUPLICATE_PATH", f"路径 {src}→{dst} 已存在"))
+                    if rel.kind == "path_endpoints" and {rel.source_id, rel.target_id} == pair:
+                        issues.append(ValidationIssue("error", "DUPLICATE_PATH", f"站点 {src} 与 {dst} 之间已存在路径，可直接修改方向"))
                         break
 
         fixed_len = candidate.get("fixed_length_m")
-        if fixed_len is not None and src and dst and document is not None:
-            sa = document.entities.get(src)
-            sb = document.entities.get(dst)
-            if sa and sb:
-                actual_len = math.hypot(sb.data.x - sa.data.x, sb.data.y - sa.data.y)
+        if fixed_len is not None:
+            a_pos: Optional[Tuple[float, float]] = None
+            b_pos: Optional[Tuple[float, float]] = None
+            if src and document is not None and src in document.entities:
+                sa = document.entities[src].data
+                a_pos = (float(sa.x), float(sa.y))
+            elif candidate.get("origin") is not None:
+                orig = candidate["origin"]
+                a_pos = (float(orig[0]), float(orig[1]))
+            if dst and document is not None and dst in document.entities:
+                sb = document.entities[dst].data
+                b_pos = (float(sb.x), float(sb.y))
+            elif candidate.get("point") is not None:
+                pt = candidate["point"]
+                b_pos = (float(pt[0]), float(pt[1]))
+            if a_pos is not None and b_pos is not None:
+                actual_len = math.hypot(b_pos[0] - a_pos[0], b_pos[1] - a_pos[1])
                 diff = actual_len - float(fixed_len)
                 if abs(diff) > 1e-4:
                     issues.append(
@@ -597,7 +901,7 @@ class MapConstraintProvider(ConstraintProvider):
                             "error",
                             "STATION_LENGTH_CONFLICT",
                             f"站点距离 {actual_len:.2f} m 与定长 {float(fixed_len):.2f} m 相差 {diff:+.2f} m",
-                            entity_ids=(src, dst),
+                            entity_ids=tuple(x for x in (src, dst) if x),
                             options=(
                                 f"采用站点距离 {actual_len:.2f} m",
                                 f"保留 {float(fixed_len):.2f} m 并重新选点",

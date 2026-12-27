@@ -82,6 +82,15 @@ from .engineering import (
 )
 
 from .map_extension import (
+    PATH_DIRECTION_FORWARD,
+    PATH_DIRECTION_REVERSE,
+    PATH_DIRECTION_BIDIRECTIONAL,
+    PATH_DIRECTIONS,
+    PATH_DIRECTION_LABELS,
+    validate_path_direction,
+    add_path_with_auto_stations,
+    get_path_direction,
+    set_path_direction,
     BasemapCalibration,
     plan_basemap_replacement,
     MapSnapProvider,
@@ -161,6 +170,15 @@ __all__ = [
     'EngineeringRelationProvider',
 
     # 地图扩展
+    'PATH_DIRECTION_FORWARD',
+    'PATH_DIRECTION_REVERSE',
+    'PATH_DIRECTION_BIDIRECTIONAL',
+    'PATH_DIRECTIONS',
+    'PATH_DIRECTION_LABELS',
+    'validate_path_direction',
+    'add_path_with_auto_stations',
+    'get_path_direction',
+    'set_path_direction',
     'BasemapCalibration',
     'plan_basemap_replacement',
     'MapSnapProvider',

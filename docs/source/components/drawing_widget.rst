@@ -4,6 +4,7 @@ Drawing Widget 交互式绘图控件模块
 Drawing Widget 模块提供 InteractiveDrawingWidget 控件，封装 InteractiveDrawingCanvas，
 内部由 ``DrawingDocument``、``EditorSession``、``ViewCache``、``UndoRedoManager`` 与 ``ExtensionRegistry``（工程与地图扩展）驱动。
 新增 ``saveDocumentSnapshot()`` / ``loadDocumentSnapshot()``、``addStation()`` / ``addPath()``、
+``setPathDirection()`` / ``getPathDirection()``、``setCoordLabelVisible()`` / ``isCoordLabelVisible()``、
 ``createRectangleWithSize()``、``setBasemapCalibration()``、``setSnapEnabled()``、``setOrthoEnabled()``、
 ``setLegacyIncrementalMove()``（兼容旧增量 ``primitiveMoved`` 订阅）与幂等 ``shutdown()``。
 

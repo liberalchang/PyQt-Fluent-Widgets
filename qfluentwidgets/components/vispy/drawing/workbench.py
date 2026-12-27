@@ -76,7 +76,15 @@ from .engineering import convert_length, format_length, parse_size_input
 from .extensions import MIXED_VALUE, summarize_selection_styles
 from .geometry import sample_arc_points, sample_bezier_points
 from .interaction_manager import InteractionMode
-from .map_extension import BasemapCalibration
+from .map_extension import (
+    BasemapCalibration,
+    PATH_DIRECTION_BIDIRECTIONAL,
+    PATH_DIRECTION_FORWARD,
+    PATH_DIRECTION_LABELS,
+    PATH_DIRECTION_REVERSE,
+    PATH_DIRECTIONS,
+    get_path_direction,
+)
 
 # Prototype layout reference: 40 px == 1 m, origin (60, 670)
 _ORIGIN_X = 60.0
@@ -163,7 +171,7 @@ _TOOL_HINTS = {
     "poly": "单击在「功能区域」层添加多边形顶点，Enter/双击闭合",
     "zone": "在「功能区域」层绘制功能区（上方可切换矩形/多边形及备货区/库位/复核区/充电区预设）",
     "station": "单击在「站点」层放置站点",
-    "path": "单击起点站，输入长度/角度或吸附终点站（Tab 切换候选，写入「路径」层）",
+    "path": "单击起点（已有站自动吸附，空白处自动建站），再单击或输入长度/角度确定终点（写入「路径」层，Esc 取消）",
 }
 
 _KIND_LABELS = {
@@ -635,6 +643,44 @@ def _entity_badge_label(ent: EntityRecord) -> str:
     return _KIND_LABELS.get(ent.kind, _KIND_LABELS.get(ent.data.type_name, ent.kind))
 
 
+def _compute_path_arrow_segments(
+    s1: Tuple[float, float],
+    s2: Tuple[float, float],
+    direction: str = PATH_DIRECTION_FORWARD,
+    head_len: float = 8.0,
+    head_half_w: float = 5.0,
+) -> List[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float]]]:
+    """Return screen-space chevron triangles ``(wing1, tip, wing2)`` for a path direction."""
+    x1, y1 = float(s1[0]), float(s1[1])
+    x2, y2 = float(s2[0]), float(s2[1])
+    dx, dy = x2 - x1, y2 - y1
+    seg_len = math.hypot(dx, dy)
+    if seg_len < 1e-3:
+        return []
+    ux, uy = dx / seg_len, dy / seg_len
+    px, py = -uy, ux
+
+    def _chevron(cx: float, cy: float, sign: float) -> Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float]]:
+        dux, duy = ux * sign, uy * sign
+        tip = (cx + dux * (head_len * 0.4), cy + duy * (head_len * 0.4))
+        base_x = cx - dux * (head_len * 0.6)
+        base_y = cy - duy * (head_len * 0.6)
+        w1 = (base_x + px * head_half_w, base_y + py * head_half_w)
+        w2 = (base_x - px * head_half_w, base_y - py * head_half_w)
+        return (w1, tip, w2)
+
+    mx, my = (x1 + x2) * 0.5, (y1 + y2) * 0.5
+    if direction == PATH_DIRECTION_REVERSE:
+        return [_chevron(mx, my, -1.0)]
+    if direction == PATH_DIRECTION_BIDIRECTIONAL:
+        offset = min(max(7.0, seg_len * 0.14), 16.0)
+        return [
+            _chevron(mx - ux * offset, my - uy * offset, -1.0),
+            _chevron(mx + ux * offset, my + uy * offset, 1.0),
+        ]
+    return [_chevron(mx, my, 1.0)]
+
+
 class _WorkbenchOverlayWidget(QWidget):
     """Read-only passive overlay painted over InteractiveDrawingWidget.
 
@@ -653,7 +699,7 @@ class _WorkbenchOverlayWidget(QWidget):
     def _draw_cached_dot_grid(self, p: QPainter, cs, W: int, H: int, step: float, color_hex: str) -> None:
         x0, y_max = cs.screenToWorld(0, 0)
         x_max, y0 = cs.screenToWorld(W, H)
-        key = (W, H, round(x0, 4), round(y0, 4), round(x_max, 4), round(y_max, 4), step, color_hex)
+        key = (W, H, round(x0, 6), round(y0, 6), round(x_max, 6), round(y_max, 6), step, color_hex, self.wb.is_dark)
         if key != self._dot_cache_key or self._dot_cache_pixmap is None:
             pm = QPixmap(W, H)
             pm.fill(Qt.transparent)
@@ -754,17 +800,15 @@ class _WorkbenchOverlayWidget(QWidget):
                 else:
                     p.drawText(QRectF(sx - 30, sy - 27, 60, 16), Qt.AlignCenter, d.name)
             elif ent.kind == "path" and isinstance(d, LineData) and len(d.points) >= 2:
-                s1 = QPointF(*cs.worldToScreen(float(d.points[0][0]), float(d.points[0][1])))
-                s2 = QPointF(*cs.worldToScreen(float(d.points[-1][0]), float(d.points[-1][1])))
-                mx, my = (s1.x() + s2.x()) * 0.5, (s1.y() + s2.y()) * 0.5
-                ang = math.atan2(s2.y() - s1.y(), s2.x() - s1.x())
-                p.save()
-                p.translate(mx, my)
-                p.rotate(math.degrees(ang))
-                p.setPen(QPen(rgba_to_qcolor(d.style.lineColor), 2.2, Qt.SolidLine, Qt.RoundCap))
-                p.drawLine(QPointF(-5, -5), QPointF(3, 0))
-                p.drawLine(QPointF(-5, 5), QPointF(3, 0))
-                p.restore()
+                s1 = cs.worldToScreen(float(d.points[0][0]), float(d.points[0][1]))
+                s2 = cs.worldToScreen(float(d.points[-1][0]), float(d.points[-1][1]))
+                pdir = get_path_direction(doc, ent.id) or PATH_DIRECTION_FORWARD
+                arrows = _compute_path_arrow_segments(s1, s2, direction=pdir)
+                if arrows:
+                    p.setPen(QPen(rgba_to_qcolor(d.style.lineColor), 2.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+                    for w1, tip, w2 in arrows:
+                        p.drawLine(QPointF(*w1), QPointF(*tip))
+                        p.drawLine(QPointF(*w2), QPointF(*tip))
             elif _is_zone_entity(ent):
                 if isinstance(d, RectangleData):
                     tl = cs.worldToScreen(d.pos[0], d.pos[1] + d.size[1])
@@ -809,8 +853,18 @@ class _WorkbenchOverlayWidget(QWidget):
             p.setPen(QColor(pal["sub"]))
             p.drawText(pill.adjusted(14, 6, -14, -6), Qt.AlignCenter | Qt.TextWordWrap, hint_text)
 
-        # Snap badge & path distance pill
+        # Draft auto-station start marker for DRAW_PATH before second click commits
         im = cv.interaction_manager
+        if im.getMode() == InteractionMode.DRAW_PATH and im._points and im.path_start_station_id is None:
+            sx, sy = cs.worldToScreen(*im._points[0])
+            p.setPen(QPen(QColor("#0d9488"), 1.8, Qt.DashLine))
+            p.setBrush(QColor(255, 255, 255, 220) if not self.wb.is_dark else QColor(30, 41, 59, 220))
+            p.drawEllipse(QPointF(sx, sy), 9, 9)
+            f = p.font(); f.setPointSize(8); p.setFont(f)
+            p.setPen(QColor("#0d9488" if not self.wb.is_dark else "#5eead4"))
+            p.drawText(QRectF(sx - 28, sy - 26, 56, 15), Qt.AlignCenter, "新起点")
+
+        # Snap badge & path distance pill
         snap = im.active_snap
         if snap is not None and im.getSnapEnabled():
             sx, sy = cs.worldToScreen(*snap.world_pos)
@@ -901,6 +955,7 @@ class DrawingViewWorkbench(QWidget):
         self.flag_agv: bool = True
         self.show_dot_grid: bool = True
         self._last_cursor_world: Optional[Tuple[float, float]] = None
+        self._last_cursor_screen: Optional[Tuple[float, float]] = None
         self._is_shutdown = False
         self._color_edit_backup: Optional[Tuple[str, Dict[str, StyleData]]] = None
         self._opacity_drag_backup: Optional[Dict[str, StyleData]] = None
@@ -920,13 +975,14 @@ class DrawingViewWorkbench(QWidget):
         self._is_blank_scene: bool = bool(blank)
         self._suppress_refresh: bool = False
 
-        # Single real Vispy editor widget & document
+        # Single real Vispy editor widget & document (disable floating coordLabel; footer status bar already shows X/Y)
         self.drawingWidget = InteractiveDrawingWidget(
             self,
             scale_factor=1.0 / _PX_PER_METER,
             origin_offset=(-1.5, 16.5),
             grid_size=200.0,
             grid_spacing=1.0,
+            show_coord_label=False,
         )
         self.document: DrawingDocument = self.drawingWidget.canvas.document if self.drawingWidget.canvas else DrawingDocument()
         self._base_default_style: StyleData = self.drawingWidget.getDefaultStyle()
@@ -1245,6 +1301,21 @@ class DrawingViewWorkbench(QWidget):
         self.connLabel.setWordWrap(True)
         pl.addWidget(self.connLabel)
 
+        self.pathDirRow = QWidget(self.propsSection)
+        pd_lay = QHBoxLayout(self.pathDirRow)
+        pd_lay.setContentsMargins(0, 0, 0, 0)
+        pd_lay.setSpacing(6)
+        pd_lbl = CaptionLabel("方向", self.pathDirRow)
+        pd_lbl.setFixedWidth(28)
+        self.pathDirCombo = QComboBox(self.pathDirRow)
+        for dkey in PATH_DIRECTIONS:
+            self.pathDirCombo.addItem(PATH_DIRECTION_LABELS[dkey], dkey)
+        self.pathDirCombo.setMinimumHeight(28)
+        pd_lay.addWidget(pd_lbl)
+        pd_lay.addWidget(self.pathDirCombo, 1)
+        self.pathDirRow.hide()
+        pl.addWidget(self.pathDirRow)
+
         self.styleGroup = QWidget(self.propsSection)
         stl = QVBoxLayout(self.styleGroup)
         stl.setContentsMargins(0, 2, 0, 0)
@@ -1368,6 +1439,7 @@ class DrawingViewWorkbench(QWidget):
         )
         self.loadBasemapBtn.clicked.connect(self.load_demo_basemap_only)
         self.nameEdit.editingFinished.connect(self._on_name_edited)
+        self.pathDirCombo.currentIndexChanged.connect(self._on_path_direction_changed)
         self.unitCombo.currentTextChanged.connect(self._on_unit_changed)
         self.engSwitch.checkedChanged.connect(self._on_eng_toggled)
         self.agvSwitch.checkedChanged.connect(self._on_agv_toggled)
@@ -1407,6 +1479,7 @@ class DrawingViewWorkbench(QWidget):
         dw.mouseMoved.connect(self._on_mouse_moved) if hasattr(dw, "mouseMoved") else None
         if dw.canvas is not None:
             dw.canvas.mouseMoved.connect(self._on_canvas_mouse_moved)
+            dw.canvas.cameraChanged.connect(self._on_camera_changed)
             dw.canvas.interaction_manager.setPopoverCloser(self._close_popover_if_open)
             dw.canvas.interaction_manager.setPrimitiveInitializer(self._initialize_created_primitive)
             dw.canvas.interaction_manager.snapChanged.connect(lambda _s: self.overlay.update())
@@ -2074,6 +2147,21 @@ class DrawingViewWorkbench(QWidget):
         self.refresh_ui()
         self.overlay.update()
 
+    def _on_path_direction_changed(self, _index: int = -1):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if len(ids) != 1 or self.drawingWidget.canvas is None:
+            return
+        pid = ids[0]
+        direction = self.pathDirCombo.currentData()
+        if not direction:
+            return
+        try:
+            self.drawingWidget.setPathDirection(pid, str(direction))
+        except ValueError as exc:
+            self.show_toast(str(exc))
+        self.refresh_ui()
+        self.overlay.update()
+
     def _on_geom_edited(self, key: str, value: float):
         ids = self.drawingWidget.getSelectedPrimitives()
         if len(ids) != 1 or self.drawingWidget.canvas is None:
@@ -2731,15 +2819,23 @@ class DrawingViewWorkbench(QWidget):
                 sw_pad = max(6.0, float(st.lineWidth))
                 for pt in pts:
                     _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                pdir = get_path_direction(doc, ent.id) or PATH_DIRECTION_FORWARD
+                marker_attrs = ""
+                if pdir == PATH_DIRECTION_REVERSE:
+                    marker_attrs = ' marker-start="url(#arrow-start)"'
+                elif pdir == PATH_DIRECTION_BIDIRECTIONAL:
+                    marker_attrs = ' marker-start="url(#arrow-start)" marker-end="url(#arrow)"'
+                else:
+                    marker_attrs = ' marker-end="url(#arrow)"'
                 if len(pts) == 2:
                     body.append(
                         f'<line x1="{sx(pts[0][0]):.2f}" y1="{sy(pts[0][1]):.2f}" x2="{sx(pts[1][0]):.2f}" y2="{sy(pts[1][1]):.2f}" '
-                        f'{self._svg_stroke_attrs(st, is_line=True)} marker-end="url(#arrow)"/>'
+                        f'{self._svg_stroke_attrs(st, is_line=True)}{marker_attrs}/>'
                     )
                 else:
                     pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in pts)
                     body.append(
-                        f'<polyline points="{pstr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)} marker-end="url(#arrow)"/>'
+                        f'<polyline points="{pstr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)}{marker_attrs}/>'
                     )
             elif isinstance(d, LineData) and len(d.points) >= 2:
                 pts = np.asarray(d.points, dtype=float)
@@ -2808,8 +2904,12 @@ class DrawingViewWorkbench(QWidget):
 
         parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.2f} {vy:.2f} {vw:.2f} {vh:.2f}" width="{vw:.0f}" height="{vh:.0f}">',
-            '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
-            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker></defs>',
+            '<defs>'
+            '<marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
+            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker>'
+            '<marker id="arrow-start" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">'
+            '<path d="M8,1 L2,4 L8,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker>'
+            '</defs>',
             f'<rect x="{vx:.2f}" y="{vy:.2f}" width="{vw:.2f}" height="{vh:.2f}" fill="#f8fafc"/>',
         ]
         parts.extend(body)
@@ -2857,13 +2957,37 @@ class DrawingViewWorkbench(QWidget):
         self.refresh_ui()
         self.overlay.update()
 
-    def _on_canvas_mouse_moved(self, _screen, world):
+    def _update_zoom_label(self):
+        cv = self.drawingWidget.canvas
+        if cv is not None and cv.view is not None and hasattr(cv.view.camera, "rect"):
+            base_w = max(1e-3, float(getattr(self, "_fit_rect_width", 25.0)))
+            pct = int(round((base_w / max(1e-3, float(cv.view.camera.rect.width))) * 100))
+            txt = f"{pct}%"
+            if self.zoomLabelBtn.text() != txt:
+                self.zoomLabelBtn.setText(txt)
+
+    def _on_camera_changed(self):
+        if self._is_shutdown:
+            return
+        self._update_zoom_label()
+        cv = self.drawingWidget.canvas
+        if cv is not None and self._last_cursor_screen is not None and cv.coordinate_system.is_transform_valid():
+            wx, wy = cv.coordinate_system.screenToWorld(self._last_cursor_screen[0], self._last_cursor_screen[1])
+            self._last_cursor_world = (float(wx), float(wy))
+            dx = convert_length(wx, self.document.unit, self.display_unit)
+            dy = convert_length(wy, self.document.unit, self.display_unit)
+            self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
+        self.overlay.update()
+
+    def _on_canvas_mouse_moved(self, screen, world):
+        if screen is not None and len(screen) >= 2:
+            self._last_cursor_screen = (float(screen[0]), float(screen[1]))
         wx, wy = float(world[0]), float(world[1])
         self._last_cursor_world = (wx, wy)
         dx = convert_length(wx, self.document.unit, self.display_unit)
         dy = convert_length(wy, self.document.unit, self.display_unit)
         self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
-        # Skip full overlay repaint during idle mouse hover (snapChanged already repaints overlay)
+        # Skip full overlay repaint during idle mouse hover (snapChanged & cameraChanged already repaint overlay)
         cv = self.drawingWidget.canvas
         if cv is not None:
             im = cv.interaction_manager
@@ -2892,11 +3016,11 @@ class DrawingViewWorkbench(QWidget):
 
     def show_toast(self, message: str):
         self.noticeLabel.setText(message)
-        self.noticeLabel.adjustSize()
-        self.noticeLabel.setFixedHeight(32)
-        self.noticeLabel.setFixedWidth(max(180, self.noticeLabel.sizeHint().width() + 8))
-        self._position_overlays()
+        max_w = max(180, self.canvasStage.width() - 40) if self.canvasStage.width() > 0 else 640
+        target_w = min(max_w, max(180, self.noticeLabel.fontMetrics().horizontalAdvance(message) + 36))
+        self.noticeLabel.setFixedSize(target_w, 32)
         self.noticeLabel.show()
+        self._position_overlays()
         self.noticeLabel.raise_()
         self._notice_timer.start(2200)
 
@@ -2918,7 +3042,13 @@ class DrawingViewWorkbench(QWidget):
         self.zoomBar.move(max(12, cw - self.zoomBar.width() - 18), max(12, ch - self.zoomBar.height() - 16))
         self.zoomBar.raise_()
         if self.noticeLabel.isVisible():
-            self.noticeLabel.move(max(12, (cw - self.noticeLabel.width()) // 2), max(12, ch - self.noticeLabel.height() - 22))
+            nx = max(12, (cw - self.noticeLabel.width()) // 2)
+            ny = max(12, ch - self.noticeLabel.height() - 22)
+            nrect = QRectF(nx, ny, self.noticeLabel.width(), self.noticeLabel.height())
+            zrect = QRectF(self.zoomBar.geometry()).adjusted(-10, -6, 10, 6)
+            if nrect.intersects(zrect):
+                ny = max(12, self.zoomBar.y() - self.noticeLabel.height() - 10)
+            self.noticeLabel.move(nx, ny)
             self.noticeLabel.raise_()
 
     def event(self, event):
@@ -2980,10 +3110,7 @@ class DrawingViewWorkbench(QWidget):
         self.modeStatusLabel.setText(next((lbl for tid, lbl, _, _, _ in _TOOL_SPECS if tid == tool), tool))
         self.hintStatusLabel.setText(_TOOL_HINTS.get(tool, ""))
 
-        if cv is not None and cv.view is not None:
-            base_w = max(1e-3, float(getattr(self, "_fit_rect_width", 25.0)))
-            pct = int(round((base_w / max(1e-3, cv.view.camera.rect.width)) * 100))
-            self.zoomLabelBtn.setText(f"{pct}%")
+        self._update_zoom_label()
 
         # Contextual properties
         sel_ids = self.drawingWidget.getSelectedPrimitives()
@@ -2995,6 +3122,7 @@ class DrawingViewWorkbench(QWidget):
             self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
+            self.pathDirRow.hide()
             self.styleGroup.hide()
         elif len(sel_ids) > 1:
             prims = [cv.getPrimitive(pid) for pid in sel_ids if cv.getPrimitive(pid) is not None]
@@ -3004,6 +3132,7 @@ class DrawingViewWorkbench(QWidget):
             self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
+            self.pathDirRow.hide()
             self.styleGroup.show()
             sc = summary.get("strokeColor")
             self.strokeSwatch.setColorState(sc if sc not in (None, MIXED_VALUE) else (0.5, 0.5, 0.5, 1.0), mixed=(sc is MIXED_VALUE), dark=self.is_dark)
@@ -3067,18 +3196,35 @@ class DrawingViewWorkbench(QWidget):
                         sp.setValue(dv)
                         sp.blockSignals(False)
                     self.connLabel.hide()
+                    self.pathDirRow.hide()
                 elif ent.kind == "path":
                     self.geomGroup.hide()
+                    pdir = get_path_direction(cv.document, ent.id) or PATH_DIRECTION_FORWARD
+                    dir_lbl = PATH_DIRECTION_LABELS.get(pdir, pdir)
+                    arrow_sym = {"forward": "→", "reverse": "←", "bidirectional": "↔"}.get(pdir, "→")
                     rel = cv.document.relations.get(f"rel:{ent.id}")
                     if rel is not None:
                         src = cv.document.entities.get(rel.source_id)
                         dst = cv.document.entities.get(rel.target_id or "")
                         lm = float(rel.metadata.get("lengthM", 0.0))
-                        self.connLabel.setText(f"起点 {src.data.name if src else rel.source_id} → 终点 {dst.data.name if dst else rel.target_id}\n长度 {format_length(lm, 'm', self.display_unit)}")
+                        self.connLabel.setText(
+                            f"起点 {src.data.name if src else rel.source_id} {arrow_sym} 终点 {dst.data.name if dst else rel.target_id}\n"
+                            f"方向 {dir_lbl} · 长度 {format_length(lm, 'm', self.display_unit)}"
+                        )
                         self.connLabel.show()
+                    else:
+                        self.connLabel.hide()
+                    didx = self.pathDirCombo.findData(pdir)
+                    if didx >= 0:
+                        self.pathDirCombo.blockSignals(True)
+                        self.pathDirCombo.setCurrentIndex(didx)
+                        self.pathDirCombo.blockSignals(False)
+                    self.pathDirCombo.setEnabled(not d.locked and (lyr is None or not lyr.locked))
+                    self.pathDirRow.show()
                 else:
                     self.geomGroup.hide()
                     self.connLabel.hide()
+                    self.pathDirRow.hide()
 
         # Layer rows
         has_demo_bm = cv is not None and "bm_walls" in cv.document.entities
@@ -3112,7 +3258,11 @@ class DrawingViewWorkbench(QWidget):
                     flags.append("锁定")
                 suffix = f" ({'/'.join(flags)})" if flags else ""
                 kind_lbl = _entity_badge_label(ent)
-                it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{suffix}")
+                dir_suffix = ""
+                if ent.kind == "path":
+                    pdir = get_path_direction(cv.document, ent.id) or PATH_DIRECTION_FORWARD
+                    dir_suffix = f" · {PATH_DIRECTION_LABELS.get(pdir, pdir)}"
+                it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{dir_suffix}{suffix}")
                 it.setData(Qt.UserRole, ent.id)
                 self.objectList.addItem(it)
                 if ent.id in sel_ids:

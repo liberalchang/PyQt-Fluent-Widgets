@@ -48,7 +48,7 @@ class InteractiveDrawingWidget(QWidget):
     constraintConflict = Signal(object)             # 约束/业务冲突 (ConstraintResult)
     deleteBlocked = Signal(object)                  # 删除被引用阻止 (List[ValidationIssue])
     
-    def __init__(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0):
+    def __init__(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label: bool = True):
         """初始化交互式绘图Widget
         
         Args:
@@ -57,8 +57,10 @@ class InteractiveDrawingWidget(QWidget):
             origin_offset: 原点世界坐标值
             grid_size: 网格大小
             grid_spacing: 网格间距
+            show_coord_label: 是否显示画布右下角浮动坐标标签（工作台等已有状态栏的宿主可设为 False）
         """
         super().__init__(parent)
+        self._coord_label_enabled: bool = bool(show_coord_label)
         
         if not VISPY_AVAILABLE:
             self._init_fallback_ui()
@@ -204,9 +206,19 @@ class InteractiveDrawingWidget(QWidget):
         if self.canvas:
             self.canvas.set_theme(is_dark)
             
+    def setCoordLabelVisible(self, visible: bool) -> None:
+        """启用或禁用右下角浮动坐标标签。"""
+        self._coord_label_enabled = bool(visible)
+        if hasattr(self, 'coordLabel') and not self._coord_label_enabled:
+            self.coordLabel.hide()
+
+    def isCoordLabelVisible(self) -> bool:
+        """返回右下角浮动坐标标签是否启用。"""
+        return bool(getattr(self, '_coord_label_enabled', False))
+
     def _onMouseMoved(self, screen_pos, world_pos):
         """鼠标移动处理"""
-        if not hasattr(self, 'coordLabel'):
+        if not hasattr(self, 'coordLabel') or not getattr(self, '_coord_label_enabled', True):
             return
             
         # 格式化显示: 【(base_x, base_y):(world_x, world_y)】
@@ -229,7 +241,7 @@ class InteractiveDrawingWidget(QWidget):
         
     def _updateLabelPosition(self):
         """更新标签位置到右下角"""
-        if hasattr(self, 'coordLabel') and self.coordLabel.isVisible():
+        if hasattr(self, 'coordLabel') and getattr(self, '_coord_label_enabled', True) and self.coordLabel.isVisible():
             m = 10  # 边距
             x = self.width() - self.coordLabel.width() - m
             y = self.height() - self.coordLabel.height() - m
@@ -487,6 +499,12 @@ class InteractiveDrawingWidget(QWidget):
 
     def addPath(self, start_station_id: str, end_station_id: str, path_id: str = None, layer_id: str = "paths", direction: str = "forward", persistent_fixed_length_m: float = None) -> str:
         return self.canvas.addPath(start_station_id, end_station_id, path_id=path_id, layer_id=layer_id, direction=direction, persistent_fixed_length_m=persistent_fixed_length_m) if self.canvas else ""
+
+    def getPathDirection(self, path_id: str) -> Optional[str]:
+        return self.canvas.getPathDirection(path_id) if self.canvas else None
+
+    def setPathDirection(self, path_id: str, direction: str) -> bool:
+        return self.canvas.setPathDirection(path_id, direction) if self.canvas else False
 
     def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
         return self.canvas.createRectangleWithSize(pos, width_text, height_text, default_unit=default_unit, layer_id=layer_id) if self.canvas else ""

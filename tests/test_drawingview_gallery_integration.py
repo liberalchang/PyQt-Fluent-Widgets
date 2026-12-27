@@ -194,3 +194,64 @@ class TestDrawingGalleryIntegration(unittest.TestCase):
             swb.close()
             swb.deleteLater()
             self.app.processEvents()
+
+    def test_gallery_wheel_sync_no_coord_overlap_and_blank_auto_station_path(self):
+        from PySide6.QtCore import QPointF
+        from PySide6.QtGui import QWheelEvent
+        from examples.liber_gallery.gallery_window import LiberGalleryWindow
+
+        # 1. Demo workbench in Gallery: real QWheelEvent immediately syncs overlay & zoomLabelBtn, coordLabel stays hidden
+        paints = []
+        orig_paint = self.wb.overlay.paintEvent
+
+        def _count_paint(ev):
+            paints.append(self.wb.zoomLabelBtn.text())
+            return orig_paint(ev)
+
+        self.wb.overlay.paintEvent = _count_paint
+        paints.clear()
+        z0 = self.wb.zoomLabelBtn.text()
+        pt = self.screen_point(10.0, 7.0)
+        pos = QPointF(pt)
+        gpos = self.native.mapToGlobal(pos)
+        for _ in range(4):
+            ev = QWheelEvent(pos, gpos, QPoint(0, 0), QPoint(0, 120), Qt.NoButton, Qt.NoModifier, Qt.NoScrollPhase, False)
+            QApplication.sendEvent(self.native, ev)
+        QTest.qWait(60)
+        self.assertGreaterEqual(len(paints), 1)
+        self.assertNotEqual(self.wb.zoomLabelBtn.text(), z0)
+        self.assertFalse(self.editor.coordLabel.isVisible())
+
+        # 2. Blank Gallery workbench: click two empty points in path tool -> 2 stations + 1 path, change direction
+        win = LiberGalleryWindow(initialEntryId="vispy-2d-3d-drawing/drawing-view-workbench-blank", cacheMode="none")
+        try:
+            win.resize(1280, 800)
+            win.show()
+            QTest.qWait(200)
+            wb = win.currentPreview().wb
+            cv = wb.drawingWidget.canvas
+            nw = cv.native_widget
+            cs = cv.coordinate_system
+            wb.set_tool("path")
+            p1 = QPoint(*[round(v) for v in cs.worldToScreen(5.0, 6.0)])
+            p2 = QPoint(*[round(v) for v in cs.worldToScreen(11.0, 6.0)])
+            QTest.mouseClick(nw, Qt.LeftButton, Qt.NoModifier, p1)
+            QTest.mouseClick(nw, Qt.LeftButton, Qt.NoModifier, p2)
+            QTest.qWait(60)
+            sts = [e for e in cv.document.entities.values() if e.kind == "station"]
+            paths = [e for e in cv.document.entities.values() if e.kind == "path"]
+            self.assertEqual(len(sts), 2)
+            self.assertEqual(len(paths), 1)
+            self.assertEqual(len(cv.document.relations), 1)
+            self.assertTrue(wb.pathDirRow.isVisible())
+            wb.pathDirCombo.setCurrentIndex(wb.pathDirCombo.findData("bidirectional"))
+            QTest.qWait(30)
+            self.assertEqual(wb.drawingWidget.getPathDirection(paths[0].id), "bidirectional")
+            self.assertTrue(wb.undo())
+            self.assertEqual(wb.drawingWidget.getPathDirection(paths[0].id), "forward")
+            self.assertTrue(wb.undo())
+            self.assertEqual(len(cv.document.entities), 0)
+        finally:
+            win.close()
+            win.deleteLater()
+            self.app.processEvents()

@@ -120,6 +120,8 @@ class InteractionManager(QObject):
         self._world_unit = "m"
         self._on_close_popover: Optional[Callable[[], bool]] = None
         self._primitive_initializer: Optional[Callable[[PrimitiveData], None]] = None
+        self._path_auto_commit_handler: Optional[Callable[..., dict]] = None
+        self._auto_station_on_path: bool = True
 
         self._gesture_id = 0
         self._resetState()
@@ -212,6 +214,17 @@ class InteractionManager(QObject):
     def setPrimitiveInitializer(self, fn: Optional[Callable[[PrimitiveData], None]]) -> None:
         """Optional hook run on newly created PrimitiveData before committing."""
         self._primitive_initializer = fn
+
+    def setPathAutoCommitHandler(self, fn: Optional[Callable[..., dict]]) -> None:
+        """Synchronous handler used when DRAW_PATH auto-creates one or both endpoint stations."""
+        self._path_auto_commit_handler = fn
+
+    def setAutoStationOnPath(self, enabled: bool) -> None:
+        """Enable/disable automatically creating stations when clicking empty space in DRAW_PATH."""
+        self._auto_station_on_path = bool(enabled)
+
+    def getAutoStationOnPath(self) -> bool:
+        return bool(self._auto_station_on_path)
 
     def _emit_primitive_created(self, data: PrimitiveData) -> None:
         if self._primitive_initializer is not None:
@@ -519,7 +532,7 @@ class InteractionManager(QObject):
 
         if self._current_mode == InteractionMode.DRAW_PATH:
             excl = (self._path_start_station_id,) if self._path_start_station_id else ()
-            if self._path_start_station_id and self._points and self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
+            if self._points and self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
                 try:
                     target = self._polar_target(self._points[0])
                     if target is not None:
@@ -529,8 +542,21 @@ class InteractionManager(QObject):
                 except ValueError:
                     pass
             cand = self.querySnaps(world_x, world_y, exclude_ids=excl)
-            if cand is not None:
+            raw_pos = cand.world_pos if cand is not None else (float(world_x), float(world_y))
+            if self._points and (self._fixed_length_mm is not None or self._fixed_angle_deg is not None):
+                if cand is not None and cand.source == "station":
+                    self._current_pos = cand.world_pos
+                else:
+                    constrained = self._constrain_path_endpoint(self._points[0], raw_pos)
+                    if constrained is not None:
+                        self._current_pos = constrained
+                    else:
+                        self._current_pos = raw_pos
+            elif cand is not None:
                 self._current_pos = cand.world_pos
+            elif self._ortho_enabled and self._points:
+                from .engineering import apply_ortho_constraint
+                self._current_pos = apply_ortho_constraint(self._points[0], (world_x, world_y))
             return {"handled": True, "preview": True}
 
         if self._current_mode in (
@@ -763,80 +789,198 @@ class InteractionManager(QObject):
                 "type": "path",
                 "points": [self._points[0], self._current_pos],
                 "start_station_id": self._path_start_station_id,
+                "start_is_auto": self._path_start_station_id is None,
                 "snap": self._active_snap,
             }
         return None
 
     # ==================== 内部绘制完成 ====================
 
-    def _handlePathPress(self, world_x: float, world_y: float) -> dict:
-        """路径工具：优先捕捉合法站点，结合定长/定角约束校验后提交路径请求。"""
+    def _constrain_path_endpoint(
+        self,
+        origin: Tuple[float, float],
+        raw_end: Tuple[float, float],
+    ) -> Optional[Tuple[float, float]]:
+        """Apply single-axis path constraint (length-only or angle-only) to a free endpoint."""
+        from .engineering import apply_ortho_constraint, convert_length
+
+        ox, oy = float(origin[0]), float(origin[1])
+        ex, ey = float(raw_end[0]), float(raw_end[1])
+        if self._ortho_enabled and self._fixed_angle_deg is None:
+            ex, ey = apply_ortho_constraint(origin, (ex, ey))
+
+        if self._fixed_length_mm is not None and self._fixed_angle_deg is None:
+            fixed_len_w = convert_length(self._fixed_length_mm, "mm", self._world_unit)
+            if not math.isfinite(fixed_len_w) or fixed_len_w <= 0:
+                return None
+            dx, dy = ex - ox, ey - oy
+            dist = math.hypot(dx, dy)
+            if dist < 1e-6:
+                return None
+            return (ox + (dx / dist) * fixed_len_w, oy + (dy / dist) * fixed_len_w)
+
+        if self._fixed_angle_deg is not None and self._fixed_length_mm is None:
+            if not math.isfinite(self._fixed_angle_deg):
+                return None
+            rad = math.radians(self._fixed_angle_deg)
+            ux, uy = math.cos(rad), math.sin(rad)
+            proj = (ex - ox) * ux + (ey - oy) * uy
+            if proj <= 1e-4:
+                return None
+            return (ox + ux * proj, oy + uy * proj)
+
+        return (ex, ey)
+
+    def _evaluate_path_constraints(
+        self,
+        start_id: Optional[str],
+        start_pos: Tuple[float, float],
+        end_id: Optional[str],
+        end_pos: Tuple[float, float],
+        fixed_len_m: Optional[float],
+    ):
+        """Run all registered ConstraintProviders for existing or auto-station paths."""
         from .extensions import ConstraintResult
-        from .engineering import convert_length
+
+        if self.extension_registry is None or self.document is None:
+            return None
+        all_issues = []
+        payload = {
+            "start_station_id": start_id,
+            "end_station_id": end_id,
+            "origin": start_pos,
+            "point": end_pos,
+            "fixed_length_m": fixed_len_m,
+            "fixed_angle_deg": self._fixed_angle_deg,
+        }
+        for cp in self.extension_registry.constraints:
+            cres = cp.evaluate(self.document, payload)
+            if not cres.ok:
+                all_issues.extend(cres.issues)
+        if all_issues:
+            return ConstraintResult(ok=False, issues=all_issues)
+        return None
+
+    def _handlePathPress(self, world_x: float, world_y: float) -> dict:
+        """路径工具：优先捕捉合法站点；未命中站点时按需自动创建起点/终点站（原子撤销 + 完整约束校验）。"""
+        from .engineering import apply_ortho_constraint, convert_length
 
         excl = (self._path_start_station_id,) if self._path_start_station_id else ()
         cand = self.querySnaps(world_x, world_y, exclude_ids=excl)
 
-        if self._path_start_station_id is None:
-            if cand is None or cand.source != "station" or not cand.target_entity_id:
+        # 第一击：确定起点（优先吸附已有站点，否则记录草稿坐标等待终点点击后原子建站）
+        if not self._points:
+            if cand is not None and cand.source == "station" and cand.target_entity_id:
+                self._path_start_station_id = cand.target_entity_id
+                self._points = [cand.world_pos]
+                self._current_pos = cand.world_pos
+                self._begin_gesture("draw_multi")
+                self.interactionStateChanged.emit({"path_start": cand.target_entity_id, "snap": cand})
+                return {"handled": True, "action": "path_start", "start_station_id": cand.target_entity_id, "snap": cand}
+            if not self._auto_station_on_path:
                 return {"handled": False, "error": "请先点击合法站点作为路径起点"}
-            self._path_start_station_id = cand.target_entity_id
-            self._points = [cand.world_pos]
-            self._current_pos = cand.world_pos
+            start_pos = cand.world_pos if cand is not None else (float(world_x), float(world_y))
+            self._path_start_station_id = None
+            self._points = [start_pos]
+            self._current_pos = start_pos
             self._begin_gesture("draw_multi")
-            self.interactionStateChanged.emit({"path_start": cand.target_entity_id, "snap": cand})
-            return {"handled": True, "action": "path_start", "start_station_id": cand.target_entity_id, "snap": cand}
+            self.interactionStateChanged.emit({"path_start": None, "path_start_auto": True, "start_pos": start_pos, "snap": cand})
+            return {"handled": True, "action": "path_start", "start_station_id": None, "start_is_auto": True, "start_pos": start_pos, "snap": cand}
 
-        # 已选起点：若已设置定长+定角，先按极坐标求候选终点再核查站点捕捉
+        # 第二击：确定终点（优先站点吸附与定长/定角约束，未命中站点且允许时自动建站）
+        start_id = self._path_start_station_id
+        start_pos = self._points[0]
         fixed_len_m = (
             convert_length(self._fixed_length_mm, "mm", self._world_unit)
             if self._fixed_length_mm is not None
             else None
         )
         end_station_id: Optional[str] = None
+        end_pos: Optional[Tuple[float, float]] = None
+
         if cand is not None and cand.source == "station" and cand.target_entity_id:
+            # 显式点击/吸附已有站点：必须对该站点执行完整定长/定角/重复校验
             end_station_id = cand.target_entity_id
+            end_pos = cand.world_pos
+            self._current_pos = end_pos
         elif self._fixed_length_mm is not None and self._fixed_angle_deg is not None:
-            target = self._polar_target(self._points[0])
+            target = self._polar_target(start_pos)
             if target is not None:
                 c2 = self.querySnaps(target[0], target[1], exclude_ids=excl)
                 if c2 is not None and c2.source == "station" and c2.target_entity_id:
                     cand = c2
                     end_station_id = c2.target_entity_id
+                    end_pos = c2.world_pos
+                    self._current_pos = end_pos
+                elif self._auto_station_on_path:
+                    end_pos = (float(target[0]), float(target[1]))
+                    self._current_pos = end_pos
+        elif self._auto_station_on_path:
+            raw_end = cand.world_pos if cand is not None else (float(world_x), float(world_y))
+            if self._fixed_length_mm is not None or self._fixed_angle_deg is not None:
+                constrained = self._constrain_path_endpoint(start_pos, raw_end)
+                if constrained is None:
+                    msg = (
+                        "点击方向与指定角度相反或重合，请沿指定角度方向选点"
+                        if self._fixed_angle_deg is not None
+                        else "无法按指定长度确定终点位置，请重新选点"
+                    )
+                    return {"handled": False, "error": msg}
+                c2 = self.querySnaps(constrained[0], constrained[1], exclude_ids=excl)
+                if c2 is not None and c2.source == "station" and c2.target_entity_id:
+                    cand = c2
+                    end_station_id = c2.target_entity_id
+                    end_pos = c2.world_pos
+                else:
+                    end_pos = (float(constrained[0]), float(constrained[1]))
+                self._current_pos = end_pos
+            else:
+                if self._ortho_enabled:
+                    raw_end = apply_ortho_constraint(start_pos, raw_end)
+                end_pos = (float(raw_end[0]), float(raw_end[1]))
 
-        if not end_station_id:
+        if not end_station_id and end_pos is None:
             return {"handled": False, "error": "未捕捉到合法终点站点"}
 
-        # 调用全部注册的 ConstraintProvider 进行校验
-        if self.extension_registry is not None and self.document is not None:
-            all_issues = []
-            for cp in self.extension_registry.constraints:
-                cres = cp.evaluate(
-                    self.document,
-                    {
-                        "start_station_id": self._path_start_station_id,
-                        "end_station_id": end_station_id,
-                        "origin": self._points[0],
-                        "point": cand.world_pos if cand else (world_x, world_y),
-                        "fixed_length_m": fixed_len_m,
-                        "fixed_angle_deg": self._fixed_angle_deg,
-                    },
-                )
-                if not cres.ok:
-                    all_issues.extend(cres.issues)
-            if all_issues:
-                conflict = ConstraintResult(ok=False, issues=all_issues)
-                self.constraintConflict.emit(conflict)
-                return {"handled": True, "created": False, "conflict": conflict}
+        resolved_end_pos = end_pos if end_pos is not None else (float(world_x), float(world_y))
 
-        start_id = self._path_start_station_id
-        self._resetState()
-        self.pathRequested.emit(start_id, end_id := end_station_id, fixed_len_m)
-        return {"handled": True, "created": True, "type": "path", "start_station_id": start_id, "end_station_id": end_id}
+        # 重合校验（避免 0 长路径或孤立站）
+        if (start_id is None or end_station_id is None) and math.hypot(resolved_end_pos[0] - start_pos[0], resolved_end_pos[1] - start_pos[1]) < 1e-4:
+            return {"handled": False, "error": "起点和终点位置重合，无法创建路径"}
+
+        # 统一执行全部注册的 ConstraintProvider 校验（两端已有站与任意端自动建站一致！）
+        conflict = self._evaluate_path_constraints(start_id, start_pos, end_station_id, resolved_end_pos, fixed_len_m)
+        if conflict is not None:
+            self.constraintConflict.emit(conflict)
+            return {"handled": True, "created": False, "conflict": conflict}
+
+        # 两个端点均为已有站点：保留既有 pathRequested 信号路径
+        if start_id is not None and end_station_id is not None:
+            self._resetState()
+            self.pathRequested.emit(start_id, end_id := end_station_id, fixed_len_m)
+            return {"handled": True, "created": True, "type": "path", "start_station_id": start_id, "end_station_id": end_id}
+
+        # 至少一端需要自动建站：经同步原子提交处理器写入
+        if self._path_auto_commit_handler is not None:
+            res = self._path_auto_commit_handler(start_id, start_pos, end_station_id, resolved_end_pos, fixed_len_m)
+            if res.get("created"):
+                self._resetState()
+                return {
+                    "handled": True,
+                    "created": True,
+                    "type": "path",
+                    "path_id": res.get("path_id"),
+                    "start_station_id": res.get("start_station_id"),
+                    "end_station_id": res.get("end_station_id"),
+                    "auto_created_station_ids": res.get("auto_created_station_ids", []),
+                }
+            return {"handled": True, "created": False, "error": res.get("error")}
+
+        return {"handled": False, "error": "未配置自动建站提交处理器"}
 
     def confirmPathWithConstraint(self, override_length_m: Optional[float] = None) -> dict:
         """在当前路径起点与已输入定长/定角条件下确认终点（支持 §7.3 键盘 Enter 确认）。"""
-        if self._current_mode != InteractionMode.DRAW_PATH or not self._path_start_station_id or not self._points:
+        if self._current_mode != InteractionMode.DRAW_PATH or not self._points:
             return {"handled": False}
         orig_len = self._fixed_length_mm
         if override_length_m is not None:
@@ -845,7 +989,6 @@ class InteractionManager(QObject):
             target = self._polar_target(self._points[0]) if self._fixed_length_mm is not None and self._fixed_angle_deg is not None else self._current_pos
             if target is None:
                 return {"handled": False, "error": "缺少目标位置或定长/定角参数"}
-            sx, sy = self.coordinate_system.worldToScreen(target[0], target[1])
             return self._handlePathPress(target[0], target[1])
         finally:
             self._fixed_length_mm = orig_len
