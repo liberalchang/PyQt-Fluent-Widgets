@@ -199,6 +199,176 @@ def add_station(
     return station_id
 
 
+def next_station_name(doc: DrawingDocument, prefix: str = "S", extra_used: Optional[Sequence[str]] = None) -> str:
+    """Return the smallest collision-free readable station name (e.g. S1, S2, ...)."""
+    existing = {ent.data.name for ent in doc.entities.values() if getattr(ent.data, "name", None)}
+    if extra_used:
+        existing.update(extra_used)
+    idx = 1
+    while f"{prefix}{idx}" in existing:
+        idx += 1
+    return f"{prefix}{idx}"
+
+
+def add_path_with_auto_stations(
+    doc: DrawingDocument,
+    start_station_id: Optional[str] = None,
+    start_pos: Optional[Tuple[float, float]] = None,
+    end_station_id: Optional[str] = None,
+    end_pos: Optional[Tuple[float, float]] = None,
+    path_id: Optional[str] = None,
+    station_layer_id: str = "stations",
+    path_layer_id: str = "paths",
+    direction: str = "forward",
+    persistent_fixed_length_m: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Create a path and any missing endpoint station(s) in ONE atomic undoable operation.
+
+    Pre-existing stations are preserved on undo; only stations auto-created by this
+    operation are removed together with the path and its relation.
+    """
+    auto_stations: List[Tuple[str, EntityRecord]] = []
+    used_names: List[str] = []
+
+    if start_station_id is not None:
+        if start_station_id not in doc.entities:
+            raise ValueError("起点站不存在")
+        sa_data = doc.entities[start_station_id].data
+        a_xy = (float(sa_data.x), float(sa_data.y))
+        a_name = sa_data.name
+        sid = start_station_id
+    else:
+        if start_pos is None or len(start_pos) != 2 or not all(math.isfinite(float(c)) for c in start_pos):
+            raise ValueError("自动创建起点站需要有效坐标")
+        sid = f"st_{uuid.uuid4().hex[:6]}"
+        while sid in doc.entities:
+            sid = f"st_{uuid.uuid4().hex[:6]}"
+        a_name = next_station_name(doc, extra_used=used_names)
+        used_names.append(a_name)
+        a_xy = (float(start_pos[0]), float(start_pos[1]))
+        pd_a = PointData(
+            id=sid,
+            name=a_name,
+            x=a_xy[0],
+            y=a_xy[1],
+            radius=0.35,
+            style=StyleData(
+                fillColor=(1.0, 1.0, 1.0, 1.0),
+                borderColor=(0.03, 0.55, 0.51, 1.0),
+                borderWidth=3.0,
+                showBorder=True,
+                pointSize=16.0,
+            ),
+        )
+        auto_stations.append((
+            sid,
+            EntityRecord(id=sid, kind="station", data=clone_primitive_snapshot(pd_a), layer_id=station_layer_id, extensions={"map": {"role": "station", "yawDeg": 0.0, "autoCreated": True}}),
+        ))
+
+    if end_station_id is not None:
+        if end_station_id not in doc.entities:
+            raise ValueError("终点站不存在")
+        sb_data = doc.entities[end_station_id].data
+        b_xy = (float(sb_data.x), float(sb_data.y))
+        b_name = sb_data.name
+        eid = end_station_id
+    else:
+        if end_pos is None or len(end_pos) != 2 or not all(math.isfinite(float(c)) for c in end_pos):
+            raise ValueError("自动创建终点站需要有效坐标")
+        eid = f"st_{uuid.uuid4().hex[:6]}"
+        while eid in doc.entities or eid == sid:
+            eid = f"st_{uuid.uuid4().hex[:6]}"
+        b_name = next_station_name(doc, extra_used=used_names)
+        used_names.append(b_name)
+        b_xy = (float(end_pos[0]), float(end_pos[1]))
+        pd_b = PointData(
+            id=eid,
+            name=b_name,
+            x=b_xy[0],
+            y=b_xy[1],
+            radius=0.35,
+            style=StyleData(
+                fillColor=(1.0, 1.0, 1.0, 1.0),
+                borderColor=(0.03, 0.55, 0.51, 1.0),
+                borderWidth=3.0,
+                showBorder=True,
+                pointSize=16.0,
+            ),
+        )
+        auto_stations.append((
+            eid,
+            EntityRecord(id=eid, kind="station", data=clone_primitive_snapshot(pd_b), layer_id=station_layer_id, extensions={"map": {"role": "station", "yawDeg": 0.0, "autoCreated": True}}),
+        ))
+
+    if sid == eid:
+        raise ValueError("路径起点和终点不能相同")
+    length_m = math.hypot(b_xy[0] - a_xy[0], b_xy[1] - a_xy[1])
+    if length_m < 1e-4:
+        raise ValueError("起点和终点位置重合，无法创建路径")
+
+    if start_station_id is not None and end_station_id is not None:
+        for rel in doc.relations.values():
+            if rel.kind == "path_endpoints" and rel.source_id == sid and rel.target_id == eid:
+                raise ValueError(f"重复路径: {sid} -> {eid}")
+
+    if auto_stations:
+        doc.ensure_layer(station_layer_id, name="站点", zorder=3)
+    doc.ensure_layer(path_layer_id, name="路径", zorder=2)
+
+    pid = path_id or f"path_{uuid.uuid4().hex[:6]}"
+    while pid in doc.entities:
+        pid = f"path_{uuid.uuid4().hex[:6]}"
+    pts = np.array([[a_xy[0], a_xy[1]], [b_xy[0], b_xy[1]]], dtype=np.float64) if np is not None else [[a_xy[0], a_xy[1]], [b_xy[0], b_xy[1]]]
+    ld = LineData(id=pid, name=f"{a_name} → {b_name}", points=pts, style=StyleData(lineColor=(0.05, 0.58, 0.53, 1.0), lineWidth=3.0))
+    rel = RelationRecord(
+        id=f"rel:{pid}",
+        kind="path_endpoints",
+        source_id=sid,
+        target_id=eid,
+        metadata={
+            "pathId": pid,
+            "direction": direction,
+            "lengthM": length_m,
+            "persistentFixedLengthM": persistent_fixed_length_m,
+        },
+    )
+    ext = {"map": {"role": "path", "startId": sid, "endId": eid, "direction": direction, "lengthM": length_m}}
+    auto_ids = [aid for aid, _ in auto_stations]
+    affected = list(dict.fromkeys(([station_layer_id] if auto_stations else []) + [path_layer_id]))
+
+    def _apply(d: DrawingDocument) -> ChangeSet:
+        added_ids: List[str] = []
+        for aid, aent in auto_stations:
+            d._put_entity(aent.clone())
+            added_ids.append(aid)
+        ent = EntityRecord(id=pid, kind="path", data=clone_primitive_snapshot(ld), layer_id=path_layer_id, extensions=copy.deepcopy(ext))
+        d._put_entity(ent)
+        d.relations[rel.id] = rel.clone()
+        added_ids.append(pid)
+        return ChangeSet(revision=d.revision, added=added_ids, affected_layers=list(affected), added_relations=[rel.id])
+
+    def _revert(d: DrawingDocument) -> ChangeSet:
+        removed_ids: List[str] = []
+        removed_p, _ = d._pop_entity(pid)
+        if removed_p:
+            removed_ids.append(pid)
+        d.relations.pop(rel.id, None)
+        for aid, _aent in reversed(auto_stations):
+            rm_a, _ = d._pop_entity(aid)
+            if rm_a:
+                removed_ids.append(aid)
+        return ChangeSet(revision=d.revision, removed=removed_ids, affected_layers=list(affected), removed_relations=[rel.id])
+
+    label = f"创建路径 {a_name}→{b_name}" + (f"（含 {len(auto_ids)} 个自动站点）" if auto_ids else "")
+    doc.commit(EditOperation(label=label, apply_fn=_apply, revert_fn=_revert, target_ids=tuple(auto_ids + [pid])))
+    return {
+        "path_id": pid,
+        "start_station_id": sid,
+        "end_station_id": eid,
+        "auto_created_station_ids": auto_ids,
+    }
+
+
 def add_path(
     doc: DrawingDocument,
     start_station_id: str,

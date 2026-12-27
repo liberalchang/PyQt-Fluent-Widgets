@@ -51,6 +51,7 @@ from .map_extension import (
     MapDocumentAdapter,
     add_station as map_add_station,
     add_path as map_add_path,
+    add_path_with_auto_stations as map_add_path_with_auto_stations,
     commit_linked_move,
     find_linked_path_relations,
     find_path_relation_for_entity,
@@ -185,6 +186,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         self.interaction_manager.handleCommitted.connect(self._onHandleCommitted)
         self.interaction_manager.stationRequested.connect(self._onStationRequested)
         self.interaction_manager.pathRequested.connect(self._onPathRequested)
+        self.interaction_manager.setPathAutoCommitHandler(self._commit_auto_station_path)
         self.interaction_manager.constraintConflict.connect(self.constraintConflict.emit)
         self.interaction_manager.panDeltaRequested.connect(self._onPanDeltaRequested)
         self.interaction_manager.interactionStateChanged.connect(self._onInteractionStateChanged)
@@ -576,12 +578,9 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             raise ValueError("当前文档未设置底图配准元数据")
         return plan_basemap_replacement(self._basemap_calibration, new_cal, check_pixels=check_pixels)
 
-    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
-        import uuid
-        sid = station_id or f"st_{uuid.uuid4().hex[:6]}"
-        st_name = name or sid
+    def _ensure_semantic_layer(self, layer_id: str, name: str, zorder: int) -> None:
         if self.layer_manager.getLayer(layer_id) is None:
-            lyr = self.layer_manager.addLayer("站点", zorder=3)
+            lyr = self.layer_manager.addLayer(name, zorder=zorder)
             self.layer_manager.layers.pop(lyr.id, None)
             if lyr.id in self.layer_manager._order:
                 self.layer_manager._order.remove(lyr.id)
@@ -589,6 +588,12 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.layer_manager.layers[layer_id] = lyr
             self.layer_manager._order.append(layer_id)
             self.layer_manager._sortLayers()
+
+    def addStation(self, x: float, y: float, name: str = "", station_id: str = None, layer_id: str = "stations", yaw_deg: float = 0.0) -> str:
+        import uuid
+        sid = station_id or f"st_{uuid.uuid4().hex[:6]}"
+        st_name = name or sid
+        self._ensure_semantic_layer(layer_id, "站点", zorder=3)
         map_add_station(self.document, sid, st_name, float(x), float(y), yaw_deg=yaw_deg, layer_id=layer_id)
         ent = self.document.entities[sid]
         data_copy = clone_primitive_snapshot(ent.data)
@@ -612,15 +617,7 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
         direction: str = "forward",
         persistent_fixed_length_m: float = None,
     ) -> str:
-        if self.layer_manager.getLayer(layer_id) is None:
-            lyr = self.layer_manager.addLayer("路径", zorder=2)
-            self.layer_manager.layers.pop(lyr.id, None)
-            if lyr.id in self.layer_manager._order:
-                self.layer_manager._order.remove(lyr.id)
-            lyr.id = layer_id
-            self.layer_manager.layers[layer_id] = lyr
-            self.layer_manager._order.append(layer_id)
-            self.layer_manager._sortLayers()
+        self._ensure_semantic_layer(layer_id, "路径", zorder=2)
         pid = map_add_path(
             self.document,
             start_station_id,
@@ -1524,6 +1521,60 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.addStation(wx, wy)
         except Exception as e:
             print(f"添加站点失败: {e}")
+
+    def _commit_auto_station_path(
+        self,
+        start_station_id: Optional[str],
+        start_pos: Optional[Tuple[float, float]],
+        end_station_id: Optional[str],
+        end_pos: Optional[Tuple[float, float]],
+        fixed_len_m,
+    ) -> dict:
+        """Atomically create missing endpoint station(s) + path + relation in ONE undo step."""
+        need_station = (start_station_id is None) or (end_station_id is None)
+        if need_station and "stations" in self.layer_manager.layers and not self._is_layer_editable("stations"):
+            msg = "目标图层 stations 已隐藏或锁定，无法自动创建站点"
+            self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", msg)
+            return {"created": False, "error": msg}
+        if "paths" in self.layer_manager.layers and not self._is_layer_editable("paths"):
+            msg = "目标图层 paths 已隐藏或锁定，无法创建路径"
+            self._emit_constraint_error("TARGET_LAYER_UNAVAILABLE", msg)
+            return {"created": False, "error": msg}
+        try:
+            if need_station:
+                self._ensure_semantic_layer("stations", "站点", zorder=3)
+            self._ensure_semantic_layer("paths", "路径", zorder=2)
+            result = map_add_path_with_auto_stations(
+                self.document,
+                start_station_id=start_station_id,
+                start_pos=start_pos,
+                end_station_id=end_station_id,
+                end_pos=end_pos,
+                station_layer_id="stations",
+                path_layer_id="paths",
+            )
+        except Exception as e:
+            self._emit_constraint_error("PATH_ERROR", str(e))
+            return {"created": False, "error": str(e)}
+
+        auto_ids = result["auto_created_station_ids"]
+        pid = result["path_id"]
+        created_ids = list(auto_ids) + [pid]
+        with self.batch_build():
+            for eid in created_ids:
+                ent = self.document.entities[eid]
+                data_copy = clone_primitive_snapshot(ent.data)
+                vis = self._createVisual(data_copy, layer_id=ent.layer_id)
+                prim = Primitive(id=eid, data=data_copy, visual=vis, type_name=data_copy.type_name, layer_id=ent.layer_id)
+                self.layer_manager.addPrimitive(prim, ent.layer_id)
+                self.view_cache.put(eid, vis, ent.geom_revision, ent.style_revision)
+        self.selection_manager.invalidateSpatialIndex()
+        self.selection_manager.selectPrimitive(pid, append=False)
+        if self.canvas:
+            self.canvas.update()
+        for eid in created_ids:
+            self.primitiveAdded.emit(eid)
+        return {"created": True, **result}
 
     def _onPathRequested(self, start_id: str, end_id: str, fixed_len_m) -> None:
         if "paths" in self.layer_manager.layers and not self._is_layer_editable("paths"):

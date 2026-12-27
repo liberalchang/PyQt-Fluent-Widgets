@@ -163,7 +163,7 @@ _TOOL_HINTS = {
     "poly": "单击在「功能区域」层添加多边形顶点，Enter/双击闭合",
     "zone": "在「功能区域」层绘制功能区（上方可切换矩形/多边形及备货区/库位/复核区/充电区预设）",
     "station": "单击在「站点」层放置站点",
-    "path": "单击起点站，输入长度/角度或吸附终点站（Tab 切换候选，写入「路径」层）",
+    "path": "单击起点（已有站自动吸附，空白处自动建站），再单击或输入长度/角度确定终点（写入「路径」层，Esc 取消）",
 }
 
 _KIND_LABELS = {
@@ -809,8 +809,18 @@ class _WorkbenchOverlayWidget(QWidget):
             p.setPen(QColor(pal["sub"]))
             p.drawText(pill.adjusted(14, 6, -14, -6), Qt.AlignCenter | Qt.TextWordWrap, hint_text)
 
-        # Snap badge & path distance pill
+        # Draft auto-station start marker for DRAW_PATH before second click commits
         im = cv.interaction_manager
+        if im.getMode() == InteractionMode.DRAW_PATH and im._points and im.path_start_station_id is None:
+            sx, sy = cs.worldToScreen(*im._points[0])
+            p.setPen(QPen(QColor("#0d9488"), 1.8, Qt.DashLine))
+            p.setBrush(QColor(255, 255, 255, 220) if not self.wb.is_dark else QColor(30, 41, 59, 220))
+            p.drawEllipse(QPointF(sx, sy), 9, 9)
+            f = p.font(); f.setPointSize(8); p.setFont(f)
+            p.setPen(QColor("#0d9488" if not self.wb.is_dark else "#5eead4"))
+            p.drawText(QRectF(sx - 28, sy - 26, 56, 15), Qt.AlignCenter, "新起点")
+
+        # Snap badge & path distance pill
         snap = im.active_snap
         if snap is not None and im.getSnapEnabled():
             sx, sy = cs.worldToScreen(*snap.world_pos)
