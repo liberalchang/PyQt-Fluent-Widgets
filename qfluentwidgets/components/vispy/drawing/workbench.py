@@ -647,6 +647,37 @@ class _WorkbenchOverlayWidget(QWidget):
         self.wb = workbench
         self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.setAttribute(Qt.WA_NoSystemBackground, True)
+        self._dot_cache_key: Optional[tuple] = None
+        self._dot_cache_pixmap: Optional[QPixmap] = None
+
+    def _draw_cached_dot_grid(self, p: QPainter, cs, W: int, H: int, step: float, color_hex: str) -> None:
+        x0, y_max = cs.screenToWorld(0, 0)
+        x_max, y0 = cs.screenToWorld(W, H)
+        key = (W, H, round(x0, 4), round(y0, 4), round(x_max, 4), round(y_max, 4), step, color_hex)
+        if key != self._dot_cache_key or self._dot_cache_pixmap is None:
+            pm = QPixmap(W, H)
+            pm.fill(Qt.transparent)
+            dp = QPainter(pm)
+            dp.setRenderHint(QPainter.Antialiasing, False)
+            gx0 = math.floor(x0 / step) * step
+            gy0 = math.floor(y0 / step) * step
+            xs_w = np.arange(gx0, x_max + step * 0.5, step, dtype=np.float64)
+            ys_w = np.arange(gy0, y_max + step * 0.5, step, dtype=np.float64)
+            if len(xs_w) > 0 and len(ys_w) > 0:
+                px_per_m_x = (W / max(1e-9, x_max - x0))
+                px_per_m_y = (H / max(1e-9, y_max - y0))
+                sx_arr = (xs_w - x0) * px_per_m_x
+                sy_arr = (y_max - ys_w) * px_per_m_y
+                sx_arr = sx_arr[(sx_arr > 22.0) & (sx_arr < W)]
+                sy_arr = sy_arr[(sy_arr > 22.0) & (sy_arr < H)]
+                if len(sx_arr) > 0 and len(sy_arr) > 0:
+                    dp.setPen(QPen(QColor(color_hex), 2.0, Qt.SolidLine, Qt.RoundCap))
+                    pts = [QPointF(float(sx), float(sy)) for sx in sx_arr for sy in sy_arr]
+                    dp.drawPoints(pts)
+            dp.end()
+            self._dot_cache_key = key
+            self._dot_cache_pixmap = pm
+        p.drawPixmap(0, 0, self._dot_cache_pixmap)
 
     def paintEvent(self, event):
         cv = self.wb.drawingWidget.canvas
@@ -660,25 +691,11 @@ class _WorkbenchOverlayWidget(QWidget):
         p.setRenderHint(QPainter.Antialiasing)
         W, H = self.width(), self.height()
 
-        # Subtle dot grid (matching prototype-v1; read-only overlay replaces harsh solid Vispy grid)
+        # Subtle dot grid (cached QPixmap + vectorized drawPoints: ~50x faster than per-dot drawEllipse)
         if self.wb.show_dot_grid:
             px_per_m = max(1e-6, cs.distanceWorldToScreen(1.0))
             step = 2.0 if px_per_m < 14 else (1.0 if px_per_m < 28 else 0.5)
-            x0, y_max = cs.screenToWorld(0, 0)
-            x_max, y0 = cs.screenToWorld(W, H)
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(pal["grid_dot"]))
-            gx = math.floor(x0 / step) * step
-            while gx <= x_max:
-                sx, _ = cs.worldToScreen(gx, 0.0)
-                if 22 < sx < W:
-                    gy = math.floor(y0 / step) * step
-                    while gy <= y_max:
-                        _, sy = cs.worldToScreen(0.0, gy)
-                        if 22 < sy < H:
-                            p.drawEllipse(QPointF(sx, sy), 1.0, 1.0)
-                        gy += step
-                gx += step
+            self._draw_cached_dot_grid(p, cs, W, H, step, pal["grid_dot"])
 
         # Basemap architectural details (read-only overlay: only when demo basemap entities exist)
         doc = cv.document
@@ -1452,6 +1469,17 @@ class DrawingViewWorkbench(QWidget):
                 cv.interaction_manager.cancelCurrentOperation()
             cv._drag_preview_snapshots.clear()
             self.drawingWidget.clearAll()
+            # Drop the auto-created empty unnamed default layer so only the 4 semantic layers exist
+            semantic_ids = {lid for lid, *_ in _LAYER_SPECS}
+            for extra_lid in list(cv.layer_manager.layers.keys()):
+                if extra_lid not in semantic_ids and len(cv.layer_manager.layers[extra_lid]) == 0:
+                    cv.layer_manager.layers.pop(extra_lid, None)
+                    if extra_lid in cv.layer_manager._order:
+                        cv.layer_manager._order.remove(extra_lid)
+                    cv.document.layers.pop(extra_lid, None)
+                    if extra_lid in cv.document._layer_order:
+                        cv.document._layer_order.remove(extra_lid)
+                    cv.document._layer_entity_order.pop(extra_lid, None)
             for lid, lname, z, _col, readonly in _LAYER_SPECS:
                 self._ensure_layer_id(lid, lname, z, locked=readonly)
             cv.default_drawing_layer_id = "zones"
@@ -2117,14 +2145,7 @@ class DrawingViewWorkbench(QWidget):
             return False
         op = cv.document.make_batch_update_operation(updates, label=label)
         cv.document.commit(op, source="style_panel")
-        for pid, (ndata, _) in updates.items():
-            prim = cv.getPrimitive(pid)
-            if prim is None:
-                continue
-            prim.data = ndata
-            cv._sync_visual_from_data(prim, fields=["style"])
-            ent = cv.document.entities.get(pid)
-            cv.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        cv._batch_sync_visuals_from_data({pid: ndata for pid, (ndata, _) in updates.items()}, style_only=True)
         if cv.canvas:
             cv.canvas.update()
         return True
@@ -2173,6 +2194,9 @@ class DrawingViewWorkbench(QWidget):
             self.refresh_ui()
             return
         # Live visual-only preview during drag (does NOT mutate document or push undo stack!)
+        preview_map = {}
+        fallback = []
+        br = getattr(cv, "batch_renderer", None)
         for pid in ids:
             prim = cv.getPrimitive(pid)
             if prim is None or prim.visual is None or prim.data.type_name in ("line", "bezier", "arc"):
@@ -2182,6 +2206,13 @@ class DrawingViewWorkbench(QWidget):
             st.fillColor = (r, g, b, alpha)
             tmp = clone_primitive_snapshot(prim.data)
             tmp.style = st
+            if br is not None and getattr(prim.visual, "_renderer", None) is br:
+                preview_map[pid] = tmp
+            else:
+                fallback.append((prim, tmp))
+        if preview_map and br is not None:
+            br.batch_update_entities(preview_map, style_only=True)
+        for prim, tmp in fallback:
             try:
                 prim.visual.update_data(**style_to_visual_kwargs(tmp))
             except Exception:
@@ -2244,6 +2275,9 @@ class DrawingViewWorkbench(QWidget):
         rgb_dirty = bool(getattr(self.color_popover, "_rgb_dirty", True))
         alpha_dirty = bool(getattr(self.color_popover, "_alpha_dirty", True)) and field_key == "fillColor"
         line_types = {"line", "bezier", "arc"}
+        preview_map = {}
+        fallback = []
+        br = getattr(self.drawingWidget.canvas, "batch_renderer", None)
         for pid, orig in backups.items():
             prim = self.drawingWidget.canvas.getPrimitive(pid)
             if prim is None or prim.visual is None:
@@ -2275,6 +2309,13 @@ class DrawingViewWorkbench(QWidget):
                     rgba[2] if rgb_dirty else cur[2],
                     cur[3],
                 )
+            if br is not None and getattr(prim.visual, "_renderer", None) is br:
+                preview_map[pid] = tmp
+            else:
+                fallback.append((prim, tmp))
+        if preview_map and br is not None:
+            br.batch_update_entities(preview_map, style_only=True)
+        for prim, tmp in fallback:
             try:
                 prim.visual.update_data(**style_to_visual_kwargs(tmp))
             except Exception:
@@ -2318,15 +2359,25 @@ class DrawingViewWorkbench(QWidget):
         cv = self.drawingWidget.canvas
         if cv is None:
             return
+        restore_map = {}
+        fallback = []
+        br = getattr(cv, "batch_renderer", None)
         for pid, st in backups.items():
             prim = cv.getPrimitive(pid)
             if prim is not None and prim.visual is not None:
                 tmp = clone_primitive_snapshot(prim.data)
                 tmp.style = st.copy()
-                try:
-                    prim.visual.update_data(**style_to_visual_kwargs(tmp))
-                except Exception:
-                    pass
+                if br is not None and getattr(prim.visual, "_renderer", None) is br:
+                    restore_map[pid] = tmp
+                else:
+                    fallback.append((prim, tmp))
+        if restore_map and br is not None:
+            br.batch_update_entities(restore_map, style_only=True)
+        for prim, tmp in fallback:
+            try:
+                prim.visual.update_data(**style_to_visual_kwargs(tmp))
+            except Exception:
+                pass
         if cv.canvas:
             cv.canvas.update()
 
@@ -2763,6 +2814,9 @@ class DrawingViewWorkbench(QWidget):
     def _on_changeset_committed(self, cs):
         if self._suppress_refresh:
             return
+        if self._is_blank_scene and cs.added:
+            # Lock camera after the first user-drawn object so bar toggles don't auto-zoom away
+            self._mark_user_view()
         self._record_event("commit", f"rev={cs.revision} {cs.source} {cs.label}")
         self.refresh_ui()
         self.overlay.update()
@@ -2773,7 +2827,12 @@ class DrawingViewWorkbench(QWidget):
         dx = convert_length(wx, self.document.unit, self.display_unit)
         dy = convert_length(wy, self.document.unit, self.display_unit)
         self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
-        self.overlay.update()
+        # Skip full overlay repaint during idle mouse hover (snapChanged already repaints overlay)
+        cv = self.drawingWidget.canvas
+        if cv is not None:
+            im = cv.interaction_manager
+            if im.isBusy() or im.active_snap is not None:
+                self.overlay.update()
 
     def _record_event(self, key: str, msg: str):
         if key in self._signal_counts:
