@@ -478,6 +478,12 @@ InteractiveDrawingWidget
 - 工具面板集成需要正确设置工具数据
 - 大量图元可能影响性能
 
+批量性能与扩展约束说明
+----------------------
+
+- **批量增删与样式更新**：批量创建图元时使用 ``with widget.canvas.batch_build():`` 可将多次 GPU 网格重建合并为一次；批量删除（``removePrimitives``）与多选样式修改（``updateSelectedStyle`` / ``applyCommonStyleChanges``）已改为 O(N) 批处理及单次 GPU 缓冲上传，图层显隐切换（``setLayerVisible``）仅切换批次可见性且保留单图元自身 ``visible`` 状态。
+- **创建前初始化钩子**：``InteractionManager.setPrimitiveInitializer(fn)`` 允许宿主（如 ``DrawingViewWorkbench``）在提交事务前写入名称、样式与语义 ``userData``，保证新对象与元数据严格处于同一步撤销记录内。
+
 相关模块
 --------
 

@@ -584,14 +584,7 @@ class InteractiveDrawingWidget(QWidget):
             return 0
         op = self.canvas.document.make_batch_update_operation(updates, label=f"修改 {len(updates)} 个对象样式")
         self.canvas.document.commit(op, source="style_panel")
-        for pid, (ndata, _) in updates.items():
-            prim = self.canvas.getPrimitive(pid)
-            if prim is None:
-                continue
-            prim.data = ndata
-            self.canvas._sync_visual_from_data(prim, fields=['style'])
-            ent = self.canvas.document.entities.get(pid)
-            self.canvas.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        self.canvas._batch_sync_visuals_from_data({pid: ndata for pid, (ndata, _) in updates.items()}, style_only=True)
         if self.canvas.canvas:
             self.canvas.canvas.update()
         return len(updates)
@@ -786,14 +779,7 @@ class InteractiveDrawingWidget(QWidget):
             return 0
         op = self.canvas.document.make_batch_update_operation(updates, label=f"修改 {len(updates)} 个对象样式")
         self.canvas.document.commit(op, source="style_panel")
-        for pid, (ndata, _) in updates.items():
-            prim = self.canvas.getPrimitive(pid)
-            if prim is None:
-                continue
-            prim.data = ndata
-            self.canvas._sync_visual_from_data(prim, fields=["style"])
-            ent = self.canvas.document.entities.get(pid)
-            self.canvas.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        self.canvas._batch_sync_visuals_from_data({pid: ndata for pid, (ndata, _) in updates.items()}, style_only=True)
         if self.canvas.canvas:
             self.canvas.canvas.update()
         return len(updates)

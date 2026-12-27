@@ -120,3 +120,77 @@ class TestDrawingGalleryIntegration(unittest.TestCase):
         self.assertFalse(self.editor.canUndo())
         self.assertTrue(self.editor.selectPrimitive("zone_a"))
         self.assertEqual(self.wb.identityTitle.text(), "备货区 A")
+
+    def test_gallery_zone_button_visible_and_clickable_without_scroll(self):
+        from examples.liber_gallery.gallery_window import LiberGalleryWindow
+        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+
+        for entry_id in (
+            "vispy-2d-3d-drawing/drawing-view-workbench",
+            "vispy-2d-3d-drawing/drawing-view-workbench-blank",
+        ):
+            win = LiberGalleryWindow(initialEntryId=entry_id, cacheMode="none")
+            try:
+                for w, h in ((1280, 800), (1440, 900), (1600, 1000), (1920, 1080)):
+                    win.resize(w, h)
+                    win.show()
+                    QTest.qWait(120)
+                    wb = win.currentPreview().wb
+                    vp = wb.toolRailScroll.viewport()
+                    sb = wb.toolRailScroll.verticalScrollBar()
+                    self.assertEqual(sb.value(), 0)
+                    for tid in ("zone", "station", "path"):
+                        btn = wb.toolButtons[tid]
+                        top_y = btn.mapTo(vp, QPoint(0, 0)).y()
+                        bot_y = btn.mapTo(vp, QPoint(0, btn.height())).y()
+                        self.assertGreaterEqual(top_y, 0, f"{entry_id} {w}x{h} {tid} top={top_y}")
+                        self.assertLessEqual(bot_y, vp.height(), f"{entry_id} {w}x{h} {tid} bot={bot_y} > vp={vp.height()}")
+                    if sb.maximum() > 0:
+                        self.assertTrue(wb.toolRailMoreBtn.isVisible())
+
+                # Real mouse click on left 'zone' button on blank entry (1280x800)
+                if entry_id.endswith("-blank"):
+                    win.resize(1280, 800)
+                    QTest.qWait(120)
+                    wb = win.currentPreview().wb
+                    zbtn = wb.toolButtons["zone"]
+                    self.assertEqual(wb.current_tool(), "select")
+                    QTest.mouseClick(zbtn, Qt.LeftButton, Qt.NoModifier, zbtn.rect().center())
+                    self.app.processEvents()
+                    self.assertEqual(wb.current_tool(), "zone")
+                    self.assertTrue(wb.zoneOptionBar.isVisible())
+                    cv = wb.drawingWidget.canvas
+                    nw = cv.native_widget
+                    p0 = QPoint(*[round(v) for v in cv.coordinate_system.worldToScreen(3.0, 3.0)])
+                    p1 = QPoint(*[round(v) for v in cv.coordinate_system.worldToScreen(8.0, 7.0)])
+                    QTest.mousePress(nw, Qt.LeftButton, Qt.NoModifier, p0)
+                    QTest.mouseMove(nw, p1)
+                    QTest.mouseRelease(nw, Qt.LeftButton, Qt.NoModifier, p1)
+                    self.app.processEvents()
+                    self.assertEqual(len(cv.document.entities), 1)
+                    ent = next(iter(cv.document.entities.values()))
+                    self.assertEqual(ent.layer_id, "zones")
+                    self.assertEqual(ent.data.name, "功能区 1")
+            finally:
+                win.close()
+                win.deleteLater()
+                self.app.processEvents()
+
+        # Standalone 1280x760 also shows zone/station/path without scroll
+        swb = DrawingViewWorkbench(blank=True)
+        try:
+            swb.resize(1280, 760)
+            swb.show()
+            QTest.qWait(100)
+            vp = swb.toolRailScroll.viewport()
+            for tid in ("zone", "station", "path"):
+                btn = swb.toolButtons[tid]
+                top_y = btn.mapTo(vp, QPoint(0, 0)).y()
+                bot_y = btn.mapTo(vp, QPoint(0, btn.height())).y()
+                self.assertGreaterEqual(top_y, 0)
+                self.assertLessEqual(bot_y, vp.height())
+        finally:
+            swb.shutdown()
+            swb.close()
+            swb.deleteLater()
+            self.app.processEvents()

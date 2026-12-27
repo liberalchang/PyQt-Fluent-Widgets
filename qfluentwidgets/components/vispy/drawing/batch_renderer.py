@@ -666,12 +666,16 @@ class Batched2DRenderer:
     # ---------- layer & entity management ----------
 
     def set_layer_meta(self, layer_id: str, zorder: int, visible: bool = True) -> None:
-        self._layer_zorders[layer_id] = int(zorder)
-        self._layer_visible[layer_id] = bool(visible)
+        z = int(zorder)
+        vis = bool(visible)
+        self._layer_zorders[layer_id] = z
+        self._layer_visible[layer_id] = vis
         batch = self._batches.get(layer_id)
         if batch is not None:
-            batch.set_zorder(zorder)
-            batch.set_visible(visible)
+            if batch.zorder != z:
+                batch.set_zorder(z)
+            if batch.visible != vis:
+                batch.set_visible(vis)
 
     def _get_batch(self, layer_id: str) -> _LayerBatch:
         batch = self._batches.get(layer_id)
@@ -725,6 +729,23 @@ class Batched2DRenderer:
             batch.needs_rebuild = True
             if not self._suspend_rebuild:
                 self.rebuild_layer(ent.layer_id)
+
+    def remove_entities(self, entity_ids) -> None:
+        """Batch-remove entities in O(N) per affected layer and rebuild each layer once."""
+        by_layer: Dict[str, set] = {}
+        for eid in entity_ids:
+            ent = self._entries.pop(eid, None)
+            self._proxies.pop(eid, None)
+            if ent is not None:
+                by_layer.setdefault(ent.layer_id, set()).add(eid)
+        for lid, rm_set in by_layer.items():
+            batch = self._batches.get(lid)
+            if batch is None:
+                continue
+            batch.entities = [eid for eid in batch.entities if eid not in rm_set]
+            batch.needs_rebuild = True
+            if not self._suspend_rebuild:
+                self.rebuild_layer(lid)
 
     def remove_layer(self, layer_id: str) -> None:
         batch = self._batches.pop(layer_id, None)
@@ -874,29 +895,104 @@ class Batched2DRenderer:
                 return True
         return False
 
-    def batch_update_drag_preview(self, updates: Dict[str, PrimitiveData]) -> None:
+    def _update_entity_colors_only(self, batch: _LayerBatch, ent: _EntitySlice) -> bool:
+        """Fast O(verts) in-place color buffer update without re-triangulating geometry."""
+        if ent.is_external or ent.run_idx < 0 or ent.run_idx >= len(batch.runs):
+            return False
+        d = ent.data
+        run = batch.runs[ent.run_idx]
+        if ent.run_kind == "mesh" and isinstance(run, _MeshRun) and ent.v_slice is not None:
+            v0, _v1 = ent.v_slice
+            st = d.style
+            if st is None:
+                return False
+            # If fill/border visibility toggled, topology changed -> caller must rebuild
+            if isinstance(d, (RectangleData, CircleData, PolygonData)):
+                want_fill = bool(getattr(st, "filled", False)) and _rgba_tuple(st.fillColor)[3] > 1e-5
+                want_stroke = bool(getattr(st, "showBorder", True)) and float(st.borderWidth) > 0 and _rgba_tuple(st.borderColor)[3] > 1e-5
+                if (ent.fill_sub is not None) != want_fill or (ent.stroke_sub is not None) != want_stroke:
+                    return False
+                if ent.fill_sub is not None:
+                    f0, f1 = ent.fill_sub
+                    run.colors_f32[v0 + f0:v0 + f1] = _rgba_tuple(st.fillColor)
+                if ent.stroke_sub is not None:
+                    s0, s1 = ent.stroke_sub
+                    run.colors_f32[v0 + s0:v0 + s1] = _rgba_tuple(st.borderColor)
+            elif isinstance(d, (LineData, BezierData, ArcData)):
+                want_stroke = float(st.lineWidth) > 0 and _rgba_tuple(st.lineColor)[3] > 1e-5
+                if (ent.stroke_sub is not None) != want_stroke:
+                    return False
+                if ent.stroke_sub is not None:
+                    s0, s1 = ent.stroke_sub
+                    run.colors_f32[v0 + s0:v0 + s1] = _rgba_tuple(st.lineColor)
+            else:
+                return False
+            run.dirty = True
+            return True
+        if ent.run_kind == "marker" and isinstance(run, _MarkerRun) and ent.m_slice is not None:
+            m0, m1 = ent.m_slice
+            st = d.style
+            if st is None:
+                return False
+            edge_w = float(st.borderWidth) if st.showBorder else 0.0
+            if abs(edge_w - run.edge_width) > 1e-6:
+                return False
+            run.face_f32[m0:m1] = _rgba_tuple(st.fillColor)
+            run.edge_f32[m0:m1] = _rgba_tuple(st.borderColor) if st.showBorder else (0.0, 0.0, 0.0, 0.0)
+            run.dirty = True
+            return True
+        return False
+
+    def batch_update_entities(self, updates: Dict[str, PrimitiveData], *, style_only: bool = False) -> None:
         """Update multiple entities in-place and upload each modified GPU buffer ONCE."""
         wpp_x, wpp_y = self._get_wpp()
         touched_batches = set()
-        for eid, preview_data in updates.items():
+        for eid, new_data in updates.items():
             ent = self._entries.get(eid)
             if ent is None or ent.is_external:
                 continue
-            ent.data = preview_data
+            prev_data = ent.data
+            ent.data = new_data
+            proxy = self._proxies.get(eid)
+            if proxy is not None:
+                proxy._sync_attrs(new_data)
             batch = self._batches.get(ent.layer_id)
             if batch is None:
                 continue
-            if batch.needs_rebuild or not self._update_entity_slice(batch, ent, wpp_x, wpp_y):
-                batch.needs_rebuild = True
+            if batch.needs_rebuild:
+                touched_batches.add(ent.layer_id)
+                continue
+            updated = False
+            if style_only and prev_data is not None and prev_data.style is not None and new_data.style is not None:
+                ps, ns = prev_data.style, new_data.style
+                widths_same = (
+                    abs(float(ps.lineWidth) - float(ns.lineWidth)) <= 1e-6
+                    and abs(float(ps.borderWidth) - float(ns.borderWidth)) <= 1e-6
+                    and bool(ps.filled) == bool(ns.filled)
+                    and bool(ps.showBorder) == bool(ns.showBorder)
+                    and abs(float(ps.pointSize) - float(ns.pointSize)) <= 1e-6
+                )
+                if widths_same:
+                    updated = self._update_entity_colors_only(batch, ent)
+            if not updated:
+                if not style_only:
+                    updated = self._update_entity_slice(batch, ent, wpp_x, wpp_y)
+                if not updated:
+                    batch.needs_rebuild = True
             touched_batches.add(ent.layer_id)
         for lid in touched_batches:
             batch = self._batches.get(lid)
             if batch is None:
                 continue
             if batch.needs_rebuild:
-                self.rebuild_layer(lid)
-            else:
+                if not self._suspend_rebuild:
+                    self.rebuild_layer(lid)
+            elif not self._suspend_rebuild:
                 batch.flush_gpu()
+
+    def batch_update_drag_preview(self, updates: Dict[str, PrimitiveData]) -> None:
+        """Update multiple entities in-place and upload each modified GPU buffer ONCE."""
+        self.batch_update_entities(updates, style_only=False)
 
     # ---------- strict entity-order run builder ----------
 

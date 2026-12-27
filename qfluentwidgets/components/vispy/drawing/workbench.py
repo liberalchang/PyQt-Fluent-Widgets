@@ -95,34 +95,75 @@ _LAYER_SPECS = [
     ("basemap", "仓库底图", 0, "#74869a", True),
 ]
 
+_ZONE_PRESETS: Dict[str, Tuple[str, str, str, float]] = {
+    # key -> (display_label, border_hex, fill_hex, fill_alpha)
+    "zone": ("功能区", "#2372EA", "#468CFF", 0.18),
+    "staging": ("备货区", "#2372EA", "#468CFF", 0.18),
+    "slot": ("库位", "#6C56D9", "#A085ED", 0.20),
+    "review": ("复核区", "#D58924", "#F6AC38", 0.15),
+    "charge": ("充电区", "#169674", "#45C79B", 0.14),
+}
+
+
+def _make_zone_icon(color: QColor, size: int = 20) -> QIcon:
+    pm = QPixmap(size, size)
+    pm.fill(Qt.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.Antialiasing)
+    fill = QColor(color)
+    fill.setAlpha(46)
+    pen = QPen(color, 1.6, Qt.DashLine, Qt.RoundCap, Qt.RoundJoin)
+    p.setPen(pen)
+    p.setBrush(fill)
+    p.drawRoundedRect(QRectF(2.5, 3.5, size - 5.0, size - 7.0), 3.0, 3.0)
+    # Small corner anchor dots emphasize zone boundary
+    p.setPen(Qt.NoPen)
+    p.setBrush(color)
+    for cx, cy in ((2.5, 3.5), (size - 2.5, 3.5), (2.5, size - 3.5), (size - 2.5, size - 3.5)):
+        p.drawEllipse(QPointF(cx, cy), 1.4, 1.4)
+    p.end()
+    return QIcon(pm)
+
+
+class _ZoneIcon:
+    """Theme-aware icon descriptor matching FluentIcon/DrawIcon `.icon(color=...)`."""
+
+    def icon(self, color=None) -> QIcon:
+        return _make_zone_icon(QColor(color) if color is not None else QColor("#2372EA"), 20)
+
+
 _TOOL_SPECS = [
     ("select", "选择", "V", InteractionMode.MOVE, DrawIcon.MOVE),
     ("pan", "平移", "H", InteractionMode.DEFAULT, DrawIcon.CURSOR),
     ("---", "", "", None, None),
-    ("point", "点", "P", InteractionMode.DRAW_POINT, DrawIcon.POINT),
-    ("line", "折线", "L", InteractionMode.DRAW_LINE, DrawIcon.LINE),
-    ("bezier", "曲线", "B", InteractionMode.DRAW_BEZIER, DrawIcon.CURVE),
-    ("rect", "矩形", "R", InteractionMode.DRAW_RECTANGLE, DrawIcon.RECTANGLE),
-    ("ellipse", "椭圆", "O", InteractionMode.DRAW_ELLIPSE, DrawIcon.ELLIPSE),
-    ("poly", "多边形", "G", InteractionMode.DRAW_POLYGON, DrawIcon.POLYGON),
-    ("---", "", "", None, None),
+    ("zone", "功能区域", "Z", InteractionMode.DRAW_RECTANGLE, _ZoneIcon()),
     ("station", "站点", "S", InteractionMode.DRAW_STATION, FluentIcon.PIN),
     ("path", "路径", "A", InteractionMode.DRAW_PATH, FluentIcon.SHARE),
+    ("---", "", "", None, None),
+    ("rect", "矩形", "R", InteractionMode.DRAW_RECTANGLE, DrawIcon.RECTANGLE),
+    ("poly", "多边形", "G", InteractionMode.DRAW_POLYGON, DrawIcon.POLYGON),
+    ("line", "折线", "L", InteractionMode.DRAW_LINE, DrawIcon.LINE),
+    ("ellipse", "椭圆", "O", InteractionMode.DRAW_ELLIPSE, DrawIcon.ELLIPSE),
+    ("bezier", "曲线", "B", InteractionMode.DRAW_BEZIER, DrawIcon.CURVE),
+    ("point", "点", "P", InteractionMode.DRAW_POINT, DrawIcon.POINT),
 ]
 
-_MODE_TO_TOOL = {mode: tid for tid, _, _, mode, _ in _TOOL_SPECS if mode is not None}
+_MODE_TO_TOOL = {
+    mode: tid for tid, _, _, mode, _ in _TOOL_SPECS if mode is not None and tid != "zone"
+}
 
 _TOOL_HINTS = {
     "select": "拖动移动 · 框选左→右包含/右→左相交 · Ctrl 多选 · 空格平移 · Esc 取消",
     "pan": "拖动平移画布，滚轮缩放",
-    "point": "单击放置点",
-    "line": "单击添加顶点，Enter 或双击完成，Backspace/Ctrl+Z 撤回一点",
-    "bezier": "单击添加控制点，Enter 或双击完成",
-    "rect": "拖动绘制矩形，或在上方输入精确宽高后创建",
-    "ellipse": "拖动绘制椭圆，Esc 取消",
-    "poly": "单击添加顶点，Enter 或双击闭合",
-    "station": "单击放置站点",
-    "path": "单击起点站，输入长度/角度或吸附终点站（Tab 切换候选）",
+    "point": "单击在「功能区域」层放置点",
+    "line": "单击在「功能区域」层添加折线顶点，Enter/双击完成，Backspace/Ctrl+Z 撤回一点",
+    "bezier": "单击在「功能区域」层添加曲线控制点，Enter/双击完成",
+    "rect": "拖动在「功能区域」层绘制矩形，或在上方输入精确宽高后创建",
+    "ellipse": "拖动在「功能区域」层绘制椭圆，Esc 取消",
+    "poly": "单击在「功能区域」层添加多边形顶点，Enter/双击闭合",
+    "zone": "在「功能区域」层绘制功能区（上方可切换矩形/多边形及备货区/库位/复核区/充电区预设）",
+    "station": "单击在「站点」层放置站点",
+    "path": "单击起点站，输入长度/角度或吸附终点站（Tab 切换候选，写入「路径」层）",
 }
 
 _KIND_LABELS = {
@@ -246,7 +287,7 @@ class _ToolRailButton(QWidget):
         self._checked = False
         self._hovered = False
         self._dark = isDarkTheme()
-        self.setFixedSize(62, 48)
+        self.setFixedSize(62, 46)
         self.setCursor(Qt.PointingHandCursor)
 
     def setChecked(self, checked: bool):
@@ -575,6 +616,25 @@ class ColorPopover(QFrame):
             self.cancelled.emit()
 
 
+def _is_zone_entity(ent: EntityRecord) -> bool:
+    if ent.id in ("zone_a", "zone_review", "zone_charge"):
+        return True
+    ud = getattr(ent.data, "userData", None)
+    return isinstance(ud, dict) and ud.get("role") == "zone"
+
+
+def _entity_badge_label(ent: EntityRecord) -> str:
+    ud = getattr(ent.data, "userData", None)
+    if isinstance(ud, dict) and ud.get("role") == "zone":
+        zt = ud.get("zoneType")
+        if zt in _ZONE_PRESETS:
+            return _ZONE_PRESETS[zt][0]
+        return "功能区域"
+    if ent.id in ("zone_a", "zone_review", "zone_charge"):
+        return "功能区域"
+    return _KIND_LABELS.get(ent.kind, _KIND_LABELS.get(ent.data.type_name, ent.kind))
+
+
 class _WorkbenchOverlayWidget(QWidget):
     """Read-only passive overlay painted over InteractiveDrawingWidget.
 
@@ -587,6 +647,37 @@ class _WorkbenchOverlayWidget(QWidget):
         self.wb = workbench
         self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.setAttribute(Qt.WA_NoSystemBackground, True)
+        self._dot_cache_key: Optional[tuple] = None
+        self._dot_cache_pixmap: Optional[QPixmap] = None
+
+    def _draw_cached_dot_grid(self, p: QPainter, cs, W: int, H: int, step: float, color_hex: str) -> None:
+        x0, y_max = cs.screenToWorld(0, 0)
+        x_max, y0 = cs.screenToWorld(W, H)
+        key = (W, H, round(x0, 4), round(y0, 4), round(x_max, 4), round(y_max, 4), step, color_hex)
+        if key != self._dot_cache_key or self._dot_cache_pixmap is None:
+            pm = QPixmap(W, H)
+            pm.fill(Qt.transparent)
+            dp = QPainter(pm)
+            dp.setRenderHint(QPainter.Antialiasing, False)
+            gx0 = math.floor(x0 / step) * step
+            gy0 = math.floor(y0 / step) * step
+            xs_w = np.arange(gx0, x_max + step * 0.5, step, dtype=np.float64)
+            ys_w = np.arange(gy0, y_max + step * 0.5, step, dtype=np.float64)
+            if len(xs_w) > 0 and len(ys_w) > 0:
+                px_per_m_x = (W / max(1e-9, x_max - x0))
+                px_per_m_y = (H / max(1e-9, y_max - y0))
+                sx_arr = (xs_w - x0) * px_per_m_x
+                sy_arr = (y_max - ys_w) * px_per_m_y
+                sx_arr = sx_arr[(sx_arr > 22.0) & (sx_arr < W)]
+                sy_arr = sy_arr[(sy_arr > 22.0) & (sy_arr < H)]
+                if len(sx_arr) > 0 and len(sy_arr) > 0:
+                    dp.setPen(QPen(QColor(color_hex), 2.0, Qt.SolidLine, Qt.RoundCap))
+                    pts = [QPointF(float(sx), float(sy)) for sx in sx_arr for sy in sy_arr]
+                    dp.drawPoints(pts)
+            dp.end()
+            self._dot_cache_key = key
+            self._dot_cache_pixmap = pm
+        p.drawPixmap(0, 0, self._dot_cache_pixmap)
 
     def paintEvent(self, event):
         cv = self.wb.drawingWidget.canvas
@@ -600,30 +691,16 @@ class _WorkbenchOverlayWidget(QWidget):
         p.setRenderHint(QPainter.Antialiasing)
         W, H = self.width(), self.height()
 
-        # Subtle dot grid (matching prototype-v1; read-only overlay replaces harsh solid Vispy grid)
+        # Subtle dot grid (cached QPixmap + vectorized drawPoints: ~50x faster than per-dot drawEllipse)
         if self.wb.show_dot_grid:
             px_per_m = max(1e-6, cs.distanceWorldToScreen(1.0))
             step = 2.0 if px_per_m < 14 else (1.0 if px_per_m < 28 else 0.5)
-            x0, y_max = cs.screenToWorld(0, 0)
-            x_max, y0 = cs.screenToWorld(W, H)
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(pal["grid_dot"]))
-            gx = math.floor(x0 / step) * step
-            while gx <= x_max:
-                sx, _ = cs.worldToScreen(gx, 0.0)
-                if 22 < sx < W:
-                    gy = math.floor(y0 / step) * step
-                    while gy <= y_max:
-                        _, sy = cs.worldToScreen(0.0, gy)
-                        if 22 < sy < H:
-                            p.drawEllipse(QPointF(sx, sy), 1.0, 1.0)
-                        gy += step
-                gx += step
+            self._draw_cached_dot_grid(p, cs, W, H, step, pal["grid_dot"])
 
-        # Basemap architectural details (read-only overlay: rack X crossbars, labels, doors, pillars)
+        # Basemap architectural details (read-only overlay: only when demo basemap entities exist)
         doc = cv.document
         bm_lyr = doc.layers.get("basemap")
-        if bm_lyr is not None and bm_lyr.visible:
+        if bm_lyr is not None and bm_lyr.visible and "bm_walls" in doc.entities:
             p.setPen(QPen(QColor(pal["aisle"]), 1.0))
             for j in range(3):
                 rx_m = 1.65 + j * 6.575
@@ -688,17 +765,49 @@ class _WorkbenchOverlayWidget(QWidget):
                 p.drawLine(QPointF(-5, -5), QPointF(3, 0))
                 p.drawLine(QPointF(-5, 5), QPointF(3, 0))
                 p.restore()
-            elif ent.kind == "rectangle" and ent.id in ("zone_a", "zone_review", "zone_charge") and isinstance(d, RectangleData):
-                tl = cs.worldToScreen(d.pos[0], d.pos[1] + d.size[1])
-                br = cs.worldToScreen(d.pos[0] + d.size[0], d.pos[1])
-                rc = QRectF(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1])
-                if rc.width() > 60:
+            elif _is_zone_entity(ent):
+                if isinstance(d, RectangleData):
+                    tl = cs.worldToScreen(d.pos[0], d.pos[1] + d.size[1])
+                    br = cs.worldToScreen(d.pos[0] + d.size[0], d.pos[1])
+                    rc = QRectF(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1])
+                    if rc.width() > 48:
+                        f = p.font()
+                        f.setPointSize(9)
+                        f.setBold(True)
+                        p.setFont(f)
+                        p.setPen(rgba_to_qcolor(d.style.borderColor))
+                        p.drawText(rc, Qt.AlignCenter, d.name)
+                elif isinstance(d, PolygonData) and len(d.vertices) >= 3:
+                    verts = np.asarray(d.vertices, dtype=float)
+                    cx_w = float(np.mean(verts[:, 0]))
+                    cy_w = float(np.mean(verts[:, 1]))
+                    sx_c, sy_c = cs.worldToScreen(cx_w, cy_w)
                     f = p.font()
                     f.setPointSize(9)
                     f.setBold(True)
                     p.setFont(f)
                     p.setPen(rgba_to_qcolor(d.style.borderColor))
-                    p.drawText(rc, Qt.AlignCenter, d.name)
+                    p.drawText(QRectF(sx_c - 60, sy_c - 12, 120, 24), Qt.AlignCenter, d.name)
+
+        # Empty-canvas guide (non-blocking; wraps cleanly in narrow embedded Gallery panes)
+        if not doc.entities:
+            hint_text = "空白画布 · 从左侧选择「功能区域(Z)」、「站点(S)」、「路径(A)」或基础图形开始绘制"
+            f = p.font()
+            f.setPointSize(10)
+            p.setFont(f)
+            fm = p.fontMetrics()
+            max_text_w = max(180, W - 76)
+            br_text = fm.boundingRect(QRectF(0, 0, max_text_w, 120).toRect(), Qt.AlignCenter | Qt.TextWordWrap, hint_text)
+            pill_w = min(W - 36, max(160, br_text.width() + 36))
+            pill_h = max(40, br_text.height() + 20)
+            pill = QRectF((W - pill_w) * 0.5, (H - pill_h) * 0.5, pill_w, pill_h)
+            p.setPen(QPen(QColor(pal["border"]), 1.0))
+            bg = QColor(pal["float_bg"])
+            bg.setAlpha(228)
+            p.setBrush(bg)
+            p.drawRoundedRect(pill, 10, 10)
+            p.setPen(QColor(pal["sub"]))
+            p.drawText(pill.adjusted(14, 6, -14, -6), Qt.AlignCenter | Qt.TextWordWrap, hint_text)
 
         # Snap badge & path distance pill
         im = cv.interaction_manager
@@ -783,7 +892,7 @@ class _WorkbenchOverlayWidget(QWidget):
 class DrawingViewWorkbench(QWidget):
     """Prototype-v1 native Fluent + Vispy DrawingView Workbench ('一号仓库布局')."""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, *, blank: bool = False):
         super().__init__(parent)
         self.setObjectName("drawingViewWorkbench")
         self.is_dark = isDarkTheme()
@@ -803,6 +912,13 @@ class DrawingViewWorkbench(QWidget):
         self._initial_fit_pending: bool = True
         self._fit_rect_width: float = 25.0
         self._last_canvas_size: Optional[Tuple[int, int]] = None
+        self._active_zone_tool: bool = False
+        self._zone_shape: str = "rect"
+        self._zone_preset: str = "zone"
+        self._zone_counters: Dict[str, int] = {}
+        self._pending_zone_counter: Optional[Tuple[str, str, int]] = None
+        self._is_blank_scene: bool = bool(blank)
+        self._suppress_refresh: bool = False
 
         # Single real Vispy editor widget & document
         self.drawingWidget = InteractiveDrawingWidget(
@@ -813,10 +929,14 @@ class DrawingViewWorkbench(QWidget):
             grid_spacing=1.0,
         )
         self.document: DrawingDocument = self.drawingWidget.canvas.document if self.drawingWidget.canvas else DrawingDocument()
+        self._base_default_style: StyleData = self.drawingWidget.getDefaultStyle()
 
         self._build_ui()
         self._connect_editor_signals()
-        self._load_demo_scene()
+        if blank:
+            self.new_blank_scene()
+        else:
+            self._load_demo_scene()
         qconfig.themeChangedFinished.connect(self._on_theme_changed)
         self._apply_theme()
         self.refresh_ui()
@@ -855,17 +975,20 @@ class DrawingViewWorkbench(QWidget):
         self.undoBtn.setToolTip("撤销 Ctrl+Z")
         self.redoBtn = ToolButton(FluentIcon.SYNC, self._headerInner)
         self.redoBtn.setToolTip("重做 Ctrl+Y")
+        self.blankBtn = PushButton(FluentIcon.DOCUMENT, "空白", self._headerInner)
+        self.blankBtn.setToolTip("新建空白画布（清空全部示例对象，保留四语义图层从零绘制）")
         self.resetBtn = ToolButton(FluentIcon.HISTORY, self._headerInner)
-        self.resetBtn.setToolTip("恢复演示场景")
+        self.resetBtn.setToolTip("恢复一号仓库示例场景")
         hl.addWidget(self.undoBtn)
         hl.addWidget(self.redoBtn)
+        hl.addWidget(self.blankBtn)
         hl.addWidget(self.resetBtn)
         hl.addStretch(1)
 
         hl.addWidget(CaptionLabel("单位", self._headerInner))
         self.unitCombo = QComboBox(self._headerInner)
         self.unitCombo.addItems(["m", "mm"])
-        self.unitCombo.setFixedWidth(52)
+        self.unitCombo.setFixedWidth(66)
         hl.addWidget(self.unitCombo)
 
         hl.addWidget(CaptionLabel("工程辅助", self._headerInner))
@@ -911,7 +1034,7 @@ class DrawingViewWorkbench(QWidget):
         self.toolRailScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self._toolRailInner = QWidget(self.toolRailScroll)
         tl = QVBoxLayout(self._toolRailInner)
-        tl.setContentsMargins(5, 6, 5, 6)
+        tl.setContentsMargins(4, 4, 4, 4)
         tl.setSpacing(2)
         tl.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
         self.toolButtons: Dict[str, _ToolRailButton] = {}
@@ -922,11 +1045,18 @@ class DrawingViewWorkbench(QWidget):
                 sep.setFrameShape(QFrame.HLine)
                 sep.setFixedHeight(1)
                 tl.addWidget(sep)
-                if len(self.toolButtons) >= 8:
-                    self.agvToolWidgets.append(sep)
                 continue
             btn = _ToolRailButton(icon, label, self._toolRailInner)
-            btn.setToolTip(f"{label} ({key})")
+            if tid == "zone":
+                btn.setToolTip(f"{label} ({key}) — 在「功能区域」图层绘制矩形或多边形区域（功能区、备货区、库位、复核区、充电区）")
+            elif tid in ("point", "line", "bezier", "rect", "ellipse", "poly"):
+                btn.setToolTip(f"{label} ({key}) — 写入「功能区域」图层")
+            elif tid == "station":
+                btn.setToolTip(f"{label} ({key}) — 写入「站点」图层")
+            elif tid == "path":
+                btn.setToolTip(f"{label} ({key}) — 写入「路径」图层")
+            else:
+                btn.setToolTip(f"{label} ({key})")
             btn.clicked.connect(lambda t=tid: self.set_tool(t))
             tl.addWidget(btn)
             self.toolButtons[tid] = btn
@@ -935,10 +1065,18 @@ class DrawingViewWorkbench(QWidget):
         tl.addStretch(1)
         self.helpBtn = _ToolRailButton(FluentIcon.INFO, "帮助", self._toolRailInner)
         self.helpBtn.setToolTip("快捷键与操作提示")
-        self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
+        self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · Z 功能区域 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
         tl.addWidget(self.helpBtn)
         self.toolRailScroll.setWidget(self._toolRailInner)
-        tr_outer.addWidget(self.toolRailScroll)
+        tr_outer.addWidget(self.toolRailScroll, 1)
+        self.toolRailMoreBtn = PushButton("↓ 更多工具", self.toolRail)
+        self.toolRailMoreBtn.setFixedHeight(22)
+        self.toolRailMoreBtn.setToolTip("向下滚动查看更多绘图工具")
+        self.toolRailMoreBtn.clicked.connect(self._scroll_tool_rail_more)
+        self.toolRailMoreBtn.hide()
+        tr_outer.addWidget(self.toolRailMoreBtn)
+        self.toolRailScroll.verticalScrollBar().rangeChanged.connect(lambda _lo, _hi: self._update_tool_rail_more_cue())
+        self.toolRailScroll.verticalScrollBar().valueChanged.connect(lambda _v: self._update_tool_rail_more_cue())
         mid.addWidget(self.toolRail)
 
         # Center canvas host: real InteractiveDrawingWidget + passive overlay
@@ -947,7 +1085,32 @@ class DrawingViewWorkbench(QWidget):
         cl.setContentsMargins(0, 0, 0, 0)
         cl.setSpacing(0)
 
-        # Engineering precision input bar (shown during rect/path drawing)
+        # Functional zone contextual options bar (shown when 'zone' tool is active)
+        self.zoneOptionBar = QFrame(self.canvasHost)
+        zbl = QHBoxLayout(self.zoneOptionBar)
+        zbl.setContentsMargins(12, 4, 12, 4)
+        zbl.setSpacing(6)
+        zbl.addWidget(CaptionLabel("功能区域", self.zoneOptionBar))
+        self.zoneRectBtn = PushButton("矩形区域", self.zoneOptionBar)
+        self.zoneRectBtn.setCheckable(True)
+        self.zoneRectBtn.setChecked(True)
+        self.zonePolyBtn = PushButton("多边形区域", self.zoneOptionBar)
+        self.zonePolyBtn.setCheckable(True)
+        zbl.addWidget(self.zoneRectBtn)
+        zbl.addWidget(self.zonePolyBtn)
+        zbl.addWidget(self._vsep(self.zoneOptionBar))
+        zbl.addWidget(CaptionLabel("类型", self.zoneOptionBar))
+        self.zonePresetCombo = QComboBox(self.zoneOptionBar)
+        for pkey, (plabel, _bhex, _fhex, _fa) in _ZONE_PRESETS.items():
+            self.zonePresetCombo.addItem(plabel, pkey)
+        self.zonePresetCombo.setFixedWidth(98)
+        zbl.addWidget(self.zonePresetCombo)
+        zbl.addWidget(CaptionLabel("目标图层：功能区域", self.zoneOptionBar))
+        zbl.addStretch(1)
+        self.zoneOptionBar.hide()
+        cl.addWidget(self.zoneOptionBar)
+
+        # Engineering precision input bar (shown during rect/path/rect-zone drawing)
         self.engInputBar = QFrame(self.canvasHost)
         el = QHBoxLayout(self.engInputBar)
         el.setContentsMargins(12, 4, 12, 4)
@@ -957,7 +1120,7 @@ class DrawingViewWorkbench(QWidget):
         self.engEdit1 = QLineEdit("2400", self.engInputBar); self.engEdit1.setFixedWidth(68)
         self.engEdit2Label = CaptionLabel("高", self.engInputBar)
         self.engEdit2 = QLineEdit("1200", self.engInputBar); self.engEdit2.setFixedWidth(68)
-        self.engUnitCombo = QComboBox(self.engInputBar); self.engUnitCombo.addItems(["mm", "m"]); self.engUnitCombo.setFixedWidth(56)
+        self.engUnitCombo = QComboBox(self.engInputBar); self.engUnitCombo.addItems(["mm", "m"]); self.engUnitCombo.setFixedWidth(68)
         self.engApplyBtn = PrimaryPushButton("应用", self.engInputBar)
         self.conflictOpt1Btn = PushButton("", self.engInputBar); self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn = PushButton("", self.engInputBar); self.conflictOpt2Btn.hide()
@@ -1056,6 +1219,20 @@ class DrawingViewWorkbench(QWidget):
         id_row.addWidget(self.identityBadge)
         pl.addLayout(id_row)
 
+        self.nameRow = QWidget(self.propsSection)
+        nr_lay = QHBoxLayout(self.nameRow)
+        nr_lay.setContentsMargins(0, 0, 0, 0)
+        nr_lay.setSpacing(6)
+        nr_lbl = CaptionLabel("名称", self.nameRow)
+        nr_lbl.setFixedWidth(28)
+        self.nameEdit = QLineEdit(self.nameRow)
+        self.nameEdit.setPlaceholderText("对象名称")
+        self.nameEdit.setMinimumHeight(28)
+        nr_lay.addWidget(nr_lbl)
+        nr_lay.addWidget(self.nameEdit, 1)
+        self.nameRow.hide()
+        pl.addWidget(self.nameRow)
+
         self.geomGroup = QWidget(self.propsSection)
         gl = QVBoxLayout(self.geomGroup)
         gl.setContentsMargins(0, 2, 0, 0)
@@ -1113,7 +1290,14 @@ class DrawingViewWorkbench(QWidget):
         ll = QVBoxLayout(self.layersSection)
         ll.setContentsMargins(12, 8, 12, 8)
         ll.setSpacing(4)
-        ll.addWidget(StrongBodyLabel("图层", self.layersSection))
+        lh = QHBoxLayout()
+        lh.addWidget(StrongBodyLabel("图层", self.layersSection))
+        lh.addStretch(1)
+        self.loadBasemapBtn = PushButton("示例底图", self.layersSection)
+        self.loadBasemapBtn.setToolTip("在空的「仓库底图」层载入一号仓库底图（保留已有区域/站点/路径）")
+        self.loadBasemapBtn.setFixedHeight(24)
+        lh.addWidget(self.loadBasemapBtn)
+        ll.addLayout(lh)
         self.layerRows: Dict[str, Tuple[QWidget, CaptionLabel, ToolButton, ToolButton]] = {}
         for lid, lname, _z, _col, readonly in _LAYER_SPECS:
             row = QFrame(self.layersSection)
@@ -1175,7 +1359,15 @@ class DrawingViewWorkbench(QWidget):
         # Wire UI signals
         self.undoBtn.clicked.connect(self.undo)
         self.redoBtn.clicked.connect(self.redo)
+        self.blankBtn.clicked.connect(self.new_blank_scene)
         self.resetBtn.clicked.connect(self.reset_demo_scene)
+        self.zoneRectBtn.clicked.connect(lambda: self.set_zone_shape("rect"))
+        self.zonePolyBtn.clicked.connect(lambda: self.set_zone_shape("polygon"))
+        self.zonePresetCombo.currentIndexChanged.connect(
+            lambda _idx: self.set_zone_preset(self.zonePresetCombo.currentData() or "zone")
+        )
+        self.loadBasemapBtn.clicked.connect(self.load_demo_basemap_only)
+        self.nameEdit.editingFinished.connect(self._on_name_edited)
         self.unitCombo.currentTextChanged.connect(self._on_unit_changed)
         self.engSwitch.checkedChanged.connect(self._on_eng_toggled)
         self.agvSwitch.checkedChanged.connect(self._on_agv_toggled)
@@ -1206,7 +1398,7 @@ class DrawingViewWorkbench(QWidget):
 
     def _connect_editor_signals(self):
         dw = self.drawingWidget
-        dw.primitiveAdded.connect(lambda pid: self._record_event("added", f"添加 {pid[:8]}"))
+        dw.primitiveAdded.connect(self._on_primitive_added)
         dw.primitiveRemoved.connect(lambda pid: self._record_event("removed", f"移除 {pid[:8]}"))
         dw.selectionChanged.connect(self._on_selection_changed)
         dw.changeSetCommitted.connect(self._on_changeset_committed)
@@ -1216,8 +1408,9 @@ class DrawingViewWorkbench(QWidget):
         if dw.canvas is not None:
             dw.canvas.mouseMoved.connect(self._on_canvas_mouse_moved)
             dw.canvas.interaction_manager.setPopoverCloser(self._close_popover_if_open)
+            dw.canvas.interaction_manager.setPrimitiveInitializer(self._initialize_created_primitive)
             dw.canvas.interaction_manager.snapChanged.connect(lambda _s: self.overlay.update())
-            dw.canvas.interaction_manager.interactionStateChanged.connect(lambda _i: self.refresh_ui())
+            dw.canvas.interaction_manager.interactionStateChanged.connect(self._on_interaction_state_changed)
             dw.canvas.interaction_manager.panDeltaRequested.connect(lambda _dx, _dy: self._mark_user_view())
             if dw.canvas.canvas is not None and hasattr(dw.canvas.canvas, "events"):
                 try:
@@ -1275,68 +1468,219 @@ class DrawingViewWorkbench(QWidget):
             cv.layer_manager._sortLayers()
         cv.document.ensure_layer(layer_id, name=name, zorder=zorder, visible=True, locked=locked)
 
+    def _clear_and_init_semantic_layers(self):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        prev_sup = self._suppress_refresh
+        self._suppress_refresh = True
+        try:
+            if self.color_popover.is_open:
+                self.color_popover.cancel()
+            if cv.interaction_manager.isBusy():
+                cv.interaction_manager.cancelCurrentOperation()
+            cv._drag_preview_snapshots.clear()
+            self.drawingWidget.clearAll()
+            # Drop the auto-created empty unnamed default layer so only the 4 semantic layers exist
+            semantic_ids = {lid for lid, *_ in _LAYER_SPECS}
+            for extra_lid in list(cv.layer_manager.layers.keys()):
+                if extra_lid not in semantic_ids and len(cv.layer_manager.layers[extra_lid]) == 0:
+                    cv.layer_manager.layers.pop(extra_lid, None)
+                    if extra_lid in cv.layer_manager._order:
+                        cv.layer_manager._order.remove(extra_lid)
+                    cv.document.layers.pop(extra_lid, None)
+                    if extra_lid in cv.document._layer_order:
+                        cv.document._layer_order.remove(extra_lid)
+                    cv.document._layer_entity_order.pop(extra_lid, None)
+            for lid, lname, z, _col, readonly in _LAYER_SPECS:
+                self._ensure_layer_id(lid, lname, z, locked=readonly)
+            cv.default_drawing_layer_id = "zones"
+            if getattr(cv, "grid", None) is not None:
+                cv.grid.visible = False
+        finally:
+            self._suppress_refresh = prev_sup
+
+    def _populate_demo_basemap(self):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        if "bm_walls" in cv.document.entities:
+            return
+        self._ensure_layer_id("basemap", "仓库底图", 0, locked=True)
+        self.drawingWidget.setBasemapCalibration(
+            BasemapCalibration(
+                width=880,
+                height=602,
+                resolution=0.025,
+                origin=(0.0, 0.0),
+                rotation_deg=0.0,
+                unit="m",
+                frame_id="warehouse_frame",
+            )
+        )
+        pal = _theme_palette(self.is_dark)
+        rack_st = StyleData(
+            borderColor=rgba_from_hex(pal["rack_line"]),
+            borderWidth=1.0,
+            fillColor=rgba_from_hex(pal["rack_fill"], 0.85),
+            filled=True,
+        )
+        floor_fill = rgba_from_hex(pal["floor_fill"], 0.88 if self.is_dark else 0.72)
+        with cv.batch_build():
+            wall_frame = RectangleData(
+                id="bm_walls",
+                name="仓库外墙",
+                pos=(0.0, 0.0),
+                size=(22.0, 15.05),
+                style=StyleData(
+                    borderColor=rgba_from_hex(pal["wall"]),
+                    borderWidth=3.5,
+                    fillColor=floor_fill,
+                    filled=True,
+                ),
+            )
+            cv.addPrimitive(wall_frame, layer_id="basemap", record_history=False)
+            for j in range(3):
+                rx = 1.65 + j * 6.575
+                for k in range(2):
+                    ry = 12.3 - k * 1.375
+                    cv.addPrimitive(
+                        RectangleData(
+                            id=f"bm_rack_{j}_{k}",
+                            name=f"货架 {j+1}-{k+1}",
+                            pos=(rx, ry),
+                            size=(5.525, 1.075),
+                            style=rack_st.copy(),
+                        ),
+                        layer_id="basemap",
+                        record_history=False,
+                    )
+            aisle_st = StyleData(lineColor=rgba_from_hex(pal["aisle"]), lineWidth=1.2)
+            for idx, y_m in enumerate((10.2, 7.625)):
+                cv.addPrimitive(
+                    LineData(
+                        id=f"bm_aisle_h{idx}",
+                        name="通道参考线",
+                        points=np.array([[0.5, y_m], [21.5, y_m]]),
+                        style=aisle_st.copy(),
+                    ),
+                    layer_id="basemap",
+                    record_history=False,
+                )
+
+    def load_demo_basemap_only(self) -> bool:
+        """Load the warehouse floorplan basemap into the empty 'basemap' layer."""
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return False
+        if "bm_walls" in cv.document.entities:
+            self.show_toast("当前已存在示例底图")
+            return False
+        prev_sup = self._suppress_refresh
+        self._suppress_refresh = True
+        try:
+            self._populate_demo_basemap()
+        finally:
+            self._suppress_refresh = prev_sup
+        self.drawingWidget.setLayerVisible("basemap", True)
+        self.show_toast("已载入一号仓库示例底图")
+        self.refresh_ui()
+        self.overlay.update()
+        return True
+
+    def is_blank_scene(self) -> bool:
+        return bool(self._is_blank_scene)
+
+    def new_blank_scene(self):
+        """Clear all entities, relations, calibration, and history into a blank 4-layer canvas."""
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        self._suppress_refresh = True
+        try:
+            self._clear_and_init_semantic_layers()
+            self.drawingWidget.setBasemapCalibration(None)
+            self._active_zone_tool = False
+            self._zone_counters.clear()
+            self._pending_zone_counter = None
+            self._pending_conflict = None
+            self.conflictOpt1Btn.hide()
+            self.conflictOpt2Btn.hide()
+            self._last_cursor_world = None
+            self._signal_counts = {"added": 0, "removed": 0, "selection": 0, "conflict": 0, "blocked": 0}
+            self._log_lines.clear()
+            self.logText.clear()
+            self.logStatsLabel.setText("add=0 rem=0 sel=0 conflict=0")
+            self.drawingWidget.setDefaultStyle(self._base_default_style.copy())
+            cv.document.clear_history()
+            self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
+            cv.selection_manager.clearSelection()
+            self._is_blank_scene = True
+            self.docTitleLabel.setText("空白画布")
+            self.flag_eng = True
+            self.flag_agv = True
+            self.engSwitch.blockSignals(True); self.engSwitch.setChecked(True); self.engSwitch.blockSignals(False)
+            self.agvSwitch.blockSignals(True); self.agvSwitch.setChecked(True); self.agvSwitch.blockSignals(False)
+            self.drawingWidget.setEngineeringEnabled(True)
+            self.drawingWidget.setMapEnabled(True)
+        finally:
+            self._suppress_refresh = False
+        self._sync_active_handles()
+        self._has_user_view = False
+        self._initial_fit_pending = True
+        self._apply_fit_rect()
+        self.refresh_ui()
+        self.overlay.update()
+
     def _load_demo_scene(self):
         cv = self.drawingWidget.canvas
         if cv is None:
             return
-        self.drawingWidget.clearAll()
-        # Keep only our 4 semantic layers
-        for lid, lname, z, _col, readonly in _LAYER_SPECS:
-            self._ensure_layer_id(lid, lname, z, locked=readonly)
-        # Contract with data layer branch: new drawing primitives land on manageable 'zones' layer
-        cv.default_drawing_layer_id = "zones"
+        self._suppress_refresh = True
+        try:
+            self._clear_and_init_semantic_layers()
+            self._active_zone_tool = False
+            self._zone_counters.clear()
+            self._pending_zone_counter = None
+            self._pending_conflict = None
+            self.conflictOpt1Btn.hide()
+            self.conflictOpt2Btn.hide()
+            self._is_blank_scene = False
+            self.docTitleLabel.setText("一号仓库布局")
+            self.drawingWidget.setDefaultStyle(self._base_default_style.copy())
 
-        # Register calibrated floorplan basemap metadata (§7.1)
-        self.drawingWidget.setBasemapCalibration(
-            BasemapCalibration(width=880, height=602, resolution=0.025, origin=(0.0, 0.0), rotation_deg=0.0, unit="m", frame_id="warehouse_frame")
-        )
+            with cv.batch_build():
+                self._populate_demo_basemap()
+                # Functional zones
+                cv.addPrimitive(RectangleData(id="zone_a", name="备货区 A", pos=(1.75, 2.50), size=(6.00, 3.60), style=StyleData(borderColor=rgba_from_hex("#2372EA"), borderWidth=2.0, fillColor=rgba_from_hex("#468CFF", 0.18), filled=True), userData={"role": "zone", "zoneType": "staging"}), layer_id="zones", record_history=False)
+                cv.addPrimitive(RectangleData(id="zone_review", name="复核区", pos=(14.25, 4.00), size=(6.00, 2.625), style=StyleData(borderColor=rgba_from_hex("#D58924"), borderWidth=2.0, fillColor=rgba_from_hex("#F6AC38", 0.15), filled=True), userData={"role": "zone", "zoneType": "review"}), layer_id="zones", record_history=False)
+                cv.addPrimitive(RectangleData(id="zone_charge", name="充电区", pos=(14.25, 1.125), size=(6.00, 1.875), style=StyleData(borderColor=rgba_from_hex("#169674"), borderWidth=2.0, fillColor=rgba_from_hex("#45C79B", 0.14), filled=True), userData={"role": "zone", "zoneType": "charge"}), layer_id="zones", record_history=False)
 
-        # Basemap geometry entities (locked readonly layer; floor fill adapts to Light/Dark theme)
-        pal = _theme_palette(self.is_dark)
-        rack_st = StyleData(borderColor=rgba_from_hex(pal["rack_line"]), borderWidth=1.0, fillColor=rgba_from_hex(pal["rack_fill"], 0.85), filled=True)
-        floor_fill = rgba_from_hex(pal["floor_fill"], 0.88 if self.is_dark else 0.72)
-        wall_frame = RectangleData(id="bm_walls", name="仓库外墙", pos=(0.0, 0.0), size=(22.0, 15.05), style=StyleData(borderColor=rgba_from_hex(pal["wall"]), borderWidth=3.5, fillColor=floor_fill, filled=True))
-        cv.addPrimitive(wall_frame, layer_id="basemap", record_history=False)
-        for j in range(3):
-            rx = 1.65 + j * 6.575
-            for k in range(2):
-                ry = 12.3 - k * 1.375
-                cv.addPrimitive(RectangleData(id=f"bm_rack_{j}_{k}", name=f"货架 {j+1}-{k+1}", pos=(rx, ry), size=(5.525, 1.075), style=rack_st.copy()), layer_id="basemap", record_history=False)
-        aisle_st = StyleData(lineColor=rgba_from_hex(pal["aisle"]), lineWidth=1.2)
-        for idx, y_m in enumerate((10.2, 7.625)):
-            cv.addPrimitive(LineData(id=f"bm_aisle_h{idx}", name="通道参考线", points=np.array([[0.5, y_m], [21.5, y_m]]), style=aisle_st.copy()), layer_id="basemap", record_history=False)
-        # Hide harsh solid Vispy grid so passive overlay renders prototype dot grid
-        if getattr(cv, "grid", None) is not None:
-            cv.grid.visible = False
+                # Stations (real PointData + map extensions)
+                for sid, name, px, py in (
+                    ("st_a01", "A01", 250, 314),
+                    ("st_a02", "A02", 500, 314),
+                    ("st_a03", "A03", 750, 314),
+                    ("st_b01", "B01", 500, 500),
+                    ("st_b02", "B02", 500, 616),
+                ):
+                    wx, wy = _to_world(px, py)
+                    cv.addStation(wx, wy, name=name, station_id=sid, layer_id="stations")
 
-        # Functional zones
-        cv.addPrimitive(RectangleData(id="zone_a", name="备货区 A", pos=(1.75, 2.50), size=(6.00, 3.60), style=StyleData(borderColor=rgba_from_hex("#2372EA"), borderWidth=2.0, fillColor=rgba_from_hex("#468CFF", 0.18), filled=True)), layer_id="zones", record_history=False)
-        cv.addPrimitive(RectangleData(id="zone_review", name="复核区", pos=(14.25, 4.00), size=(6.00, 2.625), style=StyleData(borderColor=rgba_from_hex("#D58924"), borderWidth=2.0, fillColor=rgba_from_hex("#F6AC38", 0.15), filled=True)), layer_id="zones", record_history=False)
-        cv.addPrimitive(RectangleData(id="zone_charge", name="充电区", pos=(14.25, 1.125), size=(6.00, 1.875), style=StyleData(borderColor=rgba_from_hex("#169674"), borderWidth=2.0, fillColor=rgba_from_hex("#45C79B", 0.14), filled=True)), layer_id="zones", record_history=False)
+                # Bound paths (real LineData + RelationRecord 'path_endpoints')
+                for pid, a, b in (
+                    ("p_1", "st_a01", "st_a02"),
+                    ("p_2", "st_a02", "st_a03"),
+                    ("p_3", "st_a02", "st_b01"),
+                    ("p_4", "st_b01", "st_b02"),
+                ):
+                    cv.addPath(a, b, path_id=pid, layer_id="paths")
 
-        # Stations (real PointData + map extensions)
-        for sid, name, px, py in (
-            ("st_a01", "A01", 250, 314),
-            ("st_a02", "A02", 500, 314),
-            ("st_a03", "A03", 750, 314),
-            ("st_b01", "B01", 500, 500),
-            ("st_b02", "B02", 500, 616),
-        ):
-            wx, wy = _to_world(px, py)
-            cv.addStation(wx, wy, name=name, station_id=sid, layer_id="stations")
-
-        # Bound paths (real LineData + RelationRecord 'path_endpoints')
-        for pid, a, b in (
-            ("p_1", "st_a01", "st_a02"),
-            ("p_2", "st_a02", "st_a03"),
-            ("p_3", "st_a02", "st_b01"),
-            ("p_4", "st_b01", "st_b02"),
-        ):
-            cv.addPath(a, b, path_id=pid, layer_id="paths")
-
-        cv.document.clear_history()
-        self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
-        cv.selection_manager.setSelection(["zone_a"])
+            cv.document.clear_history()
+            self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
+            cv.selection_manager.setSelection(["zone_a"])
+        finally:
+            self._suppress_refresh = False
         self._sync_active_handles()
         self._has_user_view = False
         self._initial_fit_pending = True
@@ -1373,11 +1717,122 @@ class DrawingViewWorkbench(QWidget):
         if self.drawingWidget.getCreateHandles() != want:
             self.drawingWidget.setCreateHandles(want)
 
+    def _build_zone_style(self, preset_key: Optional[str] = None) -> StyleData:
+        key = preset_key or self._zone_preset
+        _label, bhex, fhex, falpha = _ZONE_PRESETS.get(key, _ZONE_PRESETS["zone"])
+        return StyleData(
+            borderColor=rgba_from_hex(bhex),
+            borderWidth=2.0,
+            fillColor=rgba_from_hex(fhex, falpha),
+            filled=True,
+            showBorder=True,
+        )
+
+    def _peek_zone_name(self, preset_key: Optional[str] = None) -> Tuple[str, str, int]:
+        """Compute next non-colliding zone name WITHOUT advancing counter."""
+        key = preset_key or self._zone_preset
+        prefix = _ZONE_PRESETS.get(key, _ZONE_PRESETS["zone"])[0]
+        existing = {ent.data.name for ent in self.document.entities.values()}
+        idx = self._zone_counters.get(key, 0) + 1
+        while f"{prefix} {idx}" in existing:
+            idx += 1
+        return (f"{prefix} {idx}", key, idx)
+
+    def _commit_zone_counter(self, key: str, idx: int) -> None:
+        if idx > self._zone_counters.get(key, 0):
+            self._zone_counters[key] = idx
+
+    def _on_primitive_added(self, pid: str) -> None:
+        if self._pending_zone_counter is not None:
+            p_name, p_key, p_idx = self._pending_zone_counter
+            ent = self.document.entities.get(pid)
+            if ent is not None and ent.data.name == p_name and _is_zone_entity(ent):
+                self._commit_zone_counter(p_key, p_idx)
+                self._pending_zone_counter = None
+        self._record_event("added", f"添加 {pid[:8]}")
+
+    def _initialize_created_primitive(self, data) -> None:
+        """Stamp semantic zone style/name/metadata BEFORE commit (counter advances only on success)."""
+        if not self._active_zone_tool:
+            return
+        if isinstance(data, (RectangleData, PolygonData)):
+            data.style = self._build_zone_style()
+            name, key, idx = self._peek_zone_name()
+            data.name = name
+            self._pending_zone_counter = (name, key, idx)
+            ud = dict(data.userData or {})
+            ud["role"] = "zone"
+            ud["zoneType"] = self._zone_preset
+            data.userData = ud
+
+    def set_zone_shape(self, shape: str):
+        """Select zone drawing geometry: 'rect' or 'polygon'."""
+        if shape not in ("rect", "polygon"):
+            raise ValueError(f"Unsupported zone shape: {shape}")
+        self._zone_shape = shape
+        self.zoneRectBtn.blockSignals(True); self.zoneRectBtn.setChecked(shape == "rect"); self.zoneRectBtn.blockSignals(False)
+        self.zonePolyBtn.blockSignals(True); self.zonePolyBtn.setChecked(shape == "polygon"); self.zonePolyBtn.blockSignals(False)
+        if self._active_zone_tool:
+            target = InteractionMode.DRAW_RECTANGLE if shape == "rect" else InteractionMode.DRAW_POLYGON
+            self.drawingWidget.setInteractionMode(target)
+            self.drawingWidget.setDefaultStyle(self._build_zone_style())
+        self.refresh_ui()
+
+    def set_zone_preset(self, preset_key: str):
+        """Select functional zone preset ('zone', 'staging', 'slot', 'review', 'charge')."""
+        if preset_key not in _ZONE_PRESETS:
+            raise ValueError(f"Unsupported zone preset: {preset_key}")
+        self._zone_preset = preset_key
+        idx = self.zonePresetCombo.findData(preset_key)
+        if idx >= 0 and self.zonePresetCombo.currentIndex() != idx:
+            self.zonePresetCombo.blockSignals(True)
+            self.zonePresetCombo.setCurrentIndex(idx)
+            self.zonePresetCombo.blockSignals(False)
+        if self._active_zone_tool:
+            self.drawingWidget.setDefaultStyle(self._build_zone_style(preset_key))
+        self.refresh_ui()
+
+    def _on_interaction_state_changed(self, info: dict):
+        if info.get("mode_reset_to_select") and self._active_zone_tool:
+            self._active_zone_tool = False
+            self.drawingWidget.setDefaultStyle(self._base_default_style.copy())
+        if not self._suppress_refresh:
+            self.refresh_ui()
+
+    def _warn_if_target_layer_unavailable(self, layer_id: str, tool_label: str):
+        cv = self.drawingWidget.canvas
+        if cv is None:
+            return
+        lyr = cv.layer_manager.getLayer(layer_id)
+        if lyr is None:
+            return
+        if not lyr.visible:
+            self.show_toast(f"「{lyr.name}」图层当前已隐藏，请先显示后再绘制{tool_label}")
+        elif lyr.locked:
+            self.show_toast(f"「{lyr.name}」图层当前已锁定，请先解锁后再绘制{tool_label}")
+
     def set_tool(self, tool: str):
         if self.color_popover.is_open:
             self.color_popover.cancel()
-        target = next((m for tid, _, _, m, _ in _TOOL_SPECS if tid == tool), InteractionMode.MOVE)
-        self.drawingWidget.setInteractionMode(target)
+        self._pending_zone_counter = None
+        if tool == "zone":
+            self._active_zone_tool = True
+            target = InteractionMode.DRAW_RECTANGLE if self._zone_shape == "rect" else InteractionMode.DRAW_POLYGON
+            self.drawingWidget.setInteractionMode(target)
+            self.drawingWidget.setDefaultStyle(self._build_zone_style())
+            self._warn_if_target_layer_unavailable("zones", "功能区域")
+        else:
+            if self._active_zone_tool:
+                self._active_zone_tool = False
+                self.drawingWidget.setDefaultStyle(self._base_default_style.copy())
+            target = next((m for tid, _, _, m, _ in _TOOL_SPECS if tid == tool), InteractionMode.MOVE)
+            self.drawingWidget.setInteractionMode(target)
+            if tool in ("point", "line", "bezier", "rect", "ellipse", "poly"):
+                self._warn_if_target_layer_unavailable("zones", "图形")
+            elif tool == "station":
+                self._warn_if_target_layer_unavailable("stations", "站点")
+            elif tool == "path":
+                self._warn_if_target_layer_unavailable("paths", "路径")
         self._pending_conflict = None
         self.conflictOpt1Btn.hide()
         self.conflictOpt2Btn.hide()
@@ -1386,6 +1841,8 @@ class DrawingViewWorkbench(QWidget):
 
     def current_tool(self) -> str:
         mode = self.drawingWidget.getInteractionMode()
+        if self._active_zone_tool and mode in (InteractionMode.DRAW_RECTANGLE, InteractionMode.DRAW_POLYGON):
+            return "zone"
         return _MODE_TO_TOOL.get(mode, "select")
 
     def undo(self) -> bool:
@@ -1597,6 +2054,26 @@ class DrawingViewWorkbench(QWidget):
 
     # -------------------- property & style editing (single command, no-op skip) --------------------
 
+    def _on_name_edited(self):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if len(ids) != 1 or self.drawingWidget.canvas is None:
+            return
+        pid = ids[0]
+        ent = self.drawingWidget.canvas.document.entities.get(pid)
+        if ent is None:
+            return
+        new_name = self.nameEdit.text().strip()
+        if not new_name:
+            self.nameEdit.blockSignals(True)
+            self.nameEdit.setText(ent.data.name)
+            self.nameEdit.blockSignals(False)
+            return
+        if new_name == ent.data.name:
+            return
+        self.drawingWidget.updatePrimitive(pid, name=new_name)
+        self.refresh_ui()
+        self.overlay.update()
+
     def _on_geom_edited(self, key: str, value: float):
         ids = self.drawingWidget.getSelectedPrimitives()
         if len(ids) != 1 or self.drawingWidget.canvas is None:
@@ -1698,14 +2175,7 @@ class DrawingViewWorkbench(QWidget):
             return False
         op = cv.document.make_batch_update_operation(updates, label=label)
         cv.document.commit(op, source="style_panel")
-        for pid, (ndata, _) in updates.items():
-            prim = cv.getPrimitive(pid)
-            if prim is None:
-                continue
-            prim.data = ndata
-            cv._sync_visual_from_data(prim, fields=["style"])
-            ent = cv.document.entities.get(pid)
-            cv.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        cv._batch_sync_visuals_from_data({pid: ndata for pid, (ndata, _) in updates.items()}, style_only=True)
         if cv.canvas:
             cv.canvas.update()
         return True
@@ -1754,6 +2224,9 @@ class DrawingViewWorkbench(QWidget):
             self.refresh_ui()
             return
         # Live visual-only preview during drag (does NOT mutate document or push undo stack!)
+        preview_map = {}
+        fallback = []
+        br = getattr(cv, "batch_renderer", None)
         for pid in ids:
             prim = cv.getPrimitive(pid)
             if prim is None or prim.visual is None or prim.data.type_name in ("line", "bezier", "arc"):
@@ -1763,6 +2236,13 @@ class DrawingViewWorkbench(QWidget):
             st.fillColor = (r, g, b, alpha)
             tmp = clone_primitive_snapshot(prim.data)
             tmp.style = st
+            if br is not None and getattr(prim.visual, "_renderer", None) is br:
+                preview_map[pid] = tmp
+            else:
+                fallback.append((prim, tmp))
+        if preview_map and br is not None:
+            br.batch_update_entities(preview_map, style_only=True)
+        for prim, tmp in fallback:
             try:
                 prim.visual.update_data(**style_to_visual_kwargs(tmp))
             except Exception:
@@ -1825,6 +2305,9 @@ class DrawingViewWorkbench(QWidget):
         rgb_dirty = bool(getattr(self.color_popover, "_rgb_dirty", True))
         alpha_dirty = bool(getattr(self.color_popover, "_alpha_dirty", True)) and field_key == "fillColor"
         line_types = {"line", "bezier", "arc"}
+        preview_map = {}
+        fallback = []
+        br = getattr(self.drawingWidget.canvas, "batch_renderer", None)
         for pid, orig in backups.items():
             prim = self.drawingWidget.canvas.getPrimitive(pid)
             if prim is None or prim.visual is None:
@@ -1856,6 +2339,13 @@ class DrawingViewWorkbench(QWidget):
                     rgba[2] if rgb_dirty else cur[2],
                     cur[3],
                 )
+            if br is not None and getattr(prim.visual, "_renderer", None) is br:
+                preview_map[pid] = tmp
+            else:
+                fallback.append((prim, tmp))
+        if preview_map and br is not None:
+            br.batch_update_entities(preview_map, style_only=True)
+        for prim, tmp in fallback:
             try:
                 prim.visual.update_data(**style_to_visual_kwargs(tmp))
             except Exception:
@@ -1899,15 +2389,25 @@ class DrawingViewWorkbench(QWidget):
         cv = self.drawingWidget.canvas
         if cv is None:
             return
+        restore_map = {}
+        fallback = []
+        br = getattr(cv, "batch_renderer", None)
         for pid, st in backups.items():
             prim = cv.getPrimitive(pid)
             if prim is not None and prim.visual is not None:
                 tmp = clone_primitive_snapshot(prim.data)
                 tmp.style = st.copy()
-                try:
-                    prim.visual.update_data(**style_to_visual_kwargs(tmp))
-                except Exception:
-                    pass
+                if br is not None and getattr(prim.visual, "_renderer", None) is br:
+                    restore_map[pid] = tmp
+                else:
+                    fallback.append((prim, tmp))
+        if restore_map and br is not None:
+            br.batch_update_entities(restore_map, style_only=True)
+        for prim, tmp in fallback:
+            try:
+                prim.visual.update_data(**style_to_visual_kwargs(tmp))
+            except Exception:
+                pass
         if cv.canvas:
             cv.canvas.update()
 
@@ -1917,7 +2417,7 @@ class DrawingViewWorkbench(QWidget):
         tool = self.current_tool()
         unit = self.engUnitCombo.currentText()
         try:
-            if tool == "rect":
+            if tool == "rect" or (tool == "zone" and self._zone_shape == "rect"):
                 # Anchor at last cursor position if inside view, otherwise viewport center
                 cv = self.drawingWidget.canvas
                 if self._last_cursor_world is not None:
@@ -1927,11 +2427,27 @@ class DrawingViewWorkbench(QWidget):
                     anchor = (r.left + r.width * 0.5, r.bottom + r.height * 0.5)
                 else:
                     anchor = (0.0, 0.0)
-                rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
+                if tool == "zone":
+                    w_m, h_m = parse_size_input(self.engEdit1.text(), self.engEdit2.text(), default_unit=unit, target_unit=self.document.unit)
+                    z_name, z_key, z_idx = self._peek_zone_name()
+                    zdata = RectangleData(
+                        pos=(float(anchor[0]), float(anchor[1])),
+                        size=(w_m, h_m),
+                        name=z_name,
+                        style=self._build_zone_style(),
+                        userData={"role": "zone", "zoneType": self._zone_preset},
+                    )
+                    rid = cv.addPrimitive(zdata) if cv is not None else ""
+                    if rid:
+                        self._commit_zone_counter(z_key, z_idx)
+                        self._pending_zone_counter = None
+                else:
+                    rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
                 if rid:
                     self.drawingWidget.selectPrimitive(rid, append=False)
-                    self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建精确矩形")
-                    self._record_event("added", f"精确矩形 {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
+                    label = "功能区域" if tool == "zone" else "精确矩形"
+                    self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建{label}")
+                    self._record_event("added", f"{label} {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
             elif tool == "path":
                 length_val = float(self.engEdit1.text())
                 angle_val = float(self.engEdit2.text())
@@ -1957,6 +2473,8 @@ class DrawingViewWorkbench(QWidget):
 
     def _on_constraint_conflict(self, conflict):
         self._pending_conflict = conflict
+        if any(i.code == "TARGET_LAYER_UNAVAILABLE" for i in conflict.issues):
+            self._pending_zone_counter = None
         self._record_event("conflict", "; ".join(i.message for i in conflict.issues))
         if conflict.issues:
             iss = conflict.issues[0]
@@ -2124,7 +2642,8 @@ class DrawingViewWorkbench(QWidget):
 
         body: List[str] = []
         bm_lyr = doc.layers.get("basemap")
-        if bm_lyr is not None and bm_lyr.visible:
+        has_demo_basemap = bm_lyr is not None and bm_lyr.visible and "bm_walls" in doc.entities
+        if has_demo_basemap:
             _expand_xy(0.0, 0.0)
             _expand_xy(base_w, base_h)
             body.append('<rect x="60" y="68" width="880" height="602" fill="#ffffff" stroke="#8392a6" stroke-width="4"/>')
@@ -2161,6 +2680,12 @@ class DrawingViewWorkbench(QWidget):
                     f'<rect x="{rx:.2f}" y="{ry:.2f}" width="{rw:.2f}" height="{rh:.2f}" '
                     f'{self._svg_stroke_attrs(st, is_line=False)} {self._svg_fill_attrs(st)}/>'
                 )
+                if _is_zone_entity(ent) and d.name:
+                    bc = normalize_legacy_color(st.borderColor)
+                    body.append(
+                        f'<text x="{rx + rw * 0.5:.2f}" y="{ry + rh * 0.5 + 4:.2f}" '
+                        f'text-anchor="middle" font-size="13" font-weight="bold" fill="{rgba_to_hex(bc)}">{html.escape(d.name)}</text>'
+                    )
             elif isinstance(d, CircleData):
                 r = d.radius if isinstance(d.radius, tuple) else (d.radius, d.radius)
                 cx, cy = sx(d.center[0]), sy(d.center[1])
@@ -2261,15 +2786,23 @@ class DrawingViewWorkbench(QWidget):
                 body.append(
                     f'<polygon points="{pstr}" {self._svg_fill_attrs(st)} {self._svg_stroke_attrs(st, is_line=False)}/>'
                 )
+                if _is_zone_entity(ent) and d.name and len(verts) >= 3:
+                    bc = normalize_legacy_color(st.borderColor)
+                    cx_p = sx(float(np.mean(verts[:, 0])))
+                    cy_p = sy(float(np.mean(verts[:, 1])))
+                    body.append(
+                        f'<text x="{cx_p:.2f}" y="{cy_p + 4:.2f}" '
+                        f'text-anchor="middle" font-size="13" font-weight="bold" fill="{rgba_to_hex(bc)}">{html.escape(d.name)}</text>'
+                    )
 
         if not (math.isfinite(min_x) and math.isfinite(min_y) and math.isfinite(max_x) and math.isfinite(max_y)):
             vx, vy, vw, vh = 0.0, 0.0, base_w, base_h
         else:
             pad = 20.0
-            vx = min(0.0, min_x - pad) if bm_lyr is not None and bm_lyr.visible else (min_x - pad)
-            vy = min(0.0, min_y - pad) if bm_lyr is not None and bm_lyr.visible else (min_y - pad)
-            right = max(base_w, max_x + pad) if bm_lyr is not None and bm_lyr.visible else (max_x + pad)
-            bottom = max(base_h, max_y + pad) if bm_lyr is not None and bm_lyr.visible else (max_y + pad)
+            vx = min(0.0, min_x - pad) if has_demo_basemap else (min_x - pad)
+            vy = min(0.0, min_y - pad) if has_demo_basemap else (min_y - pad)
+            right = max(base_w, max_x + pad) if has_demo_basemap else (max_x + pad)
+            bottom = max(base_h, max_y + pad) if has_demo_basemap else (max_y + pad)
             vw = max(100.0, right - vx)
             vh = max(100.0, bottom - vy)
 
@@ -2307,12 +2840,19 @@ class DrawingViewWorkbench(QWidget):
     # -------------------- signals, logging, overlays, theme --------------------
 
     def _on_selection_changed(self, ids: List[str]):
+        if self._suppress_refresh:
+            return
         self._sync_active_handles()
         self._record_event("selection", f"选中 {len(ids)} 项: {ids}")
         self.refresh_ui()
         self.overlay.update()
 
     def _on_changeset_committed(self, cs):
+        if self._suppress_refresh:
+            return
+        if self._is_blank_scene and cs.added:
+            # Lock camera after the first user-drawn object so bar toggles don't auto-zoom away
+            self._mark_user_view()
         self._record_event("commit", f"rev={cs.revision} {cs.source} {cs.label}")
         self.refresh_ui()
         self.overlay.update()
@@ -2323,7 +2863,12 @@ class DrawingViewWorkbench(QWidget):
         dx = convert_length(wx, self.document.unit, self.display_unit)
         dy = convert_length(wy, self.document.unit, self.display_unit)
         self.xyLabel.setText(f"X {dx:.2f}  Y {dy:.2f} {self.display_unit}")
-        self.overlay.update()
+        # Skip full overlay repaint during idle mouse hover (snapChanged already repaints overlay)
+        cv = self.drawingWidget.canvas
+        if cv is not None:
+            im = cv.interaction_manager
+            if im.isBusy() or im.active_snap is not None:
+                self.overlay.update()
 
     def _record_event(self, key: str, msg: str):
         if key in self._signal_counts:
@@ -2355,7 +2900,17 @@ class DrawingViewWorkbench(QWidget):
         self.noticeLabel.raise_()
         self._notice_timer.start(2200)
 
+    def _update_tool_rail_more_cue(self):
+        sb = self.toolRailScroll.verticalScrollBar()
+        has_more = sb.maximum() > 0 and sb.value() < sb.maximum()
+        self.toolRailMoreBtn.setVisible(has_more)
+
+    def _scroll_tool_rail_more(self):
+        sb = self.toolRailScroll.verticalScrollBar()
+        sb.setValue(min(sb.maximum(), sb.value() + max(120, sb.pageStep())))
+
     def _position_overlays(self):
+        self._update_tool_rail_more_cue()
         cw, ch = self.canvasStage.width(), self.canvasStage.height()
         self.overlay.setGeometry(0, 0, cw, ch)
         self.overlay.raise_()
@@ -2397,11 +2952,22 @@ class DrawingViewWorkbench(QWidget):
         for w in self.agvToolWidgets:
             w.setVisible(self.flag_agv)
 
-        # Engineering input bar visible when drawing rect/path with eng enabled
-        show_input = self.flag_eng and tool in ("rect", "path")
+        # Contextual zone options bar visible when 'zone' tool is active
+        self.zoneOptionBar.setVisible(tool == "zone")
+        if tool == "zone":
+            self.zoneRectBtn.blockSignals(True); self.zoneRectBtn.setChecked(self._zone_shape == "rect"); self.zoneRectBtn.blockSignals(False)
+            self.zonePolyBtn.blockSignals(True); self.zonePolyBtn.setChecked(self._zone_shape == "polygon"); self.zonePolyBtn.blockSignals(False)
+
+        # Engineering input bar visible when drawing rect/path/rect-zone with eng enabled
+        show_input = self.flag_eng and (tool in ("rect", "path") or (tool == "zone" and self._zone_shape == "rect"))
         self.engInputBar.setVisible(show_input)
         if tool == "rect":
             self.engInputTitle.setText("精确矩形")
+            self.engEdit1Label.setText("宽"); self.engEdit2Label.setText("高")
+            self.engApplyBtn.setText("创建")
+        elif tool == "zone" and self._zone_shape == "rect":
+            preset_lbl = _ZONE_PRESETS.get(self._zone_preset, _ZONE_PRESETS["zone"])[0]
+            self.engInputTitle.setText(f"精确{preset_lbl}")
             self.engEdit1Label.setText("宽"); self.engEdit2Label.setText("高")
             self.engApplyBtn.setText("创建")
         elif tool == "path":
@@ -2426,6 +2992,7 @@ class DrawingViewWorkbench(QWidget):
         if not sel_ids or cv is None:
             self.identityTitle.setText("未选择对象")
             self.identityBadge.setText("画布")
+            self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
             self.styleGroup.hide()
@@ -2434,6 +3001,7 @@ class DrawingViewWorkbench(QWidget):
             summary = summarize_selection_styles(prims)
             self.identityTitle.setText(f"已选 {len(prims)} 个对象")
             self.identityBadge.setText("多选")
+            self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
             self.styleGroup.show()
@@ -2468,7 +3036,14 @@ class DrawingViewWorkbench(QWidget):
             if ent is not None:
                 d = ent.data
                 self.identityTitle.setText(d.name)
-                self.identityBadge.setText(_KIND_LABELS.get(ent.kind, _KIND_LABELS.get(d.type_name, ent.kind)))
+                self.identityBadge.setText(_entity_badge_label(ent))
+                self.nameRow.show()
+                if not self.nameEdit.hasFocus():
+                    self.nameEdit.blockSignals(True)
+                    self.nameEdit.setText(d.name)
+                    self.nameEdit.blockSignals(False)
+                lyr = cv.layer_manager.getLayer(ent.layer_id)
+                self.nameEdit.setEnabled(not d.locked and (lyr is None or not lyr.locked))
                 self.styleGroup.show()
                 is_line = d.type_name in ("line", "bezier", "arc")
                 self.strokeSwatch.setColorState(d.style.lineColor if is_line else d.style.borderColor, mixed=False, dark=self.is_dark)
@@ -2506,13 +3081,18 @@ class DrawingViewWorkbench(QWidget):
                     self.connLabel.hide()
 
         # Layer rows
+        has_demo_bm = cv is not None and "bm_walls" in cv.document.entities
+        self.loadBasemapBtn.setEnabled(not has_demo_bm)
+        self.loadBasemapBtn.setVisible(not has_demo_bm)
         lock_color = "#9aa6b5" if self.is_dark else "#627185"
         for lid, (row, cntLbl, eyeBtn, lockBtn) in self.layerRows.items():
             if lid in ("stations", "paths"):
                 row.setVisible(self.flag_agv)
             lyr = cv.layer_manager.getLayer(lid) if cv else None
             if lyr is not None:
-                if lid != "basemap":
+                if lid == "basemap":
+                    cntLbl.setText("底" if len(lyr) > 0 else "0")
+                else:
                     cntLbl.setText(str(len(lyr)))
                 eyeBtn.setIcon(FluentIcon.VIEW if lyr.visible else FluentIcon.HIDE)
                 lockBtn.setIcon(_make_lock_icon(lyr.locked, lock_color))
@@ -2531,7 +3111,7 @@ class DrawingViewWorkbench(QWidget):
                 if (lyr is not None and lyr.locked) or ent.data.locked:
                     flags.append("锁定")
                 suffix = f" ({'/'.join(flags)})" if flags else ""
-                kind_lbl = _KIND_LABELS.get(ent.kind, _KIND_LABELS.get(ent.data.type_name, ent.kind))
+                kind_lbl = _entity_badge_label(ent)
                 it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{suffix}")
                 it.setData(Qt.UserRole, ent.id)
                 self.objectList.addItem(it)
@@ -2560,13 +3140,24 @@ class DrawingViewWorkbench(QWidget):
         self.headerScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.toolRail.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-right: 1px solid {pal['border']}; }}")
         self._toolRailInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
-        self.toolRailScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
+        self.toolRailScroll.setStyleSheet(
+            f"QScrollArea {{ background: {pal['panel']}; border: 0; }}"
+            f"QScrollBar:vertical {{ background: transparent; width: 6px; margin: 2px 0; }}"
+            f"QScrollBar::handle:vertical {{ background: {pal['muted']}; border-radius: 3px; min-height: 24px; }}"
+            f"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}"
+        )
+        self.toolRailMoreBtn.setStyleSheet(
+            f"PushButton {{ background: {pal['panel']}; color: {pal['sub']}; border: 0; "
+            f"border-top: 1px solid {pal['border']}; font-size: 11px; padding: 0px; border-radius: 0px; }}"
+            f"PushButton:hover {{ background: {pal['hover']}; color: {pal['ink']}; }}"
+        )
         self.sidePanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-left: 1px solid {pal['border']}; }}")
         self._sidePanelInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
         self.sidePanelScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.propsSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.layersSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.objectTreeSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border: 0; }}")
+        self.zoneOptionBar.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.engInputBar.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.logPanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-top: 1px solid {pal['border']}; }}")
         self.footer.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-top: 1px solid {pal['border']}; }}")

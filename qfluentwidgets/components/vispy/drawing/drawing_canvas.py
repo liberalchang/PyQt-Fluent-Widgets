@@ -293,59 +293,69 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
 
     def _sync_from_document_changeset(self, changeset: ChangeSet) -> None:
         """Apply undo/redo changeset to LayerManager and Visuals keeping IDs & order."""
-        # Remove deleted entities
-        for eid in changeset.removed:
-            if hasattr(self, 'selection_manager'):
-                self.selection_manager.deselectPrimitive(eid)
-            prim = self.layer_manager.removePrimitive(eid)
-            if self.batch_renderer is not None:
-                self.batch_renderer.remove_entity(eid)
-            if prim and prim.visual:
-                prim.visual.destroy()
-            self.view_cache.remove(eid)
-            self.primitiveRemoved.emit(eid)
-
-        # Re-add restored entities
-        for eid in changeset.added:
-            ent = self.document.entities.get(eid)
-            if ent is None:
-                continue
-            lyr = self.layer_manager.getLayer(ent.layer_id)
-            if lyr is None:
-                doc_lyr = self.document.layers.get(ent.layer_id)
-                lyr = self.layer_manager.addLayer(
-                    name=doc_lyr.name if doc_lyr else ent.layer_id,
-                    zorder=doc_lyr.zorder if doc_lyr else 0,
-                )
-            data_copy = clone_primitive_snapshot(ent.data)
-            visual = self._createVisual(data_copy, layer_id=ent.layer_id)
-            prim = Primitive(id=eid, data=data_copy, visual=visual, type_name=data_copy.type_name, layer_id=ent.layer_id)
-            if self.layer_manager.getPrimitive(eid) is None:
-                self.layer_manager.addPrimitive(prim, ent.layer_id)
-            if visual is not None:
-                visual.set_visible(lyr.visible and data_copy.visible)
-            self.view_cache.put(eid, visual, ent.geom_revision, ent.style_revision)
-            self.primitiveAdded.emit(eid)
-
-        # Reorder layers to match document order
-        for lid in changeset.affected_layers:
-            lyr = self.layer_manager.getLayer(lid)
-            if lyr is not None and lid in self.document._layer_entity_order:
-                ord_ids = list(self.document._layer_entity_order[lid])
-                lyr._entity_order = ord_ids
+        with self.batch_build():
+            # Remove deleted entities
+            if changeset.removed:
+                if hasattr(self, 'selection_manager'):
+                    for eid in changeset.removed:
+                        self.selection_manager.deselectPrimitive(eid)
                 if self.batch_renderer is not None:
-                    self.batch_renderer.set_layer_order(lid, ord_ids)
+                    self.batch_renderer.remove_entities(changeset.removed)
+                for eid in changeset.removed:
+                    prim = self.layer_manager.removePrimitive(eid)
+                    if prim and prim.visual and getattr(prim.visual, '_renderer', None) is None:
+                        prim.visual.destroy()
+                    self.view_cache.remove(eid)
+                    self.primitiveRemoved.emit(eid)
 
-        # Refresh updated entities
-        for eid in changeset.updated:
-            ent = self.document.entities.get(eid)
-            prim = self.layer_manager.getPrimitive(eid)
-            if ent is None or prim is None:
-                continue
-            prim.data = clone_primitive_snapshot(ent.data)
-            self._sync_visual_from_data(prim)
-            self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
-            self.primitiveUpdated.emit(eid)
+            # Re-add restored entities
+            for eid in changeset.added:
+                ent = self.document.entities.get(eid)
+                if ent is None:
+                    continue
+                lyr = self.layer_manager.getLayer(ent.layer_id)
+                if lyr is None:
+                    doc_lyr = self.document.layers.get(ent.layer_id)
+                    lyr = self.layer_manager.addLayer(
+                        name=doc_lyr.name if doc_lyr else ent.layer_id,
+                        zorder=doc_lyr.zorder if doc_lyr else 0,
+                    )
+                data_copy = clone_primitive_snapshot(ent.data)
+                visual = self._createVisual(data_copy, layer_id=ent.layer_id)
+                prim = Primitive(id=eid, data=data_copy, visual=visual, type_name=data_copy.type_name, layer_id=ent.layer_id)
+                if self.layer_manager.getPrimitive(eid) is None:
+                    self.layer_manager.addPrimitive(prim, ent.layer_id)
+                if visual is not None and getattr(visual, '_renderer', None) is None:
+                    visual.set_visible(lyr.visible and data_copy.visible)
+                self.view_cache.put(eid, visual, ent.geom_revision, ent.style_revision)
+                self.primitiveAdded.emit(eid)
+
+            # Reorder layers to match document order
+            for lid in changeset.affected_layers:
+                lyr = self.layer_manager.getLayer(lid)
+                if lyr is not None and lid in self.document._layer_entity_order:
+                    ord_ids = list(self.document._layer_entity_order[lid])
+                    lyr._entity_order = ord_ids
+                    if self.batch_renderer is not None:
+                        self.batch_renderer.set_layer_order(lid, ord_ids)
+
+            # Refresh updated entities (batch GPU upload for style/geometry)
+            if changeset.updated:
+                batched_updates = {}
+                for eid in changeset.updated:
+                    ent = self.document.entities.get(eid)
+                    prim = self.layer_manager.getPrimitive(eid)
+                    if ent is None or prim is None:
+                        continue
+                    prim.data = clone_primitive_snapshot(ent.data)
+                    if self.batch_renderer is not None and getattr(prim.visual, '_renderer', None) is self.batch_renderer:
+                        batched_updates[eid] = clone_primitive_snapshot(prim.data)
+                    else:
+                        self._sync_visual_from_data(prim)
+                    self.view_cache.put(eid, prim.visual, ent.geom_revision, ent.style_revision)
+                    self.primitiveUpdated.emit(eid)
+                if batched_updates and self.batch_renderer is not None:
+                    self.batch_renderer.batch_update_entities(batched_updates, style_only=False)
 
         if hasattr(self, 'selection_manager'):
             self.selection_manager.invalidateSpatialIndex()
@@ -397,6 +407,27 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             else:
                 raise RuntimeError(f"无法同步图元 Visual ({primitive.id}): {exc}") from exc
 
+    def _batch_sync_visuals_from_data(self, updates: dict, *, style_only: bool = False) -> None:
+        """Sync many modified primitives in ONE batched GPU update/rebuild."""
+        br = getattr(self, 'batch_renderer', None)
+        batched = {}
+        fallback = []
+        for pid, ndata in updates.items():
+            prim = self.layer_manager.getPrimitive(pid)
+            if prim is None:
+                continue
+            prim.data = ndata
+            if br is not None and getattr(prim.visual, '_renderer', None) is br:
+                batched[pid] = clone_primitive_snapshot(ndata)
+            else:
+                fallback.append(prim)
+            ent = self.document.entities.get(pid)
+            self.view_cache.put(pid, prim.visual, ent.geom_revision if ent else 1, ent.style_revision if ent else 1)
+        if batched and br is not None:
+            br.batch_update_entities(batched, style_only=style_only)
+        for prim in fallback:
+            self._sync_visual_from_data(prim, fields=['style'] if style_only else None)
+
     def addPrimitive(self, data: PrimitiveData, layer_id: str = None, record_history: bool = True) -> str:
         """添加图元（统一提交链路，触发一次 primitiveAdded）"""
         validate_primitive_data(data)
@@ -415,10 +446,11 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             target_layer_id = self._sync_layer_to_document(layer_id)
         data.layer_id = target_layer_id
 
-        # 同步图层元数据到批渲染器（zorder / visible）
+        # 同步目标图层元数据到批渲染器（zorder / visible；已短路无变化项）
         if self.batch_renderer is not None:
-            for lyr in self.layer_manager.getAllLayers():
-                self.batch_renderer.set_layer_meta(lyr.id, lyr.zorder, lyr.visible)
+            tlyr = self.layer_manager.getLayer(target_layer_id)
+            if tlyr is not None:
+                self.batch_renderer.set_layer_meta(tlyr.id, tlyr.zorder, tlyr.visible)
 
         # 创建visual
         visual = self._createVisual(data, layer_id=target_layer_id)
@@ -677,12 +709,15 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             if len(remaining) != len(self.selection_manager.getSelectedPrimitives()):
                 self.selection_manager.setSelection(remaining)
 
-        for pid in editable_ids:
-            prim = self.layer_manager.removePrimitive(pid)
-            if prim and prim.visual:
-                prim.visual.destroy()
-            self.view_cache.remove(pid)
-            self.primitiveRemoved.emit(pid)
+        with self.batch_build():
+            if self.batch_renderer is not None:
+                self.batch_renderer.remove_entities(editable_ids)
+            for pid in editable_ids:
+                prim = self.layer_manager.removePrimitive(pid)
+                if prim and prim.visual and getattr(prim.visual, '_renderer', None) is None:
+                    prim.visual.destroy()
+                self.view_cache.remove(pid)
+                self.primitiveRemoved.emit(pid)
 
         if hasattr(self, 'selection_manager'):
             self.selection_manager.invalidateSpatialIndex()

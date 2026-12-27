@@ -85,18 +85,19 @@ class PrimitiveGroup:
         primitive = self.primitives.pop(primitive_id)
         if primitive_id in self._order:
             self._order.remove(primitive_id)
-            
-        # 防御性措施：确保剩余图元的样式数据独立
-        # 解决可能存在的样式引用共享问题
-        for pid in self._order:
-            if pid in self.primitives:
-                p = self.primitives[pid]
-                if hasattr(p.data, 'style'):
-                    # 重新赋值样式以打破引用（如果是共享的）
-                    # 注意：StyleData.copy() 创建新对象
-                    p.data.style = p.data.style.copy()
-                    
         return primitive
+
+    def removePrimitives(self, primitive_ids) -> List[Primitive]:
+        """批量移除图元（O(N) 顺序过滤，避免逐个 remove 的 O(N²)）。"""
+        rm_set = set(primitive_ids)
+        removed: List[Primitive] = []
+        for pid in rm_set:
+            prim = self.primitives.pop(pid, None)
+            if prim is not None:
+                removed.append(prim)
+        if removed:
+            self._order = [pid for pid in self._order if pid not in rm_set]
+        return removed
         
     def getPrimitive(self, primitive_id: str) -> Optional[Primitive]:
         """获取图元
@@ -263,16 +264,21 @@ class Layer:
         self._entity_order.clear()
         
     def setVisible(self, visible: bool) -> None:
-        """设置图层可见性
-        
-        Args:
-            visible: 是否可见
-        """
-        self.visible = visible
-        # 更新所有图元的可见性
+        """设置图层可见性（合批渲染图层仅切换 batch.visible，不触发逐图元重建）。"""
+        self.visible = bool(visible)
+        seen_renderers = set()
         for primitive in self.getAllPrimitives():
-            if primitive.visual:
-                primitive.visual.set_visible(visible and primitive.data.visible)
+            vis = primitive.visual
+            if not vis:
+                continue
+            renderer = getattr(vis, "_renderer", None)
+            if renderer is not None:
+                key = (id(renderer), self.id)
+                if key not in seen_renderers:
+                    seen_renderers.add(key)
+                    renderer.set_layer_meta(self.id, self.zorder, self.visible)
+            else:
+                vis.set_visible(self.visible and primitive.data.visible)
                 
     def __len__(self) -> int:
         return sum(len(group) for group in self.groups.values())
