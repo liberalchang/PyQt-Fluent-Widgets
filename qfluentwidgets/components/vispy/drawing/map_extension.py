@@ -877,11 +877,23 @@ class MapConstraintProvider(ConstraintProvider):
                         break
 
         fixed_len = candidate.get("fixed_length_m")
-        if fixed_len is not None and src and dst and document is not None:
-            sa = document.entities.get(src)
-            sb = document.entities.get(dst)
-            if sa and sb:
-                actual_len = math.hypot(sb.data.x - sa.data.x, sb.data.y - sa.data.y)
+        if fixed_len is not None:
+            a_pos: Optional[Tuple[float, float]] = None
+            b_pos: Optional[Tuple[float, float]] = None
+            if src and document is not None and src in document.entities:
+                sa = document.entities[src].data
+                a_pos = (float(sa.x), float(sa.y))
+            elif candidate.get("origin") is not None:
+                orig = candidate["origin"]
+                a_pos = (float(orig[0]), float(orig[1]))
+            if dst and document is not None and dst in document.entities:
+                sb = document.entities[dst].data
+                b_pos = (float(sb.x), float(sb.y))
+            elif candidate.get("point") is not None:
+                pt = candidate["point"]
+                b_pos = (float(pt[0]), float(pt[1]))
+            if a_pos is not None and b_pos is not None:
+                actual_len = math.hypot(b_pos[0] - a_pos[0], b_pos[1] - a_pos[1])
                 diff = actual_len - float(fixed_len)
                 if abs(diff) > 1e-4:
                     issues.append(
@@ -889,7 +901,7 @@ class MapConstraintProvider(ConstraintProvider):
                             "error",
                             "STATION_LENGTH_CONFLICT",
                             f"站点距离 {actual_len:.2f} m 与定长 {float(fixed_len):.2f} m 相差 {diff:+.2f} m",
-                            entity_ids=(src, dst),
+                            entity_ids=tuple(x for x in (src, dst) if x),
                             options=(
                                 f"采用站点距离 {actual_len:.2f} m",
                                 f"保留 {float(fixed_len):.2f} m 并重新选点",

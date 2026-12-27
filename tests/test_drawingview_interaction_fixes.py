@@ -331,6 +331,124 @@ class TestDrawingViewInteractionFixes(unittest.TestCase):
         finally:
             self._close_wb(wb)
 
+    def test_auto_station_path_enforces_constraints_and_conflict_options(self) -> None:
+        from tests._drawing_helpers import SignalRecorder
+
+        wb = self._make_wb(blank=True)
+        try:
+            cv = wb.drawingWidget.canvas
+            im = cv.interaction_manager
+            cs = cv.coordinate_system
+            conflicts = SignalRecorder().connect(wb.drawingWidget.constraintConflict)
+
+            # ---- Case 1: Auto start + existing station B=(3.52, 2.0) + fixed 2500mm/0deg ----
+            # Subcase 1a: direct click on B -> STATION_LENGTH_CONFLICT with 2 options, 0 entities created
+            cv.addStation(3.52, 2.0, name="B", station_id="st_b", layer_id="stations")
+            cv.document.clear_history()
+            wb.set_tool("path")
+            p_start = cs.worldToScreen(1.0, 2.0)
+            p_b = cs.worldToScreen(3.52, 2.0)
+            res_start = im.handleMousePress(p_start[0], p_start[1], "left")
+            self.assertTrue(res_start.get("start_is_auto"))
+            wb.drawingWidget.setPathConstraints(2500.0, 0.0)
+            res_click_b = im.handleMousePress(p_b[0], p_b[1], "left")
+            self.assertFalse(res_click_b.get("created", False))
+            self.assertEqual(conflicts.count, 1)
+            issue = res_click_b["conflict"].issues[0]
+            self.assertEqual(issue.code, "STATION_LENGTH_CONFLICT")
+            self.assertEqual(len(issue.options), 2)
+            self.assertAlmostEqual(issue.metadata["actual_length_m"], 2.52, places=2)
+            self.assertAlmostEqual(issue.metadata["fixed_length_m"], 2.50, places=2)
+            # Zero new entities & zero history while unresolved
+            self.assertEqual(set(cv.document.entities.keys()), {"st_b"})
+            self.assertEqual(cv.document.history_counts()[0], 0)
+            self.assertFalse(wb.conflictOpt1Btn.isHidden())
+            self.assertFalse(wb.conflictOpt2Btn.isHidden())
+
+            # Option 1 (keep 2.50m, re-pick): still zero new entities, draft stays active
+            wb.conflictOpt2Btn.click()
+            QApplication.processEvents()
+            self.assertEqual(set(cv.document.entities.keys()), {"st_b"})
+            self.assertTrue(im.isBusy())
+
+            # Subcase 1b: workbench precision input apply -> triggers same conflict -> Option 0 adopts 2.52m atomically
+            wb.engUnitCombo.setCurrentText("mm")
+            wb.engEdit1.setText("2500")
+            wb.engEdit2.setText("0")
+            wb.engApplyBtn.click()
+            QApplication.processEvents()
+            self.assertEqual(conflicts.count, 2)
+            self.assertEqual(set(cv.document.entities.keys()), {"st_b"})
+            self.assertFalse(wb.conflictOpt1Btn.isHidden())
+            wb.conflictOpt1Btn.click()
+            QApplication.processEvents()
+            paths = [e for e in cv.document.entities.values() if e.kind == "path"]
+            stations = [e for e in cv.document.entities.values() if e.kind == "station"]
+            self.assertEqual(len(paths), 1)
+            self.assertEqual(len(stations), 2)
+            self.assertAlmostEqual(cv.document.relations[f"rel:{paths[0].id}"].metadata["lengthM"], 2.52, places=2)
+            # One undo removes auto start station + path, preserves pre-existing B
+            self.assertTrue(wb.undo())
+            self.assertEqual(set(cv.document.entities.keys()), {"st_b"})
+            self.assertEqual(len(cv.document.relations), 0)
+
+            # ---- Case 2: Blank -> blank with length-only constraint (2.5m, no angle) ----
+            wb.new_blank_scene()
+            conflicts.events.clear()
+            wb.set_tool("path")
+            im.setPathConstraints(2500.0, None)
+            p1 = cs.worldToScreen(1.0, 2.0)
+            p2 = cs.worldToScreen(6.0, 2.0)  # 5m away -> must clamp to 2.5m along click direction!
+            im.handleMousePress(p1[0], p1[1], "left")
+            res_len = im.handleMousePress(p2[0], p2[1], "left")
+            self.assertTrue(res_len.get("created"))
+            self.assertEqual(conflicts.count, 0)
+            pid_len = res_len["path_id"]
+            self.assertAlmostEqual(cv.document.relations[f"rel:{pid_len}"].metadata["lengthM"], 2.5, places=3)
+            end_st = cv.document.entities[res_len["end_station_id"]].data
+            self.assertAlmostEqual(end_st.x, 3.5, places=3)
+            self.assertAlmostEqual(end_st.y, 2.0, places=3)
+
+            # ---- Case 3: Blank -> blank with angle-only constraint (0 deg, no length) ----
+            wb.set_tool("path")
+            im.setPathConstraints(None, 0.0)
+            p3 = cs.worldToScreen(2.0, 8.0)
+            p4 = cs.worldToScreen(5.0, 10.5)  # off-axis -> must project onto 0 deg ray (5.0, 8.0)!
+            im.handleMousePress(p3[0], p3[1], "left")
+            res_ang = im.handleMousePress(p4[0], p4[1], "left")
+            self.assertTrue(res_ang.get("created"))
+            end_ang = cv.document.entities[res_ang["end_station_id"]].data
+            start_ang = cv.document.entities[res_ang["start_station_id"]].data
+            self.assertAlmostEqual(end_ang.y, start_ang.y, places=3)
+            self.assertGreater(end_ang.x, start_ang.x + 2.5)
+
+            # ---- Case 4: Existing start + auto end with fixed length + angle ----
+            wb.set_tool("path")
+            im.setPathConstraints(3000.0, 90.0)
+            pa = cs.worldToScreen(end_ang.x, end_ang.y)
+            im.handleMousePress(pa[0], pa[1], "left")
+            res_mix = im.confirmPathWithConstraint()
+            self.assertTrue(res_mix.get("created"))
+            self.assertEqual(res_mix["start_station_id"], res_ang["end_station_id"])
+            self.assertAlmostEqual(cv.document.relations[f"rel:{res_mix['path_id']}"].metadata["lengthM"], 3.0, places=3)
+            end_mix = cv.document.entities[res_mix["end_station_id"]].data
+            self.assertAlmostEqual(end_mix.x, end_ang.x, places=3)
+            self.assertAlmostEqual(end_mix.y, end_ang.y + 3.0, places=3)
+
+            # ---- Case 5: Existing start + existing station mismatch under length-only constraint ----
+            wb.set_tool("path")
+            im.setPathConstraints(1000.0, None)
+            cv.addStation(10.0, 2.0, name="EX", station_id="st_ex", layer_id="stations")
+            p_s1 = cs.worldToScreen(start_ang.x, start_ang.y)
+            p_ex = cs.worldToScreen(10.0, 2.0)
+            im.handleMousePress(p_s1[0], p_s1[1], "left")
+            res_ex = im.handleMousePress(p_ex[0], p_ex[1], "left")
+            self.assertFalse(res_ex.get("created", False))
+            self.assertEqual(res_ex["conflict"].issues[0].code, "STATION_LENGTH_CONFLICT")
+            self.assertGreaterEqual(conflicts.count, 1)
+        finally:
+            self._close_wb(wb)
+
     # ==================== Issue 4: Path direction support ====================
 
     def test_path_direction_model_validation_duplicate_roundtrip_and_undo(self) -> None:

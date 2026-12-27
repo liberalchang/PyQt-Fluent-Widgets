@@ -253,3 +253,17 @@
 - 退出期 Vispy Qt 后端仍输出既有的 `QMouseEvent.pos()` 弃用警告与 `gc: 21–39 uncollectable objects`，不影响功能与运行期生命周期归零。
 - 仍需人工在真实多显示器异构 DPI（100%/125%/150%/200%）环境下复测滚轮手感、缩放条与长提示避让及路径双向箭头视觉清晰度。
 - 若自定义路径颜色偏离默认青绿 `#0D9488`，SVG `<marker>` 箭头目前固定使用 `#0D9488`（兼顾 SVG 1.1 查看器兼容性，未使用 SVG 2 `context-stroke`）。
+
+### 8.5 审查轮次 1 返工修复（2026-12-27）
+
+| 阻塞项 | 修复要点 | 回归验证 |
+|---|---|---|
+| 阻塞 1（P0）：自动建站路径跳过约束校验 | `map_extension.MapConstraintProvider.evaluate` 支持在 `start_station_id` 或 `end_station_id` 为 `None` 时回退使用 `origin`/`point` 坐标计算 `STATION_LENGTH_CONFLICT`（含双选项与 `actual_length_m`/`fixed_length_m`/`diff_m` 元数据）；`interaction_manager.py` 新增 `_constrain_path_endpoint()` 与 `_evaluate_path_constraints()`，统一在提交前（无论两端已有站或任一端自动建站，包含鼠标直点、定长定角 `confirmPathWithConstraint` 与工作台精确输入）执行全部 `ConstraintProvider` 校验；补齐仅定长沿点击方向截取、仅定角沿角度射线投影（同步预览），显式点击已有站点时始终先按该站点校验冲突且不提交任何半成品 | `test_auto_station_path_enforces_constraints_and_conflict_options` 覆盖：① 自动起点 + 已有 `B=(3.52,2)` + `2500mm/0°`（直点与工作台精确输入双路径均触发 `STATION_LENGTH_CONFLICT`、2 选项、0 新实体/0 历史；选项 1 保持草稿；选项 0 原子建 `S1` + 2.52m 路径且一次撤销全清保留 `B`）；② 仅定长 2.5m 空白→空白距 5m 自动截取为 2.5m；③ 仅定角 0° 自动投影至 0° 射线；④ 已有起点 + 自动终点定长定角；⑤ 已有起点 + 已有终点仅定长不匹配冲突 |
+
+返工验证汇总：
+- 离屏综合回归（含新增约束用例，共 134 项）：**134/134 通过**（58.697s）。
+- 原生 Windows OpenGL `test_drawingview_gallery_integration`：**5/5 通过**（12.631s）。
+- 原生 Windows OpenGL `test_drawingview_round2`：**7/7 通过**（41.878s）。
+- 原生 `scripts/verify_drawingview_native.py`：通过（`VERIFY_EXIT=0`）。
+- 公开 API 校验（619 项）：通过（`API_EXIT=0`）。
+- `scripts/m17_devtools.py validate` & `docs-check`：通过（`ok: true`、`errors: []`、`warnings: []`、`checkedFiles: 53`、`brokenLinkCount: 0`、`idempotent: true`）。
