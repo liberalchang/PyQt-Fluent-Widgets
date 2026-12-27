@@ -76,7 +76,15 @@ from .engineering import convert_length, format_length, parse_size_input
 from .extensions import MIXED_VALUE, summarize_selection_styles
 from .geometry import sample_arc_points, sample_bezier_points
 from .interaction_manager import InteractionMode
-from .map_extension import BasemapCalibration
+from .map_extension import (
+    BasemapCalibration,
+    PATH_DIRECTION_BIDIRECTIONAL,
+    PATH_DIRECTION_FORWARD,
+    PATH_DIRECTION_LABELS,
+    PATH_DIRECTION_REVERSE,
+    PATH_DIRECTIONS,
+    get_path_direction,
+)
 
 # Prototype layout reference: 40 px == 1 m, origin (60, 670)
 _ORIGIN_X = 60.0
@@ -635,6 +643,44 @@ def _entity_badge_label(ent: EntityRecord) -> str:
     return _KIND_LABELS.get(ent.kind, _KIND_LABELS.get(ent.data.type_name, ent.kind))
 
 
+def _compute_path_arrow_segments(
+    s1: Tuple[float, float],
+    s2: Tuple[float, float],
+    direction: str = PATH_DIRECTION_FORWARD,
+    head_len: float = 8.0,
+    head_half_w: float = 5.0,
+) -> List[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float]]]:
+    """Return screen-space chevron triangles ``(wing1, tip, wing2)`` for a path direction."""
+    x1, y1 = float(s1[0]), float(s1[1])
+    x2, y2 = float(s2[0]), float(s2[1])
+    dx, dy = x2 - x1, y2 - y1
+    seg_len = math.hypot(dx, dy)
+    if seg_len < 1e-3:
+        return []
+    ux, uy = dx / seg_len, dy / seg_len
+    px, py = -uy, ux
+
+    def _chevron(cx: float, cy: float, sign: float) -> Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float]]:
+        dux, duy = ux * sign, uy * sign
+        tip = (cx + dux * (head_len * 0.4), cy + duy * (head_len * 0.4))
+        base_x = cx - dux * (head_len * 0.6)
+        base_y = cy - duy * (head_len * 0.6)
+        w1 = (base_x + px * head_half_w, base_y + py * head_half_w)
+        w2 = (base_x - px * head_half_w, base_y - py * head_half_w)
+        return (w1, tip, w2)
+
+    mx, my = (x1 + x2) * 0.5, (y1 + y2) * 0.5
+    if direction == PATH_DIRECTION_REVERSE:
+        return [_chevron(mx, my, -1.0)]
+    if direction == PATH_DIRECTION_BIDIRECTIONAL:
+        offset = min(max(7.0, seg_len * 0.14), 16.0)
+        return [
+            _chevron(mx - ux * offset, my - uy * offset, -1.0),
+            _chevron(mx + ux * offset, my + uy * offset, 1.0),
+        ]
+    return [_chevron(mx, my, 1.0)]
+
+
 class _WorkbenchOverlayWidget(QWidget):
     """Read-only passive overlay painted over InteractiveDrawingWidget.
 
@@ -754,17 +800,15 @@ class _WorkbenchOverlayWidget(QWidget):
                 else:
                     p.drawText(QRectF(sx - 30, sy - 27, 60, 16), Qt.AlignCenter, d.name)
             elif ent.kind == "path" and isinstance(d, LineData) and len(d.points) >= 2:
-                s1 = QPointF(*cs.worldToScreen(float(d.points[0][0]), float(d.points[0][1])))
-                s2 = QPointF(*cs.worldToScreen(float(d.points[-1][0]), float(d.points[-1][1])))
-                mx, my = (s1.x() + s2.x()) * 0.5, (s1.y() + s2.y()) * 0.5
-                ang = math.atan2(s2.y() - s1.y(), s2.x() - s1.x())
-                p.save()
-                p.translate(mx, my)
-                p.rotate(math.degrees(ang))
-                p.setPen(QPen(rgba_to_qcolor(d.style.lineColor), 2.2, Qt.SolidLine, Qt.RoundCap))
-                p.drawLine(QPointF(-5, -5), QPointF(3, 0))
-                p.drawLine(QPointF(-5, 5), QPointF(3, 0))
-                p.restore()
+                s1 = cs.worldToScreen(float(d.points[0][0]), float(d.points[0][1]))
+                s2 = cs.worldToScreen(float(d.points[-1][0]), float(d.points[-1][1]))
+                pdir = get_path_direction(doc, ent.id) or PATH_DIRECTION_FORWARD
+                arrows = _compute_path_arrow_segments(s1, s2, direction=pdir)
+                if arrows:
+                    p.setPen(QPen(rgba_to_qcolor(d.style.lineColor), 2.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+                    for w1, tip, w2 in arrows:
+                        p.drawLine(QPointF(*w1), QPointF(*tip))
+                        p.drawLine(QPointF(*w2), QPointF(*tip))
             elif _is_zone_entity(ent):
                 if isinstance(d, RectangleData):
                     tl = cs.worldToScreen(d.pos[0], d.pos[1] + d.size[1])
@@ -1257,6 +1301,21 @@ class DrawingViewWorkbench(QWidget):
         self.connLabel.setWordWrap(True)
         pl.addWidget(self.connLabel)
 
+        self.pathDirRow = QWidget(self.propsSection)
+        pd_lay = QHBoxLayout(self.pathDirRow)
+        pd_lay.setContentsMargins(0, 0, 0, 0)
+        pd_lay.setSpacing(6)
+        pd_lbl = CaptionLabel("方向", self.pathDirRow)
+        pd_lbl.setFixedWidth(28)
+        self.pathDirCombo = QComboBox(self.pathDirRow)
+        for dkey in PATH_DIRECTIONS:
+            self.pathDirCombo.addItem(PATH_DIRECTION_LABELS[dkey], dkey)
+        self.pathDirCombo.setMinimumHeight(28)
+        pd_lay.addWidget(pd_lbl)
+        pd_lay.addWidget(self.pathDirCombo, 1)
+        self.pathDirRow.hide()
+        pl.addWidget(self.pathDirRow)
+
         self.styleGroup = QWidget(self.propsSection)
         stl = QVBoxLayout(self.styleGroup)
         stl.setContentsMargins(0, 2, 0, 0)
@@ -1380,6 +1439,7 @@ class DrawingViewWorkbench(QWidget):
         )
         self.loadBasemapBtn.clicked.connect(self.load_demo_basemap_only)
         self.nameEdit.editingFinished.connect(self._on_name_edited)
+        self.pathDirCombo.currentIndexChanged.connect(self._on_path_direction_changed)
         self.unitCombo.currentTextChanged.connect(self._on_unit_changed)
         self.engSwitch.checkedChanged.connect(self._on_eng_toggled)
         self.agvSwitch.checkedChanged.connect(self._on_agv_toggled)
@@ -2087,6 +2147,21 @@ class DrawingViewWorkbench(QWidget):
         self.refresh_ui()
         self.overlay.update()
 
+    def _on_path_direction_changed(self, _index: int = -1):
+        ids = self.drawingWidget.getSelectedPrimitives()
+        if len(ids) != 1 or self.drawingWidget.canvas is None:
+            return
+        pid = ids[0]
+        direction = self.pathDirCombo.currentData()
+        if not direction:
+            return
+        try:
+            self.drawingWidget.setPathDirection(pid, str(direction))
+        except ValueError as exc:
+            self.show_toast(str(exc))
+        self.refresh_ui()
+        self.overlay.update()
+
     def _on_geom_edited(self, key: str, value: float):
         ids = self.drawingWidget.getSelectedPrimitives()
         if len(ids) != 1 or self.drawingWidget.canvas is None:
@@ -2744,15 +2819,23 @@ class DrawingViewWorkbench(QWidget):
                 sw_pad = max(6.0, float(st.lineWidth))
                 for pt in pts:
                     _expand_xy(sx(pt[0]), sy(pt[1]), pad=sw_pad)
+                pdir = get_path_direction(doc, ent.id) or PATH_DIRECTION_FORWARD
+                marker_attrs = ""
+                if pdir == PATH_DIRECTION_REVERSE:
+                    marker_attrs = ' marker-start="url(#arrow-start)"'
+                elif pdir == PATH_DIRECTION_BIDIRECTIONAL:
+                    marker_attrs = ' marker-start="url(#arrow-start)" marker-end="url(#arrow)"'
+                else:
+                    marker_attrs = ' marker-end="url(#arrow)"'
                 if len(pts) == 2:
                     body.append(
                         f'<line x1="{sx(pts[0][0]):.2f}" y1="{sy(pts[0][1]):.2f}" x2="{sx(pts[1][0]):.2f}" y2="{sy(pts[1][1]):.2f}" '
-                        f'{self._svg_stroke_attrs(st, is_line=True)} marker-end="url(#arrow)"/>'
+                        f'{self._svg_stroke_attrs(st, is_line=True)}{marker_attrs}/>'
                     )
                 else:
                     pstr = " ".join(f"{sx(pt[0]):.2f},{sy(pt[1]):.2f}" for pt in pts)
                     body.append(
-                        f'<polyline points="{pstr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)} marker-end="url(#arrow)"/>'
+                        f'<polyline points="{pstr}" fill="none" {self._svg_stroke_attrs(st, is_line=True)}{marker_attrs}/>'
                     )
             elif isinstance(d, LineData) and len(d.points) >= 2:
                 pts = np.asarray(d.points, dtype=float)
@@ -2821,8 +2904,12 @@ class DrawingViewWorkbench(QWidget):
 
         parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.2f} {vy:.2f} {vw:.2f} {vh:.2f}" width="{vw:.0f}" height="{vh:.0f}">',
-            '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
-            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker></defs>',
+            '<defs>'
+            '<marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
+            '<path d="M0,1 L6,4 L0,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker>'
+            '<marker id="arrow-start" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">'
+            '<path d="M8,1 L2,4 L8,7" fill="none" stroke="#0D9488" stroke-width="1.6"/></marker>'
+            '</defs>',
             f'<rect x="{vx:.2f}" y="{vy:.2f}" width="{vw:.2f}" height="{vh:.2f}" fill="#f8fafc"/>',
         ]
         parts.extend(body)
@@ -3035,6 +3122,7 @@ class DrawingViewWorkbench(QWidget):
             self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
+            self.pathDirRow.hide()
             self.styleGroup.hide()
         elif len(sel_ids) > 1:
             prims = [cv.getPrimitive(pid) for pid in sel_ids if cv.getPrimitive(pid) is not None]
@@ -3044,6 +3132,7 @@ class DrawingViewWorkbench(QWidget):
             self.nameRow.hide()
             self.geomGroup.hide()
             self.connLabel.hide()
+            self.pathDirRow.hide()
             self.styleGroup.show()
             sc = summary.get("strokeColor")
             self.strokeSwatch.setColorState(sc if sc not in (None, MIXED_VALUE) else (0.5, 0.5, 0.5, 1.0), mixed=(sc is MIXED_VALUE), dark=self.is_dark)
@@ -3107,18 +3196,35 @@ class DrawingViewWorkbench(QWidget):
                         sp.setValue(dv)
                         sp.blockSignals(False)
                     self.connLabel.hide()
+                    self.pathDirRow.hide()
                 elif ent.kind == "path":
                     self.geomGroup.hide()
+                    pdir = get_path_direction(cv.document, ent.id) or PATH_DIRECTION_FORWARD
+                    dir_lbl = PATH_DIRECTION_LABELS.get(pdir, pdir)
+                    arrow_sym = {"forward": "→", "reverse": "←", "bidirectional": "↔"}.get(pdir, "→")
                     rel = cv.document.relations.get(f"rel:{ent.id}")
                     if rel is not None:
                         src = cv.document.entities.get(rel.source_id)
                         dst = cv.document.entities.get(rel.target_id or "")
                         lm = float(rel.metadata.get("lengthM", 0.0))
-                        self.connLabel.setText(f"起点 {src.data.name if src else rel.source_id} → 终点 {dst.data.name if dst else rel.target_id}\n长度 {format_length(lm, 'm', self.display_unit)}")
+                        self.connLabel.setText(
+                            f"起点 {src.data.name if src else rel.source_id} {arrow_sym} 终点 {dst.data.name if dst else rel.target_id}\n"
+                            f"方向 {dir_lbl} · 长度 {format_length(lm, 'm', self.display_unit)}"
+                        )
                         self.connLabel.show()
+                    else:
+                        self.connLabel.hide()
+                    didx = self.pathDirCombo.findData(pdir)
+                    if didx >= 0:
+                        self.pathDirCombo.blockSignals(True)
+                        self.pathDirCombo.setCurrentIndex(didx)
+                        self.pathDirCombo.blockSignals(False)
+                    self.pathDirCombo.setEnabled(not d.locked and (lyr is None or not lyr.locked))
+                    self.pathDirRow.show()
                 else:
                     self.geomGroup.hide()
                     self.connLabel.hide()
+                    self.pathDirRow.hide()
 
         # Layer rows
         has_demo_bm = cv is not None and "bm_walls" in cv.document.entities
@@ -3152,7 +3258,11 @@ class DrawingViewWorkbench(QWidget):
                     flags.append("锁定")
                 suffix = f" ({'/'.join(flags)})" if flags else ""
                 kind_lbl = _entity_badge_label(ent)
-                it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{suffix}")
+                dir_suffix = ""
+                if ent.kind == "path":
+                    pdir = get_path_direction(cv.document, ent.id) or PATH_DIRECTION_FORWARD
+                    dir_suffix = f" · {PATH_DIRECTION_LABELS.get(pdir, pdir)}"
+                it = QListWidgetItem(f"[{kind_lbl}] {ent.data.name}{dir_suffix}{suffix}")
                 it.setData(Qt.UserRole, ent.id)
                 self.objectList.addItem(it)
                 if ent.id in sel_ids:

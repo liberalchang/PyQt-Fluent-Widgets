@@ -52,6 +52,8 @@ from .map_extension import (
     add_station as map_add_station,
     add_path as map_add_path,
     add_path_with_auto_stations as map_add_path_with_auto_stations,
+    get_path_direction as map_get_path_direction,
+    set_path_direction as map_set_path_direction,
     commit_linked_move,
     find_linked_path_relations,
     find_path_relation_for_entity,
@@ -639,6 +641,24 @@ class InteractiveDrawingCanvas(QObject, VispyCanvas2D):
             self.canvas.update()
         self.primitiveAdded.emit(pid)
         return pid
+
+    def getPathDirection(self, path_id: str) -> Optional[str]:
+        """获取路径方向（'forward' | 'reverse' | 'bidirectional'），非路径返回 None。"""
+        return map_get_path_direction(self.document, path_id)
+
+    def setPathDirection(self, path_id: str, direction: str) -> bool:
+        """设置路径方向（单步可撤销，无变化或锁定时返回 False）。"""
+        changed = map_set_path_direction(
+            self.document,
+            path_id,
+            direction,
+            layer_locked_fn=self._is_layer_locked,
+        )
+        if changed:
+            if self.canvas:
+                self.canvas.update()
+            self.primitiveUpdated.emit(path_id)
+        return changed
 
     def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
         w, h = parse_size_input(width_text, height_text, default_unit=default_unit, target_unit=self.document.unit)

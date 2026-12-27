@@ -500,6 +500,12 @@ class InteractiveDrawingWidget(QWidget):
     def addPath(self, start_station_id: str, end_station_id: str, path_id: str = None, layer_id: str = "paths", direction: str = "forward", persistent_fixed_length_m: float = None) -> str:
         return self.canvas.addPath(start_station_id, end_station_id, path_id=path_id, layer_id=layer_id, direction=direction, persistent_fixed_length_m=persistent_fixed_length_m) if self.canvas else ""
 
+    def getPathDirection(self, path_id: str) -> Optional[str]:
+        return self.canvas.getPathDirection(path_id) if self.canvas else None
+
+    def setPathDirection(self, path_id: str, direction: str) -> bool:
+        return self.canvas.setPathDirection(path_id, direction) if self.canvas else False
+
     def createRectangleWithSize(self, pos: tuple, width_text: str, height_text: str, default_unit: str = "mm", layer_id: str = None) -> str:
         return self.canvas.createRectangleWithSize(pos, width_text, height_text, default_unit=default_unit, layer_id=layer_id) if self.canvas else ""
 

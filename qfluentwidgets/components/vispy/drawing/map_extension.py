@@ -199,6 +199,30 @@ def add_station(
     return station_id
 
 
+PATH_DIRECTION_FORWARD = "forward"
+PATH_DIRECTION_REVERSE = "reverse"
+PATH_DIRECTION_BIDIRECTIONAL = "bidirectional"
+PATH_DIRECTIONS = (
+    PATH_DIRECTION_FORWARD,
+    PATH_DIRECTION_REVERSE,
+    PATH_DIRECTION_BIDIRECTIONAL,
+)
+PATH_DIRECTION_LABELS: Dict[str, str] = {
+    PATH_DIRECTION_FORWARD: "正向",
+    PATH_DIRECTION_REVERSE: "反向",
+    PATH_DIRECTION_BIDIRECTIONAL: "双向",
+}
+
+
+def validate_path_direction(direction: str) -> str:
+    """Validate and return a canonical path direction ('forward' | 'reverse' | 'bidirectional')."""
+    if not isinstance(direction, str) or direction not in PATH_DIRECTIONS:
+        raise ValueError(
+            f"不支持的路径方向: {direction!r}（仅支持 {', '.join(PATH_DIRECTIONS)}）"
+        )
+    return direction
+
+
 def next_station_name(doc: DrawingDocument, prefix: str = "S", extra_used: Optional[Sequence[str]] = None) -> str:
     """Return the smallest collision-free readable station name (e.g. S1, S2, ...)."""
     existing = {ent.data.name for ent in doc.entities.values() if getattr(ent.data, "name", None)}
@@ -227,6 +251,7 @@ def add_path_with_auto_stations(
     Pre-existing stations are preserved on undo; only stations auto-created by this
     operation are removed together with the path and its relation.
     """
+    direction = validate_path_direction(direction)
     auto_stations: List[Tuple[str, EntityRecord]] = []
     used_names: List[str] = []
 
@@ -307,9 +332,10 @@ def add_path_with_auto_stations(
         raise ValueError("起点和终点位置重合，无法创建路径")
 
     if start_station_id is not None and end_station_id is not None:
+        pair = {sid, eid}
         for rel in doc.relations.values():
-            if rel.kind == "path_endpoints" and rel.source_id == sid and rel.target_id == eid:
-                raise ValueError(f"重复路径: {sid} -> {eid}")
+            if rel.kind == "path_endpoints" and {rel.source_id, rel.target_id} == pair:
+                raise ValueError(f"重复路径: {sid} 与 {eid} 之间已存在路径，请直接修改其方向")
 
     if auto_stations:
         doc.ensure_layer(station_layer_id, name="站点", zorder=3)
@@ -378,14 +404,16 @@ def add_path(
     direction: str = "forward",
     persistent_fixed_length_m: Optional[float] = None,
 ) -> str:
+    direction = validate_path_direction(direction)
     if start_station_id not in doc.entities or end_station_id not in doc.entities:
         raise ValueError("起点或终点站不存在")
     if start_station_id == end_station_id:
         raise ValueError("路径起点和终点不能相同")
-    # Prevent duplicate directed path
+    # Prevent duplicate undirected path between the same station pair (use direction instead)
+    pair = {start_station_id, end_station_id}
     for rel in doc.relations.values():
-        if rel.kind == "path_endpoints" and rel.source_id == start_station_id and rel.target_id == end_station_id:
-            raise ValueError(f"重复路径: {start_station_id} -> {end_station_id}")
+        if rel.kind == "path_endpoints" and {rel.source_id, rel.target_id} == pair:
+            raise ValueError(f"重复路径: {start_station_id} 与 {end_station_id} 之间已存在路径，请直接修改其方向")
 
     doc.ensure_layer(layer_id, name="路径", zorder=2)
     a = doc.entities[start_station_id].data
@@ -434,6 +462,99 @@ def find_path_relation_for_entity(doc: DrawingDocument, path_id: str) -> Optiona
         if candidate.kind == "path_endpoints" and candidate.metadata.get("pathId") == path_id:
             return candidate
     return None
+
+
+def get_path_direction(doc: DrawingDocument, path_id: str) -> Optional[str]:
+    """Return the current path direction, or None if ``path_id`` is not a path."""
+    if doc is None:
+        return None
+    ent = doc.entities.get(path_id)
+    rel = find_path_relation_for_entity(doc, path_id)
+    if ent is None or (ent.kind != "path" and rel is None):
+        return None
+    if rel is not None and rel.metadata.get("direction") in PATH_DIRECTIONS:
+        return str(rel.metadata["direction"])
+    ext_dir = ent.extensions.get("map", {}).get("direction")
+    if ext_dir in PATH_DIRECTIONS:
+        return str(ext_dir)
+    return PATH_DIRECTION_FORWARD
+
+
+def set_path_direction(
+    doc: DrawingDocument,
+    path_id: str,
+    direction: str,
+    layer_locked_fn=None,
+) -> bool:
+    """Update a path's direction atomically in ONE undoable step.
+
+    Updates both ``relation.metadata['direction']`` and
+    ``entity.extensions['map']['direction']``. Returns ``False`` (without
+    pushing history) if the direction is unchanged or the path/layer is locked.
+    Raises ``ValueError`` for invalid directions or missing/non-path entities.
+    """
+    direction = validate_path_direction(direction)
+    ent = doc.entities.get(path_id)
+    rel = find_path_relation_for_entity(doc, path_id)
+    if ent is None or (ent.kind != "path" and rel is None):
+        raise ValueError(f"路径不存在: {path_id}")
+    if _is_entity_or_layer_locked(doc, ent, layer_locked_fn=layer_locked_fn):
+        return False
+
+    old_rel_dir = rel.metadata.get("direction") if rel is not None else None
+    old_ext_dir = ent.extensions.get("map", {}).get("direction")
+    if (rel is None or old_rel_dir == direction) and old_ext_dir == direction:
+        return False
+
+    rel_id = rel.id if rel is not None else None
+    layer_id = ent.layer_id
+    dir_lbl = PATH_DIRECTION_LABELS.get(direction, direction)
+
+    def _apply(d: DrawingDocument) -> ChangeSet:
+        pe = d.entities.get(path_id)
+        if pe is not None:
+            pe.extensions.setdefault("map", {})["direction"] = direction
+            pe.style_revision += 1
+        if rel_id is not None and rel_id in d.relations:
+            d.relations[rel_id].metadata["direction"] = direction
+        return ChangeSet(
+            revision=d.revision,
+            updated=[path_id],
+            affected_layers=[layer_id],
+            affected_fields={path_id: ["direction"]},
+        )
+
+    def _revert(d: DrawingDocument) -> ChangeSet:
+        pe = d.entities.get(path_id)
+        if pe is not None:
+            map_ext = pe.extensions.setdefault("map", {})
+            if old_ext_dir is None:
+                map_ext.pop("direction", None)
+            else:
+                map_ext["direction"] = old_ext_dir
+            pe.style_revision += 1
+        if rel_id is not None and rel_id in d.relations:
+            if old_rel_dir is None:
+                d.relations[rel_id].metadata.pop("direction", None)
+            else:
+                d.relations[rel_id].metadata["direction"] = old_rel_dir
+        return ChangeSet(
+            revision=d.revision,
+            updated=[path_id],
+            affected_layers=[layer_id],
+            affected_fields={path_id: ["direction"]},
+        )
+
+    doc.commit(
+        EditOperation(
+            label=f"修改路径方向为{dir_lbl}",
+            apply_fn=_apply,
+            revert_fn=_revert,
+            target_ids=(path_id,),
+        ),
+        source="map",
+    )
+    return True
 
 
 def find_linked_path_relations(doc: DrawingDocument, station_ids: Sequence[str]) -> List[RelationRecord]:
@@ -749,9 +870,10 @@ class MapConstraintProvider(ConstraintProvider):
             if src == dst:
                 issues.append(ValidationIssue("error", "SELF_PATH", "路径起点和终点不能为同一站点"))
             elif document is not None:
+                pair = {src, dst}
                 for rel in document.relations.values():
-                    if rel.kind == "path_endpoints" and rel.source_id == src and rel.target_id == dst:
-                        issues.append(ValidationIssue("error", "DUPLICATE_PATH", f"路径 {src}→{dst} 已存在"))
+                    if rel.kind == "path_endpoints" and {rel.source_id, rel.target_id} == pair:
+                        issues.append(ValidationIssue("error", "DUPLICATE_PATH", f"站点 {src} 与 {dst} 之间已存在路径，可直接修改方向"))
                         break
 
         fixed_len = candidate.get("fixed_length_m")
