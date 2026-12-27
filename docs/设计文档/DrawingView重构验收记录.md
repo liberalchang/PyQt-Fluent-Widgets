@@ -162,10 +162,22 @@
 | 图层显示切换（200 / 1,000 对象） | 1,799.64 ms（仅 200） | **0.11 ms（200）/ 0.41 ms（1,000）** | **提速 >16,000×** |
 | 演示↔空白画布切换 | 10.57 ms / 18.59 ms | **11.70 ms / 22.79 ms** | 瞬时切换 |
 | 工作台空闲鼠标移动（hover）P95 | 76.13 ms（每次触发覆盖层重绘） | **0.01 ms** | 空闲 hover 跳过无效覆盖层重绘 |
-| 强制覆盖层全量 `overlay.repaint()` 中位数 | 60.75 ms | 45.59 ms | 点阵缓存省去 ~15 ms；剩余 ~45 ms 为 Qt `WA_NoSystemBackground` 透明子控件叠盖 `QOpenGLWidget` 的软件合成固有开销 |
-| 主题切换（暗 / 亮） | 255.37 ms / 220.70 ms | 225.27 ms / 222.91 ms | 稳定 |
-| SVG 导出（1,000 对象，158 KB） | 13.70 ms | 12.83 ms | 稳定 |
+| 强制覆盖层全量 `overlay.repaint()` 中位数 | 60.75 ms | 45.85 ms | 点阵缓存省去 ~15 ms；但实测隐藏 `overlay` 对真实 QTest 拖拽步耗时无影响（见下表），因此 **overlay 并非真实交互帧耗时的主因** |
+| 主题切换（暗 / 亮） | 255.37 ms / 220.70 ms | 232.11 ms / 222.70 ms | 稳定 |
+| SVG 导出（1,000 对象，158 KB） | 13.70 ms | 12.77 ms | 稳定 |
 | 工作台 10 次创建+销毁生命周期 | 2,815.08 ms | 2,945.79 ms | ~295 ms/次（30 次归零测试通过） |
+
+#### QTest 真实交互步分解（原生 Windows，`DPR=1.5`，`Intel(R) Iris(R) Xe Graphics`，`OpenGL 4.6.0 - Build 32.0.101.6790`）
+
+| 场景 | `move` 中位数 | `processEvents()` 中位数 | 单步总耗时中位数 | `paintGL`/步 |
+|---|---:|---:|---:|---:|
+| 工作台绘制区域（`overlay` 可见，890×644） | 1.01 ms | 89.75 ms | 91.30 ms | 1.10 |
+| 工作台绘制区域（`overlay` 隐藏，890×644） | 1.20 ms | 89.42 ms | 90.46 ms | 1.10 |
+| 工作台拖动已有区域（`overlay` 可见，890×644） | 2.16 ms | 96.95 ms | 98.81 ms | 1.10 |
+| 对照：普通 `InteractiveDrawingWidget` 绘制矩形（890×644） | 1.14 ms | 90.13 ms | 91.30 ms | 1.10 |
+| 对照：普通 `InteractiveDrawingWidget` 绘制矩形（640×480） | 0.79 ms | 90.15 ms | 91.13 ms | 1.10 |
+
+**修正后归因**：`_draw_scene()` 纯绘制 1,000 对象拖动 20 个 P95 仅 `9.97 ms`；而真实 `QTest.mouseMove + processEvents()` 单步耗时在工作台（`overlay` 可见或隐藏、甚至同时隐藏 `xyLabel`）与同尺寸或小尺寸普通 `InteractiveDrawingWidget` 上均为 **`~90–91 ms`**（与像素面积及 `overlay` 无关，`paintGL` 每步均为 `1.10` 次）。因此此前“剩余 ~45 ms 为 `WA_NoSystemBackground` 透明覆盖层叠盖 `QOpenGLWidget` 的软件合成固有开销”及“迁移 `overlay` 即可解决”的结论不准确，已撤回。该 ~90 ms 来自本机 Windows/Intel Iris Xe 上 Qt `QOpenGLWidget` 帧合成/呈现环境开销（更早一次独立测量中普通 IDW 约 45 ms、工作台约 90 ms 呈 ~45 ms 量化阶梯），需在真实独显/多桌面环境进一步人工验证及更细粒度 profiler（如 GPU/DWM trace）定位。
 
 ### 7.4 验证矩阵与已知项
 
@@ -181,6 +193,23 @@
   - `scripts/m17_devtools.py validate` & `docs-check`：`ok: true`、`errors: []`、`warnings: []`、`brokenLinkCount: 0`、`idempotent: true`（53 files checked）。
 - **已知限制 / 基线无关问题**：
   - 既有基线 2 项独立脚本导入错误（`test_tool_panel`、`test_tool_panel_with_text`）及 3 项同进程模块污染用例（如 `test_m17_dev` 独立进程通过），与本轮无关且未改动。
-  - 若需进一步降低拖拽/缩放时 `overlay.repaint()` 的 ~45 ms 合成耗时，建议后续将点阵网格/标尺/标签迁移至 Vispy GPU 覆盖节点或 `paintGL` 钩子。
+  - 本机 Intel Iris Xe / DPR 1.5 环境下，`QTest.mouseMove + processEvents()` 单步耗时在工作台（无论 `overlay` 显隐）与普通 `InteractiveDrawingWidget` 上均为 ~90 ms，归因于 Qt `QOpenGLWidget` 帧合成/显示环境，需在其他 GPU/桌面环境人工复测或以更细 trace 定位（**不再**归因于 `overlay`）。
   - 仍需人工实机确认：多显示器异构 DPI（100%/125%/150%/200%）真实拖拽手感、Mica 效果与宿主真实 AGV 地图格式导入适配器。
   - 退出期 Vispy Qt 后端仍输出既有的 `QMouseEvent.pos()` 弃用警告与 `gc: 21–31 uncollectable objects`（运行期 30 次开关 `active_drawing_canvas_count()` 严格归零）。
+
+### 7.5 审查轮次 1 返工修复（2026-12-27）
+
+| 阻塞项 | 修复要点 | 回归验证 |
+|---|---|---|
+| 阻塞 1（P0）：Gallery 嵌入视口中「功能区域」按钮不可见 | 将 `_TOOL_SPECS` 调整为 `选择 / 平移 / 功能区域(Z) / 站点(S) / 路径(A) / 矩形(R) / ...` 靠前顺序，按钮高度 `46 px`（保持单列满足 `test_workbench_layout_and_fit` 无重叠断言）；新增底部可点击 `↓ 更多工具` 溢出提示按钮与可见 6 px 滚动条；补齐窄嵌视口空白画布引导文案自动换行 | `test_gallery_zone_button_visible_and_clickable_without_scroll` 在真实 `LiberGalleryWindow`（`drawing-view-workbench` 与 `drawing-view-workbench-blank`）1280×800 / 1440×900 / 1600×1000 / 1920×1080 四个分辨率与独立 1280×760 下均确认 `zone/station/path` 完整可见（1280×800 下 `zone` 位于 `y=103..148`、`vp_h=303/315`、`more_vis=True`），真实鼠标点击 `zone` 按钮拖拽创建「功能区 1」通过 |
+| 阻塞 2（P1）：锁定/隐藏层绘制失败仍消耗区域计数 | 将 `_next_zone_name()` 拆分为只读 `_peek_zone_name()` 与提交 `_commit_zone_counter()`；交互绘制仅在 `primitiveAdded` 发射且实体确认创建成功时提交计数，精确输入创建仅在 `addPrimitive` 返回非空 ID 时提交计数，`set_tool` / 场景重置 / `TARGET_LAYER_UNAVAILABLE` 冲突时清空挂起计数 | `test_zone_counter_not_consumed_on_locked_or_hidden_failure`：锁定与隐藏状态下拖拽矩形/精确输入/多边形区域及 `slot` 预设失败后 `_zone_counters == {}`，解锁/显示后首次创建仍为「功能区 1」与「库位 1」 |
+| 阻塞 3（P1）：性能结论中 `overlay` 归因不准确 | 在 `scripts/benchmark_drawingview.py` 新增 `bench_qtest_interaction_steps()`（区分 `move_med`、`proc_med`、`tot_med` 与 `paintGL`/步，对比工作台 `overlay` 可见/隐藏、拖动与普通 `InteractiveDrawingWidget`）；修正 7.3/7.4 结论，撤回未证实的 `overlay` 主因说法 | 见 7.3 实测表：`wb_draw_overlay_visible` `91.30 ms`、`wb_draw_overlay_hidden` `90.46 ms`、`idw_draw_rect_890x644` `91.30 ms`、`idw_draw_rect_640x480` `91.13 ms`、`paintGL=1.10`/步 |
+
+返工验证汇总：
+- 离屏综合回归（`test_drawingview_baseline`、`phase_b`–`phase_g`、`rework`、`data_review`、`zones_and_blank`、`test_workbench_layout_and_fit`、`test_gallery_drawing_esc`、`test_gallery_custom_targets`、`test_m9_doc_gaps`）：**100/100 通过**（41.488s）。
+- `test_m17_dev` 独立进程：**16/16 通过**（10.437s）。
+- 原生 Windows OpenGL `test_drawingview_gallery_integration`：**4/4 通过**（11.060s）。
+- 原生 Windows OpenGL `test_drawingview_round2`：**7/7 通过**（40.209s）。
+- 原生 `scripts/verify_drawingview_native.py`：通过（`VERIFY_EXIT=0`）。
+- 公开 API 校验（619 项）：通过（`API_EXIT=0`）。
+- `scripts/m17_devtools.py validate` & `docs-check`：`ok: true`、`errors: []`、`brokenLinkCount: 0`、`idempotent: true`（53 files）。

@@ -219,6 +219,72 @@ class TestDrawingViewZonesAndBlank(unittest.TestCase):
         finally:
             self._close_wb(wb)
 
+    def test_zone_counter_not_consumed_on_locked_or_hidden_failure(self):
+        wb = self._make_wb(blank=True)
+        try:
+            cv = wb.drawingWidget.canvas
+            nw = cv.native_widget
+            cs = cv.coordinate_system
+            p0 = _w2s_qpoint(cs, 2.0, 2.0)
+            p1 = _w2s_qpoint(cs, 7.0, 6.0)
+
+            # Locked layer: drag rect, exact rect, and polygon zone failures must NOT consume counters
+            wb.toggle_layer_locked("zones")
+            wb.set_tool("zone")
+            wb.set_zone_preset("zone")
+            wb.set_zone_shape("rect")
+            QTest.mousePress(nw, Qt.LeftButton, Qt.NoModifier, p0)
+            QTest.mouseMove(nw, p1)
+            QTest.mouseRelease(nw, Qt.LeftButton, Qt.NoModifier, p1)
+            wb.engApplyBtn.click()
+            wb.set_zone_shape("polygon")
+            for wx, wy in ((2.0, 2.0), (6.0, 2.0), (4.0, 6.0)):
+                QTest.mouseClick(nw, Qt.LeftButton, Qt.NoModifier, _w2s_qpoint(cs, wx, wy))
+            QTest.keyClick(nw, Qt.Key_Return)
+            QApplication.processEvents()
+            self.assertEqual(len(cv.document.entities), 0)
+            self.assertEqual(wb._zone_counters, {})
+
+            # Hidden layer: same check for preset 'slot'
+            wb.toggle_layer_locked("zones")
+            wb.toggle_layer_visible("zones")
+            wb.set_zone_preset("slot")
+            wb.set_zone_shape("rect")
+            QTest.mousePress(nw, Qt.LeftButton, Qt.NoModifier, p0)
+            QTest.mouseMove(nw, p1)
+            QTest.mouseRelease(nw, Qt.LeftButton, Qt.NoModifier, p1)
+            wb.engApplyBtn.click()
+            QApplication.processEvents()
+            self.assertEqual(len(cv.document.entities), 0)
+            self.assertEqual(wb._zone_counters, {})
+
+            # Restore visibility -> first real rect zone MUST be '功能区 1', first slot polygon MUST be '库位 1'
+            wb.toggle_layer_visible("zones")
+            wb.set_tool("zone")
+            wb.set_zone_preset("zone")
+            wb.set_zone_shape("rect")
+            QTest.mousePress(nw, Qt.LeftButton, Qt.NoModifier, p0)
+            QTest.mouseMove(nw, p1)
+            QTest.mouseRelease(nw, Qt.LeftButton, Qt.NoModifier, p1)
+            QApplication.processEvents()
+            self.assertEqual(len(cv.document.entities), 1)
+            z1 = next(iter(cv.document.entities.values()))
+            self.assertEqual(z1.data.name, "功能区 1")
+            self.assertEqual(wb._zone_counters, {"zone": 1})
+
+            wb.set_zone_preset("slot")
+            wb.set_zone_shape("polygon")
+            for wx, wy in ((10.0, 2.0), (14.0, 2.0), (12.0, 6.0)):
+                QTest.mouseClick(nw, Qt.LeftButton, Qt.NoModifier, _w2s_qpoint(cs, wx, wy))
+            QTest.keyClick(nw, Qt.Key_Return)
+            QApplication.processEvents()
+            self.assertEqual(len(cv.document.entities), 2)
+            z2 = cv.document.entities[wb.drawingWidget.getSelectedPrimitives()[0]]
+            self.assertEqual(z2.data.name, "库位 1")
+            self.assertEqual(wb._zone_counters, {"zone": 1, "slot": 1})
+        finally:
+            self._close_wb(wb)
+
     def test_blank_canvas_end_to_end_and_scene_switching(self):
         wb = self._make_wb(blank=True)
         try:

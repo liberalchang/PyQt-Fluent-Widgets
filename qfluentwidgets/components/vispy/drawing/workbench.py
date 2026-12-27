@@ -136,16 +136,16 @@ _TOOL_SPECS = [
     ("select", "选择", "V", InteractionMode.MOVE, DrawIcon.MOVE),
     ("pan", "平移", "H", InteractionMode.DEFAULT, DrawIcon.CURSOR),
     ("---", "", "", None, None),
-    ("point", "点", "P", InteractionMode.DRAW_POINT, DrawIcon.POINT),
-    ("line", "折线", "L", InteractionMode.DRAW_LINE, DrawIcon.LINE),
-    ("bezier", "曲线", "B", InteractionMode.DRAW_BEZIER, DrawIcon.CURVE),
-    ("rect", "矩形", "R", InteractionMode.DRAW_RECTANGLE, DrawIcon.RECTANGLE),
-    ("ellipse", "椭圆", "O", InteractionMode.DRAW_ELLIPSE, DrawIcon.ELLIPSE),
-    ("poly", "多边形", "G", InteractionMode.DRAW_POLYGON, DrawIcon.POLYGON),
-    ("---", "", "", None, None),
     ("zone", "功能区域", "Z", InteractionMode.DRAW_RECTANGLE, _ZoneIcon()),
     ("station", "站点", "S", InteractionMode.DRAW_STATION, FluentIcon.PIN),
     ("path", "路径", "A", InteractionMode.DRAW_PATH, FluentIcon.SHARE),
+    ("---", "", "", None, None),
+    ("rect", "矩形", "R", InteractionMode.DRAW_RECTANGLE, DrawIcon.RECTANGLE),
+    ("poly", "多边形", "G", InteractionMode.DRAW_POLYGON, DrawIcon.POLYGON),
+    ("line", "折线", "L", InteractionMode.DRAW_LINE, DrawIcon.LINE),
+    ("ellipse", "椭圆", "O", InteractionMode.DRAW_ELLIPSE, DrawIcon.ELLIPSE),
+    ("bezier", "曲线", "B", InteractionMode.DRAW_BEZIER, DrawIcon.CURVE),
+    ("point", "点", "P", InteractionMode.DRAW_POINT, DrawIcon.POINT),
 ]
 
 _MODE_TO_TOOL = {
@@ -287,7 +287,7 @@ class _ToolRailButton(QWidget):
         self._checked = False
         self._hovered = False
         self._dark = isDarkTheme()
-        self.setFixedSize(62, 48)
+        self.setFixedSize(62, 46)
         self.setCursor(Qt.PointingHandCursor)
 
     def setChecked(self, checked: bool):
@@ -789,22 +789,25 @@ class _WorkbenchOverlayWidget(QWidget):
                     p.setPen(rgba_to_qcolor(d.style.borderColor))
                     p.drawText(QRectF(sx_c - 60, sy_c - 12, 120, 24), Qt.AlignCenter, d.name)
 
-        # Empty-canvas guide (non-blocking; disappears immediately once anything is drawn)
+        # Empty-canvas guide (non-blocking; wraps cleanly in narrow embedded Gallery panes)
         if not doc.entities:
             hint_text = "空白画布 · 从左侧选择「功能区域(Z)」、「站点(S)」、「路径(A)」或基础图形开始绘制"
             f = p.font()
             f.setPointSize(10)
             p.setFont(f)
             fm = p.fontMetrics()
-            tw = fm.horizontalAdvance(hint_text)
-            pill = QRectF((W - tw) * 0.5 - 18, H * 0.5 - 20, tw + 36, 40)
+            max_text_w = max(180, W - 76)
+            br_text = fm.boundingRect(QRectF(0, 0, max_text_w, 120).toRect(), Qt.AlignCenter | Qt.TextWordWrap, hint_text)
+            pill_w = min(W - 36, max(160, br_text.width() + 36))
+            pill_h = max(40, br_text.height() + 20)
+            pill = QRectF((W - pill_w) * 0.5, (H - pill_h) * 0.5, pill_w, pill_h)
             p.setPen(QPen(QColor(pal["border"]), 1.0))
             bg = QColor(pal["float_bg"])
-            bg.setAlpha(220)
+            bg.setAlpha(228)
             p.setBrush(bg)
             p.drawRoundedRect(pill, 10, 10)
             p.setPen(QColor(pal["sub"]))
-            p.drawText(pill, Qt.AlignCenter, hint_text)
+            p.drawText(pill.adjusted(14, 6, -14, -6), Qt.AlignCenter | Qt.TextWordWrap, hint_text)
 
         # Snap badge & path distance pill
         im = cv.interaction_manager
@@ -913,6 +916,7 @@ class DrawingViewWorkbench(QWidget):
         self._zone_shape: str = "rect"
         self._zone_preset: str = "zone"
         self._zone_counters: Dict[str, int] = {}
+        self._pending_zone_counter: Optional[Tuple[str, str, int]] = None
         self._is_blank_scene: bool = bool(blank)
         self._suppress_refresh: bool = False
 
@@ -1030,7 +1034,7 @@ class DrawingViewWorkbench(QWidget):
         self.toolRailScroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self._toolRailInner = QWidget(self.toolRailScroll)
         tl = QVBoxLayout(self._toolRailInner)
-        tl.setContentsMargins(5, 6, 5, 6)
+        tl.setContentsMargins(4, 4, 4, 4)
         tl.setSpacing(2)
         tl.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
         self.toolButtons: Dict[str, _ToolRailButton] = {}
@@ -1064,7 +1068,15 @@ class DrawingViewWorkbench(QWidget):
         self.helpBtn.clicked.connect(lambda: self.show_toast("V 选择 · H 平移 · R 矩形 · Z 功能区域 · S 站点 · A 路径 · Tab 切吸附 · Ctrl+Z 撤销"))
         tl.addWidget(self.helpBtn)
         self.toolRailScroll.setWidget(self._toolRailInner)
-        tr_outer.addWidget(self.toolRailScroll)
+        tr_outer.addWidget(self.toolRailScroll, 1)
+        self.toolRailMoreBtn = PushButton("↓ 更多工具", self.toolRail)
+        self.toolRailMoreBtn.setFixedHeight(22)
+        self.toolRailMoreBtn.setToolTip("向下滚动查看更多绘图工具")
+        self.toolRailMoreBtn.clicked.connect(self._scroll_tool_rail_more)
+        self.toolRailMoreBtn.hide()
+        tr_outer.addWidget(self.toolRailMoreBtn)
+        self.toolRailScroll.verticalScrollBar().rangeChanged.connect(lambda _lo, _hi: self._update_tool_rail_more_cue())
+        self.toolRailScroll.verticalScrollBar().valueChanged.connect(lambda _v: self._update_tool_rail_more_cue())
         mid.addWidget(self.toolRail)
 
         # Center canvas host: real InteractiveDrawingWidget + passive overlay
@@ -1386,7 +1398,7 @@ class DrawingViewWorkbench(QWidget):
 
     def _connect_editor_signals(self):
         dw = self.drawingWidget
-        dw.primitiveAdded.connect(lambda pid: self._record_event("added", f"添加 {pid[:8]}"))
+        dw.primitiveAdded.connect(self._on_primitive_added)
         dw.primitiveRemoved.connect(lambda pid: self._record_event("removed", f"移除 {pid[:8]}"))
         dw.selectionChanged.connect(self._on_selection_changed)
         dw.changeSetCommitted.connect(self._on_changeset_committed)
@@ -1590,6 +1602,7 @@ class DrawingViewWorkbench(QWidget):
             self.drawingWidget.setBasemapCalibration(None)
             self._active_zone_tool = False
             self._zone_counters.clear()
+            self._pending_zone_counter = None
             self._pending_conflict = None
             self.conflictOpt1Btn.hide()
             self.conflictOpt2Btn.hide()
@@ -1628,6 +1641,7 @@ class DrawingViewWorkbench(QWidget):
             self._clear_and_init_semantic_layers()
             self._active_zone_tool = False
             self._zone_counters.clear()
+            self._pending_zone_counter = None
             self._pending_conflict = None
             self.conflictOpt1Btn.hide()
             self.conflictOpt2Btn.hide()
@@ -1714,23 +1728,38 @@ class DrawingViewWorkbench(QWidget):
             showBorder=True,
         )
 
-    def _next_zone_name(self, preset_key: Optional[str] = None) -> str:
+    def _peek_zone_name(self, preset_key: Optional[str] = None) -> Tuple[str, str, int]:
+        """Compute next non-colliding zone name WITHOUT advancing counter."""
         key = preset_key or self._zone_preset
         prefix = _ZONE_PRESETS.get(key, _ZONE_PRESETS["zone"])[0]
         existing = {ent.data.name for ent in self.document.entities.values()}
         idx = self._zone_counters.get(key, 0) + 1
         while f"{prefix} {idx}" in existing:
             idx += 1
-        self._zone_counters[key] = idx
-        return f"{prefix} {idx}"
+        return (f"{prefix} {idx}", key, idx)
+
+    def _commit_zone_counter(self, key: str, idx: int) -> None:
+        if idx > self._zone_counters.get(key, 0):
+            self._zone_counters[key] = idx
+
+    def _on_primitive_added(self, pid: str) -> None:
+        if self._pending_zone_counter is not None:
+            p_name, p_key, p_idx = self._pending_zone_counter
+            ent = self.document.entities.get(pid)
+            if ent is not None and ent.data.name == p_name and _is_zone_entity(ent):
+                self._commit_zone_counter(p_key, p_idx)
+                self._pending_zone_counter = None
+        self._record_event("added", f"添加 {pid[:8]}")
 
     def _initialize_created_primitive(self, data) -> None:
-        """Stamp semantic zone style/name/metadata BEFORE commit (single undo step)."""
+        """Stamp semantic zone style/name/metadata BEFORE commit (counter advances only on success)."""
         if not self._active_zone_tool:
             return
         if isinstance(data, (RectangleData, PolygonData)):
             data.style = self._build_zone_style()
-            data.name = self._next_zone_name()
+            name, key, idx = self._peek_zone_name()
+            data.name = name
+            self._pending_zone_counter = (name, key, idx)
             ud = dict(data.userData or {})
             ud["role"] = "zone"
             ud["zoneType"] = self._zone_preset
@@ -1785,6 +1814,7 @@ class DrawingViewWorkbench(QWidget):
     def set_tool(self, tool: str):
         if self.color_popover.is_open:
             self.color_popover.cancel()
+        self._pending_zone_counter = None
         if tool == "zone":
             self._active_zone_tool = True
             target = InteractionMode.DRAW_RECTANGLE if self._zone_shape == "rect" else InteractionMode.DRAW_POLYGON
@@ -2399,14 +2429,18 @@ class DrawingViewWorkbench(QWidget):
                     anchor = (0.0, 0.0)
                 if tool == "zone":
                     w_m, h_m = parse_size_input(self.engEdit1.text(), self.engEdit2.text(), default_unit=unit, target_unit=self.document.unit)
+                    z_name, z_key, z_idx = self._peek_zone_name()
                     zdata = RectangleData(
                         pos=(float(anchor[0]), float(anchor[1])),
                         size=(w_m, h_m),
-                        name=self._next_zone_name(),
+                        name=z_name,
                         style=self._build_zone_style(),
                         userData={"role": "zone", "zoneType": self._zone_preset},
                     )
                     rid = cv.addPrimitive(zdata) if cv is not None else ""
+                    if rid:
+                        self._commit_zone_counter(z_key, z_idx)
+                        self._pending_zone_counter = None
                 else:
                     rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
                 if rid:
@@ -2439,6 +2473,8 @@ class DrawingViewWorkbench(QWidget):
 
     def _on_constraint_conflict(self, conflict):
         self._pending_conflict = conflict
+        if any(i.code == "TARGET_LAYER_UNAVAILABLE" for i in conflict.issues):
+            self._pending_zone_counter = None
         self._record_event("conflict", "; ".join(i.message for i in conflict.issues))
         if conflict.issues:
             iss = conflict.issues[0]
@@ -2864,7 +2900,17 @@ class DrawingViewWorkbench(QWidget):
         self.noticeLabel.raise_()
         self._notice_timer.start(2200)
 
+    def _update_tool_rail_more_cue(self):
+        sb = self.toolRailScroll.verticalScrollBar()
+        has_more = sb.maximum() > 0 and sb.value() < sb.maximum()
+        self.toolRailMoreBtn.setVisible(has_more)
+
+    def _scroll_tool_rail_more(self):
+        sb = self.toolRailScroll.verticalScrollBar()
+        sb.setValue(min(sb.maximum(), sb.value() + max(120, sb.pageStep())))
+
     def _position_overlays(self):
+        self._update_tool_rail_more_cue()
         cw, ch = self.canvasStage.width(), self.canvasStage.height()
         self.overlay.setGeometry(0, 0, cw, ch)
         self.overlay.raise_()
@@ -3094,7 +3140,17 @@ class DrawingViewWorkbench(QWidget):
         self.headerScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
         self.toolRail.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-right: 1px solid {pal['border']}; }}")
         self._toolRailInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
-        self.toolRailScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
+        self.toolRailScroll.setStyleSheet(
+            f"QScrollArea {{ background: {pal['panel']}; border: 0; }}"
+            f"QScrollBar:vertical {{ background: transparent; width: 6px; margin: 2px 0; }}"
+            f"QScrollBar::handle:vertical {{ background: {pal['muted']}; border-radius: 3px; min-height: 24px; }}"
+            f"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}"
+        )
+        self.toolRailMoreBtn.setStyleSheet(
+            f"PushButton {{ background: {pal['panel']}; color: {pal['sub']}; border: 0; "
+            f"border-top: 1px solid {pal['border']}; font-size: 11px; padding: 0px; border-radius: 0px; }}"
+            f"PushButton:hover {{ background: {pal['hover']}; color: {pal['ink']}; }}"
+        )
         self.sidePanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-left: 1px solid {pal['border']}; }}")
         self._sidePanelInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
         self.sidePanelScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")

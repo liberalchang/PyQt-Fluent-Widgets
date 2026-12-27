@@ -290,6 +290,119 @@ def bench_workbench_ops():
     return out
 
 
+def bench_qtest_interaction_steps(steps: int = 10):
+    """Measure real QTest drag step latency (move + processEvents) on native Windows.
+
+    Separates ``move`` dispatch from ``processEvents()`` presentation/composition
+    and compares ``DrawingViewWorkbench`` (overlay visible/hidden) against plain
+    ``InteractiveDrawingWidget`` at the exact same canvas size (890x644) and 640x480.
+    """
+    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication
+    from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+    from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+    from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+
+    app = QApplication.instance() or QApplication([])
+
+    def _measure_drag(nw, p0: QPoint, p1: QPoint, cv=None):
+        cnt = [0]
+        orig_draw = cv.canvas._draw_scene if cv is not None else None
+        if orig_draw is not None:
+            def _wrapped(*a, **kw):
+                cnt[0] += 1
+                return orig_draw(*a, **kw)
+            cv.canvas._draw_scene = _wrapped
+        move_ts, proc_ts, tot_ts = [], [], []
+        try:
+            QTest.mousePress(nw, Qt.LeftButton, Qt.NoModifier, p0)
+            app.processEvents()
+            cnt[0] = 0
+            for i in range(1, steps + 1):
+                pt = QPoint(
+                    round(p0.x() + (p1.x() - p0.x()) * i / steps),
+                    round(p0.y() + (p1.y() - p0.y()) * i / steps),
+                )
+                t0 = time.perf_counter()
+                QTest.mouseMove(nw, pt)
+                t1 = time.perf_counter()
+                app.processEvents()
+                t2 = time.perf_counter()
+                move_ts.append((t1 - t0) * 1000.0)
+                proc_ts.append((t2 - t1) * 1000.0)
+                tot_ts.append((t2 - t0) * 1000.0)
+            QTest.mouseRelease(nw, Qt.LeftButton, Qt.NoModifier, p1)
+            app.processEvents()
+        finally:
+            if orig_draw is not None:
+                cv.canvas._draw_scene = orig_draw
+        return {
+            "move_med_ms": statistics.median(move_ts),
+            "proc_med_ms": statistics.median(proc_ts),
+            "tot_med_ms": statistics.median(tot_ts),
+            "paintgl_per_step": cnt[0] / float(max(1, steps)),
+        }
+
+    out = {}
+    wb = DrawingViewWorkbench(blank=True)
+    wb.resize(1280, 800)
+    wb.show()
+    QTest.qWait(150)
+    try:
+        cv = wb.drawingWidget.canvas
+        cs = cv.coordinate_system
+        nw = cv.native_widget
+        out["dpr"] = float(wb.devicePixelRatioF())
+        try:
+            from vispy.gloo import gl
+            out["gl_renderer"] = str(gl.glGetParameter(gl.GL_RENDERER))
+            out["gl_version"] = str(gl.glGetParameter(gl.GL_VERSION))
+        except Exception:
+            pass
+        wb.set_tool("zone")
+        QTest.qWait(40)
+        p0 = QPoint(*[round(v) for v in cs.worldToScreen(3.0, 3.0)])
+        p1 = QPoint(*[round(v) for v in cs.worldToScreen(9.0, 8.0)])
+        out["wb_draw_overlay_visible"] = _measure_drag(nw, p0, p1, cv=cv)
+
+        wb.overlay.hide()
+        QTest.qWait(40)
+        p2 = QPoint(*[round(v) for v in cs.worldToScreen(11.0, 3.0)])
+        p3 = QPoint(*[round(v) for v in cs.worldToScreen(16.0, 8.0)])
+        out["wb_draw_overlay_hidden"] = _measure_drag(nw, p2, p3, cv=cv)
+
+        wb.overlay.show()
+        wb.set_tool("select")
+        wb.drawingWidget.clearSelection()
+        QTest.qWait(40)
+        z0 = list(cv.document.entities.values())[0].data
+        c0 = QPoint(*[round(v) for v in cs.worldToScreen(z0.pos[0] + 1.0, z0.pos[1] + 1.0)])
+        c1 = QPoint(*[round(v) for v in cs.worldToScreen(z0.pos[0] + 4.0, z0.pos[1] + 2.0)])
+        out["wb_move_overlay_visible"] = _measure_drag(nw, c0, c1, cv=cv)
+    finally:
+        wb.shutdown()
+        wb.close()
+        wb.deleteLater()
+        app.processEvents()
+
+    for label, sz in (("idw_draw_rect_890x644", (890, 644)), ("idw_draw_rect_640x480", (640, 480))):
+        iw = InteractiveDrawingWidget(scale_factor=0.05)
+        iw.resize(*sz)
+        iw.show()
+        QTest.qWait(120)
+        try:
+            iw.setInteractionMode(InteractionMode.DRAW_RECTANGLE)
+            QTest.qWait(30)
+            out[label] = _measure_drag(iw.canvas.native_widget, QPoint(60, 60), QPoint(310, 210), cv=iw.canvas)
+        finally:
+            iw.shutdown()
+            iw.close()
+            iw.deleteLater()
+            app.processEvents()
+    return out
+
+
 def main():
     print(f"ENV: Python {platform.python_version()} | NumPy {np.__version__} | OS {platform.platform()} | CPU {platform.processor() or os.cpu_count()}")
     print("Blank pick benchmark (warmup=10, trials=120, scale=0.05):")
@@ -308,6 +421,15 @@ def main():
         print("Workbench ops:")
         for k, v in bench_workbench_ops().items():
             print(f"  {k}={v:.2f}")
+        print("QTest drag step breakdown (native window):")
+        for k, v in bench_qtest_interaction_steps().items():
+            if isinstance(v, dict):
+                print(
+                    f"  {k}: move_med={v['move_med_ms']:.2f} ms | proc_med={v['proc_med_ms']:.2f} ms "
+                    f"| tot_med={v['tot_med_ms']:.2f} ms | paintgl_per_step={v['paintgl_per_step']:.2f}"
+                )
+            else:
+                print(f"  {k}={v}")
     else:
         print("Skipping GL drag+render benchmark on offscreen platform.")
 
