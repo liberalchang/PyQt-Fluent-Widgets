@@ -374,6 +374,23 @@ def _target_drawing_view_workbench(parent: Optional[QWidget] = None) -> QWidget:
     return outer
 
 
+def _target_drawing_view_workbench_blank(parent: Optional[QWidget] = None) -> QWidget:
+    try:
+        import numpy as np  # noqa: F401
+        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+    except Exception as exc:
+        return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
+
+    outer = QWidget(parent)
+    lay = QVBoxLayout(outer)
+    lay.setContentsMargins(0, 0, 0, 0)
+    wb = DrawingViewWorkbench(outer, blank=True)
+    lay.addWidget(wb, 1)
+    outer.wb = wb
+    _attach_simple_vispy_cleanup(outer, wb)
+    return outer
+
+
 def _target_interactive_drawing_widget(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np
@@ -409,5 +426,6 @@ VISPY_TARGET_FACTORIES: Dict[tuple[str, str], Callable[[Optional[QWidget]], QWid
     ("vispy-2d-3d-drawing", "vispy-widget-3d"): _target_vispy_3d,
     ("vispy-2d-3d-drawing", "drawing-view"): _target_drawing_view,
     ("vispy-2d-3d-drawing", "drawing-view-workbench"): _target_drawing_view_workbench,
+    ("vispy-2d-3d-drawing", "drawing-view-workbench-blank"): _target_drawing_view_workbench_blank,
     ("vispy-2d-3d-drawing", "interactive-drawing-widget"): _target_interactive_drawing_widget,
 }

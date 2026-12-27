@@ -119,6 +119,7 @@ class InteractionManager(QObject):
         self._fixed_angle_deg: Optional[float] = None
         self._world_unit = "m"
         self._on_close_popover: Optional[Callable[[], bool]] = None
+        self._primitive_initializer: Optional[Callable[[PrimitiveData], None]] = None
 
         self._gesture_id = 0
         self._resetState()
@@ -207,6 +208,15 @@ class InteractionManager(QObject):
 
     def setPopoverCloser(self, fn: Optional[Callable[[], bool]]) -> None:
         self._on_close_popover = fn
+
+    def setPrimitiveInitializer(self, fn: Optional[Callable[[PrimitiveData], None]]) -> None:
+        """Optional hook run on newly created PrimitiveData before committing."""
+        self._primitive_initializer = fn
+
+    def _emit_primitive_created(self, data: PrimitiveData) -> None:
+        if self._primitive_initializer is not None:
+            self._primitive_initializer(data)
+        self.primitiveCreated.emit(data)
 
     def setDocumentAndExtensions(self, document, extension_registry) -> None:
         self.document = document
@@ -865,7 +875,7 @@ class InteractionManager(QObject):
             style=self._default_style.copy(),
             with_handles=self._create_handles,
         )
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "point"}
 
     def _finishLine(self) -> dict:
@@ -884,7 +894,7 @@ class InteractionManager(QObject):
             with_handles=self._create_handles,
         )
         self._resetState()
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "line"}
 
     def _finishRectangle(self) -> dict:
@@ -904,7 +914,7 @@ class InteractionManager(QObject):
             with_handles=self._create_handles,
         )
         self._resetState()
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "rectangle"}
 
     def _finishCircle(self) -> dict:
@@ -923,7 +933,7 @@ class InteractionManager(QObject):
             with_handles=self._create_handles,
         )
         self._resetState()
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "circle"}
 
     def _finishEllipse(self) -> dict:
@@ -943,7 +953,7 @@ class InteractionManager(QObject):
             with_handles=self._create_handles,
         )
         self._resetState()
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "ellipse"}
 
     def _finishBezier(self) -> dict:
@@ -958,7 +968,7 @@ class InteractionManager(QObject):
             with_handles=self._create_handles,
         )
         self._resetState()
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "bezier"}
 
     def _finishPolygon(self) -> dict:
@@ -972,5 +982,5 @@ class InteractionManager(QObject):
             with_handles=self._create_handles,
         )
         self._resetState()
-        self.primitiveCreated.emit(data)
+        self._emit_primitive_created(data)
         return {"handled": True, "created": True, "type": "polygon"}

@@ -1138,16 +1138,35 @@ w3d.auto_range()
             "kind": "composite",
             "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
             "aliases": ["二维矢量编辑器工作台", "一号仓库布局工作台"],
-            "keywords": "vispy drawingview workbench agv station path svg 工作台 仓库 站点 路径 工程",
-            "summary": "按 prototype-v1 构建的原生 Fluent 二维绘图工作台，集成选择/绘制、透明度棋盘取色、工程标尺/吸附/正交、站点/路径标注与 SVG 导出。",
+            "keywords": "vispy drawingview workbench agv station path zone svg 工作台 仓库 功能区域 站点 路径 工程",
+            "summary": "按 prototype-v1 构建的原生 Fluent 二维绘图工作台，集成选择/绘制、功能区域(Z)工具、空白画布、透明度棋盘取色、工程标尺/吸附/正交、站点/路径标注与 SVG 导出。",
             "module": "qfluentwidgets.components.vispy.drawing.workbench",
             "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
-            "signature": "DrawingViewWorkbench(parent=None)",
-            "methods": "set_tool(tool), current_tool(), fit_view(), reset_demo_scene(), export_svg_string(), undo(), redo(), shutdown()",
+            "signature": "DrawingViewWorkbench(parent=None, *, blank=False)",
+            "methods": "set_tool(tool), current_tool(), set_zone_shape(shape), set_zone_preset(key), new_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), fit_view(), export_svg_string(), undo(), redo(), shutdown()",
             "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved）",
             "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
 
 workbench = DrawingViewWorkbench()
+""",
+        },
+        {
+            "targetKey": "drawing-view-workbench-blank",
+            "displayName": "DrawingView 空白画布",
+            "typeId": "drawing",
+            "kind": "composite",
+            "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
+            "aliases": ["空白绘图画布", "新建空白画布", "从零绘制工作台"],
+            "keywords": "vispy drawingview workbench blank empty zone start scratch 空白 画布 新建 从零绘制 功能区域 站点 路径",
+            "summary": "直接打开空白 DrawingViewWorkbench（无示例对象、保留四语义图层），可从零使用左侧功能区域(Z)、站点(S)、路径(A)与基础图形绘制，并支持按需载入示例底图或切换回示例场景。",
+            "module": "qfluentwidgets.components.vispy.drawing.workbench",
+            "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
+            "signature": "DrawingViewWorkbench(parent=None, *, blank=True)",
+            "methods": "new_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), set_tool(tool), set_zone_shape(shape), set_zone_preset(key), export_svg_string(), undo(), redo(), shutdown()",
+            "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved）",
+            "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+
+workbench = DrawingViewWorkbench(blank=True)
 """,
         },
         {
