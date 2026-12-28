@@ -9,12 +9,12 @@ const PAGES_DIR = path.join(SITE_DIR, 'pages');
 const BASE_URL = 'https://liberalchang.github.io/PyQt-Fluent-Widgets';
 const REPO_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/';
-const PYPI_VERSION_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post3/';
+const PYPI_VERSION_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/';
 const RELEASES_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases';
-const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post3';
-const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe';
-const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post3/${GALLERY_INSTALLER_NAME}`;
-const CURRENT_VERSION = '1.11.3.post3';
+const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4';
+const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe';
+const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/${GALLERY_INSTALLER_NAME}`;
+const CURRENT_VERSION = '1.11.3.post4';
 const LASTMOD = '2026-12-28';
 
 function loadDocsData() {
