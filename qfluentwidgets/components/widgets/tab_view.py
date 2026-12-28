@@ -8,6 +8,14 @@ from PySide6.QtGui import QPainter, QColor, QIcon, QPainterPath, QLinearGradient
 from PySide6.QtWidgets import QWidget, QGraphicsDropShadowEffect, QHBoxLayout, QVBoxLayout, QApplication, QStackedWidget
 
 from ...common.icon import FluentIcon, FluentIconBase, drawIcon
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    is_high_contrast,
+    paint_focus_ring,
+    surface_spec,
+)
 from ...common.style_sheet import isDarkTheme, FluentStyleSheet
 from ...common.font import setFont
 from ...common.router import qrouter
@@ -79,6 +87,7 @@ class TabItem(PushButton):
 
         self._routeKey = None
         self.textColor = None
+        self._hasCustomSelectedBg = False
         self.lightSelectedBackgroundColor = QColor(249, 249, 249)
         self.darkSelectedBackgroundColor = QColor(40, 40, 40)
 
@@ -122,7 +131,7 @@ class TabItem(PushButton):
         self.shadowEffect.setColor(QColor(0, 0, 0, 50*self._canShowShadow()))
 
     def _canShowShadow(self):
-        return self.isSelected and self.isShadowEnabled
+        return self.isSelected and self.isShadowEnabled and not is_high_contrast(self)
 
     def setRouteKey(self, key: str):
         self._routeKey = key
@@ -166,6 +175,7 @@ class TabItem(PushButton):
 
     def setSelectedBackgroundColor(self, light: QColor, dark: QColor):
         """ set background color in selected state """
+        self._hasCustomSelectedBg = True
         self.lightSelectedBackgroundColor = QColor(light)
         self.darkSelectedBackgroundColor = QColor(dark)
         self.update()
@@ -228,13 +238,30 @@ class TabItem(PushButton):
 
         # draw text
         self._drawText(painter)
+        if self.hasFocus():
+            painter.setOpacity(1.0)
+            paint_focus_ring(painter, self, float(self.borderRadius))
 
     def _drawSelectedBackground(self, painter: QPainter):
         w, h = self.width(), self.height()
         r = self.borderRadius
         d = 2 * r
 
-        isDark = isDarkTheme()
+        spec = control_state_spec(
+            self,
+            SurfaceRole.CARD,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            selected=True,
+            disabled=not self.isEnabled(),
+        )
+        isDark = spec.dark
+
+        if spec.highContrast:
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.setBrush(spec.background)
+            painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), r, r)
+            return
 
         # draw top border
         path = QPainterPath()
@@ -247,16 +274,7 @@ class TabItem(PushButton):
         path.lineTo(w - 1, h - r)
         path.arcTo(w - d - 1, h - d - 1, d, d, 0, -45)
 
-        topBorderColor = QColor(0, 0, 0, 20)
-        if isDark:
-            if self.isPressed:
-                topBorderColor = QColor(255, 255, 255, 18)
-            elif self.isHover:
-                topBorderColor = QColor(255, 255, 255, 13)
-        else:
-            topBorderColor = QColor(0, 0, 0, 16)
-
-        painter.strokePath(path, topBorderColor)
+        painter.strokePath(path, spec.border)
 
         # draw bottom border
         path = QPainterPath()
@@ -265,33 +283,34 @@ class TabItem(PushButton):
         path.lineTo(w - r - 1, h - 1)
         path.arcTo(w - d - 1, h - d - 1, d, d, 270, 45)
 
-        bottomBorderColor = topBorderColor
-        if not isDark:
-            bottomBorderColor = QColor(0, 0, 0, 63)
-
+        bottomBorderColor = spec.border if isDark else QColor(0, 0, 0, 63)
         painter.strokePath(path, bottomBorderColor)
 
         # draw background
         painter.setPen(Qt.NoPen)
         rect = self.rect().adjusted(1, 1, -1, -1)
-        painter.setBrush(
-            self.darkSelectedBackgroundColor if isDark else self.lightSelectedBackgroundColor)
+        if self._hasCustomSelectedBg:
+            bg = self.darkSelectedBackgroundColor if isDark else self.lightSelectedBackgroundColor
+        elif not spec.effectsAllowed:
+            bg = spec.background
+        else:
+            bg = self.darkSelectedBackgroundColor if isDark else self.lightSelectedBackgroundColor
+        painter.setBrush(bg)
         painter.drawRoundedRect(rect, r, r)
 
     def _drawNotSelectedBackground(self, painter: QPainter):
         if not (self.isPressed or self.isHover):
             return
 
-        isDark = isDarkTheme()
-
-        if self.isPressed:
-            color = QColor(255, 255, 255, 12) if isDark else QColor(0, 0, 0, 7)
-        else:
-            color = QColor(255, 255, 255, 15) if isDark else QColor(
-                0, 0, 0, 10)
-
-        painter.setBrush(color)
-        painter.setPen(Qt.NoPen)
+        spec = control_state_spec(
+            self,
+            SurfaceRole.NAV,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            disabled=not self.isEnabled(),
+        )
+        painter.setBrush(spec.background)
+        painter.setPen(QPen(spec.border, spec.borderWidth) if spec.highContrast else Qt.NoPen)
         painter.drawRoundedRect(self.rect().adjusted(
             1, 1, -1, -1), self.borderRadius, self.borderRadius)
 

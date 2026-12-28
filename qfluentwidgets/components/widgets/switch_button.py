@@ -2,12 +2,19 @@
 from enum import Enum
 
 from PySide6.QtCore import Qt, Property, Signal, QEvent, QPropertyAnimation
-from PySide6.QtGui import QColor, QPainter
+from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
 
 from ...common.style_sheet import FluentStyleSheet, ThemeColor, isDarkTheme, setCustomStyleSheet
 from ...common.overload import singledispatchmethod
 from ...common.color import fallbackThemeColor, validColor
+from ...common.material_surface import (
+    SurfaceRole,
+    control_state_spec,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+)
 from .button import ToolButton
 
 
@@ -28,6 +35,7 @@ class Indicator(ToolButton):
         self.slideAni.setDuration(120)
 
         self.toggled.connect(self._toggleSlider)
+        subscribe_material_surface(self, self.update)
 
     def mouseReleaseEvent(self, e):
         """ toggle checked state when mouse release"""
@@ -60,10 +68,14 @@ class Indicator(ToolButton):
         painter.setRenderHints(QPainter.Antialiasing)
         self._drawBackground(painter)
         self._drawCircle(painter)
+        parent = self.parentWidget()
+        if self.hasFocus() or (parent is not None and parent.hasFocus()):
+            paint_focus_ring(painter, self, self.height() / 2.0)
 
     def _drawBackground(self, painter: QPainter):
         r = self.height() / 2
-        painter.setPen(self._borderColor())
+        bw = 2 if is_high_contrast(self) else 1
+        painter.setPen(QPen(self._borderColor(), bw))
         painter.setBrush(self._backgroundColor())
         painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), r, r)
 
@@ -73,6 +85,17 @@ class Indicator(ToolButton):
         painter.drawEllipse(int(self.sliderX), 5, 12, 12)
 
     def _backgroundColor(self):
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            return spec.accent if (self.isChecked() and self.isEnabled()) else spec.background
+
         isDark = isDarkTheme()
 
         if self.isChecked():
@@ -96,6 +119,17 @@ class Indicator(ToolButton):
             return QColor(0, 0, 0, 0)
 
     def _borderColor(self):
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            return spec.border
+
         isDark = isDarkTheme()
 
         if self.isChecked():
@@ -107,6 +141,17 @@ class Indicator(ToolButton):
             return QColor(255, 255, 255, 41) if isDark else QColor(0, 0, 0, 56)
 
     def _sliderColor(self):
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            if self.isChecked() and self.isEnabled():
+                return QColor(Qt.black if spec.dark else Qt.white)
+            return spec.foreground
+
         isDark = isDarkTheme()
 
         if self.isChecked():

@@ -25,6 +25,7 @@ del _name
 from .common import *
 # Submodule imported by components before this line may bind on `common`; keep it out of top-level __all__.
 globals().pop('deprecation', None)
+globals().pop('material_surface', None)
 from .window import *
 from ._rc import resource
 

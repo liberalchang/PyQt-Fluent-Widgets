@@ -1,7 +1,7 @@
 # coding:utf-8
 from typing import Union
-from PySide6.QtCore import Qt, Signal, Property, QPropertyAnimation, QPoint, QSize
-from PySide6.QtGui import QPainter, QColor, QPainterPath, QFont, QIcon
+from PySide6.QtCore import Qt, Signal, Property, QPropertyAnimation, QPoint, QSize, QEvent
+from PySide6.QtGui import QPainter, QColor, QPainterPath, QFont, QIcon, QPen
 from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QHBoxLayout, QLabel
 
 from ...common.overload import singledispatchmethod
@@ -9,6 +9,18 @@ from ...common.style_sheet import isDarkTheme, FluentStyleSheet
 from ...common.animation import BackgroundAnimationWidget, DropShadowAnimation
 from ...common.font import setFont
 from ...common.icon import FluentIconBase
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    effects_allowed,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+    surface_border_color,
+    surface_color,
+    surface_spec,
+)
 from .label import BodyLabel, CaptionLabel
 from .icon_widget import IconWidget
 
@@ -22,6 +34,29 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
         super().__init__(parent=parent)
         self._isClickEnabled = False
         self._borderRadius = 5
+        subscribe_material_surface(self, self._onMaterialSurfaceChanged)
+
+    def _onMaterialSurfaceChanged(self):
+        self.backgroundColorAni.stop()
+        if not self.isEnabled():
+            color = self._disabledBackgroundColor()
+        elif self.isPressed:
+            color = self._pressedBackgroundColor()
+        elif self.isHover:
+            color = self._hoverBackgroundColor()
+        else:
+            color = self._normalBackgroundColor()
+        self.setBackgroundColor(color)
+        self.update()
+
+    def _disabledBackgroundColor(self):
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.DISABLED)
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() == QEvent.ParentChange:
+            subscribe_material_surface(self, self._onMaterialSurfaceChanged)
+            self._onMaterialSurfaceChanged()
 
     def mouseReleaseEvent(self, e):
         super().mouseReleaseEvent(e)
@@ -35,13 +70,13 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
         return self._isClickEnabled
 
     def _normalBackgroundColor(self):
-        return QColor(255, 255, 255, 13 if isDarkTheme() else 170)
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.NORMAL)
 
     def _hoverBackgroundColor(self):
-        return QColor(255, 255, 255, 21 if isDarkTheme() else 64)
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.HOVER)
 
     def _pressedBackgroundColor(self):
-        return QColor(255, 255, 255, 8 if isDarkTheme() else 64)
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.PRESSED)
 
     def getBorderRadius(self):
         return self._borderRadius
@@ -58,11 +93,25 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
         r = self.borderRadius
         d = 2 * r
 
-        isDark = isDarkTheme()
+        spec = control_state_spec(
+            self,
+            SurfaceRole.CARD,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            disabled=not self.isEnabled(),
+        )
+        bw = spec.borderWidth
+
+        if spec.highContrast:
+            painter.setPen(QPen(spec.border, bw))
+            painter.setBrush(spec.background)
+            painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), r, r)
+            if self.hasFocus():
+                paint_focus_ring(painter, self, r)
+            return
 
         # draw top border
         path = QPainterPath()
-        # path.moveTo(1, h - r)
         path.arcMoveTo(1, h - d - 1, d, d, 240)
         path.arcTo(1, h - d - 1, d, d, 225, -60)
         path.lineTo(1, r)
@@ -72,16 +121,7 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
         path.lineTo(w - 1, h - r)
         path.arcTo(w - d - 1, h - d - 1, d, d, 0, -60)
 
-        topBorderColor = QColor(0, 0, 0, 20)
-        if isDark:
-            if self.isPressed:
-                topBorderColor = QColor(255, 255, 255, 18)
-            elif self.isHover:
-                topBorderColor = QColor(255, 255, 255, 13)
-        else:
-            topBorderColor = QColor(0, 0, 0, 15)
-
-        painter.strokePath(path, topBorderColor)
+        painter.strokePath(path, spec.border)
 
         # draw bottom border
         path = QPainterPath()
@@ -90,17 +130,16 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
         path.lineTo(w - r - 1, h - 1)
         path.arcTo(w - d - 1, h - d - 1, d, d, 270, 30)
 
-        bottomBorderColor = topBorderColor
-        if not isDark and self.isHover and not self.isPressed:
-            bottomBorderColor = QColor(0, 0, 0, 27)
-
-        painter.strokePath(path, bottomBorderColor)
+        painter.strokePath(path, spec.borderBottom)
 
         # draw background
         painter.setPen(Qt.NoPen)
         rect = self.rect().adjusted(1, 1, -1, -1)
         painter.setBrush(self.backgroundColor)
         painter.drawRoundedRect(rect, r, r)
+
+        if self.hasFocus():
+            paint_focus_ring(painter, self, r)
 
     borderRadius = Property(int, getBorderRadius, setBorderRadius)
 
@@ -113,7 +152,7 @@ class SimpleCardWidget(CardWidget):
         super().__init__(parent)
 
     def _normalBackgroundColor(self):
-        return QColor(255, 255, 255, 13 if isDarkTheme() else 170)
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.NORMAL)
 
     def _hoverBackgroundColor(self):
         return self._normalBackgroundColor()
@@ -124,15 +163,18 @@ class SimpleCardWidget(CardWidget):
     def paintEvent(self, e):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing)
-        painter.setBrush(self.backgroundColor)
-
-        if isDarkTheme():
-            painter.setPen(QColor(0, 0, 0, 48))
-        else:
-            painter.setPen(QColor(0, 0, 0, 12))
+        spec = surface_spec(
+            self,
+            SurfaceRole.CARD,
+            SurfaceState.DISABLED if not self.isEnabled() else SurfaceState.NORMAL,
+        )
+        painter.setBrush(spec.background if spec.highContrast else self.backgroundColor)
+        painter.setPen(QPen(spec.border, spec.borderWidth))
 
         r = self.borderRadius
         painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), r, r)
+        if self.hasFocus():
+            paint_focus_ring(painter, self, r)
 
 
 
@@ -150,6 +192,19 @@ class ElevatedCardWidget(SimpleCardWidget):
 
         self._originalPos = self.pos()
         self.setBorderRadius(8)
+        self._syncShadowPolicy()
+
+    def _syncShadowPolicy(self):
+        if is_high_contrast(self):
+            self.shadowAni.setHoverColor(QColor(0, 0, 0, 0))
+            self.shadowAni.setNormalColor(QColor(0, 0, 0, 0))
+        else:
+            self.shadowAni.setHoverColor(QColor(0, 0, 0, 20 if effects_allowed(self) else 14))
+
+    def _onMaterialSurfaceChanged(self):
+        super()._onMaterialSurfaceChanged()
+        if hasattr(self, 'shadowAni'):
+            self._syncShadowPolicy()
 
     def enterEvent(self, e):
         super().enterEvent(e)
@@ -173,10 +228,10 @@ class ElevatedCardWidget(SimpleCardWidget):
         self.elevatedAni.start()
 
     def _hoverBackgroundColor(self):
-        return QColor(255, 255, 255, 16) if isDarkTheme() else QColor(255, 255, 255)
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.HOVER)
 
     def _pressedBackgroundColor(self):
-        return QColor(255, 255, 255, 6 if isDarkTheme() else 118)
+        return surface_color(self, SurfaceRole.CARD, SurfaceState.PRESSED)
 
 
 
@@ -186,16 +241,12 @@ class CardSeparator(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent=parent)
         self.setFixedHeight(3)
+        subscribe_material_surface(self, self.update)
 
     def paintEvent(self, e):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing)
-
-        if isDarkTheme():
-            painter.setPen(QColor(255, 255, 255, 46))
-        else:
-            painter.setPen(QColor(0, 0, 0, 12))
-
+        painter.setPen(surface_border_color(self, SurfaceRole.CARD, SurfaceState.NORMAL))
         painter.drawLine(2, 1, self.width() - 2, 1)
 
 

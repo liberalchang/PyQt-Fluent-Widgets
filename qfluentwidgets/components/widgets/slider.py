@@ -1,10 +1,17 @@
 # coding:utf-8
 from PySide6.QtCore import QSize, Qt, Signal, QPoint, QRectF, QPropertyAnimation, Property, QTimer
-from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPainterPath
+from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QProxyStyle, QSlider, QStyle, QStyleOptionSlider, QWidget, QToolTip
 
 from ...common.style_sheet import FluentStyleSheet, isDarkTheme
 from ...common.color import autoFallbackThemeColor
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    paint_focus_ring,
+    subscribe_material_surface,
+    surface_spec,
+)
 from ...common.overload import singledispatchmethod
 
 
@@ -23,6 +30,7 @@ class SliderHandle(QWidget):
         self.darkHandleColor = QColor()
         self.radiusAni = QPropertyAnimation(self, b'radius', self)
         self.radiusAni.setDuration(100)
+        subscribe_material_surface(self, self.update)
 
     @Property(int)
     def radius(self):
@@ -64,13 +72,29 @@ class SliderHandle(QWidget):
         painter.setPen(Qt.PenStyle.NoPen)
 
         # draw outer circle
-        isDark = isDarkTheme()
-        painter.setPen(QColor(0, 0, 0, 90 if isDark else 25))
-        painter.setBrush(QColor(69, 69, 69) if isDark else Qt.GlobalColor.white)
+        spec = surface_spec(
+            self,
+            SurfaceRole.INPUT,
+            SurfaceState.DISABLED if not self.isEnabled() else SurfaceState.NORMAL,
+        )
+        isDark = spec.dark
+        if spec.highContrast:
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.setBrush(spec.background)
+        else:
+            painter.setPen(QColor(0, 0, 0, 90 if isDark else 25))
+            painter.setBrush(QColor(69, 69, 69) if isDark else Qt.GlobalColor.white)
         painter.drawEllipse(self.rect().adjusted(1, 1, -1, -1))
 
-        # draw innert circle
-        painter.setBrush(autoFallbackThemeColor(self.lightHandleColor, self.darkHandleColor))
+        # draw inner circle
+        has_custom = self.lightHandleColor.isValid() or self.darkHandleColor.isValid()
+        inner_color = (
+            autoFallbackThemeColor(self.lightHandleColor, self.darkHandleColor)
+            if has_custom
+            else spec.accent
+        )
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(inner_color)
         painter.drawEllipse(QPoint(11, 11), self.radius, self.radius)
 
 
@@ -106,6 +130,7 @@ class Slider(QSlider):
         self.handle.pressed.connect(self.sliderPressed)
         self.handle.released.connect(self.sliderReleased)
         self.valueChanged.connect(self._adjustHandlePos)
+        subscribe_material_surface(self, self.update)
 
     def setThemeColor(self, light, dark):
         self.lightGrooveColor = QColor(light)
@@ -154,7 +179,15 @@ class Slider(QSlider):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor(255, 255, 255, 115) if isDarkTheme() else QColor(0, 0, 0, 100))
+        spec = surface_spec(
+            self,
+            SurfaceRole.INPUT,
+            SurfaceState.DISABLED if not self.isEnabled() else SurfaceState.NORMAL,
+        )
+        if spec.highContrast:
+            painter.setBrush(spec.border)
+        else:
+            painter.setBrush(QColor(255, 255, 255, 115) if spec.dark else QColor(0, 0, 0, 100))
 
         if self.orientation() == Qt.Orientation.Horizontal:
             self._drawHorizonGroove(painter)
@@ -163,11 +196,19 @@ class Slider(QSlider):
             self._drawVerticalGroove(painter)
             self._drawVerticalTick(painter)
 
+        if self.hasFocus():
+            paint_focus_ring(painter, self, 4.0)
+
     def _drawHorizonTick(self, painter: QPainter):
         pass
 
     def _drawVerticalTick(self, painter: QPainter):
         pass
+
+    def _activeGrooveColor(self):
+        if self.lightGrooveColor.isValid() or self.darkGrooveColor.isValid():
+            return autoFallbackThemeColor(self.lightGrooveColor, self.darkGrooveColor)
+        return surface_spec(self, SurfaceRole.INPUT, SurfaceState.SELECTED).accent
 
     def _drawHorizonGroove(self, painter: QPainter):
         w, r = self.width(), self.handle.width() / 2
@@ -176,7 +217,7 @@ class Slider(QSlider):
         if self.maximum() - self.minimum() == 0:
             return
 
-        painter.setBrush(autoFallbackThemeColor(self.lightGrooveColor, self.darkGrooveColor))
+        painter.setBrush(self._activeGrooveColor())
         aw = (self.value() - self.minimum()) / (self.maximum() - self.minimum()) * (w - r*2)
         painter.drawRoundedRect(QRectF(r, r-2, aw, 4), 2, 2)
 
@@ -187,7 +228,7 @@ class Slider(QSlider):
         if self.maximum() - self.minimum() == 0:
             return
 
-        painter.setBrush(autoFallbackThemeColor(self.lightGrooveColor, self.darkGrooveColor))
+        painter.setBrush(self._activeGrooveColor())
         ah = (self.value() - self.minimum()) / (self.maximum() - self.minimum()) * (h - r*2)
         painter.drawRoundedRect(QRectF(r-2, r, 4, ah), 2, 2)
 

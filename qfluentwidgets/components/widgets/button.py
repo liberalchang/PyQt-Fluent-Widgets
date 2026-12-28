@@ -2,13 +2,23 @@
 from typing import Union
 
 from PySide6.QtCore import Signal, QUrl, Qt, QRectF, QSize, QPoint, Property, QRect
-from PySide6.QtGui import QDesktopServices, QIcon, QPainter, QColor, QPainterPath
+from PySide6.QtGui import QDesktopServices, QIcon, QPainter, QColor, QPainterPath, QPen
 from PySide6.QtWidgets import QHBoxLayout, QPushButton, QRadioButton, QToolButton, QApplication, QWidget, QSizePolicy
 
 from ...common.animation import TranslateYAnimation
 from ...common.icon import FluentIconBase, drawIcon, isDarkTheme, Theme, toQIcon, Icon
 from ...common.icon import FluentIcon as FIF
 from ...common.font import setFont
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    has_user_custom_qss,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+    surface_spec,
+)
 from ...common.style_sheet import FluentStyleSheet, themeColor, ThemeColor
 from ...common.color import autoFallbackThemeColor
 from ...common.overload import singledispatchmethod
@@ -35,6 +45,7 @@ class PushButton(QPushButton):
         self.setIcon(None)
         setFont(self)
         self._postInit()
+        subscribe_material_surface(self, self.update)
 
     @__init__.register
     def _(self, text: str, parent: QWidget = None, icon: Union[QIcon, str, FluentIconBase] = None):
@@ -95,30 +106,53 @@ class PushButton(QPushButton):
 
     def paintEvent(self, e):
         super().paintEvent(e)
-        if self.icon().isNull():
+        hc = is_high_contrast(self)
+        has_icon = not self.icon().isNull()
+        has_focus = self.hasFocus()
+        if not has_icon and not hc and not has_focus:
             return
 
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing |
                                QPainter.SmoothPixmapTransform)
 
-        if not self.isEnabled():
-            painter.setOpacity(0.3628)
-        elif self.isPressed:
-            painter.setOpacity(0.786)
+        if hc and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=has_focus,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 5.0, 5.0)
 
-        w, h = self.iconSize().width(), self.iconSize().height()
-        y = (self.height() - h) / 2
-        mw = self.minimumSizeHint().width()
-        if mw > 0:
-            x = 12 + (self.width() - mw) // 2
-        else:
-            x = 12
+        if has_icon:
+            painter.save()
+            if not self.isEnabled():
+                painter.setOpacity(0.3628)
+            elif self.isPressed:
+                painter.setOpacity(0.786)
 
-        if self.isRightToLeft():
-            x = self.width() - w - x
+            w, h = self.iconSize().width(), self.iconSize().height()
+            y = (self.height() - h) / 2
+            mw = self.minimumSizeHint().width()
+            if mw > 0:
+                x = 12 + (self.width() - mw) // 2
+            else:
+                x = 12
 
-        self._drawIcon(self._icon, painter, QRectF(x, y, w, h))
+            if self.isRightToLeft():
+                x = self.width() - w - x
+
+            self._drawIcon(self._icon, painter, QRectF(x, y, w, h))
+            painter.restore()
+
+        if has_focus:
+            paint_focus_ring(painter, self, 5.0)
 
 
 class PrimaryPushButton(PushButton):
@@ -269,6 +303,7 @@ class RadioButton(QRadioButton):
         FluentStyleSheet.BUTTON.apply(self)
         self.setAttribute(Qt.WA_MacShowFocusRect, False)
         self._postInit()
+        subscribe_material_surface(self, self.update)
 
     @__init__.register
     def _(self, text: str, parent: QWidget = None):
@@ -291,6 +326,9 @@ class RadioButton(QRadioButton):
         painter.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
         self._drawIndicator(painter)
         self._drawText(painter)
+        if self.hasFocus():
+            c = self.indicatorPos
+            paint_focus_ring(painter, self, 12.0, QRectF(c.x() - 12, c.y() - 12, 24, 24))
 
     def _drawText(self, painter: QPainter):
         if not self.isEnabled():
@@ -301,6 +339,23 @@ class RadioButton(QRadioButton):
         painter.drawText(QRect(29, 0, self.width(), self.height()), Qt.AlignVCenter, self.text())
 
     def _drawIndicator(self, painter: QPainter):
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isDown(),
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            if self.isChecked():
+                borderColor = spec.accent if self.isEnabled() else spec.border
+                filledColor = Qt.black if spec.dark else Qt.white
+                self._drawCircle(painter, self.indicatorPos, 10, 4 if (self.isHover and not self.isDown()) else 5, borderColor, filledColor)
+            else:
+                self._drawCircle(painter, self.indicatorPos, 10, 2, spec.border, spec.background)
+            return
+
         if self.isChecked():
             if self.isEnabled():
                 borderColor = autoFallbackThemeColor(self.lightIndicatorColor, self.darkIndicatorColor)
@@ -409,6 +464,7 @@ class ToolButton(QToolButton):
         self.setIcon(QIcon())
         setFont(self)
         self._postInit()
+        subscribe_material_surface(self, self.update)
 
     @__init__.register
     def _(self, icon: FluentIconBase, parent: QWidget = None):
@@ -464,22 +520,44 @@ class ToolButton(QToolButton):
 
     def paintEvent(self, e):
         super().paintEvent(e)
-        if self._icon is None:
+        hc = is_high_contrast(self)
+        has_focus = self.hasFocus()
+        if self._icon is None and not hc and not has_focus:
             return
 
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing |
                                QPainter.SmoothPixmapTransform)
 
-        if not self.isEnabled():
-            painter.setOpacity(0.43)
-        elif self.isPressed:
-            painter.setOpacity(0.63)
+        if hc and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=has_focus,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 5.0, 5.0)
 
-        w, h = self.iconSize().width(), self.iconSize().height()
-        y = (self.height() - h) / 2
-        x = (self.width() - w) / 2
-        self._drawIcon(self._icon, painter, QRectF(x, y, w, h))
+        if self._icon is not None:
+            painter.save()
+            if not self.isEnabled():
+                painter.setOpacity(0.43)
+            elif self.isPressed:
+                painter.setOpacity(0.63)
+
+            w, h = self.iconSize().width(), self.iconSize().height()
+            y = (self.height() - h) / 2
+            x = (self.width() - w) / 2
+            self._drawIcon(self._icon, painter, QRectF(x, y, w, h))
+            painter.restore()
+
+        if has_focus:
+            paint_focus_ring(painter, self, 5.0)
 
 
 class TransparentToolButton(ToolButton):

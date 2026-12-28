@@ -1,10 +1,37 @@
 # coding:utf-8
 from PySide6.QtCore import QEasingCurve, Qt
-from PySide6.QtGui import QWheelEvent
-from PySide6.QtWidgets import QScrollArea
+from PySide6.QtGui import QPalette, QWheelEvent
+from PySide6.QtWidgets import QFrame, QScrollArea, QWidget
 
 from ...common.smooth_scroll import SmoothScroll, SmoothMode
 from .scroll_bar import SmoothScrollBar, SmoothScrollDelegate
+
+
+def _make_transparent_surface(widget: QWidget) -> None:
+    """Clear opaque auto-fill and window/base palette brushes without clobbering child QSS."""
+    if widget is None:
+        return
+    widget.setAutoFillBackground(False)
+    pal = widget.palette()
+    pal.setColor(QPalette.ColorRole.Window, Qt.GlobalColor.transparent)
+    pal.setColor(QPalette.ColorRole.Base, Qt.GlobalColor.transparent)
+    widget.setPalette(pal)
+
+
+def _apply_transparent_scroll_area(scroll: QScrollArea) -> None:
+    scroll.setProperty("isTransparent", True)
+    scroll.setFrameShape(QFrame.Shape.NoFrame)
+    _make_transparent_surface(scroll)
+    vp = scroll.viewport()
+    if vp is not None:
+        _make_transparent_surface(vp)
+        if not vp.styleSheet():
+            vp.setStyleSheet("background: transparent;")
+    if not scroll.styleSheet():
+        scroll.setStyleSheet("QScrollArea{border: none; background: transparent}")
+    inner = scroll.widget()
+    if inner is not None:
+        _make_transparent_surface(inner)
 
 
 class ScrollArea(QScrollArea):
@@ -12,6 +39,7 @@ class ScrollArea(QScrollArea):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._isTransparent = False
         self.scrollDelagate = SmoothScrollDelegate(self)
 
     def setSmoothMode(self, mode: SmoothMode, orientation: Qt.Orientation):
@@ -30,11 +58,17 @@ class ScrollArea(QScrollArea):
         else:
             self.scrollDelagate.horizonSmoothScroll.setSmoothMode(mode)
 
-    def enableTransparentBackground(self):
-        self.setStyleSheet("QScrollArea{border: none; background: transparent}")
+    def setWidget(self, widget: QWidget):
+        super().setWidget(widget)
+        if self._isTransparent and widget is not None:
+            _make_transparent_surface(widget)
 
-        if self.widget():
-            self.widget().setStyleSheet("QWidget{background: transparent}")
+    def isTransparent(self) -> bool:
+        return bool(self._isTransparent or self.property("isTransparent"))
+
+    def enableTransparentBackground(self):
+        self._isTransparent = True
+        _apply_transparent_scroll_area(self)
 
 
 class SingleDirectionScrollArea(QScrollArea):
@@ -51,6 +85,7 @@ class SingleDirectionScrollArea(QScrollArea):
             scroll orientation
         """
         super().__init__(parent)
+        self._isTransparent = False
         self.orient = orient
         self.smoothScroll = SmoothScroll(self, orient)
         self.vScrollBar = SmoothScrollBar(Qt.Vertical, self)
@@ -87,11 +122,17 @@ class SingleDirectionScrollArea(QScrollArea):
         self.smoothScroll.wheelEvent(e)
         e.setAccepted(True)
 
-    def enableTransparentBackground(self):
-        self.setStyleSheet("QScrollArea{border: none; background: transparent}")
+    def setWidget(self, widget: QWidget):
+        super().setWidget(widget)
+        if self._isTransparent and widget is not None:
+            _make_transparent_surface(widget)
 
-        if self.widget():
-            self.widget().setStyleSheet("QWidget{background: transparent}")
+    def isTransparent(self) -> bool:
+        return bool(self._isTransparent or self.property("isTransparent"))
+
+    def enableTransparentBackground(self):
+        self._isTransparent = True
+        _apply_transparent_scroll_area(self)
 
 
 class SmoothScrollArea(QScrollArea):
@@ -99,6 +140,7 @@ class SmoothScrollArea(QScrollArea):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._isTransparent = False
         self.delegate = SmoothScrollDelegate(self, True)
 
     def setScrollAnimation(self, orient, duration, easing=QEasingCurve.OutCubic):
@@ -118,8 +160,14 @@ class SmoothScrollArea(QScrollArea):
         bar = self.delegate.hScrollBar if orient == Qt.Horizontal else self.delegate.vScrollBar
         bar.setScrollAnimation(duration, easing)
 
-    def enableTransparentBackground(self):
-        self.setStyleSheet("QScrollArea{border: none; background: transparent}")
+    def setWidget(self, widget: QWidget):
+        super().setWidget(widget)
+        if self._isTransparent and widget is not None:
+            _make_transparent_surface(widget)
 
-        if self.widget():
-            self.widget().setStyleSheet("QWidget{background: transparent}")
+    def isTransparent(self) -> bool:
+        return bool(self._isTransparent or self.property("isTransparent"))
+
+    def enableTransparentBackground(self):
+        self._isTransparent = True
+        _apply_transparent_scroll_area(self)

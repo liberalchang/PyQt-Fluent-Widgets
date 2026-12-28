@@ -1,7 +1,7 @@
 # coding: utf-8
 from typing import List, Union
 from PySide6.QtCore import QSize, Qt, QRectF, Signal, QPoint, QTimer, QEvent, QAbstractItemModel, Property, QModelIndex
-from PySide6.QtGui import QPainter, QPainterPath, QIcon, QColor, QAction
+from PySide6.QtGui import QPainter, QPainterPath, QIcon, QColor, QAction, QPen
 from PySide6.QtWidgets import (QHBoxLayout, QLineEdit, QToolButton, QTextEdit,
                                QPlainTextEdit, QCompleter, QWidget, QTextBrowser)
 
@@ -11,6 +11,16 @@ from ...common.icon import isDarkTheme, FluentIconBase, drawIcon
 from ...common.icon import FluentIcon as FIF
 from ...common.font import setFont
 from ...common.color import FluentSystemColor, autoFallbackThemeColor
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    has_user_custom_qss,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+    surface_spec,
+)
 from .tool_tip import ToolTipFilter
 from .menu import LineEditMenu, TextEditMenu, RoundMenu, MenuAnimationType, IndicatorMenuItemDelegate
 from .scroll_bar import SmoothScrollDelegate
@@ -117,6 +127,7 @@ class LineEdit(QLineEdit):
         self.clearButton.clicked.connect(self.clear)
         self.textChanged.connect(self.__onTextChanged)
         self.textEdited.connect(self.__onTextEdited)
+        subscribe_material_surface(self, self.update)
 
     def isError(self):
         return self._isError
@@ -127,6 +138,7 @@ class LineEdit(QLineEdit):
             return
 
         self._isError = isError
+        self.setProperty("fluentError", bool(isError))
         self.update()
 
     def setCustomFocusedBorderColor(self, light, dark):
@@ -143,9 +155,12 @@ class LineEdit(QLineEdit):
 
     def focusedBorderColor(self):
         if self.isError():
-            return FluentSystemColor.CRITICAL_FOREGROUND.color()
+            return surface_spec(self, SurfaceRole.INPUT, SurfaceState.ERROR).border
 
-        return autoFallbackThemeColor(self.lightFocusedBorderColor, self.darkFocusedBorderColor)
+        if self.lightFocusedBorderColor.isValid() or self.darkFocusedBorderColor.isValid():
+            return autoFallbackThemeColor(self.lightFocusedBorderColor, self.darkFocusedBorderColor)
+
+        return surface_spec(self, SurfaceRole.INPUT, SurfaceState.FOCUS).focusRing
 
     def setClearButtonEnabled(self, enable: bool):
         self._isClearButtonEnabled = enable
@@ -247,11 +262,39 @@ class LineEdit(QLineEdit):
 
     def paintEvent(self, e):
         super().paintEvent(e)
-        if not self.hasFocus():
+        hc = is_high_contrast(self)
+        has_focus = self.hasFocus()
+        if not has_focus and not self.isError() and not hc:
             return
 
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing)
+
+        if hc and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                focused=has_focus,
+                disabled=not self.isEnabled(),
+                error=self.isError(),
+            )
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 5.0, 5.0)
+            if has_focus:
+                paint_focus_ring(painter, self, 5.0, color=self.focusedBorderColor())
+            return
+
+        if self.isError() and not has_focus:
+            err_spec = surface_spec(self, SurfaceRole.INPUT, SurfaceState.ERROR)
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(err_spec.border, 1.5))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75), 5.0, 5.0)
+            return
+
+        if not has_focus:
+            return
+
         painter.setPen(Qt.NoPen)
 
         m = self.contentsMargins()

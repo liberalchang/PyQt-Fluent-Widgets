@@ -2,8 +2,8 @@
 from enum import Enum
 from typing import Union
 
-from PySide6.QtCore import Qt, QPropertyAnimation, QRect, QSize, QEvent, QEasingCurve, Signal, QPoint
-from PySide6.QtGui import QResizeEvent, QIcon, QColor, QPainterPath
+from PySide6.QtCore import Qt, QPropertyAnimation, QRect, QRectF, QSize, QEvent, QEasingCurve, Signal, QPoint
+from PySide6.QtGui import QResizeEvent, QIcon, QColor, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QFrame, QApplication, QHBoxLayout
 
 from .navigation_widget import (NavigationTreeWidgetBase, NavigationToolButton, NavigationWidget, NavigationSeparator,
@@ -14,6 +14,16 @@ from ..widgets.tool_tip import ToolTipFilter
 from ..widgets.scroll_bar import ScrollBarHandleDisplayMode
 from ..widgets.flyout import Flyout, FlyoutAnimationType, FlyoutViewBase, SlideRightFlyoutAnimationManager
 from ..material.acrylic_flyout import AcrylicFlyout, AcrylicFlyoutViewBase
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    effective_material,
+    effects_allowed,
+    has_user_custom_qss,
+    is_high_contrast,
+    subscribe_material_surface,
+    surface_spec,
+)
 from ...common.router import qrouter
 from ...common.style_sheet import FluentStyleSheet, isDarkTheme
 from ...common.icon import FluentIconBase
@@ -117,6 +127,7 @@ class NavigationPanel(QFrame):
         self.scrollArea.horizontalScrollBar().setEnabled(False)
         self.scrollArea.setWidget(self.scrollWidget)
         self.scrollArea.setWidgetResizable(True)
+        self.scrollArea.enableTransparentBackground()
         self.scrollArea.scrollDelagate.vScrollBar.setHandleDisplayMode(ScrollBarHandleDisplayMode.ON_HOVER)
 
         self.expandAni.setEasingCurve(QEasingCurve.OutQuad)
@@ -135,6 +146,7 @@ class NavigationPanel(QFrame):
         self.setProperty('menu', False)
         FluentStyleSheet.NAVIGATION_INTERFACE.apply(self)
         FluentStyleSheet.NAVIGATION_INTERFACE.apply(self.scrollWidget)
+        subscribe_material_surface(self, self.update)
         # 移除重复的__initLayout()调用，已经在__init__中调用过了
 
     def __initLayout(self):
@@ -159,12 +171,10 @@ class NavigationPanel(QFrame):
         self.topLayout.addWidget(self.menuButton, 0, Qt.AlignTop)
 
     def _updateAcrylicColor(self):
-        if isDarkTheme():
-            tintColor = QColor(32, 32, 32, 200)
-            luminosityColor = QColor(0, 0, 0, 0)
-        else:
-            tintColor = QColor(255, 255, 255, 180)
-            luminosityColor = QColor(255, 255, 255, 0)
+        spec = surface_spec(self, SurfaceRole.POPUP, SurfaceState.NORMAL)
+        tintColor = QColor(spec.background)
+        tintColor.setAlpha(200 if spec.dark else 180)
+        luminosityColor = QColor(0, 0, 0, 0) if spec.dark else QColor(255, 255, 255, 0)
 
         self.acrylicBrush.tintColor = tintColor
         self.acrylicBrush.luminosityColor = luminosityColor
@@ -825,7 +835,13 @@ class NavigationPanel(QFrame):
         return 36 + th + bh + sh + spacing
 
     def _canDrawAcrylic(self):
-        # disable acrylic if window is already acrylic
+        if not effects_allowed(self):
+            return False
+
+        # avoid nested blur when top-level window is already acrylic
+        if effective_material(self) == 'acrylic':
+            return False
+
         window = self.window()
         if hasattr(window, 'isAcrylicEffectEnabled') and window.isAcrylicEffectEnabled():
             return False
@@ -833,19 +849,48 @@ class NavigationPanel(QFrame):
         return self.acrylicBrush.isAvailable() and self.isAcrylicEnabled()
 
     def paintEvent(self, e):
-        if not self._canDrawAcrylic() or self.displayMode != NavigationDisplayMode.MENU:
+        if self.displayMode != NavigationDisplayMode.MENU:
+            if is_high_contrast(self) and not has_user_custom_qss(self):
+                spec = surface_spec(self, SurfaceRole.NAV, SurfaceState.NORMAL)
+                painter = QPainter(self)
+                painter.setPen(Qt.NoPen)
+                painter.setBrush(spec.background)
+                painter.drawRect(self.rect())
+                painter.setPen(QPen(spec.border, spec.borderWidth))
+                painter.drawLine(self.width() - 1, 0, self.width() - 1, self.height())
+                return
             return super().paintEvent(e)
 
+        if self._canDrawAcrylic():
+            path = QPainterPath()
+            path.setFillRule(Qt.WindingFill)
+            path.addRoundedRect(0, 1, self.width() - 1, self.height() - 1, 7, 7)
+            path.addRect(0, 1, 8, self.height() - 1)
+            self.acrylicBrush.setClipPath(path)
+
+            self._updateAcrylicColor()
+            self.acrylicBrush.paint()
+            return super().paintEvent(e)
+
+        if has_user_custom_qss(self):
+            return super().paintEvent(e)
+
+        # Solid / high-contrast / fallback overlay panel with crisp border
+        spec = surface_spec(self, SurfaceRole.POPUP, SurfaceState.NORMAL)
+        painter = QPainter(self)
+        painter.setRenderHints(QPainter.Antialiasing)
+        bw = float(spec.borderWidth)
+        inset = bw / 2.0
         path = QPainterPath()
         path.setFillRule(Qt.WindingFill)
-        path.addRoundedRect(0, 1, self.width() - 1, self.height() - 1, 7, 7)
-        path.addRect(0, 1, 8, self.height() - 1)
-        self.acrylicBrush.setClipPath(path)
-
-        self._updateAcrylicColor()
-        self.acrylicBrush.paint()
-
-        super().paintEvent(e)
+        path.addRoundedRect(
+            QRectF(0.0, inset, self.width() - inset, self.height() - bw), 7.0, 7.0
+        )
+        path.addRect(QRectF(0.0, inset, 8.0, self.height() - bw))
+        simplified = path.simplified()
+        painter.setPen(QPen(spec.border, bw))
+        painter.setBrush(spec.background)
+        painter.drawPath(simplified)
 
 
 

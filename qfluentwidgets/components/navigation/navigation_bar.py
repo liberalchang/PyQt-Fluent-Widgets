@@ -2,7 +2,7 @@
 from typing import Union
 
 from PySide6.QtCore import Qt, QRect, QPropertyAnimation, Property, QRectF, QPoint
-from PySide6.QtGui import QFont, QPainter, QColor, QIcon
+from PySide6.QtGui import QFont, QPainter, QColor, QIcon, QPen
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 
 from ...common.config import isDarkTheme
@@ -10,6 +10,12 @@ from ...common.font import setFont
 from ...common.color import autoFallbackThemeColor
 from ...common.icon import drawIcon, FluentIconBase, toQIcon
 from ...common.icon import FluentIcon as FIF
+from ...common.material_surface import (
+    SurfaceRole,
+    control_state_spec,
+    paint_focus_ring,
+    subscribe_material_surface,
+)
 from ...common.router import qrouter
 from ...common.style_sheet import FluentStyleSheet
 from ..widgets.scroll_area import ScrollArea
@@ -96,24 +102,50 @@ class NavigationBarPushButton(NavigationPushButton):
         self._drawBackground(painter)
         self._drawIcon(painter)
         self._drawText(painter)
+        if self.hasFocus():
+            paint_focus_ring(painter, self, 5.0)
 
     def _drawBackground(self, painter: QPainter):
         if self.isSelected or self.isAboutSelected:
-            painter.setBrush(QColor(255, 255, 255, 42) if isDarkTheme() else Qt.white)
+            spec = control_state_spec(
+                self,
+                SurfaceRole.NAV,
+                hovered=self.isEnter,
+                pressed=self.isPressed,
+                selected=True,
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(spec.background if spec.highContrast else (QColor(255, 255, 255, 42) if spec.dark else Qt.white))
+            if spec.highContrast:
+                painter.setPen(QPen(spec.border, spec.borderWidth))
             painter.drawRoundedRect(self.rect(), 5, 5)
+            painter.setPen(Qt.NoPen)
 
             # draw indicator
             if not self.isAboutSelected:
-                painter.setBrush(autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor))
+                ind_color = (
+                    autoFallbackThemeColor(self.lightSelectedColor, self.darkSelectedColor)
+                    if (self.lightSelectedColor.isValid() or self.darkSelectedColor.isValid())
+                    else spec.accent
+                )
+                painter.setBrush(ind_color)
                 if not self.isPressed:
                     painter.drawRoundedRect(0, 16, 4, 24, 2, 2)
                 else:
                     painter.drawRoundedRect(0, 19, 4, 18, 2, 2)
         elif self.isPressed or self.isEnter:
-            c = 255 if isDarkTheme() else 0
-            alpha = 9 if self.isEnter else 6
-            painter.setBrush(QColor(c, c, c, alpha))
+            spec = control_state_spec(
+                self,
+                SurfaceRole.NAV,
+                hovered=self.isEnter,
+                pressed=self.isPressed,
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(spec.background)
+            if spec.highContrast:
+                painter.setPen(QPen(spec.border, spec.borderWidth))
             painter.drawRoundedRect(self.rect(), 5, 5)
+            painter.setPen(Qt.NoPen)
 
     def _drawIcon(self, painter: QPainter):
         if (self.isPressed or not self.isEnter) and not (self.isSelected or self.isAboutSelected):
@@ -197,10 +229,12 @@ class NavigationBar(QWidget):
         self.scrollArea.horizontalScrollBar().setEnabled(False)
         self.scrollArea.setWidget(self.scrollWidget)
         self.scrollArea.setWidgetResizable(True)
+        self.scrollArea.enableTransparentBackground()
 
         self.scrollWidget.setObjectName('scrollWidget')
         FluentStyleSheet.NAVIGATION_INTERFACE.apply(self)
         FluentStyleSheet.NAVIGATION_INTERFACE.apply(self.scrollWidget)
+        subscribe_material_surface(self, self.update)
         self.__initLayout()
 
         self.indicator.aniFinished.connect(self._onIndicatorAniFinished)
