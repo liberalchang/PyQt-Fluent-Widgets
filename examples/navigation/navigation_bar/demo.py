@@ -9,7 +9,7 @@ from qfluentwidgets import (NavigationBar, NavigationItemPosition, NavigationWid
                             isDarkTheme, setTheme, Theme, setThemeColor, SearchLineEdit,
                             PopUpAniStackedWidget, getFont)
 from qfluentwidgets import FluentIcon as FIF
-from qframelesswindow import FramelessWindow, TitleBar
+from qframelesswindow_liber import FramelessWindow, TitleBar
 
 
 class Widget(QWidget):

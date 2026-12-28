@@ -188,7 +188,7 @@ class FluentDockWidget(QDockWidget):
                 f"宿主类型 {type(host).__name__} 不直接支持 QDockWidget 停靠。"
                 "FluentWindow / MSFluentWindow / TopNavigationFluentWindow / FluentWidget / "
                 "DrawerWindow 均继承自 QWidget；请在其内容区嵌入 FluentDockHost（QMainWindow 子类），"
-                "或直接使用 QMainWindow / qframelesswindow.FramelessMainWindow 作为宿主。"
+                "或直接使用 QMainWindow / qframelesswindow_liber.FramelessMainWindow 作为宿主。"
             )
         if isinstance(host, FluentDockHost):
             host.addDock(self, area=area)

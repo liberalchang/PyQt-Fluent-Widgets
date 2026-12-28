@@ -10,7 +10,7 @@ from enum import Enum
 from typing import Dict, List, Tuple, Union
 import weakref
 
-from qframelesswindow import WindowEffect
+from qframelesswindow_liber import WindowEffect
 from PySide6.QtCore import (
     QEasingCurve,
     QEvent,

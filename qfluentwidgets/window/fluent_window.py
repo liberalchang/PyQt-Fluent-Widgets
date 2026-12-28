@@ -25,7 +25,7 @@ from ..components.navigation import (NavigationInterface, NavigationBar, Navigat
                                      NavigationBarPushButton, NavigationTreeWidget, NavigationDisplayMode)
 from .stacked_widget import StackedWidget
 
-from qframelesswindow import TitleBar, TitleBarBase, TitleBarButton
+from qframelesswindow_liber import TitleBar, TitleBarBase, TitleBarButton
 
 
 class FluentWidget(BackgroundAnimationWidget, FramelessWindow):

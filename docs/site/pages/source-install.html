@@ -120,12 +120,14 @@
 <h2>克隆仓库与创建 .venv</h2>
 <p>项目维护分支为 <code>PySide6</code>，推荐 Python 3.11+。本项目不再使用 conda，统一使用 <code>.venv</code>。</p>
 <p class="seo-muted">准备开发虚拟环境</p>
-<pre class="seo-code"><code>git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+<pre class="seo-code"><code>git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Frameless-Window.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Fluent-Widgets.git
 cd PyQt-Fluent-Widgets
 
 python -m venv .venv
 .venv\Scripts\activate
 pip install -U pip setuptools wheel
+pip install -e ../PyQt-Frameless-Window
 pip install -r requirements.txt</code></pre>
 </section>
       <section id="editable" class="seo-section">

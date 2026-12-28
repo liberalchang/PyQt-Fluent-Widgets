@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
 from qfluentwidgets import (FluentIcon, TransparentDropDownPushButton, RoundMenu, CommandBar, Action,
                             setTheme, Theme, setFont, CommandBarView, Flyout, FlyoutAnimationType,
                             ImageLabel, ToolButton, PushButton)
-from qframelesswindow import FramelessWindow, StandardTitleBar
+from qframelesswindow_liber import FramelessWindow, StandardTitleBar
 
 
 class Demo1(QWidget):

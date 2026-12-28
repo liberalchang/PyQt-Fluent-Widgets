@@ -89,7 +89,7 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChang
 ; Remove runtime-generated __pycache__ / .pyc inside app-owned uncompiled package trees
 Type: filesandordirs; Name: "{app}\examples"
 Type: filesandordirs; Name: "{app}\qfluentwidgets"
-Type: filesandordirs; Name: "{app}\qframelesswindow"
+Type: filesandordirs; Name: "{app}\qframelesswindow_liber"
 Type: filesandordirs; Name: "{app}\__pycache__"
 Type: dirifempty; Name: "{app}\app\download"
 Type: dirifempty; Name: "{app}\app"

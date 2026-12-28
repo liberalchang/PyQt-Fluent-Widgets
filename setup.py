@@ -51,7 +51,7 @@ setuptools.setup(
     include_package_data=True,
     install_requires=[
         "PySide6",
-        "PySideSix-Frameless-Window>=0.8.0",
+        "PySide6-Frameless-Window-Liber==0.8.2.post1",
         "darkdetect",
     ],
     extras_require = {

@@ -42,7 +42,7 @@
 
 ## 安装
 
-支持 **PyPI 安装** 和 **本地源码安装** 两种方式。
+**当前源码**已切换到 [PySide6-Frameless-Window-Liber](https://github.com/liberalchang/PyQt-Frameless-Window/tree/PySide6) `0.8.2.post1`。已发布的 `1.11.3.post2` 安装包仍使用原依赖。体验本次迁移请使用两仓配套源码或本地构建的两个 wheel，控件导入名仍为 `qfluentwidgets`。
 
 ### 方式一：PyPI 安装
 
@@ -64,15 +64,17 @@ pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post2" -i https://pypi.o
 
 ### 方式二：本地源码安装
 
-拉取源码后使用项目根目录 `.venv`（不再使用 conda）：
+在同一父目录放置两个 PySide6 仓库。共用控件库的 `.venv`，先安装配套窗口源码再解析依赖。已有仓库可跳过克隆步骤。
 
 ```shell
-git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Frameless-Window.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Fluent-Widgets.git
 cd PyQt-Fluent-Widgets
 python -m venv .venv
 .venv\Scripts\activate
-pip install -U pip
-pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -e ../PyQt-Frameless-Window
+python -m pip install -r requirements.txt
 # 精简版可编辑安装（推荐开发期使用）
 pip install -e .
 # 如需完整依赖（vispy / numpy / PyOpenGL 等）
@@ -83,9 +85,10 @@ pip install -e .
 
 ```powershell
 pip install -U build wheel
+python -m build --wheel --outdir ./dist ../PyQt-Frameless-Window
 python -m build --sdist --wheel
 $whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post2-py3-none-any.whl).FullName
-pip install $whl
+python -m pip install --find-links ./dist $whl
 # 如需三维数据组件，另装 numpy；完整版：
 # pip install "${whl}[full]"
 ```
@@ -95,14 +98,11 @@ pip install $whl
 
 ## 本地开发
 
-统一使用项目根目录 `.venv`（不再使用 conda）：
+直接使用窗口库的代码需要把 `qframelesswindow` 及其子模块替换为 `qframelesswindow_liber`。请勿在同一窗口混用两套类型。详见 [Fluent 窗口材质与控件适配架构方案](docs/设计文档/Fluent窗口材质与控件适配架构方案.md)。
 
 ```shell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -U pip
-pip install -r requirements.txt
-pip install -e .
+python -m pip check
+python -c "import qframelesswindow_liber as fw, qfluentwidgets as ui; print(fw.__file__, ui.__file__)"
 ```
 
 ## 运行示例

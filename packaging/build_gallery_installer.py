@@ -110,7 +110,7 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
     # approach where dependency packages are copied into the dist instead of compiled.
     for mod in (
         "qfluentwidgets",
-        "qframelesswindow",
+        "qframelesswindow_liber",
         "examples",
         "numpy",
         "scipy",
@@ -150,7 +150,7 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
     for pkg in ("darkdetect", "colorthief", "shiboken6"):
         cmd.append(f"--include-package={pkg}")
 
-    # Windows pywin32 helpers used by qframelesswindow
+    # Windows pywin32 helpers used by qframelesswindow_liber
     for mod in ("win32api", "win32con", "win32gui", "win32print", "pywintypes", "win32com"):
         cmd.append(f"--include-module={mod}")
 
@@ -170,15 +170,12 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
 
 def copy_runtime_sources(dist_dir: Path, python_exe: str) -> None:
     """Copy uncompiled packages and Gallery example sources/resources into main.dist."""
-    print("[post-build] Copying qfluentwidgets & qframelesswindow packages...")
+    print("[post-build] Copying qfluentwidgets & qframelesswindow_liber packages...")
     qfw_src = REPO_ROOT / "qfluentwidgets"
     _copy_tree_filtered(qfw_src, dist_dir / "qfluentwidgets")
 
-    try:
-        qfw_frame_src = _locate_package_dir("qframelesswindow", python_exe)
-        _copy_tree_filtered(qfw_frame_src, dist_dir / "qframelesswindow")
-    except Exception as exc:
-        print(f"[warn] Could not locate qframelesswindow: {exc}")
+    qfw_frame_src = _locate_package_dir("qframelesswindow_liber", python_exe)
+    _copy_tree_filtered(qfw_frame_src, dist_dir / "qframelesswindow_liber")
 
     # Copy third-party runtime packages as-is (not compiled by Nuitka)
     _copy_third_party_runtime(dist_dir, python_exe)

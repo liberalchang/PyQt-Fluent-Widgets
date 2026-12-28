@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QApplication, QFrame, QStackedWidget, QHBoxLayout,
 from qfluentwidgets import (NavigationInterface, NavigationItemPosition, NavigationWidget, MessageBox,
                             isDarkTheme, setTheme, Theme, setThemeColor, qrouter, FluentWindow, NavigationAvatarWidget)
 from qfluentwidgets import FluentIcon as FIF
-from qframelesswindow import FramelessWindow, StandardTitleBar
+from qframelesswindow_liber import FramelessWindow, StandardTitleBar
 
 
 class Widget(QFrame):

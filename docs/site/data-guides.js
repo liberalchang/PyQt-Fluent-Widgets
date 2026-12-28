@@ -263,12 +263,14 @@ if __name__ == "__main__":
           {
             lang: 'shell',
             title: '准备开发虚拟环境',
-            code: `git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+            code: `git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Frameless-Window.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Fluent-Widgets.git
 cd PyQt-Fluent-Widgets
 
 python -m venv .venv
 .venv\\Scripts\\activate
 pip install -U pip setuptools wheel
+pip install -e ../PyQt-Frameless-Window
 pip install -r requirements.txt`
           }
         ]

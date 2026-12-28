@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt, QLocale, QTranslator
 from PySide6.QtGui import QIcon, QColor
 from PySide6.QtWidgets import QApplication, QHBoxLayout
 
-from qframelesswindow import FramelessWindow, StandardTitleBar
+from qframelesswindow_liber import FramelessWindow, StandardTitleBar
 from qfluentwidgets import isDarkTheme, FluentTranslator
 from setting_interface import SettingInterface
 from config import cfg, Language

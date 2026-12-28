@@ -916,12 +916,12 @@ class TestM9DocGaps(unittest.TestCase):
         reg_sig = inspect.signature(ChartManager.register_chart)
         self.assertIn("config", reg_sig.parameters)
 
-        # Execute snippet with a strict parent-checking stub simulating qframelesswindow parent.window()
+        # Execute snippet with a strict parent-checking stub simulating qframelesswindow_liber parent.window()
         snip_options = []
 
         class _StrictParentStub(QWidget):
             def __init__(self, parent=None):
-                # Mimic qframelesswindow.webengine requiring non-None parent with .window()
+                # Mimic qframelesswindow_liber.webengine requiring non-None parent with .window()
                 assert parent is not None and parent.window() is not None, "parent must be a valid QWidget"
                 super().__init__(parent)
 

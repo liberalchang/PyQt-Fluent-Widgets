@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>窗口材质 · Fluent Widgets 设计评审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px "Segoe UI","Microsoft YaHei",sans-serif;color:#eef4f7;background:#111519}header,footer,.row,.options,.bar,.stat,summary{display:flex;align-items:center;gap:12px}header,footer{max-width:1230px;margin:auto;padding:19px 28px;flex-wrap:wrap}header strong{font-size:16px}header small{color:#abb8c4}header .options{margin-left:auto}button,select,input{font:inherit;cursor:pointer;color:inherit}button,select{border-radius:6px;border:1px solid var(--edge,#41484f);background:var(--fill,#22292e);padding:8px 13px}select{color-scheme:dark}button:hover,summary:hover{background:var(--hover,#39454c)}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:2px}
+main{--text:#f5f5f5;--edge:#ffffff22;--fill:#ffffff0b;--hover:#ffffff17;--shadow:#0005;--accent:#76bcff;--ink:#00213b;--base:#202020;--glass:#242426e8;--panel:#ffffff0e;--popup:#26272acc;--tone:#174671;--muted:#c3c3c3;--wall:radial-gradient(ellipse at 100% 0%,#536ba5,transparent 55%),radial-gradient(ellipse at 2% 75%,#674387,transparent 49%),#131627;position:relative;isolation:isolate;background:var(--wall);padding:clamp(20px,4vw,66px);overflow:hidden;color:var(--text)}
+main.light{--text:#1a1a1a;--muted:#555;--ink:white;--edge:#0000001f;--fill:#00000009;--hover:#00000014;--popup:#fafafadc;--shadow:#0002;--base:#f3f3f3;--glass:#f3f3f3df;--panel:#ffffff80;--accent:#005da8;--tone:#c1e3ff;--wall:radial-gradient(ellipse at 95% 0%,#75b3eb,transparent 50%),radial-gradient(ellipse at 2% 70%,#b8a2d8,transparent 47%),#e3e9ef}
+main:before,main:after{content:"";position:absolute;z-index:-1;inset:-60% 39% 8% -18%;border:80px solid #ffffff10;transform:rotate(33deg);border-radius:44%;box-shadow:0 0 85px #0002,inset 0 0 56px #ffffff27}
+main:after{inset:24% -19% -80% 32%;border-width:120px;transform:rotate(-32deg)}
+.window{max-width:1100px;margin:auto;background:var(--glass);border:1px solid var(--edge);border-radius:13px;box-shadow:0 30px 80px var(--shadow),inset 0 1px #ffffff24;backdrop-filter:blur(32px)}
+main.solid .window,main.solid .popover{background:var(--base);backdrop-filter:none}main.solid .popover{background:color-mix(in srgb,var(--base),var(--text) 7%)}
+.bar{height:48px;padding:0 19px;font-size:13px}.bar span{margin-left:auto;letter-spacing:6px}.brand{display:grid;grid-template-columns:9px 9px;gap:2px;transform:rotate(-10deg)}.brand i{width:9px;height:9px;border-radius:2px;background:var(--accent)}.brand i:nth-child(2),.brand i:nth-child(3){opacity:.55}
+.layout{display:grid;grid-template-columns:190px 1fr;min-height:510px}nav{padding:15px 10px;display:flex;flex-direction:column;gap:5px}nav .item{display:flex;gap:14px;align-items:center;padding:12px 15px;border-radius:6px;position:relative}nav .active{background:var(--hover)}nav .active:before{content:"";background:var(--accent);width:3px;position:absolute;left:0;height:19px;border-radius:5px}nav small,.muted,small{color:var(--muted)}nav small{margin:9px 15px}nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}nav .active svg{color:var(--accent)}.spacer{flex:1}
+section{min-width:0;padding:21px 29px 29px 22px}.row{justify-content:space-between}h1{font-size:25px;margin:0 0 5px}h2{font-size:15px;margin:0;font-weight:600}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}article{background:var(--panel);border-radius:9px;border:1px solid var(--edge);padding:18px;min-width:0}article strong{display:block;font-size:30px;font-weight:560;letter-spacing:-.7px;font-variant-numeric:tabular-nums}article strong small{font-size:14px;font-weight:400;letter-spacing:0}.stat{justify-content:space-between;margin-top:8px}.stat svg{width:40%;height:42px;color:var(--accent)}.chart{grid-column:span 2}.chart svg{display:block;width:100%;margin:18px 0 0;color:var(--accent)}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+details{position:relative}summary{list-style:none;cursor:pointer;padding:9px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--fill)}summary::-webkit-details-marker{display:none}.popover{position:absolute;z-index:4;top:calc(100% + 8px);right:0;width:226px;padding:6px;background:var(--popup);border:1px solid var(--edge);border-radius:10px;box-shadow:0 14px 35px var(--shadow);backdrop-filter:blur(17px) saturate(135%)}.popover button{display:flex;align-items:center;gap:10px;width:100%;border:none;text-align:left;background:none;padding:11px 8px}.popover button:hover,.popover button[aria-pressed=true]{background:var(--hover)}.popover button:before{content:"";width:17px;color:var(--accent)}.popover button[aria-pressed=true]:before{content:"✓"}.popover small{display:block;padding:10px;border-top:1px solid var(--edge)}
+label.row{margin:18px 0 10px}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:9px 0}input[type=checkbox]{appearance:none;width:37px;height:20px;border-radius:30px;border:1px solid var(--muted);padding:3px;margin:0}input[type=checkbox]:before{content:"";display:block;width:12px;height:12px;background:var(--muted);border-radius:50%}input:checked{background:var(--accent);border-color:var(--accent)}input:checked:before{background:var(--ink);margin-left:auto}.primary{color:var(--ink);background:var(--accent);width:100%;margin-top:13px;font-weight:600}.primary:hover{background:color-mix(in srgb,var(--accent),white 13%)}footer{font-size:13px;color:#b6c1cc}footer b{color:#e5edf5}
+@media(max-width:920px){.layout{grid-template-columns:1fr}nav{display:none}main{padding:19px}section{padding:20px}.options{flex-wrap:wrap}header .options{margin:0}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.chart{grid-column:auto}section{padding:14px}.stat svg{max-width:110px}h1{font-size:20px}header,footer{padding:16px}main{padding:8px}.bar span{display:none}summary{padding:8px}.options{gap:6px}button,select{padding:7px}section>.row{align-items:start}section>.row small{display:none}article{padding:15px}}
+</style>
+<header><strong>Fluent 窗口材质评审</strong><small>浏览器模拟 · 示例数据</small><div class="options">
+<select id="theme" aria-label="明暗"><option value="dark">深色</option><option value="light">浅色</option></select>
+<select id="base" aria-label="底板"><option value="mica">云母底板模拟</option><option value="solid">实色回退</option></select>
+<button id="toggle">打开亚克力浮层</button></div></header>
+<main><div class="window">
+<div class="bar"><b class="brand"><i></i><i></i><i></i><i></i></b>Fluent Widgets　 /　设备工作台<span aria-hidden="true">─　□　×</span></div>
+<div class="layout"><nav><small>工作区</small>
+<div class="item active"><svg viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z"/></svg>运行概览</div>
+<div class="item"><svg viewBox="0 0 24 24"><path d="M2 5h20v13H2zM9 21h6M12 18v3"/></svg>设备列表</div>
+<div class="item"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 4 3 6-8"/></svg>数据分析</div>
+<div class="spacer"></div><small>演示工作区 · 01</small></nav>
+<section><div class="row"><div><h1>运行概览</h1><small>自动化仓库　 /　今日 14:00 更新</small></div>
+<details><summary><span id="zone">全部区域</span>　⌄</summary><div class="popover"><button aria-pressed="true">全部区域</button><button aria-pressed="false">入库区</button><button aria-pressed="false">出库区</button><small id="caption">亚克力浮层 · 背景模糊</small></div></details></div>
+<div class="grid">
+<article><span class="muted">在线设备</span><div class="stat"><strong><span>24</span> <small>台</small></strong><svg></svg></div></article>
+<article><span class="muted">完成任务</span><div class="stat"><strong><span>1,286</span> <small>次</small></strong><svg></svg></div></article>
+<article><span class="muted">平均用时</span><div class="stat"><strong><span>3.8</span> <small>分钟</small></strong><svg></svg></div></article>
+<article class="chart"><div class="row"><h2>任务吞吐量</h2><small>次 / 15 分钟</small></div>
+<svg viewBox="0 0 500 185"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".36"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>
+<path id="lines" d="M0 12H500M0 54H500M0 96H500M0 138H500M0 180H500" stroke="var(--edge)" stroke-dasharray="3 4"/>
+<g id="curve"></g></svg><div class="ticks"><span>08:00</span><span>09:30</span><span>11:00</span><span>12:30</span><span>14:00</span></div></article>
+<article><h2>图表显示</h2><label class="row">网格线<input type="checkbox" id="grid" checked></label>
+<label class="row">渐变填充<input type="checkbox" id="area" checked></label>
+<label class="row" for="opacity">填充强度<small id="value">36%</small></label>
+<input type="range" min="5" max="90" value="36" id="opacity"><button class="primary" id="reset">恢复图表默认值</button></article>
+</div></section></div></div></main>
+<footer><b id="note"></b><span>切换底板后观察标题栏、侧栏和卡片。打开区域菜单可比较磨砂与实色。</span></footer>
+<script>
+const $=s=>document.querySelector(s), menu=$('details'), opt=$('#toggle')
+function update(){
+ const solid=$('#base').value==='solid'
+ $('main').className=[$('#theme').value,$('#base').value].join(' ')
+ $('#caption').textContent=solid?'实色浮层 · 保留明暗边界':'亚克力浮层 · 背景模糊'
+ $('#note').textContent=solid?'实色回退 · 关闭全部模糊':'云母模拟 · 仅表现壁纸取色层次'
+ opt.textContent=menu.open?'收起浮层':solid?'打开实色浮层':'打开亚克力浮层'
+}
+opt.onclick=()=>menu.open=!menu.open
+menu.ontoggle=update
+document.querySelectorAll('select').forEach(x=>x.onchange=update)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;$('summary').focus()}})
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==opt&&!e.target.closest('header'))menu.open=false})
+function render(i){
+ let d='M0 137 C18 138 24 93 43 95 S72 139 95 104 S119 21 144 35 S177 117 210 103 S238 45 265 55 S305 145 340 119 S373 4 403 21 S438 107 465 85 S480 45 500 40'
+ $('#curve').innerHTML='<path fill="url(#a)" d="'+d+' L500 180H0Z"/><path stroke="currentColor" fill="none" stroke-width="2.5" d="'+d+'"/>'
+ $('#curve').setAttribute('transform','translate(0 '+i*24+') scale(1 '+(1-i*.14)+')')
+ document.querySelectorAll('.stat strong span').forEach((x,k)=>x.textContent=[[24,'1,286','3.8'],[14,746,'3.6'],[10,540,'4.1']][i][k])
+}
+document.querySelectorAll('.popover button').forEach((btn,i)=>btn.onclick=()=>{
+ $('#zone').textContent=btn.textContent
+ document.querySelectorAll('.popover button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)))
+ render(i);menu.open=false;$('summary').focus()
+})
+document.querySelectorAll('.stat svg').forEach((s,i)=>{
+ s.setAttribute('viewBox','0 0 110 40')
+ s.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2" d="'+['M1 32L16 25L26 28L41 17L54 21L63 12L79 16L92 5L108 6','M1 37Q18 4 33 22T63 20T88 11T109 5','M1 10L14 13L25 4L41 27L54 19L67 24L84 12L96 27L109 31'][i]+'"/>'
+})
+function chart(){
+ $('#lines').style.opacity=Number($('#grid').checked)
+ $('#a stop').setAttribute('stop-opacity',$('#area').checked?$('#opacity').value/100:0)
+ $('#value').textContent=$('#opacity').value+'%'
+ $('#opacity').disabled=!$('#area').checked
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=chart)
+$('#reset').onclick=()=>{$('#area').checked=$('#grid').checked=true;$('#opacity').value=36;chart()}
+render(0);update();chart()
+</script></html>

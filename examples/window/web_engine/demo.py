@@ -6,7 +6,7 @@ from PySide6.QtGui import QIcon, QDesktopServices
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QVBoxLayout
 from qfluentwidgets import setTheme, Theme, SubtitleLabel, setFont, SplitFluentWindow
 from qfluentwidgets import FluentIcon as FIF
-from qframelesswindow.webengine import FramelessWebEngineView
+from qframelesswindow_liber.webengine import FramelessWebEngineView
 
 
 class Widget(QWidget):

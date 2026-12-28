@@ -6,7 +6,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 from qfluentwidgets import SplashScreen
-from qframelesswindow import FramelessWindow, StandardTitleBar
+from qframelesswindow_liber import FramelessWindow, StandardTitleBar
 
 
 class Demo(FramelessWindow):

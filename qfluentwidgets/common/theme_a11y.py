@@ -293,7 +293,7 @@ def apply_window_material_effect(
         if sys.platform == "win32" and not info.isOffscreen and target.testAttribute(Qt.WA_WState_Created):
             try:
                 hwnd = int(target.winId())
-                from qframelesswindow.windows.window_effect import WindowsWindowEffect
+                from qframelesswindow_liber.windows.window_effect import WindowsWindowEffect
 
                 fx = WindowsWindowEffect(target)
                 fx.removeBackgroundEffect(hwnd)
@@ -338,7 +338,7 @@ def apply_window_material_effect(
             target.setAttribute(Qt.WA_TranslucentBackground, True)
             target.setProperty("_m13WeSetTranslucent", True)
         hwnd = int(target.winId())
-        from qframelesswindow.windows.window_effect import WindowsWindowEffect
+        from qframelesswindow_liber.windows.window_effect import WindowsWindowEffect
 
         fx = WindowsWindowEffect(target)
         # Clear any prior accent policy before applying the new backdrop

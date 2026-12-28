@@ -22,9 +22,9 @@ def isWin11():
 
 
 if isWin11():
-    from qframelesswindow import AcrylicWindow as Window
+    from qframelesswindow_liber import AcrylicWindow as Window
 else:
-    from qframelesswindow import FramelessWindow as Window
+    from qframelesswindow_liber import FramelessWindow as Window
 
 
 class AppCard(CardWidget):

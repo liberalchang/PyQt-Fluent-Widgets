@@ -9,7 +9,7 @@ from ...common.chart_resource import ChartResource
 try:
     from PySide6.QtWebEngineWidgets import QWebEngineView
     from PySide6.QtWebEngineCore import QWebEnginePage
-    from qframelesswindow.webengine import FramelessWebEngineView
+    from qframelesswindow_liber.webengine import FramelessWebEngineView
     from PySide6.QtWebChannel import QWebChannel
     WEBENGINE_AVAILABLE = True
 except ImportError as e:

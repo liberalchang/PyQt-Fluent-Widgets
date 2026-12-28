@@ -42,7 +42,7 @@ Try official, enhanced, and custom widgets (M10–M17, 13 functional categories,
 
 ## Install
 
-You can install from **PyPI** or from **local source**.
+**Source checkout** uses [PySide6-Frameless-Window-Liber](https://github.com/liberalchang/PyQt-Frameless-Window/tree/PySide6) `0.8.2.post1`. The published `1.11.3.post2` wheels still use the original dependency. For this migration use both local source trees or both locally built wheels. The import for widgets remains `qfluentwidgets`.
 
 ### Option 1: Install from PyPI
 
@@ -64,15 +64,17 @@ pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post2" -i https://pypi.o
 
 ### Option 2: Install from local source
 
-Clone the repository and use a project-root `.venv` (conda is not used):
+Keep the two PySide6 checkouts side by side. Use the widget repository’s virtual environment. Install the matching window package locally before resolving requirements. Skip cloning for existing checkouts.
 
 ```shell
-git clone -b PySide6 https://github.com/liberalchang/PyQt-Fluent-Widgets.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Frameless-Window.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PyQt-Fluent-Widgets.git
 cd PyQt-Fluent-Widgets
 python -m venv .venv
 .venv\Scripts\activate
-pip install -U pip
-pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -e ../PyQt-Frameless-Window
+python -m pip install -r requirements.txt
 # Editable install (recommended for development)
 pip install -e .
 # With optional full dependencies:
@@ -83,9 +85,10 @@ Or build and install a local wheel (Windows PowerShell does not expand `*` for `
 
 ```powershell
 pip install -U build wheel
+python -m build --wheel --outdir ./dist ../PyQt-Frameless-Window
 python -m build --sdist --wheel
 $whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post2-py3-none-any.whl).FullName
-pip install $whl
+python -m pip install --find-links ./dist $whl
 # Add numpy for 3D data components, or full extras:
 # pip install "${whl}[full]"
 ```
@@ -95,14 +98,11 @@ pip install $whl
 
 ## Local development
 
-Use a project-root `.venv` (conda is not used):
+For direct window imports, replace `qframelesswindow` with `qframelesswindow_liber`, including submodules. Do not mix class identities from the two distributions. See the [Fluent material plan](docs/设计文档/Fluent窗口材质与控件适配架构方案.md).
 
 ```shell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -U pip
-pip install -r requirements.txt
-pip install -e .
+python -m pip check
+python -c "import qframelesswindow_liber as fw, qfluentwidgets as ui; print(fw.__file__, ui.__file__)"
 ```
 
 ## Examples
