@@ -17,6 +17,7 @@ from typing import Any, Callable, Dict, List, Optional
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import (
+    QBoxLayout,
     QFrame,
     QHBoxLayout,
     QHeaderView,
@@ -43,6 +44,8 @@ from qfluentwidgets import (
     StrongBodyLabel,
     SwitchButton,
     Theme,
+    ToolTipFilter,
+    ToolTipPosition,
     colorToQss,
     designTokens,
     isDarkThemeMode,
@@ -417,6 +420,9 @@ class StandalonePlainMaterialWindow(QWidget):
 class WindowMaterialPage(QWidget):
     """Three-pane Window & Material acceptance workbench for Liber Gallery (Section 5.2)."""
 
+    _COMPACT_BREAKPOINT = 820
+    _SCROLLBAR_GUTTER = 14
+
     def __init__(
         self,
         parent: Optional[QWidget] = None,
@@ -437,14 +443,35 @@ class WindowMaterialPage(QWidget):
         self._host_controller_window: Optional[QWidget] = None
         self._host_requested: Optional[str] = None
         self._spawned_windows: List[QWidget] = []
+        self._tooltip_filters: List[ToolTipFilter] = []
         self._cleaned = False
+        self._compact_mode: Optional[bool] = None
+        self._gutter_syncing = False
+        self._initial_splitter_applied = False
 
         root = QVBoxLayout(self)
         root.setContentsMargins(8, 8, 8, 8)
         root.setSpacing(6)
+        self._root_layout = root
 
         self.splitter = QSplitter(Qt.Horizontal, self)
         self.splitter.setChildrenCollapsible(False)
+
+        self.compactScroll = ScrollArea(self)
+        self.compactScroll.setObjectName("WindowMaterialCompactScroll")
+        self.compactScroll.setWidgetResizable(True)
+        self.compactScroll.setFrameShape(QFrame.NoFrame)
+        self.compactScroll.enableTransparentBackground()
+        self.compactScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._compact_host = QWidget(self.compactScroll)
+        self._compact_host.setObjectName("WindowMaterialCompactHost")
+        self._compact_host.setAutoFillBackground(False)
+        self._compact_layout = QVBoxLayout(self._compact_host)
+        self._compact_layout.setContentsMargins(0, 0, 0, 0)
+        self._compact_layout.setSpacing(8)
+        self.compactScroll.setWidget(self._compact_host)
+        self._bind_scroll_gutter(self.compactScroll)
+        self.compactScroll.hide()
 
         # ---- Left pane: Request, Window type, Theme, Accent, Comparison, Diagnostics ----
         self.leftScroll = ScrollArea(self.splitter)
@@ -452,8 +479,9 @@ class WindowMaterialPage(QWidget):
         self.leftScroll.setWidgetResizable(True)
         self.leftScroll.setFrameShape(QFrame.NoFrame)
         self.leftScroll.enableTransparentBackground()
-        self.leftScroll.setMinimumWidth(220)
+        self.leftScroll.setMinimumWidth(205)
         self.leftScroll.setMaximumWidth(290)
+        self._bind_scroll_gutter(self.leftScroll)
 
         left_host = QWidget(self.leftScroll)
         left_host.setObjectName("WindowMaterialLeftPane")
@@ -464,40 +492,57 @@ class WindowMaterialPage(QWidget):
         ll.setContentsMargins(10, 10, 10, 10)
         ll.setSpacing(8)
 
-        ll.addWidget(StrongBodyLabel("窗口与材质控制", left_host))
+        left_title = StrongBodyLabel("窗口与材质控制", left_host)
+        left_title.setWordWrap(True)
+        left_title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        ll.addWidget(left_title)
 
         ll.addWidget(CaptionLabel("材质请求", left_host))
         self.requestCombo = ComboBox(left_host)
         self.requestCombo.setAccessibleName("选择材质请求")
+        self.requestCombo.setMinimumWidth(0)
+        self.requestCombo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         _fill_request_combo(self.requestCombo)
         self.requestCombo.currentIndexChanged.connect(self._on_request_combo_changed)
         ll.addWidget(self.requestCombo)
 
-        req_btns = QHBoxLayout()
-        req_btns.setSpacing(6)
+        self._reqBtnsLayout = QBoxLayout(QBoxLayout.LeftToRight)
+        self._reqBtnsLayout.setSpacing(6)
         self.applyHostBtn = PushButton("仅当前窗口", left_host)
+        self.applyHostBtn.setMinimumWidth(0)
+        self.applyHostBtn.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.applyHostBtn.setToolTip("仅对当前顶层窗口调用控制器 set_request，不改动全局偏好")
+        self._install_fluent_tooltip(self.applyHostBtn, ToolTipPosition.BOTTOM)
         self.applyHostBtn.clicked.connect(self.applyRequestToHostWindow)
         self.resetHostBtn = PushButton("恢复继承", left_host)
+        self.resetHostBtn.setMinimumWidth(0)
+        self.resetHostBtn.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.resetHostBtn.setToolTip("撤销当前窗口覆盖（set_request(None)），恢复继承全局")
+        self._install_fluent_tooltip(self.resetHostBtn, ToolTipPosition.BOTTOM)
         self.resetHostBtn.clicked.connect(self.clearHostWindowRequest)
-        req_btns.addWidget(self.applyHostBtn)
-        req_btns.addWidget(self.resetHostBtn)
-        ll.addLayout(req_btns)
+        self._reqBtnsLayout.addWidget(self.applyHostBtn, 1)
+        self._reqBtnsLayout.addWidget(self.resetHostBtn, 1)
+        ll.addLayout(self._reqBtnsLayout)
 
         self.applyGlobalBtn = PrimaryPushButton("显式应用为全局材质", left_host)
+        self.applyGlobalBtn.setMinimumWidth(0)
+        self.applyGlobalBtn.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.applyGlobalBtn.setToolTip("更新全局 designTokens 材质偏好并刷新已接入窗口")
+        self._install_fluent_tooltip(self.applyGlobalBtn, ToolTipPosition.BOTTOM)
         self.applyGlobalBtn.clicked.connect(self.applyRequestGlobally)
         ll.addWidget(self.applyGlobalBtn)
 
         ll.addWidget(CaptionLabel("当前宿主窗口类型", left_host))
         self.windowTypeLabel = BodyLabel("", left_host)
         self.windowTypeLabel.setWordWrap(True)
+        self.windowTypeLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         ll.addWidget(self.windowTypeLabel)
 
         ll.addWidget(CaptionLabel("深浅模式", left_host))
         self.themeCombo = ComboBox(left_host)
         self.themeCombo.setAccessibleName("切换深浅模式")
+        self.themeCombo.setMinimumWidth(0)
+        self.themeCombo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.themeCombo.addItem("浅色 (Light)", userData=Theme.LIGHT)
         self.themeCombo.addItem("深色 (Dark)", userData=Theme.DARK)
         self.themeCombo.currentIndexChanged.connect(self._on_theme_changed)
@@ -506,6 +551,8 @@ class WindowMaterialPage(QWidget):
         ll.addWidget(CaptionLabel("强调色", left_host))
         self.accentCombo = ComboBox(left_host)
         self.accentCombo.setAccessibleName("选择强调色")
+        self.accentCombo.setMinimumWidth(0)
+        self.accentCombo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         for hex_val, name in ACCENT_PRESETS:
             self.accentCombo.addItem(f"{name} ({hex_val})", userData=hex_val)
         self.accentCombo.currentIndexChanged.connect(self._on_accent_changed)
@@ -513,16 +560,23 @@ class WindowMaterialPage(QWidget):
 
         ll.addWidget(CaptionLabel("独立宿主对照", left_host))
         self.openFluentWindowBtn = PushButton("打开独立 FluentWindow", left_host, FluentIcon.APPLICATION)
+        self.openFluentWindowBtn.setMinimumWidth(0)
+        self.openFluentWindowBtn.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.openFluentWindowBtn.clicked.connect(self.openStandaloneFluentWindow)
         ll.addWidget(self.openFluentWindowBtn)
 
         self.openPlainWindowBtn = PushButton("打开普通 QWidget 对照", left_host, FluentIcon.LAYOUT)
+        self.openPlainWindowBtn.setMinimumWidth(0)
+        self.openPlainWindowBtn.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.openPlainWindowBtn.clicked.connect(self.openStandalonePlainWindow)
         ll.addWidget(self.openPlainWindowBtn)
 
         diag_row = QHBoxLayout()
-        diag_row.addWidget(CaptionLabel("诊断模式（高亮覆盖层）", left_host))
-        diag_row.addStretch(1)
+        diag_row.setSpacing(6)
+        diag_lbl = CaptionLabel("诊断模式（高亮覆盖层）", left_host)
+        diag_lbl.setWordWrap(True)
+        diag_lbl.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        diag_row.addWidget(diag_lbl, 1)
         self.diagnosticSwitch = SwitchButton(left_host)
         self.diagnosticSwitch.setAccessibleName("开关诊断模式")
         self.diagnosticSwitch.checkedChanged.connect(self.setDiagnosticMode)
@@ -530,6 +584,8 @@ class WindowMaterialPage(QWidget):
         ll.addLayout(diag_row)
 
         self.refreshBtn = PushButton("刷新控制器与诊断", left_host, FluentIcon.SYNC)
+        self.refreshBtn.setMinimumWidth(0)
+        self.refreshBtn.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.refreshBtn.clicked.connect(self.refreshDiagnostics)
         ll.addWidget(self.refreshBtn)
         ll.addStretch(1)
@@ -549,8 +605,9 @@ class WindowMaterialPage(QWidget):
         self.rightScroll.setWidgetResizable(True)
         self.rightScroll.setFrameShape(QFrame.NoFrame)
         self.rightScroll.enableTransparentBackground()
-        self.rightScroll.setMinimumWidth(260)
+        self.rightScroll.setMinimumWidth(245)
         self.rightScroll.setMaximumWidth(380)
+        self._bind_scroll_gutter(self.rightScroll)
 
         right_host = QWidget(self.rightScroll)
         right_host.setObjectName("WindowMaterialRightPane")
@@ -561,15 +618,22 @@ class WindowMaterialPage(QWidget):
         rl.setContentsMargins(10, 10, 10, 10)
         rl.setSpacing(8)
 
-        rl.addWidget(StrongBodyLabel("实时材质与表面诊断", right_host))
+        right_title = StrongBodyLabel("实时材质与表面诊断", right_host)
+        right_title.setWordWrap(True)
+        right_title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        rl.addWidget(right_title)
 
         self.backendCard = CardWidget(right_host)
         bc_l = QVBoxLayout(self.backendCard)
         bc_l.setContentsMargins(10, 8, 10, 8)
         bc_l.setSpacing(4)
-        bc_l.addWidget(StrongBodyLabel("1. 实际后端与属性回读", self.backendCard))
+        bc_title = StrongBodyLabel("1. 实际后端与属性回读", self.backendCard)
+        bc_title.setWordWrap(True)
+        bc_title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        bc_l.addWidget(bc_title)
         self.backendSummaryLabel = CaptionLabel("", self.backendCard)
         self.backendSummaryLabel.setWordWrap(True)
+        self.backendSummaryLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.backendSummaryLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
         bc_l.addWidget(self.backendSummaryLabel)
         rl.addWidget(self.backendCard)
@@ -578,7 +642,10 @@ class WindowMaterialPage(QWidget):
         wc_l = QVBoxLayout(self.windowsCard)
         wc_l.setContentsMargins(10, 8, 10, 8)
         wc_l.setSpacing(4)
-        wc_l.addWidget(StrongBodyLabel("2. 各窗口独立状态", self.windowsCard))
+        wc_title = StrongBodyLabel("2. 各窗口独立状态", self.windowsCard)
+        wc_title.setWordWrap(True)
+        wc_title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        wc_l.addWidget(wc_title)
         self.windowsTable = QTableWidget(0, 4, self.windowsCard)
         self.windowsTable.setObjectName("WindowMaterialWindowsTable")
         self.windowsTable.setProperty("fluentSurfaceRole", "data")
@@ -586,12 +653,17 @@ class WindowMaterialPage(QWidget):
         self.windowsTable.setHorizontalHeaderLabels(["窗口", "实际", "状态", "降级/说明"])
         self.windowsTable.verticalHeader().setVisible(False)
         self.windowsTable.setEditTriggers(QTableWidget.NoEditTriggers)
-        self.windowsTable.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
+        self.windowsTable.setWordWrap(False)
+        self.windowsTable.setTextElideMode(Qt.ElideRight)
+        self.windowsTable.setMinimumWidth(0)
+        self.windowsTable.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.windowsTable.horizontalHeader().setMinimumSectionSize(44)
+        self.windowsTable.horizontalHeader().setSectionResizeMode(0, QHeaderView.Interactive)
         self.windowsTable.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
         self.windowsTable.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeToContents)
-        self.windowsTable.horizontalHeader().setSectionResizeMode(3, QHeaderView.Stretch)
-        self.windowsTable.setMinimumHeight(96)
-        self.windowsTable.setMaximumHeight(160)
+        self.windowsTable.horizontalHeader().setSectionResizeMode(3, QHeaderView.Interactive)
+        self.windowsTable.setMinimumHeight(104)
+        self.windowsTable.setMaximumHeight(180)
         wc_l.addWidget(self.windowsTable)
         rl.addWidget(self.windowsCard)
 
@@ -599,11 +671,16 @@ class WindowMaterialPage(QWidget):
         ec_l = QVBoxLayout(self.envCard)
         ec_l.setContentsMargins(10, 8, 10, 8)
         ec_l.setSpacing(4)
-        ec_l.addWidget(StrongBodyLabel("3. 系统限制与局部模糊依赖", self.envCard))
+        ec_title = StrongBodyLabel("3. 系统限制与局部模糊依赖", self.envCard)
+        ec_title.setWordWrap(True)
+        ec_title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        ec_l.addWidget(ec_title)
         self.restrictionsLabel = CaptionLabel("", self.envCard)
         self.restrictionsLabel.setWordWrap(True)
+        self.restrictionsLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.localBlurLabel = CaptionLabel("", self.envCard)
         self.localBlurLabel.setWordWrap(True)
+        self.localBlurLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         ec_l.addWidget(self.restrictionsLabel)
         ec_l.addWidget(self.localBlurLabel)
         rl.addWidget(self.envCard)
@@ -612,9 +689,13 @@ class WindowMaterialPage(QWidget):
         sc_l = QVBoxLayout(self.surfaceCard)
         sc_l.setContentsMargins(10, 8, 10, 8)
         sc_l.setSpacing(4)
-        sc_l.addWidget(StrongBodyLabel("4. 所选控件表面来源与遮挡诊断", self.surfaceCard))
+        sc_title = StrongBodyLabel("4. 所选控件表面来源与遮挡诊断", self.surfaceCard)
+        sc_title.setWordWrap(True)
+        sc_title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        sc_l.addWidget(sc_title)
         self.surfaceDetailLabel = CaptionLabel("", self.surfaceCard)
         self.surfaceDetailLabel.setWordWrap(True)
+        self.surfaceDetailLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.surfaceDetailLabel.setTextInteractionFlags(Qt.TextSelectableByMouse)
         sc_l.addWidget(self.surfaceDetailLabel)
         rl.addWidget(self.surfaceCard)
@@ -628,8 +709,9 @@ class WindowMaterialPage(QWidget):
         self.splitter.setStretchFactor(0, 0)
         self.splitter.setStretchFactor(1, 1)
         self.splitter.setStretchFactor(2, 0)
-        self.splitter.setSizes([245, 520, 310])
+        self.splitter.setSizes([225, 420, 275])
         root.addWidget(self.splitter, 1)
+        root.addWidget(self.compactScroll, 1)
 
         designTokens.subscribe(self, self._render_diagnostics)
         qconfig.themeChanged.connect(self._sync_left_controls)
@@ -638,6 +720,143 @@ class WindowMaterialPage(QWidget):
         self._bind_host_controller()
         self._sync_left_controls()
         self._render_diagnostics()
+        self._apply_responsive_layout(force=True)
+
+    # ------------------------------------------------------------------
+    # Tooltip & responsive helpers
+    # ------------------------------------------------------------------
+    def _install_fluent_tooltip(self, widget: QWidget, position: ToolTipPosition = ToolTipPosition.BOTTOM) -> None:
+        flt = ToolTipFilter(widget, showDelay=200, position=position)
+        widget.installEventFilter(flt)
+        self._tooltip_filters.append(flt)
+
+    def _bind_scroll_gutter(self, scroll: ScrollArea) -> None:
+        if not hasattr(scroll, "scrollDelagate"):
+            return
+        sd = scroll.scrollDelagate
+        sd.vScrollBar.rangeChanged.connect(lambda *_a, s=scroll: self._sync_scroll_gutter(s))
+        sd.hScrollBar.rangeChanged.connect(lambda *_a, s=scroll: self._sync_scroll_gutter(s))
+
+    def _sync_scroll_gutter(self, scroll: ScrollArea) -> None:
+        if self._cleaned or self._gutter_syncing:
+            return
+        if not hasattr(scroll, "scrollDelagate"):
+            return
+        if self._compact_mode and scroll in (self.leftScroll, self.rightScroll):
+            scroll.setViewportMargins(0, 0, 0, 0)
+            return
+        sd = scroll.scrollDelagate
+        right = self._SCROLLBAR_GUTTER if sd.vScrollBar.maximum() > 0 else 0
+        bottom = self._SCROLLBAR_GUTTER if sd.hScrollBar.maximum() > 0 else 0
+        cur = scroll.viewportMargins()
+        if cur.right() == right and cur.bottom() == bottom:
+            return
+        self._gutter_syncing = True
+        try:
+            scroll.setViewportMargins(0, 0, right, bottom)
+        finally:
+            self._gutter_syncing = False
+
+    def _sync_compact_heights(self) -> None:
+        if not self._compact_mode or self._cleaned:
+            return
+        avail_w = max(220, self.width() - 32)
+        for scroll, host in ((self.leftScroll, self._left_host), (self.rightScroll, self._right_host)):
+            lay = host.layout()
+            if lay is not None:
+                lay.activate()
+                h = lay.totalHeightForWidth(avail_w) if lay.hasHeightForWidth() else host.sizeHint().height()
+            else:
+                h = host.sizeHint().height()
+            h = max(h, host.minimumSizeHint().height(), 120)
+            scroll.setMinimumHeight(h + 4)
+            scroll.setMaximumHeight(h + 4)
+        self.showcase._sync_embedded_height()
+
+    def _sync_windows_table_columns(self) -> None:
+        hdr = self.windowsTable.horizontalHeader()
+        if self._compact_mode or self.windowsTable.width() >= 420:
+            hdr.setSectionResizeMode(0, QHeaderView.ResizeToContents)
+            hdr.setSectionResizeMode(1, QHeaderView.ResizeToContents)
+            hdr.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+            hdr.setSectionResizeMode(3, QHeaderView.Stretch)
+        else:
+            hdr.setSectionResizeMode(0, QHeaderView.Interactive)
+            hdr.setSectionResizeMode(1, QHeaderView.ResizeToContents)
+            hdr.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+            hdr.setSectionResizeMode(3, QHeaderView.Interactive)
+            self.windowsTable.setColumnWidth(0, 96)
+            self.windowsTable.setColumnWidth(3, 148)
+
+    def _apply_responsive_layout(self, *, force: bool = False) -> None:
+        if self._cleaned:
+            return
+        w = self.width()
+        use_compact = w < self._COMPACT_BREAKPOINT
+
+        if force or self._compact_mode != use_compact:
+            self._compact_mode = use_compact
+            if use_compact:
+                self.splitter.hide()
+                self.compactScroll.show()
+                for wgt in (self.leftScroll, self.showcase, self.rightScroll):
+                    wgt.setMinimumWidth(0)
+                    wgt.setMaximumWidth(16777215)
+                    self._compact_layout.addWidget(wgt)
+                for sc in (self.leftScroll, self.rightScroll):
+                    sc.setViewportMargins(0, 0, 0, 0)
+                    sc.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+                    sc.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+                self.showcase.setCompactEmbedded(True)
+                self._reqBtnsLayout.setDirection(QBoxLayout.LeftToRight)
+                self._sync_compact_heights()
+                self._sync_scroll_gutter(self.compactScroll)
+            else:
+                self.compactScroll.hide()
+                self.splitter.show()
+                for sc in (self.leftScroll, self.rightScroll):
+                    sc.setMinimumHeight(0)
+                    sc.setMaximumHeight(16777215)
+                    sc.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+                    sc.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+                self.showcase.setCompactEmbedded(False)
+                self.leftScroll.setMinimumWidth(205)
+                self.leftScroll.setMaximumWidth(290)
+                self.showcase.setMinimumWidth(340)
+                self.rightScroll.setMinimumWidth(245)
+                self.rightScroll.setMaximumWidth(380)
+                self.splitter.insertWidget(0, self.leftScroll)
+                self.splitter.insertWidget(1, self.showcase)
+                self.splitter.insertWidget(2, self.rightScroll)
+                self.splitter.setStretchFactor(0, 0)
+                self.splitter.setStretchFactor(1, 1)
+                self.splitter.setStretchFactor(2, 0)
+                self._sync_scroll_gutter(self.leftScroll)
+                self._sync_scroll_gutter(self.rightScroll)
+                self._initial_splitter_applied = False
+
+        if use_compact:
+            self._sync_windows_table_columns()
+            self._sync_compact_heights()
+            self._sync_scroll_gutter(self.compactScroll)
+        else:
+            if not self._initial_splitter_applied and w >= self._COMPACT_BREAKPOINT:
+                inner_w = max(self._COMPACT_BREAKPOINT - 24, w - 24)
+                left_w = min(235, max(205, int(inner_w * 0.23)))
+                right_w = min(340, max(275, int(inner_w * 0.31)))
+                mid_w = max(340, inner_w - left_w - right_w)
+                self.splitter.setSizes([left_w, mid_w, right_w])
+                self._initial_splitter_applied = True
+            self._sync_windows_table_columns()
+            self._reqBtnsLayout.setDirection(
+                QBoxLayout.LeftToRight if self.leftScroll.width() >= 236 else QBoxLayout.TopToBottom
+            )
+            self._sync_scroll_gutter(self.leftScroll)
+            self._sync_scroll_gutter(self.rightScroll)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._apply_responsive_layout()
 
     # ------------------------------------------------------------------
     # Host controller binding
@@ -939,11 +1158,13 @@ class WindowMaterialPage(QWidget):
                 snapshots.append(w.materialSnapshot())
         self.windowsTable.setRowCount(len(snapshots))
         for r, s in enumerate(snapshots):
-            self.windowsTable.setItem(r, 0, QTableWidgetItem(f"{s.windowClass}"))
-            self.windowsTable.setItem(r, 1, QTableWidgetItem(s.effective))
-            self.windowsTable.setItem(r, 2, QTableWidgetItem(s.statusLabel))
-            self.windowsTable.setItem(r, 3, QTableWidgetItem(s.fallbackReason or s.backend))
+            vals = (s.windowClass, s.effective, s.statusLabel, s.fallbackReason or s.backend)
+            for c, val in enumerate(vals):
+                item = QTableWidgetItem(val)
+                item.setToolTip(val)
+                self.windowsTable.setItem(r, c, item)
             self.windowsTable.setRowHeight(r, 28)
+        self._sync_windows_table_columns()
 
         # System restrictions & local blur dependencies
         restrictions = probe_system_restrictions(
@@ -958,6 +1179,8 @@ class WindowMaterialPage(QWidget):
         self.localBlurLabel.setText(f"局部模糊依赖（{pkg_str}）：\n{blur_info['note']}")
 
         self.showcase.refreshSurfaces()
+        if self._compact_mode:
+            self._sync_compact_heights()
         return snap
 
     def _update_widget_diagnosis_panel(self, diag: WidgetSurfaceDiagnosis) -> None:
@@ -1003,6 +1226,8 @@ class WindowMaterialPage(QWidget):
                 ]
             )
         )
+        if self._compact_mode:
+            self._sync_compact_heights()
 
     def cleanup(self) -> None:
         if self._cleaned:

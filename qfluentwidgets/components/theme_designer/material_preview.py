@@ -16,6 +16,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from PySide6.QtCore import QEvent, QPoint, QRect, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (
+    QBoxLayout,
     QFrame,
     QHBoxLayout,
     QHeaderView,
@@ -89,6 +90,7 @@ class FluentMiniChartWidget(QWidget):
             ("T6", 91.0),
         ]
         self.setMinimumHeight(148)
+        self.setMinimumWidth(0)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
 
     def setThemeOverride(self, theme: Optional[Theme]) -> None:
@@ -289,22 +291,30 @@ class MaterialSurfaceShowcase(QWidget):
         root.setSpacing(6)
 
         # Compact target-selection & surface summary bar
-        bar = QHBoxLayout()
-        bar.setContentsMargins(4, 2, 4, 2)
-        bar.setSpacing(6)
+        self._barLayout = QBoxLayout(QBoxLayout.LeftToRight, )
+        self._barLayout.setContentsMargins(4, 2, 4, 2)
+        self._barLayout.setSpacing(6)
+        self._barHeadRow = QHBoxLayout()
+        self._barHeadRow.setContentsMargins(0, 0, 0, 0)
+        self._barHeadRow.setSpacing(6)
         self.inspectHintLabel = QLabel("点击或选择控件以核查表面来源：", self)
-        bar.addWidget(self.inspectHintLabel)
-
-        self.targetCombo = ComboBox(self)
-        self.targetCombo.setAccessibleName("选择待诊断控件表面")
-        self.targetCombo.setMinimumWidth(168)
-        bar.addWidget(self.targetCombo)
+        self.inspectHintLabel.setWordWrap(True)
+        self.inspectHintLabel.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
+        self._barHeadRow.addWidget(self.inspectHintLabel)
 
         self.surfaceSummaryBadge = QLabel("", self)
         self.surfaceSummaryBadge.setObjectName("MaterialShowcaseBadge")
-        bar.addWidget(self.surfaceSummaryBadge)
-        bar.addStretch(1)
-        root.addLayout(bar)
+        self.surfaceSummaryBadge.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+        self._barHeadRow.addWidget(self.surfaceSummaryBadge)
+        self._barHeadRow.addStretch(1)
+        self._barLayout.addLayout(self._barHeadRow)
+
+        self.targetCombo = ComboBox(self)
+        self.targetCombo.setAccessibleName("选择待诊断控件表面")
+        self.targetCombo.setMinimumWidth(0)
+        self.targetCombo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        self._barLayout.addWidget(self.targetCombo, 1)
+        root.addLayout(self._barLayout)
 
         # Scrollable main showcase area (transparent viewport when backdrop active)
         self.scrollArea = ScrollArea(self)
@@ -312,15 +322,22 @@ class MaterialSurfaceShowcase(QWidget):
         self.scrollArea.setProperty("fluentSurfaceRole", "content")
         self.scrollArea.setWidgetResizable(True)
         self.scrollArea.setFrameShape(QFrame.NoFrame)
+        self._compact_embedded = False
+        self._in_gutter_sync = False
+
+        if hasattr(self.scrollArea, "scrollDelagate"):
+            sd = self.scrollArea.scrollDelagate
+            sd.vScrollBar.rangeChanged.connect(self._sync_scroll_gutter)
+            sd.hScrollBar.rangeChanged.connect(self._sync_scroll_gutter)
 
         self.canvas = QWidget(self.scrollArea)
         self.canvas.setObjectName("MaterialShowcaseCanvas")
         self.canvas.setProperty("fluentSurfaceRole", "content")
         self.canvas.setAttribute(Qt.WA_StyledBackground, True)
 
-        body = QHBoxLayout(self.canvas)
-        body.setContentsMargins(10, 10, 10, 10)
-        body.setSpacing(10)
+        self._bodyLayout = QBoxLayout(QBoxLayout.LeftToRight, self.canvas)
+        self._bodyLayout.setContentsMargins(10, 10, 10, 10)
+        self._bodyLayout.setSpacing(10)
 
         # ---- 1. Navigation rail (nav role) ----
         self.navPanel = QFrame(self.canvas)
@@ -328,15 +345,19 @@ class MaterialSurfaceShowcase(QWidget):
         self.navPanel.setProperty("fluentSurfaceRole", "nav")
         self.navPanel.setAttribute(Qt.WA_StyledBackground, True)
         self.navPanel.setFixedWidth(138)
-        nav_lay = QVBoxLayout(self.navPanel)
-        nav_lay.setContentsMargins(8, 10, 8, 10)
-        nav_lay.setSpacing(4)
+        self._navOuterLayout = QVBoxLayout(self.navPanel)
+        self._navOuterLayout.setContentsMargins(8, 8, 8, 8)
+        self._navOuterLayout.setSpacing(4)
         self.navTitleLabel = QLabel("常驻导航 (nav)", self.navPanel)
         nf = self.navTitleLabel.font()
         nf.setBold(True)
         self.navTitleLabel.setFont(nf)
-        nav_lay.addWidget(self.navTitleLabel)
+        self.navTitleLabel.setWordWrap(True)
+        self._navOuterLayout.addWidget(self.navTitleLabel)
 
+        self._navBtnsLayout = QBoxLayout(QBoxLayout.TopToBottom)
+        self._navBtnsLayout.setContentsMargins(0, 0, 0, 0)
+        self._navBtnsLayout.setSpacing(4)
         self.navButtons: List[QPushButton] = []
         for idx, text in enumerate(("总览", "表单输入", "数据表格", "图表与弹层")):
             btn = QPushButton(text, self.navPanel)
@@ -344,14 +365,16 @@ class MaterialSurfaceShowcase(QWidget):
             btn.setChecked(idx == 0)
             btn.setCursor(Qt.PointingHandCursor)
             btn.setProperty("fluentSurfaceRole", "nav")
+            btn.setMinimumWidth(0)
             btn.clicked.connect(lambda _c=False, b=btn: self._select_nav_btn(b))
-            nav_lay.addWidget(btn)
+            self._navBtnsLayout.addWidget(btn)
             self.navButtons.append(btn)
-        nav_lay.addStretch(1)
+        self._navOuterLayout.addLayout(self._navBtnsLayout)
+        self._navOuterLayout.addStretch(1)
         self.navModeHint = QLabel("底板连续 · 弱遮盖", self.navPanel)
         self.navModeHint.setWordWrap(True)
-        nav_lay.addWidget(self.navModeHint)
-        body.addWidget(self.navPanel)
+        self._navOuterLayout.addWidget(self.navModeHint)
+        self._bodyLayout.addWidget(self.navPanel)
 
         # ---- Right content column: Form + Table + Chart + Popup ----
         content_col = QVBoxLayout()
@@ -371,8 +394,9 @@ class MaterialSurfaceShowcase(QWidget):
         ff = self.formTitleLabel.font()
         ff.setBold(True)
         self.formTitleLabel.setFont(ff)
-        form_hdr.addWidget(self.formTitleLabel)
-        form_hdr.addStretch(1)
+        self.formTitleLabel.setWordWrap(True)
+        self.formTitleLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        form_hdr.addWidget(self.formTitleLabel, 1)
         self.formStateSwitch = SwitchButton(self.formCard)
         self.formStateSwitch.setOnText("启用")
         self.formStateSwitch.setOffText("禁用")
@@ -380,38 +404,49 @@ class MaterialSurfaceShowcase(QWidget):
         form_hdr.addWidget(self.formStateSwitch)
         form_lay.addLayout(form_hdr)
 
-        inp_row = QHBoxLayout()
-        inp_row.setSpacing(8)
+        self._inpRowLayout = QBoxLayout(QBoxLayout.LeftToRight)
+        self._inpRowLayout.setSpacing(8)
         self.sampleLineEdit = LineEdit(self.formCard)
         self.sampleLineEdit.setObjectName("MaterialShowcaseLineEdit")
         self.sampleLineEdit.setProperty("fluentSurfaceRole", "input")
+        self.sampleLineEdit.setMinimumWidth(0)
         self.sampleLineEdit.setPlaceholderText("输入示例（核对焦点环与输入底色）")
         self.sampleLineEdit.setText("Fluent Surface Token")
-        inp_row.addWidget(self.sampleLineEdit, 1)
+        self._inpRowLayout.addWidget(self.sampleLineEdit, 1)
 
         self.sampleCombo = ComboBox(self.formCard)
         self.sampleCombo.setObjectName("MaterialShowcaseCombo")
         self.sampleCombo.setProperty("fluentSurfaceRole", "input")
+        self.sampleCombo.setMinimumWidth(0)
+        self.sampleCombo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         self.sampleCombo.addItems(["标准层 (card)", "浮层 (popup)", "数据画布 (data)"])
-        inp_row.addWidget(self.sampleCombo)
-        form_lay.addLayout(inp_row)
+        self._inpRowLayout.addWidget(self.sampleCombo, 1)
+        form_lay.addLayout(self._inpRowLayout)
 
-        act_row = QHBoxLayout()
-        act_row.setSpacing(8)
+        self._actRowLayout = QBoxLayout(QBoxLayout.LeftToRight)
+        self._actRowLayout.setSpacing(8)
         self.sampleCheckBox = CheckBox("保留对比度边界", self.formCard)
         self.sampleCheckBox.setChecked(True)
-        act_row.addWidget(self.sampleCheckBox)
-        act_row.addStretch(1)
+        self.sampleCheckBox.setMinimumWidth(0)
+        self._actRowLayout.addWidget(self.sampleCheckBox)
+        self._actRowLayout.addStretch(1)
+        self._actBtnsRow = QHBoxLayout()
+        self._actBtnsRow.setSpacing(8)
         self.sampleSecondaryBtn = PushButton("次要按钮", self.formCard)
+        self.sampleSecondaryBtn.setMinimumWidth(68)
+        self.sampleSecondaryBtn.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
         self.samplePrimaryBtn = PrimaryPushButton("强调操作", self.formCard)
-        act_row.addWidget(self.sampleSecondaryBtn)
-        act_row.addWidget(self.samplePrimaryBtn)
-        form_lay.addLayout(act_row)
+        self.samplePrimaryBtn.setMinimumWidth(68)
+        self.samplePrimaryBtn.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
+        self._actBtnsRow.addWidget(self.sampleSecondaryBtn, 1)
+        self._actBtnsRow.addWidget(self.samplePrimaryBtn, 1)
+        self._actRowLayout.addLayout(self._actBtnsRow)
+        form_lay.addLayout(self._actRowLayout)
         content_col.addWidget(self.formCard)
 
         # ---- 3. Table + Chart side by side ----
-        mid_row = QHBoxLayout()
-        mid_row.setSpacing(10)
+        self._midRowLayout = QBoxLayout(QBoxLayout.LeftToRight)
+        self._midRowLayout.setSpacing(10)
 
         self.tableCard = CardWidget(self.canvas)
         self.tableCard.setObjectName("MaterialShowcaseTableCard")
@@ -433,12 +468,16 @@ class MaterialSurfaceShowcase(QWidget):
         self.sampleTable.setAlternatingRowColors(True)
         self.sampleTable.setSelectionBehavior(QTableWidget.SelectRows)
         self.sampleTable.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.sampleTable.setWordWrap(True)
+        self.sampleTable.setTextElideMode(Qt.ElideRight)
+        self.sampleTable.setMinimumWidth(0)
+        self.sampleTable.horizontalHeader().setMinimumSectionSize(38)
         self.sampleTable.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
         self.sampleTable.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
         self.sampleTable.horizontalHeader().setSectionResizeMode(2, QHeaderView.Stretch)
-        self.sampleTable.setMinimumHeight(148)
+        self.sampleTable.setMinimumHeight(176)
         tbl_lay.addWidget(self.sampleTable)
-        mid_row.addWidget(self.tableCard, 1)
+        self._midRowLayout.addWidget(self.tableCard, 1)
 
         self.chartCard = CardWidget(self.canvas)
         self.chartCard.setObjectName("MaterialShowcaseChartCard")
@@ -458,17 +497,17 @@ class MaterialSurfaceShowcase(QWidget):
             effects_checker=effects_checker,
         )
         ch_lay.addWidget(self.chartWidget)
-        mid_row.addWidget(self.chartCard, 1)
-        content_col.addLayout(mid_row)
+        self._midRowLayout.addWidget(self.chartCard, 1)
+        content_col.addLayout(self._midRowLayout)
 
         # ---- 4. Overlay / Popup section (popup role) ----
         self.popupCard = QFrame(self.canvas)
         self.popupCard.setObjectName("MaterialShowcasePopupCard")
         self.popupCard.setProperty("fluentSurfaceRole", "popup")
         self.popupCard.setAttribute(Qt.WA_StyledBackground, True)
-        pop_lay = QHBoxLayout(self.popupCard)
-        pop_lay.setContentsMargins(12, 10, 12, 10)
-        pop_lay.setSpacing(8)
+        self._popupLayout = QBoxLayout(QBoxLayout.LeftToRight, self.popupCard)
+        self._popupLayout.setContentsMargins(12, 10, 12, 10)
+        self._popupLayout.setSpacing(8)
 
         pop_txt = QVBoxLayout()
         pop_txt.setSpacing(2)
@@ -476,24 +515,34 @@ class MaterialSurfaceShowcase(QWidget):
         pf = self.popupTitleLabel.font()
         pf.setBold(True)
         self.popupTitleLabel.setFont(pf)
+        self.popupTitleLabel.setWordWrap(True)
+        self.popupTitleLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.popupDescLabel = QLabel("圆角 8 px + 独立描边；实色偏好关闭所有模糊。", self.popupCard)
         self.popupDescLabel.setWordWrap(True)
+        self.popupDescLabel.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         pop_txt.addWidget(self.popupTitleLabel)
         pop_txt.addWidget(self.popupDescLabel)
-        pop_lay.addLayout(pop_txt, 1)
+        self._popupLayout.addLayout(pop_txt, 1)
 
+        self._popupBtnsRow = QHBoxLayout()
+        self._popupBtnsRow.setSpacing(8)
         self.openMenuBtn = PushButton("弹出菜单", self.popupCard, FluentIcon.MENU)
         self.openMenuBtn.setAccessibleName("弹出 RoundMenu 示例")
+        self.openMenuBtn.setMinimumWidth(88)
+        self.openMenuBtn.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
         self.openMenuBtn.clicked.connect(self._open_sample_menu)
-        pop_lay.addWidget(self.openMenuBtn)
+        self._popupBtnsRow.addWidget(self.openMenuBtn)
 
         self.openFlyoutBtn = PushButton("弹出 Flyout", self.popupCard, FluentIcon.INFO)
         self.openFlyoutBtn.setAccessibleName("弹出 Flyout 示例")
+        self.openFlyoutBtn.setMinimumWidth(96)
+        self.openFlyoutBtn.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
         self.openFlyoutBtn.clicked.connect(self._open_sample_flyout)
-        pop_lay.addWidget(self.openFlyoutBtn)
+        self._popupBtnsRow.addWidget(self.openFlyoutBtn)
+        self._popupLayout.addLayout(self._popupBtnsRow)
         content_col.addWidget(self.popupCard)
 
-        body.addLayout(content_col, 1)
+        self._bodyLayout.addLayout(content_col, 1)
         self.scrollArea.setWidget(self.canvas)
         root.addWidget(self.scrollArea, 1)
 
@@ -511,6 +560,7 @@ class MaterialSurfaceShowcase(QWidget):
 
         designTokens.subscribe(self, self.refreshSurfaces)
         self.refreshSurfaces()
+        self._update_responsive_layout()
 
     def _register_targets(self) -> None:
         ordered = [
@@ -652,8 +702,90 @@ class MaterialSurfaceShowcase(QWidget):
                 self.selectInspectTarget(obj)
         return super().eventFilter(obj, event)
 
+    def setCompactEmbedded(self, enabled: bool) -> None:
+        """When embedded in an outer vertical scroll container, expand to content height."""
+        flag = bool(enabled)
+        if self._compact_embedded == flag:
+            return
+        self._compact_embedded = flag
+        if flag:
+            self.scrollArea.setViewportMargins(0, 0, 0, 0)
+            self.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            self.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            self._sync_embedded_height()
+        else:
+            self.scrollArea.setMinimumHeight(0)
+            self.scrollArea.setMaximumHeight(16777215)
+            self.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+            self.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+            self._sync_scroll_gutter()
+        self._update_responsive_layout()
+
+    def _sync_embedded_height(self) -> None:
+        if not self._compact_embedded or self._cleaned:
+            return
+        lay = self.canvas.layout()
+        if lay is not None:
+            lay.activate()
+        w = max(220, self.width() - 4)
+        h = lay.totalHeightForWidth(w) if (lay is not None and lay.hasHeightForWidth()) else self.canvas.sizeHint().height()
+        h = max(h, self.canvas.minimumSizeHint().height(), 260)
+        self.scrollArea.setMinimumHeight(h + 6)
+        self.scrollArea.setMaximumHeight(h + 6)
+
+    def _sync_scroll_gutter(self, *_args) -> None:
+        if self._cleaned or self._in_gutter_sync or self._compact_embedded:
+            return
+        if not hasattr(self.scrollArea, "scrollDelagate"):
+            return
+        sd = self.scrollArea.scrollDelagate
+        right = 14 if sd.vScrollBar.maximum() > 0 else 0
+        bottom = 14 if sd.hScrollBar.maximum() > 0 else 0
+        cur = self.scrollArea.viewportMargins()
+        if cur.right() == right and cur.bottom() == bottom:
+            return
+        self._in_gutter_sync = True
+        try:
+            self.scrollArea.setViewportMargins(0, 0, right, bottom)
+        finally:
+            self._in_gutter_sync = False
+
+    def _update_responsive_layout(self) -> None:
+        if self._cleaned:
+            return
+        w = self.width()
+        # Top inspect bar wraps cleanly on narrow widths
+        self._barLayout.setDirection(QBoxLayout.LeftToRight if w >= 520 else QBoxLayout.TopToBottom)
+
+        avail = max(180, w - (0 if self._compact_embedded else 14))
+        stack_nav = avail < 520
+        if stack_nav:
+            self._bodyLayout.setDirection(QBoxLayout.TopToBottom)
+            self.navPanel.setMinimumWidth(0)
+            self.navPanel.setMaximumWidth(16777215)
+            self._navBtnsLayout.setDirection(QBoxLayout.LeftToRight)
+            self.navModeHint.setVisible(False)
+            content_w = avail - 20
+        else:
+            self._bodyLayout.setDirection(QBoxLayout.LeftToRight)
+            self.navPanel.setFixedWidth(138)
+            self._navBtnsLayout.setDirection(QBoxLayout.TopToBottom)
+            self.navModeHint.setVisible(True)
+            content_w = avail - 138 - 30
+
+        self._inpRowLayout.setDirection(QBoxLayout.LeftToRight if content_w >= 390 else QBoxLayout.TopToBottom)
+        self._actRowLayout.setDirection(QBoxLayout.LeftToRight if content_w >= 390 else QBoxLayout.TopToBottom)
+        self._midRowLayout.setDirection(QBoxLayout.LeftToRight if content_w >= 460 else QBoxLayout.TopToBottom)
+        self._popupLayout.setDirection(QBoxLayout.LeftToRight if content_w >= 460 else QBoxLayout.TopToBottom)
+
+        if self._compact_embedded:
+            self._sync_embedded_height()
+        else:
+            self._sync_scroll_gutter()
+
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
+        self._update_responsive_layout()
         self.diagnosticOverlay.setGeometry(self.rect())
         if self._diagnostic_mode:
             self.diagnosticOverlay.raise_()
@@ -734,7 +866,11 @@ class MaterialSurfaceShowcase(QWidget):
             "#MaterialShowcaseScroll { background: transparent; border: none; }\n"
             + build_scrollbar_qss(scope, theme=eff_theme, scope="#MaterialShowcaseScroll")
         )
-        self.scrollArea.viewport().setStyleSheet("background: transparent;")
+        vp = self.scrollArea.viewport()
+        vp_name = vp.objectName() or "qt_scrollarea_viewport"
+        if not vp.objectName():
+            vp.setObjectName(vp_name)
+        vp.setStyleSheet(f"QWidget#{vp_name}{{background: transparent;}}")
 
         self.setStyleSheet(
             f"#MaterialSurfaceShowcase {{ background-color: {base_qss}; color: {fg}; }}"
@@ -775,6 +911,8 @@ class MaterialSurfaceShowcase(QWidget):
             self.sampleTable.setRowHeight(r, int(designMetric("tableRowHeight", scope, 32)))
 
         self.chartWidget.update()
+        if self._compact_embedded:
+            self._sync_embedded_height()
         self._run_diagnosis()
 
     def cleanup(self) -> None:
