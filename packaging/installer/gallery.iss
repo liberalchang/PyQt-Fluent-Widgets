@@ -5,10 +5,10 @@
   #define MyAppName "PySide6-Fluent-Widgets-Liber Gallery"
 #endif
 #ifndef MyAppDisplayVersion
-  #define MyAppDisplayVersion "1.11.3.post4"
+  #define MyAppDisplayVersion "1.11.3.post5"
 #endif
 #ifndef MyAppNumericVersion
-  #define MyAppNumericVersion "1.11.3.4"
+  #define MyAppNumericVersion "1.11.3.5"
 #endif
 #ifndef MyAppPublisher
   #define MyAppPublisher "PySide6-Fluent-Widgets-Liber"
@@ -26,7 +26,7 @@
   #error "MyOutputDir must be passed via /DMyOutputDir=..."
 #endif
 #ifndef MyOutputBaseFilename
-  #define MyOutputBaseFilename "PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64"
+  #define MyOutputBaseFilename "PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64"
 #endif
 #ifndef MyIconFile
   #define MyIconFile "..\assets\gallery.ico"
