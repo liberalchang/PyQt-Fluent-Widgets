@@ -18,6 +18,16 @@ def _make_transparent_surface(widget: QWidget) -> None:
     widget.setPalette(pal)
 
 
+def _apply_transparent_viewport_qss(vp: QWidget) -> None:
+    """Scope viewport transparency QSS so descendants (e.g. QTipLabel) keep opaque palettes."""
+    if vp is None or vp.styleSheet():
+        return
+    vp_name = vp.objectName() or "qt_scrollarea_viewport"
+    if not vp.objectName():
+        vp.setObjectName(vp_name)
+    vp.setStyleSheet(f"QWidget#{vp_name}{{background: transparent;}}")
+
+
 def _apply_transparent_scroll_area(scroll: QScrollArea) -> None:
     scroll.setProperty("isTransparent", True)
     scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -25,13 +35,12 @@ def _apply_transparent_scroll_area(scroll: QScrollArea) -> None:
     vp = scroll.viewport()
     if vp is not None:
         _make_transparent_surface(vp)
-        if not vp.styleSheet():
-            vp.setStyleSheet("background: transparent;")
+        _apply_transparent_viewport_qss(vp)
     if not scroll.styleSheet():
         scroll.setStyleSheet("QScrollArea{border: none; background: transparent}")
     inner = scroll.widget()
     if inner is not None:
-        _make_transparent_surface(inner)
+        inner.setAutoFillBackground(False)
 
 
 class ScrollArea(QScrollArea):
@@ -61,7 +70,7 @@ class ScrollArea(QScrollArea):
     def setWidget(self, widget: QWidget):
         super().setWidget(widget)
         if self._isTransparent and widget is not None:
-            _make_transparent_surface(widget)
+            widget.setAutoFillBackground(False)
 
     def isTransparent(self) -> bool:
         return bool(self._isTransparent or self.property("isTransparent"))
@@ -125,7 +134,7 @@ class SingleDirectionScrollArea(QScrollArea):
     def setWidget(self, widget: QWidget):
         super().setWidget(widget)
         if self._isTransparent and widget is not None:
-            _make_transparent_surface(widget)
+            widget.setAutoFillBackground(False)
 
     def isTransparent(self) -> bool:
         return bool(self._isTransparent or self.property("isTransparent"))
@@ -163,7 +172,7 @@ class SmoothScrollArea(QScrollArea):
     def setWidget(self, widget: QWidget):
         super().setWidget(widget)
         if self._isTransparent and widget is not None:
-            _make_transparent_surface(widget)
+            widget.setAutoFillBackground(False)
 
     def isTransparent(self) -> bool:
         return bool(self._isTransparent or self.property("isTransparent"))
