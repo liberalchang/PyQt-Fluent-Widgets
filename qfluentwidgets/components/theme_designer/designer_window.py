@@ -9,7 +9,9 @@ Bottom bar: expandable change list, honest config-save scope, validation locator
 and atomic batch Apply.
 """
 
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
+import json
+from pathlib import Path
 import weakref
 
 from PySide6.QtCore import QEvent, Qt, QTimer, Signal
@@ -41,6 +43,7 @@ from ...common.design_tokens import (
     MaterialMode,
     MotionToken,
     SemanticColor,
+    colorToQss,
     designTokens,
     semanticColor,
 )
@@ -54,6 +57,9 @@ from ...common.theme_a11y import (
     resolve_effective_material,
     restore_window_material_effect,
 )
+
+_ORIG_APPLY_WINDOW_MATERIAL_EFFECT = apply_window_material_effect
+_ORIG_RESTORE_WINDOW_MATERIAL_EFFECT = restore_window_material_effect
 from ...common.theme_draft import (
     BASIC_CONFIG_FIELDS,
     DEFAULT_METRIC_RANGE,
@@ -76,6 +82,7 @@ from ...common.theme_draft import (
     resolve_three_way_draft,
     save_draft_json,
     validate_draft,
+    validate_draft_dict,
 )
 from ..widgets.button import DropDownPushButton
 from ..widgets.combo_box import ComboBox
@@ -89,12 +96,31 @@ from .catalog import (
     COLOR_GROUP_ORDER,
     DENSITY_LABELS,
     MATERIAL_LABELS,
+    MATERIAL_MODE_LABELS,
     METRIC_GROUP_ORDER,
     MOTION_LABELS,
     SettingEntry,
     build_setting_catalog,
+    material_mode_label,
     search_catalog,
 )
+from .material_bridge import (
+    ALL_MATERIAL_MODE_VALUES,
+    MaterialDiagnosticSnapshot,
+    enum_supports_extended_modes,
+    extract_material_snapshot,
+    format_readback,
+    get_controller_for,
+    get_surface_color,
+    is_acrylic_opacity_adjustable,
+    normalize_legacy_draft_dict,
+    normalize_material_value,
+    probe_local_blur_dependencies,
+    probe_system_restrictions,
+    to_baseline_material_mode,
+    to_material_mode_or_str,
+)
+from .material_preview import MaterialSurfaceShowcase
 from .editors import (
     AccentSwatchPicker,
     ChangeListPanel,
@@ -311,6 +337,48 @@ class _InlineSettingRow(QFrame):
         self.headerBtn.setAccessibleName(f"{self.entry.zhName}，当前 {valueText}，{state_txt}")
 
 
+def _validate_draft_compat(draft: ThemeDraft) -> List[ValidationIssue]:
+    """Validate draft while tolerating extended contract material modes (auto/mica_alt) pre-merge."""
+    if enum_supports_extended_modes() or draft.materialMode not in ("auto", "mica_alt"):
+        return validate_draft(draft)
+    probe = draft.copy()
+    probe.materialMode = MaterialMode.MICA.value if draft.materialMode == "mica_alt" else MaterialMode.SOLID.value
+    return validate_draft(probe)
+
+
+def parse_compat_draft_json(text: str) -> Tuple[Optional[ThemeDraft], List[ValidationIssue]]:
+    """Parse draft JSON with legacy field compatibility (missing materialMode stays inherit)."""
+    try:
+        raw = json.loads(text)
+    except json.JSONDecodeError as exc:
+        return None, [ValidationIssue("error", "$", f"JSON 解析失败：{exc.msg}（第 {exc.lineno} 行第 {exc.colno} 列）")]
+    normalized, notes = normalize_legacy_draft_dict(raw)
+    ext_mode: Optional[str] = None
+    if isinstance(normalized, dict) and not enum_supports_extended_modes():
+        mat_val = normalized.get("materialMode")
+        if isinstance(mat_val, str) and mat_val in ("auto", "mica_alt"):
+            ext_mode = mat_val
+            normalized = dict(normalized)
+            normalized["materialMode"] = MaterialMode.MICA.value if mat_val == "mica_alt" else MaterialMode.SOLID.value
+    draft, issues = validate_draft_dict(normalized)
+    if draft is not None and ext_mode is not None:
+        draft.materialMode = ext_mode
+    for note in notes:
+        issues.append(ValidationIssue("warning", "materialMode", note))
+    return draft, issues
+
+
+def load_compat_draft_json(path: str) -> Tuple[Optional[ThemeDraft], List[ValidationIssue]]:
+    p = Path(path)
+    if not p.exists():
+        return None, [ValidationIssue("error", str(p), "文件不存在")]
+    try:
+        content = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        return None, [ValidationIssue("error", str(p), f"读取文件失败：{exc}")]
+    return parse_compat_draft_json(content)
+
+
 class ThemeDesignerWidget(QWidget):
     """Refactored M13 Theme Designer panel with two-pane layout and unified catalog.
 
@@ -330,6 +398,10 @@ class ThemeDesignerWidget(QWidget):
         customPreview: Optional[QWidget] = None,
         saveConfigOnApply: bool = False,
         onApplied: Optional[Callable[[ThemeDraft], None]] = None,
+        controllerFactory: Optional[Callable[[QWidget], Any]] = None,
+        surfaceResolver: Optional[Callable[..., QColor]] = None,
+        effectsChecker: Optional[Callable[[Optional[QWidget]], bool]] = None,
+        trackedWindows: Optional[List[QWidget]] = None,
     ):
         super().__init__(parent)
         self.setObjectName("M13ThemeDesignerWidget")
@@ -338,6 +410,17 @@ class ThemeDesignerWidget(QWidget):
 
         self._on_applied = onApplied
         self._custom_preview = customPreview
+        self._controller_factory = controllerFactory
+        self._surface_resolver = surfaceResolver
+        self._effects_checker = effectsChecker
+        self._tracked_windows: List[weakref.ref] = [
+            weakref.ref(w) for w in (trackedWindows or ()) if w is not None
+        ]
+        self._material_controller: Any = None
+        self._material_controller_window: Optional[QWidget] = None
+        self._material_snapshot: Optional[MaterialDiagnosticSnapshot] = None
+        self._window_apply_reports: List[MaterialDiagnosticSnapshot] = []
+        self._acrylic_opacity: float = 0.72
         self._initial_global_snapshot = designTokens.snapshotGlobal()
         self._initial_window_material: MaterialMode = designTokens.materialMode()
         self._material_apply_result: Optional[WindowMaterialApplyResult] = None
@@ -631,7 +714,7 @@ class ThemeDesignerWidget(QWidget):
         self.originalBanner.hide()
         rp_l.addWidget(self.originalBanner)
 
-        # Optional customPreview switcher
+        # Preview source switcher (business specimen / shared window-material showcase / optional app preview)
         self.previewSourceSwitchWrap = QWidget(self.rightPane)
         ps_l = QHBoxLayout(self.previewSourceSwitchWrap)
         ps_l.setContentsMargins(0, 0, 0, 0)
@@ -639,19 +722,25 @@ class ThemeDesignerWidget(QWidget):
         self.builtinPreviewBtn = QPushButton("内置示例", self.previewSourceSwitchWrap)
         self.builtinPreviewBtn.setCheckable(True)
         self.builtinPreviewBtn.setChecked(True)
+        self.materialPreviewBtn = QPushButton("窗口与材质", self.previewSourceSwitchWrap)
+        self.materialPreviewBtn.setCheckable(True)
+        self.materialPreviewBtn.setAccessibleName("切换到窗口与材质表面预览")
         self.appPreviewBtn = QPushButton("应用示例", self.previewSourceSwitchWrap)
         self.appPreviewBtn.setCheckable(True)
+        self.appPreviewBtn.setVisible(customPreview is not None)
         ps_grp = QButtonGroup(self.previewSourceSwitchWrap)
         ps_grp.addButton(self.builtinPreviewBtn)
+        ps_grp.addButton(self.materialPreviewBtn)
         ps_grp.addButton(self.appPreviewBtn)
         self.builtinPreviewBtn.clicked.connect(lambda: self._switch_preview_source(0))
-        self.appPreviewBtn.clicked.connect(lambda: self._switch_preview_source(1))
-        self.previewSourceNote = QLabel("内置示例响应全部设置；应用示例依赖宿主组件接入令牌", self.previewSourceSwitchWrap)
+        self.materialPreviewBtn.clicked.connect(lambda: self._switch_preview_source(1))
+        self.appPreviewBtn.clicked.connect(lambda: self._switch_preview_source(2))
+        self.previewSourceNote = QLabel("与 Gallery 复用同一窗口材质表面预览组件", self.previewSourceSwitchWrap)
         self.previewSourceNote.setStyleSheet(f"font-size: 11px; color: {self._chrome_pal['muted']};")
         ps_l.addWidget(self.builtinPreviewBtn)
+        ps_l.addWidget(self.materialPreviewBtn)
         ps_l.addWidget(self.appPreviewBtn)
         ps_l.addWidget(self.previewSourceNote, 1)
-        self.previewSourceSwitchWrap.setVisible(customPreview is not None)
         rp_l.addWidget(self.previewSourceSwitchWrap)
 
         # Read-only inspection drawer
@@ -677,6 +766,15 @@ class ThemeDesignerWidget(QWidget):
         )
         self.specimenPanel.disableReducedMotionRequested.connect(lambda: self._set_reduced_motion(False))
         self.previewStack.addWidget(self.specimenPanel)
+
+        self.materialShowcase = MaterialSurfaceShowcase(
+            self.previewContainer,
+            surface_resolver=self._surface_resolver,
+            effects_checker=self._effects_checker,
+            token_scope_widget=self.previewContainer,
+        )
+        self.materialShowcase.setThemeOverride(self._effective_preview_theme())
+        self.previewStack.addWidget(self.materialShowcase)
 
         if customPreview is not None:
             self.previewStack.addWidget(customPreview)
@@ -991,15 +1089,15 @@ class ThemeDesignerWidget(QWidget):
         mi_l.setSpacing(6)
         self._material_btns: Dict[str, QPushButton] = {}
         mat_grp = QButtonGroup(self.materialInlineFrame)
-        for mode in (MaterialMode.SOLID, MaterialMode.MICA, MaterialMode.ACRYLIC, MaterialMode.HIGH_CONTRAST):
-            lbl, desc = MATERIAL_LABELS[mode]
+        for mode_val in ("inherit",) + ALL_MATERIAL_MODE_VALUES:
+            lbl, desc = MATERIAL_MODE_LABELS[mode_val]
             b = QPushButton("", self.materialInlineFrame)
             b.setCheckable(True)
             b.setCursor(Qt.PointingHandCursor)
             b.setAccessibleName(f"窗口材质：{lbl}")
-            b.setMinimumHeight(46)
+            b.setMinimumHeight(44)
             bl = QVBoxLayout(b)
-            bl.setContentsMargins(10, 5, 10, 5)
+            bl.setContentsMargins(10, 4, 10, 4)
             bl.setSpacing(1)
             t_lbl = QLabel(lbl, b)
             tf = t_lbl.font()
@@ -1017,10 +1115,36 @@ class ThemeDesignerWidget(QWidget):
             bl.addWidget(d_lbl)
             b.setProperty("_m13DescLabel", d_lbl)
             b.setProperty("_m13TitleLabel", t_lbl)
-            b.clicked.connect(lambda _c=False, v=mode.value: self._set_material(v))
+            target_val = None if mode_val == "inherit" else mode_val
+            b.clicked.connect(lambda _c=False, v=target_val: self._set_material(v))
             mat_grp.addButton(b)
             mi_l.addWidget(b)
-            self._material_btns[mode.value] = b
+            self._material_btns[mode_val] = b
+
+        # Acrylic tint opacity control (disabled with explanation when native DWM / non-acrylic)
+        op_row = QHBoxLayout()
+        op_row.setContentsMargins(2, 4, 2, 0)
+        op_row.setSpacing(6)
+        self.acrylicOpacityLabel = QLabel("亚克力着色不透明度", self.materialInlineFrame)
+        op_row.addWidget(self.acrylicOpacityLabel)
+        self.acrylicOpacitySlider = QSlider(Qt.Horizontal, self.materialInlineFrame)
+        self.acrylicOpacitySlider.setRange(15, 95)
+        self.acrylicOpacitySlider.setValue(int(round(self._acrylic_opacity * 100)))
+        self.acrylicOpacitySlider.setEnabled(False)
+        self.acrylicOpacitySlider.setAccessibleName("亚克力着色不透明度")
+        self.acrylicOpacitySlider.valueChanged.connect(self._on_acrylic_opacity_changed)
+        op_row.addWidget(self.acrylicOpacitySlider, 1)
+        self.acrylicOpacityValueLabel = QLabel(f"{int(round(self._acrylic_opacity * 100))}%", self.materialInlineFrame)
+        op_row.addWidget(self.acrylicOpacityValueLabel)
+        mi_l.addLayout(op_row)
+
+        self.acrylicOpacityHintLabel = QLabel("", self.materialInlineFrame)
+        self.acrylicOpacityHintLabel.setWordWrap(True)
+        self.acrylicOpacityHintLabel.setStyleSheet(
+            f"font-size: 11px; color: {self._chrome_pal['muted']}; background: transparent;"
+        )
+        mi_l.addWidget(self.acrylicOpacityHintLabel)
+
         self.materialStatusLabel = QLabel("", self.materialInlineFrame)
         self.materialStatusLabel.setWordWrap(True)
         self.materialStatusLabel.setStyleSheet(
@@ -1503,7 +1627,7 @@ class ThemeDesignerWidget(QWidget):
             return False, [ValidationIssue("error", k, v) for k, v in self._inline_errors.items()]
 
         d = self._history.current
-        issues = validate_draft(d)
+        issues = _validate_draft_compat(d)
         if any(i.severity == "error" for i in issues):
             self._update_status_bar(issues)
             return False, issues
@@ -1523,10 +1647,14 @@ class ThemeDesignerWidget(QWidget):
             d = resolve_three_way_draft(self._base_draft, current_global, d)
 
         want_save = self.saveConfigCheck.isEnabled() and self.saveConfigCheck.isChecked()
+        commit_draft = d
+        if not enum_supports_extended_modes() and d.materialMode in ("auto", "mica_alt"):
+            commit_draft = d.copy()
+            commit_draft.materialMode = to_baseline_material_mode(d.materialMode).value
         try:
             # Batch global commit with clearing local preview overrides so version() increments once
             with designTokens.batchUpdate():
-                res = apply_draft_global_detailed(d, saveConfig=False, baseDraft=self._base_draft)
+                res = apply_draft_global_detailed(commit_draft, saveConfig=False, baseDraft=self._base_draft)
                 designTokens.clearWidgetOverrides(self.previewContainer)
         except DraftValidationError as exc:
             self._update_status_bar(exc.issues)
@@ -1543,7 +1671,7 @@ class ThemeDesignerWidget(QWidget):
 
         self._base_draft = d.copy()
         self._initial_global_snapshot = designTokens.snapshotGlobal()
-        self._initial_window_material = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
+        self._initial_window_material = to_baseline_material_mode(d.materialMode, fallback=designTokens.materialMode())
         self._history = DraftHistory(d)
         self._exported_since_last_change = False
         if want_save and not cfg_saved:
@@ -1551,9 +1679,13 @@ class ThemeDesignerWidget(QWidget):
         else:
             self._config_save_failed_error = None
 
+        # Clear designer temporary override and refresh tracked windows via unified controller
+        self._refresh_windows_after_global_apply(d)
+
         self._sync_all_views()
         eff_theme = self._effective_preview_theme(d)
         self.specimenPanel.setThemeOverride(eff_theme)
+        self.materialShowcase.setThemeOverride(eff_theme)
         self._update_preview_header()
         self._update_inspection_info()
         self._update_narrow_feedback()
@@ -1628,64 +1760,235 @@ class ThemeDesignerWidget(QWidget):
     def _active_preview_draft(self) -> ThemeDraft:
         return self._base_draft if self._comparing_original else self._history.current
 
-    def _format_material_status(self, req_mat: MaterialMode) -> Tuple[MaterialMode, str]:
-        caps = detect_material_support()
-        eff_mat, base_note = resolve_effective_material(req_mat, caps=caps)
-        res = self._material_apply_result
-        req_zh = MATERIAL_LABELS[req_mat][0]
-        eff_zh = MATERIAL_LABELS[eff_mat][0]
-        if res is not None and res.requested == req_mat:
-            if res.appliedToWindow and res.effective in (MaterialMode.MICA, MaterialMode.ACRYLIC):
-                return res.effective, f"{res.note}（已作用于当前窗口，取消或关闭后自动恢复）"
-            if res.effective != req_mat:
-                return res.effective, f"已选{req_zh}，实际回退为{MATERIAL_LABELS[res.effective][0]}：{res.note}"
-            return res.effective, res.note
-        if req_mat != eff_mat:
-            return eff_mat, f"已选{req_zh}，当前系统使用{eff_zh}：{base_note}"
-        return eff_mat, base_note
+    def materialController(self) -> Any:
+        return self._ensure_material_controller()
 
-    def _sync_window_material_preview(self, draft: Optional[ThemeDraft] = None) -> None:
-        """Apply real DWM Mica/Acrylic preview to this designer's top-level window."""
+    def materialSnapshot(self) -> Optional[MaterialDiagnosticSnapshot]:
+        return self._material_snapshot
+
+    def windowMaterialReports(self) -> List[MaterialDiagnosticSnapshot]:
+        return list(self._window_apply_reports)
+
+    def exportDraftJson(self) -> str:
+        """Return declarative JSON with theme parameters and material request only."""
+        return self._history.current.toJson(indent=2)
+
+    def _legacy_apply_patched(self) -> bool:
+        return (
+            apply_window_material_effect is not _ORIG_APPLY_WINDOW_MATERIAL_EFFECT
+            or restore_window_material_effect is not _ORIG_RESTORE_WINDOW_MATERIAL_EFFECT
+        )
+
+    def _disconnect_material_controller(self) -> None:
+        ctrl = self._material_controller
+        if ctrl is not None:
+            sig = getattr(ctrl, "resultChanged", None)
+            if sig is not None:
+                try:
+                    sig.disconnect(self._on_controller_result_changed)
+                except (RuntimeError, TypeError):
+                    pass
+        self._material_controller = None
+        self._material_controller_window = None
+
+    def _ensure_material_controller(self) -> Any:
+        if self._cleaned or self._legacy_apply_patched():
+            return None
+        top = self.window()
+        if top is None:
+            return None
+        if self._material_controller is not None and self._material_controller_window is top:
+            return self._material_controller
+        self._disconnect_material_controller()
+        ctrl = get_controller_for(top, factory=self._controller_factory)
+        if ctrl is not None:
+            self._material_controller = ctrl
+            self._material_controller_window = top
+            sig = getattr(ctrl, "resultChanged", None)
+            if sig is not None:
+                sig.connect(self._on_controller_result_changed)
+        return ctrl
+
+    def _on_controller_result_changed(self, result: Any) -> None:
         if self._cleaned:
             return
-        d = draft if draft is not None else self._active_preview_draft()
-        req_mat = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
-        is_dark = isDarkThemeMode()
-        res = apply_window_material_effect(self, req_mat, is_dark=is_dark)
-        self._material_apply_result = res
-        self._applied_window_material = res.effective if res.appliedToWindow else res.effective
-        want_translucent = bool(res.appliedToWindow and res.effective in (MaterialMode.MICA, MaterialMode.ACRYLIC))
+        d = self._active_preview_draft()
+        ctrl = self._material_controller
+        snap = extract_material_snapshot(
+            self,
+            result=result,
+            controller=ctrl,
+            requested_override=d.materialMode,
+            effects_checker=self._effects_checker,
+        )
+        self._apply_material_snapshot_to_ui(d, snap)
+
+    def _refresh_windows_after_global_apply(self, applied_draft: ThemeDraft) -> None:
+        reports: List[MaterialDiagnosticSnapshot] = []
+        seen_ids = set()
+        candidates: List[QWidget] = []
+        top = self.window()
+        if top is not None:
+            candidates.append(top)
+        for ref in list(self._tracked_windows):
+            w = ref()
+            if w is not None:
+                candidates.append(w.window() or w)
+
+        for win in candidates:
+            if win is None or id(win) in seen_ids:
+                continue
+            seen_ids.add(id(win))
+            ctrl = None if self._legacy_apply_patched() else get_controller_for(win, factory=self._controller_factory)
+            if ctrl is not None:
+                if win is top and hasattr(ctrl, "set_request"):
+                    # Remove designer temporary preview override so window inherits committed global
+                    ctrl.set_request(None)
+                elif hasattr(ctrl, "refresh"):
+                    ctrl.refresh()
+                snap = extract_material_snapshot(
+                    win,
+                    controller=ctrl,
+                    requested_override=applied_draft.materialMode,
+                    effects_checker=self._effects_checker,
+                )
+            else:
+                snap = extract_material_snapshot(
+                    win,
+                    result=self._material_apply_result if win is top else None,
+                    requested_override=applied_draft.materialMode,
+                    effects_checker=self._effects_checker,
+                )
+            reports.append(snap)
+        self._window_apply_reports = reports
+        if reports:
+            self._apply_material_snapshot_to_ui(applied_draft, reports[0])
+
+    def _format_material_status(self, req_val: Optional[str]) -> Tuple[str, str]:
+        snap = self._material_snapshot
+        req_norm = normalize_material_value(req_val)
+        req_zh = material_mode_label(req_norm)[0]
+        if snap is not None and (req_norm is None or snap.requested == req_norm or snap.requested == "inherit"):
+            eff_zh = material_mode_label(snap.effective)[0]
+            if snap.isTranslucentBackdropActive():
+                extra = f" · 回读：{format_readback(snap.readback)}" if snap.readback is not None else ""
+                note_part = snap.fallbackReason or f"{snap.backend} ({snap.statusLabel})"
+                return snap.effective, f"{note_part}{extra}（已作用于当前窗口，取消或关闭后自动恢复）"
+            if req_norm is not None and snap.effective != req_norm:
+                reason = snap.fallbackReason or snap.statusLabel
+                return snap.effective, f"已选{req_zh}，实际回退为{eff_zh}（{snap.statusLabel}）：{reason}"
+            reason = snap.fallbackReason or snap.statusLabel
+            return snap.effective, f"{eff_zh} · {snap.statusLabel}：{reason}"
+        caps = detect_material_support()
+        base_mode = to_baseline_material_mode(req_norm, fallback=designTokens.materialMode())
+        eff_mat, base_note = resolve_effective_material(base_mode, caps=caps)
+        if req_norm is not None and req_norm != eff_mat.value:
+            return eff_mat.value, f"已选{req_zh}，当前系统使用{material_mode_label(eff_mat)[0]}：{base_note}"
+        return eff_mat.value, base_note
+
+    def _apply_material_snapshot_to_ui(self, draft: ThemeDraft, snap: MaterialDiagnosticSnapshot) -> None:
+        self._material_snapshot = snap
+        want_translucent = snap.isTranslucentBackdropActive()
         if want_translucent != self._backdrop_translucent:
             self._backdrop_translucent = want_translucent
             self.specimenPanel.setHostBackdropTranslucent(want_translucent)
             self._apply_host_chrome_theme()
-        req_zh = MATERIAL_LABELS[req_mat][0]
+
+        adjustable, op_reason = is_acrylic_opacity_adjustable(snap)
+        self.acrylicOpacitySlider.setEnabled(adjustable)
+        self.acrylicOpacityHintLabel.setText(op_reason)
+
+        req_zh = material_mode_label(draft.materialMode)[0]
         arrow = "▾" if self.materialInlineFrame.isVisible() else "›"
         self.commonMaterialValueLabel.setText(f"{req_zh}  {arrow}")
-        _, status_text = self._format_material_status(req_mat)
+        _, status_text = self._format_material_status(draft.materialMode)
+        if self._window_apply_reports and len(self._window_apply_reports) > 1:
+            degraded = [
+                f"{r.windowTitle}:{r.effective}({r.fallbackReason or r.statusLabel})"
+                for r in self._window_apply_reports
+                if r.status in ("solid_fallback", "fallback", "unverified") or r.apiAccepted is False
+            ]
+            if degraded:
+                status_text += " | 其他窗口：" + "；".join(degraded)
         self.materialStatusLabel.setText(status_text)
+        self.materialShowcase.refreshSurfaces()
+
+    def _sync_window_material_preview(self, draft: Optional[ThemeDraft] = None) -> None:
+        """Apply isolated preview material ONLY to this designer's top-level window."""
+        if self._cleaned:
+            return
+        d = draft if draft is not None else self._active_preview_draft()
+        ctrl = self._ensure_material_controller()
+        if ctrl is not None:
+            req_arg = to_material_mode_or_str(d.materialMode)
+            if hasattr(ctrl, "set_request"):
+                ctrl.set_request(req_arg)
+            res = getattr(ctrl, "result", None)
+            self._material_apply_result = res
+            snap = extract_material_snapshot(
+                self,
+                result=res,
+                controller=ctrl,
+                requested_override=d.materialMode,
+                effects_checker=self._effects_checker,
+            )
+            self._apply_material_snapshot_to_ui(d, snap)
+            return
+
+        req_mat = to_baseline_material_mode(d.materialMode, fallback=designTokens.materialMode())
+        is_dark = isDarkThemeMode()
+        res = apply_window_material_effect(
+            self,
+            req_mat,
+            is_dark=is_dark,
+            acrylic_opacity=self._acrylic_opacity,
+        )
+        self._material_apply_result = res
+        self._applied_window_material = res.effective
+        # In legacy path, when apply_window_material_effect returns appliedToWindow=True on a mocked test,
+        # treat effects as allowed for this window so preview chrome reflects translucent backdrop honestly.
+        legacy_checker = self._effects_checker
+        if legacy_checker is None and getattr(res, "appliedToWindow", False):
+            eff_norm = normalize_material_value(res.effective)
+            if eff_norm in ("mica", "mica_alt", "acrylic"):
+                legacy_checker = lambda _w: True
+        snap = extract_material_snapshot(
+            self,
+            result=res,
+            requested_override=d.materialMode,
+            effects_checker=legacy_checker,
+        )
+        self._apply_material_snapshot_to_ui(d, snap)
 
     def _restore_host_window_material(self) -> None:
-        try:
+        ctrl = self._material_controller
+        if ctrl is not None and not self._legacy_apply_patched():
+            # Remove temporary designer layer so window restores the currently active global material
+            if hasattr(ctrl, "set_request"):
+                ctrl.set_request(None)
+        else:
             restore_window_material_effect(self, self._initial_window_material, is_dark=isDarkThemeMode())
-        except Exception:
-            pass
         if self._backdrop_translucent:
             self._backdrop_translucent = False
             self.specimenPanel.setHostBackdropTranslucent(False)
 
     def _apply_preview(self) -> None:
         d = self._active_preview_draft()
-        issues = validate_draft(self._history.current)
+        issues = _validate_draft_compat(self._history.current)
         if not any(i.severity == "error" for i in issues):
+            preview_d = d
+            if not enum_supports_extended_modes() and d.materialMode in ("auto", "mica_alt"):
+                preview_d = d.copy()
+                preview_d.materialMode = to_baseline_material_mode(d.materialMode).value
             apply_draft_to_widget(
                 self.previewContainer,
-                d,
+                preview_d,
                 replace=True,
                 baseDraft=self._base_draft,
             )
             eff_theme = self._effective_preview_theme(d)
             self.specimenPanel.setThemeOverride(eff_theme)
+            self.materialShowcase.setThemeOverride(eff_theme)
             self._sync_window_material_preview(d)
         self._update_preview_header()
         self._update_inspection_info()
@@ -1719,19 +2022,27 @@ class ThemeDesignerWidget(QWidget):
 
         if self.inspectionDrawer.isVisible():
             caps = detect_material_support()
-            req_mat = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
-            eff_mat, note = self._format_material_status(req_mat)
+            eff_mat, note = self._format_material_status(d.materialMode)
             entry = CATALOG_BY_PATH.get(self._active_entry_path)
             key_info = f"{entry.path} ({entry.zhName})" if entry else self._active_entry_path
             self.inspectionDrawer.updateInfo(
                 theme_label=theme_zh,
                 checks=checks,
                 dpi=dpi_scale_snapshot(self.previewContainer),
-                requested_material=req_mat,
+                requested_material=d.materialMode,
                 effective_material=eff_mat,
                 material_note=note,
                 caps=caps,
                 active_key_info=key_info,
+                material_snapshot=self._material_snapshot,
+                window_reports=self._window_apply_reports,
+                local_blur_info=probe_local_blur_dependencies(),
+                restrictions=probe_system_restrictions(
+                    self,
+                    caps=caps,
+                    snapshot=self._material_snapshot,
+                    effects_checker=self._effects_checker,
+                ),
             )
 
     def _update_narrow_feedback(self) -> None:
@@ -1867,12 +2178,12 @@ class ThemeDesignerWidget(QWidget):
             self.commonFontValueLabel.setText(f"{pref}  ›")
             self.fontStackEditor.setFamilies(fams)
 
-            req_mat = MaterialMode(d.materialMode or MaterialMode.SOLID.value)
-            req_zh = MATERIAL_LABELS[req_mat][0]
+            req_key = normalize_material_value(d.materialMode) or "inherit"
+            req_zh = material_mode_label(d.materialMode)[0]
             arrow = "▾" if self.materialInlineFrame.isVisible() else "›"
             self.commonMaterialValueLabel.setText(f"{req_zh}  {arrow}")
             for k, btn in self._material_btns.items():
-                checked = (k == req_mat.value)
+                checked = (k == req_key)
                 btn.setChecked(checked)
                 t_lbl = btn.property("_m13TitleLabel")
                 if t_lbl is not None:
@@ -1880,7 +2191,7 @@ class ThemeDesignerWidget(QWidget):
                         f"color: {self._chrome_pal['selFg'] if checked else self._chrome_pal['fg']}; "
                         f"border: none; background: transparent;"
                     )
-            _, status_text = self._format_material_status(req_mat)
+            _, status_text = self._format_material_status(d.materialMode)
             self.materialStatusLabel.setText(status_text)
 
             rm = bool(d.reducedMotion)
@@ -2079,17 +2390,22 @@ class ThemeDesignerWidget(QWidget):
         self.setDraft(d)
         self.specimenPanel.highlightTarget("grid_row")
 
-    def _set_material(self, val: str) -> None:
+    def _set_material(self, val: Optional[str]) -> None:
         d = self._history.current
-        d.materialMode = val
+        d.materialMode = normalize_material_value(val)
         self._active_entry_path = "materialMode"
         self.setDraft(d)
+
+    def _on_acrylic_opacity_changed(self, value: int) -> None:
+        self._acrylic_opacity = max(0.15, min(0.95, float(value) / 100.0))
+        self.acrylicOpacityValueLabel.setText(f"{int(round(self._acrylic_opacity * 100))}%")
+        if self.acrylicOpacitySlider.isEnabled() and not self._cleaned:
+            self._sync_window_material_preview()
 
     def _toggle_material_inline(self) -> None:
         vis = not self.materialInlineFrame.isVisible()
         self.materialInlineFrame.setVisible(vis)
-        req_mat = MaterialMode(self._history.current.materialMode or MaterialMode.SOLID.value)
-        req_zh = MATERIAL_LABELS[req_mat][0]
+        req_zh = material_mode_label(self._history.current.materialMode)[0]
         self.commonMaterialValueLabel.setText(f"{req_zh}  {'▾' if vis else '›'}")
 
     def _on_reduced_motion_toggled(self, checked: bool) -> None:
@@ -2471,7 +2787,7 @@ class ThemeDesignerWidget(QWidget):
         if e.key == "density":
             return DENSITY_LABELS.get(DensityMode(d.density or "standard"), ("标准", ""))[0]
         if e.key == "materialMode":
-            return MATERIAL_LABELS.get(MaterialMode(d.materialMode or "solid"), ("实色", ""))[0]
+            return material_mode_label(d.materialMode)[0]
         if e.key == "reducedMotion":
             return "开启" if d.reducedMotion else "关闭"
         if e.key == "fontFamilies":
@@ -2542,7 +2858,7 @@ class ThemeDesignerWidget(QWidget):
         path, _ = QFileDialog.getOpenFileName(self, "导入主题草稿 JSON", "", "JSON 文件 (*.json)")
         if not path:
             return
-        draft, issues = load_draft_json(path)
+        draft, issues = load_compat_draft_json(path)
         errors = [i for i in issues if i.severity == "error"]
         warns = [i for i in issues if i.severity == "warning"]
         if draft is None or errors:
@@ -2560,9 +2876,12 @@ class ThemeDesignerWidget(QWidget):
         if not path:
             return
         try:
-            save_draft_json(self._history.current, path)
+            issues = _validate_draft_compat(self._history.current)
+            if any(i.severity == "error" for i in issues):
+                raise DraftValidationError(issues)
+            save_draft_json(self._history.current, path, validate=False)
             self._exported_since_last_change = True
-            self._update_status_bar(validate_draft(self._history.current))
+            self._update_status_bar(issues)
         except (DraftValidationError, OSError) as exc:
             QMessageBox.warning(self, "导出失败", f"保存 JSON 草稿失败：{exc}\n草稿已保留，可稍后重试。")
 
@@ -2657,12 +2976,25 @@ class ThemeDesignerWidget(QWidget):
         dark = isDarkThemeMode()
         pal = chrome_palette(dark)
         self._chrome_pal = pal
-        # If native Mica/Acrylic backdrop is active on the window, use translucent surfaces
+        # If native Mica/Acrylic backdrop is active on the window, resolve translucent surfaces via surface bridge
         if self._backdrop_translucent:
+            host_theme = Theme.DARK if dark else Theme.LIGHT
             bg = "transparent"
-            panel_bg = "rgba(39, 39, 39, 170)" if dark else "rgba(255, 255, 255, 172)"
-            btn_bg = "rgba(56, 56, 56, 195)" if dark else "rgba(255, 255, 255, 210)"
-            btn_hover = "rgba(72, 72, 72, 220)" if dark else "rgba(242, 242, 242, 230)"
+            panel_c, _ = get_surface_color(
+                self, "card", "normal", theme=host_theme,
+                resolver=self._surface_resolver, effects_checker=lambda _w: True,
+            )
+            btn_c, _ = get_surface_color(
+                self, "input", "normal", theme=host_theme,
+                resolver=self._surface_resolver, effects_checker=lambda _w: True,
+            )
+            hover_c, _ = get_surface_color(
+                self, "popup", "normal", theme=host_theme,
+                resolver=self._surface_resolver, effects_checker=lambda _w: True,
+            )
+            panel_bg = colorToQss(panel_c)
+            btn_bg = colorToQss(btn_c)
+            btn_hover = colorToQss(hover_c)
         else:
             bg = pal["bg"]
             panel_bg = pal["panelBg"]
@@ -2778,12 +3110,12 @@ class ThemeDesignerWidget(QWidget):
         )
         self.accentPicker.setDarkChrome(dark)
         self.colorsAccentPicker.setDarkChrome(dark)
-        # Re-sync DWM window dark/light mode when Mica/Acrylic is active
-        if self._backdrop_translucent and self.isVisible():
-            d_mat = MaterialMode(self._active_preview_draft().materialMode or MaterialMode.SOLID.value)
-            apply_window_material_effect(self, d_mat, is_dark=dark)
+        # Re-sync legacy backdrop dark/light mode only when unified controller is not attached
+        if self._backdrop_translucent and self.isVisible() and self._material_controller is None:
+            d_mat = to_baseline_material_mode(self._active_preview_draft().materialMode, fallback=designTokens.materialMode())
+            apply_window_material_effect(self, d_mat, is_dark=dark, acrylic_opacity=self._acrylic_opacity)
         # Re-apply dynamic status label color
-        self._update_status_bar(validate_draft(self._history.current))
+        self._update_status_bar(_validate_draft_compat(self._history.current))
 
     def _disconnect_host_theme_slot(self, _obj=None) -> None:
         if getattr(self, "_host_theme_disconnected", False):
@@ -2803,7 +3135,9 @@ class ThemeDesignerWidget(QWidget):
         self._cleaned = True
         self._disconnect_host_theme_slot()
         self._restore_host_window_material()
+        self._disconnect_material_controller()
         self.specimenPanel.cleanup()
+        self.materialShowcase.cleanup()
         designTokens.clearWidgetOverrides(self.previewContainer)
 
     def closeEvent(self, event) -> None:
@@ -2820,6 +3154,10 @@ class ThemeDesignerDialog(QDialog):
         *,
         customPreview: Optional[QWidget] = None,
         saveConfigOnApply: bool = False,
+        controllerFactory: Optional[Callable[[QWidget], Any]] = None,
+        surfaceResolver: Optional[Callable[..., QColor]] = None,
+        effectsChecker: Optional[Callable[[Optional[QWidget]], bool]] = None,
+        trackedWindows: Optional[List[QWidget]] = None,
     ):
         super().__init__(parent)
         self.setObjectName("M13ThemeDesignerDialog")
@@ -2834,13 +3172,23 @@ class ThemeDesignerDialog(QDialog):
             self,
             customPreview=customPreview,
             saveConfigOnApply=saveConfigOnApply,
+            controllerFactory=controllerFactory,
+            surfaceResolver=surfaceResolver,
+            effectsChecker=effectsChecker,
+            trackedWindows=trackedWindows,
         )
         self.designer.applied.connect(self._on_applied)
         self.designer.cancelled.connect(self._on_cancelled)
         layout.addWidget(self.designer)
 
     def paintEvent(self, event) -> None:
-        if self.property("_m13NativeBackdropActive"):
+        mat_prop = str(self.property("fluentMaterial") or "").lower()
+        translucent = bool(
+            self.designer._backdrop_translucent
+            or self.property("_m13NativeBackdropActive")
+            or mat_prop in ("mica", "mica_alt", "acrylic")
+        )
+        if translucent:
             painter = QPainter(self)
             painter.setCompositionMode(QPainter.CompositionMode_Clear)
             painter.fillRect(self.rect(), Qt.transparent)

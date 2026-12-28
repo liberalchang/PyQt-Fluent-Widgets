@@ -55,7 +55,8 @@ from ...common.theme_a11y import (
 from ...common.theme_qss_adapter import ThemeQssAdapter, build_design_system_qss
 from ..widgets.scroll_area import ScrollArea
 from ..widgets.scroll_bar import SmoothScrollDelegate
-from .catalog import MATERIAL_LABELS, MOTION_LABELS
+from .catalog import MATERIAL_LABELS, MOTION_LABELS, material_mode_label
+from .material_bridge import get_surface_color
 
 
 def _preview_font(size_px: int, widget: Optional[QWidget], *, bold: bool = False) -> QFont:
@@ -1024,13 +1025,12 @@ class StateSpecimenPanel(ScrollArea):
             f"#M13SpecimenCanvas [m13Highlight=\"true\"] {{ border: 2px solid {accent}; }}",
         ]
         if self._host_backdrop_translucent:
-            is_dark = eff_theme == Theme.DARK
-            surf_rgba = "rgba(38, 38, 38, 178)" if is_dark else "rgba(255, 255, 255, 178)"
-            alt_rgba = "rgba(48, 48, 48, 150)" if is_dark else "rgba(243, 243, 243, 150)"
+            surf_c, _ = get_surface_color(widget, "card", "normal", theme=eff_theme, effects_checker=lambda _w: True)
+            alt_c, _ = get_surface_color(widget, "nav", "normal", theme=eff_theme, effects_checker=lambda _w: True)
             extra_rules.extend([
                 "#M13SpecimenCanvas[m13Role=\"base\"] { background-color: transparent; }",
-                f"#M13SpecimenCanvas [m13Role=\"surface\"] {{ background-color: {surf_rgba}; }}",
-                f"#M13SpecimenCanvas [m13Role=\"alt\"] {{ background-color: {alt_rgba}; }}",
+                f"#M13SpecimenCanvas [m13Role=\"surface\"] {{ background-color: {colorToQss(surf_c)}; }}",
+                f"#M13SpecimenCanvas [m13Role=\"alt\"] {{ background-color: {colorToQss(alt_c)}; }}",
             ])
         if eff_material == MaterialMode.HIGH_CONTRAST:
             extra_rules.extend([
@@ -1083,7 +1083,7 @@ class StateSpecimenPanel(ScrollArea):
         self.dataGrid.setMinimumHeight(hdr_h + row_h * self.dataGrid.rowCount() + 8)
 
         eff, note = resolve_effective_material(widget=self)
-        eff_zh = MATERIAL_LABELS.get(eff, (eff.value, ""))[0]
+        eff_zh = material_mode_label(eff)[0]
         self.materialLabel.setText(f"材质：{eff_zh}")
         self.materialLabel.setToolTip(note)
 

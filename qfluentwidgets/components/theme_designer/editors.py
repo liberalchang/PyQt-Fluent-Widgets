@@ -1,7 +1,7 @@
 # coding:utf-8
 """Reusable inline editors, dialogs, and inspection panels for M13 Theme Designer."""
 
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QFont, QFontDatabase
@@ -53,6 +53,11 @@ from .catalog import (
     MATERIAL_LABELS,
     entry_save_scope_label,
     human_diff_label,
+    material_mode_label,
+)
+from .material_bridge import (
+    MaterialDiagnosticSnapshot,
+    format_readback,
 )
 
 
@@ -900,11 +905,15 @@ class InspectionDrawer(QFrame):
         theme_label: str,
         checks: List[ContrastCheckResult],
         dpi: DpiMetricsSnapshot,
-        requested_material: MaterialMode,
-        effective_material: MaterialMode,
+        requested_material: Any,
+        effective_material: Any,
         material_note: str,
         caps: MaterialCapabilities,
         active_key_info: str = "",
+        material_snapshot: Optional[MaterialDiagnosticSnapshot] = None,
+        window_reports: Optional[List[MaterialDiagnosticSnapshot]] = None,
+        local_blur_info: Optional[Dict[str, Any]] = None,
+        restrictions: Optional[List[str]] = None,
     ) -> None:
         failed = [c for c in checks if not c.passed]
         min_pair = min(checks, key=lambda c: c.ratio) if checks else None
@@ -914,13 +923,36 @@ class InspectionDrawer(QFrame):
             + (f"（{len(failed)} 项提醒）" if failed else "")
             + (f" · {min_text}" if min_text else "")
         )
-        req_zh = MATERIAL_LABELS.get(requested_material, (requested_material.value, ""))[0]
-        eff_zh = MATERIAL_LABELS.get(effective_material, (effective_material.value, ""))[0]
+        req_zh = material_mode_label(requested_material)[0]
+        eff_zh = material_mode_label(effective_material)[0]
         tech_lines = [
             f"材质：已选 {req_zh}，当前使用 {eff_zh} · {material_note}",
+        ]
+        if material_snapshot is not None:
+            acc_txt = (
+                "是" if material_snapshot.apiAccepted is True
+                else ("否" if material_snapshot.apiAccepted is False else "未返回")
+            )
+            tech_lines.append(
+                f"后端：{material_snapshot.backend} · 状态：{material_snapshot.statusLabel}"
+                f" · 接口接受：{acc_txt} · 回读：{format_readback(material_snapshot.readback)}"
+            )
+            if material_snapshot.fallbackReason:
+                tech_lines.append(f"说明/降级原因：{material_snapshot.fallbackReason}")
+        if local_blur_info is not None:
+            tech_lines.append(f"局部模糊：{local_blur_info.get('note', '')}")
+        if restrictions:
+            tech_lines.append("系统限制：" + "；".join(restrictions[:3]))
+        if window_reports:
+            win_parts = []
+            for rep in window_reports:
+                reason = f"（{rep.fallbackReason}）" if rep.fallbackReason else ""
+                win_parts.append(f"{rep.windowTitle}[{rep.windowClass}]={rep.effective}/{rep.statusLabel}{reason}")
+            tech_lines.append("各窗口应用结果：" + " | ".join(win_parts))
+        tech_lines.extend([
             f"平台：{caps.platform} · Build {caps.windowsBuild or 'N/A'} · DPR={dpi.dpr} · DPI={dpi.logicalDpiX:.0f}×{dpi.logicalDpiY:.0f}",
             f"字体度量：{dpi.sampleFontPx}px 行高 {dpi.lineHeightPx}px · 省略示例：{dpi.elidedSample}",
-        ]
+        ])
         if active_key_info:
             tech_lines.append(f"当前键名：{active_key_info}")
         self.techLabel.setText("\n".join(tech_lines))

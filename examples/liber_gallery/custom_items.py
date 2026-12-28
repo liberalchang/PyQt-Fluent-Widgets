@@ -697,6 +697,25 @@ win.resize(820, 520)
 win.show()
 """,
         },
+        {
+            "targetKey": "window-material",
+            "displayName": "窗口与材质验收页",
+            "typeId": "windows",
+            "kind": "composite",
+            "aliases": ["窗口与材质", "材质验收", "Mica", "Mica Alt", "Acrylic", "窗口材质诊断"],
+            "keywords": "window material mica mica_alt acrylic solid high_contrast backdrop dwm diagnostic fluentwindow 窗口 材质 云母 亚克力 实色 诊断 对照",
+            "summary": "窗口与材质验收入口：左侧选择材质请求/窗口类型/深浅/强调色并启动独立 FluentWindow 与普通 QWidget 对照，中心同屏展示导航/表单/表格/图表/弹层，右侧列出后端、回读、系统限制、局部模糊依赖与所选控件表面诊断。",
+            "module": "examples.liber_gallery.pages.window_material_page",
+            "importPath": "from examples.liber_gallery.pages.window_material_page import WindowMaterialPage",
+            "signature": "WindowMaterialPage(parent=None, *, controller_factory=None, surface_resolver=None, effects_checker=None)",
+            "methods": "applyRequestToHostWindow(), clearHostWindowRequest(), applyRequestGlobally(), openStandaloneFluentWindow(), openStandalonePlainWindow(), setDiagnosticMode(bool), refreshDiagnostics()",
+            "signals": "通过统一材质控制器 resultChanged 与 showcase diagnosisChanged 联动",
+            "code": """from examples.liber_gallery.pages.window_material_page import WindowMaterialPage
+
+page = WindowMaterialPage()
+page.show()
+""",
+        },
     ],
     # ---------------- 反馈：state-feedback (custom) ----------------
     "state-feedback": [
