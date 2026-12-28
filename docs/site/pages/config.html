@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QConfig 配置 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="基于 QConfig、ConfigItem、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 设置卡片。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, QConfig 配置, 通用与扩展图标">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/config.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="QConfig 配置 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="基于 QConfig、ConfigItem、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 设置卡片。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/config.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QConfig 配置 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="基于 QConfig、ConfigItem、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 设置卡片。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QConfig 配置 | PySide6-Fluent-Widgets-Liber 文档","description":"基于 QConfig、ConfigItem、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 设置卡片。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/config.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/config">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/config">打开交互式文档（含搜索与目录）</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html" aria-current="page" class="is-active">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
+<li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
+<li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
+<li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
+<li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
+<li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
+<li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
+<li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
+<li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">通用与扩展图标</p>
+      <h1>QConfig 配置</h1>
+      <p>基于 <code>QConfig</code>、<code>ConfigItem</code>、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 <a href="./settings.html">设置卡片</a>。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.common.config</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import QConfig, ConfigItem, OptionsConfigItem, RangeConfigItem, ColorConfigItem, qconfig</code></pre>
+      <section id="config-design" class="seo-section">
+<h2>核心概念与类型</h2>
+<p>一个配置项由 <code>group</code>（分组）、<code>name</code>（键名）、<code>default</code>（默认值）、<code>validator</code>（合法性校验与自动修正）和 <code>serializer</code>（JSON 序列化/反序列化）组成。全局单例 <code>qconfig</code> 已内置 <code>themeMode</code>、<code>themeColor</code>、<code>fontFamilies</code>、<code>windowEffect</code>、<code>windowMaterial</code> 五个框架配置项。</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>用途</th><th>配套校验器 / 序列化器</th></tr></thead><tbody><tr><td><code>ConfigItem</code></td><td>通用字符串、布尔、路径或列表配置项</td><td><code>BoolValidator</code>、<code>FolderValidator</code>、<code>FolderListValidator</code></td></tr><tr><td><code>OptionsConfigItem</code></td><td>枚举或固定候选项配置项</td><td><code>OptionsValidator</code>、<code>EnumSerializer</code></td></tr><tr><td><code>RangeConfigItem</code></td><td>带上下界的数值配置项</td><td><code>RangeValidator(min, max)</code></td></tr><tr><td><code>ColorConfigItem</code></td><td><code>QColor</code> 十六进制颜色配置项</td><td>内置 <code>ColorValidator</code> 与 <code>ColorSerializer</code></td></tr></tbody></table></div>
+</section>
+      <section id="config-usage" class="seo-section">
+<h2>建模、加载与绑定设置卡片</h2>
+<p>继承 <code>QConfig</code> 声明类属性即可定义应用配置。应用启动时调用 <code>qconfig.load(path, cfg)</code> 加载 JSON（不存在或字段缺失时自动回退默认值）；通过 <code>qconfig.get(item)</code> / <code>qconfig.set(item, value, save=True)</code> 读写，并监听 <code>item.valueChanged</code>、<code>qconfig.themeChanged</code> 或 <code>qconfig.appRestartSig</code>。</p>
+<p class="seo-muted">完整 QConfig 建模与持久化示例</p>
+<pre class="seo-code"><code>from enum import Enum
+from qfluentwidgets import (
+    QConfig, ConfigItem, OptionsConfigItem, RangeConfigItem, ColorConfigItem,
+    BoolValidator, OptionsValidator, RangeValidator, EnumSerializer,
+    qconfig, SwitchSettingCard, FluentIcon,
+)
+
+class ExportFormat(Enum):
+    PNG = &quot;png&quot;
+    SVG = &quot;svg&quot;
+
+class AppConfig(QConfig):
+    autoSave = ConfigItem(&quot;General&quot;, &quot;AutoSave&quot;, True, BoolValidator())
+    dpiScale = RangeConfigItem(&quot;Display&quot;, &quot;DpiScale&quot;, 100, RangeValidator(75, 200))
+    exportFormat = OptionsConfigItem(
+        &quot;Export&quot;, &quot;Format&quot;, ExportFormat.PNG,
+        OptionsValidator(ExportFormat), EnumSerializer(ExportFormat),
+        restart=False,
+    )
+    accentColor = ColorConfigItem(&quot;Theme&quot;, &quot;Accent&quot;, &quot;#009faa&quot;)
+
+cfg = AppConfig()
+qconfig.load(&quot;config/app_config.json&quot;, cfg)
+
+# 读取与修改（自动校验并写入 JSON）
+print(&quot;autoSave:&quot;, qconfig.get(cfg.autoSave))
+qconfig.set(cfg.dpiScale, 125)
+
+# 直接绑定到设置卡片
+auto_save_card = SwitchSettingCard(
+    icon=FluentIcon.SAVE,
+    title=&quot;自动保存&quot;,
+    content=&quot;编辑后自动写入本地配置&quot;,
+    configItem=cfg.autoSave,
+)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./theme.html">上一页：主题与样式</a></div>
+        <div><a href="./designer.html">下一页：Qt Designer 提升控件</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

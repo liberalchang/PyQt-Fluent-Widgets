@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>提示、浮出与菜单 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="涵盖悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 提示、浮出与菜单, 反馈与浮层, ToolTipFilter / TeachingTip / Flyout, RoundMenu / CheckableMenu / SystemTrayMenu">
+  <meta name="description" content="涵盖 ToolTip 与悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 提示、浮出与菜单, 反馈与浮层, ToolTipFilter / TeachingTip / Flyout, ToolTip, RoundMenu / CheckableMenu / SystemTrayMenu, CompleterMenu, TextEditMenu">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/flyout-menu.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="提示、浮出与菜单 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="涵盖悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。">
+  <meta property="og:description" content="涵盖 ToolTip 与悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/flyout-menu.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="提示、浮出与菜单 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="涵盖悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"提示、浮出与菜单 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/flyout-menu.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="涵盖 ToolTip 与悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"提示、浮出与菜单 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖 ToolTip 与悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/flyout-menu.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,9 +121,9 @@
     <main class="seo-article">
       <p class="seo-muted">反馈与浮层</p>
       <h1>提示、浮出与菜单</h1>
-      <p>涵盖悬停提示过滤器、带箭头引导气泡（<code>TeachingTip</code>、<code>TeachingTipView</code>、<code>PopupTeachingTip</code>）、轻量浮窗（<code>Flyout</code>、<code>FlyoutView</code>）与圆角菜单家族。</p>
+      <p>涵盖 <code>ToolTip</code> 与悬停提示过滤器、带箭头引导气泡（<code>TeachingTip</code>、<code>TeachingTipView</code>、<code>PopupTeachingTip</code>）、轻量浮窗（<code>Flyout</code>、<code>FlyoutView</code>）与圆角菜单家族。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{tool_tip, teaching_tip, flyout, menu}</code></p>
-      <h2>控件与示例</h2>
+      <h2>提示、浮出与菜单控件</h2>
       <section id="ToolTipFilter" class="seo-widget">
 <h3>ToolTipFilter / TeachingTip / Flyout</h3>
 <p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
@@ -150,6 +156,18 @@ btn.clicked.connect(lambda: Flyout.create(
 window.show()
 sys.exit(app.exec())</code></pre>
 </section>
+      <section id="ToolTip" class="seo-widget">
+<h3>ToolTip</h3>
+<p>Fluent 风格悬浮提示气泡本体（继承 <code>QFrame</code>），可单独创建并在指定目标控件旁定位显示；通常配合 <code>ToolTipFilter</code> 按延迟自动弹出与隐藏。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ToolTip, ToolTipPosition</code></td></tr><tr><th>构造签名</th><td><code>ToolTip(text=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>text()</code>、<code>setText(text)</code>、<code>duration()</code>、<code>setDuration(duration)</code>、<code>adjustPos(widget, position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ToolTip, ToolTipPosition
+
+# window 为父级 QWidget，btn 为目标按钮
+tip = ToolTip(&quot;快捷键：Ctrl+K&quot;, parent=window)
+tip.setDuration(2000)
+tip.adjustPos(btn, ToolTipPosition.TOP)
+tip.show()</code></pre>
+</section>
       <section id="RoundMenu" class="seo-widget">
 <h3>RoundMenu / CheckableMenu / SystemTrayMenu</h3>
 <p>带圆角、阴影与入场动画的菜单，另含 <code>CheckableSystemTrayMenu</code> 与输入框右键菜单 <code>LineEditMenu</code>（<code>DWMMenu</code> 为 Windows 内部基类）。</p>
@@ -165,6 +183,28 @@ sys.exit(app.exec())</code></pre>
 menu = RoundMenu(parent=window)
 menu.addAction(Action(FluentIcon.COPY, &quot;复制&quot;))
 menu.addAction(Action(FluentIcon.PASTE, &quot;粘贴&quot;))</code></pre>
+</section>
+      <h2>子类与基类速查</h2>
+      <section id="CompleterMenu" class="seo-widget">
+<h3>CompleterMenu</h3>
+<p><code>LineEdit</code> 自动补全弹出菜单（继承 <code>RoundMenu</code>），支持绑定 <code>QAbstractItemModel</code> 或字符串列表并响应候选激活。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.widgets.line_edit import CompleterMenu</code></td></tr><tr><th>构造签名</th><td><code>CompleterMenu(lineEdit: LineEdit)</code></td></tr><tr><th>常用方法</th><td><code>setCompletion(model, column=0)</code>、<code>setItems(items)</code>、<code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code>、<code>popup()</code></td></tr><tr><th>常用信号</th><td><code>activated(str)</code>、<code>indexActivated(QModelIndex)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import LineEdit
+from qfluentwidgets.components.widgets.line_edit import CompleterMenu
+
+edit = LineEdit()
+completer = CompleterMenu(edit)
+completer.setItems([&quot;Python&quot;, &quot;PySide6&quot;, &quot;QFluentWidgets&quot;])</code></pre>
+</section>
+      <section id="TextEditMenu" class="seo-widget">
+<h3>TextEditMenu</h3>
+<p>多行文本编辑框 <code>QTextEdit</code> 专用的 Fluent 右键菜单（继承 <code>EditMenu</code>），内置撤销/剪切/复制/粘贴/全选等动作。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.widgets.menu import TextEditMenu</code></td></tr><tr><th>构造签名</th><td><code>TextEditMenu(parent: QTextEdit)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TextEdit
+from qfluentwidgets.components.widgets.menu import TextEditMenu
+
+editor = TextEdit()
+menu = TextEditMenu(editor)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./feedback.html">上一页：消息条与徽标</a></div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下拉框 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 下拉框, 基本输入, ComboBox, EditableComboBox, ModelComboBox">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 下拉框, 基本输入, ComboBox, EditableComboBox, ModelComboBox, ComboBoxMenu">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/combos.html">
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html" aria-current="page" class="is-active">下拉框</a></li>
@@ -162,6 +168,21 @@ from qfluentwidgets import ModelComboBox
 model = QStringListModel([&quot;COM1&quot;, &quot;COM3&quot;, &quot;COM7&quot;])
 combo = ModelComboBox()
 combo.setModel(model)</code></pre>
+</section>
+      <section id="ComboBoxMenu" class="seo-widget">
+<h3>ComboBoxMenu</h3>
+<p>供 <code>ComboBox</code> / <code>EditableComboBox</code> / <code>ModelComboBox</code> 使用的圆角下拉菜单类，继承 <code>RoundMenu</code>。</p>
+<p class="seo-muted">原站组件列表页曾写作 <code>ComboMenu</code>（旧名/笔误）；当前仓库实际类名为 <code>ComboBoxMenu</code>，位于 <code>qfluentwidgets.components.widgets.combo_box</code>。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.widgets.combo_box import ComboBoxMenu</code></td></tr><tr><th>构造签名</th><td><code>ComboBoxMenu(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code>（其余继承 <code>RoundMenu</code>）</td></tr><tr><th>常用信号</th><td>继承 <code>RoundMenu</code> 与 <code>QMenu</code> 信号</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import QPoint
+from qfluentwidgets import Action, FluentIcon
+from qfluentwidgets.components.widgets.combo_box import ComboBoxMenu
+
+# parent 为有效父级 QWidget
+menu = ComboBoxMenu(parent)
+menu.addAction(Action(FluentIcon.ACCEPT, &quot;Light&quot;))
+menu.addAction(Action(FluentIcon.CLOSE, &quot;Dark&quot;))
+# menu.exec(parent.mapToGlobal(QPoint(0, parent.height())))</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./selection.html">上一页：复选框与开关</a></div>

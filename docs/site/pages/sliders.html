@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 滑动条与数值输入, 基本输入, Slider, ClickableSlider, ToolTipSlider, SpinBox / DoubleSpinBox / Compact 系列">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 滑动条与数值输入, 基本输入, Slider, ClickableSlider, ToolTipSlider, SpinBox / DoubleSpinBox / Compact 系列, HollowHandleStyle">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html">
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -184,6 +190,21 @@ n.setRange(1, 200)
 d = DoubleSpinBox()
 d.setDecimals(2)
 compact = CompactSpinBox()</code></pre>
+</section>
+      <section id="HollowHandleStyle" class="seo-widget">
+<h3>HollowHandleStyle</h3>
+<p>继承 <code>QProxyStyle</code> 的中空圆环滑块样式代理，可用于定制原生 <code>QSlider</code> 的轨道与把手绘制（<code>Slider</code> 内部默认使用该样式）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HollowHandleStyle</code></td></tr><tr><th>构造签名</th><td><code>HollowHandleStyle(config: dict = None)</code></td></tr><tr><th>常用方法</th><td><code>subControlRect(cc, opt, sc, widget)</code>、<code>drawComplexControl(cc, opt, painter, widget)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QSlider
+from qfluentwidgets import HollowHandleStyle
+
+slider = QSlider(Qt.Horizontal)
+slider.setStyle(HollowHandleStyle({
+    &quot;groove.height&quot;: 4,
+    &quot;handle.color&quot;: QColor(&quot;#009faa&quot;),
+}))</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./combos.html">上一页：下拉框</a></div>

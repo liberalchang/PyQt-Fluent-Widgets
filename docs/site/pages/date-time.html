@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>日期与时间 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 日期与时间, 日期与弹窗, CalendarPicker / FastCalendarPicker, DatePicker / ZhDatePicker / TimePicker / AMTimePicker">
+  <meta name="description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 日期与时间, 日期与弹窗, CalendarPicker / FastCalendarPicker, DatePicker / ZhDatePicker / TimePicker / AMTimePicker, DatePickerBase, TimePickerBase">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="日期与时间 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器。">
+  <meta property="og:description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="日期与时间 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"日期与时间 | PySide6-Fluent-Widgets-Liber 文档","description":"提供下拉日历选择器以及中英文滚轮式日期/时间选择器。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"日期与时间 | PySide6-Fluent-Widgets-Liber 文档","description":"提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,9 +121,9 @@
     <main class="seo-article">
       <p class="seo-muted">日期与弹窗</p>
       <h1>日期与时间</h1>
-      <p>提供下拉日历选择器以及中英文滚轮式日期/时间选择器。</p>
+      <p>提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 <code>DatePickerBase</code> 与 <code>TimePickerBase</code> 基类速查。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.components.date_time</code></p>
-      <h2>控件与示例</h2>
+      <h2>日期与时间控件</h2>
       <section id="CalendarPicker" class="seo-widget">
 <h3>CalendarPicker / FastCalendarPicker</h3>
 <p>点击弹出月历视图；<code>FastCalendarPicker</code> 优化大跨度年份快速跳转。</p>
@@ -149,6 +155,27 @@ dp = ZhDatePicker()
 dp.setDate(QDate(2026, 12, 23))
 tp = TimePicker()
 tp.setTime(QTime(14, 30))</code></pre>
+</section>
+      <h2>子类与基类速查</h2>
+      <section id="DatePickerBase" class="seo-widget">
+<h3>DatePickerBase</h3>
+<p><code>DatePicker</code> 与 <code>ZhDatePicker</code> 的公共基类（继承 <code>PickerBase</code>），封装日期读写与年/月/日列格式化器（<code>PickerColumnFormatter</code>）接口。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DatePickerBase</code></td></tr><tr><th>构造签名</th><td><code>DatePickerBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>getDate()</code>、<code>setDate(date: QDate)</code>、<code>setYearFormatter(formatter)</code>、<code>setMonthFormatter(formatter)</code>、<code>setDayFormatter(formatter)</code>、<code>yearFormatter()</code>、<code>monthFormatter()</code>、<code>dayFormatter()</code></td></tr><tr><th>常用信号</th><td><code>dateChanged(QDate)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DatePickerBase
+
+class CustomDatePicker(DatePickerBase):
+    def __init__(self, parent=None):
+        super().__init__(parent)</code></pre>
+</section>
+      <section id="TimePickerBase" class="seo-widget">
+<h3>TimePickerBase</h3>
+<p><code>TimePicker</code> 与 <code>AMTimePicker</code> 的公共基类（继承 <code>PickerBase</code>），管理 <code>QTime</code> 读写及秒列显示开关。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.date_time.time_picker import TimePickerBase</code></td></tr><tr><th>构造签名</th><td><code>TimePickerBase(parent=None, showSeconds=False)</code></td></tr><tr><th>常用方法</th><td><code>getTime()</code>、<code>setTime(time: QTime)</code>、<code>isSecondVisible()</code>、<code>setSecondVisible(isVisible)</code></td></tr><tr><th>常用信号</th><td><code>timeChanged(QTime)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.date_time.time_picker import TimePickerBase
+
+class CustomTimePicker(TimePickerBase):
+    def __init__(self, parent=None):
+        super().__init__(parent, showSeconds=True)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./tabs-scroll.html">上一页：标签页、翻页与滚动</a></div>

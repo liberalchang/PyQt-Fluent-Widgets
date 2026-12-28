@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>主题、配置与路由 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。">
+  <meta name="description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。">
   <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 主题、配置与路由, 通用与扩展图标, setTheme / setThemeColor / qconfig / FluentTranslator">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="主题、配置与路由 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。">
+  <meta property="og:description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/common-utils.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="主题、配置与路由 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"主题、配置与路由 | PySide6-Fluent-Widgets-Liber 文档","description":"提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/common-utils.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"主题、配置与路由 | PySide6-Fluent-Widgets-Liber 文档","description":"提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/common-utils.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,7 +121,7 @@
     <main class="seo-article">
       <p class="seo-muted">通用与扩展图标</p>
       <h1>主题、配置与路由</h1>
-      <p>提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。</p>
+      <p>提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 <a href="./icon.html">图标指南</a>、<a href="./theme.html">主题与样式</a>、<a href="./config.html">QConfig 配置</a> 与 <a href="./i18n.html">国际化与翻译</a>。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.common</code></p>
       <h2>控件与示例</h2>
       <section id="ThemeAndConfig" class="seo-widget">

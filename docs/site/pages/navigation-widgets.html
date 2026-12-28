@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>导航组件 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 导航组件, 窗口与导航, NavigationInterface / NavigationBar / NavigationPanel, Pivot / SegmentedWidget, BreadcrumbBar">
+  <meta name="description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 导航组件, 窗口与导航, NavigationInterface / NavigationBar / NavigationPanel, NavigationAvatarWidget, NavigationTreeWidget, Pivot / SegmentedWidget, BreadcrumbBar, NavigationWidget, NavigationPushButton, NavigationToolButton, NavigationBarPushButton, NavigationSeparator, BreadcrumbWidget, BreadcrumbItem, PivotItem, SegmentedItem">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="导航组件 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。">
+  <meta property="og:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="导航组件 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航组件 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）以及页内 Pivot、SegmentedWidget 与 BreadcrumbBar。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航组件 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,9 +121,9 @@
     <main class="seo-article">
       <p class="seo-muted">窗口与导航</p>
       <h1>导航组件</h1>
-      <p>涵盖侧边导航核心（<code>NavigationInterface</code>、<code>NavigationBar</code>、<code>NavigationPanel</code>）以及页内 <code>Pivot</code>、<code>SegmentedWidget</code> 与 <code>BreadcrumbBar</code>。</p>
+      <p>涵盖侧边导航核心（<code>NavigationInterface</code>、<code>NavigationBar</code>、<code>NavigationPanel</code>）、头像与树状导航项、页内 <code>Pivot</code>、<code>SegmentedWidget</code> 与 <code>BreadcrumbBar</code>，并在文末附带子类与基类速查。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.components.navigation</code></p>
-      <h2>控件与示例</h2>
+      <h2>核心导航组件</h2>
       <section id="NavigationInterface" class="seo-widget">
 <h3>NavigationInterface / NavigationBar / NavigationPanel</h3>
 <p><code>NavigationInterface</code> 与 <code>NavigationPanel</code> 是 <code>FluentWindow</code> 内部使用的可展开侧栏导航组件；<code>NavigationBar</code> 为 Store 风格紧凑竖向图标导航栏。</p>
@@ -136,6 +142,31 @@ bar.setCurrentItem(&quot;home&quot;)
 
 nav = NavigationInterface(showMenuButton=True, showReturnButton=True)
 nav.addItem(&quot;overview&quot;, FluentIcon.HOME, &quot;Overview&quot;)</code></pre>
+</section>
+      <section id="NavigationAvatarWidget" class="seo-widget">
+<h3>NavigationAvatarWidget</h3>
+<p>侧边导航栏头像组件（继承 <code>NavigationWidget</code>），常放置在导航栏底部用于展示当前用户头像与名称并响应点击打开账户菜单或个人页。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationAvatarWidget, NavigationItemPosition</code></td></tr><tr><th>构造签名</th><td><code>NavigationAvatarWidget(name: str, avatar: str | QPixmap | QImage = None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setName(name)</code>、<code>setAvatar(avatar)</code></td></tr><tr><th>常用信号</th><td>继承 <code>NavigationWidget.clicked(bool)</code>、<code>selectedChanged(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationInterface, NavigationAvatarWidget, NavigationItemPosition
+
+nav = NavigationInterface()
+nav.addWidget(
+    routeKey=&quot;avatar&quot;,
+    widget=NavigationAvatarWidget(&quot;Liber&quot;, &quot;:/qfluentwidgets/images/logo.png&quot;),
+    onClick=lambda: print(&quot;open profile&quot;),
+    position=NavigationItemPosition.BOTTOM,
+)</code></pre>
+</section>
+      <section id="NavigationTreeWidget" class="seo-widget">
+<h3>NavigationTreeWidget</h3>
+<p>支持多级折叠展开的侧边导航树状节点（继承 <code>NavigationTreeWidgetBase</code>），可嵌套子节点并记忆展开状态。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationTreeWidget, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationTreeWidget(icon, text: str, isSelectable: bool, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addChild(child)</code>、<code>insertChild(index, child)</code>、<code>removeChild(child)</code>、<code>childItems()</code>、<code>setExpanded(isExpanded, ani=False)</code>、<code>isRoot()</code>、<code>isLeaf()</code>、<code>setRememberExpandState(remember)</code></td></tr><tr><th>常用信号</th><td><code>expanded()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationTreeWidget, FluentIcon
+
+root = NavigationTreeWidget(FluentIcon.FOLDER, &quot;组件库&quot;, isSelectable=False)
+child = NavigationTreeWidget(FluentIcon.DOCUMENT, &quot;按钮文档&quot;, isSelectable=True)
+root.addChild(child)
+root.setExpanded(True)</code></pre>
 </section>
       <section id="Pivot" class="seo-widget">
 <h3>Pivot / SegmentedWidget</h3>
@@ -173,6 +204,86 @@ bc = BreadcrumbBar()
 bc.addItem(&quot;root&quot;, &quot;工作区&quot;)
 bc.addItem(&quot;docs&quot;, &quot;文档&quot;)
 bc.currentItemChanged.connect(lambda key: print(&quot;jump:&quot;, key))</code></pre>
+</section>
+      <h2>子类与基类速查</h2>
+      <section id="NavigationWidget" class="seo-widget">
+<h3>NavigationWidget</h3>
+<p>所有侧边导航项的抽象基类（继承 <code>QWidget</code>），定义折叠态、选中态、文本颜色与指示条颜色协议，自定义导航项时继承此类。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationWidget</code></td></tr><tr><th>构造签名</th><td><code>NavigationWidget(isSelectable: bool, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>click()</code>、<code>setCompacted(isCompacted)</code>、<code>setSelected(isSelected)</code>、<code>setTextColor(light, dark)</code>、<code>setLightTextColor(color)</code>、<code>setDarkTextColor(color)</code>、<code>setIndicatorColor(light, dark)</code>、<code>indicatorRect()</code></td></tr><tr><th>常用信号</th><td><code>clicked(bool)</code>、<code>selectedChanged(bool)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationWidget
+
+class CustomNavItem(NavigationWidget):
+    def __init__(self, parent=None):
+        super().__init__(isSelectable=True, parent=parent)
+        self.setFixedHeight(40)</code></pre>
+</section>
+      <section id="NavigationPushButton" class="seo-widget">
+<h3>NavigationPushButton</h3>
+<p>标准侧边导航按钮（继承 <code>NavigationWidget</code>），用于 <code>NavigationInterface</code> / <code>NavigationPanel</code> 显示图标与文本。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationPushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationPushButton(icon, text: str, isSelectable: bool, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>text()</code>、<code>setText(text)</code>、<code>icon()</code>、<code>setIcon(icon)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationPushButton, FluentIcon
+
+item = NavigationPushButton(FluentIcon.HOME, &quot;首页&quot;, isSelectable=True)</code></pre>
+</section>
+      <section id="NavigationToolButton" class="seo-widget">
+<h3>NavigationToolButton</h3>
+<p>侧边导航栏紧凑图标工具按钮（继承 <code>NavigationPushButton</code>），用于顶部菜单按钮、返回按钮等纯图标操作。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationToolButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationToolButton(icon, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCompacted(isCompacted)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationToolButton, FluentIcon
+
+btn = NavigationToolButton(FluentIcon.MENU)</code></pre>
+</section>
+      <section id="NavigationBarPushButton" class="seo-widget">
+<h3>NavigationBarPushButton</h3>
+<p><code>NavigationBar</code> 内部使用的竖向图标+文字导航按钮（继承 <code>NavigationPushButton</code>），支持单独指定选中态图标与颜色。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationBarPushButton, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>NavigationBarPushButton(icon, text: str, isSelectable: bool, selectedIcon=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>selectedIcon()</code>、<code>setSelectedIcon(icon)</code>、<code>setSelectedColor(light, dark)</code>、<code>setSelectedTextVisible(isVisible)</code>、<code>indicatorRect()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationBarPushButton, FluentIcon
+
+btn = NavigationBarPushButton(FluentIcon.HOME, &quot;首页&quot;, isSelectable=True, selectedIcon=FluentIcon.HOME_FILL)</code></pre>
+</section>
+      <section id="NavigationSeparator" class="seo-widget">
+<h3>NavigationSeparator</h3>
+<p>侧边导航栏水平分隔线（继承 <code>NavigationWidget</code>），用于区分导航分组。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import NavigationSeparator</code></td></tr><tr><th>构造签名</th><td><code>NavigationSeparator(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCompacted(isCompacted)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import NavigationSeparator
+
+sep = NavigationSeparator()</code></pre>
+</section>
+      <section id="BreadcrumbWidget" class="seo-widget">
+<h3>BreadcrumbWidget</h3>
+<p>面包屑按钮与省略按钮的共同基类（继承 <code>QWidget</code>），仅暴露 <code>clicked</code> 信号。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbWidget</code></td></tr><tr><th>构造签名</th><td><code>BreadcrumbWidget(parent=None)</code></td></tr><tr><th>常用信号</th><td><code>clicked()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbWidget
+
+class CustomCrumb(BreadcrumbWidget):
+    pass</code></pre>
+</section>
+      <section id="BreadcrumbItem" class="seo-widget">
+<h3>BreadcrumbItem</h3>
+<p><code>BreadcrumbBar</code> 的单个路径节点（继承 <code>BreadcrumbWidget</code>），管理 <code>routeKey</code>、文本、根节点与选中态。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import BreadcrumbItem</code></td></tr><tr><th>构造签名</th><td><code>BreadcrumbItem(routeKey: str, text: str, index: int, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText(text)</code>、<code>isRoot()</code>、<code>setSelected(isSelected)</code>、<code>setFont(font)</code>、<code>setSpacing(spacing)</code></td></tr><tr><th>常用信号</th><td>继承 <code>BreadcrumbWidget.clicked()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import BreadcrumbItem
+
+item = BreadcrumbItem(&quot;docs&quot;, &quot;文档&quot;, index=0)</code></pre>
+</section>
+      <section id="PivotItem" class="seo-widget">
+<h3>PivotItem</h3>
+<p><code>Pivot</code> 导航栏中的单项标签按钮（继承 <code>PushButton</code>），支持 <code>isSelected</code> 状态切换与 <code>itemClicked</code> 信号。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PivotItem</code></td></tr><tr><th>构造签名</th><td><code>PivotItem(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setSelected(isSelected)</code></td></tr><tr><th>常用信号</th><td><code>itemClicked(PivotItem)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PivotItem
+
+item = PivotItem()
+item.setText(&quot;概览&quot;)
+item.setSelected(True)</code></pre>
+</section>
+      <section id="SegmentedItem" class="seo-widget">
+<h3>SegmentedItem</h3>
+<p><code>SegmentedWidget</code> 的胶囊分段项（继承 <code>PivotItem</code>），复用 <code>setSelected()</code> 与 <code>itemClicked</code> 信号并采用分段样式。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SegmentedItem</code></td></tr><tr><th>构造签名</th><td><code>SegmentedItem(parent=None)</code></td></tr><tr><th>常用方法</th><td>继承 <code>PivotItem.setSelected(isSelected)</code></td></tr><tr><th>常用信号</th><td>继承 <code>PivotItem.itemClicked(PivotItem)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import SegmentedItem
+
+item = SegmentedItem()
+item.setText(&quot;按天&quot;)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./windows.html">上一页：Fluent 窗口</a></div>

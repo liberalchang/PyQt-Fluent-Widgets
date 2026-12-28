@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 亚克力与多媒体, 设置、材质与媒体, AcrylicMenu / AcrylicLineEdit / AcrylicComboBox / AcrylicLabel, MediaPlayer / StandardMediaPlayBar / SimpleMediaPlayBar / VideoWidget">
+  <meta name="description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 亚克力与多媒体, 设置、材质与媒体, AcrylicMenu / AcrylicLineEdit / AcrylicComboBox / AcrylicLabel, AcrylicBrush, AcrylicWidget, MediaPlayer / StandardMediaPlayBar / SimpleMediaPlayBar / VideoWidget, AcrylicCheckableMenu, AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu, AcrylicCompleterMenu, AcrylicLineEditMenu, MediaPlayerBase, MediaPlayBarBase, MediaPlayBarButton, VolumeView, GraphicsVideoItem">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。">
+  <meta property="og:description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档","description":"这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档","description":"这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,9 +121,9 @@
     <main class="seo-article">
       <p class="seo-muted">设置、材质与媒体</p>
       <h1>亚克力与多媒体</h1>
-      <p>这两个子包默认不在顶层 <code>qfluentwidgets</code> 自动导出，请显式从子包导入。</p>
+      <p>这两个子包默认不在顶层 <code>qfluentwidgets</code> 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.components.material / qfluentwidgets.multimedia</code></p>
-      <h2>控件与示例</h2>
+      <h2>核心亚克力与多媒体组件</h2>
       <section id="Acrylic" class="seo-widget">
 <h3>AcrylicMenu / AcrylicLineEdit / AcrylicComboBox / AcrylicLabel</h3>
 <p><code>components.material</code> 提供 <code>AcrylicMenu</code>、<code>AcrylicLineEdit</code>、<code>AcrylicSearchLineEdit</code>、<code>AcrylicComboBox</code>、<code>AcrylicEditableComboBox</code>、<code>AcrylicFlyout</code>、<code>AcrylicToolTip</code> 等。<code>AcrylicLabel</code> 位于 <code>qfluentwidgets.components.widgets.acrylic_label</code>，依赖 <code>scipy</code>/<code>pillow</code>/<code>colorthief</code>。</p>
@@ -134,6 +140,41 @@ from qfluentwidgets import Action, FluentIcon
 menu = AcrylicMenu(parent=window)
 menu.addAction(Action(FluentIcon.SYNC, &quot;刷新&quot;))</code></pre>
 </section>
+      <section id="AcrylicBrush" class="seo-widget">
+<h3>AcrylicBrush</h3>
+<p>亚克力效果核心画刷（支持 DPR 裁剪、异步模糊与有界缓存），可在任意 <code>QWidget.paintEvent()</code> 中抓取背景并绘制半透明毛玻璃纹理与噪点叠加。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush</code></td></tr><tr><th>构造签名</th><td><code>AcrylicBrush(device: QWidget, blurRadius: int, tintColor=QColor(242, 242, 242, 150), luminosityColor=QColor(255, 255, 255, 10), noiseOpacity=0.03)</code></td></tr><tr><th>常用方法</th><td><code>setBlurRadius(radius)</code>、<code>setTintColor(color)</code>、<code>setLuminosityColor(color)</code>、<code>setClipPath(path)</code>、<code>setImage(image)</code>、<code>grabImage(rect, host=None, asyncBlur=True)</code>、<code>paint(painter=None)</code>、<code>isAvailable()</code>、<code>invalidateCache()</code>、<code>dispose()</code>、<code>waitForBlur(timeoutMs=2000)</code></td></tr></tbody></table></div>
+<ul><li>也可通过 <code>from qfluentwidgets.components.material import AcrylicBrush</code> 导入同一实现。</li><li>当模糊依赖不可用或材质策略禁用弹窗特效时会自动降级为纯色表面，避免绘制崩溃。</li></ul>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor, QPainter
+from PySide6.QtWidgets import QWidget
+from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush
+
+class FrostedPanel(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.brush = AcrylicBrush(
+            self, blurRadius=25, tintColor=QColor(255, 255, 255, 160)
+        )
+
+    def paintEvent(self, e):
+        painter = QPainter(self)
+        self.brush.paint(painter)
+        super().paintEvent(e)</code></pre>
+</section>
+      <section id="AcrylicWidget" class="seo-widget">
+<h3>AcrylicWidget</h3>
+<p>亚克力混入基类，内置 <code>self.acrylicBrush = AcrylicBrush(self, 30)</code> 并在 <code>paintEvent</code> 中自动适配亮/暗主题与弹窗材质策略。重写 <code>acrylicClipPath()</code> 可定制圆角裁剪区域。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicWidget</code></td></tr><tr><th>构造签名</th><td><code>AcrylicWidget(*args, **kwargs)</code></td></tr><tr><th>常用方法</th><td><code>acrylicClipPath() -&gt; QPainterPath</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QPainterPath
+from PySide6.QtWidgets import QWidget
+from qfluentwidgets.components.material import AcrylicWidget
+
+class AcrylicCard(AcrylicWidget, QWidget):
+    def acrylicClipPath(self):
+        path = QPainterPath()
+        path.addRoundedRect(self.rect(), 8, 8)
+        return path</code></pre>
+</section>
       <section id="Multimedia" class="seo-widget">
 <h3>MediaPlayer / StandardMediaPlayBar / SimpleMediaPlayBar / VideoWidget</h3>
 <p>基于 <code>QtMultimedia</code> 的音频与视频播放组件。</p>
@@ -148,6 +189,104 @@ menu.addAction(Action(FluentIcon.SYNC, &quot;刷新&quot;))</code></pre>
 video = VideoWidget()
 bar_std = StandardMediaPlayBar()
 bar_simple = SimpleMediaPlayBar()</code></pre>
+</section>
+      <h2>子类与基类速查</h2>
+      <section id="AcrylicCheckableMenu" class="seo-widget">
+<h3>AcrylicCheckableMenu</h3>
+<p>亚克力可选中菜单（多继承 <code>AcrylicMenuBase</code> 与 <code>CheckableMenu</code>），支持勾选或单选指示器。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicCheckableMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicCheckableMenu(title=&#39;&#39;, parent=None, indicatorType=MenuIndicatorType.CHECK)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import Action, MenuIndicatorType
+from qfluentwidgets.components.material import AcrylicCheckableMenu
+
+menu = AcrylicCheckableMenu(indicatorType=MenuIndicatorType.CHECK)
+act = Action(&quot;启用自动保存&quot;, checkable=True)
+menu.addAction(act)</code></pre>
+</section>
+      <section id="AcrylicSystemTrayMenu" class="seo-widget">
+<h3>AcrylicSystemTrayMenu</h3>
+<p>面向系统托盘的亚克力圆角菜单（继承 <code>AcrylicMenu</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicSystemTrayMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicSystemTrayMenu(title=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td>继承 <code>AcrylicMenu</code> 与 <code>RoundMenu</code> 方法</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import Action
+from qfluentwidgets.components.material import AcrylicSystemTrayMenu
+
+tray_menu = AcrylicSystemTrayMenu()
+tray_menu.addAction(Action(&quot;显示主窗口&quot;))</code></pre>
+</section>
+      <section id="AcrylicCheckableSystemTrayMenu" class="seo-widget">
+<h3>AcrylicCheckableSystemTrayMenu</h3>
+<p>支持选中态指示的系统托盘亚克力菜单（继承 <code>AcrylicCheckableMenu</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicCheckableSystemTrayMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicCheckableSystemTrayMenu(title=&#39;&#39;, parent=None, indicatorType=MenuIndicatorType.CHECK)</code></td></tr><tr><th>常用方法</th><td>继承 <code>AcrylicCheckableMenu</code> 方法</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import Action
+from qfluentwidgets.components.material import AcrylicCheckableSystemTrayMenu
+
+menu = AcrylicCheckableSystemTrayMenu()
+menu.addAction(Action(&quot;静音&quot;, checkable=True))</code></pre>
+</section>
+      <section id="AcrylicCompleterMenu" class="seo-widget">
+<h3>AcrylicCompleterMenu</h3>
+<p>用于 <code>AcrylicLineEdit</code> 的亚克力自动补全菜单（多继承 <code>AcrylicMenuBase</code> 与 <code>CompleterMenu</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material.acrylic_menu import AcrylicCompleterMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicCompleterMenu(lineEdit: LineEdit)</code></td></tr><tr><th>常用方法</th><td><code>setItems(items)</code>、<code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.material import AcrylicLineEdit
+from qfluentwidgets.components.material.acrylic_menu import AcrylicCompleterMenu
+
+edit = AcrylicLineEdit()
+completer = AcrylicCompleterMenu(edit)
+completer.setItems([&quot;Mica&quot;, &quot;Acrylic&quot;, &quot;Solid&quot;])</code></pre>
+</section>
+      <section id="AcrylicLineEditMenu" class="seo-widget">
+<h3>AcrylicLineEditMenu</h3>
+<p>单行输入框的亚克力右键菜单（多继承 <code>AcrylicMenuBase</code> 与 <code>LineEditMenu</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicLineEditMenu</code></td></tr><tr><th>构造签名</th><td><code>AcrylicLineEditMenu(parent: QLineEdit)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.material import AcrylicLineEdit, AcrylicLineEditMenu
+
+edit = AcrylicLineEdit()
+menu = AcrylicLineEditMenu(edit)</code></pre>
+</section>
+      <section id="MediaPlayerBase" class="seo-widget">
+<h3>MediaPlayerBase</h3>
+<p>媒体播放器抽象基类（继承 <code>QObject</code>），统一封装播放状态、进度、倍速、音量与视频输出信号与方法。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.multimedia import MediaPlayerBase</code></td></tr><tr><th>构造签名</th><td><code>MediaPlayerBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>play()</code>、<code>pause()</code>、<code>stop()</code>、<code>isPlaying()</code>、<code>setSource(url)</code>、<code>setPosition(pos)</code>、<code>setVolume(volume)</code>、<code>setMuted(isMuted)</code>、<code>setPlaybackRate(rate)</code>、<code>setVideoOutput(output)</code></td></tr><tr><th>常用信号</th><td><code>mediaStatusChanged</code>、<code>playbackRateChanged</code>、<code>positionChanged</code>、<code>durationChanged</code>、<code>sourceChanged</code>、<code>volumeChanged</code>、<code>mutedChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.multimedia import MediaPlayerBase
+
+class CustomPlayer(MediaPlayerBase):
+    pass</code></pre>
+</section>
+      <section id="MediaPlayBarBase" class="seo-widget">
+<h3>MediaPlayBarBase</h3>
+<p>媒体播放控制栏基类（继承 <code>QWidget</code>），<code>SimpleMediaPlayBar</code> 与 <code>StandardMediaPlayBar</code> 均继承此类并绑定 <code>MediaPlayerBase</code>。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.multimedia.media_play_bar import MediaPlayBarBase</code></td></tr><tr><th>构造签名</th><td><code>MediaPlayBarBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setMediaPlayer(player)</code>、<code>fadeIn()</code>、<code>fadeOut()</code>、<code>play()</code>、<code>pause()</code>、<code>stop()</code>、<code>togglePlayState()</code>、<code>setVolume(volume)</code>、<code>setPosition(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.multimedia.media_play_bar import MediaPlayBarBase
+
+class CustomPlayBar(MediaPlayBarBase):
+    def __init__(self, parent=None):
+        super().__init__(parent)</code></pre>
+</section>
+      <section id="MediaPlayBarButton" class="seo-widget">
+<h3>MediaPlayBarButton</h3>
+<p>播放栏内使用的透明工具按钮（继承 <code>TransparentToolButton</code>），统一播放/暂停/音量等图标按钮外观。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.multimedia import MediaPlayBarButton</code></td></tr><tr><th>构造签名</th><td><code>MediaPlayBarButton(parent=None)</code></td></tr><tr><th>常用方法</th><td>继承 <code>TransparentToolButton</code> 方法</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FluentIcon
+from qfluentwidgets.multimedia import MediaPlayBarButton
+
+btn = MediaPlayBarButton()
+btn.setIcon(FluentIcon.PLAY)</code></pre>
+</section>
+      <section id="VolumeView" class="seo-widget">
+<h3>VolumeView</h3>
+<p>音量调节弹出视图（继承 <code>FlyoutViewBase</code>），内置静音按钮与音量滑动条，配合播放栏 <code>Flyout</code> 使用。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.multimedia.media_play_bar import VolumeView</code></td></tr><tr><th>构造签名</th><td><code>VolumeView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setMuted(isMute)</code>、<code>setVolume(volume)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.multimedia.media_play_bar import VolumeView
+
+vol = VolumeView()
+vol.setVolume(60)</code></pre>
+</section>
+      <section id="GraphicsVideoItem" class="seo-widget">
+<h3>GraphicsVideoItem</h3>
+<p><code>VideoWidget</code> 内部使用的视频图元（继承 <code>QGraphicsVideoItem</code>），重写 <code>paint()</code> 以配合流畅圆角与渲染控制。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.multimedia.video_widget import GraphicsVideoItem</code></td></tr><tr><th>构造签名</th><td><code>GraphicsVideoItem(*args, **kwargs)</code></td></tr><tr><th>常用方法</th><td><code>paint(painter, option, widget)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.multimedia.video_widget import GraphicsVideoItem
+
+item = GraphicsVideoItem()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./settings.html">上一页：设置卡片</a></div>

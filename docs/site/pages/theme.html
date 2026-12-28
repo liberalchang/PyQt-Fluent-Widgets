@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主题与样式 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 主题与样式, 通用与扩展图标">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/theme.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="主题与样式 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/theme.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="主题与样式 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"主题与样式 | PySide6-Fluent-Widgets-Liber 文档","description":"系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/theme.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/theme">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/theme">打开交互式文档（含搜索与目录）</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html" aria-current="page" class="is-active">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
+<li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
+<li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
+<li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
+<li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
+<li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
+<li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
+<li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
+<li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">通用与扩展图标</p>
+      <h1>主题与样式</h1>
+      <p>系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 <a href="./common-utils.html">主题、配置与路由</a>。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.common.{style_sheet, theme_listener, font, design_tokens}</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import setTheme, setThemeColor, Theme, SystemThemeListener, setCustomStyleSheet</code></pre>
+      <section id="switch-theme" class="seo-section">
+<h2>切换主题与主题色</h2>
+<p>通过 <code>setTheme(Theme.LIGHT | Theme.DARK | Theme.AUTO, save=False, lazy=False)</code> 与 <code>toggleTheme()</code> 切换全局明暗模式；通过 <code>setThemeColor(color, save=False, lazy=False)</code> 更改强调色，控件会自动重绘并刷新 QSS。</p>
+<p>当主题切换时，仓库内置的 <code>qconfig.themeChanged</code> 钩子会自动通过 <code>applyNativeWindowFrameTheme</code> 同步 Windows 原生标题栏暗色外观。</p>
+<p class="seo-muted">主题与强调色切换示例</p>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from qfluentwidgets import (
+    Theme, setTheme, toggleTheme, setThemeColor,
+    isDarkTheme, isDarkThemeMode, themeColor,
+)
+
+setTheme(Theme.DARK)            # 立即切换至暗色主题
+setThemeColor(QColor(&quot;#009faa&quot;))  # 也可以传 &quot;#009faa&quot;
+toggleTheme()                   # 在亮/暗之间切换
+print(&quot;dark?&quot;, isDarkTheme(), &quot;mode dark?&quot;, isDarkThemeMode(), &quot;accent:&quot;, themeColor().name())</code></pre>
+</section>
+      <section id="follow-system" class="seo-section">
+<h2>跟随系统主题（SystemThemeListener）</h2>
+<p>使用 <code>setTheme(Theme.AUTO)</code> 可在启动时匹配操作系统明暗偏好；若需要在应用运行期间实时响应系统主题切换，请启动 <code>SystemThemeListener</code> 后台监听线程，并在窗口关闭时调用 <code>terminate()</code>。</p>
+<p class="seo-muted">监听系统深浅色变化</p>
+<pre class="seo-code"><code>from qfluentwidgets import FluentWindow, SystemThemeListener, Theme, setTheme
+
+class MainWindow(FluentWindow):
+    def __init__(self):
+        super().__init__()
+        setTheme(Theme.AUTO)
+        self.themeListener = SystemThemeListener(self)
+        self.themeListener.start()
+
+    def closeEvent(self, e):
+        self.themeListener.terminate()
+        self.themeListener.deleteLater()
+        super().closeEvent(e)</code></pre>
+</section>
+      <section id="custom-qss" class="seo-section">
+<h2>自定义样式表与动态刷新</h2>
+<p>直接调用 <code>widget.setStyleSheet(...)</code> 会覆盖控件内置的 Fluent QSS。推荐使用 <code>setCustomStyleSheet(widget, lightQss, darkQss)</code>、<code>CustomStyleSheet(widget)</code> 或 <code>StyleSheetFile(path)</code> / <code>FluentStyleSheet</code>，让自定义样式与主题切换自动叠加。</p>
+<p>性能与调试接口：<code>qfluentwidgets.common.style_sheet</code> 提供 <code>batchStyleSheetUpdates()</code> 批量合并刷新，以及 <code>setStyleSheetDevMode(True)</code> 方便开发期直接读取包内 <code>_rc/qss/</code> 源文件。</p>
+<p class="seo-muted">为控件叠加亮/暗自定义 QSS</p>
+<pre class="seo-code"><code>from qfluentwidgets import PushButton, setCustomStyleSheet, StyleSheetFile
+from qfluentwidgets.common.style_sheet import addStyleSheet
+
+btn = PushButton(&quot;自定义圆角&quot;)
+setCustomStyleSheet(
+    btn,
+    &quot;PushButton { border-radius: 10px; background: #e6f7f8; }&quot;,
+    &quot;PushButton { border-radius: 10px; background: #163338; }&quot;,
+)
+
+# 也可追加自定义 .qss 文件（随主题切换保留）
+# addStyleSheet(btn, StyleSheetFile(&quot;styles/custom.qss&quot;))</code></pre>
+</section>
+      <section id="font-and-designer" class="seo-section">
+<h2>全局字体、设计令牌与主题设计器</h2>
+<ul><li>字体辅助函数（<code>qfluentwidgets.common.font</code>）：<code>getFont(fontSize=14, weight=QFont.Normal)</code>、<code>setFont(widget, fontSize=14, weight=QFont.Normal)</code>、<code>setFontFamilies(families)</code>、<code>fontFamilies()</code>、<code>fontPixelSize(font)</code>。</li><li>设计令牌（M2/M13）：支持 <code>setDensity(DensityMode.COMPACT | STANDARD | COMFORTABLE)</code>、<code>setReducedMotion(bool)</code>、<code>resetDesignTokens()</code>。</li><li>主题设计器子包（非顶层导出）：可通过 <code>from qfluentwidgets.components.theme_designer import ThemeDesignerWidget, ThemeDesignerDialog, StateSpecimenPanel</code> 嵌入应用或以弹窗形式可视化调试语义色、密度、动效与材质预览。</li></ul>
+<p class="seo-muted">配置字体与打开主题设计器</p>
+<pre class="seo-code"><code>from qfluentwidgets import DensityMode, setDensity, setFontFamilies
+from qfluentwidgets.components.theme_designer import ThemeDesignerDialog
+
+setFontFamilies([&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;])
+setDensity(DensityMode.STANDARD)
+
+# parent 为有效主窗口
+# dlg = ThemeDesignerDialog(parent=window)
+# dlg.exec()</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./icon.html">上一页：图标指南</a></div>
+        <div><a href="./config.html">下一页：QConfig 配置</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
