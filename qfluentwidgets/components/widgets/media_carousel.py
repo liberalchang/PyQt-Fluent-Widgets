@@ -81,6 +81,7 @@ class _CarouselBase(QWidget):
         self._showIndicators = True
         self._transitionDuration = 260
         self._autoPlayInterval = 3500
+        self._autoPlay = False
         self._indicatorRadius = 4.0
         self._indicatorSpacing = 12.0
 
@@ -272,15 +273,32 @@ class _CarouselBase(QWidget):
         self._updateNavVisibility()
 
     def isAutoPlay(self) -> bool:
-        """Return whether automatic advancement is active."""
-        return self._autoTimer.isActive()
+        """Return the playback preference, including while temporarily hidden."""
+        return self._autoPlay
 
     def setAutoPlay(self, enabled: bool):
-        """Start or stop automatic slide advancement."""
-        if enabled:
-            self._autoTimer.start(self._autoPlayInterval)
+        """Advance automatically while multiple slides are visible."""
+        self._autoPlay = bool(enabled)
+        self._syncPlayback()
+
+    def _syncPlayback(self):
+        if self._autoPlay and self.isVisible() and len(self._items) > 1:
+            if not self._autoTimer.isActive():
+                self._autoTimer.start()
         else:
             self._autoTimer.stop()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._syncPlayback()
+
+    def hideEvent(self, event):
+        self._autoTimer.stop()
+        self._ani.stop()
+        self._animOffset = 0.0
+        self._animFromIndex = -1
+        self._layoutSlides()
+        super().hideEvent(event)
 
     def autoPlayInterval(self) -> int:
         """Return auto-play interval in milliseconds."""
@@ -321,6 +339,7 @@ class _CarouselBase(QWidget):
     # --- Layout helpers ---
 
     def _updateNavVisibility(self):
+        self._syncPlayback()
         has_multi = len(self._items) > 1
         show = self._showNavButtons and has_multi
         self.prevButton.setVisible(show)
@@ -560,6 +579,11 @@ class SqueezeCarousel(_CarouselBase):
         active = self._squeezeRatio
         inactive = (1.0 - active) / (n - 1)
         return [active if i == self._currentIndex else inactive for i in range(n)]
+
+    def hideEvent(self, event):
+        self._squeezeAni.stop()
+        self._weights = self._computeTargetWeights()
+        super().hideEvent(event)
 
     def insertWidget(self, index: int, widget: QWidget) -> int:
         idx = super().insertWidget(index, widget)

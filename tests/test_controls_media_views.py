@@ -52,7 +52,7 @@ class TestAudioWaveform(unittest.TestCase):
         self.assertEqual(len(w.samples()), 130)
 
         for style in ("bars", "mirror", "line"):
-            w.setStyle(style)
+            w.setWaveformStyle(style)
             w.setProgress(0.4)
             self.assertFalse(w.grab().isNull())
 
@@ -120,6 +120,13 @@ class TestCarousels(unittest.TestCase):
         c.setAutoPlayInterval(500)
         c.setAutoPlay(True)
         self.assertTrue(c.isAutoPlay())
+        self.assertFalse(c._autoTimer.isActive())
+        c.show()
+        self.assertTrue(c._autoTimer.isActive())
+        c.hide()
+        self.assertFalse(c._autoTimer.isActive())
+        c.show()
+        self.assertTrue(c._autoTimer.isActive())
         c.setAutoPlay(False)
         self.assertFalse(c.isAutoPlay())
         self.assertFalse(c.grab().isNull())

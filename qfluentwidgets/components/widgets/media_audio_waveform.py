@@ -42,7 +42,7 @@ class AudiowaveformWidget(QWidget):
         self._inactiveColor: Optional[QColor] = None
         self._placeholderText = "No audio samples"
 
-        self.setStyle(style)
+        self.setWaveformStyle(style)
         if samples is not None:
             self.setSamples(samples)
 
@@ -101,7 +101,7 @@ class AudiowaveformWidget(QWidget):
         """Return rendering style (`'bars'`, `'mirror'`, or `'line'`)."""
         return self._style
 
-    def setStyle(self, style: str):
+    def setWaveformStyle(self, style: str):
         """Set rendering style (`'bars'`, `'mirror'`, or `'line'`)."""
         s = str(style).strip().lower()
         if s not in ("bars", "mirror", "line"):

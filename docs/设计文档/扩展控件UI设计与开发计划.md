@@ -76,6 +76,53 @@
 
 - P3　`GlassPushButton`、`LuminaPushButton`、`TransparentCircleToolButton`、`ImageWatermarkWidget`、`OutlinedPlainTextEdit`、`OutlinedTextBrowser`、`OutlinedTextEdit`、`TextWatermarkWidget`、`ProCalendarPicker`、`AudiowaveformWidget`、`CustomDropDownColorPalette`、`CustomDropDownColorPicker`、`IndeterminateProgressRingDialog`、`FilledMSNavigationBar`、`FilledNavigationBar`、`OutlinedExclusiveLiteFilter`、`OutlinedMultiSelectionLiteFilter`、`GuideWindow`、`FilledFluentWindow`、`FilledMSFluentWindow`、`FilledSplitFluentWindow`、`FluentMainWindow`、`FilledProgressBar`、`IndeterminateProgressToast`、`RoundProgressInfoBar`、`SimpleToastView`、`AccentCardWidget`、`ContentDashboardCardWidget`、`DashboardCardWidget`、`FlowCircleColorPicker`、`HorizontalCircleColorPicker`、`SqueezeCarousel`、`TransparentRoundListView`、`TransparentRoundListWidget`、`VerticalCircleColorPicker`、`CustomColorPaletteSettingCard`、`CustomColorPickerSettingCard`
 
+## 预览和接入
+
+在仓库根目录运行 `python examples/liber_gallery/main.py`。在搜索框中输入类名，可以查看独立预览、源码位置和调用示例。窗口、对话框和通知通过「打开预览」触发。设置卡使用示例配置，媒体预览使用本地生成的测试图和数值样本。
+
+应用从 `qfluentwidgets` 或 `qfluentwidgets.components` 导入控件。下面的表单用两个端点表示筛选范围，按回车添加标签。
+
+```python
+from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
+from qfluentwidgets import BodyLabel, MultiSelectionComboBox, RangeSlider, TokenLineEdit
+
+app = QApplication([])
+page = QWidget()
+layout = QVBoxLayout(page)
+groups = MultiSelectionComboBox()
+groups.addItems(["设计", "开发", "测试"])
+groups.setSelectedTexts(["设计"])
+interval = RangeSlider()
+interval.setRange(0, 100)
+interval.setValues(20, 80)
+tags = TokenLineEdit()
+tags.setPlaceholderText("输入标签后按回车")
+summary = BodyLabel()
+
+def refresh():
+    low, high = interval.values()
+    selection = "、".join(groups.selectedTexts()) or "全部"
+    summary.setText(f"{selection} · {low} 至 {high} · {len(tags.tokens())} 个标签")
+
+groups.selectionChanged.connect(refresh)
+interval.valueChanged.connect(refresh)
+tags.tokensChanged.connect(refresh)
+for control in (groups, interval, tags, summary):
+    layout.addWidget(control)
+refresh()
+page.resize(420, 230)
+page.show()
+app.exec()
+```
+
+| 场景 | 调用约定 |
+| --- | --- |
+| 日历 | `setDateRange()` 限制可选日期，`setDateRangeValues()` 设置选中起止日。拒绝禁用端点，反向输入会交换端点 |
+| 拖放 | 仅接受本地路径的复制操作。单选取首个有效项，多选去重，错误类型经 `rejected` 反馈。含远程 URL 的拖放整体忽略 |
+| 标签页 | 同一标签栏的 `routeKey` 必须唯一。需要自动关闭时启用 `autoClose=True`。默认由使用者处理 `tabCloseRequested` |
+| 分页 | 有内容时页码从 1 开始，无内容时页码为 0。设置条目总数与每页数量时会自动调整当前页 |
+| 音频 | `setSamples()` 接收已解码的数值序列，`setProgress()` 接收 0 到 1 的进度。播放和解码由应用处理 |
+
 ## 合并检查
 
 1. 核对每个目标类可从 `qfluentwidgets` 导入，保留旧 API 清单和可选依赖的延迟加载。检查新模块名未意外进入顶层通配导出。
