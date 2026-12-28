@@ -21,6 +21,15 @@ from .design_tokens import (
     designTokens,
     semanticColor,
 )
+from .material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    effective_material,
+    is_high_contrast,
+    subscribe_material_surface,
+    surface_spec,
+    unsubscribe_material_surface,
+)
 from .theme_a11y import resolve_effective_material
 
 
@@ -45,6 +54,7 @@ def build_surface_qss(
     """Scoped QSS for base/surface/elevated hierarchy with safe material fallback."""
     p = _scope_prefix(scope)
     eff_material, _ = resolve_effective_material(widget=widget)
+    hc = eff_material == MaterialMode.HIGH_CONTRAST or is_high_contrast(widget)
     base = _token_hex_or_rgba(SemanticColor.BG_BASE, theme, widget)
     alt = _token_hex_or_rgba(SemanticColor.BG_ALT, theme, widget)
     surface = _token_hex_or_rgba(SemanticColor.BG_SURFACE, theme, widget)
@@ -54,7 +64,7 @@ def build_surface_qss(
     fg = _token_hex_or_rgba(SemanticColor.TEXT_PRIMARY, theme, widget)
     sec = _token_hex_or_rgba(SemanticColor.TEXT_SECONDARY, theme, widget)
     radius = int(designMetric("containerRadius", widget, 10))
-    border_w = 2 if eff_material == MaterialMode.HIGH_CONTRAST else 1
+    border_w = 2 if hc else 1
 
     return "\n".join(
         [
@@ -222,6 +232,102 @@ def build_state_feedback_qss(
     return "\n".join(lines)
 
 
+def build_material_surface_qss(
+    widget: Optional[QWidget] = None,
+    *,
+    theme: Theme = Theme.AUTO,
+    scope: str = "",
+) -> str:
+    """Build material-aware scoped QSS for Fluent surface roles (base/nav/content/card/input/popup/data)."""
+    p = _scope_prefix(scope)
+    lines = []
+    for role in SurfaceRole:
+        normal = surface_spec(widget, role, SurfaceState.NORMAL, theme=theme)
+        hover = surface_spec(widget, role, SurfaceState.HOVER, theme=theme)
+        pressed = surface_spec(widget, role, SurfaceState.PRESSED, theme=theme)
+        focus = surface_spec(widget, role, SurfaceState.FOCUS, theme=theme)
+        disabled = surface_spec(widget, role, SurfaceState.DISABLED, theme=theme)
+        error = surface_spec(widget, role, SurfaceState.ERROR, theme=theme)
+
+        bg = colorToQss(normal.background)
+        fg = colorToQss(normal.foreground)
+        bd = colorToQss(normal.border)
+        bw = normal.borderWidth
+        rad = normal.radius
+        sel = f'{p}[fluentSurfaceRole="{role.value}"]'
+        if role in (SurfaceRole.BASE, SurfaceRole.NAV):
+            lines.append(f"{sel} {{ background-color: {bg}; color: {fg}; border: none; }}")
+        else:
+            lines.append(
+                f"{sel} {{ background-color: {bg}; color: {fg}; border: {bw}px solid {bd}; border-radius: {rad}px; }}"
+            )
+        if role in (SurfaceRole.CARD, SurfaceRole.INPUT, SurfaceRole.NAV, SurfaceRole.POPUP):
+            lines.append(f"{sel}:hover {{ background-color: {colorToQss(hover.background)}; }}")
+            lines.append(f"{sel}:pressed {{ background-color: {colorToQss(pressed.background)}; }}")
+        if role == SurfaceRole.INPUT:
+            ring_w = max(2, int(designMetric("focusRingWidth", widget, 2)))
+            lines.append(
+                f"{sel}:focus {{ background-color: {colorToQss(focus.background)}; border: {ring_w}px solid {colorToQss(focus.focusRing)}; }}"
+            )
+            lines.append(
+                f'{sel}[fluentError="true"] {{ background-color: {colorToQss(error.background)}; border: {ring_w}px solid {colorToQss(error.border)}; }}'
+            )
+        lines.append(
+            f"{sel}:disabled {{ background-color: {colorToQss(disabled.background)}; color: {colorToQss(disabled.foreground)}; }}"
+        )
+
+    lines.append(f'{p}[fluentCardPage="true"] {{ background-color: transparent; border: none; }}')
+    return "\n".join(lines)
+
+
+def build_control_material_qss(
+    widget: Optional[QWidget] = None,
+    *,
+    theme: Theme = Theme.AUTO,
+    scope: str = "",
+) -> str:
+    """Build scoped QSS for P1 basic controls adapting to solid/material/high-contrast surfaces."""
+    p = _scope_prefix(scope)
+    inp_n = surface_spec(widget, SurfaceRole.INPUT, SurfaceState.NORMAL, theme=theme)
+    inp_h = surface_spec(widget, SurfaceRole.INPUT, SurfaceState.HOVER, theme=theme)
+    inp_p = surface_spec(widget, SurfaceRole.INPUT, SurfaceState.PRESSED, theme=theme)
+    inp_f = surface_spec(widget, SurfaceRole.INPUT, SurfaceState.FOCUS, theme=theme)
+    inp_d = surface_spec(widget, SurfaceRole.INPUT, SurfaceState.DISABLED, theme=theme)
+    inp_e = surface_spec(widget, SurfaceRole.INPUT, SurfaceState.ERROR, theme=theme)
+    pop_n = surface_spec(widget, SurfaceRole.POPUP, SurfaceState.NORMAL, theme=theme)
+    bw = inp_n.borderWidth
+    rad = inp_n.radius
+    ring_w = max(2, int(designMetric("focusRingWidth", widget, 2)))
+    accent = colorToQss(inp_n.accent)
+    on_accent = _token_hex_or_rgba(SemanticColor.TEXT_ON_ACCENT, theme, widget)
+
+    return "\n".join(
+        [
+            f"{p}PushButton, {p}ToolButton, {p}ToggleButton, {p}ToggleToolButton, {p}ComboBox {{ "
+            f"background-color: {colorToQss(inp_n.background)}; color: {colorToQss(inp_n.foreground)}; "
+            f"border: {bw}px solid {colorToQss(inp_n.border)}; border-bottom: {bw}px solid {colorToQss(inp_n.borderBottom)}; "
+            f"border-radius: {rad}px; }}",
+            f"{p}PushButton:hover, {p}ToolButton:hover, {p}ComboBox:hover {{ background-color: {colorToQss(inp_h.background)}; }}",
+            f"{p}PushButton:pressed, {p}ToolButton:pressed, {p}ComboBox:pressed {{ background-color: {colorToQss(inp_p.background)}; }}",
+            f"{p}PushButton:disabled, {p}ToolButton:disabled, {p}ComboBox:disabled {{ "
+            f"background-color: {colorToQss(inp_d.background)}; color: {colorToQss(inp_d.foreground)}; border: {bw}px solid {colorToQss(inp_d.border)}; }}",
+            f"{p}PrimaryPushButton, {p}PrimaryToolButton, {p}ToggleButton:checked, {p}ToggleToolButton:checked {{ "
+            f"background-color: {accent}; color: {on_accent}; border: {bw}px solid {colorToQss(inp_f.focusRing if inp_n.highContrast else inp_n.accent)}; }}",
+            f"{p}LineEdit, {p}SearchLineEdit, {p}PasswordLineEdit, {p}EditableComboBox {{ "
+            f"background-color: {colorToQss(inp_n.background)}; color: {colorToQss(inp_n.foreground)}; "
+            f"border: {bw}px solid {colorToQss(inp_n.border)}; border-bottom: {bw}px solid {colorToQss(inp_n.borderBottom)}; "
+            f"border-radius: {rad}px; }}",
+            f"{p}LineEdit:hover, {p}SearchLineEdit:hover {{ background-color: {colorToQss(inp_h.background)}; }}",
+            f"{p}LineEdit:focus, {p}SearchLineEdit:focus {{ background-color: {colorToQss(inp_f.background)}; border: {ring_w}px solid {colorToQss(inp_f.focusRing)}; }}",
+            f"{p}LineEdit[fluentError=\"true\"], {p}SearchLineEdit[fluentError=\"true\"] {{ "
+            f"background-color: {colorToQss(inp_e.background)}; border: {ring_w}px solid {colorToQss(inp_e.border)}; }}",
+            f"{p}LineEdit:disabled, {p}SearchLineEdit:disabled {{ background-color: {colorToQss(inp_d.background)}; color: {colorToQss(inp_d.foreground)}; }}",
+            f"{p}InfoBar {{ background-color: {colorToQss(pop_n.background)}; color: {colorToQss(pop_n.foreground)}; "
+            f"border: {pop_n.borderWidth}px solid {colorToQss(pop_n.border)}; border-radius: {pop_n.radius}px; }}",
+        ]
+    )
+
+
 def build_design_system_qss(
     widget: Optional[QWidget] = None,
     *,
@@ -292,7 +398,8 @@ class ThemeQssAdapter:
         self._builder = builder
         self._attached = True
         self.refreshCount = 0
-        designTokens.subscribe(target, self.refresh)
+        self._lastMaterial = None
+        subscribe_material_surface(target, self.refresh)
         self.refresh()
 
     def refresh(self) -> None:
@@ -307,6 +414,7 @@ class ThemeQssAdapter:
         else:
             qss = build_design_system_qss(w, theme=self._theme, scope=self._scope)
         try:
+            self._lastMaterial = effective_material(w)
             w.setStyleSheet(qss)
             self.refreshCount += 1
         except RuntimeError:
@@ -318,4 +426,4 @@ class ThemeQssAdapter:
         self._attached = False
         w = self._target_ref()
         if w is not None:
-            designTokens.unsubscribe(w, self.refresh)
+            unsubscribe_material_surface(w, self.refresh)

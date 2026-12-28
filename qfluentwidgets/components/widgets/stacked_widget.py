@@ -13,6 +13,7 @@ class OpacityAniStackedWidget(QStackedWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)
+        self.setAutoFillBackground(False)
         self.__nextIndex = 0
         self.__effects = []  # type:List[QPropertyAnimation]
         self.__anis = []     # type:List[QPropertyAnimation]
@@ -73,6 +74,7 @@ class PopUpAniStackedWidget(QStackedWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setAutoFillBackground(False)
         self.aniInfos = []  # type: List[PopUpAniInfo]
         self.isAnimationEnabled = True
         self._nextIndex = None

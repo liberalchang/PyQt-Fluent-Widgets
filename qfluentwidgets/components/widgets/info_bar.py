@@ -6,11 +6,19 @@ import weakref
 
 from PySide6.QtCore import (Qt, QEvent, QSize, QRectF, QObject, QPropertyAnimation,
                           QEasingCurve, QTimer, Signal, QParallelAnimationGroup, QPoint)
-from PySide6.QtGui import QPainter, QIcon, QColor
+from PySide6.QtGui import QPainter, QIcon, QColor, QPen
 from PySide6.QtWidgets import (QWidget, QFrame, QLabel, QHBoxLayout, QVBoxLayout,
                              QGraphicsOpacityEffect, QApplication)
 
 from ...common.auto_wrap import TextWrap
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    has_user_custom_qss,
+    is_high_contrast,
+    subscribe_material_surface,
+    surface_spec,
+)
 from ...common.style_sheet import FluentStyleSheet, themeColor
 from ...common.icon import FluentIconBase, Theme, isDarkTheme, drawIcon
 from ...common.icon import FluentIcon as FIF
@@ -140,6 +148,7 @@ class InfoBar(QFrame):
         self.__initLayout()
 
         self.closeButton.clicked.connect(self.close)
+        subscribe_material_surface(self, self.update)
 
     def __initLayout(self):
         self.hBoxLayout.setContentsMargins(6, 6, 6, 6)
@@ -257,20 +266,28 @@ class InfoBar(QFrame):
 
     def paintEvent(self, e):
         super().paintEvent(e)
-        if self.lightBackgroundColor is None:
+        if self.lightBackgroundColor is not None:
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.Antialiasing)
+            painter.setPen(Qt.NoPen)
+
+            if isDarkTheme():
+                painter.setBrush(self.darkBackgroundColor)
+            else:
+                painter.setBrush(self.lightBackgroundColor)
+
+            rect = self.rect().adjusted(1, 1, -1, -1)
+            painter.drawRoundedRect(rect, 6, 6)
             return
 
-        painter = QPainter(self)
-        painter.setRenderHints(QPainter.Antialiasing)
-        painter.setPen(Qt.NoPen)
-
-        if isDarkTheme():
-            painter.setBrush(self.darkBackgroundColor)
-        else:
-            painter.setBrush(self.lightBackgroundColor)
-
-        rect = self.rect().adjusted(1, 1, -1, -1)
-        painter.drawRoundedRect(rect, 6, 6)
+        if is_high_contrast(self) and not has_user_custom_qss(self):
+            state = SurfaceState.ERROR if self.icon == InfoBarIcon.ERROR else SurfaceState.NORMAL
+            spec = surface_spec(self, SurfaceRole.POPUP, state)
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.Antialiasing)
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), 6, 6)
 
     @classmethod
     def new(cls, icon, title, content, orient=Qt.Horizontal, isClosable=True, duration=1000,

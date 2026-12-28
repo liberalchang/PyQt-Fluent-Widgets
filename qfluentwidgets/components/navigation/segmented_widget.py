@@ -1,12 +1,18 @@
 # coding:utf-8
 from typing import Union
 from PySide6.QtCore import Qt, Signal, QRectF
-from PySide6.QtGui import QPainter, QIcon, QColor
+from PySide6.QtGui import QPainter, QIcon, QColor, QPen
 from PySide6.QtWidgets import QApplication, QWidget
 
 from ...common.font import setFont
 from ...common.icon import FluentIconBase, drawIcon, Theme
 from ...common.color import autoFallbackThemeColor
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    subscribe_material_surface,
+    surface_spec,
+)
 from ...common.style_sheet import FluentStyleSheet, isDarkTheme
 from ...common.animation import FluentAnimation, FluentAnimationType, FluentAnimationProperty
 from ..widgets.button import ToolButton, TransparentToolButton
@@ -78,6 +84,7 @@ class SegmentedWidget(Pivot):
         self.slideAni = FluentAnimation.create(
             FluentAnimationType.POINT_TO_POINT, FluentAnimationProperty.SCALE, value=0, parent=self)
         self.setAttribute(Qt.WA_StyledBackground)
+        subscribe_material_surface(self, self.update)
 
     def insertItem(self, index: int, routeKey: str, text: str, onClick=None, icon=None):
         if routeKey in self.items:
@@ -100,12 +107,16 @@ class SegmentedWidget(Pivot):
         painter.setRenderHints(QPainter.Antialiasing)
 
         # draw background
-        if isDarkTheme():
+        spec = surface_spec(self, SurfaceRole.CARD, SurfaceState.SELECTED)
+        if spec.highContrast:
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.setBrush(spec.background)
+        elif spec.dark:
             painter.setPen(QColor(255, 255, 255, 14))
-            painter.setBrush(QColor(255, 255, 255, 15))
+            painter.setBrush(spec.background if not spec.effectsAllowed else QColor(255, 255, 255, 15))
         else:
             painter.setPen(QColor(0, 0, 0, 19))
-            painter.setBrush(QColor(255, 255, 255, 179))
+            painter.setBrush(spec.background if not spec.effectsAllowed else QColor(255, 255, 255, 179))
 
         item = self.currentItem()
         rect = item.rect().adjusted(1, 1, -1, -1).translated(int(self.slideAni.value()), 0)
@@ -113,7 +124,12 @@ class SegmentedWidget(Pivot):
 
         # draw indicator
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(autoFallbackThemeColor(self.lightIndicatorColor, self.darkIndicatorColor))
+        ind_color = (
+            autoFallbackThemeColor(self.lightIndicatorColor, self.darkIndicatorColor)
+            if (self.lightIndicatorColor.isValid() or self.darkIndicatorColor.isValid())
+            else spec.accent
+        )
+        painter.setBrush(ind_color)
 
         x = int(self.currentItem().width() / 2 - 8 + self.slideAni.value())
         painter.drawRoundedRect(QRectF(x, self.height() - 3.5, 16, 3), 1.5, 1.5)

@@ -3,7 +3,7 @@ import sys
 from typing import Union, Iterable
 
 from PySide6.QtCore import Qt, Signal, QRectF, QPoint, QEvent
-from PySide6.QtGui import QPainter, QAction, QCursor, QIcon
+from PySide6.QtGui import QPainter, QAction, QCursor, QIcon, QPen
 from PySide6.QtWidgets import QPushButton, QApplication
 
 from .menu import RoundMenu, MenuAnimationType, IndicatorMenuItemDelegate
@@ -12,6 +12,14 @@ from ...common.animation import TranslateYAnimation
 from ...common.icon import FluentIconBase, isDarkTheme
 from ...common.icon import FluentIcon as FIF
 from ...common.font import setFont
+from ...common.material_surface import (
+    SurfaceRole,
+    control_state_spec,
+    has_user_custom_qss,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+)
 from ...common.style_sheet import FluentStyleSheet
 
 
@@ -380,6 +388,7 @@ class ComboBox(QPushButton, ComboBoxBase):
         self.arrowAni = TranslateYAnimation(self)
         self._setUpUi()
         setFont(self)
+        subscribe_material_surface(self, self.update)
 
     def eventFilter(self, obj, e: QEvent):
         if obj is self:
@@ -434,6 +443,24 @@ class ComboBox(QPushButton, ComboBoxBase):
             FIF.ARROW_DOWN.render(painter, rect)
         else:
             FIF.ARROW_DOWN.render(painter, rect, fill="#646464")
+
+        if is_high_contrast(self) and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=self.hasFocus(),
+                disabled=not self.isEnabled(),
+            )
+            painter.setOpacity(1.0)
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 5.0, 5.0)
+
+        if self.hasFocus():
+            painter.setOpacity(1.0)
+            paint_focus_ring(painter, self, 5.0)
 
 
 class EditableComboBox(LineEdit, ComboBoxBase):

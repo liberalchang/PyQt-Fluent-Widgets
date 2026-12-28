@@ -1,11 +1,18 @@
 # coding:utf-8
 from typing import Union
 from PySide6.QtCore import QEvent, Qt, QPropertyAnimation, Property, QEasingCurve, QRectF
-from PySide6.QtGui import QColor, QPainter, QIcon, QPainterPath
+from PySide6.QtGui import QColor, QPainter, QIcon, QPainterPath, QPen
 from PySide6.QtWidgets import QFrame, QWidget, QAbstractButton, QApplication, QScrollArea, QVBoxLayout, QLabel, QHBoxLayout
 
 from ...common.config import isDarkTheme
 from ...common.icon import FluentIcon as FIF
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    subscribe_material_surface,
+    surface_color,
+    surface_spec,
+)
 from ...common.style_sheet import FluentStyleSheet
 from .setting_card import SettingCard, SettingIconWidget
 
@@ -139,10 +146,13 @@ class HeaderSettingCard(SettingCard):
         painter.setRenderHints(QPainter.Antialiasing)
         painter.setPen(Qt.NoPen)
 
-        if isDarkTheme():
-            painter.setBrush(QColor(255, 255, 255, 13))
-        else:
-            painter.setBrush(QColor(255, 255, 255, 170))
+        painter.setBrush(
+            surface_color(
+                self,
+                SurfaceRole.CARD,
+                SurfaceState.DISABLED if not self.isEnabled() else SurfaceState.NORMAL,
+            )
+        )
 
         p = self.parent()  # type: ExpandSettingCard
         path = QPainterPath()
@@ -163,6 +173,7 @@ class ExpandBorderWidget(QWidget):
         super().__init__(parent=parent)
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         parent.installEventFilter(self)
+        subscribe_material_surface(self, self.update)
 
     def eventFilter(self, obj, e):
         if obj is self.parent() and e.type() == QEvent.Resize:
@@ -175,10 +186,8 @@ class ExpandBorderWidget(QWidget):
         painter.setRenderHints(QPainter.Antialiasing)
         painter.setBrush(Qt.NoBrush)
 
-        if isDarkTheme():
-            painter.setPen(QColor(0, 0, 0, 50))
-        else:
-            painter.setPen(QColor(0, 0, 0, 19))
+        spec = surface_spec(self, SurfaceRole.CARD, SurfaceState.NORMAL)
+        painter.setPen(QPen(spec.border, spec.borderWidth))
 
         p = self.parent()  # type: ExpandSettingCard
         r, d = 6, 12  # noqa: F841
@@ -219,6 +228,9 @@ class ExpandSettingCard(QScrollArea):
         """ initialize widgets """
         self.setWidget(self.scrollWidget)
         self.setWidgetResizable(True)
+        self.setAutoFillBackground(False)
+        self.viewport().setAutoFillBackground(False)
+        self.scrollWidget.setAutoFillBackground(False)
         self.setFixedHeight(self.card.height())
         self.setViewportMargins(0, self.card.height(), 0, 0)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)

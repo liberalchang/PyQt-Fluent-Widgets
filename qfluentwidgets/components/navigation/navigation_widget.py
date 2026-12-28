@@ -13,6 +13,16 @@ from ...common.icon import FluentIcon as FIF
 from ...common.color import autoFallbackThemeColor
 from ...common.font import setFont, getFont
 from ...common.animation import ScaleSlideAnimation
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    paint_focus_ring,
+    subscribe_material_surface,
+    surface_border_color,
+    surface_color,
+    surface_spec,
+)
 from ..widgets.scroll_area import ScrollArea
 from ..widgets.label import AvatarWidget
 from ..widgets.info_badge import InfoBadgeManager, InfoBadgePosition
@@ -39,12 +49,15 @@ class NavigationWidget(QWidget):
         # text color
         self.lightTextColor = QColor(0, 0, 0)
         self.darkTextColor = QColor(255, 255, 255)
+        self._hasExplicitLightTextColor = False
+        self._hasExplicitDarkTextColor = False
 
         # indicator color
         self.lightIndicatorColor = QColor()
         self.darkIndicatorColor = QColor()
 
         self.setFixedSize(40, 36)
+        subscribe_material_surface(self, self.update)
 
     def enterEvent(self, e):
         self.isEnter = True
@@ -99,15 +112,26 @@ class NavigationWidget(QWidget):
         self.selectedChanged.emit(isSelected)
 
     def textColor(self):
-        return self.darkTextColor if isDarkTheme() else self.lightTextColor
+        dark = isDarkTheme()
+        if dark and self._hasExplicitDarkTextColor:
+            return self.darkTextColor
+        if not dark and self._hasExplicitLightTextColor:
+            return self.lightTextColor
+        return surface_spec(
+            self,
+            SurfaceRole.NAV,
+            SurfaceState.DISABLED if not self.isEnabled() else SurfaceState.NORMAL,
+        ).foreground
 
     def setLightTextColor(self, color):
         """ set the text color in light theme mode """
+        self._hasExplicitLightTextColor = True
         self.lightTextColor = QColor(color)
         self.update()
 
     def setDarkTextColor(self, color):
         """ set the text color in dark theme mode """
+        self._hasExplicitDarkTextColor = True
         self.darkTextColor = QColor(color)
         self.update()
 
@@ -184,33 +208,60 @@ class NavigationPushButton(NavigationWidget):
             painter.setOpacity(0.4)
 
         # draw background
-        c = 255 if isDarkTheme() else 0
         m = self._margins()
         pl, pr = m.left(), m.right()
         globalRect = QRect(self.mapToGlobal(QPoint()), self.size())
+        isHovered = ((self.isEnter and globalRect.contains(QCursor.pos())) or self.isAboutSelected) and self.isEnabled()
 
         if self._canDrawIndicator():
-            painter.setBrush(QColor(c, c, c, 6 if self.isEnter else 10))
+            spec = control_state_spec(
+                self,
+                SurfaceRole.NAV,
+                hovered=self.isEnter,
+                pressed=self.isPressed,
+                selected=True,
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(spec.background)
+            if spec.highContrast:
+                painter.setPen(QPen(spec.border, spec.borderWidth))
             painter.drawRoundedRect(self.rect(), 5, 5)
+            painter.setPen(Qt.NoPen)
 
             # draw indicator
-            painter.setBrush(autoFallbackThemeColor(self.lightIndicatorColor, self.darkIndicatorColor))
+            ind_color = (
+                autoFallbackThemeColor(self.lightIndicatorColor, self.darkIndicatorColor)
+                if (self.lightIndicatorColor.isValid() or self.darkIndicatorColor.isValid())
+                else spec.accent
+            )
+            painter.setBrush(ind_color)
             painter.drawRoundedRect(self.indicatorRect(), 1.5, 1.5)
-        elif ((self.isEnter and globalRect.contains(QCursor.pos())) or self.isAboutSelected) and self.isEnabled():
-            painter.setBrush(QColor(c, c, c, 6 if self.isAboutSelected else 10))
+        elif isHovered:
+            spec = control_state_spec(
+                self,
+                SurfaceRole.NAV,
+                hovered=True,
+                pressed=self.isPressed,
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(spec.background)
+            if spec.highContrast:
+                painter.setPen(QPen(spec.border, spec.borderWidth))
             painter.drawRoundedRect(self.rect(), 5, 5)
+            painter.setPen(Qt.NoPen)
 
         drawIcon(self._icon, painter, QRectF(11.5+pl, 10, 16, 16))
 
         # draw text
-        if self.isCompacted:
-            return
+        if not self.isCompacted:
+            painter.setFont(self.font())
+            painter.setPen(self.textColor())
 
-        painter.setFont(self.font())
-        painter.setPen(self.textColor())
+            left = 44 + pl if not self.icon().isNull() else pl + 16
+            painter.drawText(QRectF(left, 0, self.width()-13-left-pr, self.height()), Qt.AlignVCenter, self.text())
 
-        left = 44 + pl if not self.icon().isNull() else pl + 16
-        painter.drawText(QRectF(left, 0, self.width()-13-left-pr, self.height()), Qt.AlignVCenter, self.text())
+        if self.hasFocus():
+            paint_focus_ring(painter, self, 5.0)
 
 
 class NavigationToolButton(NavigationPushButton):
@@ -240,8 +291,7 @@ class NavigationSeparator(NavigationWidget):
 
     def paintEvent(self, e):
         painter = QPainter(self)
-        c = 255 if isDarkTheme() else 0
-        pen = QPen(QColor(c, c, c, 15))
+        pen = QPen(surface_border_color(self, SurfaceRole.NAV, SurfaceState.NORMAL))
         pen.setCosmetic(True)
         painter.setPen(pen)
         painter.drawLine(0, 1, self.width(), 1)
@@ -259,6 +309,8 @@ class NavigationItemHeader(NavigationWidget):
         # Override text colors for header style
         self.lightTextColor = QColor(96, 96, 96)  # gray in light mode
         self.darkTextColor = QColor(160, 160, 160)  # light gray in dark mode
+        self._hasExplicitLightTextColor = True
+        self._hasExplicitDarkTextColor = True
 
         # Animation for smooth height transition
         self.heightAni = QPropertyAnimation(self, b'maximumHeight', self)
@@ -738,8 +790,7 @@ class NavigationAvatarWidget(NavigationWidget):
         if not self.isEnter:
             return
 
-        c = 255 if isDarkTheme() else 0
-        painter.setBrush(QColor(c, c, c, 10))
+        painter.setBrush(surface_color(self, SurfaceRole.NAV, SurfaceState.HOVER))
         painter.setPen(Qt.NoPen)
         painter.drawRoundedRect(self.rect(), 5, 5)
 

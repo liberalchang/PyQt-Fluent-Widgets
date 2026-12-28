@@ -2,7 +2,7 @@
 from typing import Union
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter
+from PySide6.QtGui import QColor, QIcon, QPainter, QPen
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QToolButton, QVBoxLayout, QPushButton
 
 from ..dialog_box.color_dialog import ColorDialog
@@ -11,6 +11,12 @@ from ..widgets.switch_button import SwitchButton, IndicatorPosition
 from ..widgets.slider import Slider
 from ..widgets.icon_widget import IconWidget
 from ..widgets.button import HyperlinkButton
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    subscribe_material_surface,
+    surface_spec,
+)
 from ...common.style_sheet import FluentStyleSheet
 from ...common.config import qconfig, isDarkTheme, ConfigItem, OptionsConfigItem
 from ...common.icon import FluentIconBase, drawIcon
@@ -81,6 +87,7 @@ class SettingCard(QFrame):
 
         self.contentLabel.setObjectName('contentLabel')
         FluentStyleSheet.SETTING_CARD.apply(self)
+        subscribe_material_surface(self, self.update)
 
     def setTitle(self, title: str):
         """ set the title of card """
@@ -103,13 +110,13 @@ class SettingCard(QFrame):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing)
 
-        if isDarkTheme():
-            painter.setBrush(QColor(255, 255, 255, 13))
-            painter.setPen(QColor(0, 0, 0, 50))
-        else:
-            painter.setBrush(QColor(255, 255, 255, 170))
-            painter.setPen(QColor(0, 0, 0, 19))
-
+        spec = surface_spec(
+            self,
+            SurfaceRole.CARD,
+            SurfaceState.DISABLED if not self.isEnabled() else SurfaceState.NORMAL,
+        )
+        painter.setBrush(spec.background)
+        painter.setPen(QPen(spec.border, spec.borderWidth))
         painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), 6, 6)
 
 

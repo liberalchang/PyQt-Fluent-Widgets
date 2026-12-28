@@ -1,8 +1,8 @@
 # coding: utf-8
 from enum import Enum
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QPainter, QColor
+from PySide6.QtCore import Qt, QRectF
+from PySide6.QtGui import QPainter, QColor, QPen
 from PySide6.QtWidgets import QCheckBox, QStyle, QStyleOptionButton, QWidget
 
 from ...common.icon import FluentIconBase, Theme, getIconColor
@@ -10,6 +10,13 @@ from ...common.style_sheet import FluentStyleSheet, isDarkTheme, ThemeColor, set
 from ...common.overload import singledispatchmethod
 from ...common.color import fallbackThemeColor, validColor
 from ...common.font import setFont
+from ...common.material_surface import (
+    SurfaceRole,
+    control_state_spec,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+)
 
 
 class CheckBoxIcon(FluentIconBase, Enum):
@@ -58,6 +65,7 @@ class CheckBox(QCheckBox):
         self.darkTextColor = QColor(255, 255, 255)
 
         self._states = {}
+        subscribe_material_surface(self, self.update)
 
     @__init__.register
     def _(self, text: str, parent: QWidget = None):
@@ -110,6 +118,17 @@ class CheckBox(QCheckBox):
         )
 
     def _borderColor(self):
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            return spec.border
+
         if isDarkTheme():
             map = {
                 CheckBoxState.NORMAL: QColor(255, 255, 255, 141),
@@ -136,6 +155,17 @@ class CheckBox(QCheckBox):
         return map[self._state()]
 
     def _backgroundColor(self):
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                selected=self.isChecked(),
+                disabled=not self.isEnabled(),
+            )
+            return spec.accent if (self.isChecked() and self.isEnabled()) else spec.background
+
         if isDarkTheme():
             map = {
                 CheckBoxState.NORMAL: QColor(0, 0, 0, 26),
@@ -191,7 +221,8 @@ class CheckBox(QCheckBox):
         rect = self.style().subElementRect(QStyle.SE_CheckBoxIndicator, opt, self)
 
         # draw shape
-        painter.setPen(self._borderColor())
+        bw = 2 if is_high_contrast(self) else 1
+        painter.setPen(QPen(self._borderColor(), bw))
         painter.setBrush(self._backgroundColor())
         painter.drawRoundedRect(rect, 4.5, 4.5)
 
@@ -203,3 +234,7 @@ class CheckBox(QCheckBox):
             CheckBoxIcon.ACCEPT.render(painter, rect)
         elif self.checkState() == Qt.PartiallyChecked:
             CheckBoxIcon.PARTIAL_ACCEPT.render(painter, rect)
+
+        if self.hasFocus():
+            painter.setOpacity(1.0)
+            paint_focus_ring(painter, self, 4.5, QRectF(rect).adjusted(-2, -2, 2, 2))

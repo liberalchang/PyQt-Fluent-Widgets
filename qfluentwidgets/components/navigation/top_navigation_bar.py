@@ -468,6 +468,7 @@ class TopNavigationBar(QWidget):
         self.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.scrollArea.verticalScrollBar().setEnabled(False)
         self.scrollArea.setFocusPolicy(Qt.NoFocus)
+        self.scrollArea.enableTransparentBackground()
         self.scrollWidget.setFocusPolicy(Qt.NoFocus)
         self.scrollArea.setWidget(self.scrollWidget)
         self.scrollArea.setWidgetResizable(True)
