@@ -16,8 +16,10 @@ from .style_sheet import ThemeColor
 class MaterialMode(Enum):
     """Surface material preference with safe solid fallback when unavailable."""
 
+    AUTO = "auto"
     SOLID = "solid"
     MICA = "mica"
+    MICA_ALT = "mica_alt"
     ACRYLIC = "acrylic"
     HIGH_CONTRAST = "high_contrast"
 
@@ -714,6 +716,7 @@ class DesignTokensManager(QObject):
         self._density = DensityMode.STANDARD
         self._reducedMotion = False
         self._materialMode = MaterialMode.SOLID
+        self._materialModeExplicit = False
         self._colorOverrides: Dict[SemanticColor, Tuple[Optional[QColor], Optional[QColor]]] = {}
         self._metricOverrides: Dict[str, int] = {}
         self._durationOverrides: Dict[MotionToken, int] = {}
@@ -847,12 +850,30 @@ class DesignTokensManager(QObject):
     def materialMode(self) -> MaterialMode:
         return self._materialMode
 
+    def hasExplicitMaterialMode(self) -> bool:
+        """Return True if global materialMode was explicitly set rather than left at default."""
+        return self._materialModeExplicit
+
+    def explicitMaterialMode(self) -> Optional[MaterialMode]:
+        """Return the explicitly set global MaterialMode, or None when unspecified."""
+        return self._materialMode if self._materialModeExplicit else None
+
+    def clearExplicitMaterialMode(self):
+        """Reset global materialMode to unspecified (inherits legacy config / window role default)."""
+        if not self._materialModeExplicit and self._materialMode == MaterialMode.SOLID:
+            return
+        self._materialModeExplicit = False
+        self._materialMode = MaterialMode.SOLID
+        self.materialModeChanged.emit(self._materialMode)
+        self._notifyAll("material")
+
     def setMaterialMode(self, mode: MaterialMode):
         if not isinstance(mode, MaterialMode):
             raise TypeError(f"Expected MaterialMode, got {type(mode).__name__}")
-        if mode == self._materialMode:
+        if mode == self._materialMode and self._materialModeExplicit:
             return
         self._materialMode = mode
+        self._materialModeExplicit = True
         self.materialModeChanged.emit(mode)
         self._notifyAll("material")
 
@@ -951,6 +972,7 @@ class DesignTokensManager(QObject):
             self._density != DensityMode.STANDARD
             or self._reducedMotion
             or self._materialMode != MaterialMode.SOLID
+            or self._materialModeExplicit
             or bool(self._colorOverrides)
             or bool(self._metricOverrides)
             or bool(self._durationOverrides)
@@ -958,9 +980,11 @@ class DesignTokensManager(QObject):
         old_density = self._density
         old_reduced = self._reducedMotion
         old_material = self._materialMode
+        old_explicit = self._materialModeExplicit
         self._density = DensityMode.STANDARD
         self._reducedMotion = False
         self._materialMode = MaterialMode.SOLID
+        self._materialModeExplicit = False
         self._colorOverrides.clear()
         self._metricOverrides.clear()
         self._durationOverrides.clear()
@@ -968,7 +992,7 @@ class DesignTokensManager(QObject):
             self.densityChanged.emit(self._density)
         if old_reduced != self._reducedMotion:
             self.reducedMotionChanged.emit(self._reducedMotion)
-        if old_material != self._materialMode:
+        if old_material != self._materialMode or old_explicit:
             self.materialModeChanged.emit(self._materialMode)
         if changed:
             self._notifyAll("reset")
@@ -994,6 +1018,7 @@ class DesignTokensManager(QObject):
         """Capture global token state (including qconfig theme/accent/fonts) for safe rollback."""
         return {
             **self.globalOverrides(),
+            "materialModeExplicit": self._materialModeExplicit,
             "theme": qconfig.get(qconfig.themeMode),
             "accentColor": qconfig.get(qconfig.themeColor).name(),
             "fontFamilies": list(qconfig.get(qconfig.fontFamilies)),
@@ -1008,9 +1033,13 @@ class DesignTokensManager(QObject):
             old_d = self._density
             old_r = self._reducedMotion
             old_m = self._materialMode
+            old_exp = self._materialModeExplicit
             self._density = snapshot["density"]
             self._reducedMotion = bool(snapshot["reducedMotion"])
             self._materialMode = snapshot.get("materialMode", MaterialMode.SOLID)
+            self._materialModeExplicit = bool(
+                snapshot.get("materialModeExplicit", self._materialMode != MaterialMode.SOLID)
+            )
             self._colorOverrides = {
                 k: (QColor(v[0]) if v[0] is not None else None, QColor(v[1]) if v[1] is not None else None)
                 for k, v in snapshot.get("colors", {}).items()
@@ -1021,7 +1050,7 @@ class DesignTokensManager(QObject):
                 self.densityChanged.emit(self._density)
             if old_r != self._reducedMotion:
                 self.reducedMotionChanged.emit(self._reducedMotion)
-            if old_m != self._materialMode:
+            if old_m != self._materialMode or old_exp != self._materialModeExplicit:
                 self.materialModeChanged.emit(self._materialMode)
             if restoreTheme:
                 if "theme" in snapshot:
@@ -1298,12 +1327,19 @@ class DesignTokensManager(QObject):
                     return ov.reducedMotion
         return self._reducedMotion
 
-    def resolveMaterialMode(self, widget: Optional[QWidget] = None) -> MaterialMode:
+    def localMaterialMode(self, widget: Optional[QWidget]) -> Optional[MaterialMode]:
+        """Return the local subtree override material mode for widget/ancestors, or None."""
         if self._localOverrides and widget is not None:
             for cur in _ancestorChain(widget):
                 ov = self._localOverrides.get(cur)
                 if ov is not None and ov.materialMode is not None:
                     return ov.materialMode
+        return None
+
+    def resolveMaterialMode(self, widget: Optional[QWidget] = None) -> MaterialMode:
+        local = self.localMaterialMode(widget)
+        if local is not None:
+            return local
         return self._materialMode
 
     def resolveAccentColor(self, widget: Optional[QWidget] = None) -> QColor:

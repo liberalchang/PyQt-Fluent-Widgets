@@ -33,7 +33,7 @@ from .font import setFontFamilies
 SCHEMA_VERSION = 1
 
 # Exact fields persisted by qconfig's save path (saveConfig=True).
-BASIC_CONFIG_FIELDS = frozenset({"baseTheme", "accentColor", "fontFamilies"})
+BASIC_CONFIG_FIELDS = frozenset({"baseTheme", "accentColor", "fontFamilies", "materialMode"})
 
 _KNOWN_TOP_FIELDS = frozenset(
     {
@@ -572,6 +572,7 @@ def draft_from_current(*, name: str = "", includeGlobals: bool = True) -> ThemeD
         if entry:
             colors[token.name] = entry
     theme_mode = qconfig.get(qconfig.themeMode)
+    has_explicit_mat = designTokens.hasExplicitMaterialMode()
     draft = ThemeDraft(
         schemaVersion=SCHEMA_VERSION,
         name=name,
@@ -579,7 +580,7 @@ def draft_from_current(*, name: str = "", includeGlobals: bool = True) -> ThemeD
         accentColor=qconfig.get(qconfig.themeColor).name().upper() if includeGlobals else None,
         density=ov["density"].value if includeGlobals or ov["density"] != DensityMode.STANDARD else None,
         reducedMotion=ov["reducedMotion"] if includeGlobals or ov["reducedMotion"] else None,
-        materialMode=ov["materialMode"].value if includeGlobals or ov["materialMode"] != MaterialMode.SOLID else None,
+        materialMode=ov["materialMode"].value if includeGlobals or has_explicit_mat else None,
         fontFamilies=list(qconfig.get(qconfig.fontFamilies)) if includeGlobals else None,
         colors=colors,
         metrics=dict(ov["metrics"]),
@@ -1042,7 +1043,14 @@ def _commit_draft_runtime_and_config(
                 designTokens.setMotionDurationOverride(tok, int(dur))
 
     if not saveConfig:
+        # Session-only commit: do NOT mutate qconfig.windowMaterial / windowEffect here
+        # so a later save of another setting cannot accidentally persist session material.
         return ApplyResult(applied=True, issues=issues, configSaved=False, configError=None)
+
+    # Explicit save: write material request into both the new WindowMaterial field
+    # and the mirrored legacy WindowEffect field before persisting config.json.
+    if draft.materialMode is not None:
+        qconfig.set(qconfig._cfg.windowMaterial, draft.materialMode, save=False)
 
     try:
         qconfig.save()

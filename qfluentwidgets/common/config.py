@@ -31,6 +31,36 @@ class WindowEffect(Enum):
     DISABLE = "Disable"
 
 
+_WINDOW_MATERIAL_OPTIONS = (
+    "auto",
+    "solid",
+    "mica",
+    "mica_alt",
+    "acrylic",
+    "high_contrast",
+)
+
+
+def _windowEffectToMaterialName(effect: WindowEffect) -> str:
+    """Map legacy WindowEffect enum to canonical material mode string."""
+    if effect == WindowEffect.MICA:
+        return "mica"
+    if effect == WindowEffect.ACRYLIC:
+        return "acrylic"
+    return "solid"
+
+
+def _materialNameToWindowEffect(name: str) -> WindowEffect:
+    """Mirror canonical material mode string to legacy WindowEffect enum."""
+    low = str(name or "").strip().lower()
+    if low == "acrylic":
+        return WindowEffect.ACRYLIC
+    if low in ("solid", "high_contrast", "disable", "none"):
+        return WindowEffect.DISABLE
+    # auto / mica / mica_alt mirror to legacy Mica
+    return WindowEffect.MICA
+
+
 class ConfigValidator:
     """ Config validator """
 
@@ -166,6 +196,20 @@ class ColorSerializer(ConfigSerializer):
         return QColor(value)
 
 
+class _MaterialModeSerializer(ConfigSerializer):
+    """Serializer accepting canonical material strings or MaterialMode enums."""
+
+    def serialize(self, value):
+        if isinstance(value, Enum):
+            return str(value.value).lower()
+        return str(value).lower()
+
+    def deserialize(self, value):
+        if isinstance(value, Enum):
+            return str(value.value).lower()
+        return str(value).strip().lower()
+
+
 class ConfigItem(QObject):
     """ Config item """
 
@@ -272,6 +316,8 @@ class QConfig(QObject):
     themeChanged = Signal(Theme)
     themeChangedFinished = Signal()
     themeColorChanged = Signal(QColor)
+    windowEffectChanged = Signal(object)
+    windowMaterialChanged = Signal(str)
 
     themeMode = OptionsConfigItem(
         "QFluentWidgets", "ThemeMode", Theme.LIGHT, OptionsValidator(Theme), EnumSerializer(Theme))
@@ -279,6 +325,8 @@ class QConfig(QObject):
     fontFamilies = ConfigItem("QFluentWidgets", "FontFamilies", ['Segoe UI', 'Microsoft YaHei', 'PingFang SC'])
     windowEffect = OptionsConfigItem(
         "QFluentWidgets", "WindowEffect", WindowEffect.MICA, OptionsValidator(WindowEffect), EnumSerializer(WindowEffect), restart=True)
+    windowMaterial = OptionsConfigItem(
+        "QFluentWidgets", "WindowMaterial", "auto", OptionsValidator(_WINDOW_MATERIAL_OPTIONS), _MaterialModeSerializer(), restart=False)
 
     def __init__(self):
         super().__init__()
@@ -286,6 +334,11 @@ class QConfig(QObject):
         self._theme = Theme.LIGHT
         self._cfg = self
         self._forwardedThemeColorCfg = None
+        self._windowMaterialExplicit = False
+
+    def hasExplicitWindowMaterial(self) -> bool:
+        """Return True if WindowMaterial was explicitly loaded from config or set."""
+        return bool(getattr(self._cfg, "_windowMaterialExplicit", False))
 
     def get(self, item):
         """ get the value of config item """
@@ -308,7 +361,14 @@ class QConfig(QObject):
         copy: bool
             whether to deep copy the new value
         """
-        if item.value == value:
+        is_material_item = item is self._cfg.windowMaterial
+        is_effect_item = item is self._cfg.windowEffect
+        if is_material_item and isinstance(value, Enum):
+            value = str(value.value).lower()
+        elif is_material_item and isinstance(value, str):
+            value = value.strip().lower()
+
+        if item.value == value and not (is_material_item and not self._cfg._windowMaterialExplicit):
             return
 
         # deepcopy new value
@@ -316,6 +376,17 @@ class QConfig(QObject):
             item.value = deepcopy(value) if copy else value
         except:  # noqa: E722
             item.value = value
+
+        if is_material_item:
+            self._cfg._windowMaterialExplicit = True
+            mirrored = _materialNameToWindowEffect(item.value)
+            if self._cfg.windowEffect.value != mirrored:
+                self._cfg.windowEffect.value = mirrored
+        elif is_effect_item:
+            self._cfg._windowMaterialExplicit = False
+            mirrored_mat = _windowEffectToMaterialName(item.value)
+            if self._cfg.windowMaterial.value != mirrored_mat:
+                self._cfg.windowMaterial.value = mirrored_mat
 
         if save:
             self.save()
@@ -329,6 +400,17 @@ class QConfig(QObject):
 
         if item is self._cfg.themeColor:
             self._cfg.themeColorChanged.emit(value)
+
+        if is_material_item:
+            self._cfg.windowMaterialChanged.emit(str(item.value))
+            if self._cfg is not self:
+                self.windowMaterialChanged.emit(str(item.value))
+        elif is_effect_item:
+            self._cfg.windowEffectChanged.emit(item.value)
+            self._cfg.windowMaterialChanged.emit(str(self._cfg.windowMaterial.value))
+            if self._cfg is not self:
+                self.windowEffectChanged.emit(item.value)
+                self.windowMaterialChanged.emit(str(self._cfg.windowMaterial.value))
 
     def toDict(self, serialize=True):
         """ convert config items to `dict` """
@@ -408,14 +490,31 @@ class QConfig(QObject):
                 items[item.key] = item
 
         # update the value of config item
+        loaded_keys = set()
         for k, v in cfg.items():
             if not isinstance(v, dict) and items.get(k) is not None:
                 items[k].deserializeFrom(v)
+                loaded_keys.add(k)
             elif isinstance(v, dict):
                 for key, value in v.items():
-                    key = k + "." + key
-                    if items.get(key) is not None:
-                        items[key].deserializeFrom(value)
+                    full_key = k + "." + key
+                    if items.get(full_key) is not None:
+                        items[full_key].deserializeFrom(value)
+                        loaded_keys.add(full_key)
+
+        wm_key = self._cfg.windowMaterial.key
+        we_key = self._cfg.windowEffect.key
+        if wm_key in loaded_keys:
+            self._cfg._windowMaterialExplicit = True
+            if we_key not in loaded_keys:
+                self._cfg.windowEffect.value = _materialNameToWindowEffect(self._cfg.windowMaterial.value)
+        elif we_key in loaded_keys:
+            # Migrate legacy WindowEffect (Mica/Acrylic/Disable) to canonical windowMaterial
+            # without writing back to disk until an explicit save occurs.
+            self._cfg._windowMaterialExplicit = False
+            self._cfg.windowMaterial.value = _windowEffectToMaterialName(self._cfg.windowEffect.value)
+        else:
+            self._cfg._windowMaterialExplicit = False
 
         self.theme = self.get(self._cfg.themeMode)
 
