@@ -128,6 +128,7 @@
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DrawerWindow, Drawer, BodyLabel</code></td></tr><tr><th>构造签名</th><td><code>DrawerWindow(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>set_central_widget(widget)</code>、<code>show_drawer(direction: str, size: int=300, title: str=None)</code>、<code>hide_all_drawers()</code>；内容添加至 <code>window.&lt;dir&gt;_drawer.content_layout</code></td></tr></tbody></table></div>
+<ul><li>参数顺序：<code>show_drawer(direction, size=300, title=None)</code> 中 <code>size</code> 在 <code>title</code> 之前，建议显式使用关键字参数。</li></ul>
 <pre class="seo-code"><code>import sys
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 from qfluentwidgets import DrawerWindow, BodyLabel

@@ -97,6 +97,9 @@ function renderWidget(w) {
       parts.push(`<div class="table-wrap"><table class="seo-api-table"><tbody>${rows.join('')}</tbody></table></div>`);
     }
   }
+  if (Array.isArray(w.notes) && w.notes.length) {
+    parts.push(`<ul>${w.notes.map(n => `<li>${inlineMd(n)}</li>`).join('')}</ul>`);
+  }
   if (w.code) {
     parts.push(`<pre class="seo-code"><code>${esc(w.code)}</code></pre>`);
   }
