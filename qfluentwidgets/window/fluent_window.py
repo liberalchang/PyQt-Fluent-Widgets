@@ -6,15 +6,8 @@ from PySide6.QtCore import Qt, QSize, QRect, QRectF
 from PySide6.QtGui import QIcon, QPainter, QColor
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLabel, QApplication, QGraphicsOpacityEffect
 
-# OpenGL 导入 - 用于修复云母特效最大化失效问题
-try:
-    from PySide6.QtOpenGLWidgets import QOpenGLWidget
-    from PySide6.QtGui import QSurfaceFormat
-    OPENGL_AVAILABLE = True
-except ImportError:
-    OPENGL_AVAILABLE = False
-
 from ..common.config import qconfig, WindowEffect
+from ..common.design_tokens import MaterialMode, SemanticColor, semanticColor
 from ..common.icon import FluentIconBase, FluentIcon, toQIcon, drawIcon
 from ..common.router import qrouter
 from ..common.style_sheet import FluentStyleSheet, isDarkTheme
@@ -23,9 +16,9 @@ from ..components.widgets.frameless_window import FramelessWindow
 from ..components.widgets.label import CaptionLabel
 from ..components.navigation import (NavigationInterface, NavigationBar, NavigationItemPosition,
                                      NavigationBarPushButton, NavigationTreeWidget, NavigationDisplayMode)
+from .material_controller import controller_for
+from .platform.frameless import TitleBar, TitleBarBase, TitleBarButton, is_offscreen_platform
 from .stacked_widget import StackedWidget
-
-from qframelesswindow_liber import TitleBar, TitleBarBase, TitleBarButton
 
 
 class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
@@ -35,14 +28,13 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
         self._isMicaEnabled = False
         self._isAcrylicEnabled = False
         self._acrylicOpacity = 0.5
+        self._windowEffectFixWidget = None
+        self._materialController = None
         self._lightBackgroundColor = QColor(240, 244, 249)
         self._darkBackgroundColor = QColor(32, 32, 32)
         self._titleLabelBgColor = None
         self._titleLabelTextColor = None
         super().__init__(parent=parent)
-
-        # enable window effect based on config
-        self.setWindowEffect(qconfig.get(qconfig.windowEffect))
 
         # show system title bar buttons on macOS
         if sys.platform == "darwin":
@@ -51,15 +43,48 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
         # set up title bar
         self.setTitleBar(FluentWidgetTitleBar(self))
 
+        # Attach unified per-window material controller (inherits global/legacy preference
+        # unless an explicit per-window override is requested).
+        self._materialController = controller_for(self)
+        self._materialController.resultChanged.connect(self._onMaterialResultChanged)
+        self._syncMaterialVisualState(self._materialController.result)
+
         qconfig.themeChangedFinished.connect(self._onThemeChangedFinished)
-        
-        # 修复窗口特效最大化失效问题 - 添加隐藏的 OpenGL Widget
+
+        # Legacy hook kept as a safe no-op by default (no implicit hidden OpenGL widget,
+        # no delayed force-enable timer, and no 1px resize workaround).
         self._setupWindowEffectFix()
-        
-        # 延迟初始化窗口特效，确保完全显示后生效
-        if self._isMicaEnabled or self._isAcrylicEnabled:
-            from PySide6.QtCore import QTimer
-            QTimer.singleShot(200, self._delayedWindowEffectInit)
+
+    def materialController(self):
+        """Return the unified WindowMaterialController bound to this window."""
+        return self._materialController
+
+    def materialResult(self):
+        """Return the latest WindowMaterialApplyResult for this window."""
+        return self._materialController.result
+
+    def setMaterialMode(self, mode):
+        """Set an explicit window material request (or None to inherit global/legacy config)."""
+        return self._materialController.set_request(mode)
+
+    def _syncMaterialVisualState(self, result):
+        native_mica = bool(
+            result.appliedToWindow
+            and result.apiAccepted
+            and result.effective in (MaterialMode.MICA, MaterialMode.MICA_ALT)
+        )
+        native_acrylic = bool(
+            result.appliedToWindow
+            and result.apiAccepted
+            and result.effective == MaterialMode.ACRYLIC
+        )
+        self._isMicaEnabled = native_mica
+        self._isAcrylicEnabled = native_acrylic
+        self.setBackgroundColor(self._normalBackgroundColor())
+
+    def _onMaterialResultChanged(self, result):
+        self._syncMaterialVisualState(result)
+        self.update()
 
     def setCustomBackgroundColor(self, light, dark):
         """ set custom background color
@@ -76,29 +101,43 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
     def setWindowEffect(self, effect: WindowEffect):
         """ set window effect """
         if effect == WindowEffect.MICA:
-            self.setMicaEffectEnabled(True)
+            self._materialController.set_request(MaterialMode.MICA)
         elif effect == WindowEffect.ACRYLIC:
-            self.setAcrylicEffectEnabled(True)
+            self._materialController.set_request(MaterialMode.ACRYLIC)
         else:
-            self.setMicaEffectEnabled(False)
-            self.setAcrylicEffectEnabled(False)
+            self._materialController.set_request(MaterialMode.SOLID)
 
     def _normalBackgroundColor(self):
-        if not self.isMicaEffectEnabled():
+        ctrl = getattr(self, "_materialController", None)
+        if ctrl is None:
             return self._darkBackgroundColor if isDarkTheme() else self._lightBackgroundColor
 
-        return QColor(0, 0, 0, 0)
+        res = ctrl.result
+        if res.appliedToWindow and res.apiAccepted and res.effective in (
+            MaterialMode.MICA,
+            MaterialMode.MICA_ALT,
+            MaterialMode.ACRYLIC,
+        ):
+            return QColor(0, 0, 0, 0)
+
+        if res.effective == MaterialMode.HIGH_CONTRAST:
+            return semanticColor(SemanticColor.BG_BASE, widget=self)
+
+        return self._darkBackgroundColor if isDarkTheme() else self._lightBackgroundColor
 
     def _onThemeChangedFinished(self):
-        if self.isMicaEffectEnabled():
-            self.windowEffect.setMicaEffect(self.winId(), isDarkTheme())
-        elif self.isAcrylicEffectEnabled():
-            self.setAcrylicEffectEnabled(True)
+        self._materialController.refresh()
+        self.setBackgroundColor(self._normalBackgroundColor())
 
     def paintEvent(self, e):
         super().paintEvent(e)
-        
-        if self.isAcrylicEffectEnabled() or self.isMicaEffectEnabled():
+
+        res = self._materialController.result
+        if res.appliedToWindow and res.apiAccepted and res.effective in (
+            MaterialMode.MICA,
+            MaterialMode.MICA_ALT,
+            MaterialMode.ACRYLIC,
+        ):
             painter = QPainter(self)
             painter.setRenderHint(QPainter.Antialiasing)
             painter.setPen(Qt.NoPen)
@@ -114,56 +153,41 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
 
     def showEvent(self, e):
         super().showEvent(e)
-        # reapply mica/acrylic effect after window is fully initialized
-        if self.isMicaEffectEnabled():
-            self.windowEffect.setMicaEffect(self.winId(), isDarkTheme())
-        elif self.isAcrylicEffectEnabled():
-            self.setAcrylicEffectEnabled(True)
-
         self.setRoundedCornersEnabled(True)
 
-    def setMicaEffectEnabled(self, isEnabled: bool):
-        """ set whether the mica effect is enabled, only available on Win11 """
-        if sys.platform != 'win32' or sys.getwindowsversion().build < 22000:
+    def setMicaEffectEnabled(self, isEnabled: bool, isAlt: bool = False):
+        """ set whether the mica effect is enabled, delegated to WindowMaterialController """
+        if isEnabled:
+            self._materialController.set_request(
+                MaterialMode.MICA_ALT if isAlt else MaterialMode.MICA
+            )
             return
 
-        self._isMicaEnabled = isEnabled
-
-        if isEnabled:
-            self._isAcrylicEnabled = False
-            self.windowEffect.removeBackgroundEffect(self.winId())
-            self.windowEffect.setMicaEffect(self.winId(), isDarkTheme())
-            self.setAttribute(Qt.WA_TranslucentBackground)
-        else:
-            self.windowEffect.removeBackgroundEffect(self.winId())
-
-        self.setBackgroundColor(self._normalBackgroundColor())
+        # Revoke only when current requested/effective mode is Mica / Mica Alt
+        res = self._materialController.result
+        cur_req = self._materialController.request
+        if (
+            res.effective in (MaterialMode.MICA, MaterialMode.MICA_ALT)
+            or res.requested in (MaterialMode.MICA, MaterialMode.MICA_ALT, MaterialMode.AUTO)
+            or cur_req in (MaterialMode.MICA, MaterialMode.MICA_ALT)
+        ):
+            self._materialController.set_request(MaterialMode.SOLID)
 
     def setAcrylicEffectEnabled(self, isEnabled: bool):
-        """ set whether the acrylic effect is enabled, only available on Win11 """
-        if sys.platform != 'win32' or sys.getwindowsversion().build < 22000:
+        """ set whether the acrylic effect is enabled, delegated to WindowMaterialController """
+        if isEnabled:
+            self._materialController.set_request(MaterialMode.ACRYLIC)
             return
 
-        self._isAcrylicEnabled = isEnabled
-
-        if isEnabled:
-            self._isMicaEnabled = False
-            self.windowEffect.removeBackgroundEffect(self.winId())
-            self.setAttribute(Qt.WA_TranslucentBackground)
-            
-            opacity_hex = hex(int(self._acrylicOpacity * 255))[2:].upper().zfill(2)
-            color = f"101010{opacity_hex}" if isDarkTheme() else f"F2F2F2{opacity_hex}"
-            self.windowEffect.setAcrylicEffect(self.winId(), gradientColor=color)
-            
-            self.setBackgroundColor(Qt.transparent)
-        else:
-            self.windowEffect.removeBackgroundEffect(self.winId())
-            self.setAttribute(Qt.WA_TranslucentBackground, False)
-            self.setBackgroundColor(self._normalBackgroundColor())
+        # Revoke only when current requested/effective mode is Acrylic
+        res = self._materialController.result
+        cur_req = self._materialController.request
+        if res.effective == MaterialMode.ACRYLIC or res.requested == MaterialMode.ACRYLIC or cur_req == MaterialMode.ACRYLIC:
+            self._materialController.set_request(MaterialMode.SOLID)
 
     def setAcrylicOpacity(self, opacity: float):
         """ set the opacity of acrylic effect
-        
+
         Parameters
         ----------
         opacity: float
@@ -171,66 +195,29 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
         """
         if not 0 <= opacity <= 1:
             return
-            
-        self._acrylicOpacity = opacity
-        if self.isAcrylicEffectEnabled():
-            self.setAcrylicEffectEnabled(True)
+
+        self._acrylicOpacity = float(opacity)
+        self._materialController.set_acrylic_opacity(self._acrylicOpacity)
 
     def isMicaEffectEnabled(self):
-        return self._isMicaEnabled
+        res = self._materialController.result
+        return bool(
+            res.appliedToWindow
+            and res.apiAccepted
+            and res.effective in (MaterialMode.MICA, MaterialMode.MICA_ALT)
+        )
 
     def isAcrylicEffectEnabled(self):
-        return self._isAcrylicEnabled
+        res = self._materialController.result
+        return bool(
+            res.appliedToWindow
+            and res.apiAccepted
+            and res.effective == MaterialMode.ACRYLIC
+        )
 
     def _setupWindowEffectFix(self):
-        """设置窗口特效修复 - 解决最大化后失效问题
-        
-        通过添加隐藏的 OpenGL Widget 来创建 OpenGL 上下文，
-        这会触发 Windows DWM 的不同渲染管道，保持所有窗口特效的稳定性。
-        支持云母特效、亚克力特效等。
-        """
-        if not OPENGL_AVAILABLE or sys.platform != 'win32':
-            return
-            
-        try:
-            # 创建隐藏的 OpenGL Widget
-            self._windowEffectFixWidget = QOpenGLWidget(self)
-            self._windowEffectFixWidget.resize(1, 1)  # 最小化尺寸
-            self._windowEffectFixWidget.move(-100, -100)  # 移到不可见位置
-            
-            # 设置 OpenGL 格式以触发正确的渲染管道
-            fmt = QSurfaceFormat()
-            fmt.setDepthBufferSize(24)
-            fmt.setStencilBufferSize(8)
-            fmt.setSamples(4)  # 抗锯齿
-            self._windowEffectFixWidget.setFormat(fmt)
-            
-        except Exception:
-            # 如果创建失败，忽略错误，不影响正常功能
-            self._windowEffectFixWidget = None
-
-    def _delayedWindowEffectInit(self):
-        """延迟初始化窗口特效，确保完全显示后生效"""
-        if self._isMicaEnabled:
-            # 云母特效需要多次尝试和尺寸变化触发
-            self.setMicaEffectEnabled(True)
-            from PySide6.QtCore import QTimer
-            QTimer.singleShot(100, self, lambda: self.setMicaEffectEnabled(True))
-            QTimer.singleShot(300, self, self._triggerSizeChange)
-            # QTimer.singleShot(500, lambda: self.setMicaEffectEnabled(True))
-        elif self._isAcrylicEnabled:
-            # 亚克力特效通常一次就能生效
-            self.setAcrylicEffectEnabled(True)
-    
-    def _triggerSizeChange(self):
-        """触发微小的尺寸变化来激活云母特效"""
-        if self._isMicaEnabled:
-            # 保存当前尺寸
-            current_size = self.size()
-            # 微小改变尺寸
-            self.resize(current_size.width() + 1, current_size.height())
-            # 立即恢复原尺寸
-            self.resize(current_size)
+        """Disabled by default: no implicit hidden QOpenGLWidget is created."""
+        self._windowEffectFixWidget = None
 
     def _updateTitleLabelStyle(self):
         """ compose and apply title label style sheet from stored properties """
@@ -265,7 +252,7 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
 
     def setWindowBorderColor(self, color: Union[QColor, str]):
         """ set window border color """
-        if sys.platform != 'win32' or sys.getwindowsversion().build < 22000:
+        if sys.platform != 'win32' or sys.getwindowsversion().build < 22000 or is_offscreen_platform():
             return
 
         from ctypes import c_int, byref, sizeof
@@ -285,7 +272,7 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
         )
 
     def setWindowCornerPreference(self, preference: str = "round"):
-        if sys.platform != 'win32' or sys.getwindowsversion().build < 22000:
+        if sys.platform != 'win32' or sys.getwindowsversion().build < 22000 or is_offscreen_platform():
             return
 
         from ctypes import c_int, byref, sizeof
