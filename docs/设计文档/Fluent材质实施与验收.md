@@ -28,3 +28,37 @@
 - 对照[迁移前原生记录](assets/window-material/原生回读记录.md)，重复 50 轮切换，检查关闭后的回读与开关，模拟后端失败。另测离屏回退、主题设计器、Gallery、数据与专业控件。
 - 每项先审查分支差异和测试证据。按原生、控制器、表面、消费控件、Gallery 的依赖顺序集成。对集成后才出现的问题退回 agy 修正，重新运行受影响的测试。
 - 验证双仓依赖、Gallery 打包预检查、从源码构建的双 wheel 与隔离安装。记录未实测平台、屏幕缩放、交互与性能项。交付范围为本地合并和验证，远端推送与正式发版另行处理。
+
+## 实施与合并记录（2026-12-28）
+
+### 分支与合并
+
+| 阶段 | 任务分支 | 开发提交 | 合并提交 |
+| --- | --- | --- | --- |
+| 阶段 1 原生窗口 | task/fl-native | `6445682` | 窗口仓库 `f74ba2d` |
+| 阶段 2 控制器与策略 | task/fl-control | `f4a3b86` | 控件仓库 `c88b99c` |
+| 阶段 3 表面与 P0/P1 控件 | task/fl-surface | `1ac78dc` | 控件仓库 `a8bce48` |
+| 阶段 4 P1 浮层 | task/fl-popup | `9984d68` | 控件仓库 `6cd34cb` |
+| 阶段 4 P2 数据与专业控件 | task/fl-data | `0eb9029` | 控件仓库 `a5d664e` |
+| 阶段 5 Gallery 与设计器 | task/fl-gallery | `bf2470e` | 控件仓库 `f9c83f9` |
+| 集成修正 | 顶层公开 API 导出清理 | `e97b921` | 控件仓库 `e97b921` |
+
+合并前复核发现并已修正的问题：
+
+- offscreen 下窗口未创建句柄导致 `FluentWidget` 构造异常，以及 `_normalBackgroundColor` 早于控制器初始化。
+- 控制器事件过滤中调用 `winId()` 会在 `FluentDockWidget` 复位/销毁时触发 Qt/PySide 访问冲突，改为读取 `internalWinId()`。
+- 主题切换后 QSS 重新 polish 覆盖调色板；改为在 `themeChangedFinished` 后重分发表面刷新，并修正订阅回调的弱引用与重新挂载父窗口后的 hub 迁移。
+- 无宿主弹层的回退原因顺序（`no_host` 优先于 `effects_disabled`）、数据视图逐单元格材料解析造成的滚动变慢，以及合并后顶层公开导出清单泄漏。
+
+### 验证结果
+
+- 合入后控件仓库 offscreen 全量 TestCase 回归：57 个测试文件、608 项，0 失败，8 项因环境跳过。关键项包括 `test_material_controller` 9/9、`test_material_surface` 11/11、`test_p1_popup_material` 10/10、`test_p2_data_and_pro_material` 7/7、`test_window_material_acceptance` 7/7、`test_m5_professional_layout` 20/20、`test_m13_theme` 19/19、`test_m1_stability` 17/17、`test_m10_release` 16/16。
+- 真实 Windows 11 Build 26300：同一窗口 50 轮 Mica / Mica Alt / Acrylic / 实色切换，属性 38 回读依次为 `2 → 4 → 3 → 1`；启动立即关闭等待 1 秒保持实色与尺寸；全局策略、M13 入口与 HWND 重建通过。
+- 性能：`TableWidget` 120 行 × 10 列滚动，合并后 p50 约 78.5–90.1 ms（基线约 58.7–88.4 ms），p95 约 103.9–106.7 ms（基线约 125.7–138.0 ms），无逐单元格祖先遍历热点。
+- 双仓依赖校验 4/4 通过；顶层公开 API 清单保持 619 项与合并前一致。
+
+### 尚未验证与待办
+
+- 云母/亚克力及亚克力采样在交互式真实桌面的视觉合成效果尚未人工目视验收；本次仅完成 DWM 属性回读、离屏渲染与截图验证。
+- Windows 10 与 Windows 11 22000–22620 分支仅通过注入式测试和兼容入口验证，未在对应系统实测；多显示器、非 100% DPI 与 GPU 合成环境待验收。
+- 本轮为本地合并，未推送远端、未升级发行版本，也未发布 PyPI 或重新打包 Gallery 安装器。
