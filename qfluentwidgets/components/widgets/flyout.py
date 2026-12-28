@@ -2,6 +2,7 @@
 from enum import Enum
 import sys
 from typing import Union
+import weakref
 
 from PySide6.QtCore import (Qt, QPropertyAnimation, QPoint, QParallelAnimationGroup, QEasingCurve, QMargins,
                           QRectF, QObject, QSize, Signal, QEvent)
@@ -12,6 +13,15 @@ from ...common.auto_wrap import TextWrap
 from ...common.style_sheet import isDarkTheme, FluentStyleSheet
 from ...common.icon import FluentIconBase, drawIcon, FluentIcon
 from ...common.screen import getCurrentScreenGeometry
+from .acrylic_label import (
+    _is_high_contrast_mode,
+    _is_qt_valid,
+    _popup_border_color,
+    _popup_effects_allowed,
+    _popup_surface_color,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 from .button import TransparentToolButton
 from .label import ImageLabel
 
@@ -55,10 +65,12 @@ class FlyoutViewBase(QWidget):
         raise NotImplementedError
 
     def backgroundColor(self):
-        return QColor(40, 40, 40) if isDarkTheme() else QColor(248, 248, 248)
+        color = _popup_surface_color(self, "popup")
+        color.setAlpha(255)
+        return color
 
     def borderColor(self):
-        return QColor(0, 0, 0, 45) if isDarkTheme() else QColor(0, 0, 0, 17)
+        return _popup_border_color(self)
 
     def paintEvent(self, e):
         painter = QPainter(self)
@@ -215,6 +227,9 @@ class Flyout(QWidget):
         self.aniManager = None  # type: FlyoutAnimationManager
         self.isDeleteOnClose = isDeleteOnClose
         self.isMacInputMethodEnabled = isMacInputMethodEnabled
+        self._hostWindowRef = None
+        self._popupSurfaceColor = None
+        self._popupEffectsAllowed = True
 
         self.hBoxLayout.setContentsMargins(15, 8, 15, 20)
         self.hBoxLayout.addWidget(self.view)
@@ -254,13 +269,27 @@ class Flyout(QWidget):
         super().closeEvent(e)
         self.closed.emit()
 
+    def _syncPopupSurface(self):
+        host = _resolve_host_window(self)
+        _sync_popup_material_property(self, host=host)
+        bg = _popup_surface_color(self, "popup", host=host)
+        bg.setAlpha(255)
+        self._popupSurfaceColor = bg
+        self._popupEffectsAllowed = _popup_effects_allowed(self, host=host)
+        hc = _is_high_contrast_mode(self, host=host)
+        shadow = getattr(self, "shadowEffect", None)
+        if _is_qt_valid(shadow):
+            shadow.setEnabled(not hc)
+
     def showEvent(self, e):
+        self._syncPopupSurface()
         # fixes #780
         self.activateWindow()
         super().showEvent(e)
 
     def exec(self, pos: QPoint, aniType=FlyoutAnimationType.PULL_UP):
         """ show calendar view """
+        self._syncPopupSurface()
         self.aniManager = FlyoutAnimationManager.make(aniType, self)
         self.show()
         self.aniManager.exec(pos)
@@ -288,6 +317,11 @@ class Flyout(QWidget):
             whether delete flyout automatically when flyout is closed
         """
         w = cls(view, parent, isDeleteOnClose, isMacInputMethodEnabled)
+
+        if isinstance(target, QWidget) and _is_qt_valid(target):
+            target_win = target.window()
+            if _is_qt_valid(target_win):
+                w._hostWindowRef = weakref.ref(target_win)
 
         if target is None:
             return w

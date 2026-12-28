@@ -5,6 +5,17 @@ from PySide6.QtWidgets import (QDialog, QGraphicsDropShadowEffect,
                              QGraphicsOpacityEffect, QHBoxLayout, QWidget, QFrame)
 
 from ...common.config import isDarkTheme
+from ..widgets.acrylic_label import (
+    _is_high_contrast_mode,
+    _is_qt_valid,
+    _popup_border_color,
+    _popup_effects_allowed,
+    _popup_mask_color,
+    _popup_surface_color,
+    _qcolor_to_qss_rgba,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 
 
 class MaskDialogBase(QDialog):
@@ -15,6 +26,12 @@ class MaskDialogBase(QDialog):
         self._isClosableOnMaskClicked = False
         self._isDraggable = False
         self._dragPos = QPoint()
+        self._customMaskColor = False
+        self._surfaceStyleSheet = ""
+        self._fadeAni = None
+        self._shadowEffect = None
+        self._popupSurfaceColor = None
+        self._popupEffectsAllowed = True
         self._hBoxLayout = QHBoxLayout(self)
         self.windowMask = QWidget(self)
 
@@ -22,17 +39,43 @@ class MaskDialogBase(QDialog):
         self.widget = QFrame(self, objectName='centerWidget')
         self.setWindowFlags(Qt.FramelessWindowHint)
         self.setAttribute(Qt.WA_TranslucentBackground)
-        self.setGeometry(0, 0, parent.width(), parent.height())
+        if parent is not None:
+            self.setGeometry(0, 0, parent.width(), parent.height())
 
-        c = 0 if isDarkTheme() else 255
         self.windowMask.resize(self.size())
-        self.windowMask.setStyleSheet(f'background:rgba({c}, {c}, {c}, 0.6)')
         self._hBoxLayout.addWidget(self.widget)
         self.setShadowEffect()
+        self._syncPopupSurface()
 
         self.window().installEventFilter(self)
         self.windowMask.installEventFilter(self)
         self.widget.installEventFilter(self)
+
+    def _syncPopupSurface(self):
+        host = _resolve_host_window(self)
+        _sync_popup_material_property(self, host=host)
+        bg = _popup_surface_color(self, "popup", host=host)
+        bg.setAlpha(255)
+        border = _popup_border_color(self, host=host)
+        self._popupSurfaceColor = bg
+        self._popupEffectsAllowed = _popup_effects_allowed(self, host=host)
+        hc = _is_high_contrast_mode(self, host=host)
+
+        if not self._customMaskColor and _is_qt_valid(self.windowMask):
+            mask = _popup_mask_color(self, host=host)
+            self.windowMask.setStyleSheet(f"background: {_qcolor_to_qss_rgba(mask)};")
+
+        if _is_qt_valid(self.widget):
+            cur_ss = self.widget.styleSheet()
+            if not cur_ss or cur_ss == self._surfaceStyleSheet:
+                self._surfaceStyleSheet = (
+                    f"QFrame#centerWidget {{ background-color: {_qcolor_to_qss_rgba(bg)}; "
+                    f"border: 1px solid {_qcolor_to_qss_rgba(border)}; border-radius: 10px; }}"
+                )
+                self.widget.setStyleSheet(self._surfaceStyleSheet)
+
+        if _is_qt_valid(self._shadowEffect):
+            self._shadowEffect.setEnabled(not hc)
 
     def setShadowEffect(self, blurRadius=60, offset=(0, 10), color=QColor(0, 0, 0, 100)):
         """ add shadow to dialog """
@@ -40,17 +83,31 @@ class MaskDialogBase(QDialog):
         shadowEffect.setBlurRadius(blurRadius)
         shadowEffect.setOffset(*offset)
         shadowEffect.setColor(color)
+        self._shadowEffect = shadowEffect
         self.widget.setGraphicsEffect(None)
         self.widget.setGraphicsEffect(shadowEffect)
+        if _is_high_contrast_mode(self):
+            shadowEffect.setEnabled(False)
 
     def setMaskColor(self, color: QColor):
         """ set the color of mask """
+        self._customMaskColor = True
         self.windowMask.setStyleSheet(f"""
             background: rgba({color.red()}, {color.green()}, {color.blue()}, {color.alpha()})
         """)
 
+    def _stopFadeAnimation(self):
+        if _is_qt_valid(self._fadeAni):
+            try:
+                self._fadeAni.stop()
+            except RuntimeError:
+                pass
+        self._fadeAni = None
+
     def showEvent(self, e):
         """ fade in """
+        self._syncPopupSurface()
+        self._stopFadeAnimation()
         opacityEffect = QGraphicsOpacityEffect(self)
         self.setGraphicsEffect(opacityEffect)
         opacityAni = QPropertyAnimation(opacityEffect, b'opacity', self)
@@ -58,12 +115,23 @@ class MaskDialogBase(QDialog):
         opacityAni.setEndValue(1)
         opacityAni.setDuration(200)
         opacityAni.setEasingCurve(QEasingCurve.InSine)
-        opacityAni.finished.connect(lambda: self.setGraphicsEffect(None))
+        opacityAni.finished.connect(self._clearFadeEffect)
+        self._fadeAni = opacityAni
         opacityAni.start()
         super().showEvent(e)
 
+    def _clearFadeEffect(self):
+        if _is_qt_valid(self):
+            self.setGraphicsEffect(None)
+
     def done(self, code):
         """ fade out """
+        self._stopFadeAnimation()
+        if not _is_qt_valid(self):
+            return
+        if not self.isVisible():
+            self._onDone(code)
+            return
         self.widget.setGraphicsEffect(None)
         opacityEffect = QGraphicsOpacityEffect(self)
         self.setGraphicsEffect(opacityEffect)
@@ -72,9 +140,12 @@ class MaskDialogBase(QDialog):
         opacityAni.setEndValue(0)
         opacityAni.setDuration(100)
         opacityAni.finished.connect(lambda: self._onDone(code))
+        self._fadeAni = opacityAni
         opacityAni.start()
 
     def _onDone(self, code):
+        if not _is_qt_valid(self):
+            return
         self.setGraphicsEffect(None)
         QDialog.done(self, code)
 

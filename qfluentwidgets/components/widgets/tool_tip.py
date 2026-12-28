@@ -9,6 +9,16 @@ from PySide6.QtWidgets import (QFrame, QGraphicsDropShadowEffect,
 
 from ...common import FluentStyleSheet
 from ...common.screen import getCurrentScreenGeometry
+from .acrylic_label import (
+    _is_high_contrast_mode,
+    _is_qt_valid,
+    _popup_border_color,
+    _popup_effects_allowed,
+    _popup_surface_color,
+    _qcolor_to_qss_rgba,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 
 
 class ToolTipPosition(Enum):
@@ -111,13 +121,34 @@ class ToolTip(QFrame):
         self.container.setObjectName("container")
         self.label.setObjectName("contentLabel")
         FluentStyleSheet.TOOL_TIP.apply(self)
+        self._syncPopupSurface()
         self.label.adjustSize()
         self.adjustSize()
+
+    def _syncPopupSurface(self):
+        host = _resolve_host_window(self)
+        _sync_popup_material_property(self, host=host)
+        bg = _popup_surface_color(self, "popup", host=host)
+        bg.setAlpha(255)
+        border = _popup_border_color(self, host=host)
+        self._popupSurfaceColor = bg
+        self._popupEffectsAllowed = _popup_effects_allowed(self, host=host)
+        hc = _is_high_contrast_mode(self, host=host)
+
+        if _is_qt_valid(self.container) and not bool(self.container.property("transparent")):
+            self.container.setStyleSheet(
+                f"QFrame#container {{ background-color: {_qcolor_to_qss_rgba(bg)}; "
+                f"border: 1px solid {_qcolor_to_qss_rgba(border)}; border-radius: 4px; }}"
+            )
+
+        if _is_qt_valid(getattr(self, "shadowEffect", None)):
+            self.shadowEffect.setEnabled(not hc)
 
     def _createContainer(self):
         return QFrame(self)
 
     def showEvent(self, e):
+        self._syncPopupSurface()
         self.opacityAni.setStartValue(0)
         self.opacityAni.setEndValue(1)
         self.opacityAni.start()

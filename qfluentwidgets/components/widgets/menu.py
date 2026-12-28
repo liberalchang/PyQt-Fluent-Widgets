@@ -73,6 +73,15 @@ from ...common.design_tokens import (
 )
 from .scroll_bar import SmoothScrollDelegate
 from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
+from .acrylic_label import (
+    _is_high_contrast_mode,
+    _popup_border_color,
+    _popup_effects_allowed,
+    _popup_surface_color,
+    _qcolor_to_qss_rgba,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 from ._menu.animation import (
     DropDownMenuAnimationManager,
     DummyMenuAnimationManager,
@@ -275,9 +284,30 @@ class RoundMenu(QMenu):
 
         self.hBoxLayout.setContentsMargins(12, 8, 12, 20)
         FluentStyleSheet.MENU.apply(self)
+        self._syncPopupSurface()
 
         self.view.itemClicked.connect(self._onItemClicked)
         self.view.itemEntered.connect(self._onItemEntered)
+
+    def _syncPopupSurface(self):
+        host = _resolve_host_window(self)
+        _sync_popup_material_property(self, host=host)
+        bg = _popup_surface_color(self, "popup", host=host)
+        bg.setAlpha(255)
+        border = _popup_border_color(self, host=host)
+        self._popupSurfaceColor = bg
+        self._popupEffectsAllowed = _popup_effects_allowed(self, host=host)
+        hc = _is_high_contrast_mode(self, host=host)
+
+        if _isQtObjectValid(self.view) and not bool(self.view.property("transparent")):
+            self.view.setStyleSheet(
+                f"MenuActionListWidget {{ background-color: {_qcolor_to_qss_rgba(bg)}; "
+                f"border: 1px solid {_qcolor_to_qss_rgba(border)}; }}"
+            )
+
+        shadow = getattr(self, "shadowEffect", None)
+        if _isQtObjectValid(shadow):
+            shadow.setEnabled(not hc)
 
     def setMaxVisibleItems(self, num: int):
         """ set the maximum visible items """
@@ -934,8 +964,13 @@ class RoundMenu(QMenu):
                 self.adjustSize()
         self.view.viewport().update()
 
+    def showEvent(self, e):
+        self._syncPopupSurface()
+        super().showEvent(e)
+
     def exec(self, pos, ani=True, aniType=MenuAnimationType.DROP_DOWN):
         """ show menu """
+        self._syncPopupSurface()
         aniType = _resolveEffectiveAnimationType(
             aniType,
             ani=ani,

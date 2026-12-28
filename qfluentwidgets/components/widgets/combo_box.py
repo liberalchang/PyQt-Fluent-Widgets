@@ -1,11 +1,13 @@
 # coding:utf-8
 import sys
 from typing import Union, Iterable
+import weakref
 
 from PySide6.QtCore import Qt, Signal, QRectF, QPoint, QEvent
 from PySide6.QtGui import QPainter, QAction, QCursor, QIcon
 from PySide6.QtWidgets import QPushButton, QApplication
 
+from .acrylic_label import _is_qt_valid
 from .menu import RoundMenu, MenuAnimationType, IndicatorMenuItemDelegate
 from .line_edit import LineEdit, LineEditButton
 from ...common.animation import TranslateYAnimation
@@ -291,10 +293,11 @@ class ComboBoxBase:
             return
 
         # drop menu could be deleted before this method
-        try:
-            self.dropMenu.close()
-        except:  # noqa: E722
-            pass
+        if _is_qt_valid(self.dropMenu):
+            try:
+                self.dropMenu.close()
+            except Exception:
+                pass
 
         self.dropMenu = None
 
@@ -329,6 +332,15 @@ class ComboBoxBase:
         menu.setMaxVisibleItems(self.maxVisibleItems())
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         menu.closedSignal.connect(self._onDropMenuClosed)
+        self_ref = weakref.ref(self)
+        menu_ref = weakref.ref(menu)
+
+        def _on_menu_destroyed(_obj=None, sref=self_ref, mref=menu_ref):
+            combo = sref()
+            if combo is not None and combo.dropMenu is mref():
+                combo.dropMenu = None
+
+        menu.destroyed.connect(_on_menu_destroyed)
         self.dropMenu = menu
 
         # set the selected item
@@ -351,6 +363,8 @@ class ComboBoxBase:
             menu.exec(pu, aniType=MenuAnimationType.PULL_UP)
 
     def _toggleComboMenu(self):
+        if self.dropMenu is not None and not _is_qt_valid(self.dropMenu):
+            self.dropMenu = None
         if self.dropMenu:
             self._closeComboMenu()
         else:

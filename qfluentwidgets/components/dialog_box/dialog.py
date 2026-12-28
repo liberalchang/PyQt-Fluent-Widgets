@@ -6,6 +6,14 @@ from qframelesswindow_liber import FramelessDialog
 
 from ...common.auto_wrap import TextWrap
 from ...common.style_sheet import FluentStyleSheet
+from ..widgets.acrylic_label import (
+    _popup_border_color,
+    _popup_effects_allowed,
+    _popup_surface_color,
+    _qcolor_to_qss_rgba,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 from ..widgets.button import PrimaryPushButton
 from ..widgets.label import BodyLabel
 
@@ -140,7 +148,22 @@ class Dialog(FramelessDialog, Ui_MessageBox):
         self.vBoxLayout.insertWidget(0, self.windowTitleLabel, 0, Qt.AlignTop)
         self.windowTitleLabel.setObjectName('windowTitleLabel')
         FluentStyleSheet.DIALOG.apply(self)
+        self._popupSurfaceColor = None
+        self._popupEffectsAllowed = True
+        self._syncPopupSurface()
         self.setFixedSize(self.size())
+
+    def _syncPopupSurface(self):
+        host = _resolve_host_window(self)
+        _sync_popup_material_property(self, host=host)
+        bg = _popup_surface_color(self, "popup", host=host)
+        bg.setAlpha(255)
+        self._popupSurfaceColor = bg
+        self._popupEffectsAllowed = _popup_effects_allowed(self, host=host)
+
+    def showEvent(self, e):
+        self._syncPopupSurface()
+        super().showEvent(e)
 
     def setTitleBarVisible(self, isVisible: bool):
         self.windowTitleLabel.setVisible(isVisible)
