@@ -25,9 +25,20 @@ del _name
 from .common import *
 # Submodule imported by components before this line may bind on `common`; keep it out of top-level __all__.
 globals().pop('deprecation', None)
-globals().pop('material_surface', None)
 from .window import *
 from ._rc import resource
+
+# New internal submodules bound on packages during wildcard imports must not
+# become part of the public top-level API surface.
+for _internal_submodule in (
+    'acrylic_label',
+    'material_controller',
+    'material_policy',
+    'material_surface',
+    'platform',
+):
+    globals().pop(_internal_submodule, None)
+del _internal_submodule
 
 _VISPY_EXPORTS = _components._VISPY_EXPORTS
 
