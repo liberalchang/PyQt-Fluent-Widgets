@@ -947,22 +947,22 @@ b3 = ToolButton(FluentIcon.ADD)
     },
     {
         "id": "vispy-2d-3d-drawing",
-        "title": "VispyWidget2D / 3D / DrawingView / InteractiveDrawingWidget",
+        "title": "VispyWidget2D / 3D / DrawingView / DrawingViewWorkbench / InteractiveDrawingWidget",
         "category": "绘图",
         "categoryId": "drawing",
         "origin": "custom",
         "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
         "isComposite": False,
         "isPriority": False,
-        "summary": "基础 Vispy 二维/三维绘图与交互式画布套件，以多标签页聚合展示 2D 折线、3D 视口、DrawingView 与 InteractiveDrawingWidget。",
+        "summary": "基础 Vispy 二维/三维绘图与交互式画布套件，以多标签页聚合展示 2D 折线、3D 视口、DrawingViewWorkbench（含功能区域 Z 工具、空白画布从零绘制、路径自动建站/约束校验与正/反/双向方向、实时相机同步）、DrawingView 与 InteractiveDrawingWidget。",
         "module": "qfluentwidgets.components.vispy",
         "importPath": "from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget",
-        "signature": "VispyWidget2D(parent=None) / VispyWidget3D(parent=None, camera_mode='turntable') / DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)",
-        "methods": "add_line(pos, color='white', width=1.0), add_polygon(pos, color='white', border_color=None), addRectangle(pos, size, style=None), addCircle(center, radius, style=None)",
+        "signature": "VispyWidget2D(parent=None) / VispyWidget3D(parent=None, camera_mode='turntable') / DrawingViewWorkbench(parent=None, *, blank=False) / DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
+        "methods": "add_line(pos, color='white', width=1.0), add_polygon(pos, color='white', border_color=None), addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addStation(x, y, name=''), addPath(start_station_id, end_station_id, direction='forward'), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible()",
         "signals": "VispyWidget2D/3D: visualAdded(str), visualRemoved(str); InteractiveDrawingWidget: primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)",
         "previewFactory": "vispy_2d_3d_drawing",
         "screenshot": "",
-        "keywords": "vispy 2d 3d drawing interactive canvas 绘图 画布 交互",
+        "keywords": "vispy 2d 3d drawing workbench blank zone station path direction camera interactive canvas 绘图 画布 工作台 空白画布 功能区域 站点 路径 方向 交互",
         "code": """import numpy as np
 from qfluentwidgets import VispyWidget2D
 

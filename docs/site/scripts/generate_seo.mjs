@@ -15,7 +15,7 @@ const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/rel
 const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe';
 const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/${GALLERY_INSTALLER_NAME}`;
 const CURRENT_VERSION = '1.11.3.post2';
-const LASTMOD = '2026-12-26';
+const LASTMOD = '2026-12-28';
 
 function loadDocsData() {
   const sandbox = { window: {} };

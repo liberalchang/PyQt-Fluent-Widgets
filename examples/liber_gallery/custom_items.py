@@ -1138,12 +1138,12 @@ w3d.auto_range()
             "kind": "composite",
             "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
             "aliases": ["二维矢量编辑器工作台", "一号仓库布局工作台"],
-            "keywords": "vispy drawingview workbench agv station path zone svg 工作台 仓库 功能区域 站点 路径 工程",
-            "summary": "按 prototype-v1 构建的原生 Fluent 二维绘图工作台，集成选择/绘制、功能区域(Z)工具、空白画布、透明度棋盘取色、工程标尺/吸附/正交、站点/路径标注与 SVG 导出。",
+            "keywords": "vispy drawingview workbench agv station path zone direction rename camera sync svg 工作台 仓库 功能区域 站点 路径 方向 重命名 工程",
+            "summary": "原生 Fluent 二维绘图工作台：集成选择/平移/功能区域(Z)/站点(S)/路径(A)与基础图形工具、对象重命名、路径自动建站与约束校验（STATION_LENGTH_CONFLICT 双选项、单步原子撤销）、正向/反向/双向路径方向（箭头与 SVG 导出）、实时相机同步（隐藏旧浮动坐标标签避免重合）、透明度棋盘取色与空白画布切换。",
             "module": "qfluentwidgets.components.vispy.drawing.workbench",
             "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
             "signature": "DrawingViewWorkbench(parent=None, *, blank=False)",
-            "methods": "set_tool(tool), current_tool(), set_zone_shape(shape), set_zone_preset(key), new_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), fit_view(), export_svg_string(), undo(), redo(), shutdown()",
+            "methods": "set_tool(tool), current_tool(), set_zone_shape(shape), set_zone_preset(preset_key), new_blank_scene(), is_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), fit_view(), export_svg_string(), undo(), redo(), shutdown()",
             "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved / cameraChanged）",
             "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
 
@@ -1157,12 +1157,12 @@ workbench = DrawingViewWorkbench()
             "kind": "composite",
             "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
             "aliases": ["空白绘图画布", "新建空白画布", "从零绘制工作台"],
-            "keywords": "vispy drawingview workbench blank empty zone start scratch 空白 画布 新建 从零绘制 功能区域 站点 路径",
-            "summary": "直接打开空白 DrawingViewWorkbench（无示例对象、保留四语义图层），可从零使用左侧功能区域(Z)、站点(S)、路径(A)与基础图形绘制，并支持按需载入示例底图或切换回示例场景。",
+            "keywords": "vispy drawingview workbench blank empty zone start scratch station path direction 空白 画布 新建 从零绘制 功能区域 站点 路径 方向",
+            "summary": "直接打开空白 DrawingViewWorkbench（无示例对象、关系、底图配准与历史，保留四语义图层且无底图残留），可从零使用功能区域(Z，含矩形/多边形与 5 种预设)、站点(S)、路径(A，自动建站/约束校验/原子撤销与正反双向方向)绘制，支持按需载入示例底图或恢复示例场景。",
             "module": "qfluentwidgets.components.vispy.drawing.workbench",
             "importPath": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench",
             "signature": "DrawingViewWorkbench(parent=None, *, blank=True)",
-            "methods": "new_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), set_tool(tool), set_zone_shape(shape), set_zone_preset(key), export_svg_string(), undo(), redo(), shutdown()",
+            "methods": "new_blank_scene(), is_blank_scene(), load_demo_basemap_only(), reset_demo_scene(), set_tool(tool), set_zone_shape(shape), set_zone_preset(preset_key), export_svg_string(), undo(), redo(), shutdown()",
             "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked；canvas 发射 mouseMoved / cameraChanged）",
             "code": """from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
 
@@ -1177,11 +1177,11 @@ workbench = DrawingViewWorkbench(blank=True)
             "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
             "aliases": ["二维绘图视图", "网格画布视图"],
             "keywords": "vispy drawingview grid canvas 绘图 视图 网格",
-            "summary": "带缩放标尺与网格背景的 Vispy 二维绘图视图容器。",
+            "summary": "带缩放标尺与网格背景的 Vispy 二维绘图视图容器（默认激活选择模式，传 legacy_defaults=True 可恢复旧版默认平移）。",
             "module": "qfluentwidgets.components.vispy.drawing_view",
             "importPath": "from qfluentwidgets import DrawingView",
             "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False)",
-            "methods": "setCreateHandles(enabled), shutdown()（内部 drawingWidget 提供图元/图层/选择/撤销接口）",
+            "methods": "setCreateHandles(enabled), shutdown()（内部 drawingWidget 提供图元/图层/选择/路径方向/坐标标签显隐/快照/撤销接口）",
             "signals": "无自定义信号（内部 drawingWidget 发射 primitiveAdded / primitiveRemoved / selectionChanged / interactionModeChanged / primitiveMoved / changeSetCommitted / constraintConflict / deleteBlocked）",
             "code": """from qfluentwidgets import DrawingView
 
@@ -1195,17 +1195,17 @@ view = DrawingView(scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0)
             "kind": "control",
             "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
             "aliases": ["交互式绘图画布", "图元绘制控件"],
-            "keywords": "vispy interactive drawing rectangle circle line polygon 交互 绘图 图元",
-            "summary": "支持添加并交互编辑矩形、圆、折线与多边形的 Vispy 绘图控件。",
+            "keywords": "vispy interactive drawing rectangle circle line polygon station path direction coordlabel 交互 绘图 图元 站点 路径 方向",
+            "summary": "支持添加并交互编辑矩形、圆、折线、多边形、站点与方向路径的 Vispy 绘图控件，提供浮动坐标标签显隐开关、文档快照读写、精确宽高建矩与约束冲突通知。",
             "module": "qfluentwidgets.components.vispy.drawing.drawing_widget",
             "importPath": "from qfluentwidgets import InteractiveDrawingWidget",
             "signature": "InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
-            "methods": "addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addLine(points, style=None), addPolygon(vertices, style=None), addBezierCurve(control_points, degree=2, style=None), addArc(center, radius, start_angle, end_angle, style=None), addMarkers(positions, sizes=None, symbol='o', style=None), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible()",
+            "methods": "addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addLine(points, style=None), addPolygon(vertices, style=None), addBezierCurve(control_points, degree=2, style=None), addArc(center, radius, start_angle, end_angle, style=None), addMarkers(positions, sizes=None, symbol='o', style=None), addStation(x, y, name=''), addPath(start_station_id, end_station_id, direction='forward'), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible(), createRectangleWithSize(pos, width_text, height_text), saveDocumentSnapshot(), loadDocumentSnapshot(snapshot)",
             "signals": "primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)",
             "code": """import numpy as np
 from qfluentwidgets import InteractiveDrawingWidget
 
-widget = InteractiveDrawingWidget()
+widget = InteractiveDrawingWidget(show_coord_label=False)
 widget.addRectangle((-30.0, -20.0), (28.0, 20.0))
 widget.addCircle((22.0, 10.0), 12.0)
 widget.addPolygon(np.array([[-10.0, -28.0], [10.0, -28.0], [0.0, -12.0]], dtype=float))

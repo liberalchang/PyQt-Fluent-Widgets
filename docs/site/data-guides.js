@@ -60,7 +60,7 @@ window.DOCS_GUIDES = [
         heading: '核心能力',
         bullets: [
           '统一 Fluent Design 视觉与主题体系：内置 `Theme.LIGHT`、`Theme.DARK` 与 `Theme.AUTO`，一行 `setTheme()` 与 `setThemeColor()` 切换。',
-          '工程可视化扩展：`VispyWidget2D`、`VispyWidget3D`、`InteractiveDrawingWidget` 与 `EChartsWidget`（含 `ChartManager` 及 10+ 类预设图表）。',
+          '工程可视化扩展：`VispyWidget2D`、`VispyWidget3D`、`InteractiveDrawingWidget`、原生 Fluent 二维绘图工作台 `DrawingViewWorkbench`（含功能区域 `Z`、空白画布从零绘制、路径自动建站/约束校验与正/反/双向方向、实时相机同步与 SVG 导出）以及 `EChartsWidget`（含 `ChartManager` 及 10+ 类预设图表）。',
           '双栈聊天组件：WebEngine 驱动的 `StreamingChatView`（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 `ChatConversationView`。',
           '窗口与布局增强：`TopNavigationFluentWindow`、`DrawerWindow`、`FluentHybridWindow`、`FluentSplitter`、`DragOnlySplitter`、`MenuBar`。',
           '高频交互升级：`SortableTableWidget`、`MovableCommandBar`、`ResponsiveCommandBar`、`VerticalToolPanel`、`LabelLineEdit`、`ToolTipSlider`。',
@@ -363,7 +363,7 @@ python tests\\test_command_bar_advanced.py`
         paragraphsAfter: [
           '统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表（179 个控件级入口，兼容 53 个原始演示），搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 `Ctrl+K` 聚焦搜索、`Esc` 清空、`Tab` 顺序焦点与方向键 / `Enter` 切换。兼容 API 保留 `selectEntry()` / `entrySelected`（仅父演示切换触发）与 `currentPreview()` 原版页面适配，并新增 `selectItem()` / `itemSelected` / `visibleItemIds()` / `activeItemId()`。',
           'M14–M16 扩展入口保留各自独立子包与离线示例：`python -m examples.workspace.m14_workspace_demo`、`python examples/data_workspace/m14_data_workspace_demo.py`、`python examples/vispy/m15_stream_demo.py`、`python examples/vispy/m15_project_demo.py`、`python examples/vispy/m15_surface_pick_demo.py` 与 `python examples/widgets/m16_conversations_demo.py`。',
-          '预编译 Gallery Windows x64 安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`）通过 GitHub Releases 按版本分发：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2 （直链：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe ）。如需本地打包，可通过 `packaging/build_gallery_installer.py`（Nuitka standalone + Inno Setup 6）构建，并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标。'
+          '预编译 Gallery Windows x64 安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe`）通过 GitHub Releases 按版本分发：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2 （直链：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe ）。如需本地打包，可通过 `packaging/build_gallery_installer.py`（Nuitka standalone + Inno Setup 6）构建，并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标。绘图工作台在桌面 Gallery 下提供 `vispy-2d-3d-drawing/drawing-view-workbench`（示例场景）与 `vispy-2d-3d-drawing/drawing-view-workbench-blank`（空白画布从零绘制）两个入口。'
         ]
       },
       {
@@ -394,6 +394,17 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     topGroup: 'guide',
     lead: '按版本倒序记录 `PySide6-Fluent-Widgets-Liber`（当前 `1.11.3.post2`，发布日期 `2026-12-26`）新增能力、M10–M17 工程演进、`1.11.3.post1` 历史基线，以及上游 `CHANGELOG.md` 中 `v1.11.3`–`v1.6.0` 各版本主要变更。',
     sections: [
+      {
+        id: 'drawing-workbench-2026-12-28',
+        heading: '2026-12-28 · DrawingView 工作台与交互增强（1.11.3.post2 维护更新）',
+        bullets: [
+          '原生 Fluent 二维绘图工作台 `DrawingViewWorkbench`：左侧工具导轨集成选择(`V`) / 平移(`H`) / 功能区域(`Z`) / 站点(`S`) / 路径(`A`) / 矩形(`R`) / 多边形(`G`) / 折线(`L`) / 椭圆(`O`) / 曲线(`B`) / 点(`P`)，较矮视口显示 `↓ 更多工具` 滚动提示（[Vispy 绘图](#/vispy/DrawingViewWorkbench)）。',
+          '功能区域工具（`Z`）：画布上方上下文栏支持切换矩形/多边形（`set_zone_shape`）与 5 种预设（`zone` 功能区 / `staging` 备货区 / `slot` 库位 / `review` 复核区 / `charge` 充电区，`set_zone_preset`），以一步可撤销事务写入 `zones` 层并赋予语义名称、配色与 `userData={"role":"zone","zoneType":...}`。',
+          '空白画布与从零绘制：`DrawingViewWorkbench(blank=True)` / `new_blank_scene()` / 顶栏「空白」清空示例对象、关系、底图配准与历史，保留 4 个语义空图层且 SVG/叠加层无示例底图残留；`load_demo_basemap_only()` / 图层栏「示例底图」按需加载底图，`reset_demo_scene()` 恢复完整示例（[空白画布](#/vispy/DrawingViewWorkbenchBlank)）。',
+          '路径自动建站、约束校验与方向：路径工具（`A`）支持已有站点吸附及空白处自动建站（单步原子撤销，`Esc` 中途取消零残留，受 `stations`/`paths` 锁定或隐藏保护）；定长+定角与已有站点冲突时触发 `STATION_LENGTH_CONFLICT` 双选项且零提交，仅定长按点击方向截取、仅定角投影至射线。新增正向 `forward` / 反向 `reverse` / 双向 `bidirectional` 路径方向（属性面板下拉框、对象列表后缀、叠加层箭头与 SVG `marker-start`/`marker-end`，一步撤销且锁定禁用）。',
+          '对象重命名与实时相机同步：属性面板「名称」支持重命名；监听 Vispy `camera.transform.changed` -> `cameraChanged` 即时同步叠加层、点阵缓存、缩放百分比与底部 X/Y 读数（空闲悬停跳过全量叠加层重绘）；`InteractiveDrawingWidget` 新增 `show_coord_label`、`setCoordLabelVisible()` / `isCoordLabelVisible()`、`setPathDirection()` / `getPathDirection()`，工作台默认隐藏旧浮动坐标标签避免与右下角缩放条重叠。'
+        ]
+      },
       {
         id: 'v1-11-3-post2',
         heading: '1.11.3.post2（2026-12-26，M10–M17、Gallery G1–G5 与 M13 重构）',

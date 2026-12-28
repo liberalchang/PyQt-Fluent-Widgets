@@ -159,6 +159,14 @@ window.ASSET_DIMS = {
     920,
     560
   ],
+  "assets/liber/drawing-view-workbench-blank.png": [
+    1920,
+    1140
+  ],
+  "assets/liber/drawing-view-workbench.png": [
+    1920,
+    1140
+  ],
   "assets/liber/echarts-chart.png": [
     920,
     560
