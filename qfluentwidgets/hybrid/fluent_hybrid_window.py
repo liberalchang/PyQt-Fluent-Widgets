@@ -11,8 +11,10 @@ from PySide6.QtCore import (
 )
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QApplication, QLabel, QVBoxLayout
-from PySide6.QtQuickWidgets import QQuickWidget
+# Import QtQml before QtQuickWidgets: on some PySide6/Linux setups importing
+# PySide6.QtQml for the first time after QtQuickWidgets can segfault.
 from PySide6.QtQml import QQmlPropertyMap
+from PySide6.QtQuickWidgets import QQuickWidget
 
 from qfluentwidgets.window.fluent_window import FluentWindowBase
 from qfluentwidgets.common.config import qconfig, Theme, isDarkTheme, WindowEffect
