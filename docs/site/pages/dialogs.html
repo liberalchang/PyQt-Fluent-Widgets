@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>弹窗与对话框 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 弹窗与对话框, 日期与弹窗, MessageBox / Dialog / MessageDialog / MessageBoxBase, FolderListDialog / ColorDialog">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 弹窗与对话框, 日期与弹窗, MessageBox / Dialog / MessageDialog / MessageBoxBase, FolderListDialog / ColorDialog, MaskDialogBase">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/dialogs.html">
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -117,7 +123,7 @@
       <h1>弹窗与对话框</h1>
       <p>基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（<code>CircleColorPicker</code>、<code>ScreenColorPicker</code> 等）详见左侧「扩展颜色选择器」。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.components.dialog_box</code></p>
-      <h2>控件与示例</h2>
+      <h2>对话框控件</h2>
       <section id="MessageBox" class="seo-widget">
 <h3>MessageBox / Dialog / MessageDialog / MessageBoxBase</h3>
 <p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width()</code>）。</p>
@@ -170,6 +176,25 @@ from qfluentwidgets import ColorDialog
 # window 为有效的父级 QWidget
 dlg = ColorDialog(QColor(&quot;#009faa&quot;), &quot;选择主题色&quot;, window, enableAlpha=False)
 dlg.colorChanged.connect(lambda c: print(c.name()))</code></pre>
+</section>
+      <h2>子类与基类速查</h2>
+      <section id="MaskDialogBase" class="seo-widget">
+<h3>MaskDialogBase</h3>
+<p>带半透明遮罩层与柔和阴影的对话框基类（继承 <code>QDialog</code>），<code>MessageBoxBase</code>、<code>ColorDialog</code>、<code>FolderListDialog</code> 均基于此类构建。支持拖拽移动与点击遮罩关闭。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MaskDialogBase</code></td></tr><tr><th>构造签名</th><td><code>MaskDialogBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setShadowEffect(blurRadius=60, offset=(0, 10), color=...)</code>、<code>setMaskColor(color)</code>、<code>setClosableOnMaskClicked(isClosable)</code>、<code>isClosableOnMaskClicked()</code>、<code>setDraggable(draggable)</code>、<code>isDraggable()</code>、<code>done(code)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
+from qfluentwidgets import MaskDialogBase, BodyLabel, PrimaryPushButton
+
+class CustomMaskDialog(MaskDialogBase):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setClosableOnMaskClicked(True)
+        self.setDraggable(True)
+        lay = QVBoxLayout(self.widget)
+        lay.addWidget(BodyLabel(&quot;自定义遮罩弹窗内容&quot;, self.widget))
+        ok = PrimaryPushButton(&quot;关闭&quot;, self.widget)
+        ok.clicked.connect(self.accept)
+        lay.addWidget(ok)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./date-time.html">上一页：日期与时间</a></div>

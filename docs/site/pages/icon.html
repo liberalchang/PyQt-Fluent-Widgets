@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图标指南 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 图标指南, 通用与扩展图标">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/icon.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="图标指南 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/icon.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="图标指南 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"图标指南 | PySide6-Fluent-Widgets-Liber 文档","description":"全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/icon.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/icon">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/icon">打开交互式文档（含搜索与目录）</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post2" target="_blank" rel="noopener noreferrer">Release v1.11.3.post2</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html" aria-current="page" class="is-active">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
+<li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
+<li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
+<li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
+<li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
+<li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
+<li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
+<li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
+<li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">通用与扩展图标</p>
+      <h1>图标指南</h1>
+      <p>全面介绍内置 <code>FluentIcon</code>（174 个）、适配原生 Qt 控件、图标改色与 <code>ColoredFluentIcon</code>、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 <a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a>，控件展示组件 <code>IconWidget</code> 见 <a href="./labels-icons.html">标签与图标</a>。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.common.icon</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets import FluentIcon, FluentIconBase, ColoredFluentIcon, IconWidget</code></pre>
+      <section id="builtin-icons" class="seo-section">
+<h2>内置 FluentIcon 与扩展图标库</h2>
+<p><code>FluentIcon</code> 内置 174 个随亮/暗主题自动切换配色的矢量 SVG 图标，可直接传入 <code>PushButton</code>、<code>ToolButton</code>、<code>Action</code>、<code>NavigationInterface</code>、<code>IconWidget</code> 等所有 Fluent 组件。</p>
+<p>此外，二开版在 <code>qfluentwidgets.common.icon</code> 中新增了两套继承自 <code>FluentIconBase</code> 的扩展图标枚举：<code>AntDesignIcon</code>（600 个）与 <code>DrawIcon</code>（9 个绘图工具专用图标），详见 <a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a> 与 <a href="./liber-icons.html">图标库浏览器</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>图标类 / 工具</th><th>数量 / 作用</th><th>导入路径</th></tr></thead><tbody><tr><td><code>FluentIcon</code></td><td>174 个官方 Fluent SVG 图标</td><td><code>from qfluentwidgets import FluentIcon</code></td></tr><tr><td><code>AntDesignIcon</code></td><td>600 个 Ant Design SVG 图标（如 <code>ZOOMIN</code>、<code>API</code>）</td><td><code>from qfluentwidgets import AntDesignIcon</code></td></tr><tr><td><code>DrawIcon</code></td><td>9 个二维绘图图标（<code>LINE</code>、<code>RECTANGLE</code> 等）</td><td><code>from qfluentwidgets import DrawIcon</code></td></tr><tr><td><code>Icon</code> / <code>toQIcon</code></td><td>将任意 <code>FluentIconBase</code> 或路径转为 <code>QIcon</code></td><td><code>from qfluentwidgets import Icon</code> / <code>from qfluentwidgets.common.icon import toQIcon</code></td></tr></tbody></table></div>
+<p class="seo-muted">在 Fluent 组件中使用内置图标</p>
+<pre class="seo-code"><code>from qfluentwidgets import PushButton, ToolButton, Action, FluentIcon, Theme
+
+btn = PushButton(FluentIcon.FOLDER, &quot;打开目录&quot;)
+tool = ToolButton(FluentIcon.SETTING)
+action = Action(FluentIcon.SAVE, &quot;保存&quot;)
+
+# 显式导出指定主题下的 QIcon
+light_qicon = FluentIcon.GITHUB.icon(Theme.LIGHT)
+dark_qicon = FluentIcon.GITHUB.icon(Theme.DARK)</code></pre>
+</section>
+      <section id="native-qt" class="seo-section">
+<h2>适配 Qt 原生组件</h2>
+<p>原生 <code>QPushButton</code>、<code>QToolButton</code>、<code>QAction</code> 接收的是 <code>QIcon</code> 而非枚举对象。调用 <code>icon.icon()</code> 或 <code>icon.qicon()</code> 即可生成随主题自动重绘的 <code>QIcon</code>（内部通过 <code>FluentIconEngine</code> 实现）。若按钮位于反转背景上（例如强调色底面），可调用 <code>qicon(reverse=True)</code> 自动反色。</p>
+<p class="seo-muted">传入原生 QPushButton / QAction</p>
+<pre class="seo-code"><code>from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QPushButton
+from qfluentwidgets import FluentIcon
+
+native_btn = QPushButton(FluentIcon.SEARCH.icon(), &quot;原生按钮&quot;)
+# 传入 reverse=True 让图标在深浅主题下取反色
+act = QAction(FluentIcon.ADD.qicon(reverse=True), &quot;新建&quot;)</code></pre>
+</section>
+      <section id="custom-svg-color" class="seo-section">
+<h2>自定义图标、改色与图标字体</h2>
+<ul><li>单次改色：使用 <code>FluentIcon.HEART.colored(lightColor, darkColor)</code> 返回 <code>ColoredFluentIcon</code>，自动按亮/暗主题渲染对应颜色。</li><li>自定义 SVG 图标集：继承 <code>FluentIconBase</code> 并重写 <code>path(self, theme=Theme.AUTO) -&gt; str</code>，返回本地或 Qt 资源路径（如 <code>:/icons/...</code>）。</li><li>自定义图标字体：继承 <code>FluentFontIconBase</code>，实现 <code>path()</code> 与 <code>iconNameMapPath()</code>，通过 <code>fromName()</code> 与 <code>bold()</code> 创建矢量字形图标。</li><li>SVG 渲染缓存：<code>qfluentwidgets.common.icon</code> 提供 <code>isSvgCacheEnabled()</code>、<code>setSvgCacheEnabled()</code>、<code>configureSvgCache()</code>、<code>clearSvgCache()</code>、<code>svgCacheStats()</code> 用于控制与监控 SVG 位图缓存（默认上限 8 MB）。</li></ul>
+<p class="seo-muted">改色图标与自定义 FluentIconBase 枚举</p>
+<pre class="seo-code"><code>from enum import Enum
+from PySide6.QtGui import QColor
+from qfluentwidgets import FluentIcon, FluentIconBase, Theme, ToolButton
+
+# 1. 为内置图标指定亮/暗主题颜色
+fav_icon = FluentIcon.HEART.colored(QColor(&quot;#e81123&quot;), QColor(&quot;#ff5b6e&quot;))
+fav_btn = ToolButton(fav_icon)
+
+# 2. 自定义 SVG 图标枚举
+class AppIcon(FluentIconBase, Enum):
+    LOGO = &quot;logo&quot;
+
+    def path(self, theme=Theme.AUTO):
+        suffix = &quot;dark&quot; if theme == Theme.DARK else &quot;light&quot;
+        return f&quot;:/app/icons/{self.value}_{suffix}.svg&quot;</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./differences.html">上一页：差异与覆盖清单</a></div>
+        <div><a href="./theme.html">下一页：主题与样式</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

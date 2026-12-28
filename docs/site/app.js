@@ -57,7 +57,10 @@
         { pageId: 'quick-start', label: '快速使用' },
         { pageId: 'source-install', label: '源码安装' },
         { pageId: 'changelog', label: '更新说明' },
-        { pageId: 'differences', label: '差异与覆盖清单' }
+        { pageId: 'differences', label: '差异与覆盖清单' },
+        { pageId: 'designer', label: 'Qt Designer 提升控件' },
+        { pageId: 'i18n', label: '国际化与翻译' },
+        { pageId: 'faq', label: '常见问题 FAQ' }
       ]
     },
     {
@@ -169,6 +172,9 @@
       topGroup: 'official',
       items: [
         { pageId: 'common-utils', label: '主题 / 配置 / 路由' },
+        { pageId: 'icon', label: '图标指南' },
+        { pageId: 'theme', label: '主题与样式' },
+        { pageId: 'config', label: 'QConfig 配置' },
         { pageId: 'extra-icons', label: 'AntDesignIcon 与 DrawIcon', tag: 'custom' },
         { pageId: 'liber-icons', label: '图标库浏览器 (Gallery 同步)', tag: 'custom' }
       ]

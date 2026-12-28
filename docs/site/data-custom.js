@@ -909,7 +909,7 @@ block.copied.connect(lambda code: print("copied chars:", len(code)))`
     module: 'qfluentwidgets.common.icon',
     importHint: 'from qfluentwidgets import AntDesignIcon, DrawIcon',
     origin: 'custom',
-    lead: '在官方 `FluentIcon` 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 `AntDesignIcon`，以及 9 个绘图专用图标的 `DrawIcon`。',
+    lead: '在官方 `FluentIcon` 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 `AntDesignIcon`，以及 9 个绘图专用图标的 `DrawIcon`。内置图标、SVG 自定义与图标改色详见 [图标指南](#/icon)，`IconWidget` 用法见 [标签与图标](#/labels-icons)。',
     widgets: [
       {
         id: 'AntDesignIcon',

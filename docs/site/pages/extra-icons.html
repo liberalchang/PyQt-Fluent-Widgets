@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。">
+  <meta name="description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。">
   <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, AntDesignIcon 与 DrawIcon, 通用与扩展图标, AntDesignIcon / DrawIcon">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。">
+  <meta property="og:description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/extra-icons.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/extra-icons.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/extra-icons.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,7 +121,7 @@
     <main class="seo-article">
       <p class="seo-muted">通用与扩展图标</p>
       <h1>AntDesignIcon 与 DrawIcon</h1>
-      <p>在官方 <code>FluentIcon</code> 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 <code>AntDesignIcon</code>，以及 9 个绘图专用图标的 <code>DrawIcon</code>。</p>
+      <p>在官方 <code>FluentIcon</code> 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 <code>AntDesignIcon</code>，以及 9 个绘图专用图标的 <code>DrawIcon</code>。内置图标、SVG 自定义与图标改色详见 <a href="./icon.html">图标指南</a>，<code>IconWidget</code> 用法见 <a href="./labels-icons.html">标签与图标</a>。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.common.icon</code></p>
       <pre class="seo-code"><code>from qfluentwidgets import AntDesignIcon, DrawIcon</code></pre>
       <h2>控件与示例</h2>

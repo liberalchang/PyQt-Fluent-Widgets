@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>设置卡片 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 设置卡片, 设置、材质与媒体, SettingCardGroup / SettingCard 系列">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 设置卡片, 设置、材质与媒体, SettingCardGroup / SettingCard 系列, AcrylicComboBoxSettingCard">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/settings.html">
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -136,6 +142,21 @@ auto_check = SwitchSettingCard(
     content=&quot;自动拉取最新兼容版本信息&quot;
 )
 group.addSettingCard(auto_check)</code></pre>
+</section>
+      <section id="AcrylicComboBoxSettingCard" class="seo-widget">
+<h3>AcrylicComboBoxSettingCard</h3>
+<p>使用 <code>AcrylicComboBox</code> 弹出亚克力下拉菜单的设置卡片（继承 <code>SettingCard</code>），直接绑定 <code>OptionsConfigItem</code> 实现配置读写。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicComboBoxSettingCard</code></td></tr><tr><th>构造签名</th><td><code>AcrylicComboBoxSettingCard(configItem: OptionsConfigItem, icon, title, content=None, texts=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FluentIcon, qconfig
+from qfluentwidgets.components.material import AcrylicComboBoxSettingCard
+
+card = AcrylicComboBoxSettingCard(
+    configItem=qconfig.themeMode,
+    icon=FluentIcon.BRUSH,
+    title=&quot;应用主题&quot;,
+    content=&quot;选择浅色、深色或跟随系统&quot;,
+    texts=[&quot;浅色&quot;, &quot;深色&quot;, &quot;跟随系统&quot;],
+)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./dialogs.html">上一页：弹窗与对话框</a></div>

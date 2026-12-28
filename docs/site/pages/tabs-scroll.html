@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, FlipView / PipsPager / TransitionStackedWidget">
+  <meta name="description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, SmoothScroll, SmoothScrollDelegate, FlipView / PipsPager / TransitionStackedWidget, FlipImageDelegate, ScrollBar, SmoothScrollBar">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
   <meta property="og:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。">
+  <meta property="og:description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
   <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档","description":"提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档","description":"提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -67,6 +67,12 @@
 <li><a href="./source-install.html">源码安装</a></li>
 <li><a href="./changelog.html">更新说明</a></li>
 <li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
 <li><a href="./buttons.html">按钮</a></li>
 <li><a href="./selection.html">复选框与开关</a></li>
 <li><a href="./combos.html">下拉框</a></li>
@@ -115,9 +121,9 @@
     <main class="seo-article">
       <p class="seo-muted">数据视图与滚动</p>
       <h1>标签页、翻页与滚动</h1>
-      <p>提供多文档标签栏、轮播图片视图、页码点指示、平滑滚动容器与动画切换堆栈。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{tab_view, flip_view, pips_pager, scroll_area, stacked_widget}</code></p>
-      <h2>控件与示例</h2>
+      <p>提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{tab_view, flip_view, pips_pager, scroll_area, scroll_bar, stacked_widget}</code></p>
+      <h2>核心标签、翻页与滚动控件</h2>
       <section id="TabBar" class="seo-widget">
 <h3>TabBar / TabWidget</h3>
 <p>类似浏览器风格的可拖拽、可关闭标签栏与组合容器。</p>
@@ -146,6 +152,29 @@ tabs.addTab(&quot;t2&quot;, &quot;性能&quot;, icon=FluentIcon.SPEED_HIGH)</cod
 
 scroll = SmoothScrollArea()</code></pre>
 </section>
+      <section id="SmoothScroll" class="seo-widget">
+<h3>SmoothScroll</h3>
+<p>作用于 <code>QScrollArea</code> 的平滑滚动控制器，通过拦截滚轮事件并按 <code>SmoothMode</code> 阻尼插值驱动滚动条，支持开启动态帧率/缓动引擎。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SmoothScroll, SmoothMode</code></td></tr><tr><th>构造签名</th><td><code>SmoothScroll(widget: QScrollArea, orient=Qt.Vertical, dynamicEngineEnabled=True)</code></td></tr><tr><th>常用方法</th><td><code>setSmoothMode(smoothMode)</code>、<code>setDynamicEngineEnabled(isEnabled)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QScrollArea
+from qfluentwidgets import SmoothScroll, SmoothMode
+
+area = QScrollArea()
+smooth = SmoothScroll(area, Qt.Vertical)
+smooth.setSmoothMode(SmoothMode.COSINE)</code></pre>
+</section>
+      <section id="SmoothScrollDelegate" class="seo-widget">
+<h3>SmoothScrollDelegate</h3>
+<p>面向任意 <code>QAbstractScrollArea</code>（如 <code>QListView</code>、<code>QTreeWidget</code>、<code>QTextEdit</code>）的平滑滚动与 Fluent 滚动条挂载代理，可在不更换基类的前提下启用流畅滚动。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SmoothScrollDelegate</code></td></tr><tr><th>构造签名</th><td><code>SmoothScrollDelegate(parent: QAbstractScrollArea, useAni=False)</code></td></tr><tr><th>常用方法</th><td><code>setVerticalScrollBarPolicy(policy)</code>、<code>setHorizontalScrollBarPolicy(policy)</code>、<code>eventFilter(obj, e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidget
+from qfluentwidgets import SmoothScrollDelegate
+
+lw = QListWidget()
+lw.addItems([f&quot;条目 {i}&quot; for i in range(50)])
+delegate = SmoothScrollDelegate(lw, useAni=True)</code></pre>
+</section>
       <section id="FlipAndPager" class="seo-widget">
 <h3>FlipView / PipsPager / TransitionStackedWidget</h3>
 <p>轮播支持 <code>FlipView</code> / <code>HorizontalFlipView</code> / <code>VerticalFlipView</code>；翻页指示支持 <code>PipsPager</code> / <code>HorizontalPipsPager</code> / <code>VerticalPipsPager</code>；切换动画堆栈含 <code>PopUpAniStackedWidget</code>、<code>OpacityAniStackedWidget</code>、<code>TransitionStackedWidget</code>、<code>EntranceTransitionStackedWidget</code>、<code>DrillInTransitionStackedWidget</code>。</p>
@@ -160,6 +189,41 @@ scroll = SmoothScrollArea()</code></pre>
 pager = PipsPager()
 pager.setPageNumber(6)
 pager.setCurrentIndex(2)</code></pre>
+</section>
+      <section id="FlipImageDelegate" class="seo-widget">
+<h3>FlipImageDelegate</h3>
+<p><code>FlipView</code> 的默认图片绘制代理（继承 <code>QStyledItemDelegate</code>），负责圆角裁切与按比例渲染轮播图片。可通过 <code>setBorderRadius()</code> 调整圆角或继承自定义绘制逻辑。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FlipImageDelegate</code></td></tr><tr><th>构造签名</th><td><code>FlipImageDelegate(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>itemSize(index)</code>、<code>setBorderRadius(radius)</code>、<code>paint(painter, option, index)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import HorizontalFlipView, FlipImageDelegate
+
+flip = HorizontalFlipView()
+delegate = FlipImageDelegate(flip)
+delegate.setBorderRadius(10)
+flip.setItemDelegate(delegate)</code></pre>
+</section>
+      <h2>子类与基类速查</h2>
+      <section id="ScrollBar" class="seo-widget">
+<h3>ScrollBar</h3>
+<p>悬浮式 Fluent 滚动条（继承 <code>QWidget</code>），默认窄条显示、悬停自动展开，支持自定义滑块/箭头/轨道颜色与显示模式。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ScrollBar</code></td></tr><tr><th>构造签名</th><td><code>ScrollBar(orient: Qt.Orientation, parent: QAbstractScrollArea)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value)</code>、<code>setRange(min, max)</code>、<code>setPageStep(step)</code>、<code>setSingleStep(step)</code>、<code>setHandleColor(light, dark)</code>、<code>setArrowColor(light, dark)</code>、<code>setGrooveColor(light, dark)</code>、<code>setHandleDisplayMode(mode)</code>、<code>expand()</code>、<code>collapse()</code>、<code>setForceHidden(isHidden)</code></td></tr><tr><th>常用信号</th><td><code>rangeChanged(tuple)</code>、<code>valueChanged(int)</code>、<code>sliderPressed()</code>、<code>sliderReleased()</code>、<code>sliderMoved()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QScrollArea
+from qfluentwidgets import ScrollBar
+
+area = QScrollArea()
+bar = ScrollBar(Qt.Vertical, area)</code></pre>
+</section>
+      <section id="SmoothScrollBar" class="seo-widget">
+<h3>SmoothScrollBar</h3>
+<p>继承 <code>ScrollBar</code> 的平滑滚动条，内置属性动画实现 <code>scrollValue()</code> / <code>scrollTo()</code> 缓动滚动。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SmoothScrollBar</code></td></tr><tr><th>构造签名</th><td><code>SmoothScrollBar(orient: Qt.Orientation, parent)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value, useAni=True)</code>、<code>scrollValue(value, useAni=True)</code>、<code>scrollTo(value, useAni=True)</code>、<code>resetValue(value)</code>、<code>setScrollAnimation(duration, easing=QEasingCurve.OutCubic)</code></td></tr><tr><th>常用信号</th><td>继承 <code>ScrollBar</code> 信号</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt, QEasingCurve
+from PySide6.QtWidgets import QScrollArea
+from qfluentwidgets import SmoothScrollBar
+
+area = QScrollArea()
+bar = SmoothScrollBar(Qt.Vertical, area)
+bar.setScrollAnimation(350, QEasingCurve.OutCubic)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./data-views.html">上一页：列表、树与表格</a></div>

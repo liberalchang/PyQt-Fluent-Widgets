@@ -713,6 +713,36 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         }
       },
       {
+        id: 'pro-coverage',
+        heading: '与原站 PRO 同名/等价控件对照',
+        paragraphs: [
+          '除全部开源控件外，当前仓库二开版还提供了 10 个与原站 PRO 同名、9 个功能等价或更完整的控件实现（不包含 Drag-and-Drop 上传类组件，`PathPicker` 目前仅支持点击浏览选择路径）：'
+        ],
+        table: {
+          headers: ['状态', '原站 PRO 类名', '当前仓库实现', '文档入口'],
+          rows: [
+            ['同名已实现', '`CircleColorPicker`', '`CircleColorPicker`', '[扩展颜色选择器](#/color-pickers)'],
+            ['同名已实现', '`DropDownColorPalette`', '`DropDownColorPalette` / `ColorPalette`', '[扩展颜色选择器](#/color-pickers)'],
+            ['同名已实现', '`ScreenColorPicker`', '`ScreenColorPicker`', '[扩展颜色选择器](#/color-pickers)'],
+            ['同名已实现', '`Drawer`', '`Drawer` / `DrawerWindow`', '[抽屉窗口](#/drawer-window)'],
+            ['同名已实现', '`LabelLineEdit`', '`LabelLineEdit`', '[文本与标签输入](#/text-inputs)'],
+            ['同名已实现', '`MenuBar`', '`MenuBar` / `MenuBarItem`', '[菜单栏](#/menu-bar)'],
+            ['同名已实现', '`Skeleton`', '`Skeleton` / `SkeletonShape`（基类与形状，不含预设文章骨架子类）', '[反馈扩展](#/liber-feedback)'],
+            ['同名已实现', '`Tag`', '`Tag` / `TagVariant`', '[反馈扩展](#/liber-feedback)'],
+            ['同名已实现', '`ToolTipSlider`', '`ToolTipSlider`', '[滑动条与数值](#/sliders)'],
+            ['同名已实现', '`TopNavigationBar`', '`TopNavigationBar`（支持完整与轻量模式）', '[顶部导航](#/top-navigation)'],
+            ['等价/相近', '`ChartWidget`', '`EChartsWidget` / `EChartsWidgetStrict` + `ChartManager`', '[ECharts 图表](#/echarts)'],
+            ['等价/相近', '`ChatTextEdit` / `SimpleChatTextEdit`', '`ChatInput`', '[AI 助手与卡片](#/liber-ai)'],
+            ['等价/相近', '`ChatWidget`', '`ChatConversationView` / `StreamingChatView` / `AssistantPanel`', '[原生对话](#/chat-native) / [流式对话](#/chat-streaming)'],
+            ['等价/相近', '`DropDownColorPicker`', '`ColorPickerFlyoutView` / `ColorButton` / `ColorDialogButton`', '[扩展颜色选择器](#/color-pickers)'],
+            ['等价/相近', '`EmptyStatusWidget`', '`EmptyState` / `StateView`', '[反馈扩展](#/liber-feedback)'],
+            ['等价/相近', '`SlideAniStackedWidget`', '`TransitionStackedWidget` / `EntranceTransitionStackedWidget` / `DrillInTransitionStackedWidget`', '[标签页与滚动](#/tabs-scroll)'],
+            ['等价/相近', '`Splitter`', '`FluentSplitter` / `DragOnlySplitter`', '[分割器](#/splitter)'],
+            ['等价/相近', '`TopFluentWindow`', '`TopNavigationFluentWindow`', '[顶部导航](#/top-navigation)']
+          ]
+        }
+      },
+      {
         id: 'runtime-boundaries',
         aliases: ['preview-coverage'],
         heading: '当前验证边界',
@@ -721,6 +751,518 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
           '部分运行在可选依赖上的示例受环境边界限制：`VispyWidget2D/3D` 与 `InteractiveDrawingWidget` 的真实 OpenGL 渲染需用户安装 `[full]` 后在支持 GPU/OpenGL 的桌面环境验证。',
           '`EChartsWidget` 需要 `QtWebEngine`，实例化时必须传入有效的 `QWidget` 父对象；Windows 桌面与离屏最终图表交互绘制建议结合 `tests/echarts_test.py` 验证。',
           '`ScreenColorPicker` 预览展示触发控件外观，点击后进入全屏放大镜吸色叠层（支持滚轮缩放与 `Esc` 取消），需在真实桌面环境体验。'
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'icon',
+    title: '图标指南',
+    category: '通用与扩展图标',
+    topGroup: 'official',
+    module: 'qfluentwidgets.common.icon',
+    importHint: 'from qfluentwidgets import FluentIcon, FluentIconBase, ColoredFluentIcon, IconWidget',
+    origin: 'official',
+    lead: '全面介绍内置 `FluentIcon`（174 个）、适配原生 Qt 控件、图标改色与 `ColoredFluentIcon`、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 [AntDesignIcon 与 DrawIcon](#/extra-icons)，控件展示组件 `IconWidget` 见 [标签与图标](#/labels-icons)。',
+    sections: [
+      {
+        id: 'builtin-icons',
+        heading: '内置 FluentIcon 与扩展图标库',
+        paragraphs: [
+          '`FluentIcon` 内置 174 个随亮/暗主题自动切换配色的矢量 SVG 图标，可直接传入 `PushButton`、`ToolButton`、`Action`、`NavigationInterface`、`IconWidget` 等所有 Fluent 组件。',
+          '此外，二开版在 `qfluentwidgets.common.icon` 中新增了两套继承自 `FluentIconBase` 的扩展图标枚举：`AntDesignIcon`（600 个）与 `DrawIcon`（9 个绘图工具专用图标），详见 [AntDesignIcon 与 DrawIcon](#/extra-icons) 与 [图标库浏览器](#/liber-icons)。'
+        ],
+        table: {
+          headers: ['图标类 / 工具', '数量 / 作用', '导入路径'],
+          rows: [
+            ['`FluentIcon`', '174 个官方 Fluent SVG 图标', '`from qfluentwidgets import FluentIcon`'],
+            ['`AntDesignIcon`', '600 个 Ant Design SVG 图标（如 `ZOOMIN`、`API`）', '`from qfluentwidgets import AntDesignIcon`'],
+            ['`DrawIcon`', '9 个二维绘图图标（`LINE`、`RECTANGLE` 等）', '`from qfluentwidgets import DrawIcon`'],
+            ['`Icon` / `toQIcon`', '将任意 `FluentIconBase` 或路径转为 `QIcon`', '`from qfluentwidgets import Icon` / `from qfluentwidgets.common.icon import toQIcon`']
+          ]
+        },
+        codeBlocks: [
+          {
+            title: '在 Fluent 组件中使用内置图标',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from qfluentwidgets import PushButton, ToolButton, Action, FluentIcon, Theme
+
+btn = PushButton(FluentIcon.FOLDER, "打开目录")
+tool = ToolButton(FluentIcon.SETTING)
+action = Action(FluentIcon.SAVE, "保存")
+
+# 显式导出指定主题下的 QIcon
+light_qicon = FluentIcon.GITHUB.icon(Theme.LIGHT)
+dark_qicon = FluentIcon.GITHUB.icon(Theme.DARK)`
+          }
+        ]
+      },
+      {
+        id: 'native-qt',
+        heading: '适配 Qt 原生组件',
+        paragraphs: [
+          '原生 `QPushButton`、`QToolButton`、`QAction` 接收的是 `QIcon` 而非枚举对象。调用 `icon.icon()` 或 `icon.qicon()` 即可生成随主题自动重绘的 `QIcon`（内部通过 `FluentIconEngine` 实现）。若按钮位于反转背景上（例如强调色底面），可调用 `qicon(reverse=True)` 自动反色。'
+        ],
+        codeBlocks: [
+          {
+            title: '传入原生 QPushButton / QAction',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QPushButton
+from qfluentwidgets import FluentIcon
+
+native_btn = QPushButton(FluentIcon.SEARCH.icon(), "原生按钮")
+# 传入 reverse=True 让图标在深浅主题下取反色
+act = QAction(FluentIcon.ADD.qicon(reverse=True), "新建")`
+          }
+        ]
+      },
+      {
+        id: 'custom-svg-color',
+        heading: '自定义图标、改色与图标字体',
+        bullets: [
+          '单次改色：使用 `FluentIcon.HEART.colored(lightColor, darkColor)` 返回 `ColoredFluentIcon`，自动按亮/暗主题渲染对应颜色。',
+          '自定义 SVG 图标集：继承 `FluentIconBase` 并重写 `path(self, theme=Theme.AUTO) -> str`，返回本地或 Qt 资源路径（如 `:/icons/...`）。',
+          '自定义图标字体：继承 `FluentFontIconBase`，实现 `path()` 与 `iconNameMapPath()`，通过 `fromName()` 与 `bold()` 创建矢量字形图标。',
+          'SVG 渲染缓存：`qfluentwidgets.common.icon` 提供 `isSvgCacheEnabled()`、`setSvgCacheEnabled()`、`configureSvgCache()`、`clearSvgCache()`、`svgCacheStats()` 用于控制与监控 SVG 位图缓存（默认上限 8 MB）。'
+        ],
+        codeBlocks: [
+          {
+            title: '改色图标与自定义 FluentIconBase 枚举',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from enum import Enum
+from PySide6.QtGui import QColor
+from qfluentwidgets import FluentIcon, FluentIconBase, Theme, ToolButton
+
+# 1. 为内置图标指定亮/暗主题颜色
+fav_icon = FluentIcon.HEART.colored(QColor("#e81123"), QColor("#ff5b6e"))
+fav_btn = ToolButton(fav_icon)
+
+# 2. 自定义 SVG 图标枚举
+class AppIcon(FluentIconBase, Enum):
+    LOGO = "logo"
+
+    def path(self, theme=Theme.AUTO):
+        suffix = "dark" if theme == Theme.DARK else "light"
+        return f":/app/icons/{self.value}_{suffix}.svg"`
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'theme',
+    title: '主题与样式',
+    category: '通用与扩展图标',
+    topGroup: 'official',
+    module: 'qfluentwidgets.common.{style_sheet, theme_listener, font, design_tokens}',
+    importHint: 'from qfluentwidgets import setTheme, setThemeColor, Theme, SystemThemeListener, setCustomStyleSheet',
+    origin: 'official',
+    lead: '系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 [主题、配置与路由](#/common-utils)。',
+    sections: [
+      {
+        id: 'switch-theme',
+        heading: '切换主题与主题色',
+        paragraphs: [
+          '通过 `setTheme(Theme.LIGHT | Theme.DARK | Theme.AUTO, save=False, lazy=False)` 与 `toggleTheme()` 切换全局明暗模式；通过 `setThemeColor(color, save=False, lazy=False)` 更改强调色，控件会自动重绘并刷新 QSS。',
+          '当主题切换时，仓库内置的 `qconfig.themeChanged` 钩子会自动通过 `applyNativeWindowFrameTheme` 同步 Windows 原生标题栏暗色外观。'
+        ],
+        codeBlocks: [
+          {
+            title: '主题与强调色切换示例',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from PySide6.QtGui import QColor
+from qfluentwidgets import (
+    Theme, setTheme, toggleTheme, setThemeColor,
+    isDarkTheme, isDarkThemeMode, themeColor,
+)
+
+setTheme(Theme.DARK)            # 立即切换至暗色主题
+setThemeColor(QColor("#009faa"))  # 也可以传 "#009faa"
+toggleTheme()                   # 在亮/暗之间切换
+print("dark?", isDarkTheme(), "mode dark?", isDarkThemeMode(), "accent:", themeColor().name())`
+          }
+        ]
+      },
+      {
+        id: 'follow-system',
+        heading: '跟随系统主题（SystemThemeListener）',
+        paragraphs: [
+          '使用 `setTheme(Theme.AUTO)` 可在启动时匹配操作系统明暗偏好；若需要在应用运行期间实时响应系统主题切换，请启动 `SystemThemeListener` 后台监听线程，并在窗口关闭时调用 `terminate()`。'
+        ],
+        codeBlocks: [
+          {
+            title: '监听系统深浅色变化',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from qfluentwidgets import FluentWindow, SystemThemeListener, Theme, setTheme
+
+class MainWindow(FluentWindow):
+    def __init__(self):
+        super().__init__()
+        setTheme(Theme.AUTO)
+        self.themeListener = SystemThemeListener(self)
+        self.themeListener.start()
+
+    def closeEvent(self, e):
+        self.themeListener.terminate()
+        self.themeListener.deleteLater()
+        super().closeEvent(e)`
+          }
+        ]
+      },
+      {
+        id: 'custom-qss',
+        heading: '自定义样式表与动态刷新',
+        paragraphs: [
+          '直接调用 `widget.setStyleSheet(...)` 会覆盖控件内置的 Fluent QSS。推荐使用 `setCustomStyleSheet(widget, lightQss, darkQss)`、`CustomStyleSheet(widget)` 或 `StyleSheetFile(path)` / `FluentStyleSheet`，让自定义样式与主题切换自动叠加。',
+          '性能与调试接口：`qfluentwidgets.common.style_sheet` 提供 `batchStyleSheetUpdates()` 批量合并刷新，以及 `setStyleSheetDevMode(True)` 方便开发期直接读取包内 `_rc/qss/` 源文件。'
+        ],
+        codeBlocks: [
+          {
+            title: '为控件叠加亮/暗自定义 QSS',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from qfluentwidgets import PushButton, setCustomStyleSheet, StyleSheetFile
+from qfluentwidgets.common.style_sheet import addStyleSheet
+
+btn = PushButton("自定义圆角")
+setCustomStyleSheet(
+    btn,
+    "PushButton { border-radius: 10px; background: #e6f7f8; }",
+    "PushButton { border-radius: 10px; background: #163338; }",
+)
+
+# 也可追加自定义 .qss 文件（随主题切换保留）
+# addStyleSheet(btn, StyleSheetFile("styles/custom.qss"))`
+          }
+        ]
+      },
+      {
+        id: 'font-and-designer',
+        heading: '全局字体、设计令牌与主题设计器',
+        bullets: [
+          '字体辅助函数（`qfluentwidgets.common.font`）：`getFont(fontSize=14, weight=QFont.Normal)`、`setFont(widget, fontSize=14, weight=QFont.Normal)`、`setFontFamilies(families)`、`fontFamilies()`、`fontPixelSize(font)`。',
+          '设计令牌（M2/M13）：支持 `setDensity(DensityMode.COMPACT | STANDARD | COMFORTABLE)`、`setReducedMotion(bool)`、`resetDesignTokens()`。',
+          '主题设计器子包（非顶层导出）：可通过 `from qfluentwidgets.components.theme_designer import ThemeDesignerWidget, ThemeDesignerDialog, StateSpecimenPanel` 嵌入应用或以弹窗形式可视化调试语义色、密度、动效与材质预览。'
+        ],
+        codeBlocks: [
+          {
+            title: '配置字体与打开主题设计器',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from qfluentwidgets import DensityMode, setDensity, setFontFamilies
+from qfluentwidgets.components.theme_designer import ThemeDesignerDialog
+
+setFontFamilies(["Segoe UI", "Microsoft YaHei", "PingFang SC"])
+setDensity(DensityMode.STANDARD)
+
+# parent 为有效主窗口
+# dlg = ThemeDesignerDialog(parent=window)
+# dlg.exec()`
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'config',
+    title: 'QConfig 配置',
+    category: '通用与扩展图标',
+    topGroup: 'official',
+    module: 'qfluentwidgets.common.config',
+    importHint: 'from qfluentwidgets import QConfig, ConfigItem, OptionsConfigItem, RangeConfigItem, ColorConfigItem, qconfig',
+    origin: 'official',
+    lead: '基于 `QConfig`、`ConfigItem`、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 [设置卡片](#/settings)。',
+    sections: [
+      {
+        id: 'config-design',
+        heading: '核心概念与类型',
+        paragraphs: [
+          '一个配置项由 `group`（分组）、`name`（键名）、`default`（默认值）、`validator`（合法性校验与自动修正）和 `serializer`（JSON 序列化/反序列化）组成。全局单例 `qconfig` 已内置 `themeMode`、`themeColor`、`fontFamilies`、`windowEffect`、`windowMaterial` 五个框架配置项。'
+        ],
+        table: {
+          headers: ['类型', '用途', '配套校验器 / 序列化器'],
+          rows: [
+            ['`ConfigItem`', '通用字符串、布尔、路径或列表配置项', '`BoolValidator`、`FolderValidator`、`FolderListValidator`'],
+            ['`OptionsConfigItem`', '枚举或固定候选项配置项', '`OptionsValidator`、`EnumSerializer`'],
+            ['`RangeConfigItem`', '带上下界的数值配置项', '`RangeValidator(min, max)`'],
+            ['`ColorConfigItem`', '`QColor` 十六进制颜色配置项', '内置 `ColorValidator` 与 `ColorSerializer`']
+          ]
+        }
+      },
+      {
+        id: 'config-usage',
+        heading: '建模、加载与绑定设置卡片',
+        paragraphs: [
+          '继承 `QConfig` 声明类属性即可定义应用配置。应用启动时调用 `qconfig.load(path, cfg)` 加载 JSON（不存在或字段缺失时自动回退默认值）；通过 `qconfig.get(item)` / `qconfig.set(item, value, save=True)` 读写，并监听 `item.valueChanged`、`qconfig.themeChanged` 或 `qconfig.appRestartSig`。'
+        ],
+        codeBlocks: [
+          {
+            title: '完整 QConfig 建模与持久化示例',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from enum import Enum
+from qfluentwidgets import (
+    QConfig, ConfigItem, OptionsConfigItem, RangeConfigItem, ColorConfigItem,
+    BoolValidator, OptionsValidator, RangeValidator, EnumSerializer,
+    qconfig, SwitchSettingCard, FluentIcon,
+)
+
+class ExportFormat(Enum):
+    PNG = "png"
+    SVG = "svg"
+
+class AppConfig(QConfig):
+    autoSave = ConfigItem("General", "AutoSave", True, BoolValidator())
+    dpiScale = RangeConfigItem("Display", "DpiScale", 100, RangeValidator(75, 200))
+    exportFormat = OptionsConfigItem(
+        "Export", "Format", ExportFormat.PNG,
+        OptionsValidator(ExportFormat), EnumSerializer(ExportFormat),
+        restart=False,
+    )
+    accentColor = ColorConfigItem("Theme", "Accent", "#009faa")
+
+cfg = AppConfig()
+qconfig.load("config/app_config.json", cfg)
+
+# 读取与修改（自动校验并写入 JSON）
+print("autoSave:", qconfig.get(cfg.autoSave))
+qconfig.set(cfg.dpiScale, 125)
+
+# 直接绑定到设置卡片
+auto_save_card = SwitchSettingCard(
+    icon=FluentIcon.SAVE,
+    title="自动保存",
+    content="编辑后自动写入本地配置",
+    configItem=cfg.autoSave,
+)`
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'designer',
+    title: 'Qt Designer 提升控件',
+    category: '快速入门',
+    topGroup: 'guide',
+    origin: 'official',
+    lead: '面向使用 Qt Designer（`.ui` 文件）可视化排版的开发者，介绍如何将原生 Qt 控件提升（Promote）为 `qfluentwidgets` 控件并配合 `pyside6-uic` 编译使用。',
+    sections: [
+      {
+        id: 'designer-promote',
+        heading: '控件提升基本步骤',
+        bullets: [
+          '1. 在 Qt Designer 中拖入语义对应的原生基类控件（见下表）。',
+          '2. 右键控件 → 选择「提升为…」（Promote to…）。',
+          '3. 「提升的类名称」填写目标 Fluent 类名（如 `PushButton`、`LineEdit`、`CardWidget`）；「头文件」统一填写 `qfluentwidgets`（子包控件填写实际子模块路径，如 `qfluentwidgets.components.material`）。',
+          '4. 勾选「全局包含」（Global include），点击「添加」→「提升」。',
+          '5. 使用 `pyside6-uic main_window.ui -o ui_main_window.py` 生成 Python 代码后，直接导入使用。'
+        ],
+        table: {
+          headers: ['Qt Designer 基类', '可提升为的 Fluent 控件', '头文件（Header）'],
+          rows: [
+            ['`QPushButton`', '`PushButton`、`PrimaryPushButton`、`TransparentPushButton`、`HyperlinkButton`、`ToggleButton`', '`qfluentwidgets`'],
+            ['`QToolButton`', '`ToolButton`、`PrimaryToolButton`、`TransparentToolButton`', '`qfluentwidgets`'],
+            ['`QLineEdit`', '`LineEdit`、`SearchLineEdit`、`PasswordLineEdit`、`LabelLineEdit`', '`qfluentwidgets`'],
+            ['`QComboBox`', '`ComboBox`、`EditableComboBox`、`ModelComboBox`', '`qfluentwidgets`'],
+            ['`QCheckBox` / `QRadioButton`', '`CheckBox` / `RadioButton`', '`qfluentwidgets`'],
+            ['`QSlider` / `QSpinBox`', '`Slider`、`ToolTipSlider` / `SpinBox`、`CompactSpinBox`', '`qfluentwidgets`'],
+            ['`QLabel`', '`BodyLabel`、`TitleLabel`、`SubtitleLabel`、`CaptionLabel`、`StrongBodyLabel`', '`qfluentwidgets`'],
+            ['`QFrame` / `QWidget`', '`CardWidget`、`ElevatedCardWidget`、`SimpleCardWidget`、`HeaderCardWidget`', '`qfluentwidgets`'],
+            ['`QScrollArea`', '`ScrollArea`、`SmoothScrollArea`、`SingleDirectionScrollArea`', '`qfluentwidgets`'],
+            ['`QListWidget` / `QTableWidget` / `QTreeWidget`', '`ListWidget` / `TableWidget`、`SortableTableWidget` / `TreeWidget`', '`qfluentwidgets`']
+          ]
+        }
+      },
+      {
+        id: 'designer-example',
+        heading: '加载编译后的界面',
+        paragraphs: [
+          '当 `.ui` 文件中包含了 Fluent 控件提升记录时，生成的 `Ui_*.py` 会在底部自动生成 `from qfluentwidgets import ...`。若在 `FluentWindow` 子页面中使用 `.ui`，建议将子页面根控件设为普通 `QWidget` 并设置唯一的 `objectName`。'
+        ],
+        codeBlocks: [
+          {
+            title: '编译并挂载 UI 文件示例',
+            lang: 'shell',
+            code: `pyside6-uic pages/home.ui -o pages/ui_home.py`
+          },
+          {
+            title: '在 FluentWindow 中挂载子页面',
+            lang: 'python',
+            kind: 'snippet',
+            code: `from PySide6.QtWidgets import QWidget
+from qfluentwidgets import FluentWindow, FluentIcon
+# from pages.ui_home import Ui_HomePage
+
+class HomePage(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("homePage")
+        # self.ui = Ui_HomePage()
+        # self.ui.setupUi(self)
+
+class MainWindow(FluentWindow):
+    def __init__(self):
+        super().__init__()
+        self.addSubInterface(HomePage(self), FluentIcon.HOME, "首页")`
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'i18n',
+    title: '国际化与翻译',
+    category: '快速入门',
+    topGroup: 'guide',
+    module: 'qfluentwidgets.common.translator',
+    importHint: 'from qfluentwidgets import FluentTranslator',
+    origin: 'official',
+    lead: '介绍如何使用 `FluentTranslator` 加载组件库内置多语言翻译，以及如何与业务自身的 `.qm` 文件配合实现完整国际化。',
+    sections: [
+      {
+        id: 'i18n-builtin',
+        heading: '内置语言包与 FluentTranslator',
+        paragraphs: [
+          '`FluentTranslator` 继承自 `QTranslator`，构造时自动加载 `:/qm/i18n/qfluentwidgets.<locale>.qm`。未传入 `locale` 时默认使用系统 `QLocale()`。当前仓库内置以下 8 种语言资源（位于 `qfluentwidgets/_rc/i18n/`）：'
+        ],
+        bullets: [
+          '中文：`zh_CN`、`zh_TW`、`zh_HK`',
+          '英文 / 欧洲语言：`en_US`、`es_ES`、`pl_PL`、`ru_RU`',
+          '阿拉伯语：`ar_AR`'
+        ]
+      },
+      {
+        id: 'i18n-usage',
+        heading: '同时加载组件库与应用翻译',
+        paragraphs: [
+          '务必在创建任何窗口或控件**之前**将 `FluentTranslator` 与业务 `QTranslator` 安装到 `QApplication` 实例上。若需配合 `QConfig` 让用户切换语言，可记录语言代码并在重启后按该 `QLocale` 安装翻译器。'
+        ],
+        codeBlocks: [
+          {
+            title: '加载内置 FluentTranslator 与自定义 .qm',
+            lang: 'python',
+            kind: 'snippet',
+            code: `import sys
+from PySide6.QtCore import QLocale, QTranslator
+from PySide6.QtWidgets import QApplication
+from qfluentwidgets import FluentTranslator
+
+app = QApplication(sys.argv)
+
+# 1. 安装 qfluentwidgets 内置翻译（如强制简体中文，或省略参数跟随系统）
+locale = QLocale(QLocale.Chinese, QLocale.China)
+fluent_translator = FluentTranslator(locale)
+app.installTranslator(fluent_translator)
+
+# 2. 安装业务应用自己的翻译文件
+app_translator = QTranslator()
+if app_translator.load(f":/app/i18n/myapp.{locale.name()}.qm"):
+    app.installTranslator(app_translator)`
+          }
+        ]
+      },
+      {
+        id: 'i18n-extract',
+        heading: '提取与编译业务翻译',
+        codeBlocks: [
+          {
+            title: 'PySide6 翻译文件生成命令',
+            lang: 'shell',
+            code: `# 从源码提取待翻译字符串到 .ts
+pyside6-lupdate main.py -ts i18n/myapp.zh_CN.ts
+# 编译 .ts 为运行时加载的 .qm
+pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'faq',
+    title: '常见问题 FAQ',
+    category: '快速入门',
+    topGroup: 'guide',
+    origin: 'official',
+    lead: '汇总安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频排查问题。',
+    sections: [
+      {
+        id: 'faq-install',
+        heading: '1. 同时安装了官方包与 Liber 包导致导入异常',
+        paragraphs: [
+          '两者虽然在 PyPI 上包名不同，但 Python 导入包名均为 `qfluentwidgets`。请在干净的虚拟环境中只安装其中一个：`pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber` 后再重装 `PySide6-Fluent-Widgets-Liber`。'
+        ]
+      },
+      {
+        id: 'faq-numpy',
+        heading: '2. 导入基础控件需要 numpy / vispy 吗？',
+        paragraphs: [
+          '不需要。基础控件与 `qfluentwidgets` 顶层导入已实现懒加载隔离，精简安装即可直接运行。仅在需要三维场景（`VispyWidget2D/3D`、`VispySceneView`）、`AcrylicLabel` 高斯模糊或 `EChartsWidget`（需 `PySide6-Addons` / `QtWebEngine`）时按需安装 `[full]` 或对应依赖。'
+        ]
+      },
+      {
+        id: 'faq-mica-acrylic',
+        heading: '3. Windows 上 Mica / Acrylic 背景未生效或变纯色',
+        bullets: [
+          'Mica 主要在 Windows 11 上受系统桌面合成器支持；Windows 10、远程桌面或开启系统「高对比度/节能」时会按材质策略自动回退为纯色背景。',
+          '若应用为 `FluentWidget` / `FluentWindow`，可通过 `win.setMaterialMode("mica")` / `"acrylic"` / `"solid"` 显式测试，并检查系统个性化设置中是否开启「透明效果」。',
+          '`AcrylicLabel` 依赖 `scipy`、`pillow`、`colorthief`；缺失依赖时 `AcrylicBrush.isAvailable()` 返回 `False` 并降级绘制。'
+        ]
+      },
+      {
+        id: 'faq-hidpi',
+        heading: '4. 高分屏缩放异常或图标发虚',
+        paragraphs: [
+          'PySide6（Qt 6）默认已开启高 DPI 缩放。请在创建 `QApplication` 之前设置 `QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)` 以减少 125% / 150% 缩放下的取整抖动；图标优先使用矢量 `FluentIcon` / `AntDesignIcon` / `DrawIcon`，避免低分辨率 PNG 放大。'
+        ]
+      },
+      {
+        id: 'faq-parent',
+        heading: '5. MessageBoxBase / ColorDialog / EChartsWidget 构造报错',
+        bullets: [
+          '`MessageBoxBase`、`ColorDialog` 与 `FolderListDialog` 构造时依赖父窗口尺寸与遮罩挂载，请务必传入有效的顶层 `QWidget` 作为 `parent`。',
+          'Windows 下 `EChartsWidget(parent)` 必须传入已绑定窗口的有效 `QWidget` 父对象（底层无边框 WebEngine 桥接会访问 `parent.window()`）。'
+        ]
+      },
+      {
+        id: 'faq-stylesheet',
+        heading: '6. 自定义 setStyleSheet 后亮/暗主题切换失效',
+        paragraphs: [
+          '直接调用原生 `widget.setStyleSheet(...)` 会覆盖 Fluent 内置样式且无法感知主题变化。请改用 `setCustomStyleSheet(widget, lightQss, darkQss)` 或 `addStyleSheet(widget, ...)`（详见 [主题与样式](#/theme)）。'
+        ]
+      },
+      {
+        id: 'faq-subpackage',
+        heading: '7. 为什么某些亚克力、多媒体或扩展类无法从顶层导入？',
+        paragraphs: [
+          '`qfluentwidgets.components.material`（如 `AcrylicMenu`、`AcrylicBrush`、`AcrylicWidget`、`AcrylicComboBoxSettingCard`）、`qfluentwidgets.multimedia`（如 `MediaPlayer`、`VideoWidget`）、`qfluentwidgets.components.theme_designer`、`qfluentwidgets.components.charts`、`qfluentwidgets.components.chat_web` 等均按需从各自子包导入，以控制启动耗时与可选依赖边界。'
+        ]
+      },
+      {
+        id: 'faq-packaging',
+        heading: '8. 打包 exe（PyInstaller / Nuitka）缺少资源或 QSS',
+        bullets: [
+          '确保完整收集 `qfluentwidgets/_rc/`（含 QSS、i18n `.qm`、图标与资源）以及若使用 `StreamingChatView` 需包含 `qfluentwidgets/components/chat_web/web/` 静态资源。',
+          '若从源码构建 wheel，建议使用 `python -m build --sdist --wheel`；遇到 Windows 长路径报错时请在仓库短路径或开启系统 LongPathsEnabled 后构建。'
+        ]
+      },
+      {
+        id: 'faq-chat-theme',
+        heading: '9. StreamingChatView.setTheme 传字符串不生效',
+        paragraphs: [
+          '`StreamingChatView.setTheme(dark: bool, accent: str = None)` 的第一个参数是布尔值（`True` 为暗色，`False` 为亮色），不是 `"dark"` / `"light"` 字符串。详见 [流式对话 (WebEngine)](#/chat-streaming)。'
         ]
       }
     ]
