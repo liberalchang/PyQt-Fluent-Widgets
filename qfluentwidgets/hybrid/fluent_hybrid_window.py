@@ -1,5 +1,7 @@
 # coding:utf-8
+from enum import Enum
 import re
+import weakref
 from PySide6.QtCore import (
     Qt,
     QUrl,
@@ -23,6 +25,53 @@ from .qml_manager import HybridQml, ensure_hybrid_qml_types_registered
 from .icon_provider import FluentIconImageProvider
 
 
+def _get_material_controller(window: QWidget):
+    """Lazily resolve window.material_controller.controller_for when available."""
+    try:
+        from qfluentwidgets.window.material_controller import controller_for
+        return controller_for(window)
+    except Exception:
+        return None
+
+
+def _get_hybrid_surface_color(window: QWidget, role: str, state: str = "normal"):
+    """Lazily query common.material_surface.surface_color when available."""
+    try:
+        from qfluentwidgets.common.material_surface import surface_color
+        return QColor(surface_color(window, role, state))
+    except Exception:
+        return None
+
+
+def _qcolor_to_qml_hex(color: QColor) -> str:
+    if color.alpha() < 255:
+        return color.name(QColor.NameFormat.HexArgb)
+    return color.name(QColor.NameFormat.HexRgb)
+
+
+def _normalize_effective_material(value) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, Enum):
+        value = value.value
+    if not isinstance(value, str):
+        return ""
+    norm = value.strip().lower()
+    if norm == "disable":
+        return "solid"
+    return norm
+
+
+def _material_to_bridge_effect(material: str) -> str:
+    if material == "mica":
+        return "Mica"
+    if material == "mica_alt":
+        return "MicaAlt"
+    if material == "acrylic":
+        return "Acrylic"
+    return "None"
+
+
 class FluentHybridWindow(FluentWindowBase):
     """Fluent Hybrid Window with QML TitleBar and Sidebar"""
 
@@ -32,6 +81,7 @@ class FluentHybridWindow(FluentWindowBase):
 
         # Ensure bridge exists before super().__init__() triggers resizeEvent on Qt 6.12+
         self.bridge = None
+        self._materialControllerRef = None
 
         # Register custom SvgIconItem once before creating any QQuickWidget/QQmlEngine
         ensure_hybrid_qml_types_registered()
@@ -90,15 +140,83 @@ class FluentHybridWindow(FluentWindowBase):
         """
         self._windowEffectFixWidget = None
 
-    def setWindowEffect(self, effect: WindowEffect):
-        super().setWindowEffect(effect)
+    def _hybridMaterialController(self):
+        """Return and bind the unified WindowMaterialController for this window if present."""
+        ctrl = _get_material_controller(self)
+        prev = self._materialControllerRef() if self._materialControllerRef is not None else None
+        if ctrl is not prev:
+            if prev is not None:
+                try:
+                    prev.resultChanged.disconnect(self._onMaterialResultChanged)
+                except Exception:
+                    pass
+            self._materialControllerRef = weakref.ref(ctrl) if ctrl is not None else None
+            if ctrl is not None and hasattr(ctrl, "resultChanged"):
+                try:
+                    ctrl.resultChanged.connect(self._onMaterialResultChanged)
+                except Exception:
+                    pass
+        return ctrl
+
+    def _disconnectMaterialController(self):
+        prev = self._materialControllerRef() if self._materialControllerRef is not None else None
+        self._materialControllerRef = None
+        if prev is not None:
+            try:
+                prev.resultChanged.disconnect(self._onMaterialResultChanged)
+            except Exception:
+                pass
+
+    def _resolveEffectiveMaterial(self, result=None) -> str:
+        if result is not None:
+            eff = _normalize_effective_material(getattr(result, "effective", None))
+            if eff:
+                return eff
+        prop = _normalize_effective_material(self.property("fluentMaterial"))
+        if prop:
+            return prop
+        if self.isMicaEffectEnabled():
+            return "mica"
+        if self.isAcrylicEffectEnabled():
+            return "acrylic"
+        return "solid"
+
+    def _syncBridgeMaterial(self, result=None):
+        eff = self._resolveEffectiveMaterial(result)
         if getattr(self, "bridge", None):
-            if effect == WindowEffect.MICA and self.isMicaEffectEnabled():
-                self.bridge.setWindowEffect("Mica")
-            elif effect == WindowEffect.ACRYLIC and self.isAcrylicEffectEnabled():
-                self.bridge.setWindowEffect("Acrylic")
+            self.bridge.setMaterialMode(eff)
+            self.bridge.setWindowEffect(_material_to_bridge_effect(eff))
+        return eff
+
+    def _onMaterialResultChanged(self, result):
+        eff = self._syncBridgeMaterial(result)
+        self._updateStyleMap()
+        if eff in ("solid", "high_contrast"):
+            isDark = isDarkTheme()
+            base_color = _get_hybrid_surface_color(self, "base", "normal")
+            if base_color is None or base_color.alpha() == 0:
+                base_color = QColor(32, 32, 32) if isDark else QColor(243, 243, 243)
+            self.setBackgroundColor(base_color)
+        QTimer.singleShot(0, self._refreshQmlSurfaces)
+
+    def setWindowEffect(self, effect: WindowEffect):
+        ctrl = self._hybridMaterialController()
+        if ctrl is not None:
+            if effect == WindowEffect.MICA:
+                mode = "mica"
+            elif effect == WindowEffect.ACRYLIC:
+                mode = "acrylic"
             else:
-                self.bridge.setWindowEffect("None")
+                mode = "solid"
+            ctrl.set_request(mode)
+            self._syncBridgeMaterial(getattr(ctrl, "result", None))
+            self._updateStyleMap()
+            QTimer.singleShot(0, self._refreshQmlSurfaces)
+            return
+
+        super().setWindowEffect(effect)
+        self._syncBridgeMaterial()
+        self._updateStyleMap()
 
     def setWindowTitle(self, title: str):
         super().setWindowTitle(title)
@@ -130,19 +248,29 @@ class FluentHybridWindow(FluentWindowBase):
                 self._styles[theme][key] = value.strip()
 
     def _updateStyleMap(self):
-        """Update the style map based on current theme."""
+        """Update the style map based on current theme and resolved material surface."""
+        styles = getattr(self, "_styles", None)
+        if not isinstance(styles, dict):
+            return
         theme = "Dark" if isDarkTheme() else "Light"
-        props = self._styles.get(theme, {})
+        props = dict(styles.get(theme, {}))
 
-        print(f"DEBUG: Updating StyleMap for theme {theme}. Props count: {len(props)}")
+        base_c = _get_hybrid_surface_color(self, "base", "normal")
+        nav_c = _get_hybrid_surface_color(self, "nav", "normal")
+        card_c = _get_hybrid_surface_color(self, "card", "normal")
+        eff = self._resolveEffectiveMaterial()
+        if base_c is not None and (eff in ("solid", "high_contrast") or base_c.alpha() > 0):
+            props["background"] = _qcolor_to_qml_hex(base_c)
+        if nav_c is not None and nav_c.alpha() > 0:
+            props["surface"] = _qcolor_to_qml_hex(nav_c)
+        elif card_c is not None and eff in ("solid", "high_contrast"):
+            props["surface"] = _qcolor_to_qml_hex(card_c)
+        props["material"] = eff
 
         # Update Bridge Style
-        if self.bridge:
-            self.bridge.setStyle(props)
-
-        # Update PropertyMap
-        # for key, value in props.items():
-        #     self.styleMap[key] = value
+        bridge = getattr(self, "bridge", None)
+        if bridge:
+            bridge.setStyle(props)
 
     def _initQml(self):
         # Ensure engines are created
@@ -303,17 +431,51 @@ class FluentHybridWindow(FluentWindowBase):
         if getattr(self, "bridge", None):
             self.bridge.setTheme(themeName)
 
+        # Coordinate material refresh through WindowMaterialController (never direct windowEffect calls)
+        ctrl = self._hybridMaterialController()
+        if ctrl is not None:
+            ctrl.refresh()
+            eff = self._syncBridgeMaterial(getattr(ctrl, "result", None))
+        else:
+            eff = self._syncBridgeMaterial()
+
         # Update Style Map
         self._updateStyleMap()
 
-        # Update widget background
-        color = QColor(32, 32, 32) if isDark else QColor(243, 243, 243)
-        self.setBackgroundColor(color)
-        if self.isMicaEffectEnabled():
-            self.windowEffect.setMicaEffect(self.winId(), isDark)
-        elif self.isAcrylicEffectEnabled():
-            self.setAcrylicEffectEnabled(True)
+        # Update solid fallback widget background when not using translucent native backdrop
+        if eff in ("solid", "high_contrast"):
+            color = _get_hybrid_surface_color(self, "base", "normal")
+            if color is None or color.alpha() == 0:
+                color = QColor(32, 32, 32) if isDark else QColor(243, 243, 243)
+            self.setBackgroundColor(color)
+
         QTimer.singleShot(0, self._refreshQmlSurfaces)
+
+    def _onThemeChangedFinished(self):
+        """Coordinate theme-finished refresh through WindowMaterialController."""
+        ctrl = self._hybridMaterialController()
+        if ctrl is not None:
+            ctrl.refresh()
+            self._syncBridgeMaterial(getattr(ctrl, "result", None))
+        else:
+            self._syncBridgeMaterial()
+        self._updateStyleMap()
+        QTimer.singleShot(0, self._refreshQmlSurfaces)
+
+    def showEvent(self, e):
+        ctrl = self._hybridMaterialController()
+        if ctrl is not None:
+            QWidget.showEvent(self, e)
+            ctrl.refresh()
+            self._syncBridgeMaterial(getattr(ctrl, "result", None))
+            self.setRoundedCornersEnabled(True)
+            QTimer.singleShot(0, self._refreshQmlSurfaces)
+            return
+        super().showEvent(e)
+
+    def closeEvent(self, e):
+        self._disconnectMaterialController()
+        super().closeEvent(e)
 
     def _refreshQmlSurfaces(self):
         try:

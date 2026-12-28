@@ -68,7 +68,15 @@ from .menu import CheckableMenu, RoundMenu
 from .number_box import NumberBox
 from .state_view import EmptyState, StateView, ViewState
 from .status_badge import StatusLevel
-from .table_view import SortableHeaderView, TableItemDelegate, TableView
+from .table_view import (
+    SortableHeaderView,
+    TableItemDelegate,
+    TableView,
+    _build_data_surface_cache,
+    _resolve_effective_material,
+    _resolve_surface_color,
+    _subscribe_surface,
+)
 from ._m3_utils import isQtValid
 from ._m4_utils import coerceNumericValue, valuesEqual
 from ._data_grid.types import (
@@ -172,7 +180,22 @@ class FluentDataGrid(QWidget):
         self._refreshDisplayState()
         self._refreshFooter()
 
-        designTokens.subscribe(self, self._onTokensChanged)
+        _subscribe_surface(self, self._onTokensChanged)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._onTokensChanged)
+        self._applyColors()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._onTokensChanged)
+            self._applyColors()
 
     # ------------------------------------------------------------------
     # UI Construction
@@ -335,13 +358,19 @@ class FluentDataGrid(QWidget):
         self._countSummaryLabel.setFont(summary_font)
 
     def _applyColors(self):
-        high_contrast = _widgetMaterialMode(self) == _MaterialMode.HIGH_CONTRAST
+        self._tableView._fluentDataSurfaceCache = None
+        cache = _build_data_surface_cache(self._tableView)
+        self._tableView._fluentDataSurfaceCache = cache
+        high_contrast = (
+            cache["hc"]
+            or _widgetMaterialMode(self) == _MaterialMode.HIGH_CONTRAST
+        )
         sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
-        fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
-        bg = semanticColor(SemanticColor.BG_SURFACE, widget=self)
-        alt = semanticColor(SemanticColor.BG_ALT, widget=self)
-        sel = semanticColor(SemanticColor.BG_SELECTED, widget=self)
-        focus = semanticColor(SemanticColor.FOCUS_RING, widget=self)
+        fg = cache["textPrimary"]
+        bg = cache["normal"]
+        alt = cache["altBase"]
+        sel = cache["selected"]
+        focus = cache["focusRing"]
         border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
         border_w = 2 if high_contrast else 1
         self._selectionSummaryLabel.setStyleSheet(f"color: {sec}; background: transparent;")

@@ -1,10 +1,19 @@
 # coding:utf-8
 import json
+from typing import Optional, Union
 import numpy as np
 from PySide6.QtCore import Slot, QUrl, Signal, QObject, Qt, QEvent
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QMenu, QApplication
 
 from ...common.chart_resource import ChartResource
+from ...common.config import qconfig
+from ..widgets.table_view import _resolve_surface_color, _subscribe_surface
+from .echarts_widget import (
+    _build_echarts_theme_js,
+    _build_echarts_theme_payload,
+    _normalize_canvas_qcolor,
+)
 
 try:
     from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -96,14 +105,22 @@ class EChartsWidgetStrict(FramelessWebEngineView):
     """ ECharts widget（严格禁用右键菜单版） """
 
     chartClicked = Signal(dict)
+    themeSynced = Signal(dict)
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._customCanvasBg: Optional[QColor] = None
+        self._lastThemePayload: dict = {}
+        self.isLoaded = False
+        self._cachedOption = None
+        self._themeSignalConnected = False
 
         if not WEBENGINE_AVAILABLE:
             layout = QVBoxLayout(self)
             layout.addWidget(QLabel(f"Error: PySide6-WebEngine not available.\n{IMPORT_ERROR}", self))
             print(f"Error: PySide6-WebEngine not available. {IMPORT_ERROR}")
+            _subscribe_surface(self, self.syncTheme)
+            self.syncTheme()
             return
 
         # 强制走 Qt 的自定义右键菜单策略，避免默认菜单弹出
@@ -153,12 +170,65 @@ class EChartsWidgetStrict(FramelessWebEngineView):
         # Load HTML
         self.setUrl(QUrl(ChartResource.ECHARTS_HTML.path()))
 
-        # Set transparent background to match Fluent Design
-        self.page().setBackgroundColor(Qt.transparent)
+        # Apply explicit opaque data canvas background & theme payload
+        _subscribe_surface(self, self.syncTheme)
+        qconfig.themeChangedFinished.connect(self.syncTheme)
+        self._themeSignalConnected = True
+        self.syncTheme()
 
-        self.isLoaded = False
-        self._cachedOption = None
         self.loadFinished.connect(self._onLoadFinished)
+
+    def setCanvasBackgroundColor(self, color: Optional[Union[QColor, str, Qt.GlobalColor]]):
+        """Set explicit business canvas background color, or None to follow Fluent data surface."""
+        self._customCanvasBg = _normalize_canvas_qcolor(color)
+        self.syncTheme()
+
+    def canvasBackgroundColor(self) -> QColor:
+        """Return effective canvas background QColor."""
+        if self._customCanvasBg is not None and self._customCanvasBg.isValid():
+            return QColor(self._customCanvasBg)
+        c = QColor(_resolve_surface_color(self, "data", "normal"))
+        c.setAlpha(255)
+        return c
+
+    def themePayload(self) -> dict:
+        """Return latest resolved CSS variable & theme event payload."""
+        if not self._lastThemePayload:
+            return _build_echarts_theme_payload(self, custom_bg=self._customCanvasBg)
+        return dict(self._lastThemePayload)
+
+    def syncTheme(self) -> dict:
+        """Sync Fluent CSS variables, opaque canvas background, and Web theme event."""
+        payload = _build_echarts_theme_payload(self, custom_bg=self._customCanvasBg)
+        self._lastThemePayload = payload
+        bg_color = self.canvasBackgroundColor()
+        if WEBENGINE_AVAILABLE and hasattr(self, "page") and self.page() is not None:
+            try:
+                self.page().setBackgroundColor(bg_color)
+            except Exception:
+                pass
+            if self.isLoaded:
+                try:
+                    self.page().runJavaScript(_build_echarts_theme_js(payload))
+                except Exception:
+                    pass
+        self.themeSynced.emit(dict(payload))
+        return payload
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        _subscribe_surface(self, self.syncTheme)
+        self.syncTheme()
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e is not None and e.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if e.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self.syncTheme)
+            self.syncTheme()
 
     def _onLoadFinished(self, ok):
         if not ok:
@@ -167,6 +237,8 @@ class EChartsWidgetStrict(FramelessWebEngineView):
 
         self.isLoaded = True
         print("ECharts HTML loaded successfully")
+
+        self.syncTheme()
 
         # 页面加载完成后从 JS 层面禁用右键菜单
         self.page().runJavaScript(
@@ -234,6 +306,12 @@ class EChartsWidgetStrict(FramelessWebEngineView):
         return super().eventFilter(obj, event)
 
     def closeEvent(self, event):
+        if getattr(self, "_themeSignalConnected", False):
+            try:
+                qconfig.themeChangedFinished.disconnect(self.syncTheme)
+            except Exception:
+                pass
+            self._themeSignalConnected = False
         app = QApplication.instance()
         if app is not None and getattr(self, '_globalContextMenuBlocker', None) is not None:
             try:

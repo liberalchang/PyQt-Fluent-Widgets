@@ -1,11 +1,12 @@
 # coding: utf-8
-from typing import  Tuple
+from typing import Optional, Tuple, Union
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, 
                                QFrame)
 from PySide6.QtCore import Qt, Signal, QEvent
 from PySide6.QtGui import QColor, QPainter
 
 from ...common.config import Theme, qconfig
+from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
 from ...common.icon import FluentIcon, DrawIcon
 from ...common.style_sheet import StyleSheetBase, setStyleSheet, isDarkTheme
 
@@ -17,7 +18,13 @@ from ...components.dialog_box.color_dialog import ColorDialog
 
 from .drawing import InteractiveDrawingWidget, InteractionMode, StyleData
 from .drawing.color_utils import normalize_legacy_color, rgba_to_qcolor, qcolor_to_rgba
+from .vispy_canvas import _normalize_opaque_hex, _resolve_opaque_canvas_hex
 from ...components.widgets import VerticalToolPanel
+from ...components.widgets.table_view import (
+    _resolve_effective_material,
+    _resolve_surface_color,
+    _subscribe_surface,
+)
 
 
 class _DrawingConfigStyleSheet(StyleSheetBase):
@@ -184,6 +191,53 @@ class ConfigPanel(QWidget):
         
         # 初始化页面
         self._initPages()
+        _subscribe_surface(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def _applySurfaceTokens(self):
+        try:
+            hc = _resolve_effective_material(self) == "high_contrast"
+            if not hc:
+                setStyleSheet(self, _drawing_config_style_sheet)
+                return
+            bg = colorToQss(_resolve_surface_color(self, "card", "normal"))
+            dis_bg = colorToQss(_resolve_surface_color(self, "card", "disabled"))
+            border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
+            focus = colorToQss(semanticColor(SemanticColor.FOCUS_RING, widget=self))
+            self.setStyleSheet(
+                f"""
+                ConfigPanel {{
+                    background-color: {bg};
+                    border-bottom: 2px solid {border};
+                }}
+                ConfigPanel:disabled {{
+                    background-color: {dis_bg};
+                }}
+                QFrame#drawingSeparator {{
+                    border: 1px solid {border};
+                }}
+                ConfigPanel QWidget:focus {{
+                    border: 2px solid {focus};
+                }}
+                """
+            )
+        except RuntimeError:
+            pass
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applySurfaceTokens)
+            self._applySurfaceTokens()
         
     def _initPages(self):
         # 1. 光标/移动模式页面
@@ -470,6 +524,8 @@ class DrawingView(QWidget):
         super().__init__(parent)
         self.setObjectName('drawingView')
         self._legacy_defaults = bool(legacy_defaults)
+        self._customCanvasBg: Optional[str] = None
+        self._currentCanvasBg: str = "#F5F5F5"
         
         # 主布局
         vlayout = QVBoxLayout(self)
@@ -507,6 +563,7 @@ class DrawingView(QWidget):
         self._initTools()
         self._connectSignals()
         self._initStyle()
+        _subscribe_surface(self, self._onThemeChanged)
         self._applyTheme()
         qconfig.themeChangedFinished.connect(self._onThemeChanged)
         
@@ -517,17 +574,74 @@ class DrawingView(QWidget):
             else:
                 self.toolPanel.toolButtons[0].click()
 
+    def setCanvasBackgroundColor(self, color: Optional[Union[str, QColor, tuple, list]]) -> None:
+        """显式设置不透明绘图画布底色；传 None 恢复跟随主题。"""
+        self._customCanvasBg = None if color is None else _normalize_opaque_hex(color)
+        canvas = getattr(self.drawingWidget, "canvas", None)
+        if canvas is not None and hasattr(canvas, "set_background_color"):
+            canvas.set_background_color(self._customCanvasBg)
+        self._applyTheme()
+
+    def canvasBackgroundColor(self) -> str:
+        """返回当前实际生效的不透明 #RRGGBB 画布底色。"""
+        canvas = getattr(self.drawingWidget, "canvas", None)
+        if canvas is not None and hasattr(canvas, "background_color"):
+            return canvas.background_color()
+        return self._currentCanvasBg
+
+    def hasCustomCanvasBackgroundColor(self) -> bool:
+        return self._customCanvasBg is not None
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._onThemeChanged)
+        self._applyTheme()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._onThemeChanged)
+            self._applyTheme()
+
     def _onThemeChanged(self):
         self._applyTheme()
 
     def _applyTheme(self):
-        if hasattr(self.drawingWidget, 'set_theme'):
-            self.drawingWidget.set_theme(isDarkTheme())
+        is_dark = isDarkTheme()
+        if hasattr(self.configPanel, "_applySurfaceTokens"):
+            self.configPanel._applySurfaceTokens()
+        target = _resolve_opaque_canvas_hex(self, is_dark, self._customCanvasBg)
+        self._currentCanvasBg = target
+        canvas = getattr(self.drawingWidget, "canvas", None)
+        if canvas is not None and hasattr(canvas, "set_theme"):
+            # Keep drawing engine untouched while honoring explicit opaque canvas & custom color
+            if self._customCanvasBg is not None and hasattr(canvas, "set_background_color"):
+                canvas.set_background_color(self._customCanvasBg)
+            else:
+                canvas.set_theme(is_dark, surface_color=target)
+        elif hasattr(self.drawingWidget, 'set_theme'):
+            self.drawingWidget.set_theme(is_dark)
 
     def shutdown(self):
         """幂等释放主题订阅与画布资源。"""
         try:
             qconfig.themeChangedFinished.disconnect(self._onThemeChanged)
+        except Exception:
+            pass
+        try:
+            from ...common import material_surface
+            if hasattr(material_surface, "unsubscribe_material_surface"):
+                material_surface.unsubscribe_material_surface(self, self._onThemeChanged)
+                material_surface.unsubscribe_material_surface(self.configPanel)
+        except Exception:
+            pass
+        try:
+            designTokens.unsubscribe(self, self._onThemeChanged)
+            designTokens.unsubscribe(self.configPanel)
         except Exception:
             pass
         if hasattr(self.drawingWidget, 'shutdown'):

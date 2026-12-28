@@ -1,10 +1,12 @@
 # coding: utf-8
+import weakref
 from contextlib import contextmanager
 from typing import List, Callable, Optional
 from datetime import datetime
 
 from PySide6.QtCore import (
     Qt,
+    QEvent,
     QMargins,
     QModelIndex,
     Property,
@@ -31,6 +33,12 @@ from PySide6.QtWidgets import (
 )
 
 from .check_box import CheckBoxIcon
+from ...common.design_tokens import (
+    MaterialMode,
+    SemanticColor,
+    designTokens,
+    semanticColor,
+)
 from ...common.font import getFont
 from ...common.color import autoFallbackThemeColor
 from ...common.style_sheet import (
@@ -43,6 +51,339 @@ from .line_edit import LineEdit
 from .scroll_bar import SmoothScrollDelegate
 from .tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
 from ...common.icon import FluentIcon as FIF, AntDesignIcon as AIF  # noqa: F401
+
+
+_MATERIAL_SURFACE_UNRESOLVED = object()
+_MATERIAL_SURFACE_MODULE = _MATERIAL_SURFACE_UNRESOLVED
+
+
+def _load_material_surface_module():
+    """Resolve optional common.material_surface once without repeated dynamic imports."""
+    global _MATERIAL_SURFACE_MODULE
+    if _MATERIAL_SURFACE_MODULE is not _MATERIAL_SURFACE_UNRESOLVED:
+        return _MATERIAL_SURFACE_MODULE
+    try:
+        from ...common import material_surface
+        _MATERIAL_SURFACE_MODULE = material_surface
+    except Exception:
+        _MATERIAL_SURFACE_MODULE = None
+    return _MATERIAL_SURFACE_MODULE
+
+
+def _resolve_effective_material(widget: Optional[QWidget] = None) -> str:
+    ms = _load_material_surface_module()
+    if ms is not None and hasattr(ms, "effective_material"):
+        try:
+            return str(ms.effective_material(widget))
+        except Exception:
+            pass
+    cur = widget
+    seen = set()
+    win = None
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        win = cur
+        try:
+            sm = cur.property("fluentSurfaceMaterial")
+            if isinstance(sm, str) and sm.strip():
+                return sm.strip().lower()
+            if isinstance(cur, QWidget) and cur.isWindow():
+                break
+            cur = cur.parentWidget() if isinstance(cur, QWidget) else None
+        except RuntimeError:
+            break
+    if win is not None:
+        try:
+            wm = win.property("fluentMaterial")
+            if isinstance(wm, str) and wm.strip():
+                return wm.strip().lower()
+        except RuntimeError:
+            pass
+    try:
+        mode = designTokens.resolveMaterialMode(widget)
+        if mode == MaterialMode.HIGH_CONTRAST:
+            return "high_contrast"
+    except Exception:
+        pass
+    return "solid"
+
+
+def _resolve_effects_allowed(widget: Optional[QWidget] = None) -> bool:
+    ms = _load_material_surface_module()
+    if ms is not None and hasattr(ms, "effects_allowed"):
+        try:
+            return bool(ms.effects_allowed(widget))
+        except Exception:
+            pass
+    mat = _resolve_effective_material(widget)
+    if mat not in ("mica", "mica_alt", "acrylic"):
+        return False
+    cur = widget
+    seen = set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        try:
+            if (
+                cur.property("fluentEffectsAllowed") is False
+                or cur.property("fluentReducedTransparency") is True
+                or cur.property("fluentTransparencyDisabled") is True
+            ):
+                return False
+            if isinstance(cur, QWidget) and cur.isWindow():
+                break
+            cur = cur.parentWidget() if isinstance(cur, QWidget) else None
+        except RuntimeError:
+            break
+    return True
+
+
+def _resolve_surface_color(
+    widget: Optional[QWidget],
+    role: str,
+    state: str = "normal",
+) -> QColor:
+    ms = _load_material_surface_module()
+    if ms is not None and hasattr(ms, "surface_color"):
+        try:
+            return QColor(ms.surface_color(widget, role, state))
+        except Exception:
+            pass
+    hc = _resolve_effective_material(widget) == "high_contrast"
+    state_map = {
+        "hover": SemanticColor.BG_HOVER,
+        "pressed": SemanticColor.BG_PRESSED,
+        "selected": SemanticColor.BG_SELECTED,
+        "disabled": SemanticColor.BG_DISABLED,
+        "error": SemanticColor.ERROR_BG,
+    }
+    if state in state_map:
+        tok = state_map[state]
+    elif role in ("base", "nav"):
+        tok = SemanticColor.BG_BASE
+    elif role == "content":
+        tok = SemanticColor.BG_ALT
+    elif role == "popup":
+        tok = SemanticColor.BG_ELEVATED
+    else:
+        tok = SemanticColor.BG_SURFACE
+    if hc and designTokens.resolveMaterialMode(widget) != MaterialMode.HIGH_CONTRAST:
+        from ...common.design_tokens import _defaultSemanticColor
+        from ...common.config import qconfig
+        return QColor(
+            _defaultSemanticColor(
+                tok,
+                qconfig.theme,
+                highContrast=True,
+                accentBase=designTokens.resolveAccentColor(widget),
+            )
+        )
+    return QColor(semanticColor(tok, widget=widget))
+
+
+def _subscribe_surface(widget: QWidget, callback) -> None:
+    ms = _load_material_surface_module()
+    if ms is not None and hasattr(ms, "subscribe_material_surface"):
+        try:
+            ms.subscribe_material_surface(widget, callback)
+            return
+        except Exception:
+            pass
+    designTokens.subscribe(widget, callback)
+
+
+def _connect_theme_finished(widget: QWidget, callback) -> None:
+    """Re-apply surface palette after updateStyleSheet() finishes during setTheme()."""
+    if getattr(widget, "_fluentThemeFinishedConnected", False):
+        return
+    try:
+        from ...common.config import qconfig
+        w_ref = weakref.ref(widget)
+        cb_name = getattr(callback, "__name__", None)
+
+        def _on_theme_finished():
+            w = w_ref()
+            if w is None:
+                try:
+                    qconfig.themeChangedFinished.disconnect(_on_theme_finished)
+                except Exception:
+                    pass
+                return
+            fn = getattr(w, cb_name, None) if cb_name else callback
+            if fn is None:
+                return
+            try:
+                fn()
+            except RuntimeError:
+                try:
+                    qconfig.themeChangedFinished.disconnect(_on_theme_finished)
+                except Exception:
+                    pass
+
+        qconfig.themeChangedFinished.connect(_on_theme_finished)
+        widget._fluentThemeFinishedConnected = True
+        widget._fluentThemeFinishedSlot = _on_theme_finished
+
+        def _on_destroyed(_obj=None, slot=_on_theme_finished):
+            try:
+                qconfig.themeChangedFinished.disconnect(slot)
+            except Exception:
+                pass
+
+        widget.destroyed.connect(_on_destroyed)
+    except Exception:
+        pass
+
+
+def _colors_visually_same(a: QColor, b: QColor) -> bool:
+    return (
+        abs(a.red() - b.red()) <= 3
+        and abs(a.green() - b.green()) <= 3
+        and abs(a.blue() - b.blue()) <= 3
+        and abs(a.alpha() - b.alpha()) <= 6
+    )
+
+
+def _build_data_surface_cache(view: Optional[QWidget]) -> dict:
+    """Precompute per-view data surface colors so item painting avoids ancestor walks."""
+    mat = _resolve_effective_material(view)
+    hc = mat == "high_contrast"
+    is_dark = bool(isDarkTheme())
+    base_bg = _resolve_surface_color(view, "data", "normal")
+
+    c_val = 255 if is_dark else 0
+
+    sel_cand = _resolve_surface_color(view, "data", "selected")
+    if hc:
+        sel = sel_cand
+        sel_hover = sel_cand
+        sel_pressed = sel_cand
+    elif sel_cand.alpha() > 0 and not _colors_visually_same(sel_cand, base_bg):
+        sel = sel_cand
+        sel_hover = QColor(sel_cand)
+        sel_hover.setAlpha(min(255, max(sel_hover.alpha(), 36 if is_dark else 26)))
+        sel_pressed = QColor(sel_cand)
+        sel_pressed.setAlpha(max(12, sel_pressed.alpha() - (6 if is_dark else 6)))
+    else:
+        sel = QColor(c_val, c_val, c_val, 22 if is_dark else 18)
+        sel_hover = QColor(c_val, c_val, c_val, 32 if is_dark else 26)
+        sel_pressed = QColor(c_val, c_val, c_val, 18 if is_dark else 12)
+
+    pressed_cand = _resolve_surface_color(view, "data", "pressed")
+    if hc or (pressed_cand.alpha() > 0 and not _colors_visually_same(pressed_cand, base_bg)):
+        pressed = pressed_cand
+    else:
+        pressed = QColor(c_val, c_val, c_val, 10 if is_dark else 16)
+
+    hover_cand = _resolve_surface_color(view, "data", "hover")
+    if hc or (hover_cand.alpha() > 0 and not _colors_visually_same(hover_cand, base_bg)):
+        hover = hover_cand
+    else:
+        hover = QColor(c_val, c_val, c_val, 14 if is_dark else 12)
+
+    if hc:
+        alternate = QColor(semanticColor(SemanticColor.BG_ALT, widget=view))
+        text = QColor(semanticColor(SemanticColor.TEXT_PRIMARY, widget=view))
+    else:
+        alternate = QColor(c_val, c_val, c_val, 6 if is_dark else 5)
+        text = QColor(Qt.white if is_dark else Qt.black)
+
+    alt_base = QColor(semanticColor(SemanticColor.BG_ALT, widget=view))
+    focus_ring = QColor(semanticColor(SemanticColor.FOCUS_RING, widget=view))
+    accent = QColor(semanticColor(SemanticColor.ACCENT, widget=view))
+    text_primary = QColor(semanticColor(SemanticColor.TEXT_PRIMARY, widget=view))
+
+    return {
+        "material": mat,
+        "hc": hc,
+        "dark": is_dark,
+        "normal": base_bg,
+        "altBase": alt_base,
+        "selected": sel,
+        "selectedHover": sel_hover,
+        "selectedPressed": sel_pressed,
+        "pressed": pressed,
+        "hover": hover,
+        "alternate": alternate,
+        "text": text,
+        "textPrimary": text_primary,
+        "focusRing": focus_ring,
+        "accent": accent,
+    }
+
+
+def _get_data_surface_cache(view: Optional[QWidget]) -> dict:
+    """Return cached per-view surface colors, computing once if absent."""
+    if view is None:
+        return _build_data_surface_cache(None)
+    cache = getattr(view, "_fluentDataSurfaceCache", None)
+    if cache is None:
+        cache = _build_data_surface_cache(view)
+        try:
+            view._fluentDataSurfaceCache = cache
+        except Exception:
+            pass
+    return cache
+
+
+def _row_color_from_cache(
+    cache: dict,
+    *,
+    is_selected: bool,
+    is_pressed: bool,
+    is_hover: bool,
+    is_alternate: bool,
+) -> Optional[QColor]:
+    if is_selected:
+        if is_pressed:
+            return cache["selectedPressed"]
+        if is_hover:
+            return cache["selectedHover"]
+        return cache["selected"]
+    if is_pressed:
+        return cache["pressed"]
+    if is_hover:
+        return cache["hover"]
+    if is_alternate:
+        return cache["alternate"]
+    return None
+
+
+def _resolve_data_row_color(
+    view: Optional[QWidget],
+    *,
+    is_selected: bool,
+    is_pressed: bool,
+    is_hover: bool,
+    is_alternate: bool,
+) -> Optional[QColor]:
+    """Resolve readable row state fill without per-row blur or double-alpha stacking."""
+    cache = _get_data_surface_cache(view)
+    return _row_color_from_cache(
+        cache,
+        is_selected=is_selected,
+        is_pressed=is_pressed,
+        is_hover=is_hover,
+        is_alternate=is_alternate,
+    )
+
+
+def _configure_inline_editor_surface(editor: QWidget) -> None:
+    """Give inline item editors an opaque high-readability input surface."""
+    if editor is None:
+        return
+    try:
+        bg = _resolve_surface_color(editor, "input", "focus")
+        bg.setAlpha(255)
+        fg = QColor(semanticColor(SemanticColor.TEXT_PRIMARY, widget=editor))
+        pal = editor.palette()
+        pal.setColor(QPalette.Base, bg)
+        pal.setColor(QPalette.Window, bg)
+        pal.setColor(QPalette.Text, fg)
+        pal.setColor(QPalette.WindowText, fg)
+        editor.setPalette(pal)
+        editor.setAutoFillBackground(True)
+    except RuntimeError:
+        pass
 
 
 class TableItemDelegate(QStyledItemDelegate):
@@ -91,6 +432,7 @@ class TableItemDelegate(QStyledItemDelegate):
         lineEdit.setStyle(QApplication.style())
         lineEdit.setText(option.text)
         lineEdit.setClearButtonEnabled(True)
+        _configure_inline_editor_surface(lineEdit)
         return lineEdit
 
     def updateEditorGeometry(
@@ -137,9 +479,18 @@ class TableItemDelegate(QStyledItemDelegate):
         """draw indicator"""
         y, h = option.rect.y(), option.rect.height()
         ph = round(0.35 * h if self.pressedRow == index.row() else 0.257 * h)
-        painter.setBrush(
-            autoFallbackThemeColor(self.lightCheckedColor, self.darkCheckedColor)
-        )
+        cache = _get_data_surface_cache(self.parent())
+        if (
+            not self.lightCheckedColor.isValid()
+            and not self.darkCheckedColor.isValid()
+            and cache["hc"]
+        ):
+            brush_color = cache["focusRing"]
+        else:
+            brush_color = autoFallbackThemeColor(
+                self.lightCheckedColor, self.darkCheckedColor
+            )
+        painter.setBrush(brush_color)
         painter.drawRoundedRect(4, ph + y, 3, h - 2 * ph, 1.5, 1.5)
 
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex):
@@ -148,8 +499,8 @@ class TableItemDelegate(QStyledItemDelegate):
         # font
         option.font = index.data(Qt.FontRole) or getFont(13)
 
-        # text color
-        textColor = Qt.white if isDarkTheme() else Qt.black
+        # text color from per-view cache (preserving custom ForegroundRole)
+        textColor = _get_data_surface_cache(self.parent())["text"]
         textBrush = index.data(Qt.ForegroundRole)  # type: QBrush
         if textBrush is not None:
             textColor = QBrush(textBrush).color()
@@ -169,42 +520,35 @@ class TableItemDelegate(QStyledItemDelegate):
         # call original paint method where option.rect is adjusted to account for border
         option.rect.adjust(0, self.margin, 0, -self.margin)
 
-        # draw highlight background
+        # draw highlight background from per-view cache (no per-row blur; preserve BackgroundRole)
+        view = self.parent()
         isHover = self.hoverRow == index.row()
         isPressed = self.pressedRow == index.row()
-        isAlternate = index.row() % 2 == 0 and self.parent().alternatingRowColors()
-        isDark = isDarkTheme()
+        isSelected = index.row() in self.selectedRows
+        isAlternate = index.row() % 2 == 0 and view.alternatingRowColors()
 
-        c = 255 if isDark else 0
-        alpha = 0
-
-        if index.row() not in self.selectedRows:
-            if isPressed:
-                alpha = 9 if isDark else 6
-            elif isHover:
-                alpha = 12
-            elif isAlternate:
-                alpha = 5
+        bgRole = index.data(Qt.ItemDataRole.BackgroundRole)
+        if bgRole:
+            painter.setBrush(bgRole)
+            self._drawBackground(painter, option, index)
         else:
-            if isPressed:
-                alpha = 15 if isDark else 9
-            elif isHover:
-                alpha = 25
-            else:
-                alpha = 17
-
-        if index.data(Qt.ItemDataRole.BackgroundRole):
-            painter.setBrush(index.data(Qt.ItemDataRole.BackgroundRole))
-        else:
-            painter.setBrush(QColor(c, c, c, alpha))
-
-        self._drawBackground(painter, option, index)
+            cache = _get_data_surface_cache(view)
+            rowColor = _row_color_from_cache(
+                cache,
+                is_selected=isSelected,
+                is_pressed=isPressed,
+                is_hover=isHover,
+                is_alternate=isAlternate,
+            )
+            if rowColor is not None and rowColor.alpha() > 0:
+                painter.setBrush(rowColor)
+                self._drawBackground(painter, option, index)
 
         # draw indicator
         if (
-            index.row() in self.selectedRows
+            isSelected
             and index.column() == 0
-            and self.parent().horizontalScrollBar().value() == 0
+            and view.horizontalScrollBar().value() == 0
         ):
             self._drawIndicator(painter, option, index)
 
@@ -220,7 +564,7 @@ class TableItemDelegate(QStyledItemDelegate):
         painter.save()
         checkState = Qt.CheckState(index.data(Qt.ItemDataRole.CheckStateRole))
 
-        isDark = isDarkTheme()
+        isDark = _get_data_surface_cache(self.parent())["dark"]
 
         r = 4.5
         x = option.rect.x() + 15
@@ -282,6 +626,54 @@ class TableBase:
         self.entered.connect(lambda i: self._setHoverRow(i.row()))
         self.pressed.connect(lambda i: self._setPressedRow(i.row()))
         self.verticalHeader().sectionClicked.connect(self.selectRow)
+
+        _subscribe_surface(self, self._applySurfaceTokens)
+        _connect_theme_finished(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def _applySurfaceTokens(self):
+        try:
+            self._fluentDataSurfaceCache = None
+            cache = _build_data_surface_cache(self)
+            self._fluentDataSurfaceCache = cache
+            bg = cache["normal"]
+            fg = cache["textPrimary"]
+            alt = cache["altBase"]
+            sel = cache["selected"]
+            pal = self.palette()
+            pal.setColor(QPalette.Base, bg)
+            pal.setColor(QPalette.Window, bg)
+            pal.setColor(QPalette.AlternateBase, alt)
+            pal.setColor(QPalette.Text, fg)
+            pal.setColor(QPalette.HighlightedText, fg)
+            pal.setColor(QPalette.Highlight, sel)
+            self.setPalette(pal)
+            vp = self.viewport()
+            if vp is not None:
+                vp.setPalette(pal)
+                vp.setAutoFillBackground(True)
+                vp.update()
+            hdr = self.horizontalHeader()
+            if hdr is not None and hdr.viewport() is not None:
+                hdr.viewport().update()
+        except RuntimeError:
+            pass
+
+    def showEvent(self, e):
+        QTableView.showEvent(self, e)
+        _subscribe_surface(self, self._applySurfaceTokens)
+        _connect_theme_finished(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def changeEvent(self, e):
+        QTableView.changeEvent(self, e)
+        if e is not None and e.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if e.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applySurfaceTokens)
+            self._applySurfaceTokens()
 
     def setBorderVisible(self, isVisible: bool):
         """set the visibility of border"""
