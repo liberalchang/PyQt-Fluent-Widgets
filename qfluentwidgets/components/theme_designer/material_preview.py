@@ -37,6 +37,8 @@ from ...common.design_tokens import (
     semanticColor,
 )
 from ...common.icon import FluentIcon
+from ...common.material_surface import is_high_contrast
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ..widgets.button import PrimaryPushButton, PushButton
 from ..widgets.card_widget import CardWidget
 from ..widgets.check_box import CheckBox
@@ -671,6 +673,9 @@ class MaterialSurfaceShowcase(QWidget):
         self.diagnosisChanged.emit(diag)
         return diag
 
+    def syncTheme(self, *_args) -> None:
+        self.refreshSurfaces()
+
     def refreshSurfaces(self, *_args) -> None:
         if self._cleaned:
             return
@@ -717,29 +722,43 @@ class MaterialSurfaceShowcase(QWidget):
         ctrl_r = int(designMetric("controlRadius", scope, 4))
 
         allowed, _asrc = get_effects_allowed(scope, checker=self._effects_checker)
-        base_qss = "transparent" if allowed else colorToQss(base_c)
-        canvas_qss = "transparent" if allowed else colorToQss(content_c)
+        hc = is_high_contrast(scope)
+        bw = 2 if hc else 1
+        base_qss = "transparent" if (allowed and not hc) else colorToQss(base_c)
+        canvas_qss = "transparent" if (allowed and not hc) else colorToQss(content_c)
+        alt_data_c = semanticColor(SemanticColor.BG_ALT, eff_theme, scope)
+        sel_c = semanticColor(SemanticColor.BG_SELECTED, eff_theme, scope)
+        focus_c = semanticColor(SemanticColor.FOCUS_RING, eff_theme, scope)
 
-        self.scrollArea.setStyleSheet("#MaterialShowcaseScroll { background: transparent; border: none; }")
+        self.scrollArea.setStyleSheet(
+            "#MaterialShowcaseScroll { background: transparent; border: none; }\n"
+            + build_scrollbar_qss(scope, theme=eff_theme, scope="#MaterialShowcaseScroll")
+        )
         self.scrollArea.viewport().setStyleSheet("background: transparent;")
 
         self.setStyleSheet(
             f"#MaterialSurfaceShowcase {{ background-color: {base_qss}; color: {fg}; }}"
             f"#MaterialShowcaseCanvas {{ background-color: {canvas_qss}; color: {fg}; }}"
-            f"#MaterialShowcaseNav {{ background-color: {colorToQss(nav_c)}; border: 1px solid {subtle}; border-radius: 8px; }}"
+            f"#MaterialShowcaseNav {{ background-color: {colorToQss(nav_c)}; border: {bw}px solid {border if hc else subtle}; border-radius: 8px; }}"
             f"#MaterialShowcaseNav QPushButton {{ text-align: left; padding: 6px 10px; border: none; border-radius: {ctrl_r}px; background: transparent; color: {fg}; }}"
             f"#MaterialShowcaseNav QPushButton:hover {{ background-color: {hover}; }}"
             f"#MaterialShowcaseNav QPushButton:checked {{ background-color: {hover}; border-left: 3px solid {accent}; font-weight: 600; }}"
-            f"#MaterialShowcasePopupCard {{ background-color: {colorToQss(popup_c)}; border: 1px solid {border}; border-radius: {overlay_r}px; }}"
-            f"#MaterialShowcaseTable {{ background-color: {colorToQss(data_c)}; color: {fg}; border: 1px solid {subtle}; border-radius: 6px; gridline-color: {subtle}; }}"
-            f"#MaterialShowcaseTable QHeaderView::section {{ background-color: {colorToQss(nav_c)}; color: {fg}; border: none; border-bottom: 1px solid {subtle}; padding: 4px 6px; }}"
+            f"#MaterialShowcaseNav QPushButton:focus {{ border: 2px solid {colorToQss(focus_c)}; }}"
+            f"#MaterialShowcasePopupCard {{ background-color: {colorToQss(popup_c)}; border: {bw}px solid {border}; border-radius: {overlay_r}px; }}"
+            f"#MaterialShowcaseTable {{ background-color: {colorToQss(data_c)}; alternate-background-color: {colorToQss(alt_data_c)}; color: {fg}; border: {bw}px solid {border if hc else subtle}; border-radius: 6px; gridline-color: {border if hc else subtle}; selection-background-color: {colorToQss(sel_c)}; selection-color: {fg}; }}"
+            f"#MaterialShowcaseTable::item {{ color: {fg}; padding: 2px 6px; }}"
+            f"#MaterialShowcaseTable::item:hover {{ background-color: {hover}; }}"
+            f"#MaterialShowcaseTable::item:selected {{ background-color: {colorToQss(sel_c)}; color: {fg}; }}"
+            f"#MaterialShowcaseTable QHeaderView::section {{ background-color: {colorToQss(nav_c)}; color: {fg}; border: none; border-bottom: 1px solid {border if hc else subtle}; border-right: 1px solid {border if hc else subtle}; padding: 4px 6px; }}"
+            f"#MaterialShowcaseTable QTableCornerButton::section {{ background-color: {colorToQss(nav_c)}; border: none; border-bottom: 1px solid {border if hc else subtle}; }}"
             f"#MaterialShowcaseBadge {{ background-color: {accent}; color: {on_accent}; border-radius: 4px; padding: 2px 8px; font-size: 11px; }}"
-            f"#MaterialSurfaceShowcase QLabel {{ color: {fg}; background: transparent; }}"
+            f"#MaterialSurfaceShowcase QLabel {{ color: {fg}; background: transparent; }}\n"
+            + build_scrollbar_qss(scope, theme=eff_theme, scope="#MaterialShowcaseTable")
         )
         self.navModeHint.setStyleSheet(f"color: {sec}; font-size: 11px; background: transparent;")
         self.popupDescLabel.setStyleSheet(f"color: {sec}; font-size: 12px; background: transparent;")
         self.inspectHintLabel.setStyleSheet(f"color: {sec}; font-size: 12px; background: transparent;")
-        self.surfaceSummaryBadge.setText("透明合成允许" if allowed else "实色模式")
+        self.surfaceSummaryBadge.setText("高对比度实色" if hc else ("透明合成允许" if allowed else "实色模式"))
 
         # Refresh live surface table rows
         rows = [

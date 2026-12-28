@@ -136,9 +136,10 @@ class ToolTip(QFrame):
         hc = _is_high_contrast_mode(self, host=host)
 
         if _is_qt_valid(self.container) and not bool(self.container.property("transparent")):
+            bw = 2 if hc else 1
             self.container.setStyleSheet(
                 f"QFrame#container {{ background-color: {_qcolor_to_qss_rgba(bg)}; "
-                f"border: 1px solid {_qcolor_to_qss_rgba(border)}; border-radius: 4px; }}"
+                f"border: {bw}px solid {_qcolor_to_qss_rgba(border)}; border-radius: 4px; }}"
             )
 
         if _is_qt_valid(getattr(self, "shadowEffect", None)):

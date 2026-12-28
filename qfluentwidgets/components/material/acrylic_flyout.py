@@ -1,11 +1,12 @@
 # coding:utf-8
 from typing import Union
 from PySide6.QtCore import QPoint, Qt, QRect, QRectF
-from PySide6.QtGui import QPixmap, QPainter, QPainterPath, QIcon, QImage
+from PySide6.QtGui import QPixmap, QPainter, QPainterPath, QIcon, QImage, QPen
 from PySide6.QtWidgets import QWidget
 
 from ...common.icon import FluentIconBase
 from ..widgets.acrylic_label import (
+    _is_high_contrast_mode,
     _is_qt_valid,
     _resolve_host_window,
     _sync_popup_material_property,
@@ -29,7 +30,8 @@ class AcrylicFlyoutViewBase(AcrylicWidget, FlyoutViewBase):
 
         # draw border
         painter.setBrush(Qt.NoBrush)
-        painter.setPen(self.borderColor())
+        bw = 2 if _is_high_contrast_mode(self) else 1
+        painter.setPen(QPen(self.borderColor(), bw))
         rect = QRectF(self.rect()).adjusted(1, 1, -1, -1)
         painter.drawRoundedRect(rect, 8, 8)
         painter.end()

@@ -29,6 +29,7 @@ from ...common.design_tokens import (
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon, FluentIconBase
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ._m3_utils import drawFocusRing, isQtValid, paintIcon
 from .button import PrimaryPushButton, PushButton, TransparentToolButton
 from .diff_view import DiffView
@@ -791,7 +792,8 @@ class ToolCallCard(QFrame):
             f"ToolCallCard QPlainTextEdit {{"
             f" background-color: {alt}; color: {fg};"
             f" border: 1px solid {subtle}; border-radius: 4px; padding: 4px 6px;"
-            f"}}"
+            f"}}\n"
+            + build_scrollbar_qss(self, scope="ToolCallCard QPlainTextEdit")
         )
 
 
@@ -1059,7 +1061,8 @@ class ApprovalCard(QFrame):
             f"ApprovalCard QPlainTextEdit#approvalDetails {{"
             f" background-color: {alt}; color: {fg};"
             f" border: 1px solid {subtle}; border-radius: 4px; padding: 6px;"
-            f"}}"
+            f"}}\n"
+            + build_scrollbar_qss(self, scope="ApprovalCard QPlainTextEdit#approvalDetails")
         )
 
 

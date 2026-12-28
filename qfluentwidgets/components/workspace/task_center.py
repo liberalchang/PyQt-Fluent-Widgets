@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.design_tokens import designTokens
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ._utils import isQtValid, themeTokensDict, utcIsoNow
 
 
@@ -502,5 +503,6 @@ class TaskCenter(QWidget):
             QPushButton#taskCancelBtn:hover, QPushButton#taskRetryBtn:hover, QPushButton#taskClearBtn:hover {{
                 background: {t['bgHover']};
             }}
+            {build_scrollbar_qss(self, scope='QScrollArea#taskCenterScroll')}
             """
         )

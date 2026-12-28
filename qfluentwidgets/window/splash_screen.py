@@ -6,6 +6,7 @@ from PySide6.QtCore import Qt, QSize, QEvent
 from PySide6.QtGui import QPainter, QColor, QIcon
 from PySide6.QtWidgets import QWidget, QGraphicsDropShadowEffect
 
+from ..common.config import qconfig
 from ..common.icon import FluentIconBase, toQIcon
 from ..common.style_sheet import isDarkTheme, FluentStyleSheet
 from ..components.widgets import IconWidget
@@ -40,6 +41,21 @@ class SplashScreen(QWidget):
 
         if sys.platform == "darwin":
             self.titleBar.hide()
+
+        qconfig.themeChanged.connect(self._onThemeChanged)
+        self.destroyed.connect(self._disconnectThemeSignal)
+
+    def _onThemeChanged(self, *_args):
+        try:
+            self.update()
+        except RuntimeError:
+            pass
+
+    def _disconnectThemeSignal(self, _obj=None):
+        try:
+            qconfig.themeChanged.disconnect(self._onThemeChanged)
+        except (RuntimeError, TypeError):
+            pass
 
     def setIcon(self, icon: Union[str, QIcon, FluentIconBase]):
         self._icon = icon

@@ -3287,14 +3287,23 @@ class DrawingViewWorkbench(QWidget):
         )
         self.header.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self._headerInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
-        self.headerScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
+        self.headerScroll.setStyleSheet(
+            f"QScrollArea {{ background: {pal['panel']}; border: 0; }}"
+            f"QScrollBar:horizontal {{ background: transparent; height: 6px; margin: 0 2px; border: none; }}"
+            f"QScrollBar::handle:horizontal {{ background: {pal['muted']}; border-radius: 3px; min-width: 24px; }}"
+            f"QScrollBar::handle:horizontal:hover {{ background: {pal['sub']}; }}"
+            f"QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{ width: 0px; background: transparent; border: none; }}"
+            f"QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{ background: transparent; }}"
+        )
         self.toolRail.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-right: 1px solid {pal['border']}; }}")
         self._toolRailInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
         self.toolRailScroll.setStyleSheet(
             f"QScrollArea {{ background: {pal['panel']}; border: 0; }}"
-            f"QScrollBar:vertical {{ background: transparent; width: 6px; margin: 2px 0; }}"
+            f"QScrollBar:vertical {{ background: transparent; width: 6px; margin: 2px 0; border: none; }}"
             f"QScrollBar::handle:vertical {{ background: {pal['muted']}; border-radius: 3px; min-height: 24px; }}"
-            f"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}"
+            f"QScrollBar::handle:vertical:hover {{ background: {pal['sub']}; }}"
+            f"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; background: transparent; border: none; }}"
+            f"QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: transparent; }}"
         )
         self.toolRailMoreBtn.setStyleSheet(
             f"PushButton {{ background: {pal['panel']}; color: {pal['sub']}; border: 0; "
@@ -3303,7 +3312,23 @@ class DrawingViewWorkbench(QWidget):
         )
         self.sidePanel.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-left: 1px solid {pal['border']}; }}")
         self._sidePanelInner.setStyleSheet(f"QWidget {{ background: {pal['panel']}; color: {pal['ink']}; }}")
-        self.sidePanelScroll.setStyleSheet(f"QScrollArea {{ background: {pal['panel']}; border: 0; }}")
+        self.sidePanelScroll.setStyleSheet(
+            f"QScrollArea {{ background: {pal['panel']}; border: 0; }}"
+            f"QScrollBar:vertical {{ background: transparent; width: 6px; margin: 2px 0; border: none; }}"
+            f"QScrollBar::handle:vertical {{ background: {pal['muted']}; border-radius: 3px; min-height: 24px; }}"
+            f"QScrollBar::handle:vertical:hover {{ background: {pal['sub']}; }}"
+            f"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; background: transparent; border: none; }}"
+            f"QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: transparent; }}"
+        )
+        self.objectList.setStyleSheet(
+            f"QListWidget {{ background: {pal['input_bg']}; color: {pal['ink']}; border: 1px solid {pal['border']}; border-radius: 6px; }}"
+            f"QListWidget::item:selected {{ background: {pal['accent_soft']}; color: {pal['ink']}; }}"
+            f"QScrollBar:vertical {{ background: transparent; width: 6px; margin: 2px 0; border: none; }}"
+            f"QScrollBar::handle:vertical {{ background: {pal['muted']}; border-radius: 3px; min-height: 24px; }}"
+            f"QScrollBar::handle:vertical:hover {{ background: {pal['sub']}; }}"
+            f"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; background: transparent; border: none; }}"
+            f"QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: transparent; }}"
+        )
         self.propsSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.layersSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border-bottom: 1px solid {pal['border']}; }}")
         self.objectTreeSection.setStyleSheet(f"QFrame {{ background: {pal['panel']}; border: 0; }}")

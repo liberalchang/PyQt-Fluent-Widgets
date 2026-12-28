@@ -199,11 +199,64 @@ def build_data_grid_qss(
 
     return "\n".join(
         [
-            f"{p}QTableWidget[m13Grid=\"true\"], {p}QTableView[m13Grid=\"true\"] {{ background-color: {surface}; alternate-background-color: {alt}; color: {fg}; gridline-color: {border}; border: 1px solid {border}; border-radius: {radius}px; selection-background-color: {sel}; selection-color: {fg}; }}",
+            f"{p}QTableWidget[m13Grid=\"true\"], {p}QTableView[m13Grid=\"true\"] {{ background-color: {surface}; alternate-background-color: {alt}; color: {fg}; gridline-color: {border}; border: {2 if is_high_contrast(widget) else 1}px solid {border}; border-radius: {radius}px; selection-background-color: {sel}; selection-color: {fg}; }}",
             f"{p}QTableWidget[m13Grid=\"true\"]::item, {p}QTableView[m13Grid=\"true\"]::item {{ min-height: {row_h}px; padding: 0 8px; border-bottom: 1px solid {border}; }}",
             f"{p}QTableWidget[m13Grid=\"true\"]::item:hover, {p}QTableView[m13Grid=\"true\"]::item:hover {{ background-color: {hover}; }}",
             f"{p}QTableWidget[m13Grid=\"true\"]::item:selected, {p}QTableView[m13Grid=\"true\"]::item:selected {{ background-color: {sel}; color: {fg}; border-left: {ring_w}px solid {focus}; }}",
             f"{p}QHeaderView::section {{ background-color: {alt}; color: {sec}; border: none; border-bottom: 1px solid {border}; border-right: 1px solid {border}; padding: 0 8px; min-height: {hdr_h}px; font-weight: 600; }}",
+            f"{p}QTableCornerButton::section {{ background-color: {alt}; border: none; border-bottom: 1px solid {border}; border-right: 1px solid {border}; }}",
+            build_scrollbar_qss(widget, theme=theme, scope=scope),
+        ]
+    )
+
+
+def build_scrollbar_qss(
+    widget: Optional[QWidget] = None,
+    *,
+    theme: Theme = Theme.AUTO,
+    scope: str = "",
+) -> str:
+    """Scoped Fluent-styled QSS for native QScrollBar tracks, handles, and corners.
+
+    Prevents native Qt light-mode scrollbars from remaining bright white in dark
+    or high-contrast themes when widgets use raw QScrollArea/QTextEdit/QPlainTextEdit/QListWidget.
+    """
+    p = _scope_prefix(scope)
+    hc = is_high_contrast(widget)
+    dark = isDarkThemeMode(theme)
+    track_bg = _token_hex_or_rgba(SemanticColor.BG_ALT, theme, widget) if hc else "transparent"
+    track_border = f"1px solid {_token_hex_or_rgba(SemanticColor.BORDER_DEFAULT, theme, widget)}" if hc else "none"
+    handle = _token_hex_or_rgba(SemanticColor.TEXT_PRIMARY if hc else SemanticColor.BORDER_STRONG, theme, widget)
+    handle_hover = _token_hex_or_rgba(SemanticColor.ACCENT if hc else SemanticColor.TEXT_SECONDARY, theme, widget)
+    handle_pressed = _token_hex_or_rgba(SemanticColor.TEXT_PRIMARY, theme, widget)
+    corner_bg = _token_hex_or_rgba(SemanticColor.BG_SURFACE, theme, widget) if hc else "transparent"
+    bar_w = 10 if hc else 8
+    rad = 0 if hc else 3
+    if not hc and not dark:
+        # Subtle translucent thumb on light surfaces while keeping handle readable
+        handle_c = semanticColor(SemanticColor.TEXT_SECONDARY, theme, widget)
+        handle_c.setAlpha(110)
+        handle = colorToQss(handle_c)
+    elif not hc and dark:
+        handle_c = semanticColor(SemanticColor.TEXT_SECONDARY, theme, widget)
+        handle_c.setAlpha(140)
+        handle = colorToQss(handle_c)
+
+    return "\n".join(
+        [
+            f"{p}QScrollBar:vertical {{ background: {track_bg}; border: {track_border}; width: {bar_w}px; margin: 2px 1px 2px 1px; }}",
+            f"{p}QScrollBar::handle:vertical {{ background: {handle}; border-radius: {rad}px; min-height: 24px; }}",
+            f"{p}QScrollBar::handle:vertical:hover {{ background: {handle_hover}; }}",
+            f"{p}QScrollBar::handle:vertical:pressed {{ background: {handle_pressed}; }}",
+            f"{p}QScrollBar::add-line:vertical, {p}QScrollBar::sub-line:vertical {{ height: 0px; width: 0px; background: transparent; border: none; }}",
+            f"{p}QScrollBar::add-page:vertical, {p}QScrollBar::sub-page:vertical {{ background: transparent; }}",
+            f"{p}QScrollBar:horizontal {{ background: {track_bg}; border: {track_border}; height: {bar_w}px; margin: 1px 2px 1px 2px; }}",
+            f"{p}QScrollBar::handle:horizontal {{ background: {handle}; border-radius: {rad}px; min-width: 24px; }}",
+            f"{p}QScrollBar::handle:horizontal:hover {{ background: {handle_hover}; }}",
+            f"{p}QScrollBar::handle:horizontal:pressed {{ background: {handle_pressed}; }}",
+            f"{p}QScrollBar::add-line:horizontal, {p}QScrollBar::sub-line:horizontal {{ width: 0px; height: 0px; background: transparent; border: none; }}",
+            f"{p}QScrollBar::add-page:horizontal, {p}QScrollBar::sub-page:horizontal {{ background: transparent; }}",
+            f"{p}QAbstractScrollArea::corner {{ background: {corner_bg}; border: none; }}",
         ]
     )
 

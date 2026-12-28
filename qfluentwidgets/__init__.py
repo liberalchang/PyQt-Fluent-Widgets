@@ -36,6 +36,7 @@ for _internal_submodule in (
     'material_policy',
     'material_surface',
     'platform',
+    'theme_qss_adapter',
 ):
     globals().pop(_internal_submodule, None)
 del _internal_submodule

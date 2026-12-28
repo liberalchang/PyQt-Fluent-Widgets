@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.design_tokens import designTokens
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ._utils import isQtValid, themeTokensDict, utcIsoNow
 
 
@@ -347,5 +348,6 @@ class LogConsole(QWidget):
                 border: 1px solid {t['border']};
                 border-radius: 4px;
             }}
+            {build_scrollbar_qss(self, scope='QPlainTextEdit#logConsoleView')}
             """
         )

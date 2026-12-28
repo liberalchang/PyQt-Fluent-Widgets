@@ -300,9 +300,10 @@ class RoundMenu(QMenu):
         hc = _is_high_contrast_mode(self, host=host)
 
         if _isQtObjectValid(self.view) and not bool(self.view.property("transparent")):
+            bw = 2 if hc else 1
             self.view.setStyleSheet(
                 f"MenuActionListWidget {{ background-color: {_qcolor_to_qss_rgba(bg)}; "
-                f"border: 1px solid {_qcolor_to_qss_rgba(border)}; }}"
+                f"border: {bw}px solid {_qcolor_to_qss_rgba(border)}; }}"
             )
 
         shadow = getattr(self, "shadowEffect", None)

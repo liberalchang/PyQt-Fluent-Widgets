@@ -20,6 +20,7 @@ from ...common.design_tokens import (
 )
 from ...common.icon import FluentIcon
 from ...common.style_sheet import FluentStyleSheet, isDarkTheme, themeColor
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ._m3_utils import isQtValid
 from .button import TransparentToolButton
 from .label import AvatarWidget, BodyLabel, CaptionLabel
@@ -306,7 +307,8 @@ class CodeBlockWidget(QFrame):
             f"CodeBlockWidget QTextEdit#codeEdit {{"
             f" background-color: transparent; border: none; color: {fg};"
             f" selection-background-color: {sel}; padding: {pad_y}px {pad_x}px;"
-            f"}}"
+            f"}}\n"
+            + build_scrollbar_qss(self, scope="CodeBlockWidget QTextEdit#codeEdit")
         )
         if self._highlighter:
             self._highlighter.rehighlightTheme()

@@ -1,6 +1,6 @@
 # coding: utf-8
 from PySide6.QtCore import Qt, QRect, QRectF
-from PySide6.QtGui import QPainter, QPainterPath
+from PySide6.QtGui import QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QFrame
 
 from .acrylic_widget import AcrylicWidget
@@ -33,7 +33,8 @@ class AcrylicToolTipContainer(AcrylicWidget, QFrame):
         self._drawAcrylic(painter)
         if _is_high_contrast_mode(self) or not _popup_effects_allowed(self):
             painter.setBrush(Qt.NoBrush)
-            painter.setPen(_popup_border_color(self))
+            bw = 2 if _is_high_contrast_mode(self) else 1
+            painter.setPen(QPen(_popup_border_color(self), bw))
             painter.drawPath(self.acrylicClipPath())
         painter.end()
         QFrame.paintEvent(self, e)
