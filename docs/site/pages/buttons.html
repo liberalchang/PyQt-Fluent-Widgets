@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="按钮 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"按钮 | PySide6-Fluent-Widgets-Liber 文档","description":"提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/buttons.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"按钮 | PySide6-Fluent-Widgets-Liber 文档","description":"提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/buttons.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/buttons">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/buttons">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -395,6 +395,116 @@ sp.setFlyout(menu)</code></pre>
 r1 = RadioButton(&quot;Option A&quot;)
 r2 = RadioButton(&quot;Option B&quot;)
 r1.setChecked(True)</code></pre>
+</section>
+      <h2>扩展控件（PRO 对标）</h2>
+      <section id="FilledPushButton" class="seo-widget">
+<h3>FilledPushButton</h3>
+<p>填充按钮。可通过 <code>from qfluentwidgets import FilledPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-buttons.png" alt="扩展按钮与纸片控件总览（13 个真实 Qt 渲染）" loading="lazy">
+<figcaption>扩展按钮与纸片控件总览（13 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FilledPushButton</code></td></tr><tr><th>构造签名</th><td><code>FilledPushButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setVariant</code>, <code>setBorderRadius</code>, <code>setFillColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FilledPushButton
+
+widget = FilledPushButton(&quot;保存&quot;)</code></pre>
+</section>
+      <section id="FilledToolButton" class="seo-widget">
+<h3>FilledToolButton</h3>
+<p>填充工具按钮。可通过 <code>from qfluentwidgets import FilledToolButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FilledToolButton</code></td></tr><tr><th>构造签名</th><td><code>FilledToolButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setVariant</code>, <code>setBorderRadius</code>, <code>setFillColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FilledToolButton, FluentIcon
+
+widget = FilledToolButton(FluentIcon.ADD)</code></pre>
+</section>
+      <section id="OutlinedPushButton" class="seo-widget">
+<h3>OutlinedPushButton</h3>
+<p>描边按钮。可通过 <code>from qfluentwidgets import OutlinedPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedPushButton</code></td></tr><tr><th>构造签名</th><td><code>OutlinedPushButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setVariant</code>, <code>setBorderRadius</code>, <code>setOutlineColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedPushButton
+
+widget = OutlinedPushButton(&quot;保存&quot;)</code></pre>
+</section>
+      <section id="OutlinedToolButton" class="seo-widget">
+<h3>OutlinedToolButton</h3>
+<p>描边工具按钮。可通过 <code>from qfluentwidgets import OutlinedToolButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedToolButton</code></td></tr><tr><th>构造签名</th><td><code>OutlinedToolButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setVariant</code>, <code>setBorderRadius</code>, <code>setOutlineColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedToolButton, FluentIcon
+
+widget = OutlinedToolButton(FluentIcon.ADD)</code></pre>
+</section>
+      <section id="TextPushButton" class="seo-widget">
+<h3>TextPushButton</h3>
+<p>文本按钮。可通过 <code>from qfluentwidgets import TextPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TextPushButton</code></td></tr><tr><th>构造签名</th><td><code>TextPushButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setVariant</code>, <code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TextPushButton
+
+widget = TextPushButton(&quot;保存&quot;)</code></pre>
+</section>
+      <section id="TextToolButton" class="seo-widget">
+<h3>TextToolButton</h3>
+<p>文本工具按钮。可通过 <code>from qfluentwidgets import TextToolButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TextToolButton</code></td></tr><tr><th>构造签名</th><td><code>TextToolButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setVariant</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TextToolButton, FluentIcon
+
+widget = TextToolButton(FluentIcon.ADD)</code></pre>
+</section>
+      <section id="RoundPushButton" class="seo-widget">
+<h3>RoundPushButton</h3>
+<p>圆角按钮。可通过 <code>from qfluentwidgets import RoundPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundPushButton</code></td></tr><tr><th>构造签名</th><td><code>RoundPushButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setAccent</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RoundPushButton
+
+widget = RoundPushButton(&quot;保存&quot;)</code></pre>
+</section>
+      <section id="RoundToolButton" class="seo-widget">
+<h3>RoundToolButton</h3>
+<p>圆角工具按钮。可通过 <code>from qfluentwidgets import RoundToolButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundToolButton</code></td></tr><tr><th>构造签名</th><td><code>RoundToolButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setAccent</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RoundToolButton, FluentIcon
+
+widget = RoundToolButton(FluentIcon.ADD)</code></pre>
+</section>
+      <section id="HyperlinkToolButton" class="seo-widget">
+<h3>HyperlinkToolButton</h3>
+<p>超链接工具按钮。可通过 <code>from qfluentwidgets import HyperlinkToolButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HyperlinkToolButton</code></td></tr><tr><th>构造签名</th><td><code>HyperlinkToolButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setUrl</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import HyperlinkToolButton, FluentIcon
+
+widget = HyperlinkToolButton(&quot;https://qfluentwidgets.com/&quot;, FluentIcon.LINK)</code></pre>
+</section>
+      <section id="GlassPushButton" class="seo-widget">
+<h3>GlassPushButton</h3>
+<p>玻璃质感按钮。可通过 <code>from qfluentwidgets import GlassPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import GlassPushButton</code></td></tr><tr><th>构造签名</th><td><code>GlassPushButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setTintColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import GlassPushButton
+
+widget = GlassPushButton(&quot;保存&quot;)</code></pre>
+</section>
+      <section id="LuminaPushButton" class="seo-widget">
+<h3>LuminaPushButton</h3>
+<p>辉光按钮。可通过 <code>from qfluentwidgets import LuminaPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import LuminaPushButton</code></td></tr><tr><th>构造签名</th><td><code>LuminaPushButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setGlowColors</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import LuminaPushButton
+
+widget = LuminaPushButton(&quot;保存&quot;)</code></pre>
+</section>
+      <section id="TransparentCircleToolButton" class="seo-widget">
+<h3>TransparentCircleToolButton</h3>
+<p>透明圆形工具按钮。可通过 <code>from qfluentwidgets import TransparentCircleToolButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentCircleToolButton</code></td></tr><tr><th>构造签名</th><td><code>TransparentCircleToolButton(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setEnabled</code>, <code>setVisible</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TransparentCircleToolButton, FluentIcon
+
+widget = TransparentCircleToolButton(FluentIcon.ADD)</code></pre>
+</section>
+      <section id="Chip" class="seo-widget">
+<h3>Chip</h3>
+<p>纸片组件。可通过 <code>from qfluentwidgets import Chip</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import Chip</code></td></tr><tr><th>构造签名</th><td><code>Chip(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setIcon</code>, <code>setIconSize</code>, <code>setUserData</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>toggled</code>, <code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import Chip
+
+widget = Chip(&quot;仅看已完成&quot;, checked=True)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./faq.html">上一页：常见问题 FAQ</a></div>

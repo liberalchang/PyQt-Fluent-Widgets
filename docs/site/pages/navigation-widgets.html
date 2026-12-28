@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="导航组件 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航组件 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"导航组件 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/navigation-widgets.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/navigation-widgets">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/navigation-widgets">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -284,6 +284,60 @@ item.setSelected(True)</code></pre>
 
 item = SegmentedItem()
 item.setText(&quot;按天&quot;)</code></pre>
+</section>
+      <h2>扩展控件（PRO 对标）</h2>
+      <section id="FilledNavigationBar" class="seo-widget">
+<h3>FilledNavigationBar</h3>
+<p>填充导航栏。可通过 <code>from qfluentwidgets import FilledNavigationBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-navigation.png" alt="填充导航栏与 LiteFilter 过滤器总览（6 个真实 Qt 渲染）" loading="lazy">
+<figcaption>填充导航栏与 LiteFilter 过滤器总览（6 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FilledNavigationBar</code></td></tr><tr><th>构造签名</th><td><code>FilledNavigationBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>removeWidget</code>, <code>insertItem</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FilledNavigationBar
+
+widget = FilledNavigationBar()</code></pre>
+</section>
+      <section id="FilledMSNavigationBar" class="seo-widget">
+<h3>FilledMSNavigationBar</h3>
+<p>填充微软商店样式导航栏。可通过 <code>from qfluentwidgets import FilledMSNavigationBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FilledMSNavigationBar</code></td></tr><tr><th>构造签名</th><td><code>FilledMSNavigationBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>removeWidget</code>, <code>insertItem</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FilledMSNavigationBar
+
+widget = FilledMSNavigationBar()</code></pre>
+</section>
+      <section id="ExclusiveLiteFilter" class="seo-widget">
+<h3>ExclusiveLiteFilter</h3>
+<p>互斥过滤器。可通过 <code>from qfluentwidgets import ExclusiveLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ExclusiveLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>ExclusiveLiteFilter(items=None, parent=None, *, deselectable=False)</code></td></tr><tr><th>常用方法</th><td><code>setDeselectable</code>, <code>setCurrentIndex</code>, <code>setCurrentText</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ExclusiveLiteFilter
+
+widget = ExclusiveLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="MultiSelectionLiteFilter" class="seo-widget">
+<h3>MultiSelectionLiteFilter</h3>
+<p>多选过滤器。可通过 <code>from qfluentwidgets import MultiSelectionLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MultiSelectionLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>MultiSelectionLiteFilter(items=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItemSelected</code>, <code>setSelectedIndexes</code>, <code>setSelectedTexts</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>itemToggled</code>, <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MultiSelectionLiteFilter
+
+widget = MultiSelectionLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="OutlinedExclusiveLiteFilter" class="seo-widget">
+<h3>OutlinedExclusiveLiteFilter</h3>
+<p>描边互斥过滤器。可通过 <code>from qfluentwidgets import OutlinedExclusiveLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedExclusiveLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>OutlinedExclusiveLiteFilter(items=None, parent=None, *, deselectable=False)</code></td></tr><tr><th>常用方法</th><td><code>setDeselectable</code>, <code>setCurrentIndex</code>, <code>setCurrentText</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedExclusiveLiteFilter
+
+widget = OutlinedExclusiveLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="OutlinedMultiSelectionLiteFilter" class="seo-widget">
+<h3>OutlinedMultiSelectionLiteFilter</h3>
+<p>描边多选过滤器。可通过 <code>from qfluentwidgets import OutlinedMultiSelectionLiteFilter</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedMultiSelectionLiteFilter</code></td></tr><tr><th>构造签名</th><td><code>OutlinedMultiSelectionLiteFilter(items=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItemSelected</code>, <code>setSelectedIndexes</code>, <code>setSelectedTexts</code>, <code>clearSelection</code></td></tr><tr><th>常用信号</th><td><code>itemToggled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedMultiSelectionLiteFilter
+
+widget = OutlinedMultiSelectionLiteFilter([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./windows.html">上一页：Fluent 窗口</a></div>

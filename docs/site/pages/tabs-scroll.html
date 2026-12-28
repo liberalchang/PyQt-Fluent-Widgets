@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, SmoothScroll, SmoothScrollDelegate, FlipView / PipsPager / TransitionStackedWidget, FlipImageDelegate, ScrollBar, SmoothScrollBar">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, SmoothScroll, SmoothScrollDelegate, FlipView / PipsPager / TransitionStackedWidget, FlipImageDelegate, ScrollBar, SmoothScrollBar, RoundTabBar, RoundTabWidget, Pager, HorizontalCarousel, VerticalCarousel, SqueezeCarousel">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档","description":"提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档","description":"提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/tabs-scroll">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/tabs-scroll">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -224,6 +224,84 @@ from qfluentwidgets import SmoothScrollBar
 area = QScrollArea()
 bar = SmoothScrollBar(Qt.Vertical, area)
 bar.setScrollAnimation(350, QEasingCurve.OutCubic)</code></pre>
+</section>
+      <h2>扩展控件（PRO 对标）</h2>
+      <section id="RoundTabBar" class="seo-widget">
+<h3>RoundTabBar</h3>
+<p>圆角标签栏。可通过 <code>from qfluentwidgets import RoundTabBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-tabs-scroll.png" alt="圆角标签页、分页、轮播、时间线与工具箱总览（9 个真实 Qt 渲染）" loading="lazy">
+<figcaption>圆角标签页、分页、轮播、时间线与工具箱总览（9 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundTabBar</code></td></tr><tr><th>构造签名</th><td><code>RoundTabBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTabBorderRadius</code>, <code>setTabSpacing</code>, <code>insertTab</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RoundTabBar
+
+widget = RoundTabBar()</code></pre>
+</section>
+      <section id="RoundTabWidget" class="seo-widget">
+<h3>RoundTabWidget</h3>
+<p>圆角标签页组件。可通过 <code>from qfluentwidgets import RoundTabWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundTabWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTabWidget(parent=None, autoClose=False)</code></td></tr><tr><th>常用方法</th><td><code>setAutoCloseEnabled</code>, <code>insertTab</code>, <code>removeTab</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>tabCloseRequested</code>, <code>tabMoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RoundTabWidget
+
+widget = RoundTabWidget()</code></pre>
+</section>
+      <section id="Pager" class="seo-widget">
+<h3>Pager</h3>
+<p>分页组件。可通过 <code>from qfluentwidgets import Pager</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import Pager</code></td></tr><tr><th>构造签名</th><td><code>Pager(pageCount=1, parent=None, maxVisiblePages=7, showFirstLast=True, showJumpInput=False, showTotalText=False)</code></td></tr><tr><th>常用方法</th><td><code>setPageCount</code>, <code>setTotalItems</code>, <code>setPageSize</code>, <code>setCurrentPage</code></td></tr><tr><th>常用信号</th><td><code>currentPageChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import Pager
+
+widget = Pager(pageCount=18)</code></pre>
+</section>
+      <section id="HorizontalCarousel" class="seo-widget">
+<h3>HorizontalCarousel</h3>
+<p>水平轮播图。可通过 <code>from qfluentwidgets import HorizontalCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HorizontalCarousel</code></td></tr><tr><th>构造签名</th><td><code>HorizontalCarousel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addWidget</code>, <code>addImage</code>, <code>insertWidget</code>, <code>removeWidget</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import HorizontalCarousel
+
+widget = HorizontalCarousel()</code></pre>
+</section>
+      <section id="VerticalCarousel" class="seo-widget">
+<h3>VerticalCarousel</h3>
+<p>垂直轮播图。可通过 <code>from qfluentwidgets import VerticalCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VerticalCarousel</code></td></tr><tr><th>构造签名</th><td><code>VerticalCarousel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addWidget</code>, <code>addImage</code>, <code>insertWidget</code>, <code>removeWidget</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import VerticalCarousel
+
+widget = VerticalCarousel()</code></pre>
+</section>
+      <section id="SqueezeCarousel" class="seo-widget">
+<h3>SqueezeCarousel</h3>
+<p>挤压式轮播图。可通过 <code>from qfluentwidgets import SqueezeCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SqueezeCarousel</code></td></tr><tr><th>构造签名</th><td><code>SqueezeCarousel(parent=None, *, orientation=Qt.Horizontal, item_spacing=8, squeeze_ratio=0.62)</code></td></tr><tr><th>常用方法</th><td><code>setItemSpacing</code>, <code>setSqueezeRatio</code>, <code>insertWidget</code>, <code>removeAt</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import SqueezeCarousel
+
+widget = SqueezeCarousel()</code></pre>
+</section>
+      <section id="TimeLineWidget" class="seo-widget">
+<h3>TimeLineWidget</h3>
+<p>时间线组件。可通过 <code>from qfluentwidgets import TimeLineWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TimeLineWidget</code></td></tr><tr><th>构造签名</th><td><code>TimeLineWidget(parent=None, *, item_spacing=12, indicator_side=&#39;left&#39;, reverse_order=False)</code></td></tr><tr><th>常用方法</th><td><code>setItemSpacing</code>, <code>setIndicatorSide</code>, <code>setReverseOrder</code>, <code>setLineWidth</code></td></tr><tr><th>常用信号</th><td><code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TimeLineWidget
+
+widget = TimeLineWidget()</code></pre>
+</section>
+      <section id="TimeLineCard" class="seo-widget">
+<h3>TimeLineCard</h3>
+<p>时间线卡片。可通过 <code>from qfluentwidgets import TimeLineCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TimeLineCard</code></td></tr><tr><th>构造签名</th><td><code>TimeLineCard(title=&#39;&#39;, description=&#39;&#39;, timestamp=&#39;&#39;, parent=None, *, icon=None, status=&#39;default&#39;, dot_size=12, content_widget=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setDescription</code>, <code>setTimestamp</code>, <code>setIcon</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TimeLineCard
+
+widget = TimeLineCard(&quot;开始测试&quot;)</code></pre>
+</section>
+      <section id="ToolBox" class="seo-widget">
+<h3>ToolBox</h3>
+<p>工具箱。可通过 <code>from qfluentwidgets import ToolBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ToolBox</code></td></tr><tr><th>构造签名</th><td><code>ToolBox(parent=None, *, multipleExpand=False)</code></td></tr><tr><th>常用方法</th><td><code>setMultipleExpand</code>, <code>addItem</code>, <code>insertItem</code>, <code>removeItem</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>itemToggled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ToolBox
+
+widget = ToolBox()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./data-views.html">上一页：列表、树与表格</a></div>

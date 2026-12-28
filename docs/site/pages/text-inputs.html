@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>文本与标签输入 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="覆盖单行输入、搜索框、密码框、多行编辑（TextEdit、PlainTextEdit、TextBrowser）以及二开 LabelLineEdit。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 文本与标签输入, 基本输入, LineEdit / SearchLineEdit / PasswordLineEdit, TextEdit / PlainTextEdit / TextBrowser, LabelLineEdit">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 文本与标签输入, 基本输入, LineEdit / SearchLineEdit / PasswordLineEdit, TextEdit / PlainTextEdit / TextBrowser, LabelLineEdit, CodeEdit, PinBox, TokenLineEdit, OutlinedTextEdit, OutlinedPlainTextEdit, OutlinedTextBrowser">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/text-inputs.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="文本与标签输入 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="覆盖单行输入、搜索框、密码框、多行编辑（TextEdit、PlainTextEdit、TextBrowser）以及二开 LabelLineEdit。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"文本与标签输入 | PySide6-Fluent-Widgets-Liber 文档","description":"覆盖单行输入、搜索框、密码框、多行编辑（TextEdit、PlainTextEdit、TextBrowser）以及二开 LabelLineEdit。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/text-inputs.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"文本与标签输入 | PySide6-Fluent-Widgets-Liber 文档","description":"覆盖单行输入、搜索框、密码框、多行编辑（TextEdit、PlainTextEdit、TextBrowser）以及二开 LabelLineEdit。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/text-inputs.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/text-inputs">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/text-inputs">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -173,6 +173,60 @@ browser = TextBrowser()</code></pre>
 
 dist = LabelLineEdit(prefix=&quot;距离&quot;, suffix=&quot;m&quot;)
 dist.setText(&quot;2.40&quot;)</code></pre>
+</section>
+      <section id="CodeEdit" class="seo-widget">
+<h3>CodeEdit</h3>
+<p>代码编辑框。可通过 <code>from qfluentwidgets import CodeEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-text-inputs.png" alt="扩展文本与代码输入总览（6 个真实 Qt 渲染）" loading="lazy">
+<figcaption>扩展文本与代码输入总览（6 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CodeEdit</code></td></tr><tr><th>构造签名</th><td><code>CodeEdit(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setLineNumbersVisible</code>, <code>setCurrentLineHighlighted</code>, <code>setTabSize</code>, <code>setUseSpaces</code></td></tr><tr><th>常用信号</th><td><code>lineCountChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CodeEdit
+
+widget = CodeEdit()</code></pre>
+</section>
+      <section id="PinBox" class="seo-widget">
+<h3>PinBox</h3>
+<p>PIN 码输入框。可通过 <code>from qfluentwidgets import PinBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import PinBox</code></td></tr><tr><th>构造签名</th><td><code>PinBox(length=6, parent=None, *, numericOnly=True, masked=False, spacing=8)</code></td></tr><tr><th>常用方法</th><td><code>setLength</code>, <code>setNumericOnly</code>, <code>setAllowedPattern</code>, <code>setMasked</code></td></tr><tr><th>常用信号</th><td><code>textChanged</code>, <code>pinCompleted</code>, <code>completed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PinBox
+
+widget = PinBox()</code></pre>
+</section>
+      <section id="TokenLineEdit" class="seo-widget">
+<h3>TokenLineEdit</h3>
+<p>标签输入框。可通过 <code>from qfluentwidgets import TokenLineEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TokenLineEdit</code></td></tr><tr><th>构造签名</th><td><code>TokenLineEdit(parent=None, *, allowDuplicates=False, maxTokens=-1, delimiters=(&#39;,&#39;, &#39;;&#39;))</code></td></tr><tr><th>常用方法</th><td><code>setTokens</code>, <code>addToken</code>, <code>removeToken</code>, <code>clearTokens</code></td></tr><tr><th>常用信号</th><td><code>tokensChanged</code>, <code>tokenAdded</code>, <code>tokenRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TokenLineEdit
+
+widget = TokenLineEdit()
+widget.setTokens([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="OutlinedTextEdit" class="seo-widget">
+<h3>OutlinedTextEdit</h3>
+<p>描边富文本框。可通过 <code>from qfluentwidgets import OutlinedTextEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedTextEdit</code></td></tr><tr><th>构造签名</th><td><code>OutlinedTextEdit(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setError</code>, <code>setCustomFocusedBorderColor</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedTextEdit
+
+widget = OutlinedTextEdit()</code></pre>
+</section>
+      <section id="OutlinedPlainTextEdit" class="seo-widget">
+<h3>OutlinedPlainTextEdit</h3>
+<p>描边纯文本编辑框。可通过 <code>from qfluentwidgets import OutlinedPlainTextEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedPlainTextEdit</code></td></tr><tr><th>构造签名</th><td><code>OutlinedPlainTextEdit(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setError</code>, <code>setCustomFocusedBorderColor</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedPlainTextEdit
+
+widget = OutlinedPlainTextEdit()</code></pre>
+</section>
+      <section id="OutlinedTextBrowser" class="seo-widget">
+<h3>OutlinedTextBrowser</h3>
+<p>描边富文本浏览器。可通过 <code>from qfluentwidgets import OutlinedTextBrowser</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import OutlinedTextBrowser</code></td></tr><tr><th>构造签名</th><td><code>OutlinedTextBrowser(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setError</code>, <code>setCustomFocusedBorderColor</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import OutlinedTextBrowser
+
+widget = OutlinedTextBrowser()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./sliders.html">上一页：滑动条与数值输入</a></div>

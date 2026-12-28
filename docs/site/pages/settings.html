@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>设置卡片 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 设置卡片, 设置、材质与媒体, SettingCardGroup / SettingCard 系列, AcrylicComboBoxSettingCard">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 设置卡片, 设置、材质与媒体, SettingCardGroup / SettingCard 系列, AcrylicComboBoxSettingCard, MultiSelectionComboBoxSettingCard, ShortcutSettingCard, ColorPaletteSettingCard, CustomColorPaletteSettingCard, ColorPickerSettingCard, CustomColorPickerSettingCard">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/settings.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="设置卡片 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"设置卡片 | PySide6-Fluent-Widgets-Liber 文档","description":"面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/settings.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"设置卡片 | PySide6-Fluent-Widgets-Liber 文档","description":"面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/settings.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/settings">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/settings">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -157,6 +157,65 @@ card = AcrylicComboBoxSettingCard(
     content=&quot;选择浅色、深色或跟随系统&quot;,
     texts=[&quot;浅色&quot;, &quot;深色&quot;, &quot;跟随系统&quot;],
 )</code></pre>
+</section>
+      <section id="MultiSelectionComboBoxSettingCard" class="seo-widget">
+<h3>MultiSelectionComboBoxSettingCard</h3>
+<p>多选下拉框设置卡。可通过 <code>from qfluentwidgets import MultiSelectionComboBoxSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-settings.png" alt="扩展设置卡片总览（6 个真实 Qt 渲染）" loading="lazy">
+<figcaption>扩展设置卡片总览（6 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MultiSelectionComboBoxSettingCard</code></td></tr><tr><th>构造签名</th><td><code>MultiSelectionComboBoxSettingCard(configItem, icon, title, content=None, texts=None, options=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code></td></tr><tr><th>常用信号</th><td><code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MultiSelectionComboBoxSettingCard, ConfigItem, FluentIcon
+
+config = ConfigItem(&quot;Demo&quot;, &quot;Option&quot;, [])
+widget = MultiSelectionComboBoxSettingCard(config, FluentIcon.SETTING, &quot;多选下拉框设置卡&quot;, texts=[&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="ShortcutSettingCard" class="seo-widget">
+<h3>ShortcutSettingCard</h3>
+<p>快捷键设置卡。可通过 <code>from qfluentwidgets import ShortcutSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ShortcutSettingCard</code></td></tr><tr><th>构造签名</th><td><code>ShortcutSettingCard(configItem, icon, title, content=None, defaultShortcut=None, parent=None, *, requireModifier=False)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code>, <code>resetToDefault</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ShortcutSettingCard, ConfigItem, FluentIcon
+
+config = ConfigItem(&quot;Demo&quot;, &quot;Option&quot;, &quot;Ctrl+K&quot;)
+widget = ShortcutSettingCard(config, FluentIcon.SETTING, &quot;快捷键设置卡&quot;)</code></pre>
+</section>
+      <section id="ColorPaletteSettingCard" class="seo-widget">
+<h3>ColorPaletteSettingCard</h3>
+<p>下拉调色盘设置卡。可通过 <code>from qfluentwidgets import ColorPaletteSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ColorPaletteSettingCard</code></td></tr><tr><th>构造签名</th><td><code>ColorPaletteSettingCard(configItem, icon, title, content=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ColorPaletteSettingCard, ColorConfigItem, FluentIcon
+
+config = ColorConfigItem(&quot;Demo&quot;, &quot;Option&quot;, &quot;#0078d4&quot;)
+widget = ColorPaletteSettingCard(config, FluentIcon.SETTING, &quot;下拉调色盘设置卡&quot;)</code></pre>
+</section>
+      <section id="CustomColorPaletteSettingCard" class="seo-widget">
+<h3>CustomColorPaletteSettingCard</h3>
+<p>自定义下拉调色盘设置卡。可通过 <code>from qfluentwidgets import CustomColorPaletteSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CustomColorPaletteSettingCard</code></td></tr><tr><th>构造签名</th><td><code>CustomColorPaletteSettingCard(configItem, icon, title, content=None, paletteColors=None, customColors=None, enableAlpha=False, showResetButton=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setPaletteColors</code>, <code>setCustomColors</code>, <code>resetToDefault</code>, <code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CustomColorPaletteSettingCard, ColorConfigItem, FluentIcon
+
+config = ColorConfigItem(&quot;Demo&quot;, &quot;Option&quot;, &quot;#0078d4&quot;)
+widget = CustomColorPaletteSettingCard(config, FluentIcon.SETTING, &quot;自定义下拉调色盘设置卡&quot;)</code></pre>
+</section>
+      <section id="ColorPickerSettingCard" class="seo-widget">
+<h3>ColorPickerSettingCard</h3>
+<p>下拉拾色器设置卡。可通过 <code>from qfluentwidgets import ColorPickerSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ColorPickerSettingCard</code></td></tr><tr><th>构造签名</th><td><code>ColorPickerSettingCard(configItem, icon, title, content=None, parent=None, enableAlpha=False)</code></td></tr><tr><th>常用方法</th><td><code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ColorPickerSettingCard, ColorConfigItem, FluentIcon
+
+config = ColorConfigItem(&quot;Demo&quot;, &quot;Option&quot;, &quot;#0078d4&quot;)
+widget = ColorPickerSettingCard(config, FluentIcon.SETTING, &quot;下拉拾色器设置卡&quot;)</code></pre>
+</section>
+      <section id="CustomColorPickerSettingCard" class="seo-widget">
+<h3>CustomColorPickerSettingCard</h3>
+<p>自定义下拉拾色器设置卡。可通过 <code>from qfluentwidgets import CustomColorPickerSettingCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CustomColorPickerSettingCard</code></td></tr><tr><th>构造签名</th><td><code>CustomColorPickerSettingCard(configItem, icon, title, content=None, customColors=None, enableAlpha=True, showResetButton=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCustomColors</code>, <code>resetToDefault</code>, <code>setValue</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CustomColorPickerSettingCard, ColorConfigItem, FluentIcon
+
+config = ColorConfigItem(&quot;Demo&quot;, &quot;Option&quot;, &quot;#0078d4&quot;)
+widget = CustomColorPickerSettingCard(config, FluentIcon.SETTING, &quot;自定义下拉拾色器设置卡&quot;)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./dialogs.html">上一页：弹窗与对话框</a></div>

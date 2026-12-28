@@ -1,5 +1,30 @@
 # 更新日志
 
+## v1.11.3.post5 (2026-12-29)
+
+> 正式发布版本 `1.11.3.post5`（Git Tag: `v1.11.3.post5`，基于 `1.11.3.post4`）。
+>
+> - GitHub Release：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5
+> - PyPI：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/
+> - 窗口模块 PyPI：https://pypi.org/project/PySide6-Frameless-Window-Liber/0.8.2.post1/
+> - Gallery Windows x64 安装包：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe
+
+### 新增控件（112 项扩展 Fluent 控件，完整覆盖 131 项 PRO 对标清单）
+* **基本输入 / 按钮 / 复选 / 下拉 / 滑动条**：`Chip`、`FilledPushButton`、`FilledToolButton`、`OutlinedPushButton`、`OutlinedToolButton`、`TextPushButton`、`TextToolButton`、`RoundPushButton`、`RoundToolButton`、`HyperlinkToolButton`、`GlassPushButton`、`LuminaPushButton`、`TransparentCircleToolButton`、`SubtitleCheckBox`、`SubtitleRadioButton`、`FontComboBox`、`MultiSelectionComboBox`、`TransparentComboBox`、`TreeComboBox`、`MultiSelectionTreeComboBox`、`RangeSlider`。
+* **文本 / 代码 / 日期 / 快捷键**：`CodeEdit`、`PinBox`、`TokenLineEdit`、`OutlinedTextEdit`、`OutlinedPlainTextEdit`、`OutlinedTextBrowser`、`ProCalendarPicker`、`RangeCalendarPicker`、`CalendarTimePicker`、`ShortcutPicker`、`ShortcutDialog`。
+* **布局 / 窗口 / 导航 / 标签 / 过滤器**：`WaterfallLayout`、`AccentCardWidget`、`DashboardCardWidget`、`ContentDashboardCardWidget`、`FilledFluentWindow`、`FilledMSFluentWindow`、`FilledSplitFluentWindow`、`FluentMainWindow`、`GuideWindow`、`FilledNavigationBar`、`FilledMSNavigationBar`、`ExclusiveLiteFilter`、`MultiSelectionLiteFilter`、`OutlinedExclusiveLiteFilter`、`OutlinedMultiSelectionLiteFilter`、`RoundTabBar`、`RoundTabWidget`、`Pager`、`ToolBox`。
+* **反馈 / 进度 / 骨架 / 评分**：`Toast`、`ProgressToast`、`IndeterminateProgressToast`、`SimpleToastView`、`ProgressInfoBar`、`RoundProgressInfoBar`、`NoInternetStatusWidget`、`ArticleSkeleton`、`CirclePersonaSkeleton`、`SquarePersonaSkeleton`、`StarWidget`、`SingleScoreWidget`、`MultiScoreWidget`、`FilledProgressBar`、`ProgressPushButton`、`IndeterminateProgressPushButton`、`StepProgressBar`、`MultiSegmentProgressRing`、`RadialGauge`。
+* **数据视图 / 轮播 / 时间线 / 弹窗 / 设置 / 颜色**：`RoundListWidget/View`、`TransparentRoundListWidget/View`、`CategoryCardListWidget/View`、`RoundTableWidget/View`、`LineTableWidget/View`、`GridTableWidget/View`、`HorizontalCarousel`、`VerticalCarousel`、`SqueezeCarousel`、`TimeLineWidget`、`TimeLineCard`、`FlyoutDialog`、`TopNavigationDialog`、`IndeterminateProgressRingDialog`、`MultiSelectionComboBoxSettingCard`、`ShortcutSettingCard`、`ColorPaletteSettingCard`、`CustomColorPaletteSettingCard`、`ColorPickerSettingCard`、`CustomColorPickerSettingCard`、`CustomDropDownColorPalette`、`CustomDropDownColorPicker`、`HorizontalCircleColorPicker`、`VerticalCircleColorPicker`、`FlowCircleColorPicker`。
+* **图像 / 水印 / 波形 / 拖放**：`AvatarPicker`、`ImageCropper`、`ImageComparisonSlider`、`ImageMagnifierWidget`、`TextWatermarkWidget`、`ImageWatermarkWidget`、`AudiowaveformWidget`、`DropSingleFileWidget`、`DropMultiFilesWidget`、`DropSingleFolderWidget`、`DropMultiFoldersWidget`。
+* 同步接入 **Liber Gallery** 交互预览（扩展至 **13 个功能类别、294 个控件级入口**，兼容 53 个原始演示）、11 个新回归测试文件，并更新公开 API 清单（顶层导出 **731 项**，基础导入仍无须 NumPy/Vispy/open3d/PIL）。
+
+### 修复
+* 修复隐藏轮播未暂停定时器与 `QWidget` 样式保留问题，补齐 Gallery 控件项导航检查。
+* 修复 `RoundProgressInfoBar` 隐藏 `iconWidget` 后因父布局间距为 0 导致进度环贴紧标题的问题（`qfluentwidgets/components/widgets/feedback_notification.py`）。
+
+### 文档站
+* 新增 17 张真实 Windows Qt 渲染总览截图（`docs/site/assets/ext/*.png`）并同步至 16 个官方控件页与 `color-pickers` 页，补充 `differences` / `changelog` 对照记录。
+
 ## v1.11.3.post4 (2026-12-28)
 
 > 正式发布版本 `1.11.3.post4`（Git Tag: `v1.11.3.post4`，替换 `1.11.3.post3`，其余内容与 `1.11.3.post3` 相同）。

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>弹窗与对话框 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 弹窗与对话框, 日期与弹窗, MessageBox / Dialog / MessageDialog / MessageBoxBase, FolderListDialog / ColorDialog, MaskDialogBase">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 弹窗与对话框, 日期与弹窗, MessageBox / Dialog / MessageDialog / MessageBoxBase, FolderListDialog / ColorDialog, MaskDialogBase, FlyoutDialog, TopNavigationDialog, IndeterminateProgressRingDialog, ShortcutPicker, ShortcutDialog">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/dialogs.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="弹窗与对话框 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"弹窗与对话框 | PySide6-Fluent-Widgets-Liber 文档","description":"基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/dialogs.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"弹窗与对话框 | PySide6-Fluent-Widgets-Liber 文档","description":"基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/dialogs.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/dialogs">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/dialogs">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -195,6 +195,56 @@ class CustomMaskDialog(MaskDialogBase):
         ok = PrimaryPushButton(&quot;关闭&quot;, self.widget)
         ok.clicked.connect(self.accept)
         lay.addWidget(ok)</code></pre>
+</section>
+      <h2>扩展控件（PRO 对标）</h2>
+      <section id="FlyoutDialog" class="seo-widget">
+<h3>FlyoutDialog</h3>
+<p>弹出对话框。可通过 <code>from qfluentwidgets import FlyoutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-dialogs.png" alt="扩展弹窗与快捷键选择器总览（5 个真实 Qt 渲染）" loading="lazy">
+<figcaption>扩展弹窗与快捷键选择器总览（5 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FlyoutDialog</code></td></tr><tr><th>构造签名</th><td><code>FlyoutDialog(title=&#39;&#39;, content=&#39;&#39;, icon=None, image=None, isClosable=True, parent=None, *, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;, showButtons=True, target=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setImage</code></td></tr><tr><th>常用信号</th><td><code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FlyoutDialog
+
+widget = FlyoutDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <section id="TopNavigationDialog" class="seo-widget">
+<h3>TopNavigationDialog</h3>
+<p>顶部导航对话框。可通过 <code>from qfluentwidgets import TopNavigationDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TopNavigationDialog</code></td></tr><tr><th>构造签名</th><td><code>TopNavigationDialog(title=&#39;&#39;, parent=None, *, showButtons=True, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>addSubInterface</code>, <code>removeInterface</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TopNavigationDialog
+
+widget = TopNavigationDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <section id="IndeterminateProgressRingDialog" class="seo-widget">
+<h3>IndeterminateProgressRingDialog</h3>
+<p>等待对话框。可通过 <code>from qfluentwidgets import IndeterminateProgressRingDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import IndeterminateProgressRingDialog</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressRingDialog(title=&#39;Please wait&#39;, content=&#39;&#39;, parent=None, cancelable=True, ringSize=48)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setCancelButtonVisible</code>, <code>setCancelButtonText</code></td></tr><tr><th>常用信号</th><td><code>canceled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import IndeterminateProgressRingDialog
+
+widget = IndeterminateProgressRingDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <section id="ShortcutPicker" class="seo-widget">
+<h3>ShortcutPicker</h3>
+<p>快捷键选择器。可通过 <code>from qfluentwidgets import ShortcutPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ShortcutPicker</code></td></tr><tr><th>构造签名</th><td><code>ShortcutPicker(shortcut=&#39;&#39;, parent=None, *, clearButtonVisible=True, requireModifier=False, validator=None)</code></td></tr><tr><th>常用方法</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code>, <code>startRecording</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code>, <code>keySequenceChanged</code>, <code>recordingChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ShortcutPicker
+
+widget = ShortcutPicker(&quot;Ctrl+K&quot;)</code></pre>
+</section>
+      <section id="ShortcutDialog" class="seo-widget">
+<h3>ShortcutDialog</h3>
+<p>快捷键对话框。可通过 <code>from qfluentwidgets import ShortcutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ShortcutDialog</code></td></tr><tr><th>构造签名</th><td><code>ShortcutDialog(title=&#39;Set Shortcut&#39;, content=&#39;Press the key combination you want to assign.&#39;, shortcut=&#39;&#39;, parent=None, *, requireModifier=False, validator=None)</code></td></tr><tr><th>常用方法</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ShortcutDialog
+
+widget = ShortcutDialog(parent=parent)
+widget.show()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./date-time.html">上一页：日期与时间</a></div>

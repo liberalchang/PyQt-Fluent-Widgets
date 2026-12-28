@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档","description":"这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档","description":"这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/material-media">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/material-media">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -287,6 +287,100 @@ vol.setVolume(60)</code></pre>
 <pre class="seo-code"><code>from qfluentwidgets.multimedia.video_widget import GraphicsVideoItem
 
 item = GraphicsVideoItem()</code></pre>
+</section>
+      <h2>扩展控件（PRO 对标）</h2>
+      <section id="AvatarPicker" class="seo-widget">
+<h3>AvatarPicker</h3>
+<p>头像选择器。可通过 <code>from qfluentwidgets import AvatarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-media-drop.png" alt="图像处理、水印、波形与拖放选择器总览（11 个真实 Qt 渲染）" loading="lazy">
+<figcaption>图像处理、水印、波形与拖放选择器总览（11 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import AvatarPicker</code></td></tr><tr><th>构造签名</th><td><code>AvatarPicker(parent=None, *, size=96, shape=CropShape.CIRCLE, placeholder_text=&#39;&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setAvatarSize</code>, <code>setShape</code>, <code>setPlaceholderText</code>, <code>setAutoCropOnSelect</code></td></tr><tr><th>常用信号</th><td><code>avatarChanged</code>, <code>fileSelected</code>, <code>cleared</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import AvatarPicker
+
+widget = AvatarPicker()</code></pre>
+</section>
+      <section id="ImageCropper" class="seo-widget">
+<h3>ImageCropper</h3>
+<p>图像裁剪器。可通过 <code>from qfluentwidgets import ImageCropper</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ImageCropper</code></td></tr><tr><th>构造签名</th><td><code>ImageCropper(parent=None, *, shape=CropShape.RECTANGLE)</code></td></tr><tr><th>常用方法</th><td><code>setImage</code>, <code>cropShape</code>, <code>setCropShape</code>, <code>setCornerRadius</code></td></tr><tr><th>常用信号</th><td><code>cropRectChanged</code>, <code>cropShapeChanged</code>, <code>imageChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ImageCropper
+
+widget = ImageCropper()</code></pre>
+</section>
+      <section id="ImageComparisonSlider" class="seo-widget">
+<h3>ImageComparisonSlider</h3>
+<p>图像对比滑块。可通过 <code>from qfluentwidgets import ImageComparisonSlider</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ImageComparisonSlider</code></td></tr><tr><th>构造签名</th><td><code>ImageComparisonSlider(parent=None, *, orientation=Qt.Horizontal, split_position=0.5)</code></td></tr><tr><th>常用方法</th><td><code>setBeforeImage</code>, <code>setAfterImage</code>, <code>setSplitPosition</code>, <code>setOrientation</code></td></tr><tr><th>常用信号</th><td><code>splitPositionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ImageComparisonSlider
+
+widget = ImageComparisonSlider()</code></pre>
+</section>
+      <section id="ImageMagnifierWidget" class="seo-widget">
+<h3>ImageMagnifierWidget</h3>
+<p>图像放大镜组件。可通过 <code>from qfluentwidgets import ImageMagnifierWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ImageMagnifierWidget</code></td></tr><tr><th>构造签名</th><td><code>ImageMagnifierWidget(parent=None, *, zoom_factor=2.0, lens_radius=56.0)</code></td></tr><tr><th>常用方法</th><td><code>setImage</code>, <code>setZoomFactor</code>, <code>setLensRadius</code>, <code>setLensShape</code></td></tr><tr><th>常用信号</th><td><code>zoomFactorChanged</code>, <code>lensPositionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ImageMagnifierWidget
+
+widget = ImageMagnifierWidget()</code></pre>
+</section>
+      <section id="TextWatermarkWidget" class="seo-widget">
+<h3>TextWatermarkWidget</h3>
+<p>文本水印组件。可通过 <code>from qfluentwidgets import TextWatermarkWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TextWatermarkWidget</code></td></tr><tr><th>构造签名</th><td><code>TextWatermarkWidget(text=&#39;WATERMARK&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setWatermarkFont</code>, <code>setColor</code>, <code>setImage</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TextWatermarkWidget
+
+widget = TextWatermarkWidget()</code></pre>
+</section>
+      <section id="ImageWatermarkWidget" class="seo-widget">
+<h3>ImageWatermarkWidget</h3>
+<p>图片水印组件。可通过 <code>from qfluentwidgets import ImageWatermarkWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ImageWatermarkWidget</code></td></tr><tr><th>构造签名</th><td><code>ImageWatermarkWidget(parent=None, *, watermark=None)</code></td></tr><tr><th>常用方法</th><td><code>setWatermarkImage</code>, <code>setWatermarkScale</code>, <code>setImage</code>, <code>setOpacity</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ImageWatermarkWidget
+
+widget = ImageWatermarkWidget()</code></pre>
+</section>
+      <section id="AudiowaveformWidget" class="seo-widget">
+<h3>AudiowaveformWidget</h3>
+<p>音频波形组件。可通过 <code>from qfluentwidgets import AudiowaveformWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import AudiowaveformWidget</code></td></tr><tr><th>构造签名</th><td><code>AudiowaveformWidget(parent=None, *, samples=None, style=&#39;bars&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setSamples</code>, <code>clearSamples</code>, <code>setAutoScale</code>, <code>setSampleRange</code></td></tr><tr><th>常用信号</th><td><code>progressChanged</code>, <code>seekRequested</code>, <code>samplesChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import AudiowaveformWidget
+
+widget = AudiowaveformWidget()</code></pre>
+</section>
+      <section id="DropSingleFileWidget" class="seo-widget">
+<h3>DropSingleFileWidget</h3>
+<p>拖放单文件组件。可通过 <code>from qfluentwidgets import DropSingleFileWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DropSingleFileWidget</code></td></tr><tr><th>构造签名</th><td><code>DropSingleFileWidget(parent=None, *, title=None, description=None, allowed_extensions=None, file_filter=&#39;&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setAllowedExtensions</code>, <code>setFileFilter</code>, <code>setFilePath</code>, <code>setTitle</code></td></tr><tr><th>常用信号</th><td><code>fileSelected</code>, <code>pathChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DropSingleFileWidget
+
+widget = DropSingleFileWidget()</code></pre>
+</section>
+      <section id="DropMultiFilesWidget" class="seo-widget">
+<h3>DropMultiFilesWidget</h3>
+<p>拖放多文件组件。可通过 <code>from qfluentwidgets import DropMultiFilesWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DropMultiFilesWidget</code></td></tr><tr><th>构造签名</th><td><code>DropMultiFilesWidget(parent=None, *, title=None, description=None, allowed_extensions=None, file_filter=&#39;&#39;, max_files=0, append_mode=True)</code></td></tr><tr><th>常用方法</th><td><code>setAllowedExtensions</code>, <code>setFileFilter</code>, <code>setMaxItems</code>, <code>setAppendMode</code></td></tr><tr><th>常用信号</th><td><code>filesSelected</code>, <code>pathsChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DropMultiFilesWidget
+
+widget = DropMultiFilesWidget()</code></pre>
+</section>
+      <section id="DropSingleFolderWidget" class="seo-widget">
+<h3>DropSingleFolderWidget</h3>
+<p>拖放单文件夹组件。可通过 <code>from qfluentwidgets import DropSingleFolderWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DropSingleFolderWidget</code></td></tr><tr><th>构造签名</th><td><code>DropSingleFolderWidget(parent=None, *, title=None, description=None)</code></td></tr><tr><th>常用方法</th><td><code>setFolderPath</code>, <code>setTitle</code>, <code>setDescription</code>, <code>setButtonText</code></td></tr><tr><th>常用信号</th><td><code>folderSelected</code>, <code>pathChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DropSingleFolderWidget
+
+widget = DropSingleFolderWidget()</code></pre>
+</section>
+      <section id="DropMultiFoldersWidget" class="seo-widget">
+<h3>DropMultiFoldersWidget</h3>
+<p>拖放多文件夹组件。可通过 <code>from qfluentwidgets import DropMultiFoldersWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DropMultiFoldersWidget</code></td></tr><tr><th>构造签名</th><td><code>DropMultiFoldersWidget(parent=None, *, title=None, description=None, max_folders=0, append_mode=True)</code></td></tr><tr><th>常用方法</th><td><code>setMaxItems</code>, <code>setAppendMode</code>, <code>setFolderPaths</code>, <code>addFolderPaths</code></td></tr><tr><th>常用信号</th><td><code>foldersSelected</code>, <code>pathsChanged</code>, <code>rejected</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DropMultiFoldersWidget
+
+widget = DropMultiFoldersWidget()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./settings.html">上一页：设置卡片</a></div>

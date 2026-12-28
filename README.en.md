@@ -15,8 +15,9 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 
 ## Features
 
-- Extended from the official PySide6 branch (`1.11.3.post4`, released `2026-12-28`, aligned with upstream `1.11.3`), integrating **M10–M17** (stability & governance, startup performance, modular architecture, M13 design system & Theme Designer refactor, M14 data & workspace, M15 engineering visualization, M16 AI conversations 2.0, M17 developer tools & offline delivery)
-- **Unified Liber Gallery (G1–G5 refactor)**: **13 functional categories** and **179 control-level entries** compatible with all **53 original demos**, dark theme adaptation, search, origin filter, and property editor; prebuilt Windows installer distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4)
+- Extended from the official PySide6 branch (`1.11.3.post5`, released `2026-12-29`, aligned with upstream `1.11.3`), integrating **M10–M17** (stability & governance, startup performance, modular architecture, M13 design system & Theme Designer refactor, M14 data & workspace, M15 engineering visualization, M16 AI conversations 2.0, M17 developer tools & offline delivery)
+- **Full 131-control PRO parity**: adds **112** extended Fluent controls (filled/outlined/text/round/glass/lumina buttons, multi-select/tree/font combo boxes, `RangeSlider`, `CodeEdit`/`PinBox`/`TokenLineEdit`, `WaterfallLayout`, `Toast`/`ProgressInfoBar`/`RadialGauge`/`StepProgressBar`, round/line/grid tables & category-card lists, carousels/timeline/pager/filters, image cropper/comparison/magnifier/watermarks/audio waveform, 4 drop pickers, extended setting cards/color pickers, `GuideWindow`/`FluentMainWindow`, etc.), reaching 131 / 131 coverage alongside 10 exact and 9 equivalent controls; **731** top-level exports, base imports remain free of `numpy` / `vispy`
+- **Unified Liber Gallery (G1–G5 refactor)**: **13 functional categories** and **294 control-level entries** compatible with all **53 original demos**, dark theme adaptation, search, origin filter, and property editor; prebuilt Windows installer distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5)
 - **Fluent materials & native window chrome**: unified `WindowMaterialController` and surface system supporting `solid` / `mica` / `mica_alt` / `acrylic` / `high_contrast`, resolving widget surfaces by role and state; two-pane M13 Theme Designer with localized catalog, inline editors, 7-action motion preview, draft merge & 3-way conflict handling, and native dark title bar sync APIs
 - **Vispy & DrawingView workbench**: 2D/3D plotting, Fluent `DrawingViewWorkbench` (zone tool `Z`, blank canvas, auto-station paths with forward/reverse/bidirectional direction, SVG export), chunked streaming point clouds, surface picking & measurement, camera & coordinates, and interactive drawing canvas
 - **ECharts**: dynamic charts, time series, presets, and View manager APIs
@@ -28,14 +29,14 @@ See the full widget guide and examples on the [documentation site](https://liber
 
 ## Download Gallery
 
-Try official, enhanced, and custom widgets (M10–M17, 13 functional categories, 179 control-level entries, and M13 Theme Designer) without setting up Python:
+Try official, enhanced, and custom widgets (M10–M17, 112 extended Fluent controls, 13 functional categories, 294 control-level entries, and M13 Theme Designer) without setting up Python:
 
 | Channel | Link |
 | --- | --- |
-| Windows x64 installer (`v1.11.3.post4`) | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe) |
-| GitHub Release (`v1.11.3.post4`) | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4 |
+| Windows x64 installer (`v1.11.3.post5`) | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe) |
+| GitHub Release (`v1.11.3.post5`) | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5 |
 | All GitHub Releases | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases |
-| PyPI (`1.11.3.post4`) | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/ |
+| PyPI (`1.11.3.post5`) | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/ |
 
 > [!NOTE]
 > Prebuilt Windows x64 installers are now distributed via GitHub Releases for each version. You can still build locally with `packaging/build_gallery_installer.py` (see "Building the Gallery Installer" below).
@@ -46,12 +47,12 @@ Starting with `1.11.3.post3`, the widgets package depends on the independently m
 
 ### Option 1: Install from PyPI
 
-Latest release: [`1.11.3.post4`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/) ([PyPI project page](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)).
+Latest release: [`1.11.3.post5`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/) ([PyPI project page](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)).
 
 Lite (basic controls do not require `numpy`; 3D data components use `numpy`, and compressed PCD additionally uses optional `open3d`):
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber==1.11.3.post4 -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber==1.11.3.post5 -i https://pypi.org/simple/
 # Or install the latest version:
 # pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
@@ -59,7 +60,7 @@ pip install PySide6-Fluent-Widgets-Liber==1.11.3.post4 -i https://pypi.org/simpl
 Full (vispy / numpy / PyOpenGL / scipy / pillow / colorthief, etc.):
 
 ```shell
-pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post4" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post5" -i https://pypi.org/simple/
 ```
 
 ### Option 2: Install from local source
@@ -87,7 +88,7 @@ Or build and install a local wheel (Windows PowerShell does not expand `*` for `
 pip install -U build wheel
 python -m build --wheel --outdir ./dist ../PyQt-Frameless-Window
 python -m build --sdist --wheel
-$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post4-py3-none-any.whl).FullName
+$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl).FullName
 python -m pip install --find-links ./dist $whl
 # Add numpy for 3D data components, or full extras:
 # pip install "${whl}[full]"
@@ -107,7 +108,7 @@ python -c "import qframelesswindow_liber as fw, qfluentwidgets as ui; print(fw._
 
 ## Examples
 
-The unified desktop Gallery lives in `examples/liber_gallery` (with G1–G5 navigation refactor and full dark theme adaptation). It organizes widgets into **13 functional categories** at the top-left with a **sibling control list** below, a persistent search box, origin filter (`ALL` / Official / Enhanced / Custom), reset action, and a right-hand detail pane (live demo, copyable code, API & notes, and property editor). It preserves compatibility with all **53 original demos** (17 official, 5 enhanced, 31 custom) alongside **179 control-level entries**, keyboard navigation (`Ctrl+K`, `Esc`, `Tab`, arrow keys, `Enter`), live light/dark theme, accent color, three densities, reduced motion, and the header "Theme Designer" button. See [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md) for full details on navigation, compatible APIs, M14–M16 entries, and packaging checks (`--smoke-report`, `--smoke-items`, `--smoke-items-only`).
+The unified desktop Gallery lives in `examples/liber_gallery` (with G1–G5 navigation refactor and full dark theme adaptation). It organizes widgets into **13 functional categories** at the top-left with a **sibling control list** below, a persistent search box, origin filter (`ALL` / Official / Enhanced / Custom), reset action, and a right-hand detail pane (live demo, copyable code, API & notes, and property editor). It preserves compatibility with all **53 original demos** (17 official, 5 enhanced, 31 custom) alongside **294 control-level entries**, keyboard navigation (`Ctrl+K`, `Esc`, `Tab`, arrow keys, `Enter`), live light/dark theme, accent color, three densities, reduced motion, and the header "Theme Designer" button. See [`docs/设计文档/Liber Gallery 使用指南.md`](docs/设计文档/Liber%20Gallery%20使用指南.md) for full details on navigation, compatible APIs, M14–M16 entries, and packaging checks (`--smoke-report`, `--smoke-items`, `--smoke-items-only`).
 
 Run from the repository root (Windows PowerShell; use `python` directly when `.venv` is activated):
 

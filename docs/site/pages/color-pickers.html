@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 扩展颜色选择器, 日期与弹窗, CircleColorPicker, ScreenColorPicker, ColorButton / ColorPalette / DropDownColorPalette">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 扩展颜色选择器, 日期与弹窗, CircleColorPicker, ScreenColorPicker, ColorButton / ColorPalette / DropDownColorPalette, CustomDropDownColorPalette, CustomDropDownColorPicker, HorizontalCircleColorPicker, VerticalCircleColorPicker, FlowCircleColorPicker">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/color-pickers.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/color-pickers.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"扩展颜色选择器 | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/color-pickers.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/color-pickers">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/color-pickers">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -169,6 +169,51 @@ from qfluentwidgets import ColorButton, DropDownColorPalette, FluentIcon
 btn = ColorButton(QColor(&quot;#009faa&quot;), &quot;描边颜色&quot;)
 btn.colorChanged.connect(lambda c: print(c.name()))
 dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
+</section>
+      <section id="CustomDropDownColorPalette" class="seo-widget">
+<h3>CustomDropDownColorPalette</h3>
+<p>自定义下拉调色盘。可通过 <code>from qfluentwidgets import CustomDropDownColorPalette</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-color-pickers.png" alt="自定义下拉拾色与圆形拾色器总览（5 个真实 Qt 渲染）" loading="lazy">
+<figcaption>自定义下拉拾色与圆形拾色器总览（5 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CustomDropDownColorPalette</code></td></tr><tr><th>构造签名</th><td><code>CustomDropDownColorPalette(icon=FIF.PALETTE, parent=None, color=&#39;#009faa&#39;, paletteColors=None, customColors=None, enableAlpha=False)</code></td></tr><tr><th>常用方法</th><td><code>setColor</code>, <code>setPaletteColors</code>, <code>setCustomColors</code>, <code>addCustomColor</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code>, <code>customColorsUpdated</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CustomDropDownColorPalette
+
+widget = CustomDropDownColorPalette()</code></pre>
+</section>
+      <section id="CustomDropDownColorPicker" class="seo-widget">
+<h3>CustomDropDownColorPicker</h3>
+<p>自定义下拉拾色器。可通过 <code>from qfluentwidgets import CustomDropDownColorPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CustomDropDownColorPicker</code></td></tr><tr><th>构造签名</th><td><code>CustomDropDownColorPicker(color=&#39;#009faa&#39;, title=&#39;&#39;, parent=None, icon=None, showPreview=True, customColors=None, enableAlpha=True)</code></td></tr><tr><th>常用方法</th><td><code>setColor</code>, <code>setEnableAlpha</code>, <code>setCustomColors</code>, <code>addCustomColor</code></td></tr><tr><th>常用信号</th><td><code>customColorsUpdated</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import CustomDropDownColorPicker
+
+widget = CustomDropDownColorPicker()</code></pre>
+</section>
+      <section id="HorizontalCircleColorPicker" class="seo-widget">
+<h3>HorizontalCircleColorPicker</h3>
+<p>水平圆形拾色器。可通过 <code>from qfluentwidgets import HorizontalCircleColorPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HorizontalCircleColorPicker</code></td></tr><tr><th>构造签名</th><td><code>HorizontalCircleColorPicker(colors=None, parent=None, spacing=10, showAddButton=True)</code></td></tr><tr><th>常用方法</th><td><code>setSpacing</code>, <code>setColors</code>, <code>addColor</code>, <code>removeColor</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code>, <code>addColorClicked</code>, <code>colorRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import HorizontalCircleColorPicker
+
+widget = HorizontalCircleColorPicker()</code></pre>
+</section>
+      <section id="VerticalCircleColorPicker" class="seo-widget">
+<h3>VerticalCircleColorPicker</h3>
+<p>垂直圆形拾色器。可通过 <code>from qfluentwidgets import VerticalCircleColorPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VerticalCircleColorPicker</code></td></tr><tr><th>构造签名</th><td><code>VerticalCircleColorPicker(colors=None, parent=None, spacing=10, showAddButton=True)</code></td></tr><tr><th>常用方法</th><td><code>setSpacing</code>, <code>setColors</code>, <code>addColor</code>, <code>removeColor</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code>, <code>addColorClicked</code>, <code>colorRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import VerticalCircleColorPicker
+
+widget = VerticalCircleColorPicker()</code></pre>
+</section>
+      <section id="FlowCircleColorPicker" class="seo-widget">
+<h3>FlowCircleColorPicker</h3>
+<p>流式圆形拾色器。可通过 <code>from qfluentwidgets import FlowCircleColorPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FlowCircleColorPicker</code></td></tr><tr><th>构造签名</th><td><code>FlowCircleColorPicker(colors=None, parent=None, horizontalSpacing=10, verticalSpacing=10, showAddButton=True)</code></td></tr><tr><th>常用方法</th><td><code>setHorizontalSpacing</code>, <code>setVerticalSpacing</code>, <code>setColors</code>, <code>addColor</code></td></tr><tr><th>常用信号</th><td><code>colorChanged</code>, <code>addColorClicked</code>, <code>colorRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FlowCircleColorPicker
+
+widget = FlowCircleColorPicker()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./tool-panel.html">上一页：工具面板</a></div>

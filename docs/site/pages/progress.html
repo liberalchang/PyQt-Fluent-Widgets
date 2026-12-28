@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>进度指示 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="提供确定进度与不确定加载态两种线形与环形指示器。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 进度指示, 反馈与浮层, ProgressBar / IndeterminateProgressBar, ProgressRing / IndeterminateProgressRing">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 进度指示, 反馈与浮层, ProgressBar / IndeterminateProgressBar, ProgressRing / IndeterminateProgressRing, FilledProgressBar, ProgressPushButton, IndeterminateProgressPushButton, StepProgressBar, MultiSegmentProgressRing, RadialGauge">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/progress.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="进度指示 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="提供确定进度与不确定加载态两种线形与环形指示器。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"进度指示 | PySide6-Fluent-Widgets-Liber 文档","description":"提供确定进度与不确定加载态两种线形与环形指示器。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/progress.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"进度指示 | PySide6-Fluent-Widgets-Liber 文档","description":"提供确定进度与不确定加载态两种线形与环形指示器。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/progress.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/progress">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/progress">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -155,6 +155,62 @@ ring.setValue(72)
 ring.setTextVisible(True)
 ring.setFixedSize(64, 64)
 spinner = IndeterminateProgressRing()</code></pre>
+</section>
+      <section id="FilledProgressBar" class="seo-widget">
+<h3>FilledProgressBar</h3>
+<p>填充进度条。可通过 <code>from qfluentwidgets import FilledProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-progress.png" alt="扩展进度指示与仪表盘总览（6 个真实 Qt 渲染）" loading="lazy">
+<figcaption>扩展进度指示与仪表盘总览（6 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FilledProgressBar</code></td></tr><tr><th>构造签名</th><td><code>FilledProgressBar(parent=None, useAni=True, height=18)</code></td></tr><tr><th>常用方法</th><td><code>setVal</code>, <code>setUseAni</code>, <code>setBorderRadius</code>, <code>setCustomBarColor</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FilledProgressBar
+
+widget = FilledProgressBar()</code></pre>
+</section>
+      <section id="ProgressPushButton" class="seo-widget">
+<h3>ProgressPushButton</h3>
+<p>进度按钮。可通过 <code>from qfluentwidgets import ProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ProgressPushButton</code></td></tr><tr><th>构造签名</th><td><code>ProgressPushButton(text=&#39;&#39;, parent=None, icon=None, minimum=0, maximum=100, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setUseAni</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>progressChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ProgressPushButton
+
+widget = ProgressPushButton(&quot;保存&quot;)
+widget.setValue(60)</code></pre>
+</section>
+      <section id="IndeterminateProgressPushButton" class="seo-widget">
+<h3>IndeterminateProgressPushButton</h3>
+<p>加载状态按钮。可通过 <code>from qfluentwidgets import IndeterminateProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import IndeterminateProgressPushButton</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressPushButton(text=&#39;&#39;, parent=None, icon=None, loadingText=&#39;&#39;, disableWhileLoading=True)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setLoadingText</code>, <code>setLoading</code>, <code>start</code></td></tr><tr><th>常用信号</th><td><code>loadingChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import IndeterminateProgressPushButton
+
+widget = IndeterminateProgressPushButton(&quot;保存&quot;)
+widget.start()</code></pre>
+</section>
+      <section id="StepProgressBar" class="seo-widget">
+<h3>StepProgressBar</h3>
+<p>步骤进度条。可通过 <code>from qfluentwidgets import StepProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import StepProgressBar</code></td></tr><tr><th>构造签名</th><td><code>StepProgressBar(steps=None, parent=None, orientation=Qt.Horizontal)</code></td></tr><tr><th>常用方法</th><td><code>setSteps</code>, <code>addStep</code>, <code>setCurrentStep</code>, <code>nextStep</code></td></tr><tr><th>常用信号</th><td><code>currentStepChanged</code>, <code>stepClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import StepProgressBar
+
+widget = StepProgressBar([&quot;选择文件&quot;, &quot;校验&quot;, &quot;完成&quot;])
+widget.setCurrentStep(1)</code></pre>
+</section>
+      <section id="MultiSegmentProgressRing" class="seo-widget">
+<h3>MultiSegmentProgressRing</h3>
+<p>分段进度环。可通过 <code>from qfluentwidgets import MultiSegmentProgressRing</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MultiSegmentProgressRing</code></td></tr><tr><th>构造签名</th><td><code>MultiSegmentProgressRing(parent=None, strokeWidth=10, gapAngle=2.0, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setSegments</code>, <code>addSegment</code>, <code>clearSegments</code>, <code>setTotal</code></td></tr><tr><th>常用信号</th><td><code>segmentsChanged</code>, <code>segmentClicked</code>, <code>segmentHovered</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MultiSegmentProgressRing
+
+widget = MultiSegmentProgressRing()</code></pre>
+</section>
+      <section id="RadialGauge" class="seo-widget">
+<h3>RadialGauge</h3>
+<p>仪表盘。可通过 <code>from qfluentwidgets import RadialGauge</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RadialGauge</code></td></tr><tr><th>构造签名</th><td><code>RadialGauge(parent=None, minimum=0.0, maximum=100.0, unit=&#39;&#39;, title=&#39;&#39;, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setUnit</code>, <code>setTitle</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RadialGauge
+
+widget = RadialGauge()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./flyout-menu.html">上一页：提示、浮出与菜单</a></div>

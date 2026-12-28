@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 滑动条与数值输入, 基本输入, Slider, ClickableSlider, ToolTipSlider, SpinBox / DoubleSpinBox / Compact 系列, HollowHandleStyle">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 滑动条与数值输入, 基本输入, Slider, ClickableSlider, ToolTipSlider, SpinBox / DoubleSpinBox / Compact 系列, HollowHandleStyle, RangeSlider">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档","description":"官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档","description":"官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/sliders">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/sliders">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -205,6 +205,20 @@ slider.setStyle(HollowHandleStyle({
     &quot;groove.height&quot;: 4,
     &quot;handle.color&quot;: QColor(&quot;#009faa&quot;),
 }))</code></pre>
+</section>
+      <section id="RangeSlider" class="seo-widget">
+<h3>RangeSlider</h3>
+<p>带两个滑块的范围滑动条。可通过 <code>from qfluentwidgets import RangeSlider</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-sliders.png" alt="范围滑动条总览（真实 Qt 渲染）" loading="lazy">
+<figcaption>范围滑动条总览（真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RangeSlider</code></td></tr><tr><th>构造签名</th><td><code>RangeSlider(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setOrientation</code>, <code>setMinimum</code>, <code>setMaximum</code>, <code>setRange</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>lowValueChanged</code>, <code>highValueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import RangeSlider
+
+widget = RangeSlider()
+widget.setValues(20, 80)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./combos.html">上一页：下拉框</a></div>

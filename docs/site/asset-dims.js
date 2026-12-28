@@ -103,6 +103,74 @@ window.ASSET_DIMS = {
     1497,
     998
   ],
+  "assets/ext/ext-buttons.png": [
+    1680,
+    1008
+  ],
+  "assets/ext/ext-cards-layout.png": [
+    1380,
+    909
+  ],
+  "assets/ext/ext-color-pickers.png": [
+    1680,
+    761
+  ],
+  "assets/ext/ext-combos.png": [
+    1680,
+    455
+  ],
+  "assets/ext/ext-data-views.png": [
+    1737,
+    1763
+  ],
+  "assets/ext/ext-date-time.png": [
+    1680,
+    273
+  ],
+  "assets/ext/ext-dialogs.png": [
+    1380,
+    1389
+  ],
+  "assets/ext/ext-feedback.png": [
+    1961,
+    1689
+  ],
+  "assets/ext/ext-media-drop.png": [
+    2007,
+    1538
+  ],
+  "assets/ext/ext-navigation.png": [
+    1680,
+    899
+  ],
+  "assets/ext/ext-progress.png": [
+    1680,
+    641
+  ],
+  "assets/ext/ext-selection.png": [
+    1380,
+    290
+  ],
+  "assets/ext/ext-settings.png": [
+    1431,
+    714
+  ],
+  "assets/ext/ext-sliders.png": [
+    960,
+    261
+  ],
+  "assets/ext/ext-tabs-scroll.png": [
+    2487,
+    1410
+  ],
+  "assets/ext/ext-text-inputs.png": [
+    1380,
+    1353
+  ],
+  "assets/ext/ext-windows.png": [
+    1380,
+    1335
+  ],
   "assets/flip-pager-preview.png": [
     500,
     212

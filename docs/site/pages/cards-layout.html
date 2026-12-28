@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片与布局 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="涵盖三层卡片、分组卡片、流式/自适应布局与分割线。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 卡片与布局, 布局与卡片, CardWidget / ElevatedCardWidget / HeaderCardWidget, FlowLayout / AdaptiveFlowLayout / ExpandLayout / Separator, CardSeparator, VBoxLayout">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 卡片与布局, 布局与卡片, CardWidget / ElevatedCardWidget / HeaderCardWidget, FlowLayout / AdaptiveFlowLayout / ExpandLayout / Separator, CardSeparator, VBoxLayout, WaterfallLayout, AccentCardWidget, DashboardCardWidget, ContentDashboardCardWidget">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/cards-layout.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="卡片与布局 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="涵盖三层卡片、分组卡片、流式/自适应布局与分割线。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"卡片与布局 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖三层卡片、分组卡片、流式/自适应布局与分割线。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/cards-layout.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"卡片与布局 | PySide6-Fluent-Widgets-Liber 文档","description":"涵盖三层卡片、分组卡片、流式/自适应布局与分割线。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/cards-layout.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/cards-layout">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/cards-layout">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -176,6 +176,44 @@ from qfluentwidgets import VBoxLayout, BodyLabel
 box = QWidget()
 layout = VBoxLayout(box)
 layout.addWidgets([BodyLabel(&quot;第一行&quot;), BodyLabel(&quot;第二行&quot;)])</code></pre>
+</section>
+      <h2>扩展控件（PRO 对标）</h2>
+      <section id="WaterfallLayout" class="seo-widget">
+<h3>WaterfallLayout</h3>
+<p>瀑布流布局。可通过 <code>from qfluentwidgets import WaterfallLayout</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-cards-layout.png" alt="瀑布流与仪表盘卡片总览（4 个真实 Qt 渲染）" loading="lazy">
+<figcaption>瀑布流与仪表盘卡片总览（4 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import WaterfallLayout</code></td></tr><tr><th>构造签名</th><td><code>WaterfallLayout(parent=None, *, column_width=200, column_count=0, horizontal_spacing=12, vertical_spacing=12, need_ani=False, is_tight=True)</code></td></tr><tr><th>常用方法</th><td><code>setColumnWidth</code>, <code>setColumnCount</code>, <code>setMinColumnCount</code>, <code>setMaxColumnCount</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import WaterfallLayout
+
+widget = WaterfallLayout()</code></pre>
+</section>
+      <section id="AccentCardWidget" class="seo-widget">
+<h3>AccentCardWidget</h3>
+<p>渐变背景卡片组件。可通过 <code>from qfluentwidgets import AccentCardWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import AccentCardWidget</code></td></tr><tr><th>构造签名</th><td><code>AccentCardWidget(parent=None, startColor=None, endColor=None, angle=135.0)</code></td></tr><tr><th>常用方法</th><td><code>setGradientColors</code>, <code>setAccentColor</code>, <code>clearCustomGradient</code>, <code>setGradientAngle</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import AccentCardWidget
+
+widget = AccentCardWidget()</code></pre>
+</section>
+      <section id="DashboardCardWidget" class="seo-widget">
+<h3>DashboardCardWidget</h3>
+<p>仪表盘卡片。可通过 <code>from qfluentwidgets import DashboardCardWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DashboardCardWidget</code></td></tr><tr><th>构造签名</th><td><code>DashboardCardWidget(title=&#39;&#39;, value=&#39;&#39;, subtitle=&#39;&#39;, icon=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setValue</code>, <code>setSubtitle</code>, <code>setTrend</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import DashboardCardWidget
+
+widget = DashboardCardWidget(&quot;项目&quot;, &quot;12&quot;)</code></pre>
+</section>
+      <section id="ContentDashboardCardWidget" class="seo-widget">
+<h3>ContentDashboardCardWidget</h3>
+<p>带内容区的仪表盘卡片。可通过 <code>from qfluentwidgets import ContentDashboardCardWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ContentDashboardCardWidget</code></td></tr><tr><th>构造签名</th><td><code>ContentDashboardCardWidget(title=&#39;&#39;, value=&#39;&#39;, subtitle=&#39;&#39;, icon=None, footerText=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addContentWidget</code>, <code>setContentWidget</code>, <code>setFooterText</code>, <code>addFooterWidget</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import ContentDashboardCardWidget
+
+widget = ContentDashboardCardWidget(&quot;项目&quot;, &quot;12&quot;)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./labels-icons.html">上一页：标签与图标</a></div>

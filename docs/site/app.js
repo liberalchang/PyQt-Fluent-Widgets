@@ -10,14 +10,14 @@
   var META = {
     title: 'QFluentWidgets',
     fullName: 'PySide6-Fluent-Widgets-Liber',
-    version: '1.11.3.post4',
+    version: '1.11.3.post5',
     upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (PySide6 d6f5a01 / v1.11.3)',
     repoUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6',
     pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/',
-    pypiVersionUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/',
+    pypiVersionUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/',
     releasesUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases',
-    releaseTagUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4',
-    galleryInstallerUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe'
+    releaseTagUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5',
+    galleryInstallerUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe'
   };
 
   var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);

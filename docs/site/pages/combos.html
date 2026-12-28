@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下拉框 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 下拉框, 基本输入, ComboBox, EditableComboBox, ModelComboBox, ComboBoxMenu">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 下拉框, 基本输入, ComboBox, EditableComboBox, ModelComboBox, ComboBoxMenu, FontComboBox, MultiSelectionComboBox, TransparentComboBox, TreeComboBox, MultiSelectionTreeComboBox">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/combos.html">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="下拉框 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"下拉框 | PySide6-Fluent-Widgets-Liber 文档","description":"提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/combos.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"下拉框 | PySide6-Fluent-Widgets-Liber 文档","description":"提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/combos.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +52,9 @@
       <a class="seo-brand" href="../#/combos">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/combos">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4" target="_blank" rel="noopener noreferrer">Release v1.11.3.post4</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -183,6 +183,52 @@ menu = ComboBoxMenu(parent)
 menu.addAction(Action(FluentIcon.ACCEPT, &quot;Light&quot;))
 menu.addAction(Action(FluentIcon.CLOSE, &quot;Dark&quot;))
 # menu.exec(parent.mapToGlobal(QPoint(0, parent.height())))</code></pre>
+</section>
+      <section id="FontComboBox" class="seo-widget">
+<h3>FontComboBox</h3>
+<p>字体下拉框。可通过 <code>from qfluentwidgets import FontComboBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/ext/ext-combos.png" alt="扩展下拉框总览（5 个真实 Qt 渲染）" loading="lazy">
+<figcaption>扩展下拉框总览（5 个真实 Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FontComboBox</code></td></tr><tr><th>构造签名</th><td><code>FontComboBox(parent=None, *, populate=True)</code></td></tr><tr><th>常用方法</th><td><code>setPreviewInButton</code>, <code>setCurrentFont</code></td></tr><tr><th>常用信号</th><td><code>currentFontChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FontComboBox
+
+widget = FontComboBox()</code></pre>
+</section>
+      <section id="MultiSelectionComboBox" class="seo-widget">
+<h3>MultiSelectionComboBox</h3>
+<p>多选下拉框。可通过 <code>from qfluentwidgets import MultiSelectionComboBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MultiSelectionComboBox</code></td></tr><tr><th>构造签名</th><td><code>MultiSelectionComboBox(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addItem</code>, <code>addItems</code>, <code>insertItem</code>, <code>removeItem</code></td></tr><tr><th>常用信号</th><td><code>selectedItemsChanged</code>, <code>selectionChanged</code>, <code>itemSelectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MultiSelectionComboBox
+
+widget = MultiSelectionComboBox()
+widget.addItems([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
+</section>
+      <section id="TransparentComboBox" class="seo-widget">
+<h3>TransparentComboBox</h3>
+<p>透明下拉框。可通过 <code>from qfluentwidgets import TransparentComboBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentComboBox</code></td></tr><tr><th>构造签名</th><td><code>TransparentComboBox(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setEnabled</code>, <code>setVisible</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TransparentComboBox
+
+widget = TransparentComboBox()</code></pre>
+</section>
+      <section id="TreeComboBox" class="seo-widget">
+<h3>TreeComboBox</h3>
+<p>树状下拉框。可通过 <code>from qfluentwidgets import TreeComboBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TreeComboBox</code></td></tr><tr><th>构造签名</th><td><code>TreeComboBox(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setShowFullPath</code>, <code>showFullPath</code>, <code>setLeafOnly</code>, <code>setCurrentItem</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged</code>, <code>currentTextChanged</code>, <code>currentPathChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import TreeComboBox
+
+widget = TreeComboBox()</code></pre>
+</section>
+      <section id="MultiSelectionTreeComboBox" class="seo-widget">
+<h3>MultiSelectionTreeComboBox</h3>
+<p>多选树状下拉框。可通过 <code>from qfluentwidgets import MultiSelectionTreeComboBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import MultiSelectionTreeComboBox</code></td></tr><tr><th>构造签名</th><td><code>MultiSelectionTreeComboBox(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setCascadeCheck</code>, <code>setLeafOnlyResult</code>, <code>addTopLevelItem</code>, <code>addChildItem</code></td></tr><tr><th>常用信号</th><td><code>checkedItemsChanged</code>, <code>selectionChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import MultiSelectionTreeComboBox
+
+widget = MultiSelectionTreeComboBox()</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./selection.html">上一页：复选框与开关</a></div>
