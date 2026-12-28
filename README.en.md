@@ -15,8 +15,8 @@ A secondary development of the **PySide6** branch of [PyQt-Fluent-Widgets](https
 
 ## Features
 
-- Extended from the official PySide6 branch (`1.11.3.post3`, released `2026-12-28`, aligned with upstream `1.11.3`), integrating **M10–M17** (stability & governance, startup performance, modular architecture, M13 design system & Theme Designer refactor, M14 data & workspace, M15 engineering visualization, M16 AI conversations 2.0, M17 developer tools & offline delivery)
-- **Unified Liber Gallery (G1–G5 refactor)**: **13 functional categories** and **179 control-level entries** compatible with all **53 original demos**, dark theme adaptation, search, origin filter, and property editor; prebuilt Windows installer distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post3)
+- Extended from the official PySide6 branch (`1.11.3.post4`, released `2026-12-28`, aligned with upstream `1.11.3`), integrating **M10–M17** (stability & governance, startup performance, modular architecture, M13 design system & Theme Designer refactor, M14 data & workspace, M15 engineering visualization, M16 AI conversations 2.0, M17 developer tools & offline delivery)
+- **Unified Liber Gallery (G1–G5 refactor)**: **13 functional categories** and **179 control-level entries** compatible with all **53 original demos**, dark theme adaptation, search, origin filter, and property editor; prebuilt Windows installer distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4)
 - **Fluent materials & native window chrome**: unified `WindowMaterialController` and surface system supporting `solid` / `mica` / `mica_alt` / `acrylic` / `high_contrast`, resolving widget surfaces by role and state; two-pane M13 Theme Designer with localized catalog, inline editors, 7-action motion preview, draft merge & 3-way conflict handling, and native dark title bar sync APIs
 - **Vispy & DrawingView workbench**: 2D/3D plotting, Fluent `DrawingViewWorkbench` (zone tool `Z`, blank canvas, auto-station paths with forward/reverse/bidirectional direction, SVG export), chunked streaming point clouds, surface picking & measurement, camera & coordinates, and interactive drawing canvas
 - **ECharts**: dynamic charts, time series, presets, and View manager APIs
@@ -32,10 +32,10 @@ Try official, enhanced, and custom widgets (M10–M17, 13 functional categories,
 
 | Channel | Link |
 | --- | --- |
-| Windows x64 installer (`v1.11.3.post3`) | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post3/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe) |
-| GitHub Release (`v1.11.3.post3`) | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post3 |
+| Windows x64 installer (`v1.11.3.post4`) | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe) |
+| GitHub Release (`v1.11.3.post4`) | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4 |
 | All GitHub Releases | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases |
-| PyPI (`1.11.3.post3`) | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post3/ |
+| PyPI (`1.11.3.post4`) | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/ |
 
 > [!NOTE]
 > Prebuilt Windows x64 installers are now distributed via GitHub Releases for each version. You can still build locally with `packaging/build_gallery_installer.py` (see "Building the Gallery Installer" below).
@@ -46,12 +46,12 @@ Starting with `1.11.3.post3`, the widgets package depends on the independently m
 
 ### Option 1: Install from PyPI
 
-Latest release: [`1.11.3.post3`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post3/) ([PyPI project page](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)).
+Latest release: [`1.11.3.post4`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/) ([PyPI project page](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)).
 
 Lite (basic controls do not require `numpy`; 3D data components use `numpy`, and compressed PCD additionally uses optional `open3d`):
 
 ```shell
-pip install PySide6-Fluent-Widgets-Liber==1.11.3.post3 -i https://pypi.org/simple/
+pip install PySide6-Fluent-Widgets-Liber==1.11.3.post4 -i https://pypi.org/simple/
 # Or install the latest version:
 # pip install PySide6-Fluent-Widgets-Liber -i https://pypi.org/simple/
 ```
@@ -59,7 +59,7 @@ pip install PySide6-Fluent-Widgets-Liber==1.11.3.post3 -i https://pypi.org/simpl
 Full (vispy / numpy / PyOpenGL / scipy / pillow / colorthief, etc.):
 
 ```shell
-pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post3" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post4" -i https://pypi.org/simple/
 ```
 
 ### Option 2: Install from local source
@@ -87,7 +87,7 @@ Or build and install a local wheel (Windows PowerShell does not expand `*` for `
 pip install -U build wheel
 python -m build --wheel --outdir ./dist ../PyQt-Frameless-Window
 python -m build --sdist --wheel
-$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post3-py3-none-any.whl).FullName
+$whl = (Get-Item dist\pyside6_fluent_widgets_liber-1.11.3.post4-py3-none-any.whl).FullName
 python -m pip install --find-links ./dist $whl
 # Add numpy for 3D data components, or full extras:
 # pip install "${whl}[full]"
@@ -143,7 +143,7 @@ Milestone combined demos (run from the repository root):
 > [!NOTE]
 > Real 3D rendering requires the full extras (`pip install -e ".[full]"`, including vispy; compressed PCD additionally needs optional `open3d`), and the Charts page requires QtWebEngine (PySide6-Addons). Missing optional dependencies show graceful fallback notices while the rest of the Gallery stays usable.
 >
-> Prebuilt Windows x64 Gallery installers (`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe`, merging official, enhanced, and custom demos) are distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post3); see "Download Gallery" above, or "Building the Gallery Installer" below to build locally.
+> Prebuilt Windows x64 Gallery installers (`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe`, merging official, enhanced, and custom demos) are distributed via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4); see "Download Gallery" above, or "Building the Gallery Installer" below to build locally.
 
 Automated secondary-development tests live under `tests/`; see [`tests/TESTS_SUMMARY.md`](tests/TESTS_SUMMARY.md).
 
@@ -176,7 +176,7 @@ Full steps (version bump, verify, TestPyPI / PyPI, cleanup): [`docs/build_whl.md
 
 ## Building the Gallery Installer (Windows x64)
 
-The unified desktop Gallery (13 functional categories, 179 control-level entries, compatible with 53 legacy demos) is distributed as a prebuilt Windows x64 installer via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post3) ([direct download `PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe`](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post3/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe)). You can also build it locally with Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
+The unified desktop Gallery (13 functional categories, 179 control-level entries, compatible with 53 legacy demos) is distributed as a prebuilt Windows x64 installer via [GitHub Releases](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4) ([direct download `PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe`](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe)). You can also build it locally with Nuitka and Inno Setup 6. All build artifacts go to `build/gallery_installer/` inside the repository by default; this directory is ignored by `.gitignore` and is never committed or pushed to the remote:
 
 ```powershell
 # Preview Nuitka and Inno Setup commands
@@ -196,7 +196,7 @@ Packaging files live under [`packaging/`](packaging/). Prebuilt installers are d
 For bugs in this fork, email [changxianglong@outlook.com](mailto:changxianglong@outlook.com) with:
 
 - OS information
-- Library version (e.g. `1.11.3.post3`)
+- Library version (e.g. `1.11.3.post4`)
 - Minimal reproducible code
 - Steps to reproduce
 

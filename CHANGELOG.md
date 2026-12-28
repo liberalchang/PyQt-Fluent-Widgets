@@ -1,5 +1,18 @@
 # 更新日志
 
+## v1.11.3.post4 (2026-12-28)
+
+> 正式发布版本 `1.11.3.post4`（Git Tag: `v1.11.3.post4`，替换 `1.11.3.post3`，其余内容与 `1.11.3.post3` 相同）。
+>
+> - GitHub Release：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post4
+> - PyPI：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/
+> - 窗口模块 PyPI：https://pypi.org/project/PySide6-Frameless-Window-Liber/0.8.2.post1/
+> - Gallery Windows x64 安装包：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post4/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post4_x64.exe
+
+### 修复
+* 修复 Linux/离屏环境中，在多个界面测试后首次切换到 Hybrid 窗口入口时 `PySide6.QtQml` 在 `PySide6.QtQuickWidgets` 之后首次导入触发段错误（SIGSEGV）的问题：调整 `qfluentwidgets/hybrid/fluent_hybrid_window.py` 的导入顺序，先导入 `QtQml.QQmlPropertyMap` 再导入 `QtQuickWidgets.QQuickWidget`。行为与公开 API 保持不变。
+* 本版本替换 `1.11.3.post3`（PyPI 同版本号不可覆盖），其余内容与 `1.11.3.post3` 相同。
+
 ## v1.11.3.post3 (2026-12-28)
 
 > 正式发布版本 `1.11.3.post3`（Git Tag: `v1.11.3.post3`，基于 `1.11.3.post2`）。
