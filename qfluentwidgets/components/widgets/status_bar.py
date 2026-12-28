@@ -13,6 +13,11 @@ from ...common.design_tokens import (
     semanticColor,
 )
 from ...common.font import getFont
+from ...common.material_surface import (
+    subscribe_material_surface,
+    surface_spec,
+    unsubscribe_material_surface,
+)
 from ._m3_utils import ElidedLabel, isQtValid
 
 
@@ -26,11 +31,14 @@ class _StatusSeparator(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        color = semanticColor(
-            SemanticColor.BORDER_DEFAULT if self.isEnabled() else SemanticColor.BORDER_DISABLED,
-            widget=self,
+        enabled = self.isEnabled()
+        spec = surface_spec(self, "nav", "normal" if enabled else "disabled")
+        color = (
+            spec.border
+            if (enabled or spec.highContrast)
+            else semanticColor(SemanticColor.BORDER_DISABLED, widget=self)
         )
-        painter.setPen(QPen(color, 1))
+        painter.setPen(QPen(color, spec.borderWidth))
         margin = max(4, self.height() // 5)
         painter.drawLine(0, margin, 0, max(margin, self.height() - margin))
 
@@ -66,7 +74,7 @@ class StatusBar(QWidget):
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.setAccessibleName("状态栏")
 
-        designTokens.subscribe(self, self._onTokensChanged)
+        subscribe_material_surface(self, self._onTokensChanged)
         self.destroyed.connect(self._cleanup)
         self._applyMetrics()
         self._applyColors()
@@ -178,6 +186,9 @@ class StatusBar(QWidget):
             return
         self._applyMetrics()
         self._applyColors()
+        for w in self._addedWidgets:
+            if isinstance(w, _StatusSeparator) and isQtValid(w):
+                w.update()
         self.update()
 
     def _applyMetrics(self):
@@ -193,16 +204,15 @@ class StatusBar(QWidget):
         self._rightLayout.setSpacing(spacing)
 
     def _applyColors(self):
-        fg = semanticColor(
-            SemanticColor.TEXT_SECONDARY if self.isEnabled() else SemanticColor.TEXT_DISABLED,
-            widget=self,
-        )
+        enabled = self.isEnabled()
+        spec = surface_spec(self, "nav", "normal" if enabled else "disabled")
+        fg = spec.secondaryForeground if enabled else spec.foreground
         pal = self._messageLabel.palette()
         pal.setColor(self._messageLabel.foregroundRole(), fg)
         self._messageLabel.setPalette(pal)
 
     def _cleanup(self, _obj=None):
-        designTokens.unsubscribe(self)
+        unsubscribe_material_surface(self)
         if self._messageTimer is not None and isQtValid(self._messageTimer):
             self._messageTimer.stop()
 
@@ -212,6 +222,7 @@ class StatusBar(QWidget):
             self._applyColors()
             self.update()
         elif event.type() == QEvent.ParentChange and hasattr(self, "_messageLabel"):
+            subscribe_material_surface(self, self._onTokensChanged)
             self._onTokensChanged()
             designTokens._dispatch(scope=self)
 
@@ -221,14 +232,17 @@ class StatusBar(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        bg = semanticColor(
-            SemanticColor.BG_ALT if self.isEnabled() else SemanticColor.BG_DISABLED,
-            widget=self,
-        )
-        border = semanticColor(
-            SemanticColor.BORDER_DEFAULT if self.isEnabled() else SemanticColor.BORDER_DISABLED,
-            widget=self,
-        )
-        painter.fillRect(self.rect(), bg)
-        painter.setPen(QPen(border, 1))
-        painter.drawLine(0, 0, self.width(), 0)
+        enabled = self.isEnabled()
+        spec = surface_spec(self, "nav", "normal" if enabled else "disabled")
+        if enabled or spec.highContrast or spec.effectsAllowed:
+            bg = spec.background
+            border = spec.border
+        else:
+            bg = semanticColor(SemanticColor.BG_DISABLED, widget=self)
+            border = semanticColor(SemanticColor.BORDER_DISABLED, widget=self)
+        if bg.alpha() > 0:
+            painter.fillRect(self.rect(), bg)
+        border_w = spec.borderWidth
+        painter.setPen(QPen(border, border_w))
+        y = max(0, border_w // 2)
+        painter.drawLine(0, y, self.width(), y)

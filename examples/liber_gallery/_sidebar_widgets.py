@@ -30,6 +30,7 @@ from qfluentwidgets import (
     semanticColor,
 )
 from qfluentwidgets.common.font import getFont
+from qfluentwidgets.common.material_surface import surface_spec
 from qfluentwidgets.components.widgets._m3_utils import blendColors, drawFocusRing
 
 
@@ -97,8 +98,35 @@ def density_sidebar_metrics() -> Dict[str, int]:
     }
 
 
+def _alpha_color(color: QColor, alpha: int) -> QColor:
+    c = QColor(color)
+    c.setAlpha(max(0, min(255, int(alpha))))
+    return c
+
+
 def origin_badge_colors(origin: str, widget: Optional[QWidget] = None) -> Tuple[QColor, QColor, QColor]:
-    """Return (bg, fg, border) QColors for a source badge using semantic tokens."""
+    """Return (bg, fg, border) QColors for a source badge using semantic/material tokens."""
+    nav_spec = surface_spec(widget, "nav", "normal")
+    if nav_spec.highContrast:
+        bg = nav_spec.background
+        if origin == "enhanced":
+            fg = semanticColor(SemanticColor.SUCCESS, widget=widget)
+            return bg, fg, fg
+        if origin == "custom":
+            return bg, nav_spec.accent, nav_spec.accent
+        return bg, nav_spec.foreground, nav_spec.border
+
+    if nav_spec.effectsAllowed:
+        dark = nav_spec.dark
+        if origin == "enhanced":
+            fg = semanticColor(SemanticColor.SUCCESS, widget=widget)
+            return _alpha_color(fg, 46 if dark else 34), fg, _alpha_color(fg, 118 if dark else 96)
+        if origin == "custom":
+            accent = nav_spec.accent
+            return _alpha_color(accent, 46 if dark else 36), accent, _alpha_color(accent, 124 if dark else 102)
+        fg = nav_spec.secondaryForeground
+        return _alpha_color(fg, 28 if dark else 18), fg, nav_spec.border
+
     surface = semanticColor(SemanticColor.BG_SURFACE, widget=widget)
     if origin == "enhanced":
         bg = semanticColor(SemanticColor.SUCCESS_BG, widget=widget)
@@ -227,29 +255,39 @@ class CategoryTileButton(QAbstractButton):
         rect = QRectF(self.rect()).adjusted(1.5, 1.5, -1.5, -1.5)
 
         checked = self.isChecked()
-        accent = semanticColor(SemanticColor.ACCENT, widget=self)
-        surface = semanticColor(SemanticColor.BG_SURFACE, widget=self)
-        hover_bg = semanticColor(SemanticColor.BG_HOVER, widget=self)
-        press_bg = semanticColor(SemanticColor.BG_PRESSED, widget=self)
-        fg_primary = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
-        fg_secondary = semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
+        nav_spec = surface_spec(self, "nav", "normal")
+        accent = nav_spec.accent
+        fg_primary = nav_spec.foreground
+        fg_secondary = nav_spec.secondaryForeground
         fg_disabled = semanticColor(SemanticColor.TEXT_DISABLED, widget=self)
-        border_subtle = semanticColor(SemanticColor.BORDER_SUBTLE, widget=self)
+        border_subtle = nav_spec.border
+        border_w = float(nav_spec.borderWidth)
 
         # Background fill + subtle border
         if checked:
-            fill = blendColors(surface, accent, 0.16)
-            border = blendColors(surface, accent, 0.42)
+            if nav_spec.highContrast:
+                sel_spec = surface_spec(self, "nav", "selected")
+                fill = sel_spec.background
+                border = sel_spec.accent
+            elif nav_spec.effectsAllowed:
+                fill = _alpha_color(accent, 44 if nav_spec.dark else 38)
+                border = _alpha_color(accent, 122 if nav_spec.dark else 108)
+            else:
+                surface = semanticColor(SemanticColor.BG_SURFACE, widget=self)
+                fill = blendColors(surface, accent, 0.16)
+                border = blendColors(surface, accent, 0.42)
             painter.setBrush(fill)
-            painter.setPen(QPen(border, 1.0))
+            painter.setPen(QPen(border, border_w))
             painter.drawRoundedRect(rect, radius, radius)
         elif self._pressed:
-            painter.setBrush(press_bg)
-            painter.setPen(QPen(border_subtle, 1.0))
+            press_spec = surface_spec(self, "nav", "pressed")
+            painter.setBrush(press_spec.background)
+            painter.setPen(QPen(press_spec.border if nav_spec.highContrast else border_subtle, border_w))
             painter.drawRoundedRect(rect, radius, radius)
         elif self._hovered:
-            painter.setBrush(hover_bg)
-            painter.setPen(QPen(border_subtle, 1.0))
+            hover_spec = surface_spec(self, "nav", "hover")
+            painter.setBrush(hover_spec.background)
+            painter.setPen(QPen(hover_spec.border if nav_spec.highContrast else border_subtle, border_w))
             painter.drawRoundedRect(rect, radius, radius)
 
         pad_x = m["tilePadX"]
@@ -308,8 +346,7 @@ class CategoryTileButton(QAbstractButton):
 
         # Focus ring drawn independently of selection
         if self.hasFocus():
-            focus_color = semanticColor(SemanticColor.FOCUS_RING, widget=self)
-            drawFocusRing(painter, QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), radius, self, focus_color, 2.0)
+            drawFocusRing(painter, QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), radius, self, nav_spec.focusRing, 2.0)
 
         painter.end()
 
@@ -516,27 +553,40 @@ class EntryItemDelegate(QStyledItemDelegate):
         hovered = bool(option.state & QStyle.State_MouseOver)
         focused = bool(option.state & QStyle.State_HasFocus)
 
-        accent = semanticColor(SemanticColor.ACCENT, widget=widget)
-        surface = semanticColor(SemanticColor.BG_SURFACE, widget=widget)
-        hover_bg = semanticColor(SemanticColor.BG_HOVER, widget=widget)
-        fg_primary = semanticColor(SemanticColor.TEXT_PRIMARY, widget=widget)
-        fg_secondary = semanticColor(SemanticColor.TEXT_SECONDARY, widget=widget)
+        nav_spec = surface_spec(widget, "nav", "normal")
+        accent = nav_spec.accent
+        fg_primary = nav_spec.foreground
+        fg_secondary = nav_spec.secondaryForeground
+        border_w = float(nav_spec.borderWidth)
 
         # Row background
         if selected:
-            fill = blendColors(surface, accent, 0.13)
-            painter.setBrush(fill)
-            painter.setPen(Qt.NoPen)
+            if nav_spec.highContrast:
+                sel_spec = surface_spec(widget, "nav", "selected")
+                fill = sel_spec.background
+                painter.setBrush(fill)
+                painter.setPen(QPen(sel_spec.accent, border_w))
+            elif nav_spec.effectsAllowed:
+                fill = _alpha_color(accent, 40 if nav_spec.dark else 34)
+                painter.setBrush(fill)
+                painter.setPen(Qt.NoPen)
+            else:
+                surface = semanticColor(SemanticColor.BG_SURFACE, widget=widget)
+                fill = blendColors(surface, accent, 0.13)
+                painter.setBrush(fill)
+                painter.setPen(Qt.NoPen)
             painter.drawRoundedRect(row_rect, radius, radius)
             # Signature Fluent 3px left selection indicator bar
             bar_h = min(row_rect.height() - 12.0, 18.0)
             bar_y = row_rect.center().y() - bar_h / 2.0
             bar_rect = QRectF(row_rect.left() + 2.0, bar_y, 3.0, max(10.0, bar_h))
             painter.setBrush(accent)
+            painter.setPen(Qt.NoPen)
             painter.drawRoundedRect(bar_rect, 1.5, 1.5)
         elif hovered:
-            painter.setBrush(hover_bg)
-            painter.setPen(Qt.NoPen)
+            hover_spec = surface_spec(widget, "nav", "hover")
+            painter.setBrush(hover_spec.background)
+            painter.setPen(QPen(hover_spec.border, border_w) if nav_spec.highContrast else Qt.NoPen)
             painter.drawRoundedRect(row_rect, radius, radius)
 
         # Source badge (right-aligned)
@@ -556,7 +606,7 @@ class EntryItemDelegate(QStyledItemDelegate):
             badge_h,
         )
         painter.setBrush(badge_bg)
-        painter.setPen(QPen(badge_border, 1.0))
+        painter.setPen(QPen(badge_border, border_w if nav_spec.highContrast else 1.0))
         painter.drawRoundedRect(badge_rect, 4.0, 4.0)
         painter.setFont(badge_font)
         painter.setPen(badge_fg)
@@ -593,8 +643,7 @@ class EntryItemDelegate(QStyledItemDelegate):
 
         # Keyboard focus outline distinct from selection fill
         if focused:
-            focus_color = semanticColor(SemanticColor.FOCUS_RING, widget=widget)
-            drawFocusRing(painter, row_rect.adjusted(0.5, 0.5, -0.5, -0.5), radius, widget, focus_color, 1.8)
+            drawFocusRing(painter, row_rect.adjusted(0.5, 0.5, -0.5, -0.5), radius, widget, nav_spec.focusRing, 1.8)
 
         painter.restore()
 
