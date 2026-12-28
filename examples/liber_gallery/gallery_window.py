@@ -2,7 +2,7 @@
 """Unified desktop Gallery window for PySide6-Fluent-Widgets-Liber (G3/G4)."""
 
 from collections import OrderedDict
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont, QKeySequence, QShortcut
@@ -302,6 +302,9 @@ class LiberGalleryWindow(QWidget):
         initialEntryId: str = "file-manager-page",
         cacheMode: str = "lru",
         maxCachedPages: int = 2,
+        controllerFactory: Optional[Callable[[QWidget], Any]] = None,
+        surfaceResolver: Optional[Callable[..., Any]] = None,
+        effectsChecker: Optional[Callable[[Optional[QWidget]], bool]] = None,
     ):
         super().__init__(parent)
         self.setObjectName("LiberGalleryWindow")
@@ -310,7 +313,15 @@ class LiberGalleryWindow(QWidget):
         if not logo_icon.isNull():
             self.setWindowIcon(logo_icon)
         self.setAttribute(Qt.WA_StyledBackground, True)
+        self.setProperty("fluentSurfaceRole", "base")
         self.resize(1280, 820)
+
+        self._controller_factory = controllerFactory
+        self._surface_resolver = surfaceResolver
+        self._effects_checker = effectsChecker
+        self._material_controller: Any = None
+        self._material_snapshot: Any = None
+        self._backdrop_active: bool = False
 
         if cacheMode not in ("none", "state", "lru"):
             raise ValueError(f"Unsupported cacheMode: {cacheMode!r}")
@@ -430,6 +441,12 @@ class LiberGalleryWindow(QWidget):
         self.reducedMotionSwitch.setToolTip("减少动效")
         self.reducedMotionSwitch.checkedChanged.connect(self._on_reduced_motion_changed)
         pb.addWidget(self.reducedMotionSwitch)
+
+        self.windowMaterialBtn = PushButton("窗口与材质", self._paramInner, FluentIcon.TRANSPARENT)
+        self.windowMaterialBtn.setAccessibleName("打开窗口与材质验收页")
+        self.windowMaterialBtn.setToolTip("打开窗口与材质验收页（请求切换、后端回读诊断、FluentWindow 与普通 QWidget 对照）")
+        self.windowMaterialBtn.clicked.connect(self.openWindowMaterialPage)
+        pb.addWidget(self.windowMaterialBtn)
 
         self.themeDesignerBtn = PushButton("主题设计器", self._paramInner, FluentIcon.PALETTE)
         self.themeDesignerBtn.setAccessibleName("打开主题设计器")
@@ -621,6 +638,7 @@ class LiberGalleryWindow(QWidget):
         designTokens.subscribe(self, self._apply_style)
         qconfig.themeChanged.connect(self._sync_param_controls)
         qconfig.themeColorChanged.connect(self._sync_param_controls)
+        self._attach_material_controller()
         self._apply_style()
 
         # Resolve initial selection (accepts either itemId or parent entryId)
@@ -1359,6 +1377,42 @@ class LiberGalleryWindow(QWidget):
         if isinstance(mode, DensityMode):
             setDensity(mode)
 
+    def openWindowMaterialPage(self) -> bool:
+        """Navigate directly to the Window & Material acceptance page from anywhere in Gallery."""
+        target_id = "drawer-window/window-material"
+        if target_id not in BY_ID:
+            return False
+        self.sidebar.cancelPendingSearch()
+        if target_id not in self._visible_item_ids:
+            self._active_type_id = "windows"
+            self._active_origin = "ALL"
+            self._search_text = ""
+        self._commit_state(preferred_id=target_id, sync_search_text=True, record_item_type=True)
+        return self._active_item_id == target_id
+
+    def materialController(self) -> Any:
+        return self._material_controller
+
+    def materialSnapshot(self) -> Any:
+        return self._material_snapshot
+
+    def _attach_material_controller(self) -> Any:
+        if self._cleaned or self._material_controller is not None:
+            return self._material_controller
+        from qfluentwidgets.components.theme_designer.material_bridge import get_controller_for
+
+        ctrl = get_controller_for(self, factory=self._controller_factory)
+        if ctrl is not None:
+            self._material_controller = ctrl
+            sig = getattr(ctrl, "resultChanged", None)
+            if sig is not None:
+                sig.connect(self._on_material_result_changed)
+        return ctrl
+
+    def _on_material_result_changed(self, _result: Any) -> None:
+        if not self._cleaned:
+            self._apply_style()
+
     def openThemeDesigner(self):
         """Open the standalone M13 Theme Designer dialog from the top parameter bar."""
         from qfluentwidgets.components.theme_designer.designer_window import ThemeDesignerDialog
@@ -1372,7 +1426,13 @@ class LiberGalleryWindow(QWidget):
             except RuntimeError:
                 self._theme_designer_dialog = None
 
-        dlg = ThemeDesignerDialog(self)
+        dlg = ThemeDesignerDialog(
+            self,
+            controllerFactory=self._controller_factory,
+            surfaceResolver=self._surface_resolver,
+            effectsChecker=self._effects_checker,
+            trackedWindows=[self],
+        )
         dlg.designer.applied.connect(lambda _d: self._apply_style())
         dlg.finished.connect(lambda _r: setattr(self, "_theme_designer_dialog", None))
         dlg.setAttribute(Qt.WA_DeleteOnClose, True)
@@ -1381,7 +1441,7 @@ class LiberGalleryWindow(QWidget):
         return dlg
 
     def paintEvent(self, event) -> None:
-        if self.property("_m13NativeBackdropActive"):
+        if self._backdrop_active or self.property("_m13NativeBackdropActive"):
             from PySide6.QtGui import QPainter
 
             painter = QPainter(self)
@@ -1400,27 +1460,53 @@ class LiberGalleryWindow(QWidget):
         self._sync_param_controls()
         from qfluentwidgets.common.design_tokens import MaterialMode, materialMode
         from qfluentwidgets.common.theme_a11y import apply_window_material_effect
+        from qfluentwidgets.components.theme_designer.material_bridge import (
+            extract_material_snapshot,
+            get_surface_color,
+        )
 
-        cur_mat = materialMode()
-        prev_backdrop = bool(self.property("_m13NativeBackdropActive"))
-        if cur_mat in (MaterialMode.MICA, MaterialMode.ACRYLIC) or prev_backdrop:
-            res = apply_window_material_effect(self, cur_mat, is_dark=isDarkThemeMode())
-            backdrop_active = bool(res.appliedToWindow and res.effective in (MaterialMode.MICA, MaterialMode.ACRYLIC))
+        ctrl = self._attach_material_controller()
+        if ctrl is not None:
+            snap = extract_material_snapshot(
+                self,
+                controller=ctrl,
+                effects_checker=self._effects_checker,
+            )
+            self._material_snapshot = snap
+            backdrop_active = snap.isTranslucentBackdropActive()
         else:
-            backdrop_active = False
+            cur_mat = materialMode()
+            prev_backdrop = bool(self.property("_m13NativeBackdropActive"))
+            res = None
+            if cur_mat in (MaterialMode.MICA, MaterialMode.ACRYLIC) or prev_backdrop:
+                res = apply_window_material_effect(self, cur_mat, is_dark=isDarkThemeMode())
+            snap = extract_material_snapshot(
+                self,
+                result=res,
+                effects_checker=self._effects_checker,
+            )
+            self._material_snapshot = snap
+            backdrop_active = snap.isTranslucentBackdropActive()
 
-        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
-        alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
-        surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
-        if backdrop_active:
-            dark = isDarkThemeMode()
-            win_bg = "transparent"
-            ws_bg = "transparent"
-            alt = "rgba(39, 39, 39, 170)" if dark else "rgba(248, 248, 248, 175)"
-            surface = "rgba(42, 42, 42, 185)" if dark else "rgba(255, 255, 255, 188)"
-        else:
-            win_bg = bg
-            ws_bg = bg
+        self._backdrop_active = backdrop_active
+
+        base_c, _ = get_surface_color(
+            self, "base", "normal",
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        nav_c, _ = get_surface_color(
+            self, "nav", "normal",
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        card_c, _ = get_surface_color(
+            self, "card", "normal",
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        bg = colorToQss(base_c)
+        alt = colorToQss(nav_c)
+        surface = colorToQss(card_c)
+        win_bg = "transparent" if backdrop_active else bg
+        ws_bg = "transparent" if backdrop_active else bg
         accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
         fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
         sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
@@ -1488,6 +1574,14 @@ class LiberGalleryWindow(QWidget):
             qconfig.themeChanged.disconnect(self._sync_param_controls)
         except (RuntimeError, TypeError):
             pass
+        if self._material_controller is not None:
+            sig = getattr(self._material_controller, "resultChanged", None)
+            if sig is not None:
+                try:
+                    sig.disconnect(self._on_material_result_changed)
+                except (RuntimeError, TypeError):
+                    pass
+            self._material_controller = None
         if self._theme_designer_dialog is not None:
             try:
                 self._theme_designer_dialog.close()

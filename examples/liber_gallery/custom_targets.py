@@ -531,6 +531,23 @@ def _target_drawer(parent=None) -> QWidget:
     return outer
 
 
+def _target_window_material(parent=None) -> QWidget:
+    from .pages.window_material_page import WindowMaterialPage
+
+    top = parent.window() if parent is not None else None
+    ctrl_factory = getattr(top, "_controller_factory", None) if top is not None else None
+    surface_resolver = getattr(top, "_surface_resolver", None) if top is not None else None
+    effects_checker = getattr(top, "_effects_checker", None) if top is not None else None
+    page = WindowMaterialPage(
+        parent,
+        controller_factory=ctrl_factory,
+        surface_resolver=surface_resolver,
+        effects_checker=effects_checker,
+    )
+    page._disable_gallery_cache = True
+    return page
+
+
 def _build_drawer_window_demo() -> QWidget:
     from qfluentwidgets import DrawerWindow
 
@@ -1049,6 +1066,7 @@ _SPLIT_FACTORIES: Dict[Tuple[str, str], Callable[[Optional[QWidget]], QWidget]] 
     # drawer-window
     ("drawer-window", "drawer"): _target_drawer,
     ("drawer-window", "drawer-window"): _target_drawer_window,
+    ("drawer-window", "window-material"): _target_window_material,
     # state-feedback
     ("state-feedback", "state-view"): _target_state_view,
     ("state-feedback", "empty-state"): _target_empty_state,

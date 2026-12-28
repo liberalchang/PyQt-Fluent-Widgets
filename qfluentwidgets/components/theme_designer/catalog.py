@@ -42,12 +42,28 @@ DENSITY_LABELS: Dict[DensityMode, Tuple[str, str]] = {
     DensityMode.COMFORTABLE: ("宽松", "更大留白与点击区域，适合触控或展示"),
 }
 
-MATERIAL_LABELS: Dict[MaterialMode, Tuple[str, str]] = {
-    MaterialMode.SOLID: ("实色", "标准不透明分层背景，兼容性最佳"),
-    MaterialMode.MICA: ("云母 (Mica)", "Windows 11 原生半透明材质，自动适配壁纸"),
-    MaterialMode.ACRYLIC: ("亚克力 (Acrylic)", "毛玻璃模糊材质，适合浮层与面板"),
-    MaterialMode.HIGH_CONTRAST: ("高对比度", "强化边框与文字对比，突出可读性"),
+MATERIAL_MODE_LABELS: Dict[str, Tuple[str, str]] = {
+    "inherit": ("跟随全局", "不单独指定材质，继承当前全局或窗口默认策略"),
+    "auto": ("自动 (Auto)", "按窗口用途与系统能力自动选择推荐材质"),
+    "solid": ("实色", "标准不透明分层背景，兼容性最佳"),
+    "mica": ("云母 (Mica)", "Windows 11 原生半透明材质，自动适配壁纸"),
+    "mica_alt": ("云母 Alt (Mica Alt)", "适合标签页与多层主窗口的深一层云母底板"),
+    "acrylic": ("亚克力 (Acrylic)", "毛玻璃模糊材质，适合浮层与面板"),
+    "high_contrast": ("高对比度", "强化边框与文字对比，突出可读性"),
 }
+
+MATERIAL_LABELS: Dict[MaterialMode, Tuple[str, str]] = {
+    mode: MATERIAL_MODE_LABELS.get(mode.value, (mode.value, ""))
+    for mode in MaterialMode
+}
+
+
+def material_mode_label(mode_or_value) -> Tuple[str, str]:
+    """Return (zh_title, description) for a MaterialMode, lowercase string, or None."""
+    if mode_or_value is None:
+        return MATERIAL_MODE_LABELS["inherit"]
+    key = mode_or_value.value if isinstance(mode_or_value, MaterialMode) else str(mode_or_value).strip().lower()
+    return MATERIAL_MODE_LABELS.get(key, (key or "跟随全局", ""))
 
 ACCENT_PRESETS: Tuple[Tuple[str, str], ...] = (
     ("#009FAA", "默认青绿"),
@@ -572,8 +588,8 @@ def build_setting_catalog() -> List[SettingEntry]:
                 category="common",
                 group="材质",
                 zhName="窗口材质",
-                description="选择实色、云母、亚克力或高对比度表面",
-                aliases=("实色", "云母", "亚克力", "高对比度", "背景材质", "mica", "acrylic", "material"),
+                description="选择自动、实色、云母、云母 Alt、亚克力或高对比度表面",
+                aliases=("自动", "实色", "云母", "云母 Alt", "亚克力", "高对比度", "背景材质", "auto", "mica", "mica_alt", "acrylic", "material"),
                 saveScope="draft_json",
                 previewTarget="material",
                 kind="material",
