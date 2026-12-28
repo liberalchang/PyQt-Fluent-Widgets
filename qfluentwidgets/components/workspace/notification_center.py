@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.design_tokens import designTokens
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ._utils import isQtValid, themeTokensDict, utcIsoNow
 
 
@@ -466,5 +467,6 @@ class NotificationCenter(QWidget):
             QPushButton:hover {{
                 background: {t['bgHover']};
             }}
+            {build_scrollbar_qss(self, scope='QScrollArea#notificationCenterScroll')}
             """
         )

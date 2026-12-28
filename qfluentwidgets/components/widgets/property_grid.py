@@ -28,6 +28,7 @@ from ...common.design_tokens import (
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon as FIF
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from .button import TransparentToolButton
 from .combo_box import ComboBox
 from .line_edit import LineEdit, SearchLineEdit
@@ -472,7 +473,10 @@ class PropertyGrid(QWidget):
 
     def _applySurfaceStyle(self):
         bg = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
-        self._scrollArea.setStyleSheet(f"QScrollArea {{ background: {bg}; border: none; }}")
+        self._scrollArea.setStyleSheet(
+            f"QScrollArea {{ background: {bg}; border: none; }}\n"
+            + build_scrollbar_qss(self)
+        )
         self._scrollArea.viewport().setStyleSheet(f"background: {bg};")
         self._content.setStyleSheet(f"background: {bg};")
 

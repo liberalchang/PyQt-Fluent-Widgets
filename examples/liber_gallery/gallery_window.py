@@ -596,6 +596,7 @@ class LiberGalleryWindow(QWidget):
         self.detailTabs.setAccessibleName("示例代码与 API 说明")
 
         self.codeView = PlainTextEdit(self.detailTabs)
+        self.codeView.setObjectName("GalleryCodeView")
         self.codeView.setReadOnly(True)
         mono = QFont("Consolas")
         mono.setStyleHint(QFont.Monospace)
@@ -604,6 +605,7 @@ class LiberGalleryWindow(QWidget):
         self.detailTabs.addTab(self.codeView, "示例代码")
 
         self.metaView = PlainTextEdit(self.detailTabs)
+        self.metaView.setObjectName("GalleryMetaView")
         self.metaView.setReadOnly(True)
         self.detailTabs.addTab(self.metaView, "API 与说明")
 
@@ -1515,6 +1517,8 @@ class LiberGalleryWindow(QWidget):
         radius = designMetric("containerRadius", self, 8)
         ctrl_radius = designMetric("controlRadius", self, 4)
 
+        from qfluentwidgets.common.theme_qss_adapter import build_scrollbar_qss
+
         border_strong = colorToQss(semanticColor(SemanticColor.BORDER_STRONG, widget=self))
         self.setStyleSheet(
             f"#LiberGalleryWindow {{ background-color: {win_bg}; }}"
@@ -1528,21 +1532,21 @@ class LiberGalleryWindow(QWidget):
             f"#GalleryPreviewStage #GalleryNumberEditor:enabled {{ color: {fg}; }}"
             f"#GalleryPreviewStage #GalleryCardCaption {{ color: {sec}; }}"
             f"#GalleryPreviewStage {{ background-color: {surface}; border: 1px solid {border}; border-radius: {radius}px; }}"
-            f"#LiberGalleryWindow QLabel {{ color: {fg}; background: transparent; }}"
-            f"#GalleryBrandSubtitle, #GalleryBreadcrumbSep, #GalleryParentHint {{ color: {sec}; background: transparent; }}"
-            f"#GalleryBreadcrumbItem {{ color: {fg}; background: transparent; }}"
+            f"#GalleryParamBar QLabel, #GalleryBrandLabel, #GalleryEntryTitle, #GalleryBreadcrumbItem {{ color: {fg}; background: transparent; }}"
+            f"#GalleryBrandSubtitle, #GalleryBreadcrumbSep, #GalleryParentHint, #GalleryEntrySummary {{ color: {sec}; background: transparent; }}"
             f"#GalleryBreadcrumbCat {{ color: {accent}; background: transparent; border: none; padding: 2px 4px; border-radius: {ctrl_radius}px; }}"
             f"#GalleryBreadcrumbCat:hover {{ background-color: {hover}; }}"
             f"#GalleryMainSplitter::handle {{ background: transparent; }}"
             f"#GalleryMainSplitter::handle:hover {{ background-color: {border}; }}"
             f"#GalleryRightSplitter::handle {{ background: transparent; }}"
             f"#GalleryRightSplitter::handle:hover {{ background-color: {border}; border-radius: 2px; }}"
-            f"QPlainTextEdit, PlainTextEdit {{ background-color: {alt}; border: none; border-radius: {radius}px; color: {fg}; padding: 8px; }}"
-            f"QTabWidget::pane {{ background-color: {alt}; border: 1px solid {border}; border-radius: {radius}px; top: -1px; }}"
-            f"QTabBar {{ background-color: transparent; }}"
-            f"QTabBar::tab {{ background-color: transparent; color: {sec}; border: none; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 4px; }}"
-            f"QTabBar::tab:hover {{ background-color: {hover}; color: {fg}; border-top-left-radius: 4px; border-top-right-radius: 4px; }}"
-            f"QTabBar::tab:selected {{ background-color: {surface}; color: {fg}; border-bottom: 2px solid {accent}; border-top-left-radius: 4px; border-top-right-radius: 4px; }}"
+            f"#GalleryCodeView, #GalleryMetaView {{ background-color: {alt}; border: none; border-radius: {radius}px; color: {fg}; padding: 8px; }}"
+            f"#GalleryDetailTabs::pane {{ background-color: {alt}; border: 1px solid {border}; border-radius: {radius}px; top: -1px; }}"
+            f"#GalleryDetailTabs > QTabBar {{ background-color: transparent; }}"
+            f"#GalleryDetailTabs > QTabBar::tab {{ background-color: transparent; color: {sec}; border: none; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 4px; }}"
+            f"#GalleryDetailTabs > QTabBar::tab:hover {{ background-color: {hover}; color: {fg}; border-top-left-radius: 4px; border-top-right-radius: 4px; }}"
+            f"#GalleryDetailTabs > QTabBar::tab:selected {{ background-color: {surface}; color: {fg}; border-bottom: 2px solid {accent}; border-top-left-radius: 4px; border-top-right-radius: 4px; }}\n"
+            + build_scrollbar_qss(self, scope="#GalleryDetailTabs")
         )
 
         bf = getFont(15)
@@ -1562,6 +1566,17 @@ class LiberGalleryWindow(QWidget):
 
         self.paramBar.setFixedHeight(max(48, self._paramInner.sizeHint().height()))
         self.sidebar.refreshTheme()
+        if self._current_preview is not None:
+            sync_fn = getattr(self._current_preview, "syncTheme", None)
+            if callable(sync_fn):
+                try:
+                    sync_fn()
+                except Exception:
+                    pass
+            try:
+                self._current_preview.update()
+            except RuntimeError:
+                pass
 
     def cleanup(self) -> None:
         if self._cleaned:

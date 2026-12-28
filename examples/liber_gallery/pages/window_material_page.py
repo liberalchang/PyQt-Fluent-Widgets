@@ -51,6 +51,8 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
+from qfluentwidgets.common.material_surface import is_high_contrast
+from qfluentwidgets.common.theme_qss_adapter import build_scrollbar_qss
 from qfluentwidgets.components.theme_designer.catalog import (
     ACCENT_PRESETS,
     MATERIAL_MODE_LABELS,
@@ -446,14 +448,18 @@ class WindowMaterialPage(QWidget):
 
         # ---- Left pane: Request, Window type, Theme, Accent, Comparison, Diagnostics ----
         self.leftScroll = ScrollArea(self.splitter)
+        self.leftScroll.setObjectName("WindowMaterialLeftScroll")
         self.leftScroll.setWidgetResizable(True)
         self.leftScroll.setFrameShape(QFrame.NoFrame)
+        self.leftScroll.enableTransparentBackground()
         self.leftScroll.setMinimumWidth(220)
         self.leftScroll.setMaximumWidth(290)
 
         left_host = QWidget(self.leftScroll)
         left_host.setObjectName("WindowMaterialLeftPane")
         left_host.setProperty("fluentSurfaceRole", "card")
+        left_host.setAttribute(Qt.WA_StyledBackground, True)
+        self._left_host = left_host
         ll = QVBoxLayout(left_host)
         ll.setContentsMargins(10, 10, 10, 10)
         ll.setSpacing(8)
@@ -539,14 +545,18 @@ class WindowMaterialPage(QWidget):
 
         # ---- Right pane: Live Diagnostics ----
         self.rightScroll = ScrollArea(self.splitter)
+        self.rightScroll.setObjectName("WindowMaterialRightScroll")
         self.rightScroll.setWidgetResizable(True)
         self.rightScroll.setFrameShape(QFrame.NoFrame)
+        self.rightScroll.enableTransparentBackground()
         self.rightScroll.setMinimumWidth(260)
         self.rightScroll.setMaximumWidth(380)
 
         right_host = QWidget(self.rightScroll)
         right_host.setObjectName("WindowMaterialRightPane")
         right_host.setProperty("fluentSurfaceRole", "card")
+        right_host.setAttribute(Qt.WA_StyledBackground, True)
+        self._right_host = right_host
         rl = QVBoxLayout(right_host)
         rl.setContentsMargins(10, 10, 10, 10)
         rl.setSpacing(8)
@@ -570,6 +580,9 @@ class WindowMaterialPage(QWidget):
         wc_l.setSpacing(4)
         wc_l.addWidget(StrongBodyLabel("2. 各窗口独立状态", self.windowsCard))
         self.windowsTable = QTableWidget(0, 4, self.windowsCard)
+        self.windowsTable.setObjectName("WindowMaterialWindowsTable")
+        self.windowsTable.setProperty("fluentSurfaceRole", "data")
+        self.windowsTable.setAlternatingRowColors(True)
         self.windowsTable.setHorizontalHeaderLabels(["窗口", "实际", "状态", "降级/说明"])
         self.windowsTable.verticalHeader().setVisible(False)
         self.windowsTable.setEditTriggers(QTableWidget.NoEditTriggers)
@@ -821,9 +834,76 @@ class WindowMaterialPage(QWidget):
             ctrl.refresh()
         return self._render_diagnostics()
 
+    def syncTheme(self, *_args) -> None:
+        if not self._cleaned:
+            self._sync_left_controls()
+            self._render_diagnostics()
+
+    def _apply_surface_style(self, *_args) -> None:
+        if self._cleaned:
+            return
+        scope = self.window() or self
+        eff_theme = Theme.DARK if isDarkThemeMode() else Theme.LIGHT
+        hc = is_high_contrast(scope)
+        bw = 2 if hc else 1
+
+        from qfluentwidgets.common.material_surface import SurfaceRole, SurfaceState, surface_spec
+
+        card_spec = surface_spec(scope, SurfaceRole.CARD, SurfaceState.NORMAL, theme=eff_theme)
+        data_spec = surface_spec(scope, SurfaceRole.DATA, SurfaceState.NORMAL, theme=eff_theme)
+        content_c, _ = get_surface_color(
+            scope, "content", "normal", theme=eff_theme,
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        card_c, _ = get_surface_color(
+            scope, "card", "normal", theme=eff_theme,
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        nav_c, _ = get_surface_color(
+            scope, "nav", "normal", theme=eff_theme,
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        data_c, _ = get_surface_color(
+            scope, "data", "normal", theme=eff_theme,
+            resolver=self._surface_resolver, effects_checker=self._effects_checker,
+        )
+        allowed, _src = get_effects_allowed(scope, checker=self._effects_checker)
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, eff_theme, scope))
+        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, eff_theme, scope))
+        alt = colorToQss(semanticColor(SemanticColor.BG_ALT, eff_theme, scope))
+        sel = colorToQss(semanticColor(SemanticColor.BG_SELECTED, eff_theme, scope))
+        hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, eff_theme, scope))
+        border = colorToQss(card_spec.border if hc else semanticColor(SemanticColor.BORDER_SUBTLE, eff_theme, scope))
+        data_border = colorToQss(data_spec.border if hc else semanticColor(SemanticColor.BORDER_SUBTLE, eff_theme, scope))
+        page_bg = "transparent" if (allowed and not hc) else colorToQss(content_c)
+
+        self.setStyleSheet(
+            f"#WindowMaterialPage {{ background-color: {page_bg}; color: {fg}; }}\n"
+            f"#WindowMaterialLeftPane, #WindowMaterialRightPane {{ background-color: {colorToQss(card_c)}; color: {fg}; border: {bw}px solid {border}; border-radius: 8px; }}\n"
+            f"#WindowMaterialPage QLabel {{ color: {fg}; background: transparent; }}\n"
+            f"#WindowMaterialPage QSplitter::handle {{ background: transparent; }}\n"
+            f"#WindowMaterialPage QSplitter::handle:hover {{ background: {border}; }}\n"
+            f"#WindowMaterialWindowsTable {{ background-color: {colorToQss(data_c)}; alternate-background-color: {alt}; color: {fg}; border: {bw}px solid {data_border}; border-radius: 6px; gridline-color: {data_border}; selection-background-color: {sel}; selection-color: {fg}; }}\n"
+            f"#WindowMaterialWindowsTable::item {{ color: {fg}; padding: 2px 6px; }}\n"
+            f"#WindowMaterialWindowsTable::item:hover {{ background-color: {hover}; }}\n"
+            f"#WindowMaterialWindowsTable::item:selected {{ background-color: {sel}; color: {fg}; }}\n"
+            f"#WindowMaterialWindowsTable QHeaderView::section {{ background-color: {colorToQss(nav_c)}; color: {fg}; border: none; border-bottom: 1px solid {border}; border-right: 1px solid {border}; padding: 4px 6px; }}\n"
+            f"#WindowMaterialWindowsTable QTableCornerButton::section {{ background-color: {colorToQss(nav_c)}; border: none; border-bottom: 1px solid {border}; }}\n"
+            + build_scrollbar_qss(scope, theme=eff_theme, scope="#WindowMaterialWindowsTable")
+        )
+        # Keep caption/secondary labels readable across Light/Dark/HC
+        for lbl in (
+            self.backendSummaryLabel,
+            self.restrictionsLabel,
+            self.localBlurLabel,
+            self.surfaceDetailLabel,
+        ):
+            lbl.setStyleSheet(f"color: {fg if hc else sec}; background: transparent;")
+
     def _render_diagnostics(self, *_args) -> MaterialDiagnosticSnapshot:
         if self._cleaned:
             return self.hostSnapshot()
+        self._apply_surface_style()
         snap = self.hostSnapshot()
 
         top = self.window() or self

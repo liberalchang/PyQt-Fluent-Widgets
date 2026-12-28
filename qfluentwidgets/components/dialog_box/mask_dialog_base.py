@@ -68,9 +68,10 @@ class MaskDialogBase(QDialog):
         if _is_qt_valid(self.widget):
             cur_ss = self.widget.styleSheet()
             if not cur_ss or cur_ss == self._surfaceStyleSheet:
+                bw = 2 if hc else 1
                 self._surfaceStyleSheet = (
                     f"QFrame#centerWidget {{ background-color: {_qcolor_to_qss_rgba(bg)}; "
-                    f"border: 1px solid {_qcolor_to_qss_rgba(border)}; border-radius: 10px; }}"
+                    f"border: {bw}px solid {_qcolor_to_qss_rgba(border)}; border-radius: 10px; }}"
                 )
                 self.widget.setStyleSheet(self._surfaceStyleSheet)
 

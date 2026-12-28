@@ -1,6 +1,6 @@
 # coding:utf-8
 from PySide6.QtCore import Qt, QRect, QRectF, QSize
-from PySide6.QtGui import QPainter, QColor, QPainterPath
+from PySide6.QtGui import QPainter, QColor, QPainterPath, QPen
 from PySide6.QtWidgets import QLineEdit, QListWidgetItem, QListWidget
 
 from ..widgets.menu  import (RoundMenu, MenuAnimationType, MenuAnimationManager, MenuActionListWidget,
@@ -91,7 +91,8 @@ class AcrylicMenuActionListWidget(MenuActionListWidget):
 
         if _is_high_contrast_mode(self) or not _popup_effects_allowed(self):
             painter.setBrush(Qt.NoBrush)
-            painter.setPen(_popup_border_color(self))
+            bw = 2 if _is_high_contrast_mode(self) else 1
+            painter.setPen(QPen(_popup_border_color(self), bw))
             painter.drawPath(path)
 
         painter.end()

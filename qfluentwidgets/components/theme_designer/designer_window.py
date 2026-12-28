@@ -3007,6 +3007,12 @@ class ThemeDesignerWidget(QWidget):
         sel_fg = pal["selFg"]
         sel_border = pal["selBorder"]
 
+        from ...common.material_surface import is_high_contrast
+        from ...common.theme_qss_adapter import build_scrollbar_qss
+
+        eff_theme = Theme.DARK if dark else Theme.LIGHT
+        is_hc = is_high_contrast(self)
+        tbl_bw = 2 if is_hc else 1
         self.setStyleSheet(
             f"#M13ThemeDesignerWidget {{ background-color: {bg}; color: {fg}; }}"
             f"#M13DesignerTopBar, #M13DesignerBottomBar {{ background-color: {panel_bg}; color: {fg}; border: 1px solid {border}; border-radius: 6px; }}"
@@ -3027,8 +3033,11 @@ class ThemeDesignerWidget(QWidget):
             f"#M13DesignerLeftPane QLineEdit:focus {{ border: 2px solid {sel_border}; }}"
             f"#M13DesignerLeftPane QCheckBox, #M13DesignerBottomBar QCheckBox, "
             f"#M13ThemeDesignerWidget QCheckBox {{ color: {fg}; spacing: 6px; }}"
-            f"#M13ChangeListPanel QTableWidget, #M13InspectionDrawer QTableWidget {{ background-color: {panel_bg}; color: {fg}; border: 1px solid {border}; gridline-color: {border}; }}"
-            f"#M13ChangeListPanel QHeaderView::section, #M13InspectionDrawer QHeaderView::section {{ background-color: {pal['bg']}; color: {fg}; border: none; border-bottom: 1px solid {border}; padding: 4px 6px; }}"
+            f"#M13ChangeListPanel QTableWidget, #M13InspectionDrawer QTableWidget {{ background-color: {panel_bg}; alternate-background-color: {pal['bg']}; color: {fg}; border: {tbl_bw}px solid {border}; gridline-color: {border}; selection-background-color: {sel_bg}; selection-color: {sel_fg}; }}"
+            f"#M13ChangeListPanel QTableWidget::item, #M13InspectionDrawer QTableWidget::item {{ color: {fg}; padding: 2px 6px; }}"
+            f"#M13ChangeListPanel QHeaderView::section, #M13InspectionDrawer QHeaderView::section {{ background-color: {pal['bg']}; color: {fg}; border: none; border-bottom: 1px solid {border}; border-right: 1px solid {border}; padding: 4px 6px; }}"
+            f"#M13ChangeListPanel QTableCornerButton::section, #M13InspectionDrawer QTableCornerButton::section {{ background-color: {pal['bg']}; border: none; border-bottom: 1px solid {border}; }}\n"
+            + build_scrollbar_qss(self, theme=eff_theme, scope="#M13ThemeDesignerWidget")
         )
         # Ensure checkbox text & indicator remain clearly visible under Windows native style in dark mode
         cb_ind = (

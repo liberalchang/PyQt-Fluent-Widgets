@@ -37,6 +37,7 @@ from ...common.design_tokens import (
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ..widgets.button import TransparentToolButton
 from ..widgets.check_box import CheckBox
 from ..widgets.state_view import EmptyState
@@ -698,8 +699,9 @@ class LayerPanel(QWidget):
         self.titleLabel.setStyleSheet(f"color: {text_primary}; font-weight: 600; background: transparent;")
         self.summaryLabel.setStyleSheet(f"color: {text_secondary}; background: transparent;")
         self.layerList.setStyleSheet(
-            "QListWidget { background: transparent; border: none; outline: none; }"
-            "QListWidget::item { background: transparent; border: none; padding: 0px; }"
+            "QListWidget { background: transparent; border: none; outline: none; }\n"
+            "QListWidget::item { background: transparent; border: none; padding: 0px; }\n"
+            + build_scrollbar_qss(self, scope="QListWidget")
         )
 
         # 更新现有行高与样式而不重建

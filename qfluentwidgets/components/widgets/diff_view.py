@@ -31,6 +31,7 @@ from ...common.design_tokens import (
 from ...common.font import getFont
 from ...common.icon import FluentIcon
 from ...common.style_sheet import isDarkTheme
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ._m3_utils import isQtValid
 from .button import TransparentToolButton
 from .label import CaptionLabel, StrongBodyLabel
@@ -445,7 +446,10 @@ class _HunkWidget(QFrame):
             f" border: 1px solid {colorToQss(semanticColor(SemanticColor.FOCUS_RING, widget=self._owner))};"
             f"}}"
         )
-        self.bodyView.setStyleSheet("QTextBrowser#diffHunkBody { background: transparent; border: none; }")
+        self.bodyView.setStyleSheet(
+            "QTextBrowser#diffHunkBody { background: transparent; border: none; }\n"
+            + build_scrollbar_qss(self._owner, scope="QTextBrowser#diffHunkBody")
+        )
         self.bodyView.setHtml(_renderHunkHtml(self._hunk, mode, palette))
         row_count = (
             len(self._hunk.lines)
@@ -807,6 +811,8 @@ class DiffView(QFrame):
         hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))
         focus = colorToQss(semanticColor(SemanticColor.FOCUS_RING, widget=self))
 
+        if self.scrollArea.viewport() is not None:
+            self.scrollArea.viewport().setStyleSheet("background: transparent;")
         self.setStyleSheet(
             f"DiffView {{"
             f" background-color: {bg}; border: 1px solid {border}; border-radius: {radius}px;"
@@ -818,7 +824,9 @@ class DiffView(QFrame):
             f"}}"
             f"DiffView QScrollArea#diffScrollArea, DiffView QWidget#diffContent {{"
             f" background: transparent; border: none;"
-            f"}}"
+            f"}}\n"
+            + build_scrollbar_qss(self, scope="DiffView")
+            + "\n"
             f"DiffView QLabel#diffTitleLabel {{ color: {fg}; background: transparent; }}"
             f"DiffView QLabel#diffCopyStatusLabel {{ color: {ok}; background: transparent; }}"
             f"DiffView QPushButton#diffModeButton {{"

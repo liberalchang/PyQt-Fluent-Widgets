@@ -28,6 +28,7 @@ from ...common.design_tokens import (
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ..widgets._m3_utils import isQtValid
 from ..widgets.ai_cards import (
     CitationView,
@@ -398,7 +399,8 @@ class EditableApprovalCard(QFrame):
         radius = int(designMetric("overlayRadius", self, 8))
         self.setStyleSheet(
             f"EditableApprovalCard {{ background-color: {bg}; border: 1px solid {border}; border-radius: {radius}px; }}"
-            f"EditableApprovalCard QPlainTextEdit {{ background-color: {alt}; color: {fg}; border: 1px solid {border}; border-radius: 4px; }}"
+            f"EditableApprovalCard QPlainTextEdit {{ background-color: {alt}; color: {fg}; border: 1px solid {border}; border-radius: 4px; }}\n"
+            + build_scrollbar_qss(self, scope="EditableApprovalCard QPlainTextEdit")
         )
 
 

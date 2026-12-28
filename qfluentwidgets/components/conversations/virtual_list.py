@@ -27,6 +27,7 @@ from ...common.design_tokens import (
 from ...common.font import getFont
 from ...common.icon import FluentIcon
 from ...common.style_sheet import isDarkTheme
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ..widgets._m3_utils import isQtValid
 from ..widgets.button import PushButton, TransparentToolButton
 from ..widgets.label import CaptionLabel, StrongBodyLabel
@@ -939,5 +940,6 @@ class VirtualMessageList(QWidget):
         self.setStyleSheet(
             f"VirtualMessageList {{ background-color: {base}; border: none; }}"
             f"VirtualMessageList QScrollArea#vmScrollArea,"
-            f"VirtualMessageList QWidget#vmCanvas {{ background: transparent; border: none; }}"
+            f"VirtualMessageList QWidget#vmCanvas {{ background: transparent; border: none; }}\n"
+            + build_scrollbar_qss(self, scope="VirtualMessageList")
         )

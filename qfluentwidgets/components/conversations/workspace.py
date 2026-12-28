@@ -31,6 +31,7 @@ from ...common.design_tokens import (
 )
 from ...common.font import getFont
 from ...common.icon import FluentIcon
+from ...common.theme_qss_adapter import build_scrollbar_qss
 from ..widgets._m3_utils import isQtValid
 from ..widgets.button import PrimaryPushButton, PushButton, TransparentToolButton
 from ..widgets.chat_input import ChatInput, SendShortcutMode
@@ -808,7 +809,8 @@ class ConversationWorkspace(QFrame):
             f" border-bottom: 2px solid {accent}; }}"
             f"QTabWidget#cwDetailsTabs QScrollArea {{ background-color: transparent; border: none; }}"
             f"QTabWidget#cwDetailsTabs QScrollArea > QWidget > QWidget {{ background-color: transparent; }}"
-            f"QTabWidget#cwDetailsTabs QWidget#qt_scrollarea_viewport {{ background-color: transparent; }}"
+            f"QTabWidget#cwDetailsTabs QWidget#qt_scrollarea_viewport {{ background-color: transparent; }}\n"
+            + build_scrollbar_qss(self, scope="ConversationWorkspace")
         )
 
     def dispose(self) -> None:
