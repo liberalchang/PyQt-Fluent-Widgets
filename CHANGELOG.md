@@ -1,5 +1,40 @@
 # 更新日志
 
+## v1.11.3.post3 (2026-12-28)
+
+> 正式发布版本 `1.11.3.post3`（Git Tag: `v1.11.3.post3`，基于 `1.11.3.post2`）。
+>
+> - GitHub Release：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post3
+> - PyPI：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post3/
+> - 窗口模块 PyPI：https://pypi.org/project/PySide6-Frameless-Window-Liber/0.8.2.post1/
+> - Gallery Windows x64 安装包：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post3/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post3_x64.exe
+
+参阅 [Fluent 材质实施与验收](docs/设计文档/Fluent材质实施与验收.md)、[DrawingView 重构验收记录](docs/设计文档/DrawingView重构验收记录.md) 与 [Liber Gallery 使用指南](docs/设计文档/Liber%20Gallery%20使用指南.md)。
+
+### Fluent 窗口材质与控件表面适配
+* **原生窗口材质**：新增 `WindowMaterialController` 统一管理每个顶层窗口的 `solid` / `mica` / `mica_alt` / `acrylic` / `high_contrast` 材质生命周期，支持显式/全局/继承优先级、请求合并与重试、句柄更换和销毁清理；窗口仓库新增 DWM SystemBackdrop（属性 38）与旧版 WCA 回退、回读诊断及状态清理 API（`qframelesswindow_liber.windows.backdrop`）。
+* **材质表面解析**：新增 `material_policy` / `material_surface`（`surface_spec`、`surface_color`、`effects_allowed`、`subscribe_material_surface`），按 `base` / `nav` / `content` / `card` / `input` / `popup` / `data` 角色与 `normal` / `hover` / `pressed` / `focus` / `selected` / `disabled` / `error` 状态解析颜色、边框与透明门控；高对比度模式使用 2px 边框与焦点环。
+* **控件与浮层适配**：批次适配容器、导航、P0/P1 基础控件、菜单/提示/抽屉/弹出层（安全宿主范围亚克力采样与无源回退）及数据/专业模块（表格绘制缓存）；主题切换后经 `themeChangedFinished` 重新分发表面刷新。
+* **Gallery 与主题设计器**：新增窗口材质验收页与主题设计器材质桥接；修复云母模式悬停提示黑框、非全屏滚动条与控件重叠、暗色主题滚动条/弹层/高对比度样式，左侧导航栏与底部状态栏改为材质表面并随 `fluentMaterial` 动态刷新。
+* **配置**：新增 `windowMaterial` 配置项，旧 `windowEffect` 配置自动镜像迁移。
+
+### DrawingView 二维绘图工作台
+* 重构 `DrawingView` 为 Fluent `DrawingViewWorkbench`：功能区域工具（`Z`，矩形/多边形与 5 种预设）、空白画布从零绘制与按需加载示例底图、路径自动建站（单步原子撤销、约束校验与冲突双选项）、路径正向/反向/双向方向（属性面板、对象列表、叠加层箭头与 SVG `marker-start`/`marker-end`）、对象重命名与相机实时同步（滚轮缩放/平移后标尺、点阵、覆盖层立即对齐）。
+* 性能：批量删除、多选改色、图层显隐、覆盖层点阵缓存与区域计数修复，消除 O(n²) 删除/样式更新与无效覆盖层重绘；`InteractiveDrawingWidget` 新增 `show_coord_label` / `setCoordLabelVisible()` / `isCoordLabelVisible()`、`setPathDirection()` / `getPathDirection()`，工作台默认隐藏旧浮动坐标标签消除右下角缩放条重叠。
+
+### 其他修复与增强
+* Vispy：`MeshVisual` 过滤切换重建、线框/实体模式与法线光照、`ColorBar` 叠加层，注册 PCD 分块读取器与 M10 加载跟踪。
+* M14/M16：新增 `ResponsiveWorkspace` 响应式工作区；修复 M14/M15/M16 演示与会话工作区暗色主题适配。
+* 原生标题栏同步跳过隐藏子对话框，避免无效句柄调用。
+
+### 文档站与工程化
+* GitHub Pages 文档站补齐 43 个官方开源控件（9 个从指南迁入正式页 + 34 个缺失控件，`ComboBoxMenu` 备注原站 `ComboMenu` 差异），新增 6 个独立指南页（图标、主题与样式、QConfig 配置、Qt Designer 提升控件、国际化与翻译、常见问题 FAQ）与 PRO 覆盖对照表，共生成 54 个静态页。
+* 新增 Fluent 材质、Gallery 材质界面与绘图工作流回归测试；公开 API 保持 619 项，双仓依赖校验与全量测试通过。
+
+### 依赖与兼容性
+* 控件库依赖切换为独立维护的 `PySide6-Frameless-Window-Liber==0.8.2.post1`（Python 导入名 `qframelesswindow_liber`），窗口包首次发布至 PyPI；`1.11.3.post3` 通过 PyPI 安装时会自动解析配套窗口包。
+* 顶层公开导出保持 619 项不变；基础控件仍不依赖 NumPy / Vispy。
+
 ## v1.11.3.post2 (2026-12-26)
 
 > 正式发布版本 `1.11.3.post2`（Git Tag: `v1.11.3.post2`，基于上游 `v1.11.3` 与 `1.11.3.post1`）。

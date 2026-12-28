@@ -20,7 +20,7 @@ pip install -r requirements.txt
 | `setup.py` | `name=`（固定为 `PySide6-Fluent-Widgets-Liber`） |
 | `qfluentwidgets/_version.py` | `__version__`（单一版本源，`setup.py` 与包入口共用） |
 
-当前约定示例：`1.11.3.post2`（符合 PEP 440 且可发布至 PyPI；表示基于官方 `1.11.3` 的二次开发修订）。
+当前约定示例：`1.11.3.post3`（符合 PEP 440 且可发布至 PyPI；表示基于官方 `1.11.3` 的二次开发修订）。本包依赖配套窗口包 `PySide6-Frameless-Window-Liber==0.8.2.post1`，发布或离线安装时请一并准备两个发行包。
 
 > 注意：PyPI 不接受 `1.11.3-liber.1`（非标准）或 `1.11.3+liber.1`（local version）。
 
