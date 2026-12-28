@@ -44,6 +44,12 @@ from qfluentwidgets import (
 )
 
 from .previews import _wrap_card, build_dependency_fallback, create_preview_widget
+from .extended_items import extensions
+
+_EXTENSIONS = {
+    (entry, spec["targetKey"]): (spec["displayName"], spec["summary"])
+    for entry, spec in extensions()
+}
 
 
 def _attach_windows_cleanup(outer: QWidget, windows: List[QWidget]) -> None:
@@ -1093,7 +1099,7 @@ _SPLIT_FACTORIES: Dict[Tuple[str, str], Callable[[Optional[QWidget]], QWidget]] 
 
 
 def has_custom_target(entry_id: str, target_key: str) -> bool:
-    if (entry_id, target_key) in _SPLIT_FACTORIES:
+    if (entry_id, target_key) in _SPLIT_FACTORIES or (entry_id, target_key) in _EXTENSIONS:
         return True
     from ._custom_m14_m16_targets import M14_M16_FACTORIES
     from ._custom_vispy_targets import VISPY_TARGET_FACTORIES
@@ -1109,6 +1115,10 @@ def create_target(item: Dict[str, Any], parent: Optional[QWidget] = None) -> QWi
 
     if not target_key:
         return create_preview_widget(factory_key, parent)
+
+    if (entry_id, target_key) in _EXTENSIONS:
+        from .extended_targets import create_extension
+        return create_extension(*_EXTENSIONS[entry_id, target_key], parent)
 
     factory = _SPLIT_FACTORIES.get((entry_id, target_key))
     if factory is None:

@@ -67,6 +67,9 @@ jobs:
           python -m pip install --upgrade pip build setuptools wheel
           python -m pip install ".[full]"
 
+      - name: Exercise extended controls and Gallery previews
+        run: python -B -m unittest discover -s tests -p "test_controls_*.py" -v
+
       - name: Run M1-M17 milestone tests serially in isolated processes
         shell: python
         run: |

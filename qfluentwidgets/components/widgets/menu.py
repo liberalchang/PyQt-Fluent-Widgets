@@ -273,7 +273,11 @@ class RoundMenu(QMenu):
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setMouseTracking(True)
 
-        self.setStyle(QStyleFactory.create("fusion"))
+        # QWidget.setStyle does not take ownership. Keep the style alive across
+        # Python collection and Qt's deferred deletion of popup menus.
+        style = QStyleFactory.create("fusion")
+        style.setParent(self)
+        self.setStyle(style)
 
         self.timer.setSingleShot(True)
         self.timer.setInterval(400)

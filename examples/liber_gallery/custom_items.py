@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
+from .extended_items import extensions
+
 
 SPECS: Dict[str, List[Dict[str, Any]]] = {
     # ---------------- 输入：enhanced-inputs (enhanced) ----------------
@@ -1454,3 +1456,6 @@ bubble.addText("ChatBubble 气泡组件示例")
         },
     ],
 }
+
+for _entry, _spec in extensions():
+    SPECS[_entry].append(_spec)

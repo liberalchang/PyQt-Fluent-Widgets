@@ -415,8 +415,8 @@ class TestGalleryMaterialChrome(unittest.TestCase):
         ctrl = win.materialController()
         self.assertIsNotNone(ctrl)
         try:
-            # Verify catalog counts remain untouched (53 entryId / 182 itemId)
-            self.assertEqual(len(ITEMS), 182)
+            # Preserve the original parents and register all extended controls.
+            self.assertEqual(len(ITEMS), 182 + 112)
             self.assertEqual(len({str(it["entryId"]) for it in ITEMS}), 53)
 
             # Show active filter bar so it participates in pixel checks
