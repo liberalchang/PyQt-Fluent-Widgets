@@ -7,11 +7,11 @@
       "symbol": "image_utils"
     }
   ],
-  "packageVersion": "1.11.3.post2",
+  "packageVersion": "1.11.3.post3",
   "schemaVersion": 1,
   "summary": {
     "baseExportsCount": 564,
-    "componentsAllCount": 474,
+    "componentsAllCount": 475,
     "stabilityCounts": {
       "compat_alias": 120,
       "legacy_review": 12,
@@ -19,7 +19,7 @@
     },
     "topLevelAllCount": 619,
     "vispyExportsCount": 53,
-    "vispyPackageAllCount": 53
+    "vispyPackageAllCount": 54
   },
   "topLevel": {
     "ALERT": {
@@ -1054,7 +1054,7 @@
       "module": "qfluentwidgets.components.vispy.drawing_view",
       "name": "DrawingView",
       "optional": "numpy",
-      "signature": "(self, parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0)",
+      "signature": "(self, parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults: bool = False)",
       "stability": "public"
     },
     "DrillInTransitionStackedWidget": {
@@ -1783,7 +1783,7 @@
       "module": "qfluentwidgets.components.vispy.drawing.drawing_widget",
       "name": "InteractiveDrawingWidget",
       "optional": "numpy",
-      "signature": "(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)",
+      "signature": "(self, parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label: bool = True)",
       "stability": "public"
     },
     "LabelLineEdit": {
@@ -2107,7 +2107,7 @@
       "module": "qfluentwidgets.components.vispy.vispy_visuals",
       "name": "MeshEntry",
       "optional": "numpy",
-      "signature": "(self, parent_view, visual_id: str, vertices: numpy.ndarray, faces: numpy.ndarray, color: Union[str, tuple] = 'white', shading: str = 'smooth', vertex_colors: Optional[numpy.ndarray] = None, texture: Optional[numpy.ndarray] = None, texcoords: Optional[numpy.ndarray] = None, translucent: bool = False, render_order: int = 0, transform: Optional[numpy.ndarray] = None)",
+      "signature": "(self, parent_view, visual_id: str, vertices: numpy.ndarray, faces: numpy.ndarray, color: Union[str, tuple] = 'white', shading: str = 'smooth', vertex_colors: Optional[numpy.ndarray] = None, texture: Optional[numpy.ndarray] = None, texcoords: Optional[numpy.ndarray] = None, translucent: bool = False, render_order: int = 0, transform: Optional[numpy.ndarray] = None, render_mode: str = 'solid', wireframe_color: Union[str, tuple] = (0.12, 0.14, 0.18, 1.0), wireframe_width: float = 1.0, lighting_enabled: bool = False, light_dir: tuple = (10.0, 5.0, -5.0))",
       "stability": "public"
     },
     "MessageBox": {
@@ -2836,7 +2836,7 @@
       "module": "qfluentwidgets.components.vispy.scene_view",
       "name": "SceneLayerInfo",
       "optional": "numpy",
-      "signature": "(self, layer_id: str, name: str, source: str, asset_format: Optional[qfluentwidgets.components.vispy.assets.models.AssetFormat], visual_ids: List[str], visible: bool, status: qfluentwidgets.components.vispy.scene_view.LayerStatus, warnings: List[str] = <factory>, error: Optional[str] = None, source_up: str = 'unknown', target_up: str = 'z_up', axis_converted: bool = False, transform: qfluentwidgets.components.vispy.assets.models.LayerTransform = <factory>, color_mode: qfluentwidgets.components.vispy.assets.models.ColorMode = <ColorMode.ORIGINAL: 'original'>, solid_color: Tuple[float, float, float, float] = (0.2, 0.6, 0.95, 1.0), point_size: float = 3.0, local_bounds: Optional[numpy.ndarray] = None, world_bounds: Optional[numpy.ndarray] = None, available_color_modes: List[qfluentwidgets.components.vispy.assets.models.ColorMode] = <factory>, metadata: Dict[str, Any] = <factory>, is_degraded: bool = False, render_backend: str = 'fallback') -> None",
+      "signature": "(self, layer_id: str, name: str, source: str, asset_format: Optional[qfluentwidgets.components.vispy.assets.models.AssetFormat], visual_ids: List[str], visible: bool, status: qfluentwidgets.components.vispy.scene_view.LayerStatus, warnings: List[str] = <factory>, error: Optional[str] = None, source_up: str = 'unknown', target_up: str = 'z_up', axis_converted: bool = False, transform: qfluentwidgets.components.vispy.assets.models.LayerTransform = <factory>, color_mode: qfluentwidgets.components.vispy.assets.models.ColorMode = <ColorMode.ORIGINAL: 'original'>, solid_color: Tuple[float, float, float, float] = (0.2, 0.6, 0.95, 1.0), point_size: float = 3.0, local_bounds: Optional[numpy.ndarray] = None, world_bounds: Optional[numpy.ndarray] = None, available_color_modes: List[qfluentwidgets.components.vispy.assets.models.ColorMode] = <factory>, metadata: Dict[str, Any] = <factory>, is_degraded: bool = False, render_backend: str = 'fallback', render_mode: str = 'solid', lighting_enabled: bool = False, shading_mode: str = 'smooth') -> None",
       "stability": "public"
     },
     "ScenePropertyBinder": {
@@ -3871,7 +3871,7 @@
       "module": "qfluentwidgets.components.vispy.vispy_canvas",
       "name": "VispyCanvas2D",
       "optional": "numpy",
-      "signature": "(self, grid_size: float = 100.0, grid_spacing: float = 10.0)",
+      "signature": "(self, grid_size: float = 100.0, grid_spacing: float = 10.0, keys='interactive')",
       "stability": "public"
     },
     "VispyCanvas3D": {
