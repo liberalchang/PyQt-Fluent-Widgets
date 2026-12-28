@@ -6,7 +6,16 @@ from PySide6.QtWidgets import QLineEdit, QListWidgetItem, QListWidget
 from ..widgets.menu  import (RoundMenu, MenuAnimationType, MenuAnimationManager, MenuActionListWidget,
                              IndicatorMenuItemDelegate, LineEditMenu, MenuIndicatorType, CheckableMenu)
 from ..widgets.line_edit import CompleterMenu, LineEdit
-from ..widgets.acrylic_label import AcrylicBrush
+from ..widgets.acrylic_label import (
+    AcrylicBrush,
+    _is_high_contrast_mode,
+    _is_qt_valid,
+    _popup_border_color,
+    _popup_effects_allowed,
+    _popup_surface_color,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 from ...common.style_sheet import isDarkTheme
 
 
@@ -22,11 +31,16 @@ class AcrylicMenuActionListWidget(MenuActionListWidget):
         super().addItem(self.createPlaceholderItem(self._bottomMargin()))
 
     def _updateAcrylicColor(self):
-        if isDarkTheme():
-            tintColor = QColor(32, 32, 32, 200)
+        base = _popup_surface_color(self, "popup")
+        if not _popup_effects_allowed(self):
+            tintColor = QColor(base)
+            tintColor.setAlpha(255)
+            luminosityColor = QColor(0, 0, 0, 0)
+        elif isDarkTheme():
+            tintColor = QColor(base.red(), base.green(), base.blue(), 200)
             luminosityColor = QColor(0, 0, 0, 0)
         else:
-            tintColor = QColor(255, 255, 255, 160)
+            tintColor = QColor(base.red(), base.green(), base.blue(), 160)
             luminosityColor = QColor(255, 255, 255, 50)
 
         self.acrylicBrush.tintColor = tintColor
@@ -70,9 +84,17 @@ class AcrylicMenuActionListWidget(MenuActionListWidget):
         painter.setRenderHints(QPainter.Antialiasing |
                                QPainter.SmoothPixmapTransform)
 
-        self.acrylicBrush.clipPath = self.clipPath()
+        path = self.clipPath()
+        self.acrylicBrush.clipPath = path
         self._updateAcrylicColor()
-        self.acrylicBrush.paint()
+        self.acrylicBrush.paint(painter)
+
+        if _is_high_contrast_mode(self) or not _popup_effects_allowed(self):
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(_popup_border_color(self))
+            painter.drawPath(path)
+
+        painter.end()
 
         super().paintEvent(e)
 
@@ -81,6 +103,9 @@ class AcrylicMenuBase:
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+    def _resolveAcrylicHost(self):
+        return _resolve_host_window(self)
 
     def setUpMenu(self, view):
         self.hBoxLayout.removeWidget(self.view)
@@ -95,9 +120,22 @@ class AcrylicMenuBase:
         self.view.itemEntered.connect(self._onItemEntered)
 
     def exec(self, pos, ani=True, aniType=MenuAnimationType.DROP_DOWN):
+        host = self._resolveAcrylicHost()
+        _sync_popup_material_property(self, host=host)
+        self.view.acrylicBrush.setHostWidget(host)
         p = MenuAnimationManager.make(self, aniType)._endPosition(pos)
-        self.view.acrylicBrush.grabImage(QRect(p, self.layout().sizeHint()))
+        self.view.acrylicBrush.grabImage(QRect(p, self.layout().sizeHint()), host=host)
         super().exec(pos, ani, aniType)
+
+    def hideEvent(self, e):
+        if _is_qt_valid(getattr(self, "view", None)) and hasattr(self.view, "acrylicBrush"):
+            self.view.acrylicBrush.cancelPendingBlur()
+        super().hideEvent(e)
+
+    def closeEvent(self, e):
+        if _is_qt_valid(getattr(self, "view", None)) and hasattr(self.view, "acrylicBrush"):
+            self.view.acrylicBrush.cancelPendingBlur()
+        super().closeEvent(e)
 
 
 class AcrylicMenu(AcrylicMenuBase, RoundMenu):
@@ -192,7 +230,10 @@ class AcrylicSystemTrayMenu(AcrylicMenu):
     def showEvent(self, e):
         super().showEvent(e)
         self.adjustPosition()
-        self.view.acrylicBrush.grabImage(QRect(self.pos(), self.layout().sizeHint()))
+        host = self._resolveAcrylicHost()
+        _sync_popup_material_property(self, host=host)
+        self.view.acrylicBrush.setHostWidget(host)
+        self.view.acrylicBrush.grabImage(QRect(self.pos(), self.layout().sizeHint()), host=host)
 
 
 class AcrylicCheckableSystemTrayMenu(AcrylicCheckableMenu):
@@ -201,3 +242,7 @@ class AcrylicCheckableSystemTrayMenu(AcrylicCheckableMenu):
     def showEvent(self, e):
         super().showEvent(e)
         self.adjustPosition()
+        host = self._resolveAcrylicHost()
+        _sync_popup_material_property(self, host=host)
+        self.view.acrylicBrush.setHostWidget(host)
+        self.view.acrylicBrush.grabImage(QRect(self.pos(), self.layout().sizeHint()), host=host)

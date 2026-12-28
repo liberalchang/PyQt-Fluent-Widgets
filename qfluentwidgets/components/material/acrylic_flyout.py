@@ -5,6 +5,11 @@ from PySide6.QtGui import QPixmap, QPainter, QPainterPath, QIcon, QImage
 from PySide6.QtWidgets import QWidget
 
 from ...common.icon import FluentIconBase
+from ..widgets.acrylic_label import (
+    _is_qt_valid,
+    _resolve_host_window,
+    _sync_popup_material_property,
+)
 from ..widgets.flyout import FlyoutAnimationType, FlyoutViewBase, FlyoutView, Flyout, FlyoutAnimationManager
 from .acrylic_widget import AcrylicWidget
 
@@ -27,6 +32,7 @@ class AcrylicFlyoutViewBase(AcrylicWidget, FlyoutViewBase):
         painter.setPen(self.borderColor())
         rect = QRectF(self.rect()).adjusted(1, 1, -1, -1)
         painter.drawRoundedRect(rect, 8, 8)
+        painter.end()
 
 
 class AcrylicFlyoutView(AcrylicWidget, FlyoutView):
@@ -47,6 +53,7 @@ class AcrylicFlyoutView(AcrylicWidget, FlyoutView):
         painter.setPen(self.borderColor())
         rect = self.rect().adjusted(1, 1, -1, -1)
         painter.drawRoundedRect(rect, 8, 8)
+        painter.end()
 
 
 class AcrylicFlyout(Flyout):
@@ -95,10 +102,18 @@ class AcrylicFlyout(Flyout):
     def exec(self, pos: QPoint, aniType=FlyoutAnimationType.PULL_UP):
         """ show calendar view """
         self.aniManager = FlyoutAnimationManager.make(aniType, self)
+        host = _resolve_host_window(self)
+        _sync_popup_material_property(self, host=host)
 
         if isinstance(self.view, AcrylicWidget):
+            self.view.acrylicBrush.setHostWidget(host)
             pos = self.aniManager._adjustPosition(pos)
-            self.view.acrylicBrush.grabImage(QRect(pos, self.layout().sizeHint()))
+            self.view.acrylicBrush.grabImage(QRect(pos, self.layout().sizeHint()), host=host)
 
         self.show()
         self.aniManager.exec(pos)
+
+    def closeEvent(self, e):
+        if _is_qt_valid(getattr(self, "view", None)) and isinstance(self.view, AcrylicWidget):
+            self.view.acrylicBrush.cancelPendingBlur()
+        super().closeEvent(e)
