@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="抽屉窗口 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="提供带半透明遮罩与平滑滑动动画的四方向抽屉容器，适合属性检查器、筛选面板与临时详情页。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"抽屉窗口 | PySide6-Fluent-Widgets-Liber 文档","description":"提供带半透明遮罩与平滑滑动动画的四方向抽屉容器，适合属性检查器、筛选面板与临时详情页。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/drawer-window.html","inLanguage":"zh-CN","dateModified":"2026-12-26","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"抽屉窗口 | PySide6-Fluent-Widgets-Liber 文档","description":"提供带半透明遮罩与平滑滑动动画的四方向抽屉容器，适合属性检查器、筛选面板与临时详情页。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/drawer-window.html","inLanguage":"zh-CN","dateModified":"2026-12-28","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -128,6 +128,7 @@
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DrawerWindow, Drawer, BodyLabel</code></td></tr><tr><th>构造签名</th><td><code>DrawerWindow(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>set_central_widget(widget)</code>、<code>show_drawer(direction: str, size: int=300, title: str=None)</code>、<code>hide_all_drawers()</code>；内容添加至 <code>window.&lt;dir&gt;_drawer.content_layout</code></td></tr></tbody></table></div>
+<ul><li>参数顺序：<code>show_drawer(direction, size=300, title=None)</code> 中 <code>size</code> 在 <code>title</code> 之前，建议显式使用关键字参数。</li></ul>
 <pre class="seo-code"><code>import sys
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 from qfluentwidgets import DrawerWindow, BodyLabel

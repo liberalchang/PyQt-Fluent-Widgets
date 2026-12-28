@@ -15,7 +15,7 @@ const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/rel
 const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post2_x64.exe';
 const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post2/${GALLERY_INSTALLER_NAME}`;
 const CURRENT_VERSION = '1.11.3.post2';
-const LASTMOD = '2026-12-26';
+const LASTMOD = '2026-12-28';
 
 function loadDocsData() {
   const sandbox = { window: {} };
@@ -96,6 +96,9 @@ function renderWidget(w) {
     if (rows.length) {
       parts.push(`<div class="table-wrap"><table class="seo-api-table"><tbody>${rows.join('')}</tbody></table></div>`);
     }
+  }
+  if (Array.isArray(w.notes) && w.notes.length) {
+    parts.push(`<ul>${w.notes.map(n => `<li>${inlineMd(n)}</li>`).join('')}</ul>`);
   }
   if (w.code) {
     parts.push(`<pre class="seo-code"><code>${esc(w.code)}</code></pre>`);

@@ -534,10 +534,10 @@ dd_palette = DropDownColorPalette(FluentIcon.PALETTE)`
     category: '图表与绘图',
     topGroup: 'custom',
     module: 'qfluentwidgets.components.vispy',
-    importHint: 'from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget',
+    importHint: 'from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget\nfrom qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench',
     origin: 'custom',
     extraDep: '需安装 [full]',
-    lead: '基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架。注意下列添加方法不接收首位字符串 ID，而是自动生成并返回 `visual_id` / `primitive_id`。',
+    lead: '基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架，内置原生 Fluent 风格的 `DrawingViewWorkbench` 二维绘图工作台（支持功能区域工具 `Z`、空白画布从零绘制、路径自动建站与约束校验、正/反/双向路径方向、实时相机同步与 SVG 导出）。注意基础添加方法不接收首位字符串 ID，而是自动生成并返回 `visual_id` / `primitive_id`。',
     widgets: [
       {
         id: 'VispyWidget2D',
@@ -593,25 +593,98 @@ if VISPY_AVAILABLE:
         origin: 'custom',
         extraDep: '需 [full]',
         images: [{ src: 'assets/vispy-drawing.png', alt: 'InteractiveDrawingWidget 交互式绘图画布实拍', caption: 'InteractiveDrawingWidget 图元绘制与编辑' }],
-        summary: '`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算与几何图元编辑）；`DrawingView` 在其外层封装了属性配置面板。',
+        summary: '`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；`DrawingView` 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 `legacy_defaults=True` 可恢复旧版默认平移）。底层 `canvas` 监听 `camera.transform.changed` 并发射 `cameraChanged()` 以驱动叠加层即时同步。',
         api: {
-          importPath: 'from qfluentwidgets import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager',
-          signature: 'InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0)',
-          methods: '`addLine`、`addBezierCurve`、`addArc`、`addCircle(center, radius, style=None) -> str`、`addRectangle(pos, size, style=None) -> str`、`addPolygon`、`addMarkers`、`addImage`、`removePrimitive`、`updatePrimitive`、`clearAll`',
-          signals: '`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`'
+          importPath: 'from qfluentwidgets import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom qfluentwidgets.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction',
+          signature: 'DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)',
+          methods: '`addLine(points, style=None)`、`addBezierCurve(control_points, degree=2, style=None)`、`addArc(center, radius, start_angle, end_angle, style=None)`、`addCircle(center, radius, style=None)`、`addRectangle(pos, size, style=None)`、`addPolygon(vertices, style=None)`、`addMarkers(positions, sizes=None, symbol="o", style=None)`、`addImage(data, ...)`、`addStation(x, y, name="", ...)`、`addPath(start_station_id, end_station_id, direction="forward", ...)`、`setPathDirection(path_id, direction)`、`getPathDirection(path_id)`、`setCoordLabelVisible(visible)`、`isCoordLabelVisible()`、`createRectangleWithSize(pos, width_text, height_text, ...)`、`saveDocumentSnapshot()`、`loadDocumentSnapshot(snapshot)`、`setBasemapCalibration(calibration)`、`setSnapEnabled(enabled)`、`setOrthoEnabled(enabled)`、`removePrimitive(primitive_id)`、`updatePrimitive(primitive_id, **kwargs)`、`clearAll()`、`shutdown()`',
+          signals: '`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`、`changeSetCommitted(object)`、`constraintConflict(object)`、`deleteBlocked(object)`（底层 `canvas` 另发射 `mouseMoved` 与 `cameraChanged`）'
         },
         codeKind: 'snippet',
         code: `from qfluentwidgets import InteractiveDrawingWidget, VISPY_AVAILABLE
+from qfluentwidgets.components.vispy.drawing import (
+    PATH_DIRECTION_BIDIRECTIONAL,
+    PATH_DIRECTION_LABELS,
+)
 
 if VISPY_AVAILABLE:
     canvas = InteractiveDrawingWidget(
         scale_factor=1.0,
         origin_offset=(0.0, 0.0),
         grid_size=100.0,
-        grid_spacing=10.0
+        grid_spacing=10.0,
+        show_coord_label=False,
     )
-    circle_id = canvas.addCircle(center=(0, 0), radius=15)
-    canvas.primitiveMoved.connect(lambda ids, dx, dy: print("moved:", ids, dx, dy))`
+    canvas.addRectangle((0.0, 0.0), (12.0, 8.0))
+    s1 = canvas.addStation(2.0, 4.0, name="S1")
+    s2 = canvas.addStation(8.0, 4.0, name="S2")
+    p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL)
+    direction = canvas.getPathDirection(p1)
+    print("path direction:", PATH_DIRECTION_LABELS[direction])
+    canvas.constraintConflict.connect(lambda info: print("conflict:", info))`
+      },
+      {
+        id: 'DrawingViewWorkbench',
+        name: 'DrawingViewWorkbench',
+        aliases: ['DrawingView 工作台', '一号仓库布局工作台'],
+        origin: 'custom',
+        extraDep: '非顶层导出 / 需 [full]',
+        images: [{ src: 'assets/liber/drawing-view-workbench.png', alt: 'DrawingViewWorkbench 默认仓库示例场景浅色主题实拍', caption: 'DrawingViewWorkbench（默认示例场景）：左侧 11 工具导轨、实时标尺、箭头路径、右侧属性/图层/对象面板与无遮挡缩放条' }],
+        summary: '基于 `InteractiveDrawingWidget` 与被动 `QPainter` 叠加层的原生 Fluent 2D 绘图工作台（Gallery 路由：`vispy-2d-3d-drawing/drawing-view-workbench`）。默认加载一号仓库示例场景并选中 `zone_a`；左侧工具栏包含选择(`V`)、平移(`H`)、功能区域(`Z`)、站点(`S`)、路径(`A`)、矩形(`R`)、多边形(`G`)、折线(`L`)、椭圆(`O`)、曲线(`B`)、点(`P`)，视口较矮时提供 `↓ 更多工具` 滚动提示。',
+        notes: [
+          '功能区域工具（`Z`）：画布上方上下文栏可切换矩形/多边形与 5 种预设（`zone` 功能区 / `staging` 备货区 / `slot` 库位 / `review` 复核区 / `charge` 充电区），写入 `zones` 图层并赋予递增语义名称、配色与 `userData={"role": "zone", "zoneType": ...}`，一步撤销；矩形模式支持精确宽高创建。',
+          '路径工具（`A`）：点击已有站点自动吸附；点击空白处或使用定长/定角输入时自动建站（如 `S1`/`S2`）并与路径、关系作为单步原子事务提交（一次 Ctrl+Z 同步清理，`Esc` 中途取消零残留，受 `stations`/`paths` 锁定或隐藏保护）。定长+定角与已有站点不符时触发 `STATION_LENGTH_CONFLICT` 双选项且未解决前零提交；仅定长沿点击方向截取，仅定角投影至射线。',
+          '对象重命名与路径方向：属性面板「名称」支持重命名；单选路径时显示「方向」下拉框（正向 `forward` / 反向 `reverse` / 双向 `bidirectional`），同步对象列表后缀、叠加层箭头（反向指向起点、双向双箭头）与 SVG 导出（`marker-start` / `marker-end`），一步撤销且锁定图层自动禁用。',
+          '相机同步与防遮挡：监听 Vispy `camera.transform.changed` -> `cameraChanged` 即时同步叠加层、点阵缓存、缩放百分比与底部 X/Y 读数（空闲悬停跳过全量叠加层重绘）；默认隐藏画布旧浮动 `coordLabel`（`show_coord_label=False`），提示条避让右下角缩放条。'
+        ],
+        api: {
+          importPath: 'from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench',
+          signature: 'DrawingViewWorkbench(parent=None, *, blank=False)',
+          methods: '`set_tool(tool)`、`current_tool()`、`set_zone_shape(shape)`、`set_zone_preset(preset_key)`、`new_blank_scene()`、`is_blank_scene()`、`load_demo_basemap_only()`、`reset_demo_scene()`、`select_layer(layer_id)`、`toggle_layer_visible(layer_id)`、`toggle_layer_locked(layer_id)`、`delete_selected(cascade=False)`、`clear_selection()`、`fit_view()`、`export_svg_string()`、`export_svg_to_file(path)`、`undo()`、`redo()`、`refresh_ui()`、`show_toast(message)`、`shutdown()`',
+          signals: '无自定义信号（内部 `drawingWidget` 发射 `primitiveAdded` / `primitiveRemoved` / `selectionChanged` / `interactionModeChanged` / `primitiveMoved` / `changeSetCommitted` / `constraintConflict` / `deleteBlocked`；底层 `canvas` 发射 `mouseMoved` / `cameraChanged`）'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+from qfluentwidgets import VISPY_AVAILABLE
+
+if VISPY_AVAILABLE:
+    wb = DrawingViewWorkbench()  # 默认加载一号仓库示例场景
+    wb.set_tool("zone")
+    wb.set_zone_shape("rect")       # "rect" | "polygon"
+    wb.set_zone_preset("staging")   # "zone" | "staging" | "slot" | "review" | "charge"
+    svg_text = wb.export_svg_string()
+    print("SVG length:", len(svg_text))`
+      },
+      {
+        id: 'DrawingViewWorkbenchBlank',
+        name: 'DrawingViewWorkbench (空白画布)',
+        aliases: ['空白画布', '从零绘制', 'DrawingView 空白画布'],
+        origin: 'custom',
+        extraDep: '非顶层导出 / 需 [full]',
+        images: [{ src: 'assets/liber/drawing-view-workbench-blank.png', alt: 'DrawingViewWorkbench 空白画布浅色主题实拍', caption: 'DrawingViewWorkbench(blank=True)：保留四语义空图层、引导文案与图层栏「示例底图」按需载入入口' }],
+        summary: '以 `blank=True` 启动（或点击顶栏「空白」按钮 / 调用 `new_blank_scene()`），清空全部示例对象、关系、底图配准与撤销历史，保留 `stations`、`paths`、`zones`、`basemap` 四个语义图层且 SVG/叠加层无示例底图残留，适合从零绘制仓库或平面布局（Gallery 路由：`vispy-2d-3d-drawing/drawing-view-workbench-blank`）。',
+        notes: [
+          '从零绘制流程：使用左侧 `Z`（功能区域，支持矩形/多边形与 5 种预设）、`S`（站点）、`A`（路径，空白处自动建站与原子撤销/约束校验）及基础图形工具即可直接创建业务对象。',
+          '按需加载底图：点击图层面板标题栏「示例底图」或调用 `load_demo_basemap_only()`，仅向 `basemap` 层载入仓库底图而不影响已有区域/站点/路径；调用 `reset_demo_scene()` 可恢复完整示例场景。'
+        ],
+        api: {
+          importPath: 'from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench',
+          signature: 'DrawingViewWorkbench(parent=None, *, blank=True)',
+          methods: '`new_blank_scene()`、`is_blank_scene()`、`load_demo_basemap_only()`、`reset_demo_scene()`、`set_tool(tool)`、`set_zone_shape(shape)`、`set_zone_preset(preset_key)`、`export_svg_string()`、`undo()`、`redo()`、`fit_view()`、`shutdown()`',
+          signals: '无自定义信号（内部 `drawingWidget` 与 `canvas` 信号同上）'
+        },
+        codeKind: 'snippet',
+        code: `from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+from qfluentwidgets import VISPY_AVAILABLE
+
+if VISPY_AVAILABLE:
+    wb = DrawingViewWorkbench(blank=True)
+    assert wb.is_blank_scene()
+    wb.set_tool("zone")
+    wb.set_zone_shape("polygon")
+    wb.set_zone_preset("slot")
+    # 需要参考底图时按需载入（不影响已绘制的区域/站点/路径）
+    wb.load_demo_basemap_only()`
       }
     ]
   },
