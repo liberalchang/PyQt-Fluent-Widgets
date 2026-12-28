@@ -1,0 +1,1253 @@
+# coding:utf-8
+"""ComboBox variant controls.
+
+Provides:
+- ``TransparentComboBox``: transparent background combo box following Fluent theme.
+- ``FontComboBox``: system font selector with live font-family preview in button & menu.
+- ``MultiSelectionComboBox``: multi-select combo box with checkboxes and add/remove API.
+- ``TreeComboBox``: single-select dropdown backed by a real hierarchical ``TreeWidget``.
+- ``MultiSelectionTreeComboBox``: multi-select hierarchical ``TreeWidget`` dropdown.
+"""
+import weakref
+from typing import Iterable, List, Optional, Sequence, Set, Union
+
+from PySide6.QtCore import (
+    QEvent,
+    QPoint,
+    QRectF,
+    QSize,
+    Qt,
+    Signal,
+)
+from PySide6.QtGui import (
+    QColor,
+    QFont,
+    QFontDatabase,
+    QIcon,
+    QPainter,
+    QPen,
+)
+from PySide6.QtWidgets import (
+    QFrame,
+    QListWidgetItem,
+    QPushButton,
+    QStyleOptionViewItem,
+    QTreeWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ...common.animation import TranslateYAnimation
+from ...common.font import getFont, setFont
+from ...common.icon import FluentIcon as FIF
+from ...common.icon import FluentIconBase, isDarkTheme
+from ...common.material_surface import (
+    SurfaceRole,
+    control_state_spec,
+    has_user_custom_qss,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+)
+from .acrylic_label import _is_qt_valid
+from .combo_box import ComboBox, ComboBoxMenu, ComboItem
+from .menu import IndicatorMenuItemDelegate, MenuAnimationType
+from .tree_view import TreeWidget
+
+
+class TransparentComboBox(ComboBox):
+    """Combo box with a transparent resting surface and subtle hover/pressed tint."""
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent=parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setObjectName("transparentComboBox")
+        self.setStyleSheet("background: transparent; border: none;")
+
+    def paintEvent(self, e):
+        painter = QPainter(self)
+        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
+
+        is_dark = isDarkTheme()
+        rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
+
+        if is_high_contrast(self) and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=self.hasFocus(),
+                disabled=not self.isEnabled(),
+            )
+            painter.setBrush(spec.background if (self.isHover or self.isPressed) else Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(rect, 5.0, 5.0)
+        elif self.isEnabled() and (self.isHover or self.isPressed):
+            if self.isPressed:
+                bg = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 15)
+            else:
+                bg = QColor(255, 255, 255, 11) if is_dark else QColor(0, 0, 0, 9)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(bg)
+            painter.drawRoundedRect(rect, 5.0, 5.0)
+
+        # Text
+        if not self.isEnabled():
+            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
+        elif self.property("isPlaceholderText"):
+            fg = QColor(255, 255, 255, 138) if is_dark else QColor(0, 0, 0, 138)
+        else:
+            fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
+
+        painter.setFont(self.font())
+        painter.setPen(fg)
+        text_rect = QRectF(11.0, 0.0, max(0.0, self.width() - 36.0), self.height())
+        elided = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, int(text_rect.width()))
+        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
+
+        # Dropdown chevron
+        if not self.isEnabled():
+            painter.setOpacity(0.4)
+        elif self.isPressed:
+            painter.setOpacity(0.65)
+        elif self.isHover:
+            painter.setOpacity(0.85)
+        arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+        FIF.ARROW_DOWN.render(painter, arrow_rect, fill="#ffffff" if is_dark else "#646464")
+
+        if self.hasFocus() and self.isEnabled():
+            painter.setOpacity(1.0)
+            paint_focus_ring(painter, self, 5.0)
+
+
+class _FontMenuItemDelegate(IndicatorMenuItemDelegate):
+    """Menu item delegate that renders each font family name using its own typeface."""
+
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index):
+        family = str(index.data(Qt.ItemDataRole.DisplayRole) or "").strip()
+        opt = QStyleOptionViewItem(option)
+        if family:
+            preview_font = QFont(opt.font)
+            preview_font.setFamily(family)
+            opt.font = preview_font
+        super().paint(painter, opt, index)
+
+
+class FontComboBox(ComboBox):
+    """Combo box listing installed font families with live font-family preview.
+
+    Signals
+    -------
+    currentFontChanged(QFont)
+        Emitted whenever the selected font family changes.
+    """
+
+    currentFontChanged = Signal(QFont)
+
+    def __init__(self, parent: Optional[QWidget] = None, *, populate: bool = True):
+        super().__init__(parent=parent)
+        self._fontFilters = 0
+        self._previewInButton = True
+        self._basePointSizeF = max(1.0, self.font().pointSizeF())
+        self.setMaxVisibleItems(12)
+        self.currentTextChanged.connect(self._onFamilyChanged)
+        if populate:
+            self.reloadFonts()
+
+    def reloadFonts(self, families: Optional[Iterable[str]] = None):
+        """Reload the font family list from ``QFontDatabase`` or a custom iterable."""
+        prev = self.currentText()
+        self.clear()
+        if families is None:
+            names = sorted(set(QFontDatabase.families()), key=lambda s: s.lower())
+        else:
+            names = list(families)
+        for name in names:
+            self.addItem(name, userData=name)
+        if prev and self.findText(prev) >= 0:
+            self.setCurrentText(prev)
+        elif self.count() > 0:
+            self.setCurrentIndex(0)
+
+    def isPreviewInButton(self) -> bool:
+        """Return whether the button text renders using the selected font family."""
+        return self._previewInButton
+
+    def setPreviewInButton(self, enabled: bool):
+        """Enable or disable live font-family preview on the combo box button itself."""
+        self._previewInButton = bool(enabled)
+        self._applyButtonFont()
+        self.update()
+
+    def currentFont(self) -> QFont:
+        """Return a ``QFont`` configured with the currently selected font family."""
+        font = getFont(14)
+        family = self.currentText()
+        if family:
+            font.setFamily(family)
+        return font
+
+    def setCurrentFont(self, font: Union[QFont, str]):
+        """Select the font family matching ``font`` (``QFont`` or family name string)."""
+        family = font.family() if isinstance(font, QFont) else str(font)
+        idx = self.findText(family)
+        if idx >= 0:
+            self.setCurrentIndex(idx)
+            self._applyButtonFont()
+
+    def _applyButtonFont(self):
+        family = self.currentText()
+        font = getFont(14)
+        if self._previewInButton and family:
+            font.setFamily(family)
+        self.setFont(font)
+
+    def _onFamilyChanged(self, family: str):
+        self._applyButtonFont()
+        if family:
+            self.currentFontChanged.emit(self.currentFont())
+
+    def _createComboMenu(self):
+        menu = ComboBoxMenu(self)
+        menu.view.setItemDelegate(_FontMenuItemDelegate())
+        return menu
+
+
+class _MultiSelectMenu(ComboBoxMenu):
+    """Popup menu hosting checkable items for MultiSelectionComboBox."""
+
+    itemToggled = Signal(int, bool)
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent=parent)
+        self.view.itemClicked.connect(self._onRowClicked)
+
+    def _onRowClicked(self, item: QListWidgetItem):
+        if not (item.flags() & Qt.ItemFlag.ItemIsEnabled):
+            return
+        row = self.view.row(item)
+        new_state = (
+            Qt.CheckState.Unchecked
+            if item.checkState() == Qt.CheckState.Checked
+            else Qt.CheckState.Checked
+        )
+        item.setCheckState(new_state)
+        self.itemToggled.emit(row, new_state == Qt.CheckState.Checked)
+
+
+class MultiSelectionComboBox(QPushButton):
+    """Combo box allowing selection of multiple items with checkboxes.
+
+    Signals
+    -------
+    selectedItemsChanged(list)
+        Emitted with the list of currently selected item texts whenever selection changes.
+    selectionChanged()
+        Emitted whenever the selection changes.
+    itemSelectionChanged(int, bool)
+        Emitted with ``(index, isSelected)`` when an individual item changes.
+    """
+
+    selectedItemsChanged = Signal(list)
+    selectionChanged = Signal()
+    itemSelectionChanged = Signal(int, bool)
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent=parent)
+        self.isHover = False
+        self.isPressed = False
+        self.arrowAni = TranslateYAnimation(self)
+        self.items: List[ComboItem] = []
+        self._selectedIndices: Set[int] = set()
+        self._placeholderText = ""
+        self._separator = ", "
+        self._maxVisibleItems = 10
+        self._maxSelection = -1
+        self._dropMenu: Optional[_MultiSelectMenu] = None
+
+        setFont(self)
+        self.setFixedHeight(33)
+        self.setMinimumWidth(140)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.installEventFilter(self)
+        self._updateDisplayText()
+        subscribe_material_surface(self, self.update)
+
+    # ------------------------------------------------------------------
+    # Item management API
+    # ------------------------------------------------------------------
+    def addItem(self, text: str, icon: Union[str, QIcon, FluentIconBase] = None, userData=None, checked: bool = False):
+        """Append an item to the combo box."""
+        self.items.append(ComboItem(text, icon, userData))
+        idx = len(self.items) - 1
+        if checked and (self._maxSelection < 0 or len(self._selectedIndices) < self._maxSelection):
+            self._selectedIndices.add(idx)
+            self.itemSelectionChanged.emit(idx, True)
+            self._emitSelectionChanged()
+        self._updateDisplayText()
+
+    def addItems(self, texts: Iterable[str]):
+        """Append multiple items to the combo box."""
+        for text in texts:
+            self.items.append(ComboItem(text))
+        self._updateDisplayText()
+
+    def insertItem(self, index: int, text: str, icon: Union[str, QIcon, FluentIconBase] = None, userData=None):
+        """Insert an item at ``index`` while keeping existing selections aligned."""
+        index = max(0, min(int(index), len(self.items)))
+        self.items.insert(index, ComboItem(text, icon, userData))
+        self._selectedIndices = {i + 1 if i >= index else i for i in self._selectedIndices}
+        self._updateDisplayText()
+
+    def removeItem(self, index: int):
+        """Remove the item at ``index`` and update selected indices."""
+        if not 0 <= index < len(self.items):
+            return
+        self.items.pop(index)
+        was_selected = index in self._selectedIndices
+        self._selectedIndices = {
+            (i - 1 if i > index else i)
+            for i in self._selectedIndices
+            if i != index
+        }
+        self._updateDisplayText()
+        if was_selected:
+            self._emitSelectionChanged()
+
+    def clear(self):
+        """Remove all items and clear selections."""
+        had_selection = bool(self._selectedIndices)
+        self.items.clear()
+        self._selectedIndices.clear()
+        self._updateDisplayText()
+        if had_selection:
+            self._emitSelectionChanged()
+
+    def count(self) -> int:
+        """Return total number of items."""
+        return len(self.items)
+
+    def itemText(self, index: int) -> str:
+        """Return text of the item at ``index``."""
+        return self.items[index].text if 0 <= index < len(self.items) else ""
+
+    def itemData(self, index: int):
+        """Return user data of the item at ``index``."""
+        return self.items[index].userData if 0 <= index < len(self.items) else None
+
+    def setItemEnabled(self, index: int, enabled: bool):
+        """Enable or disable selection of the item at ``index``."""
+        if 0 <= index < len(self.items):
+            self.items[index].isEnabled = bool(enabled)
+
+    def findText(self, text: str) -> int:
+        """Return first item index matching ``text``, or -1."""
+        for i, item in enumerate(self.items):
+            if item.text == text:
+                return i
+        return -1
+
+    def findData(self, data) -> int:
+        """Return first item index matching ``data``, or -1."""
+        for i, item in enumerate(self.items):
+            if item.userData == data:
+                return i
+        return -1
+
+    # ------------------------------------------------------------------
+    # Selection API
+    # ------------------------------------------------------------------
+    def setPlaceholderText(self, text: str):
+        """Set text displayed when no item is selected."""
+        self._placeholderText = "" if text is None else str(text)
+        self._updateDisplayText()
+
+    def placeholderText(self) -> str:
+        """Return placeholder text."""
+        return self._placeholderText
+
+    def setSeparator(self, separator: str):
+        """Set separator string used to join selected item texts."""
+        self._separator = separator
+        self._updateDisplayText()
+
+    def separator(self) -> str:
+        """Return separator string."""
+        return self._separator
+
+    def setMaxSelection(self, count: int):
+        """Limit the maximum number of selectable items (-1 for unlimited)."""
+        self._maxSelection = int(count)
+        if self._maxSelection >= 0 and len(self._selectedIndices) > self._maxSelection:
+            keep = sorted(self._selectedIndices)[: self._maxSelection]
+            self._selectedIndices = set(keep)
+            self._updateDisplayText()
+            self._emitSelectionChanged()
+
+    def maxSelection(self) -> int:
+        """Return maximum number of selectable items (-1 for unlimited)."""
+        return self._maxSelection
+
+    def setMaxVisibleItems(self, num: int):
+        """Set maximum visible rows in the popup menu."""
+        self._maxVisibleItems = int(num)
+
+    def maxVisibleItems(self) -> int:
+        """Return maximum visible rows in the popup menu."""
+        return self._maxVisibleItems
+
+    def isIndexSelected(self, index: int) -> bool:
+        """Return whether ``index`` is currently selected."""
+        return index in self._selectedIndices
+
+    def setIndexSelected(self, index: int, selected: bool):
+        """Select or deselect the item at ``index``."""
+        if not 0 <= index < len(self.items):
+            return
+        if selected and not self.items[index].isEnabled:
+            return
+        if selected:
+            if index in self._selectedIndices:
+                return
+            if self._maxSelection >= 0 and len(self._selectedIndices) >= self._maxSelection:
+                return
+            self._selectedIndices.add(index)
+        else:
+            if index not in self._selectedIndices:
+                return
+            self._selectedIndices.remove(index)
+
+        self._syncMenuCheckState(index, selected)
+        self._updateDisplayText()
+        self.itemSelectionChanged.emit(index, bool(selected))
+        self._emitSelectionChanged()
+
+    def selectedIndices(self) -> List[int]:
+        """Return sorted list of selected item indices."""
+        return sorted(self._selectedIndices)
+
+    def selectedTexts(self) -> List[str]:
+        """Return texts of all selected items in item order."""
+        return [self.items[i].text for i in sorted(self._selectedIndices)]
+
+    def selectedItems(self) -> List[str]:
+        """Alias for ``selectedTexts()``."""
+        return self.selectedTexts()
+
+    def selectedData(self) -> List:
+        """Return user data values of all selected items in item order."""
+        return [self.items[i].userData for i in sorted(self._selectedIndices)]
+
+    def setSelectedTexts(self, texts: Iterable[str]):
+        """Replace current selection with items whose text appears in ``texts``."""
+        target = set(texts)
+        new_indices: Set[int] = set()
+        for i, item in enumerate(self.items):
+            if item.text in target and item.isEnabled:
+                if self._maxSelection >= 0 and len(new_indices) >= self._maxSelection:
+                    break
+                new_indices.add(i)
+        if new_indices == self._selectedIndices:
+            return
+        self._selectedIndices = new_indices
+        self._syncAllMenuCheckStates()
+        self._updateDisplayText()
+        self._emitSelectionChanged()
+
+    def setSelectedData(self, values: Iterable):
+        """Replace current selection with items whose userData appears in ``values``."""
+        target = list(values)
+        new_indices: Set[int] = set()
+        for i, item in enumerate(self.items):
+            if item.userData in target and item.isEnabled:
+                if self._maxSelection >= 0 and len(new_indices) >= self._maxSelection:
+                    break
+                new_indices.add(i)
+        if new_indices == self._selectedIndices:
+            return
+        self._selectedIndices = new_indices
+        self._syncAllMenuCheckStates()
+        self._updateDisplayText()
+        self._emitSelectionChanged()
+
+    def selectAll(self):
+        """Select all enabled items up to ``maxSelection``."""
+        new_indices: Set[int] = set()
+        for i, item in enumerate(self.items):
+            if not item.isEnabled:
+                continue
+            if self._maxSelection >= 0 and len(new_indices) >= self._maxSelection:
+                break
+            new_indices.add(i)
+        if new_indices == self._selectedIndices:
+            return
+        self._selectedIndices = new_indices
+        self._syncAllMenuCheckStates()
+        self._updateDisplayText()
+        self._emitSelectionChanged()
+
+    def clearSelection(self):
+        """Deselect all items."""
+        if not self._selectedIndices:
+            return
+        self._selectedIndices.clear()
+        self._syncAllMenuCheckStates()
+        self._updateDisplayText()
+        self._emitSelectionChanged()
+
+    def _emitSelectionChanged(self):
+        self.selectedItemsChanged.emit(self.selectedTexts())
+        self.selectionChanged.emit()
+
+    def _updateDisplayText(self):
+        texts = self.selectedTexts()
+        if texts:
+            self.setProperty("isPlaceholderText", False)
+            self.setText(self._separator.join(texts))
+        else:
+            self.setProperty("isPlaceholderText", True)
+            self.setText(self._placeholderText)
+        self.update()
+
+    def _syncMenuCheckState(self, index: int, checked: bool):
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            row_item = self._dropMenu.view.item(index)
+            if row_item is not None:
+                row_item.setCheckState(Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
+
+    def _syncAllMenuCheckStates(self):
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            for i in range(self._dropMenu.view.count()):
+                row_item = self._dropMenu.view.item(i)
+                if row_item is not None:
+                    row_item.setCheckState(
+                        Qt.CheckState.Checked if i in self._selectedIndices else Qt.CheckState.Unchecked
+                    )
+
+    # ------------------------------------------------------------------
+    # Popup menu lifecycle
+    # ------------------------------------------------------------------
+    def showPopup(self):
+        """Show the multi-selection popup menu."""
+        if not self.items or not self.isEnabled():
+            return
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            self._dropMenu.close()
+            self._dropMenu = None
+
+        menu = _MultiSelectMenu(self)
+        for i, item in enumerate(self.items):
+            list_item = QListWidgetItem(item.icon, item.text)
+            flags = Qt.ItemFlag.ItemIsSelectable
+            if item.isEnabled:
+                flags |= Qt.ItemFlag.ItemIsEnabled
+            list_item.setFlags(flags)
+            list_item.setCheckState(
+                Qt.CheckState.Checked if i in self._selectedIndices else Qt.CheckState.Unchecked
+            )
+            list_item.setSizeHint(QSize(0, 33))
+            menu.view.addItem(list_item)
+
+        menu.itemToggled.connect(self._onMenuItemToggled)
+        menu.setMaxVisibleItems(self._maxVisibleItems)
+        if menu.view.width() < self.width():
+            menu.view.setMinimumWidth(self.width())
+        menu.adjustSize()
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+
+        self_ref = weakref.ref(self)
+        menu_ref = weakref.ref(menu)
+
+        def _cleanup(_obj=None):
+            w = self_ref()
+            if w is not None and w._dropMenu is menu_ref():
+                w._dropMenu = None
+
+        menu.destroyed.connect(_cleanup)
+        menu.closedSignal.connect(_cleanup)
+        self._dropMenu = menu
+
+        x = -menu.width() // 2 + menu.layout().contentsMargins().left() + self.width() // 2
+        pd = self.mapToGlobal(QPoint(x, self.height()))
+        menu.view.adjustSize(pd, MenuAnimationType.DROP_DOWN)
+        # PySide can bind a subclass instance's exec to QMenu.exec instead.
+        ComboBoxMenu.exec(menu, pd, aniType=MenuAnimationType.DROP_DOWN)
+
+    def _onMenuItemToggled(self, index: int, checked: bool):
+        if checked and self._maxSelection >= 0 and len(self._selectedIndices) >= self._maxSelection:
+            # Revert checkbox visual state if limit reached
+            self._syncMenuCheckState(index, False)
+            return
+        self.setIndexSelected(index, checked)
+
+    def eventFilter(self, obj, e: QEvent):
+        if obj is self:
+            if e.type() == QEvent.Type.MouseButtonPress:
+                self.isPressed = True
+                self.update()
+            elif e.type() == QEvent.Type.MouseButtonRelease:
+                self.isPressed = False
+                self.update()
+            elif e.type() == QEvent.Type.Enter:
+                self.isHover = True
+                self.update()
+            elif e.type() == QEvent.Type.Leave:
+                self.isHover = False
+                self.update()
+        return super().eventFilter(obj, e)
+
+    def mouseReleaseEvent(self, e):
+        super().mouseReleaseEvent(e)
+        if self.isEnabled() and e.button() == Qt.LeftButton and self.rect().contains(e.pos()):
+            self.showPopup()
+
+    def keyPressEvent(self, e):
+        if self.isEnabled() and e.key() in (Qt.Key.Key_Space, Qt.Key.Key_Down, Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.showPopup()
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def paintEvent(self, e):
+        painter = QPainter(self)
+        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
+        is_dark = isDarkTheme()
+        rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
+
+        if is_high_contrast(self) and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=self.hasFocus(),
+                disabled=not self.isEnabled(),
+            )
+            bg, border, bw = spec.background, spec.border, spec.borderWidth
+        else:
+            bw = 1.0
+            if not self.isEnabled():
+                bg = QColor(255, 255, 255, 11) if is_dark else QColor(249, 249, 249, 100)
+                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 18)
+            elif self.isPressed:
+                bg = QColor(255, 255, 255, 10) if is_dark else QColor(249, 249, 249, 150)
+                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 22)
+            elif self.isHover:
+                bg = QColor(255, 255, 255, 21) if is_dark else QColor(249, 249, 249, 225)
+                border = QColor(255, 255, 255, 26) if is_dark else QColor(0, 0, 0, 26)
+            else:
+                bg = QColor(255, 255, 255, 15) if is_dark else QColor(255, 255, 255, 180)
+                border = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 22)
+
+        painter.setBrush(bg)
+        painter.setPen(QPen(border, bw))
+        painter.drawRoundedRect(rect, 5.0, 5.0)
+
+        if not self.isEnabled():
+            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
+        elif self.property("isPlaceholderText"):
+            fg = QColor(255, 255, 255, 140) if is_dark else QColor(0, 0, 0, 130)
+        else:
+            fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
+
+        painter.setFont(self.font())
+        painter.setPen(fg)
+        text_rect = QRectF(11.0, 0.0, max(0.0, self.width() - 36.0), self.height())
+        elided = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, int(text_rect.width()))
+        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
+
+        if not self.isEnabled():
+            painter.setOpacity(0.4)
+        arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+        FIF.ARROW_DOWN.render(painter, arrow_rect, fill="#ffffff" if is_dark else "#646464")
+
+        if self.hasFocus() and self.isEnabled():
+            painter.setOpacity(1.0)
+            paint_focus_ring(painter, self, 5.0)
+
+
+def _tree_item_path(item: QTreeWidgetItem, separator: str = " / ") -> str:
+    parts: List[str] = []
+    cur: Optional[QTreeWidgetItem] = item
+    while cur is not None:
+        parts.append(cur.text(0))
+        cur = cur.parent()
+    parts.reverse()
+    return separator.join(parts)
+
+
+class _TreePopupFrame(QFrame):
+    """Frameless popup container hosting a TreeWidget for tree combo boxes."""
+
+    def __init__(self, tree: TreeWidget, parent: Optional[QWidget] = None):
+        super().__init__(parent, Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
+        self.tree = tree
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(4, 4, 4, 4)
+        layout.setSpacing(0)
+        layout.addWidget(tree)
+        self.setObjectName("treeComboPopup")
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        is_dark = isDarkTheme()
+        bg = QColor(44, 44, 44) if is_dark else QColor(249, 249, 249)
+        border = QColor(255, 255, 255, 28) if is_dark else QColor(0, 0, 0, 26)
+        painter.setBrush(bg)
+        painter.setPen(QPen(border, 1.0))
+        painter.drawRoundedRect(QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), 7.0, 7.0)
+
+
+class _TreeComboBase(QPushButton):
+    """Shared button presentation and popup positioning for tree combo boxes."""
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent=parent)
+        self.isHover = False
+        self.isPressed = False
+        self.arrowAni = TranslateYAnimation(self)
+        self._placeholderText = ""
+        self._pathSeparator = " / "
+        self._popupMaxHeight = 280
+
+        self.treeWidget = TreeWidget()
+        self.treeWidget.setHeaderHidden(True)
+        self.treeWidget.setBorderVisible(False)
+        self.treeWidget.setRootIsDecorated(True)
+        self.treeWidget.setUniformRowHeights(True)
+
+        self._popup = _TreePopupFrame(self.treeWidget, self)
+        self._popup.hide()
+
+        setFont(self)
+        self.setFixedHeight(33)
+        self.setMinimumWidth(160)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.installEventFilter(self)
+        subscribe_material_surface(self, self.update)
+
+    def tree(self) -> TreeWidget:
+        """Return the internal ``TreeWidget`` backing the dropdown."""
+        return self.treeWidget
+
+    def setPlaceholderText(self, text: str):
+        """Set text displayed when nothing is selected."""
+        self._placeholderText = "" if text is None else str(text)
+        self._refreshDisplayText()
+
+    def placeholderText(self) -> str:
+        """Return placeholder text."""
+        return self._placeholderText
+
+    def setPathSeparator(self, separator: str):
+        """Set separator used when formatting hierarchical paths."""
+        self._pathSeparator = str(separator)
+        self._refreshDisplayText()
+
+    def pathSeparator(self) -> str:
+        """Return separator used when formatting hierarchical paths."""
+        return self._pathSeparator
+
+    def setPopupMaxHeight(self, height: int):
+        """Set maximum logical height of the dropdown popup."""
+        self._popupMaxHeight = max(80, int(height))
+
+    def popupMaxHeight(self) -> int:
+        """Return maximum logical height of the dropdown popup."""
+        return self._popupMaxHeight
+
+    def addTopLevelItem(self, text: str, userData=None, icon: Union[str, QIcon, FluentIconBase] = None) -> QTreeWidgetItem:
+        """Create and append a root tree node."""
+        item = QTreeWidgetItem([str(text)])
+        item.setData(0, Qt.ItemDataRole.UserRole, userData)
+        if icon is not None:
+            item.setIcon(0, icon.icon() if isinstance(icon, FluentIconBase) else QIcon(icon))
+        self.treeWidget.addTopLevelItem(item)
+        return item
+
+    def addChildItem(
+        self,
+        parent: QTreeWidgetItem,
+        text: str,
+        userData=None,
+        icon: Union[str, QIcon, FluentIconBase] = None,
+    ) -> QTreeWidgetItem:
+        """Create and append a child node under ``parent``."""
+        item = QTreeWidgetItem(parent, [str(text)])
+        item.setData(0, Qt.ItemDataRole.UserRole, userData)
+        if icon is not None:
+            item.setIcon(0, icon.icon() if isinstance(icon, FluentIconBase) else QIcon(icon))
+        return item
+
+    def iterItems(self) -> List[QTreeWidgetItem]:
+        """Return all tree items in depth-first pre-order."""
+        result: List[QTreeWidgetItem] = []
+
+        def _walk(node: QTreeWidgetItem):
+            result.append(node)
+            for i in range(node.childCount()):
+                _walk(node.child(i))
+
+        for i in range(self.treeWidget.topLevelItemCount()):
+            _walk(self.treeWidget.topLevelItem(i))
+        return result
+
+    def clear(self):
+        """Remove all nodes from the tree."""
+        self.treeWidget.clear()
+        self._refreshDisplayText()
+
+    def _refreshDisplayText(self):
+        pass
+
+    def _estimatePopupHeight(self) -> int:
+        rows = len(self.iterItems())
+        row_h = 30
+        return max(96, min(self._popupMaxHeight, rows * row_h + 16))
+
+    def showPopup(self):
+        """Show the hierarchical tree popup."""
+        if not self.isEnabled():
+            return
+        w = max(self.width(), 220)
+        h = self._estimatePopupHeight()
+        self._popup.setFixedSize(w, h)
+        pos = self.mapToGlobal(QPoint(0, self.height() + 2))
+        self._popup.move(pos)
+        self._popup.show()
+        self.treeWidget.setFocus()
+
+    def hidePopup(self):
+        """Hide the dropdown popup."""
+        self._popup.hide()
+
+    def isPopupVisible(self) -> bool:
+        """Return whether the dropdown popup is currently visible."""
+        return self._popup.isVisible()
+
+    def eventFilter(self, obj, e: QEvent):
+        if obj is self:
+            if e.type() == QEvent.Type.MouseButtonPress:
+                self.isPressed = True
+                self.update()
+            elif e.type() == QEvent.Type.MouseButtonRelease:
+                self.isPressed = False
+                self.update()
+            elif e.type() == QEvent.Type.Enter:
+                self.isHover = True
+                self.update()
+            elif e.type() == QEvent.Type.Leave:
+                self.isHover = False
+                self.update()
+        return super().eventFilter(obj, e)
+
+    def mouseReleaseEvent(self, e):
+        super().mouseReleaseEvent(e)
+        if not self.isEnabled():
+            return
+        if self._popup.isVisible():
+            self.hidePopup()
+        else:
+            self.showPopup()
+
+    def keyPressEvent(self, e):
+        if self.isEnabled() and e.key() in (Qt.Key.Key_Space, Qt.Key.Key_Down, Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.showPopup()
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def paintEvent(self, e):
+        painter = QPainter(self)
+        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
+        is_dark = isDarkTheme()
+        rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
+
+        if is_high_contrast(self) and not has_user_custom_qss(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=self.hasFocus(),
+                disabled=not self.isEnabled(),
+            )
+            bg, border, bw = spec.background, spec.border, spec.borderWidth
+        else:
+            bw = 1.0
+            if not self.isEnabled():
+                bg = QColor(255, 255, 255, 11) if is_dark else QColor(249, 249, 249, 100)
+                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 18)
+            elif self.isPressed:
+                bg = QColor(255, 255, 255, 10) if is_dark else QColor(249, 249, 249, 150)
+                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 22)
+            elif self.isHover:
+                bg = QColor(255, 255, 255, 21) if is_dark else QColor(249, 249, 249, 225)
+                border = QColor(255, 255, 255, 26) if is_dark else QColor(0, 0, 0, 26)
+            else:
+                bg = QColor(255, 255, 255, 15) if is_dark else QColor(255, 255, 255, 180)
+                border = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 22)
+
+        painter.setBrush(bg)
+        painter.setPen(QPen(border, bw))
+        painter.drawRoundedRect(rect, 5.0, 5.0)
+
+        if not self.isEnabled():
+            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
+        elif self.property("isPlaceholderText"):
+            fg = QColor(255, 255, 255, 140) if is_dark else QColor(0, 0, 0, 130)
+        else:
+            fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
+
+        painter.setFont(self.font())
+        painter.setPen(fg)
+        text_rect = QRectF(11.0, 0.0, max(0.0, self.width() - 36.0), self.height())
+        elided = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, int(text_rect.width()))
+        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
+
+        if not self.isEnabled():
+            painter.setOpacity(0.4)
+        arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+        FIF.ARROW_DOWN.render(painter, arrow_rect, fill="#ffffff" if is_dark else "#646464")
+
+        if self.hasFocus() and self.isEnabled():
+            painter.setOpacity(1.0)
+            paint_focus_ring(painter, self, 5.0)
+
+
+class TreeComboBox(_TreeComboBase):
+    """Single-selection combo box backed by a real hierarchical ``TreeWidget``.
+
+    Signals
+    -------
+    currentItemChanged(QTreeWidgetItem)
+        Emitted when the selected tree item changes.
+    currentTextChanged(str)
+        Emitted with the selected item's display text.
+    currentPathChanged(str)
+        Emitted with the full hierarchical path of the selected item.
+    """
+
+    currentItemChanged = Signal(object)
+    currentTextChanged = Signal(str)
+    currentPathChanged = Signal(str)
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent=parent)
+        self._currentItem: Optional[QTreeWidgetItem] = None
+        self._showFullPath = True
+        self._leafOnly = False
+        self.treeWidget.itemClicked.connect(self._onItemClicked)
+        self._refreshDisplayText()
+
+    def setShowFullPath(self, show: bool):
+        """Show the full parent-to-child path in the button text if True."""
+        self._showFullPath = bool(show)
+        self._refreshDisplayText()
+
+    def showFullPath(self) -> bool:
+        """Return whether the button shows the full hierarchical path."""
+        return self._showFullPath
+
+    def setLeafOnly(self, leaf_only: bool):
+        """If True, only leaf items without children may be selected."""
+        self._leafOnly = bool(leaf_only)
+
+    def isLeafOnly(self) -> bool:
+        """Return whether selection is restricted to leaf nodes."""
+        return self._leafOnly
+
+    def currentItem(self) -> Optional[QTreeWidgetItem]:
+        """Return the currently selected ``QTreeWidgetItem``, or None."""
+        return self._currentItem
+
+    def currentText(self) -> str:
+        """Return the label of the currently selected item."""
+        return self._currentItem.text(0) if self._currentItem is not None else ""
+
+    def currentPath(self) -> str:
+        """Return the full hierarchical path string of the selected item."""
+        if self._currentItem is None:
+            return ""
+        return _tree_item_path(self._currentItem, self._pathSeparator)
+
+    def currentData(self):
+        """Return ``Qt.UserRole`` data of the selected item."""
+        if self._currentItem is None:
+            return None
+        return self._currentItem.data(0, Qt.ItemDataRole.UserRole)
+
+    def setCurrentItem(self, item: Optional[QTreeWidgetItem]):
+        """Select ``item`` (or clear selection when None)."""
+        if item is not None and self._leafOnly and item.childCount() > 0:
+            return
+        if item is self._currentItem:
+            return
+        self._currentItem = item
+        if item is not None:
+            self.treeWidget.setCurrentItem(item)
+            # Ensure ancestors are expanded
+            p = item.parent()
+            while p is not None:
+                p.setExpanded(True)
+                p = p.parent()
+        else:
+            self.treeWidget.setCurrentItem(None)
+        self._refreshDisplayText()
+        self.currentItemChanged.emit(item)
+        self.currentTextChanged.emit(self.currentText())
+        self.currentPathChanged.emit(self.currentPath())
+
+    def setCurrentPath(self, path: Union[str, Sequence[str]]):
+        """Select the item matching ``path`` (string separated by ``pathSeparator`` or sequence of names)."""
+        parts = list(path) if not isinstance(path, str) else [p.strip() for p in path.split(self._pathSeparator)]
+        parts = [p for p in parts if p]
+        if not parts:
+            self.setCurrentItem(None)
+            return
+
+        current: Optional[QTreeWidgetItem] = None
+        for i in range(self.treeWidget.topLevelItemCount()):
+            cand = self.treeWidget.topLevelItem(i)
+            if cand.text(0) == parts[0]:
+                current = cand
+                break
+        if current is None:
+            return
+
+        for segment in parts[1:]:
+            found = None
+            for i in range(current.childCount()):
+                ch = current.child(i)
+                if ch.text(0) == segment:
+                    found = ch
+                    break
+            if found is None:
+                return
+            current = found
+
+        self.setCurrentItem(current)
+
+    def clear(self):
+        """Remove all nodes and reset current selection."""
+        had_item = self._currentItem is not None
+        self._currentItem = None
+        super().clear()
+        if had_item:
+            self.currentItemChanged.emit(None)
+            self.currentTextChanged.emit("")
+            self.currentPathChanged.emit("")
+
+    def _onItemClicked(self, item: QTreeWidgetItem, column: int):
+        if item is None:
+            return
+        if self._leafOnly and item.childCount() > 0:
+            item.setExpanded(not item.isExpanded())
+            return
+        self.setCurrentItem(item)
+        self.hidePopup()
+
+    def _refreshDisplayText(self):
+        if self._currentItem is None:
+            self.setProperty("isPlaceholderText", True)
+            self.setText(self._placeholderText)
+        else:
+            self.setProperty("isPlaceholderText", False)
+            self.setText(self.currentPath() if self._showFullPath else self.currentText())
+        self.update()
+
+
+class MultiSelectionTreeComboBox(_TreeComboBase):
+    """Multi-selection combo box backed by a checkable hierarchical ``TreeWidget``.
+
+    Supports optional parent-child check cascading and tri-state parent indicators.
+
+    Signals
+    -------
+    checkedItemsChanged(list)
+        Emitted with the list of checked ``QTreeWidgetItem`` instances.
+    selectionChanged()
+        Emitted whenever checked states change.
+    """
+
+    checkedItemsChanged = Signal(list)
+    selectionChanged = Signal()
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent=parent)
+        self._cascadeCheck = True
+        self._leafOnlyResult = True
+        self._syncing = False
+        self.treeWidget.itemChanged.connect(self._onItemChanged)
+        self._refreshDisplayText()
+
+    def setCascadeCheck(self, enabled: bool):
+        """Enable or disable cascading check states between parent and child nodes."""
+        self._cascadeCheck = bool(enabled)
+
+    def isCascadeCheck(self) -> bool:
+        """Return whether parent-child cascading is enabled."""
+        return self._cascadeCheck
+
+    def setLeafOnlyResult(self, leaf_only: bool):
+        """If True, ``checkedItems()``/``checkedPaths()`` report checked leaf items only."""
+        self._leafOnlyResult = bool(leaf_only)
+        self._refreshDisplayText()
+
+    def isLeafOnlyResult(self) -> bool:
+        """Return whether summary and getters filter to leaf nodes."""
+        return self._leafOnlyResult
+
+    def addTopLevelItem(
+        self,
+        text: str,
+        userData=None,
+        icon: Union[str, QIcon, FluentIconBase] = None,
+        checked: bool = False,
+    ) -> QTreeWidgetItem:
+        """Append a checkable root tree item."""
+        self._syncing = True
+        try:
+            item = super().addTopLevelItem(text, userData=userData, icon=icon)
+            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            item.setCheckState(0, Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
+        finally:
+            self._syncing = False
+        if checked:
+            self._emitSelectionChanged()
+        self._refreshDisplayText()
+        return item
+
+    def addChildItem(
+        self,
+        parent: QTreeWidgetItem,
+        text: str,
+        userData=None,
+        icon: Union[str, QIcon, FluentIconBase] = None,
+        checked: bool = False,
+    ) -> QTreeWidgetItem:
+        """Append a checkable child tree item under ``parent``."""
+        self._syncing = True
+        try:
+            item = super().addChildItem(parent, text, userData=userData, icon=icon)
+            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            item.setCheckState(0, Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
+            if self._cascadeCheck:
+                self._updateAncestors(parent)
+        finally:
+            self._syncing = False
+        if checked:
+            self._emitSelectionChanged()
+        self._refreshDisplayText()
+        return item
+
+    def checkedItems(self) -> List[QTreeWidgetItem]:
+        """Return all checked items (leaf-only when ``isLeafOnlyResult()`` is True)."""
+        result: List[QTreeWidgetItem] = []
+        for item in self.iterItems():
+            if item.checkState(0) == Qt.CheckState.Checked:
+                if self._leafOnlyResult and item.childCount() > 0:
+                    continue
+                result.append(item)
+        return result
+
+    def checkedTexts(self) -> List[str]:
+        """Return display texts of checked items."""
+        return [item.text(0) for item in self.checkedItems()]
+
+    def checkedPaths(self) -> List[str]:
+        """Return hierarchical paths of checked items."""
+        return [_tree_item_path(item, self._pathSeparator) for item in self.checkedItems()]
+
+    def checkedData(self) -> List:
+        """Return ``Qt.UserRole`` values of checked items."""
+        return [item.data(0, Qt.ItemDataRole.UserRole) for item in self.checkedItems()]
+
+    def setItemChecked(self, item: QTreeWidgetItem, checked: bool):
+        """Programmatically check or uncheck ``item``."""
+        if item is None:
+            return
+        state = Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked
+        if item.checkState(0) == state:
+            return
+        item.setCheckState(0, state)
+
+    def clearSelection(self):
+        """Uncheck all items in the tree."""
+        changed = False
+        self._syncing = True
+        try:
+            for item in self.iterItems():
+                if item.checkState(0) != Qt.CheckState.Unchecked:
+                    item.setCheckState(0, Qt.CheckState.Unchecked)
+                    changed = True
+        finally:
+            self._syncing = False
+        self._refreshDisplayText()
+        if changed:
+            self._emitSelectionChanged()
+
+    def clear(self):
+        """Remove all nodes from the tree."""
+        had_checked = bool(self.checkedItems())
+        super().clear()
+        if had_checked:
+            self._emitSelectionChanged()
+
+    def _setDescendantsState(self, parent: QTreeWidgetItem, state: Qt.CheckState):
+        for i in range(parent.childCount()):
+            child = parent.child(i)
+            child.setCheckState(0, state)
+            self._setDescendantsState(child, state)
+
+    def _updateAncestors(self, item: Optional[QTreeWidgetItem]):
+        cur = item
+        while cur is not None:
+            checked_count = 0
+            partial_count = 0
+            total = cur.childCount()
+            for i in range(total):
+                st = cur.child(i).checkState(0)
+                if st == Qt.CheckState.Checked:
+                    checked_count += 1
+                elif st == Qt.CheckState.PartiallyChecked:
+                    partial_count += 1
+            if checked_count == total and total > 0:
+                cur.setCheckState(0, Qt.CheckState.Checked)
+            elif checked_count == 0 and partial_count == 0:
+                cur.setCheckState(0, Qt.CheckState.Unchecked)
+            else:
+                cur.setCheckState(0, Qt.CheckState.PartiallyChecked)
+            cur = cur.parent()
+
+    def _onItemChanged(self, item: QTreeWidgetItem, column: int):
+        if self._syncing or column != 0:
+            return
+        self._syncing = True
+        try:
+            if self._cascadeCheck:
+                state = item.checkState(0)
+                if state != Qt.CheckState.PartiallyChecked:
+                    self._setDescendantsState(item, state)
+                self._updateAncestors(item.parent())
+        finally:
+            self._syncing = False
+        self._refreshDisplayText()
+        self._emitSelectionChanged()
+
+    def _emitSelectionChanged(self):
+        self.checkedItemsChanged.emit(self.checkedItems())
+        self.selectionChanged.emit()
+
+    def _refreshDisplayText(self):
+        texts = self.checkedTexts()
+        if texts:
+            self.setProperty("isPlaceholderText", False)
+            self.setText(", ".join(texts))
+        else:
+            self.setProperty("isPlaceholderText", True)
+            self.setText(self._placeholderText)
+        self.update()

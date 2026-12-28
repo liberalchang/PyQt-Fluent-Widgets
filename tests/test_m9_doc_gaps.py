@@ -199,9 +199,19 @@ class TestM9DocGaps(unittest.TestCase):
             win.setCategory("data")
             _flush()
             win.entryList.setCurrentRow(0)
+            rows = win.visibleItemIds()
+            self.assertEqual(win.activeItemId(), rows[0])
             first_id = win.activeEntryId()
             QTest.keyClick(win.entryList, Qt.Key_Down)
             _flush()
+            self.assertEqual(win.activeItemId(), rows[1])
+            # Adjacent controls can belong to the same Gallery entry. Also
+            # exercise a keyboard transition across the first parent boundary.
+            boundary = next(i for i, row in enumerate(rows) if row.split("/", 1)[0] != first_id)
+            win.entryList.setCurrentRow(boundary - 1)
+            QTest.keyClick(win.entryList, Qt.Key_Down)
+            _flush()
+            self.assertEqual(win.activeItemId(), rows[boundary])
             self.assertNotEqual(win.activeEntryId(), first_id)
 
             # Copy code updates clipboard and emits signal

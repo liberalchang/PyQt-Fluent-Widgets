@@ -582,9 +582,9 @@ class TestM12MenuModular(unittest.TestCase):
             m.addAction(QAction("Item", m))
             m.clear()
             m.deleteLater()
-            QApplication.processEvents()
-        gc.collect()
-        QApplication.processEvents()
+            # Process Qt deferred deletes while the menu wrapper is still alive.
+            QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        _flushDeferredDeletes()
 
 
 if __name__ == "__main__":

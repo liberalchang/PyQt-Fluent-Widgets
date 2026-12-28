@@ -10,14 +10,14 @@
   "packageVersion": "1.11.3.post4",
   "schemaVersion": 1,
   "summary": {
-    "baseExportsCount": 564,
-    "componentsAllCount": 475,
+    "baseExportsCount": 676,
+    "componentsAllCount": 587,
     "stabilityCounts": {
       "compat_alias": 120,
       "legacy_review": 12,
-      "public": 487
+      "public": 599
     },
-    "topLevelAllCount": 619,
+    "topLevelAllCount": 731,
     "vispyExportsCount": 53,
     "vispyPackageAllCount": 54
   },
@@ -38,6 +38,15 @@
       "name": "AMTimePicker",
       "optional": null,
       "signature": "(self, parent=None, showSeconds=False)",
+      "stability": "public"
+    },
+    "AccentCardWidget": {
+      "attribute": "AccentCardWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_cards",
+      "name": "AccentCardWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, startColor: Union[PySide6.QtGui.QColor, str, NoneType] = None, endColor: Union[PySide6.QtGui.QColor, str, NoneType] = None, angle: float = 135.0)",
       "stability": "public"
     },
     "Action": {
@@ -157,6 +166,15 @@
       "signature": "(self, id: str = <factory>, name: str = '', layer_id: str = '', type_name: str = '', style: qfluentwidgets.components.vispy.drawing.data_models.StyleData = <factory>, visible: bool = True, locked: bool = False, with_handles: bool = False, userData: Optional[dict] = None, center: Tuple[float, float] = (0.0, 0.0), radius: float = 1.0, start_angle: float = 0.0, end_angle: float = 90.0) -> None",
       "stability": "public"
     },
+    "ArticleSkeleton": {
+      "attribute": "ArticleSkeleton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_cards",
+      "name": "ArticleSkeleton",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showImage: bool = True, showMeta: bool = True, lineCount: int = 3, animated: bool = True)",
+      "stability": "public"
+    },
     "AssetFormat": {
       "attribute": "AssetFormat",
       "kind": "enum",
@@ -200,6 +218,24 @@
       "name": "AssistantState",
       "optional": null,
       "signature": "(self, *args, **kwds)",
+      "stability": "public"
+    },
+    "AudiowaveformWidget": {
+      "attribute": "AudiowaveformWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_audio_waveform",
+      "name": "AudiowaveformWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, samples: Optional[Sequence[float]] = None, style: str = 'bars')",
+      "stability": "public"
+    },
+    "AvatarPicker": {
+      "attribute": "AvatarPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_image_tools",
+      "name": "AvatarPicker",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, size: int = 96, shape: qfluentwidgets.components.widgets.media_image_tools.CropShape = <CropShape.CIRCLE: 'circle'>, placeholder_text: str = '')",
       "stability": "public"
     },
     "AvatarWidget": {
@@ -292,6 +328,15 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "CalendarTimePicker": {
+      "attribute": "CalendarTimePicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_calendar_pickers",
+      "name": "CalendarTimePicker",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, show_seconds: bool = False)",
+      "stability": "public"
+    },
     "CameraState": {
       "attribute": "CameraState",
       "kind": "class",
@@ -326,6 +371,24 @@
       "name": "CardWidget",
       "optional": null,
       "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "CategoryCardListView": {
+      "attribute": "CategoryCardListView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "CategoryCardListView",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "CategoryCardListWidget": {
+      "attribute": "CategoryCardListWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "CategoryCardListWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "ChatBubble": {
@@ -418,6 +481,15 @@
       "signature": "(self, title='', parent=None, indicatorType=<MenuIndicatorType.CHECK: 0>)",
       "stability": "public"
     },
+    "Chip": {
+      "attribute": "Chip",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_selection",
+      "name": "Chip",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "CircleColorButton": {
       "attribute": "CircleColorButton",
       "kind": "class",
@@ -452,6 +524,15 @@
       "name": "CircleData",
       "optional": "numpy",
       "signature": "(self, id: str = <factory>, name: str = '', layer_id: str = '', type_name: str = '', style: qfluentwidgets.components.vispy.drawing.data_models.StyleData = <factory>, visible: bool = True, locked: bool = False, with_handles: bool = False, userData: Optional[dict] = None, center: Tuple[float, float] = (0.0, 0.0), radius: Tuple[float, float] = (1.0, 1.0)) -> None",
+      "stability": "public"
+    },
+    "CirclePersonaSkeleton": {
+      "attribute": "CirclePersonaSkeleton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_cards",
+      "name": "CirclePersonaSkeleton",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, avatarSize: int = 44, lineCount: int = 2, showAction: bool = False, animated: bool = True)",
       "stability": "public"
     },
     "CitationItem": {
@@ -497,6 +578,15 @@
       "name": "CodeBlockWidget",
       "optional": null,
       "signature": "(self, language: str = '', code: str = '', parent=None)",
+      "stability": "public"
+    },
+    "CodeEdit": {
+      "attribute": "CodeEdit",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_editors",
+      "name": "CodeEdit",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "CollapseButton": {
@@ -562,6 +652,15 @@
       "signature": "(self, customColors=None, parent=None)",
       "stability": "public"
     },
+    "ColorPaletteSettingCard": {
+      "attribute": "ColorPaletteSettingCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "ColorPaletteSettingCard",
+      "optional": null,
+      "signature": "(self, configItem: qfluentwidgets.common.config.ColorConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "ColorPickerButton": {
       "attribute": "ColorPickerButton",
       "kind": "class",
@@ -569,6 +668,15 @@
       "name": "ColorPickerButton",
       "optional": null,
       "signature": "(self, color: PySide6.QtGui.QColor, title: str, parent=None, enableAlpha=False)",
+      "stability": "public"
+    },
+    "ColorPickerSettingCard": {
+      "attribute": "ColorPickerSettingCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "ColorPickerSettingCard",
+      "optional": null,
+      "signature": "(self, configItem: qfluentwidgets.common.config.ColorConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, enableAlpha: bool = False)",
       "stability": "public"
     },
     "ColorSerializer": {
@@ -742,6 +850,33 @@
       "signature": "(self, /, *args, **kwargs)",
       "stability": "public"
     },
+    "ContentDashboardCardWidget": {
+      "attribute": "ContentDashboardCardWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_cards",
+      "name": "ContentDashboardCardWidget",
+      "optional": null,
+      "signature": "(self, title: str = '', value: str = '', subtitle: str = '', icon: Union[qfluentwidgets.common.icon.FluentIconBase, PySide6.QtGui.QIcon, str, NoneType] = None, footerText: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "CustomColorPaletteSettingCard": {
+      "attribute": "CustomColorPaletteSettingCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "CustomColorPaletteSettingCard",
+      "optional": null,
+      "signature": "(self, configItem: qfluentwidgets.common.config.ColorConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content: Optional[str] = None, paletteColors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, customColors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, enableAlpha: bool = False, showResetButton: bool = True, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "CustomColorPickerSettingCard": {
+      "attribute": "CustomColorPickerSettingCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "CustomColorPickerSettingCard",
+      "optional": null,
+      "signature": "(self, configItem: qfluentwidgets.common.config.ColorConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content: Optional[str] = None, customColors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, enableAlpha: bool = True, showResetButton: bool = True, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "CustomColorSettingCard": {
       "attribute": "CustomColorSettingCard",
       "kind": "class",
@@ -749,6 +884,24 @@
       "name": "CustomColorSettingCard",
       "optional": null,
       "signature": "(self, configItem: qfluentwidgets.common.config.ColorConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content=None, parent=None, enableAlpha=False)",
+      "stability": "public"
+    },
+    "CustomDropDownColorPalette": {
+      "attribute": "CustomDropDownColorPalette",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "CustomDropDownColorPalette",
+      "optional": null,
+      "signature": "(self, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIcon] = <FluentIcon.PALETTE: 'Palette'>, parent: Optional[PySide6.QtWidgets.QWidget] = None, color: Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor] = '#009faa', paletteColors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, customColors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, enableAlpha: bool = False)",
+      "stability": "public"
+    },
+    "CustomDropDownColorPicker": {
+      "attribute": "CustomDropDownColorPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "CustomDropDownColorPicker",
+      "optional": null,
+      "signature": "(self, color: Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor] = '#009faa', title: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIcon, NoneType] = None, showPreview: bool = True, customColors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, enableAlpha: bool = True)",
       "stability": "public"
     },
     "CustomStyleSheet": {
@@ -785,6 +938,15 @@
       "name": "DWMMenu",
       "optional": null,
       "signature": "(self, title='', parent=None)",
+      "stability": "public"
+    },
+    "DashboardCardWidget": {
+      "attribute": "DashboardCardWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_cards",
+      "name": "DashboardCardWidget",
+      "optional": null,
+      "signature": "(self, title: str = '', value: str = '', subtitle: str = '', icon: Union[qfluentwidgets.common.icon.FluentIconBase, PySide6.QtGui.QIcon, str, NoneType] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "DataColumn": {
@@ -1093,6 +1255,42 @@
       "signature": "(self, *args, **kwargs)",
       "stability": "public"
     },
+    "DropMultiFilesWidget": {
+      "attribute": "DropMultiFilesWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_drop_widgets",
+      "name": "DropMultiFilesWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, title: Optional[str] = None, description: Optional[str] = None, allowed_extensions: Optional[Iterable[str]] = None, file_filter: str = '', max_files: int = 0, append_mode: bool = True)",
+      "stability": "public"
+    },
+    "DropMultiFoldersWidget": {
+      "attribute": "DropMultiFoldersWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_drop_widgets",
+      "name": "DropMultiFoldersWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, title: Optional[str] = None, description: Optional[str] = None, max_folders: int = 0, append_mode: bool = True)",
+      "stability": "public"
+    },
+    "DropSingleFileWidget": {
+      "attribute": "DropSingleFileWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_drop_widgets",
+      "name": "DropSingleFileWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, title: Optional[str] = None, description: Optional[str] = None, allowed_extensions: Optional[Iterable[str]] = None, file_filter: str = '')",
+      "stability": "public"
+    },
+    "DropSingleFolderWidget": {
+      "attribute": "DropSingleFolderWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_drop_widgets",
+      "name": "DropSingleFolderWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, title: Optional[str] = None, description: Optional[str] = None)",
+      "stability": "public"
+    },
     "EditableComboBox": {
       "attribute": "EditableComboBox",
       "kind": "class",
@@ -1156,6 +1354,15 @@
       "signature": "(self, enumClass)",
       "stability": "public"
     },
+    "ExclusiveLiteFilter": {
+      "attribute": "ExclusiveLiteFilter",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_filters",
+      "name": "ExclusiveLiteFilter",
+      "optional": null,
+      "signature": "(self, items: Optional[Sequence[Union[str, tuple]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, deselectable: bool = False)",
+      "stability": "public"
+    },
     "ExpandGroupSettingCard": {
       "attribute": "ExpandGroupSettingCard",
       "kind": "class",
@@ -1192,6 +1399,78 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "FilledFluentWindow": {
+      "attribute": "FilledFluentWindow",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_windows",
+      "name": "FilledFluentWindow",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showReturnButton: bool = True)",
+      "stability": "public"
+    },
+    "FilledMSFluentWindow": {
+      "attribute": "FilledMSFluentWindow",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_windows",
+      "name": "FilledMSFluentWindow",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "FilledMSNavigationBar": {
+      "attribute": "FilledMSNavigationBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_navigation",
+      "name": "FilledMSNavigationBar",
+      "optional": null,
+      "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "FilledNavigationBar": {
+      "attribute": "FilledNavigationBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_navigation",
+      "name": "FilledNavigationBar",
+      "optional": null,
+      "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "FilledProgressBar": {
+      "attribute": "FilledProgressBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "FilledProgressBar",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, useAni: bool = True, height: int = 18)",
+      "stability": "public"
+    },
+    "FilledPushButton": {
+      "attribute": "FilledPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "FilledPushButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "FilledSplitFluentWindow": {
+      "attribute": "FilledSplitFluentWindow",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_windows",
+      "name": "FilledSplitFluentWindow",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "FilledToolButton": {
+      "attribute": "FilledToolButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "FilledToolButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
     "FlipImageDelegate": {
       "attribute": "FlipImageDelegate",
       "kind": "class",
@@ -1208,6 +1487,15 @@
       "name": "FlipView",
       "optional": null,
       "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "FlowCircleColorPicker": {
+      "attribute": "FlowCircleColorPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "FlowCircleColorPicker",
+      "optional": null,
+      "signature": "(self, colors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, horizontalSpacing: int = 10, verticalSpacing: int = 10, showAddButton: bool = True)",
       "stability": "public"
     },
     "FlowLayout": {
@@ -1316,6 +1604,15 @@
       "name": "FluentLabelBase",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "FluentMainWindow": {
+      "attribute": "FluentMainWindow",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_windows",
+      "name": "FluentMainWindow",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "FluentSplitter": {
@@ -1444,6 +1741,15 @@
       "signature": "(self, *args, **kwds)",
       "stability": "public"
     },
+    "FlyoutDialog": {
+      "attribute": "FlyoutDialog",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_dialogs",
+      "name": "FlyoutDialog",
+      "optional": null,
+      "signature": "(self, title: str = '', content: str = '', icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase, NoneType] = None, image=None, isClosable: bool = True, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, yesText: str = '确定', cancelText: str = '取消', showButtons: bool = True, target: Union[PySide6.QtWidgets.QWidget, PySide6.QtCore.QPoint, NoneType] = None)",
+      "stability": "public"
+    },
     "FlyoutView": {
       "attribute": "FlyoutView",
       "kind": "class",
@@ -1498,6 +1804,15 @@
       "signature": "(self, /, *args, **kwargs)",
       "stability": "public"
     },
+    "FontComboBox": {
+      "attribute": "FontComboBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_combos",
+      "name": "FontComboBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, populate: bool = True)",
+      "stability": "public"
+    },
     "FormFieldSpec": {
       "attribute": "FormFieldSpec",
       "kind": "class",
@@ -1516,6 +1831,33 @@
       "signature": "(self, *args, **kwds)",
       "stability": "public"
     },
+    "GlassPushButton": {
+      "attribute": "GlassPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "GlassPushButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "GridTableView": {
+      "attribute": "GridTableView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "GridTableView",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "GridTableWidget": {
+      "attribute": "GridTableWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "GridTableWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "GroupHeaderCardWidget": {
       "attribute": "GroupHeaderCardWidget",
       "kind": "class",
@@ -1523,6 +1865,15 @@
       "name": "GroupHeaderCardWidget",
       "optional": null,
       "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "GuideWindow": {
+      "attribute": "GuideWindow",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_windows",
+      "name": "GuideWindow",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showReturnButton: bool = False, *, prevText: str = '上一步', nextText: str = '下一步', finishText: str = '完成')",
       "stability": "public"
     },
     "HeaderCardWidget": {
@@ -1541,6 +1892,24 @@
       "name": "HollowHandleStyle",
       "optional": null,
       "signature": "(self, config: dict = None)",
+      "stability": "public"
+    },
+    "HorizontalCarousel": {
+      "attribute": "HorizontalCarousel",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_carousel",
+      "name": "HorizontalCarousel",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "HorizontalCircleColorPicker": {
+      "attribute": "HorizontalCircleColorPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "HorizontalCircleColorPicker",
+      "optional": null,
+      "signature": "(self, colors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, spacing: int = 10, showAddButton: bool = True)",
       "stability": "public"
     },
     "HorizontalFlipView": {
@@ -1597,6 +1966,15 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "HyperlinkToolButton": {
+      "attribute": "HyperlinkToolButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "HyperlinkToolButton",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "Icon": {
       "attribute": "Icon",
       "kind": "class",
@@ -1624,6 +2002,24 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "ImageComparisonSlider": {
+      "attribute": "ImageComparisonSlider",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_image_tools",
+      "name": "ImageComparisonSlider",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, orientation: PySide6.QtCore.Qt.Orientation = <Orientation.Horizontal: 1>, split_position: float = 0.5)",
+      "stability": "public"
+    },
+    "ImageCropper": {
+      "attribute": "ImageCropper",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_image_tools",
+      "name": "ImageCropper",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, shape: qfluentwidgets.components.widgets.media_image_tools.CropShape = <CropShape.RECTANGLE: 'rectangle'>)",
+      "stability": "public"
+    },
     "ImageData": {
       "attribute": "ImageData",
       "kind": "class",
@@ -1640,6 +2036,15 @@
       "name": "ImageLabel",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "ImageMagnifierWidget": {
+      "attribute": "ImageMagnifierWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_image_tools",
+      "name": "ImageMagnifierWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, zoom_factor: float = 2.0, lens_radius: float = 56.0)",
       "stability": "public"
     },
     "ImagePlane3DEntry": {
@@ -1660,6 +2065,15 @@
       "signature": "(self, rgba: numpy.ndarray, width: int, height: int, has_alpha: bool = False, pixel_scale: float = 1.0, plane: str = 'xz', corners: Optional[numpy.ndarray] = None, bounds: Optional[numpy.ndarray] = None) -> None",
       "stability": "public"
     },
+    "ImageWatermarkWidget": {
+      "attribute": "ImageWatermarkWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_image_tools",
+      "name": "ImageWatermarkWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, watermark: Union[PySide6.QtGui.QImage, PySide6.QtGui.QPixmap, str, NoneType] = None)",
+      "stability": "public"
+    },
     "IndeterminateProgressBar": {
       "attribute": "IndeterminateProgressBar",
       "kind": "class",
@@ -1669,6 +2083,15 @@
       "signature": "(self, parent=None, start=True)",
       "stability": "public"
     },
+    "IndeterminateProgressPushButton": {
+      "attribute": "IndeterminateProgressPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "IndeterminateProgressPushButton",
+      "optional": null,
+      "signature": "(self, text: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, icon: Union[PySide6.QtGui.QIcon, str, qfluentwidgets.common.icon.FluentIconBase, NoneType] = None, loadingText: str = '', disableWhileLoading: bool = True)",
+      "stability": "public"
+    },
     "IndeterminateProgressRing": {
       "attribute": "IndeterminateProgressRing",
       "kind": "class",
@@ -1676,6 +2099,24 @@
       "name": "IndeterminateProgressRing",
       "optional": null,
       "signature": "(self, parent=None, start=True)",
+      "stability": "public"
+    },
+    "IndeterminateProgressRingDialog": {
+      "attribute": "IndeterminateProgressRingDialog",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "IndeterminateProgressRingDialog",
+      "optional": null,
+      "signature": "(self, title: str = 'Please wait', content: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, cancelable: bool = True, ringSize: int = 48)",
+      "stability": "public"
+    },
+    "IndeterminateProgressToast": {
+      "attribute": "IndeterminateProgressToast",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "IndeterminateProgressToast",
+      "optional": null,
+      "signature": "(self, title: str, content: str = '', icon=<InfoBarIcon.INFORMATION: 'Info'>, duration: int = -1, isClosable: bool = True, position: qfluentwidgets.components.widgets.info_bar.InfoBarPosition = <InfoBarPosition.TOP_RIGHT: 3>, parent: Optional[PySide6.QtWidgets.QWidget] = None, start: bool = True)",
       "stability": "public"
     },
     "IndicatorMenuItemDelegate": {
@@ -1894,6 +2335,24 @@
       "signature": "(self, parent_view, visual_id: str, pos: numpy.ndarray, color: Union[str, tuple] = 'white', width: float = 1.0)",
       "stability": "public"
     },
+    "LineTableView": {
+      "attribute": "LineTableView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "LineTableView",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "LineTableWidget": {
+      "attribute": "LineTableWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "LineTableWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "List": {
       "attribute": "List",
       "kind": "function",
@@ -1955,6 +2414,15 @@
       "name": "ListWidget",
       "optional": null,
       "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "LuminaPushButton": {
+      "attribute": "LuminaPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "LuminaPushButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
       "stability": "public"
     },
     "MOTION_DURATIONS": {
@@ -2173,6 +2641,60 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "MultiScoreWidget": {
+      "attribute": "MultiScoreWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_score",
+      "name": "MultiScoreWidget",
+      "optional": null,
+      "signature": "(self, items: Optional[Sequence[Union[str, Tuple[str, float], Tuple[str, str, float]]]] = None, maxScore: int = 5, allowHalf: bool = True, readOnly: bool = False, showAverage: bool = True, starSize: int = 20, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "MultiSegmentProgressRing": {
+      "attribute": "MultiSegmentProgressRing",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "MultiSegmentProgressRing",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, strokeWidth: int = 10, gapAngle: float = 2.0, useAni: bool = True)",
+      "stability": "public"
+    },
+    "MultiSelectionComboBox": {
+      "attribute": "MultiSelectionComboBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_combos",
+      "name": "MultiSelectionComboBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "MultiSelectionComboBoxSettingCard": {
+      "attribute": "MultiSelectionComboBoxSettingCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_settings",
+      "name": "MultiSelectionComboBoxSettingCard",
+      "optional": null,
+      "signature": "(self, configItem: qfluentwidgets.common.config.ConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content: Optional[str] = None, texts: Optional[Sequence[str]] = None, options: Optional[Sequence] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "MultiSelectionLiteFilter": {
+      "attribute": "MultiSelectionLiteFilter",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_filters",
+      "name": "MultiSelectionLiteFilter",
+      "optional": null,
+      "signature": "(self, items: Optional[Sequence[Union[str, tuple]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "MultiSelectionTreeComboBox": {
+      "attribute": "MultiSelectionTreeComboBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_combos",
+      "name": "MultiSelectionTreeComboBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "NavigationAvatarWidget": {
       "attribute": "NavigationAvatarWidget",
       "kind": "class",
@@ -2308,6 +2830,15 @@
       "signature": "(self, isSelectable: bool, parent=None)",
       "stability": "public"
     },
+    "NoInternetStatusWidget": {
+      "attribute": "NoInternetStatusWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_containers",
+      "name": "NoInternetStatusWidget",
+      "optional": null,
+      "signature": "(self, title: str = '无网络连接', description: str = '无法连接到网络，请检查您的网络设置后重试。', retryText: str = '重试', parent: Optional[PySide6.QtWidgets.QWidget] = None, *, showRetryButton: bool = True, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase, PySide6.QtWidgets.QWidget, NoneType] = None)",
+      "stability": "public"
+    },
     "NumberBox": {
       "attribute": "NumberBox",
       "kind": "class",
@@ -2351,6 +2882,78 @@
       "name": "OptionsValidator",
       "optional": null,
       "signature": "(self, options)",
+      "stability": "public"
+    },
+    "OutlinedExclusiveLiteFilter": {
+      "attribute": "OutlinedExclusiveLiteFilter",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_filters",
+      "name": "OutlinedExclusiveLiteFilter",
+      "optional": null,
+      "signature": "(self, items: Optional[Sequence[Union[str, tuple]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, deselectable: bool = False)",
+      "stability": "public"
+    },
+    "OutlinedMultiSelectionLiteFilter": {
+      "attribute": "OutlinedMultiSelectionLiteFilter",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_filters",
+      "name": "OutlinedMultiSelectionLiteFilter",
+      "optional": null,
+      "signature": "(self, items: Optional[Sequence[Union[str, tuple]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "OutlinedPlainTextEdit": {
+      "attribute": "OutlinedPlainTextEdit",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_editors",
+      "name": "OutlinedPlainTextEdit",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "OutlinedPushButton": {
+      "attribute": "OutlinedPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "OutlinedPushButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "OutlinedTextBrowser": {
+      "attribute": "OutlinedTextBrowser",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_editors",
+      "name": "OutlinedTextBrowser",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "OutlinedTextEdit": {
+      "attribute": "OutlinedTextEdit",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_editors",
+      "name": "OutlinedTextEdit",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "OutlinedToolButton": {
+      "attribute": "OutlinedToolButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "OutlinedToolButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "Pager": {
+      "attribute": "Pager",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "Pager",
+      "optional": null,
+      "signature": "(self, pageCount: int = 1, parent: Optional[PySide6.QtWidgets.QWidget] = None, maxVisiblePages: int = 7, showFirstLast: bool = True, showJumpInput: bool = False, showTotalText: bool = False)",
       "stability": "public"
     },
     "PasswordLineEdit": {
@@ -2432,6 +3035,15 @@
       "name": "PillToolButton",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "PinBox": {
+      "attribute": "PinBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_editors",
+      "name": "PinBox",
+      "optional": null,
+      "signature": "(self, length: int = 6, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, numericOnly: bool = True, masked: bool = False, spacing: int = 8)",
       "stability": "public"
     },
     "PipsPager": {
@@ -2614,6 +3226,15 @@
       "signature": "(self, type_name: str, layer_id: str)",
       "stability": "public"
     },
+    "ProCalendarPicker": {
+      "attribute": "ProCalendarPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_calendar_pickers",
+      "name": "ProCalendarPicker",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "ProgressBar": {
       "attribute": "ProgressBar",
       "kind": "class",
@@ -2623,6 +3244,24 @@
       "signature": "(self, parent=None, useAni=True)",
       "stability": "public"
     },
+    "ProgressInfoBar": {
+      "attribute": "ProgressInfoBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "ProgressInfoBar",
+      "optional": null,
+      "signature": "(self, icon: Union[qfluentwidgets.components.widgets.info_bar.InfoBarIcon, qfluentwidgets.common.icon.FluentIconBase, PySide6.QtGui.QIcon, str], title: str, content: str = '', orient: PySide6.QtCore.Qt.Orientation = <Orientation.Vertical: 2>, isClosable: bool = True, duration: int = -1, position: qfluentwidgets.components.widgets.info_bar.InfoBarPosition = <InfoBarPosition.TOP_RIGHT: 3>, parent: Optional[PySide6.QtWidgets.QWidget] = None, minimum: int = 0, maximum: int = 100, autoCloseOnFinish: bool = False)",
+      "stability": "public"
+    },
+    "ProgressPushButton": {
+      "attribute": "ProgressPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "ProgressPushButton",
+      "optional": null,
+      "signature": "(self, text: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, icon: Union[PySide6.QtGui.QIcon, str, qfluentwidgets.common.icon.FluentIconBase, NoneType] = None, minimum: int = 0, maximum: int = 100, useAni: bool = True)",
+      "stability": "public"
+    },
     "ProgressRing": {
       "attribute": "ProgressRing",
       "kind": "class",
@@ -2630,6 +3269,15 @@
       "name": "ProgressRing",
       "optional": null,
       "signature": "(self, parent=None, useAni=True)",
+      "stability": "public"
+    },
+    "ProgressToast": {
+      "attribute": "ProgressToast",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "ProgressToast",
+      "optional": null,
+      "signature": "(self, title: str, content: str = '', icon=<InfoBarIcon.INFORMATION: 'Info'>, minimum: int = 0, maximum: int = 100, duration: int = -1, isClosable: bool = True, autoCloseOnFinish: bool = False, position: qfluentwidgets.components.widgets.info_bar.InfoBarPosition = <InfoBarPosition.TOP_RIGHT: 3>, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "PropertyGrid": {
@@ -2713,6 +3361,15 @@
       "signature": null,
       "stability": "legacy_review"
     },
+    "RadialGauge": {
+      "attribute": "RadialGauge",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "RadialGauge",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, minimum: float = 0.0, maximum: float = 100.0, unit: str = '', title: str = '', useAni: bool = True)",
+      "stability": "public"
+    },
     "RadioButton": {
       "attribute": "RadioButton",
       "kind": "class",
@@ -2720,6 +3377,15 @@
       "name": "RadioButton",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "RangeCalendarPicker": {
+      "attribute": "RangeCalendarPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_calendar_pickers",
+      "name": "RangeCalendarPicker",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "RangeConfigItem": {
@@ -2738,6 +3404,15 @@
       "name": "RangeSettingCard",
       "optional": null,
       "signature": "(self, configItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title, content=None, parent=None)",
+      "stability": "public"
+    },
+    "RangeSlider": {
+      "attribute": "RangeSlider",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_selection",
+      "name": "RangeSlider",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "RangeValidator": {
@@ -2785,6 +3460,24 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "RoundListView": {
+      "attribute": "RoundListView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "RoundListView",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, radius: int = 10)",
+      "stability": "public"
+    },
+    "RoundListWidget": {
+      "attribute": "RoundListWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "RoundListWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, radius: int = 10)",
+      "stability": "public"
+    },
     "RoundMenu": {
       "attribute": "RoundMenu",
       "kind": "class",
@@ -2792,6 +3485,69 @@
       "name": "RoundMenu",
       "optional": null,
       "signature": "(self, title='', parent=None)",
+      "stability": "public"
+    },
+    "RoundProgressInfoBar": {
+      "attribute": "RoundProgressInfoBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "RoundProgressInfoBar",
+      "optional": null,
+      "signature": "(self, icon: Union[qfluentwidgets.components.widgets.info_bar.InfoBarIcon, qfluentwidgets.common.icon.FluentIconBase, PySide6.QtGui.QIcon, str], title: str, content: str = '', orient: PySide6.QtCore.Qt.Orientation = <Orientation.Horizontal: 1>, isClosable: bool = True, duration: int = -1, position: qfluentwidgets.components.widgets.info_bar.InfoBarPosition = <InfoBarPosition.TOP_RIGHT: 3>, parent: Optional[PySide6.QtWidgets.QWidget] = None, minimum: int = 0, maximum: int = 100, autoCloseOnFinish: bool = False)",
+      "stability": "public"
+    },
+    "RoundPushButton": {
+      "attribute": "RoundPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "RoundPushButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "RoundTabBar": {
+      "attribute": "RoundTabBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_tabs",
+      "name": "RoundTabBar",
+      "optional": null,
+      "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "RoundTabWidget": {
+      "attribute": "RoundTabWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_tabs",
+      "name": "RoundTabWidget",
+      "optional": null,
+      "signature": "(self, parent=None, autoClose: bool = False)",
+      "stability": "public"
+    },
+    "RoundTableView": {
+      "attribute": "RoundTableView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "RoundTableView",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, radius: int = 10)",
+      "stability": "public"
+    },
+    "RoundTableWidget": {
+      "attribute": "RoundTableWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "RoundTableWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, radius: int = 10)",
+      "stability": "public"
+    },
+    "RoundToolButton": {
+      "attribute": "RoundToolButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "RoundToolButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
       "stability": "public"
     },
     "Router": {
@@ -3001,6 +3757,15 @@
       "signature": "(self, title: str, parent=None)",
       "stability": "public"
     },
+    "ShortcutDialog": {
+      "attribute": "ShortcutDialog",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_shortcuts",
+      "name": "ShortcutDialog",
+      "optional": null,
+      "signature": "(self, title: str = 'Set Shortcut', content: str = 'Press the key combination you want to assign.', shortcut: Union[str, PySide6.QtGui.QKeySequence] = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, *, requireModifier: bool = False, validator: Optional[Callable[[PySide6.QtGui.QKeySequence], Optional[str]]] = None)",
+      "stability": "public"
+    },
     "ShortcutMenuItemDelegate": {
       "attribute": "ShortcutMenuItemDelegate",
       "kind": "class",
@@ -3008,6 +3773,24 @@
       "name": "ShortcutMenuItemDelegate",
       "optional": null,
       "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "ShortcutPicker": {
+      "attribute": "ShortcutPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_shortcuts",
+      "name": "ShortcutPicker",
+      "optional": null,
+      "signature": "(self, shortcut: Union[str, PySide6.QtGui.QKeySequence] = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, *, clearButtonVisible: bool = True, requireModifier: bool = False, validator: Optional[Callable[[PySide6.QtGui.QKeySequence], Optional[str]]] = None)",
+      "stability": "public"
+    },
+    "ShortcutSettingCard": {
+      "attribute": "ShortcutSettingCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_settings",
+      "name": "ShortcutSettingCard",
+      "optional": null,
+      "signature": "(self, configItem: qfluentwidgets.common.config.ConfigItem, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase], title: str, content: Optional[str] = None, defaultShortcut: Union[str, PySide6.QtGui.QKeySequence, NoneType] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, requireModifier: bool = False)",
       "stability": "public"
     },
     "Signal": {
@@ -3037,6 +3820,15 @@
       "signature": "(self, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIcon], title: str, content: str = None, parent=None)",
       "stability": "public"
     },
+    "SimpleToastView": {
+      "attribute": "SimpleToastView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "SimpleToastView",
+      "optional": null,
+      "signature": "(self, text: str = '', icon: Union[qfluentwidgets.components.widgets.info_bar.InfoBarIcon, qfluentwidgets.common.icon.FluentIconBase, PySide6.QtGui.QIcon, str, NoneType] = None, title: str = '', isClosable: bool = False, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "SingleDirectionScrollArea": {
       "attribute": "SingleDirectionScrollArea",
       "kind": "class",
@@ -3044,6 +3836,15 @@
       "name": "SingleDirectionScrollArea",
       "optional": null,
       "signature": "(self, parent=None, orient=<Orientation.Vertical: 2>)",
+      "stability": "public"
+    },
+    "SingleScoreWidget": {
+      "attribute": "SingleScoreWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_score",
+      "name": "SingleScoreWidget",
+      "optional": null,
+      "signature": "(self, maxScore: int = 5, score: float = 0.0, allowHalf: bool = True, readOnly: bool = False, starSize: int = 24, spacing: int = 4, showValueText: bool = False, allowClear: bool = False, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "Skeleton": {
@@ -3208,6 +4009,33 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "SquarePersonaSkeleton": {
+      "attribute": "SquarePersonaSkeleton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_cards",
+      "name": "SquarePersonaSkeleton",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, avatarSize: int = 44, avatarRadius: int = 8, lineCount: int = 2, showAction: bool = False, animated: bool = True)",
+      "stability": "public"
+    },
+    "SqueezeCarousel": {
+      "attribute": "SqueezeCarousel",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_carousel",
+      "name": "SqueezeCarousel",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, orientation: PySide6.QtCore.Qt.Orientation = <Orientation.Horizontal: 1>, item_spacing: int = 8, squeeze_ratio: float = 0.62)",
+      "stability": "public"
+    },
+    "StarWidget": {
+      "attribute": "StarWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_score",
+      "name": "StarWidget",
+      "optional": null,
+      "signature": "(self, fillRatio: float = 1.0, size: int = 24, parent: Optional[PySide6.QtWidgets.QWidget] = None, interactive: bool = False)",
+      "stability": "public"
+    },
     "StateToolTip": {
       "attribute": "StateToolTip",
       "kind": "class",
@@ -3251,6 +4079,15 @@
       "name": "StatusLevel",
       "optional": null,
       "signature": "(self, *args, **kwds)",
+      "stability": "public"
+    },
+    "StepProgressBar": {
+      "attribute": "StepProgressBar",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_progress",
+      "name": "StepProgressBar",
+      "optional": null,
+      "signature": "(self, steps: Optional[Sequence[Union[str, Tuple[str, str], dict, qfluentwidgets.components.widgets.feedback_progress.StepItem]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, orientation: PySide6.QtCore.Qt.Orientation = <Orientation.Horizontal: 1>)",
       "stability": "public"
     },
     "StrongBodyLabel": {
@@ -3307,6 +4144,15 @@
       "signature": "(self, name: str, vertices: numpy.ndarray, faces: numpy.ndarray, color: Tuple[float, float, float, float] = (0.78, 0.78, 0.78, 1.0), vertex_colors: Optional[numpy.ndarray] = None, normals: Optional[numpy.ndarray] = None, translucent: bool = False, render_order: int = 0, texture: Optional[numpy.ndarray] = None, texcoords: Optional[numpy.ndarray] = None, bounds: Optional[numpy.ndarray] = None) -> None",
       "stability": "public"
     },
+    "SubtitleCheckBox": {
+      "attribute": "SubtitleCheckBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_selection",
+      "name": "SubtitleCheckBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "SubtitleLabel": {
       "attribute": "SubtitleLabel",
       "kind": "class",
@@ -3314,6 +4160,15 @@
       "name": "SubtitleLabel",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "SubtitleRadioButton": {
+      "attribute": "SubtitleRadioButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_selection",
+      "name": "SubtitleRadioButton",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "SuggestionCard": {
@@ -3514,6 +4369,33 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "TextPushButton": {
+      "attribute": "TextPushButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "TextPushButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "TextToolButton": {
+      "attribute": "TextToolButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "TextToolButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "TextWatermarkWidget": {
+      "attribute": "TextWatermarkWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_image_tools",
+      "name": "TextWatermarkWidget",
+      "optional": null,
+      "signature": "(self, text: str = 'WATERMARK', parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
     "TextWrap": {
       "attribute": "TextWrap",
       "kind": "class",
@@ -3550,6 +4432,24 @@
       "signature": "(self, parent=None)",
       "stability": "public"
     },
+    "TimeLineCard": {
+      "attribute": "TimeLineCard",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_timeline",
+      "name": "TimeLineCard",
+      "optional": null,
+      "signature": "(self, title: str = '', description: str = '', timestamp: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, *, icon: Union[PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIconBase, str, NoneType] = None, status: str = 'default', dot_size: int = 12, content_widget: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "TimeLineWidget": {
+      "attribute": "TimeLineWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_timeline",
+      "name": "TimeLineWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, item_spacing: int = 12, indicator_side: str = 'left', reverse_order: bool = False)",
+      "stability": "public"
+    },
     "TimePicker": {
       "attribute": "TimePicker",
       "kind": "class",
@@ -3566,6 +4466,15 @@
       "name": "TitleLabel",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "Toast": {
+      "attribute": "Toast",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_notification",
+      "name": "Toast",
+      "optional": null,
+      "signature": "(self, title: str, content: str = '', icon: Union[qfluentwidgets.components.widgets.info_bar.InfoBarIcon, qfluentwidgets.common.icon.FluentIconBase, PySide6.QtGui.QIcon, str, NoneType] = <InfoBarIcon.INFORMATION: 'Info'>, duration: int = 3000, isClosable: bool = True, pauseOnHover: bool = True, position: qfluentwidgets.components.widgets.info_bar.InfoBarPosition = <InfoBarPosition.TOP_RIGHT: 3>, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "ToggleButton": {
@@ -3593,6 +4502,24 @@
       "name": "ToggleToolButton",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "TokenLineEdit": {
+      "attribute": "TokenLineEdit",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_editors",
+      "name": "TokenLineEdit",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, allowDuplicates: bool = False, maxTokens: int = -1, delimiters: Tuple[str, ...] = (',', ';'))",
+      "stability": "public"
+    },
+    "ToolBox": {
+      "attribute": "ToolBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_containers",
+      "name": "ToolBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, multipleExpand: bool = False)",
       "stability": "public"
     },
     "ToolButton": {
@@ -3676,6 +4603,15 @@
       "signature": "(self, icon: Union[str, PySide6.QtGui.QIcon, qfluentwidgets.common.icon.FluentIcon], text: str, isSelectable: bool, selectedIcon=None, parent=None)",
       "stability": "public"
     },
+    "TopNavigationDialog": {
+      "attribute": "TopNavigationDialog",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_dialogs",
+      "name": "TopNavigationDialog",
+      "optional": null,
+      "signature": "(self, title: str = '', parent: Optional[PySide6.QtWidgets.QWidget] = None, *, showButtons: bool = True, yesText: str = '确定', cancelText: str = '取消')",
+      "stability": "public"
+    },
     "TopNavigationFluentWindow": {
       "attribute": "TopNavigationFluentWindow",
       "kind": "class",
@@ -3692,6 +4628,24 @@
       "name": "TransitionStackedWidget",
       "optional": null,
       "signature": "(self, parent=None)",
+      "stability": "public"
+    },
+    "TransparentCircleToolButton": {
+      "attribute": "TransparentCircleToolButton",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_buttons",
+      "name": "TransparentCircleToolButton",
+      "optional": null,
+      "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "TransparentComboBox": {
+      "attribute": "TransparentComboBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_combos",
+      "name": "TransparentComboBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "TransparentDropDownPushButton": {
@@ -3721,6 +4675,24 @@
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
       "stability": "public"
     },
+    "TransparentRoundListView": {
+      "attribute": "TransparentRoundListView",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "TransparentRoundListView",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, radius: int = 10)",
+      "stability": "public"
+    },
+    "TransparentRoundListWidget": {
+      "attribute": "TransparentRoundListWidget",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.views_data",
+      "name": "TransparentRoundListWidget",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, radius: int = 10)",
+      "stability": "public"
+    },
     "TransparentTogglePushButton": {
       "attribute": "TransparentTogglePushButton",
       "kind": "class",
@@ -3746,6 +4718,15 @@
       "name": "TransparentToolButton",
       "optional": null,
       "signature": "(self, parent: PySide6.QtWidgets.QWidget = None)",
+      "stability": "public"
+    },
+    "TreeComboBox": {
+      "attribute": "TreeComboBox",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.inputs_combos",
+      "name": "TreeComboBox",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
       "stability": "public"
     },
     "TreeItemDelegate": {
@@ -3800,6 +4781,24 @@
       "name": "VISPY_AVAILABLE",
       "optional": "numpy",
       "signature": null,
+      "stability": "public"
+    },
+    "VerticalCarousel": {
+      "attribute": "VerticalCarousel",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_carousel",
+      "name": "VerticalCarousel",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None)",
+      "stability": "public"
+    },
+    "VerticalCircleColorPicker": {
+      "attribute": "VerticalCircleColorPicker",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.feedback_color",
+      "name": "VerticalCircleColorPicker",
+      "optional": null,
+      "signature": "(self, colors: Optional[Sequence[Union[PySide6.QtGui.QColor, str, PySide6.QtCore.Qt.GlobalColor]]] = None, parent: Optional[PySide6.QtWidgets.QWidget] = None, spacing: int = 10, showAddButton: bool = True)",
       "stability": "public"
     },
     "VerticalCommandBar": {
@@ -3917,6 +4916,15 @@
       "name": "VisualEntry",
       "optional": "numpy",
       "signature": "(self, parent_view, visual_id: str)",
+      "stability": "public"
+    },
+    "WaterfallLayout": {
+      "attribute": "WaterfallLayout",
+      "kind": "class",
+      "module": "qfluentwidgets.components.widgets.media_waterfall_layout",
+      "name": "WaterfallLayout",
+      "optional": null,
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, *, column_width: int = 200, column_count: int = 0, horizontal_spacing: int = 12, vertical_spacing: int = 12, need_ani: bool = False, is_tight: bool = True)",
       "stability": "public"
     },
     "WindowEffect": {
