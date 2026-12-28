@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QListWidgetItem,
@@ -39,6 +39,12 @@ from qfluentwidgets import (
     semanticColor,
 )
 from qfluentwidgets.common.font import getFont
+from qfluentwidgets.common.material_surface import (
+    subscribe_material_surface,
+    surface_spec,
+    unsubscribe_material_surface,
+)
+from qfluentwidgets.components.widgets._m3_utils import isQtValid
 
 from ._sidebar_widgets import (
     CategoryGridWidget,
@@ -83,6 +89,7 @@ class GallerySidebar(QWidget):
         super().__init__(parent)
         self.setObjectName("GallerySidebar")
         self.setAttribute(Qt.WA_StyledBackground, True)
+        self.setProperty("fluentSurfaceRole", "nav")
 
         self._types = list(types)
         self._type_label_map: Dict[str, str] = {"ALL": "全部类别"}
@@ -245,6 +252,17 @@ class GallerySidebar(QWidget):
 
         self.refreshTheme()
         self._sync_category_toggle_text()
+        subscribe_material_surface(self, self.refreshTheme)
+        self.destroyed.connect(self._cleanup_subscriptions)
+
+    def _cleanup_subscriptions(self, _obj=None) -> None:
+        unsubscribe_material_surface(self)
+
+    def changeEvent(self, event) -> None:
+        super().changeEvent(event)
+        if event.type() == QEvent.ParentChange and hasattr(self, "entryList"):
+            subscribe_material_surface(self, self.refreshTheme)
+            self.refreshTheme()
 
     # ------------------------------------------------------------------
     # Origin combo & debounced search
@@ -520,31 +538,41 @@ class GallerySidebar(QWidget):
             self.itemChosen.emit(iid)
 
     def refreshTheme(self) -> None:
+        if not isQtValid(self):
+            return
         m = density_sidebar_metrics()
         self._root.setContentsMargins(m["panelMargin"], m["panelMargin"], m["panelMargin"], m["panelMargin"])
         self._root.setSpacing(m["sectionGap"])
         self.entryList.setMinimumHeight(m["rowHeight"] * 5 + 8)
 
-        alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
-        surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
-        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
-        sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
-        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
-        accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
+        nav_spec = surface_spec(self, "nav", "normal")
+        nav_hover_spec = surface_spec(self, "nav", "hover")
+        card_spec = surface_spec(self, "card", "normal")
+
+        alt = colorToQss(nav_spec.background)
+        active_bar_bg = colorToQss(card_spec.background)
+        hover_bg = colorToQss(nav_hover_spec.background)
+        fg = colorToQss(nav_spec.foreground)
+        sec = colorToQss(nav_spec.secondaryForeground)
+        border = colorToQss(nav_spec.border)
+        border_w = nav_spec.borderWidth
+        accent = colorToQss(nav_spec.accent)
         radius = designMetric("controlRadius", self, 4)
 
-        border_strong = colorToQss(semanticColor(SemanticColor.BORDER_STRONG, widget=self))
+        border_strong = colorToQss(
+            nav_spec.border if nav_spec.highContrast else semanticColor(SemanticColor.BORDER_STRONG, widget=self)
+        )
         self.setStyleSheet(
-            f"#GallerySidebar {{ background-color: {alt}; border-right: 1px solid {border}; }}"
+            f"#GallerySidebar {{ background-color: {alt}; border-right: {border_w}px solid {border}; }}"
             f"#GalleryCategorySection {{ background: transparent; }}"
-            f"#GalleryListSection {{ background: transparent; border-top: 1px solid {border}; }}"
+            f"#GalleryListSection {{ background: transparent; border-top: {border_w}px solid {border}; }}"
             f"#GallerySectionCaption {{ color: {sec}; background: transparent; }}"
             f"#GalleryListHeader {{ color: {fg}; background: transparent; }}"
             f"#GalleryListOriginHint {{ color: {accent}; background: transparent; }}"
             f"#GalleryListEmptyLabel {{ color: {sec}; background: transparent; padding: 18px 8px; }}"
             f"#GalleryCategoryToggleBtn {{ color: {sec}; background: transparent; border: none; padding: 2px 6px; border-radius: {radius}px; }}"
-            f"#GalleryCategoryToggleBtn:hover {{ color: {fg}; background-color: {colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))}; }}"
-            f"#GalleryActiveFilterBar {{ background-color: {surface}; border: 1px solid {border}; border-radius: {radius}px; }}"
+            f"#GalleryCategoryToggleBtn:hover {{ color: {fg}; background-color: {hover_bg}; }}"
+            f"#GalleryActiveFilterBar {{ background-color: {active_bar_bg}; border: {border_w}px solid {border}; border-radius: {radius}px; }}"
             f"#GallerySidebarSplitter::handle {{ background: transparent; }}"
             f"#GallerySidebarSplitter::handle:hover {{ background-color: {border}; border-radius: 2px; }}"
             f"#GalleryEntryList {{ background: transparent; border: none; outline: none; }}"
@@ -566,3 +594,4 @@ class GallerySidebar(QWidget):
 
         self.categoryGrid.refreshTheme()
         self.entryList.refreshTheme()
+        self.update()
