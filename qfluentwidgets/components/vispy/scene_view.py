@@ -34,6 +34,7 @@ except ImportError:  # pragma: no cover
 
 from ...common.config import isDarkThemeMode
 from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
+from ..widgets.table_view import _resolve_effective_material, _subscribe_surface
 from .scene_assets import (
     AssetFormat,
     AxisUp,
@@ -929,8 +930,8 @@ class VispySceneView(VispyWidget3D):
             if hasattr(self.canvas, "set_camera_changed_callback"):
                 self.canvas.set_camera_changed_callback(self._on_canvas_camera_changed)
 
-        # 订阅设计令牌以在浅深主题切换时不重建控件同步背景
-        designTokens.subscribe(self, self._on_tokens_changed)
+        # 订阅设计令牌与顶层材质表面以在浅深/材质切换时不重建控件同步背景
+        _subscribe_surface(self, self._on_tokens_changed)
         self.set_theme(isDarkThemeMode())
         self.destroyed.connect(self._make_destroy_hook(self._tracker, self._bridge))
 
@@ -1876,11 +1877,17 @@ class VispySceneView(VispyWidget3D):
     def set_theme(self, is_dark: bool) -> None:
         super().set_theme(is_dark)
         if getattr(self, "_is_degraded", False) and is_scene_alive(self):
-            bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+            hc = _resolve_effective_material(self) == "high_contrast"
+            if getattr(self, "_custom_bgcolor", None):
+                bg = self._custom_bgcolor
+            else:
+                bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
             fg = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
-            border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+            border_tok = SemanticColor.BORDER_DEFAULT if hc else SemanticColor.BORDER_SUBTLE
+            border = colorToQss(semanticColor(border_tok, widget=self))
+            bw = 2 if hc else 1
             self.setStyleSheet(
-                f"VispySceneView {{ background-color: {bg}; border: 1px solid {border}; border-radius: 8px; }}"
+                f"VispySceneView {{ background-color: {bg}; border: {bw}px solid {border}; border-radius: 8px; }}"
             )
             if self._fallback_label is not None and is_scene_alive(self._fallback_label):
                 self._fallback_label.setStyleSheet(f"color: {fg}; font-size: 14px; background: transparent;")

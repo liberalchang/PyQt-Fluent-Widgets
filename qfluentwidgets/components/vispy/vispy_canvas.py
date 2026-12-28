@@ -4,9 +4,10 @@ Vispy Canvas 画布层模块
 
 负责创建和管理 Vispy SceneCanvas，处理 OpenGL 上下文、相机控制、主题管理。
 """
-from typing import Dict
+from typing import Dict, Optional, Union
 import numpy as np
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget
 
 try:
@@ -40,6 +41,45 @@ else:
     _DepthSafeSceneCanvas = QWidget
 
 from .vispy_visuals import VisualEntry
+from ..widgets.table_view import _resolve_effective_material, _resolve_surface_color
+
+
+def _normalize_opaque_hex(color: Union[str, QColor, tuple, list]) -> str:
+    """Normalize any valid color representation to an explicitly opaque #RRGGBB hex string."""
+    if isinstance(color, QColor):
+        qc = QColor(color)
+    elif isinstance(color, (tuple, list)) and len(color) >= 3:
+        vals = list(color[:3])
+        if all(isinstance(v, float) and 0.0 <= v <= 1.0 for v in vals):
+            qc = QColor.fromRgbF(vals[0], vals[1], vals[2], 1.0)
+        else:
+            qc = QColor(int(vals[0]), int(vals[1]), int(vals[2]), 255)
+    else:
+        qc = QColor(str(color))
+    if not qc.isValid():
+        raise ValueError(f"Invalid canvas background color: {color!r}")
+    qc.setAlpha(255)
+    return qc.name(QColor.NameFormat.HexRgb).upper()
+
+
+def _resolve_opaque_canvas_hex(
+    widget: Optional[QWidget],
+    is_dark: bool,
+    custom_hex: Optional[str] = None,
+) -> str:
+    """Resolve explicit opaque VisPy/Drawing canvas background color.
+
+    Preserves business custom background colors across theme/material changes.
+    Uses high-contrast surface in high_contrast mode and keeps stable opaque
+    canvas defaults (#202020 / #F5F5F5) otherwise.
+    """
+    if custom_hex:
+        return custom_hex
+    if widget is not None and _resolve_effective_material(widget) == "high_contrast":
+        hc_bg = _resolve_surface_color(widget, "data", "normal")
+        hc_bg.setAlpha(255)
+        return hc_bg.name(QColor.NameFormat.HexRgb).upper()
+    return "#202020" if is_dark else "#F5F5F5"
 
 
 def initialize_vispy():
@@ -78,8 +118,12 @@ class VispyCanvasBase:
         # 创建 Canvas（确保帧首 clear 前与帧末均恢复 depth_mask=True）
         self.canvas = _DepthSafeSceneCanvas(keys=keys, show=False)
         self.native_widget = self.canvas.native
-        self.canvas.bgcolor = '#F5F5F5'  # 默认亮色主题
+        self._custom_bgcolor: Optional[str] = None
+        self._current_bgcolor: str = '#F5F5F5'
+        self._last_is_dark: bool = False
+        self.canvas.bgcolor = self._current_bgcolor  # 默认亮色不透明画布
         self.native_widget.setAttribute(Qt.WA_AlwaysStackOnTop, False)
+        self.native_widget.setAttribute(Qt.WA_TranslucentBackground, False)
         
         # 创建 ViewBox
         self.view = self.canvas.central_widget.add_view()
@@ -91,17 +135,45 @@ class VispyCanvasBase:
         
         # 网格
         self.grid = None
-        
-    def set_theme(self, is_dark: bool) -> None:
-        """设置主题（亮色/暗色）
-        
+
+    def set_background_color(self, color: Optional[Union[str, QColor, tuple, list]]) -> None:
+        """Explicitly set opaque canvas background color, or None to follow theme."""
+        if color is None:
+            self._custom_bgcolor = None
+            self.set_theme(self._last_is_dark)
+            return
+        self._custom_bgcolor = _normalize_opaque_hex(color)
+        self._current_bgcolor = self._custom_bgcolor
+        if VISPY_AVAILABLE and self.canvas:
+            self.canvas.bgcolor = self._current_bgcolor
+            self.canvas.update()
+
+    def background_color(self) -> str:
+        """Return current effective opaque #RRGGBB canvas background color."""
+        return getattr(self, "_current_bgcolor", "#F5F5F5")
+
+    def has_custom_background_color(self) -> bool:
+        """Return True when a business custom canvas background color is active."""
+        return getattr(self, "_custom_bgcolor", None) is not None
+
+    def set_theme(self, is_dark: bool, *, surface_color: Optional[Union[str, QColor, tuple, list]] = None) -> None:
+        """设置主题（亮色/暗色），保留显式自定义画布底色并保持画布不透明。
+
         Args:
             is_dark: 是否为暗色主题
+            surface_color: 可选覆盖底色（无自定义底色时生效，将强制不透明）
         """
+        self._last_is_dark = bool(is_dark)
+        if getattr(self, "_custom_bgcolor", None):
+            target = self._custom_bgcolor
+        elif surface_color is not None:
+            target = _normalize_opaque_hex(surface_color)
+        else:
+            target = '#202020' if is_dark else '#F5F5F5'
+        self._current_bgcolor = target
         if not VISPY_AVAILABLE or not self.canvas:
             return
-        
-        self.canvas.bgcolor = '#202020' if is_dark else '#F5F5F5'
+        self.canvas.bgcolor = target
         self.canvas.update()
         
     def add_visual(self, visual_entry: VisualEntry) -> str:

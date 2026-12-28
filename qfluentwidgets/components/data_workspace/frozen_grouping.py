@@ -10,7 +10,7 @@ Provides:
 from collections import OrderedDict
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from PySide6.QtCore import QAbstractItemModel, QItemSelectionModel, QModelIndex, Qt, Signal
+from PySide6.QtCore import QAbstractItemModel, QEvent, QItemSelectionModel, QModelIndex, Qt, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QHBoxLayout,
@@ -20,6 +20,12 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
+from ..widgets.table_view import (
+    _resolve_data_row_color,
+    _resolve_effective_material,
+    _resolve_surface_color,
+    _subscribe_surface,
+)
 
 
 class _SyncedTableView(QTableView):
@@ -84,24 +90,55 @@ class FrozenColumnTableView(QWidget):
         if model is not None:
             self.setModel(model)
 
-        designTokens.subscribe(self, self._applyDesignTokens)
+        _subscribe_surface(self, self._applyDesignTokens)
         self._applyDesignTokens()
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._applyDesignTokens)
+        self._applyDesignTokens()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applyDesignTokens)
+            self._applyDesignTokens()
+
     def _applyDesignTokens(self):
-        bg = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
+        hc = _resolve_effective_material(self) == "high_contrast"
+        bg_c = _resolve_surface_color(self, "data", "normal")
+        bg = colorToQss(bg_c)
         alt = colorToQss(semanticColor(SemanticColor.BG_ALT, widget=self))
         fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
-        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
-        hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, widget=self))
-        qss = (
+        border_tok = SemanticColor.BORDER_DEFAULT if hc else SemanticColor.BORDER_SUBTLE
+        border = colorToQss(semanticColor(border_tok, widget=self))
+        sep = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, widget=self))
+        hover_c = _resolve_data_row_color(
+            self, is_selected=False, is_pressed=False, is_hover=True, is_alternate=False
+        ) or semanticColor(SemanticColor.BG_HOVER, widget=self)
+        sel_c = _resolve_data_row_color(
+            self, is_selected=True, is_pressed=False, is_hover=False, is_alternate=False
+        ) or semanticColor(SemanticColor.BG_SELECTED, widget=self)
+        hover = colorToQss(hover_c)
+        sel = colorToQss(sel_c)
+        bw = 2 if hc else 1
+        common_qss = (
             f"QTableView {{ background-color: {bg}; color: {fg}; gridline-color: {border};"
-            f" border: 1px solid {border}; selection-background-color: {hover}; selection-color: {fg}; }}"
+            f" border: {bw}px solid {border}; selection-background-color: {sel}; selection-color: {fg}; }}"
             f" QTableView QHeaderView::section {{ background-color: {alt}; color: {fg};"
-            f" border: none; border-bottom: 1px solid {border}; border-right: 1px solid {border}; padding: 4px 8px; }}"
+            f" border: none; border-bottom: {bw}px solid {border}; border-right: 1px solid {border}; padding: 4px 8px; }}"
             f" QTableView::item:hover {{ background-color: {hover}; }}"
         )
-        self._frozenView.setStyleSheet(qss)
-        self._mainView.setStyleSheet(qss)
+        frozen_qss = (
+            common_qss
+            + f" QTableView {{ border-right: {max(bw, 1)}px solid {sep}; }}"
+        )
+        self._frozenView.setStyleSheet(frozen_qss)
+        self._mainView.setStyleSheet(common_qss)
 
     def frozenView(self) -> QTableView:
         return self._frozenView

@@ -1,12 +1,18 @@
 # coding:utf-8
 from typing import List
 
-from PySide6.QtCore import Qt, QModelIndex, Property
-from PySide6.QtGui import QPainter
+from PySide6.QtCore import Qt, QEvent, QModelIndex, Property
+from PySide6.QtGui import QPainter, QPalette
 from PySide6.QtWidgets import QStyleOptionViewItem, QListView, QListWidget, QWidget
 
 from .scroll_bar import SmoothScrollDelegate
-from .table_view import TableItemDelegate
+from .table_view import (
+    TableItemDelegate,
+    _build_data_surface_cache,
+    _connect_theme_finished,
+    _subscribe_surface,
+)
+from ...common.design_tokens import SemanticColor, semanticColor
 from ...common.style_sheet import FluentStyleSheet
 from ...common.color import autoFallbackThemeColor
 
@@ -41,6 +47,51 @@ class ListBase:
 
         self.entered.connect(lambda i: self._setHoverRow(i.row()))
         self.pressed.connect(lambda i: self._setPressedRow(i.row()))
+
+        _subscribe_surface(self, self._applySurfaceTokens)
+        _connect_theme_finished(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def _applySurfaceTokens(self):
+        try:
+            self._fluentDataSurfaceCache = None
+            cache = _build_data_surface_cache(self)
+            self._fluentDataSurfaceCache = cache
+            bg = cache["normal"]
+            fg = cache["textPrimary"]
+            alt = cache["altBase"]
+            sel = cache["selected"]
+            pal = self.palette()
+            pal.setColor(QPalette.Base, bg)
+            pal.setColor(QPalette.Window, bg)
+            pal.setColor(QPalette.AlternateBase, alt)
+            pal.setColor(QPalette.Text, fg)
+            pal.setColor(QPalette.HighlightedText, fg)
+            pal.setColor(QPalette.Highlight, sel)
+            self.setPalette(pal)
+            vp = self.viewport()
+            if vp is not None:
+                vp.setPalette(pal)
+                vp.setAutoFillBackground(True)
+                vp.update()
+        except RuntimeError:
+            pass
+
+    def showEvent(self, e):
+        QListView.showEvent(self, e)
+        _subscribe_surface(self, self._applySurfaceTokens)
+        _connect_theme_finished(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def changeEvent(self, e):
+        QListView.changeEvent(self, e)
+        if e is not None and e.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if e.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applySurfaceTokens)
+            self._applySurfaceTokens()
 
     def _setHoverRow(self, row: int):
         """ set hovered row """

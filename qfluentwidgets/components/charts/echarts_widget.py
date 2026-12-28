@@ -2,13 +2,107 @@
 from __future__ import annotations
 
 import json
+from typing import Optional, Union
 from PySide6.QtCore import Slot, QUrl, Signal, QObject, Qt, QPoint, QEvent
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QFileDialog, QApplication
 from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
 from qfluentwidgets.components.widgets import InfoBar, InfoBarPosition
 
 
 from ...common.chart_resource import ChartResource
+from ...common.config import isDarkTheme, qconfig
+from ...common.design_tokens import SemanticColor, colorToQss, designTokens, semanticColor
+from ..widgets.table_view import (
+    _resolve_effective_material,
+    _resolve_effects_allowed,
+    _resolve_surface_color,
+    _subscribe_surface,
+)
+
+
+def _normalize_canvas_qcolor(color: Optional[Union[QColor, str, Qt.GlobalColor]]) -> Optional[QColor]:
+    if color is None:
+        return None
+    qc = QColor(color)
+    return qc if qc.isValid() else None
+
+
+def _build_echarts_theme_payload(
+    widget: Optional[QWidget],
+    *,
+    custom_bg: Optional[QColor] = None,
+) -> dict:
+    """Build deterministic Fluent theme + CSS variable payload for ECharts WebEngine pages."""
+    is_dark = bool(isDarkTheme())
+    mat = _resolve_effective_material(widget)
+    fx = bool(_resolve_effects_allowed(widget))
+
+    if custom_bg is not None and custom_bg.isValid():
+        canvas_bg = QColor(custom_bg)
+    else:
+        canvas_bg = QColor(_resolve_surface_color(widget, "data", "normal"))
+        # Keep explicit opaque data canvas by default so charts stay crisp and export cleanly
+        canvas_bg.setAlpha(255)
+
+    card_bg = _resolve_surface_color(widget, "card", "normal")
+    popup_bg = _resolve_surface_color(widget, "popup", "normal")
+    text_primary = semanticColor(SemanticColor.TEXT_PRIMARY, widget=widget)
+    text_secondary = semanticColor(SemanticColor.TEXT_SECONDARY, widget=widget)
+    border_default = semanticColor(SemanticColor.BORDER_DEFAULT, widget=widget)
+    border_subtle = semanticColor(SemanticColor.BORDER_SUBTLE, widget=widget)
+    accent = semanticColor(SemanticColor.ACCENT, widget=widget)
+
+    canvas_css = "transparent" if canvas_bg.alpha() == 0 else colorToQss(canvas_bg)
+    theme_name = "dark" if is_dark else "light"
+    css_vars = {
+        "--fluent-theme": theme_name,
+        "--fluent-material": mat,
+        "--fluent-effects-allowed": "1" if fx else "0",
+        "--fluent-surface-data": canvas_css,
+        "--fluent-surface-card": colorToQss(card_bg),
+        "--fluent-surface-popup": colorToQss(popup_bg),
+        "--fluent-text-primary": colorToQss(text_primary),
+        "--fluent-text-secondary": colorToQss(text_secondary),
+        "--fluent-border-default": colorToQss(border_default),
+        "--fluent-border-subtle": colorToQss(border_subtle),
+        "--fluent-accent": colorToQss(accent),
+    }
+    return {
+        "theme": theme_name,
+        "isDark": is_dark,
+        "material": mat,
+        "effectsAllowed": fx,
+        "canvasBackground": canvas_css,
+        "canvasColorHex": canvas_bg.name(QColor.NameFormat.HexArgb if canvas_bg.alpha() < 255 else QColor.NameFormat.HexRgb),
+        "customBackground": custom_bg is not None,
+        "cssVars": css_vars,
+    }
+
+
+def _build_echarts_theme_js(payload: dict) -> str:
+    """Return JS snippet applying CSS variables, canvas background, and theme change event."""
+    data_json = json.dumps(payload, ensure_ascii=False)
+    return (
+        "(function(p){"
+        "try{"
+        "var r=document.documentElement;"
+        "if(r){"
+        "r.dataset.theme=p.theme;"
+        "r.dataset.fluentMaterial=p.material;"
+        "var vars=p.cssVars||{};"
+        "for(var k in vars){if(Object.prototype.hasOwnProperty.call(vars,k)){r.style.setProperty(k,vars[k]);}}"
+        "r.style.backgroundColor=p.canvasBackground;"
+        "}"
+        "if(document.body){document.body.style.backgroundColor=p.canvasBackground;}"
+        "window.__fluentThemePayload=p;"
+        "var ev=new CustomEvent('fluent-theme-change',{detail:p});"
+        "window.dispatchEvent(ev);"
+        "document.dispatchEvent(new CustomEvent('fluent-theme-change',{detail:p}));"
+        "if(typeof window.onFluentThemeChanged==='function'){window.onFluentThemeChanged(p);}"
+        "}catch(e){}"
+        f"}})({data_json});"
+    )
 
 try:
     from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -50,14 +144,22 @@ class EChartsWidget(FramelessWebEngineView):
     
     chartClicked = Signal(dict)
     pageReloaded = Signal()  # 添加页面重新加载信号
+    themeSynced = Signal(dict)  # Web CSS 变量与主题事件同步信号
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        
+        self._customCanvasBg: Optional[QColor] = None
+        self._lastThemePayload: dict = {}
+        self.isLoaded = False
+        self._cachedOption = None
+        self._themeSignalConnected = False
+
         if not WEBENGINE_AVAILABLE:
             layout = QVBoxLayout(self)
             layout.addWidget(QLabel(f"Error: PySide6-WebEngine not available.\n{IMPORT_ERROR}", self))
             print(f"Error: PySide6-WebEngine not available. {IMPORT_ERROR}")
+            _subscribe_surface(self, self.syncTheme)
+            self.syncTheme()
             return
 
         # 启用自定义右键菜单
@@ -77,13 +179,75 @@ class EChartsWidget(FramelessWebEngineView):
         # Load HTML
         self.setUrl(QUrl(ChartResource.ECHARTS_HTML.path()))
 
-        # Set transparent background to match Fluent Design
-        self.page().setBackgroundColor(Qt.transparent)
-        
-        self.isLoaded = False
-        self._cachedOption = None
+        # Apply explicit opaque data canvas background & theme payload
+        _subscribe_surface(self, self.syncTheme)
+        qconfig.themeChangedFinished.connect(self.syncTheme)
+        self._themeSignalConnected = True
+        self.syncTheme()
+
         # Debug loading
         self.loadFinished.connect(self._onLoadFinished)
+
+    def setCanvasBackgroundColor(self, color: Optional[Union[QColor, str, Qt.GlobalColor]]):
+        """Set explicit business canvas background color, or None to follow Fluent data surface."""
+        self._customCanvasBg = _normalize_canvas_qcolor(color)
+        self.syncTheme()
+
+    def canvasBackgroundColor(self) -> QColor:
+        """Return effective canvas background QColor."""
+        if self._customCanvasBg is not None and self._customCanvasBg.isValid():
+            return QColor(self._customCanvasBg)
+        c = QColor(_resolve_surface_color(self, "data", "normal"))
+        c.setAlpha(255)
+        return c
+
+    def themePayload(self) -> dict:
+        """Return latest resolved CSS variable & theme event payload."""
+        if not self._lastThemePayload:
+            return _build_echarts_theme_payload(self, custom_bg=self._customCanvasBg)
+        return dict(self._lastThemePayload)
+
+    def syncTheme(self) -> dict:
+        """Sync Fluent CSS variables, opaque canvas background, and Web theme event."""
+        payload = _build_echarts_theme_payload(self, custom_bg=self._customCanvasBg)
+        self._lastThemePayload = payload
+        bg_color = self.canvasBackgroundColor()
+        if WEBENGINE_AVAILABLE and hasattr(self, "page") and self.page() is not None:
+            try:
+                self.page().setBackgroundColor(bg_color)
+            except Exception:
+                pass
+            if self.isLoaded:
+                try:
+                    self.page().runJavaScript(_build_echarts_theme_js(payload))
+                except Exception:
+                    pass
+        self.themeSynced.emit(dict(payload))
+        return payload
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        _subscribe_surface(self, self.syncTheme)
+        self.syncTheme()
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e is not None and e.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if e.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self.syncTheme)
+            self.syncTheme()
+
+    def closeEvent(self, e):
+        if self._themeSignalConnected:
+            try:
+                qconfig.themeChangedFinished.disconnect(self.syncTheme)
+            except Exception:
+                pass
+            self._themeSignalConnected = False
+        super().closeEvent(e)
 
     def _onLoadFinished(self, ok):
         if not ok:
@@ -91,7 +255,10 @@ class EChartsWidget(FramelessWebEngineView):
         else:
             self.isLoaded = True
             print("ECharts HTML loaded successfully")
-            
+
+            # Push Fluent CSS variables & theme event before rendering options
+            self.syncTheme()
+
             # 发出页面重新加载信号，让测试应用重新初始化图表
             self.pageReloaded.emit()
 

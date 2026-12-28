@@ -19,7 +19,14 @@ from ....common.font import getFont
 from ..check_box import CheckBoxIcon
 from ..line_edit import LineEdit
 from ..number_box import NumberBox
-from ..table_view import SortableHeaderView, TableItemDelegate, TableView
+from ..table_view import (
+    SortableHeaderView,
+    TableItemDelegate,
+    TableView,
+    _configure_inline_editor_surface,
+    _get_data_surface_cache,
+    _row_color_from_cache,
+)
 from .types import (
     ColumnSpecRole,
     ColumnTypeRole,
@@ -114,25 +121,32 @@ class DataGridDelegateBase(TableItemDelegate):
         )
 
         bg_role = index.data(Qt.BackgroundRole)
+        cache = _get_data_surface_cache(view)
         if bg_role:
             painter.setBrush(bg_role)
-        elif is_selected:
-            painter.setBrush(semanticColor(SemanticColor.BG_SELECTED, widget=view))
-        elif is_pressed:
-            painter.setBrush(semanticColor(SemanticColor.BG_PRESSED, widget=view))
-        elif is_hover:
-            painter.setBrush(semanticColor(SemanticColor.BG_HOVER, widget=view))
-        elif is_alternate:
-            painter.setBrush(semanticColor(SemanticColor.BG_ALT, widget=view))
+            self._drawBackground(painter, option, index)
         else:
-            painter.setBrush(semanticColor(SemanticColor.BG_SURFACE, widget=view))
-
-        self._drawBackground(painter, option, index)
+            row_color = _row_color_from_cache(
+                cache,
+                is_selected=is_selected,
+                is_pressed=is_pressed,
+                is_hover=is_hover,
+                is_alternate=is_alternate,
+            )
+            if row_color is not None and row_color.alpha() > 0:
+                painter.setBrush(row_color)
+                self._drawBackground(painter, option, index)
+            else:
+                base_bg = cache["normal"]
+                # Only paint normal cell fill when opaque; translucent surfaces are painted once by viewport
+                if base_bg.alpha() >= 255:
+                    painter.setBrush(base_bg)
+                    self._drawBackground(painter, option, index)
 
         if is_selected and index.column() == 0:
             y, h = option.rect.y(), option.rect.height()
             ph = max(4, round(0.24 * h))
-            painter.setBrush(semanticColor(SemanticColor.ACCENT, widget=view))
+            painter.setBrush(cache["focusRing"] if cache["hc"] else cache["accent"])
             painter.drawRoundedRect(3, y + ph, 3, max(4, h - 2 * ph), 1.5, 1.5)
 
         # Subtle horizontal divider (opt-out via showHorizontalGridLines property)
@@ -306,6 +320,8 @@ class DataGridNumberDelegate(DataGridTextDelegate):
         # Forward Enter/Escape/Tab from internal QLineEdit so view commits/closes properly
         filt = _NumberEditorEventFilter(self, box)
         box.lineEdit().installEventFilter(filt)
+        _configure_inline_editor_surface(box)
+        _configure_inline_editor_surface(box.lineEdit())
         return box
 
     def setEditorData(self, editor: QWidget, index: QModelIndex):
@@ -350,6 +366,7 @@ class DataGridDateDelegate(DataGridTextDelegate):
         editor = LineEdit(parent)
         editor.setProperty("transparent", False)
         editor.setClearButtonEnabled(True)
+        _configure_inline_editor_surface(editor)
         return editor
 
     def setEditorData(self, editor: QWidget, index: QModelIndex):

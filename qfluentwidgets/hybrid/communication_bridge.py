@@ -21,7 +21,8 @@ class CommunicationBridge(QObject):
     maximizedChanged = Signal(bool) # True if maximized
     styleChanged = Signal()
     currentRouteChanged = Signal(str)
-    windowEffectChanged = Signal(str)  # "Mica" | "Acrylic" | "None"
+    windowEffectChanged = Signal(str)  # "Mica" | "MicaAlt" | "Acrylic" | "None"
+    materialModeChanged = Signal(str)  # "solid" | "mica" | "mica_alt" | "acrylic" | "high_contrast"
     transitionDurationChanged = Signal(int)  # 主题过渡动画时长（毫秒）
     windowTitleChanged = Signal(str)
 
@@ -37,6 +38,7 @@ class CommunicationBridge(QObject):
         self._isMaximized = False
         self._currentRoute = ""
         self._windowEffect = "None"
+        self._materialMode = "solid"
         self._transitionDurationMs = 600
         self._windowTitle = ""
 
@@ -93,6 +95,18 @@ class CommunicationBridge(QObject):
         self.windowEffectChanged.emit(effect)
 
     windowEffect = Property(str, getWindowEffect, setWindowEffect, notify=windowEffectChanged)
+
+    def getMaterialMode(self):
+        return self._materialMode
+
+    def setMaterialMode(self, mode):
+        norm = str(mode or "solid").strip().lower()
+        if self._materialMode == norm:
+            return
+        self._materialMode = norm
+        self.materialModeChanged.emit(norm)
+
+    materialMode = Property(str, getMaterialMode, setMaterialMode, notify=materialModeChanged)
 
     def getWindowTitle(self):
         return self._windowTitle

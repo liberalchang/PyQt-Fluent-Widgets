@@ -1,13 +1,23 @@
 # coding:utf-8
 from PySide6.QtCore import Qt, QSize, QRectF, QModelIndex, QEvent
 from PySide6.QtGui import QPainter, QColor, QPalette, QPainterPath
-from PySide6.QtWidgets import QTreeWidget, QStyledItemDelegate, QStyle, QTreeView, QStyleOptionViewItem
+from PySide6.QtWidgets import QApplication, QTreeWidget, QStyledItemDelegate, QStyle, QTreeView, QStyleOptionViewItem
 
+from ...common.design_tokens import SemanticColor, semanticColor
 from ...common.style_sheet import FluentStyleSheet, updateDynamicStyle, isDarkTheme, setCustomStyleSheet
 from ...common.font import getFont
 from ...common.color import autoFallbackThemeColor
 from .check_box import CheckBoxIcon
+from .line_edit import LineEdit
 from .scroll_area import SmoothScrollDelegate
+from .table_view import (
+    _build_data_surface_cache,
+    _configure_inline_editor_surface,
+    _connect_theme_finished,
+    _get_data_surface_cache,
+    _row_color_from_cache,
+    _subscribe_surface,
+)
 
 
 class TreeItemDelegate(QStyledItemDelegate):
@@ -30,31 +40,51 @@ class TreeItemDelegate(QStyledItemDelegate):
         self.darkCheckedColor = QColor(dark)
         self.parent().viewport().update()
 
+    def createEditor(self, parent, option, index):
+        lineEdit = LineEdit(parent)
+        lineEdit.setProperty("transparent", False)
+        lineEdit.setStyle(QApplication.style())
+        lineEdit.setText(str(index.data(Qt.EditRole) or option.text or ""))
+        lineEdit.setClearButtonEnabled(True)
+        _configure_inline_editor_surface(lineEdit)
+        return lineEdit
+
     def paint(self, painter, option, index):
         painter.setRenderHints(
             QPainter.Antialiasing | QPainter.TextAntialiasing)
+
+        bg_role = index.data(Qt.ItemDataRole.BackgroundRole)
+        has_state = bool(option.state & (QStyle.State_Selected | QStyle.State_MouseOver))
+        if bg_role or has_state:
+            painter.save()
+            painter.setPen(Qt.NoPen)
+            self._drawBackground(painter, option, index)
+            if has_state:
+                self._drawIndicator(painter, option, index)
+            painter.restore()
+
         super().paint(painter, option, index)
 
         if index.data(Qt.CheckStateRole) is not None:
             self._drawCheckBox(painter, option, index)
 
-        if not (option.state & (QStyle.State_Selected | QStyle.State_MouseOver)):
-            return
-
-        painter.save()
-        painter.setPen(Qt.NoPen)
-
-        # draw background
-        self._drawBackground(painter, option, index)
-
-        # draw indicator
-        self._drawIndicator(painter, option, index)
-
-        painter.restore()
-
     def _drawBackground(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex):
-        c = 255 if isDarkTheme() else 0
-        painter.setBrush(QColor(c, c, c, 9))
+        bg_role = index.data(Qt.ItemDataRole.BackgroundRole)
+        if bg_role:
+            painter.setBrush(bg_role)
+        else:
+            is_selected = bool(option.state & QStyle.State_Selected)
+            is_hover = bool(option.state & QStyle.State_MouseOver)
+            row_color = _row_color_from_cache(
+                _get_data_surface_cache(self.parent()),
+                is_selected=is_selected,
+                is_pressed=False,
+                is_hover=is_hover,
+                is_alternate=False,
+            )
+            if row_color is None or row_color.alpha() <= 0:
+                return
+            painter.setBrush(row_color)
 
         column = index.column()
         lastColumn = self.parent().header().count() - 1
@@ -96,7 +126,16 @@ class TreeItemDelegate(QStyledItemDelegate):
         h = option.rect.height() - 4
 
         if option.state & QStyle.State_Selected and self.parent().horizontalScrollBar().value() == 0:
-            painter.setBrush(autoFallbackThemeColor(self.lightCheckedColor, self.darkCheckedColor))
+            cache = _get_data_surface_cache(self.parent())
+            if (
+                not self.lightCheckedColor.isValid()
+                and not self.darkCheckedColor.isValid()
+                and cache["hc"]
+            ):
+                color = cache["focusRing"]
+            else:
+                color = autoFallbackThemeColor(self.lightCheckedColor, self.darkCheckedColor)
+            painter.setBrush(color)
             painter.drawRoundedRect(4, 9+option.rect.y(), 3, h - 13, 1.5, 1.5)
 
     def _drawCheckBox(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex):
@@ -136,8 +175,8 @@ class TreeItemDelegate(QStyledItemDelegate):
         # font
         option.font = index.data(Qt.FontRole) or getFont(13)
 
-        # text color
-        textColor = Qt.white if isDarkTheme() else Qt.black
+        # text color from per-view cache
+        textColor = _get_data_surface_cache(self.parent())["text"]
         textBrush = index.data(Qt.ForegroundRole)
         if textBrush is not None:
             textColor = textBrush.color()
@@ -161,6 +200,53 @@ class TreeViewBase:
 
         FluentStyleSheet.TREE_VIEW.apply(self)
         updateDynamicStyle(self)
+        _subscribe_surface(self, self._applySurfaceTokens)
+        _connect_theme_finished(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def _applySurfaceTokens(self):
+        try:
+            self._fluentDataSurfaceCache = None
+            cache = _build_data_surface_cache(self)
+            self._fluentDataSurfaceCache = cache
+            bg = cache["normal"]
+            fg = cache["textPrimary"]
+            alt = cache["altBase"]
+            sel = cache["selected"]
+            pal = self.palette()
+            pal.setColor(QPalette.Base, bg)
+            pal.setColor(QPalette.Window, bg)
+            pal.setColor(QPalette.AlternateBase, alt)
+            pal.setColor(QPalette.Text, fg)
+            pal.setColor(QPalette.HighlightedText, fg)
+            pal.setColor(QPalette.Highlight, sel)
+            self.setPalette(pal)
+            vp = self.viewport()
+            if vp is not None:
+                vp.setPalette(pal)
+                vp.setAutoFillBackground(True)
+                vp.update()
+            hdr = self.header()
+            if hdr is not None and hdr.viewport() is not None:
+                hdr.viewport().update()
+        except RuntimeError:
+            pass
+
+    def showEvent(self, e):
+        QTreeView.showEvent(self, e)
+        _subscribe_surface(self, self._applySurfaceTokens)
+        _connect_theme_finished(self, self._applySurfaceTokens)
+        self._applySurfaceTokens()
+
+    def changeEvent(self, e):
+        QTreeView.changeEvent(self, e)
+        if e is not None and e.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if e.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applySurfaceTokens)
+            self._applySurfaceTokens()
 
     def setCheckedColor(self, light, dark):
         """ set the color in checked status

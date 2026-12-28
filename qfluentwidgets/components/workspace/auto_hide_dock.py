@@ -18,8 +18,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ...common.design_tokens import designTokens
+from ...common.design_tokens import colorToQss, designTokens
 from ..layout.fluent_dock_widget import FluentDockHost
+from ..widgets.table_view import _resolve_effective_material, _resolve_surface_color, _subscribe_surface
 from ._utils import findFirstFocusable, isQtValid, themeTokensDict
 
 
@@ -201,8 +202,23 @@ class AutoHideDockManager(QWidget):
         self._escShortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         self._escShortcut.activated.connect(lambda: self.collapseActive(restoreFocus=True))
 
-        designTokens.subscribe(self, self._applyDesignTokens)
+        _subscribe_surface(self, self._applyDesignTokens)
         self._applyDesignTokens()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._applyDesignTokens)
+        self._applyDesignTokens()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applyDesignTokens)
+            self._applyDesignTokens()
 
     def setCentralWidget(self, widget: QWidget):
         if self._centralWidget is not None and isQtValid(self._centralWidget):
@@ -541,11 +557,14 @@ class AutoHideDockManager(QWidget):
         if not isQtValid(self):
             return
         t = themeTokensDict(self)
+        hc = _resolve_effective_material(self) == "high_contrast"
+        popup_bg = colorToQss(_resolve_surface_color(self, "popup", "normal"))
+        bw = 2 if hc else 1
         self.setStyleSheet(
             f"""
             QFrame#autoHideLeftStrip, QFrame#autoHideRightStrip, QFrame#autoHideBottomStrip {{
                 background: {t['bgAlt']};
-                border: 1px solid {t['borderSubtle']};
+                border: {bw}px solid {t['borderSubtle']};
             }}
             QFrame#autoHideLeftStrip QPushButton, QFrame#autoHideRightStrip QPushButton,
             QFrame#autoHideBottomStrip QPushButton {{
@@ -570,12 +589,12 @@ class AutoHideDockManager(QWidget):
                 border: 2px solid {t['focusRing']};
             }}
             QFrame#autoHidePopup {{
-                background: {t['bgSurface']};
-                border: 1px solid {t['borderStrong']};
+                background: {popup_bg};
+                border: {bw}px solid {t['borderStrong']};
             }}
             QFrame#autoHidePopupHeader {{
                 background: {t['bgAlt']};
-                border-bottom: 1px solid {t['border']};
+                border-bottom: {bw}px solid {t['border']};
             }}
             QLabel#autoHidePopupTitle {{
                 color: {t['text']};

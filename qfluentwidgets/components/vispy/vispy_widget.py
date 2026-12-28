@@ -6,7 +6,8 @@ Vispy Widget 控件层模块
 """
 from typing import Union, Optional
 import numpy as np
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
 
 try:
@@ -15,13 +16,19 @@ try:
 except ImportError:
     VISPY_AVAILABLE = False
 
-from .vispy_canvas import VispyCanvas2D, VispyCanvas3D
+from .vispy_canvas import (
+    VispyCanvas2D,
+    VispyCanvas3D,
+    _normalize_opaque_hex,
+    _resolve_opaque_canvas_hex,
+)
 from .vispy_visuals import (
     LineEntry, MarkersEntry, RectangleEntry, EllipseEntry,
     PolygonEntry, ImageEntry, TextEntry, MeshEntry,
     SurfacePlotEntry, VolumeEntry, AxesEntry, GridLinesEntry
 )
 from qfluentwidgets.common.style_sheet import isDarkTheme
+from ..widgets.table_view import _subscribe_surface
 
 
 class VispyWidget2D(QWidget):
@@ -36,9 +43,13 @@ class VispyWidget2D(QWidget):
     
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._custom_bgcolor: Optional[str] = None
+        self._current_bgcolor: str = "#F5F5F5"
         
         if not VISPY_AVAILABLE:
             self._init_fallback_ui()
+            _subscribe_surface(self, self._on_surface_or_theme_changed)
+            self.set_theme(isDarkTheme())
             return
         
         # 创建布局
@@ -51,7 +62,8 @@ class VispyWidget2D(QWidget):
         if self.canvas.native_widget:
             self.vBoxLayout.addWidget(self.canvas.native_widget)
         
-        # 初始化主题
+        # 初始化主题与材质表面监听
+        _subscribe_surface(self, self._on_surface_or_theme_changed)
         self.set_theme(isDarkTheme())
         
     def _init_fallback_ui(self):
@@ -62,15 +74,51 @@ class VispyWidget2D(QWidget):
         label.setStyleSheet("color: #666; font-size: 14px;")
         self.vBoxLayout.addWidget(label)
         self.canvas = None
+
+    def _on_surface_or_theme_changed(self) -> None:
+        self.set_theme(isDarkTheme())
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._on_surface_or_theme_changed)
+        self.set_theme(isDarkTheme())
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._on_surface_or_theme_changed)
+            self.set_theme(isDarkTheme())
+
+    def set_background_color(self, color: Optional[Union[str, QColor, tuple, list]]) -> None:
+        """显式设置不透明画布底色；传 None 恢复跟随主题。"""
+        self._custom_bgcolor = None if color is None else _normalize_opaque_hex(color)
+        if self.canvas:
+            self.canvas.set_background_color(self._custom_bgcolor)
+        self.set_theme(isDarkTheme())
+
+    def background_color(self) -> str:
+        """返回当前实际生效的不透明 #RRGGBB 画布底色。"""
+        if self.canvas:
+            return self.canvas.background_color()
+        return self._current_bgcolor
+
+    def has_custom_background_color(self) -> bool:
+        return self._custom_bgcolor is not None
         
     def set_theme(self, is_dark: bool) -> None:
-        """设置主题
+        """设置主题（保持不透明画布并保留显式自定义底色）
         
         Args:
             is_dark: 是否为暗色主题
         """
+        target = _resolve_opaque_canvas_hex(self, is_dark, self._custom_bgcolor)
+        self._current_bgcolor = target
         if self.canvas:
-            self.canvas.set_theme(is_dark)
+            self.canvas.set_theme(is_dark, surface_color=target)
     
     # ==================== 2D 绘图接口 ====================
     
@@ -301,9 +349,13 @@ class VispyWidget3D(QWidget):
             camera_mode: 相机模式 ('turntable', 'arcball', 'fly')
         """
         super().__init__(parent)
+        self._custom_bgcolor: Optional[str] = None
+        self._current_bgcolor: str = "#F5F5F5"
         
         if not VISPY_AVAILABLE:
             self._init_fallback_ui()
+            _subscribe_surface(self, self._on_surface_or_theme_changed)
+            self.set_theme(isDarkTheme())
             return
         
         # 创建布局
@@ -316,7 +368,8 @@ class VispyWidget3D(QWidget):
         if self.canvas.native_widget:
             self.vBoxLayout.addWidget(self.canvas.native_widget)
         
-        # 初始化主题
+        # 初始化主题与材质表面监听
+        _subscribe_surface(self, self._on_surface_or_theme_changed)
         self.set_theme(isDarkTheme())
         
     def _init_fallback_ui(self):
@@ -327,15 +380,51 @@ class VispyWidget3D(QWidget):
         label.setStyleSheet("color: #666; font-size: 14px;")
         self.vBoxLayout.addWidget(label)
         self.canvas = None
+
+    def _on_surface_or_theme_changed(self) -> None:
+        self.set_theme(isDarkTheme())
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._on_surface_or_theme_changed)
+        self.set_theme(isDarkTheme())
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._on_surface_or_theme_changed)
+            self.set_theme(isDarkTheme())
+
+    def set_background_color(self, color: Optional[Union[str, QColor, tuple, list]]) -> None:
+        """显式设置不透明画布底色；传 None 恢复跟随主题。"""
+        self._custom_bgcolor = None if color is None else _normalize_opaque_hex(color)
+        if self.canvas:
+            self.canvas.set_background_color(self._custom_bgcolor)
+        self.set_theme(isDarkTheme())
+
+    def background_color(self) -> str:
+        """返回当前实际生效的不透明 #RRGGBB 画布底色。"""
+        if self.canvas:
+            return self.canvas.background_color()
+        return self._current_bgcolor
+
+    def has_custom_background_color(self) -> bool:
+        return self._custom_bgcolor is not None
         
     def set_theme(self, is_dark: bool) -> None:
-        """设置主题
+        """设置主题（保持不透明画布并保留显式自定义底色）
         
         Args:
             is_dark: 是否为暗色主题
         """
+        target = _resolve_opaque_canvas_hex(self, is_dark, self._custom_bgcolor)
+        self._current_bgcolor = target
         if self.canvas:
-            self.canvas.set_theme(is_dark)
+            self.canvas.set_theme(is_dark, surface_color=target)
     
     # ==================== 3D 绘图接口 ====================
     

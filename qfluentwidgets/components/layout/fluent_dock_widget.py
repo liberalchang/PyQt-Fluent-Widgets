@@ -3,7 +3,7 @@
 from typing import Dict, List, Optional, Union
 import weakref
 
-from PySide6.QtCore import QByteArray, Qt, Signal
+from PySide6.QtCore import QByteArray, QEvent, Qt, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QDockWidget,
@@ -24,7 +24,23 @@ from ...common.design_tokens import (
     designTokens,
     semanticColor,
 )
+from ..widgets.table_view import (
+    _resolve_effective_material,
+    _resolve_surface_color,
+    _subscribe_surface,
+)
 from ._m5_utils import isQtValid, safeDisconnect
+
+
+def _get_dock_material_controller(window: Optional[QWidget]):
+    """Lazily resolve window.material_controller.controller_for when available."""
+    if window is None or not isQtValid(window):
+        return None
+    try:
+        from ...window.material_controller import controller_for
+        return controller_for(window)
+    except Exception:
+        return None
 
 _DEFAULT_DOCK_FEATURES = (
     QDockWidget.DockWidgetFeature.DockWidgetMovable
@@ -142,6 +158,8 @@ class FluentDockWidget(QDockWidget):
       - Deterministic layout persistence via stable objectName + saveState/restoreState
     """
 
+    materialHostRebound = Signal(object, bool)  # (target_window, is_floating)
+
     def __init__(
         self,
         title: str = "",
@@ -153,6 +171,9 @@ class FluentDockWidget(QDockWidget):
         useCustomTitleBar: bool = True,
     ):
         super().__init__(str(title), parent)
+        self._boundMaterialWindowRef = None
+        self._boundControllerRef = None
+        self._lastDockedHostWindowRef = None
         if objectName:
             self.setObjectName(str(objectName))
         self.setAllowedAreas(allowedAreas)
@@ -171,7 +192,82 @@ class FluentDockWidget(QDockWidget):
         if widget is not None:
             self.setWidget(widget)
 
-        designTokens.subscribe(self, self._applyDesignTokens)
+        self.rebindMaterialHost(refresh=self.isFloating())
+
+    def _disconnectBoundController(self):
+        prev = self._boundControllerRef() if self._boundControllerRef is not None else None
+        self._boundControllerRef = None
+        if prev is not None and isQtValid(prev):
+            try:
+                prev.resultChanged.disconnect(self._onMaterialResultChanged)
+            except Exception:
+                pass
+
+    def boundMaterialWindow(self) -> Optional[QWidget]:
+        """Return the top-level window currently bound for this dock's material lifecycle."""
+        if self._boundMaterialWindowRef is None:
+            return None
+        w = self._boundMaterialWindowRef()
+        return w if (w is not None and isQtValid(w)) else None
+
+    def boundMaterialController(self):
+        """Return the WindowMaterialController currently bound to this dock (if available)."""
+        if self._boundControllerRef is None:
+            return None
+        ctrl = self._boundControllerRef()
+        return ctrl if (ctrl is not None and isQtValid(ctrl)) else None
+
+    def rebindMaterialHost(self, *, refresh: bool = True):
+        """Re-bind material controller and surface hub for floating vs docked top-level host."""
+        if not isQtValid(self):
+            return None
+
+        self._disconnectBoundController()
+
+        floating = bool(self.isFloating() or self.isWindow())
+        target: Optional[QWidget] = None
+        ctrl = None
+
+        if floating:
+            target = self
+            ctrl = _get_dock_material_controller(self)
+            if ctrl is not None:
+                try:
+                    ctrl.resultChanged.connect(self._onMaterialResultChanged)
+                except Exception:
+                    pass
+                if refresh and hasattr(ctrl, "refresh"):
+                    try:
+                        ctrl.refresh()
+                    except Exception:
+                        pass
+            elif self.property("fluentMaterial") is None and self._lastDockedHostWindowRef is not None:
+                host_win = self._lastDockedHostWindowRef()
+                if host_win is not None and isQtValid(host_win):
+                    inherited = host_win.property("fluentMaterial")
+                    if inherited is not None:
+                        self.setProperty("fluentMaterial", inherited)
+        else:
+            host_win = self.window()
+            if host_win is not None and host_win is not self and isQtValid(host_win):
+                target = host_win
+                self._lastDockedHostWindowRef = weakref.ref(host_win)
+                ctrl = _get_dock_material_controller(host_win)
+                if ctrl is not None:
+                    try:
+                        ctrl.resultChanged.connect(self._onMaterialResultChanged)
+                    except Exception:
+                        pass
+
+        self._boundMaterialWindowRef = weakref.ref(target) if target is not None else None
+        self._boundControllerRef = weakref.ref(ctrl) if ctrl is not None else None
+
+        _subscribe_surface(self, self._applyDesignTokens)
+        self._applyDesignTokens()
+        self.materialHostRebound.emit(target, floating)
+        return ctrl
+
+    def _onMaterialResultChanged(self, _result=None):
         self._applyDesignTokens()
 
     def attachToHost(
@@ -194,6 +290,7 @@ class FluentDockWidget(QDockWidget):
             host.addDock(self, area=area)
         else:
             host.addDockWidget(area, self)
+        self.rebindMaterialHost(refresh=self.isFloating())
 
     def dockTitleBar(self) -> Optional[_FluentDockTitleBar]:
         return self._customTitleBar
@@ -210,12 +307,39 @@ class FluentDockWidget(QDockWidget):
     def _onTopLevelChanged(self, floating: bool):
         if self._customTitleBar is not None and isQtValid(self._customTitleBar):
             self._customTitleBar.syncFloating(floating)
+        self.rebindMaterialHost(refresh=bool(floating))
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self.isFloating():
+            self.rebindMaterialHost(refresh=True)
+        else:
+            _subscribe_surface(self, self._applyDesignTokens)
+            self._applyDesignTokens()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is None or not isQtValid(self):
+            return
+        et = event.type()
+        if et == QEvent.Type.ParentChange:
+            self.rebindMaterialHost(refresh=self.isFloating())
+        elif et == QEvent.Type.WinIdChange and self.isFloating():
+            self.rebindMaterialHost(refresh=True)
+        elif et == QEvent.Type.DynamicPropertyChange:
+            self._applyDesignTokens()
+
+    def closeEvent(self, event):
+        self._disconnectBoundController()
+        super().closeEvent(event)
 
     def _applyDesignTokens(self):
         if not isQtValid(self):
             return
         theme = qconfig.theme
-        bg_surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, theme=theme, widget=self))
+        hc = _resolve_effective_material(self) == "high_contrast"
+        role = "popup" if self.isFloating() else "card"
+        bg_surface = colorToQss(_resolve_surface_color(self, role, "normal"))
         bg_alt = colorToQss(semanticColor(SemanticColor.BG_ALT, theme=theme, widget=self))
         bg_hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, theme=theme, widget=self))
         bg_pressed = colorToQss(semanticColor(SemanticColor.BG_PRESSED, theme=theme, widget=self))
@@ -225,6 +349,7 @@ class FluentDockWidget(QDockWidget):
         title_font_px = int(designMetric("dockTitleFontSize", widget=self, default=13))
         focus_w = int(designMetric("focusRingWidth", widget=self, default=2))
         radius = int(designMetric("controlRadius", widget=self, default=4))
+        bw = 2 if hc else 1
 
         if self._customTitleBar is not None and isQtValid(self._customTitleBar):
             self._customTitleBar.applyTokens(self)
@@ -233,12 +358,12 @@ class FluentDockWidget(QDockWidget):
             f"""
             FluentDockWidget {{
                 background: {bg_surface};
-                border: 1px solid {border};
+                border: {bw}px solid {border};
                 color: {text};
             }}
             QFrame#fluentDockTitleBar {{
                 background: {bg_alt};
-                border-bottom: 1px solid {border};
+                border-bottom: {bw}px solid {border};
             }}
             QLabel#fluentDockTitleLabel {{
                 color: {text};
@@ -263,6 +388,9 @@ class FluentDockWidget(QDockWidget):
             }}
             """
         )
+        inner = self.widget()
+        if inner is not None and isQtValid(inner):
+            inner.update()
 
 
 class FluentDockHost(QMainWindow):
@@ -290,8 +418,23 @@ class FluentDockHost(QMainWindow):
             Qt.DockWidgetArea.AllDockWidgetAreas,
             self.tabPosition(Qt.DockWidgetArea.TopDockWidgetArea),
         )
-        designTokens.subscribe(self, self._applyDesignTokens)
+        _subscribe_surface(self, self._applyDesignTokens)
         self._applyDesignTokens()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        _subscribe_surface(self, self._applyDesignTokens)
+        self._applyDesignTokens()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event is not None and event.type() in (
+            QEvent.Type.ParentChange,
+            QEvent.Type.DynamicPropertyChange,
+        ):
+            if event.type() == QEvent.Type.ParentChange:
+                _subscribe_surface(self, self._applyDesignTokens)
+            self._applyDesignTokens()
 
     # ------------------------------------------------------------------
     # Dock registration & management
@@ -356,6 +499,8 @@ class FluentDockHost(QMainWindow):
 
         self._docks[name] = weakref.ref(dock)
         self.addDockWidget(area, dock)
+        if isinstance(dock, FluentDockWidget):
+            dock.rebindMaterialHost(refresh=dock.isFloating())
 
         h_ref = weakref.ref(self)
         d_ref = weakref.ref(dock)
@@ -529,8 +674,9 @@ class FluentDockHost(QMainWindow):
         if not isQtValid(self):
             return
         theme = qconfig.theme
-        bg_base = colorToQss(semanticColor(SemanticColor.BG_BASE, theme=theme, widget=self))
-        bg_surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, theme=theme, widget=self))
+        base_c = _resolve_surface_color(self, "base", "normal")
+        bg_base = "transparent" if base_c.alpha() == 0 else colorToQss(base_c)
+        bg_surface = colorToQss(_resolve_surface_color(self, "card", "normal"))
         bg_alt = colorToQss(semanticColor(SemanticColor.BG_ALT, theme=theme, widget=self))
         bg_hover = colorToQss(semanticColor(SemanticColor.BG_HOVER, theme=theme, widget=self))
         border = colorToQss(semanticColor(SemanticColor.BORDER_DEFAULT, theme=theme, widget=self))
