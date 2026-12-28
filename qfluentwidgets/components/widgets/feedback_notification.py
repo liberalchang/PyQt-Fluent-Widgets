@@ -277,6 +277,7 @@ class RoundProgressInfoBar(ProgressInfoBar):
         self.progressTextLabel.setVisible(False)
         self.iconWidget.hide()
         self.hBoxLayout.insertWidget(0, self.progressRing, 0, Qt.AlignVCenter)
+        self.hBoxLayout.insertSpacing(1, 10)
         self.hBoxLayout.setContentsMargins(14, 8, 10, 8)
         self.adjustSize()
 
