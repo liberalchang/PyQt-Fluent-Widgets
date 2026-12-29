@@ -1,12 +1,14 @@
 # coding:utf-8
 """Fluent calendar & date-time pickers with disabled dates, range selection, and time editing."""
-from typing import Callable, Iterable, Optional, Set, Tuple, Union
+from typing import Callable, Iterable, List, Optional, Set, Tuple, Union
+import weakref
 
 from PySide6.QtCore import (
     QCalendar,
     QDate,
     QDateTime,
     QEvent,
+    QLocale,
     QPoint,
     QRectF,
     QSize,
@@ -14,7 +16,7 @@ from PySide6.QtCore import (
     QTime,
     Signal,
 )
-from PySide6.QtGui import QKeyEvent, QMouseEvent, QPainter, QPen
+from PySide6.QtGui import QFontMetrics, QKeyEvent, QMouseEvent, QPainter, QPen
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QPushButton,
@@ -23,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ...common.design_tokens import SemanticColor, designMetric, semanticColor
+from ...common.design_tokens import MaterialMode, SemanticColor, designMetric, designTokens, semanticColor
 from ...common.font import getFont
 from ...common.icon import FluentIcon as FIF
 from ...common.material_surface import subscribe_material_surface
@@ -32,6 +34,39 @@ from .button import PrimaryPushButton, PushButton, TransparentToolButton
 from .label import BodyLabel
 
 DatePredicate = Callable[[QDate], bool]
+DateFormatType = Union[Qt.DateFormat, QLocale.FormatType, str]
+
+
+def _l10n(widget: QWidget, source: str, zh_text: str) -> str:
+    """Translate via Qt first, falling back to zh_CN when the widget locale is Chinese."""
+    translated = widget.tr(source)
+    if translated != source:
+        return translated
+    if widget.locale().language() == QLocale.Chinese:
+        return zh_text
+    return source
+
+
+def _format_temporal(locale: QLocale, value, fmt: DateFormatType) -> str:
+    """Format a QDate or QDateTime respecting widget locale and explicit formats."""
+    if isinstance(fmt, (QLocale.FormatType, str)):
+        return locale.toString(value, fmt)
+    return value.toString(fmt)
+
+
+def _first_day_of_week(locale: QLocale) -> int:
+    """Return locale first day of week as Qt integer (1=Monday .. 7=Sunday)."""
+    dow = locale.firstDayOfWeek()
+    val = dow.value if hasattr(dow, "value") else dow
+    try:
+        ival = int(val)
+    except (TypeError, ValueError):
+        return 1
+    return ival if 1 <= ival <= 7 else 1
+
+
+def _is_high_contrast(widget: QWidget) -> bool:
+    return designTokens.resolveMaterialMode(widget) == MaterialMode.HIGH_CONTRAST
 
 
 def _date_key(date: QDate) -> Tuple[int, int, int]:
@@ -188,15 +223,78 @@ class _MonthCalendarGrid(QWidget):
         self._rangeMode = False
         self._isDisabledFn: Optional[DatePredicate] = None
         self._markedKeys: Set[Tuple[int, int, int]] = set()
-        self._weekDays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+        self._explicitAccessibleName = False
+        self._weekDays: List[str] = []
+        self._firstDow = 1
         self._cellW = 40
         self._cellH = 38
         self._headerH = 26
 
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.StrongFocus)
-        self.setFixedSize(self._cellW * 7 + 8, self._headerH + self._cellH * 6 + 6)
-        subscribe_material_surface(self, self.update)
+        self._refreshLocale()
+        self._applyMetrics()
+        subscribe_material_surface(self, self._onTokensChanged)
+
+    def setAccessibleName(self, name: str):
+        self._explicitAccessibleName = True
+        super().setAccessibleName(name)
+
+    def _onTokensChanged(self):
+        self._applyMetrics()
+        self.update()
+
+    def _applyMetrics(self):
+        control_h = int(designMetric("controlHeight", self, 32))
+        if control_h <= 28:
+            cell_w, cell_h, header_h = 38, 30, 24
+        elif control_h <= 34:
+            cell_w, cell_h, header_h = 40, 38, 26
+        else:
+            cell_w, cell_h, header_h = 46, 44, 30
+
+        fm = QFontMetrics(getFont(11))
+        if self._weekDays:
+            max_header = max(fm.horizontalAdvance(name) for name in self._weekDays)
+            cell_w = max(cell_w, max_header + 6)
+
+        changed = (cell_w, cell_h, header_h) != (self._cellW, self._cellH, self._headerH)
+        self._cellW = cell_w
+        self._cellH = cell_h
+        self._headerH = header_h
+        target_size = QSize(self._cellW * 7 + 8, self._headerH + self._cellH * 6 + 6)
+        if self.size() != target_size or changed:
+            self.setFixedSize(target_size)
+            self.updateGeometry()
+
+    def _refreshLocale(self):
+        loc = self.locale()
+        self._firstDow = _first_day_of_week(loc)
+        ordered = [((self._firstDow - 1 + i) % 7) + 1 for i in range(7)]
+        self._weekDays = [loc.standaloneDayName(d, QLocale.ShortFormat) for d in ordered]
+        self._applyMetrics()
+        self._updateAccessibleName()
+        self.update()
+
+    def _updateAccessibleName(self):
+        if self._explicitAccessibleName:
+            return
+        loc = self.locale()
+        d = self.displayDate()
+        month_name = QCalendar().monthName(loc, d.month(), d.year())
+        focus = self._currentFocusDate()
+        if focus.isValid():
+            detail = loc.toString(focus, QLocale.LongFormat)
+            sep = "，" if loc.language() == QLocale.Chinese else ", "
+            text = f"{month_name} {d.year()}{sep}{detail}"
+        else:
+            text = f"{month_name} {d.year()}"
+        super().setAccessibleName(text)
+
+    def changeEvent(self, event):
+        if event.type() == QEvent.LocaleChange and hasattr(self, "_weekDays"):
+            self._refreshLocale()
+        super().changeEvent(event)
 
     def setDisplayMonth(self, year: int, month: int):
         if not QDate(year, month, 1).isValid():
@@ -205,6 +303,7 @@ class _MonthCalendarGrid(QWidget):
         self._displayYear = year
         self._displayMonth = month
         self._syncFocusToDisplayMonth()
+        self._updateAccessibleName()
         if changed:
             self.displayMonthChanged.emit(year, month)
         self.update()
@@ -222,6 +321,7 @@ class _MonthCalendarGrid(QWidget):
         else:
             self._selectedDate = QDate()
             self._focusedDate = QDate()
+        self._updateAccessibleName()
         self.update()
 
     def focusedDate(self) -> QDate:
@@ -232,6 +332,7 @@ class _MonthCalendarGrid(QWidget):
         if sync_month and self._focusedDate.isValid():
             self.setDisplayMonth(self._focusedDate.year(), self._focusedDate.month())
         else:
+            self._updateAccessibleName()
             self.update()
 
     def _currentFocusDate(self) -> QDate:
@@ -274,7 +375,7 @@ class _MonthCalendarGrid(QWidget):
 
     def _firstGridDate(self) -> QDate:
         first = QDate(self._displayYear, self._displayMonth, 1)
-        offset = first.dayOfWeek() - 1
+        offset = (first.dayOfWeek() - self._firstDow) % 7
         return first.addDays(-offset)
 
     def cellRect(self, row: int, col: int) -> QRectF:
@@ -358,6 +459,8 @@ class _MonthCalendarGrid(QWidget):
         fg_disabled = semanticColor(SemanticColor.TEXT_DISABLED, widget=self)
         accent = semanticColor(SemanticColor.ACCENT, widget=self)
         on_accent = semanticColor(SemanticColor.TEXT_ON_ACCENT, widget=self)
+        focus_ring = semanticColor(SemanticColor.FOCUS_RING, widget=self)
+        ring_width = float(designMetric("focusRingWidth", self, 2))
         hover_bg = semanticColor(SemanticColor.BG_HOVER, widget=self)
         surface = semanticColor(SemanticColor.BG_SURFACE, widget=self)
         band_bg = blendColors(surface, accent, 0.20)
@@ -434,8 +537,8 @@ class _MonthCalendarGrid(QWidget):
 
             if self.hasFocus() and self._focusedDate.isValid() and date == self._focusedDate:
                 selected_cell = is_single_sel or is_start or is_end
-                ring_color = fg_disabled if disabled else (on_accent if selected_cell else accent)
-                painter.setPen(QPen(ring_color, 1.5))
+                ring_color = fg_disabled if disabled else (on_accent if selected_cell else focus_ring)
+                painter.setPen(QPen(ring_color, ring_width))
                 painter.setBrush(Qt.NoBrush)
                 ring = circle.adjusted(1.5, 1.5, -1.5, -1.5) if selected_cell else circle
                 painter.drawEllipse(ring)
@@ -485,48 +588,48 @@ class _FluentCalendarPopup(QWidget):
         if parent is not None:
             self.setLocale(parent.locale())
 
-        root = QVBoxLayout(self)
-        root.setContentsMargins(10, 10, 10, 10)
-        root.setSpacing(6)
+        self._rootLayout = QVBoxLayout(self)
+        self._rootLayout.setContentsMargins(10, 10, 10, 10)
+        self._rootLayout.setSpacing(6)
 
         # Header row: month title + prev/next + optional reset
-        header = QHBoxLayout()
-        header.setSpacing(4)
+        self._headerLayout = QHBoxLayout()
+        self._headerLayout.setSpacing(4)
         self.titleLabel = BodyLabel("", self)
         f = getFont(13)
         f.setBold(True)
         self.titleLabel.setFont(f)
-        header.addWidget(self.titleLabel, 1)
+        self._headerLayout.addWidget(self.titleLabel, 1)
 
         self.resetButton = TransparentToolButton(FIF.SYNC, self)
         self.resetButton.setFixedSize(28, 28)
-        self.resetButton.setToolTip(self.tr("Reset"))
         self.resetButton.setVisible(reset_enabled)
         self.resetButton.clicked.connect(self._onReset)
-        header.addWidget(self.resetButton)
+        self._headerLayout.addWidget(self.resetButton)
 
         self.prevButton = TransparentToolButton(FIF.CARE_LEFT_SOLID, self)
         self.prevButton.setFixedSize(28, 28)
         self.prevButton.clicked.connect(lambda: self._shiftMonth(-1))
-        header.addWidget(self.prevButton)
+        self._headerLayout.addWidget(self.prevButton)
 
         self.nextButton = TransparentToolButton(FIF.CARE_RIGHT_SOLID, self)
         self.nextButton.setFixedSize(28, 28)
         self.nextButton.clicked.connect(lambda: self._shiftMonth(1))
-        header.addWidget(self.nextButton)
+        self._headerLayout.addWidget(self.nextButton)
 
-        root.addLayout(header)
+        self._rootLayout.addLayout(self._headerLayout)
 
         self.grid = _MonthCalendarGrid(self)
         self.grid.setRangeMode(range_mode)
         self.grid.dateClicked.connect(self._onGridDateClicked)
         self.grid.displayMonthChanged.connect(self._updateHeader)
-        root.addWidget(self.grid)
+        self._rootLayout.addWidget(self.grid)
 
         if self._showTime:
             time_row = QHBoxLayout()
             time_row.setSpacing(6)
-            time_row.addWidget(BodyLabel(self.tr("Time:"), self))
+            self._timeLabel = BodyLabel("", self)
+            time_row.addWidget(self._timeLabel)
 
             self.hourSpin = QSpinBox(self)
             self.hourSpin.setRange(0, 23)
@@ -552,18 +655,19 @@ class _FluentCalendarPopup(QWidget):
             time_row.addWidget(self._secColon)
             time_row.addWidget(self.secondSpin)
             time_row.addStretch(1)
-            root.addLayout(time_row)
+            self._rootLayout.addLayout(time_row)
 
             btn_row = QHBoxLayout()
             btn_row.addStretch(1)
-            self.cancelButton = PushButton(self.tr("Cancel"), self)
+            self.cancelButton = PushButton("", self)
             self.cancelButton.clicked.connect(self.close)
-            self.confirmButton = PrimaryPushButton(self.tr("OK"), self)
+            self.confirmButton = PrimaryPushButton("", self)
             self.confirmButton.clicked.connect(self._onConfirmDateTime)
             btn_row.addWidget(self.cancelButton)
             btn_row.addWidget(self.confirmButton)
-            root.addLayout(btn_row)
+            self._rootLayout.addLayout(btn_row)
         else:
+            self._timeLabel = None
             self.hourSpin = None
             self.minuteSpin = None
             self.secondSpin = None
@@ -571,8 +675,73 @@ class _FluentCalendarPopup(QWidget):
             self.confirmButton = None
             self.cancelButton = None
 
+        self._refreshLocale()
+        self._applyMetrics()
+        subscribe_material_surface(self, self._onTokensChanged)
+
+    def _onTokensChanged(self):
+        self._applyMetrics()
+        self.update()
+
+    def _applyMetrics(self):
+        control_h = int(designMetric("controlHeight", self, 32))
+        spacing = int(designMetric("spacing", self, 8))
+        pad = max(6, min(14, spacing + 2))
+        btn_sz = max(24, min(36, control_h - 4))
+        self._rootLayout.setContentsMargins(pad, pad, pad, pad)
+        self._rootLayout.setSpacing(max(4, spacing - 2))
+        self._headerLayout.setSpacing(max(2, spacing // 2))
+        for btn in (self.resetButton, self.prevButton, self.nextButton):
+            btn.setFixedSize(btn_sz, btn_sz)
+        if self._showTime:
+            spin_w = max(48, min(64, 54 + (control_h - 32)))
+            bg = semanticColor(SemanticColor.BG_SURFACE, widget=self).name()
+            fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self).name()
+            border = semanticColor(SemanticColor.BORDER_DEFAULT, widget=self).name()
+            focus = semanticColor(SemanticColor.FOCUS_RING, widget=self).name()
+            radius = int(designMetric("controlRadius", self, 4))
+            border_w = 2 if _is_high_contrast(self) else 1
+            spin_qss = (
+                f"QSpinBox {{ background: {bg}; color: {fg}; border: {border_w}px solid {border};"
+                f" border-radius: {radius}px; padding: 2px 4px; min-height: {max(22, control_h - 8)}px; }}"
+                f" QSpinBox:focus {{ border: 2px solid {focus}; }}"
+            )
+            for spin in (self.hourSpin, self.minuteSpin, self.secondSpin):
+                spin.setFixedWidth(spin_w)
+                spin.setStyleSheet(spin_qss)
+        self.updateGeometry()
+
+    def _refreshLocale(self):
+        if self._rangeMode:
+            self.setAccessibleName(_l10n(self, "Calendar range", "日历范围"))
+        elif self._showTime:
+            self.setAccessibleName(_l10n(self, "Date and time calendar", "日期时间日历"))
+        else:
+            self.setAccessibleName(_l10n(self, "Calendar", "日历"))
+
+        reset_text = _l10n(self, "Reset", "重置")
+        prev_text = _l10n(self, "Previous month", "上个月")
+        next_text = _l10n(self, "Next month", "下个月")
+        self.resetButton.setToolTip(reset_text)
+        self.resetButton.setAccessibleName(reset_text)
+        self.prevButton.setToolTip(prev_text)
+        self.prevButton.setAccessibleName(prev_text)
+        self.nextButton.setToolTip(next_text)
+        self.nextButton.setAccessibleName(next_text)
+
+        if self._showTime:
+            self._timeLabel.setText(_l10n(self, "Time:", "时间："))
+            self.hourSpin.setAccessibleName(_l10n(self, "Hour", "小时"))
+            self.minuteSpin.setAccessibleName(_l10n(self, "Minute", "分钟"))
+            self.secondSpin.setAccessibleName(_l10n(self, "Second", "秒"))
+            cancel_text = _l10n(self, "Cancel", "取消")
+            ok_text = _l10n(self, "OK", "确定")
+            self.cancelButton.setText(cancel_text)
+            self.cancelButton.setAccessibleName(cancel_text)
+            self.confirmButton.setText(ok_text)
+            self.confirmButton.setAccessibleName(ok_text)
+
         self._updateHeader()
-        subscribe_material_surface(self, self.update)
 
     def _updateHeader(self):
         d = self.grid.displayDate()
@@ -589,7 +758,7 @@ class _FluentCalendarPopup(QWidget):
 
     def changeEvent(self, event):
         if event.type() == QEvent.LocaleChange and hasattr(self, "grid") and hasattr(self, "titleLabel"):
-            self._updateHeader()
+            self._refreshLocale()
         super().changeEvent(event)
 
     def setTime(self, t: QTime):
@@ -665,30 +834,81 @@ class _FluentCalendarPopup(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        radius = float(designMetric("cardRadius", self, 8))
+        radius = float(designMetric("overlayRadius", self, 8))
         bg = semanticColor(SemanticColor.BG_ELEVATED, widget=self)
         border = semanticColor(SemanticColor.BORDER_DEFAULT, widget=self)
-        painter.setPen(QPen(border, 1.0))
+        border_w = 1.5 if _is_high_contrast(self) else 1.0
+        inset = border_w / 2.0
+        painter.setPen(QPen(border, border_w))
         painter.setBrush(bg)
-        painter.drawRoundedRect(QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius)
+        painter.drawRoundedRect(QRectF(self.rect()).adjusted(inset, inset, -inset, -inset), radius, radius)
 
 
 class _PickerButtonBase(QPushButton):
     """Base Fluent button styling for date/range/datetime picker widgets."""
 
-    def __init__(self, placeholder: str, icon, parent: Optional[QWidget] = None):
+    def __init__(
+        self,
+        placeholder: str,
+        icon,
+        parent: Optional[QWidget] = None,
+        *,
+        placeholder_zh: str = "",
+        accessible_label: str = "",
+        accessible_label_zh: str = "",
+    ):
         super().__init__(parent)
-        self._placeholder = self.tr(placeholder)
+        self._placeholderSource = placeholder
+        self._placeholderZh = placeholder_zh or placeholder
+        self._accLabelSource = accessible_label or placeholder
+        self._accLabelZh = accessible_label_zh or self._placeholderZh
+        self._explicitAccessibleName = False
+        self._placeholder = _l10n(self, self._placeholderSource, self._placeholderZh)
         self.setText(self._placeholder)
         self._icon = icon
         self._hasValue = False
         self._hovered = False
         self.setFocusPolicy(Qt.StrongFocus)
-        self.setMinimumHeight(32)
         self.setMinimumWidth(160)
         self.setCursor(Qt.PointingHandCursor)
         self.setFont(getFont(13))
-        subscribe_material_surface(self, self.update)
+        self._applyMetrics()
+        self._updateAccessibleName()
+        subscribe_material_surface(self, self._onTokensChanged)
+
+    def setAccessibleName(self, name: str):
+        self._explicitAccessibleName = True
+        super().setAccessibleName(name)
+
+    def _onTokensChanged(self):
+        self._applyMetrics()
+        self.update()
+
+    def _applyMetrics(self):
+        control_h = int(designMetric("controlHeight", self, 32))
+        self.setMinimumHeight(control_h)
+        self.updateGeometry()
+
+    def _updateAccessibleName(self):
+        if self._explicitAccessibleName:
+            return
+        label = _l10n(self, self._accLabelSource, self._accLabelZh)
+        if self._hasValue and self.text():
+            sep = "：" if self.locale().language() == QLocale.Chinese else ": "
+            super().setAccessibleName(f"{label}{sep}{self.text()}")
+        else:
+            super().setAccessibleName(label)
+
+    def _refreshLocale(self):
+        self._placeholder = _l10n(self, self._placeholderSource, self._placeholderZh)
+        if not self._hasValue:
+            self.setText(self._placeholder)
+        self._updateAccessibleName()
+
+    def changeEvent(self, event):
+        if event.type() == QEvent.LocaleChange and hasattr(self, "_placeholderSource"):
+            self._refreshLocale()
+        super().changeEvent(event)
 
     def _showPopup(self):
         if not self.isEnabled():
@@ -698,7 +918,14 @@ class _PickerButtonBase(QPushButton):
         popup = self.createPopup()
         self._popup = popup
         popup.setAttribute(Qt.WA_DeleteOnClose)
-        popup.destroyed.connect(self._popupDestroyed)
+        self_ref = weakref.ref(self)
+
+        def _on_destroyed():
+            owner = self_ref()
+            if owner is not None:
+                owner._popupDestroyed()
+
+        popup.destroyed[()].connect(_on_destroyed)
         popup.adjustSize()
         screen = self.screen().availableGeometry()
         pos = self.mapToGlobal(QPoint(0, self.height() + 4))
@@ -718,6 +945,7 @@ class _PickerButtonBase(QPushButton):
     def _setDisplay(self, text: str, has_value: bool):
         self._hasValue = bool(has_value)
         self.setText(text if has_value else self._placeholder)
+        self._updateAccessibleName()
         self.update()
 
     def enterEvent(self, event):
@@ -733,14 +961,17 @@ class _PickerButtonBase(QPushButton):
     def sizeHint(self) -> QSize:
         fm = self.fontMetrics()
         tw = fm.horizontalAdvance(self.text() or self._placeholder)
-        return QSize(max(160, tw + 46), 34)
+        control_h = int(designMetric("controlHeight", self, 32))
+        return QSize(max(160, tw + 46), max(28, control_h))
 
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
         enabled = self.isEnabled()
         radius = float(designMetric("controlRadius", self, 5))
-        rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        border_w = 1.5 if _is_high_contrast(self) else 1.0
+        inset = border_w / 2.0
+        rect = QRectF(self.rect()).adjusted(inset, inset, -inset, -inset)
 
         if not enabled:
             bg = semanticColor(SemanticColor.BG_DISABLED, widget=self)
@@ -757,7 +988,7 @@ class _PickerButtonBase(QPushButton):
             bg = semanticColor(SemanticColor.BG_SURFACE, widget=self)
             border = semanticColor(SemanticColor.BORDER_DEFAULT, widget=self)
 
-        painter.setPen(QPen(border, 1.0))
+        painter.setPen(QPen(border, border_w))
         painter.setBrush(bg)
         painter.drawRoundedRect(rect, radius, radius)
 
@@ -787,13 +1018,28 @@ class ProCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
     dateChanged = Signal(QDate)
 
     def __init__(self, parent: Optional[QWidget] = None):
-        _PickerButtonBase.__init__(self, "Pick a date", FIF.CALENDAR, parent)
+        _PickerButtonBase.__init__(
+            self,
+            "Pick a date",
+            FIF.CALENDAR,
+            parent,
+            placeholder_zh="选择日期",
+            accessible_label="Date picker",
+            accessible_label_zh="日期选择器",
+        )
         _DateConstraintMixin._init_constraints(self)
         self._date = QDate()
-        self._dateFormat: Union[Qt.DateFormat, str] = Qt.DateFormat.ISODate
+        self._dateFormat: DateFormatType = Qt.DateFormat.ISODate
         self._isResetEnabled = True
         self._popup: Optional[_FluentCalendarPopup] = None
         self.clicked.connect(self._showPopup)
+
+    def _refreshLocale(self):
+        self._placeholder = _l10n(self, self._placeholderSource, self._placeholderZh)
+        if hasattr(self, "_date") and self._date.isValid():
+            self._setDisplay(_format_temporal(self.locale(), self._date, self._dateFormat), True)
+        else:
+            self._setDisplay("", False)
 
     def getDate(self) -> QDate:
         """Return the currently selected QDate."""
@@ -812,7 +1058,7 @@ class ProCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
             return False
         changed = date != self._date
         self._date = QDate(date)
-        self._setDisplay(self._date.toString(self._dateFormat), True)
+        self._setDisplay(_format_temporal(self.locale(), self._date, self._dateFormat), True)
         if changed:
             self.dateChanged.emit(QDate(self._date))
         return True
@@ -825,15 +1071,15 @@ class ProCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
         if had:
             self.dateChanged.emit(QDate())
 
-    def dateFormat(self) -> Union[Qt.DateFormat, str]:
+    def dateFormat(self) -> DateFormatType:
         """Return the active display format."""
         return self._dateFormat
 
-    def setDateFormat(self, fmt: Union[Qt.DateFormat, str]):
-        """Set the display format (`Qt.DateFormat` or format string)."""
+    def setDateFormat(self, fmt: DateFormatType):
+        """Set the display format (`Qt.DateFormat`, `QLocale.FormatType`, or format string)."""
         self._dateFormat = fmt
         if self._date.isValid():
-            self._setDisplay(self._date.toString(self._dateFormat), True)
+            self._setDisplay(_format_temporal(self.locale(), self._date, self._dateFormat), True)
 
     def isResetEnabled(self) -> bool:
         """Return whether the reset button is visible in the popup."""
@@ -872,16 +1118,31 @@ class RangeCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
     endDateChanged = Signal(QDate)
 
     def __init__(self, parent: Optional[QWidget] = None):
-        _PickerButtonBase.__init__(self, "Pick a date range", FIF.CALENDAR, parent)
+        _PickerButtonBase.__init__(
+            self,
+            "Pick a date range",
+            FIF.CALENDAR,
+            parent,
+            placeholder_zh="选择日期范围",
+            accessible_label="Date range picker",
+            accessible_label_zh="日期范围选择器",
+        )
         _DateConstraintMixin._init_constraints(self)
         self._startDate = QDate()
         self._endDate = QDate()
-        self._dateFormat: Union[Qt.DateFormat, str] = "yyyy-MM-dd"
+        self._dateFormat: DateFormatType = "yyyy-MM-dd"
         self._separator = " ~ "
         self._isResetEnabled = True
         self._popup: Optional[_FluentCalendarPopup] = None
         self.setMinimumWidth(220)
         self.clicked.connect(self._showPopup)
+
+    def _refreshLocale(self):
+        self._placeholder = _l10n(self, self._placeholderSource, self._placeholderZh)
+        if hasattr(self, "_startDate") and hasattr(self, "_endDate"):
+            self._refreshText()
+        else:
+            self._setDisplay("", False)
 
     def startDate(self) -> QDate:
         """Return the selected start date."""
@@ -921,8 +1182,10 @@ class RangeCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
 
     def _refreshText(self):
         if self._startDate.isValid() and self._endDate.isValid():
-            text = f"{self._startDate.toString(self._dateFormat)}{self._separator}{self._endDate.toString(self._dateFormat)}"
-            self._setDisplay(text, True)
+            loc = self.locale()
+            start_text = _format_temporal(loc, self._startDate, self._dateFormat)
+            end_text = _format_temporal(loc, self._endDate, self._dateFormat)
+            self._setDisplay(f"{start_text}{self._separator}{end_text}", True)
         else:
             self._setDisplay("", False)
 
@@ -937,11 +1200,11 @@ class RangeCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
             self.endDateChanged.emit(QDate())
             self.rangeChanged.emit(QDate(), QDate())
 
-    def dateFormat(self) -> Union[Qt.DateFormat, str]:
+    def dateFormat(self) -> DateFormatType:
         """Return display format for start/end dates."""
         return self._dateFormat
 
-    def setDateFormat(self, fmt: Union[Qt.DateFormat, str]):
+    def setDateFormat(self, fmt: DateFormatType):
         """Set display format for start/end dates."""
         self._dateFormat = fmt
         self._refreshText()
@@ -998,15 +1261,30 @@ class CalendarTimePicker(_PickerButtonBase, _DateConstraintMixin):
     timeChanged = Signal(QTime)
 
     def __init__(self, parent: Optional[QWidget] = None, *, show_seconds: bool = False):
-        _PickerButtonBase.__init__(self, "Pick date & time", FIF.DATE_TIME, parent)
+        _PickerButtonBase.__init__(
+            self,
+            "Pick date & time",
+            FIF.DATE_TIME,
+            parent,
+            placeholder_zh="选择日期时间",
+            accessible_label="Date and time picker",
+            accessible_label_zh="日期时间选择器",
+        )
         _DateConstraintMixin._init_constraints(self)
         self._dateTime = QDateTime()
         self._showSeconds = bool(show_seconds)
-        self._displayFormat = "yyyy-MM-dd HH:mm:ss" if self._showSeconds else "yyyy-MM-dd HH:mm"
+        self._displayFormat: DateFormatType = "yyyy-MM-dd HH:mm:ss" if self._showSeconds else "yyyy-MM-dd HH:mm"
         self._isResetEnabled = True
         self._popup: Optional[_FluentCalendarPopup] = None
         self.setMinimumWidth(200)
         self.clicked.connect(self._showPopup)
+
+    def _refreshLocale(self):
+        self._placeholder = _l10n(self, self._placeholderSource, self._placeholderZh)
+        if hasattr(self, "_dateTime") and self._dateTime.isValid():
+            self._setDisplay(_format_temporal(self.locale(), self._dateTime, self._displayFormat), True)
+        else:
+            self._setDisplay("", False)
 
     def dateTime(self) -> QDateTime:
         """Return the currently selected QDateTime."""
@@ -1037,7 +1315,7 @@ class CalendarTimePicker(_PickerButtonBase, _DateConstraintMixin):
         normalized = QDateTime(dt.date(), t)
         prev = self._dateTime
         self._dateTime = normalized
-        self._setDisplay(normalized.toString(self._displayFormat), True)
+        self._setDisplay(_format_temporal(self.locale(), normalized, self._displayFormat), True)
 
         if prev.date() != normalized.date():
             self.dateChanged.emit(normalized.date())
@@ -1072,19 +1350,19 @@ class CalendarTimePicker(_PickerButtonBase, _DateConstraintMixin):
         if self._displayFormat in ("yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm:ss"):
             self._displayFormat = "yyyy-MM-dd HH:mm:ss" if self._showSeconds else "yyyy-MM-dd HH:mm"
         if self._dateTime.isValid():
-            self._setDisplay(self._dateTime.toString(self._displayFormat), True)
+            self._setDisplay(_format_temporal(self.locale(), self._dateTime, self._displayFormat), True)
         if self._popup is not None:
             self._popup.setSecondVisible(self._showSeconds)
 
-    def displayFormat(self) -> str:
+    def displayFormat(self) -> DateFormatType:
         """Return the active display format string."""
         return self._displayFormat
 
-    def setDisplayFormat(self, fmt: str):
-        """Set the display format string."""
-        self._displayFormat = str(fmt)
+    def setDisplayFormat(self, fmt: DateFormatType):
+        """Set the display format (`Qt.DateFormat`, `QLocale.FormatType`, or format string)."""
+        self._displayFormat = fmt if isinstance(fmt, (Qt.DateFormat, QLocale.FormatType)) else str(fmt)
         if self._dateTime.isValid():
-            self._setDisplay(self._dateTime.toString(self._displayFormat), True)
+            self._setDisplay(_format_temporal(self.locale(), self._dateTime, self._displayFormat), True)
 
     def isResetEnabled(self) -> bool:
         """Return whether the reset button is visible in the popup."""

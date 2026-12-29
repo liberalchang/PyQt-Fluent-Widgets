@@ -3,12 +3,13 @@
 import os
 from typing import Callable, Iterable, List, Optional, Sequence, Tuple
 
-from PySide6.QtCore import QEvent, QMimeData, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QEvent, QLocale, QMimeData, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import (
     QDragEnterEvent,
     QDragLeaveEvent,
     QDragMoveEvent,
     QDropEvent,
+    QFontMetrics,
     QKeyEvent,
     QPainter,
     QPen,
@@ -22,15 +23,30 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ...common.design_tokens import SemanticColor, designMetric, semanticColor
+from ...common.design_tokens import MaterialMode, SemanticColor, designMetric, designTokens, semanticColor
 from ...common.font import getFont
 from ...common.icon import FluentIcon as FIF
 from ...common.material_surface import subscribe_material_surface
-from ._m3_utils import blendColors, drawFocusRing, elideText, paintIcon
+from ._m3_utils import blendColors, drawFocusRing, paintIcon
 from .button import PushButton, TransparentToolButton
 from .label import CaptionLabel
 
 DialogHandler = Callable[[QWidget, str, str, str], List[str]]
+
+
+def _l10n(widget: Optional[QWidget], source: str, zh_text: str) -> str:
+    """Translate via Qt first, falling back to zh_CN when the widget locale is Chinese."""
+    if widget is not None:
+        translated = widget.tr(source)
+        if translated != source:
+            return translated
+        if widget.locale().language() == QLocale.Chinese:
+            return zh_text
+    return source
+
+
+def _is_high_contrast(widget: QWidget) -> bool:
+    return designTokens.resolveMaterialMode(widget) == MaterialMode.HIGH_CONTRAST
 
 
 def _normalize_extensions(extensions: Optional[Iterable[str]]) -> Tuple[str, ...]:
@@ -63,13 +79,23 @@ def _extract_local_paths(mime: Optional[QMimeData]) -> List[str]:
     return paths
 
 
-def _build_file_dialog_filter(extensions: Tuple[str, ...], explicit_filter: str) -> str:
+def _build_file_dialog_filter(
+    extensions: Tuple[str, ...],
+    explicit_filter: str,
+    widget: Optional[QWidget] = None,
+) -> str:
     if explicit_filter:
         return explicit_filter
+    all_files = _l10n(widget, "All Files (*)", "所有文件 (*)")
     if not extensions:
-        return "All Files (*)"
+        return all_files
     patterns = " ".join(f"*{ext}" for ext in extensions)
-    return f"Supported Files ({patterns});;All Files (*)"
+    supported = _l10n(
+        widget,
+        "Supported Files ({0})",
+        "支持的文件 ({0})",
+    ).format(patterns)
+    return f"{supported};;{all_files}"
 
 
 class _DropZoneBase(QFrame):
@@ -84,9 +110,13 @@ class _DropZoneBase(QFrame):
         is_folder: bool,
         is_multi: bool,
         parent: Optional[QWidget] = None,
-        title: str = "",
-        description: str = "",
+        title: Optional[str] = None,
+        description: Optional[str] = None,
         button_text: str = "",
+        default_title: str = "",
+        default_title_zh: str = "",
+        default_description: str = "",
+        default_description_zh: str = "",
     ):
         super().__init__(parent)
         self._isFolder = bool(is_folder)
@@ -102,16 +132,30 @@ class _DropZoneBase(QFrame):
         self._clearButtonVisible = True
         self._dragState = "none"  # "none" | "valid" | "invalid"
         self._hovered = False
+        self._invalidCount = 0
 
-        self._titleText = title
-        self._descriptionText = description
-        self._buttonText = button_text or self.tr("Browse")
+        self._defaultTitleSource = default_title
+        self._defaultTitleZh = default_title_zh or default_title
+        self._defaultDescSource = default_description
+        self._defaultDescZh = default_description_zh or default_description
+        self._customTitle = title is not None
+        self._customDescription = description is not None
+        self._customButtonText = bool(button_text)
+        self._explicitAccessibleName = False
+
+        self._titleText = str(title) if self._customTitle else _l10n(self, self._defaultTitleSource, self._defaultTitleZh)
+        self._descriptionText = (
+            str(description)
+            if self._customDescription
+            else _l10n(self, self._defaultDescSource, self._defaultDescZh)
+        )
+        self._buttonText = button_text or _l10n(self, "Browse", "浏览")
 
         self.setAcceptDrops(True)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setCursor(Qt.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-        self.setMinimumSize(220, 136)
+        self.setMinimumSize(180, 132)
 
         self._rootLayout = QVBoxLayout(self)
         self._rootLayout.setContentsMargins(16, 16, 16, 14)
@@ -131,11 +175,11 @@ class _DropZoneBase(QFrame):
 
         self.browseButton = PushButton(self._buttonText, self)
         self.browseButton.setIcon(FIF.FOLDER_ADD if self._isFolder else FIF.DOCUMENT)
+        self.browseButton.setAccessibleName(self._buttonText)
         self.browseButton.clicked.connect(self.browse)
         self._actionsLayout.addWidget(self.browseButton)
 
         self.clearButton = TransparentToolButton(FIF.DELETE, self)
-        self.clearButton.setToolTip(self.tr("Clear selection"))
         self.clearButton.setFixedSize(32, 32)
         self.clearButton.clicked.connect(self.clear)
         self.clearButton.setVisible(False)
@@ -146,13 +190,63 @@ class _DropZoneBase(QFrame):
 
         self._hintLabel = CaptionLabel("", self)
         self._hintLabel.setAlignment(Qt.AlignCenter)
+        self._hintLabel.setWordWrap(True)
         self._hintLabel.setVisible(False)
         self._rootLayout.addWidget(self._hintLabel)
 
+        self._applyMetrics()
+        self._refreshLocale()
         subscribe_material_surface(self, self._onThemeChanged)
         self._updateActionState()
 
+    def setAccessibleName(self, name: str):
+        self._explicitAccessibleName = True
+        super().setAccessibleName(name)
+
+    def _applyMetrics(self):
+        spacing = int(designMetric("spacing", self, 8))
+        control_h = int(designMetric("controlHeight", self, 32))
+        pad_x = max(8, spacing * 2)
+        pad_top = max(8, spacing * 2)
+        pad_bottom = max(8, spacing + 4)
+        self._rootLayout.setContentsMargins(pad_x, pad_top, pad_x, pad_bottom)
+        self._rootLayout.setSpacing(max(4, spacing - 2))
+        self._actionsLayout.setSpacing(spacing)
+        self.clearButton.setFixedSize(control_h, control_h)
+        min_h = max(124, 96 + control_h)
+        self.setMinimumSize(180, min_h)
+        self.updateGeometry()
+
+    def _updateAccessibleName(self):
+        if self._explicitAccessibleName:
+            return
+        parts = [self._titleText] if self._titleText else []
+        if self._paths:
+            parts.append(self._summaryText())
+        sep = "，" if self.locale().language() == QLocale.Chinese else ", "
+        super().setAccessibleName(sep.join(parts))
+
+    def _refreshLocale(self):
+        if not self._customTitle:
+            self._titleText = _l10n(self, self._defaultTitleSource, self._defaultTitleZh)
+        if not self._customDescription:
+            self._descriptionText = _l10n(self, self._defaultDescSource, self._defaultDescZh)
+        if not self._customButtonText:
+            self._buttonText = _l10n(self, "Browse", "浏览")
+        self.browseButton.setText(self._buttonText)
+        self.browseButton.setAccessibleName(self._buttonText)
+        clear_text = _l10n(self, "Clear selection", "清除选择")
+        self.clearButton.setToolTip(clear_text)
+        self.clearButton.setAccessibleName(clear_text)
+        if self._invalidCount > 0:
+            self._setHint(
+                _l10n(self, "Ignored invalid items ({0})", "已忽略无效项（{0}）").format(self._invalidCount)
+            )
+        self._updateAccessibleName()
+        self.update()
+
     def _onThemeChanged(self):
+        self._applyMetrics()
         self.update()
 
     # --- Public configuration API ---
@@ -163,7 +257,9 @@ class _DropZoneBase(QFrame):
 
     def setTitle(self, title: str):
         """Set the primary headline displayed in the drop zone."""
+        self._customTitle = True
         self._titleText = str(title)
+        self._updateAccessibleName()
         self.update()
 
     def description(self) -> str:
@@ -172,6 +268,7 @@ class _DropZoneBase(QFrame):
 
     def setDescription(self, description: str):
         """Set the secondary description text."""
+        self._customDescription = True
         self._descriptionText = str(description)
         self.update()
 
@@ -181,8 +278,10 @@ class _DropZoneBase(QFrame):
 
     def setButtonText(self, text: str):
         """Set the browse button text."""
+        self._customButtonText = True
         self._buttonText = str(text)
         self.browseButton.setText(self._buttonText)
+        self.browseButton.setAccessibleName(self._buttonText)
         self.update()
 
     def startDirectory(self) -> str:
@@ -255,11 +354,13 @@ class _DropZoneBase(QFrame):
     def _applyPaths(self, incoming: Sequence[str], *, replace: bool) -> List[str]:
         valid, invalid = self._partitionPaths(incoming)
         if invalid:
+            self._invalidCount = len(invalid)
             self.rejected.emit(invalid)
             self._setHint(
-                self.tr("Ignored invalid items ({0})").format(len(invalid))
+                _l10n(self, "Ignored invalid items ({0})", "已忽略无效项（{0}）").format(self._invalidCount)
             )
         else:
+            self._invalidCount = 0
             self._setHint("")
 
         if not valid:
@@ -287,6 +388,7 @@ class _DropZoneBase(QFrame):
             self._paths = chosen
 
         self._updateActionState()
+        self._updateAccessibleName()
         self.update()
         if changed:
             self._emitSelectionChanged()
@@ -297,6 +399,7 @@ class _DropZoneBase(QFrame):
 
     def clear(self):
         """Clear all currently selected paths."""
+        self._invalidCount = 0
         if not self._paths:
             self._setHint("")
             self.update()
@@ -304,6 +407,7 @@ class _DropZoneBase(QFrame):
         self._paths = []
         self._setHint("")
         self._updateActionState()
+        self._updateAccessibleName()
         self.update()
         self.cleared.emit()
         self._emitSelectionChanged()
@@ -322,6 +426,8 @@ class _DropZoneBase(QFrame):
                 self._dragState = "none"
                 self._hovered = False
             self.update()
+        elif event.type() == QEvent.LocaleChange and hasattr(self, "browseButton"):
+            self._refreshLocale()
 
     # --- Browse ---
 
@@ -329,13 +435,21 @@ class _DropZoneBase(QFrame):
         if self._dialogTitle:
             return self._dialogTitle
         if self._isFolder:
-            return self.tr("Select folders") if self._isMulti else self.tr("Select a folder")
-        return self.tr("Select files") if self._isMulti else self.tr("Select a file")
+            return (
+                _l10n(self, "Select folders", "选择文件夹")
+                if self._isMulti
+                else _l10n(self, "Select a folder", "选择文件夹")
+            )
+        return (
+            _l10n(self, "Select files", "选择文件")
+            if self._isMulti
+            else _l10n(self, "Select a file", "选择文件")
+        )
 
     def _invokeDialog(self) -> List[str]:
         title = self._defaultDialogTitle()
         start_dir = self._startDirectory or (os.path.dirname(self._paths[0]) if self._paths else "")
-        flt = _build_file_dialog_filter(self._allowedExtensions, self._fileFilter)
+        flt = _build_file_dialog_filter(self._allowedExtensions, self._fileFilter, self)
 
         if self._dialogHandler is not None:
             result = self._dialogHandler(self, title, start_dir, flt)
@@ -463,28 +577,34 @@ class _DropZoneBase(QFrame):
     # --- Painting ---
 
     def sizeHint(self) -> QSize:
-        base_h = 160 if not self._isMulti else 176
+        control_h = int(designMetric("controlHeight", self, 32))
+        spacing = int(designMetric("spacing", self, 8))
+        base_h = (152 if not self._isMulti else 168) + (control_h - 32) + (spacing - 8)
         if self._paths:
             extra = min(4, len(self._paths)) * 18
-            base_h = max(base_h, 152 + extra)
-        return QSize(340, base_h)
+            base_h = max(base_h, 144 + extra)
+        return QSize(340, max(132, base_h))
 
     def _summaryText(self) -> str:
         if not self._paths:
             return ""
         if len(self._paths) == 1:
             return self._paths[0]
-        return self.tr("{0} items selected").format(len(self._paths))
+        return _l10n(self, "{0} items selected", "已选择 {0} 项").format(len(self._paths))
 
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
 
         enabled = self.isEnabled()
-        radius = float(designMetric("cardRadius", self, 8))
-        rect = QRectF(self.rect()).adjusted(1.5, 1.5, -1.5, -1.5)
+        hc = _is_high_contrast(self)
+        radius = float(designMetric("overlayRadius", self, 8))
+        border_w = 2.0 if hc else 1.5
+        inset = border_w / 2.0 + 0.5
+        rect = QRectF(self.rect()).adjusted(inset, inset, -inset, -inset)
 
         accent = semanticColor(SemanticColor.ACCENT, widget=self)
+        accent_text = semanticColor(SemanticColor.ACCENT_PRESSED, widget=self)
         error_color = semanticColor(SemanticColor.ERROR, widget=self)
         surface = semanticColor(
             SemanticColor.BG_SURFACE if enabled else SemanticColor.BG_DISABLED,
@@ -508,8 +628,9 @@ class _DropZoneBase(QFrame):
             bg = surface
             border = semanticColor(SemanticColor.BORDER_STRONG, widget=self)
 
-        pen = QPen(border, 1.5, Qt.DashLine if self._dragState != "valid" else Qt.SolidLine)
-        pen.setDashPattern([5, 4])
+        pen = QPen(border, border_w, Qt.DashLine if self._dragState != "valid" else Qt.SolidLine)
+        if self._dragState != "valid":
+            pen.setDashPattern([5, 4])
         painter.setPen(pen)
         painter.setBrush(bg)
         painter.drawRoundedRect(rect, radius, radius)
@@ -518,13 +639,14 @@ class _DropZoneBase(QFrame):
             drawFocusRing(painter, QRectF(self.rect()), radius, self)
 
         # Paint centered icon, title, description, and selected summary above the button row
+        spacing = int(designMetric("spacing", self, 8))
         btn_top = self._actionsLayout.geometry().top()
-        content_bottom = max(72.0, float(btn_top) - 8.0)
-        pad_x = 20.0
+        content_bottom = float(btn_top - max(4, spacing // 2)) if btn_top > 0 else max(72.0, float(self.height()) - 56.0)
+        pad_x = min(max(10.0, float(spacing) * 2.0), max(8.0, self.width() * 0.08))
         avail_w = max(40.0, self.width() - pad_x * 2)
 
         icon = FIF.FOLDER_ADD if self._isFolder else FIF.CLOUD_DOWNLOAD
-        icon_size = 28.0
+        base_icon_sz = float(max(20, min(32, int(designMetric("iconSize", self, 16)) + 12)))
         fg_primary = semanticColor(
             SemanticColor.TEXT_PRIMARY if enabled else SemanticColor.TEXT_DISABLED,
             widget=self,
@@ -539,25 +661,36 @@ class _DropZoneBase(QFrame):
             else fg_secondary
         )
 
-        # Compute vertical stack height
-        title_font = getFont(14)
+        # Compute vertical stack height using actual font metrics so text never overlaps buttons
+        title_px = max(13, min(16, int(designMetric("inputFontSize", self, 13)) + 1))
+        desc_px = max(11, min(13, int(designMetric("errorFontSize", self, 12))))
+        title_font = getFont(title_px)
         title_font.setBold(True)
-        desc_font = getFont(12)
+        desc_font = getFont(desc_px)
+        title_fm = QFontMetrics(title_font)
+        desc_fm = QFontMetrics(desc_font)
+        title_h = float(title_fm.height())
+        desc_h = float(desc_fm.height())
+        gap_icon = 6.0 if spacing <= 4 else 8.0
+        gap_text = 2.0
 
-        y = max(14.0, (content_bottom - (icon_size + 46.0)) / 2.0)
+        icon_size = min(base_icon_sz, max(16.0, content_bottom - (title_h + desc_h + gap_icon + gap_text + 12.0)))
+        stack_h = icon_size + gap_icon + title_h + gap_text + desc_h
+        y = max(8.0, (content_bottom - stack_h) / 2.0)
+
         icon_rect = QRectF((self.width() - icon_size) / 2.0, y, icon_size, icon_size)
         paintIcon(icon, painter, icon_rect, color=icon_color, enabled=enabled)
-        y += icon_size + 8.0
+        y += icon_size + gap_icon
 
         painter.setFont(title_font)
         painter.setPen(fg_primary)
-        title_text, _ = elideText(self, self._titleText, int(avail_w), Qt.ElideRight)
-        painter.drawText(QRectF(pad_x, y, avail_w, 20.0), Qt.AlignHCenter | Qt.AlignVCenter, title_text)
-        y += 22.0
+        title_text = title_fm.elidedText(self._titleText, Qt.ElideRight, int(avail_w))
+        painter.drawText(QRectF(pad_x, y, avail_w, title_h), Qt.AlignHCenter | Qt.AlignVCenter, title_text)
+        y += title_h + gap_text
 
         painter.setFont(desc_font)
         if self._paths:
-            painter.setPen(accent if enabled else fg_secondary)
+            painter.setPen(accent_text if enabled else fg_secondary)
             if self._isMulti and len(self._paths) > 1:
                 summary = self._summaryText()
                 preview = ", ".join(os.path.basename(p) or p for p in self._paths[:3])
@@ -566,12 +699,12 @@ class _DropZoneBase(QFrame):
                 line = f"{summary}: {preview}"
             else:
                 line = self._paths[0]
-            line_elided, _ = elideText(self, line, int(avail_w), Qt.ElideMiddle)
-            painter.drawText(QRectF(pad_x, y, avail_w, 18.0), Qt.AlignHCenter | Qt.AlignVCenter, line_elided)
+            line_elided = desc_fm.elidedText(line, Qt.ElideMiddle, int(avail_w))
+            painter.drawText(QRectF(pad_x, y, avail_w, desc_h), Qt.AlignHCenter | Qt.AlignVCenter, line_elided)
         else:
             painter.setPen(fg_secondary)
-            desc_elided, _ = elideText(self, self._descriptionText, int(avail_w), Qt.ElideRight)
-            painter.drawText(QRectF(pad_x, y, avail_w, 18.0), Qt.AlignHCenter | Qt.AlignVCenter, desc_elided)
+            desc_elided = desc_fm.elidedText(self._descriptionText, Qt.ElideRight, int(avail_w))
+            painter.drawText(QRectF(pad_x, y, avail_w, desc_h), Qt.AlignHCenter | Qt.AlignVCenter, desc_elided)
 
 
 class DropSingleFileWidget(_DropZoneBase):
@@ -593,8 +726,12 @@ class DropSingleFileWidget(_DropZoneBase):
             is_folder=False,
             is_multi=False,
             parent=parent,
-            title=title if title is not None else "Drag & drop a file here",
-            description=description if description is not None else "Or click Browse to choose a file",
+            title=title,
+            description=description,
+            default_title="Drag & drop a file here",
+            default_title_zh="拖放文件到此处",
+            default_description="Or click Browse to choose a file",
+            default_description_zh="或点击浏览选择一个文件",
         )
         if allowed_extensions:
             self.setAllowedExtensions(allowed_extensions)
@@ -656,8 +793,12 @@ class DropMultiFilesWidget(_DropZoneBase):
             is_folder=False,
             is_multi=True,
             parent=parent,
-            title=title if title is not None else "Drag & drop files here",
-            description=description if description is not None else "Or click Browse to choose multiple files",
+            title=title,
+            description=description,
+            default_title="Drag & drop files here",
+            default_title_zh="拖放多个文件到此处",
+            default_description="Or click Browse to choose multiple files",
+            default_description_zh="或点击浏览选择多个文件",
         )
         self._maxItems = max(0, int(max_files))
         self._appendMode = bool(append_mode)
@@ -754,8 +895,12 @@ class DropSingleFolderWidget(_DropZoneBase):
             is_folder=True,
             is_multi=False,
             parent=parent,
-            title=title if title is not None else "Drag & drop a folder here",
-            description=description if description is not None else "Or click Browse to choose a folder",
+            title=title,
+            description=description,
+            default_title="Drag & drop a folder here",
+            default_title_zh="拖放文件夹到此处",
+            default_description="Or click Browse to choose a folder",
+            default_description_zh="或点击浏览选择一个文件夹",
         )
 
     def folderPath(self) -> str:
@@ -795,8 +940,12 @@ class DropMultiFoldersWidget(_DropZoneBase):
             is_folder=True,
             is_multi=True,
             parent=parent,
-            title=title if title is not None else "Drag & drop folders here",
-            description=description if description is not None else "Or click Browse to choose multiple folders",
+            title=title,
+            description=description,
+            default_title="Drag & drop folders here",
+            default_title_zh="拖放多个文件夹到此处",
+            default_description="Or click Browse to choose multiple folders",
+            default_description_zh="或点击浏览选择多个文件夹",
         )
         self._maxItems = max(0, int(max_folders))
         self._appendMode = bool(append_mode)

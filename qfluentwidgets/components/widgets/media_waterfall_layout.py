@@ -304,6 +304,14 @@ class WaterfallLayout(QLayout):
     # --- Core shortest-column placement ---
 
     def _itemHeightForWidth(self, item: QLayoutItem, width: int) -> int:
+        widget = item.widget()
+        if not self._isTight and widget is not None and widget.isHidden():
+            if widget.hasHeightForWidth():
+                return max(0, widget.heightForWidth(width))
+            w_hint = widget.sizeHint()
+            if w_hint.isValid():
+                return max(0, w_hint.height())
+            return max(0, widget.minimumSize().height())
         if item.hasHeightForWidth():
             return max(0, item.heightForWidth(width))
         hint = item.sizeHint()
