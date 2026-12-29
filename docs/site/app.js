@@ -10,14 +10,13 @@
   var META = {
     title: 'QFluentWidgets',
     fullName: 'PySide6-Fluent-Widgets-Liber',
-    version: '1.11.3.post5',
+    version: '1.11.3.post6',
     upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (PySide6 d6f5a01 / v1.11.3)',
     repoUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6',
     pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/',
-    pypiVersionUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/',
     releasesUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases',
-    releaseTagUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5',
-    galleryInstallerUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe'
+    releaseTagUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6',
+    galleryInstallerUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe'
   };
 
   var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);
@@ -84,6 +83,7 @@
       items: [
         { pageId: 'cards-layout', label: '卡片与布局' },
         { pageId: 'liber-layout', label: '自适应与停靠布局 (M5)', tag: 'custom' },
+        { pageId: 'workspace-tools', label: '工作区与停靠外壳 (M14)', tag: 'custom' },
         { pageId: 'splitter', label: '分割器', tag: 'custom' }
       ]
     },
@@ -123,6 +123,7 @@
       items: [
         { pageId: 'data-views', label: '列表 / 树 / 表格', tag: 'enhanced' },
         { pageId: 'liber-data', label: '数据网格 / 属性 / 表单 (M4)', tag: 'enhanced' },
+        { pageId: 'data-workspace', label: '数据工作区与业务组合 (M14/M28)', tag: 'custom' },
         { pageId: 'tabs-scroll', label: '标签页 / 翻页 / 滚动' }
       ]
     },
@@ -163,7 +164,8 @@
       items: [
         { pageId: 'chat-streaming', label: '流式对话 (WebEngine)', tag: 'custom' },
         { pageId: 'chat-native', label: '原生对话 (Qt)', tag: 'custom' },
-        { pageId: 'liber-ai', label: 'AI 助手与卡片 (M8)', tag: 'custom' }
+        { pageId: 'liber-ai', label: 'AI 助手与卡片 (M8)', tag: 'custom' },
+        { pageId: 'ai-conversations', label: '多会话 AI 工作台 (M16)', tag: 'custom' }
       ]
     },
     {
@@ -268,6 +270,7 @@
         return '<code>' + escapeHtml(part.slice(1, -1)) + '</code>';
       }
       var safe = escapeHtml(part);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       safe = safe.replace(/\[([^\]]+)\]\(#\/([a-z0-9-]+(?:\/[a-zA-Z0-9_-]+)?)\)/g, function (_m, label, route) {
         return '<a href="#/' + route + '">' + label + '</a>';
       });
@@ -967,24 +970,26 @@
     });
     if (page.sections) {
       page.sections.forEach(function (sec) {
+        var secAliases = (sec.aliases || []).join(' ');
         SEARCH_INDEX.push({
           title: sec.heading,
           pageTitle: page.title,
           desc: ((sec.paragraphs && sec.paragraphs[0]) || '').replace(/`/g, ''),
           href: '#/' + page.id + '/' + sec.id,
-          keywords: (sec.heading + ' ' + page.title + ' ' + ((sec.paragraphs && sec.paragraphs.join(' ')) || '')).toLowerCase()
+          keywords: (sec.heading + ' ' + page.title + ' ' + secAliases + ' ' + ((sec.paragraphs && sec.paragraphs.join(' ')) || '')).toLowerCase()
         });
       });
     }
     var addWidgets = function (list) {
       list.forEach(function (w) {
         var extra = (w.api && ((w.api.importPath || '') + ' ' + (w.api.signature || '') + ' ' + (w.api.methods || '') + ' ' + (w.api.signals || ''))) || '';
+        var aliases = (w.aliases || []).join(' ');
         SEARCH_INDEX.push({
           title: w.name,
           pageTitle: page.title,
           desc: (w.summary || '').replace(/`/g, ''),
           href: '#/' + page.id + '/' + w.id,
-          keywords: (w.name + ' ' + page.title + ' ' + (w.summary || '') + ' ' + extra + ' ' + (w.keywords || '')).toLowerCase()
+          keywords: (w.name + ' ' + page.title + ' ' + aliases + ' ' + (w.summary || '') + ' ' + extra + ' ' + (w.keywords || '')).toLowerCase()
         });
       });
     };

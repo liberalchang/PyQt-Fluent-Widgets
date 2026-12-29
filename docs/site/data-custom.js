@@ -86,7 +86,8 @@ window.DOCS_CUSTOM = [
           "methods": "`set_central_widget(widget)`、`show_drawer(direction: str, size: int=300, title: str=None)`、`hide_all_drawers()`；内容添加至 `window.<dir>_drawer.content_layout`"
         },
         "notes": [
-          "参数顺序：`show_drawer(direction, size=300, title=None)` 中 `size` 在 `title` 之前，建议显式使用关键字参数。"
+          "参数顺序：`show_drawer(direction, size=300, title=None)` 中 `size` 在 `title` 之前，建议显式使用关键字参数。",
+          "Gallery 下 `drawer-window/window-material` 窗口与材质验收页（`WindowMaterialPage`）及 `WindowMaterialController` API 见 [Fluent 窗口材质与表面解析 API](#/common-utils/WindowMaterialAPIs)。"
         ],
         "codeKind": "standalone",
         "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom qfluentwidgets import DrawerWindow, BodyLabel\n\napp = QApplication(sys.argv)\nwin = DrawerWindow()\nwin.resize(960, 640)\n\nmain_content = QWidget(win)\nQVBoxLayout(main_content).addWidget(BodyLabel(\"主工作区内容\", main_content))\nwin.set_central_widget(main_content)\n\nwin.right_drawer.content_layout.addWidget(BodyLabel(\"属性配置区\"))\nwin.show()\nwin.show_drawer(\"right\", size=320, title=\"属性面板\")\nsys.exit(app.exec())"
@@ -253,7 +254,8 @@ window.DOCS_CUSTOM = [
         "id": "CommandBar",
         "name": "CommandBar / CommandBarView",
         "aliases": [
-          "CommandBarView"
+          "CommandBarView",
+          "CommandRegistration"
         ],
         "origin": "official",
         "images": [
@@ -694,6 +696,175 @@ window.DOCS_CUSTOM = [
         },
         "codeKind": "snippet",
         "code": "from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench\nfrom qfluentwidgets import VISPY_AVAILABLE\n\nif VISPY_AVAILABLE:\n    wb = DrawingViewWorkbench(blank=True)\n    assert wb.is_blank_scene()\n    wb.set_tool(\"zone\")\n    wb.set_zone_shape(\"polygon\")\n    wb.set_zone_preset(\"slot\")\n    # 需要参考底图时按需载入（不影响已绘制的区域/站点/路径）\n    wb.load_demo_basemap_only()"
+      },
+      {
+        "id": "VispyCoreModels",
+        "name": "Vispy 画布、图层数据模型与场景元数据",
+        "aliases": [
+          "VispyCanvas2D",
+          "VispyCanvas3D",
+          "initialize_vispy",
+          "AssetFormat",
+          "AxisUp",
+          "ColorMode",
+          "ReadOptions",
+          "SceneError",
+          "LayerTransform",
+          "PointCloudData",
+          "SubMeshData",
+          "MeshData",
+          "ImagePlaneData",
+          "SceneAsset",
+          "LayerStatus",
+          "CameraState",
+          "SceneLayerInfo",
+          "MeasurementPoint",
+          "MeasurementSegment",
+          "VisualEntry",
+          "MarkersEntry",
+          "LineEntry",
+          "MeshEntry",
+          "ImagePlane3DEntry"
+        ],
+        "origin": "custom",
+        "extraDep": "需 [full]",
+        "summary": "`VispyWidget2D`/`VispyWidget3D`、`VispySceneView` 与 `MeasureTool` 共享的底层画布封装、三维资产读取/变换模型、图层状态、相机快照及视觉条目数据结构。",
+        "api": {
+          "importPath": "from qfluentwidgets import VispyCanvas2D, VispyCanvas3D, initialize_vispy, AssetFormat, AxisUp, ColorMode, ReadOptions, SceneError, LayerTransform, PointCloudData, SubMeshData, MeshData, ImagePlaneData, SceneAsset, LayerStatus, CameraState, SceneLayerInfo, MeasurementPoint, MeasurementSegment, VisualEntry, MarkersEntry, LineEntry, MeshEntry, ImagePlane3DEntry"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import ReadOptions, ColorMode, LayerTransform, AssetFormat\n\nopts = ReadOptions(sample_step=2)\ntf = LayerTransform(position=(0.0, 0.0, 1.0))"
+      },
+      {
+        "id": "DrawingWorkbenchAPI",
+        "name": "DrawingView 数据模型、颜色浮层与扩展协议",
+        "aliases": [
+          "ColorPopover",
+          "StyleData",
+          "PrimitiveData",
+          "PointData",
+          "LineData",
+          "BezierData",
+          "ArcData",
+          "CircleData",
+          "RectangleData",
+          "PolygonData",
+          "MarkersData",
+          "ImageData",
+          "Primitive",
+          "PrimitiveGroup",
+          "Layer",
+          "DrawingDocument",
+          "EditorSession",
+          "EntityRecord",
+          "LayerRecord",
+          "RelationRecord",
+          "ChangeSet",
+          "EditOperation",
+          "HandleRef",
+          "ViewCache",
+          "BasemapCalibration",
+          "plan_basemap_replacement",
+          "PATH_DIRECTION_FORWARD",
+          "PATH_DIRECTION_REVERSE",
+          "validate_path_direction",
+          "parse_polar_endpoint",
+          "parse_length_input",
+          "parse_size_input",
+          "convert_length",
+          "format_length",
+          "apply_ortho_constraint",
+          "segment_intersection",
+          "UNIT_TO_METERS",
+          "DimensionAnnotation",
+          "EngineeringSnapProvider",
+          "EngineeringConstraintProvider",
+          "EngineeringRelationProvider",
+          "MapSnapProvider",
+          "MapConstraintProvider",
+          "MapRelationProvider",
+          "MapDocumentAdapter",
+          "ExtensionRegistry",
+          "ToolProvider",
+          "SnapProvider",
+          "ConstraintProvider",
+          "PropertyProvider",
+          "RelationProvider",
+          "DocumentAdapter",
+          "SnapCandidate",
+          "ValidationIssue",
+          "ConstraintResult",
+          "PropertyField",
+          "MIXED_VALUE",
+          "clone_primitive_snapshot",
+          "validate_primitive_data",
+          "summarize_selection_styles",
+          "style_to_visual_kwargs",
+          "rgba_float",
+          "rgba_u8",
+          "rgba_from_hex",
+          "rgba_to_hex",
+          "rgba_to_qcolor",
+          "qcolor_to_rgba",
+          "normalize_legacy_color",
+          "sample_arc_points",
+          "sample_bezier_points"
+        ],
+        "origin": "custom",
+        "extraDep": "需 [full]",
+        "summary": "`DrawingView` 与 `DrawingViewWorkbench` 的完整文档模型、样式/颜色辅助、路径方向常量、工程约束/捕捉/底图配准扩展协议，以及工作台内嵌颜色编辑浮层 `ColorPopover`。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.vispy.drawing import DrawingDocument, EditorSession, EntityRecord, LayerRecord, RelationRecord, ChangeSet, EditOperation, HandleRef, ViewCache, BasemapCalibration, plan_basemap_replacement, PATH_DIRECTION_FORWARD, PATH_DIRECTION_REVERSE, validate_path_direction, parse_polar_endpoint, parse_length_input, parse_size_input, convert_length, format_length, apply_ortho_constraint, segment_intersection, UNIT_TO_METERS, DimensionAnnotation, EngineeringSnapProvider, EngineeringConstraintProvider, EngineeringRelationProvider, MapSnapProvider, MapConstraintProvider, MapRelationProvider, MapDocumentAdapter, ExtensionRegistry, ToolProvider, SnapProvider, ConstraintProvider, PropertyProvider, RelationProvider, DocumentAdapter, SnapCandidate, ValidationIssue, ConstraintResult, PropertyField, MIXED_VALUE, clone_primitive_snapshot, validate_primitive_data, summarize_selection_styles, style_to_visual_kwargs, rgba_float, rgba_u8, rgba_from_hex, rgba_to_hex, rgba_to_qcolor, qcolor_to_rgba, normalize_legacy_color\nfrom qfluentwidgets.components.vispy.drawing.workbench import ColorPopover, sample_arc_points, sample_bezier_points",
+          "signature": "ColorPopover(parent=None)",
+          "methods": "`ColorPopover.openFor(...)`、`applyTheme(...)`、`accept()`、`cancel()`；`validate_path_direction(direction)`、`parse_polar_endpoint(...)`、`convert_length(...)`、`format_length(...)`",
+          "signals": "`ColorPopover.previewChanged`、`committed`、`cancelled`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.vispy.drawing import (\n    PATH_DIRECTION_FORWARD,\n    PATH_DIRECTION_REVERSE,\n    validate_path_direction,\n    convert_length,\n)\n\nassert validate_path_direction(PATH_DIRECTION_FORWARD) == \"forward\"\nprint(\"120 cm in m:\", convert_length(120, \"cm\", \"m\"))"
+      },
+      {
+        "id": "VispyM15Extensions",
+        "name": "M15 工程三维进阶（StreamingSceneView / SurfacePicker / SceneProject / io_ext）",
+        "aliases": [
+          "StreamingSceneView",
+          "PointCloudStreamController",
+          "RenderBudget",
+          "LodPolicy",
+          "BoundedChunkQueue",
+          "SurfacePicker",
+          "PickMode",
+          "PickOptions",
+          "PickResult",
+          "ClipPlane",
+          "SceneProject",
+          "save_scene_project",
+          "load_scene_project",
+          "apply_scene_project",
+          "capture_scene_project",
+          "relink_resource",
+          "register_extended_readers",
+          "read_obj",
+          "read_xyz",
+          "read_las",
+          "export_asset",
+          "export_layer",
+          "M15StreamDemoWindow",
+          "M15SurfacePickDemo"
+        ],
+        "origin": "custom",
+        "extraDep": "非顶层导出 / 需 [full]",
+        "summary": "M15 工程三维三大进阶子模块与扩展 I/O：① `streaming`（分块点云流式加载、LOD 与显存/内存预算）；② `surface_picker`（网格射线拾取、点云屏幕拾取、裁剪面与框选）；③ `scene_project`（场景工程 JSON 保存/加载/重链接）；④ `io_ext`（显式注册 OBJ/XYZ/LAS 读取器与导出）。叠加层组件（`AxisIndicator` / `ViewCube` / `ScaleBar` / `MeasureTool`）详见 [图层/视角辅助/测量工具](#/liber-drawing/scene-overlays-measure)。",
+        "notes": [
+          "Gallery 入口：`scene-viewer-page/pointcloud-streaming`（`M15StreamDemoWindow`）、`scene-viewer-page/surface-picking`（`M15SurfacePickDemo`）、`scene-viewer-page/scene-project`（`examples/vispy/m15_project_demo.py`）。",
+          "离线示例：`python examples/vispy/m15_stream_demo.py`、`python examples/vispy/m15_surface_pick_demo.py`、`python examples/vispy/m15_project_demo.py`。"
+        ],
+        "api": {
+          "importPath": "from qfluentwidgets.components.vispy.streaming import StreamingSceneView, PointCloudStreamController, RenderBudget, LodPolicy\nfrom qfluentwidgets.components.vispy.surface_picker import SurfacePicker, PickMode, PickOptions, PickResult, ClipPlane\nfrom qfluentwidgets.components.vispy.scene_project import SceneProject, save_scene_project, load_scene_project, apply_scene_project, capture_scene_project, relink_resource\nfrom qfluentwidgets.components.vispy.io_ext import register_extended_readers, read_obj, read_xyz, read_las, export_asset, export_layer",
+          "signature": "M15StreamDemoWindow(*, sample_points=200000) / M15SurfacePickDemo(parent=None)",
+          "methods": "`register_extended_readers()`、`save_scene_project(...)`、`load_scene_project(...)`、`apply_scene_project(...)`、`capture_scene_project(...)`、`relink_resource(...)`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.vispy.streaming import RenderBudget\nfrom qfluentwidgets.components.vispy.io_ext import register_extended_readers, supported_extensions\n\nregister_extended_readers()\nbudget = RenderBudget()\nprint(\"supported:\", sorted(supported_extensions()))"
       }
     ]
   },
@@ -833,7 +1004,8 @@ window.DOCS_CUSTOM = [
           "CodeBlockWidget",
           "ChatBubble",
           "ChatMessageActionBar",
-          "ChatTimestampLabel"
+          "ChatTimestampLabel",
+          "CodeBlock"
         ],
         "origin": "custom",
         "images": [
@@ -851,7 +1023,10 @@ window.DOCS_CUSTOM = [
           "signals": "`copyClicked()`、`editClicked()`、`deleteClicked()`；`CodeBlockWidget.copied(str)`"
         },
         "codeKind": "snippet",
-        "code": "from qfluentwidgets import CodeBlockWidget\n\nblock = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))"
+        "code": "from qfluentwidgets import CodeBlockWidget\n\nblock = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+        "notes": [
+          "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
+        ]
       }
     ]
   },
@@ -874,9 +1049,14 @@ window.DOCS_CUSTOM = [
         "origin": "custom",
         "images": [
           {
+            "src": "assets/liber/extra-icons.png",
+            "alt": "AntDesignIcon 600 个图标浏览器实时预览",
+            "caption": "统一桌面 Gallery 图标浏览器：支持 AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon（174 个）切换搜索与点击复制枚举名"
+          },
+          {
             "src": "assets/official-labels-icons.png",
             "alt": "FluentIcon / AntDesignIcon / DrawIcon 实拍对比",
-            "caption": "下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon"
+            "caption": "下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon 渲染对比"
           }
         ],
         "summary": "均继承自 `FluentIconBase`，可直接传入任意按钮、菜单、导航项与 `IconWidget`，自动随亮暗色切换 SVG 着色。",
@@ -886,6 +1066,631 @@ window.DOCS_CUSTOM = [
         },
         "codeKind": "snippet",
         "code": "from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton\n\nzoom_btn = ToolButton(AntDesignIcon.ZOOMIN)\napi_btn = ToolButton(AntDesignIcon.API)\nline_btn = ToolButton(DrawIcon.LINE)\nrect_btn = ToolButton(DrawIcon.RECTANGLE)\ngh_btn = ToolButton(FluentIcon.GITHUB)"
+      }
+    ]
+  },
+  {
+    "id": "data-workspace",
+    "title": "数据工作区与业务组合 (M14 / M22 / M28)",
+    "category": "数据视图、表格与表单",
+    "topGroup": "custom",
+    "module": "qfluentwidgets.components.data_workspace / examples.app_workflows",
+    "importHint": "from qfluentwidgets.components.data_workspace import RemoteMultiSelector, AsyncFormWizard, FluentTreeGrid, FilterBuilder, RequestEpochGuard, AsyncPagedWindowCache",
+    "origin": "custom",
+    "extraDep": "非顶层导出 / 惰性加载",
+    "lead": "覆盖独立子包 `qfluentwidgets.components.data_workspace` 全部 54 项惰性导出（PEP 562，零 `QtWidgets` 预加载、零重型依赖）及 `examples.app_workflows` 的 4 个可运行工作流示例（共 10 项导出：4 对 Page/Window、`Deterministic100kPagedDataSource` 模拟源与 `measure_100k_performance` 性能函数）。涵盖 **M28 远程可搜索选择器与异步表单步骤向导**、**M14 分页/树形/冻结列/筛选/属性检查器** 以及 **M22 10 万行批量编辑与拖拽导入流水线**。Gallery 中 M14/M28 通过 `file-manager-page/paged-data-workspace` 按需启动。",
+    "widgets": [
+      {
+        "id": "RemoteSearchSelector",
+        "name": "RemoteSearchSelector / RemoteSingleSelector / RemoteMultiSelector",
+        "aliases": [
+          "RemoteSingleSelector",
+          "RemoteMultiSelector",
+          "RemoteOption",
+          "RemoteOptionPage",
+          "RemoteOptionSource",
+          "Deterministic100kRemoteOptionSource",
+          "remote-selector"
+        ],
+        "origin": "custom",
+        "summary": "M28 十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
+        "notes": [
+          "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
+          "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 (M14) 内的「启动远程搜索选择器示例 (M28)」。"
+        ],
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+          "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+          "methods": "`selectedIds()`、`validSelectedIds()`、`invalidSelectedIds()`、`selectedOptions()`、`setSelectedOptions()`、`selectOption()`、`toggleOption()`、`deselectById()`、`removeInvalidSelections()`、`clearSelection()`、`revalidateSelection()`、`setSearchText()`、`goToPage()`、`refresh()`、`openSelectedList()`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats()`、`epochGuard()`、`cache()`、`dispose()`",
+          "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
+        },
+        "codeKind": "standalone",
+        "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom qfluentwidgets.components.data_workspace import (\n    Deterministic100kRemoteOptionSource,\n    RemoteMultiSelector,\n)\n\napp = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show()\nsys.exit(app.exec())",
+        "images": [
+          {
+            "src": "assets/liber/remote-selector-m28.png",
+            "alt": "M28 远程搜索单/多选选择器示例窗口（10 万条数据与分页）",
+            "caption": "RemoteSelectorDemoWindow：单选/多选对照、同名异 ID 选项（OPT-000001/2/3）、100,000 条分页与实时业务 ID 检查器（Windows Qt 渲染）"
+          }
+        ]
+      },
+      {
+        "id": "AsyncFormWizard",
+        "name": "AsyncFormWizard",
+        "aliases": [
+          "WizardStepSpec",
+          "WizardValidationResult",
+          "WizardDraftSnapshot",
+          "async-form-wizard"
+        ],
+        "origin": "custom",
+        "summary": "M28 异步表单步骤向导，集成 `StepProgressBar`、`FluentForm`、`StateView`、`ProgressPushButton` 与 `FlowLayout` 自适应操作栏。支持同步+异步双阶段校验、提交前按顺序复验未通过步骤（修改字段或恢复草稿后旧审批自动失效）、`RequestEpochGuard` 乱序丢弃、草稿快照导出恢复、取消重入以及 `SubmissionLock` 幂等提交与失败重试。",
+        "notes": [
+          "键盘操作：`Alt+Right` / `Ctrl+Enter` / `Ctrl+Return` 校验并前进或末步提交；`Alt+Left` 返回并保留草稿；`Esc` 取消进行中的异步校验/提交或聚焦当前步首个可交互控件；`Tab`/`Shift+Tab` 顺序遍历。",
+          "独立示例：`python -B examples/app_workflows/async_form_wizard_app.py`；Gallery 入口：分页数据工作区 (M14) 内的「启动异步表单步骤向导示例 (M28)」。"
+        ],
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot",
+          "signature": "AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)",
+          "methods": "`setSteps()`、`setSubmitHandler()`、`goNext()`、`goBack()`、`submit()`、`cancelActiveOperation()`、`focusCurrentStep()`、`draftData()`、`setStepFieldValues()`、`exportDraftSnapshot()`、`restoreDraftSnapshot()`、`clearDraft()`、`idempotencyKey()`、`setIdempotencyKey()`、`state()`、`currentStepIndex()`、`stepCount()`、`isLastStep()`、`isOperationActive()`、`activeOperation()`、`completedSteps()`、`ignoredStaleCount()`、`blockedDuplicateCount()`、`submitAttemptCount()`、`epochGuard()`、`submissionLock()`、`setLanguage()`、`dispose()`",
+          "signals": "`currentStepChanged(int)`、`stepValidationFailed(int, object)`、`operationCancelled(str)`、`submissionSucceeded(object)`、`submissionFailed(str)`、`draftRestored(object)`、`stateChanged(str)`"
+        },
+        "codeKind": "standalone",
+        "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom qfluentwidgets.components.data_workspace import (\n    AsyncFormWizard,\n    WizardStepSpec,\n    WizardValidationResult,\n)\nfrom qfluentwidgets.components.widgets.fluent_form import FormFieldSpec, FormFieldType\n\ndef check_name(values, token, on_done, on_error):\n    if str(values.get(\"serviceCode\") or \"\").strip() == \"taken-svc\":\n        on_done(WizardValidationResult(ok=False, fieldErrors={\"serviceCode\": \"已被占用\"}))\n    else:\n        on_done(WizardValidationResult(ok=True))\n\nsteps = [\n    WizardStepSpec(\n        key=\"basic\",\n        title=\"基础信息\",\n        fields=(FormFieldSpec(\"serviceCode\", \"服务编码\", FormFieldType.TEXT, required=True),),\n        asyncValidator=check_name,\n    ),\n    WizardStepSpec(key=\"review\", title=\"确认提交\"),\n]\n\napp = QApplication(sys.argv)\nwizard = AsyncFormWizard(steps=steps, language=\"zh_CN\")\nwizard.resize(760, 520)\nwizard.show()\nsys.exit(app.exec())",
+        "images": [
+          {
+            "src": "assets/liber/async-form-wizard-m28.png",
+            "alt": "M28 异步表单步骤向导示例窗口（StepProgressBar 与 FluentForm）",
+            "caption": "AsyncFormWizardDemoWindow：三步服务部署向导、StepProgressBar 进度条、FluentForm 校验表单与故障注入工具栏（Windows Qt 渲染）"
+          }
+        ]
+      },
+      {
+        "id": "FluentTreeGrid",
+        "name": "FluentTreeGrid / FrozenColumnTableView / LazyTreeGridModel / GroupedDataModel",
+        "aliases": [
+          "FrozenColumnTableView",
+          "LazyTreeGridModel",
+          "TreeGridNode",
+          "GroupedDataModel",
+          "FluentDataGridModel",
+          "FluentDataGridProxyModel",
+          "DataGridDelegateBase",
+          "DataGridTextDelegate",
+          "DataGridNumberDelegate",
+          "DataGridDateDelegate",
+          "DataGridStatusDelegate"
+        ],
+        "origin": "custom",
+        "summary": "M14 树形网格与冻结列视图（及 M4 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom qfluentwidgets import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+          "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+          "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId()`、`dispose()`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
+          "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.data_workspace import FluentTreeGrid, TreeGridNode\n\nroots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)"
+      },
+      {
+        "id": "VirtualListView",
+        "name": "VirtualListView / PagedDataGridModel / PagedDataSourceController",
+        "aliases": [
+          "VirtualListModel",
+          "PagedDataGridModel",
+          "PagedDataSource",
+          "PagedDataSourceController",
+          "MockPagedDataSource",
+          "DataSourceQuery",
+          "DataSourceResponse",
+          "SortDirection"
+        ],
+        "origin": "custom",
+        "summary": "M14 虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+          "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+          "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId()`",
+          "signals": "`currentItemChanged`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.data_workspace import VirtualListView\n\nview = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])"
+      },
+      {
+        "id": "FilterBuilder",
+        "name": "FilterBuilder 与安全过滤 AST",
+        "aliases": [
+          "FilterCondition",
+          "FilterFieldSpec",
+          "FilterFieldType",
+          "FilterGroup",
+          "FilterOperator",
+          "default_file_filter_schema",
+          "evaluate_filter",
+          "filter_from_dict",
+          "filter_from_json",
+          "filter_to_dict",
+          "filter_to_json",
+          "validate_filter"
+        ],
+        "origin": "custom",
+        "summary": "可视化组合筛选构建器与可序列化安全过滤 AST，支持字段类型校验、嵌套条件组、JSON/dict 双向转换与本地求值。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter",
+          "signature": "FilterBuilder(schema, ...)",
+          "methods": "`addRow()`、`clearConditions()`、`setFilterGroup(group)`、`filterGroup()`、`toJson()`、`loadJson(text)`",
+          "signals": "`filterChanged`、`validationError`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.data_workspace import FilterBuilder, default_file_filter_schema\n\nfb = FilterBuilder(default_file_filter_schema())\nfb.filterChanged.connect(lambda g: print(fb.toJson()))"
+      },
+      {
+        "id": "PropertyInspector",
+        "name": "PropertyInspector / DataFormBinder / DataEditHistory",
+        "aliases": [
+          "DataFormBinder",
+          "DataEditHistory",
+          "DataEditEntry",
+          "HiddenFieldPolicy",
+          "SelectionSnapshot",
+          "DirtyCloseChoice",
+          "MutationRequest",
+          "MutationResult",
+          "AsyncValidationRequest",
+          "AsyncValidationResult",
+          "MIXED_PLACEHOLDER"
+        ],
+        "origin": "custom",
+        "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、M24 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+          "signature": "PropertyInspector(specs=None, ...)",
+          "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges()`、`mixedKeys()`、`dirtyKeys()`、`resetEdits()`",
+          "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.data_workspace import PropertyInspector, DataEditHistory\n\ninspector = PropertyInspector()\nhistory = DataEditHistory()"
+      },
+      {
+        "id": "RequestEpochGuard",
+        "name": "RequestEpochGuard / RequestToken / SubmissionLock / AsyncPagedWindowCache",
+        "aliases": [
+          "RequestToken",
+          "SubmissionLock",
+          "AsyncPagedWindowCache",
+          "workflow-guard"
+        ],
+        "origin": "custom",
+        "summary": "M22/M25 统一并发与缓存守卫（纯逻辑层，零 `QtWidgets` 依赖）：为异步查询/校验分配代次令牌并丢弃乱序响应、防止重复并发提交，并提供带令牌作用域回收与缩容越界裁切的有界分页 LRU 缓存。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.data_workspace import RequestEpochGuard, RequestToken, SubmissionLock, AsyncPagedWindowCache",
+          "signature": "RequestEpochGuard() / SubmissionLock() / AsyncPagedWindowCache(totalCount=0, *, pageSize=200, maxCachedPages=4, guard=None, parent=None)"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.data_workspace import RequestEpochGuard, SubmissionLock, AsyncPagedWindowCache\n\nguard = RequestEpochGuard()\nlock = SubmissionLock()\ncache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, guard=guard)"
+      },
+      {
+        "id": "AppWorkflows",
+        "name": "M22 / M28 完整业务工作流示例 (examples.app_workflows)",
+        "aliases": [
+          "FilterBatchEditPage",
+          "FilterBatchEditWindow",
+          "DropImportPipelinePage",
+          "DropImportPipelineWindow",
+          "Deterministic100kPagedDataSource",
+          "measure_100k_performance",
+          "RemoteSelectorDemoPage",
+          "RemoteSelectorDemoWindow",
+          "AsyncFormWizardDemoPage",
+          "AsyncFormWizardDemoWindow",
+          "build_demo_window"
+        ],
+        "origin": "custom",
+        "summary": "聚合 **4 个**独立可运行的端到端业务工作流示例（`examples.app_workflows` 共 10 项导出：4 对 Page/Window、`Deterministic100kPagedDataSource` 模拟源与 `measure_100k_performance` 性能函数）：10 万行筛选分页批量编辑与冲突恢复（`filter_batch_edit_app.py`）、拖拽预检导入与失败重试流水线（`drop_import_pipeline_app.py`）、远程搜索选择器对照（`remote_selector_app.py`）与异步表单步骤向导（`async_form_wizard_app.py`）。",
+        "notes": [
+          "运行命令：`python -B examples/app_workflows/filter_batch_edit_app.py`、`python -B examples/app_workflows/drop_import_pipeline_app.py`、`python -B examples/app_workflows/remote_selector_app.py`、`python -B examples/app_workflows/async_form_wizard_app.py`。",
+          "M22 示例已完成 640×520 / 960×680 自适应布局、双语动态切换（不重置编辑状态）与无焦点陷阱校验。",
+          "M14 分页数据工作区独立示例：`examples/data_workspace/m14_data_workspace_demo.py`（入口函数 `build_demo_window() -> QWidget`），对应 Gallery `file-manager-page/paged-data-workspace`（同时集成 M28 两个按需启动按钮）。"
+        ],
+        "api": {
+          "importPath": "from examples.app_workflows import FilterBatchEditPage, FilterBatchEditWindow, DropImportPipelinePage, DropImportPipelineWindow, Deterministic100kPagedDataSource, measure_100k_performance, RemoteSelectorDemoPage, RemoteSelectorDemoWindow, AsyncFormWizardDemoPage, AsyncFormWizardDemoWindow"
+        },
+        "codeKind": "snippet",
+        "code": "from examples.app_workflows import FilterBatchEditWindow, DropImportPipelineWindow\n\n# 命令行直接启动：\n# python -B examples/app_workflows/filter_batch_edit_app.py\n# python -B examples/app_workflows/drop_import_pipeline_app.py",
+        "images": [
+          {
+            "src": "assets/liber/filter-batch-edit-m22.png",
+            "alt": "M22 10 万行数据筛选与批量编辑工作流示例",
+            "caption": "FilterBatchEditWindow：10 万行分页、状态/大小多维筛选、故障注入与右侧批量编辑表单（Windows Qt 渲染）"
+          },
+          {
+            "src": "assets/liber/drop-import-pipeline-m22.png",
+            "alt": "M22 文件拖放导入流水线示例",
+            "caption": "DropImportPipelineWindow：四步拖放/预检/导入/追溯流程、两个示例文件的预检结果与导入状态（Windows Qt 渲染）"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "workspace-tools",
+    "title": "工作区与停靠外壳 (M5 / M14)",
+    "category": "布局与卡片",
+    "topGroup": "custom",
+    "module": "qfluentwidgets.components.workspace",
+    "importHint": "from qfluentwidgets.components.workspace import DocumentTabView, WorkspaceManager, ResponsiveWorkspace, AutoHideDockManager, TaskCenter, LogConsole, NotificationCenter",
+    "origin": "custom",
+    "extraDep": "非顶层导出",
+    "lead": "覆盖独立子包 `qfluentwidgets.components.workspace` 全部 38 项导出（多文档标签、工作区快照与预设、响应式三栏壳层、自动隐藏停靠、撤销重做、任务/日志/通知中心与多屏恢复工具），并补齐 M5 `FluentDockHost` 与自适应布局/主从视图配套枚举。",
+    "widgets": [
+      {
+        "id": "DocumentTabView",
+        "name": "DocumentTabView / DocumentRecord / CloseDecision",
+        "aliases": [
+          "DocumentRecord",
+          "CloseDecision",
+          "promptDirtyDocumentClose",
+          "WorkspaceDemoWindow"
+        ],
+        "origin": "custom",
+        "summary": "多文档标签容器，支持脏状态标记、关闭前保存/放弃/取消确认、草稿恢复与视图状态保存钩子。",
+        "notes": [
+          "M14 多文档工作区独立示例：`examples/workspace/m14_workspace_demo.py`（`WorkspaceDemoWindow(parent=None)`），对应 Gallery `fluent-dock-widget/multi-doc-workspace`。"
+        ],
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose",
+          "signature": "DocumentTabView(parent=None, *, emptyText=\"暂无打开的文档\", movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)",
+          "methods": "`openDocument(...)`、`activateDocument(id)`、`saveDocument(id)`、`closeDocument(id)`、`closeAllDocuments()`、`setSaveHandler(fn)`、`setCloseConfirmHandler(fn)`、`setDraftHandlers(...)`",
+          "signals": "`documentOpened`、`documentClosed`、`documentActivated`、`documentDirtyChanged`、`documentTitleChanged`、`documentOrderChanged`、`documentCloseRejected`、`documentAddRequested`、`draftSaved`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.workspace import DocumentTabView\n\ntabs = DocumentTabView()\ntabs.documentActivated.connect(lambda doc_id: print(\"active:\", doc_id))",
+        "images": [
+          {
+            "src": "assets/liber/m14-workspace-demo.png",
+            "alt": "M14 多文档工作区示例窗口（标签页、停靠面板与任务中心）",
+            "caption": "WorkspaceDemoWindow：DocumentTabView 多文档标签、可停靠「预设与状态」面板与底部任务中心/日志/通知中心（Windows Qt 渲染）"
+          }
+        ]
+      },
+      {
+        "id": "WorkspaceManager",
+        "name": "WorkspaceManager / WorkspaceSnapshot / PresetStore",
+        "aliases": [
+          "WORKSPACE_SCHEMA_VERSION",
+          "ScreenReference",
+          "DataViewSnapshot",
+          "DocumentSnapshot",
+          "WorkspaceSnapshot",
+          "PresetStore",
+          "SnapshotValidationError",
+          "UnsupportedSchemaError",
+          "RestoreReport",
+          "resolveDataViewAnchor"
+        ],
+        "origin": "custom",
+        "summary": "工作区布局、文档清单与数据视图锚点的快照持久化管理器，内置 schema 版本校验、预设库与多屏坐标安全恢复。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import WORKSPACE_SCHEMA_VERSION, WorkspaceManager, WorkspaceSnapshot, DocumentSnapshot, DataViewSnapshot, ScreenReference, PresetStore, RestoreReport, SnapshotValidationError, UnsupportedSchemaError, resolveDataViewAnchor",
+          "signature": "WorkspaceManager(dockHost, *, documentTabs=None, commandManager=None, undoManager=None, autoHideManager=None, responsiveWorkspace=None, presetStore=None, window=None, parent=None)"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import FluentDockHost\nfrom qfluentwidgets.components.workspace import DocumentTabView, WorkspaceManager, WORKSPACE_SCHEMA_VERSION\n\nhost = FluentDockHost()\ntabs = DocumentTabView()\nmgr = WorkspaceManager(dockHost=host, documentTabs=tabs)\nprint(\"schema version:\", WORKSPACE_SCHEMA_VERSION)"
+      },
+      {
+        "id": "ResponsiveWorkspace",
+        "name": "ResponsiveWorkspace / CompactPane",
+        "aliases": [
+          "CompactPane"
+        ],
+        "origin": "custom",
+        "summary": "三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import ResponsiveWorkspace, CompactPane",
+          "methods": "`setNavigationWidget(w)`、`setDocumentWidget(w)`、`setInspectorWidget(w)`、`setDocumentTabs(tabs)`、`setBreakpoints(...)`",
+          "signals": "`breakpointChanged`、`compactPaneChanged`、`inspectorModeChanged`、`expandedPresetChanged`",
+          "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"目录与筛选\", inspectorTitle=\"属性与详情\", ...)"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.workspace import ResponsiveWorkspace\n\nws = ResponsiveWorkspace()"
+      },
+      {
+        "id": "AutoHideDockManager",
+        "name": "AutoHideDockManager / FluentDockHost / M5 布局辅助枚举",
+        "aliases": [
+          "AutoHideSide",
+          "AutoHideEntry",
+          "FluentDockHost",
+          "isSupportedDockHost",
+          "Breakpoint",
+          "ResponsiveBreakpoints",
+          "AdaptiveLayoutMode",
+          "AdaptivePanelMode",
+          "AdaptivePanelCompactMode",
+          "AdaptivePanelMediumMode",
+          "ListDetailsMode",
+          "ListDetailItem"
+        ],
+        "origin": "custom",
+        "summary": "自动隐藏停靠面板管理器，以及 M5 停靠宿主 `FluentDockHost`（含布局保存/恢复与 `tabifyDocks`）和自适应布局/主从视图枚举。参见 [自适应与停靠布局 (M5)](#/liber-layout)。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import AutoHideDockManager, AutoHideSide, AutoHideEntry\nfrom qfluentwidgets import FluentDockHost, isSupportedDockHost, Breakpoint, ResponsiveBreakpoints, AdaptiveLayoutMode, AdaptivePanelMode, AdaptivePanelCompactMode, AdaptivePanelMediumMode, ListDetailsMode, ListDetailItem",
+          "methods": "`AutoHideDockManager.registerDock(...)`、`attachFluentDock(...)`、`expandDock(...)`、`collapseActive()`、`toggleDock(...)`、`setPinned(...)`；`FluentDockHost.addDock(...)`、`tabifyDocks(...)`、`showDock(...)`、`hideDock(...)`",
+          "signals": "`AutoHideDockManager`: `dockExpanded`、`dockCollapsed`、`dockPinnedChanged`；`FluentDockHost`: `layoutRestored`、`defaultLayoutRestored`、`dockRegistered`、`dockUnregistered`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import FluentDockHost, isSupportedDockHost\nfrom qfluentwidgets.components.workspace import AutoHideDockManager\n\nhost = FluentDockHost()\nassert isSupportedDockHost(host)"
+      },
+      {
+        "id": "UndoRedoManager",
+        "name": "UndoRedoManager / UndoCommand / UndoStack",
+        "aliases": [
+          "UndoCommand",
+          "UndoStack"
+        ],
+        "origin": "custom",
+        "summary": "轻量通用撤销/重做命令栈管理器，支持多文档上下文隔离与批量撤销。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import UndoRedoManager, UndoCommand, UndoStack",
+          "signature": "UndoRedoManager(parent=None, *, maxDepth=100)",
+          "methods": "`maxDepth()`、`activeDocumentId()`、`setActiveDocument(docId)`、`push(cmd)`、`record(...)`、`beginMacro(text)`、`endMacro()`、`undo()`、`redo()`、`canUndo()`、`canRedo()`、`clear()`",
+          "signals": "`activeDocumentChanged`、`stackChanged`、`canUndoChanged`、`canRedoChanged`、`commandUndone`、`commandRedone`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.workspace import UndoRedoManager\n\nundo_mgr = UndoRedoManager()"
+      },
+      {
+        "id": "TaskCenter",
+        "name": "TaskCenter / LogConsole / NotificationCenter",
+        "aliases": [
+          "TaskStatus",
+          "TaskCancelToken",
+          "TaskEntry",
+          "LogLevel",
+          "LogEntry",
+          "LogConsole",
+          "NotificationLevel",
+          "NotificationItem",
+          "NotificationCenter"
+        ],
+        "origin": "custom",
+        "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+          "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
+          "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.workspace import TaskCenter, LogConsole, NotificationCenter\n\ntasks = TaskCenter()\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter()\nlogs.info(\"工作区已初始化\")"
+      },
+      {
+        "id": "WorkspaceUtils",
+        "name": "原子文件写入与多屏几何辅助函数",
+        "aliases": [
+          "atomicWriteText",
+          "atomicWriteJson",
+          "readJsonFile",
+          "clampRectToScreens",
+          "currentScreenDicts"
+        ],
+        "origin": "custom",
+        "summary": "保障配置与快照安全落盘的原子写函数及多显示器拔插后的窗口矩形夹取工具。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.workspace import atomicWriteText, atomicWriteJson, readJsonFile, clampRectToScreens, currentScreenDicts"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.workspace import currentScreenDicts, atomicWriteJson\n\nprint(\"screens:\", len(currentScreenDicts()))"
+      }
+    ]
+  },
+  {
+    "id": "ai-conversations",
+    "title": "多会话 AI 协作工作台 (M8 / M16)",
+    "category": "聊天与 AI",
+    "topGroup": "custom",
+    "module": "qfluentwidgets.components.conversations",
+    "importHint": "from qfluentwidgets.components.conversations import ConversationWorkspace, ConversationCoordinator, VirtualMessageList, ExtendedToolCallCard, EditableApprovalCard, MockEventReplayer",
+    "origin": "custom",
+    "extraDep": "非顶层导出",
+    "lead": "覆盖独立子包 `qfluentwidgets.components.conversations` 全部 60 项导出（M16 多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 M8 顶层配套枚举与卡片组。Gallery 中通过 `assistant-panel/multi-conversation` 启动。",
+    "widgets": [
+      {
+        "id": "ConversationWorkspace",
+        "name": "ConversationWorkspace",
+        "origin": "custom",
+        "summary": "多会话 AI 协作主工作区，支持侧边会话列表、窄屏抽屉自适应、虚拟化消息流、草稿附件、审批与场景引用定位。",
+        "notes": [
+          "独立示例：`python examples/widgets/m16_conversations_demo.py`。",
+          "M16 独立演示窗口：`examples/widgets/m16_conversations_demo.py`（`M16ConversationsDemoWindow(parent=None)`），对应 Gallery `assistant-panel/multi-conversation`。"
+        ],
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import ConversationWorkspace, ConversationCoordinator",
+          "signature": "ConversationWorkspace(coordinator=None, parent=None, *, narrowBreakpoint=780, shortcutMode=SendShortcutMode.ENTER, virtualizationEnabled=True, stopTimeoutPollMs=500)",
+          "methods": "`createConversation(...)`、`switchConversation(id)`、`toggleSidebar()`、`toggleDetails()`、`closeDetails()`、`addDraftAttachment(...)`、`locateCitation(...)`、`dispose()`",
+          "signals": "`conversationSwitched`、`citationLocated`、`approvalSubmitted`、`codeCopied`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import ConversationWorkspace\n\nws = ConversationWorkspace()\nws.resize(1120, 700)",
+        "aliases": [
+          "M16ConversationsDemoWindow"
+        ],
+        "images": [
+          {
+            "src": "assets/liber/m16-conversations-demo.png",
+            "alt": "M16 多会话 AI 协作工作台示例窗口",
+            "caption": "M16ConversationsDemoWindow：多会话列表、消息回放、工具调用卡片与右侧详情面板（Windows Qt 渲染）"
+          }
+        ]
+      },
+      {
+        "id": "VirtualMessageList",
+        "name": "VirtualMessageList / VirtualMessageRowWidget / ScrollAnchor",
+        "aliases": [
+          "VirtualMessageRowWidget",
+          "ScrollAnchor"
+        ],
+        "origin": "custom",
+        "summary": "面向超长 AI 会话的虚拟化消息列表与对象池行控件，支持增量追加、流式更新、自动跟随底部与按宽度测量行高。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor",
+          "signature": "VirtualMessageList(parent=None, *, overscan=3, defaultRowHeight=96, ...)",
+          "methods": "`setMessages(msgs)`、`appendMessage(msg)`、`updateMessage(msg)`、`setVirtualizationEnabled(bool)`、`totalCount()`、`activeRowCount()`、`poolSize()`、`visibleRange()`、`clear()`",
+          "signals": "`retryRequested`、`copyRequested`、`citationClicked`、`attachmentClicked`、`messageSelected`、`followBottomChanged`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import VirtualMessageList\n\nmsg_list = VirtualMessageList(overscan=3)"
+      },
+      {
+        "id": "ExtendedToolCallCard",
+        "name": "ExtendedToolCallCard / EditableApprovalCard",
+        "aliases": [
+          "EditableApprovalCard",
+          "ToolCallRecord",
+          "ApprovalRecord",
+          "ApprovalDecisionRequest"
+        ],
+        "origin": "custom",
+        "summary": "M16 扩展工具调用卡片 `ExtendedToolCallCard`（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 `EditableApprovalCard`（支持草稿修订、决裁原因与过期标记）。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
+          "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
+          "methods": "`ExtendedToolCallCard.record()`、`updateRecord(rec)`；`EditableApprovalCard.draftDiff()`、`setViewIndex(idx)`、`copyOriginal()`、`markSuperseded(...)`、`submitDecision(...)`、`updateRecord(rec)`",
+          "signals": "`ExtendedToolCallCard`: `copied`；`EditableApprovalCard`: `decisionSubmitted`、`draftChanged`、`copied`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import (\n    ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n)\n\ntool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec)\n\napp_rec = ApprovalRecord(\n    approvalId=\"apr-1\",\n    title=\"应用配置补丁\",\n    diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)"
+      },
+      {
+        "id": "SuggestionCardGroup",
+        "name": "SuggestionCardGroup / SuggestionCard / Diff 解析模型 (M8)",
+        "aliases": [
+          "SuggestionCard",
+          "SuggestionLayout",
+          "ApprovalStatus",
+          "AssistantState",
+          "AssistantMessageRole",
+          "AssistantMessage",
+          "DiffLineType",
+          "DiffLine",
+          "DiffHunk",
+          "DiffFile",
+          "parseUnifiedDiff"
+        ],
+        "origin": "custom",
+        "summary": "M8 顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 (M8)](#/liber-ai)。",
+        "api": {
+          "importPath": "from qfluentwidgets import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+          "signature": "SuggestionCardGroup(items=(), parent=None, ...) / SuggestionCard(item_or_title, ...)",
+          "methods": "`SuggestionCardGroup.layoutMode()`、`setLayoutMode(...)`、`columns()`、`setColumns(n)`、`cards()`、`setItems(items)`、`addSuggestion(item)`",
+          "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff\n\ngroup = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))"
+      },
+      {
+        "id": "AttachmentChip",
+        "name": "AttachmentChip / AttachmentStrip / SceneCitationCard / SceneCitationList",
+        "aliases": [
+          "AttachmentStrip",
+          "AttachmentRef",
+          "AttachmentResolveResult",
+          "SceneCitationCard",
+          "SceneCitationList",
+          "SceneCitationRef",
+          "SceneCitationBridge",
+          "InMemorySceneCitationBridge",
+          "CitationLocateResult"
+        ],
+        "origin": "custom",
+        "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+          "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import AttachmentStrip, SceneCitationList\n\nstrip = AttachmentStrip(removable=True)\ncites = SceneCitationList()"
+      },
+      {
+        "id": "ConversationCoordinator",
+        "name": "ConversationCoordinator / ConversationRepository / MockEventReplayer",
+        "aliases": [
+          "ConversationRepository",
+          "CoordinatorNotification",
+          "MockEventReplayer",
+          "ConversationState",
+          "MessageRole",
+          "AttemptStatus",
+          "ResponseAttempt",
+          "ConversationMessage",
+          "ConversationRecord",
+          "formatByteSize",
+          "EventKind",
+          "IngestStatus",
+          "StreamEvent",
+          "EventIngestResult",
+          "SendRequest",
+          "StopRequest",
+          "RetryRequest",
+          "ReplayRequest",
+          "SAMPLE_DIFF",
+          "buildSampleEvents",
+          "buildInterleavedEvents",
+          "loadEventsFromJson",
+          "saveEventsToJson",
+          "populateLongConversation"
+        ],
+        "origin": "custom",
+        "summary": "多会话事件流协调器、仓储、核心状态模型与离线回放工具（含交错并发流事件构造与长会话压测生成器）。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import ConversationCoordinator, ConversationRepository, CoordinatorNotification, MockEventReplayer, ConversationState, MessageRole, AttemptStatus, ResponseAttempt, ConversationMessage, ConversationRecord, formatByteSize, EventKind, IngestStatus, StreamEvent, EventIngestResult, SendRequest, StopRequest, RetryRequest, ReplayRequest, SAMPLE_DIFF, buildSampleEvents, buildInterleavedEvents, loadEventsFromJson, saveEventsToJson, populateLongConversation",
+          "signature": "ConversationCoordinator(repository=None, host=None, *, gapWindowSize=8, maxBufferedEvents=64, stopTimeoutSec=5.0, clock=None) / MockEventReplayer(coordinator, events)",
+          "methods": "`MockEventReplayer.reset()`、`step()`、`replayAll()`、`play()`、`stopPlayback()`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import (\n    ConversationCoordinator, buildSampleEvents, MockEventReplayer\n)\n\ncoordinator = ConversationCoordinator()\nevents = buildSampleEvents()\nreplayer = MockEventReplayer(coordinator, events)\nreplayer.replayAll()"
+      },
+      {
+        "id": "ConversationAdapters",
+        "name": "视图、持久化、任务中心与宿主适配器",
+        "aliases": [
+          "ConversationViewAdapter",
+          "NativeConversationAdapter",
+          "WebConversationAdapter",
+          "SingleSessionFallbackAdapter",
+          "PersistenceAdapter",
+          "MemoryPersistenceAdapter",
+          "JsonFilePersistenceAdapter",
+          "TaskCenterBridge",
+          "InMemoryTaskCenterBridge",
+          "ConversationHostAdapter",
+          "RecordingHostAdapter"
+        ],
+        "origin": "custom",
+        "summary": "解耦多会话核心与具体渲染器（原生 Qt / WebEngine / 单会话回退）、本地持久化（内存 / JSON）、`TaskCenter` 桥接与宿主动作回调。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import ConversationViewAdapter, NativeConversationAdapter, WebConversationAdapter, SingleSessionFallbackAdapter, PersistenceAdapter, MemoryPersistenceAdapter, JsonFilePersistenceAdapter, TaskCenterBridge, InMemoryTaskCenterBridge, ConversationHostAdapter, RecordingHostAdapter"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import MemoryPersistenceAdapter, InMemoryTaskCenterBridge\n\nstore = MemoryPersistenceAdapter()\ntask_bridge = InMemoryTaskCenterBridge()"
+      },
+      {
+        "id": "StreamingMarkdownParser",
+        "name": "StreamingMarkdownParser 与行内渲染",
+        "aliases": [
+          "MarkdownBlock",
+          "MarkdownBlockKind",
+          "highlightCodeToHtml",
+          "renderInlineMarkdown"
+        ],
+        "origin": "custom",
+        "summary": "面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。",
+        "api": {
+          "importPath": "from qfluentwidgets.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown",
+          "signature": "StreamingMarkdownParser(*, maxCacheEntries=512)",
+          "methods": "`parse(text, *, citationIndices=(), accentColor=\"#0067c0\", dark=False, highlightCode=False)`、`finalize(...)`、`renderHtml(...)`、`rawText()`、`clearCache()`、`cacheStats()`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.components.conversations import StreamingMarkdownParser\n\nparser = StreamingMarkdownParser()\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))"
       }
     ]
   }

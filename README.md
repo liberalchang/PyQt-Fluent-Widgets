@@ -33,7 +33,7 @@
 | Windows x64 安装包（`v1.11.3.post6`） | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe) |
 | GitHub Release 页面（`v1.11.3.post6`） | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6 |
 | GitHub Releases 全部版本 | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases |
-| PyPI 版本页（`1.11.3.post6`） | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post6/ |
+| PyPI 项目页 | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/ |
 
 > [!NOTE]
 > 安装包与发行包校验和以对应 Release 的 `SHA256SUMS.txt` 为准。如需自行编译 Windows x64 安装包，可使用 `packaging/build_gallery_installer.py`（见下方「Gallery 演示安装包打包」）。
@@ -44,7 +44,7 @@
 
 ### 方式一：PyPI 安装
 
-本版 [`1.11.3.post6`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post6/)（[PyPI 项目页](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)）：
+如果软件源暂未收录 `1.11.3.post6`，可下载 [GitHub Release 中的 wheel](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/pyside6_fluent_widgets_liber-1.11.3.post6-py3-none-any.whl)，在下载目录运行 `python -m pip install ./pyside6_fluent_widgets_liber-1.11.3.post6-py3-none-any.whl`。
 
 精简版（基础控件无须 `numpy`；三维场景数据组件按需安装 `numpy`，压缩 PCD 另需可选 `open3d`）：
 

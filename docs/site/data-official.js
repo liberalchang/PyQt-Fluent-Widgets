@@ -177,7 +177,13 @@ window.DOCS_OFFICIAL = [
               "signals": "`toggled(bool)`、`clicked(bool)`"
             },
             "codeKind": "snippet",
-            "code": "from qfluentwidgets import TogglePushButton, FluentIcon\n\npin = TogglePushButton(FluentIcon.SEND, \"Checked\")\npin.setChecked(True)"
+            "code": "from qfluentwidgets import TogglePushButton, FluentIcon\n\npin = TogglePushButton(FluentIcon.SEND, \"Checked\")\npin.setChecked(True)",
+            "aliases": [
+              "ToggleButton"
+            ],
+            "notes": [
+              "`ToggleButton` 为 `TogglePushButton` 的公开别名（`qfluentwidgets.ToggleButton is qfluentwidgets.TogglePushButton` 为 `True`），可直接搜索直达。"
+            ]
           },
           {
             "id": "ToggleToolButton",
@@ -1200,7 +1206,7 @@ window.DOCS_OFFICIAL = [
           "importPath": "from qfluentwidgets import DisplayLabel, LargeTitleLabel, TitleLabel, SubtitleLabel, StrongBodyLabel, BodyLabel, CaptionLabel, HyperlinkLabel"
         },
         "codeKind": "snippet",
-        "code": "from qfluentwidgets import TitleLabel, SubtitleLabel, BodyLabel, CaptionLabel\n\ntitle = TitleLabel(\"系统配置\")\nsub = SubtitleLabel(\"外观\")\nbody = BodyLabel(\"所有修改在保存后生效\")\ncap = CaptionLabel(\"1.11.3.post5\")"
+        "code": "from qfluentwidgets import TitleLabel, SubtitleLabel, BodyLabel, CaptionLabel\n\ntitle = TitleLabel(\"系统配置\")\nsub = SubtitleLabel(\"外观\")\nbody = BodyLabel(\"所有修改在保存后生效\")\ncap = CaptionLabel(\"1.11.3.post6\")"
       },
       {
         "id": "IconWidget",
@@ -1229,6 +1235,19 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "code": "from qfluentwidgets import IconWidget, AvatarWidget, FluentIcon\n\nicon = IconWidget(FluentIcon.GITHUB)\nicon.setFixedSize(20, 20)\navatar = AvatarWidget()"
+      },
+      {
+        "id": "PixmapLabel",
+        "name": "PixmapLabel",
+        "origin": "official",
+        "summary": "高 DPI 位图显示标签（`QLabel` 子类），适合在固定或自适应区域清晰渲染 `QPixmap`。",
+        "api": {
+          "importPath": "from qfluentwidgets import PixmapLabel",
+          "signature": "PixmapLabel(parent=None)",
+          "methods": "`setPixmap(pixmap)`、`pixmap()`"
+        },
+        "codeKind": "snippet",
+        "code": "from PySide6.QtGui import QPixmap\nfrom qfluentwidgets import PixmapLabel\n\nlabel = PixmapLabel()\nlabel.setPixmap(QPixmap(\"preview.png\"))"
       }
     ]
   },
@@ -1587,6 +1606,23 @@ window.DOCS_OFFICIAL = [
         "codeKind": "snippet",
         "codeTitle": "GuideWindow 示例",
         "code": "from qfluentwidgets import GuideWindow\n\nwidget = GuideWindow()\nwidget.show()"
+      },
+      {
+        "id": "FluentWidgetTitleBar",
+        "name": "FluentWidgetTitleBar / FluentTitleBarButton",
+        "aliases": [
+          "FluentTitleBarButton",
+          "FluentBackgroundTheme"
+        ],
+        "origin": "official",
+        "summary": "独立无边框控件窗口 `FluentWidget` 配套的标题栏 `FluentWidgetTitleBar`、标题栏图标按钮 `FluentTitleBarButton`（v1.11.0 新增）以及背景主题配色表 `FluentBackgroundTheme`。",
+        "api": {
+          "importPath": "from qfluentwidgets import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme",
+          "signature": "FluentWidgetTitleBar(parent) / FluentTitleBarButton(icon, parent=None)",
+          "methods": "`FluentTitleBarButton.setIcon(icon)`、`icon()`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import FluentIcon, FluentTitleBarButton, FluentBackgroundTheme\n\nbtn = FluentTitleBarButton(FluentIcon.SETTING)\nprint(FluentBackgroundTheme.DEFAULT_BLUE)"
       }
     ]
   },
@@ -1823,6 +1859,40 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "code": "from qfluentwidgets import SegmentedItem\n\nitem = SegmentedItem()\nitem.setText(\"按天\")"
+          },
+          {
+            "id": "NavigationItemHeader",
+            "name": "NavigationItemHeader / NavigationUserCard / NavigationDisplayMode",
+            "aliases": [
+              "NavigationUserCard",
+              "NavigationDisplayMode"
+            ],
+            "origin": "official",
+            "summary": "侧边导航分组标题 `NavigationItemHeader`、底部用户卡片 `NavigationUserCard`（v1.10.0 新增）以及导航展开模式枚举 `NavigationDisplayMode`（`MINIMAL` / `COMPACT` / `EXPAND` / `MENU` / `AUTO`）。",
+            "api": {
+              "importPath": "from qfluentwidgets import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode",
+              "signature": "NavigationItemHeader(text, parent=None) / NavigationUserCard(parent=None)",
+              "methods": "`NavigationItemHeader.setText(text)`、`setCompacted(bool)`；`NavigationUserCard.setTitle(text)`、`setSubtitle(text)`、`setAvatarIcon(icon)`、`setAvatarBackgroundColor(color)`"
+            },
+            "codeKind": "snippet",
+            "code": "from qfluentwidgets import NavigationItemHeader, NavigationUserCard, NavigationDisplayMode, FluentIcon\n\nheader = NavigationItemHeader(\"工作区\")\ncard = NavigationUserCard()\ncard.setTitle(\"liber\")\ncard.setSubtitle(\"PySide6\")\ncard.setAvatarIcon(FluentIcon.ROBOT)"
+          },
+          {
+            "id": "SegmentedToolItem",
+            "name": "SegmentedToolItem / SegmentedToggleToolItem",
+            "aliases": [
+              "SegmentedToggleToolItem"
+            ],
+            "origin": "official",
+            "summary": "`SegmentedToolWidget` 与 `SegmentedToggleToolWidget` 的内部按钮项实现，支持选中态切换与图标展示。",
+            "api": {
+              "importPath": "from qfluentwidgets import SegmentedToolItem, SegmentedToggleToolItem",
+              "signature": "SegmentedToolItem(parent=None) / SegmentedToggleToolItem(parent=None)",
+              "methods": "`setSelected(bool)`",
+              "signals": "`itemClicked(item)`"
+            },
+            "codeKind": "snippet",
+            "code": "from qfluentwidgets import SegmentedToolWidget, SegmentedToggleToolWidget, FluentIcon\n\nseg = SegmentedToggleToolWidget()\nseg.addItem(\"list\", FluentIcon.MENU)\nseg.addItem(\"grid\", FluentIcon.TILES)"
           }
         ]
       },
@@ -2200,6 +2270,24 @@ window.DOCS_OFFICIAL = [
         "codeKind": "snippet",
         "codeTitle": "MultiScoreWidget 示例",
         "code": "from qfluentwidgets import MultiScoreWidget\n\nwidget = MultiScoreWidget([(\"体验\", 4.5), (\"速度\", 4)])"
+      },
+      {
+        "id": "FeedbackHelpers",
+        "name": "InfoLevel / InfoBadgePosition / InfoBadgeManager / InfoBarManager",
+        "aliases": [
+          "InfoLevel",
+          "InfoBadgePosition",
+          "InfoBadgeManager",
+          "InfoBarManager"
+        ],
+        "origin": "official",
+        "summary": "信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 `InfoBadge` 或堆叠 `InfoBar`）。",
+        "api": {
+          "importPath": "from qfluentwidgets import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager",
+          "methods": "`InfoLevel`（`INFOAMTION` / `SUCCESS` / `ATTENTION` / `WARNING` / `ERROR`）；`InfoBadgePosition`（`TOP_RIGHT` / `BOTTOM_RIGHT` / `RIGHT` 等）；`InfoBadgeManager.make(position, target, badge)`；`InfoBarManager.make(position)`"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import InfoLevel, InfoBadgePosition, InfoBadge, PushButton\n\nbtn = PushButton(\"消息\")\nbadge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)"
       }
     ]
   },
@@ -2310,6 +2398,26 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "code": "from qfluentwidgets import TextEdit\nfrom qfluentwidgets.components.widgets.menu import TextEditMenu\n\neditor = TextEdit()\nmenu = TextEditMenu(editor)"
+          },
+          {
+            "id": "FlyoutMenuHelpers",
+            "name": "TeachingTipTailPosition / FlyoutAnimation* / Menu*Delegate",
+            "aliases": [
+              "TeachingTipTailPosition",
+              "FlyoutAnimationType",
+              "FlyoutAnimationManager",
+              "MenuAnimationManager",
+              "MenuItemDelegate",
+              "IndicatorMenuItemDelegate",
+              "ShortcutMenuItemDelegate"
+            ],
+            "origin": "official",
+            "summary": "提示气泡尾巴方向、浮出与菜单动画策略以及 `RoundMenu` 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。",
+            "api": {
+              "importPath": "from qfluentwidgets import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate"
+            },
+            "codeKind": "snippet",
+            "code": "from qfluentwidgets import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate\n\nmenu = RoundMenu()\nmenu.view.setItemDelegate(IndicatorMenuItemDelegate())"
           }
         ]
       }
@@ -2730,6 +2838,22 @@ window.DOCS_OFFICIAL = [
         "codeKind": "snippet",
         "codeTitle": "GridTableView 示例",
         "code": "from qfluentwidgets import GridTableView\n\nwidget = GridTableView()"
+      },
+      {
+        "id": "ViewDelegates",
+        "name": "ListItemDelegate / TableItemDelegate / TreeItemDelegate",
+        "aliases": [
+          "ListItemDelegate",
+          "TableItemDelegate",
+          "TreeItemDelegate"
+        ],
+        "origin": "official",
+        "summary": "`ListView`/`ListWidget`、`TableView`/`TableWidget`、`TreeView`/`TreeWidget` 配套的 Fluent 绘制委托基类，支持主题化悬停、选中指示条与材质表面缓存。",
+        "api": {
+          "importPath": "from qfluentwidgets import ListItemDelegate, TableItemDelegate, TreeItemDelegate"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import ListView, ListItemDelegate\n\nview = ListView()\nview.setItemDelegate(ListItemDelegate(view))"
       }
     ]
   },
@@ -2890,6 +3014,21 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "code": "from PySide6.QtCore import Qt, QEasingCurve\nfrom PySide6.QtWidgets import QScrollArea\nfrom qfluentwidgets import SmoothScrollBar\n\narea = QScrollArea()\nbar = SmoothScrollBar(Qt.Vertical, area)\nbar.setScrollAnimation(350, QEasingCurve.OutCubic)"
+          },
+          {
+            "id": "ScrollDisplayModes",
+            "name": "ScrollBarHandleDisplayMode / PipsScrollButtonDisplayMode",
+            "aliases": [
+              "ScrollBarHandleDisplayMode",
+              "PipsScrollButtonDisplayMode"
+            ],
+            "origin": "official",
+            "summary": "滚动条手柄显示模式（`ALWAYS` / `ON_HOVER`）与圆点翻页器 `PipsPager` 箭头按钮显示模式枚举（`ALWAYS` / `ON_HOVER` / `NEVER`）。",
+            "api": {
+              "importPath": "from qfluentwidgets import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode"
+            },
+            "codeKind": "snippet",
+            "code": "from qfluentwidgets import PipsPager, PipsScrollButtonDisplayMode, ScrollBarHandleDisplayMode\n\npager = PipsPager()\npager.setNextButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)\npager.setPreviousButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)"
           }
         ]
       },
@@ -3520,6 +3659,20 @@ window.DOCS_OFFICIAL = [
         "codeKind": "snippet",
         "codeTitle": "CustomColorPickerSettingCard 示例",
         "code": "from qfluentwidgets import CustomColorPickerSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = CustomColorPickerSettingCard(config, FluentIcon.SETTING, \"自定义下拉拾色器设置卡\")"
+      },
+      {
+        "id": "ColorPickerButton",
+        "name": "ColorPickerButton",
+        "origin": "official",
+        "summary": "设置卡片 `ColorSettingCard` 内置的颜色选择按钮，点击弹出 `ColorDialog` 选择颜色（与 `dialog_box` 下多功能二开 `ColorButton` 不同）。",
+        "api": {
+          "importPath": "from qfluentwidgets import ColorPickerButton",
+          "signature": "ColorPickerButton(color, title, parent=None, enableAlpha=False)",
+          "methods": "`setColor(color)`",
+          "signals": "`colorChanged(QColor)`"
+        },
+        "codeKind": "snippet",
+        "code": "from PySide6.QtGui import QColor\nfrom qfluentwidgets import ColorPickerButton\n\nbtn = ColorPickerButton(QColor(\"#009faa\"), \"选择主题色\", enableAlpha=True)\nbtn.colorChanged.connect(lambda c: print(c.name()))"
       }
     ]
   },
@@ -3766,6 +3919,25 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "code": "from qfluentwidgets.multimedia.video_widget import GraphicsVideoItem\n\nitem = GraphicsVideoItem()"
+          },
+          {
+            "id": "AcrylicFlyoutView",
+            "name": "AcrylicFlyoutView / AcrylicFlyoutViewBase / AcrylicLineEditBase / AcrylicToolTipFilter",
+            "aliases": [
+              "AcrylicFlyoutViewBase",
+              "AcrylicLineEditBase",
+              "AcrylicToolTipFilter"
+            ],
+            "origin": "official",
+            "extraDep": "非顶层导出",
+            "summary": "亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 `qfluentwidgets.components.material`）。",
+            "api": {
+              "importPath": "from qfluentwidgets.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter",
+              "signature": "AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)",
+              "methods": "`AcrylicFlyoutView.acrylicClipPath()`、`paintEvent(e)`；`AcrylicLineEditBase.setCompleter(c)`、`contextMenuEvent(e)`"
+            },
+            "codeKind": "snippet",
+            "code": "from qfluentwidgets import PushButton\nfrom qfluentwidgets.components.material import AcrylicFlyoutView, AcrylicToolTipFilter\n\nbtn = PushButton(\"悬停提示\")\nbtn.installEventFilter(AcrylicToolTipFilter(btn, showDelay=250))\nview = AcrylicFlyoutView(title=\"提示\", content=\"亚克力浮出视图\")"
           }
         ]
       },
@@ -3946,7 +4118,12 @@ window.DOCS_OFFICIAL = [
           }
         ]
       }
-    ]
+    ],
+    "callout": {
+      "type": "info",
+      "text": "官方 Gallery 聚合演示入口 `official-material` 对应 `examples.gallery.app.view.material_interface.MaterialInterface`。"
+    },
+    "keywords": "MaterialInterface official-material 材质效果"
   },
   {
     "id": "common-utils",
@@ -3967,6 +4144,116 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "code": "from qfluentwidgets import (\n    setTheme, setThemeColor, Theme,\n    SystemThemeListener, FluentTranslator\n)\n\n# app 为 QApplication，window 为主窗口实例\nsetTheme(Theme.AUTO)\nsetThemeColor(\"#009faa\")\ntranslator = FluentTranslator()\napp.installTranslator(translator)\n\nlistener = SystemThemeListener(window)\nlistener.start()"
+      },
+      {
+        "id": "WindowMaterialAPIs",
+        "name": "Fluent 窗口材质与表面解析 API",
+        "aliases": [
+          "WindowMaterialController",
+          "MaterialMode",
+          "MaterialPolicy",
+          "MaterialDecision",
+          "MaterialEnvironment",
+          "SystemConstraints",
+          "MaterialCapabilities",
+          "WindowMaterialApplyResult",
+          "SurfaceRole",
+          "SurfaceState",
+          "SurfaceSpec",
+          "VALID_MATERIALS",
+          "TRANSLUCENT_MATERIALS",
+          "effective_material",
+          "is_high_contrast",
+          "is_translucent_material",
+          "effects_allowed",
+          "set_surface_material_override",
+          "surface_spec",
+          "surface_color",
+          "surface_border_color",
+          "control_state_spec",
+          "paint_focus_ring",
+          "has_user_custom_qss",
+          "subscribe_material_surface",
+          "unsubscribe_material_surface",
+          "clear_surface_cache",
+          "surface_cache_stats",
+          "normalize_material_mode",
+          "probe_environment",
+          "probe_system_constraints",
+          "active_controllers",
+          "apply_native_backdrop",
+          "controller_for",
+          "forget_native_hwnd",
+          "has_native_backdrop_api",
+          "WindowEffect",
+          "WindowMaterialPage"
+        ],
+        "origin": "custom",
+        "extraDep": "非顶层导出",
+        "summary": "自 `1.11.3.post3` 起引入的统一原生窗口材质控制器与控件表面解析系统，支持 `solid` / `mica` / `mica_alt` / `acrylic` / `high_contrast` 模式及 `BASE` / `NAV` / `CONTENT` / `CARD` / `INPUT` / `POPUP` / `DATA` 七类表面角色与 `NORMAL` / `HOVER` / `PRESSED` / `FOCUS` / `SELECTED` / `DISABLED` / `ERROR` 状态。",
+        "api": {
+          "importPath": "from qfluentwidgets.common.material_policy import MaterialMode, MaterialPolicy, MaterialDecision, MaterialEnvironment, SystemConstraints, WindowEffect, normalize_material_mode, probe_environment, probe_system_constraints\nfrom qfluentwidgets.common.material_surface import SurfaceRole, SurfaceState, SurfaceSpec, VALID_MATERIALS, TRANSLUCENT_MATERIALS, effective_material, is_high_contrast, is_translucent_material, effects_allowed, set_surface_material_override, surface_spec, surface_color, surface_border_color, control_state_spec, paint_focus_ring, has_user_custom_qss, subscribe_material_surface, unsubscribe_material_surface, clear_surface_cache, surface_cache_stats\nfrom qfluentwidgets.window.material_controller import WindowMaterialController, MaterialCapabilities, WindowMaterialApplyResult, active_controllers, apply_native_backdrop, controller_for, forget_native_hwnd, has_native_backdrop_api"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets.common.material_surface import (\n    SurfaceRole, SurfaceState, control_state_spec, effective_material, is_high_contrast\n)\n\nmode = effective_material(widget)\nspec = control_state_spec(widget, SurfaceRole.CARD, SurfaceState.NORMAL)\nprint(mode, is_high_contrast(widget), spec.background.name())",
+        "notes": [
+          "Gallery 验收页入口：`drawer-window/window-material`，对应 `examples.liber_gallery.pages.window_material_page.WindowMaterialPage(parent=None, *, controller_factory=None, surface_resolver=None, effects_checker=None)`。"
+        ]
+      },
+      {
+        "id": "DesignTokensAndStyleHelpers",
+        "name": "设计令牌、样式表与辅助工具全量 API",
+        "aliases": [
+          "MotionToken",
+          "SemanticColor",
+          "MOTION_DURATIONS",
+          "DENSITY_METRICS",
+          "DesignTokensManager",
+          "colorToQss",
+          "isReducedMotion",
+          "setSemanticColorOverride",
+          "clearSemanticColorOverride",
+          "setMetricOverride",
+          "clearMetricOverride",
+          "setMotionDurationOverride",
+          "clearMotionDurationOverride",
+          "setWidgetDensity",
+          "setWidgetReducedMotion",
+          "setWidgetSemanticColor",
+          "setWidgetMetric",
+          "setWidgetMotionDuration",
+          "clearWidgetDesignOverrides",
+          "widgetDensity",
+          "widgetReducedMotion",
+          "semanticColor",
+          "designMetrics",
+          "designMetric",
+          "motionDuration",
+          "ThemeColor",
+          "FluentThemeColor",
+          "FluentSystemColor",
+          "ConfigSerializer",
+          "ConfigValidator",
+          "StyleSheetBase",
+          "StyleSheetCompose",
+          "getStyleSheet",
+          "applyThemeColor",
+          "renderQss",
+          "fontStyleSheet",
+          "TextWrap",
+          "exceptionHandler",
+          "getIconColor",
+          "drawSvgIcon",
+          "drawIcon",
+          "writeSvg"
+        ],
+        "origin": "enhanced",
+        "summary": "M2/M13 设计令牌管理器（语义色、尺寸、三档密度、动效时长、局部控件覆盖）、主题色枚举、样式表渲染、字体/文本换行、配置校验序列化以及 SVG 绘制辅助 API。",
+        "api": {
+          "importPath": "from qfluentwidgets import DesignTokensManager, SemanticColor, MotionToken, MOTION_DURATIONS, DENSITY_METRICS, semanticColor, designMetrics, designMetric, motionDuration, isReducedMotion, colorToQss, setSemanticColorOverride, clearSemanticColorOverride, setMetricOverride, clearMetricOverride, setMotionDurationOverride, clearMotionDurationOverride, setWidgetDensity, setWidgetReducedMotion, setWidgetSemanticColor, setWidgetMetric, setWidgetMotionDuration, clearWidgetDesignOverrides, widgetDensity, widgetReducedMotion\nfrom qfluentwidgets import ThemeColor, FluentThemeColor, FluentSystemColor, ConfigSerializer, ConfigValidator, StyleSheetBase, StyleSheetCompose, getStyleSheet, applyThemeColor, renderQss, fontStyleSheet, TextWrap, exceptionHandler, getIconColor, drawSvgIcon, drawIcon, writeSvg"
+        },
+        "codeKind": "snippet",
+        "code": "from qfluentwidgets import SemanticColor, MotionToken, semanticColor, motionDuration, setWidgetDensity, DensityMode\n\naccent = semanticColor(SemanticColor.ACCENT)\ndur_ms = motionDuration(MotionToken.FAST)\nsetWidgetDensity(panel, DensityMode.COMPACT)"
       }
     ]
   }

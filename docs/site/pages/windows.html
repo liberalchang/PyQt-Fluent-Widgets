@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fluent 窗口 | PySide6-Fluent-Widgets-Liber 文档</title>
   <meta name="description" content="提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, Fluent 窗口, 窗口与导航, FluentWindow / MSFluentWindow / SplitFluentWindow, SplashScreen, FluentWidget, FluentTitleBar, MSFluentTitleBar, SplitTitleBar, FilledFluentWindow, FilledMSFluentWindow, FilledSplitFluentWindow, FluentMainWindow, GuideWindow">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, Fluent 窗口, 窗口与导航, FluentWindow / MSFluentWindow / SplitFluentWindow, SplashScreen, FluentWidget, FluentTitleBar, MSFluentTitleBar, SplitTitleBar, FilledFluentWindow, FilledMSFluentWindow, FilledSplitFluentWindow, FluentMainWindow, GuideWindow, FluentWidgetTitleBar / FluentTitleBarButton">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/windows.html">
@@ -18,7 +18,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Fluent 窗口 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Fluent 窗口 | PySide6-Fluent-Widgets-Liber 文档","description":"提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/windows.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Fluent 窗口 | PySide6-Fluent-Widgets-Liber 文档","description":"提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/windows.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +53,9 @@
       <a class="seo-brand" href="../#/windows">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/windows">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -105,6 +106,9 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">多会话 AI 协作工作台 (M8 / M16)</a></li>
 <li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
@@ -270,6 +274,15 @@ widget.show()</code></pre>
 
 widget = GuideWindow()
 widget.show()</code></pre>
+</section>
+      <section id="FluentWidgetTitleBar" class="seo-widget">
+<h3>FluentWidgetTitleBar / FluentTitleBarButton</h3>
+<p>独立无边框控件窗口 <code>FluentWidget</code> 配套的标题栏 <code>FluentWidgetTitleBar</code>、标题栏图标按钮 <code>FluentTitleBarButton</code>（v1.11.0 新增）以及背景主题配色表 <code>FluentBackgroundTheme</code>。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme</code></td></tr><tr><th>构造签名</th><td><code>FluentWidgetTitleBar(parent) / FluentTitleBarButton(icon, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>FluentTitleBarButton.setIcon(icon)</code>、<code>icon()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import FluentIcon, FluentTitleBarButton, FluentBackgroundTheme
+
+btn = FluentTitleBarButton(FluentIcon.SETTING)
+print(FluentBackgroundTheme.DEFAULT_BLUE)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./cards-layout.html">上一页：卡片与布局</a></div>

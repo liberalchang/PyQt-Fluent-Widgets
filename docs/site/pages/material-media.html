@@ -18,7 +18,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档","description":"这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"亚克力与多媒体 | PySide6-Fluent-Widgets-Liber 文档","description":"这两个子包默认不在顶层 qfluentwidgets 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/material-media.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +53,9 @@
       <a class="seo-brand" href="../#/material-media">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/material-media">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -105,6 +106,9 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">多会话 AI 协作工作台 (M8 / M16)</a></li>
 <li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
@@ -123,6 +127,7 @@
       <h1>亚克力与多媒体</h1>
       <p>这两个子包默认不在顶层 <code>qfluentwidgets</code> 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。</p>
       <p class="seo-muted">模块：<code>qfluentwidgets.components.material / qfluentwidgets.multimedia</code></p>
+      <blockquote class="seo-callout">官方 Gallery 聚合演示入口 <code>official-material</code> 对应 <code>examples.gallery.app.view.material_interface.MaterialInterface</code>。</blockquote>
       <h2>核心亚克力与多媒体组件</h2>
       <section id="Acrylic" class="seo-widget">
 <h3>AcrylicMenu / AcrylicLineEdit / AcrylicComboBox / AcrylicLabel</h3>
@@ -287,6 +292,17 @@ vol.setVolume(60)</code></pre>
 <pre class="seo-code"><code>from qfluentwidgets.multimedia.video_widget import GraphicsVideoItem
 
 item = GraphicsVideoItem()</code></pre>
+</section>
+      <section id="AcrylicFlyoutView" class="seo-widget">
+<h3>AcrylicFlyoutView / AcrylicFlyoutViewBase / AcrylicLineEditBase / AcrylicToolTipFilter</h3>
+<p>亚克力浮出视图基类与标准实现、亚克力输入框基类，以及支持亚克力背景的工具提示事件过滤器（位于 <code>qfluentwidgets.components.material</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicLineEditBase, AcrylicToolTipFilter</code></td></tr><tr><th>构造签名</th><td><code>AcrylicToolTipFilter(parent, showDelay=300, position=ToolTipPosition.TOP)</code></td></tr><tr><th>常用方法</th><td><code>AcrylicFlyoutView.acrylicClipPath()</code>、<code>paintEvent(e)</code>；<code>AcrylicLineEditBase.setCompleter(c)</code>、<code>contextMenuEvent(e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import PushButton
+from qfluentwidgets.components.material import AcrylicFlyoutView, AcrylicToolTipFilter
+
+btn = PushButton(&quot;悬停提示&quot;)
+btn.installEventFilter(AcrylicToolTipFilter(btn, showDelay=250))
+view = AcrylicFlyoutView(title=&quot;提示&quot;, content=&quot;亚克力浮出视图&quot;)</code></pre>
 </section>
       <h2>扩展控件（PRO 对标）</h2>
       <section id="AvatarPicker" class="seo-widget">

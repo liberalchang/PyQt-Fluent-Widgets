@@ -18,7 +18,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/extra-icons.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AntDesignIcon 与 DrawIcon | PySide6-Fluent-Widgets-Liber 文档","description":"在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/extra-icons.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +53,9 @@
       <a class="seo-brand" href="../#/extra-icons">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/extra-icons">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -105,6 +106,9 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html" aria-current="page" class="is-active">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">多会话 AI 协作工作台 (M8 / M16)</a></li>
 <li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
@@ -129,8 +133,11 @@
 <h3>AntDesignIcon / DrawIcon</h3>
 <p>均继承自 <code>FluentIconBase</code>，可直接传入任意按钮、菜单、导航项与 <code>IconWidget</code>，自动随亮暗色切换 SVG 着色。</p>
 <div class="seo-images">
+<figure><img src="../assets/liber/extra-icons.png" alt="AntDesignIcon 600 个图标浏览器实时预览" loading="lazy">
+<figcaption>统一桌面 Gallery 图标浏览器：支持 AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon（174 个）切换搜索与点击复制枚举名</figcaption>
+</figure>
 <figure><img src="../assets/official-labels-icons.png" alt="FluentIcon / AntDesignIcon / DrawIcon 实拍对比" loading="lazy">
-<figcaption>下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon</figcaption>
+<figcaption>下排并列展示 FluentIcon、AntDesignIcon 与 DrawIcon 渲染对比</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton</code></td></tr><tr><th>常用方法</th><td><code>AntDesignIcon</code> 共 600 个枚举（名称如 <code>ZOOMIN</code> 而非 <code>ZOOM_IN</code>，且无 <code>GITHUB</code>——GitHub 图标请用 <code>FluentIcon.GITHUB</code>）。<code>DrawIcon</code> 全部 9 个成员：<code>CIRCLE</code>、<code>CURSOR</code>、<code>CURVE</code>、<code>ELLIPSE</code>、<code>LINE</code>、<code>MOVE</code>、<code>POINT</code>、<code>POLYGON</code>、<code>RECTANGLE</code>。</td></tr></tbody></table></div>
@@ -144,7 +151,7 @@ gh_btn = ToolButton(FluentIcon.GITHUB)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./chat-native.html">上一页：原生对话 (纯 Qt)</a></div>
-        <div><a href="./liber-input.html">下一页：输入（M3–M9 扩展）</a></div>
+        <div><a href="./data-workspace.html">下一页：数据工作区与业务组合 (M14 / M22 / M28)</a></div>
       </nav>
     </main>
   </div>

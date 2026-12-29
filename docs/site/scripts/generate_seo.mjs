@@ -9,13 +9,12 @@ const PAGES_DIR = path.join(SITE_DIR, 'pages');
 const BASE_URL = 'https://liberalchang.github.io/PyQt-Fluent-Widgets';
 const REPO_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/';
-const PYPI_VERSION_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/';
 const RELEASES_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases';
-const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5';
-const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe';
-const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/${GALLERY_INSTALLER_NAME}`;
-const CURRENT_VERSION = '1.11.3.post5';
-const LASTMOD = '2026-12-29';
+const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6';
+const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe';
+const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/${GALLERY_INSTALLER_NAME}`;
+const CURRENT_VERSION = '1.11.3.post6';
+const LASTMOD = '2026-12-30';
 
 function loadDocsData() {
   const sandbox = { window: {} };
@@ -43,6 +42,7 @@ function esc(str) {
 
 function stripMd(str) {
   return String(str ?? '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\[([^\]]+)\]\(#\/[a-z0-9-]+(?:\/[a-zA-Z0-9_-]+)?\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\s+/g, ' ')
@@ -56,6 +56,7 @@ function inlineMd(str) {
       return `<code>${esc(part.slice(1, -1))}</code>`;
     }
     let out = esc(part);
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     out = out.replace(/\[([^\]]+)\]\(#\/([a-z0-9-]+)(?:\/([a-zA-Z0-9_-]+))?\)/g, (_m, label, pageId, anchor) => {
       const href = anchor ? `./${pageId}.html#${anchor}` : `./${pageId}.html`;
       return `<a href="${href}">${label}</a>`;
@@ -224,6 +225,7 @@ function renderStaticPage(page, allPages, idx) {
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -259,7 +261,7 @@ function renderStaticPage(page, allPages, idx) {
         <a href="${esc(interactiveUrl)}">打开交互式文档（含搜索与目录）</a>
         <a href="${esc(GALLERY_INSTALLER_URL)}" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
         <a href="${esc(RELEASE_TAG_URL)}" target="_blank" rel="noopener noreferrer">Release v${CURRENT_VERSION}</a>
-        <a href="${esc(PYPI_VERSION_URL)}" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="${esc(PYPI_URL)}" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="${esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -341,13 +343,13 @@ function main() {
     '      <noscript>',
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
     '          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>',
-          `          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 ${CURRENT_VERSION}（2026-12-29），完整覆盖官方开源与 131 项 PRO 对标控件（新增 112 项扩展控件），集成 M10–M17 路线图能力、Liber Gallery G1–G5 重构（13 个功能类别、294 个控件级入口，兼容 53 个原始演示）、Fluent 窗口材质与控件表面适配、DrawingView 绘图工作台、M13 双区主题设计器与 Windows 原生标题栏暗色同步；在线文档站保留原有 11 个分组、旧路由与截图路径。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber==${CURRENT_VERSION}</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]==${CURRENT_VERSION}&quot;</code>。</p>`,
+          `          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 ${CURRENT_VERSION}（${LASTMOD}），完整覆盖官方开源与 131 项 PRO 对标控件（新增 112 项扩展控件），集成 M10–M29 路线图能力（含 RemoteSearchSelector 远程可搜索选择器、AsyncFormWizard 异步表单步骤向导、多会话 AI 工作台、性能/无障碍与 API 治理）、Liber Gallery G1–G5 重构（13 个功能类别、294 个控件级入口，兼容 53 个原始演示）、Fluent 窗口材质与控件表面适配、DrawingView 绘图工作台、M13 双区主题设计器与 Windows 原生标题栏暗色同步；在线文档站保留原有 11 个分组与旧路由。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber==${CURRENT_VERSION}</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]==${CURRENT_VERSION}&quot;</code>。</p>`,
           `          <p><strong>下载 Gallery（Windows x64）：</strong><a href="${GALLERY_INSTALLER_URL}">${GALLERY_INSTALLER_NAME}</a> | <a href="${RELEASE_TAG_URL}">GitHub Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">全部 Releases</a></p>`,
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,
     '          </ul>',
-    `          <p><a href="${RELEASE_TAG_URL}">Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">GitHub Releases</a> | <a href="${REPO_URL}">GitHub 仓库</a> | <a href="${PYPI_VERSION_URL}">PyPI ${CURRENT_VERSION}</a></p>`,
+    `          <p><a href="${RELEASE_TAG_URL}">Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">GitHub Releases</a> | <a href="${REPO_URL}">GitHub 仓库</a> | <a href="${PYPI_URL}">PyPI</a></p>`,
     '        </div>',
     '      </noscript>',
     `      ${endMarker}`

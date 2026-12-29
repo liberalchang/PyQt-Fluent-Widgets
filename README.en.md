@@ -33,7 +33,7 @@ Try official, enhanced, and custom widgets without setting up Python (13 functio
 | Windows x64 installer (`v1.11.3.post6`) | [PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe) |
 | GitHub Release (`v1.11.3.post6`) | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6 |
 | All GitHub Releases | https://github.com/liberalchang/PyQt-Fluent-Widgets/releases |
-| PyPI (`1.11.3.post6`) | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post6/ |
+| PyPI project | https://pypi.org/project/PySide6-Fluent-Widgets-Liber/ |
 
 > [!NOTE]
 > Verify installer and package checksums against `SHA256SUMS.txt` on the corresponding release. You can also build the Windows x64 installer locally with `packaging/build_gallery_installer.py` (see "Building the Gallery Installer" below).
@@ -44,7 +44,7 @@ Requirements (`setup.py`): `python_requires=">=3.9"`, `PySide6>=6.5.0`, `PySide6
 
 ### Option 1: Install from PyPI
 
-Release [`1.11.3.post6`](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post6/) ([PyPI project page](https://pypi.org/project/PySide6-Fluent-Widgets-Liber/)):
+If your package index does not list `1.11.3.post6` yet, download the [release wheel](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/pyside6_fluent_widgets_liber-1.11.3.post6-py3-none-any.whl) and install it with `python -m pip install ./pyside6_fluent_widgets_liber-1.11.3.post6-py3-none-any.whl`.
 
 Lite (basic controls do not require `numpy`; 3D data components use `numpy`, and compressed PCD additionally uses optional `open3d`):
 
