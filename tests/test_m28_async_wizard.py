@@ -1,0 +1,536 @@
+# coding:utf-8
+"""M28.2 regression tests for AsyncFormWizard and AsyncFormWizardDemoPage."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from typing import Callable, List
+import unittest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from PySide6.QtCore import QCoreApplication, QEvent, QLocale, Qt
+from PySide6.QtGui import QKeySequence
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QLabel
+
+from examples.app_workflows.async_form_wizard_app import (
+    AsyncFormWizardDemoPage,
+    AsyncFormWizardDemoWindow,
+)
+from qfluentwidgets.common.config import Theme
+from qfluentwidgets.common.design_tokens import MaterialMode, designTokens
+from qfluentwidgets.common.material_surface import clear_surface_cache
+from qfluentwidgets.common.style_sheet import setTheme
+from qfluentwidgets.components.data_workspace.async_wizard import (
+    AsyncFormWizard,
+    WizardDraftSnapshot,
+    WizardStepSpec,
+    WizardValidationResult,
+)
+from qfluentwidgets.components.widgets.fluent_form import FormFieldSpec, FormFieldType
+from scripts.verify_m26_a11y_layout import (
+    _collect_interactive_widgets,
+    check_accessible_names,
+    check_hit_targets,
+    check_tab_and_esc,
+    check_text_clipping,
+    check_wcag_contrasts,
+    find_sibling_overlaps,
+)
+
+
+def _flush(rounds: int = 3) -> None:
+    app = QApplication.instance()
+    if app is None:
+        return
+    for _ in range(rounds):
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        app.processEvents()
+
+
+def _review_text(page: AsyncFormWizardDemoPage) -> str:
+    w = page.wizard.currentCustomWidget()
+    if w is None:
+        return ""
+    return "\n".join(lbl.text() for lbl in w.findChildren(QLabel))
+
+
+class TestAsyncFormWizard(unittest.TestCase):
+    """Comprehensive deterministic tests for AsyncFormWizard & demo app."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.app = QApplication.instance() or QApplication([])
+
+    def tearDown(self) -> None:
+        setTheme(Theme.LIGHT, save=False)
+        designTokens.setMaterialMode(MaterialMode.SOLID)
+        clear_surface_cache()
+        _flush()
+
+    def _make_demo(self, language: str = "en_US") -> AsyncFormWizardDemoPage:
+        page = AsyncFormWizardDemoPage(language=language, showInfoBars=False)
+        page.resize(920, 660)
+        page.show()
+        _flush()
+        return page
+
+    def _cleanup(self, widget) -> None:
+        if hasattr(widget, "dispose"):
+            widget.dispose()
+        widget.close()
+        widget.deleteLater()
+        _flush()
+
+    def test_01_multistep_back_next_preserves_draft_and_refreshes_review(self) -> None:
+        page = self._make_demo("en_US")
+        try:
+            wiz = page.wizard
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            f1 = wiz.stepForm(0)
+            assert f1 is not None
+            f1.setValue("projectName", "Billing Platform")
+            f1.setValue("serviceCode", "billing-api")
+            f1.setValue("ownerEmail", "alice@example.com")
+
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+
+            f2 = wiz.stepForm(1)
+            assert f2 is not None
+            f2.setValue("environment", "prod")
+            f2.setValue("maxConcurrency", 250)
+
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 2)
+            txt = _review_text(page)
+            self.assertIn("Billing Platform", txt)
+            self.assertIn("billing-api", txt)
+            self.assertIn("alice@example.com", txt)
+            self.assertIn("prod", txt)
+            self.assertIn("250", txt)
+
+            # Go back twice, edit Step 1, and verify Step 2 & Review retain/refresh everything
+            self.assertTrue(wiz.goBack())
+            self.assertTrue(wiz.goBack())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(f1.value("projectName"), "Billing Platform")
+            f1.setValue("projectName", "Billing Core v2")
+
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+            self.assertEqual(f2.value("environment"), "prod")
+            self.assertEqual(f2.value("maxConcurrency"), 250)
+
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 2)
+            updated_txt = _review_text(page)
+            self.assertIn("Billing Core v2", updated_txt)
+            self.assertIn("250", updated_txt)
+            self.assertEqual(wiz.draftData()["projectName"], "Billing Core v2")
+            self.assertEqual(wiz.draftData()["maxConcurrency"], 250)
+        finally:
+            self._cleanup(page)
+
+    def test_02_sync_and_async_validation_focus_and_stale_callback_ignored(self) -> None:
+        # Part A: Sync required failure blocks advance and focuses first invalid field
+        page = self._make_demo("en_US")
+        try:
+            wiz = page.wizard
+            f1 = wiz.stepForm(0)
+            assert f1 is not None
+            failures: List[tuple] = []
+            wiz.stepValidationFailed.connect(lambda idx, res: failures.append((idx, res)))
+
+            self.assertFalse(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(wiz.state(), "error")
+            self.assertTrue(bool(f1.fieldError("projectName")))
+            self.assertIs(QApplication.focusWidget(), f1.fieldWidget("projectName"))
+            self.assertEqual(len(failures), 1)
+
+            # Part B: Async uniqueness failure keeps step & focuses serviceCode
+            f1.setValue("projectName", "Order Service")
+            f1.setValue("serviceCode", "taken-svc")
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(wiz.state(), "error")
+            self.assertIn("taken-svc", f1.fieldError("serviceCode"))
+            self.assertIs(QApplication.focusWidget(), f1.fieldWidget("serviceCode"))
+
+            # Part C: Async quota validation on Step 2
+            f1.setValue("serviceCode", "order-svc")
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+            f2 = wiz.stepForm(1)
+            assert f2 is not None
+            f2.setValue("maxConcurrency", 800)
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+            self.assertEqual(wiz.state(), "error")
+            self.assertTrue(bool(f2.fieldError("maxConcurrency")))
+            self.assertIn("800", f2.fieldError("maxConcurrency"))
+        finally:
+            self._cleanup(page)
+
+        # Part D: Out-of-order / stale async validation callback is strictly dropped
+        pending_callbacks: List[Callable[[WizardValidationResult], None]] = []
+
+        def _deferred_validator(_values, _token, on_done, _on_error):
+            pending_callbacks.append(on_done)
+            return None
+
+        wiz2 = AsyncFormWizard(
+            steps=[
+                WizardStepSpec(
+                    key="s1",
+                    title="Step 1",
+                    fields=(FormFieldSpec(key="name", label="Name", required=True),),
+                    asyncValidator=_deferred_validator,
+                ),
+                WizardStepSpec(key="s2", title="Step 2"),
+            ],
+            language="en_US",
+            showInfoBars=False,
+        )
+        wiz2.show()
+        _flush()
+        try:
+            f = wiz2.stepForm(0)
+            assert f is not None
+            f.setValue("name", "Alpha")
+            self.assertTrue(wiz2.goNext())
+            self.assertEqual(wiz2.state(), "validating")
+            self.assertEqual(len(pending_callbacks), 1)
+            stale_cb = pending_callbacks[0]
+            stale_tok = wiz2.epochGuard().activeToken("wizard-validate")
+
+            # Cancel and re-trigger with a newer epoch
+            self.assertTrue(wiz2.cancelActiveOperation())
+            self.assertFalse(wiz2.epochGuard().isCurrent(stale_tok))
+            f.setValue("name", "Beta")
+            self.assertTrue(wiz2.goNext())
+            self.assertEqual(len(pending_callbacks), 2)
+            fresh_cb = pending_callbacks[1]
+
+            # Deliver stale failure first: MUST be ignored and NOT set error or advance
+            stale_cb(WizardValidationResult(ok=False, fieldErrors={"name": "STALE ERROR"}, summary="STALE"))
+            _flush()
+            self.assertEqual(wiz2.ignoredStaleCount(), 1)
+            self.assertGreaterEqual(wiz2.epochGuard().staleDroppedCount, 1)
+            self.assertEqual(wiz2.state(), "validating")
+            self.assertEqual(f.fieldError("name"), "")
+            self.assertEqual(wiz2.currentStepIndex(), 0)
+
+            # Deliver fresh success: advances cleanly
+            fresh_cb(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz2.currentStepIndex(), 1)
+            self.assertEqual(wiz2.state(), "editing")
+        finally:
+            self._cleanup(wiz2)
+
+    def test_03_cancel_validation_and_submit_via_button_and_esc(self) -> None:
+        page = self._make_demo("en_US")
+        try:
+            wiz = page.wizard
+            cancelled_ops: List[str] = []
+            wiz.operationCancelled.connect(cancelled_ops.append)
+
+            f1 = wiz.stepForm(0)
+            assert f1 is not None
+            f1.setValue("projectName", "Search Engine")
+            f1.setValue("serviceCode", "search-api")
+            page.slowValidationCheck.setChecked(True)
+
+            # Cancel async validation via Cancel button
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertTrue(wiz.cancelBtn.isVisible())
+            self.assertTrue(wiz.cancelBtn.isEnabled())
+            val_tok = wiz.epochGuard().activeToken("wizard-validate")
+
+            QTest.mouseClick(wiz.cancelBtn, Qt.MouseButton.LeftButton)
+            _flush()
+            self.assertEqual(wiz.state(), "cancelled")
+            self.assertFalse(wiz.isOperationActive())
+            self.assertFalse(wiz.epochGuard().isCurrent(val_tok))
+            self.assertEqual(f1.value("projectName"), "Search Engine")
+            self.assertEqual(cancelled_ops[-1], "validation")
+            self.assertEqual(page.pendingCount(), 0)
+
+            # Re-enter immediately and advance using Esc cancel first on Step 2
+            page.slowValidationCheck.setChecked(False)
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+
+            page.slowValidationCheck.setChecked(True)
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            QTest.keyClick(wiz, Qt.Key.Key_Escape)
+            _flush()
+            self.assertEqual(wiz.state(), "cancelled")
+            self.assertFalse(wiz.isOperationActive())
+            self.assertEqual(cancelled_ops[-1], "validation")
+
+            # Advance to Step 3 and cancel async submit via Esc key
+            page.slowValidationCheck.setChecked(False)
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 2)
+
+            page.slowValidationCheck.setChecked(True)
+            idem_key = wiz.idempotencyKey()
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "submitting")
+            self.assertTrue(wiz.submissionLock().isInFlight(idem_key))
+            sub_tok = wiz.epochGuard().activeToken("wizard-submit")
+
+            QTest.keyClick(wiz, Qt.Key.Key_Escape)
+            _flush()
+            self.assertEqual(wiz.state(), "cancelled")
+            self.assertFalse(wiz.isOperationActive())
+            self.assertFalse(wiz.epochGuard().isCurrent(sub_tok))
+            self.assertFalse(wiz.submissionLock().isInFlight(idem_key))
+            self.assertFalse(wiz.submissionLock().isCommitted(idem_key))
+            self.assertEqual(cancelled_ops[-1], "submit")
+            self.assertEqual(wiz.draftData()["serviceCode"], "search-api")
+
+            # Re-enter submit cleanly after cancel
+            page.slowValidationCheck.setChecked(False)
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(page.submitCount(), 1)
+            self.assertTrue(wiz.submissionLock().isCommitted(idem_key))
+        finally:
+            self._cleanup(page)
+
+    def test_04_draft_snapshot_export_clear_and_restore(self) -> None:
+        page = self._make_demo("en_US")
+        try:
+            wiz = page.wizard
+            f1 = wiz.stepForm(0)
+            f2 = wiz.stepForm(1)
+            assert f1 is not None and f2 is not None
+
+            f1.setValue("projectName", "Analytics Hub")
+            f1.setValue("serviceCode", "analytics-v1")
+            f1.setValue("ownerEmail", "ops@example.com")
+            self.assertTrue(wiz.goNext())
+            _flush()
+            f2.setValue("environment", "prod")
+            f2.setValue("maxConcurrency", 320)
+
+            snap = page.saveDraftSnapshot()
+            # Verify JSON serialization round-trip
+            round_tripped = WizardDraftSnapshot.from_dict(json.loads(json.dumps(snap.to_dict())))
+            self.assertEqual(round_tripped.stepIndex, 1)
+            self.assertEqual(round_tripped.values["projectName"], "Analytics Hub")
+            self.assertEqual(round_tripped.values["maxConcurrency"], 320)
+
+            # Clear form completely
+            page.clearForm()
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(f1.value("projectName"), "")
+            self.assertEqual(f2.value("maxConcurrency"), 100)
+
+            # Restore snapshot via JSON-round-tripped object
+            restored_events: List[WizardDraftSnapshot] = []
+            wiz.draftRestored.connect(restored_events.append)
+            wiz.restoreDraftSnapshot(round_tripped)
+            _flush()
+
+            self.assertEqual(len(restored_events), 1)
+            self.assertEqual(wiz.currentStepIndex(), 1)
+            self.assertEqual(f1.value("projectName"), "Analytics Hub")
+            self.assertEqual(f1.value("serviceCode"), "analytics-v1")
+            self.assertEqual(f1.value("ownerEmail"), "ops@example.com")
+            self.assertEqual(f2.value("environment"), "prod")
+            self.assertEqual(f2.value("maxConcurrency"), 320)
+            self.assertEqual(wiz.completedSteps(), [0])
+        finally:
+            self._cleanup(page)
+
+    def test_05_submit_failure_retry_and_idempotent_duplicate_blocking(self) -> None:
+        page = self._make_demo("en_US")
+        try:
+            wiz = page.wizard
+            f1 = wiz.stepForm(0)
+            assert f1 is not None
+            f1.setValue("projectName", "Payments")
+            f1.setValue("serviceCode", "payments-core")
+            self.assertTrue(wiz.goNext())
+            self.assertTrue(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 2)
+
+            # First attempt fails: SubmissionLock released, Retry Submit button active, draft intact
+            page.injectSubmitErrorCheck.setChecked(True)
+            key = wiz.idempotencyKey()
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(page.submitCount(), 0)
+            self.assertFalse(wiz.submissionLock().isInFlight(key))
+            self.assertFalse(wiz.submissionLock().isCommitted(key))
+            self.assertEqual(wiz.submitBtn.text(), "Retry Submit")
+            self.assertEqual(wiz.draftData()["serviceCode"], "payments-core")
+
+            # Disable injected failure and retry using slow mode to also verify in-flight duplicate block
+            page.injectSubmitErrorCheck.setChecked(False)
+            page.slowValidationCheck.setChecked(True)
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "submitting")
+
+            # In-flight duplicate submit MUST be blocked
+            self.assertFalse(wiz.submit())
+            self.assertEqual(wiz.blockedDuplicateCount(), 1)
+            self.assertEqual(wiz.submissionLock().stats()["rejectedInFlight"], 1)
+
+            # Complete in-flight submit
+            page.flushPending()
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(page.submitCount(), 1)
+            self.assertTrue(wiz.submissionLock().isCommitted(key))
+
+            # Committed duplicate submit MUST be blocked (submitCount remains 1)
+            self.assertFalse(wiz.submit())
+            self.assertEqual(wiz.blockedDuplicateCount(), 2)
+            self.assertEqual(wiz.submissionLock().stats()["rejectedDuplicate"], 1)
+            self.assertEqual(page.submitCount(), 1)
+        finally:
+            self._cleanup(page)
+
+    def test_06_keyboard_shortcuts_bilingual_contrast_layout_and_dispose(self) -> None:
+        win = AsyncFormWizardDemoWindow(language="zh_CN", showInfoBars=False)
+        win.resize(760, 580)
+        win.show()
+        _flush()
+        try:
+            page = win.page
+            wiz = page.wizard
+            f1 = wiz.stepForm(0)
+            assert f1 is not None
+            f1.setValue("projectName", "审计测试")
+            f1.setValue("serviceCode", "audit-svc")
+
+            # Keyboard shortcuts: Alt+Right, Alt+Left, Ctrl+Enter
+            f1_edit = f1.fieldWidget("projectName")
+            assert f1_edit is not None
+            f1_edit.setFocus(Qt.FocusReason.TabFocusReason)
+            _flush()
+            # Trigger registered QShortcuts directly to be deterministic under offscreen Qt
+            by_seq = {sc.key().toString(): sc for sc in wiz._shortcuts}
+            by_seq[QKeySequence("Alt+Right").toString()].activated.emit()
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+
+            by_seq[QKeySequence("Alt+Left").toString()].activated.emit()
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 0)
+
+            by_seq[QKeySequence("Ctrl+Return").toString()].activated.emit()
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+
+            # Back to Step 1 for layout/a11y/contrast audit at 760x580 across zh_CN & en_US and 3 themes
+            wiz.goBack()
+            _flush()
+            for lang in ("zh_CN", "en_US"):
+                page.setLanguage(lang)
+                for theme, mat_mode in (
+                    (Theme.LIGHT, MaterialMode.SOLID),
+                    (Theme.DARK, MaterialMode.SOLID),
+                    (Theme.LIGHT, MaterialMode.HIGH_CONTRAST),
+                ):
+                    setTheme(theme, save=False)
+                    designTokens.setMaterialMode(mat_mode)
+                    clear_surface_cache()
+                    win.resize(760, 580)
+                    _flush()
+
+                    interactive = _collect_interactive_widgets(page)
+                    overlaps = find_sibling_overlaps(page, widgets=interactive)
+                    hit_fails = check_hit_targets(page, interactive)
+                    clipped = check_text_clipping(interactive)
+                    missing_a11y = check_accessible_names(interactive)
+                    self.assertEqual(overlaps, [], f"Overlaps in {lang}/{theme}/{mat_mode}: {overlaps}")
+                    self.assertEqual(hit_fails, [], f"Hit failures in {lang}/{theme}/{mat_mode}: {hit_fails}")
+                    self.assertEqual(clipped, [], f"Clipped buttons in {lang}/{theme}/{mat_mode}: {clipped}")
+                    self.assertEqual(missing_a11y, [], f"Missing a11y in {lang}/{theme}/{mat_mode}: {missing_a11y}")
+
+            contrast = check_wcag_contrasts(page)
+            self.assertTrue(contrast["ok"], f"WCAG contrast failures: {contrast['failures']}")
+
+            # Verify Tab traversal and Esc return-to-form focus
+            f1_now = wiz.stepForm(0)
+            assert f1_now is not None
+            start_w = f1_now.fieldWidget("projectName")
+            assert start_w is not None
+            tab_res = check_tab_and_esc(page, start_w, expected_esc_target=f1_now)
+            self.assertTrue(tab_res["ok"], f"Tab/Esc check failed: {tab_res}")
+
+            # Verify clean idempotent dispose
+            win.dispose()
+            win.dispose()
+            self.assertFalse(wiz.isOperationActive())
+        finally:
+            self._cleanup(win)
+
+    def test_07_import_async_wizard_loads_zero_heavy_deps(self) -> None:
+        env = dict(os.environ)
+        env["PYTHONUTF8"] = "1"
+        env["QT_QPA_PLATFORM"] = "offscreen"
+        existing_pp = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = str(REPO_ROOT) if not existing_pp else f"{REPO_ROOT}{os.pathsep}{existing_pp}"
+        code = (
+            "import json, sys; "
+            "from qfluentwidgets.components.data_workspace.async_wizard import "
+            "AsyncFormWizard, WizardDraftSnapshot, WizardStepSpec, WizardValidationResult; "
+            "heavy = [m for m in ('numpy', 'vispy', 'open3d', 'PIL') if m in sys.modules]; "
+            "print(json.dumps({'heavy': heavy}))"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=30,
+        )
+        self.assertEqual(
+            proc.returncode,
+            0,
+            f"Subprocess failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
+        )
+        data = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertEqual(data["heavy"], [], f"Unexpected heavy optional imports: {data}")
+
+
+if __name__ == "__main__":
+    unittest.main()

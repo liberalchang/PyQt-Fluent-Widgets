@@ -205,13 +205,70 @@ def _build_launcher_card(
     return outer
 
 
+def build_m28_remote_selector_launcher(parent: Optional[QWidget] = None) -> QWidget:
+    """Build an on-demand launcher card for the M28 RemoteSearchSelector demo."""
+
+    def _factory() -> QWidget:
+        from examples.app_workflows.remote_selector_app import RemoteSelectorDemoWindow
+
+        return RemoteSelectorDemoWindow()
+
+    return _build_launcher_card(
+        title="远程搜索选择器 (M28)",
+        subtitle="复用 examples/app_workflows/remote_selector_app.py 的 RemoteSelectorDemoWindow，演示十万级按需分页单选/多选、同名异 ID 精确保真与失效项一键清理。",
+        highlights=[
+            "RemoteSingleSelector / RemoteMultiSelector + Deterministic100kRemoteOptionSource",
+            "RequestEpochGuard 丢弃乱序过期响应，AsyncPagedWindowCache 有界 LRU 缓存",
+            "支持慢速乱序、查询错误、空结果与服务端失效项故障注入",
+        ],
+        button_text="启动远程搜索选择器示例 (M28)",
+        window_factory=_factory,
+        required_modules=["qfluentwidgets.components.data_workspace"],
+        parent=parent,
+    )
+
+
+def build_m28_async_wizard_launcher(parent: Optional[QWidget] = None) -> QWidget:
+    """Build an on-demand launcher card for the M28 AsyncFormWizard demo."""
+
+    def _factory() -> QWidget:
+        from examples.app_workflows.async_form_wizard_app import AsyncFormWizardDemoWindow
+
+        return AsyncFormWizardDemoWindow()
+
+    return _build_launcher_card(
+        title="异步表单步骤向导 (M28)",
+        subtitle="复用 examples/app_workflows/async_form_wizard_app.py 的 AsyncFormWizardDemoWindow，演示同步+异步校验、取消重入、草稿快照恢复与幂等提交。",
+        highlights=[
+            "AsyncFormWizard + WizardStepSpec / WizardValidationResult / WizardDraftSnapshot",
+            "RequestEpochGuard 阻断过期校验回调，SubmissionLock 防止重复写入",
+            "支持慢速/乱序校验、校验/提交故障注入与草稿快照导出恢复",
+        ],
+        button_text="启动异步表单步骤向导示例 (M28)",
+        window_factory=_factory,
+        required_modules=["qfluentwidgets.components.data_workspace"],
+        parent=parent,
+    )
+
+
+def _strip_embedded_card_padding(card_widget: QWidget) -> None:
+    lay = card_widget.layout()
+    if lay is None:
+        return
+    lay.setContentsMargins(0, 0, 0, 0)
+    if lay.count() > 0:
+        last_item = lay.itemAt(lay.count() - 1)
+        if last_item is not None and last_item.spacerItem() is not None:
+            lay.takeAt(lay.count() - 1)
+
+
 def _build_m14_paged_data_workspace(parent: Optional[QWidget] = None) -> QWidget:
     def _factory() -> QWidget:
         from examples.data_workspace.m14_data_workspace_demo import build_demo_window
 
         return build_demo_window()
 
-    return _build_launcher_card(
+    outer = _build_launcher_card(
         title="分页数据工作区 (M14)",
         subtitle="复用 examples/data_workspace/m14_data_workspace_demo.py 的真实组合窗口，展示十万级异步分页数据、多选属性检查、懒加载树网格与虚拟化列表。",
         highlights=[
@@ -225,6 +282,35 @@ def _build_m14_paged_data_workspace(parent: Optional[QWidget] = None) -> QWidget
         required_modules=["qfluentwidgets.components.data_workspace"],
         parent=parent,
     )
+
+    remote_card = build_m28_remote_selector_launcher(outer)
+    wizard_card = build_m28_async_wizard_launcher(outer)
+    _strip_embedded_card_padding(remote_card)
+    _strip_embedded_card_padding(wizard_card)
+
+    root_lay = outer.layout()
+    if isinstance(root_lay, QVBoxLayout):
+        insert_at = max(0, root_lay.count() - 1)
+        root_lay.insertWidget(insert_at, remote_card)
+        root_lay.insertWidget(insert_at + 1, wizard_card)
+
+    base_cleanup = outer.cleanup
+
+    def _combined_cleanup() -> None:
+        base_cleanup()
+        remote_card.cleanup()
+        wizard_card.cleanup()
+
+    outer.cleanup = _combined_cleanup
+    outer._m28_remote_selector_card = remote_card
+    outer._m28_remote_selector_button = remote_card._launch_button
+    outer._m28_remote_selector_launch = remote_card._launch_demo
+    outer._m28_remote_selector_close = remote_card._close_demo
+    outer._m28_async_wizard_card = wizard_card
+    outer._m28_async_wizard_button = wizard_card._launch_button
+    outer._m28_async_wizard_launch = wizard_card._launch_demo
+    outer._m28_async_wizard_close = wizard_card._close_demo
+    return outer
 
 
 def _build_m14_multi_doc_workspace(parent: Optional[QWidget] = None) -> QWidget:

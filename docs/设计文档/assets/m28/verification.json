@@ -1,0 +1,105 @@
+{
+  "milestone": "M28",
+  "baseCommit": "a2c91a9",
+  "environment": {
+    "os": "Windows",
+    "python": "3.11.9",
+    "pyside6": "6.12.1",
+    "framelessWindow": "0.8.2.post1"
+  },
+  "deliverables": {
+    "reusableComponents": [
+      "qfluentwidgets/components/data_workspace/remote_selector.py",
+      "qfluentwidgets/components/data_workspace/async_wizard.py"
+    ],
+    "standaloneWorkflowApps": [
+      "examples/app_workflows/remote_selector_app.py",
+      "examples/app_workflows/async_form_wizard_app.py"
+    ],
+    "galleryIntegration": "examples/liber_gallery/_custom_m14_m16_targets.py",
+    "usageAndKeyboardGuide": "docs/设计文档/M28常用业务组合使用与键盘操作指南.md"
+  },
+  "lazyDataWorkspace": {
+    "exportedAllCount": 54,
+    "newM28Exports": 11,
+    "workflowGuardImport": {
+      "qfwModuleCount": 16,
+      "qtWidgetsLoaded": false,
+      "qtGuiLoaded": false,
+      "heavyOptionalDepsLoaded": false
+    }
+  },
+  "publicApiAndTyping": {
+    "topLevelChecked": 731,
+    "identityChecked": 27,
+    "inspectableCallables": 531,
+    "annotatedFull": 505,
+    "annotatedPartial": 21,
+    "unannotated": 5,
+    "eagerOptionalImports": {
+      "numpy": false,
+      "vispy": false,
+      "open3d": false,
+      "PIL": false
+    },
+    "ok": true
+  },
+  "classificationGate": {
+    "totalTestFiles": 143,
+    "fullCount": 109,
+    "excludedLegacyCount": 34,
+    "unclassified": [],
+    "missingEntries": [],
+    "overlapEntries": [],
+    "ok": true
+  },
+  "fullRegressionOffscreen": {
+    "executedModules": 109,
+    "summary": {
+      "passed": 106,
+      "passed_with_skips": 3,
+      "assertion_failure": 0,
+      "crash": 0,
+      "timeout": 0,
+      "total_tests": 990,
+      "total_skipped": 8,
+      "fail_fast_triggered": false,
+      "ok": true
+    }
+  },
+  "windowsNativeIsolated": {
+    "executedModules": 6,
+    "passedModules": 6,
+    "totalTestsRan": 53,
+    "totalTestsSkipped": 0,
+    "modules": [
+      {"module": "test_m28_remote_selector.py", "status": "passed", "ran": 8, "skipped": 0, "rc": 0, "durationSec": 4.89},
+      {"module": "test_m28_async_wizard.py", "status": "passed", "ran": 7, "skipped": 0, "rc": 0, "durationSec": 5.12},
+      {"module": "test_m28_integration_docs.py", "status": "passed", "ran": 9, "skipped": 0, "rc": 0, "durationSec": 7.33},
+      {"module": "test_m7_engineering_visualization.py", "status": "passed", "ran": 17, "skipped": 0, "rc": 0, "durationSec": 14.84},
+      {"module": "test_drawingview_gallery_integration.py", "status": "passed", "ran": 5, "skipped": 0, "rc": 0, "durationSec": 18.28},
+      {"module": "test_drawingview_round2.py", "status": "passed", "ran": 7, "skipped": 0, "rc": 0, "durationSec": 59.16}
+    ]
+  },
+  "m18DualCacheStability": {
+    "rounds": 1,
+    "casesPassed": 4,
+    "casesTotal": 4,
+    "ok": true
+  },
+  "devtools": {
+    "validateOk": true,
+    "entryCount": 53,
+    "navItemCount": 69,
+    "runtimeCatalogCoverage": "294/294",
+    "docsCheckOk": true,
+    "docsCheckedFiles": 59,
+    "docsBrokenLinks": 0
+  },
+  "screenshots": [
+    "assets/m28/screenshots/remote_selector_zh_light_900x640.png",
+    "assets/m28/screenshots/remote_selector_en_hc_900x640.png",
+    "assets/m28/screenshots/async_wizard_zh_light_760x580.png",
+    "assets/m28/screenshots/async_wizard_en_hc_760x580.png"
+  ]
+}
