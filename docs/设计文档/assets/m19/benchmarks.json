@@ -1,0 +1,784 @@
+{
+  "python": "3.11.9",
+  "seed": 20261225,
+  "samples_per_group": 5,
+  "benchmark_script_commit": "aae91cb",
+  "groups": {
+    "baseline": {
+      "commit": "03360f2",
+      "loaded_after_base_import": {
+        "numpy": false,
+        "PIL": false,
+        "scipy": false,
+        "colorthief": false,
+        "vispy": false,
+        "PySide6.QtWebEngineWidgets": false
+      },
+      "samples": [
+        {
+          "metrics_ms": {
+            "base_import": 553.42,
+            "first_button": 6.72,
+            "first_svg": 2.14,
+            "repeat_svg_20": 0.34,
+            "gallery_import": 41.1,
+            "gallery_construct": 241.29,
+            "gallery_first_show": 137.57,
+            "theme_switches": [
+              167.86,
+              180.69,
+              171.4
+            ],
+            "theme_first": 167.86,
+            "page_number_box": [
+              28.98,
+              33.34,
+              28.93,
+              34.99
+            ],
+            "page_fluent_data_grid": [
+              81.19,
+              76.4,
+              78.74,
+              77.19
+            ],
+            "page_file_manager": [
+              252.67,
+              232.84,
+              163.41,
+              201.41
+            ],
+            "first_blur": 750.07,
+            "repeat_blur": 1.79,
+            "close_cleanup": 52.66
+          },
+          "working_set_mib": {
+            "after_import": 76.32,
+            "after_first_show": 114.62,
+            "after_switches": 125.58
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 532.98,
+            "first_button": 6.69,
+            "first_svg": 2.09,
+            "repeat_svg_20": 0.24,
+            "gallery_import": 35.43,
+            "gallery_construct": 215.12,
+            "gallery_first_show": 115.45,
+            "theme_switches": [
+              167.94,
+              163.95,
+              160.06
+            ],
+            "theme_first": 167.94,
+            "page_number_box": [
+              30.32,
+              38.75,
+              37.01,
+              35.37
+            ],
+            "page_fluent_data_grid": [
+              65.49,
+              70.55,
+              69.48,
+              81.79
+            ],
+            "page_file_manager": [
+              164.42,
+              174.07,
+              162.48,
+              184.58
+            ],
+            "first_blur": 808.1,
+            "repeat_blur": 1.61,
+            "close_cleanup": 68.68
+          },
+          "working_set_mib": {
+            "after_import": 76.06,
+            "after_first_show": 114.77,
+            "after_switches": 125.71
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 569.28,
+            "first_button": 7.36,
+            "first_svg": 2.04,
+            "repeat_svg_20": 0.26,
+            "gallery_import": 54.4,
+            "gallery_construct": 301.13,
+            "gallery_first_show": 132.52,
+            "theme_switches": [
+              178.86,
+              157.94,
+              170.99
+            ],
+            "theme_first": 178.86,
+            "page_number_box": [
+              30.9,
+              28.83,
+              41.49,
+              29.45
+            ],
+            "page_fluent_data_grid": [
+              71.07,
+              68.18,
+              92.67,
+              71.54
+            ],
+            "page_file_manager": [
+              162.88,
+              153.18,
+              174.92,
+              178.91
+            ],
+            "first_blur": 742.78,
+            "repeat_blur": 3.39,
+            "close_cleanup": 86.15
+          },
+          "working_set_mib": {
+            "after_import": 76.23,
+            "after_first_show": 114.94,
+            "after_switches": 125.91
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 491.84,
+            "first_button": 6.86,
+            "first_svg": 2.29,
+            "repeat_svg_20": 0.27,
+            "gallery_import": 37.37,
+            "gallery_construct": 213.23,
+            "gallery_first_show": 121.04,
+            "theme_switches": [
+              198.92,
+              166.23,
+              175.42
+            ],
+            "theme_first": 198.92,
+            "page_number_box": [
+              31.14,
+              29.59,
+              28.59,
+              27.81
+            ],
+            "page_fluent_data_grid": [
+              67.07,
+              72.97,
+              72.44,
+              74.22
+            ],
+            "page_file_manager": [
+              184.84,
+              162.03,
+              160.9,
+              162.7
+            ],
+            "first_blur": 748.77,
+            "repeat_blur": 1.75,
+            "close_cleanup": 49.65
+          },
+          "working_set_mib": {
+            "after_import": 76.32,
+            "after_first_show": 115.5,
+            "after_switches": 126.03
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 472.37,
+            "first_button": 7.04,
+            "first_svg": 2.09,
+            "repeat_svg_20": 0.26,
+            "gallery_import": 40.25,
+            "gallery_construct": 212.28,
+            "gallery_first_show": 121.81,
+            "theme_switches": [
+              177.47,
+              171.42,
+              161.54
+            ],
+            "theme_first": 177.47,
+            "page_number_box": [
+              30.5,
+              28.96,
+              29.3,
+              27.6
+            ],
+            "page_fluent_data_grid": [
+              66.26,
+              72.18,
+              70.14,
+              68.4
+            ],
+            "page_file_manager": [
+              166.63,
+              160.4,
+              159.24,
+              166.15
+            ],
+            "first_blur": 700.23,
+            "repeat_blur": 1.9,
+            "close_cleanup": 45.68
+          },
+          "working_set_mib": {
+            "after_import": 76.34,
+            "after_first_show": 115.46,
+            "after_switches": 125.94
+          }
+        }
+      ],
+      "median": {
+        "base_import_ms": 532.98,
+        "ws_after_import_mib": 76.32,
+        "ws_after_first_show_mib": 114.94,
+        "ws_after_switches_mib": 125.91,
+        "first_button_ms": 6.86,
+        "first_svg_ms": 2.09,
+        "repeat_svg_20_ms": 0.26,
+        "gallery_import_ms": 40.25,
+        "gallery_construct_ms": 215.12,
+        "gallery_first_show_ms": 121.81,
+        "theme_first_ms": 177.47,
+        "theme_switch_ms": 170.99,
+        "page_number_box_ms": 29.95,
+        "page_fluent_data_grid_ms": 71.86,
+        "page_file_manager_ms": 165.28,
+        "first_blur_ms": 748.77,
+        "repeat_blur_ms": 1.79,
+        "close_cleanup_ms": 52.66
+      },
+      "popup": {
+        "samples_ms": {
+          "100": [
+            25.67,
+            21.89,
+            25.35,
+            23.23,
+            25.77
+          ],
+          "500": [
+            311.55,
+            235.06,
+            244.28,
+            233.43,
+            231.9
+          ],
+          "1000": [
+            891.93,
+            916.03,
+            858.93,
+            844.9,
+            852.69
+          ]
+        },
+        "median_ms": {
+          "100": 25.35,
+          "500": 235.06,
+          "1000": 858.93
+        },
+        "first_resolve_and_create_ms": 1.58
+      },
+      "2": {
+        "samples_ms": {
+          "number-box": [
+            33.53,
+            29.13,
+            29.97,
+            64.04
+          ],
+          "fluent-data-grid": [
+            63.47,
+            69.92,
+            71.6,
+            101.05
+          ],
+          "file-manager-page": [
+            159.3,
+            161.67,
+            214.45,
+            233.25
+          ]
+        },
+        "median_ms": {
+          "number-box": 31.75,
+          "fluent-data-grid": 70.76,
+          "file-manager-page": 188.06
+        },
+        "lifecycle": {
+          "created": 13,
+          "reused": 0,
+          "destroyed": 10,
+          "heavy_destroyed": 0,
+          "evicted": 10,
+          "state_saved": 4,
+          "state_restored": 4,
+          "cache_mode": "lru",
+          "max_cached_pages": 2,
+          "cached_entry_ids": [
+            "number-box",
+            "fluent-data-grid"
+          ],
+          "saved_state_ids": [
+            "file-manager-page"
+          ],
+          "entry_generation": 13
+        }
+      },
+      "3": {
+        "samples_ms": {
+          "number-box": [
+            34.11,
+            24.66,
+            24.76,
+            23.23
+          ],
+          "fluent-data-grid": [
+            70.82,
+            35.97,
+            41.77,
+            33.71
+          ],
+          "file-manager-page": [
+            58.3,
+            66.52,
+            63.13,
+            57.84
+          ]
+        },
+        "median_ms": {
+          "number-box": 24.71,
+          "fluent-data-grid": 38.87,
+          "file-manager-page": 60.72
+        },
+        "lifecycle": {
+          "created": 3,
+          "reused": 10,
+          "destroyed": 0,
+          "heavy_destroyed": 0,
+          "evicted": 0,
+          "state_saved": 4,
+          "state_restored": 0,
+          "cache_mode": "lru",
+          "max_cached_pages": 3,
+          "cached_entry_ids": [
+            "number-box",
+            "fluent-data-grid"
+          ],
+          "saved_state_ids": [
+            "file-manager-page"
+          ],
+          "entry_generation": 13
+        }
+      }
+    },
+    "M19": {
+      "commit": "aae91cb",
+      "loaded_after_base_import": {
+        "numpy": false,
+        "PIL": false,
+        "scipy": false,
+        "colorthief": false,
+        "vispy": false,
+        "PySide6.QtWebEngineWidgets": false
+      },
+      "samples": [
+        {
+          "metrics_ms": {
+            "base_import": 83.96,
+            "first_button": 90.07,
+            "first_svg": 2.18,
+            "repeat_svg_20": 0.28,
+            "gallery_import": 182.66,
+            "gallery_construct": 246.44,
+            "gallery_first_show": 110.24,
+            "theme_switches": [
+              206.56,
+              193.92,
+              168.07
+            ],
+            "theme_first": 206.56,
+            "page_number_box": [
+              27.51,
+              36.44,
+              24.55,
+              21.49
+            ],
+            "page_fluent_data_grid": [
+              75.33,
+              47.29,
+              36.72,
+              37.62
+            ],
+            "page_file_manager": [
+              61.62,
+              61.19,
+              67.82,
+              65.49
+            ],
+            "first_blur": 753.83,
+            "repeat_blur": 2.44,
+            "close_cleanup": 45.72
+          },
+          "working_set_mib": {
+            "after_import": 32.12,
+            "after_first_show": 106.07,
+            "after_switches": 109.09
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 102.03,
+            "first_button": 88.65,
+            "first_svg": 2.33,
+            "repeat_svg_20": 0.24,
+            "gallery_import": 190.6,
+            "gallery_construct": 242.38,
+            "gallery_first_show": 114.97,
+            "theme_switches": [
+              165.43,
+              173.21,
+              238.39
+            ],
+            "theme_first": 165.43,
+            "page_number_box": [
+              30.46,
+              33.42,
+              34.07,
+              30.16
+            ],
+            "page_fluent_data_grid": [
+              77.11,
+              52.96,
+              45.88,
+              39.6
+            ],
+            "page_file_manager": [
+              78.29,
+              94.43,
+              78.22,
+              66.36
+            ],
+            "first_blur": 723.94,
+            "repeat_blur": 1.7,
+            "close_cleanup": 46.47
+          },
+          "working_set_mib": {
+            "after_import": 31.78,
+            "after_first_show": 105.63,
+            "after_switches": 109.15
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 115.33,
+            "first_button": 103.44,
+            "first_svg": 2.45,
+            "repeat_svg_20": 0.26,
+            "gallery_import": 222.47,
+            "gallery_construct": 271.03,
+            "gallery_first_show": 131.56,
+            "theme_switches": [
+              184.53,
+              205.18,
+              177.37
+            ],
+            "theme_first": 184.53,
+            "page_number_box": [
+              29.71,
+              19.87,
+              21.5,
+              25.29
+            ],
+            "page_fluent_data_grid": [
+              63.92,
+              34.01,
+              36.32,
+              35.36
+            ],
+            "page_file_manager": [
+              56.37,
+              55.3,
+              52.79,
+              58.42
+            ],
+            "first_blur": 695.33,
+            "repeat_blur": 1.72,
+            "close_cleanup": 43.35
+          },
+          "working_set_mib": {
+            "after_import": 32.01,
+            "after_first_show": 105.75,
+            "after_switches": 108.82
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 79.54,
+            "first_button": 82.65,
+            "first_svg": 1.96,
+            "repeat_svg_20": 0.25,
+            "gallery_import": 167.35,
+            "gallery_construct": 227.07,
+            "gallery_first_show": 126.07,
+            "theme_switches": [
+              166.3,
+              170.41,
+              168.97
+            ],
+            "theme_first": 166.3,
+            "page_number_box": [
+              29.18,
+              19.98,
+              22.12,
+              21.44
+            ],
+            "page_fluent_data_grid": [
+              63.94,
+              34.95,
+              33.27,
+              32.24
+            ],
+            "page_file_manager": [
+              55.14,
+              52.45,
+              54.55,
+              56.87
+            ],
+            "first_blur": 697.54,
+            "repeat_blur": 1.75,
+            "close_cleanup": 42.36
+          },
+          "working_set_mib": {
+            "after_import": 31.82,
+            "after_first_show": 105.37,
+            "after_switches": 108.64
+          }
+        },
+        {
+          "metrics_ms": {
+            "base_import": 82.78,
+            "first_button": 90.06,
+            "first_svg": 2.19,
+            "repeat_svg_20": 0.25,
+            "gallery_import": 183.63,
+            "gallery_construct": 241.28,
+            "gallery_first_show": 113.55,
+            "theme_switches": [
+              165.11,
+              169.83,
+              161.18
+            ],
+            "theme_first": 165.11,
+            "page_number_box": [
+              30.05,
+              21.86,
+              23.73,
+              20.98
+            ],
+            "page_fluent_data_grid": [
+              66.86,
+              36.43,
+              35.23,
+              32.4
+            ],
+            "page_file_manager": [
+              54.49,
+              54.87,
+              57.19,
+              55.3
+            ],
+            "first_blur": 707.81,
+            "repeat_blur": 2.51,
+            "close_cleanup": 45.01
+          },
+          "working_set_mib": {
+            "after_import": 31.52,
+            "after_first_show": 105.84,
+            "after_switches": 109.03
+          }
+        }
+      ],
+      "median": {
+        "base_import_ms": 83.96,
+        "ws_after_import_mib": 31.82,
+        "ws_after_first_show_mib": 105.75,
+        "ws_after_switches_mib": 109.03,
+        "first_button_ms": 90.06,
+        "first_svg_ms": 2.19,
+        "repeat_svg_20_ms": 0.25,
+        "gallery_import_ms": 183.63,
+        "gallery_construct_ms": 242.38,
+        "gallery_first_show_ms": 114.97,
+        "theme_first_ms": 166.3,
+        "theme_switch_ms": 170.41,
+        "page_number_box_ms": 24.92,
+        "page_fluent_data_grid_ms": 37.17,
+        "page_file_manager_ms": 57.03,
+        "first_blur_ms": 707.81,
+        "repeat_blur_ms": 1.75,
+        "close_cleanup_ms": 45.01
+      },
+      "popup": {
+        "samples_ms": {
+          "100": [
+            9.74,
+            10.83,
+            10.45,
+            9.67,
+            9.37
+          ],
+          "500": [
+            13.96,
+            15.21,
+            13.77,
+            13.4,
+            13.46
+          ],
+          "1000": [
+            19.52,
+            19.28,
+            18.96,
+            18.54,
+            18.17
+          ]
+        },
+        "median_ms": {
+          "100": 9.74,
+          "500": 13.77,
+          "1000": 18.96
+        },
+        "first_resolve_and_create_ms": 186.64
+      },
+      "2": {
+        "samples_ms": {
+          "number-box": [
+            38.42,
+            20.25,
+            21.0,
+            22.95
+          ],
+          "fluent-data-grid": [
+            72.4,
+            36.92,
+            34.34,
+            37.3
+          ],
+          "file-manager-page": [
+            63.8,
+            61.6,
+            59.32,
+            55.09
+          ]
+        },
+        "median_ms": {
+          "number-box": 21.98,
+          "fluent-data-grid": 37.11,
+          "file-manager-page": 60.46
+        },
+        "lifecycle": {
+          "created": 3,
+          "reused": 10,
+          "destroyed": 0,
+          "heavy_destroyed": 0,
+          "evicted": 0,
+          "state_saved": 4,
+          "state_restored": 0,
+          "cache_mode": "lru",
+          "max_cached_pages": 2,
+          "cached_entry_ids": [
+            "number-box",
+            "fluent-data-grid"
+          ],
+          "saved_state_ids": [
+            "file-manager-page"
+          ],
+          "entry_generation": 13
+        }
+      },
+      "3": {
+        "samples_ms": {
+          "number-box": [
+            33.43,
+            21.77,
+            20.34,
+            23.21
+          ],
+          "fluent-data-grid": [
+            67.26,
+            37.02,
+            35.39,
+            36.32
+          ],
+          "file-manager-page": [
+            60.02,
+            55.55,
+            63.89,
+            65.97
+          ]
+        },
+        "median_ms": {
+          "number-box": 22.49,
+          "fluent-data-grid": 36.67,
+          "file-manager-page": 61.95
+        },
+        "lifecycle": {
+          "created": 3,
+          "reused": 10,
+          "destroyed": 0,
+          "heavy_destroyed": 0,
+          "evicted": 0,
+          "state_saved": 4,
+          "state_restored": 0,
+          "cache_mode": "lru",
+          "max_cached_pages": 3,
+          "cached_entry_ids": [
+            "number-box",
+            "fluent-data-grid"
+          ],
+          "saved_state_ids": [
+            "file-manager-page"
+          ],
+          "entry_generation": 13
+        }
+      }
+    }
+  },
+  "import_to_first_grab_ms": {
+    "PushButton": {
+      "03360f2": [
+        539.92,
+        527.39,
+        603.17,
+        644.42,
+        569.46
+      ],
+      "aae91cb": [
+        350.05,
+        305.99,
+        323.32,
+        332.15,
+        317.26
+      ]
+    },
+    "MultiSelectionComboBox": {
+      "03360f2": [
+        592.42,
+        542.5,
+        536.41,
+        547.77,
+        510.04
+      ],
+      "aae91cb": [
+        299.05,
+        289.46,
+        293.02,
+        303.43,
+        289.78
+      ]
+    }
+  }
+}
