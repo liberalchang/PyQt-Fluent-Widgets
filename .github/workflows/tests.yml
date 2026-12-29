@@ -7,11 +7,8 @@ on:
     paths:
       - "qfluentwidgets/**"
       - "examples/liber_gallery/**"
-      - "scripts/verify_m18_stability.py"
-      - "scripts/benchmark_*.py"
       - "tests/**"
-      - "scripts/check_resources.py"
-      - "scripts/build_and_verify_wheel.py"
+      - "scripts/**"
       - "setup.py"
       - "CHANGELOG.md"
       - ".github/workflows/tests.yml"
@@ -21,20 +18,104 @@ on:
     paths:
       - "qfluentwidgets/**"
       - "examples/liber_gallery/**"
-      - "scripts/verify_m18_stability.py"
-      - "scripts/benchmark_*.py"
       - "tests/**"
-      - "scripts/check_resources.py"
-      - "scripts/build_and_verify_wheel.py"
+      - "scripts/**"
       - "setup.py"
       - "CHANGELOG.md"
       - ".github/workflows/tests.yml"
+  schedule:
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  api-and-devtools:
+    name: Public API & M17 Devtools
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Linux Qt headless libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-3 libegl1 libfontconfig1 libgl1 libglib2.0-0 \
+            libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xfixes0
+
+      - name: Install package with full extras
+        run: |
+          python -m pip install --upgrade pip build setuptools wheel
+          python -m pip install ".[full]"
+
+      - name: Verify M12 public API manifest
+        run: python -B scripts/check_public_api.py --verify tests/fixtures/m12_public_api_manifest.json
+
+      - name: Validate M17 devtools metadata, docs, and API diff
+        run: python -B scripts/m17_devtools.py validate
+
+  fast-checks:
+    name: Fast Core (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.11"]
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Linux Qt headless libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-3 libegl1 libfontconfig1 libgl1 libglib2.0-0 \
+            libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xfixes0
+
+      - name: Install package with full extras
+        run: |
+          python -m pip install --upgrade pip build setuptools wheel
+          python -m pip install ".[full]"
+
+      - name: Run fast core regression suites
+        run: python -B -X faulthandler scripts/run_test_suites.py --tier fast --jobs 1 --timeout 240 --fail-fast --output test-reports/fast
+
+      - name: Upload fast test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-fast-${{ matrix.os }}
+          path: test-reports/fast
+
   milestone-full:
     name: Full (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -73,52 +154,19 @@ jobs:
           python -m pip install --upgrade pip build setuptools wheel
           python -m pip install ".[full]"
 
-      - name: Exercise extended controls and Gallery previews
-        run: python -B -m unittest discover -s tests -p "test_controls_*.py" -v
+      - name: Run full isolated regression suite (Gallery, DrawingView, Workbench, material, controls, M1-M21)
+        run: python -B -X faulthandler scripts/run_test_suites.py --tier full --jobs 1 --timeout 240 --output test-reports/full
 
       - name: Check Gallery teardown with both cache modes
         if: runner.os == 'Windows'
-        run: python -B scripts/verify_m18_stability.py --rounds 1
+        run: python -B scripts/verify_m18_stability.py --rounds 1 --output test-reports/m18-dual-cache
 
-      - name: Run M1-M19 milestone tests serially in isolated processes
-        shell: python
-        run: |
-          import os, re, subprocess, sys
-          from pathlib import Path
-
-          repo_root = Path.cwd()
-          tests_dir = repo_root / "tests"
-          pattern = re.compile(r"^test_m(\d+)_.*\.py$")
-          files = []
-          for p in tests_dir.glob("test_m*.py"):
-              m = pattern.match(p.name)
-              if m:
-                  milestone = int(m.group(1))
-                  if 1 <= milestone <= 19:
-                      files.append((milestone, p.name))
-
-          files.sort()
-          if not files:
-              raise SystemExit("未发现任何 tests/test_mXX_*.py 测试文件")
-
-          env = os.environ.copy()
-          env["QT_QPA_PLATFORM"] = "offscreen"
-          env["PYTHONPATH"] = str(repo_root)
-
-          failed = []
-          for milestone, filename in files:
-              print(f"\n=== [M{milestone}] {filename} ===", flush=True)
-              proc = subprocess.run(
-                  [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", filename, "-v"],
-                  cwd=str(repo_root),
-                  env=env,
-              )
-              if proc.returncode != 0:
-                  failed.append(f"M{milestone}:{filename}(rc={proc.returncode})")
-
-          print(f"\nExecuted {len(files)} test files serially.", flush=True)
-          if failed:
-              raise SystemExit(f"以下测试文件失败: {', '.join(failed)}")
+      - name: Upload full test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-full-${{ matrix.os }}
+          path: test-reports/
 
   windows-slim:
     name: Slim (windows-latest)
@@ -142,33 +190,20 @@ jobs:
           python -m pip install --upgrade pip build setuptools wheel
           python -m pip install .
 
-      - name: Verify numpy is absent and core regressions pass serially
+      - name: Verify numpy is absent
         shell: python
         run: |
-          import importlib.util, os, subprocess, sys
-          from pathlib import Path
+          import importlib.util
 
           if importlib.util.find_spec("numpy") is not None:
               raise SystemExit("精简安装不应意外引入 numpy")
 
-          repo_root = Path.cwd()
-          env = os.environ.copy()
-          env["QT_QPA_PLATFORM"] = "offscreen"
-          env["PYTHONPATH"] = str(repo_root)
+      - name: Run slim regression suites via structured runner
+        run: python -B -X faulthandler scripts/run_test_suites.py --tier slim --jobs 1 --timeout 240 --output test-reports/slim
 
-          suites = ["test_m1_stability.py", "test_m10_release.py"]
-          failed = []
-          for filename in suites:
-              if not (repo_root / "tests" / filename).is_file():
-                  continue
-              print(f"\n=== [SLIM] {filename} ===", flush=True)
-              proc = subprocess.run(
-                  [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", filename, "-v"],
-                  cwd=str(repo_root),
-                  env=env,
-              )
-              if proc.returncode != 0:
-                  failed.append(f"{filename}(rc={proc.returncode})")
-
-          if failed:
-              raise SystemExit(f"精简环境失败: {', '.join(failed)}")
+      - name: Upload slim test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-slim-windows-latest
+          path: test-reports/slim
