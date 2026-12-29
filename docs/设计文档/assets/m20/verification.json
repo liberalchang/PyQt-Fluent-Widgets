@@ -1,0 +1,451 @@
+{
+  "offscreen": {
+    "default": {
+      "processes": 4,
+      "count": 40,
+      "skipped": 0
+    },
+    "empty": {
+      "processes": 4,
+      "count": 40,
+      "skipped": 0
+    },
+    "full": {
+      "processes": 80,
+      "count": 786,
+      "skipped": 8
+    }
+  },
+  "native": {
+    "platform": "windows",
+    "opengl_and_drawing_passed": 8,
+    "m20_tests_passed": 42,
+    "p1_matrix_checks": 300,
+    "p1_matrix_failures": 0,
+    "narrow_320_pages_checked": 4,
+    "narrow_320_actual_widths": [
+      320,
+      320,
+      320,
+      320
+    ],
+    "runs": [
+      "tests.test_m7_engineering_visualization.TestM7EngineeringVisualization.test_17_real_gl_window_maximize_resize_smoke",
+      "tests.test_drawingview_round2.TestDrawingViewRound2Events.test_round3_interleaved_painter_order_markers_symbol_and_local_origin",
+      "tests.test_drawingview_round2.TestDrawingViewRound2Events.test_blocker_a_native_gl_painter_order_and_dark_floor",
+      "tests.test_drawingview_gallery_integration",
+      "tests.test_m20_p1_matrix",
+      "tests.test_m20_inputs",
+      "tests.test_m20_feedback",
+      "tests.test_m20_media",
+      "tests.test_m20_combos_tabs"
+    ]
+  },
+  "m19_popup_median_ms": {
+    "100": 10.5,
+    "500": 13.78,
+    "1000": 19.23
+  },
+  "suites": {
+    "test_controls_feedback_core": [
+      12,
+      0,
+      0
+    ],
+    "test_controls_feedback_extra": [
+      8,
+      0,
+      0
+    ],
+    "test_controls_inputs_combos_editors_settings": [
+      15,
+      0,
+      0
+    ],
+    "test_controls_inputs_selection_buttons": [
+      5,
+      0,
+      0
+    ],
+    "test_controls_integration": [
+      8,
+      0,
+      0
+    ],
+    "test_controls_media_image": [
+      7,
+      0,
+      0
+    ],
+    "test_controls_media_p1": [
+      14,
+      0,
+      0
+    ],
+    "test_controls_media_views": [
+      5,
+      0,
+      0
+    ],
+    "test_controls_views_data_containers": [
+      6,
+      0,
+      0
+    ],
+    "test_controls_views_dialogs_nav_windows": [
+      6,
+      0,
+      0
+    ],
+    "test_controls_views_tabs_filters": [
+      6,
+      0,
+      0
+    ],
+    "test_drawingview_baseline": [
+      13,
+      0,
+      0
+    ],
+    "test_drawingview_data_review": [
+      10,
+      0,
+      0
+    ],
+    "test_drawingview_gallery_integration": [
+      5,
+      5,
+      0
+    ],
+    "test_drawingview_interaction_fixes": [
+      7,
+      0,
+      0
+    ],
+    "test_drawingview_phase_b": [
+      5,
+      0,
+      0
+    ],
+    "test_drawingview_phase_c": [
+      9,
+      0,
+      0
+    ],
+    "test_drawingview_phase_d": [
+      5,
+      0,
+      0
+    ],
+    "test_drawingview_phase_e": [
+      4,
+      0,
+      0
+    ],
+    "test_drawingview_phase_f": [
+      4,
+      0,
+      0
+    ],
+    "test_drawingview_phase_g": [
+      3,
+      0,
+      0
+    ],
+    "test_drawingview_rework": [
+      7,
+      0,
+      0
+    ],
+    "test_drawingview_round2": [
+      7,
+      2,
+      0
+    ],
+    "test_drawingview_zones_and_blank": [
+      7,
+      0,
+      0
+    ],
+    "test_gallery_custom_targets": [
+      12,
+      0,
+      0
+    ],
+    "test_gallery_dark_and_hybrid_fixes": [
+      6,
+      0,
+      0
+    ],
+    "test_gallery_delivery": [
+      9,
+      0,
+      0
+    ],
+    "test_gallery_drawing_esc": [
+      3,
+      0,
+      0
+    ],
+    "test_gallery_material_chrome": [
+      5,
+      0,
+      0
+    ],
+    "test_gallery_navigation": [
+      11,
+      0,
+      0
+    ],
+    "test_gallery_official_targets": [
+      7,
+      0,
+      0
+    ],
+    "test_gallery_sidebar": [
+      22,
+      0,
+      0
+    ],
+    "test_gallery_theme_and_material_styles": [
+      7,
+      0,
+      0
+    ],
+    "test_gallery_window_material_ui_polish": [
+      3,
+      0,
+      0
+    ],
+    "test_m10_release": [
+      16,
+      0,
+      0
+    ],
+    "test_m10_scene": [
+      14,
+      0,
+      0
+    ],
+    "test_m11_perf": [
+      33,
+      0,
+      0
+    ],
+    "test_m12_assets": [
+      9,
+      0,
+      0
+    ],
+    "test_m12_core": [
+      14,
+      0,
+      0
+    ],
+    "test_m12_public_api": [
+      8,
+      0,
+      0
+    ],
+    "test_m12_stability": [
+      9,
+      0,
+      0
+    ],
+    "test_m12_widgets": [
+      14,
+      0,
+      0
+    ],
+    "test_m13_theme": [
+      19,
+      0,
+      0
+    ],
+    "test_m14_data": [
+      19,
+      0,
+      0
+    ],
+    "test_m14_dock": [
+      17,
+      0,
+      0
+    ],
+    "test_m15_pick": [
+      9,
+      0,
+      0
+    ],
+    "test_m15_project": [
+      10,
+      0,
+      0
+    ],
+    "test_m15_render_ext": [
+      4,
+      0,
+      0
+    ],
+    "test_m15_stream": [
+      17,
+      0,
+      0
+    ],
+    "test_m16_ai": [
+      17,
+      0,
+      0
+    ],
+    "test_m16_webengine": [
+      3,
+      0,
+      0
+    ],
+    "test_m17_dev": [
+      16,
+      0,
+      0
+    ],
+    "test_m18_destroyed_signal_safety": [
+      6,
+      0,
+      0
+    ],
+    "test_m19_gallery_cache": [
+      8,
+      0,
+      0
+    ],
+    "test_m19_lazy_imports": [
+      7,
+      0,
+      0
+    ],
+    "test_m19_menu_batch": [
+      8,
+      0,
+      0
+    ],
+    "test_m1_stability": [
+      17,
+      0,
+      0
+    ],
+    "test_m20_combos_tabs": [
+      12,
+      0,
+      0
+    ],
+    "test_m20_feedback": [
+      7,
+      0,
+      0
+    ],
+    "test_m20_inputs": [
+      11,
+      0,
+      0
+    ],
+    "test_m20_media": [
+      9,
+      0,
+      0
+    ],
+    "test_m20_p1_matrix": [
+      3,
+      0,
+      0
+    ],
+    "test_m2_design_tokens": [
+      9,
+      0,
+      0
+    ],
+    "test_m3_status_input": [
+      16,
+      0,
+      0
+    ],
+    "test_m4_data_form": [
+      18,
+      0,
+      0
+    ],
+    "test_m5_professional_layout": [
+      20,
+      0,
+      0
+    ],
+    "test_m6_command_system": [
+      13,
+      0,
+      0
+    ],
+    "test_m7_engineering_visualization": [
+      17,
+      1,
+      0
+    ],
+    "test_m8_ai_assistant": [
+      14,
+      0,
+      0
+    ],
+    "test_m9_doc_gaps": [
+      15,
+      0,
+      0
+    ],
+    "test_material_controller": [
+      9,
+      0,
+      0
+    ],
+    "test_material_surface": [
+      11,
+      0,
+      0
+    ],
+    "test_native_frame_theme": [
+      8,
+      0,
+      0
+    ],
+    "test_p1_popup_material": [
+      10,
+      0,
+      0
+    ],
+    "test_p2_data_and_pro_material": [
+      7,
+      0,
+      0
+    ],
+    "test_window_material_acceptance": [
+      7,
+      0,
+      0
+    ],
+    "test_workbench_color_opacity": [
+      4,
+      0,
+      0
+    ],
+    "test_workbench_handles": [
+      2,
+      0,
+      0
+    ],
+    "test_workbench_layout_and_fit": [
+      3,
+      0,
+      0
+    ],
+    "test_workbench_svg_export": [
+      4,
+      0,
+      0
+    ]
+  }
+}
