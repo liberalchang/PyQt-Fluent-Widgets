@@ -1,7 +1,7 @@
 # coding: utf-8
 import weakref
 from contextlib import contextmanager
-from typing import List, Callable, Optional
+from typing import Any, List, Callable, Optional, Tuple
 from datetime import datetime
 
 from PySide6.QtCore import (
@@ -771,7 +771,7 @@ class TableBase:
 class TableWidget(TableBase, QTableWidget):
     """Table widget"""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         updateDynamicStyle(self)
 
@@ -802,7 +802,7 @@ class SortableHeaderView(QHeaderView):
 
     sortRequested = Signal(int, object)  # 列索引，排序顺序（可能为None）
 
-    def __init__(self, orientation=Qt.Horizontal, parent=None):
+    def __init__(self, orientation: Qt.Orientation = Qt.Horizontal, parent: Optional[QWidget] = None) -> None:
         super().__init__(orientation, parent)
         self._sort_column = -1
         self._sort_order = Qt.AscendingOrder
@@ -1014,7 +1014,7 @@ class SortableTableMixin:
 class SortableTableWidget(SortableTableMixin, TableWidget):
     """可排序的表格控件"""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         self._next_row_id = 0
         self._row_ids: List[int] = []
         self._original_row_ids: List[int] = []
@@ -1470,7 +1470,7 @@ class SortableTableWidget(SortableTableMixin, TableWidget):
 class TableView(TableBase, QTableView):
     """Table view"""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         updateDynamicStyle(self)
 
@@ -1488,7 +1488,7 @@ class TableView(TableBase, QTableView):
 class SortableTableView(SortableTableMixin, TableView):
     """可排序的表格视图"""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._update_header_tri_state()
 
@@ -1553,7 +1553,7 @@ class SortableTableView(SortableTableMixin, TableView):
 
 
 # 文件管理专用的排序函数
-def get_file_sort_key(file_info: dict, column: int):
+def get_file_sort_key(file_info: dict, column: int) -> Tuple[int, Any]:
     """文件管理排序键函数"""
     name = file_info.get("name", "")
     is_dir = file_info.get("is_dir", False)
@@ -1575,7 +1575,7 @@ def get_file_sort_key(file_info: dict, column: int):
         return (dir_priority, str(value).lower())
 
 
-def create_file_sort_adapter(column: int):
+def create_file_sort_adapter(column: int) -> Callable[[dict], Tuple[int, Any]]:
     """创建文件排序函数适配器"""
 
     def adapter(file_info: dict):
@@ -1585,7 +1585,7 @@ def create_file_sort_adapter(column: int):
 
 
 # 为现有类添加排序功能的便捷函数
-def make_table_sortable(table, sort_key_func: Callable = None):
+def make_table_sortable(table: Any, sort_key_func: Optional[Callable] = None) -> Any:
     """使现有表格支持排序"""
     if isinstance(table, TableWidget):
         # 创建新的可排序表格并复制数据

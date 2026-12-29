@@ -1,5 +1,8 @@
 # coding:utf-8
+from typing import Optional
+
 from PySide6.QtCore import Signal, QTime, Property
+from PySide6.QtWidgets import QWidget
 
 from .picker_base import PickerBase, PickerColumnFormatter, DigitFormatter
 
@@ -9,7 +12,7 @@ class TimePickerBase(PickerBase):
 
     timeChanged = Signal(QTime)
 
-    def __init__(self, parent=None, showSeconds=False):
+    def __init__(self, parent: Optional[QWidget] = None, showSeconds: bool = False) -> None:
         super().__init__(parent=parent)
         self._isSecondVisible = showSeconds
         self._time = QTime()
@@ -72,7 +75,7 @@ class AMPMFormatter(PickerColumnFormatter):
 class TimePicker(TimePickerBase):
     """ 24 hours time picker """
 
-    def __init__(self, parent=None, showSeconds=False):
+    def __init__(self, parent: Optional[QWidget] = None, showSeconds: bool = False) -> None:
         super().__init__(parent, showSeconds)
         # add hour column
         w = 80 if showSeconds else 120
@@ -141,7 +144,7 @@ class TimePicker(TimePickerBase):
 class AMTimePicker(TimePickerBase):
     """ AM/PM time picker """
 
-    def __init__(self, parent=None, showSeconds=False):
+    def __init__(self, parent: Optional[QWidget] = None, showSeconds: bool = False) -> None:
         super().__init__(parent, showSeconds)
         self.AM = self.tr('AM')
         self.PM = self.tr('PM')

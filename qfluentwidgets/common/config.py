@@ -3,10 +3,10 @@ import json
 from copy import deepcopy
 from enum import Enum
 from pathlib import Path
-from typing import List
+from typing import Any, Iterable, List, Optional, Type, Union
 
 import darkdetect
-from PySide6.QtCore import QObject, Signal, qVersion
+from PySide6.QtCore import QObject, Qt, Signal, qVersion
 from PySide6.QtGui import QColor
 
 from .exception_handler import exceptionHandler
@@ -76,7 +76,7 @@ class ConfigValidator:
 class RangeValidator(ConfigValidator):
     """ Range validator """
 
-    def __init__(self, min, max):
+    def __init__(self, min: Any, max: Any) -> None:
         self.min = min
         self.max = max
         self.range = (min, max)
@@ -91,7 +91,7 @@ class RangeValidator(ConfigValidator):
 class OptionsValidator(ConfigValidator):
     """ Options validator """
 
-    def __init__(self, options):
+    def __init__(self, options: Union[Iterable[Any], Enum]) -> None:
         if not options:
             raise ValueError("The `options` can't be empty.")
 
@@ -110,7 +110,7 @@ class OptionsValidator(ConfigValidator):
 class BoolValidator(OptionsValidator):
     """ Boolean validator """
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__([True, False])
 
 
@@ -145,7 +145,7 @@ class FolderListValidator(ConfigValidator):
 class ColorValidator(ConfigValidator):
     """ RGB color validator """
 
-    def __init__(self, default):
+    def __init__(self, default: Union[QColor, Qt.GlobalColor, str]) -> None:
         self.default = QColor(default)
 
     def validate(self, color):
@@ -173,7 +173,7 @@ class ConfigSerializer:
 class EnumSerializer(ConfigSerializer):
     """ enumeration class serializer """
 
-    def __init__(self, enumClass):
+    def __init__(self, enumClass: Type[Enum]) -> None:
         self.enumClass = enumClass
 
     def serialize(self, value):
@@ -215,7 +215,15 @@ class ConfigItem(QObject):
 
     valueChanged = Signal(object)
 
-    def __init__(self, group, name, default, validator=None, serializer=None, restart=False):
+    def __init__(
+        self,
+        group: str,
+        name: str,
+        default: Any,
+        validator: Optional[ConfigValidator] = None,
+        serializer: Optional[ConfigSerializer] = None,
+        restart: bool = False,
+    ) -> None:
         """
         Parameters
         ----------
@@ -301,7 +309,13 @@ class OptionsConfigItem(ConfigItem):
 class ColorConfigItem(ConfigItem):
     """ Color config item """
 
-    def __init__(self, group, name, default, restart=False):
+    def __init__(
+        self,
+        group: str,
+        name: str,
+        default: Union[QColor, Qt.GlobalColor, str],
+        restart: bool = False,
+    ) -> None:
         super().__init__(group, name, QColor(default), ColorValidator(default),
                          ColorSerializer(), restart)
 
@@ -328,7 +342,7 @@ class QConfig(QObject):
     windowMaterial = OptionsConfigItem(
         "QFluentWidgets", "WindowMaterial", "auto", OptionsValidator(_WINDOW_MATERIAL_OPTIONS), _MaterialModeSerializer(), restart=False)
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.file = Path("config/config.json")
         self._theme = Theme.LIGHT
@@ -542,14 +556,14 @@ qconfig = QConfig()
 #     print(ALERT.replace("📢", ""))
 
 
-def isDarkTheme():
+def isDarkTheme() -> bool:
     """ whether the theme is dark mode """
     return qconfig.theme == Theme.DARK
 
-def theme():
+def theme() -> Theme:
     """ get theme mode """
     return qconfig.theme
 
-def isDarkThemeMode(theme=Theme.AUTO):
+def isDarkThemeMode(theme: Theme = Theme.AUTO) -> bool:
     """ whether the theme is dark mode """
     return theme == Theme.DARK if theme != Theme.AUTO else isDarkTheme()

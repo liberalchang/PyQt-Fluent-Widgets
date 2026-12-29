@@ -116,7 +116,7 @@ from ._menu.state import (
 class DWMMenu(QMenu):
     """ A menu with DWM shadow """
 
-    def __init__(self, title="", parent=None):
+    def __init__(self, title: str = "", parent: Union[QWidget, None] = None) -> None:
         super().__init__(title, parent)
         self.windowEffect = WindowEffect(self)
         self.setWindowFlags(
@@ -278,7 +278,7 @@ class RoundMenu(QMenu):
 
     closedSignal = Signal()
 
-    def __init__(self, title="", parent=None):
+    def __init__(self, title: str = "", parent: Union[QWidget, None] = None) -> None:
         super().__init__(parent=parent)
         self.setTitle(title)
         self._icon = QIcon()
@@ -1185,7 +1185,7 @@ class TextEditMenu(EditMenu):
 class CheckableMenu(RoundMenu):
     """ Checkable menu """
 
-    def __init__(self, title="", parent=None, indicatorType=MenuIndicatorType.CHECK):
+    def __init__(self, title: str = "", parent: Union[QWidget, None] = None, indicatorType: MenuIndicatorType = MenuIndicatorType.CHECK) -> None:
         super().__init__(title, parent)
         self.indicatorType = indicatorType
         self.view.setItemDelegate(createCheckableMenuItemDelegate(indicatorType))

@@ -1,5 +1,5 @@
 # coding: utf-8
-from typing import List, Union
+from typing import List, Optional, Union
 from PySide6.QtCore import QSize, Qt, QRectF, Signal, QPoint, QTimer, QEvent, QAbstractItemModel, Property, QModelIndex
 from PySide6.QtGui import QPainter, QPainterPath, QIcon, QColor, QAction, QPen
 from PySide6.QtWidgets import (QHBoxLayout, QLineEdit, QToolButton, QTextEdit,
@@ -29,7 +29,7 @@ from .scroll_bar import SmoothScrollDelegate
 class LineEditButton(QToolButton):
     """ Line edit button """
 
-    def __init__(self, icon: Union[str, QIcon, FluentIconBase], parent=None):
+    def __init__(self, icon: Union[str, QIcon, FluentIconBase], parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._icon = icon
         self._action = None
@@ -95,7 +95,7 @@ class LineEditButton(QToolButton):
 class LineEdit(QLineEdit):
     """ Line edit """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._isClearButtonEnabled = False
         self._completer = None  # type: QCompleter
@@ -432,7 +432,7 @@ class SearchLineEdit(LineEdit):
     searchSignal = Signal(str)
     clearSignal = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.searchButton = LineEditButton(FIF.SEARCH, self)
 
@@ -493,7 +493,7 @@ class EditLayer(QWidget):
 class TextEdit(QTextEdit):
     """ Text edit """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.layer = EditLayer(self)
         self.scrollDelegate = SmoothScrollDelegate(self)
@@ -509,7 +509,7 @@ class TextEdit(QTextEdit):
 class PlainTextEdit(QPlainTextEdit):
     """ Plain text edit """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.layer = EditLayer(self)
         self.scrollDelegate = SmoothScrollDelegate(self)
@@ -525,7 +525,7 @@ class PlainTextEdit(QPlainTextEdit):
 class TextBrowser(QTextBrowser):
     """ Text browser """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.layer = EditLayer(self)
         self.scrollDelegate = SmoothScrollDelegate(self)
@@ -541,7 +541,7 @@ class TextBrowser(QTextBrowser):
 class PasswordLineEdit(LineEdit):
     """ Password line edit """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.viewButton = LineEditButton(FIF.VIEW, self)
 

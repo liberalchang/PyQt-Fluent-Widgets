@@ -1,9 +1,9 @@
 # coding:utf-8
-from typing import List, Union
+from typing import List, Optional, Union
 
 from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, Property, QRectF, QPropertyAnimation, QSizeF
 from PySide6.QtGui import QPixmap, QPainter, QColor, QImage, QWheelEvent, QPainterPath, QImageReader
-from PySide6.QtWidgets import QStyleOptionViewItem, QListWidget, QStyledItemDelegate, QListWidgetItem
+from PySide6.QtWidgets import QStyleOptionViewItem, QListWidget, QStyledItemDelegate, QListWidgetItem, QWidget
 
 from ...common.overload import singledispatchmethod
 from ...common.style_sheet import isDarkTheme, FluentStyleSheet
@@ -75,7 +75,7 @@ class ScrollButton(ToolButton):
 class FlipImageDelegate(QStyledItemDelegate):
     """ Flip view image delegate """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.borderRadius = 0
 
@@ -143,13 +143,13 @@ class FlipView(QListWidget):
     currentIndexChanged = Signal(int)
 
     @singledispatchmethod
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.orientation = Qt.Horizontal
         self._postInit()
 
     @__init__.register
-    def _(self, orientation: Qt.Orientation, parent=None):
+    def _(self, orientation: Qt.Orientation, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.orientation = orientation
         self._postInit()
@@ -419,12 +419,12 @@ class FlipView(QListWidget):
 class HorizontalFlipView(FlipView):
     """ Horizontal flip view """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(Qt.Horizontal, parent)
 
 
 class VerticalFlipView(FlipView):
     """ Vertical flip view """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(Qt.Vertical, parent)

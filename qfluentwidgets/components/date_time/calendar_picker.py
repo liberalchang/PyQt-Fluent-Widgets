@@ -1,9 +1,9 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import Qt, Signal, QRectF, QDate, QPoint, Property
 from PySide6.QtGui import QPainter
-from PySide6.QtWidgets import QPushButton, QApplication
+from PySide6.QtWidgets import QPushButton, QApplication, QWidget
 
 from ...common.style_sheet import FluentStyleSheet
 from ...common.icon import FluentIcon as FIF
@@ -17,7 +17,7 @@ class CalendarPicker(QPushButton):
 
     dateChanged = Signal(QDate)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._date = QDate()
         self._dateFormat = Qt.DateFormat.ISODate
@@ -100,7 +100,7 @@ class CalendarPicker(QPushButton):
 class FastCalendarPicker(CalendarPicker):
     """ Pro calendar picker """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.flyoutAnimationType = FlyoutAnimationType.DROP_DOWN
 

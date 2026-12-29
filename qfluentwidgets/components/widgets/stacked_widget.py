@@ -1,5 +1,7 @@
 # coding:utf-8
 
+from typing import Optional
+
 from PySide6.QtCore import (QAbstractAnimation, QEasingCurve, QPoint, QPropertyAnimation,
                           Signal, QParallelAnimationGroup, Qt, QSequentialAnimationGroup, QRect)
 from PySide6.QtGui import QPixmap
@@ -11,7 +13,7 @@ from ...common.animation import FluentAnimation
 class OpacityAniStackedWidget(QStackedWidget):
     """ Stacked widget with fade in and fade out animation """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.setAutoFillBackground(False)
         self.__nextIndex = 0
@@ -72,7 +74,7 @@ class PopUpAniStackedWidget(QStackedWidget):
     aniFinished = Signal()
     aniStart = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setAutoFillBackground(False)
         self.aniInfos = []  # type: List[PopUpAniInfo]
@@ -271,7 +273,7 @@ class TransitionStackedWidget(QStackedWidget):
     aniFinished = Signal()
     aniStart = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._aniGroup = QParallelAnimationGroup(self)
         self._currentSnapshot = self._createSnapshotLabel()
@@ -399,7 +401,7 @@ class TransitionStackedWidget(QStackedWidget):
 
 class EntranceTransitionStackedWidget(TransitionStackedWidget):
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.outDuration = 150
         self.offset = 140
@@ -467,7 +469,7 @@ class EntranceTransitionStackedWidget(TransitionStackedWidget):
 
 class DrillInTransitionStackedWidget(TransitionStackedWidget):
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.currentScaleOutAni = QPropertyAnimation(self._currentSnapshot, b'geometry', self)
         self.currentFadeOutAni = QPropertyAnimation(self._currentSnapshot.graphicsEffect(), b'opacity', self)

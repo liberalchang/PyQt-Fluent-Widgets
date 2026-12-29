@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 from PySide6.QtCore import Qt, Signal, Property, QPropertyAnimation, QPoint, QSize, QEvent
 from PySide6.QtGui import QPainter, QColor, QPainterPath, QFont, QIcon, QPen
 from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QHBoxLayout, QLabel
@@ -30,7 +30,7 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
 
     clicked = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._isClickEnabled = False
         self._borderRadius = 5
@@ -148,7 +148,7 @@ class CardWidget(BackgroundAnimationWidget, QFrame):
 class SimpleCardWidget(CardWidget):
     """ Simple card widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
 
     def _normalBackgroundColor(self):
@@ -181,7 +181,7 @@ class SimpleCardWidget(CardWidget):
 class ElevatedCardWidget(SimpleCardWidget):
     """ Card widget with shadow effect """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.shadowAni = DropShadowAnimation(self, hoverColor=QColor(0, 0, 0, 20))
         self.shadowAni.setOffset(0, 5)
@@ -254,7 +254,7 @@ class HeaderCardWidget(SimpleCardWidget):
     """ Header card widget """
 
     @singledispatchmethod
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.headerView = QWidget(self)
         self.headerLabel = QLabel(self)
@@ -286,7 +286,7 @@ class HeaderCardWidget(SimpleCardWidget):
         self._postInit()
 
     @__init__.register
-    def _(self, title: str, parent=None):
+    def _(self, title: str, parent: Optional[QWidget] = None) -> None:
         self.__init__(parent)
         self.setTitle(title)
 
@@ -305,7 +305,7 @@ class HeaderCardWidget(SimpleCardWidget):
 
 class CardGroupWidget(QWidget):
 
-    def __init__(self, icon: Union[str, FluentIconBase, QIcon], title: str, content: str, parent=None):
+    def __init__(self, icon: Union[str, FluentIconBase, QIcon], title: str, content: str, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.vBoxLayout = QVBoxLayout(self)
         self.hBoxLayout = QHBoxLayout()

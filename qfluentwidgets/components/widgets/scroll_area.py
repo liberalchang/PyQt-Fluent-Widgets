@@ -1,4 +1,6 @@
 # coding:utf-8
+from typing import Optional
+
 from PySide6.QtCore import QEasingCurve, Qt
 from PySide6.QtGui import QPalette, QWheelEvent
 from PySide6.QtWidgets import QFrame, QScrollArea, QWidget
@@ -46,7 +48,7 @@ def _apply_transparent_scroll_area(scroll: QScrollArea) -> None:
 class ScrollArea(QScrollArea):
     """ Smooth scroll area """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._isTransparent = False
         self.scrollDelagate = SmoothScrollDelegate(self)
@@ -83,7 +85,7 @@ class ScrollArea(QScrollArea):
 class SingleDirectionScrollArea(QScrollArea):
     """ Single direction scroll area"""
 
-    def __init__(self, parent=None, orient=Qt.Vertical):
+    def __init__(self, parent: Optional[QWidget] = None, orient: Qt.Orientation = Qt.Vertical) -> None:
         """
         Parameters
         ----------
@@ -147,7 +149,7 @@ class SingleDirectionScrollArea(QScrollArea):
 class SmoothScrollArea(QScrollArea):
     """ Smooth scroll area """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._isTransparent = False
         self.delegate = SmoothScrollDelegate(self, True)
