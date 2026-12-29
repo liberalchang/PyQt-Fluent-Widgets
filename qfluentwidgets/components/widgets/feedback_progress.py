@@ -30,13 +30,21 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ...common.config import Theme
+from ...common.design_tokens import SemanticColor, designMetric, semanticColor
 from ...common.font import getFont, setFont
 from ...common.icon import FluentIconBase
 from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    is_high_contrast,
     paint_focus_ring,
     subscribe_material_surface,
+    surface_spec,
 )
 from ...common.style_sheet import isDarkTheme, themeColor
+from ...common.theme_a11y import composite_color, contrast_ratio
 from ..dialog_box.message_box_base import MessageBoxBase
 from .button import PushButton
 from .progress_ring import IndeterminateProgressRing
@@ -48,6 +56,54 @@ def _clamp(value: float, low: float, high: float) -> float:
 
 def _resolveColor(custom: QColor, fallback: QColor) -> QColor:
     return custom if custom.isValid() else fallback
+
+
+def _themeEnum() -> Theme:
+    return Theme.DARK if isDarkTheme() else Theme.LIGHT
+
+
+def _semanticAccent(widget: QWidget, customLight: QColor, customDark: QColor) -> QColor:
+    custom = customDark if isDarkTheme() else customLight
+    if custom.isValid():
+        return QColor(custom)
+    return surface_spec(widget, SurfaceRole.CONTENT, SurfaceState.NORMAL).accent
+
+
+def _semanticError(widget: QWidget) -> QColor:
+    return semanticColor(SemanticColor.ERROR, _themeEnum(), widget)
+
+
+def _semanticWarning(widget: QWidget) -> QColor:
+    return semanticColor(SemanticColor.WARNING, _themeEnum(), widget)
+
+
+def _bestForeground(bg: QColor, preferred: Optional[QColor] = None,
+                    minRatio: float = 4.5, fallback: Optional[QColor] = None) -> QColor:
+    """Choose an opaque foreground color with highest contrast against ``bg``."""
+    base_fb = fallback or (QColor("#202020") if isDarkTheme() else QColor("#ffffff"))
+    base = bg if bg.alpha() == 255 else composite_color(bg, base_fb)
+    if preferred is not None and preferred.isValid() and contrast_ratio(preferred, base) >= minRatio:
+        return QColor(preferred)
+    black = QColor(0, 0, 0)
+    white = QColor(255, 255, 255)
+    return black if contrast_ratio(black, base) >= contrast_ratio(white, base) else white
+
+
+def _isZhLocale(widget: Optional[QWidget] = None) -> bool:
+    try:
+        loc_name = (widget.locale().name() if widget is not None else QLocale().name()).lower()
+    except Exception:
+        loc_name = ""
+    if not loc_name or loc_name == "c":
+        try:
+            loc_name = QLocale.system().name().lower()
+        except Exception:
+            loc_name = "en_us"
+    return loc_name.startswith("zh")
+
+
+def _locText(widget: Optional[QWidget], zh: str, en: str) -> str:
+    return zh if _isZhLocale(widget) else en
 
 
 class ProgressPushButton(PushButton):
@@ -100,6 +156,35 @@ class ProgressPushButton(PushButton):
         self._valueAni.setEasingCurve(QEasingCurve.OutCubic)
         self.setMinimumHeight(34)
         self.destroyed.connect(self._cleanupAni)
+        subscribe_material_surface(self, self._onSurfaceChanged)
+        self._applyDensity()
+        self._updateA11y()
+
+    def _onSurfaceChanged(self):
+        self._applyDensity()
+        self.update()
+
+    def _applyDensity(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        min_h = 28 if ctrl_h <= 28 else (40 if ctrl_h >= 40 else 34)
+        self.setMinimumHeight(min_h)
+        self.updateGeometry()
+
+    def _updateA11y(self):
+        span = self._maximum - self._minimum
+        pct = int(round(self.progress() * 100)) if span > 0 else 0
+        if self._isError:
+            state = _locText(self, "出错", "Error")
+        elif self._isPaused:
+            state = _locText(self, "已暂停", "Paused")
+        else:
+            state = _locText(self, "进度", "Progress")
+        self.setAccessibleDescription(f"{state}: {pct}%" if span > 0 else state)
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "_isPaused"):
+            self._updateA11y()
 
     def _cleanupAni(self, _obj=None):
         if self._valueAni is not None:
@@ -149,6 +234,7 @@ class ProgressPushButton(PushButton):
             self._animatedValue = float(clamped)
 
         self.update()
+        self._updateA11y()
         if changed:
             self.valueChanged.emit(clamped)
             self.progressChanged.emit(self.progress())
@@ -218,17 +304,20 @@ class ProgressPushButton(PushButton):
     def pause(self):
         """Enter paused visual state."""
         self._isPaused = True
+        self._updateA11y()
         self.update()
 
     def resume(self):
         """Clear paused and error visual states."""
         self._isPaused = False
         self._isError = False
+        self._updateA11y()
         self.update()
 
     def setPaused(self, paused: bool):
         """Set paused visual state."""
         self._isPaused = bool(paused)
+        self._updateA11y()
         self.update()
 
     def isPaused(self) -> bool:
@@ -238,6 +327,7 @@ class ProgressPushButton(PushButton):
     def error(self):
         """Enter error visual state."""
         self._isError = True
+        self._updateA11y()
         self.update()
 
     def setError(self, isError: bool):
@@ -245,6 +335,7 @@ class ProgressPushButton(PushButton):
         self._isError = bool(isError)
         if not self._isError:
             self._isPaused = False
+        self._updateA11y()
         self.update()
 
     def isError(self) -> bool:
@@ -254,11 +345,10 @@ class ProgressPushButton(PushButton):
     def barColor(self) -> QColor:
         """Return the effective progress bar color for the current theme and state."""
         if self._isError:
-            return QColor(255, 153, 164) if isDarkTheme() else QColor(196, 43, 28)
+            return _semanticError(self)
         if self._isPaused:
-            return QColor(252, 225, 0) if isDarkTheme() else QColor(157, 93, 0)
-        custom = self._darkBarColor if isDarkTheme() else self._lightBarColor
-        return _resolveColor(custom, themeColor())
+            return _semanticWarning(self)
+        return _semanticAccent(self, self._lightBarColor, self._darkBarColor)
 
     def reset(self):
         """Reset value to minimum and clear paused/error states."""
@@ -292,24 +382,39 @@ class ProgressPushButton(PushButton):
         painter.setRenderHints(QPainter.Antialiasing)
 
         rect = QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0)
+        hc = is_high_contrast(self)
+        radius = float(designMetric("controlRadius", self, 4))
+        if int(designMetric("controlHeight", self, 32)) == 32 and radius == 4.0:
+            radius = 5.0
+        state_spec = control_state_spec(
+            self,
+            SurfaceRole.INPUT,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=self.hasFocus(),
+            disabled=not self.isEnabled(),
+            error=self._isError,
+        )
+        fill_overlay = QColor()
         if ratio > 0.0:
             painter.save()
             if not self.isEnabled():
                 painter.setOpacity(0.4)
 
             clipPath = QPainterPath()
-            clipPath.addRoundedRect(rect, 5.0, 5.0)
+            clipPath.addRoundedRect(rect, radius, radius)
             painter.setClipPath(clipPath)
 
             color = QColor(self.barColor())
             if self._barStyle == "bottom":
-                barH = 3.0
+                barH = 4.0 if hc else 3.0
                 barRect = QRectF(rect.left(), rect.bottom() - barH, rect.width() * ratio, barH)
                 painter.setPen(Qt.NoPen)
                 painter.setBrush(color)
                 painter.drawRect(barRect)
             else:
-                color.setAlpha(72 if isDarkTheme() else 56)
+                color.setAlpha(64 if hc else (72 if isDarkTheme() else 56))
+                fill_overlay = QColor(color)
                 fillRect = QRectF(rect.left(), rect.top(), rect.width() * ratio, rect.height())
                 painter.setPen(Qt.NoPen)
                 painter.setBrush(color)
@@ -318,15 +423,20 @@ class ProgressPushButton(PushButton):
                 # Thin crisp bottom indicator for exact progress visibility
                 edge = QColor(self.barColor())
                 painter.setBrush(edge)
-                painter.drawRect(QRectF(rect.left(), rect.bottom() - 2.5, rect.width() * ratio, 2.5))
+                edgeH = 3.5 if hc else 2.5
+                painter.drawRect(QRectF(rect.left(), rect.bottom() - edgeH, rect.width() * ratio, edgeH))
             painter.restore()
 
         if self._showProgressText and span > 0:
             ptxt = self._progressText()
             if ptxt:
                 painter.save()
-                painter.setFont(getFont(12, QFont.DemiBold))
-                fg = QColor(255, 255, 255, 215) if isDarkTheme() else QColor(0, 0, 0, 200)
+                font_sz = max(11, int(designMetric("inputFontSize", self, 13)) - 1)
+                painter.setFont(getFont(font_sz, QFont.DemiBold))
+                bg_for_text = state_spec.background
+                if fill_overlay.isValid() and ratio > 0.8:
+                    bg_for_text = composite_color(fill_overlay, state_spec.background)
+                fg = _bestForeground(bg_for_text, preferred=state_spec.foreground, minRatio=4.5)
                 if not self.isEnabled():
                     fg.setAlpha(95)
                 painter.setPen(fg)
@@ -335,7 +445,7 @@ class ProgressPushButton(PushButton):
                 painter.restore()
 
         if self.hasFocus():
-            paint_focus_ring(painter, self, 5.0)
+            paint_focus_ring(painter, self, radius)
 
 
 class IndeterminateProgressPushButton(PushButton):
@@ -366,6 +476,7 @@ class IndeterminateProgressPushButton(PushButton):
         self._loadingText = loadingText
         self._disableWhileLoading = bool(disableWhileLoading)
         self._spinnerSize = 14
+        self._customSpinnerSize = False
         self._strokeWidth = 2.0
         self._spinAngle = 0.0
         self._lightSpinnerColor = QColor()
@@ -382,6 +493,33 @@ class IndeterminateProgressPushButton(PushButton):
         self._spinAni.setLoopCount(-1)
         self.setMinimumHeight(34)
         self.destroyed.connect(self._cleanupAni)
+        subscribe_material_surface(self, self._onSurfaceChanged)
+        self._applyDensity()
+
+    def _onSurfaceChanged(self):
+        self._applyDensity()
+        self.update()
+
+    def _applyDensity(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        min_h = 28 if ctrl_h <= 28 else (40 if ctrl_h >= 40 else 34)
+        self.setMinimumHeight(min_h)
+        if not self._customSpinnerSize:
+            self._spinnerSize = 12 if ctrl_h <= 28 else (16 if ctrl_h >= 40 else 14)
+        self.updateGeometry()
+
+    def _updateA11y(self):
+        if self._loading:
+            self.setAccessibleDescription(_locText(self, "正在加载", "Loading"))
+        else:
+            self.setAccessibleDescription("")
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() == QEvent.EnabledChange and hasattr(self, "_spinAni"):
+            self._syncSpinner()
+        elif e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "_loading"):
+            self._updateA11y()
 
     def _cleanupAni(self, _obj=None):
         if self._spinAni is not None:
@@ -437,6 +575,7 @@ class IndeterminateProgressPushButton(PushButton):
             super().setText(self._idleText)
             self.unsetCursor()
             self._stopSpinner()
+        self._updateA11y()
         self.update()
         self.loadingChanged.emit(loading)
 
@@ -458,6 +597,7 @@ class IndeterminateProgressPushButton(PushButton):
 
     def setSpinnerSize(self, size: int):
         """Set logical spinner diameter in pixels."""
+        self._customSpinnerSize = True
         self._spinnerSize = max(8, int(size))
         self.update()
 
@@ -474,8 +614,7 @@ class IndeterminateProgressPushButton(PushButton):
 
     def spinnerColor(self) -> QColor:
         """Return effective spinner color."""
-        custom = self._darkSpinnerColor if isDarkTheme() else self._lightSpinnerColor
-        return _resolveColor(custom, themeColor())
+        return _semanticAccent(self, self._lightSpinnerColor, self._darkSpinnerColor)
 
     def _syncSpinner(self):
         if self._spinAni is None:
@@ -502,11 +641,6 @@ class IndeterminateProgressPushButton(PushButton):
             return
         super().mouseReleaseEvent(e)
 
-    def changeEvent(self, e):
-        super().changeEvent(e)
-        if e.type() == QEvent.EnabledChange and hasattr(self, "_spinAni"):
-            self._syncSpinner()
-
     def showEvent(self, e):
         super().showEvent(e)
         self._syncSpinner()
@@ -517,9 +651,10 @@ class IndeterminateProgressPushButton(PushButton):
 
     def sizeHint(self) -> QSize:
         hint = super().sizeHint()
+        min_h = max(28, self.minimumHeight())
         if self._loading and self.text():
-            return QSize(hint.width() + self._spinnerSize + 10, max(34, hint.height()))
-        return QSize(max(hint.width(), 34), max(34, hint.height()))
+            return QSize(hint.width() + self._spinnerSize + 10, max(min_h, hint.height()))
+        return QSize(max(hint.width(), min_h), max(min_h, hint.height()))
 
     def _drawIcon(self, icon, painter, rect, state=QIcon.Off):
         if self._loading:
@@ -547,7 +682,12 @@ class IndeterminateProgressPushButton(PushButton):
         sy = (self.height() - d) / 2.0
         arcRect = QRectF(sx, sy, d, d)
 
-        track = QColor(255, 255, 255, 48) if isDarkTheme() else QColor(0, 0, 0, 32)
+        hc = is_high_contrast(self)
+        track = (
+            surface_spec(self, SurfaceRole.INPUT, SurfaceState.NORMAL).border
+            if hc
+            else (QColor(255, 255, 255, 48) if isDarkTheme() else QColor(0, 0, 0, 32))
+        )
         painter.setPen(QPen(track, self._strokeWidth, Qt.SolidLine, Qt.RoundCap))
         painter.drawEllipse(arcRect)
 
@@ -557,7 +697,10 @@ class IndeterminateProgressPushButton(PushButton):
         painter.drawArc(arcRect, startDeg, -110 * 16)
 
         if self.hasFocus():
-            paint_focus_ring(painter, self, 5.0)
+            radius = float(designMetric("controlRadius", self, 4))
+            if int(designMetric("controlHeight", self, 32)) == 32 and radius == 4.0:
+                radius = 5.0
+            paint_focus_ring(painter, self, radius)
 
 
 class FilledProgressBar(QProgressBar):
@@ -596,6 +739,7 @@ class FilledProgressBar(QProgressBar):
         setFont(self, 11, QFont.DemiBold)
         self.valueChanged.connect(self._onValueChanged)
         self.setValue(0)
+        subscribe_material_surface(self, self.update)
         self.destroyed.connect(self._cleanupAni)
 
     def _cleanupAni(self, _obj=None):
@@ -698,11 +842,10 @@ class FilledProgressBar(QProgressBar):
     def barColor(self) -> QColor:
         """Return effective fill color for the current theme and state."""
         if self._isError:
-            return QColor(255, 153, 164) if isDarkTheme() else QColor(196, 43, 28)
+            return _semanticError(self)
         if self._isPaused:
-            return QColor(252, 225, 0) if isDarkTheme() else QColor(157, 93, 0)
-        custom = self._darkBarColor if isDarkTheme() else self._lightBarColor
-        return _resolveColor(custom, themeColor())
+            return _semanticWarning(self)
+        return _semanticAccent(self, self._lightBarColor, self._darkBarColor)
 
     def valText(self) -> str:
         """Return formatted progress string."""
@@ -733,10 +876,15 @@ class FilledProgressBar(QProgressBar):
 
         r = self.borderRadius()
         rect = QRectF(self.rect())
+        hc = is_high_contrast(self)
+        spec = surface_spec(self, SurfaceRole.CONTENT, SurfaceState.ERROR if self._isError else SurfaceState.NORMAL)
 
         # Track
-        bc = self.darkBackgroundColor if isDarkTheme() else self.lightBackgroundColor
-        painter.setPen(Qt.NoPen)
+        bc = spec.background if hc else (self.darkBackgroundColor if isDarkTheme() else self.lightBackgroundColor)
+        if hc:
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+        else:
+            painter.setPen(Qt.NoPen)
         painter.setBrush(bc)
         painter.drawRoundedRect(rect, r, r)
 
@@ -745,25 +893,44 @@ class FilledProgressBar(QProgressBar):
         if span > 0:
             ratio = _clamp((self._val - self.minimum()) / span, 0.0, 1.0)
             fillW = rect.width() * ratio
+            fillColor = self.barColor()
             if fillW > 0:
                 clip = QPainterPath()
                 clip.addRoundedRect(rect, r, r)
                 painter.save()
                 painter.setClipPath(clip)
-                painter.setBrush(self.barColor())
-                painter.drawRoundedRect(QRectF(rect.left(), rect.top(), max(fillW, min(rect.height(), fillW)), rect.height()), r, r)
+                painter.setPen(Qt.NoPen)
+                painter.setBrush(fillColor)
+                painter.drawRoundedRect(
+                    QRectF(rect.left(), rect.top(), max(fillW, min(rect.height(), fillW)), rect.height()), r, r
+                )
                 painter.restore()
 
             if self.isTextVisible():
                 txt = self.valText()
                 if txt:
                     painter.setFont(self.font())
-                    if ratio > 0.55:
-                        fg = QColor(0, 0, 0) if self.barColor().lightness() > 155 else QColor(255, 255, 255)
+                    trackFg = _bestForeground(bc, preferred=spec.foreground, minRatio=4.5)
+                    fillFg = _bestForeground(fillColor, minRatio=4.5)
+                    if fillW <= 0:
+                        painter.setPen(trackFg)
+                        painter.drawText(rect, Qt.AlignCenter, txt)
+                    elif ratio >= 1.0:
+                        painter.setPen(fillFg)
+                        painter.drawText(rect, Qt.AlignCenter, txt)
                     else:
-                        fg = QColor(255, 255, 255) if isDarkTheme() else QColor(32, 32, 32)
-                    painter.setPen(fg)
-                    painter.drawText(rect, Qt.AlignCenter, txt)
+                        # Two-pass clip draw so centered label keeps high contrast at every ratio
+                        painter.save()
+                        painter.setClipRect(QRectF(rect.left() + fillW, rect.top(), rect.width() - fillW, rect.height()))
+                        painter.setPen(trackFg)
+                        painter.drawText(rect, Qt.AlignCenter, txt)
+                        painter.restore()
+
+                        painter.save()
+                        painter.setClipRect(QRectF(rect.left(), rect.top(), fillW, rect.height()))
+                        painter.setPen(fillFg)
+                        painter.drawText(rect, Qt.AlignCenter, txt)
+                        painter.restore()
 
         if self.hasFocus():
             paint_focus_ring(painter, self, r)
@@ -825,10 +992,54 @@ class StepProgressBar(QWidget):
             self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         else:
             self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
-        subscribe_material_surface(self, self.update)
+        subscribe_material_surface(self, self._onSurfaceChanged)
+        self._applyDensity()
 
         if steps:
             self.setSteps(steps)
+        else:
+            self._updateA11y()
+
+    def _onSurfaceChanged(self):
+        self._applyDensity()
+        self.update()
+
+    def _applyDensity(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        self._nodeRadius = 11 if ctrl_h <= 28 else (16 if ctrl_h >= 40 else 13)
+        self._titleFontSize = 11 if ctrl_h <= 28 else (13 if ctrl_h >= 40 else 12)
+        self._descFontSize = 11 if ctrl_h <= 28 else (12 if ctrl_h >= 40 else 11)
+        setFont(self, self._titleFontSize)
+        self.updateGeometry()
+
+    def _statusLabel(self, status: StepStatus) -> str:
+        if status == StepStatus.COMPLETED:
+            return _locText(self, "已完成", "completed")
+        if status == StepStatus.ACTIVE:
+            return _locText(self, "进行中", "active")
+        if status == StepStatus.ERROR:
+            return _locText(self, "出错", "error")
+        return _locText(self, "待处理", "pending")
+
+    def _updateA11y(self):
+        self.setAccessibleName(_locText(self, "步骤进度条", "Step progress bar"))
+        if not self._steps or self._currentStep < 0:
+            self.setAccessibleDescription(_locText(self, "暂无步骤", "No steps"))
+            return
+        cur = self._steps[self._currentStep]
+        st_label = self._statusLabel(self.stepStatus(self._currentStep))
+        self.setAccessibleDescription(
+            _locText(
+                self,
+                f"第 {self._currentStep + 1} / {len(self._steps)} 步：{cur.title}（{st_label}）",
+                f"Step {self._currentStep + 1} of {len(self._steps)}: {cur.title} ({st_label})",
+            )
+        )
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "_steps"):
+            self._updateA11y()
 
     @staticmethod
     def _coerceStep(item) -> StepItem:
@@ -860,6 +1071,7 @@ class StepProgressBar(QWidget):
         """Replace all steps and reset current index to 0 (or -1 if empty)."""
         self._steps = [self._coerceStep(s) for s in steps]
         self._currentStep = 0 if self._steps else -1
+        self._updateA11y()
         self.updateGeometry()
         self.update()
 
@@ -868,6 +1080,7 @@ class StepProgressBar(QWidget):
         self._steps.append(StepItem(str(title), str(description)))
         if self._currentStep < 0:
             self._currentStep = 0
+        self._updateA11y()
         self.updateGeometry()
         self.update()
         return len(self._steps) - 1
@@ -880,14 +1093,17 @@ class StepProgressBar(QWidget):
         """Set active step index, clamped to valid range."""
         if not self._steps:
             self._currentStep = -1
+            self._updateA11y()
             self.update()
             return
         idx = int(_clamp(index, 0, len(self._steps) - 1))
         if idx != self._currentStep:
             self._currentStep = idx
+            self._updateA11y()
             self.update()
             self.currentStepChanged.emit(idx)
         else:
+            self._updateA11y()
             self.update()
 
     def nextStep(self):
@@ -910,6 +1126,7 @@ class StepProgressBar(QWidget):
             self._steps[index].status = status
         else:
             self._steps[index].status = StepStatus(str(status).lower())
+        self._updateA11y()
         self.update()
 
     def stepStatus(self, index: int) -> StepStatus:
@@ -961,11 +1178,10 @@ class StepProgressBar(QWidget):
         self.update()
 
     def _accentColor(self) -> QColor:
-        custom = self._darkAccentColor if isDarkTheme() else self._lightAccentColor
-        return _resolveColor(custom, themeColor())
+        return _semanticAccent(self, self._lightAccentColor, self._darkAccentColor)
 
     def _errorColor(self) -> QColor:
-        return QColor(255, 153, 164) if isDarkTheme() else QColor(196, 43, 28)
+        return _semanticError(self)
 
     def _hasDescriptions(self) -> bool:
         return any(bool(s.description) for s in self._steps)
@@ -973,15 +1189,24 @@ class StepProgressBar(QWidget):
     def sizeHint(self) -> QSize:
         n = max(1, len(self._steps))
         hasDesc = self._hasDescriptions()
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        if ctrl_h <= 28:
+            h_desc, h_plain, step_w, v_desc, v_plain = 68, 48, 98, 56, 42
+        elif ctrl_h >= 40:
+            h_desc, h_plain, step_w, v_desc, v_plain = 88, 66, 128, 72, 56
+        else:
+            h_desc, h_plain, step_w, v_desc, v_plain = 76, 56, 110, 64, 48
         if self._orientation == Qt.Horizontal:
-            return QSize(n * 110, 76 if hasDesc else 56)
-        return QSize(220, n * (64 if hasDesc else 48))
+            return QSize(n * step_w, h_desc if hasDesc else h_plain)
+        return QSize(220, n * (v_desc if hasDesc else v_plain))
 
     def minimumSizeHint(self) -> QSize:
         hasDesc = self._hasDescriptions()
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        h_desc, h_plain = (62, 44) if ctrl_h <= 28 else ((80, 60) if ctrl_h >= 40 else (70, 52))
         if self._orientation == Qt.Horizontal:
-            return QSize(max(1, len(self._steps)) * 56, 70 if hasDesc else 52)
-        return QSize(120, max(1, len(self._steps)) * 44)
+            return QSize(max(1, len(self._steps)) * 56, h_desc if hasDesc else h_plain)
+        return QSize(120, max(1, len(self._steps)) * (38 if ctrl_h <= 28 else (50 if ctrl_h >= 40 else 44)))
 
     def _hitTest(self, pos: QPointF) -> int:
         r = self._nodeRadius + 6
@@ -1030,6 +1255,9 @@ class StepProgressBar(QWidget):
         elif e.key() == Qt.Key_End:
             self.setCurrentStep(len(self._steps) - 1)
             e.accept()
+        elif e.key() in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space) and self._clickable:
+            self.stepClicked.emit(self._currentStep)
+            e.accept()
         else:
             super().keyPressEvent(e)
 
@@ -1047,11 +1275,14 @@ class StepProgressBar(QWidget):
             return
 
         dark = isDarkTheme()
+        hc = is_high_contrast(self)
+        spec = surface_spec(self, SurfaceRole.CONTENT, SurfaceState.NORMAL)
         accent = self._accentColor()
         errorColor = self._errorColor()
-        trackColor = QColor(255, 255, 255, 45) if dark else QColor(0, 0, 0, 36)
-        textPrimary = QColor(255, 255, 255) if dark else QColor(28, 28, 28)
-        textSecondary = QColor(200, 200, 200) if dark else QColor(96, 96, 96)
+        on_accent = semanticColor(SemanticColor.TEXT_ON_ACCENT, _themeEnum(), self)
+        trackColor = spec.border if hc else (QColor(255, 255, 255, 45) if dark else QColor(0, 0, 0, 36))
+        textPrimary = spec.foreground
+        textSecondary = spec.secondaryForeground
         r = float(self._nodeRadius)
 
         if self._orientation == Qt.Horizontal:
@@ -1088,38 +1319,42 @@ class StepProgressBar(QWidget):
             nodeRect = QRectF(c.x() - r, c.y() - r, 2 * r, 2 * r)
 
             if status == StepStatus.COMPLETED:
-                painter.setPen(Qt.NoPen)
+                painter.setPen(QPen(spec.border, spec.borderWidth) if hc else Qt.NoPen)
                 painter.setBrush(accent)
                 painter.drawEllipse(nodeRect)
-                # Checkmark
-                painter.setPen(QPen(QColor(0, 0, 0) if accent.lightness() > 160 else QColor(255, 255, 255),
-                                    2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+                # Checkmark chosen by WCAG contrast_ratio against accent
+                checkFg = _bestForeground(accent, preferred=on_accent, minRatio=4.5)
+                painter.setPen(QPen(checkFg, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
                 path = QPainterPath()
                 path.moveTo(c.x() - r * 0.4, c.y() + r * 0.02)
                 path.lineTo(c.x() - r * 0.1, c.y() + r * 0.34)
                 path.lineTo(c.x() + r * 0.42, c.y() - r * 0.3)
                 painter.drawPath(path)
             elif status == StepStatus.ERROR:
-                painter.setPen(Qt.NoPen)
+                painter.setPen(QPen(spec.border, spec.borderWidth) if hc else Qt.NoPen)
                 painter.setBrush(errorColor)
                 painter.drawEllipse(nodeRect)
-                painter.setPen(QPen(QColor(255, 255, 255), 2.0, Qt.SolidLine, Qt.RoundCap))
+                errFg = _bestForeground(errorColor, minRatio=4.5)
+                painter.setPen(QPen(errFg, 2.0, Qt.SolidLine, Qt.RoundCap))
                 d = r * 0.34
                 painter.drawLine(QPointF(c.x() - d, c.y() - d), QPointF(c.x() + d, c.y() + d))
                 painter.drawLine(QPointF(c.x() + d, c.y() - d), QPointF(c.x() - d, c.y() + d))
             elif status == StepStatus.ACTIVE:
-                painter.setPen(QPen(accent, 2.0))
-                painter.setBrush(QColor(255, 255, 255, 20) if dark else QColor(255, 255, 255))
+                nodeBg = spec.background if hc else (QColor(255, 255, 255, 20) if dark else QColor(255, 255, 255))
+                effectiveBg = composite_color(nodeBg, spec.background)
+                painter.setPen(QPen(accent, 2.5 if hc else 2.0))
+                painter.setBrush(nodeBg)
                 painter.drawEllipse(nodeRect)
-                painter.setFont(getFont(11, QFont.DemiBold))
-                painter.setPen(accent)
+                activeFg = accent if contrast_ratio(accent, effectiveBg) >= 3.0 else _bestForeground(effectiveBg, preferred=textPrimary, minRatio=4.5)
+                painter.setFont(getFont(max(10, self._titleFontSize - 1), QFont.DemiBold))
+                painter.setPen(activeFg)
                 painter.drawText(nodeRect, Qt.AlignCenter, str(i + 1))
             else:
-                hoverBg = QColor(255, 255, 255, 18) if dark else QColor(0, 0, 0, 12)
-                painter.setPen(QPen(trackColor, 1.5))
+                hoverBg = spec.background if hc else (QColor(255, 255, 255, 18) if dark else QColor(0, 0, 0, 12))
+                painter.setPen(QPen(trackColor, float(spec.borderWidth) if hc else 1.5))
                 painter.setBrush(hoverBg if (self._clickable and i == self._hoverIndex) else Qt.NoBrush)
                 painter.drawEllipse(nodeRect)
-                painter.setFont(getFont(11, QFont.Normal))
+                painter.setFont(getFont(max(10, self._titleFontSize - 1), QFont.Normal))
                 painter.setPen(textSecondary)
                 painter.drawText(nodeRect, Qt.AlignCenter, str(i + 1))
 
@@ -1127,8 +1362,8 @@ class StepProgressBar(QWidget):
             titleColor = textPrimary if status in (StepStatus.ACTIVE, StepStatus.COMPLETED) else (
                 errorColor if status == StepStatus.ERROR else textSecondary
             )
-            titleFont = getFont(12, QFont.DemiBold if status == StepStatus.ACTIVE else QFont.Normal)
-            descFont = getFont(11, QFont.Normal)
+            titleFont = getFont(self._titleFontSize, QFont.DemiBold if status == StepStatus.ACTIVE else QFont.Normal)
+            descFont = getFont(self._descFontSize, QFont.Normal)
 
             if self._orientation == Qt.Horizontal:
                 cellW = max(54.0, self.width() / n - 8.0)
@@ -1423,8 +1658,9 @@ class MultiSegmentProgressRing(QWidget):
 
         # Center text
         if self._textVisible:
-            fg = QColor(255, 255, 255) if isDarkTheme() else QColor(28, 28, 28)
-            subFg = QColor(195, 195, 195) if isDarkTheme() else QColor(100, 100, 100)
+            spec = surface_spec(self, SurfaceRole.CONTENT, SurfaceState.NORMAL)
+            fg = spec.foreground
+            subFg = spec.secondaryForeground
             sumVal = sum(s.value for s in self._segments)
             title = self._centerTitle if self._centerTitle else f"{sumVal:g}"
             innerRect = rc.adjusted(cw, cw, -cw, -cw)
@@ -1606,8 +1842,7 @@ class RadialGauge(QWidget):
                 return color
         if self._zones and self._zones[-1][1].isValid():
             return self._zones[-1][1]
-        custom = self._darkAccentColor if isDarkTheme() else self._lightAccentColor
-        return _resolveColor(custom, themeColor())
+        return _semanticAccent(self, self._lightAccentColor, self._darkAccentColor)
 
     def sizeHint(self) -> QSize:
         return QSize(160, 160)
@@ -1669,8 +1904,9 @@ class RadialGauge(QWidget):
             painter.drawEllipse(QPointF(cx, cy), 4.0, 4.0)
 
         # Value readout
-        fg = QColor(255, 255, 255) if dark else QColor(24, 24, 24)
-        subFg = QColor(195, 195, 195) if dark else QColor(96, 96, 96)
+        spec = surface_spec(self, SurfaceRole.CONTENT, SurfaceState.NORMAL)
+        fg = spec.foreground
+        subFg = spec.secondaryForeground
         valText = f"{self._value:g}{self._unit}"
         painter.setFont(getFont(max(12, int(side * 0.17)), QFont.DemiBold))
         painter.setPen(fg)
