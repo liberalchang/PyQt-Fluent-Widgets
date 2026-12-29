@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication
 from qfluentwidgets import (
     DensityMode,
@@ -21,9 +22,11 @@ from qfluentwidgets import (
     ListWidget,
     PlainTextEdit,
     ScrollArea,
+    SemanticColor,
     Theme,
     density,
     isDarkThemeMode,
+    semanticColor,
     setDensity,
     setReducedMotion,
     setTheme,
@@ -34,6 +37,29 @@ def _flush():
     app = QApplication.instance()
     if app is not None:
         app.processEvents()
+
+
+def _bright_ratio_over_base(img: QImage, base_color: QColor) -> float:
+    """Composite img over an opaque base color and return sampled bright-white ratio."""
+    composited = QImage(img.size(), QImage.Format.Format_RGB32)
+    composited.setDevicePixelRatio(1.0)
+    composited.fill(base_color)
+    painter = QPainter(composited)
+    try:
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
+        painter.drawImage(composited.rect(), img, img.rect())
+    finally:
+        painter.end()
+
+    total = 0
+    bright = 0
+    for y in range(0, composited.height(), max(1, composited.height() // 20)):
+        for x in range(0, composited.width(), max(1, composited.width() // 20)):
+            c = composited.pixelColor(x, y)
+            total += 1
+            if c.red() >= 225 and c.green() >= 225 and c.blue() >= 225:
+                bright += 1
+    return bright / max(1, total)
 
 
 class TestDrawerHybridAndDarkFixes(unittest.TestCase):
@@ -216,6 +242,10 @@ class TestDrawerHybridAndDarkFixes(unittest.TestCase):
         win.show()
         _flush()
 
+        dark_base = semanticColor(SemanticColor.BG_BASE, widget=win)
+        self.assertEqual(dark_base.alpha(), 255)
+        self.assertLess(max(dark_base.red(), dark_base.green(), dark_base.blue()), 128)
+
         for iid in (
             "adaptive-layout/adaptive-grid-layout",
             "extra-icons/fluent-icon",
@@ -225,18 +255,40 @@ class TestDrawerHybridAndDarkFixes(unittest.TestCase):
             self.assertTrue(win.selectItem(iid), f"Failed to select {iid}")
             _flush()
             img = win.previewHolder.grab().toImage()
-            total = 0
-            bright = 0
-            for y in range(0, img.height(), max(1, img.height() // 20)):
-                for x in range(0, img.width(), max(1, img.width() // 20)):
-                    c = img.pixelColor(x, y)
-                    total += 1
-                    if c.red() >= 225 and c.green() >= 225 and c.blue() >= 225:
-                        bright += 1
-            self.assertLess(bright / max(1, total), 0.08, f"{iid} still has bright white area in dark mode")
+            self.assertLess(
+                _bright_ratio_over_base(img, dark_base),
+                0.08,
+                f"{iid} still has bright white area in dark mode",
+            )
 
         win.close()
         win.deleteLater()
+
+    def test_dark_bright_ratio_alpha_compositing_counterexamples(self):
+        setTheme(Theme.DARK, save=False)
+        dark_base = semanticColor(SemanticColor.BG_BASE)
+        self.assertEqual(dark_base.alpha(), 255)
+        self.assertLess(max(dark_base.red(), dark_base.green(), dark_base.blue()), 128)
+
+        for fmt in (QImage.Format.Format_ARGB32_Premultiplied, QImage.Format.Format_ARGB32):
+            for dpr in (1.0, 2.0, 4.0):
+                translucent_white = QImage(120, 120, fmt)
+                translucent_white.setDevicePixelRatio(dpr)
+                translucent_white.fill(QColor(255, 255, 255, 13))
+                self.assertEqual(
+                    _bright_ratio_over_base(translucent_white, dark_base),
+                    0.0,
+                    f"Translucent Mica overlay should be 0.0 for {fmt} dpr={dpr}",
+                )
+
+                opaque_white = QImage(120, 120, fmt)
+                opaque_white.setDevicePixelRatio(dpr)
+                opaque_white.fill(QColor(255, 255, 255, 255))
+                self.assertEqual(
+                    _bright_ratio_over_base(opaque_white, dark_base),
+                    1.0,
+                    f"Opaque white background must be 1.0 for {fmt} dpr={dpr}",
+                )
 
 
 if __name__ == "__main__":
