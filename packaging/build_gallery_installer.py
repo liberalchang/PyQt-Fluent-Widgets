@@ -168,6 +168,17 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
     return cmd
 
 
+_COPIED_EXAMPLE_SUBDIRS = (
+    "liber_gallery",
+    "gallery",
+    "vispy",
+    "widgets",
+    "app_workflows",
+    "data_workspace",
+    "workspace",
+)
+
+
 def copy_runtime_sources(dist_dir: Path, python_exe: str) -> None:
     """Copy uncompiled packages and Gallery example sources/resources into main.dist."""
     print("[post-build] Copying qfluentwidgets & qframelesswindow_liber packages...")
@@ -180,14 +191,14 @@ def copy_runtime_sources(dist_dir: Path, python_exe: str) -> None:
     # Copy third-party runtime packages as-is (not compiled by Nuitka)
     _copy_third_party_runtime(dist_dir, python_exe)
 
-    # Ensure examples tree needed by unified Gallery + official 12 demo pages is present
-    print("[post-build] Copying examples/liber_gallery, examples/gallery, examples/vispy, and examples/widgets...")
+    # Ensure examples trees needed by unified Gallery, official demos, M14 & M28 launchers are present
+    print(f"[post-build] Copying examples subdirs: {', '.join(_COPIED_EXAMPLE_SUBDIRS)}...")
     examples_dst = dist_dir / "examples"
     examples_dst.mkdir(parents=True, exist_ok=True)
     examples_init = REPO_ROOT / "examples" / "__init__.py"
     if examples_init.exists():
         shutil.copy2(examples_init, examples_dst / "__init__.py")
-    for sub in ("liber_gallery", "gallery", "vispy", "widgets"):
+    for sub in _COPIED_EXAMPLE_SUBDIRS:
         src = REPO_ROOT / "examples" / sub
         if src.exists():
             _copy_tree_filtered(src, examples_dst / sub)
@@ -305,6 +316,7 @@ _REQUIRED_STDLIB_MODULES = (
     "signal",
     "socket",
     "ssl",
+    "statistics",
     "string",
     "struct",
     "subprocess",
@@ -330,6 +342,7 @@ _REQUIRED_STDLIB_MODULES = (
     "urllib.request",
     "urllib.response",
     "weakref",
+    "winreg",
     "zipfile",
 )
 
@@ -393,12 +406,21 @@ def verify_dist_layout(dist_dir: Path) -> List[str]:
         dist_dir / EXE_NAME,
         dist_dir / "qfluentwidgets" / "_rc" / "html",
         dist_dir / "qfluentwidgets" / "_version.py",
+        dist_dir / "qfluentwidgets" / "components" / "data_workspace" / "remote_selector.py",
+        dist_dir / "qfluentwidgets" / "components" / "data_workspace" / "_remote_selector_views.py",
+        dist_dir / "qfluentwidgets" / "components" / "data_workspace" / "async_wizard.py",
         dist_dir / "numpy" / "__init__.py",
         dist_dir / "scipy" / "__init__.py",
         dist_dir / "PIL" / "__init__.py",
         dist_dir / "vispy" / "__init__.py",
         dist_dir / "examples" / "liber_gallery" / "gallery_window.py",
         dist_dir / "examples" / "gallery" / "app" / "common" / "resource.py",
+        dist_dir / "examples" / "app_workflows" / "remote_selector_app.py",
+        dist_dir / "examples" / "app_workflows" / "async_form_wizard_app.py",
+        dist_dir / "examples" / "app_workflows" / "filter_batch_edit_app.py",
+        dist_dir / "examples" / "app_workflows" / "drop_import_pipeline_app.py",
+        dist_dir / "examples" / "data_workspace" / "m14_data_workspace_demo.py",
+        dist_dir / "examples" / "workspace" / "m14_workspace_demo.py",
     ]
     missing = [str(p) for p in checks if not p.exists()]
     if not (
