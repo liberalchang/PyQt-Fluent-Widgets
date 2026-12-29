@@ -14,6 +14,7 @@ from typing import Iterable, List, Optional, Sequence, Set, Union
 from PySide6.QtCore import (
     QEvent,
     QPoint,
+    QRect,
     QRectF,
     QSize,
     Qt,
@@ -23,6 +24,7 @@ from PySide6.QtGui import (
     QColor,
     QFont,
     QFontDatabase,
+    QGuiApplication,
     QIcon,
     QPainter,
     QPen,
@@ -217,23 +219,24 @@ class FontComboBox(ComboBox):
 class _MultiSelectMenu(ComboBoxMenu):
     """Popup menu hosting checkable items for MultiSelectionComboBox."""
 
-    itemToggled = Signal(int, bool)
+    _ITEM_REF_ROLE = int(Qt.ItemDataRole.UserRole) + 100
+    itemToggled = Signal(int, object, bool)
 
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent=parent)
         self.view.itemClicked.connect(self._onRowClicked)
 
     def _onRowClicked(self, item: QListWidgetItem):
-        if not (item.flags() & Qt.ItemFlag.ItemIsEnabled):
+        if item is None or not _is_qt_valid(item):
             return
         row = self.view.row(item)
-        new_state = (
-            Qt.CheckState.Unchecked
-            if item.checkState() == Qt.CheckState.Checked
-            else Qt.CheckState.Checked
-        )
-        item.setCheckState(new_state)
-        self.itemToggled.emit(row, new_state == Qt.CheckState.Checked)
+        if row < 0:
+            return
+        if not (item.flags() & Qt.ItemFlag.ItemIsEnabled):
+            return
+        # Carry the identity as well as the index so a stale row cannot
+        # select a replacement with identical display text.
+        self.itemToggled.emit(row, item.data(self._ITEM_REF_ROLE), item.checkState() != Qt.Checked)
 
 
 class MultiSelectionComboBox(QPushButton):
@@ -279,25 +282,41 @@ class MultiSelectionComboBox(QPushButton):
     # ------------------------------------------------------------------
     def addItem(self, text: str, icon: Union[str, QIcon, FluentIconBase] = None, userData=None, checked: bool = False):
         """Append an item to the combo box."""
-        self.items.append(ComboItem(text, icon, userData))
+        combo_item = ComboItem(text, icon, userData)
+        self.items.append(combo_item)
         idx = len(self.items) - 1
+        newly_selected = False
         if checked and (self._maxSelection < 0 or len(self._selectedIndices) < self._maxSelection):
             self._selectedIndices.add(idx)
+            newly_selected = True
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            self._dropMenu.view.addItem(self._createMenuListItem(combo_item, newly_selected))
+            self._refreshPopupMenuGeometry()
+        self._updateDisplayText()
+        if newly_selected:
             self.itemSelectionChanged.emit(idx, True)
             self._emitSelectionChanged()
-        self._updateDisplayText()
 
     def addItems(self, texts: Iterable[str]):
         """Append multiple items to the combo box."""
-        for text in texts:
-            self.items.append(ComboItem(text))
+        added = [ComboItem(text) for text in texts]
+        self.items.extend(added)
+        if added and self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            for combo_item in added:
+                self._dropMenu.view.addItem(self._createMenuListItem(combo_item, False))
+            self._refreshPopupMenuGeometry()
         self._updateDisplayText()
 
     def insertItem(self, index: int, text: str, icon: Union[str, QIcon, FluentIconBase] = None, userData=None):
         """Insert an item at ``index`` while keeping existing selections aligned."""
         index = max(0, min(int(index), len(self.items)))
-        self.items.insert(index, ComboItem(text, icon, userData))
+        combo_item = ComboItem(text, icon, userData)
+        self.items.insert(index, combo_item)
         self._selectedIndices = {i + 1 if i >= index else i for i in self._selectedIndices}
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            self._dropMenu.view.insertItem(index, self._createMenuListItem(combo_item, False))
+            self._syncAllMenuCheckStates()
+            self._refreshPopupMenuGeometry()
         self._updateDisplayText()
 
     def removeItem(self, index: int):
@@ -311,6 +330,13 @@ class MultiSelectionComboBox(QPushButton):
             for i in self._selectedIndices
             if i != index
         }
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
+            if not self.items:
+                self._closePopupMenu()
+            else:
+                self._dropMenu.view.takeItem(index)
+                self._syncAllMenuCheckStates()
+                self._refreshPopupMenuGeometry()
         self._updateDisplayText()
         if was_selected:
             self._emitSelectionChanged()
@@ -320,6 +346,7 @@ class MultiSelectionComboBox(QPushButton):
         had_selection = bool(self._selectedIndices)
         self.items.clear()
         self._selectedIndices.clear()
+        self._closePopupMenu()
         self._updateDisplayText()
         if had_selection:
             self._emitSelectionChanged()
@@ -340,6 +367,7 @@ class MultiSelectionComboBox(QPushButton):
         """Enable or disable selection of the item at ``index``."""
         if 0 <= index < len(self.items):
             self.items[index].isEnabled = bool(enabled)
+            self._syncMenuItemEnabled(index)
 
     def findText(self, text: str) -> int:
         """Return first item index matching ``text``, or -1."""
@@ -382,6 +410,7 @@ class MultiSelectionComboBox(QPushButton):
         if self._maxSelection >= 0 and len(self._selectedIndices) > self._maxSelection:
             keep = sorted(self._selectedIndices)[: self._maxSelection]
             self._selectedIndices = set(keep)
+            self._syncAllMenuCheckStates()
             self._updateDisplayText()
             self._emitSelectionChanged()
 
@@ -392,6 +421,7 @@ class MultiSelectionComboBox(QPushButton):
     def setMaxVisibleItems(self, num: int):
         """Set maximum visible rows in the popup menu."""
         self._maxVisibleItems = int(num)
+        self._refreshPopupMenuGeometry()
 
     def maxVisibleItems(self) -> int:
         """Return maximum visible rows in the popup menu."""
@@ -510,6 +540,26 @@ class MultiSelectionComboBox(QPushButton):
             self.setText(self._placeholderText)
         self.update()
 
+    def _menuItemFlags(self, item: ComboItem):
+        flags = Qt.ItemFlag.ItemIsSelectable
+        if item.isEnabled:
+            flags |= Qt.ItemFlag.ItemIsEnabled
+        return flags
+
+    def _createMenuListItem(self, item: ComboItem, checked: bool) -> QListWidgetItem:
+        list_item = QListWidgetItem(item.icon, item.text)
+        list_item.setFlags(self._menuItemFlags(item))
+        list_item.setData(_MultiSelectMenu._ITEM_REF_ROLE, item)
+        list_item.setCheckState(Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
+        list_item.setSizeHint(QSize(0, 33))
+        return list_item
+
+    def _syncMenuItemEnabled(self, index: int):
+        if self._dropMenu is not None and _is_qt_valid(self._dropMenu) and 0 <= index < len(self.items):
+            row_item = self._dropMenu.view.item(index)
+            if row_item is not None:
+                row_item.setFlags(self._menuItemFlags(self.items[index]))
+
     def _syncMenuCheckState(self, index: int, checked: bool):
         if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
             row_item = self._dropMenu.view.item(index)
@@ -525,6 +575,31 @@ class MultiSelectionComboBox(QPushButton):
                         Qt.CheckState.Checked if i in self._selectedIndices else Qt.CheckState.Unchecked
                     )
 
+    def _closePopupMenu(self):
+        menu = self._dropMenu
+        self._dropMenu = None
+        if menu is not None and _is_qt_valid(menu):
+            menu.view.clear()
+            menu.close()
+
+    def _refreshPopupMenuGeometry(self):
+        menu = self._dropMenu
+        if menu is None or not _is_qt_valid(menu):
+            return
+        if not self.items:
+            self._closePopupMenu()
+            return
+        menu.setMaxVisibleItems(self._maxVisibleItems)
+        if menu.view.width() < self.width():
+            menu.view.setMinimumWidth(self.width())
+        x = -menu.width() // 2 + menu.layout().contentsMargins().left() + self.width() // 2
+        pd = self.mapToGlobal(QPoint(x, self.height()))
+        menu.view.adjustSize(pd, MenuAnimationType.DROP_DOWN)
+        menu.adjustSize()
+        ani = getattr(getattr(menu, "aniManager", None), "ani", None)
+        if ani is None or ani.state() != ani.State.Running:
+            menu.clearMask()
+
     # ------------------------------------------------------------------
     # Popup menu lifecycle
     # ------------------------------------------------------------------
@@ -532,22 +607,11 @@ class MultiSelectionComboBox(QPushButton):
         """Show the multi-selection popup menu."""
         if not self.items or not self.isEnabled():
             return
-        if self._dropMenu is not None and _is_qt_valid(self._dropMenu):
-            self._dropMenu.close()
-            self._dropMenu = None
+        self._closePopupMenu()
 
         menu = _MultiSelectMenu(self)
         for i, item in enumerate(self.items):
-            list_item = QListWidgetItem(item.icon, item.text)
-            flags = Qt.ItemFlag.ItemIsSelectable
-            if item.isEnabled:
-                flags |= Qt.ItemFlag.ItemIsEnabled
-            list_item.setFlags(flags)
-            list_item.setCheckState(
-                Qt.CheckState.Checked if i in self._selectedIndices else Qt.CheckState.Unchecked
-            )
-            list_item.setSizeHint(QSize(0, 33))
-            menu.view.addItem(list_item)
+            menu.view.addItem(self._createMenuListItem(item, i in self._selectedIndices))
 
         menu.itemToggled.connect(self._onMenuItemToggled)
         menu.setMaxVisibleItems(self._maxVisibleItems)
@@ -559,12 +623,12 @@ class MultiSelectionComboBox(QPushButton):
         self_ref = weakref.ref(self)
         menu_ref = weakref.ref(menu)
 
-        def _cleanup(_obj=None):
+        def _cleanup():
             w = self_ref()
             if w is not None and w._dropMenu is menu_ref():
                 w._dropMenu = None
 
-        menu.destroyed.connect(_cleanup)
+        menu.destroyed[()].connect(_cleanup)
         menu.closedSignal.connect(_cleanup)
         self._dropMenu = menu
 
@@ -574,11 +638,13 @@ class MultiSelectionComboBox(QPushButton):
         # PySide can bind a subclass instance's exec to QMenu.exec instead.
         ComboBoxMenu.exec(menu, pd, aniType=MenuAnimationType.DROP_DOWN)
 
-    def _onMenuItemToggled(self, index: int, checked: bool):
-        if checked and self._maxSelection >= 0 and len(self._selectedIndices) >= self._maxSelection:
-            # Revert checkbox visual state if limit reached
-            self._syncMenuCheckState(index, False)
+    def _onMenuItemToggled(self, index: int, item: ComboItem, checked: bool):
+        if self.sender() is not self._dropMenu:
             return
+        if not 0 <= index < len(self.items) or self.items[index] is not item or not item.isEnabled:
+            return
+        # setIndexSelected applies the selection limit and updates the row
+        # only after accepting the new value.
         self.setIndexSelected(index, checked)
 
     def eventFilter(self, obj, e: QEvent):
@@ -727,6 +793,8 @@ class _TreeComboBase(QPushButton):
         self.setMinimumWidth(160)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.installEventFilter(self)
+        self.treeWidget.installEventFilter(self)
+        self._popup.installEventFilter(self)
         subscribe_material_surface(self, self.update)
 
     def tree(self) -> TreeWidget:
@@ -808,17 +876,75 @@ class _TreeComboBase(QPushButton):
         row_h = 30
         return max(96, min(self._popupMaxHeight, rows * row_h + 16))
 
+    def _popupScreenGeometry(self) -> QRect:
+        anchor_tl = self.mapToGlobal(QPoint(0, 0))
+        anchor_center = self.mapToGlobal(QPoint(self.width() // 2, self.height() // 2))
+        screen = (
+            QGuiApplication.screenAt(anchor_center)
+            or QGuiApplication.screenAt(anchor_tl)
+            or self.screen()
+            or QGuiApplication.primaryScreen()
+        )
+        avail = screen.availableGeometry() if screen is not None else QRect(0, 0, 1920, 1080)
+        if not avail.isValid() or avail.width() <= 0 or avail.height() <= 0:
+            avail = QRect(0, 0, 1920, 1080)
+        return avail
+
+    def _computePopupGeometry(self, preferred_width: int, preferred_height: int) -> QRect:
+        avail = self._popupScreenGeometry()
+        w = max(1, min(int(preferred_width), avail.width()))
+        h = max(1, min(int(preferred_height), avail.height()))
+        gap = 2
+
+        anchor_tl = self.mapToGlobal(QPoint(0, 0))
+        x = anchor_tl.x()
+        below_y = anchor_tl.y() + self.height() + gap
+        above_y = anchor_tl.y() - h - gap
+        space_below = (avail.top() + avail.height()) - below_y
+        space_above = (anchor_tl.y() - gap) - avail.top()
+
+        if space_below >= h:
+            y = below_y
+        elif space_above >= h:
+            y = above_y
+        elif space_above > space_below:
+            y = above_y
+        else:
+            y = below_y
+
+        max_x = avail.left() + max(0, avail.width() - w)
+        max_y = avail.top() + max(0, avail.height() - h)
+        x = max(avail.left(), min(x, max_x))
+        y = max(avail.top(), min(y, max_y))
+        return QRect(x, y, w, h)
+
+    def _preparePopupFocus(self):
+        if self.treeWidget.currentItem() is None and self.treeWidget.topLevelItemCount() > 0:
+            self.treeWidget.setCurrentItem(self.treeWidget.topLevelItem(0))
+
+    def _closePopupAndReturnFocus(self):
+        self._popup.hide()
+        self.setFocus(Qt.FocusReason.PopupFocusReason)
+
+    def _handlePopupKeyPress(self, e) -> bool:
+        if e.key() == Qt.Key.Key_Escape:
+            self._closePopupAndReturnFocus()
+            e.accept()
+            return True
+        return False
+
     def showPopup(self):
         """Show the hierarchical tree popup."""
         if not self.isEnabled():
             return
-        w = max(self.width(), 220)
-        h = self._estimatePopupHeight()
-        self._popup.setFixedSize(w, h)
-        pos = self.mapToGlobal(QPoint(0, self.height() + 2))
-        self._popup.move(pos)
+        geo = self._computePopupGeometry(max(self.width(), 220), self._estimatePopupHeight())
+        self.treeWidget.setMinimumSize(0, 0)
+        self._popup.setMinimumSize(0, 0)
+        self._popup.setFixedSize(geo.size())
+        self._popup.move(geo.topLeft())
+        self._preparePopupFocus()
         self._popup.show()
-        self.treeWidget.setFocus()
+        self.treeWidget.setFocus(Qt.FocusReason.PopupFocusReason)
 
     def hidePopup(self):
         """Hide the dropdown popup."""
@@ -842,11 +968,16 @@ class _TreeComboBase(QPushButton):
             elif e.type() == QEvent.Type.Leave:
                 self.isHover = False
                 self.update()
+        elif (obj is self.treeWidget or obj is self._popup) and e.type() == QEvent.Type.KeyPress:
+            if self._handlePopupKeyPress(e):
+                return True
         return super().eventFilter(obj, e)
 
     def mouseReleaseEvent(self, e):
         super().mouseReleaseEvent(e)
         if not self.isEnabled():
+            return
+        if e.button() != Qt.MouseButton.LeftButton or not self.rect().contains(e.pos()):
             return
         if self._popup.isVisible():
             self.hidePopup()
@@ -952,9 +1083,45 @@ class TreeComboBox(_TreeComboBase):
         """Return whether the button shows the full hierarchical path."""
         return self._showFullPath
 
+    def _validCurrentItem(self) -> Optional[QTreeWidgetItem]:
+        item = self._currentItem
+        if item is None:
+            return None
+        if not _is_qt_valid(item) or item.treeWidget() is not self.treeWidget:
+            return None
+        return item
+
+    def _preparePopupFocus(self):
+        cur = self._validCurrentItem()
+        if cur is not None:
+            p = cur.parent()
+            while p is not None:
+                p.setExpanded(True)
+                p = p.parent()
+            self.treeWidget.setCurrentItem(cur)
+        else:
+            super()._preparePopupFocus()
+
+    def addChildItem(
+        self,
+        parent: QTreeWidgetItem,
+        text: str,
+        userData=None,
+        icon: Union[str, QIcon, FluentIconBase] = None,
+    ) -> QTreeWidgetItem:
+        """Create and append a child node under ``parent``."""
+        item = super().addChildItem(parent, text, userData=userData, icon=icon)
+        if self._leafOnly and parent is self._validCurrentItem():
+            self.setCurrentItem(None)
+        return item
+
     def setLeafOnly(self, leaf_only: bool):
         """If True, only leaf items without children may be selected."""
         self._leafOnly = bool(leaf_only)
+        if self._leafOnly:
+            cur = self._validCurrentItem()
+            if cur is not None and cur.childCount() > 0:
+                self.setCurrentItem(None)
 
     def isLeafOnly(self) -> bool:
         """Return whether selection is restricted to leaf nodes."""
@@ -962,29 +1129,37 @@ class TreeComboBox(_TreeComboBase):
 
     def currentItem(self) -> Optional[QTreeWidgetItem]:
         """Return the currently selected ``QTreeWidgetItem``, or None."""
-        return self._currentItem
+        return self._validCurrentItem()
 
     def currentText(self) -> str:
         """Return the label of the currently selected item."""
-        return self._currentItem.text(0) if self._currentItem is not None else ""
+        cur = self._validCurrentItem()
+        return cur.text(0) if cur is not None else ""
 
     def currentPath(self) -> str:
         """Return the full hierarchical path string of the selected item."""
-        if self._currentItem is None:
+        cur = self._validCurrentItem()
+        if cur is None:
             return ""
-        return _tree_item_path(self._currentItem, self._pathSeparator)
+        return _tree_item_path(cur, self._pathSeparator)
 
     def currentData(self):
         """Return ``Qt.UserRole`` data of the selected item."""
-        if self._currentItem is None:
+        cur = self._validCurrentItem()
+        if cur is None:
             return None
-        return self._currentItem.data(0, Qt.ItemDataRole.UserRole)
+        return cur.data(0, Qt.ItemDataRole.UserRole)
 
     def setCurrentItem(self, item: Optional[QTreeWidgetItem]):
         """Select ``item`` (or clear selection when None)."""
-        if item is not None and self._leafOnly and item.childCount() > 0:
-            return
-        if item is self._currentItem:
+        if item is not None:
+            if not _is_qt_valid(item) or item.treeWidget() is not self.treeWidget:
+                return
+            if not (item.flags() & Qt.ItemFlag.ItemIsEnabled):
+                return
+            if self._leafOnly and item.childCount() > 0:
+                return
+        if item is self._validCurrentItem():
             return
         self._currentItem = item
         if item is not None:
@@ -1003,7 +1178,11 @@ class TreeComboBox(_TreeComboBase):
 
     def setCurrentPath(self, path: Union[str, Sequence[str]]):
         """Select the item matching ``path`` (string separated by ``pathSeparator`` or sequence of names)."""
-        parts = list(path) if not isinstance(path, str) else [p.strip() for p in path.split(self._pathSeparator)]
+        if isinstance(path, str):
+            raw = path.split(self._pathSeparator) if self._pathSeparator else [path]
+            parts = [p.strip() for p in raw]
+        else:
+            parts = list(path)
         parts = [p for p in parts if p]
         if not parts:
             self.setCurrentItem(None)
@@ -1041,17 +1220,26 @@ class TreeComboBox(_TreeComboBase):
             self.currentTextChanged.emit("")
             self.currentPathChanged.emit("")
 
+    def _handlePopupKeyPress(self, e) -> bool:
+        if e.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self._onItemClicked(self.treeWidget.currentItem(), 0)
+            e.accept()
+            return True
+        return super()._handlePopupKeyPress(e)
+
     def _onItemClicked(self, item: QTreeWidgetItem, column: int):
-        if item is None:
+        if item is None or not _is_qt_valid(item) or item.treeWidget() is not self.treeWidget:
+            return
+        if not (item.flags() & Qt.ItemFlag.ItemIsEnabled):
             return
         if self._leafOnly and item.childCount() > 0:
             item.setExpanded(not item.isExpanded())
             return
         self.setCurrentItem(item)
-        self.hidePopup()
+        self._closePopupAndReturnFocus()
 
     def _refreshDisplayText(self):
-        if self._currentItem is None:
+        if self._validCurrentItem() is None:
             self.setProperty("isPlaceholderText", True)
             self.setText(self._placeholderText)
         else:
@@ -1109,6 +1297,7 @@ class MultiSelectionTreeComboBox(_TreeComboBase):
         checked: bool = False,
     ) -> QTreeWidgetItem:
         """Append a checkable root tree item."""
+        before = self.checkedItems()
         self._syncing = True
         try:
             item = super().addTopLevelItem(text, userData=userData, icon=icon)
@@ -1116,9 +1305,9 @@ class MultiSelectionTreeComboBox(_TreeComboBase):
             item.setCheckState(0, Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
         finally:
             self._syncing = False
-        if checked:
-            self._emitSelectionChanged()
         self._refreshDisplayText()
+        if self.checkedItems() != before:
+            self._emitSelectionChanged()
         return item
 
     def addChildItem(
@@ -1130,6 +1319,7 @@ class MultiSelectionTreeComboBox(_TreeComboBase):
         checked: bool = False,
     ) -> QTreeWidgetItem:
         """Append a checkable child tree item under ``parent``."""
+        before = self.checkedItems()
         self._syncing = True
         try:
             item = super().addChildItem(parent, text, userData=userData, icon=icon)
@@ -1139,9 +1329,9 @@ class MultiSelectionTreeComboBox(_TreeComboBase):
                 self._updateAncestors(parent)
         finally:
             self._syncing = False
-        if checked:
-            self._emitSelectionChanged()
         self._refreshDisplayText()
+        if self.checkedItems() != before:
+            self._emitSelectionChanged()
         return item
 
     def checkedItems(self) -> List[QTreeWidgetItem]:
@@ -1168,7 +1358,9 @@ class MultiSelectionTreeComboBox(_TreeComboBase):
 
     def setItemChecked(self, item: QTreeWidgetItem, checked: bool):
         """Programmatically check or uncheck ``item``."""
-        if item is None:
+        if item is None or not _is_qt_valid(item) or item.treeWidget() is not self.treeWidget:
+            return
+        if checked and not (item.flags() & Qt.ItemFlag.ItemIsEnabled):
             return
         state = Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked
         if item.checkState(0) == state:
@@ -1223,8 +1415,17 @@ class MultiSelectionTreeComboBox(_TreeComboBase):
                 cur.setCheckState(0, Qt.CheckState.PartiallyChecked)
             cur = cur.parent()
 
+    def _handlePopupKeyPress(self, e) -> bool:
+        if e.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self._closePopupAndReturnFocus()
+            e.accept()
+            return True
+        return super()._handlePopupKeyPress(e)
+
     def _onItemChanged(self, item: QTreeWidgetItem, column: int):
         if self._syncing or column != 0:
+            return
+        if item is None or not _is_qt_valid(item) or item.treeWidget() is not self.treeWidget:
             return
         self._syncing = True
         try:
