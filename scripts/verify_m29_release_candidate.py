@@ -8,6 +8,8 @@ Produces a single sanitized JSON manifest tying together:
 - wheel (and optional sdist) SHA-256, size, METADATA, py.typed, M27 subpackages & M28 modules
 - resource verification via ``scripts/check_resources.py --strict-baseline --wheel <whl>``
 - optional clean-checkout link check via ``scripts/check_clean_checkout_links.py``
+  (in git-ref mode the build and link check share one resolved commit SHA;
+  working-tree mode checks the actual workspace)
 - optional isolated venv install -> slim/full smoke -> uninstall verification
 - honest per-cell platform matrix (Windows / Ubuntu x 3.9 / 3.11 / 3.12 / 3.13 x slim / full)
 - explicit list of unverified external/manual boundaries
@@ -73,19 +75,51 @@ def _normalize_newlines(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def read_static_version(repo_root: Union[Path, str] = REPO_ROOT) -> str:
-    """Read ``__version__`` statically from ``qfluentwidgets/_version.py`` without importing Qt."""
-    version_file = Path(repo_root) / "qfluentwidgets" / "_version.py"
-    source = _normalize_newlines(version_file.read_text(encoding="utf-8"))
-    tree = ast.parse(source, filename=version_file.name)
+def read_static_version(
+    repo_root: Union[Path, str] = REPO_ROOT,
+    *,
+    git_ref: Optional[str] = None,
+) -> str:
+    """Read ``__version__`` statically from ``qfluentwidgets/_version.py`` without importing Qt.
+
+    When ``git_ref`` is provided, the file is read strictly from that Git commit
+    and never falls back to the working tree.
+    """
+    rel_path = "qfluentwidgets/_version.py"
+    if git_ref is not None:
+        ref_text = str(git_ref).strip()
+        if not ref_text:
+            raise RuntimeError(f"Cannot read {rel_path} at git ref: empty git ref")
+        proc = _run_git(["show", f"{ref_text}:{rel_path}"], Path(repo_root))
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout).strip() or "git show failed"
+            raise RuntimeError(f"Cannot read {rel_path} at git ref {ref_text!r}: {detail}")
+        source = _normalize_newlines(proc.stdout)
+        label = f"{ref_text}:{rel_path}"
+    else:
+        version_file = Path(repo_root) / rel_path
+        label = version_file.name
+        if not version_file.is_file():
+            raise RuntimeError(f"Cannot read __version__ statically from {label}: file not found")
+        source = _normalize_newlines(version_file.read_text(encoding="utf-8"))
+
+    try:
+        tree = ast.parse(source, filename=label)
+    except SyntaxError as exc:
+        raise RuntimeError(f"Cannot parse __version__ statically from {label}: {exc}") from exc
     for node in tree.body:
         if isinstance(node, ast.Assign):
             for target in node.targets:
                 if isinstance(target, ast.Name) and target.id == "__version__":
-                    value = ast.literal_eval(node.value)
+                    try:
+                        value = ast.literal_eval(node.value)
+                    except (ValueError, SyntaxError) as exc:
+                        raise RuntimeError(
+                            f"Cannot evaluate __version__ statically from {label}: {exc}"
+                        ) from exc
                     if isinstance(value, str) and value.strip():
                         return value.strip()
-    raise RuntimeError(f"Cannot read __version__ statically from {version_file.name}")
+    raise RuntimeError(f"Cannot read __version__ statically from {label}")
 
 
 def compute_sha256(path: Union[Path, str]) -> str:
@@ -418,6 +452,8 @@ def _collect_git_metadata(repo_root: Path, git_ref: str, working_tree: bool) -> 
     ref_to_resolve = "HEAD" if working_tree else git_ref
     rev_proc = _run_git(["rev-parse", "--verify", f"{ref_to_resolve}^{{commit}}"], repo_root)
     commit_sha = rev_proc.stdout.strip() if rev_proc.returncode == 0 else ""
+    if not working_tree and not commit_sha:
+        raise RuntimeError(f"Cannot resolve git ref {git_ref!r} to a commit SHA")
     branch_proc = _run_git(["rev-parse", "--abbrev-ref", "HEAD"], repo_root)
     branch = branch_proc.stdout.strip() if branch_proc.returncode == 0 else ""
     status_proc = _run_git(["status", "--porcelain"], repo_root)
@@ -507,19 +543,23 @@ def _run_resource_verification(repo_root: Path, wheel_path: Path) -> Dict[str, A
     }
 
 
-def _run_link_verification(repo_root: Path) -> Dict[str, Any]:
+def _run_link_verification(repo_root: Path, *, git_ref: Optional[str] = None) -> Dict[str, Any]:
     script = repo_root / "scripts" / "check_clean_checkout_links.py"
     if not script.is_file():
         return {
             "status": "skipped_missing_script",
             "ok": None,
             "reason": "scripts/check_clean_checkout_links.py not present",
+            "sourceMode": "git-ref" if git_ref else "working-tree",
         }
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    cmd = [sys.executable, "-B", str(script)]
+    if git_ref:
+        cmd.extend(["--git-ref", git_ref])
     proc = subprocess.run(
-        [sys.executable, "-B", str(script)],
+        cmd,
         cwd=str(repo_root),
         env=env,
         capture_output=True,
@@ -530,13 +570,17 @@ def _run_link_verification(repo_root: Path) -> Dict[str, Any]:
         check=False,
     )
     ok = proc.returncode == 0
-    return {
+    report: Dict[str, Any] = {
         "status": "passed" if ok else "failed",
         "ok": ok,
         "returncode": proc.returncode,
+        "sourceMode": "git-ref" if git_ref else "working-tree",
         "stdoutTail": (proc.stdout or "").strip()[-800:],
         "stderrTail": (proc.stderr or "").strip()[-400:],
     }
+    if git_ref:
+        report["gitRef"] = git_ref
+    return report
 
 
 def _run_venv_verification(
@@ -643,8 +687,12 @@ def build_release_candidate_manifest(
     """Run RC checks and return a sanitized traceable manifest dictionary."""
     resolved_root = repo_root.resolve()
     resolved_out = out_dir if out_dir.is_absolute() else (resolved_root / out_dir)
-    expected_version = read_static_version(resolved_root)
     git_meta = _collect_git_metadata(resolved_root, git_ref=git_ref, working_tree=working_tree)
+    pinned_commit = "" if working_tree else str(git_meta["commitSha"])
+    if working_tree:
+        expected_version = read_static_version(resolved_root)
+    else:
+        expected_version = read_static_version(resolved_root, git_ref=pinned_commit)
 
     if wheel_path is not None:
         selected_wheel = wheel_path if wheel_path.is_absolute() else (resolved_root / wheel_path)
@@ -652,7 +700,7 @@ def build_release_candidate_manifest(
         selected_wheel = _build_wheel_via_script(
             resolved_root,
             resolved_out,
-            git_ref=git_ref,
+            git_ref=pinned_commit or git_ref,
             working_tree=working_tree,
             no_isolation=no_isolation,
         )
@@ -679,7 +727,10 @@ def build_release_candidate_manifest(
         else (resolved_root / "scripts" / "check_clean_checkout_links.py").is_file()
     )
     if should_verify_links:
-        link_report = _run_link_verification(resolved_root)
+        link_report = _run_link_verification(
+            resolved_root,
+            git_ref=pinned_commit or None,
+        )
     else:
         link_report = {"status": "skipped", "ok": None}
 
@@ -823,7 +874,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     serialized = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     if args.output is not None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(serialized, encoding="utf-8", newline="\n")
+        with args.output.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(serialized)
     sys.stdout.write(serialized)
     return 0 if manifest["ok"] else 1
 

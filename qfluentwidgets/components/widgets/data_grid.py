@@ -23,6 +23,7 @@ from PySide6.QtCore import (
     QEvent,
     QItemSelection,
     QItemSelectionModel,
+    QLocale as _QLocale,
     QModelIndex,
     QObject,
     QPoint,
@@ -109,6 +110,23 @@ from ._data_grid.delegates import (
 )
 
 
+def _is_zh_locale(widget: Optional[QWidget] = None) -> bool:
+    try:
+        loc_name = (widget.locale().name() if widget is not None else _QLocale().name()).lower()
+    except Exception:
+        loc_name = ""
+    if not loc_name or loc_name == "c":
+        try:
+            loc_name = _QLocale.system().name().lower()
+        except Exception:
+            loc_name = "en_us"
+    return loc_name.startswith("zh")
+
+
+def _loc_text(widget: Optional[QWidget], zh: str, en: str) -> str:
+    return zh if _is_zh_locale(widget) else en
+
+
 class FluentDataGrid(QWidget):
     """Data grid built on Qt source/proxy models, TableView, M2 tokens, and M3 StateView.
 
@@ -189,7 +207,13 @@ class FluentDataGrid(QWidget):
 
     def changeEvent(self, event):
         super().changeEvent(event)
-        if event is not None and event.type() in (
+        if event is None:
+            return
+        if event.type() == QEvent.Type.LocaleChange:
+            if isQtValid(self) and hasattr(self, "_selectionSummaryLabel"):
+                self._refreshFooter()
+            return
+        if event.type() in (
             QEvent.Type.ParentChange,
             QEvent.Type.DynamicPropertyChange,
         ):
@@ -1050,13 +1074,23 @@ class FluentDataGrid(QWidget):
         checked_n = len(self._sourceModel.checkedRowIds()) if isinstance(self._sourceModel, FluentDataGridModel) else 0
         sel_n = len(self.selectedSourceRows())
         if isinstance(self._sourceModel, FluentDataGridModel) and self._sourceModel.isCheckable():
-            self._selectionSummaryLabel.setText(f"已勾选 {checked_n} 项 · 已选中 {sel_n} 项")
+            self._selectionSummaryLabel.setText(
+                _loc_text(
+                    self,
+                    f"已勾选 {checked_n} 项 · 已选中 {sel_n} 项",
+                    f"Checked {checked_n} · Selected {sel_n}",
+                )
+            )
         else:
-            self._selectionSummaryLabel.setText(f"已选中 {sel_n} 项")
+            self._selectionSummaryLabel.setText(_loc_text(self, f"已选中 {sel_n} 项", f"Selected {sel_n}"))
         if visible != total:
-            self._countSummaryLabel.setText(f"显示 {visible} / {total} 条")
+            self._countSummaryLabel.setText(
+                _loc_text(self, f"显示 {visible} / {total} 条", f"Showing {visible} / {total}")
+            )
         else:
-            self._countSummaryLabel.setText(f"共 {total} 条")
+            self._countSummaryLabel.setText(_loc_text(self, f"共 {total} 条", f"{total} rows"))
+        self._selectionSummaryLabel.setAccessibleName(_loc_text(self, "已选数量", "Selection summary"))
+        self._countSummaryLabel.setAccessibleName(_loc_text(self, "记录数量", "Record count"))
 
     # ------------------------------------------------------------------
     # Slots

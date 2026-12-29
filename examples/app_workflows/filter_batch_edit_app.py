@@ -31,7 +31,7 @@ import time
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 import uuid
 
-from PySide6.QtCore import QCoreApplication, QEvent, QObject, QTimer, Qt, Signal
+from PySide6.QtCore import QCoreApplication, QEvent, QLocale, QObject, QTimer, Qt, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -151,6 +151,22 @@ _I18N: Dict[str, Dict[str, str]] = {
         "field_priority": "优先级",
         "field_readonly": "只读",
         "field_notes": "批量备注",
+        "field_notes_ph": "可选批量备注",
+        "grid_col_id": "ID",
+        "grid_col_name": "名称",
+        "grid_col_type": "类型",
+        "grid_col_status": "状态",
+        "grid_col_size": "大小(KB)",
+        "grid_col_owner": "负责人",
+        "grid_col_priority": "优先级",
+        "grid_col_readonly": "只读",
+        "grid_col_notes": "备注",
+        "grid_type_folder": "文件夹",
+        "grid_type_config": "配置",
+        "grid_type_point_cloud": "点云",
+        "grid_type_document": "文档",
+        "grid_type_image": "图像",
+        "grid_type_log": "日志",
         "submit_batch": "提交批量编辑",
         "submit_batch_a11y": "提交批量编辑 (Ctrl+Enter)",
         "undo_btn": "撤销",
@@ -234,6 +250,22 @@ _I18N: Dict[str, Dict[str, str]] = {
         "field_priority": "Priority",
         "field_readonly": "Read-only",
         "field_notes": "Batch Notes",
+        "field_notes_ph": "Optional batch note",
+        "grid_col_id": "ID",
+        "grid_col_name": "Name",
+        "grid_col_type": "Type",
+        "grid_col_status": "Status",
+        "grid_col_size": "Size (KB)",
+        "grid_col_owner": "Owner",
+        "grid_col_priority": "Priority",
+        "grid_col_readonly": "Read-only",
+        "grid_col_notes": "Notes",
+        "grid_type_folder": "Folder",
+        "grid_type_config": "Config",
+        "grid_type_point_cloud": "Point Cloud",
+        "grid_type_document": "Document",
+        "grid_type_image": "Image",
+        "grid_type_log": "Log",
         "submit_batch": "Submit Batch Edit",
         "submit_batch_a11y": "Submit batch edit (Ctrl+Enter)",
         "undo_btn": "Undo",
@@ -295,18 +327,66 @@ _I18N: Dict[str, Dict[str, str]] = {
 }
 
 
-def workflow_columns() -> List[DataColumn]:
+_GRID_COLUMN_TITLE_KEYS = {
+    "id": "grid_col_id",
+    "name": "grid_col_name",
+    "type_label": "grid_col_type",
+    "status": "grid_col_status",
+    "size_kb": "grid_col_size",
+    "owner": "grid_col_owner",
+    "priority": "grid_col_priority",
+    "readonly": "grid_col_readonly",
+    "notes": "grid_col_notes",
+}
+
+_GRID_TYPE_LABEL_KEYS = {
+    "文件夹": "grid_type_folder",
+    "配置": "grid_type_config",
+    "点云": "grid_type_point_cloud",
+    "文档": "grid_type_document",
+    "图像": "grid_type_image",
+    "日志": "grid_type_log",
+}
+
+
+def _display_type_label(value: Any, language: str) -> str:
+    if value is None:
+        return ""
+    text = str(value)
+    key = _GRID_TYPE_LABEL_KEYS.get(text)
+    if key is None:
+        return text
+    table = _I18N.get(language, _I18N["zh_CN"])
+    return table.get(key, text)
+
+
+def _type_column_formatter(language: str):
+    def _format(value: Any, _record: Optional[Mapping[str, Any]] = None) -> str:
+        return _display_type_label(value, language)
+
+    return _format
+
+
+def workflow_columns(language: str = "zh_CN") -> List[DataColumn]:
     """Grid columns reused by FilterBatchEditPage and performance benchmarks."""
+    lang = language if language in _I18N else "zh_CN"
+    titles = _I18N[lang]
     return [
-        DataColumn(key="id", title="ID", columnType=DataColumnType.NUMBER, width=76),
-        DataColumn(key="name", title="名称 / Name", columnType=DataColumnType.TEXT, stretch=True),
-        DataColumn(key="type_label", title="类型 / Type", columnType=DataColumnType.TEXT, width=88),
-        DataColumn(key="status", title="状态 / Status", columnType=DataColumnType.TEXT, width=102),
-        DataColumn(key="size_kb", title="大小(KB)", columnType=DataColumnType.NUMBER, width=96),
-        DataColumn(key="owner", title="负责人 / Owner", columnType=DataColumnType.TEXT, width=100),
-        DataColumn(key="priority", title="优先级", columnType=DataColumnType.NUMBER, width=68),
-        DataColumn(key="readonly", title="只读", columnType=DataColumnType.BOOLEAN, width=60),
-        DataColumn(key="notes", title="备注 / Notes", columnType=DataColumnType.TEXT, width=140),
+        DataColumn(key="id", title=titles["grid_col_id"], columnType=DataColumnType.NUMBER, width=76),
+        DataColumn(key="name", title=titles["grid_col_name"], columnType=DataColumnType.TEXT, stretch=True),
+        DataColumn(
+            key="type_label",
+            title=titles["grid_col_type"],
+            columnType=DataColumnType.TEXT,
+            width=88,
+            formatter=_type_column_formatter(lang),
+        ),
+        DataColumn(key="status", title=titles["grid_col_status"], columnType=DataColumnType.TEXT, width=102),
+        DataColumn(key="size_kb", title=titles["grid_col_size"], columnType=DataColumnType.NUMBER, width=96),
+        DataColumn(key="owner", title=titles["grid_col_owner"], columnType=DataColumnType.TEXT, width=100),
+        DataColumn(key="priority", title=titles["grid_col_priority"], columnType=DataColumnType.NUMBER, width=68),
+        DataColumn(key="readonly", title=titles["grid_col_readonly"], columnType=DataColumnType.BOOLEAN, width=60),
+        DataColumn(key="notes", title=titles["grid_col_notes"], columnType=DataColumnType.TEXT, width=140),
     ]
 
 
@@ -1636,6 +1716,88 @@ class FilterBatchEditPage(QWidget):
     def toggleLanguage(self):
         self.setLanguage("en_US" if self._lang == "zh_CN" else "zh_CN")
 
+    def _enumOptions(self, field_key: str) -> List[Tuple[str, str]]:
+        keep = self._tr("keep_unchanged")
+        if field_key == "status":
+            return [("", keep)] + [(s, s) for s in _STATUSES]
+        if field_key == "priority":
+            return [("", keep)] + [(str(i), str(i)) for i in range(1, 6)]
+        if field_key == "readonly":
+            return [("", keep), ("true", "True"), ("false", "False")]
+        return []
+
+    def _syncEnumOptionLabels(self):
+        for field_key in ("status", "priority", "readonly"):
+            combo = self.batchForm.fieldWidget(field_key)
+            if combo is None:
+                continue
+            prev_blocked = combo.blockSignals(True)
+            try:
+                for idx, (_value, label) in enumerate(self._enumOptions(field_key)):
+                    if idx < combo.count() and combo.itemText(idx) != label:
+                        combo.setItemText(idx, label)
+            finally:
+                combo.blockSignals(prev_blocked)
+
+    def _syncFormFieldLabels(self):
+        for field_key, tr_key in (
+            ("status", "field_status"),
+            ("owner", "field_owner"),
+            ("priority", "field_priority"),
+            ("readonly", "field_readonly"),
+            ("notes", "field_notes"),
+        ):
+            fw = self.batchForm.fieldWidget(field_key)
+            if fw is None:
+                continue
+            text = self._tr(tr_key)
+            fw.setAccessibleName(text)
+            row = fw.parentWidget()
+            label = getattr(row, "_label", None)
+            if isinstance(label, QLabel) and label.text() != text:
+                label.setText(text)
+                if hasattr(row, "updateGeometry"):
+                    row.updateGeometry()
+            spec = getattr(row, "spec", None)
+            if spec is not None and spec.label != text:
+                spec.label = text
+        notes_w = self.batchForm.fieldWidget("notes")
+        if notes_w is not None and hasattr(notes_w, "setPlaceholderText"):
+            placeholder = self._tr("field_notes_ph")
+            if notes_w.placeholderText() != placeholder:
+                notes_w.setPlaceholderText(placeholder)
+
+    def _formatTypeCell(self, value: Any, _record: Optional[Mapping[str, Any]] = None) -> str:
+        return _display_type_label(value, self._lang)
+
+    def _applyGridLanguage(self):
+        if self._disposed or not isQtValid(self):
+            return
+        model = self.grid.sourceModel()
+        columns = self.grid.columns() if isQtValid(self.grid) else []
+        titles = _I18N.get(self._lang, _I18N["zh_CN"])
+        type_col_index = -1
+        for idx, col in enumerate(columns):
+            title_key = _GRID_COLUMN_TITLE_KEYS.get(col.key)
+            if title_key is not None:
+                title = titles.get(title_key, col.title)
+                if col.title != title:
+                    col.title = title
+            if col.key == "type_label":
+                type_col_index = idx
+                col.formatter = self._formatTypeCell
+        if model is None or not columns:
+            return
+        model.headerDataChanged.emit(Qt.Horizontal, 0, max(0, model.columnCount() - 1))
+        if type_col_index >= 0 and model.rowCount() > 0:
+            offset = model.columnOffset() if hasattr(model, "columnOffset") else 0
+            model_col = type_col_index + offset
+            model.dataChanged.emit(
+                model.index(0, model_col),
+                model.index(model.rowCount() - 1, model_col),
+                [Qt.DisplayRole, Qt.ToolTipRole],
+            )
+
     # ------------------------------------------------------------------
     # UI Construction
     # ------------------------------------------------------------------
@@ -1797,7 +1959,7 @@ class FilterBatchEditPage(QWidget):
         gl.setSpacing(6)
 
         self.grid = FluentDataGrid(
-            columns=workflow_columns(),
+            columns=workflow_columns(self._lang),
             records=[],
             checkable=True,
             editable=True,
@@ -1814,7 +1976,7 @@ class FilterBatchEditPage(QWidget):
         self.controller = WorkflowPagedController(
             self.grid,
             self._source,
-            columns=workflow_columns(),
+            columns=workflow_columns(self._lang),
             pageSize=self._pageSize,
             maxCachedPages=self._maxCachedPages,
             checkable=True,
@@ -1885,38 +2047,38 @@ class FilterBatchEditPage(QWidget):
             [
                 FormFieldSpec(
                     "status",
-                    "Status",
+                    self._tr("field_status"),
                     FormFieldType.ENUM,
-                    options=[("", "保持不变")] + [(s, s) for s in _STATUSES],
+                    options=self._enumOptions("status"),
                     default="",
                 ),
                 FormFieldSpec(
                     "owner",
-                    "Owner",
+                    self._tr("field_owner"),
                     FormFieldType.TEXT,
                     default="",
                     placeholder="lidar-team / qa / ...",
                 ),
                 FormFieldSpec(
                     "priority",
-                    "Priority",
+                    self._tr("field_priority"),
                     FormFieldType.ENUM,
-                    options=[("", "保持不变")] + [(str(i), str(i)) for i in range(1, 6)],
+                    options=self._enumOptions("priority"),
                     default="",
                 ),
                 FormFieldSpec(
                     "readonly",
-                    "Read-only",
+                    self._tr("field_readonly"),
                     FormFieldType.ENUM,
-                    options=[("", "保持不变"), ("true", "True"), ("false", "False")],
+                    options=self._enumOptions("readonly"),
                     default="",
                 ),
                 FormFieldSpec(
                     "notes",
-                    "Notes",
+                    self._tr("field_notes"),
                     FormFieldType.TEXT,
                     default="",
-                    placeholder="Optional batch note",
+                    placeholder=self._tr("field_notes_ph"),
                 ),
             ],
             parent=self.batchFrame,
@@ -2115,6 +2277,10 @@ class FilterBatchEditPage(QWidget):
         self.sizeLabel.setText(f"{self._tr('size_label')}: {lo}–{hi}")
 
     def _applyLanguage(self):
+        if self._lang == "zh_CN":
+            self.setLocale(QLocale(QLocale.Language.Chinese, QLocale.Country.China))
+        else:
+            self.setLocale(QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
         self.titleLabel.setText(self._tr("page_title"))
         self.searchEdit.setPlaceholderText(self._tr("search_ph"))
         self.searchEdit.setAccessibleName(self._tr("search_a11y"))
@@ -2130,20 +2296,13 @@ class FilterBatchEditPage(QWidget):
         self.langButton.setAccessibleName(self._tr("lang_toggle_a11y"))
         self._syncPagerAccessibleNames()
         self.grid.view().setAccessibleName(self._tr("grid_a11y"))
+        self._applyGridLanguage()
 
         self.batchTitleLabel.setText(self._tr("batch_title"))
         self.batchHintLabel.setText(self._tr("batch_hint"))
         self.batchForm.setAccessibleName(self._tr("form_a11y"))
-        for field_key, tr_key in (
-            ("status", "field_status"),
-            ("owner", "field_owner"),
-            ("priority", "field_priority"),
-            ("readonly", "field_readonly"),
-            ("notes", "field_notes"),
-        ):
-            fw = self.batchForm.fieldWidget(field_key)
-            if fw is not None:
-                fw.setAccessibleName(self._tr(tr_key))
+        self._syncFormFieldLabels()
+        self._syncEnumOptionLabels()
         self.submitBatchBtn.setText(self._tr("submit_batch"))
         self.submitBatchBtn.setAccessibleName(self._tr("submit_batch_a11y"))
         self.undoBtn.setText(self._tr("undo_btn"))

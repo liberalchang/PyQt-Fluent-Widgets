@@ -6,8 +6,11 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import threading
+from time import perf_counter
 import unittest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -16,7 +19,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from PySide6.QtCore import QCoreApplication, QEvent, Qt
+from PySide6.QtCore import QCoreApplication, QEvent, QThread, Qt
+from PySide6.QtGui import QAccessible
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -32,6 +36,7 @@ from qfluentwidgets.components.data_workspace.remote_selector import (
     Deterministic100kRemoteOptionSource,
     RemoteMultiSelector,
     RemoteOption,
+    RemoteOptionPage,
     RemoteOptionSource,
     RemoteSearchSelector,
     RemoteSingleSelector,
@@ -58,6 +63,166 @@ def _flush(rounds: int = 3) -> None:
     for _ in range(rounds):
         QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         app.processEvents()
+
+
+def _wait_until(predicate, timeout: float = 5.0) -> bool:
+    deadline = perf_counter() + timeout
+    while perf_counter() < deadline:
+        _flush()
+        if predicate():
+            return True
+        QTest.qWait(5)
+    _flush()
+    return bool(predicate())
+
+
+class _DeferredResolveSource(Deterministic100kRemoteOptionSource):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.resolveRequests: list[tuple[list[str], object]] = []
+        self.resolveCancelCount = 0
+
+    def resolveByIds(self, ids, onSuccess, onError):
+        self.resolveRequests.append((list(ids), onSuccess))
+        self.pendingError = onError
+
+        def _cancel():
+            self.resolveCancelCount += 1
+
+        return _cancel
+
+
+class _ManualFetchSource(RemoteOptionSource):
+    """Deferred source recording every fetch/cancel call for pairing assertions."""
+
+    def __init__(self) -> None:
+        self.calls: list[dict] = []
+        self.resolveCalls: list[tuple[list[str], object]] = []
+
+    def fetchPage(self, query, page, pageSize, onSuccess, onError):
+        call = {
+            "query": query,
+            "page": page,
+            "pageSize": pageSize,
+            "onSuccess": onSuccess,
+            "onError": onError,
+            "cancelled": False,
+        }
+        self.calls.append(call)
+
+        def _cancel():
+            call["cancelled"] = True
+
+        call["cancel"] = _cancel
+        return _cancel
+
+    def resolveByIds(self, ids, onSuccess, onError):
+        self.resolveCalls.append((list(ids), onSuccess))
+        return lambda: None
+
+
+def _page_for(page: int, total: int, page_size: int = 50, tag: str = "P") -> RemoteOptionPage:
+    start = (page - 1) * page_size
+    end = min(total, start + page_size)
+    items = [
+        RemoteOption(f"ID-{idx + 1:04d}", f"{tag} {idx + 1}")
+        for idx in range(start, end)
+    ]
+    return RemoteOptionPage(items=items, totalCount=total, page=page, pageSize=page_size)
+
+
+class _FlakyScanSource(Deterministic100kRemoteOptionSource):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.failScans = False
+
+    def _compute_matching_indices(self, query_lower, deleted_ids, total):
+        if self.failScans:
+            raise ValueError("scan failed")
+        return super()._compute_matching_indices(query_lower, deleted_ids, total)
+
+
+class _GatedScanSource(Deterministic100kRemoteOptionSource):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.scanCalls: list[tuple] = []
+        self._scanLock = threading.Lock()
+        self.guiSyncScanCalls = 0
+
+    def _compute_matching_indices(self, query_lower, deleted_ids, total):
+        gate = threading.Event()
+        with self._scanLock:
+            self.scanCalls.append(
+                (query_lower, QThread.currentThread(), gate, tuple(deleted_ids))
+            )
+        gate.wait(5.0)
+        return super()._compute_matching_indices(query_lower, deleted_ids, total)
+
+    def _matching_indices(self, query_lower):
+        if QThread.currentThread() == QCoreApplication.instance().thread():
+            self.guiSyncScanCalls += 1
+        return super()._matching_indices(query_lower)
+
+    def releaseScan(self, index: int) -> None:
+        with self._scanLock:
+            gate = self.scanCalls[index][2]
+        gate.set()
+
+
+class _ThreadedCallbackSource(RemoteOptionSource):
+    """Custom source whose callbacks can be fired from arbitrary threads."""
+
+    def __init__(self) -> None:
+        self.fetchCalls: list[dict] = []
+        self.resolveCalls: list[dict] = []
+
+    def fetchPage(self, query, page, pageSize, onSuccess, onError):
+        call = {
+            "query": query,
+            "page": page,
+            "pageSize": pageSize,
+            "onSuccess": onSuccess,
+            "onError": onError,
+            "cancelled": False,
+        }
+        self.fetchCalls.append(call)
+
+        def _cancel():
+            call["cancelled"] = True
+
+        call["cancel"] = _cancel
+        return _cancel
+
+    def resolveByIds(self, ids, onSuccess, onError):
+        call = {
+            "ids": list(ids),
+            "onSuccess": onSuccess,
+            "onError": onError,
+            "cancelled": False,
+        }
+        self.resolveCalls.append(call)
+
+        def _cancel():
+            call["cancelled"] = True
+
+        call["cancel"] = _cancel
+        return _cancel
+
+
+class _RecordingFetchSource(Deterministic100kRemoteOptionSource):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fetchedPages: list[int] = []
+
+    def fetchPage(self, query, page, pageSize, onSuccess, onError):
+        self.fetchedPages.append(page)
+        return super().fetchPage(query, page, pageSize, onSuccess, onError)
+
+
+def _call_in_thread(fn, *args) -> None:
+    worker = threading.Thread(target=lambda: fn(*args))
+    worker.start()
+    worker.join(5.0)
 
 
 def _run_python(code: str) -> dict:
@@ -243,8 +408,9 @@ class TestRemoteSelectorCore(unittest.TestCase):
             _flush()
             self.assertEqual(sel.selectedIds(), ["OPT-000002", p500_id])
 
-            # 3. Search "lidar" and select first match
+            # 3. Search "lidar" and select first match (scan runs off the GUI thread)
             sel.setSearchText("lidar")
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "ready"))
             _flush()
             self.assertEqual(sel.queryState(), "ready")
             self.assertEqual(sel.currentPage(), 1)
@@ -316,8 +482,9 @@ class TestRemoteSelectorCore(unittest.TestCase):
             self.assertEqual(sel.queryState(), "loading")
             self.assertEqual(src.pendingCount(), 1)
 
-            # Query 2 ("lidar") executes and completes immediately (latest query wins)
+            # Query 2 ("lidar") executes off-thread and completes (latest query wins)
             sel.setSearchText("lidar")
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "ready"))
             _flush()
             self.assertEqual(sel.queryState(), "ready")
             self.assertEqual(sel.searchText(), "lidar")
@@ -483,6 +650,931 @@ class TestRemoteSelectorCore(unittest.TestCase):
             "}))"
         )
         self.assertEqual(data["heavy"], [], f"Heavy optional deps unexpectedly loaded: {data}")
+
+    def test_09_revalidate_merges_by_item_version_and_detects_real_deletion(self) -> None:
+        # Adding B while A is resolving must never invalidate B or delete it.
+        src = _DeferredResolveSource(100_000)
+        sel = RemoteMultiSelector(source=src, autoFetch=False)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            alpha = RemoteOption("A", "Alpha")
+            sel.selectOption(alpha)
+            sel.revalidateSelection()
+            self.assertEqual(len(src.resolveRequests), 1)
+            self.assertEqual(src.resolveRequests[0][0], ["A"])
+            beta = RemoteOption("B", "Beta")
+            sel.selectOption(beta)
+            src.resolveRequests[0][1]({"A": alpha})
+            _flush()
+            self.assertEqual(sel.selectedIds(), ["A", "B"])
+            self.assertEqual(sel.validSelectedIds(), ["A", "B"])
+            self.assertEqual(sel.invalidSelectedIds(), [])
+            self.assertEqual(sel.removeInvalidSelections(), 0)
+            self.assertEqual(sel.selectedIds(), ["A", "B"])
+        finally:
+            self._dispose(sel)
+
+        # Clearing and re-selecting the same ID with a new label must not be
+        # overwritten by the stale response for the previous selection.
+        src = _DeferredResolveSource(100_000)
+        sel = RemoteMultiSelector(source=src, autoFetch=False)
+        try:
+            old_alpha = RemoteOption("A", "Alpha")
+            sel.selectOption(old_alpha)
+            sel.revalidateSelection()
+            sel.clearSelection()
+            sel.selectOption(RemoteOption("A", "New Alpha"))
+            src.resolveRequests[0][1]({"A": old_alpha})
+            _flush()
+            self.assertEqual(sel.selectedIds(), ["A"])
+            self.assertEqual([o.label for o in sel.selectedOptions()], ["New Alpha"])
+            self.assertEqual(sel.invalidSelectedIds(), [])
+        finally:
+            self._dispose(sel)
+
+        # Clearing while a resolve is pending must not resurrect or invalidate.
+        src = _DeferredResolveSource(100_000)
+        sel = RemoteMultiSelector(source=src, autoFetch=False)
+        try:
+            gamma = RemoteOption("G", "Gamma")
+            sel.selectOption(gamma)
+            sel.revalidateSelection()
+            sel.clearSelection()
+            src.resolveRequests[0][1]({"G": gamma})
+            _flush()
+            self.assertEqual(sel.selectedIds(), [])
+            self.assertEqual(sel.invalidSelectedIds(), [])
+        finally:
+            self._dispose(sel)
+
+        # Real remote deletion and fresh label updates are still detected.
+        src = _DeferredResolveSource(100_000)
+        sel = RemoteMultiSelector(source=src, autoFetch=False, language="en_US")
+        try:
+            first = RemoteOption("X", "Old X")
+            second = RemoteOption("Y", "Yankee")
+            sel.selectOption(first)
+            sel.selectOption(second)
+            sel.revalidateSelection()
+            self.assertEqual(src.resolveRequests[-1][0], ["X", "Y"])
+            fresh_x = RemoteOption("X", "Fresh X")
+            src.resolveRequests[-1][1]({"X": fresh_x})
+            _flush()
+            self.assertEqual(sel.selectedIds(), ["X", "Y"])
+            self.assertEqual(sel.validSelectedIds(), ["X"])
+            self.assertEqual(sel.invalidSelectedIds(), ["Y"])
+            self.assertEqual(sel.selectedOptions()[0].label, "Fresh X")
+            self.assertEqual(sel.selectedOptions()[1].invalidReason, "Option no longer exists")
+            self.assertFalse(sel.invalidBanner.isHidden())
+        finally:
+            self._dispose(sel)
+
+        # Re-selecting the same ID while a deletion-bearing response is pending
+        # must keep the new selection valid.
+        src = _DeferredResolveSource(100_000)
+        sel = RemoteMultiSelector(source=src, autoFetch=False)
+        try:
+            old_z = RemoteOption("Z", "Old Z")
+            sel.selectOption(old_z)
+            sel.revalidateSelection()
+            sel.clearSelection()
+            sel.selectOption(RemoteOption("Z", "New Z"))
+            src.resolveRequests[-1][1]({})
+            _flush()
+            self.assertEqual(sel.selectedIds(), ["Z"])
+            self.assertEqual(sel.invalidSelectedIds(), [])
+            self.assertEqual([o.label for o in sel.selectedOptions()], ["New Z"])
+        finally:
+            self._dispose(sel)
+
+    def test_10_cancelled_pages_cleanup_and_request_pairing(self) -> None:
+        # Review repro: pages 2..21 held+superseded, page 22 immediate, then flush.
+        src = Deterministic100kRemoteOptionSource()
+        sel = RemoteMultiSelector(source=src)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            for page in range(2, 22):
+                src.setHoldNextQuery()
+                sel.goToPage(page)
+            sel.goToPage(22)
+            src.flushPending()
+            _flush()
+            stats = sel.cacheStats()
+            self.assertEqual(sel.currentPage(), 22)
+            self.assertEqual(sel.queryState(), "ready")
+            self.assertEqual(src.pendingCount(), 0)
+            self.assertEqual(stats["inFlightPages"], 0)
+            self.assertEqual(stats["activeScopes"], 0)
+            self.assertLessEqual(stats["residentPages"], 3)
+            self.assertEqual(sel.cache().stats()["inFlightPages"], 0)
+        finally:
+            self._dispose(sel)
+
+        # Pairing: stale/duplicate/error/dispose belong to one specific request.
+        manual = _ManualFetchSource()
+        sel = RemoteMultiSelector(source=manual, autoFetch=False, pageSize=50)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            sel.refresh()
+            _flush()
+            c0 = manual.calls[-1]
+            self.assertEqual(c0["page"], 1)
+            c0["onSuccess"](_page_for(1, 200, 50, "P1"))
+            _flush()
+            self.assertEqual(sel.queryState(), "ready")
+            self.assertEqual(sel.totalCount(), 200)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Same-page retry while loading: old request cancelled, new pending.
+            sel.goToPage(2)
+            _flush()
+            c1 = manual.calls[-1]
+            self.assertEqual(c1["page"], 2)
+            self.assertTrue(sel.cache().isPageInFlight(1))
+            sel.goToPage(2)
+            _flush()
+            c2 = manual.calls[-1]
+            self.assertEqual(c2["page"], 2)
+            self.assertIsNot(c1, c2)
+            self.assertTrue(c1["cancelled"])
+            self.assertFalse(c2["cancelled"])
+            self.assertTrue(sel.cache().isPageInFlight(1))
+
+            # Late duplicate success/error from the old request must not cancel
+            # the newer cache token nor change state.
+            stale_before = sel.ignoredStaleCount
+            c1["onSuccess"](_page_for(2, 200, 50, "OLD"))
+            c1["onError"]("stale failure")
+            _flush()
+            self.assertEqual(sel.ignoredStaleCount, stale_before + 2)
+            self.assertEqual(sel.queryState(), "loading")
+            self.assertTrue(sel.cache().isPageInFlight(1))
+            self.assertFalse(c2["cancelled"])
+
+            c2["onSuccess"](_page_for(2, 200, 50, "NEW"))
+            _flush()
+            self.assertEqual(sel.queryState(), "ready")
+            self.assertEqual(sel.currentPage(), 2)
+            self.assertTrue(sel.optionsList.item(0).text().startswith("NEW 51"))
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Duplicate completion of the accepted request is ignored cleanly.
+            stale_before = sel.ignoredStaleCount
+            c2["onSuccess"](_page_for(2, 200, 50, "DUP"))
+            _flush()
+            self.assertEqual(sel.ignoredStaleCount, stale_before + 1)
+            self.assertEqual(sel.queryState(), "ready")
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Error path releases the cache token and allows a clean retry.
+            sel.goToPage(3)
+            _flush()
+            c3 = manual.calls[-1]
+            self.assertEqual(c3["page"], 3)
+            c3["onError"]("HTTP 500")
+            _flush()
+            self.assertEqual(sel.queryState(), "error")
+            self.assertIn("500", sel.lastError())
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            sel.refresh()
+            _flush()
+            c3b = manual.calls[-1]
+            self.assertEqual(c3b["page"], 3)
+            c3b["onSuccess"](_page_for(3, 200, 50, "N3"))
+            _flush()
+            self.assertEqual(sel.queryState(), "ready")
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Late response from the failed request cannot cancel/overwrite retry.
+            stale_before = sel.ignoredStaleCount
+            c3["onSuccess"](_page_for(3, 200, 50, "OLD3"))
+            _flush()
+            self.assertEqual(sel.ignoredStaleCount, stale_before + 1)
+            self.assertTrue(sel.optionsList.item(0).text().startswith("N3 101"))
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Dispose pairs with the active request and late completion is inert.
+            sel.goToPage(4)
+            _flush()
+            c4 = manual.calls[-1]
+            self.assertEqual(c4["page"], 4)
+            self.assertTrue(sel.cache().isPageInFlight(3))
+            sel.dispose()
+            self.assertTrue(c4["cancelled"])
+            stats = sel.cacheStats()
+            self.assertEqual(stats["inFlightPages"], 0)
+            self.assertEqual(stats["activeScopes"], 0)
+            c4["onSuccess"](_page_for(4, 200, 50, "LATE"))
+            _flush()
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+        finally:
+            self._dispose(sel)
+
+    def test_11_index_cache_bounded_and_search_off_gui_thread(self) -> None:
+        app = QApplication.instance()
+        self.assertIsNotNone(app)
+        main_thread = app.thread()
+
+        # 100k exact-ID branch must obey the strict cache bound too.
+        src = Deterministic100kRemoteOptionSource(100_000)
+        got: list[RemoteOptionPage] = []
+        errors: list[str] = []
+        for n in range(1, 101):
+            src.fetchPage(f"OPT-{n:06d}", 1, 50, got.append, errors.append)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(got), 100)
+        self.assertEqual(got[-1].totalCount, 1)
+        self.assertLessEqual(len(src._queryIndexCache), 16)
+
+        # Error/empty fast contracts remain synchronous.
+        src.setInjectQueryError(True, "E")
+        src.fetchPage("x", 1, 50, got.append, errors.append)
+        self.assertEqual(errors, ["E"])
+        errors.clear()
+        src.setInjectQueryError(False)
+        src.setSimulateEmpty(True)
+        before = len(got)
+        src.fetchPage("x", 1, 50, got.append, errors.append)
+        self.assertEqual(len(got), before + 1)
+        self.assertEqual(got[-1].totalCount, 0)
+        src.setSimulateEmpty(False)
+
+        # General scan branch also keeps the cache strictly <= 16 keys.
+        src_small = Deterministic100kRemoteOptionSource(3_000)
+        queries = [
+            "sensor", "zone a", "notfound", "lidar", "vision", "gateway",
+            "storage", "actuator", "opt-000", "0001", "standard", "bay 03",
+            "zone b", "zone c", "zone d", "zone e", "zone f", "zone g",
+            "zone h", "123", "opt-00",
+        ]
+        for q in queries:
+            src_small._matching_indices(q)
+            self.assertLessEqual(len(src_small._queryIndexCache), 16)
+        for n in range(1, 20):
+            src_small._matching_indices(f"opt-{n:06d}")
+            self.assertLessEqual(len(src_small._queryIndexCache), 16)
+
+        # Heavy scan starts off the GUI thread, does not block the caller and
+        # delivers its callback back on the GUI thread.
+        src_async = Deterministic100kRemoteOptionSource(100_000)
+        result: dict = {}
+
+        def on_scan(page: RemoteOptionPage) -> None:
+            result["thread"] = QThread.currentThread()
+            result["page"] = page
+
+        started = perf_counter()
+        src_async.fetchPage("sensor", 1, 50, on_scan, errors.append)
+        elapsed_ms = (perf_counter() - started) * 1000.0
+        self.assertNotIn("page", result)
+        self.assertLess(elapsed_ms, 45.0)
+        self.assertTrue(_wait_until(lambda: "page" in result))
+        self.assertEqual(errors, [])
+        self.assertEqual(result["thread"], main_thread)
+        self.assertEqual(result["page"].totalCount, 16669)
+        self.assertLessEqual(len(src_async._queryIndexCache), 16)
+
+        # Callback from a background caller thread is also marshalled to GUI.
+        src_bg = Deterministic100kRemoteOptionSource(100_000)
+        bg_result: dict = {}
+
+        def on_bg_scan(page: RemoteOptionPage) -> None:
+            bg_result["thread"] = QThread.currentThread()
+            bg_result["page"] = page
+
+        def _bg_call() -> None:
+            src_bg.fetchPage("zone a", 1, 50, on_bg_scan, errors.append)
+
+        worker = threading.Thread(target=_bg_call)
+        worker.start()
+        worker.join(5.0)
+        self.assertTrue(_wait_until(lambda: "page" in bg_result))
+        self.assertEqual(bg_result["thread"], main_thread)
+        self.assertEqual(bg_result["page"].totalCount, 12500)
+
+        # Selector search initiation stays non-blocking and state transitions
+        # occur on the GUI thread.
+        sel = RemoteMultiSelector(source=Deterministic100kRemoteOptionSource(100_000))
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            state_threads: list = []
+            sel.queryStateChanged.connect(lambda _s: state_threads.append(QThread.currentThread()))
+            started = perf_counter()
+            sel.setSearchText("sensor")
+            init_ms = (perf_counter() - started) * 1000.0
+            self.assertEqual(sel.queryState(), "loading")
+            self.assertLess(init_ms, 45.0)
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "ready"))
+            self.assertEqual(sel.totalCount(), 16669)
+            self.assertTrue(state_threads)
+            self.assertTrue(all(t == main_thread for t in state_threads))
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+        finally:
+            self._dispose(sel)
+
+    def test_12_dense_chips_overflow_and_full_list_keyboard(self) -> None:
+        sel = RemoteMultiSelector(source=Deterministic100kRemoteOptionSource(), autoFetch=False)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            options = [RemoteOption(str(i), f"Standard Sensor {i}") for i in range(60)]
+            sel.setSelectedOptions(options[:3])
+            _flush()
+            self.assertEqual(len(sel._chips), 3)
+            self.assertTrue(sel.chipsOverflowBtn.isHidden())
+            first_chip = sel._chipById["0"]
+            first_item = sel._chips[0]
+            for chip in sel._chips:
+                self.assertTrue(sel.chipsContainer.rect().contains(chip.geometry()))
+
+            # Incremental add: existing chip objects are reused, never rebuilt.
+            sel.selectOption(options[3])
+            _flush()
+            self.assertIs(sel._chipById["0"], first_chip)
+            self.assertIs(sel._chips[0], first_item)
+
+            for idx in range(4, 30):
+                sel.selectOption(options[idx])
+            _flush()
+            self.assertEqual(len(sel.selectedIds()), 30)
+            visible = len(sel._chips)
+            self.assertGreater(visible, 0)
+            self.assertLess(visible, 30)
+            self.assertIs(sel._chipById["0"], first_chip)
+            self.assertFalse(sel.chipsOverflowBtn.isHidden())
+            remaining = 30 - visible
+            overflow_text = sel.chipsOverflowBtn.text()
+            self.assertIn("另外", overflow_text)
+            self.assertIn(str(remaining), overflow_text)
+            self.assertTrue(bool(sel.chipsOverflowBtn.accessibleName()))
+            for chip in sel._chips:
+                self.assertTrue(sel.chipsContainer.rect().contains(chip.geometry()))
+            chip_h = max(c.sizeHint().height() for c in sel._chips)
+            margins = sel.chipsLayout.contentsMargins()
+            max_two_rows = (
+                chip_h * 2
+                + sel.chipsLayout.verticalSpacing()
+                + margins.top()
+                + margins.bottom()
+                + 8
+            )
+            self.assertLessEqual(sel.chipsContainer.height(), max_two_rows)
+            self.assertGreaterEqual(sel.optionsList.height(), 140)
+
+            # 60 selected: still bounded first screen, no clipped chips.
+            sel.setSelectedOptions(options[:60])
+            _flush()
+            self.assertEqual(len(sel.selectedIds()), 60)
+            visible60 = len(sel._chips)
+            self.assertGreater(visible60, 0)
+            self.assertLess(visible60, 60)
+            for chip in sel._chips:
+                self.assertTrue(sel.chipsContainer.rect().contains(chip.geometry()))
+            self.assertLessEqual(sel.chipsContainer.height(), max_two_rows)
+            self.assertIn(str(60 - visible60), sel.chipsOverflowBtn.text())
+
+            # Full list popup is keyboard operable and can remove the last item.
+            sel.chipsOverflowBtn.click()
+            _flush()
+            popup = sel.selectedListPopup
+            self.assertIsNotNone(popup)
+            self.assertTrue(popup.isVisible())
+            lw = popup.listWidget
+            self.assertEqual(lw.count(), 60)
+            lw.setFocus()
+            lw.setCurrentRow(lw.count() - 1)
+            _flush()
+            last_id = sel.selectedIds()[-1]
+            self.assertEqual(lw.currentItem().data(Qt.ItemDataRole.UserRole), last_id)
+            QTest.keyClick(lw, Qt.Key.Key_Delete)
+            _flush()
+            self.assertEqual(len(sel.selectedIds()), 59)
+            self.assertNotIn(last_id, sel.selectedIds())
+            self.assertEqual(lw.count(), 59)
+            self.assertEqual(lw.currentRow(), 58)
+            self.assertTrue(popup.isVisible())
+
+            # Return/Enter also removes the newly last item; selection/popup stay consistent.
+            new_last = sel.selectedIds()[-1]
+            QTest.keyClick(lw, Qt.Key.Key_Return)
+            _flush()
+            self.assertEqual(len(sel.selectedIds()), 58)
+            self.assertNotIn(new_last, sel.selectedIds())
+            self.assertEqual(lw.count(), 58)
+
+            QTest.keyClick(lw, Qt.Key.Key_Escape)
+            _flush()
+            self.assertIsNone(sel.selectedListPopup)
+
+            # Bilingual overflow copy and accessible name update without rebuild.
+            sel.setLanguage("en_US")
+            _flush()
+            rem = len(sel.selectedIds()) - len(sel._chips)
+            self.assertIn("more", sel.chipsOverflowBtn.text().lower())
+            self.assertIn(str(rem), sel.chipsOverflowBtn.text())
+            self.assertIn("more", sel.chipsOverflowBtn.accessibleName().lower())
+            self.assertIs(sel._chipById[sel._chips[0].property("businessId")], sel._chips[0])
+            sel.setLanguage("zh_CN")
+            _flush()
+            self.assertIn("另外", sel.chipsOverflowBtn.text())
+
+            # Last visible chip is keyboard removable as well.
+            sel.setSelectedOptions(options[:3])
+            _flush()
+            self.assertEqual(len(sel._chips), 3)
+            last_chip = sel._chips[-1]
+            last_visible_id = str(last_chip.property("businessId"))
+            last_chip.setFocus()
+            _flush()
+            QTest.keyClick(last_chip, Qt.Key.Key_Delete)
+            _flush()
+            self.assertNotIn(last_visible_id, sel.selectedIds())
+            self.assertEqual(len(sel.selectedIds()), 2)
+        finally:
+            self._dispose(sel)
+
+    def test_13_real_indicator_accessibility_states_and_bilingual(self) -> None:
+        for mode_cls, mode_name in (
+            (RemoteMultiSelector, "multi"),
+            (RemoteSingleSelector, "single"),
+        ):
+            with self.subTest(mode=mode_name):
+                sel = mode_cls(
+                    source=Deterministic100kRemoteOptionSource(),
+                    autoFetch=False,
+                    language="zh_CN",
+                )
+                sel.resize(720, 520)
+                sel.show()
+                _flush()
+                try:
+                    options = [
+                        RemoteOption("1", "Alpha", description="first"),
+                        RemoteOption("2", "Beta", enabled=False),
+                        RemoteOption(
+                            "3",
+                            "Gamma",
+                            invalid=True,
+                            invalidReason="服务端失效",
+                        ),
+                        RemoteOption("4", "Delta", group="G"),
+                    ]
+                    sel.setSelectedOptions([options[0], options[2]])
+                    sel._currentItems = list(options)
+                    sel._render_option_items()
+                    _flush()
+                    selected_ids = sel.selectedIds()
+                    expected_selected = ["3"] if mode_name == "single" else ["1", "3"]
+                    self.assertEqual(selected_ids, expected_selected)
+
+                    for idx, opt in enumerate(options):
+                        item = sel.optionsList.item(idx)
+                        text = item.text()
+                        self.assertIsNotNone(item)
+                        self.assertNotRegex(text, r"\[[ xX]?\]|\(\*\)")
+                        self.assertIn(opt.label, text)
+                        self.assertIn(opt.id, text)
+                        expected_state = (
+                            Qt.CheckState.Checked
+                            if opt.id in selected_ids
+                            else Qt.CheckState.Unchecked
+                        )
+                        self.assertEqual(
+                            item.data(Qt.ItemDataRole.CheckStateRole),
+                            expected_state,
+                        )
+                        self.assertTrue(
+                            bool(item.flags() & Qt.ItemFlag.ItemIsUserCheckable)
+                        )
+
+                    # Current/focus row is distinct from checked selection.
+                    sel.searchEdit.setFocus()
+                    sel.optionsList.setCurrentRow(1)
+                    _flush()
+                    self.assertEqual(sel.optionsList.currentRow(), 1)
+                    current_item = sel.optionsList.item(1)
+                    self.assertEqual(
+                        current_item.data(Qt.ItemDataRole.CheckStateRole),
+                        Qt.CheckState.Unchecked,
+                    )
+                    checked_item = sel.optionsList.item(2)
+                    self.assertEqual(
+                        checked_item.data(Qt.ItemDataRole.CheckStateRole),
+                        Qt.CheckState.Checked,
+                    )
+
+                    iface = QAccessible.queryAccessibleInterface(sel.optionsList)
+                    self.assertIsNotNone(iface)
+                    self.assertEqual(iface.childCount(), 4)
+                    for idx, opt in enumerate(options):
+                        child = iface.child(idx)
+                        state = child.state()
+                        self.assertTrue(state.checkable)
+                        self.assertEqual(
+                            bool(state.checked),
+                            opt.id in selected_ids,
+                        )
+                        name = child.text(QAccessible.Text.Name)
+                        desc = child.text(QAccessible.Text.Description)
+                        self.assertIn(opt.label, name)
+                        self.assertIn(opt.id, name)
+                        if opt.invalid:
+                            self.assertIn("已失效", name)
+                            self.assertIn("服务端失效", desc)
+                        elif not opt.enabled:
+                            self.assertIn("已禁用", name)
+                            self.assertIn("已禁用", desc)
+
+                    # English copy updates item text, accessible states and descriptions.
+                    sel.setLanguage("en_US")
+                    _flush()
+                    texts = [sel.optionsList.item(i).text() for i in range(4)]
+                    for text in texts:
+                        self.assertNotRegex(text, r"\[[ xX]?\]|\(\*\)")
+                    self.assertIn("Disabled", texts[1])
+                    self.assertIn("Invalid", texts[2])
+                    iface = QAccessible.queryAccessibleInterface(sel.optionsList)
+                    self.assertIsNotNone(iface)
+                    self.assertIn(
+                        "Disabled",
+                        iface.child(1).text(QAccessible.Text.Name),
+                    )
+                    self.assertIn(
+                        "Invalid",
+                        iface.child(2).text(QAccessible.Text.Name),
+                    )
+                    self.assertIn(
+                        "Invalid reason",
+                        iface.child(2).text(QAccessible.Text.Description),
+                    )
+                    self.assertEqual(
+                        bool(iface.child(0).state().checked),
+                        "1" in selected_ids,
+                    )
+
+                    pixmap = sel.grab()
+                    self.assertFalse(pixmap.isNull())
+                finally:
+                    self._dispose(sel)
+
+    def test_14_worker_scan_error_recovers_and_retries(self) -> None:
+        app = QApplication.instance()
+        main_thread = app.thread()
+        hook_errors: list[str] = []
+        original_hook = sys.excepthook
+
+        def _hook(_typ, exc, _tb) -> None:
+            hook_errors.append(str(exc))
+
+        sys.excepthook = _hook
+        src = _FlakyScanSource(100_000)
+        sel = RemoteMultiSelector(source=src)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            state_threads: list = []
+            sel.queryStateChanged.connect(
+                lambda _s: state_threads.append(QThread.currentThread())
+            )
+            src.failScans = True
+            sel.setSearchText("sensor")
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "error"))
+            _flush()
+            self.assertEqual(hook_errors, [])
+            self.assertIn("scan failed", sel.lastError())
+            stats = sel.cacheStats()
+            self.assertEqual(stats["inFlightPages"], 0)
+            self.assertEqual(stats["activeScopes"], 0)
+            self.assertTrue(state_threads)
+            self.assertTrue(all(t == main_thread for t in state_threads))
+
+            # Error state must release the request so retry can succeed.
+            src.failScans = False
+            sel.refresh()
+            self.assertEqual(sel.queryState(), "loading")
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "ready"))
+            self.assertEqual(sel.totalCount(), 16669)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+
+            # Direct source contract: background scan error reaches onError on GUI.
+            direct_errors: list[str] = []
+            error_threads: list = []
+
+            def on_direct_error(message: str) -> None:
+                direct_errors.append(message)
+                error_threads.append(QThread.currentThread())
+
+            src2 = _FlakyScanSource(100_000)
+            src2.failScans = True
+            src2.fetchPage("lidar", 1, 50, lambda _p: None, on_direct_error)
+            self.assertTrue(_wait_until(lambda: bool(direct_errors)))
+            self.assertEqual(direct_errors, ["scan failed"])
+            self.assertEqual(error_threads, [main_thread])
+            self.assertEqual(hook_errors, [])
+        finally:
+            sys.excepthook = original_hook
+            self._dispose(sel)
+
+    def test_15_background_bridge_affinity_and_threaded_source_callbacks(self) -> None:
+        app = QApplication.instance()
+        main_thread = app.thread()
+
+        # Source constructed in a worker thread whose event loop exits immediately.
+        created = []
+        maker = threading.Thread(target=lambda: created.append(Deterministic100kRemoteOptionSource()))
+        maker.start()
+        maker.join(5.0)
+        background_source = created[0]
+        got = []
+
+        def ask() -> None:
+            background_source.fetchPage(
+                "sensor",
+                1,
+                50,
+                lambda page: got.append((QThread.currentThread(), page.totalCount)),
+                lambda msg: got.append(("error", msg)),
+            )
+
+        caller = threading.Thread(target=ask)
+        caller.start()
+        caller.join(5.0)
+        self.assertTrue(_wait_until(lambda: bool(got)))
+        self.assertEqual(got, [(main_thread, 16669)])
+
+        # Custom source async callbacks (fetch + resolve) are marshalled to GUI.
+        src = _ThreadedCallbackSource()
+        sel = RemoteMultiSelector(source=src, autoFetch=False)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            state_threads: list = []
+            sel.queryStateChanged.connect(
+                lambda _s: state_threads.append(QThread.currentThread())
+            )
+            sel.refresh()
+            _flush()
+            c0 = src.fetchCalls[-1]
+            self.assertEqual(sel.queryState(), "loading")
+            _call_in_thread(c0["onSuccess"], _page_for(1, 200, 50, "T"))
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "ready"))
+            self.assertEqual(sel.totalCount(), 200)
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+            self.assertTrue(all(t == main_thread for t in state_threads))
+
+            # Duplicate callbacks from a worker thread: first applies, second is stale.
+            sel.goToPage(2)
+            _flush()
+            c1 = src.fetchCalls[-1]
+            self.assertEqual(c1["page"], 2)
+            stale_before = sel.ignoredStaleCount
+
+            def _twice() -> None:
+                c1["onSuccess"](_page_for(2, 200, 50, "T2"))
+                c1["onSuccess"](_page_for(2, 200, 50, "DUP"))
+
+            _call_in_thread(_twice)
+            self.assertTrue(
+                _wait_until(lambda: sel.queryState() == "ready" and sel.currentPage() == 2)
+            )
+            _flush()
+            self.assertEqual(sel.ignoredStaleCount, stale_before + 1)
+            self.assertTrue(sel.optionsList.item(0).text().startswith("T2 51"))
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Background error callback -> error state; background retry succeeds.
+            sel.goToPage(3)
+            _flush()
+            c2 = src.fetchCalls[-1]
+            _call_in_thread(c2["onError"], "boom async")
+            self.assertTrue(_wait_until(lambda: sel.queryState() == "error"))
+            self.assertIn("boom async", sel.lastError())
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+            sel.refresh()
+            _flush()
+            c3 = src.fetchCalls[-1]
+            _call_in_thread(c3["onSuccess"], _page_for(3, 200, 50, "T3"))
+            self.assertTrue(
+                _wait_until(lambda: sel.queryState() == "ready" and sel.currentPage() == 3)
+            )
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Async resolve callback from a worker thread updates selection on GUI.
+            selection_threads: list = []
+            sel.invalidSelectionChanged.connect(
+                lambda _items: selection_threads.append(QThread.currentThread())
+            )
+            sel.setSelectedOptions(
+                [RemoteOption("A", "Alpha"), RemoteOption("B", "Beta")]
+            )
+            sel.revalidateSelection()
+            r0 = src.resolveCalls[-1]
+            self.assertEqual(r0["ids"], ["A", "B"])
+            _call_in_thread(
+                r0["onSuccess"],
+                {
+                    "A": RemoteOption("A", "Alpha"),
+                    "B": RemoteOption("B", "Beta", invalid=True, invalidReason="gone"),
+                },
+            )
+            self.assertTrue(_wait_until(lambda: sel.invalidSelectedIds() == ["B"]))
+            self.assertTrue(selection_threads)
+            self.assertTrue(all(t == main_thread for t in selection_threads))
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+
+            # Duplicate resolve callback is ignored as stale.
+            stale_before = sel.ignoredStaleCount
+            _call_in_thread(
+                r0["onSuccess"],
+                {"A": RemoteOption("A", "HACK")},
+            )
+            _flush()
+            self.assertEqual(sel.ignoredStaleCount, stale_before + 1)
+            self.assertEqual(sel.invalidSelectedIds(), ["B"])
+            self.assertEqual(sel.selectedOptions()[0].label, "Alpha")
+
+            # Dispose before late background callbacks: inert, no leak/crash.
+            sel.goToPage(4)
+            _flush()
+            c4 = src.fetchCalls[-1]
+            sel.setSelectedOptions([RemoteOption("C", "Gamma")])
+            sel.revalidateSelection()
+            r1 = src.resolveCalls[-1]
+            sel.dispose()
+            self.assertTrue(c4["cancelled"])
+            self.assertTrue(r1["cancelled"])
+            _call_in_thread(c4["onSuccess"], _page_for(4, 200, 50, "LATE"))
+            _call_in_thread(c4["onError"], "late error")
+            _call_in_thread(r1["onSuccess"], {"C": RemoteOption("C", "Gamma")})
+            _flush()
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+        finally:
+            self._dispose(sel)
+
+        # Synchronous custom source callbacks remain synchronous on the GUI thread.
+        class _SyncSource(RemoteOptionSource):
+            def fetchPage(self, query, page, pageSize, onSuccess, onError):
+                onSuccess(_page_for(page, 10, pageSize, "SYNC"))
+                return lambda: None
+
+            def resolveByIds(self, ids, onSuccess, onError):
+                onSuccess(
+                    {
+                        opt_id: RemoteOption(
+                            opt_id, opt_id, invalid=True, invalidReason="sync invalid"
+                        )
+                        for opt_id in ids
+                    }
+                )
+                return lambda: None
+
+        sel_sync = RemoteMultiSelector(source=_SyncSource(), autoFetch=False)
+        try:
+            sel_sync.refresh()
+            self.assertEqual(sel_sync.queryState(), "ready")
+            self.assertEqual(sel_sync.totalCount(), 10)
+            sel_sync.selectOption(RemoteOption("S1", "Sync"))
+            sel_sync.revalidateSelection()
+            self.assertEqual(sel_sync.invalidSelectedIds(), ["S1"])
+            self.assertEqual(sel_sync.cacheStats()["activeScopes"], 0)
+        finally:
+            self._dispose(sel_sync)
+
+    def test_16_reentrant_loading_signal_does_not_leak_old_page_fetch(self) -> None:
+        src = _RecordingFetchSource(100_000)
+        sel = RemoteMultiSelector(source=src)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            self.assertEqual(sel.currentPage(), 1)
+            self.assertEqual(sel.queryState(), "ready")
+            src.fetchedPages.clear()
+
+            def _switch(state: str) -> None:
+                if state == "loading":
+                    sel.goToPage(3)
+
+            sel.queryStateChanged.connect(_switch)
+            sel.goToPage(2)
+            self.assertTrue(
+                _wait_until(lambda: sel.queryState() == "ready" and sel.currentPage() == 3)
+            )
+            self.assertEqual(sel.currentPage(), 3)
+            self.assertEqual(src.fetchedPages, [3])
+            stats = sel.cacheStats()
+            self.assertEqual(stats["inFlightPages"], 0)
+            self.assertEqual(stats["activeScopes"], 0)
+        finally:
+            self._dispose(sel)
+
+        # Reentrant dispose during loading signal must not start a page fetch.
+        src2 = _RecordingFetchSource(100_000)
+        sel2 = RemoteMultiSelector(source=src2)
+        sel2.resize(720, 520)
+        sel2.show()
+        _flush()
+        try:
+            src2.fetchedPages.clear()
+
+            def _dispose_on_loading(state: str) -> None:
+                if state == "loading":
+                    sel2.dispose()
+
+            sel2.queryStateChanged.connect(_dispose_on_loading)
+            sel2.goToPage(2)
+            _flush()
+            self.assertTrue(sel2.disposed())
+            self.assertEqual(src2.fetchedPages, [])
+            self.assertEqual(sel2.cacheStats()["inFlightPages"], 0)
+            self.assertEqual(sel2.cacheStats()["activeScopes"], 0)
+        finally:
+            self._dispose(sel2)
+
+    def test_17_version_change_rescans_asynchronously_and_is_cancellable(self) -> None:
+        app = QApplication.instance()
+        main_thread = app.thread()
+        src = _GatedScanSource(100_000)
+        sel = RemoteMultiSelector(source=src)
+        sel.resize(720, 520)
+        sel.show()
+        _flush()
+        try:
+            sel.setSearchText("sensor")
+            self.assertTrue(_wait_until(lambda: len(src.scanCalls) == 1))
+            self.assertNotEqual(src.scanCalls[0][1], main_thread)
+
+            # Mutate dataset while the first scan is in flight.
+            src.deleteOption("OPT-000001", "removed during scan")
+            src.releaseScan(0)
+            self.assertTrue(_wait_until(lambda: len(src.scanCalls) >= 2))
+            rescan = src.scanCalls[1]
+            self.assertNotEqual(rescan[1], main_thread)
+            self.assertEqual(rescan[0], "sensor")
+            self.assertIn("OPT-000001", rescan[3])
+            self.assertEqual(src.guiSyncScanCalls, 0)
+
+            # Start a new query while the rescan is still blocked: old rescan is
+            # cancelled and its result cannot overwrite the new query.
+            sel.setSearchText("lidar")
+            self.assertTrue(_wait_until(lambda: len(src.scanCalls) >= 3))
+            self.assertNotEqual(src.scanCalls[2][1], main_thread)
+            src.releaseScan(1)
+            src.releaseScan(2)
+            self.assertTrue(
+                _wait_until(
+                    lambda: sel.queryState() == "ready" and sel.searchText() == "lidar"
+                )
+            )
+            _flush()
+            self.assertEqual(sel.searchText(), "lidar")
+            self.assertEqual(sel.totalCount(), 16666)
+            self.assertIn("LiDAR", sel.optionsList.item(0).text())
+            self.assertEqual(sel.cacheStats()["activeScopes"], 0)
+            self.assertEqual(sel.cacheStats()["inFlightPages"], 0)
+            self.assertEqual(src.guiSyncScanCalls, 0)
+        finally:
+            self._dispose(sel)
+
+        # Completing the asynchronous rescan reflects the deletion without a
+        # synchronous GUI rescan.
+        src2 = _GatedScanSource(100_000)
+        sel2 = RemoteMultiSelector(source=src2)
+        sel2.resize(720, 520)
+        sel2.show()
+        _flush()
+        try:
+            sel2.setSearchText("sensor")
+            self.assertTrue(_wait_until(lambda: len(src2.scanCalls) == 1))
+            src2.deleteOption("OPT-000001", "removed during scan")
+            src2.releaseScan(0)
+            self.assertTrue(_wait_until(lambda: len(src2.scanCalls) >= 2))
+            src2.releaseScan(1)
+            self.assertTrue(_wait_until(lambda: sel2.queryState() == "ready"))
+            self.assertEqual(sel2.totalCount(), 16668)
+            self.assertEqual(src2.guiSyncScanCalls, 0)
+            self.assertEqual(sel2.cacheStats()["activeScopes"], 0)
+            self.assertEqual(sel2.cacheStats()["inFlightPages"], 0)
+        finally:
+            self._dispose(sel2)
 
 
 if __name__ == "__main__":

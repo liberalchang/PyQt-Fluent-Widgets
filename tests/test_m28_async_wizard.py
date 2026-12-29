@@ -3,12 +3,14 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
-from typing import Callable, List
+import threading
+from typing import Any, Callable, Dict, List, Optional, Tuple
 import unittest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -17,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from PySide6.QtCore import QCoreApplication, QEvent, QLocale, Qt
+from PySide6.QtCore import QCoreApplication, QEvent, QLocale, QThread, Qt
 from PySide6.QtGui import QKeySequence
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel
@@ -530,6 +532,1111 @@ class TestAsyncFormWizard(unittest.TestCase):
         )
         data = json.loads(proc.stdout.strip().splitlines()[-1])
         self.assertEqual(data["heavy"], [], f"Unexpected heavy optional imports: {data}")
+
+    # ------------------------------------------------------------------
+    # M29 review fixes: validation gating, snapshot binding, threading
+    # ------------------------------------------------------------------
+    def test_08_single_step_submit_validates_sync_and_async_before_handler(self) -> None:
+        checked: List[Dict[str, Any]] = []
+        pending: List[Tuple[Dict[str, Any], Callable, Callable]] = []
+        sent: List[Dict[str, Any]] = []
+        succeeded: List[Any] = []
+
+        def validator(values, _token, on_done, on_error):
+            snapshot = copy.deepcopy(values)
+            checked.append(snapshot)
+            pending.append((snapshot, on_done, on_error))
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            # Mutating the handler's payload must never affect wizard state.
+            values["name"] = "mutated-by-handler"
+            on_success({"echo": dict(values)})
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step], submitHandler=handler, language="en_US", showInfoBars=False
+        )
+        wiz.show()
+        _flush()
+        try:
+            wiz.submissionSucceeded.connect(succeeded.append)
+            form = wiz.stepForm(0)
+            assert form is not None
+
+            # Probe "single": empty required field blocks visible submit button.
+            self.assertTrue(wiz.submitBtn.isVisible())
+            self.assertTrue(wiz.submitBtn.isEnabled())
+            wiz.submitBtn.click()
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(checked, [])
+            self.assertEqual(pending, [])
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(wiz.completedSteps(), [])
+            self.assertFalse(form.validate(focusFirstError=False))
+            self.assertTrue(bool(form.fieldError("name")))
+
+            # Public submit() must also pass the same gate.
+            self.assertFalse(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(checked, [])
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.submitAttemptCount(), 0)
+
+            # Valid input: button starts async validation, never submits early.
+            form.setValue("name", "approved")
+            self.assertTrue(wiz.submitBtn.isEnabled())
+            wiz.submitBtn.click()
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(wiz.activeOperation(), "validation")
+            self.assertFalse(wiz.submitBtn.isEnabled())
+            self.assertEqual(checked, [{"name": "approved"}])
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.submitAttemptCount(), 0)
+
+            # Passing async validation submits exactly once with the validated snapshot.
+            _, on_done, _ = pending[-1]
+            on_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "approved"}])
+            self.assertEqual(wiz.submitAttemptCount(), 1)
+            self.assertEqual(len(checked), 1)
+            self.assertEqual(sent[0], checked[-1])
+            self.assertEqual(len(succeeded), 1)
+            self.assertEqual(wiz.draftData()["name"], "approved")
+            self.assertEqual(form.value("name"), "approved")
+            self.assertTrue(wiz.submissionLock().isCommitted(wiz.idempotencyKey()))
+
+            # Duplicate/late callbacks and duplicate submit never write twice.
+            on_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(len(sent), 1)
+            self.assertGreaterEqual(wiz.ignoredStaleCount(), 1)
+            wiz.submitBtn.click()
+            _flush()
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(wiz.blockedDuplicateCount(), 1)
+            self.assertEqual(wiz.submissionLock().stats()["rejectedDuplicate"], 1)
+        finally:
+            self._cleanup(wiz)
+
+    def test_09_last_step_fields_validate_before_submit_via_button_and_public_submit(self) -> None:
+        checked: List[Dict[str, Any]] = []
+        pending: List[Tuple[Dict[str, Any], Callable, Callable]] = []
+        sent: List[Dict[str, Any]] = []
+
+        def validator(values, _token, on_done, on_error):
+            snapshot = copy.deepcopy(values)
+            checked.append(snapshot)
+            pending.append((snapshot, on_done, on_error))
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            on_success("ok")
+
+        input_step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        review = WizardStepSpec(key="review", title="Review")
+        wiz = AsyncFormWizard(
+            steps=[review, input_step],
+            submitHandler=handler,
+            language="en_US",
+            showInfoBars=False,
+        )
+        wiz.show()
+        _flush()
+        try:
+            wiz.nextBtn.click()
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+            self.assertTrue(wiz.isLastStep())
+            self.assertTrue(wiz.submitBtn.isVisible())
+            form = wiz.stepForm(1)
+            assert form is not None
+
+            # Probe "last": empty required field blocks visible submit button.
+            wiz.submitBtn.click()
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(checked, [])
+            self.assertEqual(sent, [])
+            self.assertTrue(bool(form.fieldError("name")))
+            self.assertFalse(form.validate(focusFirstError=False))
+
+            # Public submit() validates the same last-step form instead of bypassing.
+            form.setValue("name", "last-approved")
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(checked, [{"name": "last-approved"}])
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.submitAttemptCount(), 0)
+
+            _, on_done, _ = pending[-1]
+            on_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "last-approved"}])
+            self.assertEqual(sent[0], checked[-1])
+            self.assertEqual(wiz.submitAttemptCount(), 1)
+        finally:
+            self._cleanup(wiz)
+
+    def test_10_shortcuts_cannot_bypass_validation_or_double_submit(self) -> None:
+        checked: List[Dict[str, Any]] = []
+        pending: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+
+        def validator(values, _token, on_done, on_error):
+            checked.append(copy.deepcopy(values))
+            pending.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            on_success("ok")
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step], submitHandler=handler, language="en_US", showInfoBars=False
+        )
+        wiz.show()
+        _flush()
+        try:
+            by_seq = {sc.key().toString(): sc for sc in wiz._shortcuts}
+            form = wiz.stepForm(0)
+            assert form is not None
+
+            # Ctrl+Return on empty required field: blocked before validator/handler.
+            by_seq[QKeySequence("Ctrl+Return").toString()].activated.emit()
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(checked, [])
+            self.assertEqual(pending, [])
+            self.assertEqual(sent, [])
+            self.assertTrue(bool(form.fieldError("name")))
+
+            # Alt+Right on single/last step runs the same validation gate.
+            form.setValue("name", "shortcut-ok")
+            by_seq[QKeySequence("Alt+Right").toString()].activated.emit()
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(checked, [{"name": "shortcut-ok"}])
+            self.assertEqual(sent, [])
+            self.assertEqual(len(pending), 1)
+
+            # Deliver the same callback twice: second delivery is ignored.
+            pending[0](WizardValidationResult(ok=True))
+            pending[0](WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "shortcut-ok"}])
+            self.assertGreaterEqual(wiz.ignoredStaleCount(), 1)
+
+            # Ctrl+Enter after completion must not resubmit.
+            by_seq[QKeySequence("Ctrl+Enter").toString()].activated.emit()
+            _flush()
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(wiz.blockedDuplicateCount(), 1)
+        finally:
+            self._cleanup(wiz)
+
+    def test_11_edit_during_validation_invalidates_stale_result_direct_and_setter(self) -> None:
+        # Part A: direct keyboard edit while async validation is pending (probe "edited").
+        checked: List[Dict[str, Any]] = []
+        pending: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+
+        def validator(values, _token, on_done, on_error):
+            checked.append(copy.deepcopy(values))
+            pending.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            on_success("ok")
+
+        input_step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        review = WizardStepSpec(key="review", title="Review")
+        wiz = AsyncFormWizard(
+            steps=[input_step, review],
+            submitHandler=handler,
+            language="en_US",
+            showInfoBars=False,
+        )
+        wiz.show()
+        _flush()
+        try:
+            form = wiz.stepForm(0)
+            assert form is not None
+            form.setValue("name", "approved")
+            wiz.nextBtn.click()
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(checked, [{"name": "approved"}])
+            stale_done = pending[-1]
+
+            field = form.fieldWidget("name")
+            assert field is not None
+            field.selectAll()
+            QTest.keyClicks(field, "changed")
+            _flush()
+            self.assertEqual(wiz.draftData()["name"], "changed")
+            self.assertEqual(wiz.state(), "editing")
+            self.assertFalse(wiz.isOperationActive())
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(wiz.completedSteps(), [])
+
+            # Old result for "approved" must be dropped: no advance, no submission.
+            stale_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 0)
+            self.assertEqual(wiz.state(), "editing")
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.completedSteps(), [])
+            self.assertGreaterEqual(wiz.ignoredStaleCount(), 1)
+
+            # Programmatic submit() from step 0 re-validates the new value before submitting.
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(checked, [{"name": "approved"}, {"name": "changed"}])
+            self.assertEqual(sent, [])
+            pending[-1](WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "changed"}])
+            self.assertEqual(sent[0], checked[-1])
+        finally:
+            self._cleanup(wiz)
+
+        # Part B: setStepFieldValues during validation has the same invalidation guarantee.
+        checked_b: List[Dict[str, Any]] = []
+        pending_b: List[Callable] = []
+        sent_b: List[Dict[str, Any]] = []
+
+        def validator_b(values, _token, on_done, on_error):
+            checked_b.append(copy.deepcopy(values))
+            pending_b.append(on_done)
+            return None
+
+        def handler_b(values, key, _token, on_success, on_error):
+            sent_b.append(copy.deepcopy(values))
+            on_success("ok")
+
+        wiz_b = AsyncFormWizard(
+            steps=[
+                WizardStepSpec(
+                    key="required",
+                    title="Required",
+                    fields=(FormFieldSpec(key="name", label="Name", required=True),),
+                    asyncValidator=validator_b,
+                ),
+                WizardStepSpec(key="review", title="Review"),
+            ],
+            submitHandler=handler_b,
+            language="en_US",
+            showInfoBars=False,
+        )
+        wiz_b.show()
+        _flush()
+        try:
+            form_b = wiz_b.stepForm(0)
+            assert form_b is not None
+            form_b.setValue("name", "first")
+            self.assertTrue(wiz_b.goNext())
+            _flush()
+            self.assertEqual(checked_b, [{"name": "first"}])
+            stale_b = pending_b[-1]
+
+            wiz_b.setStepFieldValues({"name": "second"})
+            _flush()
+            self.assertEqual(wiz_b.draftData()["name"], "second")
+            self.assertEqual(wiz_b.state(), "editing")
+            self.assertFalse(wiz_b.isOperationActive())
+            stale_b(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz_b.currentStepIndex(), 0)
+            self.assertEqual(sent_b, [])
+            self.assertEqual(wiz_b.completedSteps(), [])
+
+            self.assertTrue(wiz_b.goNext())
+            _flush()
+            self.assertEqual(checked_b, [{"name": "first"}, {"name": "second"}])
+            self.assertEqual(sent_b, [])
+            pending_b[-1](WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz_b.currentStepIndex(), 1)
+
+            self.assertTrue(wiz_b.submit())
+            _flush()
+            self.assertEqual(wiz_b.state(), "completed")
+            self.assertEqual(sent_b, [{"name": "second"}])
+            self.assertEqual(sent_b[0], checked_b[-1])
+        finally:
+            self._cleanup(wiz_b)
+
+        # Part C: silent form mutation (emitSignal=False) during validation still invalidates.
+        checked_c: List[Dict[str, Any]] = []
+        pending_c: List[Callable] = []
+        sent_c: List[Dict[str, Any]] = []
+
+        def validator_c(values, _token, on_done, on_error):
+            checked_c.append(copy.deepcopy(values))
+            pending_c.append(on_done)
+            return None
+
+        def handler_c(values, key, _token, on_success, on_error):
+            sent_c.append(copy.deepcopy(values))
+            on_success("ok")
+
+        wiz_c = AsyncFormWizard(
+            steps=[
+                WizardStepSpec(
+                    key="required",
+                    title="Required",
+                    fields=(FormFieldSpec(key="name", label="Name", required=True),),
+                    asyncValidator=validator_c,
+                )
+            ],
+            submitHandler=handler_c,
+            language="en_US",
+            showInfoBars=False,
+        )
+        wiz_c.show()
+        _flush()
+        try:
+            form_c = wiz_c.stepForm(0)
+            assert form_c is not None
+            form_c.setValue("name", "before-silent")
+            self.assertTrue(wiz_c.submit())
+            _flush()
+            self.assertEqual(checked_c, [{"name": "before-silent"}])
+            stale_c = pending_c[-1]
+
+            form_c.setValue("name", "changed-silently", emitSignal=False)
+            stale_c(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz_c.state(), "editing")
+            self.assertEqual(sent_c, [])
+            self.assertGreaterEqual(wiz_c.ignoredStaleCount(), 1)
+
+            self.assertTrue(wiz_c.submit())
+            _flush()
+            self.assertEqual(checked_c[-1], {"name": "changed-silently"})
+            pending_c[-1](WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz_c.state(), "completed")
+            self.assertEqual(sent_c, [{"name": "changed-silently"}])
+            self.assertEqual(sent_c[0], checked_c[-1])
+        finally:
+            self._cleanup(wiz_c)
+
+    def test_12_restored_draft_cannot_bypass_validation_or_reuse_stale_results(self) -> None:
+        checked: List[Dict[str, Any]] = []
+        pending: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+        keys: List[str] = []
+
+        def validator(values, _token, on_done, on_error):
+            checked.append(copy.deepcopy(values))
+            pending.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            keys.append(key)
+            on_success("ok")
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step], submitHandler=handler, language="en_US", showInfoBars=False
+        )
+        wiz.show()
+        _flush()
+        try:
+            form = wiz.stepForm(0)
+            assert form is not None
+
+            # Forged snapshot with completedSteps=[0] and empty required value must still fail sync.
+            wiz.restoreDraftSnapshot(
+                WizardDraftSnapshot(stepIndex=0, values={"name": ""}, completedSteps=[0])
+            )
+            _flush()
+            self.assertEqual(wiz.completedSteps(), [0])
+            self.assertFalse(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(checked, [])
+            self.assertEqual(sent, [])
+            self.assertTrue(bool(form.fieldError("name")))
+
+            # Restored valid snapshot must still run sync+async validation before submitting.
+            wiz.restoreDraftSnapshot(
+                WizardDraftSnapshot(
+                    stepIndex=0,
+                    values={"name": "restored"},
+                    completedSteps=[0],
+                    idempotencyKey="restore-key",
+                )
+            )
+            _flush()
+            self.assertEqual(form.value("name"), "restored")
+            self.assertEqual(wiz.state(), "editing")
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(checked, [{"name": "restored"}])
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.submitAttemptCount(), 0)
+
+            pending[-1](WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "restored"}])
+            self.assertEqual(sent[0], checked[-1])
+            self.assertEqual(keys, ["restore-key"])
+
+            # Restoring while validation is in flight cancels it and drops its late result.
+            wiz2_checked: List[Dict[str, Any]] = []
+            wiz2_pending: List[Callable] = []
+            wiz2_sent: List[Dict[str, Any]] = []
+
+            def validator2(values, _token, on_done, on_error):
+                wiz2_checked.append(copy.deepcopy(values))
+                wiz2_pending.append(on_done)
+                return None
+
+            def handler2(values, key, _token, on_success, on_error):
+                wiz2_sent.append(copy.deepcopy(values))
+                on_success("ok")
+
+            wiz2 = AsyncFormWizard(
+                steps=[
+                    WizardStepSpec(
+                        key="required",
+                        title="Required",
+                        fields=(FormFieldSpec(key="name", label="Name", required=True),),
+                        asyncValidator=validator2,
+                    )
+                ],
+                submitHandler=handler2,
+                language="en_US",
+                showInfoBars=False,
+            )
+            wiz2.show()
+            _flush()
+            try:
+                form2 = wiz2.stepForm(0)
+                assert form2 is not None
+                form2.setValue("name", "in-flight")
+                self.assertTrue(wiz2.submit())
+                _flush()
+                self.assertEqual(wiz2.state(), "validating")
+                old_done = wiz2_pending[-1]
+                wiz2.restoreDraftSnapshot(
+                    WizardDraftSnapshot(stepIndex=0, values={"name": "replaced"}, completedSteps=[])
+                )
+                _flush()
+                self.assertEqual(wiz2.state(), "editing")
+                old_done(WizardValidationResult(ok=True))
+                _flush()
+                self.assertEqual(wiz2.state(), "editing")
+                self.assertEqual(wiz2_sent, [])
+                self.assertGreaterEqual(wiz2.ignoredStaleCount(), 1)
+                self.assertTrue(wiz2.submit())
+                _flush()
+                self.assertEqual(wiz2_checked[-1], {"name": "replaced"})
+                wiz2_pending[-1](WizardValidationResult(ok=True))
+                _flush()
+                self.assertEqual(wiz2.state(), "completed")
+                self.assertEqual(wiz2_sent, [{"name": "replaced"}])
+            finally:
+                self._cleanup(wiz2)
+        finally:
+            self._cleanup(wiz)
+
+    def test_13_async_rejection_cancel_retry_and_late_callbacks_never_submit_invalid_values(self) -> None:
+        checked: List[Dict[str, Any]] = []
+        pending: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+
+        def validator(values, _token, on_done, on_error):
+            checked.append(copy.deepcopy(values))
+            pending.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            on_success("ok")
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step], submitHandler=handler, language="en_US", showInfoBars=False
+        )
+        wiz.show()
+        _flush()
+        try:
+            form = wiz.stepForm(0)
+            assert form is not None
+            key = wiz.idempotencyKey()
+
+            # Async rejection blocks submission and surfaces field error.
+            form.setValue("name", "taken")
+            self.assertTrue(wiz.submit())
+            _flush()
+            rejected_done = pending[-1]
+            rejected_done(
+                WizardValidationResult(ok=False, fieldErrors={"name": "already taken"}, summary="taken")
+            )
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertIn("already taken", form.fieldError("name"))
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.submitAttemptCount(), 0)
+            self.assertFalse(wiz.submissionLock().isInFlight(key))
+            self.assertFalse(wiz.submissionLock().isCommitted(key))
+
+            # Cancel an in-flight validation: no lock, no submission, draft preserved.
+            form.setValue("name", "good")
+            self.assertTrue(wiz.submit())
+            _flush()
+            cancelled_done = pending[-1]
+            self.assertTrue(wiz.cancelActiveOperation())
+            _flush()
+            self.assertEqual(wiz.state(), "cancelled")
+            self.assertFalse(wiz.isOperationActive())
+            self.assertFalse(wiz.submissionLock().isInFlight(key))
+            self.assertFalse(wiz.submissionLock().isCommitted(key))
+            cancelled_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.state(), "cancelled")
+            self.assertGreaterEqual(wiz.ignoredStaleCount(), 1)
+
+            # Retry: validation error path keeps lock free; retry succeeds once.
+            self.assertTrue(wiz.submit())
+            _flush()
+            retry_done = pending[-1]
+            retry_done(WizardValidationResult(ok=False, summary="temporary"))
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(sent, [])
+            self.assertFalse(wiz.submissionLock().isCommitted(key))
+
+            self.assertTrue(wiz.submit())
+            _flush()
+            final_done = pending[-1]
+            self.assertEqual(checked[-1], {"name": "good"})
+            final_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "good"}])
+            self.assertEqual(sent[0], checked[-1])
+            self.assertTrue(wiz.submissionLock().isCommitted(key))
+
+            # Late callbacks from earlier attempts are dropped and never resubmit.
+            rejected_done(WizardValidationResult(ok=True))
+            retry_done(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(wiz.state(), "completed")
+            self.assertGreaterEqual(wiz.ignoredStaleCount(), 3)
+        finally:
+            self._cleanup(wiz)
+
+    def test_14_cross_thread_callbacks_and_handler_are_marshaled_to_gui_thread(self) -> None:
+        gui_thread = self.app.thread()
+        validator_threads: List[Any] = []
+        handler_threads: List[Any] = []
+        pending_validate: List[Callable] = []
+        pending_submit: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+        succeeded: List[Any] = []
+
+        def validator(values, _token, on_done, on_error):
+            validator_threads.append(QThread.currentThread())
+            pending_validate.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            handler_threads.append(QThread.currentThread())
+            sent.append(copy.deepcopy(values))
+            pending_submit.append(on_success)
+            return None
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step], submitHandler=handler, language="en_US", showInfoBars=False
+        )
+        wiz.show()
+        _flush()
+        try:
+            wiz.submissionSucceeded.connect(succeeded.append)
+            form = wiz.stepForm(0)
+            assert form is not None
+            form.setValue("name", "worker-value")
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertIs(validator_threads[0], gui_thread)
+            self.assertEqual(sent, [])
+            validate_done = pending_validate[-1]
+
+            # Deliver validation result from a background thread.
+            worker = threading.Thread(
+                target=lambda: validate_done(WizardValidationResult(ok=True))
+            )
+            worker.start()
+            worker.join(timeout=10)
+            self.assertFalse(worker.is_alive())
+            self.assertEqual(wiz.state(), "validating")
+            _flush()
+            self.assertEqual(wiz.state(), "submitting")
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(sent[0], {"name": "worker-value"})
+            self.assertIs(handler_threads[0], gui_thread)
+            submit_done = pending_submit[-1]
+
+            # Deliver submit completion from a background thread.
+            worker2 = threading.Thread(target=lambda: submit_done({"ok": True}))
+            worker2.start()
+            worker2.join(timeout=10)
+            self.assertFalse(worker2.is_alive())
+            self.assertEqual(wiz.state(), "submitting")
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(succeeded, [{"ok": True}])
+        finally:
+            self._cleanup(wiz)
+
+    def test_15_dispose_safely_ignores_late_callbacks_from_any_thread(self) -> None:
+        pending: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+        succeeded: List[Any] = []
+
+        def validator(values, _token, on_done, on_error):
+            pending.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            pending.append(on_success)
+            return None
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step], submitHandler=handler, language="en_US", showInfoBars=False
+        )
+        wiz.show()
+        _flush()
+        try:
+            wiz.submissionSucceeded.connect(succeeded.append)
+            form = wiz.stepForm(0)
+            assert form is not None
+            form.setValue("name", "disposable")
+            self.assertTrue(wiz.submit())
+            _flush()
+            validate_done = pending[-1]
+
+            wiz.dispose()
+            wiz.dispose()
+            self.assertFalse(wiz.isOperationActive())
+
+            worker = threading.Thread(
+                target=lambda: validate_done(WizardValidationResult(ok=True))
+            )
+            worker.start()
+            worker.join(timeout=10)
+            self.assertFalse(worker.is_alive())
+            _flush()
+            self.assertEqual(sent, [])
+            self.assertEqual(succeeded, [])
+            self.assertNotEqual(wiz.state(), "completed")
+            self.assertFalse(wiz.isOperationActive())
+        finally:
+            self._cleanup(wiz)
+
+        # Disposal while a submission is in flight releases the lock and ignores late success.
+        pending2: List[Callable] = []
+        sent2: List[Dict[str, Any]] = []
+        succeeded2: List[Any] = []
+
+        def validator2(values, _token, on_done, on_error):
+            on_done(WizardValidationResult(ok=True))
+            return None
+
+        def handler2(values, key, _token, on_success, on_error):
+            sent2.append(copy.deepcopy(values))
+            pending2.append(on_success)
+            return None
+
+        wiz2 = AsyncFormWizard(
+            steps=[
+                WizardStepSpec(
+                    key="required",
+                    title="Required",
+                    fields=(FormFieldSpec(key="name", label="Name", required=True),),
+                    asyncValidator=validator2,
+                )
+            ],
+            submitHandler=handler2,
+            language="en_US",
+            showInfoBars=False,
+        )
+        wiz2.show()
+        _flush()
+        try:
+            wiz2.submissionSucceeded.connect(succeeded2.append)
+            form2 = wiz2.stepForm(0)
+            assert form2 is not None
+            form2.setValue("name", "in-flight-submit")
+            key2 = wiz2.idempotencyKey()
+            self.assertTrue(wiz2.submit())
+            _flush()
+            self.assertEqual(wiz2.state(), "submitting")
+            self.assertEqual(len(sent2), 1)
+            self.assertTrue(wiz2.submissionLock().isInFlight(key2))
+            submit_done = pending2[-1]
+
+            wiz2.dispose()
+            self.assertFalse(wiz2.submissionLock().isInFlight(key2))
+            self.assertFalse(wiz2.submissionLock().isCommitted(key2))
+
+            worker = threading.Thread(target=lambda: submit_done("late"))
+            worker.start()
+            worker.join(timeout=10)
+            self.assertFalse(worker.is_alive())
+            _flush()
+            self.assertEqual(succeeded2, [])
+            self.assertFalse(wiz2.submissionLock().isCommitted(key2))
+            self.assertNotEqual(wiz2.state(), "completed")
+        finally:
+            self._cleanup(wiz2)
+
+    def test_16_revalidation_revokes_previous_success_for_reject_error_and_cancel(self) -> None:
+        for mode in ("reject", "error", "cancel"):
+            with self.subTest(mode=mode):
+                pending: List[Tuple[Callable, Callable]] = []
+                checked: List[Dict[str, Any]] = []
+                sent: List[Dict[str, Any]] = []
+
+                def validator(values, _token, on_done, on_error):
+                    checked.append(copy.deepcopy(values))
+                    pending.append((on_done, on_error))
+                    return None
+
+                def handler(values, key, _token, on_success, on_error):
+                    sent.append(copy.deepcopy(values))
+                    on_success("done")
+
+                step_one = WizardStepSpec(
+                    key="one",
+                    title="one",
+                    fields=(FormFieldSpec(key="name", label="Name", required=True),),
+                    asyncValidator=validator,
+                )
+                wiz = AsyncFormWizard(
+                    steps=[step_one, WizardStepSpec(key="two", title="two")],
+                    submitHandler=handler,
+                    showInfoBars=False,
+                )
+                wiz.show()
+                _flush()
+                try:
+                    wiz.setStepFieldValues({"name": "ok"})
+                    self.assertTrue(wiz.goNext())
+                    _flush()
+                    self.assertEqual(wiz.state(), "validating")
+                    pending.pop()[0](WizardValidationResult(ok=True))
+                    _flush()
+                    self.assertEqual(wiz.currentStepIndex(), 1)
+                    self.assertEqual(wiz.completedSteps(), [0])
+                    self.assertEqual(checked, [{"name": "ok"}])
+
+                    # Return without changing values and validate the same step again.
+                    self.assertTrue(wiz.goBack())
+                    self.assertEqual(wiz.currentStepIndex(), 0)
+                    self.assertTrue(wiz.goNext())
+                    _flush()
+                    self.assertEqual(wiz.state(), "validating")
+                    # Permission and completion marker are revoked before the new attempt.
+                    self.assertEqual(wiz.completedSteps(), [])
+                    ok, fail = pending.pop()
+                    if mode == "reject":
+                        ok(WizardValidationResult(ok=False, summary="denied"))
+                        _flush()
+                        self.assertEqual(wiz.state(), "error")
+                    elif mode == "error":
+                        fail("backend error")
+                        _flush()
+                        self.assertEqual(wiz.state(), "error")
+                    else:
+                        self.assertTrue(wiz.cancelActiveOperation())
+                        _flush()
+                        self.assertEqual(wiz.state(), "cancelled")
+                    self.assertEqual(wiz.completedSteps(), [])
+                    self.assertEqual(sent, [])
+                    self.assertEqual(wiz.currentStepIndex(), 0)
+
+                    # Direct submit() must revalidate; it may not reuse the old success.
+                    self.assertTrue(wiz.submit())
+                    _flush()
+                    self.assertEqual(wiz.state(), "validating")
+                    self.assertEqual(wiz.activeOperation(), "validation")
+                    self.assertEqual(len(pending), 1)
+                    self.assertEqual(sent, [])
+                    self.assertEqual(wiz.submitAttemptCount(), 0)
+                    self.assertEqual(wiz.completedSteps(), [])
+
+                    # Only a fresh passing validation may submit the validated snapshot once.
+                    pending.pop()[0](WizardValidationResult(ok=True))
+                    _flush()
+                    self.assertEqual(wiz.state(), "completed")
+                    self.assertEqual(sent, [{"name": "ok"}])
+                    self.assertEqual(sent[0], checked[-1])
+                    self.assertEqual(wiz.submitAttemptCount(), 1)
+                    self.assertEqual(len(checked), 3)
+                finally:
+                    self._cleanup(wiz)
+
+    def test_17_revalidation_sync_failure_revokes_previous_success(self) -> None:
+        allow_sync = [True]
+        pending: List[Callable] = []
+        checked: List[Dict[str, Any]] = []
+        sent: List[Dict[str, Any]] = []
+
+        def sync_validator(_value):
+            if allow_sync[0]:
+                return True, ""
+            return False, "sync blocked"
+
+        def async_validator(values, _token, on_done, on_error):
+            checked.append(copy.deepcopy(values))
+            pending.append(on_done)
+            return None
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            on_success("done")
+
+        step_one = WizardStepSpec(
+            key="one",
+            title="one",
+            fields=(
+                FormFieldSpec(
+                    key="name",
+                    label="Name",
+                    required=True,
+                    validator=sync_validator,
+                ),
+            ),
+            asyncValidator=async_validator,
+        )
+        wiz = AsyncFormWizard(
+            steps=[step_one, WizardStepSpec(key="two", title="two")],
+            submitHandler=handler,
+            showInfoBars=False,
+        )
+        wiz.show()
+        _flush()
+        try:
+            wiz.setStepFieldValues({"name": "ok"})
+            self.assertTrue(wiz.goNext())
+            _flush()
+            pending.pop()(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.currentStepIndex(), 1)
+            self.assertEqual(wiz.completedSteps(), [0])
+
+            self.assertTrue(wiz.goBack())
+            allow_sync[0] = False
+            self.assertFalse(wiz.goNext())
+            _flush()
+            self.assertEqual(wiz.state(), "error")
+            self.assertEqual(wiz.completedSteps(), [])
+            self.assertEqual(sent, [])
+            self.assertEqual(pending, [])
+            form = wiz.stepForm(0)
+            assert form is not None
+            self.assertIn("sync blocked", form.fieldError("name"))
+
+            # Even after sync passes again, submit() must run a fresh full validation.
+            allow_sync[0] = True
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "validating")
+            self.assertEqual(len(pending), 1)
+            self.assertEqual(sent, [])
+            self.assertEqual(wiz.submitAttemptCount(), 0)
+            self.assertEqual(checked, [{"name": "ok"}, {"name": "ok"}])
+
+            pending.pop()(WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertEqual(sent, [{"name": "ok"}])
+            self.assertEqual(sent[0], checked[-1])
+        finally:
+            self._cleanup(wiz)
+
+    def test_18_idempotency_key_change_during_submit_blocks_overlap(self) -> None:
+        pending_submit: List[Callable] = []
+        sent: List[Dict[str, Any]] = []
+
+        def handler(values, key, _token, on_success, on_error):
+            sent.append(copy.deepcopy(values))
+            pending_submit.append(on_success)
+            return None
+
+        wiz = AsyncFormWizard(
+            steps=[WizardStepSpec(key="review", title="Review")],
+            submitHandler=handler,
+            showInfoBars=False,
+        )
+        wiz.show()
+        _flush()
+        try:
+            wiz.setIdempotencyKey("key-A")
+            self.assertTrue(wiz.submit())
+            _flush()
+            self.assertEqual(wiz.state(), "submitting")
+            self.assertEqual(len(sent), 1)
+            self.assertTrue(wiz.submissionLock().isInFlight("key-A"))
+
+            # Changing the idempotency key mid-flight must not start a second submit.
+            wiz.setIdempotencyKey("key-B")
+            self.assertFalse(wiz.submit())
+            _flush()
+            self.assertEqual(len(sent), 1)
+            self.assertTrue(wiz.submissionLock().isInFlight("key-A"))
+            self.assertFalse(wiz.submissionLock().isInFlight("key-B"))
+            self.assertFalse(wiz.submissionLock().isCommitted("key-B"))
+            self.assertEqual(wiz.blockedDuplicateCount(), 1)
+            self.assertEqual(wiz.submissionLock().stats()["rejectedInFlight"], 1)
+            wiz.submitBtn.click()
+            _flush()
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(wiz.blockedDuplicateCount(), 2)
+
+            # Completion commits the key captured when the request started.
+            pending_submit[-1]("done")
+            _flush()
+            self.assertEqual(wiz.state(), "completed")
+            self.assertTrue(wiz.submissionLock().isCommitted("key-A"))
+            self.assertFalse(wiz.submissionLock().isCommitted("key-B"))
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(len(pending_submit), 1)
+        finally:
+            self._cleanup(wiz)
+
+        # Changing the key during the validation phase of submit() still submits once.
+        pending_val: List[Callable] = []
+        sent_b: List[Tuple[Dict[str, Any], str]] = []
+
+        def validator(values, _token, on_done, on_error):
+            pending_val.append(on_done)
+            return None
+
+        def handler_b(values, key, _token, on_success, on_error):
+            sent_b.append((copy.deepcopy(values), key))
+            on_success("done")
+
+        step = WizardStepSpec(
+            key="required",
+            title="Required",
+            fields=(FormFieldSpec(key="name", label="Name", required=True),),
+            asyncValidator=validator,
+        )
+        wiz_b = AsyncFormWizard(
+            steps=[step], submitHandler=handler_b, showInfoBars=False
+        )
+        wiz_b.show()
+        _flush()
+        try:
+            wiz_b.setStepFieldValues({"name": "keyed"})
+            wiz_b.setIdempotencyKey("pre-A")
+            self.assertTrue(wiz_b.submit())
+            _flush()
+            self.assertEqual(wiz_b.state(), "validating")
+            wiz_b.setIdempotencyKey("pre-B")
+            self.assertFalse(wiz_b.submit())
+            _flush()
+            self.assertEqual(len(pending_val), 1)
+            self.assertEqual(sent_b, [])
+
+            pending_val[-1](WizardValidationResult(ok=True))
+            _flush()
+            self.assertEqual(wiz_b.state(), "completed")
+            self.assertEqual(sent_b, [({"name": "keyed"}, "pre-B")])
+            self.assertEqual(len(pending_val), 1)
+        finally:
+            self._cleanup(wiz_b)
+
+    def test_19_async_callback_dispatch_only_ignores_destroyed_object_runtime_errors(self) -> None:
+        wiz = AsyncFormWizard(steps=[WizardStepSpec(key="s", title="S")], showInfoBars=False)
+        wiz.show()
+        _flush()
+
+        def boom() -> None:
+            raise RuntimeError("callback failure")
+
+        # A live wizard must not swallow RuntimeError raised by a callback.
+        with self.assertRaises(RuntimeError):
+            wiz._dispatchAsyncCallback(boom)
+
+        wiz.dispose()
+        wiz.close()
+        wiz.deleteLater()
+        _flush()
+        # Only once the C++ object is destroyed is RuntimeError safely ignored.
+        wiz._dispatchAsyncCallback(boom)
 
 
 if __name__ == "__main__":
