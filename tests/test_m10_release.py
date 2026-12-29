@@ -470,7 +470,7 @@ class TestM10CleanupAndWorkflows(unittest.TestCase):
                 self.assertNotIn(token, lower, f"M10 工作流 {name} 不应包含副作用操作: {token}")
 
         tests_yml = (wf_dir / "tests.yml").read_text(encoding="utf-8")
-        self.assertIn("1 <= milestone <= 17", tests_yml)
+        self.assertIn("1 <= milestone <= 18", tests_yml)
         self.assertIn("windows-slim", tests_yml)
         self.assertIn('find_spec("numpy")', tests_yml)
         self.assertIn("QT_QPA_PLATFORM: offscreen", tests_yml)

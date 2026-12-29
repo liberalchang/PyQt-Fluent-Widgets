@@ -1512,7 +1512,7 @@ class DesignTokensManager(QObject):
         wref = weakref.ref(widget)
         mref = weakref.ref(self)
 
-        def _cleanup(_obj=None):
+        def _cleanup():
             mgr = mref()
             if mgr is None:
                 return
@@ -1523,7 +1523,7 @@ class DesignTokensManager(QObject):
             mgr._localOverrides.pop(w, None)
 
         try:
-            widget.destroyed.connect(_cleanup)
+            widget.destroyed[()].connect(_cleanup)
         except (RuntimeError, TypeError, AttributeError):
             pass
 

@@ -127,6 +127,9 @@ class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
 
     def _onThemeChangedFinished(self):
         self._materialController.refresh()
+        # A pending themeChanged animation would repaint the previous theme
+        # on its next tick, after the final background has already been set.
+        self.backgroundColorAni.stop()
         self.setBackgroundColor(self._normalBackgroundColor())
 
     def paintEvent(self, e):

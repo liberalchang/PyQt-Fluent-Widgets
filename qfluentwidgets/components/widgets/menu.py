@@ -263,7 +263,11 @@ class RoundMenu(QMenu):
         self.timer = QTimer(self)
 
         connections = self._actionConnections
-        self.destroyed.connect(lambda _obj=None, conns=connections: _disconnectAllMenuActionConnections(conns))
+
+        def _cleanup_menu_actions():
+            _disconnectAllMenuActionConnections(connections)
+
+        self.destroyed[()].connect(_cleanup_menu_actions)
 
         self.__initWidgets()
 
@@ -485,13 +489,13 @@ class RoundMenu(QMenu):
             if menu is not None and _isQtObjectValid(menu) and act is not None and _isQtObjectValid(act):
                 menu._onActionChanged(act)
 
-        def _destroyed_slot(_obj=None):
+        def _destroyed_slot():
             menu = menu_ref()
             if menu is not None and _isQtObjectValid(menu):
                 menu._onActionDestroyed(action_id)
 
         action.changed.connect(_changed_slot)
-        action.destroyed.connect(_destroyed_slot)
+        action.destroyed[()].connect(_destroyed_slot)
         self._actionConnections[action_id] = (act_ref, _changed_slot, _destroyed_slot)
         return item
 

@@ -6,6 +6,8 @@ on:
       - PySide6
     paths:
       - "qfluentwidgets/**"
+      - "examples/liber_gallery/**"
+      - "scripts/verify_m18_stability.py"
       - "tests/**"
       - "scripts/check_resources.py"
       - "scripts/build_and_verify_wheel.py"
@@ -17,6 +19,8 @@ on:
       - PySide6
     paths:
       - "qfluentwidgets/**"
+      - "examples/liber_gallery/**"
+      - "scripts/verify_m18_stability.py"
       - "tests/**"
       - "scripts/check_resources.py"
       - "scripts/build_and_verify_wheel.py"
@@ -70,7 +74,11 @@ jobs:
       - name: Exercise extended controls and Gallery previews
         run: python -B -m unittest discover -s tests -p "test_controls_*.py" -v
 
-      - name: Run M1-M17 milestone tests serially in isolated processes
+      - name: Check Gallery teardown with both cache modes
+        if: runner.os == 'Windows'
+        run: python -B scripts/verify_m18_stability.py --rounds 1
+
+      - name: Run M1-M18 milestone tests serially in isolated processes
         shell: python
         run: |
           import os, re, subprocess, sys
@@ -84,7 +92,7 @@ jobs:
               m = pattern.match(p.name)
               if m:
                   milestone = int(m.group(1))
-                  if 1 <= milestone <= 17:
+                  if 1 <= milestone <= 18:
                       files.append((milestone, p.name))
 
           files.sort()

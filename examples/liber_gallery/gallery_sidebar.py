@@ -14,6 +14,7 @@ Pure presentation + user-intent emitter:
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
+import weakref
 
 from PySide6.QtCore import QEvent, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
@@ -253,7 +254,14 @@ class GallerySidebar(QWidget):
         self.refreshTheme()
         self._sync_category_toggle_text()
         subscribe_material_surface(self, self.refreshTheme)
-        self.destroyed.connect(self._cleanup_subscriptions)
+        _self_ref = weakref.ref(self)
+
+        def _cleanup_on_destroyed():
+            w = _self_ref()
+            if w is not None:
+                w._cleanup_subscriptions()
+
+        self.destroyed[()].connect(_cleanup_on_destroyed)
 
     def _cleanup_subscriptions(self, _obj=None) -> None:
         unsubscribe_material_surface(self)

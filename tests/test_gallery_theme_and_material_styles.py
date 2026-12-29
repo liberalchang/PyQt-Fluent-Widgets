@@ -457,6 +457,24 @@ class TestGalleryThemeAndMaterialStyles(unittest.TestCase):
         finally:
             win.close()
 
+    def test_fluent_window_theme_does_not_revert_on_next_animation_tick(self):
+        window = FluentWindow()
+        try:
+            window.show()
+            self.app.processEvents()
+            for theme in (Theme.DARK, Theme.LIGHT):
+                setTheme(theme)
+                expected = window._normalBackgroundColor()
+                self.assertEqual(window.backgroundColor, expected)
+                # Simulate the next timer tick without relying on machine load.
+                animation = window.backgroundColorAni
+                if animation.state() == animation.State.Running:
+                    animation.setCurrentTime(1)
+                self.assertEqual(window.backgroundColor, expected)
+        finally:
+            window.close()
+            window.deleteLater()
+
     def test_standalone_windows_theme_roundtrip(self):
         ctors = [
             ("StandaloneFluentMaterialWindow", StandaloneFluentMaterialWindow),
