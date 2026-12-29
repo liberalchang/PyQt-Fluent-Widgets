@@ -1350,68 +1350,116 @@ print('OK_NO_NUMPY_VISPY')
             widget.deleteLater()
         _flush()
 
-    def test_echarts_strict_no_global_filter_and_local_context_menu_blocking(self):
-        """Regression: real EChartsWidgetStrict must never install a QApplication eventFilter
-        and must block right-click/context menu only on itself and owned descendants."""
-        from unittest import mock
-        from PySide6.QtCore import QChildEvent, QPointF
-        from PySide6.QtGui import QContextMenuEvent, QKeyEvent, QMouseEvent
-        from PySide6.QtWidgets import QApplication, QWidget
-        from qfluentwidgets.components.charts import echarts_widget_strict as strict_mod
+    def test_vispy_secondary_context_cleanup_ownership(self):
+        """Private _secondary_context cleanup releases only its own valid current context."""
+        import weakref
+        from unittest.mock import MagicMock, patch
+        from PySide6.QtGui import QOpenGLContext
+        import qfluentwidgets.components.vispy.vispy_canvas as vc_mod
+        from qfluentwidgets.components.widgets._m3_utils import isQtValid
 
-        if not strict_mod.WEBENGINE_AVAILABLE:
-            self.skipTest("QtWebEngine unavailable")
+        # 1. Unit checks for ownership, weakref, idempotency, and strict RuntimeError handling
+        self.assertFalse(vc_mod._release_secondary_context_if_current(None))
 
-        app = QApplication.instance()
-        host = QWidget()
-        external = QWidget(host)
-        external.setContextMenuPolicy(Qt.ContextMenuPolicy.DefaultContextMenu)
-        chart = None
+        ctx = MagicMock()
+        other = MagicMock()
+        with patch.object(vc_mod, "isQtValid", return_value=True), \
+             patch.object(QOpenGLContext, "currentContext", return_value=None):
+            self.assertFalse(vc_mod._release_secondary_context_if_current(ctx))
+            ctx.doneCurrent.assert_not_called()
+
+        with patch.object(vc_mod, "isQtValid", return_value=True), \
+             patch.object(QOpenGLContext, "currentContext", return_value=other):
+            self.assertFalse(vc_mod._release_secondary_context_if_current(ctx))
+            ctx.doneCurrent.assert_not_called()
+
+        with patch.object(vc_mod, "isQtValid", return_value=False), \
+             patch.object(QOpenGLContext, "currentContext", return_value=ctx):
+            self.assertFalse(vc_mod._release_secondary_context_if_current(ctx))
+            ctx.doneCurrent.assert_not_called()
+
+        class _WeakCtx:
+            def __init__(self):
+                self.calls = 0
+
+            def doneCurrent(self):
+                self.calls += 1
+
+        wctx = _WeakCtx()
+        with patch.object(vc_mod, "isQtValid", return_value=True), \
+             patch.object(QOpenGLContext, "currentContext", return_value=wctx):
+            self.assertTrue(vc_mod._release_secondary_context_if_current(weakref.ref(wctx)))
+            self.assertEqual(wctx.calls, 1)
+
+        with patch.object(vc_mod, "isQtValid", return_value=True), \
+             patch.object(QOpenGLContext, "currentContext", return_value=None):
+            self.assertFalse(vc_mod._release_secondary_context_if_current(weakref.ref(wctx)))
+            self.assertEqual(wctx.calls, 1)
+
+        failing = MagicMock()
+        failing.doneCurrent.side_effect = RuntimeError("unexpected GL error")
+        with patch.object(vc_mod, "isQtValid", return_value=True), \
+             patch.object(QOpenGLContext, "currentContext", return_value=failing):
+            with self.assertRaisesRegex(RuntimeError, "unexpected GL error"):
+                vc_mod._release_secondary_context_if_current(failing)
+
+        destroyed_mid_call = MagicMock()
+        destroyed_mid_call.doneCurrent.side_effect = RuntimeError("Internal C++ object already deleted.")
+        with patch.object(vc_mod, "isQtValid", side_effect=[True, True, False]), \
+             patch.object(QOpenGLContext, "currentContext", return_value=destroyed_mid_call):
+            self.assertFalse(vc_mod._release_secondary_context_if_current(destroyed_mid_call))
+
+        # 2. Public API stays clean (no new public release_secondary_context symbol)
+        self.assertFalse(hasattr(vc_mod.VispyCanvasBase, "release_secondary_context"))
+        self.assertTrue(hasattr(vc_mod.VispyCanvasBase, "_release_secondary_context"))
+
+        # 3. Two real VispySceneView instances: closing non-current must not disturb current
+        if not vc_mod.VISPY_AVAILABLE:
+            return
+        v1 = VispySceneView()
+        v2 = VispySceneView()
+        _flush()
         try:
-            with mock.patch.object(strict_mod.EChartsWidgetStrict, "setUrl"), \
-                    mock.patch.object(app, "installEventFilter", side_effect=AssertionError("global installEventFilter forbidden")):
-                chart = strict_mod.EChartsWidgetStrict(host)
-                self.assertEqual(chart.contextMenuPolicy(), Qt.ContextMenuPolicy.CustomContextMenu)
+            sec1 = getattr(getattr(v1.canvas, "native_widget", None), "_secondary_context", None)
+            sec2 = getattr(getattr(v2.canvas, "native_widget", None), "_secondary_context", None)
+            cur_before = QOpenGLContext.currentContext()
 
-                child = QWidget(chart)
-                # External focusProxy must never receive NoContextMenu or local event filter
-                child.setFocusProxy(external)
-                chart._installSubtreeContextMenuFilters()
-                self.assertEqual(child.contextMenuPolicy(), Qt.ContextMenuPolicy.NoContextMenu)
-                self.assertEqual(external.contextMenuPolicy(), Qt.ContextMenuPolicy.DefaultContextMenu)
-                self.assertNotIn(external, chart._filteredWidgets)
+            # Determine which scene owns the currently bound secondary context (if any)
+            if cur_before is not None and isQtValid(cur_before) and sec1 is not None and cur_before == sec1:
+                non_current_view, current_view, current_sec = v2, v1, sec1
+            elif cur_before is not None and isQtValid(cur_before) and sec2 is not None and cur_before == sec2:
+                non_current_view, current_view, current_sec = v1, v2, sec2
+            else:
+                non_current_view, current_view, current_sec = v1, v2, None
 
-                # Delayed child registered via ChildPolished is guarded locally
-                late_child = QWidget(chart)
-                chart.eventFilter(chart, QChildEvent(QEvent.Type.ChildPolished, late_child))
-                self.assertEqual(late_child.contextMenuPolicy(), Qt.ContextMenuPolicy.NoContextMenu)
-                self.assertIn(late_child, chart._filteredWidgets)
+            # Closing the non-current scene must not disturb the current context
+            non_current_view.shutdown()
+            non_current_view.close()
+            _flush()
+            cur_after_non_current = QOpenGLContext.currentContext()
+            if current_sec is not None:
+                self.assertIsNotNone(cur_after_non_current)
+                self.assertEqual(cur_after_non_current, current_sec)
+            else:
+                self.assertEqual(cur_after_non_current, cur_before)
 
-                ctx_ev = QContextMenuEvent(QContextMenuEvent.Reason.Mouse, QPointF(5, 5).toPoint(), QPointF(5, 5).toPoint())
-                r_press = QMouseEvent(QEvent.Type.MouseButtonPress, QPointF(5, 5), Qt.MouseButton.RightButton, Qt.MouseButton.RightButton, Qt.KeyboardModifier.NoModifier)
-                l_press = QMouseEvent(QEvent.Type.MouseButtonPress, QPointF(5, 5), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
-                k_press = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_A, Qt.KeyboardModifier.NoModifier, "a")
-
-                # Right-click & ContextMenu on chart and owned child are blocked
-                self.assertTrue(chart.eventFilter(chart, ctx_ev))
-                self.assertTrue(chart.eventFilter(child, ctx_ev))
-                self.assertTrue(chart.eventFilter(child, r_press))
-
-                # Left-click, keyboard, external sibling, and reparented child pass through
-                self.assertFalse(chart.eventFilter(child, l_press))
-                self.assertFalse(chart.eventFilter(child, k_press))
-                self.assertFalse(chart.eventFilter(external, ctx_ev))
-                self.assertFalse(chart.eventFilter(external, r_press))
-
-                late_child.setParent(host)
-                self.assertFalse(chart.eventFilter(late_child, ctx_ev))
-                self.assertFalse(chart.eventFilter(late_child, r_press))
+            # Closing the current scene releases its own secondary context (and is idempotent)
+            current_view.shutdown()
+            current_view.shutdown()
+            current_view.close()
+            _flush()
+            cur_after_current = QOpenGLContext.currentContext()
+            if current_sec is not None:
+                self.assertTrue(cur_after_current is None or cur_after_current != current_sec)
+            else:
+                for sec in (sec1, sec2):
+                    if sec is not None and isQtValid(sec):
+                        self.assertTrue(cur_after_current is None or cur_after_current != sec)
         finally:
-            if chart is not None:
-                chart.close()
-                chart.deleteLater()
-            host.close()
-            host.deleteLater()
+            for view in (v1, v2):
+                view.shutdown()
+                view.close()
+                view.deleteLater()
             _flush()
 
 

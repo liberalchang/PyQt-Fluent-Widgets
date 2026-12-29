@@ -5,10 +5,37 @@ Vispy Canvas 画布层模块
 负责创建和管理 Vispy SceneCanvas，处理 OpenGL 上下文、相机控制、主题管理。
 """
 from typing import Any, Dict, Optional, Union
+import weakref
 import numpy as np
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor
+from PySide6.QtGui import QColor, QOpenGLContext
 from PySide6.QtWidgets import QWidget
+
+def _release_secondary_context_if_current(ctx_or_ref: Any) -> bool:
+    """Release a VisPy backend ``_secondary_context`` only if valid and still current.
+
+    Upstream VisPy's Qt backend creates ``_secondary_context`` and calls
+    ``makeCurrent(self._surface)`` during canvas init, but ``_vispy_close()``
+    only releases the widget's primary context. Leaving a destroyed secondary
+    context bound in Qt TLS causes SIGSEGV in ``QSurface::~QSurface()`` or
+    ``QCoreApplicationPrivate::cleanupThreadData()``.
+    """
+    ctx = ctx_or_ref() if isinstance(ctx_or_ref, weakref.ReferenceType) else ctx_or_ref
+    if ctx is None or not isQtValid(ctx):
+        return False
+    current = None
+    try:
+        current = QOpenGLContext.currentContext()
+        if current is None or not isQtValid(current):
+            return False
+        if current is ctx or current == ctx:
+            ctx.doneCurrent()
+            return True
+    except RuntimeError:
+        if not isQtValid(ctx) or (current is not None and not isQtValid(current)):
+            return False
+        raise
+    return False
 
 try:
     from vispy import app as vispy_app
@@ -37,10 +64,17 @@ if VISPY_AVAILABLE:
             finally:
                 if self.context is not None:
                     self.context.set_depth_mask(True)
+
+        def close(self):
+            native = getattr(self, "native", None)
+            if native is not None:
+                _release_secondary_context_if_current(getattr(native, "_secondary_context", None))
+            return super().close()
 else:
     _DepthSafeSceneCanvas = QWidget
 
 from .vispy_visuals import VisualEntry
+from ..widgets._m3_utils import isQtValid
 from ..widgets.table_view import _resolve_effective_material, _resolve_surface_color
 
 
@@ -118,6 +152,15 @@ class VispyCanvasBase:
         # 创建 Canvas（确保帧首 clear 前与帧末均恢复 depth_mask=True）
         self.canvas = _DepthSafeSceneCanvas(keys=keys, show=False)
         self.native_widget = self.canvas.native
+        secondary_ctx = getattr(self.native_widget, "_secondary_context", None)
+        self._secondary_context_ref = weakref.ref(secondary_ctx) if secondary_ctx is not None else None
+        if secondary_ctx is not None and hasattr(self.native_widget, "destroyed"):
+            sec_ref = self._secondary_context_ref
+
+            def _on_native_destroyed() -> None:
+                _release_secondary_context_if_current(sec_ref)
+
+            self.native_widget.destroyed[()].connect(_on_native_destroyed)
         self._custom_bgcolor: Optional[str] = None
         self._current_bgcolor: str = '#F5F5F5'
         self._last_is_dark: bool = False
@@ -291,6 +334,16 @@ class VispyCanvasBase:
         except Exception as e:
             print(f"Error in auto_range: {e}")
     
+    def _release_secondary_context(self) -> bool:
+        """Release VisPy's offscreen ``_secondary_context`` if valid and still current."""
+        ctx_ref = getattr(self, "_secondary_context_ref", None)
+        if ctx_ref is not None:
+            return _release_secondary_context_if_current(ctx_ref)
+        native = getattr(self, "native_widget", None)
+        if native is None:
+            return False
+        return _release_secondary_context_if_current(getattr(native, "_secondary_context", None))
+
     def _generate_visual_id(self) -> str:
         """生成唯一的 Visual ID"""
         self._visual_id_counter += 1

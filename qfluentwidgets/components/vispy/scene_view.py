@@ -1023,6 +1023,8 @@ class VispySceneView(VispyWidget3D, _SceneViewMaterialMixin, _SceneViewCameraMix
             self.canvas.set_camera_changed_callback(None)
         if is_scene_alive(self):
             self.clear_scene()
+        if self.canvas is not None and hasattr(self.canvas, "_release_secondary_context"):
+            self.canvas._release_secondary_context()
         self._destroyed_flag = True
         self._executor = None
         self._tracker.shutdown_executor()
