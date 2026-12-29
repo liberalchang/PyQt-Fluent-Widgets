@@ -59,9 +59,13 @@ jobs:
           if-no-files-found: error
 
   verify-windows:
-    name: Verify Wheel (Windows slim & full)
+    name: Verify Wheel (Windows slim & full, py${{ matrix.python-version }})
     needs: build
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     env:
       QT_QPA_PLATFORM: offscreen
       PYTHONUNBUFFERED: "1"
@@ -71,10 +75,10 @@ jobs:
       - name: Checkout scripts
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       - name: Download built wheel
         uses: actions/download-artifact@v4
@@ -97,7 +101,7 @@ jobs:
               "--provenance", "wheel-dist/wheel_provenance.json",
               "--expected-git-ref", "${{ github.sha }}",
               "--verify-envs", "slim,full",
-              "--report", "wheel-verify-windows.json",
+              "--report", "wheel-verify-windows-py${{ matrix.python-version }}.json",
           ])
           raise SystemExit(proc.returncode)
 
@@ -105,14 +109,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wheel-verify-windows
-          path: wheel-verify-windows.json
+          name: wheel-verify-windows-py${{ matrix.python-version }}
+          path: wheel-verify-windows-py${{ matrix.python-version }}.json
           if-no-files-found: warn
 
   verify-linux:
-    name: Verify Wheel (Linux slim & full offscreen)
+    name: Verify Wheel (Linux slim & full offscreen, py${{ matrix.python-version }})
     needs: build
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     env:
       QT_QPA_PLATFORM: offscreen
       PYTHONUNBUFFERED: "1"
@@ -122,10 +130,10 @@ jobs:
       - name: Checkout scripts
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install Linux Qt headless libraries
         run: |
@@ -157,7 +165,7 @@ jobs:
               "--provenance", "wheel-dist/wheel_provenance.json",
               "--expected-git-ref", "${{ github.sha }}",
               "--verify-envs", "slim,full",
-              "--report", "wheel-verify-linux.json",
+              "--report", "wheel-verify-linux-py${{ matrix.python-version }}.json",
           ])
           raise SystemExit(proc.returncode)
 
@@ -165,6 +173,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wheel-verify-linux
-          path: wheel-verify-linux.json
+          name: wheel-verify-linux-py${{ matrix.python-version }}
+          path: wheel-verify-linux-py${{ matrix.python-version }}.json
           if-no-files-found: warn

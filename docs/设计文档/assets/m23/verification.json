@@ -1,0 +1,1743 @@
+{
+  "milestone": "M23",
+  "version": "1.11.3.post5",
+  "host": "Windows 11 x64 (build 26300)",
+  "windows_native_release": {
+    "ok": true,
+    "platform": "windows",
+    "requested_scales": [
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "elapsed_seconds": 8.448,
+    "dpi": [
+      {
+        "ok": true,
+        "platform": "windows",
+        "requested_scale": 1.0,
+        "actual_dpr": 1.5,
+        "primary_screen_dpr": 1.5,
+        "qt_scale_factor_env": "1.0",
+        "qt_enable_highdpi_scaling_env": "1",
+        "screens": [
+          {
+            "name": "//./DISPLAY1",
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 1707,
+              "height": 960,
+              "right": 1706
+            },
+            "availableGeometry": {
+              "x": 0,
+              "y": 0,
+              "width": 1707,
+              "height": 912,
+              "right": 1706
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 1.5,
+            "primary": true
+          },
+          {
+            "name": "PHL 243i7Q",
+            "geometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 1920,
+              "height": 1080,
+              "right": -1
+            },
+            "availableGeometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 1920,
+              "height": 1032,
+              "right": -1
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 1.0,
+            "primary": false
+          }
+        ],
+        "standard": {
+          "host_size": [
+            960,
+            680
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 16,
+              "y": 16,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 48,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 16,
+              "y": 58,
+              "width": 928,
+              "height": 28,
+              "right": 944,
+              "bottom": 86,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 16,
+              "y": 96,
+              "width": 280,
+              "height": 44,
+              "right": 296,
+              "bottom": 140,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 16,
+              "y": 150,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 182,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 16,
+              "y": 192,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 224,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 16,
+              "y": 234,
+              "width": 928,
+              "height": 48,
+              "right": 944,
+              "bottom": 282,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 16,
+              "y": 292,
+              "width": 928,
+              "height": 286,
+              "right": 944,
+              "bottom": 578,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 16,
+              "y": 588,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 620,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 16,
+              "y": 630,
+              "width": 928,
+              "height": 34,
+              "right": 944,
+              "bottom": 664,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 1440,
+            "height": 1020,
+            "dpr": 1.5,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_100_standard.png"
+          }
+        },
+        "narrow": {
+          "host_size": [
+            320,
+            560
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 12,
+              "y": 12,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 44,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 12,
+              "y": 52,
+              "width": 296,
+              "height": 28,
+              "right": 308,
+              "bottom": 80,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 12,
+              "y": 88,
+              "width": 280,
+              "height": 44,
+              "right": 292,
+              "bottom": 132,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 12,
+              "y": 140,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 172,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 12,
+              "y": 180,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 212,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 12,
+              "y": 220,
+              "width": 296,
+              "height": 48,
+              "right": 308,
+              "bottom": 268,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 12,
+              "y": 276,
+              "width": 296,
+              "height": 190,
+              "right": 308,
+              "bottom": 466,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 12,
+              "y": 474,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 506,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 12,
+              "y": 514,
+              "width": 296,
+              "height": 34,
+              "right": 308,
+              "bottom": 548,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 480,
+            "height": 840,
+            "dpr": 1.5,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_100_narrow.png"
+          }
+        },
+        "m22_smoke": {
+          "ok": true,
+          "pages": {
+            "FilterBatchEditPage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            },
+            "DropImportPipelinePage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            }
+          },
+          "errors": []
+        },
+        "gallery_smoke": {
+          "ok": true,
+          "size": [
+            1200,
+            760
+          ],
+          "dpr": 1.5
+        },
+        "errors": [],
+        "exit_code": 0
+      },
+      {
+        "ok": true,
+        "platform": "windows",
+        "requested_scale": 1.25,
+        "actual_dpr": 1.875,
+        "primary_screen_dpr": 1.875,
+        "qt_scale_factor_env": "1.25",
+        "qt_enable_highdpi_scaling_env": "1",
+        "screens": [
+          {
+            "name": "//./DISPLAY1",
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 1365,
+              "height": 768,
+              "right": 1364
+            },
+            "availableGeometry": {
+              "x": 0,
+              "y": 0,
+              "width": 1365,
+              "height": 730,
+              "right": 1364
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 1.875,
+            "primary": true
+          },
+          {
+            "name": "PHL 243i7Q",
+            "geometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 1536,
+              "height": 864,
+              "right": -385
+            },
+            "availableGeometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 1536,
+              "height": 826,
+              "right": -385
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 1.25,
+            "primary": false
+          }
+        ],
+        "standard": {
+          "host_size": [
+            960,
+            680
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 16,
+              "y": 16,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 48,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 16,
+              "y": 58,
+              "width": 928,
+              "height": 28,
+              "right": 944,
+              "bottom": 86,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 16,
+              "y": 96,
+              "width": 280,
+              "height": 44,
+              "right": 296,
+              "bottom": 140,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 16,
+              "y": 150,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 182,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 16,
+              "y": 192,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 224,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 16,
+              "y": 234,
+              "width": 928,
+              "height": 48,
+              "right": 944,
+              "bottom": 282,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 16,
+              "y": 292,
+              "width": 928,
+              "height": 286,
+              "right": 944,
+              "bottom": 578,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 16,
+              "y": 588,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 620,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 16,
+              "y": 630,
+              "width": 928,
+              "height": 34,
+              "right": 944,
+              "bottom": 664,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 1800,
+            "height": 1275,
+            "dpr": 1.875,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_125_standard.png"
+          }
+        },
+        "narrow": {
+          "host_size": [
+            320,
+            560
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 12,
+              "y": 12,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 44,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 12,
+              "y": 52,
+              "width": 296,
+              "height": 28,
+              "right": 308,
+              "bottom": 80,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 12,
+              "y": 88,
+              "width": 280,
+              "height": 44,
+              "right": 292,
+              "bottom": 132,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 12,
+              "y": 140,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 172,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 12,
+              "y": 180,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 212,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 12,
+              "y": 220,
+              "width": 296,
+              "height": 48,
+              "right": 308,
+              "bottom": 268,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 12,
+              "y": 276,
+              "width": 296,
+              "height": 190,
+              "right": 308,
+              "bottom": 466,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 12,
+              "y": 474,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 506,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 12,
+              "y": 514,
+              "width": 296,
+              "height": 34,
+              "right": 308,
+              "bottom": 548,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 600,
+            "height": 1050,
+            "dpr": 1.875,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_125_narrow.png"
+          }
+        },
+        "m22_smoke": {
+          "ok": true,
+          "pages": {
+            "FilterBatchEditPage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            },
+            "DropImportPipelinePage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            }
+          },
+          "errors": []
+        },
+        "gallery_smoke": null,
+        "errors": [],
+        "exit_code": 0
+      },
+      {
+        "ok": true,
+        "platform": "windows",
+        "requested_scale": 1.5,
+        "actual_dpr": 2.25,
+        "primary_screen_dpr": 2.25,
+        "qt_scale_factor_env": "1.5",
+        "qt_enable_highdpi_scaling_env": "1",
+        "screens": [
+          {
+            "name": "//./DISPLAY1",
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 1138,
+              "height": 640,
+              "right": 1137
+            },
+            "availableGeometry": {
+              "x": 0,
+              "y": 0,
+              "width": 1138,
+              "height": 608,
+              "right": 1137
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 2.25,
+            "primary": true
+          },
+          {
+            "name": "PHL 243i7Q",
+            "geometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 1280,
+              "height": 720,
+              "right": -641
+            },
+            "availableGeometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 1280,
+              "height": 688,
+              "right": -641
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 1.5,
+            "primary": false
+          }
+        ],
+        "standard": {
+          "host_size": [
+            960,
+            680
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 16,
+              "y": 16,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 48,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 16,
+              "y": 58,
+              "width": 928,
+              "height": 28,
+              "right": 944,
+              "bottom": 86,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 16,
+              "y": 96,
+              "width": 280,
+              "height": 44,
+              "right": 296,
+              "bottom": 140,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 16,
+              "y": 150,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 182,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 16,
+              "y": 192,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 224,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 16,
+              "y": 234,
+              "width": 928,
+              "height": 48,
+              "right": 944,
+              "bottom": 282,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 16,
+              "y": 292,
+              "width": 928,
+              "height": 286,
+              "right": 944,
+              "bottom": 578,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 16,
+              "y": 588,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 620,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 16,
+              "y": 630,
+              "width": 928,
+              "height": 34,
+              "right": 944,
+              "bottom": 664,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 2160,
+            "height": 1530,
+            "dpr": 2.25,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_150_standard.png"
+          }
+        },
+        "narrow": {
+          "host_size": [
+            320,
+            560
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 12,
+              "y": 12,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 44,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 12,
+              "y": 52,
+              "width": 296,
+              "height": 28,
+              "right": 308,
+              "bottom": 80,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 12,
+              "y": 88,
+              "width": 280,
+              "height": 44,
+              "right": 292,
+              "bottom": 132,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 12,
+              "y": 140,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 172,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 12,
+              "y": 180,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 212,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 12,
+              "y": 220,
+              "width": 296,
+              "height": 48,
+              "right": 308,
+              "bottom": 268,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 12,
+              "y": 276,
+              "width": 296,
+              "height": 190,
+              "right": 308,
+              "bottom": 466,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 12,
+              "y": 474,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 506,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 12,
+              "y": 514,
+              "width": 296,
+              "height": 34,
+              "right": 308,
+              "bottom": 548,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 720,
+            "height": 1260,
+            "dpr": 2.25,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_150_narrow.png"
+          }
+        },
+        "m22_smoke": {
+          "ok": true,
+          "pages": {
+            "FilterBatchEditPage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            },
+            "DropImportPipelinePage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            }
+          },
+          "errors": []
+        },
+        "gallery_smoke": null,
+        "errors": [],
+        "exit_code": 0
+      },
+      {
+        "ok": true,
+        "platform": "windows",
+        "requested_scale": 2.0,
+        "actual_dpr": 3.0,
+        "primary_screen_dpr": 3.0,
+        "qt_scale_factor_env": "2.0",
+        "qt_enable_highdpi_scaling_env": "1",
+        "screens": [
+          {
+            "name": "//./DISPLAY1",
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 853,
+              "height": 480,
+              "right": 852
+            },
+            "availableGeometry": {
+              "x": 0,
+              "y": 0,
+              "width": 853,
+              "height": 456,
+              "right": 852
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 3.0,
+            "primary": true
+          },
+          {
+            "name": "PHL 243i7Q",
+            "geometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 960,
+              "height": 540,
+              "right": -961
+            },
+            "availableGeometry": {
+              "x": -1920,
+              "y": 104,
+              "width": 960,
+              "height": 516,
+              "right": -961
+            },
+            "logicalDotsPerInch": 96.0,
+            "devicePixelRatio": 2.0,
+            "primary": false
+          }
+        ],
+        "standard": {
+          "host_size": [
+            960,
+            680
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 16,
+              "y": 16,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 48,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 16,
+              "y": 58,
+              "width": 928,
+              "height": 28,
+              "right": 944,
+              "bottom": 86,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 16,
+              "y": 96,
+              "width": 280,
+              "height": 44,
+              "right": 296,
+              "bottom": 140,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 16,
+              "y": 150,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 182,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 16,
+              "y": 192,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 224,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 16,
+              "y": 234,
+              "width": 928,
+              "height": 48,
+              "right": 944,
+              "bottom": 282,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 16,
+              "y": 292,
+              "width": 928,
+              "height": 286,
+              "right": 944,
+              "bottom": 578,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 16,
+              "y": 588,
+              "width": 928,
+              "height": 32,
+              "right": 944,
+              "bottom": 620,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 16,
+              "y": 630,
+              "width": 928,
+              "height": 34,
+              "right": 944,
+              "bottom": 664,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 2880,
+            "height": 2040,
+            "dpr": 3.0,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_200_standard.png"
+          }
+        },
+        "narrow": {
+          "host_size": [
+            320,
+            560
+          ],
+          "controls": {
+            "MultiSelectionComboBox": {
+              "x": 12,
+              "y": 12,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 44,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RangeSlider": {
+              "x": 12,
+              "y": 52,
+              "width": 296,
+              "height": 28,
+              "right": 308,
+              "bottom": 80,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "PinBox": {
+              "x": 12,
+              "y": 88,
+              "width": 280,
+              "height": 44,
+              "right": 292,
+              "bottom": 132,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProCalendarPicker": {
+              "x": 12,
+              "y": 140,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 172,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "Pager": {
+              "x": 12,
+              "y": 180,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 212,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "RoundTabBar": {
+              "x": 12,
+              "y": 220,
+              "width": 296,
+              "height": 48,
+              "right": 308,
+              "bottom": 268,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "DropSingleFileWidget": {
+              "x": 12,
+              "y": 276,
+              "width": 296,
+              "height": 190,
+              "right": 308,
+              "bottom": 466,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ShortcutPicker": {
+              "x": 12,
+              "y": 474,
+              "width": 296,
+              "height": 32,
+              "right": 308,
+              "bottom": 506,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            },
+            "ProgressPushButton": {
+              "x": 12,
+              "y": 514,
+              "width": 296,
+              "height": 34,
+              "right": 308,
+              "bottom": 548,
+              "valid_size": true,
+              "no_horizontal_overflow": true,
+              "no_vertical_overflow": true
+            }
+          },
+          "image": {
+            "is_null": false,
+            "width": 960,
+            "height": 1680,
+            "dpr": 3.0,
+            "non_blank": true,
+            "unique_samples": 3,
+            "saved": true,
+            "path": "docs/设计文档/assets/m23/screenshots/dpi_200_narrow.png"
+          }
+        },
+        "m22_smoke": {
+          "ok": true,
+          "pages": {
+            "FilterBatchEditPage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            },
+            "DropImportPipelinePage": {
+              "ok": true,
+              "size": [
+                960,
+                680
+              ]
+            }
+          },
+          "errors": []
+        },
+        "gallery_smoke": null,
+        "errors": [],
+        "exit_code": 0
+      }
+    ],
+    "ime": {
+      "ok": true,
+      "controls": {
+        "LineEdit": {
+          "ok": true,
+          "text": "中文发布验证"
+        },
+        "SearchLineEdit": {
+          "ok": true,
+          "text": "筛选条件"
+        },
+        "TokenLineEdit": {
+          "ok": true,
+          "inline_text_before_commit": "发布标签",
+          "tokens": [
+            "发布标签"
+          ]
+        },
+        "CodeEdit": {
+          "ok": true,
+          "text": "中文注释"
+        },
+        "PinBox": {
+          "ok": true,
+          "text": "5",
+          "masked": true,
+          "echo_mode_password": true,
+          "accessible_value_masked": true,
+          "note": "_PinCell sets maxLength=1 and uses QLineEdit IME handling; single-digit IME commit updates cell cleanly without leaking masked digit."
+        }
+      },
+      "errors": []
+    },
+    "accessibility": {
+      "ok": true,
+      "live_screen_reader_audio": "not_automated_manual_required",
+      "controls": {
+        "RangeSlider": {
+          "ok": true,
+          "child_slider_count": 2,
+          "low_before": [
+            20,
+            0,
+            70
+          ],
+          "high_before": [
+            80,
+            30,
+            100
+          ],
+          "after_values": [
+            35,
+            90
+          ]
+        },
+        "PinBox": {
+          "ok": true,
+          "cell_names": [
+            "PIN digit 1 of 4",
+            "PIN digit 2 of 4",
+            "PIN digit 3 of 4",
+            "PIN digit 4 of 4"
+          ],
+          "password_states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "leaks": []
+        },
+        "Pager": {
+          "ok": true,
+          "prev_name": "Previous page",
+          "next_name": "Next page"
+        },
+        "RoundTabBar": {
+          "ok": true,
+          "tabs": [
+            {
+              "expected": "Overview",
+              "accessible_name": "Overview",
+              "matched": true
+            },
+            {
+              "expected": "Settings",
+              "accessible_name": "Settings",
+              "matched": true
+            }
+          ]
+        },
+        "DropSingleFileWidget": {
+          "ok": true,
+          "accessible_name": "Drag & drop a file here",
+          "qaccessible_name": "Drag & drop a file here"
+        },
+        "ProCalendarPicker": {
+          "ok": true,
+          "accessible_name": "Date picker: 2026-12-29",
+          "qaccessible_name": "Date picker: 2026-12-29"
+        }
+      },
+      "errors": []
+    },
+    "maximize_restore": {
+      "ok": true,
+      "windows": {
+        "FluentWidget": {
+          "ok": true,
+          "unmocked_geometry_after_restore": {
+            "x": 527,
+            "y": 186,
+            "width": 800,
+            "height": 560,
+            "right": 1326
+          },
+          "restored_geometry": {
+            "x": 527,
+            "y": 186,
+            "width": 800,
+            "height": 560,
+            "right": 1326
+          },
+          "mica_init_effective": "mica",
+          "mica_max_effective": "mica",
+          "mica_restore_effective": "mica",
+          "solid_effective": "solid",
+          "applier_call_count": 4
+        },
+        "FluentWindow": {
+          "ok": true,
+          "unmocked_geometry_after_restore": {
+            "x": 527,
+            "y": 186,
+            "width": 800,
+            "height": 560,
+            "right": 1326
+          },
+          "restored_geometry": {
+            "x": 527,
+            "y": 186,
+            "width": 800,
+            "height": 560,
+            "right": 1326
+          },
+          "mica_init_effective": "mica",
+          "mica_max_effective": "mica",
+          "mica_restore_effective": "mica",
+          "solid_effective": "solid",
+          "applier_call_count": 4
+        }
+      },
+      "errors": []
+    },
+    "untested_boundaries": {
+      "physical_mixed_dpi_drag": "Not automated: requires 2+ physical displays with different OS DPI scales and manual mouse drag across monitors.",
+      "live_screen_reader_audio": "not_automated_manual_required: Narrator / NVDA live speech output and reading order require manual verification.",
+      "linux_native_desktop_gui": "Not automated on Windows host: requires Linux X11/Wayland native desktop run.",
+      "macos": "Not automated on Windows host: requires macOS Cocoa native desktop run.",
+      "full_nuitka_inno_gui_install_uninstall": "Not automated here: requires full Nuitka build plus Inno Setup GUI install/uninstall cycle on clean Windows."
+    }
+  },
+  "wheel_clean_venv": {
+    "py311_slim": {
+      "expected_version": "1.11.3.post5",
+      "expected_source_ref": "working-tree",
+      "changelog_has_version": true,
+      "inspection": {
+        "wheel_filename": "pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl",
+        "wheel_size_bytes": 4118050,
+        "wheel_sha256": "060946783f6de2d9697103a8bf10e8f75dcb24fe1b60b807e4bef38d311d4f6d",
+        "sha256_matches": true,
+        "metadata_version": "1.11.3.post5",
+        "version_matches": true,
+        "requires_python": ">=3.9",
+        "requires_python_matches": true,
+        "requires_dist": [
+          "PySide6>=6.5.0",
+          "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+          "darkdetect",
+          "scipy; extra == \"full\"",
+          "pillow; extra == \"full\"",
+          "colorthief; extra == \"full\"",
+          "PySide6-Addons; extra == \"full\"",
+          "vispy>=0.9.0; extra == \"full\"",
+          "numpy>=1.20.0; extra == \"full\"",
+          "PyOpenGL>=3.1.0; extra == \"full\""
+        ],
+        "total_entries": 371,
+        "python_files_count": 334,
+        "expected_python_files_count": 334,
+        "python_files_set_checked": true,
+        "python_files_set_matches": true,
+        "missing_python_files": [],
+        "extra_python_files": [],
+        "chat_web_files_count": 31,
+        "has_py_typed": true,
+        "has_version_module": true,
+        "has_main_qrc": true,
+        "has_hybrid_qrc": true,
+        "forbidden_legacy_files_present": [],
+        "ok": true
+      },
+      "verifications": {
+        "slim": {
+          "profile": "slim",
+          "package_file": "<temp_venv>/Lib/site-packages/qfluentwidgets/__init__.py",
+          "in_venv": true,
+          "runtime_version": "1.11.3.post5",
+          "metadata_version": "1.11.3.post5",
+          "python_version": "3.11.9",
+          "pyside6_version": "6.12.1",
+          "frameless_version": "0.8.2.post1",
+          "darkdetect_version": "0.8.0",
+          "version_ok": true,
+          "numpy_installed": false,
+          "stop_watch": {
+            "LIGHT": {
+              "path": ":/icon/images/icons/Stopwatch_black.svg",
+              "exists": true,
+              "is_null": false,
+              "size": [
+                24,
+                24
+              ]
+            },
+            "DARK": {
+              "path": ":/icon/images/icons/Stopwatch_white.svg",
+              "exists": true,
+              "is_null": false,
+              "size": [
+                24,
+                24
+              ]
+            }
+          },
+          "stop_watch_ok": true,
+          "hybrid_uris": {
+            ":/qml/SideNavigation.qml": true,
+            ":/qml/TitleBar.qml": true,
+            ":/qml/NavigationItem.qml": true,
+            ":/qml/Splash.qml": true,
+            ":/qss/qss/light/theme.qss": true,
+            ":/qss/qss/dark/theme.qss": true
+          },
+          "hybrid_ok": true,
+          "core_smoke_imports": {
+            "FluentWindow": true,
+            "PushButton": true,
+            "MultiSelectionComboBox": true,
+            "RangeSlider": true,
+            "ProCalendarPicker": true,
+            "FluentDataGrid": true,
+            "RequestEpochGuard": true
+          },
+          "core_smoke_ok": true,
+          "widgets_ok": true,
+          "ok": true,
+          "pip_check_ok": true,
+          "pip_check_output": "No broken requirements found.",
+          "uninstall_checked": true,
+          "uninstall_ok": true,
+          "post_uninstall_import_absent": true,
+          "post_uninstall_pip_check_ok": true,
+          "post_uninstall_pip_check_output": "No broken requirements found."
+        }
+      },
+      "ok": true
+    },
+    "py311_full": {
+      "expected_version": "1.11.3.post5",
+      "expected_source_ref": "working-tree",
+      "changelog_has_version": true,
+      "inspection": {
+        "wheel_filename": "pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl",
+        "wheel_size_bytes": 4118050,
+        "wheel_sha256": "d8b2d51e5d85a97322287341e0d971caca23477946172e377411764979b10412",
+        "sha256_matches": true,
+        "metadata_version": "1.11.3.post5",
+        "version_matches": true,
+        "requires_python": ">=3.9",
+        "requires_python_matches": true,
+        "requires_dist": [
+          "PySide6>=6.5.0",
+          "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+          "darkdetect",
+          "scipy; extra == \"full\"",
+          "pillow; extra == \"full\"",
+          "colorthief; extra == \"full\"",
+          "PySide6-Addons; extra == \"full\"",
+          "vispy>=0.9.0; extra == \"full\"",
+          "numpy>=1.20.0; extra == \"full\"",
+          "PyOpenGL>=3.1.0; extra == \"full\""
+        ],
+        "total_entries": 371,
+        "python_files_count": 334,
+        "expected_python_files_count": 334,
+        "python_files_set_checked": true,
+        "python_files_set_matches": true,
+        "missing_python_files": [],
+        "extra_python_files": [],
+        "chat_web_files_count": 31,
+        "has_py_typed": true,
+        "has_version_module": true,
+        "has_main_qrc": true,
+        "has_hybrid_qrc": true,
+        "forbidden_legacy_files_present": [],
+        "ok": true
+      },
+      "verifications": {
+        "full": {
+          "profile": "full",
+          "package_file": "<temp_venv>/Lib/site-packages/qfluentwidgets/__init__.py",
+          "in_venv": true,
+          "runtime_version": "1.11.3.post5",
+          "metadata_version": "1.11.3.post5",
+          "python_version": "3.11.9",
+          "pyside6_version": "6.12.1",
+          "frameless_version": "0.8.2.post1",
+          "darkdetect_version": "0.8.0",
+          "version_ok": true,
+          "deps": {
+            "numpy": true,
+            "scipy": true,
+            "PIL": true,
+            "colorthief": true,
+            "vispy": true,
+            "OpenGL": true
+          },
+          "image_utils_ok": true,
+          "vispy_ok": true,
+          "vispy_error": "",
+          "echarts_exists": {
+            ":/html/html/echarts.html": true,
+            ":/html/html/echarts.min.js": true,
+            ":/html/html/qwebchannel.js": true
+          },
+          "charts_ok": true,
+          "web_files_count": 31,
+          "web_ok": true,
+          "open3d_installed": false,
+          "open3d_note": "未安装（独立可选依赖）",
+          "compressed_pcd_check": "ok_clear_message",
+          "ok": true,
+          "pip_check_ok": true,
+          "pip_check_output": "No broken requirements found.",
+          "uninstall_checked": true,
+          "uninstall_ok": true,
+          "post_uninstall_import_absent": true,
+          "post_uninstall_pip_check_ok": true,
+          "post_uninstall_pip_check_output": "No broken requirements found."
+        }
+      },
+      "ok": true
+    },
+    "py313_slim": {
+      "expected_version": "1.11.3.post5",
+      "expected_source_ref": "working-tree",
+      "changelog_has_version": true,
+      "inspection": {
+        "wheel_filename": "pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl",
+        "wheel_size_bytes": 4118050,
+        "wheel_sha256": "d8b2d51e5d85a97322287341e0d971caca23477946172e377411764979b10412",
+        "sha256_matches": true,
+        "metadata_version": "1.11.3.post5",
+        "version_matches": true,
+        "requires_python": ">=3.9",
+        "requires_python_matches": true,
+        "requires_dist": [
+          "PySide6>=6.5.0",
+          "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+          "darkdetect",
+          "scipy; extra == \"full\"",
+          "pillow; extra == \"full\"",
+          "colorthief; extra == \"full\"",
+          "PySide6-Addons; extra == \"full\"",
+          "vispy>=0.9.0; extra == \"full\"",
+          "numpy>=1.20.0; extra == \"full\"",
+          "PyOpenGL>=3.1.0; extra == \"full\""
+        ],
+        "total_entries": 371,
+        "python_files_count": 334,
+        "expected_python_files_count": 334,
+        "python_files_set_checked": true,
+        "python_files_set_matches": true,
+        "missing_python_files": [],
+        "extra_python_files": [],
+        "chat_web_files_count": 31,
+        "has_py_typed": true,
+        "has_version_module": true,
+        "has_main_qrc": true,
+        "has_hybrid_qrc": true,
+        "forbidden_legacy_files_present": [],
+        "ok": true
+      },
+      "verifications": {
+        "slim": {
+          "profile": "slim",
+          "package_file": "<temp_venv>/Lib/site-packages/qfluentwidgets/__init__.py",
+          "in_venv": true,
+          "runtime_version": "1.11.3.post5",
+          "metadata_version": "1.11.3.post5",
+          "python_version": "3.13.17",
+          "pyside6_version": "6.12.1",
+          "frameless_version": "0.8.2.post1",
+          "darkdetect_version": "0.8.0",
+          "version_ok": true,
+          "numpy_installed": false,
+          "stop_watch": {
+            "LIGHT": {
+              "path": ":/icon/images/icons/Stopwatch_black.svg",
+              "exists": true,
+              "is_null": false,
+              "size": [
+                24,
+                24
+              ]
+            },
+            "DARK": {
+              "path": ":/icon/images/icons/Stopwatch_white.svg",
+              "exists": true,
+              "is_null": false,
+              "size": [
+                24,
+                24
+              ]
+            }
+          },
+          "stop_watch_ok": true,
+          "hybrid_uris": {
+            ":/qml/SideNavigation.qml": true,
+            ":/qml/TitleBar.qml": true,
+            ":/qml/NavigationItem.qml": true,
+            ":/qml/Splash.qml": true,
+            ":/qss/qss/light/theme.qss": true,
+            ":/qss/qss/dark/theme.qss": true
+          },
+          "hybrid_ok": true,
+          "core_smoke_imports": {
+            "FluentWindow": true,
+            "PushButton": true,
+            "MultiSelectionComboBox": true,
+            "RangeSlider": true,
+            "ProCalendarPicker": true,
+            "FluentDataGrid": true,
+            "RequestEpochGuard": true
+          },
+          "core_smoke_ok": true,
+          "widgets_ok": true,
+          "ok": true,
+          "pip_check_ok": true,
+          "pip_check_output": "No broken requirements found.",
+          "uninstall_checked": true,
+          "uninstall_ok": true,
+          "post_uninstall_import_absent": true,
+          "post_uninstall_pip_check_ok": true,
+          "post_uninstall_pip_check_output": "No broken requirements found."
+        }
+      },
+      "ok": true
+    }
+  },
+  "full_regression": {
+    "tier": "full",
+    "total_modules": 91,
+    "executed": 91,
+    "duration_seconds": 103.532,
+    "summary": {
+      "passed": 88,
+      "passed_with_skips": 3,
+      "assertion_failure": 0,
+      "crash": 0,
+      "timeout": 0,
+      "total_tests": 861,
+      "total_skipped": 8,
+      "fail_fast_triggered": false,
+      "ok": true
+    },
+    "native_supplement_passed": 8,
+    "combined_passed": 861
+  },
+  "reevaluation_score": {
+    "post5_baseline": 76.25,
+    "m18": 79.1,
+    "m21": 87.05,
+    "m23_final": 89.36
+  }
+}
