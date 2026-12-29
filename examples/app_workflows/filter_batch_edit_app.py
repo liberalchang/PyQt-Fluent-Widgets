@@ -39,6 +39,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QScrollArea,
     QSizePolicy,
     QTableWidget,
     QTableWidgetItem,
@@ -74,6 +75,8 @@ from qfluentwidgets import (
     designTokens,
     semanticColor,
 )
+from qfluentwidgets.common.material_surface import is_high_contrast
+from qfluentwidgets.components.layout import FlowLayout
 from qfluentwidgets.components.data_workspace import (
     DataSourceQuery,
     DataSourceResponse,
@@ -135,6 +138,7 @@ _I18N: Dict[str, Dict[str, str]] = {
         "lang_toggle": "EN",
         "lang_toggle_a11y": "切换到英文界面 (Alt+L)",
         "pager_a11y": "数据分页导航",
+        "pager_jump_a11y": "跳转到指定页码",
         "batch_title": "批量编辑 (Ctrl+E)",
         "batch_hint": "留空或选择“保持不变”的字段不会被覆盖；Ctrl+Enter 提交",
         "keep_unchanged": "保持不变",
@@ -151,6 +155,7 @@ _I18N: Dict[str, Dict[str, str]] = {
         "clear_sel_a11y": "清空跨页勾选记录",
         "conflict_title": "检测到乐观锁修订冲突",
         "conflict_desc": "以下记录在提交前已被远端修改，未冲突的记录已安全提交。请选择处理方式：",
+        "conflict_table_a11y": "修订冲突对比表",
         "col_id": "ID",
         "col_name": "名称",
         "col_local": "本地拟写入",
@@ -216,6 +221,7 @@ _I18N: Dict[str, Dict[str, str]] = {
         "lang_toggle": "中文",
         "lang_toggle_a11y": "Switch UI language to Chinese (Alt+L)",
         "pager_a11y": "Data pagination controls",
+        "pager_jump_a11y": "Jump to page number",
         "batch_title": "Batch Edit (Ctrl+E)",
         "batch_hint": "Empty or 'Keep unchanged' fields are skipped; Ctrl+Enter to submit",
         "keep_unchanged": "Keep unchanged",
@@ -232,6 +238,7 @@ _I18N: Dict[str, Dict[str, str]] = {
         "clear_sel_a11y": "Clear cross-page checked rows",
         "conflict_title": "Optimistic-Concurrency Conflict Detected",
         "conflict_desc": "These records were modified remotely before submit. Non-conflicting updates were saved. Choose recovery:",
+        "conflict_table_a11y": "Revision conflict comparison table",
         "col_id": "ID",
         "col_name": "Name",
         "col_local": "Local Draft",
@@ -353,6 +360,88 @@ class _AsyncFetchBridge(QObject):
     """Qt main-thread signal bridge for delivering background scan results."""
 
     responseReady = Signal(int, object)
+
+
+class _ResponsiveFlowLayout(FlowLayout):
+    """Non-animated FlowLayout respecting item.minimumSize() to prevent overlap."""
+
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        *,
+        hSpacing: int = 8,
+        vSpacing: int = 6,
+        margins: Tuple[int, int, int, int] = (0, 0, 0, 0),
+        isTight: bool = True,
+    ):
+        super().__init__(parent=parent, needAni=False, isTight=isTight)
+        self.setHorizontalSpacing(hSpacing)
+        self.setVerticalSpacing(vSpacing)
+        self.setContentsMargins(*margins)
+
+    def _effectiveItemSize(self, item):
+        sz = item.sizeHint().expandedTo(item.minimumSize())
+        w = item.widget()
+        if w is not None:
+            sz = sz.expandedTo(w.minimumSize())
+        return sz
+
+    def takeAt(self, index: int):
+        if 0 <= index < len(self._items):
+            item = self._items.pop(index)
+            w = item.widget()
+            return w if w is not None else item
+        return None
+
+    def _doLayout(self, rect, move: bool):
+        margin = self.contentsMargins()
+        x = rect.x() + margin.left()
+        y = rect.y() + margin.top()
+        right = rect.right() - margin.right()
+        rowHeight = 0
+        spaceX = self.horizontalSpacing()
+        spaceY = self.verticalSpacing()
+
+        for item in self._items:
+            w = item.widget()
+            if w is not None and w.isHidden() and self.isTight:
+                continue
+
+            itemSize = self._effectiveItemSize(item)
+            nextX = x + itemSize.width() + spaceX
+
+            if nextX - spaceX > right and rowHeight > 0:
+                x = rect.x() + margin.left()
+                y = y + rowHeight + spaceY
+                nextX = x + itemSize.width() + spaceX
+                rowHeight = 0
+
+            if move:
+                from PySide6.QtCore import QPoint, QRect
+
+                item.setGeometry(QRect(QPoint(x, y), itemSize))
+
+            x = nextX
+            rowHeight = max(rowHeight, itemSize.height())
+
+        return y + rowHeight + margin.bottom() - rect.y()
+
+    def minimumSize(self):
+        from PySide6.QtCore import QSize
+
+        size = QSize(0, 0)
+        for item in self._items:
+            w = item.widget()
+            if w is not None and w.isHidden() and self.isTight:
+                continue
+            size = size.expandedTo(item.minimumSize())
+            if w is not None:
+                size = size.expandedTo(w.minimumSize())
+        m = self.contentsMargins()
+        return size + QSize(m.left() + m.right(), m.top() + m.bottom())
+
+    def sizeHint(self):
+        return self.minimumSize()
 
 
 # ---------------------------------------------------------------------------
@@ -1486,61 +1575,72 @@ class FilterBatchEditPage(QWidget):
         root = QVBoxLayout(self)
         root.setContentsMargins(12, 12, 12, 12)
         root.setSpacing(8)
+        self._responsiveLayouts: List[FlowLayout] = []
+        self._splitterInitialApplied = False
+        self._escapeTargets: Set[QWidget] = set()
 
-        # Header row
+        # Header row: wrapping title + telemetry chips, language button pinned top-right
         header = QHBoxLayout()
         header.setSpacing(8)
+        header.setContentsMargins(0, 0, 0, 0)
+        self._headerFlow = _ResponsiveFlowLayout(hSpacing=8, vSpacing=6, margins=(0, 0, 0, 0))
         self.titleLabel = StrongBodyLabel("", self)
         self.titleLabel.setObjectName("m22TitleLabel")
-        header.addWidget(self.titleLabel)
-        header.addStretch(1)
-
         self.selectedChip = Chip("", self, closable=False, checkable=False)
         self.selectedChip.setObjectName("m22SelectedChip")
         self.cacheChip = Chip("", self, closable=False, checkable=False)
         self.cacheChip.setObjectName("m22CacheChip")
         self.writesChip = Chip("", self, closable=False, checkable=False)
         self.writesChip.setObjectName("m22WritesChip")
-        header.addWidget(self.selectedChip)
-        header.addWidget(self.cacheChip)
-        header.addWidget(self.writesChip)
+        self._headerFlow.addWidget(self.titleLabel)
+        self._headerFlow.addWidget(self.selectedChip)
+        self._headerFlow.addWidget(self.cacheChip)
+        self._headerFlow.addWidget(self.writesChip)
+        self._responsiveLayouts.append(self._headerFlow)
+        header.addLayout(self._headerFlow, 1)
 
         self.langButton = PushButton("", self)
         self.langButton.setObjectName("m22LangButton")
+        self.langButton.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
         self.langButton.clicked.connect(self.toggleLanguage)
-        header.addWidget(self.langButton)
+        header.addWidget(self.langButton, 0, Qt.AlignTop | Qt.AlignRight)
         root.addLayout(header)
 
-        # Filter bar
+        # Filter bar (wrapping responsive FlowLayout)
         self.filterFrame = QFrame(self)
         self.filterFrame.setObjectName("m22FilterFrame")
-        fl = QHBoxLayout(self.filterFrame)
-        fl.setContentsMargins(8, 6, 8, 6)
-        fl.setSpacing(8)
+        fl = _ResponsiveFlowLayout(self.filterFrame, hSpacing=8, vSpacing=6, margins=(8, 6, 8, 6))
+        self._filterFlow = fl
+        self._responsiveLayouts.append(fl)
 
         self.searchEdit = SearchLineEdit(self.filterFrame)
         self.searchEdit.setObjectName("m22SearchEdit")
         self.searchEdit.setClearButtonEnabled(True)
-        self.searchEdit.setMinimumWidth(220)
-        fl.addWidget(self.searchEdit, 2)
+        self.searchEdit.setMinimumWidth(170)
+        fl.addWidget(self.searchEdit)
 
         self.statusFilter = MultiSelectionComboBox(self.filterFrame)
         self.statusFilter.setObjectName("m22StatusFilter")
         self.statusFilter.addItems(_STATUSES)
-        self.statusFilter.setMinimumWidth(160)
-        fl.addWidget(self.statusFilter, 1)
+        self.statusFilter.setMinimumWidth(135)
+        fl.addWidget(self.statusFilter)
 
-        size_wrap = QVBoxLayout()
+        self.sizeWidget = QWidget(self.filterFrame)
+        self.sizeWidget.setObjectName("m22SizeWidget")
+        size_wrap = QVBoxLayout(self.sizeWidget)
+        size_wrap.setContentsMargins(0, 0, 0, 0)
         size_wrap.setSpacing(2)
-        self.sizeLabel = CaptionLabel("", self.filterFrame)
-        self.sizeSlider = RangeSlider(Qt.Horizontal, self.filterFrame)
+        self.sizeLabel = CaptionLabel("", self.sizeWidget)
+        self.sizeSlider = RangeSlider(Qt.Horizontal, self.sizeWidget)
         self.sizeSlider.setObjectName("m22SizeSlider")
         self.sizeSlider.setRange(0, MAX_SYNTHETIC_SIZE_KB)
         self.sizeSlider.setValues(0, MAX_SYNTHETIC_SIZE_KB)
-        self.sizeSlider.setMinimumWidth(160)
+        self.sizeSlider.setMinimumWidth(140)
+        self.sizeSlider.setFocusPolicy(Qt.StrongFocus)
         size_wrap.addWidget(self.sizeLabel)
         size_wrap.addWidget(self.sizeSlider)
-        fl.addLayout(size_wrap, 1)
+        self.sizeWidget.setMinimumWidth(140)
+        fl.addWidget(self.sizeWidget)
 
         self.applyFilterBtn = PrimaryPushButton("", self.filterFrame, FIF.FILTER)
         self.applyFilterBtn.setObjectName("m22ApplyFilterBtn")
@@ -1554,21 +1654,21 @@ class FilterBatchEditPage(QWidget):
         root.addWidget(self.filterFrame)
 
         # Active filter chips row
-        self.chipsBar = QHBoxLayout()
-        self.chipsBar.setSpacing(6)
-        self.chipsBar.setContentsMargins(0, 0, 0, 0)
+        self.chipsBar = _ResponsiveFlowLayout(hSpacing=6, vSpacing=4, margins=(0, 0, 0, 0))
         self.chipsContainer = QWidget(self)
         self.chipsContainer.setLayout(self.chipsBar)
         self.chipsContainer.setVisible(False)
+        self._responsiveLayouts.append(self.chipsBar)
         root.addWidget(self.chipsContainer)
 
-        # Fault injection toolbar
+        # Fault injection toolbar (wrapping responsive FlowLayout)
         self.faultFrame = QFrame(self)
         self.faultFrame.setObjectName("m22FaultFrame")
-        ft = QHBoxLayout(self.faultFrame)
-        ft.setContentsMargins(8, 4, 8, 4)
-        ft.setSpacing(6)
+        ft = _ResponsiveFlowLayout(self.faultFrame, hSpacing=6, vSpacing=6, margins=(8, 6, 8, 6))
+        self._faultFlow = ft
+        self._responsiveLayouts.append(ft)
         self.faultLabel = CaptionLabel("", self.faultFrame)
+        self.faultLabel.setAlignment(Qt.AlignVCenter | Qt.AlignLeft)
         ft.addWidget(self.faultLabel)
 
         self.faultSlowBtn = PushButton("", self.faultFrame)
@@ -1598,7 +1698,6 @@ class FilterBatchEditPage(QWidget):
             self.faultDupBtn,
         ):
             ft.addWidget(b)
-        ft.addStretch(1)
         root.addWidget(self.faultFrame)
 
         # Recoverable Error Banner (preserves usable grid rows & draft)
@@ -1608,6 +1707,7 @@ class FilterBatchEditPage(QWidget):
         eb.setContentsMargins(10, 6, 10, 6)
         eb.setSpacing(8)
         self.errorBannerLabel = BodyLabel("", self.errorBanner)
+        self.errorBannerLabel.setObjectName("m22ErrorBannerLabel")
         self.errorBannerLabel.setWordWrap(True)
         eb.addWidget(self.errorBannerLabel, 1)
         self.retryButton = PrimaryPushButton("", self.errorBanner)
@@ -1618,11 +1718,13 @@ class FilterBatchEditPage(QWidget):
         root.addWidget(self.errorBanner)
 
         # Main workspace splitter: Grid (left) + Batch Edit / Conflict panel (right)
-        splitter = DragOnlySplitter(Qt.Horizontal, self)
-        splitter.setHandleWidth(6)
+        self.splitter = DragOnlySplitter(Qt.Horizontal, self)
+        self.splitter.setHandleWidth(6)
+        self.splitter.setChildrenCollapsible(False)
 
-        grid_pane = QWidget(splitter)
-        gl = QVBoxLayout(grid_pane)
+        self.gridPane = QWidget(self.splitter)
+        self.gridPane.setMinimumWidth(420)
+        gl = QVBoxLayout(self.gridPane)
         gl.setContentsMargins(0, 0, 0, 0)
         gl.setSpacing(6)
 
@@ -1634,10 +1736,11 @@ class FilterBatchEditPage(QWidget):
             idField="id",
             showToolbar=False,
             showFooter=True,
-            parent=grid_pane,
+            parent=self.gridPane,
         )
         self.grid.setObjectName("m22DataGrid")
         self.grid.view().setFocusPolicy(Qt.StrongFocus)
+        self.grid.view().setTabKeyNavigation(False)
         gl.addWidget(self.grid, 1)
 
         self.controller = WorkflowPagedController(
@@ -1651,13 +1754,15 @@ class FilterBatchEditPage(QWidget):
             parent=self,
         )
 
-        # Pagination bar reusing Pager
-        pager_row = QHBoxLayout()
-        pager_row.setContentsMargins(0, 0, 0, 0)
-        pager_row.setSpacing(8)
+        # Pagination bar reusing Pager (responsive FlowLayout inside grid_pane)
+        pager_container = QWidget(self.gridPane)
+        pager_container.setObjectName("m22PagerContainer")
+        pager_row = _ResponsiveFlowLayout(pager_container, hSpacing=8, vSpacing=4, margins=(0, 0, 0, 0))
+        self._pagerFlow = pager_row
+        self._responsiveLayouts.append(pager_row)
         self.pager = Pager(
             pageCount=1,
-            parent=grid_pane,
+            parent=pager_container,
             maxVisiblePages=7,
             showFirstLast=True,
             showJumpInput=True,
@@ -1666,22 +1771,36 @@ class FilterBatchEditPage(QWidget):
         self.pager.setObjectName("m22Pager")
         self.pager.setPageSize(self._pageSize)
         pager_row.addWidget(self.pager)
-        pager_row.addStretch(1)
-        self.pageStatusLabel = CaptionLabel("", grid_pane)
+        self.pageStatusLabel = CaptionLabel("", pager_container)
         self.pageStatusLabel.setObjectName("m22PageStatusLabel")
+        self.pageStatusLabel.setWordWrap(True)
         pager_row.addWidget(self.pageStatusLabel)
-        gl.addLayout(pager_row)
+        gl.addWidget(pager_container)
 
-        splitter.addWidget(grid_pane)
+        self.splitter.addWidget(self.gridPane)
 
-        # Right side: Batch Edit form + Conflict Recovery panel
-        right_pane = QWidget(splitter)
-        right_pane.setMinimumWidth(300)
-        rl = QVBoxLayout(right_pane)
-        rl.setContentsMargins(6, 0, 0, 0)
+        # Right side: vertical QScrollArea holding Batch Edit form + Conflict Recovery panel
+        self.rightPane = QWidget(self.splitter)
+        self.rightPane.setMinimumWidth(290)
+        outer_rl = QVBoxLayout(self.rightPane)
+        outer_rl.setContentsMargins(6, 0, 0, 0)
+        outer_rl.setSpacing(0)
+
+        self.rightScrollArea = QScrollArea(self.rightPane)
+        self.rightScrollArea.setObjectName("m22RightScrollArea")
+        self.rightScrollArea.setWidgetResizable(True)
+        self.rightScrollArea.setFrameShape(QFrame.NoFrame)
+        self.rightScrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.rightScrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.rightScrollArea.setFocusPolicy(Qt.NoFocus)
+
+        self._rightScrollContent = QWidget(self.rightScrollArea)
+        self._rightScrollContent.setObjectName("m22RightScrollContent")
+        rl = QVBoxLayout(self._rightScrollContent)
+        rl.setContentsMargins(0, 0, 4, 0)
         rl.setSpacing(8)
 
-        self.batchFrame = QFrame(right_pane)
+        self.batchFrame = QFrame(self._rightScrollContent)
         self.batchFrame.setObjectName("m22BatchFrame")
         bl = QVBoxLayout(self.batchFrame)
         bl.setContentsMargins(10, 10, 10, 10)
@@ -1736,8 +1855,9 @@ class FilterBatchEditPage(QWidget):
         self.batchForm.setObjectName("m22BatchForm")
         bl.addWidget(self.batchForm)
 
-        btn_row = QHBoxLayout()
-        btn_row.setSpacing(6)
+        btn_row = _ResponsiveFlowLayout(hSpacing=6, vSpacing=6, margins=(0, 0, 0, 0))
+        self._batchBtnFlow = btn_row
+        self._responsiveLayouts.append(btn_row)
         self.submitBatchBtn = PrimaryPushButton("", self.batchFrame, FIF.SAVE)
         self.submitBatchBtn.setObjectName("m22SubmitBatchBtn")
         self.submitBatchBtn.clicked.connect(lambda: self.submitBatchEdit())
@@ -1748,20 +1868,21 @@ class FilterBatchEditPage(QWidget):
         self.clearSelBtn = PushButton("", self.batchFrame)
         self.clearSelBtn.setObjectName("m22ClearSelBtn")
         self.clearSelBtn.clicked.connect(self.clearCrossPageSelection)
-        btn_row.addWidget(self.submitBatchBtn, 1)
+        btn_row.addWidget(self.submitBatchBtn)
         btn_row.addWidget(self.undoBtn)
         btn_row.addWidget(self.clearSelBtn)
         bl.addLayout(btn_row)
         rl.addWidget(self.batchFrame)
 
         # Conflict recovery panel
-        self.conflictFrame = QFrame(right_pane)
+        self.conflictFrame = QFrame(self._rightScrollContent)
         self.conflictFrame.setObjectName("m22ConflictFrame")
         cl = QVBoxLayout(self.conflictFrame)
         cl.setContentsMargins(10, 10, 10, 10)
         cl.setSpacing(6)
 
         self.conflictTitleLabel = StrongBodyLabel("", self.conflictFrame)
+        self.conflictTitleLabel.setObjectName("m22ConflictTitleLabel")
         self.conflictDescLabel = CaptionLabel("", self.conflictFrame)
         self.conflictDescLabel.setWordWrap(True)
         cl.addWidget(self.conflictTitleLabel)
@@ -1776,8 +1897,9 @@ class FilterBatchEditPage(QWidget):
         self.conflictTable.setMinimumHeight(110)
         cl.addWidget(self.conflictTable)
 
-        c_btns = QHBoxLayout()
-        c_btns.setSpacing(6)
+        c_btns = _ResponsiveFlowLayout(hSpacing=6, vSpacing=6, margins=(0, 0, 0, 0))
+        self._conflictBtnFlow = c_btns
+        self._responsiveLayouts.append(c_btns)
         self.keepRemoteBtn = PushButton("", self.conflictFrame)
         self.keepRemoteBtn.setObjectName("m22KeepRemoteBtn")
         self.keepRemoteBtn.clicked.connect(self.resolveConflictsKeepRemote)
@@ -1796,27 +1918,45 @@ class FilterBatchEditPage(QWidget):
         rl.addWidget(self.conflictFrame)
         rl.addStretch(1)
 
-        splitter.addWidget(right_pane)
-        splitter.setStretchFactor(0, 3)
-        splitter.setStretchFactor(1, 2)
-        root.addWidget(splitter, 1)
+        self.rightScrollArea.setWidget(self._rightScrollContent)
+        outer_rl.addWidget(self.rightScrollArea)
 
-        # Deterministic Tab order
-        owner_w = self.batchForm.fieldWidget("owner")
-        status_w = self.batchForm.fieldWidget("status")
+        self.splitter.addWidget(self.rightPane)
+        self.splitter.setStretchFactor(0, 3)
+        self.splitter.setStretchFactor(1, 2)
+        self.splitter.splitterMoved.connect(lambda _pos, _idx: self._reflowResponsiveLayouts())
+        root.addWidget(self.splitter, 1)
+
+        # Deterministic Tab order: header -> filter -> fault -> error -> grid -> pager -> batch -> conflict
+        form_widgets = [
+            self.batchForm.fieldWidget(k)
+            for k in ("status", "owner", "priority", "readonly", "notes")
+        ]
         order_chain = [
+            self.langButton,
             self.searchEdit,
             self.statusFilter,
+            self.sizeSlider,
             self.applyFilterBtn,
             self.resetFilterBtn,
+            self.faultSlowBtn,
+            self.faultErrorBtn,
+            self.faultSaveErrBtn,
+            self.faultEmptyBtn,
+            self.faultConflictBtn,
+            self.faultDupBtn,
+            self.retryButton,
             self.grid.view(),
             self.pager,
             self.pager.jumpEdit,
-            status_w,
-            owner_w,
+            *form_widgets,
             self.submitBatchBtn,
             self.undoBtn,
             self.clearSelBtn,
+            self.conflictTable,
+            self.keepRemoteBtn,
+            self.forceOverwriteBtn,
+            self.conflictUndoBtn,
         ]
         prev = None
         for w in order_chain:
@@ -1848,8 +1988,33 @@ class FilterBatchEditPage(QWidget):
             self._shortcuts.append(sc)
 
     def _installKeyboardFilter(self):
-        self.grid.view().installEventFilter(self)
-        self.searchEdit.installEventFilter(self)
+        targets: List[QWidget] = [
+            self.grid.view(),
+            self.searchEdit,
+            self.statusFilter,
+            self.sizeSlider,
+            self.batchForm,
+            self.conflictTable,
+        ]
+        for child in self.batchForm.findChildren(QWidget):
+            targets.append(child)
+        for key in ("status", "owner", "priority", "readonly", "notes"):
+            fw = self.batchForm.fieldWidget(key)
+            if fw is not None:
+                targets.append(fw)
+        for w in targets:
+            if w is not None and w not in self._escapeTargets:
+                w.installEventFilter(self)
+                self._escapeTargets.add(w)
+
+    def _isEscapeFocusTarget(self, obj) -> bool:
+        if obj in (self.searchEdit, self.statusFilter, self.sizeSlider, self.batchForm, self.conflictTable):
+            return True
+        if isinstance(obj, QWidget) and (
+            obj in self._escapeTargets and obj is not self.grid.view()
+        ):
+            return True
+        return False
 
     def eventFilter(self, obj, event):
         if not self._disposed and event is not None and event.type() == QEvent.KeyPress:
@@ -1858,6 +2023,9 @@ class FilterBatchEditPage(QWidget):
                 return True
             if obj is self.searchEdit and event.key() in (Qt.Key_Return, Qt.Key_Enter):
                 self.applyFilters()
+                return True
+            if event.key() == Qt.Key_Escape and self._isEscapeFocusTarget(obj):
+                self.grid.view().setFocus(Qt.ShortcutFocusReason)
                 return True
         return super().eventFilter(obj, event)
 
@@ -1891,12 +2059,22 @@ class FilterBatchEditPage(QWidget):
         self.resetFilterBtn.setAccessibleName(self._tr("reset_filters_a11y"))
         self.langButton.setText(self._tr("lang_toggle"))
         self.langButton.setAccessibleName(self._tr("lang_toggle_a11y"))
-        self.pager.setAccessibleName(self._tr("pager_a11y"))
+        self._syncPagerAccessibleNames()
         self.grid.view().setAccessibleName(self._tr("grid_a11y"))
 
         self.batchTitleLabel.setText(self._tr("batch_title"))
         self.batchHintLabel.setText(self._tr("batch_hint"))
         self.batchForm.setAccessibleName(self._tr("form_a11y"))
+        for field_key, tr_key in (
+            ("status", "field_status"),
+            ("owner", "field_owner"),
+            ("priority", "field_priority"),
+            ("readonly", "field_readonly"),
+            ("notes", "field_notes"),
+        ):
+            fw = self.batchForm.fieldWidget(field_key)
+            if fw is not None:
+                fw.setAccessibleName(self._tr(tr_key))
         self.submitBatchBtn.setText(self._tr("submit_batch"))
         self.submitBatchBtn.setAccessibleName(self._tr("submit_batch_a11y"))
         self.undoBtn.setText(self._tr("undo_btn"))
@@ -1906,6 +2084,7 @@ class FilterBatchEditPage(QWidget):
 
         self.conflictTitleLabel.setText(self._tr("conflict_title"))
         self.conflictDescLabel.setText(self._tr("conflict_desc"))
+        self.conflictTable.setAccessibleName(self._tr("conflict_table_a11y"))
         self.conflictTable.setHorizontalHeaderLabels(
             [
                 self._tr("col_id"),
@@ -1947,16 +2126,26 @@ class FilterBatchEditPage(QWidget):
             primaryCallback=self.resetFilters,
         )
         self._refreshTelemetryChips()
+        self._applyResponsiveSplitterAndPager(force_splitter=self.splitter.width() > 0)
+        self._reflowResponsiveLayouts()
 
     def _applyStyle(self, *_args):
         if self._disposed or not isQtValid(self):
             return
+        hc = is_high_contrast(self)
         bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
         surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
         fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
-        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+        fg_sec = colorToQss(semanticColor(SemanticColor.TEXT_SECONDARY, widget=self))
+        border_tok = SemanticColor.BORDER_STRONG if hc else SemanticColor.BORDER_SUBTLE
+        border = colorToQss(semanticColor(border_tok, widget=self))
+        border_w = 2 if hc else 1
         err_fg = colorToQss(semanticColor(SemanticColor.ERROR, widget=self))
+        err_bg = colorToQss(semanticColor(SemanticColor.ERROR_BG, widget=self))
         warn_fg = colorToQss(semanticColor(SemanticColor.WARNING, widget=self))
+        warn_bg = colorToQss(semanticColor(SemanticColor.WARNING_BG, widget=self))
+        accent = colorToQss(semanticColor(SemanticColor.ACCENT, widget=self))
+        text_on_accent = colorToQss(semanticColor(SemanticColor.TEXT_ON_ACCENT, widget=self))
         self.setStyleSheet(
             f"""
             QWidget#m22FilterBatchEditPage {{
@@ -1965,21 +2154,139 @@ class FilterBatchEditPage(QWidget):
             }}
             QFrame#m22FilterFrame, QFrame#m22FaultFrame, QFrame#m22BatchFrame {{
                 background-color: {surface};
-                border: 1px solid {border};
+                border: {border_w}px solid {border};
                 border-radius: 6px;
             }}
             QFrame#m22ErrorBanner {{
-                background-color: {surface};
-                border: 1px solid {err_fg};
+                background-color: {err_bg};
+                border: {border_w}px solid {err_fg};
                 border-radius: 6px;
             }}
+            QLabel#m22ErrorBannerLabel {{
+                color: {err_fg};
+                background: transparent;
+            }}
             QFrame#m22ConflictFrame {{
-                background-color: {surface};
-                border: 1px solid {warn_fg};
+                background-color: {warn_bg};
+                border: {border_w}px solid {warn_fg};
                 border-radius: 6px;
+            }}
+            QLabel#m22ConflictTitleLabel {{
+                color: {warn_fg};
+                background: transparent;
+            }}
+            QScrollArea#m22RightScrollArea, QWidget#m22RightScrollContent {{
+                background: transparent;
+                border: none;
+            }}
+            QLabel#m22TitleLabel {{
+                color: {fg};
+                background: transparent;
+            }}
+            QLabel#m22PageStatusLabel {{
+                color: {fg_sec};
+                background: transparent;
+            }}
+            QTableWidget#m22ConflictTable {{
+                background-color: {surface};
+                color: {fg};
+                border: {border_w}px solid {border};
+                gridline-color: {border};
+                selection-background-color: {accent};
+                selection-color: {text_on_accent};
             }}
             """
         )
+
+    # ------------------------------------------------------------------
+    # Responsive Layout Helpers
+    # ------------------------------------------------------------------
+    def _preferredRightPaneWidth(self) -> int:
+        action_w = max(
+            self.submitBatchBtn.sizeHint().width(),
+            self.forceOverwriteBtn.sizeHint().width(),
+            self.keepRemoteBtn.sizeHint().width(),
+        )
+        # Account for right pane left margin (6), frame margins (20), scroll padding (4), scrollbar (~18)
+        needed = action_w + 54
+        return max(310, min(420, needed))
+
+    def _syncPagerAccessibleNames(self):
+        if self._disposed or not isQtValid(self) or not isQtValid(self.pager):
+            return
+        self.pager.setAccessibleName(self._tr("pager_a11y"))
+        if hasattr(self.pager, "jumpEdit") and self.pager.jumpEdit is not None:
+            self.pager.jumpEdit.setAccessibleName(self._tr("pager_jump_a11y"))
+
+    def _applyResponsiveSplitterAndPager(self, *, force_splitter: bool = False):
+        if self._disposed or not isQtValid(self):
+            return
+        splitter_laid_out = self.splitter.width() > 0
+        avail = self.splitter.width() if splitter_laid_out else max(960, self.width()) - 24
+        handle_w = self.splitter.handleWidth()
+        preferred_right = self._preferredRightPaneWidth()
+        right_w = min(preferred_right, max(290, avail - handle_w - 420))
+        if self.width() >= 1180:
+            right_w = max(right_w, min(420, int(avail * 0.34)))
+        left_w = max(420, avail - handle_w - right_w)
+
+        if (force_splitter or not self._splitterInitialApplied) and avail > handle_w + 200:
+            self.splitter.setSizes([left_w, right_w])
+            if splitter_laid_out:
+                self._splitterInitialApplied = True
+
+        sizes = self.splitter.sizes()
+        if splitter_laid_out and len(sizes) == 2 and sum(sizes) > 0:
+            grid_w = sizes[0]
+        else:
+            grid_w = left_w
+
+        # Keep Pager completely inside grid_pane without clipping at compact widths
+        show_total = grid_w >= 540
+        max_vis = 7 if grid_w >= 620 else 5
+        if self.pager._showTotalText != show_total:
+            self.pager.setShowTotalText(show_total)
+        if self.pager._maxVisiblePages != max_vis:
+            self.pager.setMaxVisiblePages(max_vis)
+        if self.pager.layout() is not None:
+            self.pager.layout().activate()
+            if self.pager.layout().minimumSize().width() > max(0, grid_w - 4):
+                if self.pager._showTotalText:
+                    self.pager.setShowTotalText(False)
+                    self.pager.layout().activate()
+                if (
+                    self.pager._maxVisiblePages > 5
+                    and self.pager.layout().minimumSize().width() > max(0, grid_w - 4)
+                ):
+                    self.pager.setMaxVisiblePages(5)
+                    self.pager.layout().activate()
+        self._syncPagerAccessibleNames()
+
+    def _reflowResponsiveLayouts(self):
+        if self._disposed or not isQtValid(self):
+            return
+        for fl in self._responsiveLayouts:
+            fl.invalidate()
+            fl.activate()
+        if isQtValid(self._rightScrollContent) and self._rightScrollContent.layout() is not None:
+            self._rightScrollContent.layout().invalidate()
+            self._rightScrollContent.layout().activate()
+            self._rightScrollContent.updateGeometry()
+        if self.layout() is not None:
+            self.layout().invalidate()
+            self.layout().activate()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if not self._disposed and isQtValid(self):
+            self._applyResponsiveSplitterAndPager(force_splitter=not self._splitterInitialApplied)
+            self._reflowResponsiveLayouts()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if not self._disposed and isQtValid(self):
+            self._applyResponsiveSplitterAndPager(force_splitter=self.splitter.width() > 0)
+            self._reflowResponsiveLayouts()
 
     # ------------------------------------------------------------------
     # Notifications (zero dangling timers: duration=-1)
@@ -2144,6 +2451,7 @@ class FilterBatchEditPage(QWidget):
                 self.pager.setCurrentPage(self.controller.currentPage())
         finally:
             self.pager.blockSignals(False)
+        self._syncPagerAccessibleNames()
 
     def _onPagerPageChanged(self, page_num: int):
         if page_num > 0 and page_num != self.controller.currentPage():
@@ -2222,16 +2530,31 @@ class FilterBatchEditPage(QWidget):
     def _refreshTelemetryChips(self):
         n_sel = len(self.controller.model().crossPageCheckedIds())
         cache_stats = self.controller.model().pageCacheStats()
-        self.selectedChip.setText(self._tr("selected_chip", n=n_sel))
-        self.cacheChip.setText(
-            self._tr("cache_chip", cur=cache_stats["residentPages"], max=cache_stats["maxCachedPages"])
+        chip_values = (
+            (self.selectedChip, self._tr("selected_chip", n=n_sel)),
+            (
+                self.cacheChip,
+                self._tr("cache_chip", cur=cache_stats["residentPages"], max=cache_stats["maxCachedPages"]),
+            ),
+            (self.writesChip, self._tr("writes_chip", n=self._source.backendWriteCount)),
         )
-        self.writesChip.setText(self._tr("writes_chip", n=self._source.backendWriteCount))
-        for chip in (self.selectedChip, self.cacheChip, self.writesChip):
-            chip.setMinimumWidth(chip.sizeHint().width() + 4)
-            chip.updateGeometry()
+        changed = False
+        for chip, text in chip_values:
+            if chip.text() != text:
+                chip.setText(text)
+                chip.setAccessibleName(text)
+                chip.setMinimumWidth(0)
+                needed_w = chip.sizeHint().width() + 4
+                chip.setMinimumWidth(needed_w)
+                chip.updateGeometry()
+                changed = True
+            elif chip.accessibleName() != text:
+                chip.setAccessibleName(text)
         self.undoBtn.setEnabled(bool(self._batchUndoStack))
         self.conflictUndoBtn.setEnabled(bool(self._batchUndoStack))
+        if changed:
+            self._headerFlow.invalidate()
+            self._headerFlow.activate()
 
     # ------------------------------------------------------------------
     # Batch Edit Form & Submission
@@ -2456,12 +2779,15 @@ class FilterBatchEditPage(QWidget):
             self.conflictTable.setItem(row_i, 3, QTableWidgetItem(remote_txt))
             self.conflictTable.setItem(row_i, 4, QTableWidgetItem(rev_txt))
         self.conflictFrame.setVisible(True)
+        self._applyResponsiveSplitterAndPager(force_splitter=True)
+        self._reflowResponsiveLayouts()
         self.conflictStateChanged.emit(True)
 
     def _clearConflicts(self):
         self._activeConflicts.clear()
         self.conflictTable.setRowCount(0)
         self.conflictFrame.setVisible(False)
+        self._reflowResponsiveLayouts()
         self.conflictStateChanged.emit(False)
 
     def resolveConflictsKeepRemote(self) -> int:
@@ -2720,11 +3046,13 @@ class FilterBatchEditPage(QWidget):
             return
         self._disposed = True
         self._clearInfoBars()
-        try:
-            self.grid.view().removeEventFilter(self)
-            self.searchEdit.removeEventFilter(self)
-        except RuntimeError:
-            pass
+        for w in list(self._escapeTargets):
+            try:
+                if isQtValid(w):
+                    w.removeEventFilter(self)
+            except RuntimeError:
+                pass
+        self._escapeTargets.clear()
         self._source.dispose()
         self.controller.dispose()
 
@@ -2758,6 +3086,7 @@ class FilterBatchEditWindow(QMainWindow):
             parent=self,
         )
         self.setCentralWidget(self.page)
+        self.setMinimumSize(960, 680)
         self.resize(1260, 800)
         self.page.languageChanged.connect(self._syncTitle)
         self._syncTitle(language)
