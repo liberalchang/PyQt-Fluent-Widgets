@@ -1,0 +1,1099 @@
+{
+  "runtime_source": "90c4104",
+  "python": "3.11.9",
+  "PySide6": "6.12.1",
+  "platform": "Windows",
+  "offscreen": {
+    "default": {
+      "processes": 40,
+      "tests": 400,
+      "skipped": 0
+    },
+    "empty": {
+      "processes": 40,
+      "tests": 400,
+      "skipped": 0
+    },
+    "full": {
+      "processes": 72,
+      "tests": 721,
+      "skipped": 8
+    }
+  },
+  "native": {
+    "platform": "windows",
+    "passed": 8,
+    "runs": [
+      "tests.test_m7_engineering_visualization.TestM7EngineeringVisualization.test_17_real_gl_window_maximize_resize_smoke",
+      "tests.test_drawingview_round2.TestDrawingViewRound2Events.test_round3_interleaved_painter_order_markers_symbol_and_local_origin",
+      "tests.test_drawingview_round2.TestDrawingViewRound2Events.test_blocker_a_native_gl_painter_order_and_dark_floor",
+      "tests.test_drawingview_gallery_integration"
+    ]
+  },
+  "offscreen_runs": [
+    {
+      "log": "default-01-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-01-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-01-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-01-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-02-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-02-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-02-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-02-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-03-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-03-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-03-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-03-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-04-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-04-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-04-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-04-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-05-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-05-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-05-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-05-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-06-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-06-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-06-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-06-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-07-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-07-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-07-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-07-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-08-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-08-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-08-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-08-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-09-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-09-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-09-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-09-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-10-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-10-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-10-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-10-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-11-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-11-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-11-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-11-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-12-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-12-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-12-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-12-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-13-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-13-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-13-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-13-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-14-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-14-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-14-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-14-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-15-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-15-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-15-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-15-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-16-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-16-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-16-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-16-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-17-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-17-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-17-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-17-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-18-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-18-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-18-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-18-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-19-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-19-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-19-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-19-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-20-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "default-20-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-20-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "empty-20-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_feedback_core.log",
+      "exitCode": 0,
+      "count": 12,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_feedback_extra.log",
+      "exitCode": 0,
+      "count": 8,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_inputs_combos_editors_settings.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_inputs_selection_buttons.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_integration.log",
+      "exitCode": 0,
+      "count": 8,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_media_image.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_media_p1.log",
+      "exitCode": 0,
+      "count": 14,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_media_views.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_views_data_containers.log",
+      "exitCode": 0,
+      "count": 6,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_views_dialogs_nav_windows.log",
+      "exitCode": 0,
+      "count": 6,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_controls_views_tabs_filters.log",
+      "exitCode": 0,
+      "count": 6,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_baseline.log",
+      "exitCode": 0,
+      "count": 13,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_data_review.log",
+      "exitCode": 0,
+      "count": 10,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_gallery_integration.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 5,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_interaction_fixes.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_phase_b.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_phase_c.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_phase_d.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_phase_e.log",
+      "exitCode": 0,
+      "count": 4,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_phase_f.log",
+      "exitCode": 0,
+      "count": 4,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_phase_g.log",
+      "exitCode": 0,
+      "count": 3,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_rework.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_round2.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 2,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_drawingview_zones_and_blank.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_custom_targets.log",
+      "exitCode": 0,
+      "count": 12,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_dark_and_hybrid_fixes.log",
+      "exitCode": 0,
+      "count": 6,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_delivery.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_drawing_esc.log",
+      "exitCode": 0,
+      "count": 3,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_material_chrome.log",
+      "exitCode": 0,
+      "count": 5,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_navigation.log",
+      "exitCode": 0,
+      "count": 11,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_official_targets.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_sidebar.log",
+      "exitCode": 0,
+      "count": 22,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_theme_and_material_styles.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_gallery_window_material_ui_polish.log",
+      "exitCode": 0,
+      "count": 3,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m10_release.log",
+      "exitCode": 0,
+      "count": 16,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m10_scene.log",
+      "exitCode": 0,
+      "count": 14,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m11_perf.log",
+      "exitCode": 0,
+      "count": 33,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m12_assets.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m12_core.log",
+      "exitCode": 0,
+      "count": 14,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m12_public_api.log",
+      "exitCode": 0,
+      "count": 8,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m12_stability.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m12_widgets.log",
+      "exitCode": 0,
+      "count": 14,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m13_theme.log",
+      "exitCode": 0,
+      "count": 19,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m14_data.log",
+      "exitCode": 0,
+      "count": 19,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m14_dock.log",
+      "exitCode": 0,
+      "count": 17,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m15_pick.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m15_project.log",
+      "exitCode": 0,
+      "count": 10,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m15_render_ext.log",
+      "exitCode": 0,
+      "count": 4,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m15_stream.log",
+      "exitCode": 0,
+      "count": 17,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m16_ai.log",
+      "exitCode": 0,
+      "count": 17,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m16_webengine.log",
+      "exitCode": 0,
+      "count": 3,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m17_dev.log",
+      "exitCode": 0,
+      "count": 16,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m18_destroyed_signal_safety.log",
+      "exitCode": 0,
+      "count": 6,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m1_stability.log",
+      "exitCode": 0,
+      "count": 17,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m2_design_tokens.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m3_status_input.log",
+      "exitCode": 0,
+      "count": 16,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m4_data_form.log",
+      "exitCode": 0,
+      "count": 18,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m5_professional_layout.log",
+      "exitCode": 0,
+      "count": 20,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m6_command_system.log",
+      "exitCode": 0,
+      "count": 13,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m7_engineering_visualization.log",
+      "exitCode": 0,
+      "count": 17,
+      "skipped": 1,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m8_ai_assistant.log",
+      "exitCode": 0,
+      "count": 14,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_m9_doc_gaps.log",
+      "exitCode": 0,
+      "count": 15,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_material_controller.log",
+      "exitCode": 0,
+      "count": 9,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_material_surface.log",
+      "exitCode": 0,
+      "count": 11,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_native_frame_theme.log",
+      "exitCode": 0,
+      "count": 8,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_p1_popup_material.log",
+      "exitCode": 0,
+      "count": 10,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_p2_data_and_pro_material.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_window_material_acceptance.log",
+      "exitCode": 0,
+      "count": 7,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_workbench_color_opacity.log",
+      "exitCode": 0,
+      "count": 4,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_workbench_handles.log",
+      "exitCode": 0,
+      "count": 2,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_workbench_layout_and_fit.log",
+      "exitCode": 0,
+      "count": 3,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "log": "full-01-test_workbench_svg_export.log",
+      "exitCode": 0,
+      "count": 4,
+      "skipped": 0,
+      "ok": true
+    }
+  ]
+}
