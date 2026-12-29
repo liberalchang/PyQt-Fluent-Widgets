@@ -31,6 +31,7 @@ setuptools.setup(
     long_description=long_description,
     long_description_content_type='text/markdown',
     license="GPLv3",
+    python_requires=">=3.9",
     url="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
     packages=setuptools.find_packages(),
     package_data={
@@ -50,8 +51,8 @@ setuptools.setup(
     },
     include_package_data=True,
     install_requires=[
-        "PySide6",
-        "PySide6-Frameless-Window-Liber==0.8.2.post1",
+        "PySide6>=6.5.0",
+        "PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
         "darkdetect",
     ],
     extras_require = {
@@ -59,6 +60,10 @@ setuptools.setup(
     },
     classifiers=[
         'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
         'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
         'Operating System :: OS Independent'
     ],

@@ -69,13 +69,13 @@ jobs:
         run: python -B scripts/m17_devtools.py validate
 
   fast-checks:
-    name: Fast Core (${{ matrix.os }})
+    name: Fast Core (${{ matrix.os }}, py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
-        python-version: ["3.11"]
+        python-version: ["3.11", "3.12"]
 
     env:
       QT_QPA_PLATFORM: offscreen
@@ -113,17 +113,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report-fast-${{ matrix.os }}
+          name: test-report-fast-${{ matrix.os }}-py${{ matrix.python-version }}
           path: test-reports/fast
 
   milestone-full:
-    name: Full (${{ matrix.os }})
+    name: Full (${{ matrix.os }}, py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
-        python-version: ["3.11"]
+        python-version: ["3.11", "3.12"]
 
     env:
       QT_QPA_PLATFORM: offscreen
@@ -165,12 +165,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report-full-${{ matrix.os }}
+          name: test-report-full-${{ matrix.os }}-py${{ matrix.python-version }}
           path: test-reports/
 
   windows-slim:
-    name: Slim (windows-latest)
+    name: Slim (windows-latest, py${{ matrix.python-version }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
     env:
       QT_QPA_PLATFORM: offscreen
       PYTHONUNBUFFERED: "1"
@@ -180,10 +185,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install slim package (no full extras)
         run: |
@@ -205,5 +210,59 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report-slim-windows-latest
+          name: test-report-slim-windows-latest-py${{ matrix.python-version }}
+          path: test-reports/slim
+
+  linux-slim:
+    name: Slim (ubuntu-latest, py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Linux Qt headless libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-3 libegl1 libfontconfig1 libgl1 libglib2.0-0 \
+            libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xfixes0
+
+      - name: Install slim package (no full extras)
+        run: |
+          python -m pip install --upgrade pip build setuptools wheel
+          python -m pip install .
+
+      - name: Verify numpy is absent
+        shell: python
+        run: |
+          import importlib.util
+
+          if importlib.util.find_spec("numpy") is not None:
+              raise SystemExit("精简安装不应意外引入 numpy")
+
+      - name: Run slim regression suites via structured runner
+        run: python -B -X faulthandler scripts/run_test_suites.py --tier slim --jobs 1 --timeout 240 --output test-reports/slim
+
+      - name: Upload slim test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-slim-ubuntu-latest-py${{ matrix.python-version }}
           path: test-reports/slim

@@ -167,18 +167,30 @@ def inspect_wheel(
     expected_version: str | None = None,
     expected_python_files: set[str] | None = None,
     expected_sha256: str | None = None,
+    expected_requires_python: str | None = None,
 ) -> dict[str, Any]:
     """检查 wheel 归档内容、元数据版本、Python 文件集合、资源文件与已删除遗留文件。"""
     with zipfile.ZipFile(wheel_path, "r") as zf:
         names = [n.replace("\\", "/") for n in zf.namelist()]
         name_set = set(names)
         metadata_version = None
+        requires_python = None
+        requires_dist: list[str] = []
         for n in names:
             if n.endswith(".dist-info/METADATA"):
                 meta_text = _normalize_newlines(zf.read(n).decode("utf-8", errors="replace"))
-                m = re.search(r"^Version:\s*(.+)$", meta_text, re.MULTILINE)
+                header_text = meta_text.split("\n\n", 1)[0]
+                m = re.search(r"^Version:\s*(.+)$", header_text, re.MULTILINE)
                 if m:
                     metadata_version = m.group(1).strip()
+                rp = re.search(r"^Requires-Python:\s*(.+)$", header_text, re.MULTILINE)
+                if rp:
+                    requires_python = rp.group(1).strip()
+                requires_dist = [
+                    line.split(":", 1)[1].strip()
+                    for line in header_text.splitlines()
+                    if line.startswith("Requires-Dist:")
+                ]
                 break
 
     py_files = sorted(n for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py"))
@@ -199,6 +211,7 @@ def inspect_wheel(
     sha256 = _sha256_file(wheel_path)
     sha256_ok = (expected_sha256 is None) or (sha256 == expected_sha256)
     version_ok = (expected_version is None) or (metadata_version == expected_version)
+    requires_python_ok = (expected_requires_python is None) or (requires_python == expected_requires_python)
     py_set_ok = (not py_set_checked) or (not missing_py_files and not extra_py_files)
     return {
         "wheel_filename": wheel_path.name,
@@ -207,6 +220,9 @@ def inspect_wheel(
         "sha256_matches": sha256_ok,
         "metadata_version": metadata_version,
         "version_matches": version_ok,
+        "requires_python": requires_python,
+        "requires_python_matches": requires_python_ok,
+        "requires_dist": requires_dist,
         "total_entries": len(names),
         "python_files_count": len(py_files),
         "expected_python_files_count": len(expected_python_files) if expected_python_files is not None else None,
@@ -223,6 +239,7 @@ def inspect_wheel(
         "forbidden_legacy_files_present": legacy_present,
         "ok": (
             version_ok
+            and requires_python_ok
             and sha256_ok
             and py_set_ok
             and "qfluentwidgets/py.typed" in name_set
@@ -346,8 +363,15 @@ import importlib.util
 import json
 import os
 import pathlib
+import platform
 import subprocess
 import sys
+
+def _safe_ver(name):
+    try:
+        return md.version(name)
+    except md.PackageNotFoundError:
+        return None
 
 expected_version = sys.argv[1]
 venv_prefix = pathlib.Path(sys.prefix).resolve()
@@ -360,7 +384,31 @@ has_numpy = importlib.util.find_spec("numpy") is not None
 
 from PySide6.QtCore import QFile
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import PushButton, NavigationInterface, FluentIcon, Theme, setTheme
+from qfluentwidgets import (
+    FluentDataGrid,
+    FluentIcon,
+    FluentWindow,
+    MultiSelectionComboBox,
+    NavigationInterface,
+    ProCalendarPicker,
+    PushButton,
+    RangeSlider,
+    Theme,
+    setTheme,
+)
+from qfluentwidgets.components.data_workspace.workflow_guard import RequestEpochGuard
+
+core_smoke_symbols = {
+    "FluentWindow": FluentWindow,
+    "PushButton": PushButton,
+    "MultiSelectionComboBox": MultiSelectionComboBox,
+    "RangeSlider": RangeSlider,
+    "ProCalendarPicker": ProCalendarPicker,
+    "FluentDataGrid": FluentDataGrid,
+    "RequestEpochGuard": RequestEpochGuard,
+}
+core_smoke_imports = {name: obj is not None for name, obj in core_smoke_symbols.items()}
+core_smoke_ok = all(core_smoke_imports.values())
 
 app = QApplication.instance() or QApplication([])
 btn = PushButton("Test")
@@ -397,12 +445,18 @@ result = {
     "in_venv": in_venv,
     "runtime_version": qfluentwidgets.__version__,
     "metadata_version": meta_ver,
+    "python_version": platform.python_version(),
+    "pyside6_version": _safe_ver("PySide6"),
+    "frameless_version": _safe_ver("PySide6-Frameless-Window-Liber"),
+    "darkdetect_version": _safe_ver("darkdetect"),
     "version_ok": qfluentwidgets.__version__ == expected_version and meta_ver == expected_version,
     "numpy_installed": has_numpy,
     "stop_watch": sw,
     "stop_watch_ok": all(v["exists"] and not v["is_null"] for v in sw.values()),
     "hybrid_uris": hybrid_uris,
     "hybrid_ok": hybrid_ok,
+    "core_smoke_imports": core_smoke_imports,
+    "core_smoke_ok": core_smoke_ok,
     "widgets_ok": btn is not None and nav is not None,
 }
 result["ok"] = (
@@ -411,6 +465,7 @@ result["ok"] = (
     and not result["numpy_installed"]
     and result["stop_watch_ok"]
     and result["hybrid_ok"]
+    and result["core_smoke_ok"]
     and result["widgets_ok"]
 )
 print(json.dumps(result, ensure_ascii=False))
@@ -423,8 +478,15 @@ import importlib.metadata as md
 import importlib.util
 import json
 import pathlib
+import platform
 import sys
 import tempfile
+
+def _safe_ver(name):
+    try:
+        return md.version(name)
+    except md.PackageNotFoundError:
+        return None
 
 expected_version = sys.argv[1]
 venv_prefix = pathlib.Path(sys.prefix).resolve()
@@ -493,6 +555,10 @@ result = {
     "in_venv": in_venv,
     "runtime_version": qfluentwidgets.__version__,
     "metadata_version": meta_ver,
+    "python_version": platform.python_version(),
+    "pyside6_version": _safe_ver("PySide6"),
+    "frameless_version": _safe_ver("PySide6-Frameless-Window-Liber"),
+    "darkdetect_version": _safe_ver("darkdetect"),
     "version_ok": qfluentwidgets.__version__ == expected_version and meta_ver == expected_version,
     "deps": deps,
     "image_utils_ok": image_utils_ok,
@@ -527,6 +593,7 @@ def verify_wheel_in_venv(
     find_links: Path | None = None,
     no_index: bool = False,
     keep_venvs: bool = False,
+    verify_uninstall: bool = True,
 ) -> dict[str, Any]:
     """在仓库外空虚拟环境中安装并验证指定配置（slim 或 full）。"""
     tmp_root = Path(tempfile.mkdtemp(prefix=f"qfw_verify_{profile}_"))
@@ -601,6 +668,56 @@ def verify_wheel_in_venv(
         payload["pip_check_ok"] = pip_check.returncode == 0
         payload["pip_check_output"] = (pip_check.stdout + pip_check.stderr).strip()
         payload["ok"] = bool(payload["ok"] and payload["pip_check_ok"])
+
+        if verify_uninstall and not keep_venvs:
+            uninstall_proc = subprocess.run(
+                [str(py), "-B", "-m", "pip", "uninstall", "-y", PACKAGE_NAME],
+                cwd=str(outside_cwd),
+                env=clean_env,
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            absent_proc = subprocess.run(
+                [
+                    str(py),
+                    "-B",
+                    "-c",
+                    "import importlib.util; raise SystemExit(0 if importlib.util.find_spec('qfluentwidgets') is None else 1)",
+                ],
+                cwd=str(outside_cwd),
+                env=clean_env,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            post_pip_check = subprocess.run(
+                [str(py), "-B", "-m", "pip", "check"],
+                cwd=str(outside_cwd),
+                env=clean_env,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            post_absent = absent_proc.returncode == 0
+            post_pip_ok = post_pip_check.returncode == 0
+            uninstall_ok = (uninstall_proc.returncode == 0) and post_absent and post_pip_ok
+            payload["uninstall_checked"] = True
+            payload["uninstall_ok"] = uninstall_ok
+            payload["post_uninstall_import_absent"] = post_absent
+            payload["post_uninstall_pip_check_ok"] = post_pip_ok
+            payload["post_uninstall_pip_check_output"] = (
+                post_pip_check.stdout + post_pip_check.stderr
+            ).strip()
+            if uninstall_proc.returncode != 0:
+                payload["uninstall_stderr"] = uninstall_proc.stderr.strip()
+            payload["ok"] = bool(payload["ok"] and uninstall_ok)
+        else:
+            payload["uninstall_checked"] = False
+            payload["uninstall_ok"] = None
+            payload["post_uninstall_import_absent"] = None
+            payload["post_uninstall_pip_check_ok"] = None
+
         return payload
     finally:
         if not keep_venvs:
@@ -626,6 +743,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--find-links", type=Path, help="传给 pip install 的本地 wheel 源目录")
     parser.add_argument("--no-index", action="store_true", help="离线安装，不访问 PyPI")
     parser.add_argument("--keep-venvs", action="store_true", help="保留临时虚拟环境便于排查")
+    parser.add_argument("--no-verify-uninstall", action="store_true", help="跳过卸载与卸载后一致性验证")
     parser.add_argument("--report", type=Path, help="验证报告 JSON 输出路径")
     args = parser.parse_args(argv)
 
@@ -732,6 +850,7 @@ def main(argv: list[str] | None = None) -> int:
                 find_links=args.find_links,
                 no_index=args.no_index,
                 keep_venvs=args.keep_venvs,
+                verify_uninstall=not args.no_verify_uninstall,
             )
             report["verifications"][profile] = res
             print(f"[verify:{profile}] ok={res['ok']}")
