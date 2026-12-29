@@ -1,5 +1,18 @@
 # 更新日志
 
+## v1.11.3.post6 (2026-12-29) — 候选发布（M18–M29）
+
+> **本地候选发布说明**：本节对应 `v1.11.3.post6` **发布前本地候选状态**（基于 `v1.11.3.post5` 完成 M18–M29 迭代）。Git Tag、GitHub Release、PyPI 与 Windows x64 安装包**尚未正式发布**，待远端 CI 矩阵留证及人工真机边界验收完成后再行打标发布。
+>
+> 配套文档：[M17 长期支持与兼容矩阵](docs/设计文档/M17长期支持与兼容矩阵.md)、[升级、回退与离线安装指南](docs/设计文档/升级指南.md)、[M28 常用业务组合使用与键盘操作指南](docs/设计文档/M28常用业务组合使用与键盘操作指南.md)、[读屏与键盘手工验收脚本](docs/设计文档/读屏与键盘手工验收脚本.md)。
+
+* **稳定性与数据正确性（M18 / M24）**：根治 PySide6 6.12.1 `destroyed(QObject*)` 销毁期包装重建引发的 Windows `0xC0000374` 原生崩溃（统一迁移至 `destroyed[()]` 零位置参数回调）；修复 `ComboBoxBase` 同名项错选、前导空格与弹出期间删项越界；修复 `ModelComboBoxBase` 参数位次、假值（如 `0`）、批插反序与外部模型变更同步；修复 `DataEditHistory` / `PagedDataSourceController` / `FilterBatchEditPage` 乐观锁撤销覆盖（引入 `peekUndo` / `commitUndo`）与 `DropImportPipeline` 写入回调异常恢复。详见 [M18](docs/设计文档/M18稳定性与正确性验收记录.md)、[M24](docs/设计文档/M24数据正确性与异常恢复验收记录.md)。
+* **性能与缓存治理（M19 / M25）**：启用 PEP 562 惰性导出，基础导入由 ~514 ms 降至 ~79–95 ms（工作集 ~32–38 MiB，不预加载 NumPy/SciPy/PIL/colorthief/Vispy/OpenGL/open3d/QtWebEngineWidgets）；共享 `RoundMenu` O(N) 批量布局使千项普通单选由 ~3.50 s 降至 ~84 ms（Windows 原生 ~124 ms）、千项多选 ~18 ms；10 万行筛选改用异步可取消分块扫描（主线程发起 ~6 ms，端到端 ~25 ms）；`AsyncPagedWindowCache` 支持按令牌作用域回收与缩容越界裁切。详见 [M19](docs/设计文档/M19性能优化验收记录.md)、[M25](docs/设计文档/M25菜单与查询性能验收记录.md)。
+* **Fluent 页面适配、无障碍与国际化（M20 / M26）**：25 项 P1 控件无障碍、设计令牌、三档密度与对比度统一；`RoundTabBar` 支持 320px 活动标签优先宽度、双语溢出菜单与 125%–200% 字体缩放；`DropImportPipeline`（640×520）与 `FilterBatchEdit`（960×680）完成自适应布局及无焦点陷阱校验（18/18 场景在 Windows 原生与离屏均通过）；新增 [verify_m26_a11y_layout.py](scripts/verify_m26_a11y_layout.py) 与 [读屏与键盘手工验收脚本](docs/设计文档/读屏与键盘手工验收脚本.md)。详见 [M20](docs/设计文档/M20视觉键盘与无障碍验收记录.md)、[M26](docs/设计文档/M26页面适配与无障碍验收记录.md)。
+* **架构边界、API 治理与持续集成（M21 / M27）**：`qfluentwidgets.components.data_workspace` 启用惰性导出（仅导入 `workflow_guard` 加载 16 个库子模块且零 `QtWidgets`/`QtGui`）；拆分 `workbench.py`、`designer_window.py`、`scene_view.py`、`feedback_progress.py`、`inputs_combos.py`、`feedback_notification.py` 6 个大文件；公开 API 维持 731 项（531 可检调用中 505 项完整注解、21 项部分注解、仅 5 项外部/Qt 未注解）；新增测试分类严格门禁（`--check-classification`）与高频性能趋势基准（[benchmark_m27_trends.py](scripts/benchmark_m27_trends.py)）。详见 [M21](docs/设计文档/M21API与持续集成验收记录.md)、[M27](docs/设计文档/M27模块边界与API治理验收记录.md)。
+* **常用业务组合（M22 / M28）**：新增 `RemoteSearchSelector`（`RemoteSingleSelector` / `RemoteMultiSelector` + 10 万条按页加载、业务 ID 保真、跨页保留已选、失效项解释与一键清理）与 `AsyncFormWizard`（异步校验、草稿保留与快照恢复、取消重入、失败重试幂等），配套独立示例（[remote_selector_app.py](examples/app_workflows/remote_selector_app.py)、[async_form_wizard_app.py](examples/app_workflows/async_form_wizard_app.py)）、Gallery 按需启动入口与 [M28 常用业务组合使用与键盘操作指南](docs/设计文档/M28常用业务组合使用与键盘操作指南.md)。详见 [M22](docs/设计文档/M22应用级组合验收记录.md)、[M28](docs/设计文档/M28常用业务组合验收记录.md)。
+* **发布与长期支持（M23 / M29）**：新增 `scripts/check_clean_checkout_links.py` 干净检出断链门禁与 `scripts/verify_m29_release_candidate.py` 候选包哈希/资源/平台矩阵可追溯校验；更新兼容矩阵、升级、回退与离线安装说明（保留 `PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0` 与 `python_requires>=3.9`）。详见 [M23](docs/设计文档/M23兼容与发布验证验收记录.md)。
+
 ## v1.11.3.post5 (2026-12-29)
 
 > 正式发布版本 `1.11.3.post5`（Git Tag: `v1.11.3.post5`，基于 `1.11.3.post4`）。

@@ -380,7 +380,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                 res = wheel_tool.verify_wheel_in_venv(
                     wheel_path=fake_wheel,
                     profile="slim",
-                    expected_version="1.11.3.post5",
+                    expected_version=wheel_tool.read_static_version(),
                     no_index=True,
                     keep_venvs=keep_venvs,
                     verify_uninstall=verify_uninstall,
