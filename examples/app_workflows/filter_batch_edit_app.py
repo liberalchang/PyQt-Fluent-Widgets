@@ -1,0 +1,2219 @@
+# coding:utf-8
+"""M22 Application-Level Workflow 1:
+Filter -> Pagination -> Cross-page Selection -> Batch Edit -> Conflict Recovery
+over a 100,000-row simulated data source.
+
+Reusable imports:
+    from examples.app_workflows.filter_batch_edit_app import (
+        BatchEditWorkflowResult,
+        ConflictRecord,
+        Deterministic100kPagedDataSource,
+        FilterBatchEditPage,
+        FilterBatchEditWindow,
+        WorkflowPagedController,
+        measure_100k_performance,
+    )
+
+Run standalone:
+    python examples/app_workflows/filter_batch_edit_app.py
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+import sys
+import time
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
+import uuid
+
+from PySide6.QtCore import QCoreApplication, QEvent, QObject, QTimer, Qt, Signal
+from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtWidgets import (
+    QApplication,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QSizePolicy,
+    QTableWidget,
+    QTableWidgetItem,
+    QHeaderView,
+    QVBoxLayout,
+    QWidget,
+)
+
+from qfluentwidgets import (
+    BodyLabel,
+    CaptionLabel,
+    Chip,
+    DataColumn,
+    DataColumnType,
+    DragOnlySplitter,
+    FluentDataGrid,
+    FluentForm,
+    FluentIcon as FIF,
+    FormFieldSpec,
+    FormFieldType,
+    InfoBar,
+    InfoBarPosition,
+    MultiSelectionComboBox,
+    Pager,
+    PrimaryPushButton,
+    PushButton,
+    RangeSlider,
+    SearchLineEdit,
+    SemanticColor,
+    StrongBodyLabel,
+    ViewState,
+    colorToQss,
+    designTokens,
+    semanticColor,
+)
+from qfluentwidgets.components.data_workspace import (
+    DataSourceQuery,
+    DataSourceResponse,
+    FilterCondition,
+    FilterFieldSpec,
+    FilterFieldType,
+    FilterGroup,
+    FilterOperator,
+    MutationRequest,
+    MutationResult,
+    PagedDataSourceController,
+    default_file_filter_schema,
+    evaluate_filter,
+    validate_filter,
+)
+from qfluentwidgets.components.widgets._m3_utils import isQtValid
+
+
+# ---------------------------------------------------------------------------
+# Constants & Bilingual Copy
+# ---------------------------------------------------------------------------
+
+_CATEGORIES = ("文件夹", "配置", "点云", "文档", "图像", "日志")
+_EXTS = {
+    "文件夹": "",
+    "配置": ".json",
+    "点云": ".pcd",
+    "文档": ".md",
+    "图像": ".png",
+    "日志": ".log",
+}
+_STATUSES = ("ready", "processing", "warning", "error", "archived")
+_OWNERS = ("liber", "lidar-team", "qa", "vision", "system", "docs")
+_BASE_TIME = datetime(2026, 12, 23, 18, 0)
+
+MAX_SYNTHETIC_SIZE_KB = 4600
+
+_I18N: Dict[str, Dict[str, str]] = {
+    "zh_CN": {
+        "window_title": "M22 批量编辑与冲突恢复工作流（10万行分页）",
+        "page_title": "数据筛选与批量编辑工作流",
+        "search_ph": "搜索名称 / 负责人 / 状态… (Ctrl+F)",
+        "search_a11y": "搜索关键词筛选",
+        "status_ph": "状态多选筛选",
+        "status_a11y": "状态多选筛选器",
+        "size_label": "大小 (KB)",
+        "size_a11y": "文件大小范围筛选",
+        "apply_filters": "应用筛选",
+        "apply_filters_a11y": "应用筛选条件",
+        "reset_filters": "重置筛选",
+        "reset_filters_a11y": "重置全部筛选条件",
+        "lang_toggle": "EN",
+        "lang_toggle_a11y": "切换到英文界面 (Alt+L)",
+        "pager_a11y": "数据分页导航",
+        "batch_title": "批量编辑 (Ctrl+E)",
+        "batch_hint": "留空或选择“保持不变”的字段不会被覆盖；Ctrl+Enter 提交",
+        "keep_unchanged": "保持不变",
+        "field_status": "状态",
+        "field_owner": "负责人",
+        "field_priority": "优先级",
+        "field_readonly": "只读",
+        "field_notes": "批量备注",
+        "submit_batch": "提交批量编辑",
+        "submit_batch_a11y": "提交批量编辑 (Ctrl+Enter)",
+        "undo_btn": "撤销",
+        "undo_a11y": "撤销上次批量编辑 (Ctrl+Z)",
+        "clear_sel_btn": "清空勾选",
+        "clear_sel_a11y": "清空跨页勾选记录",
+        "conflict_title": "检测到乐观锁修订冲突",
+        "conflict_desc": "以下记录在提交前已被远端修改，未冲突的记录已安全提交。请选择处理方式：",
+        "col_id": "ID",
+        "col_name": "名称",
+        "col_local": "本地拟写入",
+        "col_remote": "远端当前值",
+        "col_revs": "本地/远端版本",
+        "keep_remote": "保留远端 (Alt+K)",
+        "keep_remote_a11y": "保留远端值并放弃冲突项的本地修改",
+        "force_overwrite": "强制覆盖 (Alt+O)",
+        "force_overwrite_a11y": "使用最新远端版本号强制覆盖冲突项",
+        "conflict_undo": "撤销 (Ctrl+Z)",
+        "retry_btn": "重试 (Alt+T)",
+        "retry_a11y": "重试失败的请求",
+        "empty_title": "未找到匹配记录",
+        "empty_desc": "当前筛选条件没有匹配结果，可按 Enter 或点击重置筛选恢复数据。",
+        "fault_title": "故障注入控制",
+        "fault_slow": "慢响应/乱序",
+        "fault_error": "注入查询错误",
+        "fault_save_err": "注入保存错误",
+        "fault_empty": "模拟空结果",
+        "fault_conflict": "模拟远端冲突",
+        "fault_dup": "重复提交测试",
+        "fault_a11y_slow": "注入慢响应乱序故障",
+        "fault_a11y_error": "注入查询失败故障",
+        "fault_a11y_save_err": "注入批量保存失败故障",
+        "fault_a11y_empty": "应用无匹配条件模拟空结果",
+        "fault_a11y_conflict": "提升首条勾选记录远端版本以模拟冲突",
+        "fault_a11y_dup": "触发相同幂等键的重复批量提交测试",
+        "grid_a11y": "十万行数据表格，方向键移动，空格勾选",
+        "form_a11y": "批量编辑表单",
+        "status_ready": "就绪",
+        "bool_true": "是",
+        "bool_false": "否",
+        "selected_chip": "跨页已选: {n}",
+        "cache_chip": "缓存页: {cur}/{max}",
+        "writes_chip": "后端写入: {n}",
+        "err_banner_query": "查询失败（已保留现有数据与筛选）：{msg}",
+        "err_banner_batch": "批量保存失败（已保留编辑草稿）：{msg}",
+        "msg_no_selection": "请先勾选至少一条记录（可在表格中按空格勾选）。",
+        "msg_no_changes": "请至少修改一个批量编辑字段后再提交。",
+        "msg_batch_ok": "已提交 {n} 条记录的批量修改。",
+        "msg_batch_conflict": "已提交 {ok} 条，检测到 {cf} 条修订冲突，请在冲突面板处理。",
+        "msg_dup_blocked": "检测到重复提交（飞行中或幂等键已处理），已拦截未重复写入。",
+        "msg_keep_remote": "已保留远端数据（共 {n} 条冲突记录已同步）。",
+        "msg_force_ok": "已强制覆盖 {n} 条冲突记录。",
+        "msg_undo_ok": "已撤销上次批量编辑（恢复 {n} 条记录）。",
+        "msg_nothing_undo": "当前没有可撤销的批量编辑。",
+        "msg_slow_dropped": "已丢弃过期乱序响应（忽略计数：{n}）。",
+    },
+    "en_US": {
+        "window_title": "M22 Batch Edit & Conflict Recovery Workflow (100k Rows)",
+        "page_title": "Filter, Pagination & Batch Edit Workflow",
+        "search_ph": "Search name / owner / status… (Ctrl+F)",
+        "search_a11y": "Search keyword filter",
+        "status_ph": "Status multi-select",
+        "status_a11y": "Status multi-select filter",
+        "size_label": "Size (KB)",
+        "size_a11y": "File size range filter",
+        "apply_filters": "Apply Filters",
+        "apply_filters_a11y": "Apply filter criteria",
+        "reset_filters": "Reset Filters",
+        "reset_filters_a11y": "Reset all filter criteria",
+        "lang_toggle": "中文",
+        "lang_toggle_a11y": "Switch UI language to Chinese (Alt+L)",
+        "pager_a11y": "Data pagination controls",
+        "batch_title": "Batch Edit (Ctrl+E)",
+        "batch_hint": "Empty or 'Keep unchanged' fields are skipped; Ctrl+Enter to submit",
+        "keep_unchanged": "Keep unchanged",
+        "field_status": "Status",
+        "field_owner": "Owner",
+        "field_priority": "Priority",
+        "field_readonly": "Read-only",
+        "field_notes": "Batch Notes",
+        "submit_batch": "Submit Batch Edit",
+        "submit_batch_a11y": "Submit batch edit (Ctrl+Enter)",
+        "undo_btn": "Undo",
+        "undo_a11y": "Undo last batch edit (Ctrl+Z)",
+        "clear_sel_btn": "Clear Checked",
+        "clear_sel_a11y": "Clear cross-page checked rows",
+        "conflict_title": "Optimistic-Concurrency Conflict Detected",
+        "conflict_desc": "These records were modified remotely before submit. Non-conflicting updates were saved. Choose recovery:",
+        "col_id": "ID",
+        "col_name": "Name",
+        "col_local": "Local Draft",
+        "col_remote": "Remote Current",
+        "col_revs": "Local/Remote Rev",
+        "keep_remote": "Keep Remote (Alt+K)",
+        "keep_remote_a11y": "Keep remote values and discard conflicting local edits",
+        "force_overwrite": "Force Overwrite (Alt+O)",
+        "force_overwrite_a11y": "Overwrite conflicting records using latest remote revisions",
+        "conflict_undo": "Undo (Ctrl+Z)",
+        "retry_btn": "Retry (Alt+T)",
+        "retry_a11y": "Retry failed request",
+        "empty_title": "No Matching Records",
+        "empty_desc": "No rows match the active filters. Click Reset Filters or press Enter to restore data.",
+        "fault_title": "Fault Injection Controls",
+        "fault_slow": "Slow / Out-of-Order",
+        "fault_error": "Inject Query Error",
+        "fault_save_err": "Inject Save Error",
+        "fault_empty": "Simulate Empty",
+        "fault_conflict": "Simulate Conflict",
+        "fault_dup": "Duplicate Submit",
+        "fault_a11y_slow": "Inject slow out-of-order response fault",
+        "fault_a11y_error": "Inject query failure fault",
+        "fault_a11y_save_err": "Inject batch save failure fault",
+        "fault_a11y_empty": "Apply non-matching filter to simulate empty result",
+        "fault_a11y_conflict": "Bump remote revision of first checked row to simulate conflict",
+        "fault_a11y_dup": "Trigger duplicate batch submit with identical idempotency key",
+        "grid_a11y": "100k-row data grid, arrows move focus, Space toggles checkbox",
+        "form_a11y": "Batch edit form",
+        "status_ready": "Ready",
+        "bool_true": "True",
+        "bool_false": "False",
+        "selected_chip": "Cross-page checked: {n}",
+        "cache_chip": "Cached pages: {cur}/{max}",
+        "writes_chip": "Backend writes: {n}",
+        "err_banner_query": "Query failed (existing rows & filters preserved): {msg}",
+        "err_banner_batch": "Batch save failed (edit draft preserved): {msg}",
+        "msg_no_selection": "Check at least one record first (press Space on a grid row).",
+        "msg_no_changes": "Change at least one batch edit field before submitting.",
+        "msg_batch_ok": "Committed batch edit for {n} record(s).",
+        "msg_batch_conflict": "Saved {ok} record(s); detected {cf} conflict(s). Resolve in the conflict panel.",
+        "msg_dup_blocked": "Duplicate submit blocked (in-flight or idempotency key already applied).",
+        "msg_keep_remote": "Kept remote values for {n} conflicting record(s).",
+        "msg_force_ok": "Force-overwrote {n} conflicting record(s).",
+        "msg_undo_ok": "Undid last batch edit ({n} record(s) restored).",
+        "msg_nothing_undo": "Nothing to undo.",
+        "msg_slow_dropped": "Discarded stale out-of-order response (ignored: {n}).",
+    },
+}
+
+
+def workflow_columns() -> List[DataColumn]:
+    """Grid columns reused by FilterBatchEditPage and performance benchmarks."""
+    return [
+        DataColumn(key="id", title="ID", columnType=DataColumnType.NUMBER, width=76),
+        DataColumn(key="name", title="名称 / Name", columnType=DataColumnType.TEXT, stretch=True),
+        DataColumn(key="type_label", title="类型 / Type", columnType=DataColumnType.TEXT, width=88),
+        DataColumn(key="status", title="状态 / Status", columnType=DataColumnType.TEXT, width=102),
+        DataColumn(key="size_kb", title="大小(KB)", columnType=DataColumnType.NUMBER, width=96),
+        DataColumn(key="owner", title="负责人 / Owner", columnType=DataColumnType.TEXT, width=100),
+        DataColumn(key="priority", title="优先级", columnType=DataColumnType.NUMBER, width=68),
+        DataColumn(key="readonly", title="只读", columnType=DataColumnType.BOOLEAN, width=60),
+        DataColumn(key="notes", title="备注 / Notes", columnType=DataColumnType.TEXT, width=140),
+    ]
+
+
+def workflow_filter_schema() -> Dict[str, FilterFieldSpec]:
+    """Extended FilterBuilder schema matching Deterministic100kPagedDataSource."""
+    schema = default_file_filter_schema()
+    schema["priority"] = FilterFieldSpec("priority", "优先级", FilterFieldType.NUMBER)
+    schema["notes"] = FilterFieldSpec("notes", "备注", FilterFieldType.TEXT)
+    return schema
+
+
+def _encode_cursor(offset: int, revision: int) -> str:
+    return f"r{int(revision)}:o{max(0, int(offset))}"
+
+
+def _decode_cursor(cursor: Optional[str], expected_revision: int) -> int:
+    if not cursor or not isinstance(cursor, str) or ":" not in cursor:
+        return 0
+    rev_part, off_part = cursor.split(":", 1)
+    if not rev_part.startswith("r") or not off_part.startswith("o"):
+        return 0
+    try:
+        rev = int(rev_part[1:])
+        off = int(off_part[1:])
+    except ValueError:
+        return 0
+    if rev != expected_revision:
+        return 0
+    return max(0, off)
+
+
+def _sort_key_value(val: Any):
+    if val is None:
+        return (1, "")
+    if isinstance(val, datetime):
+        return (0, (val.year, val.month, val.day, val.hour, val.minute, val.second, val.microsecond))
+    if isinstance(val, bool):
+        return (0, int(val))
+    if isinstance(val, (int, float)):
+        return (0, float(val))
+    return (0, str(val).lower())
+
+
+# ---------------------------------------------------------------------------
+# Data Contracts for Batch Edit & Conflict Recovery
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class ConflictRecord:
+    """Single row optimistic-concurrency conflict snapshot."""
+
+    rowId: Any
+    name: str
+    localChanges: Dict[str, Any]
+    remoteRecord: Dict[str, Any]
+    expectedRevision: int
+    serverRevision: int
+    beforeSnapshot: Dict[str, Any]
+
+
+@dataclass(frozen=True)
+class BatchUndoItem:
+    """Single row undo record inside a batch mutation."""
+
+    rowId: Any
+    before: Dict[str, Any]
+    after: Dict[str, Any]
+    beforeRevision: int
+    afterRevision: int
+
+
+@dataclass
+class BatchEditWorkflowResult:
+    """Aggregated outcome of a batch edit submission."""
+
+    idempotencyKey: str
+    deduplicated: bool = False
+    inFlightBlocked: bool = False
+    error: str = ""
+    committed: List[MutationResult] = field(default_factory=list)
+    conflicts: List[ConflictRecord] = field(default_factory=list)
+    failed: List[MutationResult] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.error and not self.failed and not self.conflicts and not self.inFlightBlocked
+
+
+# ---------------------------------------------------------------------------
+# Deterministic 100k Paged Data Source with Controllable Fault Injection
+# ---------------------------------------------------------------------------
+
+class Deterministic100kPagedDataSource:
+    """100,000-row lazy-synthesized paged source with explicit fault injection.
+
+    Supports:
+    - O(pageSize) fast-path pagination & direct page jumps when unfiltered/unsorted.
+    - Optimistic-concurrency revision tracking per row.
+    - Idempotent batch commit (duplicate key & in-flight submit protection).
+    - Fault modes: slow/out-of-order fetch, fetch error, batch error, conflict bump,
+      and duplicate/in-flight batch submit holding.
+    - Clean timer cancellation on ``dispose()``.
+    """
+
+    def __init__(
+        self,
+        totalRows: int = 100_000,
+        *,
+        idField: str = "id",
+        sourceId: str = "m22-100k-source",
+        searchFields: Sequence[str] = ("name", "type_label", "owner", "status", "notes"),
+    ):
+        self._sourceId = str(sourceId)
+        self._idField = str(idField)
+        self._totalRows = max(0, int(totalRows))
+        self._schema = workflow_filter_schema()
+        self._searchFields = tuple(searchFields)
+
+        # Sparse mutations (keeps 100k source memory tiny)
+        self._overrides: Dict[Any, Dict[str, Any]] = {}
+        self._revisions: Dict[Any, int] = {}
+
+        # Fault-injection state
+        self._disposed = False
+        self._holdNextFetch = False
+        self._slowNextDelayMs: Optional[int] = None
+        self._failNextFetchError: Optional[str] = None
+        self._failNextBatchError: Optional[str] = None
+        self._holdNextBatch = False
+        self._pendingFetches: Dict[int, Tuple[DataSourceQuery, Callable[[DataSourceResponse], None]]] = {}
+        self._cancelledIds: Set[int] = set()
+        self._pendingBatches: List[Tuple[str, List[MutationRequest], Callable[[List[MutationResult], str], None]]] = []
+        self._timers: List[QTimer] = []
+
+        # Idempotency & telemetry
+        self._processedKeys: Dict[str, Tuple[List[MutationResult], str]] = {}
+        self._inFlightKeys: Set[str] = set()
+        self.requestCount = 0
+        self.completedFetchCount = 0
+        self.cancelledCount = 0
+        self.backendWriteCount = 0
+        self.duplicateRejectedCount = 0
+        self.batchSubmitAttemptCount = 0
+
+    # ------------------------------------------------------------------
+    # Protocol properties
+    # ------------------------------------------------------------------
+    @property
+    def sourceId(self) -> str:
+        return self._sourceId
+
+    @property
+    def idField(self) -> str:
+        return self._idField
+
+    @property
+    def totalRows(self) -> int:
+        return self._totalRows
+
+    def filterSchema(self) -> Dict[str, FilterFieldSpec]:
+        return dict(self._schema)
+
+    def isOffline(self) -> bool:
+        return False
+
+    # ------------------------------------------------------------------
+    # Row synthesis & revision helpers
+    # ------------------------------------------------------------------
+    def _synthesize_row(self, idx: int) -> Dict[str, Any]:
+        rid = idx + 1
+        if rid in self._overrides:
+            return dict(self._overrides[rid])
+        cat = _CATEGORIES[idx % len(_CATEGORIES)]
+        is_folder = cat == "文件夹"
+        ext = _EXTS[cat]
+        name = f"folder_{idx:05d}" if is_folder else f"asset_{idx:05d}{ext}"
+        return {
+            self._idField: rid,
+            "name": name,
+            "type_label": cat,
+            "status": _STATUSES[idx % len(_STATUSES)],
+            "size_kb": 0.0 if is_folder else round(8.0 + ((idx * 37.3) % 4500.0), 1),
+            "owner": _OWNERS[idx % len(_OWNERS)],
+            "priority": (idx % 5) + 1,
+            "readonly": (idx % 9 == 0),
+            "mtime": _BASE_TIME - timedelta(minutes=idx * 5),
+            "notes": "",
+        }
+
+    def getRecordById(self, rowId: Any) -> Optional[Dict[str, Any]]:
+        if rowId in self._overrides:
+            return dict(self._overrides[rowId])
+        if isinstance(rowId, int) and 1 <= rowId <= self._totalRows:
+            return self._synthesize_row(rowId - 1)
+        return None
+
+    def getRevision(self, rowId: Any) -> int:
+        return int(self._revisions.get(rowId, 1))
+
+    def bumpRevision(self, rowId: Any, patch: Optional[Mapping[str, Any]] = None) -> int:
+        """Simulate an external/remote edit increasing row revision."""
+        rec = self.getRecordById(rowId)
+        if rec is None:
+            raise KeyError(f"Unknown rowId: {rowId!r}")
+        if patch:
+            rec.update(dict(patch))
+        self._overrides[rowId] = rec
+        new_rev = self.getRevision(rowId) + 1
+        self._revisions[rowId] = new_rev
+        return new_rev
+
+    # ------------------------------------------------------------------
+    # Fault-injection controls
+    # ------------------------------------------------------------------
+    def holdNextFetch(self, enabled: bool = True):
+        """Hold ONLY the next fetch in pending queue so a later query finishes first."""
+        self._holdNextFetch = bool(enabled)
+
+    def injectSlowNextFetch(self, delayMs: int = 180):
+        """Delay ONLY the next fetch by ``delayMs`` milliseconds."""
+        self._slowNextDelayMs = max(1, int(delayMs))
+
+    def failNextFetch(self, message: str = "Simulated 503 backend error"):
+        """Make ONLY the next fetch fail with ``message``."""
+        self._failNextFetchError = str(message)
+
+    def failNextBatchSubmit(self, message: str = "Simulated batch save error"):
+        """Make ONLY the next batch commit fail with ``message``."""
+        self._failNextBatchError = str(message)
+
+    def holdNextBatchSubmit(self, enabled: bool = True):
+        """Hold ONLY the next batch commit in-flight until dispatched."""
+        self._holdNextBatch = bool(enabled)
+
+    def pendingRequestIds(self) -> List[int]:
+        return list(self._pendingFetches.keys())
+
+    def pendingBatchCount(self) -> int:
+        return len(self._pendingBatches)
+
+    def dispatchFetch(self, requestId: int, *, error: Optional[str] = None) -> Optional[DataSourceResponse]:
+        """Manually deliver a held fetch response (tests out-of-order delivery)."""
+        entry = self._pendingFetches.pop(requestId, None)
+        if entry is None or self._disposed:
+            return None
+        query, cb = entry
+        resp = self._build_response(query, force_error=error)
+        self.completedFetchCount += 1
+        cb(resp)
+        return resp
+
+    def dispatchPendingBatch(self, *, error: Optional[str] = None) -> int:
+        """Deliver the oldest held batch commit."""
+        if not self._pendingBatches or self._disposed:
+            return 0
+        key, requests, cb = self._pendingBatches.pop(0)
+        results, err_msg = self._execute_batch(key, requests, force_error=error)
+        cb(results, err_msg)
+        return 1
+
+    # ------------------------------------------------------------------
+    # Query build & fetch
+    # ------------------------------------------------------------------
+    def _build_response(self, query: DataSourceQuery, force_error: Optional[str] = None) -> DataSourceResponse:
+        if force_error is not None:
+            return DataSourceResponse(
+                requestId=query.requestId,
+                queryRevision=query.queryRevision,
+                cursor=query.cursor,
+                sourceId=self._sourceId,
+                error=force_error,
+            )
+
+        if query.filters is not None:
+            try:
+                validate_filter(query.filters, self._schema)
+            except Exception as exc:
+                return DataSourceResponse(
+                    requestId=query.requestId,
+                    queryRevision=query.queryRevision,
+                    cursor=query.cursor,
+                    sourceId=self._sourceId,
+                    error=f"Invalid filter: {exc}",
+                )
+
+        needle = query.searchText.strip().lower()
+        has_filter = query.filters is not None and not (
+            isinstance(query.filters, FilterGroup) and query.filters.isEmpty()
+        )
+        has_sort = bool(query.sort)
+
+        # Fast path: O(pageSize) direct slice over 100k rows
+        if not needle and not has_filter and not has_sort:
+            total = self._totalRows
+            offset = _decode_cursor(query.cursor, query.queryRevision)
+            end = min(total, offset + query.pageSize)
+            rows = tuple(self._synthesize_row(i) for i in range(offset, end))
+            revs = {r[self._idField]: self.getRevision(r[self._idField]) for r in rows}
+            next_c = _encode_cursor(end, query.queryRevision) if end < total else None
+            prev_c = _encode_cursor(max(0, offset - query.pageSize), query.queryRevision) if offset > 0 else None
+            return DataSourceResponse(
+                requestId=query.requestId,
+                queryRevision=query.queryRevision,
+                records=rows,
+                nextCursor=next_c,
+                prevCursor=prev_c,
+                totalCount=total,
+                cursor=query.cursor,
+                sourceId=self._sourceId,
+                revisions=revs,
+            )
+
+        matched: List[Dict[str, Any]] = []
+        for idx in range(self._totalRows):
+            rec = self._synthesize_row(idx)
+            if needle:
+                hay = " ".join(str(rec.get(f, "")) for f in self._searchFields).lower()
+                if needle not in hay:
+                    continue
+            if has_filter and not evaluate_filter(query.filters, rec):
+                continue
+            matched.append(rec)
+
+        if has_sort:
+            matched.sort(key=lambda r: _sort_key_value(r.get(self._idField)))
+            for key, direction in reversed(query.sort):
+                matched.sort(key=lambda r, k=key: _sort_key_value(r.get(k)), reverse=(direction == "desc"))
+
+        total = len(matched)
+        offset = _decode_cursor(query.cursor, query.queryRevision)
+        end = min(total, offset + query.pageSize)
+        page_rows = tuple(matched[offset:end])
+        revs = {r[self._idField]: self.getRevision(r[self._idField]) for r in page_rows}
+        next_c = _encode_cursor(end, query.queryRevision) if end < total else None
+        prev_c = _encode_cursor(max(0, offset - query.pageSize), query.queryRevision) if offset > 0 else None
+        return DataSourceResponse(
+            requestId=query.requestId,
+            queryRevision=query.queryRevision,
+            records=page_rows,
+            nextCursor=next_c,
+            prevCursor=prev_c,
+            totalCount=total,
+            cursor=query.cursor,
+            sourceId=self._sourceId,
+            revisions=revs,
+        )
+
+    def _schedule_timer(self, delay_ms: int, fn: Callable[[], None]):
+        if self._disposed:
+            return
+        timer = QTimer()
+        timer.setSingleShot(True)
+
+        def _on_timeout():
+            if timer in self._timers:
+                self._timers.remove(timer)
+            timer.deleteLater()
+            if not self._disposed:
+                fn()
+
+        timer.timeout.connect(_on_timeout)
+        self._timers.append(timer)
+        timer.start(delay_ms)
+
+    def fetch(self, query: DataSourceQuery, callback: Callable[[DataSourceResponse], None]) -> None:
+        if self._disposed:
+            return
+        self.requestCount += 1
+        forced_err = self._failNextFetchError
+        self._failNextFetchError = None
+
+        if self._holdNextFetch:
+            self._holdNextFetch = False
+            self._pendingFetches[query.requestId] = (query, callback)
+            return
+
+        delay = self._slowNextDelayMs
+        self._slowNextDelayMs = None
+        if delay is not None:
+            self._pendingFetches[query.requestId] = (query, callback)
+
+            def _deliver(rid=query.requestId, err=forced_err):
+                # Do NOT discard from _pendingFetches if already dispatched manually
+                entry = self._pendingFetches.pop(rid, None)
+                if entry is None:
+                    return
+                q, cb = entry
+                if rid in self._cancelledIds:
+                    self._cancelledIds.discard(rid)
+                    return
+                resp = self._build_response(q, force_error=err)
+                self.completedFetchCount += 1
+                cb(resp)
+
+            self._schedule_timer(delay, _deliver)
+            return
+
+        resp = self._build_response(query, force_error=forced_err)
+        self.completedFetchCount += 1
+        callback(resp)
+
+    def cancel(self, requestId: int) -> bool:
+        self._cancelledIds.add(requestId)
+        if requestId in self._pendingFetches:
+            self.cancelledCount += 1
+            # Keep held manual fetches in _pendingFetches ONLY if caller wants to
+            # explicitly dispatch a stale response later? No: remove only timer-based
+            # unless manually re-injected via dispatchFetch; actually keeping them
+            # lets tests prove stale delivery is discarded by the controller!
+            return True
+        return False
+
+    # ------------------------------------------------------------------
+    # Single & Batch Mutations with Idempotency & Optimistic Concurrency
+    # ------------------------------------------------------------------
+    def _apply_single(self, request: MutationRequest) -> MutationResult:
+        current = self.getRecordById(request.rowId)
+        if current is None:
+            return MutationResult(
+                requestId=request.requestId,
+                rowId=request.rowId,
+                ok=False,
+                error=f"Record not found: {request.rowId!r}",
+            )
+        server_rev = self.getRevision(request.rowId)
+        if int(request.expectedRevision) != server_rev:
+            return MutationResult(
+                requestId=request.requestId,
+                rowId=request.rowId,
+                ok=False,
+                conflict=True,
+                serverRecord=dict(current),
+                serverRevision=server_rev,
+                error=f"Revision conflict: local v{request.expectedRevision}, remote v{server_rev}",
+            )
+
+        updated = dict(current)
+        for k, v in request.changes.items():
+            if k != self._idField:
+                updated[k] = v
+        new_rev = server_rev + 1
+        self._overrides[request.rowId] = updated
+        self._revisions[request.rowId] = new_rev
+        self.backendWriteCount += 1
+        return MutationResult(
+            requestId=request.requestId,
+            rowId=request.rowId,
+            ok=True,
+            newRevision=new_rev,
+            record=dict(updated),
+        )
+
+    def commitUpdate(self, request: MutationRequest, callback: Callable[[MutationResult], None]) -> None:
+        callback(self._apply_single(request))
+
+    def _execute_batch(
+        self,
+        idempotencyKey: str,
+        requests: Sequence[MutationRequest],
+        *,
+        force_error: Optional[str] = None,
+    ) -> Tuple[List[MutationResult], str]:
+        self._inFlightKeys.discard(idempotencyKey)
+        if force_error is not None:
+            return [], force_error
+        results: List[MutationResult] = []
+        for req in requests:
+            results.append(self._apply_single(req))
+        # Cache idempotency outcome for retry/duplicate deduplication
+        self._processedKeys[idempotencyKey] = ([r for r in results], "")
+        return results, ""
+
+    def commitBatch(
+        self,
+        requests: Sequence[MutationRequest],
+        *,
+        idempotencyKey: str,
+        callback: Callable[[List[MutationResult], str, bool], None],
+    ) -> None:
+        """Commit a batch mutation guarded by ``idempotencyKey``.
+
+        Callback signature: ``callback(results, error_message, deduplicated)``.
+        """
+        if self._disposed:
+            return
+        self.batchSubmitAttemptCount += 1
+        key = str(idempotencyKey).strip() or uuid.uuid4().hex
+
+        if key in self._processedKeys:
+            self.duplicateRejectedCount += 1
+            cached_results, cached_err = self._processedKeys[key]
+            callback(list(cached_results), cached_err, True)
+            return
+
+        if key in self._inFlightKeys:
+            self.duplicateRejectedCount += 1
+            callback([], "", True)
+            return
+
+        forced_err = self._failNextBatchError
+        self._failNextBatchError = None
+
+        if self._holdNextBatch:
+            self._holdNextBatch = False
+            self._inFlightKeys.add(key)
+            req_copy = list(requests)
+
+            def _finish(res: List[MutationResult], err: str):
+                callback(res, err, False)
+
+            self._pendingBatches.append((key, req_copy, _finish))
+            return
+
+        self._inFlightKeys.add(key)
+        results, err_msg = self._execute_batch(key, requests, force_error=forced_err)
+        callback(results, err_msg, False)
+
+    def dispose(self):
+        """Stop all pending timers and clear queued callbacks."""
+        self._disposed = True
+        for timer in list(self._timers):
+            try:
+                timer.stop()
+                timer.deleteLater()
+            except RuntimeError:
+                pass
+        self._timers.clear()
+        self._pendingFetches.clear()
+        self._pendingBatches.clear()
+        self._inFlightKeys.clear()
+
+
+# ---------------------------------------------------------------------------
+# Workflow Controller: adds direct page jumps & bounded cache telemetry
+# ---------------------------------------------------------------------------
+
+class WorkflowPagedController(PagedDataSourceController):
+    """Extends PagedDataSourceController with direct 1-based page jumps and
+    peak resident page/row tracking for 100k-scale verification.
+    """
+
+    staleResponseIgnored = Signal(int)  # total ignored count
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.maxResidentPages = 0
+        self.maxResidentRows = 0
+        self.requestEpoch = 0
+        self.pageLoaded.connect(self._updatePeakStats)
+
+    def _updatePeakStats(self, *_args):
+        stats = self._model.pageCacheStats()
+        resident_pages = int(stats["residentPages"])
+        resident_rows = 0
+        for cached_records, _revs, _nc, _pc, _tc in self._model._pageCache.values():
+            resident_rows += len(cached_records)
+        if resident_pages > self.maxResidentPages:
+            self.maxResidentPages = resident_pages
+        if resident_rows > self.maxResidentRows:
+            self.maxResidentRows = resident_rows
+
+    def _handleResponse(self, response: DataSourceResponse, expectedSourceId: str):
+        before_ignored = self.ignoredResponseCount
+        super()._handleResponse(response, expectedSourceId)
+        if self.ignoredResponseCount > before_ignored and isQtValid(self) and not self._disposed:
+            self.staleResponseIgnored.emit(self.ignoredResponseCount)
+
+    def fetchCurrentPage(self, *, cursor: Optional[str] = None, bypassCache: bool = False):
+        self.requestEpoch += 1
+        super().fetchCurrentPage(cursor=cursor, bypassCache=bypassCache)
+
+    def goToPage(self, page_number: int) -> bool:
+        """Jump directly to a 1-based page number while keeping cross-page checks."""
+        if self._disposed:
+            return False
+        total_pages = self.totalPages()
+        if total_pages is not None and total_pages > 0:
+            target = max(1, min(int(page_number), total_pages))
+        else:
+            target = max(1, int(page_number))
+
+        target_idx = target - 1
+        offset = target_idx * self._pageSize
+        cursor = None if target_idx == 0 else _encode_cursor(offset, self._queryRevision)
+        self._pageIndex = target_idx
+        self._currentCursor = cursor
+        self._cursorStack = [
+            (None if i == 0 else _encode_cursor(i * self._pageSize, self._queryRevision))
+            for i in range(target_idx)
+        ]
+        self.fetchCurrentPage(cursor=cursor)
+        return True
+
+    def currentPage(self) -> int:
+        return self._pageIndex + 1
+
+    def forceApplyRows(self, updates: Sequence[Tuple[Any, Dict[str, Any], int]]):
+        """Update model, page cache, and view for committed or synced rows."""
+        self._suppressCellEditSignal = True
+        try:
+            for row_id, changes, new_rev in updates:
+                self._model.applyRowUpdate(row_id, changes, int(new_rev))
+        finally:
+            self._suppressCellEditSignal = False
+
+    def peakMetrics(self) -> Dict[str, int]:
+        return {
+            "max_resident_pages": self.maxResidentPages,
+            "max_resident_rows": self.maxResidentRows,
+        }
+
+
+# ---------------------------------------------------------------------------
+# FilterBatchEditPage & FilterBatchEditWindow
+# ---------------------------------------------------------------------------
+
+class FilterBatchEditPage(QWidget):
+    """Complete end-to-end M22 workflow widget:
+    Filter -> Pagination -> Cross-page Selection -> Batch Edit -> Conflict Recovery.
+    """
+
+    languageChanged = Signal(str)
+    workflowStatusChanged = Signal(str)
+    batchEditCompleted = Signal(object)  # BatchEditWorkflowResult
+    conflictStateChanged = Signal(bool)
+
+    def __init__(
+        self,
+        source: Optional[Deterministic100kPagedDataSource] = None,
+        *,
+        totalRows: int = 100_000,
+        pageSize: int = 100,
+        maxCachedPages: int = 3,
+        language: str = "zh_CN",
+        autoFetch: bool = True,
+        parent: Optional[QWidget] = None,
+    ):
+        super().__init__(parent)
+        self.setObjectName("m22FilterBatchEditPage")
+        self.setAttribute(Qt.WA_StyledBackground, True)
+
+        self._lang = language if language in _I18N else "zh_CN"
+        self._pageSize = max(1, int(pageSize))
+        self._maxCachedPages = max(1, int(maxCachedPages))
+        self._disposed = False
+        self._batchInFlight = False
+        self._lastFailedAction: Optional[str] = None  # "query" | "batch"
+        self._lastBatchKey: Optional[str] = None
+        self._activeIdempotencyKey: Optional[str] = None
+        self._lastBatchRequests: List[MutationRequest] = []
+        self._lastBatchSnapshots: Dict[Any, Dict[str, Any]] = {}
+        self._checkedSnapshots: Dict[Any, Tuple[int, Dict[str, Any]]] = {}
+        self._activeConflicts: List[ConflictRecord] = []
+        self._batchUndoStack: List[List[BatchUndoItem]] = []
+        self._filterChips: List[Chip] = []
+        self._activeInfoBars: List[InfoBar] = []
+        self._shortcuts: List[QShortcut] = []
+        self._lastStatusMessage = ""
+
+        self._source = source if source is not None else Deterministic100kPagedDataSource(totalRows=totalRows)
+
+        self._buildUi()
+        self._installShortcuts()
+        self._installKeyboardFilter()
+        self._connectSignals()
+        self._applyLanguage()
+        self._applyStyle()
+        designTokens.subscribe(self, self._applyStyle)
+
+        # Safe zero-arg destroyed closure
+        self.destroyed[()].connect(self._onDestroyed)
+
+        if autoFetch:
+            self.controller.fetchCurrentPage()
+            self._syncPager()
+            self._refreshTelemetryChips()
+
+    # ------------------------------------------------------------------
+    # I18N helpers
+    # ------------------------------------------------------------------
+    def _tr(self, key: str, **kwargs) -> str:
+        table = _I18N.get(self._lang, _I18N["zh_CN"])
+        text = table.get(key, _I18N["en_US"].get(key, key))
+        return text.format(**kwargs) if kwargs else text
+
+    def language(self) -> str:
+        return self._lang
+
+    def setLanguage(self, lang: str):
+        if lang not in _I18N or lang == self._lang:
+            return
+        self._lang = lang
+        self._applyLanguage()
+        self.languageChanged.emit(self._lang)
+
+    def toggleLanguage(self):
+        self.setLanguage("en_US" if self._lang == "zh_CN" else "zh_CN")
+
+    # ------------------------------------------------------------------
+    # UI Construction
+    # ------------------------------------------------------------------
+    def _buildUi(self):
+        root = QVBoxLayout(self)
+        root.setContentsMargins(12, 12, 12, 12)
+        root.setSpacing(8)
+
+        # Header row
+        header = QHBoxLayout()
+        header.setSpacing(8)
+        self.titleLabel = StrongBodyLabel("", self)
+        self.titleLabel.setObjectName("m22TitleLabel")
+        header.addWidget(self.titleLabel)
+        header.addStretch(1)
+
+        self.selectedChip = Chip("", self, closable=False, checkable=False)
+        self.selectedChip.setObjectName("m22SelectedChip")
+        self.cacheChip = Chip("", self, closable=False, checkable=False)
+        self.cacheChip.setObjectName("m22CacheChip")
+        self.writesChip = Chip("", self, closable=False, checkable=False)
+        self.writesChip.setObjectName("m22WritesChip")
+        header.addWidget(self.selectedChip)
+        header.addWidget(self.cacheChip)
+        header.addWidget(self.writesChip)
+
+        self.langButton = PushButton("", self)
+        self.langButton.setObjectName("m22LangButton")
+        self.langButton.clicked.connect(self.toggleLanguage)
+        header.addWidget(self.langButton)
+        root.addLayout(header)
+
+        # Filter bar
+        self.filterFrame = QFrame(self)
+        self.filterFrame.setObjectName("m22FilterFrame")
+        fl = QHBoxLayout(self.filterFrame)
+        fl.setContentsMargins(8, 6, 8, 6)
+        fl.setSpacing(8)
+
+        self.searchEdit = SearchLineEdit(self.filterFrame)
+        self.searchEdit.setObjectName("m22SearchEdit")
+        self.searchEdit.setClearButtonEnabled(True)
+        self.searchEdit.setMinimumWidth(220)
+        fl.addWidget(self.searchEdit, 2)
+
+        self.statusFilter = MultiSelectionComboBox(self.filterFrame)
+        self.statusFilter.setObjectName("m22StatusFilter")
+        self.statusFilter.addItems(_STATUSES)
+        self.statusFilter.setMinimumWidth(160)
+        fl.addWidget(self.statusFilter, 1)
+
+        size_wrap = QVBoxLayout()
+        size_wrap.setSpacing(2)
+        self.sizeLabel = CaptionLabel("", self.filterFrame)
+        self.sizeSlider = RangeSlider(Qt.Horizontal, self.filterFrame)
+        self.sizeSlider.setObjectName("m22SizeSlider")
+        self.sizeSlider.setRange(0, MAX_SYNTHETIC_SIZE_KB)
+        self.sizeSlider.setValues(0, MAX_SYNTHETIC_SIZE_KB)
+        self.sizeSlider.setMinimumWidth(160)
+        size_wrap.addWidget(self.sizeLabel)
+        size_wrap.addWidget(self.sizeSlider)
+        fl.addLayout(size_wrap, 1)
+
+        self.applyFilterBtn = PrimaryPushButton("", self.filterFrame, FIF.FILTER)
+        self.applyFilterBtn.setObjectName("m22ApplyFilterBtn")
+        self.applyFilterBtn.clicked.connect(self.applyFilters)
+        fl.addWidget(self.applyFilterBtn)
+
+        self.resetFilterBtn = PushButton("", self.filterFrame, FIF.SYNC)
+        self.resetFilterBtn.setObjectName("m22ResetFilterBtn")
+        self.resetFilterBtn.clicked.connect(self.resetFilters)
+        fl.addWidget(self.resetFilterBtn)
+        root.addWidget(self.filterFrame)
+
+        # Active filter chips row
+        self.chipsBar = QHBoxLayout()
+        self.chipsBar.setSpacing(6)
+        self.chipsBar.setContentsMargins(0, 0, 0, 0)
+        self.chipsContainer = QWidget(self)
+        self.chipsContainer.setLayout(self.chipsBar)
+        self.chipsContainer.setVisible(False)
+        root.addWidget(self.chipsContainer)
+
+        # Fault injection toolbar
+        self.faultFrame = QFrame(self)
+        self.faultFrame.setObjectName("m22FaultFrame")
+        ft = QHBoxLayout(self.faultFrame)
+        ft.setContentsMargins(8, 4, 8, 4)
+        ft.setSpacing(6)
+        self.faultLabel = CaptionLabel("", self.faultFrame)
+        ft.addWidget(self.faultLabel)
+
+        self.faultSlowBtn = PushButton("", self.faultFrame)
+        self.faultSlowBtn.setObjectName("m22FaultSlowBtn")
+        self.faultSlowBtn.clicked.connect(self._onUiFaultSlow)
+        self.faultErrorBtn = PushButton("", self.faultFrame)
+        self.faultErrorBtn.setObjectName("m22FaultErrorBtn")
+        self.faultErrorBtn.clicked.connect(self._onUiFaultError)
+        self.faultSaveErrBtn = PushButton("", self.faultFrame)
+        self.faultSaveErrBtn.setObjectName("m22FaultSaveErrBtn")
+        self.faultSaveErrBtn.clicked.connect(self._onUiFaultSaveError)
+        self.faultEmptyBtn = PushButton("", self.faultFrame)
+        self.faultEmptyBtn.setObjectName("m22FaultEmptyBtn")
+        self.faultEmptyBtn.clicked.connect(self._onUiFaultEmpty)
+        self.faultConflictBtn = PushButton("", self.faultFrame)
+        self.faultConflictBtn.setObjectName("m22FaultConflictBtn")
+        self.faultConflictBtn.clicked.connect(self._onUiFaultConflict)
+        self.faultDupBtn = PushButton("", self.faultFrame)
+        self.faultDupBtn.setObjectName("m22FaultDupBtn")
+        self.faultDupBtn.clicked.connect(self._onUiFaultDuplicate)
+        for b in (
+            self.faultSlowBtn,
+            self.faultErrorBtn,
+            self.faultSaveErrBtn,
+            self.faultEmptyBtn,
+            self.faultConflictBtn,
+            self.faultDupBtn,
+        ):
+            ft.addWidget(b)
+        ft.addStretch(1)
+        root.addWidget(self.faultFrame)
+
+        # Recoverable Error Banner (preserves usable grid rows & draft)
+        self.errorBanner = QFrame(self)
+        self.errorBanner.setObjectName("m22ErrorBanner")
+        eb = QHBoxLayout(self.errorBanner)
+        eb.setContentsMargins(10, 6, 10, 6)
+        eb.setSpacing(8)
+        self.errorBannerLabel = BodyLabel("", self.errorBanner)
+        self.errorBannerLabel.setWordWrap(True)
+        eb.addWidget(self.errorBannerLabel, 1)
+        self.retryButton = PrimaryPushButton("", self.errorBanner)
+        self.retryButton.setObjectName("m22RetryButton")
+        self.retryButton.clicked.connect(self.retryLastFailed)
+        eb.addWidget(self.retryButton)
+        self.errorBanner.setVisible(False)
+        root.addWidget(self.errorBanner)
+
+        # Main workspace splitter: Grid (left) + Batch Edit / Conflict panel (right)
+        splitter = DragOnlySplitter(Qt.Horizontal, self)
+        splitter.setHandleWidth(6)
+
+        grid_pane = QWidget(splitter)
+        gl = QVBoxLayout(grid_pane)
+        gl.setContentsMargins(0, 0, 0, 0)
+        gl.setSpacing(6)
+
+        self.grid = FluentDataGrid(
+            columns=workflow_columns(),
+            records=[],
+            checkable=True,
+            editable=True,
+            idField="id",
+            showToolbar=False,
+            showFooter=True,
+            parent=grid_pane,
+        )
+        self.grid.setObjectName("m22DataGrid")
+        self.grid.view().setFocusPolicy(Qt.StrongFocus)
+        gl.addWidget(self.grid, 1)
+
+        self.controller = WorkflowPagedController(
+            self.grid,
+            self._source,
+            columns=workflow_columns(),
+            pageSize=self._pageSize,
+            maxCachedPages=self._maxCachedPages,
+            checkable=True,
+            editable=True,
+            parent=self,
+        )
+
+        # Pagination bar reusing Pager
+        pager_row = QHBoxLayout()
+        pager_row.setContentsMargins(0, 0, 0, 0)
+        pager_row.setSpacing(8)
+        self.pager = Pager(
+            pageCount=1,
+            parent=grid_pane,
+            maxVisiblePages=7,
+            showFirstLast=True,
+            showJumpInput=True,
+            showTotalText=True,
+        )
+        self.pager.setObjectName("m22Pager")
+        self.pager.setPageSize(self._pageSize)
+        pager_row.addWidget(self.pager)
+        pager_row.addStretch(1)
+        self.pageStatusLabel = CaptionLabel("", grid_pane)
+        self.pageStatusLabel.setObjectName("m22PageStatusLabel")
+        pager_row.addWidget(self.pageStatusLabel)
+        gl.addLayout(pager_row)
+
+        splitter.addWidget(grid_pane)
+
+        # Right side: Batch Edit form + Conflict Recovery panel
+        right_pane = QWidget(splitter)
+        right_pane.setMinimumWidth(300)
+        rl = QVBoxLayout(right_pane)
+        rl.setContentsMargins(6, 0, 0, 0)
+        rl.setSpacing(8)
+
+        self.batchFrame = QFrame(right_pane)
+        self.batchFrame.setObjectName("m22BatchFrame")
+        bl = QVBoxLayout(self.batchFrame)
+        bl.setContentsMargins(10, 10, 10, 10)
+        bl.setSpacing(8)
+
+        self.batchTitleLabel = StrongBodyLabel("", self.batchFrame)
+        self.batchHintLabel = CaptionLabel("", self.batchFrame)
+        self.batchHintLabel.setWordWrap(True)
+        bl.addWidget(self.batchTitleLabel)
+        bl.addWidget(self.batchHintLabel)
+
+        self.batchForm = FluentForm(
+            [
+                FormFieldSpec(
+                    "status",
+                    "Status",
+                    FormFieldType.ENUM,
+                    options=[("", "保持不变")] + [(s, s) for s in _STATUSES],
+                    default="",
+                ),
+                FormFieldSpec(
+                    "owner",
+                    "Owner",
+                    FormFieldType.TEXT,
+                    default="",
+                    placeholder="lidar-team / qa / ...",
+                ),
+                FormFieldSpec(
+                    "priority",
+                    "Priority",
+                    FormFieldType.ENUM,
+                    options=[("", "保持不变")] + [(str(i), str(i)) for i in range(1, 6)],
+                    default="",
+                ),
+                FormFieldSpec(
+                    "readonly",
+                    "Read-only",
+                    FormFieldType.ENUM,
+                    options=[("", "保持不变"), ("true", "True"), ("false", "False")],
+                    default="",
+                ),
+                FormFieldSpec(
+                    "notes",
+                    "Notes",
+                    FormFieldType.TEXT,
+                    default="",
+                    placeholder="Optional batch note",
+                ),
+            ],
+            parent=self.batchFrame,
+        )
+        self.batchForm.setObjectName("m22BatchForm")
+        bl.addWidget(self.batchForm)
+
+        btn_row = QHBoxLayout()
+        btn_row.setSpacing(6)
+        self.submitBatchBtn = PrimaryPushButton("", self.batchFrame, FIF.SAVE)
+        self.submitBatchBtn.setObjectName("m22SubmitBatchBtn")
+        self.submitBatchBtn.clicked.connect(lambda: self.submitBatchEdit())
+        self.undoBtn = PushButton("", self.batchFrame, FIF.CANCEL)
+        self.undoBtn.setObjectName("m22UndoBtn")
+        self.undoBtn.setEnabled(False)
+        self.undoBtn.clicked.connect(self.undoLastBatch)
+        self.clearSelBtn = PushButton("", self.batchFrame)
+        self.clearSelBtn.setObjectName("m22ClearSelBtn")
+        self.clearSelBtn.clicked.connect(self.clearCrossPageSelection)
+        btn_row.addWidget(self.submitBatchBtn, 1)
+        btn_row.addWidget(self.undoBtn)
+        btn_row.addWidget(self.clearSelBtn)
+        bl.addLayout(btn_row)
+        rl.addWidget(self.batchFrame)
+
+        # Conflict recovery panel
+        self.conflictFrame = QFrame(right_pane)
+        self.conflictFrame.setObjectName("m22ConflictFrame")
+        cl = QVBoxLayout(self.conflictFrame)
+        cl.setContentsMargins(10, 10, 10, 10)
+        cl.setSpacing(6)
+
+        self.conflictTitleLabel = StrongBodyLabel("", self.conflictFrame)
+        self.conflictDescLabel = CaptionLabel("", self.conflictFrame)
+        self.conflictDescLabel.setWordWrap(True)
+        cl.addWidget(self.conflictTitleLabel)
+        cl.addWidget(self.conflictDescLabel)
+
+        self.conflictTable = QTableWidget(0, 5, self.conflictFrame)
+        self.conflictTable.setObjectName("m22ConflictTable")
+        self.conflictTable.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.conflictTable.setSelectionBehavior(QTableWidget.SelectRows)
+        self.conflictTable.verticalHeader().hide()
+        self.conflictTable.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        self.conflictTable.setMinimumHeight(110)
+        cl.addWidget(self.conflictTable)
+
+        c_btns = QHBoxLayout()
+        c_btns.setSpacing(6)
+        self.keepRemoteBtn = PushButton("", self.conflictFrame)
+        self.keepRemoteBtn.setObjectName("m22KeepRemoteBtn")
+        self.keepRemoteBtn.clicked.connect(self.resolveConflictsKeepRemote)
+        self.forceOverwriteBtn = PrimaryPushButton("", self.conflictFrame)
+        self.forceOverwriteBtn.setObjectName("m22ForceOverwriteBtn")
+        self.forceOverwriteBtn.clicked.connect(self.resolveConflictsForceOverwrite)
+        self.conflictUndoBtn = PushButton("", self.conflictFrame)
+        self.conflictUndoBtn.setObjectName("m22ConflictUndoBtn")
+        self.conflictUndoBtn.clicked.connect(self.undoLastBatch)
+        c_btns.addWidget(self.keepRemoteBtn)
+        c_btns.addWidget(self.forceOverwriteBtn)
+        c_btns.addWidget(self.conflictUndoBtn)
+        cl.addLayout(c_btns)
+
+        self.conflictFrame.setVisible(False)
+        rl.addWidget(self.conflictFrame)
+        rl.addStretch(1)
+
+        splitter.addWidget(right_pane)
+        splitter.setStretchFactor(0, 3)
+        splitter.setStretchFactor(1, 2)
+        root.addWidget(splitter, 1)
+
+        # Deterministic Tab order
+        owner_w = self.batchForm.fieldWidget("owner")
+        status_w = self.batchForm.fieldWidget("status")
+        order_chain = [
+            self.searchEdit,
+            self.statusFilter,
+            self.applyFilterBtn,
+            self.resetFilterBtn,
+            self.grid.view(),
+            self.pager,
+            self.pager.jumpEdit,
+            status_w,
+            owner_w,
+            self.submitBatchBtn,
+            self.undoBtn,
+            self.clearSelBtn,
+        ]
+        prev = None
+        for w in order_chain:
+            if w is None:
+                continue
+            if prev is not None:
+                QWidget.setTabOrder(prev, w)
+            prev = w
+
+    def _installShortcuts(self):
+        bindings = [
+            ("Ctrl+F", self.focusSearch),
+            ("Ctrl+Shift+R", self.resetFilters),
+            ("Alt+Left", self.prevPage),
+            ("Alt+Right", self.nextPage),
+            ("Ctrl+E", self.focusBatchForm),
+            ("Ctrl+Return", lambda: self.submitBatchEdit()),
+            ("Ctrl+Enter", lambda: self.submitBatchEdit()),
+            ("Ctrl+Z", self.undoLastBatch),
+            ("Alt+K", self.resolveConflictsKeepRemote),
+            ("Alt+O", self.resolveConflictsForceOverwrite),
+            ("Alt+T", self.retryLastFailed),
+            ("Alt+L", self.toggleLanguage),
+        ]
+        for seq, handler in bindings:
+            sc = QShortcut(QKeySequence(seq), self)
+            sc.setContext(Qt.WidgetWithChildrenShortcut)
+            sc.activated.connect(handler)
+            self._shortcuts.append(sc)
+
+    def _installKeyboardFilter(self):
+        self.grid.view().installEventFilter(self)
+        self.searchEdit.installEventFilter(self)
+
+    def eventFilter(self, obj, event):
+        if not self._disposed and event is not None and event.type() == QEvent.KeyPress:
+            if obj is self.grid.view() and event.key() == Qt.Key_Space:
+                self.toggleCurrentRowChecked()
+                return True
+            if obj is self.searchEdit and event.key() in (Qt.Key_Return, Qt.Key_Enter):
+                self.applyFilters()
+                return True
+        return super().eventFilter(obj, event)
+
+    def _connectSignals(self):
+        self.controller.pageLoaded.connect(self._onPageLoaded)
+        self.controller.loadFailed.connect(self._onLoadFailed)
+        self.controller.staleResponseIgnored.connect(self._onStaleIgnored)
+        self.controller.model().crossPageCheckedChanged.connect(self._onCrossPageCheckedChanged)
+        self.controller.selectionCleared.connect(self._onSelectionCleared)
+        self.pager.currentPageChanged.connect(self._onPagerPageChanged)
+        self.sizeSlider.valueChanged.connect(lambda lo, hi: self._updateSizeLabel(lo, hi))
+        self.batchForm.valuesChanged.connect(self._onBatchDraftChanged)
+
+    # ------------------------------------------------------------------
+    # Language & Styling
+    # ------------------------------------------------------------------
+    def _updateSizeLabel(self, lo: int, hi: int):
+        self.sizeLabel.setText(f"{self._tr('size_label')}: {lo}–{hi}")
+
+    def _applyLanguage(self):
+        self.titleLabel.setText(self._tr("page_title"))
+        self.searchEdit.setPlaceholderText(self._tr("search_ph"))
+        self.searchEdit.setAccessibleName(self._tr("search_a11y"))
+        self.statusFilter.setPlaceholderText(self._tr("status_ph"))
+        self.statusFilter.setAccessibleName(self._tr("status_a11y"))
+        self._updateSizeLabel(*self.sizeSlider.values())
+        self.sizeSlider.setAccessibleName(self._tr("size_a11y"))
+        self.applyFilterBtn.setText(self._tr("apply_filters"))
+        self.applyFilterBtn.setAccessibleName(self._tr("apply_filters_a11y"))
+        self.resetFilterBtn.setText(self._tr("reset_filters"))
+        self.resetFilterBtn.setAccessibleName(self._tr("reset_filters_a11y"))
+        self.langButton.setText(self._tr("lang_toggle"))
+        self.langButton.setAccessibleName(self._tr("lang_toggle_a11y"))
+        self.pager.setAccessibleName(self._tr("pager_a11y"))
+        self.grid.view().setAccessibleName(self._tr("grid_a11y"))
+
+        self.batchTitleLabel.setText(self._tr("batch_title"))
+        self.batchHintLabel.setText(self._tr("batch_hint"))
+        self.batchForm.setAccessibleName(self._tr("form_a11y"))
+        self.submitBatchBtn.setText(self._tr("submit_batch"))
+        self.submitBatchBtn.setAccessibleName(self._tr("submit_batch_a11y"))
+        self.undoBtn.setText(self._tr("undo_btn"))
+        self.undoBtn.setAccessibleName(self._tr("undo_a11y"))
+        self.clearSelBtn.setText(self._tr("clear_sel_btn"))
+        self.clearSelBtn.setAccessibleName(self._tr("clear_sel_a11y"))
+
+        self.conflictTitleLabel.setText(self._tr("conflict_title"))
+        self.conflictDescLabel.setText(self._tr("conflict_desc"))
+        self.conflictTable.setHorizontalHeaderLabels(
+            [
+                self._tr("col_id"),
+                self._tr("col_name"),
+                self._tr("col_local"),
+                self._tr("col_remote"),
+                self._tr("col_revs"),
+            ]
+        )
+        self.keepRemoteBtn.setText(self._tr("keep_remote"))
+        self.keepRemoteBtn.setAccessibleName(self._tr("keep_remote_a11y"))
+        self.forceOverwriteBtn.setText(self._tr("force_overwrite"))
+        self.forceOverwriteBtn.setAccessibleName(self._tr("force_overwrite_a11y"))
+        self.conflictUndoBtn.setText(self._tr("conflict_undo"))
+        self.conflictUndoBtn.setAccessibleName(self._tr("undo_a11y"))
+        self.retryButton.setText(self._tr("retry_btn"))
+        self.retryButton.setAccessibleName(self._tr("retry_a11y"))
+
+        self.faultLabel.setText(self._tr("fault_title") + ":")
+        self.faultSlowBtn.setText(self._tr("fault_slow"))
+        self.faultSlowBtn.setAccessibleName(self._tr("fault_a11y_slow"))
+        self.faultErrorBtn.setText(self._tr("fault_error"))
+        self.faultErrorBtn.setAccessibleName(self._tr("fault_a11y_error"))
+        self.faultSaveErrBtn.setText(self._tr("fault_save_err"))
+        self.faultSaveErrBtn.setAccessibleName(self._tr("fault_a11y_save_err"))
+        self.faultEmptyBtn.setText(self._tr("fault_empty"))
+        self.faultEmptyBtn.setAccessibleName(self._tr("fault_a11y_empty"))
+        self.faultConflictBtn.setText(self._tr("fault_conflict"))
+        self.faultConflictBtn.setAccessibleName(self._tr("fault_a11y_conflict"))
+        self.faultDupBtn.setText(self._tr("fault_dup"))
+        self.faultDupBtn.setAccessibleName(self._tr("fault_a11y_dup"))
+
+        self.grid.stateView().configureState(
+            ViewState.EMPTY,
+            title=self._tr("empty_title"),
+            description=self._tr("empty_desc"),
+            icon=FIF.SEARCH,
+            primaryText=self._tr("reset_filters"),
+            primaryCallback=self.resetFilters,
+        )
+        self._refreshTelemetryChips()
+
+    def _applyStyle(self, *_args):
+        if self._disposed or not isQtValid(self):
+            return
+        bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
+        surface = colorToQss(semanticColor(SemanticColor.BG_SURFACE, widget=self))
+        fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
+        border = colorToQss(semanticColor(SemanticColor.BORDER_SUBTLE, widget=self))
+        err_fg = colorToQss(semanticColor(SemanticColor.ERROR, widget=self))
+        warn_fg = colorToQss(semanticColor(SemanticColor.WARNING, widget=self))
+        self.setStyleSheet(
+            f"""
+            QWidget#m22FilterBatchEditPage {{
+                background-color: {bg};
+                color: {fg};
+            }}
+            QFrame#m22FilterFrame, QFrame#m22FaultFrame, QFrame#m22BatchFrame {{
+                background-color: {surface};
+                border: 1px solid {border};
+                border-radius: 6px;
+            }}
+            QFrame#m22ErrorBanner {{
+                background-color: {surface};
+                border: 1px solid {err_fg};
+                border-radius: 6px;
+            }}
+            QFrame#m22ConflictFrame {{
+                background-color: {surface};
+                border: 1px solid {warn_fg};
+                border-radius: 6px;
+            }}
+            """
+        )
+
+    # ------------------------------------------------------------------
+    # Notifications (zero dangling timers: duration=-1)
+    # ------------------------------------------------------------------
+    def _clearInfoBars(self):
+        for bar in list(self._activeInfoBars):
+            if isQtValid(bar):
+                try:
+                    bar.close()
+                    bar.deleteLater()
+                except RuntimeError:
+                    pass
+        self._activeInfoBars.clear()
+
+    def _notify(self, message: str, level: str = "info"):
+        self._lastStatusMessage = message
+        self.pageStatusLabel.setText(message)
+        self.workflowStatusChanged.emit(message)
+        if not self.isVisible():
+            return
+        self._clearInfoBars()
+        fn = {
+            "success": InfoBar.success,
+            "warning": InfoBar.warning,
+            "error": InfoBar.error,
+        }.get(level, InfoBar.info)
+        bar = fn(
+            title="",
+            content=message,
+            orient=Qt.Horizontal,
+            isClosable=True,
+            duration=-1,
+            position=InfoBarPosition.TOP_RIGHT,
+            parent=self,
+        )
+        self._activeInfoBars.append(bar)
+
+    def lastStatusMessage(self) -> str:
+        return self._lastStatusMessage
+
+    # ------------------------------------------------------------------
+    # Keyboard Focus Helpers
+    # ------------------------------------------------------------------
+    def focusSearch(self):
+        self.searchEdit.setFocus(Qt.ShortcutFocusReason)
+        self.searchEdit.selectAll()
+
+    def focusBatchForm(self):
+        target = self.batchForm.fieldWidget("owner") or self.batchForm.fieldWidget("status")
+        if target is not None:
+            target.setFocus(Qt.ShortcutFocusReason)
+
+    def toggleCurrentRowChecked(self) -> bool:
+        rid = self.grid.currentRowId()
+        if rid is None:
+            if self.grid.filteredRecordCount() > 0:
+                self.grid.view().selectRow(0)
+                rid = self.grid.rowIdFromProxyRow(0)
+            if rid is None:
+                return False
+        checked = set(self.controller.model().crossPageCheckedIds())
+        target_state = rid not in checked
+        return self.controller.model().setRowChecked(rid, target_state)
+
+    # ------------------------------------------------------------------
+    # Filtering & Active Filter Chips
+    # ------------------------------------------------------------------
+    def _buildFilterGroup(self) -> Optional[FilterGroup]:
+        conditions = []
+        selected_statuses = self.statusFilter.selectedTexts()
+        if selected_statuses:
+            if len(selected_statuses) == 1:
+                conditions.append(FilterCondition("status", FilterOperator.EQ, selected_statuses[0]))
+            else:
+                conditions.append(
+                    FilterGroup(
+                        "OR",
+                        tuple(FilterCondition("status", FilterOperator.EQ, s) for s in selected_statuses),
+                    )
+                )
+        lo, hi = self.sizeSlider.values()
+        if lo > 0:
+            conditions.append(FilterCondition("size_kb", FilterOperator.GTE, float(lo)))
+        if hi < MAX_SYNTHETIC_SIZE_KB:
+            conditions.append(FilterCondition("size_kb", FilterOperator.LTE, float(hi)))
+        if not conditions:
+            return None
+        return FilterGroup("AND", tuple(conditions))
+
+    def _rebuildFilterChips(self):
+        for chip in list(self._filterChips):
+            self.chipsBar.removeWidget(chip)
+            chip.deleteLater()
+        self._filterChips.clear()
+
+        def _add_chip(label: str, on_close: Callable[[], None]):
+            c = Chip(label, self.chipsContainer, closable=True, checkable=False)
+            c.closed.connect(on_close)
+            self.chipsBar.addWidget(c)
+            self._filterChips.append(c)
+
+        kw = self.searchEdit.text().strip()
+        if kw:
+            _add_chip(f"Q: {kw}", self._clearSearchChip)
+        for st in self.statusFilter.selectedTexts():
+            _add_chip(f"status: {st}", lambda s=st: self._removeStatusChip(s))
+        lo, hi = self.sizeSlider.values()
+        if lo > 0 or hi < MAX_SYNTHETIC_SIZE_KB:
+            _add_chip(f"size: {lo}–{hi}", self._clearSizeChip)
+
+        self.chipsContainer.setVisible(bool(self._filterChips))
+
+    def _clearSearchChip(self):
+        self.searchEdit.clear()
+        self.applyFilters()
+
+    def _removeStatusChip(self, status: str):
+        remaining = [s for s in self.statusFilter.selectedTexts() if s != status]
+        self.statusFilter.setSelectedTexts(remaining)
+        self.applyFilters()
+
+    def _clearSizeChip(self):
+        self.sizeSlider.setValues(0, MAX_SYNTHETIC_SIZE_KB)
+        self.applyFilters()
+
+    def applyFilters(self):
+        self._lastFailedAction = None
+        self.errorBanner.setVisible(False)
+        kw = self.searchEdit.text().strip()
+        fg = self._buildFilterGroup()
+        self._rebuildFilterChips()
+        self.controller.setSearchText(kw, fetch=False)
+        self.controller.setFilters(fg, fetch=True)
+        self._syncPager()
+        self._refreshTelemetryChips()
+
+    def resetFilters(self):
+        self._lastFailedAction = None
+        self.errorBanner.setVisible(False)
+        self.searchEdit.clear()
+        self.statusFilter.clearSelection()
+        self.sizeSlider.setValues(0, MAX_SYNTHETIC_SIZE_KB)
+        self._rebuildFilterChips()
+        self.controller.resetQuery(fetch=True)
+        self._syncPager()
+        self._refreshTelemetryChips()
+        self._notify(self._tr("status_ready"), "info")
+
+    # ------------------------------------------------------------------
+    # Pagination
+    # ------------------------------------------------------------------
+    def _syncPager(self):
+        total = self.controller.totalCount()
+        self.pager.blockSignals(True)
+        try:
+            self.pager.setPageSize(self._pageSize)
+            if total is None:
+                self.pager.setPageCount(0)
+            else:
+                self.pager.setTotalItems(total)
+            if self.pager.pageCount() > 0:
+                self.pager.setCurrentPage(self.controller.currentPage())
+        finally:
+            self.pager.blockSignals(False)
+
+    def _onPagerPageChanged(self, page_num: int):
+        if page_num > 0 and page_num != self.controller.currentPage():
+            self.goToPage(page_num)
+
+    def goToPage(self, page_num: int) -> bool:
+        ok = self.controller.goToPage(page_num)
+        self._syncPager()
+        self._refreshTelemetryChips()
+        return ok
+
+    def nextPage(self) -> bool:
+        if self.controller.totalPages() and self.controller.currentPage() < self.controller.totalPages():
+            return self.goToPage(self.controller.currentPage() + 1)
+        return False
+
+    def prevPage(self) -> bool:
+        if self.controller.currentPage() > 1:
+            return self.goToPage(self.controller.currentPage() - 1)
+        return False
+
+    # ------------------------------------------------------------------
+    # Controller callbacks & selection snapshots
+    # ------------------------------------------------------------------
+    def _onPageLoaded(self, response: DataSourceResponse):
+        if self._disposed:
+            return
+        if self._lastFailedAction == "query":
+            self._lastFailedAction = None
+            self.errorBanner.setVisible(False)
+        self._syncPager()
+        self._refreshTelemetryChips()
+        if not response.records:
+            self.grid.setState(ViewState.EMPTY)
+            reset_btn = self.grid.stateView().statusPanel().primaryButton()
+            if reset_btn is not None:
+                reset_btn.setAccessibleName(self._tr("reset_filters_a11y"))
+        else:
+            self.grid.setState(ViewState.CONTENT)
+
+    def _onLoadFailed(self, error_msg: str, _query: DataSourceQuery):
+        if self._disposed:
+            return
+        self._lastFailedAction = "query"
+        self.errorBannerLabel.setText(self._tr("err_banner_query", msg=error_msg))
+        self.errorBanner.setVisible(True)
+        self._notify(self._tr("err_banner_query", msg=error_msg), "error")
+
+    def _onStaleIgnored(self, total_ignored: int):
+        self._notify(self._tr("msg_slow_dropped", n=total_ignored), "info")
+
+    def _onCrossPageCheckedChanged(self, checked_ids: List[Any]):
+        id_set = set(checked_ids)
+        # Drop unchecked snapshots
+        for rid in list(self._checkedSnapshots.keys()):
+            if rid not in id_set:
+                self._checkedSnapshots.pop(rid, None)
+        # Capture revision & row snapshot while row is resident on page/cache
+        model = self.controller.model()
+        for rid in id_set:
+            if rid not in self._checkedSnapshots:
+                rec = model.recordById(rid)
+                if rec is not None:
+                    self._checkedSnapshots[rid] = (model.rowRevision(rid), dict(rec))
+        self._refreshTelemetryChips()
+
+    def _onSelectionCleared(self, _removed: List[Any], _reason: str):
+        self._checkedSnapshots.clear()
+        self._refreshTelemetryChips()
+
+    def clearCrossPageSelection(self):
+        self.controller.model().clearCrossPageChecks("user_clear")
+        self._checkedSnapshots.clear()
+        self._refreshTelemetryChips()
+
+    def _refreshTelemetryChips(self):
+        n_sel = len(self.controller.model().crossPageCheckedIds())
+        cache_stats = self.controller.model().pageCacheStats()
+        self.selectedChip.setText(self._tr("selected_chip", n=n_sel))
+        self.cacheChip.setText(
+            self._tr("cache_chip", cur=cache_stats["residentPages"], max=cache_stats["maxCachedPages"])
+        )
+        self.writesChip.setText(self._tr("writes_chip", n=self._source.backendWriteCount))
+        for chip in (self.selectedChip, self.cacheChip, self.writesChip):
+            chip.setMinimumWidth(chip.sizeHint().width() + 4)
+            chip.updateGeometry()
+        self.undoBtn.setEnabled(bool(self._batchUndoStack))
+        self.conflictUndoBtn.setEnabled(bool(self._batchUndoStack))
+
+    # ------------------------------------------------------------------
+    # Batch Edit Form & Submission
+    # ------------------------------------------------------------------
+    def _onBatchDraftChanged(self, _values: Dict[str, Any]):
+        # New user edit generates a fresh idempotency key for the next submit
+        self._activeIdempotencyKey = None
+
+    def extractBatchChanges(self) -> Dict[str, Any]:
+        vals = self.batchForm.values()
+        changes: Dict[str, Any] = {}
+        st = str(vals.get("status") or "").strip()
+        if st:
+            changes["status"] = st
+        owner = str(vals.get("owner") or "").strip()
+        if owner:
+            changes["owner"] = owner
+        prio = str(vals.get("priority") or "").strip()
+        if prio:
+            changes["priority"] = int(prio)
+        ro = str(vals.get("readonly") or "").strip()
+        if ro in ("true", "false"):
+            changes["readonly"] = (ro == "true")
+        notes = str(vals.get("notes") or "").strip()
+        if notes:
+            changes["notes"] = notes
+        return changes
+
+    def submitBatchEdit(
+        self,
+        *,
+        idempotencyKey: Optional[str] = None,
+        changesOverride: Optional[Mapping[str, Any]] = None,
+    ) -> BatchEditWorkflowResult:
+        if self._batchInFlight:
+            self._source.duplicateRejectedCount += 1
+            msg = self._tr("msg_dup_blocked")
+            self._notify(msg, "warning")
+            self._refreshTelemetryChips()
+            res = BatchEditWorkflowResult(
+                idempotencyKey=idempotencyKey or self._activeIdempotencyKey or "",
+                inFlightBlocked=True,
+            )
+            self.batchEditCompleted.emit(res)
+            return res
+
+        checked_ids = self.controller.model().crossPageCheckedIds()
+        if not checked_ids:
+            msg = self._tr("msg_no_selection")
+            self._notify(msg, "warning")
+            res = BatchEditWorkflowResult(idempotencyKey="", error=msg)
+            self.batchEditCompleted.emit(res)
+            return res
+
+        changes = dict(changesOverride) if changesOverride is not None else self.extractBatchChanges()
+        if not changes:
+            msg = self._tr("msg_no_changes")
+            self._notify(msg, "warning")
+            res = BatchEditWorkflowResult(idempotencyKey="", error=msg)
+            self.batchEditCompleted.emit(res)
+            return res
+
+        key = idempotencyKey if idempotencyKey is not None else (self._activeIdempotencyKey or uuid.uuid4().hex)
+        self._activeIdempotencyKey = key
+        self._lastBatchKey = key
+
+        requests: List[MutationRequest] = []
+        before_snaps: Dict[Any, Dict[str, Any]] = {}
+        for idx, rid in enumerate(sorted(checked_ids, key=lambda x: str(x)), start=1):
+            snap = self._checkedSnapshots.get(rid)
+            if snap is not None:
+                exp_rev, before_rec = snap[0], dict(snap[1])
+            else:
+                rec = self.controller.model().recordById(rid) or self._source.getRecordById(rid) or {}
+                exp_rev = self.controller.model().rowRevision(rid)
+                before_rec = dict(rec)
+            before_snaps[rid] = before_rec
+            requests.append(
+                MutationRequest(
+                    requestId=idx,
+                    rowId=rid,
+                    expectedRevision=exp_rev,
+                    changes=dict(changes),
+                )
+            )
+
+        self._lastBatchRequests = list(requests)
+        self._lastBatchSnapshots = dict(before_snaps)
+        self._batchInFlight = True
+        captured: List[BatchEditWorkflowResult] = []
+
+        def _on_batch_done(results: List[MutationResult], err_msg: str, deduplicated: bool):
+            self._batchInFlight = False
+            outcome = self._processBatchOutcome(key, requests, before_snaps, results, err_msg, deduplicated)
+            captured.append(outcome)
+
+        self._source.commitBatch(requests, idempotencyKey=key, callback=_on_batch_done)
+
+        if captured:
+            return captured[0]
+        return BatchEditWorkflowResult(idempotencyKey=key)
+
+    def _processBatchOutcome(
+        self,
+        key: str,
+        requests: Sequence[MutationRequest],
+        before_snaps: Mapping[Any, Dict[str, Any]],
+        results: Sequence[MutationResult],
+        err_msg: str,
+        deduplicated: bool,
+    ) -> BatchEditWorkflowResult:
+        outcome = BatchEditWorkflowResult(idempotencyKey=key, deduplicated=deduplicated, error=err_msg)
+        if deduplicated:
+            self._notify(self._tr("msg_dup_blocked"), "warning")
+            self._refreshTelemetryChips()
+            self.batchEditCompleted.emit(outcome)
+            return outcome
+
+        if err_msg:
+            self._lastFailedAction = "batch"
+            self.errorBannerLabel.setText(self._tr("err_banner_batch", msg=err_msg))
+            self.errorBanner.setVisible(True)
+            self._notify(self._tr("err_banner_batch", msg=err_msg), "error")
+            self._refreshTelemetryChips()
+            self.batchEditCompleted.emit(outcome)
+            return outcome
+
+        if self._lastFailedAction == "batch":
+            self._lastFailedAction = None
+            self.errorBanner.setVisible(False)
+
+        req_by_id = {r.rowId: r for r in requests}
+        undo_items: List[BatchUndoItem] = []
+        row_updates: List[Tuple[Any, Dict[str, Any], int]] = []
+        conflicts: List[ConflictRecord] = []
+
+        for res in results:
+            req = req_by_id.get(res.rowId)
+            before = dict(before_snaps.get(res.rowId, {}))
+            if res.ok and res.record is not None:
+                new_rev = int(res.newRevision or (req.expectedRevision + 1 if req else 2))
+                row_updates.append((res.rowId, dict(res.record), new_rev))
+                self._checkedSnapshots[res.rowId] = (new_rev, dict(res.record))
+                if req is not None:
+                    undo_items.append(
+                        BatchUndoItem(
+                            rowId=res.rowId,
+                            before={k: before.get(k) for k in req.changes.keys()},
+                            after=dict(req.changes),
+                            beforeRevision=req.expectedRevision,
+                            afterRevision=new_rev,
+                        )
+                    )
+                outcome.committed.append(res)
+            elif res.conflict and req is not None:
+                srv_rec = dict(res.serverRecord or {})
+                srv_rev = int(res.serverRevision or req.expectedRevision)
+                conflicts.append(
+                    ConflictRecord(
+                        rowId=res.rowId,
+                        name=str(srv_rec.get("name") or before.get("name") or res.rowId),
+                        localChanges=dict(req.changes),
+                        remoteRecord=srv_rec,
+                        expectedRevision=req.expectedRevision,
+                        serverRevision=srv_rev,
+                        beforeSnapshot=before,
+                    )
+                )
+                outcome.conflicts.append(conflicts[-1])
+            else:
+                outcome.failed.append(res)
+
+        if row_updates:
+            self.controller.forceApplyRows(row_updates)
+        if undo_items:
+            self._batchUndoStack.append(undo_items)
+
+        if conflicts:
+            self._showConflicts(conflicts)
+            self._notify(
+                self._tr("msg_batch_conflict", ok=len(outcome.committed), cf=len(conflicts)),
+                "warning",
+            )
+        else:
+            self._clearConflicts()
+            self._notify(self._tr("msg_batch_ok", n=len(outcome.committed)), "success")
+
+        self._refreshTelemetryChips()
+        self.batchEditCompleted.emit(outcome)
+        return outcome
+
+    def retryLastFailed(self):
+        if self._lastFailedAction == "query":
+            self.controller.retryLastQuery()
+            return
+        if self._lastFailedAction == "batch" and self._lastBatchRequests:
+            key = self._lastBatchKey or uuid.uuid4().hex
+            self._batchInFlight = True
+
+            def _done(results, err_msg, dedup):
+                self._batchInFlight = False
+                self._processBatchOutcome(key, self._lastBatchRequests, self._lastBatchSnapshots, results, err_msg, dedup)
+
+            self._source.commitBatch(self._lastBatchRequests, idempotencyKey=key, callback=_done)
+
+    # ------------------------------------------------------------------
+    # Conflict Recovery (Keep Remote / Force Overwrite / Undo)
+    # ------------------------------------------------------------------
+    def activeConflicts(self) -> List[ConflictRecord]:
+        return list(self._activeConflicts)
+
+    def _showConflicts(self, conflicts: List[ConflictRecord]):
+        self._activeConflicts = list(conflicts)
+        self.conflictTable.setRowCount(len(conflicts))
+        for row_i, c in enumerate(conflicts):
+            local_txt = ", ".join(f"{k}={v}" for k, v in c.localChanges.items())
+            remote_txt = ", ".join(f"{k}={c.remoteRecord.get(k)}" for k in c.localChanges.keys())
+            rev_txt = f"v{c.expectedRevision} / v{c.serverRevision}"
+            self.conflictTable.setItem(row_i, 0, QTableWidgetItem(str(c.rowId)))
+            self.conflictTable.setItem(row_i, 1, QTableWidgetItem(c.name))
+            self.conflictTable.setItem(row_i, 2, QTableWidgetItem(local_txt))
+            self.conflictTable.setItem(row_i, 3, QTableWidgetItem(remote_txt))
+            self.conflictTable.setItem(row_i, 4, QTableWidgetItem(rev_txt))
+        self.conflictFrame.setVisible(True)
+        self.conflictStateChanged.emit(True)
+
+    def _clearConflicts(self):
+        self._activeConflicts.clear()
+        self.conflictTable.setRowCount(0)
+        self.conflictFrame.setVisible(False)
+        self.conflictStateChanged.emit(False)
+
+    def resolveConflictsKeepRemote(self) -> int:
+        if not self._activeConflicts:
+            return 0
+        count = len(self._activeConflicts)
+        updates: List[Tuple[Any, Dict[str, Any], int]] = []
+        for c in self._activeConflicts:
+            updates.append((c.rowId, dict(c.remoteRecord), int(c.serverRevision)))
+            self._checkedSnapshots[c.rowId] = (int(c.serverRevision), dict(c.remoteRecord))
+        self.controller.forceApplyRows(updates)
+        self._clearConflicts()
+        self._refreshTelemetryChips()
+        self._notify(self._tr("msg_keep_remote", n=count), "info")
+        return count
+
+    def resolveConflictsForceOverwrite(self) -> BatchEditWorkflowResult:
+        if not self._activeConflicts or self._batchInFlight:
+            return BatchEditWorkflowResult(idempotencyKey="", inFlightBlocked=self._batchInFlight)
+        conflicts = list(self._activeConflicts)
+        requests: List[MutationRequest] = []
+        before_snaps: Dict[Any, Dict[str, Any]] = {}
+        for idx, c in enumerate(conflicts, start=1):
+            before_snaps[c.rowId] = dict(c.remoteRecord)
+            requests.append(
+                MutationRequest(
+                    requestId=idx,
+                    rowId=c.rowId,
+                    expectedRevision=int(c.serverRevision),
+                    changes=dict(c.localChanges),
+                )
+            )
+        key = f"force-{uuid.uuid4().hex}"
+        self._batchInFlight = True
+        captured: List[BatchEditWorkflowResult] = []
+
+        def _done(results: List[MutationResult], err_msg: str, dedup: bool):
+            self._batchInFlight = False
+            res = self._processBatchOutcome(key, requests, before_snaps, results, err_msg, dedup)
+            if not res.conflicts and not res.error:
+                self._notify(self._tr("msg_force_ok", n=len(res.committed)), "success")
+            captured.append(res)
+
+        self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
+        return captured[0] if captured else BatchEditWorkflowResult(idempotencyKey=key)
+
+    def undoLastBatch(self) -> int:
+        if not self._batchUndoStack:
+            self._notify(self._tr("msg_nothing_undo"), "info")
+            return 0
+        items = self._batchUndoStack.pop()
+        requests: List[MutationRequest] = []
+        for idx, item in enumerate(items, start=1):
+            cur_rev = self._source.getRevision(item.rowId)
+            requests.append(
+                MutationRequest(
+                    requestId=idx,
+                    rowId=item.rowId,
+                    expectedRevision=cur_rev,
+                    changes=dict(item.before),
+                )
+            )
+        key = f"undo-{uuid.uuid4().hex}"
+        restored = 0
+
+        def _done(results: List[MutationResult], _err: str, _dedup: bool):
+            nonlocal restored
+            updates: List[Tuple[Any, Dict[str, Any], int]] = []
+            for r in results:
+                if r.ok and r.record is not None:
+                    new_rev = int(r.newRevision or self._source.getRevision(r.rowId))
+                    updates.append((r.rowId, dict(r.record), new_rev))
+                    if r.rowId in self._checkedSnapshots:
+                        self._checkedSnapshots[r.rowId] = (new_rev, dict(r.record))
+                    restored += 1
+            if updates:
+                self.controller.forceApplyRows(updates)
+
+        self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
+        if self._activeConflicts:
+            self._clearConflicts()
+        self._refreshTelemetryChips()
+        self._notify(self._tr("msg_undo_ok", n=restored), "info")
+        return restored
+
+    # ------------------------------------------------------------------
+    # UI Fault-Injection Triggers
+    # ------------------------------------------------------------------
+    def _onUiFaultSlow(self):
+        self._source.injectSlowNextFetch(220)
+        self.controller.fetchCurrentPage(bypassCache=True)
+
+    def _onUiFaultError(self):
+        self._source.failNextFetch("Simulated 503 backend error")
+        self.controller.fetchCurrentPage(bypassCache=True)
+
+    def _onUiFaultSaveError(self):
+        self._source.failNextBatchSubmit("Simulated batch save error")
+        self.submitBatchEdit()
+
+    def _onUiFaultEmpty(self):
+        self.searchEdit.setText("__NO_MATCH_SENTINEL__")
+        self.applyFilters()
+
+    def _onUiFaultConflict(self):
+        checked = self.controller.model().crossPageCheckedIds()
+        if not checked:
+            self._notify(self._tr("msg_no_selection"), "warning")
+            return
+        rid = checked[0]
+        self._source.bumpRevision(rid, {"owner": "remote-bot", "notes": "edited remotely"})
+        self._notify(f"Remote bumped revision of row {rid}.", "warning")
+
+    def _onUiFaultDuplicate(self):
+        if not self._lastBatchKey:
+            self.submitBatchEdit()
+        else:
+            self.submitBatchEdit(idempotencyKey=self._lastBatchKey)
+
+    # ------------------------------------------------------------------
+    # Accessors & Lifecycle
+    # ------------------------------------------------------------------
+    def dataSource(self) -> Deterministic100kPagedDataSource:
+        return self._source
+
+    def isBatchInFlight(self) -> bool:
+        return self._batchInFlight
+
+    def dispose(self):
+        if self._disposed:
+            return
+        self._disposed = True
+        self._clearInfoBars()
+        try:
+            self.grid.view().removeEventFilter(self)
+            self.searchEdit.removeEventFilter(self)
+        except RuntimeError:
+            pass
+        self._source.dispose()
+        self.controller.dispose()
+
+    def _onDestroyed(self):
+        self.dispose()
+
+    def closeEvent(self, event):
+        self.dispose()
+        super().closeEvent(event)
+
+
+class FilterBatchEditWindow(QMainWindow):
+    """Standalone runnable window hosting FilterBatchEditPage."""
+
+    def __init__(
+        self,
+        *,
+        totalRows: int = 100_000,
+        pageSize: int = 100,
+        maxCachedPages: int = 3,
+        language: str = "zh_CN",
+        parent: Optional[QWidget] = None,
+    ):
+        super().__init__(parent)
+        self.setObjectName("m22FilterBatchEditWindow")
+        self.page = FilterBatchEditPage(
+            totalRows=totalRows,
+            pageSize=pageSize,
+            maxCachedPages=maxCachedPages,
+            language=language,
+            parent=self,
+        )
+        self.setCentralWidget(self.page)
+        self.resize(1260, 800)
+        self.page.languageChanged.connect(self._syncTitle)
+        self._syncTitle(language)
+
+    def _syncTitle(self, lang: str):
+        self.setWindowTitle(_I18N.get(lang, _I18N["zh_CN"])["window_title"])
+
+    def closeEvent(self, event):
+        self.page.dispose()
+        super().closeEvent(event)
+
+
+# ---------------------------------------------------------------------------
+# 100,000-Row Performance Measurement Helper
+# ---------------------------------------------------------------------------
+
+def measure_100k_performance(
+    page_size: int = 100,
+    max_cached_pages: int = 3,
+) -> Dict[str, Any]:
+    """Measure first-screen load, page-jump latency, and bounded cache footprint
+    across a 100,000-row simulated dataset.
+    """
+    app = QApplication.instance()
+    if app is None:
+        raise RuntimeError("QApplication must exist before calling measure_100k_performance()")
+
+    source = Deterministic100kPagedDataSource(totalRows=100_000)
+    page = FilterBatchEditPage(
+        source=source,
+        totalRows=100_000,
+        pageSize=page_size,
+        maxCachedPages=max_cached_pages,
+        autoFetch=False,
+    )
+    try:
+        t0 = time.perf_counter()
+        page.controller.fetchCurrentPage()
+        page._syncPager()
+        QApplication.processEvents()
+        first_screen_ms = (time.perf_counter() - t0) * 1000.0
+
+        jump_pages = [1, 2, 500, 1000, 1]
+        t1 = time.perf_counter()
+        for p in jump_pages:
+            page.goToPage(p)
+            sb = page.grid.view().verticalScrollBar()
+            if sb is not None:
+                sb.setValue(sb.maximum())
+                sb.setValue(0)
+            QApplication.processEvents()
+        scroll_and_jump_ms = (time.perf_counter() - t1) * 1000.0
+
+        peaks = page.controller.peakMetrics()
+        return {
+            "total_rows": source.totalRows,
+            "page_size": int(page_size),
+            "max_cached_pages": int(max_cached_pages),
+            "pages_visited": jump_pages,
+            "first_screen_ms": round(first_screen_ms, 3),
+            "scroll_and_jump_ms": round(scroll_and_jump_ms, 3),
+            "max_resident_pages": int(peaks["max_resident_pages"]),
+            "max_resident_rows": int(peaks["max_resident_rows"]),
+            "fetch_count": int(source.requestCount),
+        }
+    finally:
+        page.dispose()
+        page.close()
+        page.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        QApplication.processEvents()
+
+
+def main():
+    app = QApplication.instance() or QApplication(sys.argv)
+    win = FilterBatchEditWindow()
+    win.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
