@@ -3,10 +3,11 @@
 from typing import Optional, Union
 from uuid import uuid4
 
-from PySide6.QtCore import Property, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import Property, QEvent, QLocale, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
+    QFont,
     QIcon,
     QKeyEvent,
     QLinearGradient,
@@ -16,7 +17,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import QWidget
 
 from ...common.color import autoFallbackThemeColor
-from ...common.design_tokens import SemanticColor, designMetric, semanticColor
+from ...common.design_tokens import designMetric
 from ...common.font import getFont
 from ...common.icon import FluentIconBase, drawIcon
 from ...common.material_surface import (
@@ -26,26 +27,170 @@ from ...common.material_surface import (
     subscribe_material_surface,
 )
 from ...common.router import qrouter
-from ...common.style_sheet import isDarkTheme
+from .acrylic_label import _is_qt_valid
 from .tab_view import TabBar, TabCloseButtonDisplayMode, TabItem, TabWidget, checkIndex
+
+
+def _is_zh_locale(widget: Optional[QWidget] = None) -> bool:
+    cur = widget
+    while cur is not None and _is_qt_valid(cur):
+        try:
+            if cur.testAttribute(Qt.WidgetAttribute.WA_SetLocale):
+                return cur.locale().name().lower().startswith("zh")
+            if cur.isWindow():
+                break
+            cur = cur.parentWidget()
+        except Exception:
+            break
+    try:
+        return QLocale().name().lower().startswith("zh")
+    except Exception:
+        return False
+
+
+def _set_auto_accessible_name(widget: Optional[QWidget], name: str) -> None:
+    if widget is None or not _is_qt_valid(widget):
+        return
+    last_auto = widget.property("_m20AutoAccessibleName")
+    current = widget.accessibleName()
+    if current and current != last_auto:
+        return
+    if current != name:
+        widget.setAccessibleName(name)
+    widget.setProperty("_m20AutoAccessibleName", name)
+
+
+def _set_auto_accessible_description(widget: Optional[QWidget], desc: str) -> None:
+    if widget is None or not _is_qt_valid(widget):
+        return
+    last_auto = widget.property("_m20AutoAccessibleDesc")
+    current = widget.accessibleDescription()
+    if current and current != last_auto:
+        return
+    if current != desc:
+        widget.setAccessibleDescription(desc)
+    widget.setProperty("_m20AutoAccessibleDesc", desc)
+
+
+def _set_auto_tooltip(widget: Optional[QWidget], tip: str) -> None:
+    if widget is None or not _is_qt_valid(widget):
+        return
+    last_auto = widget.property("_m20AutoToolTip")
+    current = widget.toolTip()
+    if current and current != last_auto:
+        return
+    if current != tip:
+        widget.setToolTip(tip)
+    widget.setProperty("_m20AutoToolTip", tip)
+
+
+def _apply_auto_fixed_height(widget: QWidget, height: int) -> None:
+    if not _is_qt_valid(widget):
+        return
+    h = int(height)
+    last_auto = widget.property("_m20AutoHeight")
+    if last_auto is not None and (widget.minimumHeight() != last_auto or widget.maximumHeight() != last_auto):
+        return
+    if widget.minimumHeight() != h or widget.maximumHeight() != h:
+        widget.setFixedHeight(h)
+    widget.setProperty("_m20AutoHeight", h)
+
+
+def _apply_auto_fixed_size(widget: QWidget, size: int) -> None:
+    if not _is_qt_valid(widget):
+        return
+    s = int(size)
+    last_auto = widget.property("_m20AutoSize")
+    if last_auto is not None and (
+        widget.minimumWidth() != last_auto
+        or widget.maximumWidth() != last_auto
+        or widget.minimumHeight() != last_auto
+        or widget.maximumHeight() != last_auto
+    ):
+        return
+    if widget.width() != s or widget.height() != s or widget.minimumWidth() != s or widget.maximumWidth() != s:
+        widget.setFixedSize(s, s)
+    widget.setProperty("_m20AutoSize", s)
+
+
+def _round_tab_metrics(widget: Optional[QWidget]):
+    ctrl_h = int(designMetric("controlHeight", widget=widget, default=32))
+    bar_h = int(designMetric("tabBarHeight", widget=widget, default=max(36, ctrl_h + 16)))
+    item_h = int(designMetric("tabItemHeight", widget=widget, default=max(28, ctrl_h + 4)))
+    if item_h > bar_h - 4:
+        item_h = max(24, bar_h - 4)
+    font_px = int(
+        designMetric(
+            "tabFontSize",
+            widget=widget,
+            default=designMetric("inputFontSize", widget=widget, default=13),
+        )
+    )
+    close_sz = max(18, min(28, item_h - 14))
+    add_sz = max(24, min(38, bar_h - 18))
+    return bar_h, item_h, font_px, close_sz, add_sz
 
 
 class _RoundTabItem(TabItem):
     """Pill-styled rounded tab item with theme, disabled, and focus-ring states."""
 
     def _postInit(self):
+        self._settingAutoFont = False
+        self._hasExplicitFont = False
         super()._postInit()
+        # Reset after TabItem.__initWidget() calls setFont(self, 12) internally
+        self._hasExplicitFont = False
         self.borderRadius = 16
         self._isPillRadiusAuto = True
-        self.setFixedHeight(36)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setCursor(Qt.PointingHandCursor)
-        self.setFont(getFont(designMetric("tabFontSize", widget=self, default=12)))
-        self.closeButton.setFixedSize(22, 22)
         self.closeButton.setIconSize(QSize(10, 10))
         self.closeButton.setFocusPolicy(Qt.TabFocus)
         self.shadowEffect.setEnabled(False)
-        subscribe_material_surface(self, self.update)
+        self._applyDensityMetrics()
+        self._refreshCloseButtonA11y()
+        subscribe_material_surface(self, self._onMaterialOrTokenChanged)
+
+    def _onMaterialOrTokenChanged(self):
+        self._applyDensityMetrics()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        _bar_h, item_h, font_px, close_sz, _add_sz = _round_tab_metrics(self)
+        _apply_auto_fixed_height(self, item_h)
+        if not self._hasExplicitFont:
+            self._settingAutoFont = True
+            try:
+                self.setFont(getFont(font_px))
+            finally:
+                self._settingAutoFont = False
+        _apply_auto_fixed_size(self.closeButton, close_sz)
+        self.closeButton.move(
+            self.width() - 8 - self.closeButton.width(),
+            int((self.height() - self.closeButton.height()) / 2),
+        )
+
+    def _refreshCloseButtonA11y(self):
+        text = self.text().strip()
+        if _is_zh_locale(self):
+            label = f"关闭 {text}" if text else "关闭标签页"
+        else:
+            label = f"Close {text}" if text else "Close tab"
+        _set_auto_accessible_name(self.closeButton, label)
+        _set_auto_tooltip(self.closeButton, label)
+
+    def setFont(self, font: QFont):
+        if not getattr(self, "_settingAutoFont", False):
+            self._hasExplicitFont = True
+        super().setFont(font)
+
+    def sizeHint(self):
+        return QSize(self.maximumWidth(), self.height())
+
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._refreshCloseButtonA11y()
+        super().changeEvent(e)
 
     def _effectiveRadius(self) -> float:
         if self._isPillRadiusAuto:
@@ -110,13 +255,21 @@ class _RoundTabItem(TabItem):
         return None
 
     def _effectiveTextColor(self) -> QColor:
-        if not self.isEnabled():
-            return semanticColor(SemanticColor.TEXT_DISABLED, widget=self)
-        if self.textColor is not None and self.textColor.isValid():
+        if self.isEnabled() and self.textColor is not None and self.textColor.isValid():
             return self.textColor
-        if self.isSelected:
-            return semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
-        return semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
+        role = SurfaceRole.CARD if self.isSelected else SurfaceRole.NAV
+        spec = control_state_spec(
+            self,
+            role,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            selected=self.isSelected,
+            focused=self.hasFocus(),
+            disabled=not self.isEnabled(),
+        )
+        if not self.isEnabled():
+            return spec.foreground
+        return spec.foreground if self.isSelected else spec.secondaryForeground
 
     def paintEvent(self, e):
         painter = QPainter(self)
@@ -134,6 +287,7 @@ class _RoundTabItem(TabItem):
                 hovered=self.isHover,
                 pressed=self.isPressed,
                 selected=True,
+                focused=self.hasFocus(),
                 disabled=not enabled,
             )
             if self._hasCustomSelectedBg:
@@ -141,9 +295,18 @@ class _RoundTabItem(TabItem):
             else:
                 bg = spec.background
             accent = autoFallbackThemeColor(QColor(), QColor()) if not spec.accent.isValid() else spec.accent
-            border_color = accent if (spec.highContrast or self.hasFocus()) else spec.border
+            if not enabled:
+                border_color = spec.border
+            elif spec.highContrast and self.hasFocus():
+                border_color = spec.focusRing
+            elif spec.highContrast:
+                border_color = spec.border
+            elif self.hasFocus():
+                border_color = spec.focusRing
+            else:
+                border_color = spec.border
             painter.setBrush(bg)
-            painter.setPen(QPen(border_color, 1.5 if spec.highContrast else 1.0))
+            painter.setPen(QPen(border_color, spec.borderWidth if spec.highContrast else 1.0))
             painter.drawRoundedRect(rect, r, r)
 
             # subtle bottom pill accent bar for active tab clarity
@@ -164,28 +327,28 @@ class _RoundTabItem(TabItem):
                 SurfaceRole.NAV,
                 hovered=self.isHover,
                 pressed=self.isPressed,
+                focused=self.hasFocus(),
                 disabled=False,
             )
             painter.setBrush(spec.background)
             painter.setPen(QPen(spec.border, spec.borderWidth) if spec.highContrast else Qt.NoPen)
             painter.drawRoundedRect(rect, r, r)
         else:
-            # subtle translucent capsule track border in high-contrast or dark hoverable state
-            if not enabled:
-                painter.setOpacity(0.5)
             spec = control_state_spec(self, SurfaceRole.NAV, disabled=not enabled)
+            if not enabled and not spec.highContrast:
+                painter.setOpacity(0.5)
             painter.setBrush(Qt.NoBrush)
             if spec.highContrast:
-                painter.setPen(QPen(spec.border, 1.0))
+                painter.setPen(QPen(spec.border, spec.borderWidth))
                 painter.drawRoundedRect(rect, r, r)
 
         # draw icon
         has_icon = not self._icon.isNull() if isinstance(self._icon, QIcon) else bool(self._icon)
         if has_icon:
-            if not self.isSelected and enabled:
-                painter.setOpacity(0.75 if isDarkTheme() else 0.68)
-            elif not enabled:
+            if not enabled and not spec.highContrast:
                 painter.setOpacity(0.45)
+            elif not self.isSelected and enabled and not spec.highContrast:
+                painter.setOpacity(0.75 if spec.dark else 0.68)
             drawIcon(self._icon, painter, QRectF(12, (self.height() - 16) / 2.0, 16, 16))
             painter.setOpacity(1.0)
 
@@ -199,7 +362,7 @@ class _RoundTabItem(TabItem):
 
     def _drawRoundText(self, painter: QPainter, has_icon: bool):
         left = 34 if has_icon else 14
-        right_pad = 34 if self.closeButton.isVisible() else 14
+        right_pad = (self.closeButton.width() + 12) if self.closeButton.isVisible() else 14
         text_rect = QRectF(left, 0, max(0, self.width() - left - right_pad), self.height())
         color = self._effectiveTextColor()
         painter.setFont(self.font())
@@ -228,17 +391,90 @@ class RoundTabBar(TabBar):
         self._autoCloseOnRequest = False
         self._isTabShadowEnabled = False
 
-        self.setFixedHeight(48)
-        self.itemLayout.setContentsMargins(6, 6, 6, 6)
         self.itemLayout.setSpacing(self._tabSpacing)
         self.hBoxLayout.setContentsMargins(0, 0, 4, 0)
         self.setTabMinimumWidth(72)
         self.setTabMaximumWidth(220)
-        self.addButton.setFixedSize(30, 30)
         self.addButton.setIconSize(QSize(12, 12))
-        self.addButton.setToolTip(self.tr("Add tab"))
-        self.setAccessibleName("圆角标签栏")
-        subscribe_material_surface(self, self.update)
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self._applyDensityMetrics()
+        self._refreshAccessibleTexts()
+        subscribe_material_surface(self, self._onMaterialOrTokenChanged)
+
+    def _onMaterialOrTokenChanged(self):
+        self._applyDensityMetrics()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        bar_h, item_h, _font_px, _close_sz, add_sz = _round_tab_metrics(self)
+        _apply_auto_fixed_height(self, bar_h)
+        v_pad = max(2, (bar_h - item_h) // 2)
+        self.itemLayout.setContentsMargins(6, v_pad, 6, v_pad)
+        _apply_auto_fixed_size(self.addButton, add_sz)
+        for item in self.items:
+            if isinstance(item, _RoundTabItem):
+                item._applyDensityMetrics()
+        self.itemLayout.invalidate()
+        self.hBoxLayout.invalidate()
+
+    def _refreshAccessibleTexts(self):
+        if _is_zh_locale(self):
+            _set_auto_accessible_name(self, "圆角标签栏")
+            _set_auto_accessible_description(
+                self, "使用左右方向键、Home/End 切换标签页，Enter/Space 激活，Ctrl+W 关闭当前标签页"
+            )
+            add_label = "新建标签页"
+        else:
+            _set_auto_accessible_name(self, "Round tab bar")
+            _set_auto_accessible_description(
+                self, "Use Left/Right, Home/End to navigate tabs, Enter/Space to activate, Ctrl+W to close"
+            )
+            add_label = "Add tab"
+        _set_auto_accessible_name(self.addButton, add_label)
+        _set_auto_tooltip(self.addButton, add_label)
+        for item in self.items:
+            if isinstance(item, _RoundTabItem):
+                item._refreshCloseButtonA11y()
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(min(120, max(self.minimumWidth(), 80)), self.height())
+
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._refreshAccessibleTexts()
+        super().changeEvent(e)
+
+    def keyPressEvent(self, e: QKeyEvent):
+        if not self.isEnabled():
+            e.ignore()
+            return
+        key = e.key()
+        enabled_items = [it for it in self.items if it.isEnabled() and not it.isHidden()]
+        if enabled_items and key in (
+            Qt.Key_Left,
+            Qt.Key_Right,
+            Qt.Key_Home,
+            Qt.Key_End,
+            Qt.Key_Return,
+            Qt.Key_Enter,
+            Qt.Key_Space,
+        ):
+            cur = self.items[self._currentIndex] if 0 <= self._currentIndex < len(self.items) else None
+            if cur is None or cur not in enabled_items:
+                cur = enabled_items[0]
+            if key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Home, Qt.Key_End):
+                self._handleKeyboardMove(cur, key)
+            else:
+                cur.setFocus(Qt.OtherFocusReason)
+                self._activateItem(cur)
+            e.accept()
+            return
+        if key == Qt.Key_W and (e.modifiers() & Qt.ControlModifier):
+            if self.tabsClosable() and 0 <= self._currentIndex < len(self.items):
+                self.tabCloseRequested.emit(self._currentIndex)
+                e.accept()
+                return
+        super().keyPressEvent(e)
 
     def tabBorderRadius(self) -> int:
         """Return corner radius in logical pixels for rounded tab items."""
@@ -296,7 +532,8 @@ class RoundTabBar(TabBar):
 
         item = _RoundTabItem(text, self.view, icon)
         item.setRouteKey(routeKey)
-        item.setAccessibleName(text)
+        _set_auto_accessible_name(item, text)
+        item._refreshCloseButtonA11y()
         if self._tabRadius != 16:
             item.setBorderRadius(self._tabRadius)
 
@@ -448,7 +685,9 @@ class RoundTabBar(TabBar):
         """Set tab text and keep accessible name synchronized."""
         item = self.tabItem(index)
         item.setText(text)
-        item.setAccessibleName(text)
+        _set_auto_accessible_name(item, text)
+        if isinstance(item, _RoundTabItem):
+            item._refreshCloseButtonA11y()
 
     def clear(self):
         """Remove all tabs and emit currentChanged(-1) once if non-empty."""
@@ -489,7 +728,7 @@ class RoundTabBar(TabBar):
         painter.setRenderHint(QPainter.Antialiasing)
         spec = control_state_spec(self, SurfaceRole.NAV, disabled=not self.isEnabled())
         bg = spec.background
-        if bg.alpha() > 0:
+        if bg.alpha() > 0 or spec.highContrast:
             painter.setPen(QPen(spec.border, spec.borderWidth) if spec.highContrast else Qt.NoPen)
             painter.setBrush(bg)
             painter.drawRoundedRect(
@@ -521,7 +760,24 @@ class RoundTabWidget(TabWidget):
         self._autoClose = bool(autoClose)
         self.setTabBar(RoundTabBar(self))
         self.vBoxLayout.setSpacing(6)
-        self.setAccessibleName("圆角标签页")
+        self._refreshAccessibleTexts()
+
+    def _refreshAccessibleTexts(self):
+        if _is_zh_locale(self):
+            _set_auto_accessible_name(self, "圆角标签页")
+            _set_auto_accessible_description(self, "包含标签栏与对应内容页面的选项卡容器")
+        else:
+            _set_auto_accessible_name(self, "Round tab widget")
+            _set_auto_accessible_description(
+                self, "Tabbed container pairing the tab bar with stacked content pages"
+            )
+        if isinstance(self.tabBar, RoundTabBar):
+            self.tabBar._refreshAccessibleTexts()
+
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._refreshAccessibleTexts()
+        super().changeEvent(e)
 
     def isAutoCloseEnabled(self) -> bool:
         """Return whether tabCloseRequested automatically removes the tab and page."""
