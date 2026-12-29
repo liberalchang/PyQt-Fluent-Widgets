@@ -375,7 +375,11 @@ def _aggregate(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
         "first_blur_ms": _summarize([s["metrics_ms"]["first_blur"] for s in samples]),
         "repeat_blur_ms": _summarize([s["metrics_ms"]["repeat_blur"] for s in samples]),
         "close_cleanup_ms": _summarize([s["metrics_ms"]["close_cleanup"] for s in samples]),
-        "loaded_after_base_import": samples[0]["loaded_after_base_import"] if samples else {},
+        # A later worker loading an optional dependency must also fail the gate.
+        "loaded_after_base_import": {
+            module: any(s["loaded_after_base_import"][module] for s in samples)
+            for module in (samples[0]["loaded_after_base_import"] if samples else ())
+        },
     }
 
 
@@ -449,6 +453,8 @@ def _print_summary(report: Dict[str, Any]) -> None:
     rows = [
         ("base_import_ms", "基础导入 (ms)"),
         ("ws_after_import_mib", "导入后工作集 (MiB)"),
+        ("first_button_ms", "首次按钮创建与绘制 (ms)"),
+        ("gallery_import_ms", "Gallery 导入 (ms)"),
         ("gallery_construct_ms", "Gallery 构造 (ms)"),
         ("gallery_first_show_ms", "Gallery 首显 (ms)"),
         ("theme_switch_ms", "深浅切换 (ms)"),

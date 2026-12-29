@@ -8,6 +8,7 @@ on:
       - "qfluentwidgets/**"
       - "examples/liber_gallery/**"
       - "scripts/verify_m18_stability.py"
+      - "scripts/benchmark_*.py"
       - "tests/**"
       - "scripts/check_resources.py"
       - "scripts/build_and_verify_wheel.py"
@@ -21,6 +22,7 @@ on:
       - "qfluentwidgets/**"
       - "examples/liber_gallery/**"
       - "scripts/verify_m18_stability.py"
+      - "scripts/benchmark_*.py"
       - "tests/**"
       - "scripts/check_resources.py"
       - "scripts/build_and_verify_wheel.py"
@@ -78,7 +80,7 @@ jobs:
         if: runner.os == 'Windows'
         run: python -B scripts/verify_m18_stability.py --rounds 1
 
-      - name: Run M1-M18 milestone tests serially in isolated processes
+      - name: Run M1-M19 milestone tests serially in isolated processes
         shell: python
         run: |
           import os, re, subprocess, sys
@@ -92,7 +94,7 @@ jobs:
               m = pattern.match(p.name)
               if m:
                   milestone = int(m.group(1))
-                  if 1 <= milestone <= 18:
+                  if 1 <= milestone <= 19:
                       files.append((milestone, p.name))
 
           files.sort()
