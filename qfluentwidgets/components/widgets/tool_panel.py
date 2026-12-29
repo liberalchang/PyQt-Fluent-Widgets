@@ -762,6 +762,6 @@ class ToolPanel(QFrame):
 class VerticalToolPanel(ToolPanel):
     """ Vertical tool panel """
     
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setOrientation(Qt.Vertical)

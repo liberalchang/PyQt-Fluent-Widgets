@@ -1,7 +1,8 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QFrame, QVBoxLayout, QHBoxLayout, QPushButton
+from PySide6.QtWidgets import QFrame, QVBoxLayout, QHBoxLayout, QPushButton, QWidget
 
 from ...common.style_sheet import FluentStyleSheet
 from ..widgets.button import PrimaryPushButton
@@ -12,7 +13,7 @@ from .mask_dialog_base import MaskDialogBase
 class MessageBoxBase(MaskDialogBase):
     """ Message box base """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.buttonGroup = QFrame(self.widget)
         self.yesButton = PrimaryPushButton(self.tr('OK'), self.buttonGroup)

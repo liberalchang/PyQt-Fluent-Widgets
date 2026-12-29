@@ -290,7 +290,7 @@ class LayerManager:
     管理所有图层的顶层管理器，提供完整的CRUD操作。
     """
     
-    def __init__(self):
+    def __init__(self) -> None:
         """初始化图层管理器"""
         self.layers: Dict[str, Layer] = {}      # layer_id -> Layer
         self._order: List[str] = []             # 图层顺序（ID列表，顺序影响绘制）

@@ -1,5 +1,6 @@
 # coding:utf-8
 """Menu animation registry and animation managers (M12.3)."""
+from typing import Any
 from PySide6.QtCore import QEasingCurve, QEvent, QObject, QParallelAnimationGroup, QPoint, QPropertyAnimation, Qt
 from PySide6.QtGui import QHoverEvent, QRegion
 from PySide6.QtWidgets import QApplication
@@ -14,7 +15,7 @@ class MenuAnimationManager(QObject):
 
     managers = {}
 
-    def __init__(self, menu):
+    def __init__(self, menu: Any) -> None:
         super().__init__()
         self.menu = menu
         self.ani = QPropertyAnimation(menu, b'pos', menu)
@@ -144,7 +145,7 @@ class PullUpMenuAnimationManager(MenuAnimationManager):
 class FadeInDropDownMenuAnimationManager(MenuAnimationManager):
     """ Fade in drop down menu animation manager """
 
-    def __init__(self, menu):
+    def __init__(self, menu: Any) -> None:
         super().__init__(menu)
         self.opacityAni = QPropertyAnimation(menu, b'windowOpacity', self)
         self.aniGroup = QParallelAnimationGroup(self)
@@ -180,7 +181,7 @@ class FadeInDropDownMenuAnimationManager(MenuAnimationManager):
 class FadeInPullUpMenuAnimationManager(MenuAnimationManager):
     """ Fade in pull up menu animation manager """
 
-    def __init__(self, menu):
+    def __init__(self, menu: Any) -> None:
         super().__init__(menu)
         self.opacityAni = QPropertyAnimation(menu, b'windowOpacity', self)
         self.aniGroup = QParallelAnimationGroup(self)

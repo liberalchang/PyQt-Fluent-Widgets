@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import List, Optional, Union
 
 from PySide6.QtCore import Qt, Signal, QSize
 from PySide6.QtGui import QColor, QPainter, QIcon, QPixmap
@@ -81,7 +81,7 @@ class ColorPalette(FlyoutViewBase):
     colorSelected = Signal(QColor)
     customColorsChanged = Signal(list)
 
-    def __init__(self, customColors=None, parent=None):
+    def __init__(self, customColors: Optional[List[QColor]] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.targetWindow = parent
         self.vBoxLayout = QVBoxLayout(self)
@@ -275,7 +275,7 @@ class DropDownColorPalette(TransparentToolButton):
 
     colorSelected = Signal(QColor)
 
-    def __init__(self, icon: Union[str, QIcon, FIF], parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setIcon(icon)
         self.clicked.connect(self.showFlyout)

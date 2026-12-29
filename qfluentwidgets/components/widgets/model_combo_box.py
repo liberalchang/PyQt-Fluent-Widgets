@@ -1,14 +1,14 @@
 # coding:utf-8
 import sys
 import weakref
-from typing import Union, Iterable
+from typing import Any, Iterable, Optional, Union
 
 from PySide6.QtCore import (
     Qt, Signal, QRectF, QPoint, QEvent,
     QModelIndex, QPersistentModelIndex, QAbstractItemModel,
 )
 from PySide6.QtGui import QPainter, QCursor, QIcon, QStandardItemModel, QStandardItem, QAction
-from PySide6.QtWidgets import QPushButton, QApplication
+from PySide6.QtWidgets import QPushButton, QApplication, QWidget
 
 from .acrylic_label import _is_qt_valid
 from .menu import MenuAnimationType
@@ -75,7 +75,7 @@ class ModelComboBoxBase:
             except (RuntimeError, TypeError):
                 pass
 
-    def setModel(self, model: QAbstractItemModel):
+    def setModel(self, model: Optional[QAbstractItemModel]) -> None:
         if model is self._model:
             return
 
@@ -416,10 +416,10 @@ class ModelComboBoxBase:
         if removed:
             self._handleRowsRemoved(index, index, old_index, old_text)
 
-    def currentIndex(self):
+    def currentIndex(self) -> int:
         return self._currentIndex
 
-    def setCurrentIndex(self, index: int):
+    def setCurrentIndex(self, index: int) -> None:
         """ set current index
 
         Parameters
@@ -442,13 +442,13 @@ class ModelComboBoxBase:
         super().setText(text)
         self.adjustSize()
 
-    def currentText(self):
+    def currentText(self) -> str:
         return self.itemText(self.currentIndex())
 
-    def currentData(self):
+    def currentData(self) -> Any:
         return self.itemData(self.currentIndex())
 
-    def setCurrentText(self, text):
+    def setCurrentText(self, text: str) -> None:
         """ set the current text displayed in combo box,
         text should be in the item list
 
@@ -521,7 +521,7 @@ class ModelComboBoxBase:
     def _isValidIndex(self, index: int):
         return 0 <= index < self.count()
 
-    def findData(self, data, role=Qt.ItemDataRole.UserRole, flags=Qt.MatchFlag.MatchExactly) -> int:
+    def findData(self, data: Any, role: Qt.ItemDataRole = Qt.ItemDataRole.UserRole, flags: Qt.MatchFlag = Qt.MatchFlag.MatchExactly) -> int:
         """ Returns the index of the item containing the given data for the given role; otherwise returns -1. """
         if self.count() == 0:
             return -1
@@ -532,11 +532,11 @@ class ModelComboBoxBase:
 
         return -1
 
-    def findText(self, text: str, flags=Qt.MatchFlag.MatchExactly):
+    def findText(self, text: str, flags: Qt.MatchFlag = Qt.MatchFlag.MatchExactly) -> int:
         """ Returns the index of the item containing the given text; otherwise returns -1. """
         return self.findData(text, Qt.ItemDataRole.EditRole, flags)
 
-    def clear(self):
+    def clear(self) -> None:
         """ Clears the combobox, removing all items. """
         self._closeComboMenu()
         old_index = self._currentIndex
@@ -558,7 +558,7 @@ class ModelComboBoxBase:
 
         self._applySelection(-1, old_index=old_index, old_text=old_text, emit_signals=False)
 
-    def count(self):
+    def count(self) -> int:
         """ Returns the number of items in the combobox """
         if self._model is None or not _is_qt_valid(self._model):
             return 0
@@ -694,7 +694,7 @@ class ModelComboBox(QPushButton, ModelComboBoxBase):
     activated = Signal(int)
     textActivated = Signal(str)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._isIconVisible = True
         self.arrowAni = TranslateYAnimation(self)
@@ -744,13 +744,13 @@ class ModelComboBox(QPushButton, ModelComboBoxBase):
             self._updateTextState(True)
             self.setText(text)
 
-    def setCurrentIndex(self, index: int):
+    def setCurrentIndex(self, index: int) -> None:
         if index < 0 and self._currentIndex == -1:
             self._applyEmptyDisplay()
             return
         super().setCurrentIndex(index)
 
-    def clear(self):
+    def clear(self) -> None:
         super().clear()
         self._applyEmptyDisplay()
 
@@ -795,7 +795,7 @@ class EditableModelComboBox(LineEdit, ModelComboBoxBase):
     activated = Signal(int)
     textActivated = Signal(str)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._syncingText = False
         self.dropButton = LineEditButton(FIF.ARROW_DOWN, self)
@@ -823,7 +823,7 @@ class EditableModelComboBox(LineEdit, ModelComboBoxBase):
         if index >= 0:
             self.setCurrentIndex(index)
 
-    def currentText(self):
+    def currentText(self) -> str:
         return self.text()
 
     def _applyDisplayText(self, text: str):
@@ -837,13 +837,13 @@ class EditableModelComboBox(LineEdit, ModelComboBoxBase):
         self._applyDisplayText("")
         LineEdit.setPlaceholderText(self, self._placeholderText)
 
-    def setCurrentIndex(self, index: int):
+    def setCurrentIndex(self, index: int) -> None:
         if index < 0 and self._currentIndex == -1:
             self._applyEmptyDisplay()
             return
         ModelComboBoxBase.setCurrentIndex(self, index)
 
-    def clear(self):
+    def clear(self) -> None:
         ModelComboBoxBase.clear(self)
 
     def setPlaceholderText(self, text: str):

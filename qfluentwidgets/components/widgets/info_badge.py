@@ -1,6 +1,6 @@
 # coding:utf-8
 from enum import Enum
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import Qt, QEvent, QRectF, QPoint, QObject, QSize
 from PySide6.QtGui import QPainter, QColor, QIcon
@@ -44,7 +44,7 @@ class InfoBadge(QLabel):
     """
 
     @singledispatchmethod
-    def __init__(self, parent: QWidget = None, level=InfoLevel.ATTENTION):
+    def __init__(self, parent: Optional[QWidget] = None, level: InfoLevel = InfoLevel.ATTENTION) -> None:
         super().__init__(parent=parent)
         self.level = InfoLevel.INFOAMTION
         self.lightBackgroundColor = None
@@ -194,7 +194,7 @@ class InfoBadge(QLabel):
 class DotInfoBadge(InfoBadge):
     """ Dot info badge """
 
-    def __init__(self, parent=None, level=InfoLevel.ATTENTION):
+    def __init__(self, parent: Optional[QWidget] = None, level: InfoLevel = InfoLevel.ATTENTION) -> None:
         super().__init__(parent, level)
         self.setFixedSize(4, 4)
 
@@ -264,7 +264,7 @@ class IconInfoBadge(InfoBadge):
     """
 
     @singledispatchmethod
-    def __init__(self, parent: QWidget = None, level=InfoLevel.ATTENTION):
+    def __init__(self, parent: Optional[QWidget] = None, level: InfoLevel = InfoLevel.ATTENTION) -> None:
         super().__init__(parent=parent, level=level)
         self._icon = QIcon()
         self._iconSize = QSize(8, 8)

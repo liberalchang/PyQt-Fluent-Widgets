@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union, List
+from typing import List, Optional, Union
 
 from PySide6.QtCore import Qt, Signal, QPoint
 from PySide6.QtGui import QIcon
@@ -25,7 +25,7 @@ class MenuBarItem(QPushButton):
     
     clicked = Signal()  # 点击信号
     
-    def __init__(self, text: str, menu: RoundMenu = None, parent=None):
+    def __init__(self, text: str, menu: Optional[RoundMenu] = None, parent: Optional[QWidget] = None) -> None:
         """初始化菜单项按钮
         
         Parameters
@@ -137,7 +137,7 @@ class MenuBar(QWidget):
     >>> viewMenu.addAction(QAction("Status Bar", viewMenu))
     """
     
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         """初始化菜单栏
         
         Parameters

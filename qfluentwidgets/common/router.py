@@ -1,5 +1,5 @@
 # coding:utf-8
-# from typing import Dict, List
+from typing import Dict, List, Optional
 from itertools import groupby
 
 from PySide6.QtCore import QObject, Signal
@@ -41,14 +41,14 @@ class StackedHistory:
         self.history.append(routeKey)
         return True
 
-    def pop(self):
+    def pop(self) -> None:
         if self.isEmpty():
             return
 
         self.history.pop()
         self.goToTop()
 
-    def remove(self, routeKey: str):
+    def remove(self, routeKey: str) -> None:
         if routeKey not in self.history:
             return
 
@@ -74,19 +74,19 @@ class Router(QObject):
 
     emptyChanged = Signal(bool)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QObject] = None) -> None:
         super().__init__(parent=parent)
         self.history = []   # type: List[RouteItem]
         self.stackHistories = {}  # type: Dict[QStackedWidget, StackedHistory]
 
-    def setDefaultRouteKey(self, stacked: QStackedWidget, routeKey: str):
+    def setDefaultRouteKey(self, stacked: QStackedWidget, routeKey: str) -> None:
         """ set the default route key of stacked widget """
         if stacked not in self.stackHistories:
             self.stackHistories[stacked] = StackedHistory(stacked)
 
         self.stackHistories[stacked].setDefaultRouteKey(routeKey)
 
-    def push(self, stacked: QStackedWidget, routeKey: str):
+    def push(self, stacked: QStackedWidget, routeKey: str) -> None:
         """ push history
 
         Parameters
@@ -109,7 +109,7 @@ class Router(QObject):
 
         self.emptyChanged.emit(not bool(self.history))
 
-    def pop(self):
+    def pop(self) -> None:
         """ pop history """
         if not self.history:
             return
@@ -118,7 +118,7 @@ class Router(QObject):
         self.emptyChanged.emit(not bool(self.history))
         self.stackHistories[item.stacked].pop()
 
-    def remove(self, routeKey: str):
+    def remove(self, routeKey: str) -> None:
         """ remove history """
         self.history = [i for i in self.history if i.routeKey != routeKey]
         self.history = [list(g)[0] for k, g in groupby(self.history, lambda i: i.routeKey)]

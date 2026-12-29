@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import List, Union
+from typing import List, Optional, Union
 
 from PySide6.QtCore import Qt, Signal, QSize, QRectF
 from PySide6.QtGui import QColor, QPainter, QBrush, QPen, QMouseEvent, QAction, QIcon
@@ -14,7 +14,7 @@ class CircleColorItem(QAbstractButton):
 
     removeRequested = Signal()
 
-    def __init__(self, color: QColor, parent=None):
+    def __init__(self, color: QColor, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setFixedSize(30, 30)
         self.setCheckable(True)
@@ -73,7 +73,7 @@ class CircleColorPicker(QWidget):
     colorAdded = Signal(QColor)
     colorsChanged = Signal(list)
 
-    def __init__(self, colors: List[Union[QColor, str]] = None, parent=None):
+    def __init__(self, colors: Optional[List[Union[QColor, str]]] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.hBoxLayout = QHBoxLayout(self)
         self.buttonGroup = QButtonGroup(self)

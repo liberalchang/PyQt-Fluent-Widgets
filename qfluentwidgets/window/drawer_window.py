@@ -2,6 +2,7 @@
 import weakref
 
 from PySide6.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QEvent, QAbstractAnimation
+from typing import Optional
 from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QApplication
 
 from ..common.config import Theme, qconfig
@@ -457,7 +458,7 @@ class DrawerWindow(QWidget):
     包含左、右、顶、底四个方向的抽屉容器
     """
     
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WA_StyledBackground, True)
         

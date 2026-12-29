@@ -88,6 +88,9 @@ from qfluentwidgets.components.data_workspace import (
     MutationRequest,
     MutationResult,
     PagedDataSourceController,
+    RequestEpochGuard,
+    RequestToken,
+    SubmissionLock,
     default_file_filter_schema,
     evaluate_filter,
     validate_filter,
@@ -118,6 +121,7 @@ _OWNERS = ("liber", "lidar-team", "qa", "vision", "system", "docs")
 _BASE_TIME = datetime(2026, 12, 23, 18, 0)
 _DEFAULT_SEARCH_FIELDS = ("name", "type_label", "owner", "status", "notes")
 _SCAN_CHUNK_SIZE = 1024
+_BATCH_INFLIGHT_KEY = "__filter_batch_inflight__"
 
 MAX_SYNTHETIC_SIZE_KB = 4600
 
@@ -1413,12 +1417,19 @@ class WorkflowPagedController(PagedDataSourceController):
 
     staleResponseIgnored = Signal(int)  # total ignored count
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, epochGuard: Optional[RequestEpochGuard] = None, **kwargs):
+        self._epochGuard = epochGuard if epochGuard is not None else RequestEpochGuard()
+        self._requestTokens: Dict[int, RequestToken] = {}
+        self._activeQueryToken: Optional[RequestToken] = None
+        self._startingFetch = False
         super().__init__(*args, **kwargs)
         self.maxResidentPages = 0
         self.maxResidentRows = 0
         self.requestEpoch = 0
         self.pageLoaded.connect(self._updatePeakStats)
+
+    def epochGuard(self) -> RequestEpochGuard:
+        return self._epochGuard
 
     def _updatePeakStats(self, *_args):
         stats = self._model.pageCacheStats()
@@ -1431,15 +1442,67 @@ class WorkflowPagedController(PagedDataSourceController):
         if resident_rows > self.maxResidentRows:
             self.maxResidentRows = resident_rows
 
+    def _cancelActive(self):
+        if not self._startingFetch:
+            active_req = self._activeRequestId
+            if active_req is not None:
+                self._requestTokens.pop(active_req, None)
+            if self._activeQueryToken is not None:
+                self._epochGuard.cancel("query")
+                self._activeQueryToken = None
+        super()._cancelActive()
+
+    def cancelActiveQuery(self) -> bool:
+        """Cancel any active query request and invalidate its RequestEpochGuard token."""
+        had_active = self._activeRequestId is not None or self._activeQueryToken is not None
+        self._cancelActive()
+        return had_active
+
     def _handleResponse(self, response: DataSourceResponse, expectedSourceId: str):
+        token = self._requestTokens.pop(response.requestId, None)
+        if token is not None:
+            if not self._epochGuard.accept(token):
+                self.ignoredResponseCount += 1
+                if isQtValid(self) and not self._disposed:
+                    self.staleResponseIgnored.emit(self.ignoredResponseCount)
+                return
+            if self._activeQueryToken == token:
+                self._epochGuard.release(token)
+                self._activeQueryToken = None
+        elif self._activeRequestId is None or response.requestId != self._activeRequestId:
+            self._epochGuard.accept(None)
+            self.ignoredResponseCount += 1
+            if isQtValid(self) and not self._disposed:
+                self.staleResponseIgnored.emit(self.ignoredResponseCount)
+            return
+
         before_ignored = self.ignoredResponseCount
         super()._handleResponse(response, expectedSourceId)
         if self.ignoredResponseCount > before_ignored and isQtValid(self) and not self._disposed:
             self.staleResponseIgnored.emit(self.ignoredResponseCount)
 
     def fetchCurrentPage(self, *, cursor: Optional[str] = None, bypassCache: bool = False):
-        self.requestEpoch += 1
-        super().fetchCurrentPage(cursor=cursor, bypassCache=bypassCache)
+        if self._disposed:
+            return
+        self._cancelActive()
+        req_id_for_token = self._nextRequestId
+        token = self._epochGuard.begin("query")
+        self._activeQueryToken = token
+        self.requestEpoch = token.epoch
+        self._requestTokens[req_id_for_token] = token
+        self._startingFetch = True
+        try:
+            super().fetchCurrentPage(cursor=cursor, bypassCache=bypassCache)
+        finally:
+            self._startingFetch = False
+        # Cache hit or synchronous fetch error left no active request pending.
+        if self._nextRequestId == req_id_for_token or (
+            self._activeRequestId is None and self._activeQueryToken == token
+        ):
+            self._requestTokens.pop(req_id_for_token, None)
+            if self._activeQueryToken == token:
+                self._epochGuard.release(token)
+                self._activeQueryToken = None
 
     def goToPage(self, page_number: int) -> bool:
         """Jump directly to a 1-based page number while keeping cross-page checks."""
@@ -1515,6 +1578,11 @@ class FilterBatchEditPage(QWidget):
         self._pageSize = max(1, int(pageSize))
         self._maxCachedPages = max(1, int(maxCachedPages))
         self._disposed = False
+        self._epochGuard = RequestEpochGuard()
+        self._submissionLock = SubmissionLock()
+        self._activeBatchToken: Optional[RequestToken] = None
+        self._activeBatchScope: Optional[str] = None
+        self._activeBatchLockKey: Optional[str] = None
         self._batchInFlight = False
         self._lastFailedAction: Optional[str] = None  # "query" | "batch"
         self._lastBatchKey: Optional[str] = None
@@ -1751,6 +1819,7 @@ class FilterBatchEditPage(QWidget):
             maxCachedPages=self._maxCachedPages,
             checkable=True,
             editable=True,
+            epochGuard=self._epochGuard,
             parent=self,
         )
 
@@ -2559,6 +2628,55 @@ class FilterBatchEditPage(QWidget):
     # ------------------------------------------------------------------
     # Batch Edit Form & Submission
     # ------------------------------------------------------------------
+    def epochGuard(self) -> RequestEpochGuard:
+        return self._epochGuard
+
+    def submissionLock(self) -> SubmissionLock:
+        return self._submissionLock
+
+    def _tryAcquireBatch(self, key: str) -> Optional[str]:
+        """Acquire both the in-flight batch slot and ``key`` via SubmissionLock.
+
+        Returns None on success, ``"in_flight"`` when another submission is active,
+        or ``"duplicate"`` when ``key`` has already been committed.
+        """
+        if not self._submissionLock.acquire(_BATCH_INFLIGHT_KEY):
+            return "in_flight"
+        if not self._submissionLock.acquire(key):
+            self._submissionLock.complete(_BATCH_INFLIGHT_KEY, succeeded=False)
+            if self._submissionLock.isCommitted(key):
+                return "duplicate"
+            return "in_flight"
+        return None
+
+    def _releaseBatch(self, key: str, *, succeeded: bool) -> None:
+        self._submissionLock.complete(key, succeeded=succeeded)
+        self._submissionLock.complete(_BATCH_INFLIGHT_KEY, succeeded=False)
+
+    def _clearActiveBatchTracking(self, token: Optional[RequestToken] = None) -> None:
+        if token is None or self._activeBatchToken == token:
+            self._activeBatchToken = None
+            self._activeBatchScope = None
+            self._activeBatchLockKey = None
+            self._batchInFlight = False
+
+    def cancelActiveBatch(self) -> bool:
+        """Cancel an in-flight batch or undo submission and release its SubmissionLock."""
+        token = self._activeBatchToken
+        scope = self._activeBatchScope
+        key = self._activeBatchLockKey
+        had_active = token is not None or self._submissionLock.isInFlight(_BATCH_INFLIGHT_KEY)
+        if scope is not None:
+            self._epochGuard.cancel(scope)
+        else:
+            self._epochGuard.cancel("batch")
+            self._epochGuard.cancel("undo")
+        if key is not None:
+            self._submissionLock.complete(key, succeeded=False)
+        self._submissionLock.complete(_BATCH_INFLIGHT_KEY, succeeded=False)
+        self._clearActiveBatchTracking(None)
+        return had_active
+
     def _onBatchDraftChanged(self, _values: Dict[str, Any]):
         # New user edit generates a fresh idempotency key for the next submit
         self._activeIdempotencyKey = None
@@ -2589,7 +2707,8 @@ class FilterBatchEditPage(QWidget):
         idempotencyKey: Optional[str] = None,
         changesOverride: Optional[Mapping[str, Any]] = None,
     ) -> BatchEditWorkflowResult:
-        if self._batchInFlight:
+        if self._batchInFlight or self._submissionLock.isInFlight(_BATCH_INFLIGHT_KEY):
+            self._submissionLock.acquire(_BATCH_INFLIGHT_KEY)
             self._source.duplicateRejectedCount += 1
             msg = self._tr("msg_dup_blocked")
             self._notify(msg, "warning")
@@ -2618,6 +2737,20 @@ class FilterBatchEditPage(QWidget):
             return res
 
         key = idempotencyKey if idempotencyKey is not None else (self._activeIdempotencyKey or uuid.uuid4().hex)
+        lock_err = self._tryAcquireBatch(key)
+        if lock_err is not None:
+            self._source.duplicateRejectedCount += 1
+            msg = self._tr("msg_dup_blocked")
+            self._notify(msg, "warning")
+            self._refreshTelemetryChips()
+            res = BatchEditWorkflowResult(
+                idempotencyKey=key,
+                deduplicated=(lock_err == "duplicate"),
+                inFlightBlocked=(lock_err == "in_flight"),
+            )
+            self.batchEditCompleted.emit(res)
+            return res
+
         self._activeIdempotencyKey = key
         self._lastBatchKey = key
 
@@ -2643,15 +2776,31 @@ class FilterBatchEditPage(QWidget):
 
         self._lastBatchRequests = list(requests)
         self._lastBatchSnapshots = dict(before_snaps)
+        token = self._epochGuard.begin("batch")
+        self._activeBatchToken = token
+        self._activeBatchScope = "batch"
+        self._activeBatchLockKey = key
         self._batchInFlight = True
         captured: List[BatchEditWorkflowResult] = []
 
         def _on_batch_done(results: List[MutationResult], err_msg: str, deduplicated: bool):
-            self._batchInFlight = False
+            if not self._epochGuard.accept(token):
+                self._notify(self._tr("msg_slow_dropped", n=self._epochGuard.staleDroppedCount), "info")
+                return
+            self._epochGuard.release(token)
+            self._releaseBatch(key, succeeded=(not err_msg))
+            self._clearActiveBatchTracking(token)
             outcome = self._processBatchOutcome(key, requests, before_snaps, results, err_msg, deduplicated)
             captured.append(outcome)
 
-        self._source.commitBatch(requests, idempotencyKey=key, callback=_on_batch_done)
+        try:
+            self._source.commitBatch(requests, idempotencyKey=key, callback=_on_batch_done)
+        except Exception:
+            if self._activeBatchToken == token:
+                self._epochGuard.release(token)
+                self._releaseBatch(key, succeeded=False)
+                self._clearActiveBatchTracking(token)
+            raise
 
         if captured:
             return captured[0]
@@ -2752,13 +2901,35 @@ class FilterBatchEditPage(QWidget):
             return
         if self._lastFailedAction == "batch" and self._lastBatchRequests:
             key = self._lastBatchKey or uuid.uuid4().hex
+            lock_err = self._tryAcquireBatch(key)
+            if lock_err is not None:
+                self._source.duplicateRejectedCount += 1
+                self._notify(self._tr("msg_dup_blocked"), "warning")
+                self._refreshTelemetryChips()
+                return
+            token = self._epochGuard.begin("batch")
+            self._activeBatchToken = token
+            self._activeBatchScope = "batch"
+            self._activeBatchLockKey = key
             self._batchInFlight = True
 
             def _done(results, err_msg, dedup):
-                self._batchInFlight = False
+                if not self._epochGuard.accept(token):
+                    self._notify(self._tr("msg_slow_dropped", n=self._epochGuard.staleDroppedCount), "info")
+                    return
+                self._epochGuard.release(token)
+                self._releaseBatch(key, succeeded=(not err_msg))
+                self._clearActiveBatchTracking(token)
                 self._processBatchOutcome(key, self._lastBatchRequests, self._lastBatchSnapshots, results, err_msg, dedup)
 
-            self._source.commitBatch(self._lastBatchRequests, idempotencyKey=key, callback=_done)
+            try:
+                self._source.commitBatch(self._lastBatchRequests, idempotencyKey=key, callback=_done)
+            except Exception:
+                if self._activeBatchToken == token:
+                    self._epochGuard.release(token)
+                    self._releaseBatch(key, succeeded=False)
+                    self._clearActiveBatchTracking(token)
+                raise
 
     # ------------------------------------------------------------------
     # Conflict Recovery (Keep Remote / Force Overwrite / Undo)
@@ -2805,8 +2976,18 @@ class FilterBatchEditPage(QWidget):
         return count
 
     def resolveConflictsForceOverwrite(self) -> BatchEditWorkflowResult:
-        if not self._activeConflicts or self._batchInFlight:
-            return BatchEditWorkflowResult(idempotencyKey="", inFlightBlocked=self._batchInFlight)
+        if not self._activeConflicts:
+            return BatchEditWorkflowResult(idempotencyKey="", inFlightBlocked=False)
+        key = f"force-{uuid.uuid4().hex}"
+        lock_err = self._tryAcquireBatch(key)
+        if lock_err is not None:
+            self._source.duplicateRejectedCount += 1
+            self._notify(self._tr("msg_dup_blocked"), "warning")
+            return BatchEditWorkflowResult(
+                idempotencyKey=key,
+                deduplicated=(lock_err == "duplicate"),
+                inFlightBlocked=(lock_err == "in_flight"),
+            )
         conflicts = list(self._activeConflicts)
         requests: List[MutationRequest] = []
         before_snaps: Dict[Any, Dict[str, Any]] = {}
@@ -2820,18 +3001,33 @@ class FilterBatchEditPage(QWidget):
                     changes=dict(c.localChanges),
                 )
             )
-        key = f"force-{uuid.uuid4().hex}"
+        token = self._epochGuard.begin("batch")
+        self._activeBatchToken = token
+        self._activeBatchScope = "batch"
+        self._activeBatchLockKey = key
         self._batchInFlight = True
         captured: List[BatchEditWorkflowResult] = []
 
         def _done(results: List[MutationResult], err_msg: str, dedup: bool):
-            self._batchInFlight = False
+            if not self._epochGuard.accept(token):
+                self._notify(self._tr("msg_slow_dropped", n=self._epochGuard.staleDroppedCount), "info")
+                return
+            self._epochGuard.release(token)
+            self._releaseBatch(key, succeeded=(not err_msg))
+            self._clearActiveBatchTracking(token)
             res = self._processBatchOutcome(key, requests, before_snaps, results, err_msg, dedup)
             if not res.conflicts and not res.error:
                 self._notify(self._tr("msg_force_ok", n=len(res.committed)), "success")
             captured.append(res)
 
-        self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
+        try:
+            self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
+        except Exception:
+            if self._activeBatchToken == token:
+                self._epochGuard.release(token)
+                self._releaseBatch(key, succeeded=False)
+                self._clearActiveBatchTracking(token)
+            raise
         return captured[0] if captured else BatchEditWorkflowResult(idempotencyKey=key)
 
     def _advanceUndoChain(
@@ -2881,14 +3077,26 @@ class FilterBatchEditPage(QWidget):
             )
 
         key = f"undo-{uuid.uuid4().hex}"
+        lock_err = self._tryAcquireBatch(key)
+        if lock_err is not None:
+            self._notify(self._tr("msg_dup_blocked"), "warning")
+            return 0
+        token = self._epochGuard.begin("undo")
+        self._activeBatchToken = token
+        self._activeBatchScope = "undo"
+        self._activeBatchLockKey = key
         self._batchInFlight = True
         callback_ran = False
         restored = 0
 
         def _done(results: List[MutationResult], err_msg: str, _dedup: bool):
             nonlocal restored, callback_ran
+            if not self._epochGuard.accept(token):
+                return
+            self._epochGuard.release(token)
+            self._releaseBatch(key, succeeded=(not err_msg))
+            self._clearActiveBatchTracking(token)
             callback_ran = True
-            self._batchInFlight = False
             if self._disposed or not isQtValid(self):
                 return
 
@@ -2987,7 +3195,14 @@ class FilterBatchEditPage(QWidget):
             else:
                 self._notify(self._tr("msg_undo_ok", n=restored), "info")
 
-        self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
+        try:
+            self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
+        except Exception:
+            if self._activeBatchToken == token:
+                self._epochGuard.release(token)
+                self._releaseBatch(key, succeeded=False)
+                self._clearActiveBatchTracking(token)
+            raise
         if callback_ran:
             return restored
         return 0
@@ -3039,12 +3254,13 @@ class FilterBatchEditPage(QWidget):
         return self._source.waitForPendingFetches(timeoutMs=timeoutMs)
 
     def isBatchInFlight(self) -> bool:
-        return self._batchInFlight
+        return self._batchInFlight or self._submissionLock.isInFlight(_BATCH_INFLIGHT_KEY)
 
     def dispose(self):
         if self._disposed:
             return
         self._disposed = True
+        self.cancelActiveBatch()
         self._clearInfoBars()
         for w in list(self._escapeTargets):
             try:

@@ -1,7 +1,7 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 
-from PySide6.QtCore import Qt, QRect, QPropertyAnimation, Property, QRectF, QPoint
+from PySide6.QtCore import QObject, Qt, QRect, QPropertyAnimation, Property, QRectF, QPoint
 from PySide6.QtGui import QFont, QPainter, QColor, QIcon, QPen
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 
@@ -26,7 +26,7 @@ from .navigation_panel import RouteKeyError, NavigationItemPosition
 class IconSlideAnimation(QPropertyAnimation):
     """ Icon sliding animation """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
         self._offset = 0
         self.maxOffset = 6
@@ -59,7 +59,8 @@ class IconSlideAnimation(QPropertyAnimation):
 class NavigationBarPushButton(NavigationPushButton):
     """ Navigation bar push button """
 
-    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, selectedIcon=None, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool,
+                 selectedIcon: Optional[Union[str, QIcon, FIF]] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(icon, text, isSelectable, parent)
         self.iconAni = IconSlideAnimation(self)
         self._selectedIcon = selectedIcon
@@ -196,7 +197,7 @@ class NavigationBarPushButton(NavigationPushButton):
 
 class NavigationBar(QWidget):
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.indicator = NavigationIndicator(self)
         self._isIndicatorAnimationEnabled = True

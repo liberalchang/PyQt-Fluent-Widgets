@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 from PySide6.QtCore import QEvent, Qt, QPropertyAnimation, Property, QEasingCurve, QRectF
 from PySide6.QtGui import QColor, QPainter, QIcon, QPainterPath, QPen
 from PySide6.QtWidgets import QFrame, QWidget, QAbstractButton, QApplication, QScrollArea, QVBoxLayout, QLabel, QHBoxLayout
@@ -206,7 +206,7 @@ class ExpandBorderWidget(QWidget):
 class ExpandSettingCard(QScrollArea):
     """ Expandable setting card """
 
-    def __init__(self, icon: Union[str, QIcon, FIF], title: str, content: str = None, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.isExpand = False
 
@@ -394,7 +394,7 @@ class GroupWidget(QWidget):
 class ExpandGroupSettingCard(ExpandSettingCard):
     """ Expand group setting card """
 
-    def __init__(self, icon: Union[str, QIcon, FIF], title: str, content: str = None, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(icon, title, content, parent)
         self.widgets = []   # type: List[QWidget]
 

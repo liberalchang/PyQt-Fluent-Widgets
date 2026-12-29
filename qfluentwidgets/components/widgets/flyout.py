@@ -1,7 +1,7 @@
 # coding:utf-8
 from enum import Enum
 import sys
-from typing import Union
+from typing import Optional, Union
 import weakref
 
 from PySide6.QtCore import (Qt, QPropertyAnimation, QPoint, QParallelAnimationGroup, QEasingCurve, QMargins,
@@ -58,7 +58,7 @@ class IconWidget(QWidget):
 class FlyoutViewBase(QWidget):
     """ Flyout view base class """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
 
     def addWidget(self, widget: QWidget, stretch=0, align=Qt.AlignLeft):
@@ -89,8 +89,9 @@ class FlyoutView(FlyoutViewBase):
 
     closed = Signal()
 
-    def __init__(self, title: str, content: str, icon: Union[FluentIconBase, QIcon, str] = None,
-                 image: Union[str, QPixmap, QImage] = None, isClosable=False, parent=None):
+    def __init__(self, title: str, content: str, icon: Optional[Union[FluentIconBase, QIcon, str]] = None,
+                 image: Optional[Union[str, QPixmap, QImage]] = None, isClosable: bool = False,
+                 parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         """
         Parameters
@@ -221,7 +222,8 @@ class Flyout(QWidget):
 
     closed = Signal()
 
-    def __init__(self, view: FlyoutViewBase, parent=None, isDeleteOnClose=True, isMacInputMethodEnabled=False):
+    def __init__(self, view: FlyoutViewBase, parent: Optional[QWidget] = None, isDeleteOnClose: bool = True,
+                 isMacInputMethodEnabled: bool = False) -> None:
         super().__init__(parent=parent)
         self.view = view
         self.hBoxLayout = QHBoxLayout(self)
@@ -296,8 +298,9 @@ class Flyout(QWidget):
         self.aniManager.exec(pos)
 
     @classmethod
-    def make(cls, view: FlyoutViewBase, target: Union[QWidget, QPoint] = None, parent=None,
-             aniType=FlyoutAnimationType.PULL_UP, isDeleteOnClose=True, isMacInputMethodEnabled=False):
+    def make(cls, view: FlyoutViewBase, target: Optional[Union[QWidget, QPoint]] = None, parent: Optional[QWidget] = None,
+             aniType: FlyoutAnimationType = FlyoutAnimationType.PULL_UP, isDeleteOnClose: bool = True,
+             isMacInputMethodEnabled: bool = False) -> 'Flyout':
         """ create and show a flyout
 
         Parameters
@@ -338,9 +341,11 @@ class Flyout(QWidget):
         return w
 
     @classmethod
-    def create(cls, title: str, content: str, icon: Union[FluentIconBase, QIcon, str] = None,
-               image: Union[str, QPixmap, QImage] = None, isClosable=False, target: Union[QWidget, QPoint] = None,
-               parent=None, aniType=FlyoutAnimationType.PULL_UP, isDeleteOnClose=True, isMacInputMethodEnabled=False):
+    def create(cls, title: str, content: str, icon: Optional[Union[FluentIconBase, QIcon, str]] = None,
+               image: Optional[Union[str, QPixmap, QImage]] = None, isClosable: bool = False,
+               target: Optional[Union[QWidget, QPoint]] = None, parent: Optional[QWidget] = None,
+               aniType: FlyoutAnimationType = FlyoutAnimationType.PULL_UP, isDeleteOnClose: bool = True,
+               isMacInputMethodEnabled: bool = False) -> 'Flyout':
         """ create and show a flyout using the default view
 
         Parameters

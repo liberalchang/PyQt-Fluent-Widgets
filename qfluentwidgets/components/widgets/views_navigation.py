@@ -1,6 +1,6 @@
 # coding:utf-8
 """Filled vertical navigation bar variants matching Fluent and Microsoft Store styles."""
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QIcon, QKeyEvent, QPainter, QPen
@@ -213,7 +213,7 @@ class _FilledNavigationBarBase(NavigationBar):
 
     _BUTTON_CLS = _FilledNavigationBarButton
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.setIndicatorAnimationEnabled(False)
         self.setMinimumWidth(72)
@@ -298,7 +298,7 @@ class FilledNavigationBar(_FilledNavigationBarBase):
 
     _BUTTON_CLS = _FilledNavigationBarButton
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         """Initialize FilledNavigationBar."""
         super().__init__(parent=parent)
         self.setAccessibleName("填充导航栏")
@@ -309,7 +309,7 @@ class FilledMSNavigationBar(_FilledNavigationBarBase):
 
     _BUTTON_CLS = _FilledMSNavigationBarButton
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         """Initialize FilledMSNavigationBar."""
         super().__init__(parent=parent)
         self.setMinimumWidth(68)

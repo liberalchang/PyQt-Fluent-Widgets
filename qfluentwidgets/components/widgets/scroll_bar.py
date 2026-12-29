@@ -55,7 +55,7 @@ class ArrowButton(QToolButton):
 class ScrollBarGroove(QWidget):
     """ Scroll bar groove """
 
-    def __init__(self, orient: Qt.Orientation, parent):
+    def __init__(self, orient: Qt.Orientation, parent: QWidget) -> None:
         super().__init__(parent=parent)
         self._opacity = 1
         self.lightBackgroundColor = QColor(252, 252, 252, 217)
@@ -531,7 +531,7 @@ class ScrollBar(QWidget):
 class SmoothScrollBar(ScrollBar):
     """ Smooth scroll bar """
 
-    def __init__(self, orient: Qt.Orientation, parent):
+    def __init__(self, orient: Qt.Orientation, parent: QAbstractScrollArea) -> None:
         super().__init__(orient, parent)
         self.duration = 500
         self.ani = QPropertyAnimation()
@@ -610,7 +610,7 @@ class SmoothScrollBar(ScrollBar):
 class SmoothScrollDelegate(QObject):
     """ Smooth scroll delegate """
 
-    def __init__(self, parent: QAbstractScrollArea, useAni=False):
+    def __init__(self, parent: QAbstractScrollArea, useAni: bool = False) -> None:
         """
         Parameters
         ----------

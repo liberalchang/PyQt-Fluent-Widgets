@@ -4,7 +4,7 @@ Vispy Canvas 画布层模块
 
 负责创建和管理 Vispy SceneCanvas，处理 OpenGL 上下文、相机控制、主题管理。
 """
-from typing import Dict, Optional, Union
+from typing import Any, Dict, Optional, Union
 import numpy as np
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
@@ -82,7 +82,7 @@ def _resolve_opaque_canvas_hex(
     return "#202020" if is_dark else "#F5F5F5"
 
 
-def initialize_vispy():
+def initialize_vispy() -> None:
     """初始化Vispy后端"""
     if VISPY_AVAILABLE:
         try:
@@ -306,7 +306,7 @@ class VispyCanvas2D(VispyCanvasBase):
     - RMB 或滚轮: 缩放视图
     """
     
-    def __init__(self, grid_size: float = 100.0, grid_spacing: float = 10.0, keys='interactive'):
+    def __init__(self, grid_size: float = 100.0, grid_spacing: float = 10.0, keys: Any = 'interactive') -> None:
         """初始化 2D 画布
         
         Args:

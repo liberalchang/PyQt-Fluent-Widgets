@@ -1,0 +1,478 @@
+{
+  "milestone": "M27",
+  "baseCommit": "10df574",
+  "environment": {
+    "os": "Windows",
+    "python": "3.11.9",
+    "pyside6": "6.12.1",
+    "framelessWindow": "0.8.2.post1"
+  },
+  "lazyDataWorkspace": {
+    "directWorkflowGuardImport": {
+      "qfwModuleCount": 16,
+      "qtModules": [
+        "PySide6.QtCore"
+      ],
+      "qtWidgetsLoaded": false,
+      "qtGuiLoaded": false,
+      "heavyOptionalDepsLoaded": false
+    },
+    "packageDataWorkspaceImport": {
+      "qfwModuleCount": 16,
+      "qtModules": [
+        "PySide6.QtCore"
+      ],
+      "qtWidgetsLoaded": false,
+      "qtGuiLoaded": false,
+      "exportedAllCount": 43
+    },
+    "beforeQfwModuleCount": 75
+  },
+  "hotspotSplit": {
+    "beforeLines": {
+      "qfluentwidgets/components/widgets/feedback_progress.py": 2066,
+      "qfluentwidgets/components/widgets/inputs_combos.py": 1878,
+      "qfluentwidgets/components/widgets/feedback_notification.py": 1869
+    },
+    "afterLines": {
+      "qfluentwidgets/components/widgets/feedback_progress.py": 817,
+      "qfluentwidgets/components/widgets/inputs_combos.py": 658,
+      "qfluentwidgets/components/widgets/feedback_notification.py": 813
+    },
+    "coreOver1000LineCount": 40,
+    "newPrivateSubpackages": [
+      "qfluentwidgets.components.widgets._feedback_progress",
+      "qfluentwidgets.components.widgets._inputs_combos",
+      "qfluentwidgets.components.widgets._feedback_notification"
+    ],
+    "setuptoolsFindPackagesComplete": true
+  },
+  "publicApiAndTyping": {
+    "topLevelChecked": 731,
+    "identityChecked": 27,
+    "inspectableCallables": 531,
+    "annotatedFull": 505,
+    "annotatedPartial": 21,
+    "stubbed": 0,
+    "unannotated": 5,
+    "fullAnnotatedRatio": 0.951,
+    "eagerOptionalImports": {
+      "numpy": false,
+      "vispy": false,
+      "open3d": false,
+      "PIL": false
+    },
+    "ok": true
+  },
+  "classificationGate": {
+    "totalTestFiles": 140,
+    "fullCount": 106,
+    "excludedLegacyCount": 34,
+    "unclassified": [],
+    "missingEntries": [],
+    "overlapEntries": [],
+    "ok": true
+  },
+  "performanceTrends": {
+    "schema_version": 1,
+    "timestamp_utc": "2026-12-29T10:04:42.218569+00:00",
+    "environment": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python_version": "3.11.9",
+      "qt_qpa_platform": "offscreen",
+      "samples": 3,
+      "tolerance_factor": 2.0
+    },
+    "startup": {
+      "samples": 3,
+      "base_import_ms": {
+        "count": 3,
+        "median": 95.063,
+        "min": 94.16,
+        "max": 97.308,
+        "samples": [
+          97.308,
+          94.16,
+          95.063
+        ]
+      },
+      "first_button_ms": {
+        "count": 3,
+        "median": 202.441,
+        "min": 196.365,
+        "max": 206.71,
+        "samples": [
+          202.441,
+          196.365,
+          206.71
+        ]
+      },
+      "import_plus_first_button_ms": {
+        "count": 3,
+        "median": 299.749,
+        "min": 290.525,
+        "max": 301.773,
+        "samples": [
+          299.749,
+          290.525,
+          301.773
+        ]
+      },
+      "ws_after_import_mib": {
+        "count": 3,
+        "median": 38.1,
+        "min": 37.58,
+        "max": 38.11,
+        "samples": [
+          38.1,
+          37.58,
+          38.11
+        ]
+      },
+      "qfw_module_count": 14,
+      "loaded_optional_deps": {
+        "numpy": false,
+        "PIL": false,
+        "scipy": false,
+        "colorthief": false,
+        "vispy": false,
+        "open3d": false,
+        "PySide6.QtWebEngineWidgets": false
+      }
+    },
+    "interactions": {
+      "combo_1000": {
+        "item_count": 1000,
+        "open_median_ms": 84.044,
+        "open_min_ms": 82.181,
+        "open_max_ms": 86.327,
+        "open_samples_ms": [
+          84.044,
+          86.327,
+          82.181
+        ],
+        "adjust_size_calls": [
+          5
+        ],
+        "adjust_size_item_counts": [
+          0,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "max_adjust_size_calls": 5,
+        "full_item_adjust_size_calls": 4,
+        "intermediate_adjust_size_calls": 0
+      },
+      "multi_combo_1000": {
+        "item_count": 1000,
+        "open_median_ms": 18.426,
+        "open_min_ms": 18.114,
+        "open_max_ms": 19.376,
+        "open_samples_ms": [
+          18.426,
+          19.376,
+          18.114
+        ],
+        "adjust_size_calls": [
+          3
+        ],
+        "adjust_size_item_counts": [
+          0,
+          1000,
+          1000
+        ],
+        "max_adjust_size_calls": 3,
+        "full_item_adjust_size_calls": 2,
+        "intermediate_adjust_size_calls": 0
+      },
+      "search_100k": {
+        "total_rows": 100000,
+        "page_size": 100,
+        "max_cached_pages": 3,
+        "queries": [
+          "asset",
+          "asset_01234",
+          "no_match_999999",
+          "folder",
+          "asset_999"
+        ],
+        "main_thread_init_ms": {
+          "asset": 6.138,
+          "asset_01234": 6.273,
+          "no_match_999999": 0.994,
+          "folder": 12.274,
+          "asset_999": 1.006
+        },
+        "main_thread_init_median_ms": 6.138,
+        "end_to_end_ms": {
+          "asset": 24.595,
+          "asset_01234": 40.775,
+          "no_match_999999": 24.264,
+          "folder": 25.523,
+          "asset_999": 41.777
+        },
+        "end_to_end_median_ms": 25.523,
+        "max_event_loop_stall_ms": 39.113,
+        "heartbeat_ticks": 8,
+        "total_counts": {
+          "asset": 83333,
+          "asset_01234": 1,
+          "no_match_999999": 0,
+          "folder": 16667,
+          "asset_999": 83
+        },
+        "max_resident_pages": 1,
+        "max_resident_rows": 100,
+        "async_fetch_count": 5,
+        "aborted_scan_count": 0
+      },
+      "cache_governance": {
+        "completed_pages": 200,
+        "active_scopes_after_200": 0,
+        "resident_pages_after_200": 3,
+        "resident_rows_after_200": 300,
+        "shrink_target_total": 50,
+        "shrink_out_of_range_items": 0,
+        "resident_pages_after_shrink": 0,
+        "resident_rows_after_shrink": 0,
+        "active_scopes_after_clear": 0
+      }
+    },
+    "metrics": {
+      "base_import_ms": 95.063,
+      "first_button_ms": 202.441,
+      "import_plus_first_button_ms": 299.749,
+      "ws_after_import_mib": 38.1,
+      "qfw_module_count": 14,
+      "combo_1000_ms": 84.044,
+      "multi_combo_1000_ms": 18.426,
+      "search_100k_init_ms": 6.138,
+      "search_100k_e2e_ms": 25.523,
+      "search_100k_max_stall_ms": 39.113
+    },
+    "gates": {
+      "ok": true,
+      "tolerance_factor": 2.0,
+      "checks": [
+        {
+          "name": "lazy_import:numpy",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "lazy_import:PIL",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "lazy_import:scipy",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "lazy_import:colorthief",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "lazy_import:vispy",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "lazy_import:open3d",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "lazy_import:PySide6.QtWebEngineWidgets",
+          "measured": false,
+          "target": "false",
+          "limit": "false",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "combo_1000_intermediate_adjust_size_calls",
+          "measured": 0,
+          "target": "<= 0",
+          "limit": "<= 0",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "combo_1000_adjust_size_calls",
+          "measured": 5,
+          "target": "<= 5",
+          "limit": "<= 5",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "multi_combo_1000_intermediate_adjust_size_calls",
+          "measured": 0,
+          "target": "<= 0",
+          "limit": "<= 0",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "multi_combo_1000_adjust_size_calls",
+          "measured": 3,
+          "target": "<= 3",
+          "limit": "<= 3",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "search_100k_resident_pages",
+          "measured": 1,
+          "target": "<= 3",
+          "limit": "<= 3",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "search_100k_resident_rows",
+          "measured": 100,
+          "target": "<= 300",
+          "limit": "<= 300",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "cache_active_scopes_after_clear",
+          "measured": 0,
+          "target": "0",
+          "limit": "0",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "cache_shrink_out_of_range_items",
+          "measured": 0,
+          "target": "0",
+          "limit": "0",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "ws_after_import_mib",
+          "measured": 38.1,
+          "target": "<= 80.0 MiB",
+          "limit": "<= 80.0 MiB",
+          "hard": true,
+          "ok": true
+        },
+        {
+          "name": "base_import_ms",
+          "measured": 95.063,
+          "target": "<= 500.0 ms",
+          "limit": "<= 1000.0 ms",
+          "hard": false,
+          "ok": true
+        },
+        {
+          "name": "import_plus_first_button_ms",
+          "measured": 299.749,
+          "target": "<= 700.0 ms",
+          "limit": "<= 1400.0 ms",
+          "hard": false,
+          "ok": true
+        },
+        {
+          "name": "combo_1000_ms",
+          "measured": 84.044,
+          "target": "<= 300.0 ms",
+          "limit": "<= 600.0 ms",
+          "hard": false,
+          "ok": true
+        },
+        {
+          "name": "multi_combo_1000_ms",
+          "measured": 18.426,
+          "target": "<= 120.0 ms",
+          "limit": "<= 240.0 ms",
+          "hard": false,
+          "ok": true
+        },
+        {
+          "name": "search_100k_init_ms",
+          "measured": 6.138,
+          "target": "<= 30.0 ms",
+          "limit": "<= 60.0 ms",
+          "hard": false,
+          "ok": true
+        }
+      ],
+      "failures": []
+    },
+    "trend": null
+  },
+  "fullRegressionOffscreen": {
+    "executedModules": 106,
+    "summary": {
+      "passed": 103,
+      "passed_with_skips": 3,
+      "assertion_failure": 0,
+      "crash": 0,
+      "timeout": 0,
+      "total_tests": 966,
+      "total_skipped": 8,
+      "fail_fast_triggered": false,
+      "ok": true
+    }
+  },
+  "windowsNativeIsolated": {
+    "executedModules": 11,
+    "passedModules": 11,
+    "totalTestsRan": 73,
+    "totalTestsSkipped": 0,
+    "modules": [
+      {"module": "test_m27_lazy_and_workflow_contract.py", "status": "passed", "ran": 5, "skipped": 0, "rc": 0, "durationSec": 5.33},
+      {"module": "test_m27_hotspot_split.py", "status": "passed", "ran": 7, "skipped": 0, "rc": 0, "durationSec": 4.05},
+      {"module": "test_m27_typing_thresholds.py", "status": "passed", "ran": 3, "skipped": 0, "rc": 0, "durationSec": 3.66},
+      {"module": "test_m27_ci_and_perf_trends.py", "status": "passed", "ran": 6, "skipped": 0, "rc": 0, "durationSec": 2.86},
+      {"module": "test_m26_round_tab_bar.py", "status": "passed", "ran": 5, "skipped": 0, "rc": 0, "durationSec": 1.89},
+      {"module": "test_m26_drop_import_layout.py", "status": "passed", "ran": 5, "skipped": 0, "rc": 0, "durationSec": 8.5},
+      {"module": "test_m26_filter_batch_layout.py", "status": "passed", "ran": 6, "skipped": 0, "rc": 0, "durationSec": 7.67},
+      {"module": "test_m26_a11y_audit.py", "status": "passed", "ran": 7, "skipped": 0, "rc": 0, "durationSec": 3.89},
+      {"module": "test_m7_engineering_visualization.py", "status": "passed", "ran": 17, "skipped": 0, "rc": 0, "durationSec": 13.31},
+      {"module": "test_drawingview_gallery_integration.py", "status": "passed", "ran": 5, "skipped": 0, "rc": 0, "durationSec": 14.53},
+      {"module": "test_drawingview_round2.py", "status": "passed", "ran": 7, "skipped": 0, "rc": 0, "durationSec": 46.45}
+    ]
+  },
+  "m18DualCacheStability": {
+    "rounds": 1,
+    "casesPassed": 4,
+    "casesTotal": 4,
+    "ok": true
+  },
+  "devtools": {
+    "validateOk": true,
+    "runtimeCatalogCoverage": "294/294",
+    "docsCheckOk": true,
+    "docsCheckedFiles": 59,
+    "docsBrokenLinks": 0
+  }
+}

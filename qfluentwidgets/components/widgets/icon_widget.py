@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import Property
 from PySide6.QtGui import QIcon, QPainter
@@ -19,7 +19,7 @@ class IconWidget(QWidget):
     """
 
     @singledispatchmethod
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setIcon(QIcon())
 

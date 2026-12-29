@@ -1,9 +1,9 @@
 # coding:utf-8
-from typing import Union
+from typing import Any, List, Optional, Union
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QToolButton, QVBoxLayout, QPushButton
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QToolButton, QVBoxLayout, QPushButton, QWidget
 
 from ..dialog_box.color_dialog import ColorDialog
 from ..widgets.combo_box import ComboBox
@@ -38,7 +38,7 @@ class SettingIconWidget(IconWidget):
 class SettingCard(QFrame):
     """ Setting card """
 
-    def __init__(self, icon: Union[str, QIcon, FluentIconBase], title, content=None, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -89,11 +89,11 @@ class SettingCard(QFrame):
         FluentStyleSheet.SETTING_CARD.apply(self)
         subscribe_material_surface(self, self.update)
 
-    def setTitle(self, title: str):
+    def setTitle(self, title: str) -> None:
         """ set the title of card """
         self.titleLabel.setText(title)
 
-    def setContent(self, content: str):
+    def setContent(self, content: str) -> None:
         """ set the content of card """
         self.contentLabel.setText(content)
         self.contentLabel.setVisible(bool(content))
@@ -102,7 +102,7 @@ class SettingCard(QFrame):
         """ set the value of config item """
         pass
 
-    def setIconSize(self, width: int, height: int):
+    def setIconSize(self, width: int, height: int) -> None:
         """ set the icon fixed size """
         self.iconLabel.setFixedSize(width, height)
 
@@ -126,8 +126,8 @@ class SwitchSettingCard(SettingCard):
 
     checkedChanged = Signal(bool)
 
-    def __init__(self, icon: Union[str, QIcon, FluentIconBase], title, content=None,
-                 configItem: ConfigItem = None, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None,
+                 configItem: Optional[ConfigItem] = None, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -186,7 +186,7 @@ class RangeSettingCard(SettingCard):
 
     valueChanged = Signal(int)
 
-    def __init__(self, configItem, icon: Union[str, QIcon, FluentIconBase], title, content=None, parent=None):
+    def __init__(self, configItem: Any, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -243,7 +243,7 @@ class PushSettingCard(SettingCard):
 
     clicked = Signal()
 
-    def __init__(self, text, icon: Union[str, QIcon, FluentIconBase], title, content=None, parent=None):
+    def __init__(self, text: str, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -272,7 +272,7 @@ class PushSettingCard(SettingCard):
 class PrimaryPushSettingCard(PushSettingCard):
     """ Push setting card with primary color """
 
-    def __init__(self, text, icon, title, content=None, parent=None):
+    def __init__(self, text: str, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(text, icon, title, content, parent)
         self.button.setObjectName('primaryButton')
 
@@ -280,7 +280,7 @@ class PrimaryPushSettingCard(PushSettingCard):
 class HyperlinkCard(SettingCard):
     """ Hyperlink card """
 
-    def __init__(self, url, text, icon: Union[str, QIcon, FluentIconBase], title, content=None, parent=None):
+    def __init__(self, url: str, text: str, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -316,7 +316,7 @@ class ColorPickerButton(QToolButton):
 
     colorChanged = Signal(QColor)
 
-    def __init__(self, color: QColor, title: str, parent=None, enableAlpha=False):
+    def __init__(self, color: QColor, title: str, parent: Optional[QWidget] = None, enableAlpha: bool = False) -> None:
         super().__init__(parent=parent)
         self.title = title
         self.enableAlpha = enableAlpha
@@ -363,8 +363,8 @@ class ColorSettingCard(SettingCard):
 
     colorChanged = Signal(QColor)
 
-    def __init__(self, configItem, icon: Union[str, QIcon, FluentIconBase],
-                 title: str, content: str = None, parent=None, enableAlpha=False):
+    def __init__(self, configItem: Any, icon: Union[str, QIcon, FluentIconBase],
+                 title: str, content: Optional[str] = None, parent: Optional[QWidget] = None, enableAlpha: bool = False) -> None:
         """
         Parameters
         ----------
@@ -407,7 +407,7 @@ class ColorSettingCard(SettingCard):
 class ComboBoxSettingCard(SettingCard):
     """ Setting card with a combo box """
 
-    def __init__(self, configItem: OptionsConfigItem, icon: Union[str, QIcon, FluentIconBase], title, content=None, texts=None, parent=None):
+    def __init__(self, configItem: OptionsConfigItem, icon: Union[str, QIcon, FluentIconBase], title: str, content: Optional[str] = None, texts: Optional[List[str]] = None, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------

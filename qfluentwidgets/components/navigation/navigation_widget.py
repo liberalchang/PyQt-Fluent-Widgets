@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import (Qt, Signal, QRect, QRectF, QPropertyAnimation, Property, QMargins,
                           QEasingCurve, QPoint, QEvent, QParallelAnimationGroup)
@@ -35,7 +35,7 @@ class NavigationWidget(QWidget):
     selectedChanged = Signal(bool)
     EXPAND_WIDTH = 312
 
-    def __init__(self, isSelectable: bool, parent=None):
+    def __init__(self, isSelectable: bool, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.isCompacted = True
         self.isSelected = False
@@ -162,7 +162,7 @@ class NavigationWidget(QWidget):
 class NavigationPushButton(NavigationWidget):
     """ Navigation push button """
 
-    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -267,7 +267,7 @@ class NavigationPushButton(NavigationWidget):
 class NavigationToolButton(NavigationPushButton):
     """ Navigation tool button """
 
-    def __init__(self, icon: Union[str, QIcon, FIF], parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], parent: Optional[QWidget] = None) -> None:
         super().__init__(icon, '', False, parent)
 
     def setCompacted(self, isCompacted: bool):
@@ -277,7 +277,7 @@ class NavigationToolButton(NavigationPushButton):
 class NavigationSeparator(NavigationWidget):
     """ Navigation Separator """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(False, parent=parent)
         self.setCompacted(True)
 
@@ -300,7 +300,7 @@ class NavigationSeparator(NavigationWidget):
 class NavigationItemHeader(NavigationWidget):
     """ Navigation item header for grouping items """
 
-    def __init__(self, text: str, parent=None):
+    def __init__(self, text: str, parent: Optional[QWidget] = None) -> None:
         super().__init__(False, parent=parent)
         self._text = text
         self._targetHeight = 30
@@ -401,7 +401,7 @@ class NavigationTreeItem(NavigationPushButton):
 
     itemClicked = Signal(bool, bool)    # triggerByUser, clickArrow
 
-    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, parent: Optional[QWidget] = None) -> None:
         super().__init__(icon, text, isSelectable, parent)
         self._arrowAngle = 0
         self.rotateAni = QPropertyAnimation(self, b'arrowAngle', self)
@@ -542,7 +542,7 @@ class NavigationTreeWidget(NavigationTreeWidgetBase):
 
     expanded = Signal()
 
-    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, parent: Optional[QWidget] = None) -> None:
         super().__init__(isSelectable, parent)
 
         self.treeChildren = []  # type: List[NavigationTreeWidget]
@@ -744,7 +744,7 @@ class NavigationTreeWidget(NavigationTreeWidgetBase):
 class NavigationAvatarWidget(NavigationWidget):
     """ Avatar widget """
 
-    def __init__(self, name: str, avatar: Union[str, QPixmap, QImage] = None, parent=None):
+    def __init__(self, name: str, avatar: Optional[Union[str, QPixmap, QImage]] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(isSelectable=False, parent=parent)
         self.name = name
         self.avatar = AvatarWidget(self)
@@ -910,7 +910,7 @@ class NavigationFlyoutMenu(ScrollArea):
 class NavigationUserCard(NavigationAvatarWidget):
     """ Navigation user card widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(name="", parent=parent)
 
         # text properties

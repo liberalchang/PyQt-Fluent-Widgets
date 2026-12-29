@@ -4,7 +4,7 @@ Vispy Visual 图形元素封装模块
 
 提供统一的 Visual 元素接口，封装 Vispy 的各种可视化对象。
 """
-from typing import Union, Optional
+from typing import Any, Optional, Union
 import weakref
 import numpy as np
 from abc import ABC, abstractmethod
@@ -62,7 +62,7 @@ class VisualEntry(ABC):
     所有场景图形元素的基础接口，提供统一的可见性、数据更新、销毁等操作。
     """
     
-    def __init__(self, parent_view, visual_id: str):
+    def __init__(self, parent_view: Any, visual_id: str) -> None:
         """初始化 Visual 对象
         
         Args:
@@ -101,8 +101,8 @@ class VisualEntry(ABC):
 class LineEntry(VisualEntry):
     """2D/3D 折线元素"""
     
-    def __init__(self, parent_view, visual_id: str, pos: np.ndarray, 
-                 color: Union[str, tuple] = 'white', width: float = 1.0):
+    def __init__(self, parent_view: Any, visual_id: str, pos: np.ndarray,
+                 color: Union[str, tuple] = 'white', width: float = 1.0) -> None:
         """
         Args:
             pos: 形状 (N, 2) 或 (N, 3)，点坐标
@@ -163,13 +163,13 @@ class LineEntry(VisualEntry):
 class MarkersEntry(VisualEntry):
     """2D/3D 散点标记元素"""
     
-    def __init__(self, parent_view, visual_id: str, pos: np.ndarray,
+    def __init__(self, parent_view: Any, visual_id: str, pos: np.ndarray,
                  colors: Union[str, np.ndarray] = 'white',
                  sizes: Union[float, np.ndarray] = 5.0,
                  symbol: str = 'o',
                  edge_color: Union[str, np.ndarray, None] = None,
                  edge_width: float = 0.0,
-                 transform: Optional[np.ndarray] = None):
+                 transform: Optional[np.ndarray] = None) -> None:
         """
         Args:
             pos: 形状 (N, 2) 或 (N, 3)，点坐标
@@ -628,7 +628,7 @@ _VALID_SHADING_MODES = ("smooth", "flat", "none")
 class MeshEntry(VisualEntry):
     """3D 网格模型元素（支持单色、顶点色、内嵌纹理/UV、半透明、线框/实体、法线光照与 4x4 变换）"""
     
-    def __init__(self, parent_view, visual_id: str, vertices: np.ndarray,
+    def __init__(self, parent_view: Any, visual_id: str, vertices: np.ndarray,
                  faces: np.ndarray, color: Union[str, tuple] = 'white',
                  shading: str = 'smooth',
                  vertex_colors: Optional[np.ndarray] = None,
@@ -641,7 +641,7 @@ class MeshEntry(VisualEntry):
                  wireframe_color: Union[str, tuple] = (0.12, 0.14, 0.18, 1.0),
                  wireframe_width: float = 1.0,
                  lighting_enabled: bool = False,
-                 light_dir: tuple = (10.0, 5.0, -5.0)):
+                 light_dir: tuple = (10.0, 5.0, -5.0)) -> None:
         """
         Args:
             vertices: 形状 (N, 3)，顶点坐标
@@ -960,10 +960,10 @@ class MeshEntry(VisualEntry):
 class ImagePlane3DEntry(VisualEntry):
     """3D 带位姿图片平面元素（保留宽高比、透明通道与四角包围盒）"""
 
-    def __init__(self, parent_view, visual_id: str, rgba: np.ndarray,
+    def __init__(self, parent_view: Any, visual_id: str, rgba: np.ndarray,
                  corners: np.ndarray, has_alpha: bool = False,
                  transform: Optional[np.ndarray] = None,
-                 render_order: int = 5):
+                 render_order: int = 5) -> None:
         super().__init__(parent_view, visual_id)
         self.rgba = np.asarray(rgba, dtype=np.uint8)
         self.corners = np.asarray(corners, dtype=np.float32)

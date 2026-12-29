@@ -1,4 +1,5 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import QEasingCurve, QPropertyAnimation, Qt, QEvent, QPoint
 from PySide6.QtGui import QColor, QResizeEvent
 from PySide6.QtWidgets import (QDialog, QGraphicsDropShadowEffect,
@@ -21,7 +22,7 @@ from ..widgets.acrylic_label import (
 class MaskDialogBase(QDialog):
     """ Dialog box base class with a mask """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._isClosableOnMaskClicked = False
         self._isDraggable = False

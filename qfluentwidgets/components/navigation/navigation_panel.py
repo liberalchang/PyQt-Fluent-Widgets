@@ -1,6 +1,6 @@
 # coding:utf-8
 from enum import Enum
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import Qt, QPropertyAnimation, QRect, QRectF, QSize, QEvent, QEasingCurve, Signal, QPoint
 from PySide6.QtGui import QResizeEvent, QIcon, QColor, QPainter, QPainterPath, QPen
@@ -72,7 +72,8 @@ class NavigationPanel(QFrame):
 
     displayModeChanged = Signal(NavigationDisplayMode)
 
-    def __init__(self, parent=None, isMinimalEnabled=False, showReturnButton=False):
+    def __init__(self, parent: Optional[QWidget] = None, isMinimalEnabled: bool = False,
+                 showReturnButton: bool = False) -> None:
         super().__init__(parent=parent)
         self._parent = parent   # type: QWidget
         self._isMenuButtonVisible = True

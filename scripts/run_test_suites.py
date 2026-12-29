@@ -136,6 +136,10 @@ NATIVE_SUITES: Tuple[str, ...] = (
     "test_gallery_theme_and_material_styles.py",
     "test_gallery_window_material_ui_polish.py",
     "test_m7_engineering_visualization.py",
+    "test_m26_a11y_audit.py",
+    "test_m26_drop_import_layout.py",
+    "test_m26_filter_batch_layout.py",
+    "test_m26_round_tab_bar.py",
     "test_material_controller.py",
     "test_material_surface.py",
     "test_native_frame_theme.py",
@@ -182,6 +186,73 @@ def classify_suite(filename: str) -> str:
 def is_automated_suite(filename: str) -> bool:
     """Return True if filename matches the automated non-interactive regression allowlist."""
     return classify_suite(filename) != "legacy_excluded"
+
+
+def audit_classification(tests_dir: Path = DEFAULT_TESTS_DIR) -> Dict[str, Any]:
+    """Audit test file classification completeness, overlaps, and missing static entries."""
+    resolved_dir = Path(tests_dir).resolve()
+    disk_files = sorted(p.name for p in resolved_dir.glob("test_*.py") if p.is_file())
+    disk_set = set(disk_files)
+
+    full_files = sorted(name for name in disk_files if is_automated_suite(name))
+    full_set = set(full_files)
+    excluded_set = set(EXCLUDED_LEGACY_SCRIPTS)
+
+    unclassified = sorted(disk_set - full_set - excluded_set)
+    overlap_entries = sorted(full_set & excluded_set)
+
+    missing_entries: List[str] = []
+    for label, entries in (
+        ("EXCLUDED_LEGACY_SCRIPTS", EXCLUDED_LEGACY_SCRIPTS),
+        ("FAST_SUITES", FAST_SUITES),
+        ("SLIM_SUITES", SLIM_SUITES),
+        ("NATIVE_SUITES", NATIVE_SUITES),
+        ("STANDALONE_SUITES", STANDALONE_SUITES),
+    ):
+        for name in sorted(dict.fromkeys(entries)):
+            if name not in disk_set:
+                missing_entries.append(f"{label}:{name}")
+
+    ok = not unclassified and not missing_entries and not overlap_entries
+    return {
+        "ok": ok,
+        "testsDir": str(resolved_dir),
+        "totalTestFiles": len(disk_files),
+        "fullCount": len(full_files),
+        "excludedLegacyCount": len(disk_set & excluded_set),
+        "unclassified": unclassified,
+        "missingEntries": missing_entries,
+        "overlapEntries": overlap_entries,
+    }
+
+
+def _format_classification_remediation(report: Dict[str, Any]) -> str:
+    """Build actionable remediation advice for classification audit failures."""
+    lines = ["Test suite classification audit FAILED:"]
+    if report["unclassified"]:
+        lines.append(
+            f"  - Unclassified ({len(report['unclassified'])}): {', '.join(report['unclassified'])}"
+        )
+        lines.append(
+            "    Action: Rename to match SPECIALIZED_PATTERN / CONTROLS_PATTERN / MILESTONE_PATTERN, "
+            "or register in STANDALONE_SUITES (automated) or EXCLUDED_LEGACY_SCRIPTS (manual demo)."
+        )
+    if report["overlapEntries"]:
+        lines.append(
+            f"  - Overlap between full and EXCLUDED_LEGACY_SCRIPTS ({len(report['overlapEntries'])}): "
+            f"{', '.join(report['overlapEntries'])}"
+        )
+        lines.append(
+            "    Action: Remove automated suites from EXCLUDED_LEGACY_SCRIPTS so each file belongs to exactly one category."
+        )
+    if report["missingEntries"]:
+        lines.append(
+            f"  - Missing/dead entries ({len(report['missingEntries'])}): {', '.join(report['missingEntries'])}"
+        )
+        lines.append(
+            "    Action: Remove stale filenames or restore the missing test files in tests/."
+        )
+    return "\n".join(lines)
 
 
 def _normalize_module_spec(spec: str, tests_dir: Path) -> Tuple[Path, str]:
@@ -641,6 +712,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="List matched suites and exit without executing tests.",
     )
     parser.add_argument(
+        "--check-classification",
+        action="store_true",
+        help="Audit test file classification completeness, overlaps, and missing entries, then exit.",
+    )
+    parser.add_argument(
         "--tests-dir",
         type=Path,
         default=DEFAULT_TESTS_DIR,
@@ -654,6 +730,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error("--timeout must be > 0")
 
     tests_dir = args.tests_dir.resolve()
+    if args.check_classification:
+        audit_report = audit_classification(tests_dir=tests_dir)
+        payload = json.dumps(audit_report, indent=2, ensure_ascii=False) + "\n"
+        print(payload, end="", flush=True)
+        if args.output is not None:
+            out_path = args.output.resolve()
+            if out_path.suffix.lower() == ".json":
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(payload, encoding="utf-8")
+            else:
+                out_path.mkdir(parents=True, exist_ok=True)
+                (out_path / "classification.json").write_text(payload, encoding="utf-8")
+        if not audit_report["ok"]:
+            print(_format_classification_remediation(audit_report), file=sys.stderr, flush=True)
+        return 0 if audit_report["ok"] else 1
+
     try:
         suites = discover_suites(tests_dir=tests_dir, tier=args.tier, modules=args.modules)
     except (FileNotFoundError, ValueError) as exc:

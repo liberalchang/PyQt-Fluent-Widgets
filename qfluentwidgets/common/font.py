@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 from .config import qconfig
 
 
-def setFontFamilies(families: List[str], save=False):
+def setFontFamilies(families: List[str], save: bool = False) -> None:
     """ set the font families used by all widgets
 
     Parameters
@@ -25,7 +25,7 @@ def fontFamilies() -> List[str]:
     return qconfig.get(qconfig.fontFamilies).copy()
 
 
-def setFont(widget: QWidget, fontSize=14, weight=QFont.Normal):
+def setFont(widget: QWidget, fontSize: int = 14, weight: QFont.Weight = QFont.Normal) -> None:
     """ set the font of widget
 
     Parameters
@@ -42,7 +42,7 @@ def setFont(widget: QWidget, fontSize=14, weight=QFont.Normal):
     widget.setFont(getFont(fontSize, weight))
 
 
-def getFont(fontSize=14, weight=QFont.Normal):
+def getFont(fontSize: int = 14, weight: QFont.Weight = QFont.Normal) -> QFont:
     """ create font
 
     Parameters
@@ -99,7 +99,7 @@ def fontPixelSize(font: QFont, widget: Optional[QWidget] = None, default: int = 
     return max(1, int(default))
 
 
-def fontStyleSheet(font: QFont):
+def fontStyleSheet(font: QFont) -> str:
     """ Returns the style sheet of font """
     families = []
     for family in font.families():

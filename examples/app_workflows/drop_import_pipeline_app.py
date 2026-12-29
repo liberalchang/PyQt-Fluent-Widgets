@@ -56,6 +56,11 @@ from qfluentwidgets.common.material_surface import (
     subscribe_material_surface,
     surface_spec,
 )
+from qfluentwidgets.components.data_workspace import (
+    RequestEpochGuard,
+    RequestToken,
+    SubmissionLock,
+)
 from qfluentwidgets.components.layout.flow_layout import FlowLayout
 from qfluentwidgets.components.widgets.button import PrimaryPushButton, PushButton
 from qfluentwidgets.components.widgets.check_box import CheckBox
@@ -77,6 +82,7 @@ from qfluentwidgets.components.widgets.table_view import TableWidget
 
 ALLOWED_EXTENSIONS: Tuple[str, ...] = (".csv", ".json", ".txt", ".md", ".png", ".jpg", ".pdf")
 DEFAULT_MAX_FILE_BYTES: int = 10 * 1024 * 1024  # 10 MiB
+_PIPELINE_ACTIVE_RUN_KEY = "__drop_import_active_run__"
 
 
 class PipelinePhase(str, Enum):
@@ -166,6 +172,7 @@ class _CancellationToken:
     selection_epoch: int
     kind: str  # "preflight" | "import"
     cancelled: bool = False
+    guard_token: Optional[RequestToken] = None
 
 
 @dataclass
@@ -263,7 +270,9 @@ class DropImportPipelinePage(QWidget):
         self._itemById: Dict[str, PipelineFileItem] = {}
         self._itemSeq: int = 0
 
-        # Concurrency, cancellation & idempotency state
+        # Concurrency, cancellation & idempotency state (backed by workflow_guard)
+        self._epochGuard = RequestEpochGuard()
+        self._submissionLock = SubmissionLock()
         self._selectionEpoch: int = 0
         self._runEpoch: int = 0
         self._activeToken: Optional[_CancellationToken] = None
@@ -1098,6 +1107,12 @@ class DropImportPipelinePage(QWidget):
     # ------------------------------------------------------------------
     # Public inspection API
     # ------------------------------------------------------------------
+    def epochGuard(self) -> RequestEpochGuard:
+        return self._epochGuard
+
+    def submissionLock(self) -> SubmissionLock:
+        return self._submissionLock
+
     def phase(self) -> PipelinePhase:
         return self._phase
 
@@ -1163,9 +1178,14 @@ class DropImportPipelinePage(QWidget):
         results: Sequence[PipelineFileItem],
     ) -> bool:
         """Programmatic hook to simulate a late out-of-order preflight response."""
-        token = _CancellationToken(epoch=run_epoch, selection_epoch=selection_epoch, kind="preflight")
+        token = _CancellationToken(
+            epoch=run_epoch,
+            selection_epoch=selection_epoch,
+            kind="preflight",
+            guard_token=RequestToken(scope="preflight", epoch=run_epoch),
+        )
         if not self._isTokenCurrent(token):
-            self._recordStaleIgnored("late_preflight_response")
+            self._recordStaleIgnored("late_preflight_response", token=token)
             return False
         self._applyPreflightResults(token, list(results))
         return True
@@ -1180,13 +1200,18 @@ class DropImportPipelinePage(QWidget):
         error: str = "",
     ) -> bool:
         """Programmatic hook to simulate a late out-of-order import callback."""
-        token = _CancellationToken(epoch=run_epoch, selection_epoch=selection_epoch, kind="import")
+        token = _CancellationToken(
+            epoch=run_epoch,
+            selection_epoch=selection_epoch,
+            kind="import",
+            guard_token=RequestToken(scope="import", epoch=run_epoch),
+        )
         if not self._isTokenCurrent(token):
-            self._recordStaleIgnored("late_import_callback")
+            self._recordStaleIgnored("late_import_callback", token=token)
             return False
         item = self._itemById.get(item_id)
         if item is None:
-            self._recordStaleIgnored("unknown_item")
+            self._recordStaleIgnored("unknown_item", token=token)
             return False
         self._finalizeItemOutcome(item, token, status, trace_id or self._newTraceId(token.epoch, item), error)
         return True
@@ -1374,6 +1399,7 @@ class DropImportPipelinePage(QWidget):
         if not self._isAlive:
             return False
         if self.isRunActive():
+            self._rejectActiveLock()
             self._recordDuplicateBlocked("preflight_while_active")
             return False
 
@@ -1388,6 +1414,10 @@ class DropImportPipelinePage(QWidget):
                 _t(self, "请先拖放或浏览添加文件后再执行预检。", "Add files via drop or browse before preflight."),
                 kind="warning",
             )
+            return False
+
+        if self._tryAcquireRunLock(None) is not None:
+            self._recordDuplicateBlocked("preflight_while_active")
             return False
 
         token = self._beginRun("preflight")
@@ -1419,15 +1449,19 @@ class DropImportPipelinePage(QWidget):
 
     def _deliverPreflight(self, token: _CancellationToken, results: List[PipelineFileItem]) -> bool:
         if not self._isTokenCurrent(token):
-            self._recordStaleIgnored(f"preflight_epoch_{token.epoch}")
+            self._recordStaleIgnored(f"preflight_epoch_{token.epoch}", token=token)
             return False
         self._applyPreflightResults(token, results)
         return True
 
     def _applyPreflightResults(self, token: _CancellationToken, results: List[PipelineFileItem]):
         if not self._isTokenCurrent(token):
-            self._recordStaleIgnored(f"preflight_epoch_{token.epoch}")
+            self._recordStaleIgnored(f"preflight_epoch_{token.epoch}", token=token)
             return
+        if token.guard_token is not None:
+            self._epochGuard.accept(token.guard_token)
+            self._epochGuard.release(token.guard_token)
+        self._releaseRunLock(None, succeeded=False)
         self._activeRunKind = None
         self._activeToken = None
         self.preflightButton.stop()
@@ -1507,6 +1541,7 @@ class DropImportPipelinePage(QWidget):
         if not self._isAlive:
             return False
         if self.isRunActive():
+            self._rejectActiveLock()
             self._recordDuplicateBlocked("import_while_active")
             return False
 
@@ -1527,6 +1562,9 @@ class DropImportPipelinePage(QWidget):
             # Auto-run preflight synchronously when caller starts directly after staging.
             if self._faultConfig.hold_preflight_response or self._faultConfig.preflight_delay_ms > 0:
                 return self.runPreflight()
+            if self._tryAcquireRunLock(None) is not None:
+                self._recordDuplicateBlocked("import_while_active")
+                return False
             computed = self._validateItemsSnapshot(self._items)
             fake_token = self._beginRun("preflight")
             self._applyPreflightResults(fake_token, computed)
@@ -1546,7 +1584,10 @@ class DropImportPipelinePage(QWidget):
             return False
 
         batch_key = self._computeBatchIdempotencyKey(valid)
-        if batch_key in self._committedIdempotencyKeys:
+        lock_err = self._tryAcquireRunLock(batch_key)
+        if lock_err == "duplicate" or batch_key in self._committedIdempotencyKeys:
+            if lock_err is None:
+                self._releaseRunLock(batch_key, succeeded=True)
             self._recordDuplicateBlocked(f"idempotency_key:{batch_key}")
             self._showToast(
                 _t(self, "已忽略重复提交", "Duplicate submit ignored"),
@@ -1558,19 +1599,25 @@ class DropImportPipelinePage(QWidget):
                 kind="info",
             )
             return False
+        if lock_err is not None:
+            self._recordDuplicateBlocked("import_while_active")
+            return False
 
         pending_targets = [it for it in valid if it.import_status != ItemImportStatus.SUCCEEDED and it.write_count == 0]
         if not pending_targets:
+            self._releaseRunLock(batch_key, succeeded=True)
+            self._committedIdempotencyKeys.add(batch_key)
             self._recordDuplicateBlocked("batch_already_succeeded")
             return False
 
-        return self._launchImportQueue(pending_targets, batch_key=batch_key, is_retry=False)
+        return self._launchImportQueue(pending_targets, batch_key=batch_key, is_retry=False, lock_acquired=True)
 
     def retryFailedOnly(self) -> bool:
         """Re-run ONLY failed or cancelled items, strictly skipping succeeded items."""
         if not self._isAlive:
             return False
         if self.isRunActive():
+            self._rejectActiveLock()
             self._recordDuplicateBlocked("retry_while_active")
             return False
 
@@ -1580,9 +1627,30 @@ class DropImportPipelinePage(QWidget):
             return False
 
         batch_key = self._computeBatchIdempotencyKey(self._validItems())
-        return self._launchImportQueue(retry_targets, batch_key=batch_key, is_retry=True)
+        lock_err = self._tryAcquireRunLock(batch_key)
+        if lock_err == "duplicate":
+            self._recordDuplicateBlocked(f"idempotency_key:{batch_key}")
+            return False
+        if lock_err is not None:
+            self._recordDuplicateBlocked("retry_while_active")
+            return False
+        return self._launchImportQueue(retry_targets, batch_key=batch_key, is_retry=True, lock_acquired=True)
 
-    def _launchImportQueue(self, targets: List[PipelineFileItem], *, batch_key: str, is_retry: bool) -> bool:
+    def _launchImportQueue(
+        self,
+        targets: List[PipelineFileItem],
+        *,
+        batch_key: str,
+        is_retry: bool,
+        lock_acquired: bool = False,
+    ) -> bool:
+        if not lock_acquired:
+            lock_err = self._tryAcquireRunLock(batch_key)
+            if lock_err is not None:
+                self._recordDuplicateBlocked(
+                    f"idempotency_key:{batch_key}" if lock_err == "duplicate" else "import_while_active"
+                )
+                return False
         token = self._beginRun("import")
         self._activeIdempotencyKey = batch_key
         self._activeQueue = [it.item_id for it in targets]
@@ -1678,7 +1746,7 @@ class DropImportPipelinePage(QWidget):
 
         def _commit_step() -> bool:
             if not self._isTokenCurrent(token):
-                self._recordStaleIgnored(f"import_epoch_{token.epoch}_{item.item_id}")
+                self._recordStaleIgnored(f"import_epoch_{token.epoch}_{item.item_id}", token=token)
                 return False
             if item.import_status != ItemImportStatus.RUNNING:
                 self._processNextQueuedItem(token)
@@ -1815,6 +1883,9 @@ class DropImportPipelinePage(QWidget):
     def _finishImportRun(self, token: _CancellationToken):
         if not self._isTokenCurrent(token):
             return
+        if token.guard_token is not None:
+            self._epochGuard.accept(token.guard_token)
+            self._epochGuard.release(token.guard_token)
         self._activeRunKind = None
         self._activeToken = None
         self._activeQueue.clear()
@@ -1825,6 +1896,7 @@ class DropImportPipelinePage(QWidget):
         cancelled_total = sum(1 for it in valid if it.import_status == ItemImportStatus.CANCELLED)
 
         if failed_total > 0 or cancelled_total > 0:
+            self._releaseRunLock(self._activeIdempotencyKey, succeeded=False)
             self._setPhase(PipelinePhase.PARTIAL_FAILURE if failed_total > 0 else PipelinePhase.CANCELLED)
             self.startButton.error()
             self.progressInfoBar.error()
@@ -1848,6 +1920,7 @@ class DropImportPipelinePage(QWidget):
                 kind="error",
             )
         else:
+            self._releaseRunLock(self._activeIdempotencyKey, succeeded=True)
             if self._activeIdempotencyKey:
                 self._committedIdempotencyKeys.add(self._activeIdempotencyKey)
             self._setPhase(PipelinePhase.COMPLETED)
@@ -1948,40 +2021,76 @@ class DropImportPipelinePage(QWidget):
         return True
 
     # ------------------------------------------------------------------
-    # Epoch & token helpers
+    # Epoch, token & submission-lock helpers (backed by workflow_guard)
     # ------------------------------------------------------------------
+    def _tryAcquireRunLock(self, batch_key: Optional[str]) -> Optional[str]:
+        if not self._submissionLock.acquire(_PIPELINE_ACTIVE_RUN_KEY):
+            return "in_flight"
+        if batch_key:
+            if not self._submissionLock.acquire(batch_key):
+                self._submissionLock.complete(_PIPELINE_ACTIVE_RUN_KEY, succeeded=False)
+                if self._submissionLock.isCommitted(batch_key):
+                    return "duplicate"
+                return "in_flight"
+        return None
+
+    def _releaseRunLock(self, batch_key: Optional[str], *, succeeded: bool) -> None:
+        if batch_key:
+            self._submissionLock.complete(batch_key, succeeded=succeeded)
+        self._submissionLock.complete(_PIPELINE_ACTIVE_RUN_KEY, succeeded=False)
+
+    def _rejectActiveLock(self) -> None:
+        if self._activeIdempotencyKey and self._submissionLock.isInFlight(self._activeIdempotencyKey):
+            self._submissionLock.acquire(self._activeIdempotencyKey)
+        else:
+            self._submissionLock.acquire(_PIPELINE_ACTIVE_RUN_KEY)
+
     def _beginRun(self, kind: str) -> _CancellationToken:
-        self._runEpoch += 1
+        if self._activeRunKind is not None and self._activeRunKind != kind:
+            self._epochGuard.cancel(self._activeRunKind)
+        guard_token = self._epochGuard.begin(kind)
+        self._runEpoch = guard_token.epoch
         token = _CancellationToken(
-            epoch=self._runEpoch,
+            epoch=guard_token.epoch,
             selection_epoch=self._selectionEpoch,
             kind=kind,
+            guard_token=guard_token,
         )
         self._activeToken = token
         self._activeRunKind = kind
         return token
 
     def _cancelToken(self, reason: str = "cancel"):
+        had_active = self._activeRunKind is not None or self._activeToken is not None
         if self._activeToken is not None:
             self._activeToken.cancelled = True
             self._activeToken = None
-        if self._activeRunKind is not None:
-            # Bump epoch so any already-scheduled callback with the old epoch is rejected.
+        self._epochGuard.cancel(None)
+        self._releaseRunLock(self._activeIdempotencyKey or None, succeeded=False)
+        if had_active:
+            # Keep _runEpoch strictly increasing past cancelled epochs.
             self._runEpoch += 1
             self._activeRunKind = None
         if isValid(self.preflightButton):
             self.preflightButton.stop()
 
     def _isTokenCurrent(self, token: _CancellationToken) -> bool:
+        guard_tok = token.guard_token if token.guard_token is not None else RequestToken(scope=token.kind, epoch=token.epoch)
         return (
             self._isAlive
             and not token.cancelled
+            and self._epochGuard.isCurrent(guard_tok)
             and token.epoch == self._runEpoch
             and token.selection_epoch == self._selectionEpoch
             and self._activeToken is token
         )
 
-    def _recordStaleIgnored(self, detail: str):
+    def _recordStaleIgnored(self, detail: str, *, token: Optional[_CancellationToken] = None):
+        guard_tok = token.guard_token if token is not None else None
+        if guard_tok is not None and not self._epochGuard.isCurrent(guard_tok):
+            self._epochGuard.accept(guard_tok)
+        else:
+            self._epochGuard.accept(None)
         self._ignoredStaleCallbacks += 1
         self._updateDiagnosticsLabel()
         self.staleCallbackIgnored.emit(detail)

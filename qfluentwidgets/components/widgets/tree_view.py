@@ -1,7 +1,8 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import Qt, QSize, QRectF, QModelIndex, QEvent
 from PySide6.QtGui import QPainter, QColor, QPalette, QPainterPath
-from PySide6.QtWidgets import QApplication, QTreeWidget, QStyledItemDelegate, QStyle, QTreeView, QStyleOptionViewItem
+from PySide6.QtWidgets import QApplication, QTreeWidget, QStyledItemDelegate, QStyle, QTreeView, QStyleOptionViewItem, QWidget
 
 from ...common.design_tokens import SemanticColor, semanticColor
 from ...common.style_sheet import FluentStyleSheet, updateDynamicStyle, isDarkTheme, setCustomStyleSheet
@@ -276,7 +277,7 @@ class TreeViewBase:
 class TreeWidget(TreeViewBase, QTreeWidget):
     """ Tree widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._initView()
 
@@ -312,7 +313,7 @@ class TreeWidget(TreeViewBase, QTreeWidget):
 class TreeView(TreeViewBase, QTreeView):
     """ Tree view """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._initView()
 

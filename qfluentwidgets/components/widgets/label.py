@@ -1,6 +1,6 @@
 # coding:utf-8
 
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import Qt, Property, Signal, QSize, QRectF, QUrl
 from PySide6.QtGui import (QPainter, QPixmap, QColor, QFont, QImage, QPainterPath,
@@ -18,7 +18,7 @@ from .menu import LabelContextMenu
 class PixmapLabel(QLabel):
     """ Label for high dpi pixmap """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.__pixmap = QPixmap()
 
@@ -516,7 +516,7 @@ class HyperlinkLabel(QPushButton):
     """
 
     @singledispatchmethod
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._url = QUrl()
 
