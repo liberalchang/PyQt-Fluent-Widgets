@@ -8,7 +8,7 @@ import sys
 from typing import Dict, List, Optional, Tuple, Union
 import weakref
 
-from PySide6.QtCore import QFile, QObject, QEvent, QDynamicPropertyChangeEvent
+from PySide6.QtCore import QFile, QObject, QEvent, QDynamicPropertyChangeEvent, Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QApplication, QStyleFactory
 
@@ -371,7 +371,7 @@ class QssTemplate(Template):
     delimiter = '--'
 
 
-def applyThemeColor(qss: str):
+def applyThemeColor(qss: str) -> str:
     """ apply theme color to style sheet
 
     Parameters
@@ -385,7 +385,7 @@ def applyThemeColor(qss: str):
     return template.safe_substitute(mappings)
 
 
-def renderQss(qss: str):
+def renderQss(qss: str) -> str:
     """ render font and theme color to style sheet
 
     Parameters
@@ -682,7 +682,7 @@ def _get_rendered_single(source: StyleSheetBase, theme=Theme.AUTO) -> str:
     return renderQss(source.content(eff_theme))
 
 
-def getStyleSheet(source: Union[str, StyleSheetBase], theme=Theme.AUTO):
+def getStyleSheet(source: Union[str, StyleSheetBase], theme: Theme = Theme.AUTO) -> str:
     """ get style sheet
 
     Parameters
@@ -729,7 +729,7 @@ def getStyleSheet(source: Union[str, StyleSheetBase], theme=Theme.AUTO):
     return _get_rendered_single(source, eff_theme)
 
 
-def setStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme=Theme.AUTO, register=True):
+def setStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme: Theme = Theme.AUTO, register: bool = True) -> None:
     """ set the style sheet of widget
 
     Parameters
@@ -758,7 +758,7 @@ def setStyleSheet(widget: QWidget, source: Union[str, StyleSheetBase], theme=The
     widget.setStyleSheet(qss)
 
 
-def setCustomStyleSheet(widget: QWidget, lightQss: str, darkQss: str):
+def setCustomStyleSheet(widget: QWidget, lightQss: str, darkQss: str) -> None:
     """ set custom style sheet
 
     Parameters
@@ -843,7 +843,7 @@ def updateStyleSheet(lazy=False):
         styleSheetManager.deregister(widget)
 
 
-def setTheme(theme: Theme, save=False, lazy=False):
+def setTheme(theme: Theme, save: bool = False, lazy: bool = False) -> None:
     """ set the theme of application
 
     Parameters
@@ -864,7 +864,7 @@ def setTheme(theme: Theme, save=False, lazy=False):
     qconfig.themeChangedFinished.emit()
 
 
-def toggleTheme(save=False, lazy=False):
+def toggleTheme(save: bool = False, lazy: bool = False) -> None:
     """ toggle the theme of application
 
     Parameters
@@ -937,12 +937,12 @@ class ThemeColor(Enum):
         return QColor.fromHsvF(h, min(s, 1), min(v, 1))
 
 
-def themeColor():
+def themeColor() -> QColor:
     """ get theme color """
     return ThemeColor.PRIMARY.color()
 
 
-def setThemeColor(color, save=False, lazy=False):
+def setThemeColor(color: Union[QColor, Qt.GlobalColor, str], save: bool = False, lazy: bool = False) -> None:
     """ set theme color
 
     Parameters

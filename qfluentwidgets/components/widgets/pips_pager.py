@@ -1,8 +1,9 @@
 # coding:utf-8
 from enum import Enum
+from typing import Optional
 from PySide6.QtCore import Qt, Signal, QModelIndex, Property, QSize, QRectF
 from PySide6.QtGui import QPainter, QColor
-from PySide6.QtWidgets import (QStyleOptionViewItem, QStyle, QListWidget, QListWidgetItem, QStyledItemDelegate)
+from PySide6.QtWidgets import (QStyleOptionViewItem, QStyle, QListWidget, QListWidgetItem, QStyledItemDelegate, QWidget)
 
 from ...common.overload import singledispatchmethod
 from ...common.icon import FluentIcon, drawIcon
@@ -107,13 +108,13 @@ class PipsPager(QListWidget):
     currentIndexChanged = Signal(int)
 
     @singledispatchmethod
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.orientation = Qt.Horizontal
         self._postInit()
 
     @__init__.register
-    def _(self, orientation: Qt.Orientation, parent=None):
+    def _(self, orientation: Qt.Orientation, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.orientation = orientation
         self._postInit()
@@ -319,12 +320,12 @@ class PipsPager(QListWidget):
 class HorizontalPipsPager(PipsPager):
     """ Horizontal pips pager """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(Qt.Horizontal, parent)
 
 
 class VerticalPipsPager(PipsPager):
     """ Vertical pips pager """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(Qt.Vertical, parent)

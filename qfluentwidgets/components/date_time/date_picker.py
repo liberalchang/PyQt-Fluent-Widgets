@@ -1,5 +1,8 @@
 # coding:utf-8
+from typing import Optional
+
 from PySide6.QtCore import Qt, Signal, QDate, QCalendar, Property
+from PySide6.QtWidgets import QWidget
 
 from .picker_base import PickerBase, PickerPanel, PickerColumnFormatter, DigitFormatter
 
@@ -9,7 +12,7 @@ class DatePickerBase(PickerBase):
 
     dateChanged = Signal(QDate)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._date = QDate()
         self.calendar = QCalendar()
@@ -68,7 +71,7 @@ class DatePicker(DatePickerBase):
     MM_DD_YYYY = 0
     YYYY_MM_DD = 1
 
-    def __init__(self, parent=None, format=MM_DD_YYYY, isMonthTight=True):
+    def __init__(self, parent: Optional[QWidget] = None, format: int = MM_DD_YYYY, isMonthTight: bool = True) -> None:
         """
         Parameters
         ----------
@@ -234,7 +237,7 @@ class ZhDayFormatter(ZhFormatter):
 class ZhDatePicker(DatePicker):
     """ Chinese date picker """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent, DatePicker.YYYY_MM_DD)
         self.MONTH = "月"
         self.YEAR = "年"

@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Iterable, List
+from typing import Iterable, List, Optional
 
 from PySide6.QtCore import Qt, Signal, QSize, QRectF, QPoint, QPropertyAnimation, QEasingCurve, QObject
 from PySide6.QtGui import QColor, QPainter, QRegion
@@ -96,7 +96,7 @@ class ItemMaskWidget(QWidget):
 class PickerColumnFormatter(QObject):
     """ Picker column formatter """
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
 
     def encode(self, value):
@@ -200,7 +200,7 @@ def checkColumnIndex(func):
 class PickerBase(QPushButton):
     """ Picker base class """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.columns = []   # type: List[PickerColumnButton]
 
@@ -432,7 +432,7 @@ class PickerPanel(QWidget):
     resetted = Signal()
     columnValueChanged = Signal(int, str)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.itemHeight = 37
         self.listWidgets = []   # type: List[CycleListWidget]

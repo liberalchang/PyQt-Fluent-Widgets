@@ -1,10 +1,11 @@
 # coding:utf-8
 from enum import Enum
+from typing import Optional
 
 from PySide6.QtCore import Qt, QSize, QRectF, QPoint
 from PySide6.QtGui import QPainter, QPainterPath, QColor
 from PySide6.QtWidgets import (QSpinBox, QDoubleSpinBox, QToolButton, QHBoxLayout,
-                               QDateEdit, QDateTimeEdit, QTimeEdit, QVBoxLayout, QApplication)
+                               QDateEdit, QDateTimeEdit, QTimeEdit, QVBoxLayout, QApplication, QWidget)
 
 from ...common.style_sheet import FluentStyleSheet, isDarkTheme
 from ...common.icon import FluentIconBase, Theme, getIconColor
@@ -112,7 +113,7 @@ class SpinFlyoutView(FlyoutViewBase):
 class SpinBoxBase:
     """ Spin box ui """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._isError = False
         self.lightFocusedBorderColor = QColor()
@@ -198,7 +199,7 @@ class SpinBoxBase:
 class InlineSpinBoxBase(SpinBoxBase):
     """ Inline spin box base """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.upButton = SpinButton(SpinIcon.UP, self)
         self.downButton = SpinButton(SpinIcon.DOWN, self)
@@ -226,7 +227,7 @@ class InlineSpinBoxBase(SpinBoxBase):
 class CompactSpinBoxBase(SpinBoxBase):
     """ Compact spin box base """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.compactSpinButton = CompactSpinButton(self)
         self.spinFlyoutView = SpinFlyoutView(self)

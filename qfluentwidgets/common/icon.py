@@ -2,7 +2,7 @@
 from collections import OrderedDict
 from enum import Enum
 import hashlib
-from typing import Dict, Optional, Tuple, Union
+from typing import Any, Dict, Optional, Sequence, Tuple, Union
 import json
 
 from PySide6.QtXml import QDomDocument
@@ -244,7 +244,7 @@ class FontIconEngine(QIconEngine):
         return pixmap
 
 
-def getIconColor(theme=Theme.AUTO, reverse=False):
+def getIconColor(theme: Theme = Theme.AUTO, reverse: bool = False) -> str:
     """ get the color of icon based on theme """
     if not reverse:
         lc, dc = "black", "white"
@@ -259,7 +259,7 @@ def getIconColor(theme=Theme.AUTO, reverse=False):
     return color
 
 
-def drawSvgIcon(icon, painter, rect):
+def drawSvgIcon(icon: Union[str, bytes, QByteArray], painter: QPainter, rect: Union[QRect, QRectF]) -> None:
     """ draw svg icon
 
     Parameters
@@ -326,7 +326,7 @@ def drawSvgIcon(icon, painter, rect):
     renderer.render(painter, QRectF(rect))
 
 
-def writeSvg(iconPath: str, indexes=None, **attributes):
+def writeSvg(iconPath: str, indexes: Optional[Sequence[int]] = None, **attributes: Any) -> str:
     """ write svg with specified attributes
 
     Parameters
@@ -368,7 +368,13 @@ def writeSvg(iconPath: str, indexes=None, **attributes):
     return dom.toString()
 
 
-def drawIcon(icon, painter, rect, state=QIcon.Off, **attributes):
+def drawIcon(
+    icon: Union[str, QIcon, "FluentIconBase", "Icon"],
+    painter: QPainter,
+    rect: Union[QRect, QRectF],
+    state: QIcon.State = QIcon.Off,
+    **attributes: Any,
+) -> None:
     """ draw icon
 
     Parameters
@@ -843,22 +849,22 @@ class Action(QAction):
     """
 
     @singledispatchmethod
-    def __init__(self, parent: QObject = None, **kwargs):
+    def __init__(self, parent: Optional[QObject] = None, **kwargs: Any) -> None:
         super().__init__(parent, **kwargs)
         self.fluentIcon = None
 
     @__init__.register
-    def _(self, text: str, parent: QObject = None, **kwargs):
+    def _(self, text: str, parent: Optional[QObject] = None, **kwargs: Any) -> None:
         super().__init__(text, parent, **kwargs)
         self.fluentIcon = None
 
     @__init__.register
-    def _(self, icon: QIcon, text: str, parent: QObject = None, **kwargs):
+    def _(self, icon: QIcon, text: str, parent: Optional[QObject] = None, **kwargs: Any) -> None:
         super().__init__(icon, text, parent, **kwargs)
         self.fluentIcon = None
 
     @__init__.register
-    def _(self, icon: FluentIconBase, text: str, parent: QObject = None, **kwargs):
+    def _(self, icon: FluentIconBase, text: str, parent: Optional[QObject] = None, **kwargs: Any) -> None:
         super().__init__(icon.icon(), text, parent, **kwargs)
         self.fluentIcon = icon
 

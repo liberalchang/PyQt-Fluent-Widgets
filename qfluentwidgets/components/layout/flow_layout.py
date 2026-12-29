@@ -1,14 +1,14 @@
 # coding:utf-8
-# from typing import List
+from typing import Optional
 
 from PySide6.QtCore import QSize, QPoint, Qt, QRect, QPropertyAnimation, QParallelAnimationGroup, QEasingCurve, QEvent, QTimer, QObject
-from PySide6.QtWidgets import QLayout, QWidgetItem
+from PySide6.QtWidgets import QLayout, QWidget, QWidgetItem
 
 
 class FlowLayout(QLayout):
     """ Flow layout """
 
-    def __init__(self, parent=None, needAni=False, isTight=False):
+    def __init__(self, parent: Optional[QWidget] = None, needAni: bool = False, isTight: bool = False) -> None:
         """
         Parameters
         ----------
@@ -238,7 +238,7 @@ class FlowLayout(QLayout):
 
 class AdaptiveFlowLayout(FlowLayout):
 
-    def __init__(self, parent=None, needAni=False, isTight=False):
+    def __init__(self, parent: Optional[QWidget] = None, needAni: bool = False, isTight: bool = False) -> None:
         """
         Parameters
         ----------

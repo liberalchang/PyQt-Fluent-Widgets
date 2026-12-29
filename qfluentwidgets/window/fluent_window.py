@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 import sys
 
 from PySide6.QtCore import Qt, QSize, QRect, QRectF
@@ -24,7 +24,7 @@ from .stacked_widget import StackedWidget
 class FluentWidget(BackgroundAnimationWidget, FramelessWindow):
     """ Fluent widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         self._isMicaEnabled = False
         self._isAcrylicEnabled = False
         self._acrylicOpacity = 0.5
@@ -394,7 +394,7 @@ class FluentWindowBase(FluentWidget):
 class FluentTitleBarButton(TitleBarButton):
     """ Fluent title bar button """
 
-    def __init__(self, icon: Union[str, QIcon, FluentIconBase], parent=None):
+    def __init__(self, icon: Union[str, QIcon, FluentIconBase], parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setIcon(icon)
 
@@ -427,7 +427,7 @@ class FluentTitleBarButton(TitleBarButton):
 class FluentTitleBar(TitleBar):
     """ Fluent title bar"""
 
-    def __init__(self, parent):
+    def __init__(self, parent: Optional[QWidget]) -> None:
         super().__init__(parent)
         self.setFixedHeight(48)
         self.hBoxLayout.removeWidget(self.minBtn)
@@ -518,7 +518,7 @@ class FluentTitleBar(TitleBar):
 class FluentWindow(FluentWindowBase):
     """ Fluent window """
 
-    def __init__(self, parent=None, showReturnButton=True):
+    def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = True) -> None:
         super().__init__(parent)
         self.setTitleBar(FluentTitleBar(self))
 
@@ -652,7 +652,7 @@ class FluentWindow(FluentWindowBase):
 
 class MSFluentTitleBar(FluentTitleBar):
 
-    def __init__(self, parent):
+    def __init__(self, parent: Optional[QWidget]) -> None:
         super().__init__(parent)
         self.hBoxLayout.insertSpacing(0, 20)
         self.hBoxLayout.insertSpacing(2, 2)
@@ -660,7 +660,7 @@ class MSFluentTitleBar(FluentTitleBar):
 
 class FluentWidgetTitleBar(FluentTitleBar):
 
-    def __init__(self, parent):
+    def __init__(self, parent: Optional[QWidget]) -> None:
         super().__init__(parent)
 
         if sys.platform == "darwin":
@@ -679,7 +679,7 @@ class FluentWidgetTitleBar(FluentTitleBar):
 class MSFluentWindow(FluentWindowBase):
     """ Fluent window in Microsoft Store style """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setTitleBar(MSFluentTitleBar(self))
 
@@ -752,7 +752,7 @@ class MSFluentWindow(FluentWindowBase):
 
 class SplitTitleBar(TitleBar):
 
-    def __init__(self, parent):
+    def __init__(self, parent: Optional[QWidget]) -> None:
         super().__init__(parent)
         # add window icon
         self.iconLabel = QLabel(self)
@@ -780,7 +780,7 @@ class SplitTitleBar(TitleBar):
 class SplitFluentWindow(FluentWindow):
     """ Fluent window with split style """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setTitleBar(SplitTitleBar(self))
 
@@ -802,7 +802,7 @@ class FluentBackgroundTheme:
 class TopNavigationFluentWindow(FluentWindowBase):
     """ Fluent window with top navigation bar """
 
-    def __init__(self, parent=None, showReturnButton=False):
+    def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = False) -> None:
         """
         Parameters
         ----------

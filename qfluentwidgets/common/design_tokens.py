@@ -1,7 +1,7 @@
 # coding:utf-8
 from enum import Enum
 import inspect
-from typing import Callable, Dict, Optional, Tuple, Union
+from typing import Any, Callable, Dict, Optional, Tuple, Union
 import weakref
 
 from PySide6.QtCore import QObject, Signal, Qt
@@ -711,7 +711,7 @@ class DesignTokensManager(QObject):
     materialModeChanged = Signal(object)
     tokensChanged = Signal()
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self._density = DensityMode.STANDARD
         self._reducedMotion = False
@@ -1588,7 +1588,7 @@ def density() -> DensityMode:
     return designTokens.density()
 
 
-def setDensity(mode: DensityMode):
+def setDensity(mode: DensityMode) -> None:
     designTokens.setDensity(mode)
 
 
@@ -1596,7 +1596,7 @@ def isReducedMotion() -> bool:
     return designTokens.isReducedMotion()
 
 
-def setReducedMotion(enabled: bool):
+def setReducedMotion(enabled: bool) -> None:
     designTokens.setReducedMotion(enabled)
 
 
@@ -1620,11 +1620,15 @@ def batchTokenUpdates():
     return designTokens.batchUpdate()
 
 
-def setSemanticColorOverride(token: SemanticColor, light=None, dark=None):
+def setSemanticColorOverride(
+    token: SemanticColor,
+    light: Optional[Union[QColor, Qt.GlobalColor, str, tuple, list]] = None,
+    dark: Optional[Union[QColor, Qt.GlobalColor, str, tuple, list]] = None,
+) -> None:
     designTokens.setSemanticColorOverride(token, light, dark)
 
 
-def clearSemanticColorOverride(token: Optional[SemanticColor] = None):
+def clearSemanticColorOverride(token: Optional[SemanticColor] = None) -> None:
     designTokens.clearSemanticColorOverride(token)
 
 
@@ -1640,47 +1644,52 @@ def setWidgetFontFamilies(widget: QWidget, families):
     designTokens.setWidgetFontFamilies(widget, families)
 
 
-def setMetricOverride(name: str, value: int):
+def setMetricOverride(name: str, value: int) -> None:
     designTokens.setMetricOverride(name, value)
 
 
-def clearMetricOverride(name: Optional[str] = None):
+def clearMetricOverride(name: Optional[str] = None) -> None:
     designTokens.clearMetricOverride(name)
 
 
-def setMotionDurationOverride(token: MotionToken, durationMs: int):
+def setMotionDurationOverride(token: MotionToken, durationMs: int) -> None:
     designTokens.setMotionDurationOverride(token, durationMs)
 
 
-def clearMotionDurationOverride(token: Optional[MotionToken] = None):
+def clearMotionDurationOverride(token: Optional[MotionToken] = None) -> None:
     designTokens.clearMotionDurationOverride(token)
 
 
-def resetDesignTokens():
+def resetDesignTokens() -> None:
     designTokens.reset()
 
 
-def setWidgetDensity(widget: QWidget, mode: Optional[DensityMode]):
+def setWidgetDensity(widget: QWidget, mode: Optional[DensityMode]) -> None:
     designTokens.setWidgetDensity(widget, mode)
 
 
-def setWidgetReducedMotion(widget: QWidget, enabled: Optional[bool]):
+def setWidgetReducedMotion(widget: QWidget, enabled: Optional[bool]) -> None:
     designTokens.setWidgetReducedMotion(widget, enabled)
 
 
-def setWidgetSemanticColor(widget: QWidget, token: SemanticColor, light=None, dark=None):
+def setWidgetSemanticColor(
+    widget: QWidget,
+    token: SemanticColor,
+    light: Optional[Union[QColor, Qt.GlobalColor, str, tuple, list]] = None,
+    dark: Optional[Union[QColor, Qt.GlobalColor, str, tuple, list]] = None,
+) -> None:
     designTokens.setWidgetSemanticColor(widget, token, light, dark)
 
 
-def setWidgetMetric(widget: QWidget, name: str, value: Optional[int]):
+def setWidgetMetric(widget: QWidget, name: str, value: Optional[int]) -> None:
     designTokens.setWidgetMetric(widget, name, value)
 
 
-def setWidgetMotionDuration(widget: QWidget, token: MotionToken, durationMs: Optional[int]):
+def setWidgetMotionDuration(widget: QWidget, token: MotionToken, durationMs: Optional[int]) -> None:
     designTokens.setWidgetMotionDuration(widget, token, durationMs)
 
 
-def clearWidgetDesignOverrides(widget: QWidget):
+def clearWidgetDesignOverrides(widget: QWidget) -> None:
     designTokens.clearWidgetOverrides(widget)
 
 
@@ -1692,7 +1701,7 @@ def widgetReducedMotion(widget: Optional[QWidget] = None) -> bool:
     return designTokens.resolveReducedMotion(widget)
 
 
-def semanticColor(token: SemanticColor, theme=Theme.AUTO, widget: Optional[QWidget] = None) -> QColor:
+def semanticColor(token: SemanticColor, theme: Theme = Theme.AUTO, widget: Optional[QWidget] = None) -> QColor:
     return designTokens.resolveColor(token, theme, widget)
 
 
@@ -1700,7 +1709,7 @@ def designMetrics(mode: Optional[DensityMode] = None, widget: Optional[QWidget] 
     return designTokens.resolveMetrics(mode, widget)
 
 
-def designMetric(name: str, widget: Optional[QWidget] = None, default=None):
+def designMetric(name: str, widget: Optional[QWidget] = None, default: Any = None) -> Any:
     return designTokens.resolveMetric(name, widget, default)
 
 

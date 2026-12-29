@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Any, Optional, Union
 
 from PySide6.QtCore import Signal, QUrl, Qt, QRectF, QSize, QPoint, Property, QRect
 from PySide6.QtGui import QDesktopServices, QIcon, QPainter, QColor, QPainterPath, QPen
@@ -628,7 +628,7 @@ class TransparentToggleToolButton(ToggleToolButton):
 class DropDownButtonBase:
     """ Drop down button base class """
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self._menu = None
         self.arrowAni = TranslateYAnimation(self)
@@ -858,7 +858,7 @@ class SplitWidgetBase(QWidget):
 
     dropDownClicked = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.flyout = None  # type: QWidget
         self.dropButton = SplitDropButton(self)

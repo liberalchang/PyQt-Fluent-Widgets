@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 from PySide6.QtCore import Qt, Signal, QRectF
 from PySide6.QtGui import QPainter, QIcon, QColor, QPen
 from PySide6.QtWidgets import QApplication, QWidget
@@ -79,7 +79,7 @@ class SegmentedToggleToolItem(TransparentToolButton):
 class SegmentedWidget(Pivot):
     """ Segmented widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.slideAni = FluentAnimation.create(
             FluentAnimationType.POINT_TO_POINT, FluentAnimationProperty.SCALE, value=0, parent=self)
@@ -141,7 +141,7 @@ class SegmentedWidget(Pivot):
 class SegmentedToolWidget(SegmentedWidget):
     """ Segmented tool widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WA_StyledBackground)
 

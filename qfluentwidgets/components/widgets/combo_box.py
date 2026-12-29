@@ -1,11 +1,11 @@
 # coding:utf-8
 import sys
-from typing import Union, Iterable
+from typing import Union, Iterable, Optional
 import weakref
 
 from PySide6.QtCore import Qt, Signal, QRectF, QPoint, QEvent
 from PySide6.QtGui import QPainter, QAction, QCursor, QIcon, QPen
-from PySide6.QtWidgets import QPushButton, QApplication
+from PySide6.QtWidgets import QPushButton, QApplication, QWidget
 
 from .acrylic_label import _is_qt_valid
 from .menu import RoundMenu, MenuAnimationType, IndicatorMenuItemDelegate
@@ -397,7 +397,7 @@ class ComboBox(QPushButton, ComboBoxBase):
     activated = Signal(int)
     textActivated = Signal(str)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.arrowAni = TranslateYAnimation(self)
         self._setUpUi()
@@ -485,7 +485,7 @@ class EditableComboBox(LineEdit, ComboBoxBase):
     activated = Signal(int)
     textActivated = Signal(str)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._setUpUi()
 

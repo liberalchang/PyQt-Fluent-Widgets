@@ -62,7 +62,7 @@ from ._command_bar.widgets import (
 class CommandBar(QFrame):
     """ Command bar """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._orientation = Qt.Horizontal
         self._widgets = []  # type: List[QWidget]
@@ -1109,7 +1109,7 @@ class CommandViewBar(CommandBar):
 class CommandBarView(FlyoutViewBase):
     """ Command bar view """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.bar = CommandViewBar(self)
         self.hBoxLayout = QHBoxLayout(self)
@@ -1264,7 +1264,7 @@ class CommandBarView(FlyoutViewBase):
 class VerticalCommandBar(CommandBar):
     """ Vertical command bar """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setOrientation(Qt.Vertical)
 
@@ -1272,7 +1272,7 @@ class VerticalCommandBar(CommandBar):
 class ResponsiveCommandBar(CommandBar):
     """ Responsive command bar """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._isResponsive = True
 
@@ -1296,7 +1296,7 @@ class ResponsiveCommandBar(CommandBar):
 class MovableCommandBar(CommandBar):
     """ Movable command bar with drag and dock functionality """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._dockPosition = DockPosition.TOP
         self._dragStartPos = QPoint()
