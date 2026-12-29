@@ -226,6 +226,8 @@ class _PendingMutation:
     recordUndo: bool
     description: str
     onComplete: Optional[Callable[[MutationResult], None]]
+    historyAction: Optional[str] = None
+    historyEntry: Optional[DataEditEntry] = None
 
 
 @dataclass
@@ -310,6 +312,7 @@ class PagedDataSourceController(QObject):
         self._lastError: Optional[str] = None
         self._retainedDrafts: Dict[Any, _RetainedDraft] = {}
         self._pendingMutations: Dict[int, _PendingMutation] = {}
+        self._historyActionInFlight: Optional[str] = None
 
         # Telemetry
         self.requestCount = 0
@@ -687,6 +690,7 @@ class PagedDataSourceController(QObject):
     def _markDisposedOnDestroy(self):
         self._disposed = True
         self._pendingMutations.clear()
+        self._historyActionInFlight = None
         self._cancelActive()
 
     def _setLoading(self, loading: bool):
@@ -816,7 +820,32 @@ class PagedDataSourceController(QObject):
         description: str = "",
         onComplete: Optional[Callable[[MutationResult], None]] = None,
     ):
+        self._submitMutation(
+            rowId,
+            changes,
+            expectedRevision=expectedRevision,
+            previousValues=previousValues,
+            recordUndo=recordUndo,
+            description=description,
+            onComplete=onComplete,
+        )
+
+    def _submitMutation(
+        self,
+        rowId: Any,
+        changes: Mapping[str, Any],
+        *,
+        expectedRevision: Optional[int] = None,
+        previousValues: Optional[Mapping[str, Any]] = None,
+        recordUndo: bool = True,
+        description: str = "",
+        onComplete: Optional[Callable[[MutationResult], None]] = None,
+        historyAction: Optional[str] = None,
+        historyEntry: Optional[DataEditEntry] = None,
+    ):
         if self._disposed:
+            if historyAction is not None:
+                self._historyActionInFlight = None
             return
         exp_rev = self._model.rowRevision(rowId) if expectedRevision is None else int(expectedRevision)
         clean_changes = dict(changes)
@@ -843,6 +872,8 @@ class PagedDataSourceController(QObject):
             recordUndo=recordUndo,
             description=description,
             onComplete=onComplete,
+            historyAction=historyAction,
+            historyEntry=historyEntry,
         )
 
         try:
@@ -882,6 +913,9 @@ class PagedDataSourceController(QObject):
             self.ignoredMutationCount += 1
             return
 
+        if pending.historyAction is not None:
+            self._historyActionInFlight = None
+
         rowId = pending.rowId
         exp_rev = pending.expectedRevision
         clean_changes = pending.changes
@@ -895,7 +929,15 @@ class PagedDataSourceController(QObject):
                 self._model.applyRowUpdate(rowId, clean_changes, new_rev)
             finally:
                 self._suppressCellEditSignal = False
-            if pending.recordUndo:
+            if pending.historyAction == "undo":
+                committed = self._history.commitUndo(new_rev, expectedEntry=pending.historyEntry)
+                if committed is not None:
+                    self.historyChanged.emit(self._history.canUndo(), self._history.canRedo())
+            elif pending.historyAction == "redo":
+                committed = self._history.commitRedo(new_rev, expectedEntry=pending.historyEntry)
+                if committed is not None:
+                    self.historyChanged.emit(self._history.canUndo(), self._history.canRedo())
+            elif pending.recordUndo:
                 self._history.push(
                     DataEditEntry(
                         rowId=rowId,
@@ -922,7 +964,7 @@ class PagedDataSourceController(QObject):
             try:
                 if srv_rec:
                     self._model.applyRowUpdate(rowId, srv_rec, srv_rev)
-                elif before_map:
+                elif before_map and pending.historyAction is None:
                     self._model.applyRowUpdate(rowId, before_map, exp_rev)
             finally:
                 self._suppressCellEditSignal = False
@@ -936,7 +978,7 @@ class PagedDataSourceController(QObject):
             )
             self._suppressCellEditSignal = True
             try:
-                if before_map:
+                if before_map and pending.historyAction is None:
                     self._model.applyRowUpdate(rowId, before_map, exp_rev)
             finally:
                 self._suppressCellEditSignal = False
@@ -946,31 +988,41 @@ class PagedDataSourceController(QObject):
             pending.onComplete(result)
 
     def undo(self) -> bool:
-        entry = self._history.popUndo()
+        if self._disposed or self._historyActionInFlight is not None:
+            return False
+        entry = self._history.peekUndo()
         if entry is None:
             return False
-        self.submitEdit(
+        self._historyActionInFlight = "undo"
+        self._submitMutation(
             entry.rowId,
             entry.before,
-            expectedRevision=self._model.rowRevision(entry.rowId),
+            expectedRevision=int(entry.afterRevision),
             previousValues=entry.after,
             recordUndo=False,
+            description=entry.description,
+            historyAction="undo",
+            historyEntry=entry,
         )
-        self.historyChanged.emit(self._history.canUndo(), self._history.canRedo())
         return True
 
     def redo(self) -> bool:
-        entry = self._history.popRedo()
+        if self._disposed or self._historyActionInFlight is not None:
+            return False
+        entry = self._history.peekRedo()
         if entry is None:
             return False
-        self.submitEdit(
+        self._historyActionInFlight = "redo"
+        self._submitMutation(
             entry.rowId,
             entry.after,
-            expectedRevision=self._model.rowRevision(entry.rowId),
+            expectedRevision=int(entry.beforeRevision),
             previousValues=entry.before,
             recordUndo=False,
+            description=entry.description,
+            historyAction="redo",
+            historyEntry=entry,
         )
-        self.historyChanged.emit(self._history.canUndo(), self._history.canRedo())
         return True
 
     # ------------------------------------------------------------------
@@ -981,6 +1033,7 @@ class PagedDataSourceController(QObject):
             return
         self._disposed = True
         self._pendingMutations.clear()
+        self._historyActionInFlight = None
         self._cancelActive()
         self._setLoading(False)
         pairs = (

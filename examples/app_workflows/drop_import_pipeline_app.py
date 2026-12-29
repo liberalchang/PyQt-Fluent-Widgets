@@ -146,6 +146,7 @@ class PipelineFileItem:
     completed_at: str = ""
     attempt_history: List[AttemptRecord] = field(default_factory=list)
     committed_key: str = ""
+    notify_warnings: List[str] = field(default_factory=list)
 
 
 @dataclass
@@ -274,12 +275,14 @@ class DropImportPipelinePage(QWidget):
         self._ignoredStaleCallbacks: int = 0
         self._ignoredDuplicateSubmits: int = 0
         self._writeLog: List[Tuple[str, str, int, int]] = []  # (path, trace_id, run_epoch, attempt)
+        self._notifyWarnings: List[Tuple[str, str, int, str]] = []  # (path, trace_id, run_epoch, warning)
         self._deferredCallbacks: List[DeferredCallback] = []
         self._faultConfig = FaultConfig()
 
         # External hooks
         self._externalDialogHandler: Optional[Callable[[QWidget, str, str, str], List[str]]] = None
         self._writerHook: Optional[Callable[[PipelineFileItem, int, str], None]] = None
+        self._postWriteNotifyHook: Optional[Callable[[PipelineFileItem, int, str], None]] = None
 
         # Lifecycle & timers
         self._isAlive = True
@@ -790,8 +793,12 @@ class DropImportPipelinePage(QWidget):
         return []
 
     def setWriterHook(self, hook: Optional[Callable[[PipelineFileItem, int, str], None]]):
-        """Optional hook called exactly when a file write commits."""
+        """Optional commit hook executed before write bookkeeping; raising aborts commit for retry."""
         self._writerHook = hook
+
+    def setPostWriteNotifyHook(self, hook: Optional[Callable[[PipelineFileItem, int, str], None]]):
+        """Optional hook called after commit bookkeeping completes; raising is isolated as a warning."""
+        self._postWriteNotifyHook = hook
 
     def setAllowedExtensions(self, extensions: Sequence[str]):
         self._allowedExtensions = tuple(
@@ -892,6 +899,10 @@ class DropImportPipelinePage(QWidget):
 
     def writeLog(self) -> List[Tuple[str, str, int, int]]:
         return list(self._writeLog)
+
+    def notifyWarnings(self) -> List[Tuple[str, str, int, str]]:
+        """Return isolated post-write notification warnings as ``(path, trace_id, run_epoch, warning)``."""
+        return list(self._notifyWarnings)
 
     def committedIdempotencyKeys(self) -> Set[str]:
         return set(self._committedIdempotencyKeys)
@@ -1437,8 +1448,37 @@ class DropImportPipelinePage(QWidget):
             if not self._isTokenCurrent(token):
                 self._recordStaleIgnored(f"import_epoch_{token.epoch}_{item.item_id}")
                 return False
-            self._finalizeItemOutcome(item, token, outcome_status, trace_id, err_msg)
-            self._processNextQueuedItem(token)
+            if item.import_status != ItemImportStatus.RUNNING:
+                self._processNextQueuedItem(token)
+                return False
+            try:
+                self._finalizeItemOutcome(item, token, outcome_status, trace_id, err_msg)
+            except Exception as exc:
+                # Defensive guard so no exception escapes timer callbacks or leaves item RUNNING.
+                if item.import_status == ItemImportStatus.RUNNING:
+                    item.import_status = ItemImportStatus.FAILED
+                    item.last_error = _t(
+                        self,
+                        f"提交异常: {type(exc).__name__}: {exc} [{trace_id}]",
+                        f"Commit error: {type(exc).__name__}: {exc} [{trace_id}]",
+                    )
+                    self._activeRunFailed += 1
+                    item.attempt_history.append(
+                        AttemptRecord(
+                            attempt=item.attempt_count,
+                            run_epoch=token.epoch,
+                            trace_id=trace_id,
+                            status=ItemImportStatus.FAILED.value,
+                            error=item.last_error,
+                            timestamp=_now_iso(),
+                            wrote=False,
+                        )
+                    )
+                    self._activeRunProcessed += 1
+                    self._renderTable()
+                    self._updateSummaryLabel()
+            if self._isTokenCurrent(token):
+                self._processNextQueuedItem(token)
             return True
 
         if self._faultConfig.hold_import_response:
@@ -1471,16 +1511,32 @@ class DropImportPipelinePage(QWidget):
         wrote = False
         if status == ItemImportStatus.SUCCEEDED:
             if item.write_count == 0:
-                item.write_count += 1
-                item.committed_key = self._activeIdempotencyKey
-                wrote = True
-                self._writeLog.append((item.path, trace_id, token.epoch, item.attempt_count))
+                commit_error = ""
                 if self._writerHook is not None:
-                    self._writerHook(item, token.epoch, trace_id)
-                self.itemWritten.emit(item.path, trace_id, item.write_count)
-            item.import_status = ItemImportStatus.SUCCEEDED
-            item.last_error = ""
-            self._activeRunSucceeded += 1
+                    try:
+                        self._writerHook(item, token.epoch, trace_id)
+                    except Exception as exc:
+                        commit_error = f"{type(exc).__name__}: {exc} [{trace_id}]"
+                if commit_error:
+                    item.import_status = ItemImportStatus.FAILED
+                    item.last_error = _t(
+                        self,
+                        f"写入提交失败: {commit_error}",
+                        f"Writer commit failed: {commit_error}",
+                    )
+                    self._activeRunFailed += 1
+                else:
+                    item.write_count += 1
+                    item.committed_key = self._activeIdempotencyKey
+                    wrote = True
+                    self._writeLog.append((item.path, trace_id, token.epoch, item.attempt_count))
+                    item.import_status = ItemImportStatus.SUCCEEDED
+                    item.last_error = ""
+                    self._activeRunSucceeded += 1
+            else:
+                item.import_status = ItemImportStatus.SUCCEEDED
+                item.last_error = ""
+                self._activeRunSucceeded += 1
         elif status == ItemImportStatus.FAILED:
             item.import_status = ItemImportStatus.FAILED
             item.last_error = error or _t(self, "导入失败", "Import failed")
@@ -1511,6 +1567,17 @@ class DropImportPipelinePage(QWidget):
 
         self._renderTable()
         self._updateSummaryLabel()
+
+        if wrote:
+            self.itemWritten.emit(item.path, trace_id, item.write_count)
+            if self._postWriteNotifyHook is not None:
+                try:
+                    self._postWriteNotifyHook(item, token.epoch, trace_id)
+                except Exception as exc:
+                    warning_msg = f"Post-write notification failed ({type(exc).__name__}): {exc} [{trace_id}]"
+                    self._notifyWarnings.append((item.path, trace_id, token.epoch, warning_msg))
+                    item.notify_warnings.append(warning_msg)
+                    self._updateDiagnosticsLabel()
 
     def _finishImportRun(self, token: _CancellationToken):
         if not self._isTokenCurrent(token):
@@ -1799,13 +1866,15 @@ class DropImportPipelinePage(QWidget):
             self.diagnosticsLabel.setText(
                 f"轮次 Epoch: {self._runEpoch} | 选择 Epoch: {self._selectionEpoch} | "
                 f"丢弃过期回调: {self._ignoredStaleCallbacks} | 拦截重复提交: {self._ignoredDuplicateSubmits} | "
-                f"挂起响应: {pending_def} | 已提交键: {len(self._committedIdempotencyKeys)}"
+                f"挂起响应: {pending_def} | 已提交键: {len(self._committedIdempotencyKeys)} | "
+                f"通知警告: {len(self._notifyWarnings)}"
             )
         else:
             self.diagnosticsLabel.setText(
                 f"Run Epoch: {self._runEpoch} | Selection Epoch: {self._selectionEpoch} | "
                 f"Ignored Stale Callbacks: {self._ignoredStaleCallbacks} | Blocked Duplicates: {self._ignoredDuplicateSubmits} | "
-                f"Held Responses: {pending_def} | Committed Keys: {len(self._committedIdempotencyKeys)}"
+                f"Held Responses: {pending_def} | Committed Keys: {len(self._committedIdempotencyKeys)} | "
+                f"Notify Warnings: {len(self._notifyWarnings)}"
             )
 
     def _formatPreflightCell(self, item: PipelineFileItem) -> str:
@@ -1837,11 +1906,14 @@ class DropImportPipelinePage(QWidget):
         warn_color = semanticColor(SemanticColor.WARNING, widget=self)
 
         for row, item in enumerate(self._items):
-            err_or_trace = (
-                f"{item.last_error} [{item.trace_id}]".strip()
-                if item.last_error
-                else (item.trace_id or item.preflight_message)
-            )
+            if item.last_error:
+                err_or_trace = (
+                    item.last_error
+                    if item.trace_id and item.trace_id in item.last_error
+                    else f"{item.last_error} [{item.trace_id}]".strip()
+                )
+            else:
+                err_or_trace = item.trace_id or item.preflight_message
             values = [
                 item.path,
                 self._formatPreflightCell(item),

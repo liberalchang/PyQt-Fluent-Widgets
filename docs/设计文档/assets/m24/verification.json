@@ -1,0 +1,77 @@
+{
+  "milestone": "M24",
+  "baseline_commit": "389a324",
+  "host": "Windows 11 x64 (build 26300)",
+  "python": "3.11.9",
+  "pyside6": "6.12.1",
+  "probe_verification": {
+    "offscreen": {
+      "combo": {
+        "distinct_AB": { "activated": [1], "text": "B", "data": 102 },
+        "duplicate_AA": { "activated": [1], "text": "A", "data": 102 },
+        "leading_space_B": { "activated": [1], "text": " B", "data": 102 },
+        "remove_while_open": { "closed": true, "activated": [] }
+      },
+      "model_combo": {
+        "add_item_user_data_42": { "data": 42, "decoration": null, "errors": [] },
+        "insert_item_falsy_zero": 0,
+        "insert_items_order": ["zero", "a", "b", "c"],
+        "external_remove_row_1": { "button": "C", "current": "C", "data": 103, "signals": [1] }
+      },
+      "controller_undo": {
+        "without_refresh": { "serverAfterUndo": "remote", "conflicts": [2], "undoDepth": 1, "redoDepth": 0 },
+        "after_refresh": { "serverAfterUndo": "remote", "conflicts": [2], "undoDepth": 1, "redoDepth": 0 }
+      },
+      "batch_undo": {
+        "owners": ["lidar-team", "local", "remote", "remote"],
+        "restored": 0,
+        "conflicts": 1
+      },
+      "drop_import_writer_hook_error": {
+        "error": null,
+        "active": false,
+        "logCount": 0,
+        "status": "failed"
+      }
+    },
+    "windows_native": {
+      "combo_ok": true,
+      "model_combo_ok": true,
+      "controller_undo_ok": true
+    }
+  },
+  "m24_new_suites": {
+    "test_m24_combo_box.py": 10,
+    "test_m24_model_combo_box.py": 9,
+    "test_m24_undo_concurrency.py": 10,
+    "test_m24_import_ci.py": 8,
+    "total_new_tests": 37
+  },
+  "full_regression": {
+    "tier": "full",
+    "total_modules": 95,
+    "passed": 92,
+    "passed_with_skips": 3,
+    "assertion_failure": 0,
+    "crash": 0,
+    "timeout": 0,
+    "total_tests": 898,
+    "offscreen_passed": 890,
+    "offscreen_skipped_native": 8,
+    "windows_native_round2_isolated": "7/7 passed",
+    "deduplicated_passed": 898
+  },
+  "checks": {
+    "m18_dual_cache_stability": "passed (rounds=1)",
+    "public_api_manifest": "passed (731 top-level, 27 identity, 386/531 full typed, 0 eager optional deps)",
+    "m17_devtools_validate": "passed (0 errors, 0 warnings)"
+  },
+  "residual_out_of_scope": [
+    "AsyncPagedWindowCache activeScopes reclamation and shrink clipping (M25)",
+    "Single-select ComboBox 1000-item bulk menu layout performance (M25)",
+    "100k-row filtered query async offloading (M25)",
+    "English DropImportPipeline 640x520 and FilterBatchEdit 960x680 narrow adaptive layout (M26)",
+    "data_workspace lazy exports and shared workflow_guard convergence (M27)",
+    "Version bump away from reused 1.11.3.post5 before next release (M29)"
+  ]
+}
