@@ -328,6 +328,7 @@ class LiberGalleryWindow(QWidget):
         self._cache_mode: str = cacheMode
         self._max_cached_pages: int = max(0, int(maxCachedPages))
         self._preview_cache: "OrderedDict[str, Tuple[QWidget, Tuple]]" = OrderedDict()
+        self._cache_epoch: int = 0
         self._saved_states: Dict[str, Dict[str, Any]] = {}
         self._entry_generation: int = 0
         self._selection_version: int = 0
@@ -1111,6 +1112,7 @@ class LiberGalleryWindow(QWidget):
             self._lifecycle_stats["destroyed"] += 1
 
     def _evict_all_cached_instances(self) -> None:
+        self._cache_epoch += 1
         while self._preview_cache:
             _evicted_id, (evicted_widget, _sig) = self._preview_cache.popitem(last=False)
             _dispose_preview_widget(evicted_widget)
@@ -1200,8 +1202,32 @@ class LiberGalleryWindow(QWidget):
         def _stale() -> bool:
             return self._cleaned or gen != self._entry_generation or version != self._selection_version
 
+        # Reserve cached target before teardown so parking the outgoing page
+        # cannot evict the very page we are switching to at maxCachedPages.
+        cached = self._preview_cache.pop(item_id, None)
+        cache_epoch = self._cache_epoch
+
+        def _discard_reserved() -> None:
+            nonlocal cached
+            if cached is not None:
+                widget, _sig = cached
+                cached = None
+                _dispose_preview_widget(widget)
+                self._lifecycle_stats["destroyed"] += 1
+
+        def _reserved_invalidated() -> bool:
+            return (
+                cached is not None
+                and (
+                    self._cache_mode != "lru"
+                    or self._max_cached_pages == 0
+                    or cache_epoch != self._cache_epoch
+                )
+            )
+
         self._teardown_preview(park_in_cache=True)
         if _stale():
+            _discard_reserved()
             return
         self._active_item_id = item_id
         self._active_entry_id = new_entry_id
@@ -1273,11 +1299,14 @@ class LiberGalleryWindow(QWidget):
         self.metaView.setPlainText("\n".join(meta_lines))
         self.copyCodeBtn.setEnabled(bool(self.codeView.toPlainText().strip()))
         if _stale():
+            _discard_reserved()
             return
+        if _reserved_invalidated():
+            _discard_reserved()
 
-        cached = self._preview_cache.pop(item_id, None)
         if cached is not None:
             preview, cached_sig = cached
+            cached = None
             self._lifecycle_stats["reused"] += 1
             self._current_preview = preview
             self._previewHolderLayout.addWidget(preview, 1)
