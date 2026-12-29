@@ -1,13 +1,15 @@
 # coding:utf-8
 import json
 from typing import Optional, Union
+import weakref
 import numpy as np
 from PySide6.QtCore import Slot, QUrl, Signal, QObject, Qt, QEvent
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QMenu, QApplication
+from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QMenu
 
 from ...common.chart_resource import ChartResource
 from ...common.config import qconfig
+from ..widgets._m3_utils import isQtValid
 from ..widgets.table_view import _resolve_surface_color, _subscribe_surface
 from .echarts_widget import (
     _build_echarts_theme_js,
@@ -65,40 +67,11 @@ class _NoContextMenuPage(QWebEnginePage):
         return QMenu()
 
 
-class _GlobalContextMenuBlocker(QObject):
-    """ 全局事件过滤器：只屏蔽 EChartsWidget 内部对象触发的右键菜单 """
-
-    def __init__(self, owner: QObject):
-        super().__init__(owner)
-        self._owner = owner
-
-    def _belongsToOwner(self, obj: QObject) -> bool:
-        o = obj
-        while o is not None:
-            if o is self._owner:
-                return True
-            o = o.parent()
-        return False
-
-    def eventFilter(self, obj, event):
-        if self._owner is None:
-            return False
-
-        if not self._belongsToOwner(obj):
-            return False
-
-        et = event.type()
-        if et == QEvent.Type.ContextMenu:
-            return True
-
-        if et in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease, QEvent.Type.MouseButtonDblClick):
-            try:
-                if event.button() == Qt.MouseButton.RightButton:
-                    return True
-            except Exception:
-                return False
-
-        return False
+_BLOCKED_MOUSE_EVENTS = (
+    QEvent.Type.MouseButtonPress,
+    QEvent.Type.MouseButtonRelease,
+    QEvent.Type.MouseButtonDblClick,
+)
 
 
 class EChartsWidgetStrict(FramelessWebEngineView):
@@ -114,6 +87,7 @@ class EChartsWidgetStrict(FramelessWebEngineView):
         self.isLoaded = False
         self._cachedOption = None
         self._themeSignalConnected = False
+        self._filteredWidgets: weakref.WeakSet[QObject] = weakref.WeakSet()
 
         if not WEBENGINE_AVAILABLE:
             layout = QVBoxLayout(self)
@@ -127,15 +101,11 @@ class EChartsWidgetStrict(FramelessWebEngineView):
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.customContextMenuRequested.connect(lambda _: None)
 
-        # 安装事件过滤器，吞掉右键相关事件（WebEngine 内部子控件也会触发菜单）
-        self.installEventFilter(self)
-
-        # 安装全局事件过滤器，覆盖 QtWebEngine 内部非 QWidget 对象/延迟创建对象
-        app = QApplication.instance()
-        self._globalContextMenuBlocker = None
-        if app is not None:
-            self._globalContextMenuBlocker = _GlobalContextMenuBlocker(self)
-            app.installEventFilter(self._globalContextMenuBlocker)
+        # 仅在当前视图及其内部渲染子控件上安装局部事件过滤器。
+        # 注意：禁止在 QApplication 上安装 Python eventFilter，否则 PySide6/Shiboken
+        # 会在 C++ 通知链路中包装 Chromium 内部延迟创建/销毁的原生对象而触发 SIGSEGV。
+        self._installLocalContextMenuFilter(self, setPolicy=False)
+        self._installSubtreeContextMenuFilters()
 
         # 额外设置自定义 Page
         self.setPage(_NoContextMenuPage(self))
@@ -217,6 +187,8 @@ class EChartsWidgetStrict(FramelessWebEngineView):
 
     def showEvent(self, e):
         super().showEvent(e)
+        if WEBENGINE_AVAILABLE:
+            self._installSubtreeContextMenuFilters()
         _subscribe_surface(self, self.syncTheme)
         self.syncTheme()
 
@@ -248,13 +220,8 @@ class EChartsWidgetStrict(FramelessWebEngineView):
             "window.oncontextmenu = function(e){ if(e){ e.preventDefault(); } return false; };"
         )
 
-        # 给内部子控件也安装事件过滤器
-        for w in self.findChildren(QWidget):
-            try:
-                w.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
-                w.installEventFilter(self)
-            except Exception:
-                pass
+        # 给内部子控件及 focusProxy 安装局部事件过滤器
+        self._installSubtreeContextMenuFilters()
 
         self.resizeEvent(None)
 
@@ -288,17 +255,87 @@ class EChartsWidgetStrict(FramelessWebEngineView):
             except Exception:
                 pass
 
+    def _ownsWidget(self, widget) -> bool:
+        if not isQtValid(self) or not isQtValid(widget) or not isinstance(widget, QWidget):
+            return False
+        if widget is self:
+            return True
+        try:
+            return bool(self.isAncestorOf(widget))
+        except RuntimeError:
+            return False
+
+    def _installLocalContextMenuFilter(self, widget, *, setPolicy: bool = True) -> None:
+        if not self._ownsWidget(widget):
+            return
+        if widget in self._filteredWidgets:
+            return
+        try:
+            if setPolicy:
+                widget.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
+            widget.installEventFilter(self)
+            self._filteredWidgets.add(widget)
+        except Exception:
+            return
+        try:
+            proxy = widget.focusProxy()
+        except Exception:
+            proxy = None
+        if proxy is not None and proxy is not widget and self._ownsWidget(proxy):
+            self._installLocalContextMenuFilter(proxy, setPolicy=True)
+
+    def _installSubtreeContextMenuFilters(self) -> None:
+        if not isQtValid(self):
+            return
+        self._installLocalContextMenuFilter(self, setPolicy=False)
+        try:
+            children = self.findChildren(QWidget)
+        except Exception:
+            return
+        for w in children:
+            self._installLocalContextMenuFilter(w, setPolicy=True)
+
+    def _removeLocalContextMenuFilters(self) -> None:
+        widgets = list(self._filteredWidgets)
+        self._filteredWidgets.clear()
+        if not isQtValid(self):
+            return
+        for w in widgets:
+            if isQtValid(w):
+                try:
+                    w.removeEventFilter(self)
+                except Exception:
+                    pass
+
     def contextMenuEvent(self, event):
         event.accept()
 
     def eventFilter(self, obj, event):
-        et = event.type()
-        if et == QEvent.Type.ContextMenu:
-            return True
+        if event is None or not isQtValid(self):
+            return False
 
-        if et in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease, QEvent.Type.MouseButtonDblClick):
+        try:
+            et = event.type()
+        except RuntimeError:
+            return False
+
+        if et == QEvent.Type.ChildPolished:
             try:
-                if event.button() == Qt.MouseButton.RightButton:
+                child = event.child()
+            except RuntimeError:
+                child = None
+            if child is not None and self._ownsWidget(child):
+                self._installLocalContextMenuFilter(child, setPolicy=True)
+            return super().eventFilter(obj, event)
+
+        if et == QEvent.Type.ContextMenu:
+            if self._ownsWidget(obj):
+                return True
+            return super().eventFilter(obj, event)
+
+        if et in _BLOCKED_MOUSE_EVENTS:
+            try:
+                if event.button() == Qt.MouseButton.RightButton and self._ownsWidget(obj):
                     return True
             except Exception:
                 pass
@@ -312,12 +349,7 @@ class EChartsWidgetStrict(FramelessWebEngineView):
             except Exception:
                 pass
             self._themeSignalConnected = False
-        app = QApplication.instance()
-        if app is not None and getattr(self, '_globalContextMenuBlocker', None) is not None:
-            try:
-                app.removeEventFilter(self._globalContextMenuBlocker)
-            except Exception:
-                pass
+        self._removeLocalContextMenuFilters()
 
         return super().closeEvent(event)
 

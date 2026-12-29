@@ -1350,6 +1350,70 @@ print('OK_NO_NUMPY_VISPY')
             widget.deleteLater()
         _flush()
 
+    def test_echarts_strict_no_global_filter_and_local_context_menu_blocking(self):
+        """Regression: real EChartsWidgetStrict must never install a QApplication eventFilter
+        and must block right-click/context menu only on itself and owned descendants."""
+        from unittest import mock
+        from PySide6.QtCore import QChildEvent, QPointF
+        from PySide6.QtGui import QContextMenuEvent, QKeyEvent, QMouseEvent
+        from PySide6.QtWidgets import QApplication, QWidget
+        from qfluentwidgets.components.charts import echarts_widget_strict as strict_mod
+
+        if not strict_mod.WEBENGINE_AVAILABLE:
+            self.skipTest("QtWebEngine unavailable")
+
+        app = QApplication.instance()
+        host = QWidget()
+        external = QWidget(host)
+        external.setContextMenuPolicy(Qt.ContextMenuPolicy.DefaultContextMenu)
+        chart = None
+        try:
+            with mock.patch.object(strict_mod.EChartsWidgetStrict, "setUrl"), \
+                    mock.patch.object(app, "installEventFilter", side_effect=AssertionError("global installEventFilter forbidden")):
+                chart = strict_mod.EChartsWidgetStrict(host)
+                self.assertEqual(chart.contextMenuPolicy(), Qt.ContextMenuPolicy.CustomContextMenu)
+
+                child = QWidget(chart)
+                # External focusProxy must never receive NoContextMenu or local event filter
+                child.setFocusProxy(external)
+                chart._installSubtreeContextMenuFilters()
+                self.assertEqual(child.contextMenuPolicy(), Qt.ContextMenuPolicy.NoContextMenu)
+                self.assertEqual(external.contextMenuPolicy(), Qt.ContextMenuPolicy.DefaultContextMenu)
+                self.assertNotIn(external, chart._filteredWidgets)
+
+                # Delayed child registered via ChildPolished is guarded locally
+                late_child = QWidget(chart)
+                chart.eventFilter(chart, QChildEvent(QEvent.Type.ChildPolished, late_child))
+                self.assertEqual(late_child.contextMenuPolicy(), Qt.ContextMenuPolicy.NoContextMenu)
+                self.assertIn(late_child, chart._filteredWidgets)
+
+                ctx_ev = QContextMenuEvent(QContextMenuEvent.Reason.Mouse, QPointF(5, 5).toPoint(), QPointF(5, 5).toPoint())
+                r_press = QMouseEvent(QEvent.Type.MouseButtonPress, QPointF(5, 5), Qt.MouseButton.RightButton, Qt.MouseButton.RightButton, Qt.KeyboardModifier.NoModifier)
+                l_press = QMouseEvent(QEvent.Type.MouseButtonPress, QPointF(5, 5), Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+                k_press = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_A, Qt.KeyboardModifier.NoModifier, "a")
+
+                # Right-click & ContextMenu on chart and owned child are blocked
+                self.assertTrue(chart.eventFilter(chart, ctx_ev))
+                self.assertTrue(chart.eventFilter(child, ctx_ev))
+                self.assertTrue(chart.eventFilter(child, r_press))
+
+                # Left-click, keyboard, external sibling, and reparented child pass through
+                self.assertFalse(chart.eventFilter(child, l_press))
+                self.assertFalse(chart.eventFilter(child, k_press))
+                self.assertFalse(chart.eventFilter(external, ctx_ev))
+                self.assertFalse(chart.eventFilter(external, r_press))
+
+                late_child.setParent(host)
+                self.assertFalse(chart.eventFilter(late_child, ctx_ev))
+                self.assertFalse(chart.eventFilter(late_child, r_press))
+        finally:
+            if chart is not None:
+                chart.close()
+                chart.deleteLater()
+            host.close()
+            host.deleteLater()
+            _flush()
+
 
 if __name__ == "__main__":
     unittest.main()

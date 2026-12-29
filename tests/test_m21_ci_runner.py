@@ -472,6 +472,120 @@ class TestM21DiscoveryAndWorkflow(unittest.TestCase):
         self.assertGreaterEqual(len(specialized_tier), 33)
         self.assertTrue(set(specialized_tier).issubset(full_tier))
 
+        # Verify Ubuntu full job runtime deps and step-scoped Xvfb/xcb isolation.
+        full_job = jobs["milestone-full"]
+        self.assertNotIn("QFW_OPENGL_QPA_PLATFORM", full_job.get("env", {}))
+        self.assertNotIn("LIBGL_ALWAYS_SOFTWARE", full_job.get("env", {}))
+        for other_name, other_job in jobs.items():
+            if other_name == "milestone-full":
+                continue
+            self.assertNotIn("QFW_OPENGL_QPA_PLATFORM", other_job.get("env", {}))
+            for step in other_job.get("steps", []):
+                step_env = step.get("env") or {}
+                self.assertNotIn("QFW_OPENGL_QPA_PLATFORM", step_env)
+                self.assertNotIn("LIBGL_ALWAYS_SOFTWARE", step_env)
+
+        full_steps = full_job["steps"]
+        apt_step = next(s for s in full_steps if "Install Linux Qt headless libraries" in str(s.get("name", "")))
+        apt_run = str(apt_step.get("run", ""))
+        if apt_run:  # fallback YAML subset parser leaves block scalars blank
+            for pkg in ("xvfb", "xauth", "libgl1-mesa-dri", "libva-drm2", "libva2", "libpulse0", "libx11-xcb1"):
+                self.assertIn(pkg, apt_run)
+        else:
+            for pkg in ("xvfb", "xauth", "libgl1-mesa-dri", "libva-drm2", "libva2", "libpulse0", "libx11-xcb1"):
+                self.assertIn(pkg, raw_text)
+
+        win_step = next(s for s in full_steps if s.get("if") == "runner.os == 'Windows'" and "scripts/run_test_suites.py" in str(s.get("run", "")))
+        self.assertNotIn("xvfb-run", str(win_step.get("run", "")))
+        self.assertEqual((win_step.get("env") or {}).get("QFW_OPENGL_QPA_PLATFORM"), None)
+        self.assertEqual((win_step.get("env") or {}).get("LIBGL_ALWAYS_SOFTWARE"), None)
+
+        linux_step = next(s for s in full_steps if s.get("if") == "runner.os == 'Linux'" and "scripts/run_test_suites.py" in str(s.get("run", "")))
+        linux_env = linux_step.get("env") or {}
+        self.assertEqual(str(linux_env.get("LIBGL_ALWAYS_SOFTWARE")), "1")
+        self.assertEqual(linux_env.get("QFW_OPENGL_QPA_PLATFORM"), "xcb")
+        self.assertIn(
+            "xvfb-run -a -s '-screen 0 1920x1080x24' python -B -X faulthandler scripts/run_test_suites.py --tier full --jobs 1 --timeout 240 --output test-reports/full",
+            str(linux_step.get("run", "")),
+        )
+
+
+class TestM21OpenGLXcbEnvIsolation(unittest.TestCase):
+    """Verify QFW_OPENGL_QPA_PLATFORM=xcb applies strictly to the 5 Linux full OpenGL suites."""
+
+    def test_xcb_override_strictly_scoped(self):
+        from unittest import mock
+
+        from scripts import run_test_suites as runner
+
+        target_suites = (
+            "test_drawingview_data_review.py",
+            "test_drawingview_interaction_fixes.py",
+            "test_drawingview_round2.py",
+            "test_drawingview_zones_and_blank.py",
+            "test_p2_data_and_pro_material.py",
+        )
+        self.assertEqual(set(runner.OPENGL_XCB_SUITES), set(target_suites))
+
+        # Enabled on Linux + full + explicit switch + one of the 5 OpenGL suites.
+        base_env = {"QT_QPA_PLATFORM": "offscreen", "QFW_OPENGL_QPA_PLATFORM": "xcb"}
+        with mock.patch.object(runner.sys, "platform", "linux"), mock.patch.dict(
+            runner.os.environ, base_env, clear=True
+        ):
+            for name in target_suites:
+                env = runner._build_env(REPO_ROOT, "full", suite_filename=name)
+                self.assertEqual(env["QT_QPA_PLATFORM"], "xcb", name)
+
+            # Other modules in full stay offscreen.
+            for other in (
+                "test_drawingview_gallery_integration.py",
+                "test_gallery_official_targets.py",
+                "test_native_frame_theme.py",
+                "test_m21_ci_runner.py",
+                None,
+            ):
+                env = runner._build_env(REPO_ROOT, "full", suite_filename=other)
+                self.assertEqual(env["QT_QPA_PLATFORM"], "offscreen", repr(other))
+
+            # Other tiers stay offscreen even for the 5 OpenGL suites.
+            for tier in ("fast", "specialized", "slim"):
+                for name in target_suites:
+                    env = runner._build_env(REPO_ROOT, tier, suite_filename=name)
+                    self.assertEqual(env["QT_QPA_PLATFORM"], "offscreen", f"{tier}:{name}")
+
+        # Disabled / unset / wrong switch value stays offscreen even on Linux + full.
+        for switch_val in ("", "offscreen", "wayland", "1"):
+            test_env = {"QT_QPA_PLATFORM": "offscreen", "QFW_OPENGL_QPA_PLATFORM": switch_val}
+            with mock.patch.object(runner.sys, "platform", "linux"), mock.patch.dict(
+                runner.os.environ, test_env, clear=True
+            ):
+                for name in target_suites:
+                    env = runner._build_env(REPO_ROOT, "full", suite_filename=name)
+                    self.assertEqual(env["QT_QPA_PLATFORM"], "offscreen", f"{switch_val!r}:{name}")
+
+        with mock.patch.object(runner.sys, "platform", "linux"), mock.patch.dict(
+            runner.os.environ, {"QT_QPA_PLATFORM": "offscreen"}, clear=True
+        ):
+            for name in target_suites:
+                env = runner._build_env(REPO_ROOT, "full", suite_filename=name)
+                self.assertEqual(env["QT_QPA_PLATFORM"], "offscreen", name)
+
+        # Non-Linux platforms never activate xcb override even with switch + full + target suite.
+        for platform_name in ("win32", "darwin"):
+            with mock.patch.object(runner.sys, "platform", platform_name), mock.patch.dict(
+                runner.os.environ, base_env, clear=True
+            ):
+                for name in target_suites:
+                    env = runner._build_env(REPO_ROOT, "full", suite_filename=name)
+                    self.assertEqual(env["QT_QPA_PLATFORM"], "offscreen", f"{platform_name}:{name}")
+
+        # Native tier preserves caller env without forcing offscreen.
+        with mock.patch.object(runner.sys, "platform", "linux"), mock.patch.dict(
+            runner.os.environ, {}, clear=True
+        ):
+            env = runner._build_env(REPO_ROOT, "native", suite_filename=target_suites[0])
+            self.assertNotIn("QT_QPA_PLATFORM", env)
+
 
 if __name__ == "__main__":
     unittest.main()
