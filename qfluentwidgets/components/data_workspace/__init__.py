@@ -42,8 +42,15 @@ from .property_inspector import MIXED_PLACEHOLDER, PropertyInspector
 from .tree_grid import FluentTreeGrid, LazyTreeGridModel, TreeGridNode
 from .virtual_list import VirtualListModel, VirtualListView
 from .frozen_grouping import FrozenColumnTableView, GroupedDataModel
+from .workflow_guard import (
+    AsyncPagedWindowCache,
+    RequestEpochGuard,
+    RequestToken,
+    SubmissionLock,
+)
 
 __all__ = [
+    "AsyncPagedWindowCache",
     "AsyncValidationRequest",
     "AsyncValidationResult",
     "DataEditEntry",
@@ -71,8 +78,11 @@ __all__ = [
     "PagedDataSource",
     "PagedDataSourceController",
     "PropertyInspector",
+    "RequestEpochGuard",
+    "RequestToken",
     "SelectionSnapshot",
     "SortDirection",
+    "SubmissionLock",
     "TreeGridNode",
     "VirtualListModel",
     "VirtualListView",
