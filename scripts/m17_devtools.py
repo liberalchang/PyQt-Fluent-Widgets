@@ -5,7 +5,8 @@ Purely offline by default: never uploads packages, creates git tags, or mutates
 the repository's tracked ``docs/site/`` directory unless explicitly asked.
 
 Subcommands:
-    validate          Validate versioned metadata, docs linkage, API modules/snippets & M12 manifest diff.
+    validate          Validate versioned metadata, docs linkage, API modules/snippets, M12 manifest diff & runtime catalog.
+    catalog-map       Build and validate the unified 294-item runtime catalog mapping (with optional --verify-previews).
     api-diff          Generate API comparison / diff report against tests/fixtures/m12_public_api_manifest.json.
     docs-check        Run docs sync + SEO static generator twice in a temp copy & verify idempotency + links.
     run-examples      Execute generated runnable programs in isolated offscreen subprocesses.
@@ -37,12 +38,15 @@ if str(REPO_ROOT) not in sys.path:
 from examples.liber_gallery.dev_metadata import (
     DEFAULT_API_MANIFEST_PATH,
     DOCS_SITE_DIR,
+    build_runtime_catalog_map,
     build_versioned_metadata,
     compare_api_with_manifest,
     format_api_diff_markdown,
     read_git_commit,
     read_static_version,
     validate_metadata,
+    validate_runtime_catalog_map,
+    verify_runtime_previews,
 )
 from examples.liber_gallery.property_schemas import (
     PROPERTY_SCHEMAS,
@@ -98,9 +102,43 @@ def run_validate(
         check_docs=True,
         check_api=True,
         check_api_manifest=True,
+        check_runtime_catalog=True,
         manifest_path=manifest_path,
         repo_root=repo_root,
     )
+
+
+def run_catalog_map(
+    repo_root: Path = REPO_ROOT,
+    *,
+    manifest_path: Optional[Path] = None,
+    verify_previews: bool = False,
+) -> Dict[str, Any]:
+    runtime_map = build_runtime_catalog_map(repo_root=repo_root)
+    validation = validate_runtime_catalog_map(
+        runtime_map,
+        manifest_path=manifest_path,
+        repo_root=repo_root,
+    )
+    preview_report: Optional[Dict[str, Any]] = None
+    if verify_previews:
+        preview_report = verify_runtime_previews()
+    ok = bool(validation["ok"]) and (preview_report is None or bool(preview_report["ok"]))
+    report: Dict[str, Any] = {
+        "ok": ok,
+        "schemaVersion": runtime_map["schemaVersion"],
+        "packageVersion": runtime_map["packageVersion"],
+        "gitCommit": runtime_map["gitCommit"],
+        "totalItems": runtime_map["totalItems"],
+        "parentEntryCount": runtime_map["parentEntryCount"],
+        "devMetadataNavCount": runtime_map["devMetadataNavCount"],
+        "originCounts": runtime_map["originCounts"],
+        "validation": validation,
+        "items": runtime_map["items"],
+    }
+    if preview_report is not None:
+        report["previewVerification"] = preview_report
+    return report
 
 
 def run_api_diff(
@@ -1049,6 +1087,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_val.add_argument("--manifest", type=Path, default=None)
     p_val.add_argument("--output", type=Path, default=None)
 
+    p_map = sub.add_parser("catalog-map", help="Build and validate the unified 294-item runtime catalog mapping")
+    p_map.add_argument("--json", action="store_true", help="Emit JSON output (default)")
+    p_map.add_argument("--output", type=Path, default=None)
+    p_map.add_argument("--manifest", type=Path, default=None)
+    p_map.add_argument("--verify-previews", action="store_true", help="Instantiate and verify all 294 previews offscreen")
+
     p_diff = sub.add_parser("api-diff", help="Compare catalog/dev_metadata exports with M12 public API manifest")
     p_diff.add_argument("--manifest", type=Path, default=DEFAULT_API_MANIFEST_PATH)
     p_diff.add_argument("--format", choices=("json", "markdown"), default="json")
@@ -1084,6 +1128,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     if args.cmd == "validate":
         report = run_validate(manifest_path=args.manifest)
+        if args.output:
+            _write_json(args.output, report)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if report["ok"] else 1
+
+    if args.cmd == "catalog-map":
+        report = run_catalog_map(manifest_path=args.manifest, verify_previews=args.verify_previews)
         if args.output:
             _write_json(args.output, report)
         print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -964,6 +964,7 @@ def validate_metadata(
     check_docs: bool = True,
     check_api: bool = True,
     check_api_manifest: Optional[bool] = None,
+    check_runtime_catalog: bool = False,
     manifest_path: Optional[Path] = None,
     repo_root: Path = REPO_ROOT,
     docs_site_dir: Path = DOCS_SITE_DIR,
@@ -1066,7 +1067,21 @@ def validate_metadata(
         errors.extend(api_diff_report["errors"])
         warnings.extend(api_diff_report["warnings"])
 
-    return {
+    runtime_catalog_report = (
+        validate_runtime_catalog_map(
+            build_runtime_catalog_map(metadata=meta, repo_root=repo_root, docs_site_dir=docs_site_dir),
+            manifest_path=resolved_manifest,
+            repo_root=repo_root,
+            docs_site_dir=docs_site_dir,
+        )
+        if check_runtime_catalog
+        else None
+    )
+    if runtime_catalog_report is not None:
+        errors.extend(runtime_catalog_report["errors"])
+        warnings.extend(runtime_catalog_report["warnings"])
+
+    result: Dict[str, Any] = {
         "ok": len(errors) == 0,
         "schemaVersion": meta.get("schemaVersion"),
         "packageVersion": meta.get("packageVersion"),
@@ -1081,6 +1096,9 @@ def validate_metadata(
         "api": api_report,
         "apiDiff": api_diff_report,
     }
+    if runtime_catalog_report is not None:
+        result["runtimeCatalog"] = runtime_catalog_report
+    return result
 
 
 def export_metadata_json(output_path: Path, *, repo_root: Path = REPO_ROOT) -> Path:
@@ -1093,3 +1111,652 @@ def export_metadata_json(output_path: Path, *, repo_root: Path = REPO_ROOT) -> P
         newline="\n",
     )
     return output_path
+
+
+# ---------------------------------------------------------------------------
+# M21 Unified 294-item Runtime Catalog & Documentation Mapping (pure Python)
+# ---------------------------------------------------------------------------
+_ENTRY_EXTRA_DOC_PAGES: Dict[str, Tuple[str, ...]] = {
+    "command-bar": ("command-bar",),
+    "command-bar-variants": ("command-bar",),
+    "color-pickers": ("color-pickers",),
+    "menu-bar": ("menu-bar",),
+    "tool-panel": ("tool-panel",),
+    "drawer-window": ("drawer-window",),
+    "hybrid-window": ("hybrid-window",),
+    "top-navigation-bar": ("top-navigation",),
+    "top-navigation-window": ("top-navigation",),
+    "fluent-splitter": ("splitter",),
+    "echarts-chart": ("echarts",),
+    "extra-icons": ("extra-icons",),
+    "vispy-2d-3d-drawing": ("vispy",),
+    "chat-native": ("chat-native",),
+    "chat-streaming-web": ("chat-streaming",),
+    "official-basic-input": ("selection", "sliders", "combos"),
+    "official-icons": ("icon",),
+    "official-status-info": ("progress",),
+    "official-navigation": ("tabs-scroll",),
+}
+
+_ITEM_EXTRA_DOC_PAGES: Dict[str, Tuple[str, ...]] = {
+    "official-supplement/model-combo-box": ("combos",),
+    "official-supplement/plain-text-edit": ("text-inputs",),
+    "official-supplement/acrylic-line-edit": ("text-inputs", "material-media"),
+    "official-supplement/acrylic-combo-box": ("combos", "material-media"),
+    "official-supplement/adaptive-flow-layout": ("cards-layout",),
+    "official-supplement/transition-stacked-widget": ("tabs-scroll",),
+    "official-supplement/navigation-interface": ("navigation-widgets",),
+    "official-supplement/navigation-panel": ("navigation-widgets",),
+    "official-supplement/dot-info-badge": ("feedback",),
+    "official-supplement/icon-info-badge": ("feedback",),
+    "official-supplement/folder-list-dialog": ("dialogs",),
+    "official-supplement/system-tray-menu": ("flyout-menu",),
+    "official-supplement/acrylic-menu": ("flyout-menu", "material-media"),
+    "official-supplement/text-browser": ("labels-icons",),
+}
+
+_ENTRY_TEST_MODULES: Dict[str, Tuple[str, ...]] = {
+    # ---- custom & enhanced (36 parent entries) ----
+    "number-box": ("tests/test_m3_status_input.py", "tests/test_m4_data_form.py", "tests/test_m17_dev.py", "tests/test_m12_widgets.py"),
+    "unit-spin-box": ("tests/test_m3_status_input.py", "tests/test_m4_data_form.py", "tests/test_m17_dev.py"),
+    "path-picker": ("tests/test_m3_status_input.py", "tests/test_m4_data_form.py", "tests/test_m17_dev.py"),
+    "chat-input": ("tests/test_m8_ai_assistant.py", "tests/test_m16_ai.py"),
+    "file-manager-page": ("tests/test_m14_data.py", "tests/test_m11_perf.py", "tests/test_m9_doc_gaps.py", "tests/test_gallery_custom_targets.py"),
+    "sortable-table": ("tests/test_sortable_table.py", "tests/test_m1_stability.py", "tests/test_p2_data_and_pro_material.py"),
+    "fluent-data-grid": ("tests/test_m4_data_form.py", "tests/test_m14_data.py", "tests/test_m12_widgets.py", "tests/test_m17_dev.py"),
+    "property-grid": ("tests/test_m4_data_form.py", "tests/test_m14_data.py", "tests/test_m17_dev.py"),
+    "fluent-form": ("tests/test_m4_data_form.py", "tests/test_m14_data.py", "tests/test_m17_dev.py"),
+    "top-navigation-bar": ("tests/test_top_navigation.py", "tests/test_top_navigation_simple.py", "tests/test_m2_design_tokens.py"),
+    "command-bar": ("tests/test_m6_command_system.py", "tests/test_command_bar_advanced.py", "tests/test_command_bar_orientation.py"),
+    "command-palette": ("tests/test_m6_command_system.py", "tests/test_m14_dock.py", "tests/test_m9_doc_gaps.py"),
+    "adaptive-layout": ("tests/test_m5_professional_layout.py", "tests/test_m12_widgets.py", "tests/test_m12_public_api.py", "tests/test_gallery_custom_targets.py"),
+    "list-details-view": ("tests/test_m5_professional_layout.py",),
+    "fluent-dock-widget": ("tests/test_m5_professional_layout.py", "tests/test_m14_dock.py", "tests/test_p2_data_and_pro_material.py"),
+    "state-feedback": ("tests/test_m3_status_input.py", "tests/test_m4_data_form.py", "tests/test_gallery_custom_targets.py"),
+    "status-indicators": ("tests/test_m3_status_input.py", "tests/test_m4_data_form.py", "tests/test_m17_dev.py", "tests/test_gallery_custom_targets.py"),
+    "scene-viewer-page": ("tests/test_m15_stream.py", "tests/test_m15_pick.py", "tests/test_m15_project.py", "tests/test_m9_doc_gaps.py"),
+    "scene-property-panel": ("tests/test_m9_doc_gaps.py", "tests/test_m7_engineering_visualization.py"),
+    "scene-overlays-measure": ("tests/test_m7_engineering_visualization.py", "tests/test_m12_public_api.py"),
+    "echarts-chart": ("tests/test_m17_dev.py", "tests/test_m1_stability.py", "tests/test_m9_doc_gaps.py", "tests/test_p2_data_and_pro_material.py"),
+    "assistant-panel": ("tests/test_m8_ai_assistant.py", "tests/test_m16_ai.py", "tests/test_m17_dev.py"),
+    "ai-cards-diff": ("tests/test_m8_ai_assistant.py", "tests/test_gallery_custom_targets.py", "tests/test_m9_doc_gaps.py"),
+    "enhanced-inputs": ("tests/test_tooltip_slider.py", "tests/test_tooltip_follow.py", "tests/test_gallery_custom_targets.py"),
+    "color-pickers": ("tests/test_color_pickers.py", "tests/test_gallery_custom_targets.py"),
+    "top-navigation-window": ("tests/test_top_navigation_window.py", "tests/test_navigation.py", "tests/test_gallery_theme_and_material_styles.py"),
+    "menu-bar": ("tests/test_menu_bar.py", "tests/test_m19_menu_batch.py"),
+    "command-bar-variants": ("tests/test_command_bar_advanced.py", "tests/test_command_bar_orientation.py", "tests/test_command_bar_views.py"),
+    "tool-panel": ("tests/test_tool_panel.py", "tests/test_tool_panel_views.py", "tests/test_tool_panel_with_text.py", "tests/test_gallery_custom_targets.py"),
+    "drawer-window": ("tests/test_gallery_dark_and_hybrid_fixes.py", "tests/test_window_material_acceptance.py", "tests/test_gallery_custom_targets.py"),
+    "hybrid-window": ("tests/test_qml_splash.py", "tests/test_gallery_dark_and_hybrid_fixes.py", "tests/test_m9_doc_gaps.py", "tests/test_m10_release.py"),
+    "fluent-splitter": ("tests/test_splitter.py", "tests/test_drag_only_splitter_complete.py"),
+    "extra-icons": ("tests/test_presets_icons.py", "tests/test_gallery_custom_targets.py"),
+    "vispy-2d-3d-drawing": ("tests/test_vispy_widget.py", "tests/test_drawing_view.py", "tests/test_drawingview_gallery_integration.py"),
+    "chat-streaming-web": ("tests/test_streaming_chat.py", "tests/test_m16_webengine.py", "tests/test_m16_ai.py", "tests/test_m8_ai_assistant.py"),
+    "chat-native": ("tests/test_chat_dialog.py", "tests/test_m8_ai_assistant.py", "tests/test_gallery_custom_targets.py"),
+    # ---- official (17 parent entries) ----
+    "official-basic-input": ("tests/test_gallery_official_targets.py", "tests/test_controls_inputs_selection_buttons.py", "tests/test_controls_inputs_combos_editors_settings.py", "tests/test_m20_inputs.py", "tests/test_m20_combos_tabs.py"),
+    "official-date-time": ("tests/test_gallery_official_targets.py", "tests/test_controls_inputs_combos_editors_settings.py"),
+    "official-dialogs": ("tests/test_gallery_official_targets.py", "tests/test_controls_views_dialogs_nav_windows.py", "tests/test_m20_feedback.py"),
+    "official-icons": ("tests/test_gallery_official_targets.py", "tests/test_presets_icons.py"),
+    "official-layout": ("tests/test_gallery_official_targets.py", "tests/test_controls_views_data_containers.py"),
+    "official-material": ("tests/test_gallery_official_targets.py", "tests/test_material_surface.py", "tests/test_controls_media_image.py"),
+    "official-menus": ("tests/test_gallery_official_targets.py", "tests/test_m19_menu_batch.py", "tests/test_controls_views_dialogs_nav_windows.py"),
+    "official-navigation": ("tests/test_gallery_official_targets.py", "tests/test_navigation.py", "tests/test_controls_views_dialogs_nav_windows.py", "tests/test_controls_views_tabs_filters.py", "tests/test_m20_combos_tabs.py"),
+    "official-scroll": ("tests/test_gallery_official_targets.py", "tests/test_controls_views_tabs_filters.py"),
+    "official-status-info": ("tests/test_gallery_official_targets.py", "tests/test_controls_feedback_core.py", "tests/test_controls_feedback_extra.py", "tests/test_m20_feedback.py"),
+    "official-text": ("tests/test_gallery_official_targets.py", "tests/test_controls_inputs_combos_editors_settings.py", "tests/test_m20_inputs.py"),
+    "official-view": ("tests/test_gallery_official_targets.py", "tests/test_controls_views_data_containers.py"),
+    "official-windows": ("tests/test_gallery_official_targets.py", "tests/test_controls_views_dialogs_nav_windows.py", "tests/test_native_frame_theme.py"),
+    "official-settings": ("tests/test_gallery_official_targets.py", "tests/test_controls_inputs_combos_editors_settings.py"),
+    "official-media": ("tests/test_gallery_official_targets.py", "tests/test_controls_media_views.py", "tests/test_controls_media_p1.py", "tests/test_m20_media.py"),
+    "official-labels-avatars": ("tests/test_gallery_official_targets.py", "tests/test_controls_media_image.py", "tests/test_m20_feedback.py"),
+    "official-supplement": ("tests/test_gallery_official_targets.py", "tests/test_controls_views_data_containers.py", "tests/test_controls_feedback_extra.py", "tests/test_material_surface.py"),
+}
+
+_PREVIEW_ERROR_FALLBACK_TITLES: Tuple[str, ...] = (
+    "预览加载失败",
+    "未注册控件目标",
+    "未注册预览",
+    "未找到官方控件示例",
+    "预览不可用",
+)
+
+_PREVIEW_DEGRADED_FALLBACK_TITLES: Tuple[str, ...] = (
+    "缺少可选依赖",
+    "缺少三维可视化依赖",
+    "图表依赖不可用",
+    "未检测到 QtWebEngine（PySide6-Addons）",
+    "多媒体依赖不可用",
+)
+
+
+def _to_repo_rel_posix(path: Path, repo_root: Path) -> str:
+    try:
+        return path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def _resolve_item_docs_pages(
+    entry_id: str,
+    item_id: str,
+    origin: str,
+    primary_doc_page_id: str,
+    *,
+    repo_root: Path,
+    docs_site_dir: Path,
+) -> List[str]:
+    """Return ordered deduplicated repo-relative docs/site/pages/*.html paths."""
+    page_ids: List[str] = []
+    if primary_doc_page_id:
+        page_ids.append(primary_doc_page_id)
+    for pid in _ENTRY_EXTRA_DOC_PAGES.get(entry_id, ()):
+        if pid not in page_ids:
+            page_ids.append(pid)
+    for pid in _ITEM_EXTRA_DOC_PAGES.get(item_id, ()):
+        if pid not in page_ids:
+            page_ids.append(pid)
+
+    pages_dir = docs_site_dir / "pages"
+    out: List[str] = []
+    for pid in page_ids:
+        html_path = pages_dir / f"{pid}.html"
+        if html_path.is_file():
+            out.append(_to_repo_rel_posix(html_path, repo_root))
+        else:
+            out.append(f"docs/site/pages/{pid}.html")
+    return out
+
+
+def _resolve_item_test_modules(entry_id: str, origin: str) -> List[str]:
+    """Return ordered deduplicated repo-relative test module paths covering an item."""
+    mods: List[str] = list(_ENTRY_TEST_MODULES.get(entry_id, ()))
+    base_suite = (
+        "tests/test_gallery_official_targets.py"
+        if origin == "official"
+        else "tests/test_gallery_custom_targets.py"
+    )
+    if base_suite not in mods:
+        mods.append(base_suite)
+    return mods
+
+
+def build_runtime_catalog_map(
+    *,
+    items: Optional[Sequence[Dict[str, Any]]] = None,
+    entries: Optional[Sequence[Dict[str, Any]]] = None,
+    metadata: Optional[Dict[str, Any]] = None,
+    repo_root: Path = REPO_ROOT,
+    docs_site_dir: Path = DOCS_SITE_DIR,
+) -> Dict[str, Any]:
+    """Build the unified pure-Python mapping for all 294 runtime navigation items.
+
+    Connects ``gallery_navigation.ITEMS`` (294 runtime control items) with
+    ``catalog.ALL_ENTRIES`` (53 parent demos) and ``dev_metadata`` (69 dev-metadata
+    records), including explicit parent route/demo file, import/public class info,
+    docs/site HTML pages, covering test modules, and preview target metadata.
+    """
+    if items is None:
+        from . import gallery_navigation
+
+        src_items = list(gallery_navigation.ITEMS)
+    else:
+        src_items = list(items)
+
+    src_entries = list(entries) if entries is not None else list(ALL_ENTRIES)
+    entries_by_id = {str(e["id"]): e for e in src_entries}
+    meta = metadata if metadata is not None else build_versioned_metadata(entries=src_entries, repo_root=repo_root)
+    meta_entries = meta.get("entries") or {}
+    dev_nav_ids = {str(n.get("itemId", "")) for n in (meta.get("navItems") or []) if n.get("itemId")}
+
+    records: List[Dict[str, Any]] = []
+    origin_counts = {"official": 0, "enhanced": 0, "custom": 0}
+
+    for item in src_items:
+        item_id = str(item.get("itemId", ""))
+        parent_entry_id = str(item.get("entryId", item.get("id", "")))
+        display_name = str(item.get("displayName", ""))
+        kind = str(item.get("kind", "control"))
+        origin = str(item.get("origin", ""))
+        type_id = str(item.get("typeId", ""))
+        target_key = str(item.get("targetKey", "") or "")
+        snippet_key = str(item.get("snippetKey", "") or "")
+        item_module = str(item.get("module", "")).strip()
+        import_path = str(item.get("importPath", "")).strip()
+        preview_factory = str(item.get("previewFactory", "")).strip()
+        extra_dep = str(item.get("extraDep", "")).strip()
+
+        if origin in origin_counts:
+            origin_counts[origin] += 1
+
+        parent_entry = entries_by_id.get(parent_entry_id)
+        parent_meta = meta_entries.get(parent_entry_id) or {}
+        parent_doc_page_id = str(parent_meta.get("docPageId", ""))
+        parent_doc_anchor = str(parent_meta.get("docAnchor", parent_entry_id))
+
+        parent_route_key = (
+            f"{parent_doc_page_id}#{parent_doc_anchor}" if parent_doc_page_id else parent_entry_id
+        )
+        parent_demo_mod = str((parent_entry or {}).get("module", "")).strip()
+        parent_demo_file = ""
+        if parent_demo_mod:
+            resolved_demo = _resolve_module_file(parent_demo_mod, repo_root)
+            parent_demo_file = (
+                _to_repo_rel_posix(resolved_demo, repo_root)
+                if resolved_demo is not None
+                else f"{parent_demo_mod.replace('.', '/')}.py"
+            )
+
+        import_specs = _parse_import_specs(import_path)
+        public_classes = list(dict.fromkeys(sym for _mod, sym in import_specs))
+        import_modules = list(dict.fromkeys(mod for mod, _sym in import_specs))
+        if display_name in public_classes:
+            public_class = display_name
+        elif public_classes:
+            public_class = public_classes[0]
+        else:
+            public_class = ""
+
+        docs_pages = _resolve_item_docs_pages(
+            parent_entry_id,
+            item_id,
+            origin,
+            parent_doc_page_id,
+            repo_root=repo_root,
+            docs_site_dir=docs_site_dir,
+        )
+        test_modules = _resolve_item_test_modules(parent_entry_id, origin)
+
+        if target_key:
+            factory_module = (
+                "examples.liber_gallery.official_targets"
+                if origin == "official"
+                else "examples.liber_gallery.custom_targets"
+            )
+            preview_mode = "split_target"
+        else:
+            factory_module = "examples.liber_gallery.previews"
+            preview_mode = "parent_factory"
+
+        records.append(
+            {
+                "itemId": item_id,
+                "displayName": display_name,
+                "kind": kind,
+                "origin": origin,
+                "typeId": type_id,
+                "targetKey": target_key,
+                "snippetKey": snippet_key,
+                "parentEntryId": parent_entry_id,
+                "parent": {
+                    "entryId": parent_entry_id,
+                    "displayName": str((parent_entry or {}).get("title", "")),
+                    "routeKey": parent_route_key,
+                    "demoFile": parent_demo_file,
+                    "origin": str((parent_entry or {}).get("origin", "")),
+                    "legacyCategoryId": str((parent_entry or {}).get("categoryId", "")),
+                    "previewFactory": str((parent_entry or {}).get("previewFactory", "")),
+                },
+                "publicClass": public_class,
+                "publicClasses": public_classes,
+                "importPath": import_path,
+                "module": item_module,
+                "importModules": import_modules,
+                "docsPages": docs_pages,
+                "testModules": test_modules,
+                "previewTarget": {
+                    "mode": preview_mode,
+                    "factoryModule": factory_module,
+                    "previewFactory": preview_factory,
+                    "targetKey": target_key,
+                    "extraDep": extra_dep,
+                    "hasExtraDep": bool(extra_dep),
+                },
+                "inDevMetadataEntries": parent_entry_id in meta_entries,
+                "inDevMetadataNav": item_id in dev_nav_ids,
+            }
+        )
+
+    return {
+        "schemaVersion": meta.get("schemaVersion", METADATA_SCHEMA_VERSION),
+        "packageVersion": meta.get("packageVersion"),
+        "gitCommit": meta.get("gitCommit"),
+        "totalItems": len(records),
+        "parentEntryCount": len(entries_by_id),
+        "devMetadataNavCount": len(dev_nav_ids),
+        "originCounts": origin_counts,
+        "items": records,
+    }
+
+
+def validate_runtime_catalog_map(
+    runtime_map: Optional[Dict[str, Any]] = None,
+    *,
+    entries: Optional[Sequence[Dict[str, Any]]] = None,
+    manifest_path: Optional[Path] = None,
+    repo_root: Path = REPO_ROOT,
+    docs_site_dir: Path = DOCS_SITE_DIR,
+) -> Dict[str, Any]:
+    """Validate completeness, parent/API/docs/test/preview linkage across all runtime items."""
+    rmap = runtime_map if runtime_map is not None else build_runtime_catalog_map(
+        entries=entries,
+        repo_root=repo_root,
+        docs_site_dir=docs_site_dir,
+    )
+    src_entries = list(entries) if entries is not None else list(ALL_ENTRIES)
+    entries_by_id = {str(e["id"]): e for e in src_entries}
+
+    errors: List[str] = []
+    warnings: List[str] = []
+
+    resolved_manifest = manifest_path or (repo_root / "tests" / "fixtures" / "m12_public_api_manifest.json")
+    manifest_top: Optional[Dict[str, Any]] = None
+    manifest_version: Optional[str] = None
+    if resolved_manifest.is_file():
+        manifest_data = json.loads(resolved_manifest.read_text(encoding="utf-8"))
+        manifest_top = manifest_data.get("topLevel") or {}
+        manifest_version = manifest_data.get("packageVersion")
+    else:
+        errors.append(f"API manifest not found: {resolved_manifest}")
+
+    items = list(rmap.get("items") or [])
+    if not items:
+        errors.append("runtime catalog map is empty")
+
+    seen_ids = set()
+    covered_parents = set()
+    unique_docs = set()
+    unique_tests = set()
+    parent_covered_count = 0
+    docs_covered_count = 0
+    test_covered_count = 0
+    api_verified_count = 0
+    dev_nav_matched_count = 0
+
+    ast_cache: Dict[Tuple[str, str], bool] = {}
+
+    for idx, rec in enumerate(items):
+        iid = str(rec.get("itemId", "")).strip()
+        label = iid or f"items[{idx}]"
+
+        if not iid:
+            errors.append(f"{label}: empty itemId")
+        elif iid in seen_ids:
+            errors.append(f"duplicate runtime itemId: {iid}")
+        else:
+            seen_ids.add(iid)
+
+        if not str(rec.get("displayName", "")).strip():
+            errors.append(f"{label}: empty displayName")
+        if rec.get("origin") not in VALID_ORIGINS:
+            errors.append(f"{label}: invalid origin {rec.get('origin')!r}")
+        if rec.get("typeId") not in VALID_TYPE_IDS:
+            errors.append(f"{label}: invalid typeId {rec.get('typeId')!r}")
+        if rec.get("kind") not in VALID_KINDS:
+            errors.append(f"{label}: invalid kind {rec.get('kind')!r}")
+        if rec.get("inDevMetadataNav"):
+            dev_nav_matched_count += 1
+
+        parent_eid = str(rec.get("parentEntryId", "")).strip()
+        parent_info = rec.get("parent") or {}
+        parent_ok = False
+        if not parent_eid or parent_eid not in entries_by_id:
+            errors.append(f"{label}: invalid or missing parentEntryId {parent_eid!r}")
+        else:
+            parent_entry = entries_by_id[parent_eid]
+            if rec.get("origin") != parent_entry.get("origin"):
+                errors.append(
+                    f"{label}: origin mismatch {rec.get('origin')!r} != parent {parent_entry.get('origin')!r}"
+                )
+            p_demo = str(parent_info.get("demoFile", "")).strip()
+            p_route = str(parent_info.get("routeKey", "")).strip()
+            p_name = str(parent_info.get("displayName", "")).strip()
+            if not p_name:
+                errors.append(f"{label}: missing parent displayName")
+            if not p_route:
+                errors.append(f"{label}: missing parent routeKey")
+            if not p_demo or not (repo_root / p_demo).is_file():
+                errors.append(f"{label}: missing parent demoFile '{p_demo}'")
+            if p_name and p_route and p_demo and (repo_root / p_demo).is_file():
+                parent_ok = True
+                covered_parents.add(parent_eid)
+        if parent_ok:
+            parent_covered_count += 1
+
+        # Public class / importPath verification against manifest & AST
+        imp_path = str(rec.get("importPath", "")).strip()
+        mod_path = str(rec.get("module", "")).strip()
+        specs = _parse_import_specs(imp_path)
+        api_ok = bool(specs) and bool(str(rec.get("publicClass", "")).strip())
+        if not specs:
+            errors.append(f"{label}: unparseable or empty importPath {imp_path!r}")
+        if not str(rec.get("publicClass", "")).strip():
+            errors.append(f"{label}: missing publicClass")
+        if mod_path and not _module_exists(mod_path, repo_root):
+            errors.append(f"{label}: module '{mod_path}' not found on disk")
+            api_ok = False
+        for imp_mod, sym in specs:
+            if imp_mod == "qfluentwidgets":
+                if manifest_top is None:
+                    api_ok = False
+                elif sym not in manifest_top:
+                    errors.append(f"{label}: public symbol '{sym}' missing in M12 manifest")
+                    api_ok = False
+            else:
+                if not _module_exists(imp_mod, repo_root):
+                    errors.append(f"{label}: import module '{imp_mod}' not found on disk")
+                    api_ok = False
+                else:
+                    cache_key = (imp_mod, sym)
+                    found = ast_cache.get(cache_key)
+                    if found is None:
+                        found = _module_exports_symbol_ast(imp_mod, sym, repo_root)
+                        ast_cache[cache_key] = found
+                    if not found:
+                        errors.append(f"{label}: symbol '{sym}' not found via AST in '{imp_mod}'")
+                        api_ok = False
+        if api_ok:
+            api_verified_count += 1
+
+        # Docs pages verification
+        docs_pages = list(rec.get("docsPages") or [])
+        if not docs_pages:
+            errors.append(f"{label}: missing docsPages mapping")
+        else:
+            all_docs_exist = True
+            for dp in docs_pages:
+                if not (repo_root / dp).is_file():
+                    errors.append(f"{label}: missing docs page '{dp}'")
+                    all_docs_exist = False
+                else:
+                    unique_docs.add(dp)
+            if all_docs_exist:
+                docs_covered_count += 1
+
+        # Test modules verification
+        test_mods = list(rec.get("testModules") or [])
+        if not test_mods:
+            errors.append(f"{label}: missing testModules mapping")
+        else:
+            all_tests_exist = True
+            for tm in test_mods:
+                if not (repo_root / tm).is_file():
+                    errors.append(f"{label}: missing test module '{tm}'")
+                    all_tests_exist = False
+                else:
+                    unique_tests.add(tm)
+            if all_tests_exist:
+                test_covered_count += 1
+
+        # Preview target metadata verification
+        pt = rec.get("previewTarget") or {}
+        if pt.get("mode") not in ("split_target", "parent_factory"):
+            errors.append(f"{label}: invalid previewTarget.mode {pt.get('mode')!r}")
+        if not str(pt.get("factoryModule", "")).strip():
+            errors.append(f"{label}: missing previewTarget.factoryModule")
+        if not str(pt.get("previewFactory", "")).strip():
+            errors.append(f"{label}: missing previewTarget.previewFactory")
+
+    uncovered_parents = [eid for eid in entries_by_id if eid not in covered_parents]
+    if uncovered_parents:
+        errors.append(f"uncovered parent entries in runtime catalog: {uncovered_parents}")
+
+    total_items = len(items)
+    return {
+        "ok": len(errors) == 0,
+        "totalItems": total_items,
+        "parentEntryCount": len(entries_by_id),
+        "uniqueParentEntriesCovered": len(covered_parents),
+        "parentCoveredCount": parent_covered_count,
+        "parentCoverage": f"{parent_covered_count}/{total_items}",
+        "docsCoveredCount": docs_covered_count,
+        "docsCoverage": f"{docs_covered_count}/{total_items}",
+        "testCoveredCount": test_covered_count,
+        "testCoverage": f"{test_covered_count}/{total_items}",
+        "apiVerifiedCount": api_verified_count,
+        "apiCoverage": f"{api_verified_count}/{total_items}",
+        "devMetadataNavMatchedCount": dev_nav_matched_count,
+        "uniqueDocsPages": len(unique_docs),
+        "uniqueTestModules": len(unique_tests),
+        "manifestVersion": manifest_version,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def verify_runtime_previews(
+    *,
+    items: Optional[Sequence[Dict[str, Any]]] = None,
+    entries: Optional[Sequence[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """Instantiate and verify preview resolution for every runtime item in offscreen mode.
+
+    Qt imports are strictly lazy inside this function so importing ``dev_metadata``
+    remains pure Python.
+    """
+    import os
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+    from PySide6.QtCore import QCoreApplication, QEvent
+    from PySide6.QtWidgets import QApplication, QLabel, QWidget
+
+    from . import gallery_navigation
+    from .gallery_window import _create_item_preview, _dispose_preview_widget
+
+    src_items = list(items) if items is not None else list(gallery_navigation.ITEMS)
+    src_entries = list(entries) if entries is not None else list(ALL_ENTRIES)
+    entries_by_id = {str(e["id"]): e for e in src_entries}
+
+    app = QApplication.instance() or QApplication([])
+    host = QWidget()
+    host.resize(960, 640)
+
+    def _flush() -> None:
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        app.processEvents()
+
+    results: List[Dict[str, Any]] = []
+    passed_count = 0
+    failed_count = 0
+    fallback_error_count = 0
+    degraded_count = 0
+
+    try:
+        for item in src_items:
+            iid = str(item.get("itemId", ""))
+            eid = str(item.get("entryId", item.get("id", "")))
+            origin = str(item.get("origin", ""))
+            mode = "split_target" if str(item.get("targetKey", "") or "") else "parent_factory"
+
+            if eid not in entries_by_id:
+                failed_count += 1
+                results.append(
+                    {
+                        "itemId": iid,
+                        "parentEntryId": eid,
+                        "origin": origin,
+                        "mode": mode,
+                        "ok": False,
+                        "widgetClass": "",
+                        "fallbackError": True,
+                        "degraded": False,
+                        "detail": f"parentEntryId '{eid}' missing from catalog.ALL_ENTRIES",
+                    }
+                )
+                continue
+
+            before_tops = {w for w in app.topLevelWidgets() if w is not host}
+            widget: Optional[QWidget] = None
+            err_msg = ""
+            fallback_hit = ""
+            degraded_hit = ""
+            widget_cls = ""
+
+            try:
+                widget = _create_item_preview(item, host)
+                _flush()
+                if not isinstance(widget, QWidget):
+                    err_msg = f"expected QWidget, got {type(widget).__name__}"
+                else:
+                    widget_cls = type(widget).__name__
+                    label_texts = [lb.text() for lb in widget.findChildren(QLabel)]
+                    for txt in label_texts:
+                        if txt in _PREVIEW_ERROR_FALLBACK_TITLES:
+                            fallback_hit = txt
+                            break
+                        if txt in _PREVIEW_DEGRADED_FALLBACK_TITLES and not degraded_hit:
+                            degraded_hit = txt
+            except Exception as exc:
+                err_msg = f"{type(exc).__name__}: {exc}"
+            finally:
+                if widget is not None:
+                    _dispose_preview_widget(widget)
+                for extra in list(app.topLevelWidgets()):
+                    if extra is not host and extra not in before_tops:
+                        try:
+                            _dispose_preview_widget(extra)
+                        except Exception:
+                            pass
+                _flush()
+
+            is_fallback_err = bool(fallback_hit)
+            ok = (not err_msg) and (not is_fallback_err)
+            if ok:
+                passed_count += 1
+            else:
+                failed_count += 1
+            if is_fallback_err:
+                fallback_error_count += 1
+            if degraded_hit:
+                degraded_count += 1
+
+            detail = err_msg or fallback_hit or degraded_hit or ""
+            results.append(
+                {
+                    "itemId": iid,
+                    "parentEntryId": eid,
+                    "origin": origin,
+                    "mode": mode,
+                    "ok": ok,
+                    "widgetClass": widget_cls,
+                    "fallbackError": is_fallback_err,
+                    "degraded": bool(degraded_hit),
+                    "detail": detail,
+                }
+            )
+    finally:
+        host.close()
+        host.deleteLater()
+        _flush()
+
+    total = len(results)
+    return {
+        "ok": total > 0 and failed_count == 0 and fallback_error_count == 0,
+        "totalItems": total,
+        "passedCount": passed_count,
+        "failedCount": failed_count,
+        "fallbackErrorCount": fallback_error_count,
+        "degradedCount": degraded_count,
+        "results": results,
+    }
