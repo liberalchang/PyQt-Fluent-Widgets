@@ -118,6 +118,13 @@ class TestM11BenchmarkScript(unittest.TestCase):
             self.assertFalse(loaded["scipy"])
             self.assertFalse(loaded["colorthief"])
             self.assertFalse(loaded["vispy"])
+            self.assertFalse(loaded["PySide6.QtWebEngineWidgets"])
+            from scripts.benchmark_gallery import _aggregate
+
+            first = grp["samples"][0]
+            later = dict(first, loaded_after_base_import={**loaded, "vispy": True})
+            self.assertTrue(_aggregate([first, later])["loaded_after_base_import"]["vispy"])
+            self.assertFalse(loaded["vispy"])
             if sys.platform == "win32":
                 self.assertIsNotNone(grp["summary"]["ws_after_import_mib"]["median"])
                 self.assertGreater(grp["summary"]["ws_after_import_mib"]["median"], 0)

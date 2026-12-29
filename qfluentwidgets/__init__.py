@@ -12,45 +12,65 @@ Examples are available at https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/Py
 :license: GPLv3 for non-commercial project, see README for more details.
 """
 
-from ._version import __version__
+from ._version import __version__ as __version__
+
 __author__ = "zhiyiYo"
 
 import importlib as _importlib
+from typing import TYPE_CHECKING as _TYPE_CHECKING
 
+from . import _lazy_exports as _lazy
+from . import common as _common
 from . import components as _components
-for _name in _components._BASE_EXPORTS:
-    globals()[_name] = getattr(_components, _name)
-del _name
+from . import window as _window
+from ._rc import resource as resource
 
-from .common import *
-# Submodule imported by components before this line may bind on `common`; keep it out of top-level __all__.
-globals().pop('deprecation', None)
-from .window import *
-from ._rc import resource
+# Keep top-level package aliases present just as before.
+components = _components
+common = _common
+window = _window
 
-# New internal submodules bound on packages during wildcard imports must not
-# become part of the public top-level API surface.
-for _internal_submodule in (
+if _TYPE_CHECKING:
+    # isort: off
+    from .components import *
+    from .components import vispy as vispy
+    from .common import *
+    from .common import image_utils as image_utils
+    from .window import *
+    # isort: on
+
+# Internal submodules bound on child packages during imports must not become
+# part of the public top-level API surface.
+_INTERNAL_SUBMODULES = (
     'acrylic_label',
+    'deprecation',
     'material_controller',
     'material_policy',
     'material_surface',
     'platform',
     'theme_qss_adapter',
-):
-    globals().pop(_internal_submodule, None)
-del _internal_submodule
+)
+
+# Order matches the legacy eager imports so `window.stacked_widget` shadows
+# `components.widgets.stacked_widget`.
+_LAZY_EXPORTS = {}
+_lazy.extend_lazy_map(_LAZY_EXPORTS, _components.__name__, _components._LAZY_EXPORTS, exclude=_INTERNAL_SUBMODULES)
+_lazy.extend_lazy_map(_LAZY_EXPORTS, _common.__name__, _common._LAZY_EXPORTS, exclude=_INTERNAL_SUBMODULES)
+_lazy.extend_lazy_map(_LAZY_EXPORTS, _window.__name__, _window._LAZY_EXPORTS, exclude=_INTERNAL_SUBMODULES)
 
 _VISPY_EXPORTS = _components._VISPY_EXPORTS
 
 _BASE_EXPORTS = tuple(
-    name for name in list(globals().keys())
-    if not name.startswith('_')
+    dict.fromkeys(
+        [name for name in list(globals().keys()) if not name.startswith('_')]
+        + list(_LAZY_EXPORTS)
+    )
 )
 
-__all__ = list(_BASE_EXPORTS) + (
-    ['vispy'] + list(_VISPY_EXPORTS) if _components._has_optional_numpy() else []
-)
+__all__ = list(_BASE_EXPORTS)
+if _components._has_optional_numpy():
+    __all__.append('vispy')
+    __all__.extend(_VISPY_EXPORTS)
 
 _IMAGE_UTILS_DEPS = ('numpy', 'colorthief', 'PIL', 'scipy')
 
@@ -95,11 +115,11 @@ def __getattr__(name: str):
         return _mod
     if name in _VISPY_EXPORTS:
         return getattr(_components, name)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return _lazy.resolve_lazy(__name__, globals(), _LAZY_EXPORTS, name)
 
 
 def __dir__():
-    _names = set(globals()) | {'vispy'} | set(_VISPY_EXPORTS)
+    _extra = ('vispy',) + tuple(_VISPY_EXPORTS)
     if _has_optional_image_utils():
-        _names.add('image_utils')
-    return sorted(_names)
+        _extra = _extra + ('image_utils',)
+    return _lazy.lazy_dir(globals(), _LAZY_EXPORTS, extra=_extra)

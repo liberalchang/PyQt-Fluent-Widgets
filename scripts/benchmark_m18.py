@@ -1,4 +1,4 @@
-"""Measure the two M18 baselines in fresh processes before M19 optimization."""
+"""Measure popup construction and Gallery caching against the M18 baselines."""
 
 import json
 import os
@@ -14,10 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def measure_popups(app):
     from PySide6.QtCore import QCoreApplication, QEvent
 
-    from qfluentwidgets import MultiSelectionComboBox
+    import qfluentwidgets
 
-    def open_once(size):
-        combo = MultiSelectionComboBox()
+    start = perf_counter()
+    first = qfluentwidgets.MultiSelectionComboBox()
+    first_create_ms = round((perf_counter() - start) * 1000, 2)
+
+    def open_once(size, combo):
         combo.addItems(map(str, range(size)))
         combo.setMaxVisibleItems(8)
         combo.show()
@@ -36,12 +39,13 @@ def measure_popups(app):
         QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
         return round(elapsed, 2)
 
-    open_once(10)
+    open_once(10, first)
+    del first
     times = {size: [] for size in (100, 500, 1000)}
     for _ in range(5):
         for size, samples in times.items():
-            samples.append(open_once(size))
-    return summarize(times)
+            samples.append(open_once(size, qfluentwidgets.MultiSelectionComboBox()))
+    return {**summarize(times), "first_resolve_and_create_ms": first_create_ms}
 
 
 def measure_pages(app, capacity):
