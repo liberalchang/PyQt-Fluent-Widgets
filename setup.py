@@ -297,12 +297,11 @@ def _build_long_description(version: str, repo_root: Path = REPO_ROOT) -> str:
     return _rewrite_markdown_links(readme_text, repo_root=repo_root, version=version)
 
 
-_VERSION = _read_version()
-long_description = _build_long_description(_VERSION)
+long_description = _build_long_description(_read_version())
 
 setuptools.setup(
     name="PySide6-Fluent-Widgets-Liber",
-    version=_VERSION,
+    version=_read_version(),
     keywords="pyside6 fluent widgets",
     author="liber",
     author_email="changxianglong@outlook.com",
