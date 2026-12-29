@@ -12,9 +12,11 @@ Provides:
 """
 import re
 from typing import Iterable, List, Optional, Tuple, Union
+import weakref
 
 from PySide6.QtCore import (
     QEvent,
+    QLocale,
     QPoint,
     QRect,
     QRectF,
@@ -45,18 +47,58 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.color import FluentSystemColor, autoFallbackThemeColor
+from ...common.design_tokens import (
+    DensityMode,
+    SemanticColor,
+    designMetric,
+    designTokens,
+    semanticColor,
+)
 from ...common.font import setFont
 from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    has_user_custom_qss,
+    is_high_contrast,
+    paint_focus_ring,
     subscribe_material_surface,
+    surface_spec,
 )
 from ...common.style_sheet import (
     CustomStyleSheet,
+    FluentStyleSheet,
     isDarkTheme,
     setStyleSheet,
     themeColor,
 )
 from .inputs_selection import Chip
 from .line_edit import PlainTextEdit, TextBrowser, TextEdit
+
+try:
+    from shiboken6 import isValid as _shiboken_is_valid
+except Exception:  # pragma: no cover
+    _shiboken_is_valid = None
+
+
+def _is_qt_valid(obj) -> bool:
+    if obj is None:
+        return False
+    if _shiboken_is_valid is None:
+        return True
+    try:
+        return bool(_shiboken_is_valid(obj))
+    except Exception:
+        return True
+
+
+def _localized_text(widget: QWidget, en_text: str, zh_text: str) -> str:
+    translated = widget.tr(en_text)
+    if translated != en_text:
+        return translated
+    if widget.locale().language() == QLocale.Language.Chinese:
+        return zh_text
+    return en_text
 
 # ======================================================================
 # CodeEdit
@@ -67,13 +109,56 @@ class _LineNumberArea(QWidget):
 
     def __init__(self, editor: "CodeEdit"):
         super().__init__(editor)
-        self._editor = editor
+        self._editor_ref = weakref.ref(editor)
+
+    def _editor(self) -> Optional["CodeEdit"]:
+        ed = self._editor_ref()
+        return ed if (ed is not None and _is_qt_valid(ed)) else None
 
     def sizeHint(self) -> QSize:
-        return QSize(self._editor.lineNumberAreaWidth(), 0)
+        ed = self._editor()
+        return QSize(ed.lineNumberAreaWidth() if ed is not None else 0, 0)
 
     def paintEvent(self, event):
-        self._editor._paintLineNumberArea(event)
+        ed = self._editor()
+        if ed is not None:
+            ed._paintLineNumberArea(event)
+
+
+class _CodeEditFocusOverlay(QWidget):
+    """Transparent overlay painting a crisp border and focus ring for ``CodeEdit``."""
+
+    def __init__(self, editor: "CodeEdit"):
+        super().__init__(editor)
+        self._editor_ref = weakref.ref(editor)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+
+    def paintEvent(self, event):
+        ed = self._editor_ref()
+        if ed is None or not _is_qt_valid(ed):
+            return
+        focused = ed.hasFocus() and ed.isEnabled()
+        hc = is_high_contrast(ed)
+        if not focused and not hc:
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        if hc:
+            spec = control_state_spec(
+                ed,
+                SurfaceRole.INPUT,
+                focused=focused,
+                disabled=not ed.isEnabled(),
+            )
+            color = spec.focusRing if focused else spec.border
+            bw = 2.0
+            inset = bw / 2.0 + 0.25
+            rect = QRectF(self.rect()).adjusted(inset, inset, -inset, -inset)
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(color, bw))
+            painter.drawRoundedRect(rect, 5.0, 5.0)
+        else:
+            paint_focus_ring(painter, ed, 5.0)
 
 
 class CodeEdit(PlainTextEdit):
@@ -82,6 +167,7 @@ class CodeEdit(PlainTextEdit):
     lineCountChanged = Signal(int)
 
     def __init__(self, parent: Optional[QWidget] = None):
+        self._initialized = False
         super().__init__(parent=parent)
         self._showLineNumbers = True
         self._highlightCurrentLine = True
@@ -89,30 +175,110 @@ class CodeEdit(PlainTextEdit):
         self._useSpaces = True
         self._autoIndent = True
         self._lastLineCount = 1
+        self._customAccessibleName = ""
+        self._hasExplicitFont = False
+        self._hcStyleActive = False
 
-        # Hide default bottom-only EditLayer indicator and draw crisp border instead
+        # Hide default bottom-only EditLayer indicator and draw crisp focus/HC border instead
         if hasattr(self, "layer") and self.layer is not None:
             self.layer.hide()
 
         mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-        mono.setPointSizeF(10.0)
-        self.setFont(mono)
+        mono.setPointSizeF(self._densityFontPointSize())
+        super().setFont(mono)
         self._updateTabStopDistance()
         self.setLineWrapMode(PlainTextEdit.LineWrapMode.NoWrap)
 
         self._lineNumberArea = _LineNumberArea(self)
+        self._focusOverlay = _CodeEditFocusOverlay(self)
+        self._focusOverlay.setGeometry(self.rect())
+        self._focusOverlay.raise_()
 
         self.blockCountChanged.connect(self._onBlockCountChanged)
         self.updateRequest.connect(self._onUpdateRequest)
         self.cursorPositionChanged.connect(self._onCursorPositionChanged)
 
+        self._updateAccessibleNames()
         self._updateLineNumberAreaWidth()
+        self._applySurfaceStyle()
         self._refreshCurrentLineSelection()
+        self._initialized = True
         subscribe_material_surface(self, self._onSurfaceChanged)
 
+    def _densityFontPointSize(self) -> float:
+        density = designTokens.resolveDensity(self)
+        if density == DensityMode.COMPACT:
+            return 9.5
+        if density == DensityMode.COMFORTABLE:
+            return 11.0
+        return 10.0
+
+    def setFont(self, font: QFont):
+        if getattr(self, "_initialized", False):
+            self._hasExplicitFont = True
+        super().setFont(font)
+        if hasattr(self, "_tabSize"):
+            self._updateTabStopDistance()
+        if hasattr(self, "_lineNumberArea"):
+            self._updateLineNumberAreaWidth()
+
+    def setAccessibleName(self, name: str):
+        self._customAccessibleName = "" if name is None else str(name)
+        super().setAccessibleName(self._customAccessibleName)
+
+    def _updateAccessibleNames(self):
+        if self._customAccessibleName.strip():
+            super().setAccessibleName(self._customAccessibleName.strip())
+        else:
+            super().setAccessibleName(_localized_text(self, "Code editor", "代码编辑器"))
+
+    def _applySurfaceStyle(self):
+        if not _is_qt_valid(self):
+            return
+        hc = is_high_contrast(self)
+        if hc:
+            if not self._hcStyleActive and has_user_custom_qss(self):
+                return
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                focused=self.hasFocus() and self.isEnabled(),
+                disabled=not self.isEnabled(),
+            )
+            qss = (
+                "QPlainTextEdit {"
+                f" background-color: {spec.background.name()};"
+                f" color: {spec.foreground.name()};"
+                f" border: 2px solid {spec.border.name()};"
+                " border-radius: 5px;"
+                " padding: 2px 3px 2px 8px;"
+                f" selection-background-color: {spec.accent.name()};"
+                f" selection-color: {semanticColor(SemanticColor.TEXT_ON_ACCENT, widget=self).name()};"
+                "}"
+            )
+            if self.styleSheet() != qss:
+                self.setStyleSheet(qss)
+            self._hcStyleActive = True
+        elif self._hcStyleActive:
+            self._hcStyleActive = False
+            self.setStyleSheet("")
+            FluentStyleSheet.LINE_EDIT.apply(self)
+
     def _onSurfaceChanged(self):
+        if not _is_qt_valid(self):
+            return
+        if not self._hasExplicitFont:
+            f = QFont(self.font())
+            f.setPointSizeF(self._densityFontPointSize())
+            super().setFont(f)
+            self._updateTabStopDistance()
+            self._updateLineNumberAreaWidth()
+        self._applySurfaceStyle()
         self._refreshCurrentLineSelection()
-        self._lineNumberArea.update()
+        if _is_qt_valid(self._lineNumberArea):
+            self._lineNumberArea.update()
+        if _is_qt_valid(self._focusOverlay):
+            self._focusOverlay.update()
         self.viewport().update()
         self.update()
 
@@ -212,8 +378,11 @@ class CodeEdit(PlainTextEdit):
         selections = []
         if self._highlightCurrentLine and not self.isReadOnly():
             sel = QTextEdit.ExtraSelection()
-            is_dark = isDarkTheme()
-            line_color = QColor(255, 255, 255, 14) if is_dark else QColor(0, 0, 0, 10)
+            if is_high_contrast(self):
+                line_color = semanticColor(SemanticColor.BG_HOVER, widget=self)
+            else:
+                is_dark = isDarkTheme()
+                line_color = QColor(255, 255, 255, 14) if is_dark else QColor(0, 0, 0, 10)
             sel.format.setBackground(line_color)
             sel.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
             sel.cursor = self.textCursor()
@@ -225,6 +394,29 @@ class CodeEdit(PlainTextEdit):
         super().resizeEvent(event)
         cr = self.contentsRect()
         self._lineNumberArea.setGeometry(QRect(cr.left(), cr.top(), self.lineNumberAreaWidth(), cr.height()))
+        if hasattr(self, "_focusOverlay") and _is_qt_valid(self._focusOverlay):
+            self._focusOverlay.setGeometry(self.rect())
+            self._focusOverlay.raise_()
+
+    def focusInEvent(self, event):
+        super().focusInEvent(event)
+        if hasattr(self, "_focusOverlay") and _is_qt_valid(self._focusOverlay):
+            self._focusOverlay.update()
+
+    def focusOutEvent(self, event):
+        super().focusOutEvent(event)
+        if hasattr(self, "_focusOverlay") and _is_qt_valid(self._focusOverlay):
+            self._focusOverlay.update()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        et = event.type()
+        if et == QEvent.Type.EnabledChange:
+            self._applySurfaceStyle()
+            if hasattr(self, "_focusOverlay") and _is_qt_valid(self._focusOverlay):
+                self._focusOverlay.update()
+        elif et in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._updateAccessibleNames()
 
     def _paintLineNumberArea(self, event):
         if not self._showLineNumbers:
@@ -232,11 +424,18 @@ class CodeEdit(PlainTextEdit):
         painter = QPainter(self._lineNumberArea)
         painter.setRenderHint(QPainter.RenderHint.TextAntialiasing, True)
         is_dark = isDarkTheme()
+        hc = is_high_contrast(self)
 
-        gutter_bg = QColor(255, 255, 255, 8) if is_dark else QColor(0, 0, 0, 6)
-        divider = QColor(255, 255, 255, 22) if is_dark else QColor(0, 0, 0, 18)
-        fg_normal = QColor(255, 255, 255, 110) if is_dark else QColor(0, 0, 0, 110)
-        fg_active = QColor(255, 255, 255, 220) if is_dark else QColor(0, 0, 0, 210)
+        if hc:
+            gutter_bg = semanticColor(SemanticColor.BG_ALT, widget=self)
+            divider = semanticColor(SemanticColor.BORDER_DEFAULT, widget=self)
+            fg_normal = semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
+            fg_active = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
+        else:
+            gutter_bg = QColor(255, 255, 255, 8) if is_dark else QColor(0, 0, 0, 6)
+            divider = QColor(255, 255, 255, 26) if is_dark else QColor(0, 0, 0, 22)
+            fg_normal = semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
+            fg_active = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
 
         painter.fillRect(event.rect(), gutter_bg)
         painter.setPen(QPen(divider, 1.0))
@@ -368,6 +567,19 @@ def _styleInlineInput(edit):
     setStyleSheet(edit, style)
 
 
+def _applyInlineTextColor(edit: QLineEdit):
+    if not _is_qt_valid(edit):
+        return
+    tok = SemanticColor.TEXT_PRIMARY if edit.isEnabled() else SemanticColor.TEXT_DISABLED
+    fg = semanticColor(tok, widget=edit)
+    color_css = (
+        fg.name()
+        if fg.alpha() == 255
+        else f"rgba({fg.red()}, {fg.green()}, {fg.blue()}, {fg.alpha()})"
+    )
+    edit.setStyleSheet(f"background: transparent; border: none; color: {color_css};")
+
+
 class _PinCell(QLineEdit):
     """Single-character input cell used inside ``PinBox``."""
 
@@ -384,15 +596,20 @@ class _PinCell(QLineEdit):
         self.setMaxLength(1)
         self.setFrame(False)
         self.setAttribute(Qt.WidgetAttribute.WA_MacShowFocusRect, False)
-        self.setFixedSize(40, 44)
+        self.setMinimumSize(20, 36)
+        self.setMaximumSize(48, 52)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         font = QFont(self.font())
         font.setPointSizeF(14.0)
         font.setWeight(QFont.Weight.DemiBold)
         self.setFont(font)
-        _styleInlineInput(self)
+        _applyInlineTextColor(self)
 
     def index(self) -> int:
         return self._index
+
+    def _updateTextColor(self):
+        _applyInlineTextColor(self)
 
     def keyPressEvent(self, event: QKeyEvent):
         if event.matches(QKeySequence.StandardKey.Paste) or (
@@ -451,18 +668,29 @@ class _PinCell(QLineEdit):
         is_err = self._pinBox.isError()
         focused = self.hasFocus() and self.isEnabled()
 
-        if not self.isEnabled():
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                focused=focused,
+                disabled=not self.isEnabled(),
+                error=is_err,
+            )
+            bg = spec.background
+            border = spec.focusRing if (focused and not is_err) else spec.border
+            bw = 2.0
+        elif not self.isEnabled():
             bg = QColor(255, 255, 255, 8) if is_dark else QColor(0, 0, 0, 8)
             border = QColor(255, 255, 255, 22) if is_dark else QColor(0, 0, 0, 22)
             bw = 1.0
         elif is_err:
             bg = QColor(255, 255, 255, 12) if is_dark else QColor(255, 255, 255, 210)
             border = FluentSystemColor.CRITICAL_FOREGROUND.color()
-            bw = 1.8 if focused else 1.5
+            bw = 2.0 if focused else 1.5
         elif focused:
             bg = QColor(255, 255, 255, 18) if is_dark else QColor(255, 255, 255, 240)
-            border = themeColor()
-            bw = 1.8
+            border = surface_spec(self, SurfaceRole.INPUT, SurfaceState.FOCUS).focusRing
+            bw = 2.0
         else:
             bg = QColor(255, 255, 255, 12) if is_dark else QColor(255, 255, 255, 195)
             border = QColor(255, 255, 255, 36) if is_dark else QColor(0, 0, 0, 34)
@@ -513,15 +741,125 @@ class PinBox(QWidget):
         self._masked = bool(masked)
         self._error = False
         self._lastText = ""
+        self._baseSpacing = int(spacing)
+        self._customAccessibleName = ""
         self._cells: List[_PinCell] = []
 
         self._layout = QHBoxLayout(self)
         self._layout.setContentsMargins(0, 0, 0, 0)
-        self._layout.setSpacing(int(spacing))
+        self._layout.setSpacing(self._effectiveSpacing())
 
         self._rebuildCells()
         self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
-        subscribe_material_surface(self, self.update)
+        subscribe_material_surface(self, self._onSurfaceChanged)
+
+    def _densityCellMetrics(self) -> Tuple[int, int, float, int]:
+        density = designTokens.resolveDensity(self)
+        if density == DensityMode.COMPACT:
+            return 32, 36, 12.0, min(self._baseSpacing, 6)
+        if density == DensityMode.COMFORTABLE:
+            return 48, 52, 16.0, max(self._baseSpacing, 10)
+        return 40, 44, 14.0, self._baseSpacing
+
+    def _effectiveSpacing(self) -> int:
+        return self._densityCellMetrics()[3]
+
+    def _onSurfaceChanged(self):
+        if not _is_qt_valid(self):
+            return
+        self._applyCellMetrics()
+        for cell in self._cells:
+            if _is_qt_valid(cell):
+                cell._updateTextColor()
+                cell.update()
+        self.updateGeometry()
+        self.update()
+
+    def _applyCellMetrics(self):
+        if not _is_qt_valid(self):
+            return
+        base_w, base_h, font_pt, base_gap = self._densityCellMetrics()
+        avail = self.width()
+        n = max(1, self._length)
+        ideal_w = n * base_w + (n - 1) * base_gap
+        if avail > 0 and avail < ideal_w:
+            gap = min(base_gap, max(2, (avail - n * 20) // max(1, n - 1))) if n > 1 else 0
+            min_w = 18
+        else:
+            gap = base_gap
+            min_w = 20
+
+        self._layout.setSpacing(gap)
+        for cell in self._cells:
+            if not _is_qt_valid(cell):
+                continue
+            cell.setMinimumSize(min_w, base_h)
+            cell.setMaximumSize(base_w, base_h)
+            font = QFont(cell.font())
+            font.setPointSizeF(font_pt)
+            font.setWeight(QFont.Weight.DemiBold)
+            cell.setFont(font)
+        self._layout.activate()
+
+    def _applyCellPrivacy(self, cell: _PinCell):
+        mode = QLineEdit.EchoMode.Password if self._masked else QLineEdit.EchoMode.Normal
+        cell.setEchoMode(mode)
+        cell.setDragEnabled(not self._masked)
+        hints = Qt.InputMethodHint.ImhNone
+        if self._numericOnly and self._pattern is None:
+            hints |= Qt.InputMethodHint.ImhDigitsOnly
+        if self._masked:
+            hints |= (
+                Qt.InputMethodHint.ImhHiddenText
+                | Qt.InputMethodHint.ImhSensitiveData
+                | Qt.InputMethodHint.ImhNoPredictiveText
+                | Qt.InputMethodHint.ImhNoAutoUppercase
+            )
+        cell.setInputMethodHints(hints)
+        cell.setToolTip("")
+
+    def setAccessibleName(self, name: str):
+        self._customAccessibleName = "" if name is None else str(name)
+        super().setAccessibleName(self._customAccessibleName)
+        self._updateAccessibleNames()
+
+    def _updateAccessibleNames(self):
+        if not _is_qt_valid(self):
+            return
+        base = self._customAccessibleName.strip()
+        if base:
+            super().setAccessibleName(base)
+        else:
+            super().setAccessibleName(_localized_text(self, "PIN input", "验证码输入"))
+        total = self._length
+        for i, cell in enumerate(self._cells):
+            if not _is_qt_valid(cell):
+                continue
+            pos = i + 1
+            if base:
+                name = _localized_text(
+                    self,
+                    f"{base} digit {pos} of {total}",
+                    f"{base} 第 {pos} 位，共 {total} 位",
+                )
+            else:
+                name = _localized_text(
+                    self,
+                    f"PIN digit {pos} of {total}",
+                    f"验证码第 {pos} 位，共 {total} 位",
+                )
+            cell.setAccessibleName(name)
+
+    def sizeHint(self) -> QSize:
+        base_w, base_h, _font_pt, base_gap = self._densityCellMetrics()
+        w = self._length * base_w + max(0, self._length - 1) * base_gap
+        return QSize(w, base_h)
+
+    def minimumSizeHint(self) -> QSize:
+        _base_w, base_h, _font_pt, base_gap = self._densityCellMetrics()
+        min_gap = min(base_gap, 4)
+        w = self._length * 20 + max(0, self._length - 1) * min_gap
+        return QSize(w, base_h)
 
     def _rebuildCells(self):
         for cell in self._cells:
@@ -531,8 +869,9 @@ class PinBox(QWidget):
 
         for i in range(self._length):
             cell = _PinCell(i, self)
-            cell.setEchoMode(QLineEdit.EchoMode.Password if self._masked else QLineEdit.EchoMode.Normal)
+            self._applyCellPrivacy(cell)
             cell.setEnabled(self.isEnabled())
+            cell._updateTextColor()
             cell.textChanged.connect(self._onAnyCellChanged)
             cell.charEntered.connect(self._onCharEntered)
             cell.backspaceEmpty.connect(self._onBackspaceEmpty)
@@ -540,6 +879,8 @@ class PinBox(QWidget):
             cell.pasteRequested.connect(self.pasteText)
             self._cells.append(cell)
             self._layout.addWidget(cell)
+        self._applyCellMetrics()
+        self._updateAccessibleNames()
 
     def cells(self) -> List[QLineEdit]:
         """Return the ordered list of individual cell input widgets."""
@@ -568,6 +909,8 @@ class PinBox(QWidget):
         self._numericOnly = bool(numeric_only)
         if self._numericOnly:
             self._pattern = None
+        for cell in self._cells:
+            self._applyCellPrivacy(cell)
         self.setText(self.text())
 
     def setAllowedPattern(self, pattern: Optional[Union[str, re.Pattern]]):
@@ -577,6 +920,8 @@ class PinBox(QWidget):
         else:
             self._pattern = re.compile(pattern) if isinstance(pattern, str) else pattern
             self._numericOnly = False
+        for cell in self._cells:
+            self._applyCellPrivacy(cell)
         self.setText(self.text())
 
     def isMasked(self) -> bool:
@@ -586,9 +931,8 @@ class PinBox(QWidget):
     def setMasked(self, masked: bool):
         """Toggle password masking across all cells."""
         self._masked = bool(masked)
-        mode = QLineEdit.EchoMode.Password if self._masked else QLineEdit.EchoMode.Normal
         for cell in self._cells:
-            cell.setEchoMode(mode)
+            self._applyCellPrivacy(cell)
 
     def isError(self) -> bool:
         """Return whether the PIN box is in the visual error state."""
@@ -689,12 +1033,20 @@ class PinBox(QWidget):
         self._cells[target].setFocus()
         self._cells[target].selectAll()
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._applyCellMetrics()
+
     def changeEvent(self, event):
         super().changeEvent(event)
-        if event.type() == QEvent.Type.EnabledChange:
+        et = event.type()
+        if et == QEvent.Type.EnabledChange:
             for cell in self._cells:
                 cell.setEnabled(self.isEnabled())
+                cell._updateTextColor()
                 cell.update()
+        elif et in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._updateAccessibleNames()
 
 
 # ======================================================================
@@ -761,13 +1113,14 @@ class _TokenFlowLayout(QLayout):
             hint = item.sizeHint()
             is_last = idx == len(self._items) - 1
             if is_last and wid is not None and isinstance(wid, QLineEdit):
+                min_w = min(80, max(24, eff.width()))
                 rem = eff.right() - x + 1
-                if rem < 80 and x > eff.x():
+                if rem < min_w and x > eff.x():
                     x = eff.x()
                     y += line_h + self._vSpacing
                     line_h = 0
-                w = max(80, eff.right() - x + 1)
-                h = max(26, hint.height())
+                w = max(min_w, eff.right() - x + 1)
+                h = max(22, hint.height())
                 if not test_only:
                     item.setGeometry(QRect(QPoint(x, y), QSize(w, h)))
                 line_h = max(line_h, h)
@@ -796,8 +1149,8 @@ class _TokenInnerLineEdit(QLineEdit):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self.setFrame(False)
-        _styleInlineInput(self)
-        self.setMinimumWidth(80)
+        _applyInlineTextColor(self)
+        self.setMinimumWidth(24)
         self.setFixedHeight(26)
         setFont(self, 13)
 
@@ -846,6 +1199,7 @@ class TokenLineEdit(QFrame):
         self._delimiters = tuple(delimiters)
         self._isError = False
         self._isHover = False
+        self._customAccessibleName = ""
 
         self._flow = _TokenFlowLayout(self, h_spacing=6, v_spacing=4)
         self._flow.setContentsMargins(6, 5, 6, 5)
@@ -860,7 +1214,56 @@ class TokenLineEdit(QFrame):
         self.setMinimumHeight(36)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self.setCursor(Qt.CursorShape.IBeamCursor)
-        subscribe_material_surface(self, self.update)
+        self._applyDensityMetrics()
+        self._updateAccessibleNames()
+        subscribe_material_surface(self, self._onSurfaceChanged)
+
+    def _densityMetrics(self) -> Tuple[int, int, int, int]:
+        density = designTokens.resolveDensity(self)
+        if density == DensityMode.COMPACT:
+            return 22, 32, 4, 12
+        if density == DensityMode.COMFORTABLE:
+            return 32, 42, 5, 14
+        return 26, 36, 5, 13
+
+    def _applyDensityMetrics(self):
+        chip_h, _min_h, pad_v, font_px = self._densityMetrics()
+        pad_h = 5 if pad_v == 4 else (8 if chip_h == 32 else 6)
+        self._flow.setContentsMargins(pad_h, pad_v, pad_h, pad_v)
+        self.lineEdit.setFixedHeight(chip_h)
+        setFont(self.lineEdit, font_px)
+        for chip in self._chips:
+            if _is_qt_valid(chip):
+                chip.setFixedHeight(chip_h)
+        self._updateLayoutHeight()
+
+    def _onSurfaceChanged(self):
+        if not _is_qt_valid(self):
+            return
+        _applyInlineTextColor(self.lineEdit)
+        self._applyDensityMetrics()
+        self.update()
+
+    def setAccessibleName(self, name: str):
+        self._customAccessibleName = "" if name is None else str(name)
+        super().setAccessibleName(self._customAccessibleName)
+        self._updateAccessibleNames()
+
+    def _updateAccessibleNames(self):
+        if not _is_qt_valid(self):
+            return
+        base = self._customAccessibleName.strip()
+        if base:
+            super().setAccessibleName(base)
+        else:
+            super().setAccessibleName(_localized_text(self, "Token input", "标签输入"))
+        ph = self.lineEdit.placeholderText().strip()
+        if ph:
+            self.lineEdit.setAccessibleName(ph)
+        elif base:
+            self.lineEdit.setAccessibleName(base)
+        else:
+            self.lineEdit.setAccessibleName(_localized_text(self, "Add token", "添加标签"))
 
     # ------------------------------------------------------------------
     # Public API
@@ -946,6 +1349,7 @@ class TokenLineEdit(QFrame):
     def setPlaceholderText(self, text: str):
         """Set inline input placeholder text."""
         self.lineEdit.setPlaceholderText(str(text or ""))
+        self._updateAccessibleNames()
 
     def allowDuplicates(self) -> bool:
         """Return whether duplicate token strings are permitted."""
@@ -984,8 +1388,9 @@ class TokenLineEdit(QFrame):
         self._chips.clear()
 
     def _appendChipWidget(self, text: str):
+        chip_h = self._densityMetrics()[0]
         chip = Chip(text, self, closable=True, checkable=False)
-        chip.setFixedHeight(26)
+        chip.setFixedHeight(chip_h)
         chip.setEnabled(self.isEnabled())
         chip.closed.connect(lambda c=chip: self._onChipClosed(c))
         # Append chip and keep the trailing inline line edit last
@@ -1022,11 +1427,14 @@ class TokenLineEdit(QFrame):
             self.lineEdit.blockSignals(False)
 
     def _updateLayoutHeight(self):
+        min_h = self._densityMetrics()[1]
         self._flow.invalidate()
         self.updateGeometry()
         if self.width() > 0:
             h = self._flow.heightForWidth(self.width())
-            self.setMinimumHeight(max(36, h))
+            self.setMinimumHeight(max(min_h, h))
+        else:
+            self.setMinimumHeight(min_h)
 
     def eventFilter(self, obj, event):
         if obj is self.lineEdit and event.type() in (QEvent.Type.FocusIn, QEvent.Type.FocusOut):
@@ -1053,11 +1461,15 @@ class TokenLineEdit(QFrame):
 
     def changeEvent(self, event):
         super().changeEvent(event)
-        if event.type() == QEvent.Type.EnabledChange:
+        et = event.type()
+        if et == QEvent.Type.EnabledChange:
             self.lineEdit.setEnabled(self.isEnabled())
+            _applyInlineTextColor(self.lineEdit)
             for chip in self._chips:
                 chip.setEnabled(self.isEnabled())
             self.update()
+        elif et in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._updateAccessibleNames()
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -1066,18 +1478,30 @@ class TokenLineEdit(QFrame):
         rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
         focused = self.lineEdit.hasFocus() and self.isEnabled()
 
-        if not self.isEnabled():
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self._isHover,
+                focused=focused,
+                disabled=not self.isEnabled(),
+                error=self._isError,
+            )
+            bg = spec.background
+            border = spec.focusRing if (focused and not self._isError) else spec.border
+            bw = 2.0
+        elif not self.isEnabled():
             bg = QColor(255, 255, 255, 8) if is_dark else QColor(0, 0, 0, 8)
             border = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 20)
             bw = 1.0
         elif self._isError:
             bg = QColor(255, 255, 255, 14) if is_dark else QColor(255, 255, 255, 215)
             border = FluentSystemColor.CRITICAL_FOREGROUND.color()
-            bw = 1.6
+            bw = 1.8 if focused else 1.6
         elif focused:
             bg = QColor(255, 255, 255, 18) if is_dark else QColor(255, 255, 255, 240)
-            border = themeColor()
-            bw = 1.6
+            border = surface_spec(self, SurfaceRole.INPUT, SurfaceState.FOCUS).focusRing
+            bw = 2.0
         elif self._isHover:
             bg = QColor(255, 255, 255, 16) if is_dark else QColor(255, 255, 255, 215)
             border = QColor(255, 255, 255, 48) if is_dark else QColor(0, 0, 0, 44)

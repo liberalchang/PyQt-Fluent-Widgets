@@ -5,6 +5,8 @@ from typing import List, Optional, Union
 
 from PySide6.QtCore import (
     QEasingCurve,
+    QEvent,
+    QLocale,
     QPropertyAnimation,
     QRectF,
     QSize,
@@ -12,28 +14,33 @@ from PySide6.QtCore import (
     QTimer,
     Signal,
 )
-from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QIcon, QPainter, QPen
 from PySide6.QtWidgets import (
     QFrame,
     QGraphicsOpacityEffect,
     QHBoxLayout,
     QLineEdit,
     QPushButton,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
 
+from ...common.config import Theme
+from ...common.design_tokens import SemanticColor, designMetric, semanticColor
 from ...common.font import setFont
 from ...common.icon import FluentIcon as FIF
 from ...common.icon import FluentIconBase
 from ...common.material_surface import (
     SurfaceRole,
     SurfaceState,
+    is_high_contrast,
     paint_focus_ring,
     subscribe_material_surface,
     surface_spec,
 )
 from ...common.style_sheet import isDarkTheme, themeColor
+from ...common.theme_a11y import composite_color, contrast_ratio
 from .button import TransparentToolButton
 from .info_bar import InfoBar, InfoBarIcon, InfoBarPosition, InfoIconWidget
 from .label import BodyLabel
@@ -43,6 +50,60 @@ from .progress_ring import ProgressRing
 
 def _clamp(value: float, low: float, high: float) -> float:
     return max(low, min(high, value))
+
+
+def _themeEnum() -> Theme:
+    return Theme.DARK if isDarkTheme() else Theme.LIGHT
+
+
+def _bestForeground(bg: QColor, preferred: Optional[QColor] = None,
+                    minRatio: float = 4.5, fallback: Optional[QColor] = None) -> QColor:
+    """Return an opaque foreground color with highest contrast against ``bg``."""
+    base_fb = fallback or (QColor("#202020") if isDarkTheme() else QColor("#ffffff"))
+    base = bg if bg.alpha() == 255 else composite_color(bg, base_fb)
+    if preferred is not None and preferred.isValid() and contrast_ratio(preferred, base) >= minRatio:
+        return QColor(preferred)
+    black = QColor(0, 0, 0)
+    white = QColor(255, 255, 255)
+    return black if contrast_ratio(black, base) >= contrast_ratio(white, base) else white
+
+
+def _isZhLocale(widget: Optional[QWidget] = None) -> bool:
+    try:
+        loc_name = (widget.locale().name() if widget is not None else QLocale().name()).lower()
+    except Exception:
+        loc_name = ""
+    if not loc_name or loc_name == "c":
+        try:
+            loc_name = QLocale.system().name().lower()
+        except Exception:
+            loc_name = "en_us"
+    return loc_name.startswith("zh")
+
+
+def _locText(widget: Optional[QWidget], zh: str, en: str) -> str:
+    return zh if _isZhLocale(widget) else en
+
+
+def _syncBarHighContrast(owner: QWidget, bar, active_flag_attr: str):
+    """Apply semantic high-contrast bar color while active, restoring prior custom colors on exit."""
+    hc = is_high_contrast(owner)
+    applied = getattr(owner, active_flag_attr, False)
+    saved_attr = f"{active_flag_attr}_saved"
+    if hc:
+        if not applied:
+            prev_light = QColor(getattr(bar, "_lightBarColor", QColor()))
+            prev_dark = QColor(getattr(bar, "_darkBarColor", QColor()))
+            setattr(owner, saved_attr, (prev_light, prev_dark))
+        theme = _themeEnum()
+        accent = semanticColor(SemanticColor.ACCENT, theme, owner)
+        bar.setCustomBarColor(accent, accent)
+        setattr(owner, active_flag_attr, True)
+    elif applied:
+        prev = getattr(owner, saved_attr, (QColor(), QColor()))
+        bar.setCustomBarColor(prev[0], prev[1])
+        setattr(owner, saved_attr, (QColor(), QColor()))
+        setattr(owner, active_flag_attr, False)
 
 
 class ProgressInfoBar(InfoBar):
@@ -111,8 +172,70 @@ class ProgressInfoBar(InfoBar):
         self._autoTimer.timeout.connect(self._fadeOutSafe)
         self.opacityAni.finished.connect(self.close)
         self.destroyed.connect(self._stopTimers)
+        self._hcBarApplied = False
+        self.closeButton.setFocusPolicy(Qt.StrongFocus)
+        subscribe_material_surface(self, self._applyMetricsAndContrast)
+        self._applyMetricsAndContrast()
         self._updatePercentText()
+        self._updateA11y()
         self.adjustSize()
+
+    def _applyMetricsAndContrast(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        spacing = int(designMetric("spacing", self, 8))
+        icon_sz = int(designMetric("iconSize", self, 16))
+        font_sz = int(designMetric("statusBarFontSize", self, 11))
+        bar_min_w = 140 if ctrl_h <= 28 else (200 if ctrl_h >= 40 else 180)
+        self.progressBar.setMinimumWidth(bar_min_w)
+        setFont(self.progressTextLabel, font_sz)
+        self._barRow.setSpacing(max(4, min(12, spacing)))
+        btn_sz = ctrl_h if ctrl_h != 32 else 36
+        self.closeButton.setFixedSize(btn_sz, btn_sz)
+        self.closeButton.setIconSize(QSize(max(10, icon_sz - 4), max(10, icon_sz - 4)))
+        _syncBarHighContrast(self, self.progressBar, "_hcBarApplied")
+        self.update()
+
+    def _updateA11y(self):
+        title_txt = self.title or _locText(self, "进度通知", "Progress notification")
+        self.setAccessibleName(title_txt)
+        self.closeButton.setAccessibleName(_locText(self, "关闭通知", "Close notification"))
+        self.closeButton.setToolTip(_locText(self, "关闭", "Close"))
+        self.progressBar.setAccessibleName(_locText(self, "进度", "Progress"))
+        span = self.maximum() - self.minimum()
+        pct = int(round(self.progress() * 100)) if span > 0 else 0
+        if self.progressBar.isError():
+            state = _locText(self, "出错", "Error")
+        elif self.progressBar.isPaused():
+            state = _locText(self, "已暂停", "Paused")
+        else:
+            state = _locText(self, "进行中", "In progress")
+        desc = f"{pct}% - {state}" if span > 0 else state
+        self.progressBar.setAccessibleDescription(desc)
+        self.setAccessibleDescription(f"{self.content} ({desc})".strip() if self.content else desc)
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "progressBar"):
+            self._updateA11y()
+
+    def keyPressEvent(self, e):
+        if e.key() == Qt.Key_Escape and self.isClosable:
+            self.close()
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def paintEvent(self, e):
+        super().paintEvent(e)
+        painter = QPainter(self)
+        painter.setRenderHints(QPainter.Antialiasing)
+        if is_high_contrast(self) and self.progressBar.isError():
+            spec = surface_spec(self, SurfaceRole.POPUP, SurfaceState.ERROR)
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 6.0, 6.0)
+        if self.hasFocus():
+            paint_focus_ring(painter, self, 6.0)
 
     def _stopTimers(self, _obj=None):
         if self._autoTimer is not None:
@@ -177,6 +300,7 @@ class ProgressInfoBar(InfoBar):
         old = self.progressBar.value()
         self.progressBar.setValue(clamped)
         self._updatePercentText()
+        self._updateA11y()
         if clamped != old:
             self.valueChanged.emit(clamped)
         if clamped != old and mx > mn and clamped >= mx:
@@ -216,12 +340,14 @@ class ProgressInfoBar(InfoBar):
         self.title = str(title)
         self.titleLabel.setText(self.title)
         self.titleLabel.setVisible(bool(self.title))
+        self._updateA11y()
 
     def setContent(self, content: str):
         """Update notification content text."""
         self.content = str(content)
         self.contentLabel.setText(self.content)
         self.contentLabel.setVisible(bool(self.content))
+        self._updateA11y()
 
     def setAutoCloseOnFinish(self, autoClose: bool):
         """Automatically dismiss when value reaches maximum."""
@@ -230,14 +356,17 @@ class ProgressInfoBar(InfoBar):
     def pause(self):
         """Set progress bar into paused visual state."""
         self.progressBar.pause()
+        self._updateA11y()
 
     def resume(self):
         """Resume progress bar from paused/error state."""
         self.progressBar.resume()
+        self._updateA11y()
 
     def error(self):
         """Set progress bar into error visual state."""
         self.progressBar.error()
+        self._updateA11y()
 
     @classmethod
     def new(cls, icon, title, content="", orient=Qt.Vertical, isClosable=True,
@@ -279,7 +408,19 @@ class RoundProgressInfoBar(ProgressInfoBar):
         self.hBoxLayout.insertWidget(0, self.progressRing, 0, Qt.AlignVCenter)
         self.hBoxLayout.insertSpacing(1, 10)
         self.hBoxLayout.setContentsMargins(14, 8, 10, 8)
+        self._applyRoundMetrics()
         self.adjustSize()
+
+    def _applyRoundMetrics(self):
+        if not hasattr(self, "progressRing"):
+            return
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        ring_sz = 24 if ctrl_h <= 28 else (34 if ctrl_h >= 40 else 28)
+        self.progressRing.setFixedSize(ring_sz, ring_sz)
+
+    def _applyMetricsAndContrast(self):
+        super()._applyMetricsAndContrast()
+        self._applyRoundMetrics()
 
     def setRange(self, minimum: int, maximum: int):
         super().setRange(minimum, maximum)
@@ -318,6 +459,8 @@ class RoundProgressInfoBar(ProgressInfoBar):
         rect = QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0)
         r = min(float(self.borderRadius), rect.height() / 2.0)
         painter.drawRoundedRect(rect, r, r)
+        if self.hasFocus():
+            paint_focus_ring(painter, self, r)
 
 
 class SimpleToastView(QFrame):
@@ -362,6 +505,7 @@ class SimpleToastView(QFrame):
 
         self.closeButton.setFixedSize(24, 24)
         self.closeButton.setIconSize(QSize(10, 10))
+        self.closeButton.setFocusPolicy(Qt.StrongFocus)
         self.closeButton.setVisible(bool(isClosable))
         self.closeButton.clicked.connect(self._onClose)
 
@@ -382,8 +526,39 @@ class SimpleToastView(QFrame):
         self.hBoxLayout.addLayout(self._textLayout, 1)
         self.hBoxLayout.addWidget(self.closeButton, 0, Qt.AlignVCenter)
 
-        subscribe_material_surface(self, self.update)
+        subscribe_material_surface(self, self._applyMetrics)
+        self._applyMetrics()
+        self._updateA11y()
         self.adjustSize()
+
+    def _applyMetrics(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        spacing = int(designMetric("spacing", self, 8))
+        pad_x = 10 if ctrl_h <= 28 else (18 if ctrl_h >= 40 else 14)
+        pad_y = 6 if ctrl_h <= 28 else (14 if ctrl_h >= 40 else 10)
+        self.hBoxLayout.setContentsMargins(pad_x, pad_y, max(8, pad_x - 2), pad_y)
+        self.hBoxLayout.setSpacing(max(6, min(14, spacing + 2)))
+        btn_sz = 22 if ctrl_h <= 28 else (30 if ctrl_h >= 40 else 24)
+        self.closeButton.setFixedSize(btn_sz, btn_sz)
+        self.update()
+
+    def _updateA11y(self):
+        name = self.titleLabel.text() or self.textLabel.text() or _locText(self, "提示", "Toast")
+        self.setAccessibleName(name)
+        self.closeButton.setAccessibleName(_locText(self, "关闭提示", "Close toast"))
+        self.closeButton.setToolTip(_locText(self, "关闭", "Close"))
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "closeButton"):
+            self._updateA11y()
+
+    def keyPressEvent(self, e):
+        if e.key() == Qt.Key_Escape and self.closeButton.isVisible():
+            self._onClose()
+            e.accept()
+            return
+        super().keyPressEvent(e)
 
     def _onClose(self):
         self.closed.emit()
@@ -439,6 +614,8 @@ class SimpleToastView(QFrame):
             float(self._borderRadius),
             float(self._borderRadius),
         )
+        if self.hasFocus():
+            paint_focus_ring(painter, self, float(self._borderRadius))
 
 
 class Toast(QFrame):
@@ -517,6 +694,7 @@ class Toast(QFrame):
         self.closeButton.setFixedSize(28, 28)
         self.closeButton.setIconSize(QSize(11, 11))
         self.closeButton.setCursor(Qt.PointingHandCursor)
+        self.closeButton.setFocusPolicy(Qt.StrongFocus)
         self.closeButton.setVisible(self._isClosable)
         self.closeButton.clicked.connect(self.dismiss)
 
@@ -546,9 +724,58 @@ class Toast(QFrame):
         self.mainLayout.addLayout(self.topLayout)
         self.setMinimumWidth(240)
         self.setMaximumWidth(460)
-        subscribe_material_surface(self, self.update)
+        self.setFocusPolicy(Qt.TabFocus)
+        subscribe_material_surface(self, self._applyMetrics)
         self.destroyed.connect(self._stopTimers)
+        self._applyMetrics()
+        self._updateA11y()
         self.adjustSize()
+
+    def _applyMetrics(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        spacing = int(designMetric("spacing", self, 8))
+        icon_sz = int(designMetric("iconSize", self, 16))
+        font_sz = int(designMetric("inputFontSize", self, 13))
+        pad_x = 10 if ctrl_h <= 28 else (16 if ctrl_h >= 40 else 12)
+        pad_y = 8 if ctrl_h <= 28 else (14 if ctrl_h >= 40 else 10)
+        self.mainLayout.setContentsMargins(pad_x, pad_y, max(8, pad_x - 2), pad_y)
+        self.mainLayout.setSpacing(max(4, min(10, spacing - 2 if spacing > 6 else spacing)))
+        self.topLayout.setSpacing(max(6, min(12, spacing)))
+        btn_sz = 24 if ctrl_h <= 28 else (34 if ctrl_h >= 40 else 28)
+        self.closeButton.setFixedSize(btn_sz, btn_sz)
+        self.closeButton.setIconSize(QSize(max(10, icon_sz - 5), max(10, icon_sz - 5)))
+        if self.iconWidget is not None:
+            ic_box = 26 if ctrl_h <= 28 else (38 if ctrl_h >= 40 else 32)
+            self.iconWidget.setFixedSize(ic_box, ic_box)
+        setFont(self.titleLabel, font_sz, QFont.DemiBold)
+        setFont(self.contentLabel, max(11, font_sz - 1), QFont.Normal)
+        self._borderRadius = int(designMetric("overlayRadius", self, 8))
+        self.updateGeometry()
+        self.update()
+
+    def _updateA11y(self):
+        name = self._title or _locText(self, "通知", "Toast notification")
+        self.setAccessibleName(name)
+        if self._content:
+            self.setAccessibleDescription(self._content)
+        self.closeButton.setAccessibleName(_locText(self, "关闭通知", "Close toast"))
+        self.closeButton.setToolTip(_locText(self, "关闭", "Close"))
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "closeButton"):
+            self._updateA11y()
+
+    def keyPressEvent(self, e):
+        if e.key() == Qt.Key_Escape and self._isClosable:
+            self.dismiss()
+            e.accept()
+            return
+        if e.key() in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
+            self.clicked.emit()
+            e.accept()
+            return
+        super().keyPressEvent(e)
 
     def _stopTimers(self, _obj=None):
         if self._dismissTimer is not None:
@@ -565,6 +792,7 @@ class Toast(QFrame):
         self._title = str(title)
         self.titleLabel.setText(self._title)
         self.titleLabel.setVisible(bool(self._title))
+        self._updateA11y()
         self.adjustSize()
 
     def content(self) -> str:
@@ -576,6 +804,7 @@ class Toast(QFrame):
         self._content = str(content)
         self.contentLabel.setText(self._content)
         self.contentLabel.setVisible(bool(self._content))
+        self._updateA11y()
         self.adjustSize()
 
     def setIcon(self, icon: Union[InfoBarIcon, FluentIconBase, QIcon, str, None]):
@@ -733,6 +962,8 @@ class Toast(QFrame):
             float(self._borderRadius),
             float(self._borderRadius),
         )
+        if self.hasFocus():
+            paint_focus_ring(painter, self, float(self._borderRadius))
 
     @classmethod
     def new(cls, title: str, content: str = "", icon=InfoBarIcon.INFORMATION,
@@ -803,8 +1034,42 @@ class ProgressToast(Toast):
         self._finishTimer = QTimer(self)
         self._finishTimer.setSingleShot(True)
         self._finishTimer.timeout.connect(self.dismiss)
+        self._hcBarApplied = False
+        self._barRow = barRow
+        self._applyProgressMetrics()
         self._updatePercent()
+        self._updateA11y()
         self.adjustSize()
+
+    def _applyProgressMetrics(self):
+        if not hasattr(self, "progressBar"):
+            return
+        spacing = int(designMetric("spacing", self, 8))
+        font_sz = int(designMetric("statusBarFontSize", self, 11))
+        self._barRow.setSpacing(max(4, min(12, spacing)))
+        setFont(self.percentLabel, font_sz)
+        _syncBarHighContrast(self, self.progressBar, "_hcBarApplied")
+
+    def _applyMetrics(self):
+        super()._applyMetrics()
+        self._applyProgressMetrics()
+
+    def _updateA11y(self):
+        super()._updateA11y()
+        if not hasattr(self, "progressBar"):
+            return
+        self.progressBar.setAccessibleName(_locText(self, "进度", "Progress"))
+        span = self.maximum() - self.minimum()
+        pct = int(round(self.progress() * 100)) if span > 0 else 0
+        if self.progressBar.isError():
+            state = _locText(self, "出错", "Error")
+        elif self.progressBar.isPaused():
+            state = _locText(self, "已暂停", "Paused")
+        else:
+            state = _locText(self, "进行中", "In progress")
+        desc = f"{pct}% - {state}" if span > 0 else state
+        self.progressBar.setAccessibleDescription(desc)
+        self.setAccessibleDescription(f"{self._content} ({desc})".strip() if self._content else desc)
 
     def _stopTimers(self, _obj=None):
         if self._finishTimer is not None:
@@ -838,6 +1103,7 @@ class ProgressToast(Toast):
         old = self.progressBar.value()
         self.progressBar.setValue(clamped)
         self._updatePercent()
+        self._updateA11y()
         if clamped != old:
             self.valueChanged.emit(clamped)
         if clamped != old and mx > mn and clamped >= mx:
@@ -868,14 +1134,17 @@ class ProgressToast(Toast):
     def pause(self):
         """Set progress bar to paused state."""
         self.progressBar.pause()
+        self._updateA11y()
 
     def resume(self):
         """Resume progress bar from paused/error state."""
         self.progressBar.resume()
+        self._updateA11y()
 
     def error(self):
         """Set progress bar to error state."""
         self.progressBar.error()
+        self._updateA11y()
 
     def _updatePercent(self):
         span = self.maximum() - self.minimum()
@@ -905,10 +1174,26 @@ class IndeterminateProgressToast(Toast):
         self._doneTimer = QTimer(self)
         self._doneTimer.setSingleShot(True)
         self._doneTimer.timeout.connect(self.dismiss)
+        self._hcBarApplied = False
+        self._applyMetrics()
         self.adjustSize()
 
         if start:
             self.progressBar.start()
+
+    def _applyMetrics(self):
+        super()._applyMetrics()
+        if hasattr(self, "progressBar") and self.progressBar is not None:
+            _syncBarHighContrast(self, self.progressBar, "_hcBarApplied")
+
+    def _updateA11y(self):
+        super()._updateA11y()
+        if hasattr(self, "progressBar") and self.progressBar is not None:
+            self.progressBar.setAccessibleName(
+                _locText(self, "出错", "Error")
+                if self.progressBar.isError()
+                else _locText(self, "正在处理", "In progress")
+            )
 
     def _stopTimers(self, _obj=None):
         if self._doneTimer is not None:
@@ -972,12 +1257,18 @@ class _PagerButton(QPushButton):
         super().__init__(text, parent)
         self._isNav = isNav
         self._isActive = False
+        self._radius = 6.0
         self.setCheckable(False)
         self.setFixedSize(32, 32)
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.StrongFocus)
         setFont(self, 12, QFont.Medium)
         subscribe_material_surface(self, self.update)
+
+    def applyMetrics(self, width: int, height: int, fontSize: int, radius: float):
+        self._radius = float(radius)
+        setFont(self, fontSize, QFont.Medium)
+        self.setFixedSize(max(24, int(width)), max(24, int(height)))
 
     def setActive(self, active: bool):
         self._isActive = bool(active)
@@ -986,33 +1277,55 @@ class _PagerButton(QPushButton):
     def isActive(self) -> bool:
         return self._isActive
 
+    def _resolvedState(self) -> SurfaceState:
+        if not self.isEnabled():
+            return SurfaceState.DISABLED
+        if self.isDown():
+            return SurfaceState.PRESSED
+        if self.underMouse():
+            return SurfaceState.HOVER
+        if self._isActive:
+            return SurfaceState.SELECTED
+        return SurfaceState.NORMAL
+
     def paintEvent(self, e):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing)
         if not self.isEnabled():
-            painter.setOpacity(0.38)
+            painter.setOpacity(0.42)
 
         dark = isDarkTheme()
+        hc = is_high_contrast(self)
+        state = self._resolvedState()
+        spec = surface_spec(self, SurfaceRole.INPUT, state)
         rect = QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0)
-        r = 6.0
+        r = self._radius
 
         if self._isActive:
-            accent = themeColor()
-            painter.setPen(Qt.NoPen)
+            accent = spec.accent
             painter.setBrush(accent)
-            painter.drawRoundedRect(rect, r, r)
-            fg = QColor(0, 0, 0) if accent.lightness() > 165 else QColor(255, 255, 255)
-        else:
-            if self.isDown() and self.isEnabled():
-                bg = QColor(255, 255, 255, 26) if dark else QColor(0, 0, 0, 18)
-            elif self.underMouse() and self.isEnabled():
-                bg = QColor(255, 255, 255, 16) if dark else QColor(0, 0, 0, 10)
+            if hc:
+                painter.setPen(QPen(spec.border, spec.borderWidth))
             else:
-                bg = QColor(0, 0, 0, 0)
-            painter.setPen(Qt.NoPen)
+                painter.setPen(Qt.NoPen)
+            painter.drawRoundedRect(rect, r, r)
+            on_accent = semanticColor(SemanticColor.TEXT_ON_ACCENT, _themeEnum(), self)
+            fg = _bestForeground(accent, preferred=on_accent, minRatio=4.5)
+        else:
+            if hc:
+                bg = spec.background
+                painter.setPen(QPen(spec.border, spec.borderWidth))
+            else:
+                if self.isDown() and self.isEnabled():
+                    bg = QColor(255, 255, 255, 26) if dark else QColor(0, 0, 0, 18)
+                elif self.underMouse() and self.isEnabled():
+                    bg = QColor(255, 255, 255, 16) if dark else QColor(0, 0, 0, 10)
+                else:
+                    bg = QColor(0, 0, 0, 0)
+                painter.setPen(Qt.NoPen)
             painter.setBrush(bg)
             painter.drawRoundedRect(rect, r, r)
-            fg = QColor(255, 255, 255) if dark else QColor(32, 32, 32)
+            fg = spec.foreground
 
         painter.setPen(fg)
         painter.setFont(self.font())
@@ -1056,6 +1369,8 @@ class Pager(QWidget):
         self._showFirstLast = bool(showFirstLast)
         self._showJumpInput = bool(showJumpInput)
         self._showTotalText = bool(showTotalText)
+        self._constrainedWidth: Optional[int] = None
+        self._lastRenderKey = None
 
         self.hBoxLayout = QHBoxLayout(self)
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
@@ -1065,11 +1380,6 @@ class Pager(QWidget):
         self.prevButton = _PagerButton("‹", self, isNav=True)
         self.nextButton = _PagerButton("›", self, isNav=True)
         self.lastButton = _PagerButton("»", self, isNav=True)
-
-        self.firstButton.setToolTip(self.tr("First page"))
-        self.prevButton.setToolTip(self.tr("Previous page"))
-        self.nextButton.setToolTip(self.tr("Next page"))
-        self.lastButton.setToolTip(self.tr("Last page"))
 
         self.firstButton.clicked.connect(self.firstPage)
         self.prevButton.clicked.connect(self.previousPage)
@@ -1081,11 +1391,11 @@ class Pager(QWidget):
         self.pagesLayout.setSpacing(4)
 
         self.totalLabel = BodyLabel(self)
+        self.totalLabel.setAlignment(Qt.AlignCenter)
         setFont(self.totalLabel, 12)
         self.jumpEdit = QLineEdit(self)
         self.jumpEdit.setFixedSize(48, 28)
         self.jumpEdit.setAlignment(Qt.AlignCenter)
-        self.jumpEdit.setPlaceholderText(self.tr("Go"))
         self.jumpEdit.returnPressed.connect(self._onJumpSubmitted)
 
         self.hBoxLayout.addWidget(self.totalLabel)
@@ -1097,22 +1407,95 @@ class Pager(QWidget):
         self.hBoxLayout.addWidget(self.jumpEdit)
 
         self._pageWidgets: List[QWidget] = []
+        self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
         self.setFocusPolicy(Qt.StrongFocus)
-        subscribe_material_surface(self, self._rebuild)
+        subscribe_material_surface(self, self._onSurfaceChanged)
         self._rebuild()
 
-    def pageNumbers(self) -> List[Optional[int]]:
-        """Compute displayed page tokens where ``None`` represents an ellipsis."""
+    def _onSurfaceChanged(self):
+        self._lastRenderKey = None
+        self._rebuild()
+
+    def _densityMetrics(self):
+        ctrl_h = int(designMetric("controlHeight", self, 32))
+        btn_h = 28 if ctrl_h <= 28 else (40 if ctrl_h >= 40 else 32)
+        spacing = 2 if ctrl_h <= 28 else (6 if ctrl_h >= 40 else 4)
+        font_sz = int(designMetric("navFontSize", self, 12))
+        radius = float(designMetric("controlRadius", self, 4))
+        if ctrl_h == 32 and radius == 4.0:
+            radius = 6.0
+        ellipsis_w = max(16, btn_h - 10)
+        jump_w = 42 if ctrl_h <= 28 else (56 if ctrl_h >= 40 else 48)
+        jump_h = max(24, btn_h - 4)
+        return btn_h, spacing, font_sz, radius, ellipsis_w, jump_w, jump_h
+
+    def _measureButtonWidth(self, text: str, baseSize: int, fontSize: int) -> int:
+        f = QFont(self.font())
+        f.setPixelSize(fontSize)
+        f.setWeight(QFont.Medium)
+        w = QFontMetrics(f).horizontalAdvance(text) + 12
+        return max(baseSize, w)
+
+    def _totalDisplayText(self) -> str:
+        if self._totalItems is not None:
+            return f"{self._currentPage} / {self._pageCount} ({self._totalItems})"
+        return f"{self._currentPage} / {self._pageCount}"
+
+    def _measureTotalWidth(self, text: str, fontSize: int) -> int:
+        f = QFont(self.font())
+        f.setPixelSize(fontSize)
+        return QFontMetrics(f).horizontalAdvance(text) + 10
+
+    def _updateA11yTexts(self):
+        first_txt = _locText(self, "第一页", "First page")
+        prev_txt = _locText(self, "上一页", "Previous page")
+        next_txt = _locText(self, "下一页", "Next page")
+        last_txt = _locText(self, "最后一页", "Last page")
+        jump_ph = _locText(self, "跳转", "Go")
+        jump_name = _locText(self, "跳转到页码", "Jump to page")
+
+        self.firstButton.setToolTip(first_txt)
+        self.firstButton.setAccessibleName(first_txt)
+        self.prevButton.setToolTip(prev_txt)
+        self.prevButton.setAccessibleName(prev_txt)
+        self.nextButton.setToolTip(next_txt)
+        self.nextButton.setAccessibleName(next_txt)
+        self.lastButton.setToolTip(last_txt)
+        self.lastButton.setAccessibleName(last_txt)
+
+        self.jumpEdit.setPlaceholderText(jump_ph)
+        self.jumpEdit.setAccessibleName(jump_name)
+        if self._pageCount > 0:
+            self.jumpEdit.setAccessibleDescription(
+                _locText(
+                    self,
+                    f"输入 1 到 {self._pageCount} 的页码并按回车跳转",
+                    f"Enter a page number from 1 to {self._pageCount} and press Enter",
+                )
+            )
+            summary = _locText(
+                self,
+                f"第 {self._currentPage} 页，共 {self._pageCount} 页",
+                f"Page {self._currentPage} of {self._pageCount}",
+            )
+            if self._totalItems is not None:
+                summary += _locText(self, f"，共 {self._totalItems} 项", f" ({self._totalItems} items)")
+        else:
+            self.jumpEdit.setAccessibleDescription(_locText(self, "暂无分页", "No pages available"))
+            summary = _locText(self, "暂无分页", "No pages")
+
+        self.setAccessibleName(_locText(self, "分页导航", "Pagination"))
+        self.setAccessibleDescription(summary)
+        self.totalLabel.setAccessibleName(summary)
+
+    def _computeTokensForMax(self, maxVis: int) -> List[Optional[int]]:
         total = self._pageCount
         if total <= 0:
             return []
         cur = max(1, min(self._currentPage, total))
-        maxVis = self._maxVisiblePages
         if total <= maxVis:
             return list(range(1, total + 1))
 
-        # Always show first and last page.
-        # Reserve 2 slots for first and last.
         innerSlots = max(1, maxVis - 2)
         half = innerSlots // 2
 
@@ -1137,6 +1520,130 @@ class Pager(QWidget):
         tokens.append(total)
         return tokens
 
+    def pageNumbers(self, maxVisible: Optional[int] = None) -> List[Optional[int]]:
+        """Compute displayed page tokens where ``None`` represents an ellipsis."""
+        maxVis = self._maxVisiblePages if maxVisible is None else max(3, int(maxVisible))
+        return self._computeTokensForMax(maxVis)
+
+    def _estimatePlanWidth(self, showTotal: bool, showFirstLast: bool,
+                           showJump: bool, tokens: List[Optional[int]],
+                           btnSize: int, spacing: int, fontSize: int,
+                           ellipsisW: int, jumpW: int, totalText: str) -> int:
+        parts: List[int] = []
+        if showTotal:
+            parts.append(self._measureTotalWidth(totalText, fontSize))
+        if showFirstLast:
+            parts.append(btnSize)
+        parts.append(btnSize)  # prev
+        for tok in tokens:
+            if tok is None:
+                parts.append(ellipsisW)
+            else:
+                parts.append(self._measureButtonWidth(str(tok), btnSize, fontSize))
+        parts.append(btnSize)  # next
+        if showFirstLast:
+            parts.append(btnSize)
+        if showJump:
+            parts.append(jumpW)
+        if not parts:
+            return 0
+        return sum(parts) + spacing * (len(parts) - 1)
+
+    def _resolveResponsivePlan(self, availableWidth: Optional[int]):
+        """Select the richest layout plan fitting within ``availableWidth``."""
+        btnH, spacing, fontSize, radius, ellipsisW, jumpW, jumpH = self._densityMetrics()
+        totalText = self._totalDisplayText()
+        fullTokens = self._computeTokensForMax(self._maxVisiblePages)
+
+        def _make(showTot, showFL, showJmp, toks, bSize, sp, ellW, totTxt=totalText):
+            return (showTot, showFL, showJmp, toks, bSize, sp, ellW, totTxt)
+
+        if availableWidth is None or availableWidth <= 0:
+            return _make(self._showTotalText, self._showFirstLast, self._showJumpInput,
+                         fullTokens, btnH, spacing, ellipsisW)
+
+        w = int(availableWidth)
+        compactTotal = f"{self._currentPage} / {self._pageCount}"
+
+        # Build candidate plans from fullest to most compact; every tier keeps prev, next, current, total
+        candidates = [
+            _make(self._showTotalText, self._showFirstLast, self._showJumpInput, fullTokens, btnH, spacing, ellipsisW),
+        ]
+        if self._showJumpInput:
+            candidates.append(_make(self._showTotalText, self._showFirstLast, False, fullTokens, btnH, spacing, ellipsisW))
+        if self._showFirstLast:
+            candidates.append(_make(self._showTotalText, False, False, fullTokens, btnH, spacing, ellipsisW))
+
+        # Shrink numeric slots down to 5: [1, ..., cur, ..., total]
+        if self._maxVisiblePages > 5:
+            t5 = self._computeTokensForMax(5)
+            candidates.append(_make(self._showTotalText, False, False, t5, btnH, spacing, ellipsisW))
+        else:
+            t5 = fullTokens
+
+        # Compact spacing and outer controls while keeping 5-slot numeric summary
+        compactSp = max(2, min(spacing, 4))
+        compactEll = max(14, ellipsisW - 4)
+        compactBtn = max(26, min(btnH, 32))
+        if self._pageCount > 0:
+            if self._showTotalText:
+                candidates.append(_make(True, False, False, t5, btnH, compactSp, compactEll, compactTotal))
+                candidates.append(_make(True, False, False, t5, compactBtn, compactSp, compactEll, compactTotal))
+            else:
+                candidates.append(_make(False, False, False, t5, btnH, compactSp, compactEll))
+                candidates.append(_make(False, False, False, t5, compactBtn, compactSp, compactEll))
+
+            # Fold outer number slots; keep prev + current + total + next
+            minimalToks: List[Optional[int]] = []
+            if self._currentPage != self._pageCount:
+                minimalToks = [self._currentPage, self._pageCount]
+            else:
+                minimalToks = [self._pageCount]
+            candidates.append(_make(True, False, False, [], btnH, compactSp, compactEll, compactTotal))
+            candidates.append(_make(True, False, False, [], compactBtn, compactSp, compactEll, compactTotal))
+            if not self._showTotalText and len(minimalToks) >= 1:
+                candidates.append(_make(False, False, False, minimalToks, compactBtn, compactSp, compactEll))
+            # Ultra-compact final fallback: [prev] [current / total] [next]
+            candidates.append(_make(True, False, False, [], 24, 2, 12, compactTotal))
+        else:
+            candidates.append(_make(self._showTotalText, False, False, [], compactBtn, compactSp, compactEll, compactTotal))
+
+        for cand in candidates:
+            showTot, showFL, showJmp, toks, bSize, sp, ellW, totTxt = cand
+            needed = self._estimatePlanWidth(showTot, showFL, showJmp, toks, bSize, sp, fontSize, ellW, jumpW, totTxt)
+            if needed <= w:
+                return cand
+        return candidates[-1]
+
+    def sizeHint(self) -> QSize:
+        btnH, spacing, fontSize, _radius, ellipsisW, jumpW, _jumpH = self._densityMetrics()
+        tokens = self._computeTokensForMax(self._maxVisiblePages)
+        w = self._estimatePlanWidth(
+            self._showTotalText, self._showFirstLast, self._showJumpInput,
+            tokens, btnH, spacing, fontSize, ellipsisW, jumpW, self._totalDisplayText(),
+        )
+        return QSize(max(120, w), btnH)
+
+    def minimumSizeHint(self) -> QSize:
+        btnH, _spacing, fontSize, _radius, _ellipsisW, _jumpW, _jumpH = self._densityMetrics()
+        compactTotal = f"{self._currentPage} / {self._pageCount}"
+        minW = self._estimatePlanWidth(True, False, False, [], 24, 2, fontSize, 12, 0, compactTotal)
+        return QSize(max(96, minW), btnH)
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        newW = e.size().width()
+        if newW > 0 and newW != self._constrainedWidth:
+            self._constrainedWidth = newW
+            self._rebuild()
+
+    def changeEvent(self, e):
+        super().changeEvent(e)
+        if e.type() in (QEvent.LocaleChange, QEvent.LanguageChange) and hasattr(self, "firstButton"):
+            self._updateA11yTexts()
+            self._lastRenderKey = None
+            self._rebuild()
+
     def _clearPageWidgets(self):
         while self.pagesLayout.count():
             item = self.pagesLayout.takeAt(0)
@@ -1147,42 +1654,85 @@ class Pager(QWidget):
         self._pageWidgets.clear()
 
     def _rebuild(self):
-        self._clearPageWidgets()
-        tokens = self.pageNumbers()
+        btnH, _baseSpacing, fontSize, radius, _ellipsisW, jumpW, jumpH = self._densityMetrics()
+        effWidth = self._constrainedWidth if (self._constrainedWidth is not None and self._constrainedWidth > 0) else None
+        showTot, showFL, showJmp, tokens, bSize, sp, ellW, totTxt = self._resolveResponsivePlan(effWidth)
+        hc = is_high_contrast(self)
+        renderKey = (
+            self._pageCount, self._currentPage, self._totalItems,
+            showTot, showFL, showJmp, tuple(tokens), bSize, btnH, sp, ellW, fontSize, radius, totTxt, hc,
+            _isZhLocale(self),
+        )
+        hasPages = self._pageCount > 0
+        if renderKey == self._lastRenderKey:
+            self.firstButton.setEnabled(hasPages and self._currentPage > 1)
+            self.prevButton.setEnabled(hasPages and self._currentPage > 1)
+            self.nextButton.setEnabled(hasPages and self._currentPage < self._pageCount)
+            self.lastButton.setEnabled(hasPages and self._currentPage < self._pageCount)
+            self.jumpEdit.setEnabled(hasPages)
+            self._updateA11yTexts()
+            return
+        self._lastRenderKey = renderKey
 
+        self.hBoxLayout.setSpacing(sp)
+        self.pagesLayout.setSpacing(sp)
+
+        for navBtn in (self.firstButton, self.prevButton, self.nextButton, self.lastButton):
+            navBtn.applyMetrics(bSize, btnH, fontSize, radius)
+
+        self._clearPageWidgets()
         for tok in tokens:
             if tok is None:
                 lbl = BodyLabel("…", self)
-                lbl.setFixedSize(28, 32)
+                lbl.setFixedSize(ellW, btnH)
                 lbl.setAlignment(Qt.AlignCenter)
-                setFont(lbl, 12)
+                setFont(lbl, fontSize)
+                lbl.setAccessibleName(_locText(self, "省略页码", "More pages"))
                 self.pagesLayout.addWidget(lbl)
                 self._pageWidgets.append(lbl)
             else:
+                btn_w = self._measureButtonWidth(str(tok), bSize, fontSize)
                 btn = _PagerButton(str(tok), self)
+                btn.applyMetrics(btn_w, btnH, fontSize, radius)
                 btn.setActive(tok == self._currentPage)
+                if tok == self._currentPage:
+                    btn.setAccessibleName(
+                        _locText(self, f"第 {tok} 页，当前页", f"Page {tok}, current page")
+                    )
+                else:
+                    btn.setAccessibleName(
+                        _locText(self, f"跳转到第 {tok} 页", f"Go to page {tok}")
+                    )
                 btn.clicked.connect(lambda _checked=False, p=tok: self.setCurrentPage(p))
                 self.pagesLayout.addWidget(btn)
                 self._pageWidgets.append(btn)
 
-        hasPages = self._pageCount > 0
-        self.firstButton.setVisible(self._showFirstLast)
-        self.lastButton.setVisible(self._showFirstLast)
+        self.firstButton.setVisible(showFL)
+        self.lastButton.setVisible(showFL)
         self.firstButton.setEnabled(hasPages and self._currentPage > 1)
         self.prevButton.setEnabled(hasPages and self._currentPage > 1)
         self.nextButton.setEnabled(hasPages and self._currentPage < self._pageCount)
         self.lastButton.setEnabled(hasPages and self._currentPage < self._pageCount)
 
-        self.totalLabel.setVisible(self._showTotalText)
-        if self._showTotalText:
-            if self._totalItems is not None:
-                self.totalLabel.setText(f"{self._currentPage} / {self._pageCount} ({self._totalItems})")
-            else:
-                self.totalLabel.setText(f"{self._currentPage} / {self._pageCount}")
+        self.totalLabel.setVisible(showTot)
+        if showTot:
+            self.totalLabel.setText(totTxt)
+            self.totalLabel.setFixedWidth(self._measureTotalWidth(totTxt, fontSize))
+            setFont(self.totalLabel, fontSize)
 
-        self.jumpEdit.setVisible(self._showJumpInput)
+        self.jumpEdit.setFixedSize(jumpW, jumpH)
+        self.jumpEdit.setVisible(showJmp)
         self.jumpEdit.setEnabled(hasPages)
+        self._updateA11yTexts()
         self.updateGeometry()
+
+    def paintEvent(self, e):
+        super().paintEvent(e)
+        if self.hasFocus():
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.Antialiasing)
+            radius = float(designMetric("controlRadius", self, 4))
+            paint_focus_ring(painter, self, radius)
 
     def _onJumpSubmitted(self):
         raw = self.jumpEdit.text().strip()
@@ -1308,6 +1858,12 @@ class Pager(QWidget):
             e.accept()
         elif e.key() == Qt.Key_End:
             self.lastPage()
+            e.accept()
+        elif e.key() == Qt.Key_PageUp:
+            self.previousPage()
+            e.accept()
+        elif e.key() == Qt.Key_PageDown:
+            self.nextPage()
             e.accept()
         else:
             super().keyPressEvent(e)

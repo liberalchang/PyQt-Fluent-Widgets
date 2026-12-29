@@ -8,10 +8,12 @@ Provides:
 - ``RangeSlider``: dual-handle horizontal/vertical slider whose handles never cross.
 """
 from typing import Optional, Tuple, Union
+import weakref
 
 from PySide6.QtCore import (
     Property,
     QEvent,
+    QLocale,
     QPointF,
     QRectF,
     QSize,
@@ -34,10 +36,18 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QRadioButton,
     QSizePolicy,
+    QSlider,
     QWidget,
 )
 
 from ...common.color import autoFallbackThemeColor
+from ...common.design_tokens import (
+    DensityMode,
+    SemanticColor,
+    designMetric,
+    designTokens,
+    semanticColor,
+)
 from ...common.font import getFont, setFont
 from ...common.icon import FluentIconBase, drawIcon, isDarkTheme
 from ...common.material_surface import (
@@ -51,7 +61,39 @@ from ...common.material_surface import (
 )
 from ...common.overload import singledispatchmethod
 from ...common.style_sheet import ThemeColor, themeColor
+from ...common.theme_a11y import contrast_ratio
 from .check_box import CheckBoxIcon
+
+try:
+    from shiboken6 import isValid as _shiboken_is_valid
+except Exception:  # pragma: no cover
+    _shiboken_is_valid = None
+
+
+def _is_qt_valid(obj) -> bool:
+    if obj is None:
+        return False
+    if _shiboken_is_valid is None:
+        return True
+    try:
+        return bool(_shiboken_is_valid(obj))
+    except Exception:
+        return True
+
+
+def _localized_text(widget: QWidget, en_text: str, zh_text: str) -> str:
+    translated = widget.tr(en_text)
+    if translated != en_text:
+        return translated
+    if widget.locale().language() == QLocale.Language.Chinese:
+        return zh_text
+    return en_text
+
+
+def _best_contrast_fg(bg: QColor) -> QColor:
+    dark_fg = QColor(0, 0, 0)
+    light_fg = QColor(255, 255, 255)
+    return dark_fg if contrast_ratio(dark_fg, bg) >= contrast_ratio(light_fg, bg) else light_fg
 
 
 class _ChipCloseButton(QAbstractButton):
@@ -139,19 +181,19 @@ class Chip(QWidget):
         self._darkCheckedColor = QColor()
         self._borderRadius: Optional[float] = None
         self._userData = None
+        self._hasExplicitHeight = False
 
         self.closeButton = _ChipCloseButton(self)
         self.closeButton.clicked.connect(self._onCloseClicked)
         self.closeButton.setVisible(False)
 
-        setFont(self, 13)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
-        self.setFixedHeight(28)
-        self._layoutCloseButton()
-        subscribe_material_surface(self, self.update)
+        self._applyDensityMetrics()
+        self._updateAccessibleNames()
+        subscribe_material_surface(self, self._onSurfaceChanged)
 
     @__init__.register
     def _(
@@ -182,6 +224,44 @@ class Chip(QWidget):
     ):
         self.__init__(text, parent, icon=icon, closable=closable)
 
+    def _onSurfaceChanged(self):
+        if not _is_qt_valid(self):
+            return
+        self._applyDensityMetrics()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        density = designTokens.resolveDensity(self)
+        if density == DensityMode.COMPACT:
+            h, btn_size, font_px = 24, 14, 12
+        elif density == DensityMode.COMFORTABLE:
+            h, btn_size, font_px = 32, 18, 14
+        else:
+            h, btn_size, font_px = 28, 16, 13
+        setFont(self, font_px)
+        self.closeButton.setFixedSize(btn_size, btn_size)
+        if not self._hasExplicitHeight:
+            super().setFixedHeight(h)
+        self.updateGeometry()
+        self._layoutCloseButton()
+
+    def _updateAccessibleNames(self):
+        if self._text:
+            self.setAccessibleName(self._text)
+            self.closeButton.setToolTip(_localized_text(self, f"Remove {self._text}", f"移除 {self._text}"))
+            self.closeButton.setAccessibleName(_localized_text(self, f"Remove {self._text}", f"移除 {self._text}"))
+        else:
+            self.closeButton.setToolTip(_localized_text(self, "Remove", "移除"))
+            self.closeButton.setAccessibleName(_localized_text(self, "Remove chip", "移除标签"))
+
+    def setFixedHeight(self, h: int):
+        self._hasExplicitHeight = True
+        super().setFixedHeight(h)
+
+    def setFixedSize(self, *args):
+        self._hasExplicitHeight = True
+        super().setFixedSize(*args)
+
     def text(self) -> str:
         """Return the chip label text."""
         return self._text
@@ -192,7 +272,7 @@ class Chip(QWidget):
         if text == self._text:
             return
         self._text = text
-        self.setAccessibleName(text)
+        self._updateAccessibleNames()
         self.updateGeometry()
         self._layoutCloseButton()
         self.update()
@@ -324,7 +404,7 @@ class Chip(QWidget):
             w += 6 + self.closeButton.width() + 6
         else:
             w += 12
-        h = max(28, fm.height() + 10)
+        h = max(self.minimumHeight() or 24, fm.height() + 10)
         return QSize(max(w, h), h)
 
     def minimumSizeHint(self) -> QSize:
@@ -345,6 +425,8 @@ class Chip(QWidget):
         elif event.type() == QEvent.Type.FontChange:
             self.updateGeometry()
             self._layoutCloseButton()
+        elif event.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._updateAccessibleNames()
 
     def enterEvent(self, event):
         self._isHover = True
@@ -458,11 +540,11 @@ class Chip(QWidget):
     def _foregroundColor(self) -> QColor:
         is_dark = isDarkTheme()
         if not self.isEnabled():
+            if is_high_contrast(self):
+                return control_state_spec(self, SurfaceRole.INPUT, disabled=True).foreground
             return QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
         if self._checked:
-            bg = self._backgroundColor()
-            luma = 0.299 * bg.red() + 0.587 * bg.green() + 0.114 * bg.blue()
-            return QColor(0, 0, 0) if luma > 150 else QColor(255, 255, 255)
+            return _best_contrast_fg(self._backgroundColor())
         return QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
 
     def paintEvent(self, event):
@@ -509,7 +591,13 @@ class Chip(QWidget):
             painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
 
         if self.hasFocus() and self.isEnabled():
-            paint_focus_ring(painter, self, radius)
+            bg = self._backgroundColor()
+            spec = surface_spec(self, SurfaceRole.INPUT, SurfaceState.FOCUS)
+            ring_color = spec.focusRing
+            if bg.alpha() >= 200 and contrast_ratio(ring_color, bg) < 3.0:
+                # Guarantee focus ring stays clearly visible even when checked bg == accent/focus color
+                ring_color = fg
+            paint_focus_ring(painter, self, radius, color=ring_color)
 
     text_ = Property(str, text, setText)
     checked_ = Property(bool, isChecked, setChecked)
@@ -913,6 +1001,49 @@ class SubtitleRadioButton(QRadioButton):
     subtitle_ = Property(str, subtitle, setSubtitle)
 
 
+class _RangeHandleSlider(QSlider):
+    """Transparent real child QSlider exposing native QAccessibleValueInterface per handle."""
+
+    def __init__(self, owner: "RangeSlider", index: int, orientation: Qt.Orientation):
+        super().__init__(orientation, owner)
+        self._owner_ref = weakref.ref(owner)
+        self._index = 0 if index <= 0 else 1
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, True)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.setTracking(True)
+
+    def _owner(self) -> Optional["RangeSlider"]:
+        owner = self._owner_ref()
+        if owner is not None and _is_qt_valid(owner):
+            return owner
+        return None
+
+    def paintEvent(self, event):
+        # RangeSlider renders the unified custom dual-handle track and thumbs.
+        return
+
+    def focusInEvent(self, event):
+        super().focusInEvent(event)
+        owner = self._owner()
+        if owner is not None:
+            owner._onHandleFocusChanged(self._index, True)
+
+    def focusOutEvent(self, event):
+        super().focusOutEvent(event)
+        owner = self._owner()
+        if owner is not None:
+            owner._onHandleFocusChanged(self._index, False)
+
+    def keyPressEvent(self, event: QKeyEvent):
+        owner = self._owner()
+        if owner is None or not owner.isEnabled():
+            event.ignore()
+            return
+        owner._activeHandle = self._index
+        owner.keyPressEvent(event)
+
+
 class RangeSlider(QWidget):
     """Dual-handle range slider whose low and high handles never cross.
 
@@ -970,11 +1101,160 @@ class RangeSlider(QWidget):
         self._hoverHandle: Optional[int] = None
         self._lightColor = QColor()
         self._darkColor = QColor()
+        self._customAccessibleName = ""
+        self._syncingSliders = False
+
+        # Real child QSliders provide native Windows UIA / QAccessible value interfaces
+        # for each handle while keeping RangeSlider's custom painting and mouse handling.
+        self._lowSlider = _RangeHandleSlider(self, 0, orientation)
+        self._highSlider = _RangeHandleSlider(self, 1, orientation)
+        self._lowSlider.valueChanged.connect(self._onLowSliderValueChanged)
+        self._highSlider.valueChanged.connect(self._onHighSliderValueChanged)
+        self.setTabOrder(self._lowSlider, self._highSlider)
 
         self.setMouseTracking(True)
-        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        # ClickFocus preserves programmatic slider.setFocus() while avoiding a 3rd Tab stop
+        # between the preceding widget and the two endpoint sliders.
+        self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+        self._applyDensityMetrics()
         self.setOrientation(orientation)
-        subscribe_material_surface(self, self.update)
+        self._updateAccessibleNames()
+        self._syncHandleSliders()
+        subscribe_material_surface(self, self._onSurfaceChanged)
+
+    def _handleSlider(self, index: int) -> _RangeHandleSlider:
+        return self._lowSlider if index <= 0 else self._highSlider
+
+    def _onSurfaceChanged(self):
+        if not _is_qt_valid(self):
+            return
+        self._applyDensityMetrics()
+        self._syncHandleSliders()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        density = designTokens.resolveDensity(self)
+        if density == DensityMode.COMPACT:
+            diam = 18
+        elif density == DensityMode.COMFORTABLE:
+            diam = 24
+        else:
+            diam = 22
+        if diam != self._handleDiameter:
+            self._handleDiameter = diam
+            self._updateSizeConstraints()
+
+    def _updateSizeConstraints(self):
+        min_cross = self._handleDiameter + 6
+        if self._orientation == Qt.Orientation.Horizontal:
+            self.setMinimumSize(64, min_cross)
+            self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        else:
+            self.setMinimumSize(min_cross, 64)
+            self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Expanding)
+        self.updateGeometry()
+
+    def setAccessibleName(self, name: str):
+        self._customAccessibleName = "" if name is None else str(name)
+        super().setAccessibleName(self._customAccessibleName)
+        if hasattr(self, "_lowSlider"):
+            self._updateAccessibleNames()
+
+    def _updateAccessibleNames(self):
+        if not (_is_qt_valid(self) and _is_qt_valid(self._lowSlider) and _is_qt_valid(self._highSlider)):
+            return
+        base = self._customAccessibleName.strip()
+        if base:
+            super().setAccessibleName(base)
+            low_label = _localized_text(self, f"{base} Minimum value", f"{base} 最小值")
+            high_label = _localized_text(self, f"{base} Maximum value", f"{base} 最大值")
+        else:
+            super().setAccessibleName(_localized_text(self, "Range slider", "范围滑块"))
+            low_label = _localized_text(self, "Minimum value", "最小值")
+            high_label = _localized_text(self, "Maximum value", "最大值")
+        self._lowSlider.setAccessibleName(low_label)
+        self._highSlider.setAccessibleName(high_label)
+
+    def _effectiveSpan(self) -> int:
+        return min(self._minimumSpan, max(0, self._maximum - self._minimum))
+
+    def _syncHandleSliders(self):
+        if self._syncingSliders or not _is_qt_valid(self):
+            return
+        low_s = getattr(self, "_lowSlider", None)
+        high_s = getattr(self, "_highSlider", None)
+        if not (_is_qt_valid(low_s) and _is_qt_valid(high_s)):
+            return
+
+        self._syncingSliders = True
+        try:
+            eff_span = self._effectiveSpan()
+            low_max = max(self._minimum, self._high - eff_span)
+            high_min = min(self._maximum, self._low + eff_span)
+            enabled = self.isEnabled()
+
+            for s in (low_s, high_s):
+                s.blockSignals(True)
+                s.setOrientation(self._orientation)
+                s.setSingleStep(self._singleStep)
+                s.setPageStep(self._pageStep)
+                s.setEnabled(enabled)
+                # Widen temporarily so simultaneous low/high jumps never clamp prematurely
+                s.setRange(self._minimum, self._maximum)
+
+            low_s.setValue(self._low)
+            high_s.setValue(self._high)
+            low_s.setRange(self._minimum, low_max)
+            high_s.setRange(high_min, self._maximum)
+
+            for s in (low_s, high_s):
+                s.blockSignals(False)
+
+            self._positionHandleSliders()
+        finally:
+            self._syncingSliders = False
+
+    def _positionHandleSliders(self):
+        if not _is_qt_valid(self):
+            return
+        low_s = getattr(self, "_lowSlider", None)
+        high_s = getattr(self, "_highSlider", None)
+        if not (_is_qt_valid(low_s) and _is_qt_valid(high_s)):
+            return
+        size = self._handleDiameter
+        max_x = max(0, self.width() - size)
+        max_y = max(0, self.height() - size)
+        for idx, s in ((0, low_s), (1, high_s)):
+            c = self._handleCenter(idx)
+            x = max(0, min(max_x, int(round(c.x() - size / 2.0))))
+            y = max(0, min(max_y, int(round(c.y() - size / 2.0))))
+            s.setGeometry(x, y, size, size)
+
+    def _onLowSliderValueChanged(self, value: int):
+        self._onHandleSliderValueChanged(0, value)
+
+    def _onHighSliderValueChanged(self, value: int):
+        self._onHandleSliderValueChanged(1, value)
+
+    def _onHandleSliderValueChanged(self, handle: int, value: int):
+        if self._syncingSliders or not _is_qt_valid(self):
+            return
+        if not self.isEnabled():
+            # Qt's QAccessibleSlider::setCurrentValue may bypass isEnabled(); revert safely
+            self._syncHandleSliders()
+            return
+        self._activeHandle = 0 if handle <= 0 else 1
+        if handle == 0:
+            self.setLowValue(value)
+        else:
+            self.setHighValue(value)
+
+    def _onHandleFocusChanged(self, handle: int, focused: bool):
+        if not _is_qt_valid(self):
+            return
+        if focused:
+            self._activeHandle = 0 if handle <= 0 else 1
+        self.update()
 
     # ------------------------------------------------------------------
     # Properties & public API
@@ -986,13 +1266,8 @@ class RangeSlider(QWidget):
     def setOrientation(self, orientation: Qt.Orientation):
         """Set horizontal or vertical orientation."""
         self._orientation = orientation
-        if orientation == Qt.Orientation.Horizontal:
-            self.setMinimumSize(64, self._handleDiameter + 4)
-            self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        else:
-            self.setMinimumSize(self._handleDiameter + 4, 64)
-            self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Expanding)
-        self.updateGeometry()
+        self._updateSizeConstraints()
+        self._syncHandleSliders()
         self.update()
 
     def minimum(self) -> int:
@@ -1021,6 +1296,7 @@ class RangeSlider(QWidget):
             return
         self._minimum = minimum
         self._maximum = maximum
+        self._syncHandleSliders()
         self.rangeChanged.emit(self._minimum, self._maximum)
         self.setValues(self._low, self._high)
         self.update()
@@ -1033,6 +1309,7 @@ class RangeSlider(QWidget):
         """Set the minimum gap enforced between low and high values."""
         self._minimumSpan = max(0, int(span))
         self.setValues(self._low, self._high)
+        self._syncHandleSliders()
 
     def singleStep(self) -> int:
         """Return the arrow-key increment step."""
@@ -1041,6 +1318,7 @@ class RangeSlider(QWidget):
     def setSingleStep(self, step: int):
         """Set the arrow-key increment step."""
         self._singleStep = max(1, int(step))
+        self._syncHandleSliders()
 
     def pageStep(self) -> int:
         """Return the PageUp/PageDown increment step."""
@@ -1049,6 +1327,7 @@ class RangeSlider(QWidget):
     def setPageStep(self, step: int):
         """Set the PageUp/PageDown increment step."""
         self._pageStep = max(1, int(step))
+        self._syncHandleSliders()
 
     def activeHandle(self) -> int:
         """Return which handle receives keyboard input (0 for low, 1 for high)."""
@@ -1059,6 +1338,7 @@ class RangeSlider(QWidget):
         idx = 0 if index <= 0 else 1
         if idx != self._activeHandle:
             self._activeHandle = idx
+            self._positionHandleSliders()
             self.update()
 
     def lowValue(self) -> int:
@@ -1075,24 +1355,28 @@ class RangeSlider(QWidget):
 
     def setLowValue(self, value: int):
         """Set the lower handle value, clamped so it does not cross the upper handle."""
-        effective_span = min(self._minimumSpan, max(0, self._maximum - self._minimum))
+        effective_span = self._effectiveSpan()
         upper_bound = max(self._minimum, self._high - effective_span)
         clamped = max(self._minimum, min(int(value), upper_bound))
         if clamped == self._low:
+            self._syncHandleSliders()
             return
         self._low = clamped
+        self._syncHandleSliders()
         self.lowValueChanged.emit(self._low)
         self.valueChanged.emit(self._low, self._high)
         self.update()
 
     def setHighValue(self, value: int):
         """Set the upper handle value, clamped so it does not cross the lower handle."""
-        effective_span = min(self._minimumSpan, max(0, self._maximum - self._minimum))
+        effective_span = self._effectiveSpan()
         lower_bound = min(self._maximum, self._low + effective_span)
         clamped = max(lower_bound, min(int(value), self._maximum))
         if clamped == self._high:
+            self._syncHandleSliders()
             return
         self._high = clamped
+        self._syncHandleSliders()
         self.highValueChanged.emit(self._high)
         self.valueChanged.emit(self._low, self._high)
         self.update()
@@ -1107,7 +1391,7 @@ class RangeSlider(QWidget):
         low = max(self._minimum, min(low, self._maximum))
         high = max(self._minimum, min(high, self._maximum))
 
-        effective_span = min(self._minimumSpan, max(0, self._maximum - self._minimum))
+        effective_span = self._effectiveSpan()
         if high - low < effective_span:
             high = min(self._maximum, low + effective_span)
             low = max(self._minimum, high - effective_span)
@@ -1116,6 +1400,7 @@ class RangeSlider(QWidget):
         high_changed = high != self._high
         self._low = low
         self._high = high
+        self._syncHandleSliders()
 
         if low_changed:
             self.lowValueChanged.emit(self._low)
@@ -1132,9 +1417,28 @@ class RangeSlider(QWidget):
         self.update()
 
     def sizeHint(self) -> QSize:
+        cross = self._handleDiameter + 6
         if self._orientation == Qt.Orientation.Horizontal:
-            return QSize(220, self._handleDiameter + 4)
-        return QSize(self._handleDiameter + 4, 220)
+            return QSize(220, cross)
+        return QSize(cross, 220)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._positionHandleSliders()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._updateAccessibleNames()
+        self._syncHandleSliders()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        et = event.type()
+        if et == QEvent.Type.EnabledChange:
+            self._syncHandleSliders()
+            self.update()
+        elif et in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._updateAccessibleNames()
 
     # ------------------------------------------------------------------
     # Geometry helpers
@@ -1202,7 +1506,9 @@ class RangeSlider(QWidget):
         pos = event.position()
         self._draggingHandle = self._nearestHandle(pos)
         self._activeHandle = self._draggingHandle
-        self.setFocus(Qt.FocusReason.MouseFocusReason)
+        target_slider = self._handleSlider(self._draggingHandle)
+        if _is_qt_valid(target_slider):
+            target_slider.setFocus(Qt.FocusReason.MouseFocusReason)
         self._updateHandleValue(self._draggingHandle, self._posToValue(pos))
         self.sliderPressed.emit()
         event.accept()
@@ -1354,9 +1660,15 @@ class RangeSlider(QWidget):
             painter.setBrush(self._activeColor())
             painter.drawEllipse(c, inner_r, inner_r)
 
-            if self.hasFocus() and self.isEnabled() and idx == self._activeHandle:
-                ring_rect = QRectF(c.x() - outer_r - 2.0, c.y() - outer_r - 2.0, (outer_r + 2.0) * 2.0, (outer_r + 2.0) * 2.0)
-                paint_focus_ring(painter, self, outer_r + 2.0, ring_rect)
+            handle_focused = self.isEnabled() and (
+                (idx == 0 and self._lowSlider.hasFocus())
+                or (idx == 1 and self._highSlider.hasFocus())
+                or (self.hasFocus() and idx == self._activeHandle)
+            )
+            if handle_focused:
+                pad = outer_r + 3.0
+                ring_rect = QRectF(c.x() - pad, c.y() - pad, pad * 2.0, pad * 2.0)
+                paint_focus_ring(painter, self, pad, ring_rect)
 
     lowValue_ = Property(int, lowValue, setLowValue)
     highValue_ = Property(int, highValue, setHighValue)

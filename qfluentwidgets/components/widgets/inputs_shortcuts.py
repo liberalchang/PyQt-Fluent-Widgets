@@ -7,7 +7,7 @@ Provides:
 """
 from typing import Callable, Optional, Union
 
-from PySide6.QtCore import QEvent, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QEvent, QLocale, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QKeyEvent, QKeySequence, QPainter, QPen
 from PySide6.QtWidgets import (
     QHBoxLayout,
@@ -17,13 +17,52 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.color import FluentSystemColor
+from ...common.design_tokens import (
+    SemanticColor,
+    designMetric,
+    semanticColor,
+)
 from ...common.font import setFont
 from ...common.icon import FluentIcon as FIF
 from ...common.icon import isDarkTheme
-from ...common.material_surface import paint_focus_ring, subscribe_material_surface
-from ...common.style_sheet import themeColor
+from ...common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    control_state_spec,
+    is_high_contrast,
+    paint_focus_ring,
+    subscribe_material_surface,
+    surface_spec,
+)
+from ...common.style_sheet import ThemeColor, themeColor
+from ...common.theme_a11y import composite_color, contrast_ratio
 from ..dialog_box.message_box_base import MessageBoxBase
 from .button import TransparentToolButton
+
+try:
+    from shiboken6 import isValid as _shiboken_is_valid
+except Exception:  # pragma: no cover
+    _shiboken_is_valid = None
+
+
+def _is_qt_valid(obj) -> bool:
+    if obj is None:
+        return False
+    if _shiboken_is_valid is None:
+        return True
+    try:
+        return bool(_shiboken_is_valid(obj))
+    except Exception:
+        return True
+
+
+def _localized_text(widget: QWidget, en_text: str, zh_text: str) -> str:
+    translated = widget.tr(en_text)
+    if translated != en_text:
+        return translated
+    if widget.locale().language() == QLocale.Language.Chinese:
+        return zh_text
+    return en_text
 
 _BARE_MODIFIER_KEYS = frozenset(
     (
@@ -48,10 +87,13 @@ class _ShortcutDisplayButton(QWidget):
         self._isHover = False
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setMinimumWidth(140)
+        self.setMinimumWidth(72)
         self.setFixedHeight(32)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         setFont(self, 13)
+
+    def sizeHint(self) -> QSize:
+        return QSize(140, self.height())
 
     def enterEvent(self, event):
         self._isHover = True
@@ -78,19 +120,33 @@ class _ShortcutDisplayButton(QWidget):
         rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
         recording = self._picker.isRecording()
         has_error = bool(self._picker.errorText())
+        focused = self.hasFocus() and self.isEnabled()
 
-        if not self.isEnabled():
+        if is_high_contrast(self):
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self._isHover,
+                focused=focused or recording,
+                disabled=not self.isEnabled(),
+                error=has_error,
+            )
+            bg = spec.background
+            border = spec.focusRing if (recording or (focused and not has_error)) else spec.border
+            bw = 2.0
+        elif not self.isEnabled():
             bg = QColor(255, 255, 255, 8) if is_dark else QColor(0, 0, 0, 8)
             border = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 20)
             bw = 1.0
         elif has_error:
             bg = QColor(255, 255, 255, 14) if is_dark else QColor(255, 255, 255, 220)
             border = FluentSystemColor.CRITICAL_FOREGROUND.color()
-            bw = 1.6
+            bw = 1.8 if focused else 1.6
         elif recording:
-            bg = QColor(themeColor().red(), themeColor().green(), themeColor().blue(), 26)
-            border = themeColor()
-            bw = 1.8
+            tc = themeColor()
+            bg = QColor(tc.red(), tc.green(), tc.blue(), 26)
+            border = tc
+            bw = 2.0
         elif self._isHover:
             bg = QColor(255, 255, 255, 20) if is_dark else QColor(255, 255, 255, 230)
             border = QColor(255, 255, 255, 48) if is_dark else QColor(0, 0, 0, 40)
@@ -104,26 +160,38 @@ class _ShortcutDisplayButton(QWidget):
         painter.setPen(QPen(border, bw))
         painter.drawRoundedRect(rect, 5.0, 5.0)
 
+        surface_bg = semanticColor(SemanticColor.BG_SURFACE, widget=self)
+        eff_bg = composite_color(bg, surface_bg) if bg.alpha() < 255 else bg
+
         if recording:
             text = self._picker.recordingText()
-            fg = themeColor()
+            if is_high_contrast(self):
+                fg = semanticColor(SemanticColor.ACCENT, widget=self)
+            else:
+                fg = themeColor()
+                if contrast_ratio(fg, eff_bg) < 3.0:
+                    fg = ThemeColor.DARK_1.color() if not is_dark else ThemeColor.LIGHT_1.color()
+                if contrast_ratio(fg, eff_bg) < 3.0:
+                    fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
         else:
             sc = self._picker.shortcut()
             if sc:
                 text = sc
-                fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
+                fg = semanticColor(SemanticColor.TEXT_PRIMARY, widget=self)
             else:
                 text = self._picker.placeholderText()
-                fg = QColor(255, 255, 255, 132) if is_dark else QColor(0, 0, 0, 122)
+                fg = semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
 
         if not self.isEnabled():
-            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
+            fg = semanticColor(SemanticColor.TEXT_DISABLED, widget=self)
 
         painter.setFont(self.font())
         painter.setPen(fg)
-        painter.drawText(rect.adjusted(10, 0, -10, 0), int(Qt.AlignmentFlag.AlignCenter), text)
+        text_rect = rect.adjusted(10, 0, -10, 0)
+        elided = self.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, max(0, int(text_rect.width())))
+        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignCenter), elided)
 
-        if self.hasFocus() and self.isEnabled() and not recording:
+        if focused and not recording:
             paint_focus_ring(painter, self, 5.0)
 
 
@@ -163,8 +231,11 @@ class ShortcutPicker(QWidget):
         self._recording = False
         self._requireModifier = bool(requireModifier)
         self._validator = validator
-        self._placeholderText = self.tr("Click to record shortcut")
-        self._recordingText = self.tr("Press shortcut keys...")
+        self._placeholderText = _localized_text(self, "Click to record shortcut", "点击录制快捷键")
+        self._recordingText = _localized_text(self, "Press shortcut keys...", "请按下快捷键...")
+        self._customPlaceholder = False
+        self._customRecordingText = False
+        self._customAccessibleName = ""
         self._errorText = ""
 
         self.hBoxLayout = QHBoxLayout(self)
@@ -175,7 +246,8 @@ class ShortcutPicker(QWidget):
         self.clearButton = TransparentToolButton(FIF.CLOSE, self)
         self.clearButton.setFixedSize(30, 30)
         self.clearButton.setIconSize(QSize(11, 11))
-        self.clearButton.setToolTip(self.tr("Clear shortcut"))
+        self.clearButton.setToolTip(_localized_text(self, "Clear shortcut", "清除快捷键"))
+        self.clearButton.setAccessibleName(_localized_text(self, "Clear shortcut", "清除快捷键"))
         self.clearButton.setVisible(clearButtonVisible)
 
         self.hBoxLayout.addWidget(self.displayWidget, 1)
@@ -185,8 +257,53 @@ class ShortcutPicker(QWidget):
         self.clearButton.clicked.connect(self.clear)
         self.displayWidget.installEventFilter(self)
 
+        self._applyDensityMetrics()
         self._updateClearButtonState()
-        subscribe_material_surface(self, self.displayWidget.update)
+        self._updateAccessibleNames()
+        subscribe_material_surface(self, self._onSurfaceChanged)
+
+    def _onSurfaceChanged(self):
+        if not _is_qt_valid(self):
+            return
+        self._applyDensityMetrics()
+        self.displayWidget.update()
+
+    def _applyDensityMetrics(self):
+        h = int(designMetric("controlHeight", self, 32))
+        btn_s = max(24, h - 2)
+        font_px = int(designMetric("inputFontSize", self, 13))
+        self.displayWidget.setFixedHeight(h)
+        setFont(self.displayWidget, font_px)
+        self.clearButton.setFixedSize(btn_s, btn_s)
+
+    def setAccessibleName(self, name: str):
+        self._customAccessibleName = "" if name is None else str(name)
+        super().setAccessibleName(self._customAccessibleName)
+        if hasattr(self, "displayWidget"):
+            self._updateAccessibleNames()
+
+    def _updateAccessibleNames(self):
+        if not (_is_qt_valid(self) and _is_qt_valid(self.displayWidget) and _is_qt_valid(self.clearButton)):
+            return
+        base = self._customAccessibleName.strip()
+        if base:
+            super().setAccessibleName(base)
+            prefix = base
+        else:
+            super().setAccessibleName(_localized_text(self, "Shortcut picker", "快捷键选择器"))
+            prefix = _localized_text(self, "Shortcut", "快捷键")
+
+        if self._recording:
+            state_text = self._recordingText
+        else:
+            sc = self.shortcut()
+            state_text = sc if sc else self._placeholderText
+
+        self.displayWidget.setAccessibleName(f"{prefix}: {state_text}")
+        self.displayWidget.setAccessibleDescription(self._errorText)
+        clear_label = _localized_text(self, "Clear shortcut", "清除快捷键")
+        self.clearButton.setToolTip(clear_label)
+        self.clearButton.setAccessibleName(clear_label)
 
     # ------------------------------------------------------------------
     # Public API
@@ -212,6 +329,7 @@ class ShortcutPicker(QWidget):
         self._sequence = seq
         self._errorText = ""
         self._updateClearButtonState()
+        self._updateAccessibleNames()
         self.displayWidget.update()
         self.shortcutChanged.emit(self.shortcut())
         self.keySequenceChanged.emit(QKeySequence(self._sequence))
@@ -222,6 +340,7 @@ class ShortcutPicker(QWidget):
             self.stopRecording()
         self._errorText = ""
         self.setKeySequence(QKeySequence())
+        self._updateAccessibleNames()
 
     def isRecording(self) -> bool:
         """Return True while waiting for the user to press a key combination."""
@@ -233,6 +352,7 @@ class ShortcutPicker(QWidget):
             return
         self._recording = True
         self._errorText = ""
+        self._updateAccessibleNames()
         self.displayWidget.setFocus()
         self.displayWidget.update()
         self.recordingChanged.emit(True)
@@ -242,6 +362,7 @@ class ShortcutPicker(QWidget):
         if not self._recording:
             return
         self._recording = False
+        self._updateAccessibleNames()
         self.displayWidget.update()
         self.recordingChanged.emit(False)
 
@@ -251,7 +372,9 @@ class ShortcutPicker(QWidget):
 
     def setPlaceholderText(self, text: str):
         """Set text shown when no shortcut is configured."""
+        self._customPlaceholder = True
         self._placeholderText = str(text or "")
+        self._updateAccessibleNames()
         self.displayWidget.update()
 
     def recordingText(self) -> str:
@@ -260,7 +383,9 @@ class ShortcutPicker(QWidget):
 
     def setRecordingText(self, text: str):
         """Set text shown while recording."""
+        self._customRecordingText = True
         self._recordingText = str(text or "")
+        self._updateAccessibleNames()
         self.displayWidget.update()
 
     def errorText(self) -> str:
@@ -270,6 +395,7 @@ class ShortcutPicker(QWidget):
     def setErrorText(self, text: str):
         """Set an error message displayed via error border styling."""
         self._errorText = str(text or "")
+        self._updateAccessibleNames()
         self.displayWidget.update()
 
     def setValidator(self, validator: Optional[Callable[[QKeySequence], Optional[str]]]):
@@ -334,6 +460,7 @@ class ShortcutPicker(QWidget):
                 if err:
                     self._errorText = str(err)
                     self.stopRecording()
+                    self._updateAccessibleNames()
                     self.displayWidget.update()
                     return True
 
@@ -353,12 +480,19 @@ class ShortcutPicker(QWidget):
 
     def changeEvent(self, event):
         super().changeEvent(event)
-        if event.type() == QEvent.Type.EnabledChange:
+        et = event.type()
+        if et == QEvent.Type.EnabledChange:
             self.displayWidget.setEnabled(self.isEnabled())
             if not self.isEnabled() and self._recording:
                 self.stopRecording()
             self._updateClearButtonState()
             self.displayWidget.update()
+        elif et in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            if not self._customPlaceholder:
+                self._placeholderText = _localized_text(self, "Click to record shortcut", "点击录制快捷键")
+            if not self._customRecordingText:
+                self._recordingText = _localized_text(self, "Press shortcut keys...", "请按下快捷键...")
+            self._updateAccessibleNames()
 
 
 class ShortcutDialog(MessageBoxBase):

@@ -13,6 +13,8 @@ from typing import Iterable, List, Optional, Sequence, Set, Union
 
 from PySide6.QtCore import (
     QEvent,
+    QLocale,
+    QObject,
     QPoint,
     QRect,
     QRectF,
@@ -40,6 +42,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...common.animation import TranslateYAnimation
+from ...common.design_tokens import designMetric
 from ...common.font import getFont, setFont
 from ...common.icon import FluentIcon as FIF
 from ...common.icon import FluentIconBase, isDarkTheme
@@ -47,33 +50,307 @@ from ...common.material_surface import (
     SurfaceRole,
     control_state_spec,
     has_user_custom_qss,
-    is_high_contrast,
     paint_focus_ring,
     subscribe_material_surface,
 )
+from ...common.style_sheet import styleSheetManager
 from .acrylic_label import _is_qt_valid
 from .combo_box import ComboBox, ComboBoxMenu, ComboItem
 from .menu import IndicatorMenuItemDelegate, MenuAnimationType
 from .tree_view import TreeWidget
 
 
+def _is_zh_locale(widget: Optional[QWidget] = None) -> bool:
+    cur = widget
+    while cur is not None and _is_qt_valid(cur):
+        try:
+            if cur.testAttribute(Qt.WidgetAttribute.WA_SetLocale):
+                return cur.locale().name().lower().startswith("zh")
+            if cur.isWindow():
+                break
+            cur = cur.parentWidget()
+        except Exception:
+            break
+    try:
+        return QLocale().name().lower().startswith("zh")
+    except Exception:
+        return False
+
+
+def _set_auto_accessible_name(widget: Optional[QWidget], name: str) -> None:
+    if widget is None or not _is_qt_valid(widget):
+        return
+    last_auto = widget.property("_m20AutoAccessibleName")
+    current = widget.accessibleName()
+    if current and current != last_auto:
+        return
+    if current != name:
+        widget.setAccessibleName(name)
+    widget.setProperty("_m20AutoAccessibleName", name)
+
+
+def _set_auto_accessible_description(widget: Optional[QWidget], desc: str) -> None:
+    if widget is None or not _is_qt_valid(widget):
+        return
+    last_auto = widget.property("_m20AutoAccessibleDesc")
+    current = widget.accessibleDescription()
+    if current and current != last_auto:
+        return
+    if current != desc:
+        widget.setAccessibleDescription(desc)
+    widget.setProperty("_m20AutoAccessibleDesc", desc)
+
+
+def _apply_auto_fixed_height(widget: QWidget, height: int) -> None:
+    if not _is_qt_valid(widget):
+        return
+    h = int(height)
+    last_auto = widget.property("_m20AutoHeight")
+    if last_auto is not None and (widget.minimumHeight() != last_auto or widget.maximumHeight() != last_auto):
+        return
+    if widget.minimumHeight() != h or widget.maximumHeight() != h:
+        widget.setFixedHeight(h)
+    widget.setProperty("_m20AutoHeight", h)
+
+
+def _set_auto_font(widget: QWidget, font: QFont) -> None:
+    if not _is_qt_valid(widget):
+        return
+    widget._settingAutoFont = True
+    try:
+        widget.setFont(font)
+    finally:
+        widget._settingAutoFont = False
+
+
+def _combo_density_metrics(widget: Optional[QWidget]):
+    ctrl_h = int(designMetric("controlHeight", widget=widget, default=32))
+    font_px = int(designMetric("inputFontSize", widget=widget, default=13))
+    pad_x = int(designMetric("inputPaddingX", widget=widget, default=10))
+    radius = float(designMetric("controlRadius", widget=widget, default=4))
+    return ctrl_h, font_px, pad_x, radius
+
+
+def _paint_combo_button(
+    widget: QPushButton,
+    painter: QPainter,
+    *,
+    transparent: bool,
+    hovered: bool,
+    pressed: bool,
+    focused: bool,
+    enabled: bool,
+    is_placeholder: bool,
+    arrow_y: float,
+    text: str,
+    pad_x: int,
+    radius: float,
+) -> None:
+    painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
+    spec = control_state_spec(
+        widget,
+        SurfaceRole.INPUT,
+        hovered=hovered,
+        pressed=pressed,
+        focused=focused,
+        disabled=not enabled,
+    )
+    inset = max(0.75, spec.borderWidth / 2.0)
+    rect = QRectF(widget.rect()).adjusted(inset, inset, -inset, -inset)
+
+    if transparent:
+        if spec.highContrast:
+            painter.setBrush(spec.background if (hovered or pressed) else Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(spec.border, spec.borderWidth))
+            painter.drawRoundedRect(rect, radius, radius)
+        elif enabled and (hovered or pressed):
+            nav_spec = control_state_spec(
+                widget,
+                SurfaceRole.NAV,
+                hovered=hovered,
+                pressed=pressed,
+                disabled=False,
+            )
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(nav_spec.background)
+            painter.drawRoundedRect(rect, radius, radius)
+    else:
+        painter.setBrush(spec.background)
+        painter.setPen(QPen(spec.border, spec.borderWidth))
+        painter.drawRoundedRect(rect, radius, radius)
+        # Subtle Fluent bottom bevel accent when not in high-contrast mode
+        if not spec.highContrast and spec.borderBottom != spec.border and rect.width() > 2 * radius:
+            bevel_pen = QPen(spec.borderBottom, 1.0)
+            painter.setPen(bevel_pen)
+            painter.drawLine(
+                QPoint(int(round(rect.left() + radius)), int(round(rect.bottom()))),
+                QPoint(int(round(rect.right() - radius)), int(round(rect.bottom()))),
+            )
+
+    # Text color from unified state spec (handles light/dark, disabled, and HC overrides)
+    if not enabled:
+        fg = spec.foreground
+    elif is_placeholder:
+        fg = spec.secondaryForeground
+    else:
+        fg = spec.foreground
+
+    painter.setFont(widget.font())
+    painter.setPen(fg)
+    right_reserve = 26.0
+    text_rect = QRectF(
+        float(pad_x),
+        0.0,
+        max(0.0, widget.width() - float(pad_x) - right_reserve),
+        float(widget.height()),
+    )
+    elided = widget.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, int(text_rect.width()))
+    painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
+
+    # Dropdown chevron
+    if not enabled:
+        chevron = spec.foreground
+    elif spec.highContrast:
+        chevron = spec.foreground
+    else:
+        chevron = spec.secondaryForeground
+    arrow_rect = QRectF(widget.width() - 22.0, widget.height() / 2.0 - 5.0 + arrow_y, 10.0, 10.0)
+    painter.save()
+    painter.setOpacity(chevron.alphaF())
+    FIF.ARROW_DOWN.render(painter, arrow_rect, fill=chevron.name())
+    painter.restore()
+
+    if focused and enabled:
+        painter.setOpacity(1.0)
+        paint_focus_ring(painter, widget, radius)
+
+
+class _SingleSelectMenuKeyFilter(QObject):
+    """Keyboard navigation and selection support for single-select combo menus."""
+
+    def __init__(self, combo: ComboBox, menu: ComboBoxMenu):
+        super().__init__(menu)
+        self._combo_ref = weakref.ref(combo)
+        self._menu_ref = weakref.ref(menu)
+
+    def eventFilter(self, obj, e: QEvent):
+        if e.type() == QEvent.Type.KeyPress:
+            menu = self._menu_ref()
+            combo = self._combo_ref()
+            if menu is None or not _is_qt_valid(menu):
+                return False
+            key = e.key()
+            if key == Qt.Key.Key_Escape:
+                menu.close()
+                if combo is not None and _is_qt_valid(combo):
+                    combo.setFocus(Qt.FocusReason.PopupFocusReason)
+                e.accept()
+                return True
+            if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
+                row = menu.view.currentRow()
+                if combo is not None and _is_qt_valid(combo) and 0 <= row < combo.count():
+                    if combo.items[row].isEnabled:
+                        combo._onItemClicked(row)
+                        menu.close()
+                        combo.setFocus(Qt.FocusReason.PopupFocusReason)
+                e.accept()
+                return True
+        return super().eventFilter(obj, e)
+
+
 class TransparentComboBox(ComboBox):
     """Combo box with a transparent resting surface and subtle hover/pressed tint."""
 
     def __init__(self, parent: Optional[QWidget] = None):
+        self._settingAutoFont = False
+        self._hasExplicitFont = False
         super().__init__(parent=parent)
+        self._hasExplicitFont = False
+        # Deregister from COMBO_BOX QSS so theme switches do not reapply an opaque box
+        # and has_user_custom_qss() stays False until the caller sets custom QSS.
+        styleSheetManager.deregister(self)
+        self.setStyleSheet("")
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setObjectName("transparentComboBox")
-        self.setStyleSheet("background: transparent; border: none;")
+        self.setMinimumWidth(88)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self._applyDensityMetrics()
+        self._refreshAccessibleTexts()
+        subscribe_material_surface(self, self._onMaterialOrTokenChanged)
+
+    def _onMaterialOrTokenChanged(self):
+        self._applyDensityMetrics()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        ctrl_h, font_px, _pad_x, _radius = _combo_density_metrics(self)
+        _apply_auto_fixed_height(self, ctrl_h)
+        if not self._hasExplicitFont:
+            _set_auto_font(self, getFont(font_px))
+
+    def _refreshAccessibleTexts(self):
+        if _is_zh_locale(self):
+            _set_auto_accessible_name(self, "透明下拉框")
+            _set_auto_accessible_description(
+                self, "按空格或下方向键展开选项，使用上下方向键切换，回车确认"
+            )
+        else:
+            _set_auto_accessible_name(self, "Transparent combo box")
+            _set_auto_accessible_description(
+                self, "Press Space or Down Arrow to open options, Up/Down to navigate, Enter to select"
+            )
+
+    def setFont(self, font: QFont):
+        if not getattr(self, "_settingAutoFont", False):
+            self._hasExplicitFont = True
+        super().setFont(font)
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(max(self.minimumWidth(), 88), self.height())
+
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._refreshAccessibleTexts()
+        super().changeEvent(e)
+
+    def _createComboMenu(self):
+        menu = ComboBoxMenu(self)
+        menu.view.installEventFilter(_SingleSelectMenuKeyFilter(self, menu))
+        _set_auto_accessible_name(
+            menu.view, "下拉选项列表" if _is_zh_locale(self) else "Dropdown options"
+        )
+        return menu
+
+    def _openPopupWithFocus(self):
+        if not self.isEnabled() or not self.items:
+            return
+        self._showComboMenu()
+        menu = self.dropMenu
+        if menu is not None and _is_qt_valid(menu) and _is_qt_valid(menu.view):
+            target_row = self.currentIndex() if self.currentIndex() >= 0 else 0
+            if menu.view.count() > 0:
+                menu.view.setCurrentRow(min(target_row, menu.view.count() - 1))
+            menu.view.setFocus(Qt.FocusReason.PopupFocusReason)
+
+    def keyPressEvent(self, e):
+        if self.isEnabled() and e.key() in (
+            Qt.Key.Key_Space,
+            Qt.Key.Key_Down,
+            Qt.Key.Key_Up,
+            Qt.Key.Key_Return,
+            Qt.Key.Key_Enter,
+        ):
+            self._openPopupWithFocus()
+            e.accept()
+            return
+        super().keyPressEvent(e)
 
     def paintEvent(self, e):
-        painter = QPainter(self)
-        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
-
-        is_dark = isDarkTheme()
-        rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
-
-        if is_high_contrast(self) and not has_user_custom_qss(self):
+        _ctrl_h, _font_px, pad_x, radius = _combo_density_metrics(self)
+        if has_user_custom_qss(self):
+            QPushButton.paintEvent(self, e)
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.RenderHint.Antialiasing)
             spec = control_state_spec(
                 self,
                 SurfaceRole.INPUT,
@@ -82,45 +359,30 @@ class TransparentComboBox(ComboBox):
                 focused=self.hasFocus(),
                 disabled=not self.isEnabled(),
             )
-            painter.setBrush(spec.background if (self.isHover or self.isPressed) else Qt.BrushStyle.NoBrush)
-            painter.setPen(QPen(spec.border, spec.borderWidth))
-            painter.drawRoundedRect(rect, 5.0, 5.0)
-        elif self.isEnabled() and (self.isHover or self.isPressed):
-            if self.isPressed:
-                bg = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 15)
-            else:
-                bg = QColor(255, 255, 255, 11) if is_dark else QColor(0, 0, 0, 9)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(bg)
-            painter.drawRoundedRect(rect, 5.0, 5.0)
+            chevron = spec.foreground if not self.isEnabled() else spec.secondaryForeground
+            arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+            painter.setOpacity(chevron.alphaF())
+            FIF.ARROW_DOWN.render(painter, arrow_rect, fill=chevron.name())
+            if self.hasFocus() and self.isEnabled():
+                painter.setOpacity(1.0)
+                paint_focus_ring(painter, self, radius)
+            return
 
-        # Text
-        if not self.isEnabled():
-            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
-        elif self.property("isPlaceholderText"):
-            fg = QColor(255, 255, 255, 138) if is_dark else QColor(0, 0, 0, 138)
-        else:
-            fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
-
-        painter.setFont(self.font())
-        painter.setPen(fg)
-        text_rect = QRectF(11.0, 0.0, max(0.0, self.width() - 36.0), self.height())
-        elided = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, int(text_rect.width()))
-        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
-
-        # Dropdown chevron
-        if not self.isEnabled():
-            painter.setOpacity(0.4)
-        elif self.isPressed:
-            painter.setOpacity(0.65)
-        elif self.isHover:
-            painter.setOpacity(0.85)
-        arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
-        FIF.ARROW_DOWN.render(painter, arrow_rect, fill="#ffffff" if is_dark else "#646464")
-
-        if self.hasFocus() and self.isEnabled():
-            painter.setOpacity(1.0)
-            paint_focus_ring(painter, self, 5.0)
+        painter = QPainter(self)
+        _paint_combo_button(
+            self,
+            painter,
+            transparent=True,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=self.hasFocus(),
+            enabled=self.isEnabled(),
+            is_placeholder=bool(self.property("isPlaceholderText")),
+            arrow_y=self.arrowAni.y,
+            text=self.text(),
+            pad_x=pad_x,
+            radius=radius,
+        )
 
 
 class _FontMenuItemDelegate(IndicatorMenuItemDelegate):
@@ -148,14 +410,59 @@ class FontComboBox(ComboBox):
     currentFontChanged = Signal(QFont)
 
     def __init__(self, parent: Optional[QWidget] = None, *, populate: bool = True):
-        super().__init__(parent=parent)
+        self._settingAutoFont = False
+        self._hasExplicitFont = False
         self._fontFilters = 0
         self._previewInButton = True
+        super().__init__(parent=parent)
+        self._hasExplicitFont = False
+        styleSheetManager.deregister(self)
+        self.setStyleSheet("")
         self._basePointSizeF = max(1.0, self.font().pointSizeF())
         self.setMaxVisibleItems(12)
+        self.setMinimumWidth(88)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.currentTextChanged.connect(self._onFamilyChanged)
+        self._applyDensityMetrics()
+        self._refreshAccessibleTexts()
+        subscribe_material_surface(self, self._onMaterialOrTokenChanged)
         if populate:
             self.reloadFonts()
+
+    def _onMaterialOrTokenChanged(self):
+        self._applyDensityMetrics()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        ctrl_h, _font_px, _pad_x, _radius = _combo_density_metrics(self)
+        _apply_auto_fixed_height(self, ctrl_h)
+        if not self._hasExplicitFont:
+            self._applyButtonFont()
+
+    def _refreshAccessibleTexts(self):
+        if _is_zh_locale(self):
+            _set_auto_accessible_name(self, "字体下拉框")
+            _set_auto_accessible_description(
+                self, "选择字体系列，按空格或下方向键展开列表"
+            )
+        else:
+            _set_auto_accessible_name(self, "Font combo box")
+            _set_auto_accessible_description(
+                self, "Select a font family. Press Space or Down Arrow to open list"
+            )
+
+    def setFont(self, font: QFont):
+        if not getattr(self, "_settingAutoFont", False):
+            self._hasExplicitFont = True
+        super().setFont(font)
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(max(self.minimumWidth(), 88), self.height())
+
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._refreshAccessibleTexts()
+        super().changeEvent(e)
 
     def reloadFonts(self, families: Optional[Iterable[str]] = None):
         """Reload the font family list from ``QFontDatabase`` or a custom iterable."""
@@ -184,7 +491,8 @@ class FontComboBox(ComboBox):
 
     def currentFont(self) -> QFont:
         """Return a ``QFont`` configured with the currently selected font family."""
-        font = getFont(14)
+        _ctrl_h, font_px, _pad_x, _radius = _combo_density_metrics(self)
+        font = getFont(font_px)
         family = self.currentText()
         if family:
             font.setFamily(family)
@@ -199,11 +507,14 @@ class FontComboBox(ComboBox):
             self._applyButtonFont()
 
     def _applyButtonFont(self):
+        if self._hasExplicitFont:
+            return
         family = self.currentText()
-        font = getFont(14)
+        _ctrl_h, font_px, _pad_x, _radius = _combo_density_metrics(self)
+        font = getFont(font_px)
         if self._previewInButton and family:
             font.setFamily(family)
-        self.setFont(font)
+        _set_auto_font(self, font)
 
     def _onFamilyChanged(self, family: str):
         self._applyButtonFont()
@@ -213,7 +524,73 @@ class FontComboBox(ComboBox):
     def _createComboMenu(self):
         menu = ComboBoxMenu(self)
         menu.view.setItemDelegate(_FontMenuItemDelegate())
+        menu.view.installEventFilter(_SingleSelectMenuKeyFilter(self, menu))
+        _set_auto_accessible_name(
+            menu.view, "字体列表" if _is_zh_locale(self) else "Font list"
+        )
         return menu
+
+    def _openPopupWithFocus(self):
+        if not self.isEnabled() or not self.items:
+            return
+        self._showComboMenu()
+        menu = self.dropMenu
+        if menu is not None and _is_qt_valid(menu) and _is_qt_valid(menu.view):
+            target_row = self.currentIndex() if self.currentIndex() >= 0 else 0
+            if menu.view.count() > 0:
+                menu.view.setCurrentRow(min(target_row, menu.view.count() - 1))
+            menu.view.setFocus(Qt.FocusReason.PopupFocusReason)
+
+    def keyPressEvent(self, e):
+        if self.isEnabled() and e.key() in (
+            Qt.Key.Key_Space,
+            Qt.Key.Key_Down,
+            Qt.Key.Key_Up,
+            Qt.Key.Key_Return,
+            Qt.Key.Key_Enter,
+        ):
+            self._openPopupWithFocus()
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def paintEvent(self, e):
+        _ctrl_h, _font_px, pad_x, radius = _combo_density_metrics(self)
+        if has_user_custom_qss(self):
+            QPushButton.paintEvent(self, e)
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.RenderHint.Antialiasing)
+            spec = control_state_spec(
+                self,
+                SurfaceRole.INPUT,
+                hovered=self.isHover,
+                pressed=self.isPressed,
+                focused=self.hasFocus(),
+                disabled=not self.isEnabled(),
+            )
+            chevron = spec.foreground if not self.isEnabled() else spec.secondaryForeground
+            arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+            painter.setOpacity(chevron.alphaF())
+            FIF.ARROW_DOWN.render(painter, arrow_rect, fill=chevron.name())
+            if self.hasFocus() and self.isEnabled():
+                painter.setOpacity(1.0)
+                paint_focus_ring(painter, self, radius)
+            return
+        painter = QPainter(self)
+        _paint_combo_button(
+            self,
+            painter,
+            transparent=False,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=self.hasFocus(),
+            enabled=self.isEnabled(),
+            is_placeholder=bool(self.property("isPlaceholderText")),
+            arrow_y=self.arrowAni.y,
+            text=self.text(),
+            pad_x=pad_x,
+            radius=radius,
+        )
 
 
 class _MultiSelectMenu(ComboBoxMenu):
@@ -225,6 +602,7 @@ class _MultiSelectMenu(ComboBoxMenu):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent=parent)
         self.view.itemClicked.connect(self._onRowClicked)
+        self.view.installEventFilter(self)
 
     def _onRowClicked(self, item: QListWidgetItem):
         if item is None or not _is_qt_valid(item):
@@ -237,6 +615,24 @@ class _MultiSelectMenu(ComboBoxMenu):
         # Carry the identity as well as the index so a stale row cannot
         # select a replacement with identical display text.
         self.itemToggled.emit(row, item.data(self._ITEM_REF_ROLE), item.checkState() != Qt.Checked)
+
+    def eventFilter(self, obj, e: QEvent):
+        if obj is self.view and e.type() == QEvent.Type.KeyPress:
+            key = e.key()
+            if key == Qt.Key.Key_Space:
+                item = self.view.currentItem()
+                if item is not None:
+                    self._onRowClicked(item)
+                    e.accept()
+                    return True
+            elif key in (Qt.Key.Key_Escape, Qt.Key.Key_Return, Qt.Key.Key_Enter):
+                self.close()
+                parent = self.parentWidget()
+                if parent is not None and _is_qt_valid(parent):
+                    parent.setFocus(Qt.FocusReason.PopupFocusReason)
+                e.accept()
+                return True
+        return super().eventFilter(obj, e)
 
 
 class MultiSelectionComboBox(QPushButton):
@@ -264,6 +660,8 @@ class MultiSelectionComboBox(QPushButton):
 
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent=parent)
+        self._settingAutoFont = False
+        self._hasExplicitFont = False
         self.isHover = False
         self.isPressed = False
         self.arrowAni = TranslateYAnimation(self)
@@ -275,13 +673,52 @@ class MultiSelectionComboBox(QPushButton):
         self._maxSelection = -1
         self._dropMenu: Optional[_MultiSelectMenu] = None
 
-        setFont(self)
-        self.setFixedHeight(33)
-        self.setMinimumWidth(140)
+        self.setMinimumWidth(88)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.installEventFilter(self)
+        self._applyDensityMetrics()
         self._updateDisplayText()
-        subscribe_material_surface(self, self.update)
+        subscribe_material_surface(self, self._onMaterialOrTokenChanged)
+
+    def _onMaterialOrTokenChanged(self):
+        self._applyDensityMetrics()
+        self.update()
+
+    def _applyDensityMetrics(self):
+        ctrl_h, font_px, _pad_x, _radius = _combo_density_metrics(self)
+        _apply_auto_fixed_height(self, ctrl_h)
+        if not self._hasExplicitFont:
+            _set_auto_font(self, getFont(font_px))
+
+    def _refreshAccessibleTexts(self):
+        count = len(self._selectedIndices)
+        if _is_zh_locale(self):
+            _set_auto_accessible_name(self, "多选下拉框")
+            prefix = f"{self._placeholderText}，" if count == 0 and self._placeholderText else ""
+            _set_auto_accessible_description(
+                self,
+                f"{prefix}已选 {count} 项，按空格或下方向键展开，方向键和空格切换选择",
+            )
+        else:
+            _set_auto_accessible_name(self, "Multi-selection combo box")
+            prefix = f"{self._placeholderText}. " if count == 0 and self._placeholderText else ""
+            _set_auto_accessible_description(
+                self,
+                f"{prefix}{count} selected. Press Space or Down Arrow to open, arrow keys and Space to toggle selection",
+            )
+
+    def setFont(self, font: QFont):
+        if not getattr(self, "_settingAutoFont", False):
+            self._hasExplicitFont = True
+        super().setFont(font)
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(max(self.minimumWidth(), 88), self.height())
+
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
+            self._refreshAccessibleTexts()
+        super().changeEvent(e)
 
     # ------------------------------------------------------------------
     # Item management API
@@ -546,6 +983,7 @@ class MultiSelectionComboBox(QPushButton):
         else:
             self.setProperty("isPlaceholderText", True)
             self.setText(self._placeholderText)
+        self._refreshAccessibleTexts()
         self.update()
 
     def _menuItemFlags(self, item: ComboItem):
@@ -633,6 +1071,9 @@ class MultiSelectionComboBox(QPushButton):
 
         menu.itemToggled.connect(self._onMenuItemToggled)
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        _set_auto_accessible_name(
+            view, "多选选项列表" if _is_zh_locale(self) else "Multi-selection options"
+        )
 
         self_ref = weakref.ref(self)
         menu_ref = weakref.ref(menu)
@@ -652,6 +1093,10 @@ class MultiSelectionComboBox(QPushButton):
         pd = self.mapToGlobal(QPoint(x, self.height()))
         # PySide can bind a subclass instance's exec to QMenu.exec instead.
         ComboBoxMenu.exec(menu, pd, aniType=MenuAnimationType.DROP_DOWN)
+        if _is_qt_valid(menu) and _is_qt_valid(view):
+            if view.currentRow() < 0 and view.count() > 0:
+                view.setCurrentRow(0)
+            view.setFocus(Qt.FocusReason.PopupFocusReason)
 
     def _onMenuItemToggled(self, index: int, item: ComboItem, checked: bool):
         if self.sender() is not self._dropMenu:
@@ -691,12 +1136,11 @@ class MultiSelectionComboBox(QPushButton):
         super().keyPressEvent(e)
 
     def paintEvent(self, e):
-        painter = QPainter(self)
-        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
-        is_dark = isDarkTheme()
-        rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
-
-        if is_high_contrast(self) and not has_user_custom_qss(self):
+        _ctrl_h, _font_px, pad_x, radius = _combo_density_metrics(self)
+        if has_user_custom_qss(self):
+            QPushButton.paintEvent(self, e)
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.RenderHint.Antialiasing)
             spec = control_state_spec(
                 self,
                 SurfaceRole.INPUT,
@@ -705,47 +1149,30 @@ class MultiSelectionComboBox(QPushButton):
                 focused=self.hasFocus(),
                 disabled=not self.isEnabled(),
             )
-            bg, border, bw = spec.background, spec.border, spec.borderWidth
-        else:
-            bw = 1.0
-            if not self.isEnabled():
-                bg = QColor(255, 255, 255, 11) if is_dark else QColor(249, 249, 249, 100)
-                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 18)
-            elif self.isPressed:
-                bg = QColor(255, 255, 255, 10) if is_dark else QColor(249, 249, 249, 150)
-                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 22)
-            elif self.isHover:
-                bg = QColor(255, 255, 255, 21) if is_dark else QColor(249, 249, 249, 225)
-                border = QColor(255, 255, 255, 26) if is_dark else QColor(0, 0, 0, 26)
-            else:
-                bg = QColor(255, 255, 255, 15) if is_dark else QColor(255, 255, 255, 180)
-                border = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 22)
+            chevron = spec.foreground if not self.isEnabled() else spec.secondaryForeground
+            arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+            painter.setOpacity(chevron.alphaF())
+            FIF.ARROW_DOWN.render(painter, arrow_rect, fill=chevron.name())
+            if self.hasFocus() and self.isEnabled():
+                painter.setOpacity(1.0)
+                paint_focus_ring(painter, self, radius)
+            return
 
-        painter.setBrush(bg)
-        painter.setPen(QPen(border, bw))
-        painter.drawRoundedRect(rect, 5.0, 5.0)
-
-        if not self.isEnabled():
-            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
-        elif self.property("isPlaceholderText"):
-            fg = QColor(255, 255, 255, 140) if is_dark else QColor(0, 0, 0, 130)
-        else:
-            fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
-
-        painter.setFont(self.font())
-        painter.setPen(fg)
-        text_rect = QRectF(11.0, 0.0, max(0.0, self.width() - 36.0), self.height())
-        elided = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, int(text_rect.width()))
-        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
-
-        if not self.isEnabled():
-            painter.setOpacity(0.4)
-        arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
-        FIF.ARROW_DOWN.render(painter, arrow_rect, fill="#ffffff" if is_dark else "#646464")
-
-        if self.hasFocus() and self.isEnabled():
-            painter.setOpacity(1.0)
-            paint_focus_ring(painter, self, 5.0)
+        painter = QPainter(self)
+        _paint_combo_button(
+            self,
+            painter,
+            transparent=False,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=self.hasFocus(),
+            enabled=self.isEnabled(),
+            is_placeholder=bool(self.property("isPlaceholderText")),
+            arrow_y=self.arrowAni.y,
+            text=self.text(),
+            pad_x=pad_x,
+            radius=radius,
+        )
 
 
 def _tree_item_path(item: QTreeWidgetItem, separator: str = " / ") -> str:
@@ -1007,12 +1434,11 @@ class _TreeComboBase(QPushButton):
         super().keyPressEvent(e)
 
     def paintEvent(self, e):
-        painter = QPainter(self)
-        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
-        is_dark = isDarkTheme()
-        rect = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
-
-        if is_high_contrast(self) and not has_user_custom_qss(self):
+        _ctrl_h, _font_px, pad_x, radius = _combo_density_metrics(self)
+        if has_user_custom_qss(self):
+            QPushButton.paintEvent(self, e)
+            painter = QPainter(self)
+            painter.setRenderHints(QPainter.RenderHint.Antialiasing)
             spec = control_state_spec(
                 self,
                 SurfaceRole.INPUT,
@@ -1021,47 +1447,30 @@ class _TreeComboBase(QPushButton):
                 focused=self.hasFocus(),
                 disabled=not self.isEnabled(),
             )
-            bg, border, bw = spec.background, spec.border, spec.borderWidth
-        else:
-            bw = 1.0
-            if not self.isEnabled():
-                bg = QColor(255, 255, 255, 11) if is_dark else QColor(249, 249, 249, 100)
-                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 18)
-            elif self.isPressed:
-                bg = QColor(255, 255, 255, 10) if is_dark else QColor(249, 249, 249, 150)
-                border = QColor(255, 255, 255, 18) if is_dark else QColor(0, 0, 0, 22)
-            elif self.isHover:
-                bg = QColor(255, 255, 255, 21) if is_dark else QColor(249, 249, 249, 225)
-                border = QColor(255, 255, 255, 26) if is_dark else QColor(0, 0, 0, 26)
-            else:
-                bg = QColor(255, 255, 255, 15) if is_dark else QColor(255, 255, 255, 180)
-                border = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 22)
+            chevron = spec.foreground if not self.isEnabled() else spec.secondaryForeground
+            arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
+            painter.setOpacity(chevron.alphaF())
+            FIF.ARROW_DOWN.render(painter, arrow_rect, fill=chevron.name())
+            if self.hasFocus() and self.isEnabled():
+                painter.setOpacity(1.0)
+                paint_focus_ring(painter, self, radius)
+            return
 
-        painter.setBrush(bg)
-        painter.setPen(QPen(border, bw))
-        painter.drawRoundedRect(rect, 5.0, 5.0)
-
-        if not self.isEnabled():
-            fg = QColor(255, 255, 255, 92) if is_dark else QColor(0, 0, 0, 92)
-        elif self.property("isPlaceholderText"):
-            fg = QColor(255, 255, 255, 140) if is_dark else QColor(0, 0, 0, 130)
-        else:
-            fg = QColor(255, 255, 255) if is_dark else QColor(0, 0, 0)
-
-        painter.setFont(self.font())
-        painter.setPen(fg)
-        text_rect = QRectF(11.0, 0.0, max(0.0, self.width() - 36.0), self.height())
-        elided = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, int(text_rect.width()))
-        painter.drawText(text_rect, int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), elided)
-
-        if not self.isEnabled():
-            painter.setOpacity(0.4)
-        arrow_rect = QRectF(self.width() - 22.0, self.height() / 2.0 - 5.0 + self.arrowAni.y, 10.0, 10.0)
-        FIF.ARROW_DOWN.render(painter, arrow_rect, fill="#ffffff" if is_dark else "#646464")
-
-        if self.hasFocus() and self.isEnabled():
-            painter.setOpacity(1.0)
-            paint_focus_ring(painter, self, 5.0)
+        painter = QPainter(self)
+        _paint_combo_button(
+            self,
+            painter,
+            transparent=False,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=self.hasFocus(),
+            enabled=self.isEnabled(),
+            is_placeholder=bool(self.property("isPlaceholderText")),
+            arrow_y=self.arrowAni.y,
+            text=self.text(),
+            pad_x=pad_x,
+            radius=radius,
+        )
 
 
 class TreeComboBox(_TreeComboBase):
