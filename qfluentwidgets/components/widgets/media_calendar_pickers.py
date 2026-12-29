@@ -6,6 +6,7 @@ from PySide6.QtCore import (
     QCalendar,
     QDate,
     QDateTime,
+    QEvent,
     QPoint,
     QRectF,
     QSize,
@@ -149,8 +150,23 @@ class _DateConstraintMixin:
             return True
         return False
 
-    def _onConstraintsChanged(self):
-        pass
+    def _refreshPopupConstraints(self):
+        from shiboken6 import isValid
+
+        popup = self._popup
+        if popup is None or not isValid(popup):
+            return
+        # A partially chosen range can become invalid even when the last
+        # committed value is still allowed. Never pair it with the next click.
+        if any(d.isValid() and self.isDateDisabled(d)
+               for d in (popup._pendingStart, popup._pendingEnd)):
+            popup._pendingStart = QDate()
+            popup._pendingEnd = QDate()
+            popup.grid.setRange(QDate(), QDate())
+        selected = popup.grid.selectedDate()
+        if selected.isValid() and self.isDateDisabled(selected):
+            popup.grid.setSelectedDate(QDate())
+        popup.grid.setMarkedKeys(self._markedDates)
 
 
 class _MonthCalendarGrid(QWidget):
@@ -158,12 +174,14 @@ class _MonthCalendarGrid(QWidget):
 
     dateClicked = Signal(QDate)
     dateHovered = Signal(QDate)
+    displayMonthChanged = Signal(int, int)
 
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self._displayYear = QDate.currentDate().year()
         self._displayMonth = QDate.currentDate().month()
         self._selectedDate = QDate()
+        self._focusedDate = QDate()
         self._rangeStart = QDate()
         self._rangeEnd = QDate()
         self._hoverDate = QDate()
@@ -181,17 +199,61 @@ class _MonthCalendarGrid(QWidget):
         subscribe_material_surface(self, self.update)
 
     def setDisplayMonth(self, year: int, month: int):
-        if 1 <= month <= 12 and year >= 1:
-            self._displayYear = year
-            self._displayMonth = month
-            self.update()
+        if not QDate(year, month, 1).isValid():
+            return
+        changed = (self._displayYear, self._displayMonth) != (year, month)
+        self._displayYear = year
+        self._displayMonth = month
+        self._syncFocusToDisplayMonth()
+        if changed:
+            self.displayMonthChanged.emit(year, month)
+        self.update()
 
     def displayDate(self) -> QDate:
         return QDate(self._displayYear, self._displayMonth, 1)
 
+    def selectedDate(self) -> QDate:
+        return QDate(self._selectedDate)
+
     def setSelectedDate(self, date: QDate):
-        self._selectedDate = QDate(date) if date and date.isValid() else QDate()
+        if date and date.isValid():
+            self._selectedDate = QDate(date)
+            self._focusedDate = QDate(date)
+        else:
+            self._selectedDate = QDate()
+            self._focusedDate = QDate()
         self.update()
+
+    def focusedDate(self) -> QDate:
+        return QDate(self._focusedDate)
+
+    def setFocusedDate(self, date: QDate, sync_month: bool = False):
+        self._focusedDate = QDate(date) if date and date.isValid() else QDate()
+        if sync_month and self._focusedDate.isValid():
+            self.setDisplayMonth(self._focusedDate.year(), self._focusedDate.month())
+        else:
+            self.update()
+
+    def _currentFocusDate(self) -> QDate:
+        if self._focusedDate.isValid():
+            return QDate(self._focusedDate)
+        if not self._rangeMode and self._selectedDate.isValid():
+            return QDate(self._selectedDate)
+        if self._rangeMode and self._rangeStart.isValid():
+            return QDate(self._rangeStart)
+        return QDate(self._displayYear, self._displayMonth, 1)
+
+    def _syncFocusToDisplayMonth(self):
+        # Browsing months moves the keyboard cursor without committing a date.
+        month = self.displayDate()
+        selected = self._rangeStart if self._rangeMode else self._selectedDate
+        for anchor in (self._focusedDate, selected):
+            if anchor.isValid() and (anchor.year(), anchor.month()) == (month.year(), month.month()):
+                self._focusedDate = QDate(anchor)
+                return
+        anchor = self._focusedDate if self._focusedDate.isValid() else selected
+        if anchor.isValid():
+            self._focusedDate = month.addDays(min(anchor.day(), month.daysInMonth()) - 1)
 
     def setRange(self, start: QDate, end: QDate):
         self._rangeStart = QDate(start) if start and start.isValid() else QDate()
@@ -264,7 +326,7 @@ class _MonthCalendarGrid(QWidget):
         super().mouseReleaseEvent(event)
 
     def keyPressEvent(self, event: QKeyEvent):
-        current = self._selectedDate if self._selectedDate.isValid() else QDate(self._displayYear, self._displayMonth, 1)
+        current = self._currentFocusDate()
         delta = {
             Qt.Key_Left: -1,
             Qt.Key_Right: 1,
@@ -273,10 +335,11 @@ class _MonthCalendarGrid(QWidget):
         }.get(event.key())
         if delta is not None:
             candidate = current.addDays(delta)
-            if not self.isDateDisabled(candidate):
-                self._selectedDate = candidate
+            if candidate.isValid() and not self.isDateDisabled(candidate):
+                self._focusedDate = candidate
+                if not self._rangeMode:
+                    self._selectedDate = candidate
                 self.setDisplayMonth(candidate.year(), candidate.month())
-                self.update()
             event.accept()
             return
         if event.key() in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
@@ -369,6 +432,14 @@ class _MonthCalendarGrid(QWidget):
             painter.setPen(text_color)
             painter.drawText(rect, Qt.AlignCenter, str(date.day()))
 
+            if self.hasFocus() and self._focusedDate.isValid() and date == self._focusedDate:
+                selected_cell = is_single_sel or is_start or is_end
+                ring_color = fg_disabled if disabled else (on_accent if selected_cell else accent)
+                painter.setPen(QPen(ring_color, 1.5))
+                painter.setBrush(Qt.NoBrush)
+                ring = circle.adjusted(1.5, 1.5, -1.5, -1.5) if selected_cell else circle
+                painter.drawEllipse(ring)
+
             # Strike-through subtle line for explicitly disabled dates
             if disabled and in_month:
                 painter.save()
@@ -411,6 +482,8 @@ class _FluentCalendarPopup(QWidget):
 
         self.setWindowFlags(Qt.Popup | Qt.FramelessWindowHint)
         self.setAttribute(Qt.WA_DeleteOnClose, False)
+        if parent is not None:
+            self.setLocale(parent.locale())
 
         root = QVBoxLayout(self)
         root.setContentsMargins(10, 10, 10, 10)
@@ -447,6 +520,7 @@ class _FluentCalendarPopup(QWidget):
         self.grid = _MonthCalendarGrid(self)
         self.grid.setRangeMode(range_mode)
         self.grid.dateClicked.connect(self._onGridDateClicked)
+        self.grid.displayMonthChanged.connect(self._updateHeader)
         root.addWidget(self.grid)
 
         if self._showTime:
@@ -507,12 +581,16 @@ class _FluentCalendarPopup(QWidget):
 
     def _shiftMonth(self, delta: int):
         d = self.grid.displayDate().addMonths(delta)
-        self.grid.setDisplayMonth(d.year(), d.month())
-        self._updateHeader()
+        if d.isValid():
+            self.grid.setDisplayMonth(d.year(), d.month())
 
     def setDisplayMonth(self, year: int, month: int):
         self.grid.setDisplayMonth(year, month)
-        self._updateHeader()
+
+    def changeEvent(self, event):
+        if event.type() == QEvent.LocaleChange and hasattr(self, "grid") and hasattr(self, "titleLabel"):
+            self._updateHeader()
+        super().changeEvent(event)
 
     def setTime(self, t: QTime):
         if not self._showTime or not t or not t.isValid():
@@ -542,11 +620,14 @@ class _FluentCalendarPopup(QWidget):
         self.close()
 
     def _onGridDateClicked(self, date: QDate):
+        if not date or not date.isValid() or self.grid.isDateDisabled(date):
+            return
         if self._rangeMode:
             if not self._pendingStart.isValid() or self._pendingEnd.isValid():
                 self._pendingStart = QDate(date)
                 self._pendingEnd = QDate()
                 self.grid.setRange(self._pendingStart, QDate())
+                self.grid.setFocusedDate(date, sync_month=True)
             else:
                 start = self._pendingStart
                 end = QDate(date)
@@ -555,24 +636,31 @@ class _FluentCalendarPopup(QWidget):
                 self._pendingStart = start
                 self._pendingEnd = end
                 self.grid.setRange(start, end)
+                self.grid.setFocusedDate(date, sync_month=True)
                 self.rangeSelected.emit(start, end)
                 self.close()
-        elif self._showTime:
-            self.grid.setSelectedDate(date)
-            self.dateSelected.emit(date)
         else:
             self.grid.setSelectedDate(date)
+            self.grid.setDisplayMonth(date.year(), date.month())
             self.dateSelected.emit(date)
-            self.close()
+            if not self._showTime:
+                self.close()
 
     def _onConfirmDateTime(self):
-        d = self.grid._selectedDate
+        d = self.grid.selectedDate()
         if not d.isValid():
             d = QDate.currentDate()
         if self.grid.isDateDisabled(d):
             return
         self.dateSelected.emit(d)
         self.close()
+
+    def keyPressEvent(self, event: QKeyEvent):
+        if event.key() == Qt.Key_Escape:
+            self.close()
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -620,6 +708,7 @@ class _PickerButtonBase(QPushButton):
         pos.setY(max(screen.top(), pos.y()))
         popup.move(pos)
         popup.show()
+        popup.grid.setFocus(Qt.PopupFocusReason)
 
     def _popupDestroyed(self):
         from shiboken6 import isValid
@@ -755,11 +844,10 @@ class ProCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
         self._isResetEnabled = bool(enabled)
 
     def _onConstraintsChanged(self):
-        if self._date.isValid() and self.isDateDisabled(self._date):
+        had_invalidated = self._date.isValid() and self.isDateDisabled(self._date)
+        if had_invalidated:
             self.reset()
-        if self._popup is not None:
-            self._popup.grid.setMarkedKeys(self._markedDates)
-            self._popup.grid.update()
+        self._refreshPopupConstraints()
 
     def createPopup(self) -> _FluentCalendarPopup:
         """Create and configure the popup calendar widget."""
@@ -876,13 +964,13 @@ class RangeCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
         self._isResetEnabled = bool(enabled)
 
     def _onConstraintsChanged(self):
-        if self._startDate.isValid() and self.isDateDisabled(self._startDate):
+        had_invalidated = (
+            (self._startDate.isValid() and self.isDateDisabled(self._startDate))
+            or (self._endDate.isValid() and self.isDateDisabled(self._endDate))
+        )
+        if had_invalidated:
             self.reset()
-        elif self._endDate.isValid() and self.isDateDisabled(self._endDate):
-            self.reset()
-        if self._popup is not None:
-            self._popup.grid.setMarkedKeys(self._markedDates)
-            self._popup.grid.update()
+        self._refreshPopupConstraints()
 
     def createPopup(self) -> _FluentCalendarPopup:
         """Create and configure the range calendar popup."""
@@ -892,6 +980,7 @@ class RangeCalendarPicker(_PickerButtonBase, _DateConstraintMixin):
         if self._startDate.isValid():
             popup.grid.setRange(self._startDate, self._endDate)
             popup.setDisplayMonth(self._startDate.year(), self._startDate.month())
+            popup.grid.setFocusedDate(self._startDate)
             popup._pendingStart = QDate(self._startDate)
             popup._pendingEnd = QDate(self._endDate)
         popup.rangeSelected.connect(self.setDateRangeValues)
@@ -1016,8 +1105,10 @@ class CalendarTimePicker(_PickerButtonBase, _DateConstraintMixin):
             self.dateTimeChanged.emit(QDateTime())
 
     def _onConstraintsChanged(self):
-        if self._dateTime.isValid() and self.isDateDisabled(self._dateTime.date()):
+        had_invalidated = self._dateTime.isValid() and self.isDateDisabled(self._dateTime.date())
+        if had_invalidated:
             self.reset()
+        self._refreshPopupConstraints()
 
     def createPopup(self) -> _FluentCalendarPopup:
         """Create and configure the combined date+time popup."""
@@ -1037,10 +1128,11 @@ class CalendarTimePicker(_PickerButtonBase, _DateConstraintMixin):
         else:
             now = QDateTime.currentDateTime()
             popup.grid.setSelectedDate(now.date())
+            popup.setDisplayMonth(now.date().year(), now.date().month())
             popup.setTime(now.time())
 
         def _on_ok():
-            d = popup.grid._selectedDate
+            d = popup.grid.selectedDate()
             if d.isValid() and not self.isDateDisabled(d):
                 self.setDateTime(QDateTime(d, popup.currentTime()))
                 popup.close()

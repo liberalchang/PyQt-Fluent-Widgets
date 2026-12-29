@@ -6,8 +6,20 @@ import unittest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QDate, QDateTime, QMimeData, QPoint, QPointF, Qt, QTime, QUrl
+from PySide6.QtCore import (
+    QCalendar,
+    QDate,
+    QDateTime,
+    QLocale,
+    QMimeData,
+    QPoint,
+    QPointF,
+    Qt,
+    QTime,
+    QUrl,
+)
 from PySide6.QtGui import QDragEnterEvent, QDropEvent
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QWidget
 
 from qfluentwidgets.common.config import Theme, qconfig
@@ -200,7 +212,7 @@ class TestCalendarPickers(unittest.TestCase):
         cls.app = _get_app()
 
     def test_pro_calendar_picker_disabled_dates(self):
-        picker = ProCalendarPicker()
+        picker = self._make_picker(ProCalendarPicker)
         picker.setDateRange(QDate(2026, 1, 5), QDate(2026, 1, 25))
         picker.addDisabledDate(QDate(2026, 1, 10))
         picker.addDisabledDateRange(QDate(2026, 1, 15), QDate(2026, 1, 17))
@@ -308,6 +320,346 @@ class TestCalendarPickers(unittest.TestCase):
         qconfig.set(qconfig.themeMode, Theme.DARK)
         self.assertFalse(picker.grab().isNull())
         qconfig.set(qconfig.themeMode, Theme.LIGHT)
+
+    def _expected_title(self, locale: QLocale, year: int, month: int) -> str:
+        return f"{QCalendar().monthName(locale, month, year)} {year}"
+
+    def _open_popup(self, picker):
+        picker.show()
+        picker.click()
+        self.app.processEvents()
+        self.assertIsNotNone(picker._popup)
+        return picker._popup
+
+    def _close_picker(self, picker):
+        popup = getattr(picker, "_popup", None)
+        if popup is not None:
+            from shiboken6 import isValid
+            if isValid(popup):
+                popup.close()
+        picker.close()
+        self._flush()
+
+    def _make_picker(self, cls, **kwargs):
+        picker = cls(**kwargs)
+        self.addCleanup(self._close_picker, picker)
+        return picker
+
+    def _flush(self):
+        self.app.sendPostedEvents()
+        self.app.processEvents()
+
+    def test_pro_calendar_keyboard_nav_locales_and_cancel(self):
+        for locale in (QLocale(QLocale.English, QLocale.UnitedStates), QLocale(QLocale.Chinese, QLocale.China)):
+            with self.subTest(locale=locale.name()):
+                picker = self._make_picker(ProCalendarPicker)
+                picker.setLocale(locale)
+                picker.setDate(QDate(2026, 12, 31))
+                events = []
+                picker.dateChanged.connect(events.append)
+
+                # Navigate 2026-12-31 -> Right -> 2027-01-01 -> Enter confirms
+                popup = self._open_popup(picker)
+                self.assertTrue(popup.grid.hasFocus())
+                self.assertEqual(popup.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                self.assertEqual(popup.grid.focusedDate(), QDate(2026, 12, 31))
+                self.assertEqual(popup.grid.selectedDate(), QDate(2026, 12, 31))
+
+                QTest.keyClick(popup.grid, Qt.Key_Right)
+                self.assertEqual(popup.grid.displayDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup.grid.focusedDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup.grid.selectedDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                self.assertEqual(picker.date(), QDate(2026, 12, 31))
+                self.assertEqual(events, [])
+
+                QTest.keyClick(popup.grid, Qt.Key_Return)
+                self._flush()
+                self.assertEqual(picker.date(), QDate(2027, 1, 1))
+                self.assertEqual(events, [QDate(2027, 1, 1)])
+                self.assertIsNone(picker._popup)
+
+                # Navigate 2027-01-01 -> Left -> 2026-12-31 -> Escape cancels
+                popup2 = self._open_popup(picker)
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                QTest.keyClick(popup2.grid, Qt.Key_Left)
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                self.assertEqual(popup2.grid.focusedDate(), QDate(2026, 12, 31))
+                QTest.keyClick(popup2.grid, Qt.Key_Escape)
+                self._flush()
+                self.assertEqual(picker.date(), QDate(2027, 1, 1))
+                self.assertEqual(events, [QDate(2027, 1, 1)])
+
+                # Re-confirming identical value emits no duplicate signal
+                popup3 = self._open_popup(picker)
+                QTest.keyClick(popup3.grid, Qt.Key_Enter)
+                self._flush()
+                self.assertEqual(picker.date(), QDate(2027, 1, 1))
+                self.assertEqual(events, [QDate(2027, 1, 1)])
+
+                # Reset via popup button emits once; resetting again emits nothing
+                popup4 = self._open_popup(picker)
+                popup4.resetButton.click()
+                self._flush()
+                self.assertFalse(picker.date().isValid())
+                self.assertEqual(events, [QDate(2027, 1, 1), QDate()])
+
+                popup5 = self._open_popup(picker)
+                popup5.resetButton.click()
+                self._flush()
+                self.assertEqual(events, [QDate(2027, 1, 1), QDate()])
+
+                picker.close()
+
+    def test_pro_calendar_dynamic_locale_and_leap_day(self):
+        en = QLocale(QLocale.English, QLocale.UnitedStates)
+        zh = QLocale(QLocale.Chinese, QLocale.China)
+        picker = self._make_picker(ProCalendarPicker)
+        picker.setLocale(en)
+        picker.setDate(QDate(2024, 1, 31))
+
+        popup = self._open_popup(picker)
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(en, 2024, 1))
+
+        # Switching popup locale dynamically updates title immediately
+        popup.setLocale(zh)
+        self.app.processEvents()
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(zh, 2024, 1))
+
+        # Leap year Feb 2024 clamps focus from Jan 31 to Feb 29 without changing selection
+        popup.nextButton.click()
+        self.assertEqual(popup.grid.displayDate(), QDate(2024, 2, 1))
+        self.assertEqual(popup.grid.focusedDate(), QDate(2024, 2, 29))
+        self.assertEqual(popup.grid.selectedDate(), QDate(2024, 1, 31))
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(zh, 2024, 2))
+
+        # Returning via prevButton snaps focus back to selected Jan 31
+        popup.prevButton.click()
+        self.assertEqual(popup.grid.focusedDate(), QDate(2024, 1, 31))
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(zh, 2024, 1))
+
+        # Forward to leap Feb 29 -> Right -> Mar 1 -> Left -> Feb 29 -> Enter
+        popup.nextButton.click()
+        QTest.keyClick(popup.grid, Qt.Key_Right)
+        self.assertEqual(popup.grid.focusedDate(), QDate(2024, 3, 1))
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(zh, 2024, 3))
+        QTest.keyClick(popup.grid, Qt.Key_Left)
+        self.assertEqual(popup.grid.focusedDate(), QDate(2024, 2, 29))
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(zh, 2024, 2))
+        QTest.keyClick(popup.grid, Qt.Key_Return)
+        self._flush()
+        self.assertEqual(picker.date(), QDate(2024, 2, 29))
+
+        # Non-leap year Feb 2025 clamps Jan 31 to Feb 28
+        picker.setDate(QDate(2025, 1, 31))
+        popup2 = self._open_popup(picker)
+        popup2.nextButton.click()
+        self.assertEqual(popup2.grid.focusedDate(), QDate(2025, 2, 28))
+        self.assertEqual(popup2.titleLabel.text(), self._expected_title(en, 2025, 2))
+        popup2.close()
+        self._flush()
+        picker.close()
+
+    def test_pro_calendar_disabled_day_and_open_popup_constraint(self):
+        en = QLocale(QLocale.English, QLocale.UnitedStates)
+        picker = self._make_picker(ProCalendarPicker)
+        picker.setLocale(en)
+        picker.setDate(QDate(2026, 12, 31))
+        picker.addDisabledDate(QDate(2027, 1, 1))
+        events = []
+        picker.dateChanged.connect(events.append)
+
+        popup = self._open_popup(picker)
+        QTest.keyClick(popup.grid, Qt.Key_Right)
+        self.assertEqual(popup.grid.displayDate(), QDate(2026, 12, 1))
+        self.assertEqual(popup.grid.focusedDate(), QDate(2026, 12, 31))
+        self.assertEqual(popup.grid.selectedDate(), QDate(2026, 12, 31))
+        self.assertEqual(popup.titleLabel.text(), self._expected_title(en, 2026, 12))
+        QTest.keyClick(popup.grid, Qt.Key_Return)
+        self._flush()
+        self.assertEqual(picker.date(), QDate(2026, 12, 31))
+        self.assertEqual(events, [])
+
+        # Disabling the selected date while popup is open clears both confirmed and popup selection
+        popup2 = self._open_popup(picker)
+        picker.addDisabledDate(QDate(2026, 12, 31))
+        self.assertFalse(picker.date().isValid())
+        self.assertFalse(popup2.grid.selectedDate().isValid())
+        self.assertEqual(events, [QDate()])
+        popup2.close()
+        self._flush()
+        picker.close()
+
+    def test_disabled_pending_endpoint_starts_a_new_range(self):
+        picker = self._make_picker(RangeCalendarPicker)
+        popup = self._open_popup(picker)
+        start = QDate(2026, 12, 31)
+        popup.grid.dateClicked.emit(start)
+        picker.addDisabledDate(start)
+        popup.grid.dateClicked.emit(start.addDays(1))
+        self.assertTrue(popup.isVisible())
+        self.assertEqual(popup._pendingStart, start.addDays(1))
+        popup.grid.dateClicked.emit(start.addDays(2))
+        self.assertEqual(picker.dateRange(), (start.addDays(1), start.addDays(2)))
+
+    def test_range_calendar_keyboard_nav_locales_cancel_and_reset(self):
+        for locale in (QLocale(QLocale.English, QLocale.UnitedStates), QLocale(QLocale.Chinese, QLocale.China)):
+            with self.subTest(locale=locale.name()):
+                picker = self._make_picker(RangeCalendarPicker)
+                picker.setLocale(locale)
+                picker.setDateRangeValues(QDate(2026, 12, 24), QDate(2026, 12, 31))
+                picker.addDisabledDate(QDate(2027, 1, 3))
+
+                starts, ends, ranges = [], [], []
+                picker.startDateChanged.connect(starts.append)
+                picker.endDateChanged.connect(ends.append)
+                picker.rangeChanged.connect(lambda s, e, target=ranges: target.append((s, e)))
+
+                popup = self._open_popup(picker)
+                self.assertEqual(popup.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                self.assertEqual(popup.grid.focusedDate(), QDate(2026, 12, 24))
+
+                # Move Down (7 days) to 2026-12-31, then Right to 2027-01-01
+                QTest.keyClick(popup.grid, Qt.Key_Down)
+                self.assertEqual(popup.grid.focusedDate(), QDate(2026, 12, 31))
+                QTest.keyClick(popup.grid, Qt.Key_Right)
+                self.assertEqual(popup.grid.displayDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup.grid.focusedDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                self.assertEqual(picker.dateRange(), (QDate(2026, 12, 24), QDate(2026, 12, 31)))
+
+                # Select first endpoint, then press Escape: confirmed range stays intact
+                QTest.keyClick(popup.grid, Qt.Key_Return)
+                self.assertEqual(picker.dateRange(), (QDate(2026, 12, 24), QDate(2026, 12, 31)))
+                self.assertEqual(ranges, [])
+                QTest.keyClick(popup.grid, Qt.Key_Escape)
+                self._flush()
+                self.assertEqual(picker.dateRange(), (QDate(2026, 12, 24), QDate(2026, 12, 31)))
+                self.assertEqual(ranges, [])
+
+                # Complete reversed cross-year range via keyboard: 2027-01-02 -> 2026-12-31
+                popup2 = self._open_popup(picker)
+                popup2.nextButton.click()
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                popup2.prevButton.click()
+                self.assertEqual(popup2.grid.focusedDate(), QDate(2026, 12, 24))
+                QTest.keyClick(popup2.grid, Qt.Key_Down)
+                QTest.keyClick(popup2.grid, Qt.Key_Right)
+                QTest.keyClick(popup2.grid, Qt.Key_Right)
+                self.assertEqual(popup2.grid.focusedDate(), QDate(2027, 1, 2))
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                # Disabled 2027-01-03 is blocked
+                QTest.keyClick(popup2.grid, Qt.Key_Right)
+                self.assertEqual(popup2.grid.focusedDate(), QDate(2027, 1, 2))
+                QTest.keyClick(popup2.grid, Qt.Key_Return)  # pending start: 2027-01-02
+                QTest.keyClick(popup2.grid, Qt.Key_Left)
+                QTest.keyClick(popup2.grid, Qt.Key_Left)
+                self.assertEqual(popup2.grid.focusedDate(), QDate(2026, 12, 31))
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                QTest.keyClick(popup2.grid, Qt.Key_Return)  # completes & auto-swaps
+                self._flush()
+
+                self.assertEqual(picker.dateRange(), (QDate(2026, 12, 31), QDate(2027, 1, 2)))
+                self.assertEqual(starts, [QDate(2026, 12, 31)])
+                self.assertEqual(ends, [QDate(2027, 1, 2)])
+                self.assertEqual(ranges, [(QDate(2026, 12, 31), QDate(2027, 1, 2))])
+
+                # Direct click on disabled date is ignored
+                popup3 = self._open_popup(picker)
+                popup3._onGridDateClicked(QDate(2027, 1, 3))
+                self.assertEqual(popup3._pendingStart, QDate(2026, 12, 31))
+                # Trailing day click syncs header month
+                popup3._onGridDateClicked(QDate(2027, 1, 1))
+                self.assertEqual(popup3.grid.displayDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup3.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                # Reset clears confirmed range once; second reset emits nothing
+                popup3.resetButton.click()
+                self._flush()
+                self.assertFalse(picker.startDate().isValid())
+                self.assertFalse(picker.endDate().isValid())
+                self.assertEqual(len(ranges), 2)
+
+                popup4 = self._open_popup(picker)
+                popup4.resetButton.click()
+                self._flush()
+                self.assertEqual(len(ranges), 2)
+
+                picker.close()
+
+    def test_calendar_time_keyboard_nav_locales_cancel_and_reset(self):
+        for locale in (QLocale(QLocale.English, QLocale.UnitedStates), QLocale(QLocale.Chinese, QLocale.China)):
+            with self.subTest(locale=locale.name()):
+                picker = self._make_picker(CalendarTimePicker, show_seconds=True)
+                picker.setLocale(locale)
+                initial = QDateTime(QDate(2026, 12, 31), QTime(14, 35, 22))
+                picker.setDateTime(initial)
+
+                dates, times, dts = [], [], []
+                picker.dateChanged.connect(dates.append)
+                picker.timeChanged.connect(times.append)
+                picker.dateTimeChanged.connect(dts.append)
+
+                # Browse month via nextButton only -> OK preserves selected 2026-12-31
+                popup = self._open_popup(picker)
+                popup.nextButton.click()
+                self.assertEqual(popup.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                self.assertEqual(popup.grid.selectedDate(), QDate(2026, 12, 31))
+                popup.confirmButton.click()
+                self._flush()
+                self.assertEqual(picker.dateTime(), initial)
+                self.assertEqual((dates, times, dts), ([], [], []))
+
+                # Keyboard 2026-12-31 -> Right -> 2027-01-01 -> Enter stays open -> OK commits once
+                popup2 = self._open_popup(picker)
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                QTest.keyClick(popup2.grid, Qt.Key_Right)
+                self.assertEqual(popup2.grid.displayDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup2.grid.focusedDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup2.grid.selectedDate(), QDate(2027, 1, 1))
+                self.assertEqual(popup2.titleLabel.text(), self._expected_title(locale, 2027, 1))
+                self.assertEqual(picker.dateTime(), initial)
+
+                QTest.keyClick(popup2.grid, Qt.Key_Return)
+                self.assertTrue(popup2.isVisible())
+                self.assertEqual(picker.dateTime(), initial)
+                self.assertEqual(dts, [])
+
+                popup2.confirmButton.click()
+                self._flush()
+                expected = QDateTime(QDate(2027, 1, 1), QTime(14, 35, 22))
+                self.assertEqual(picker.dateTime(), expected)
+                self.assertEqual(dates, [QDate(2027, 1, 1)])
+                self.assertEqual(times, [])
+                self.assertEqual(dts, [expected])
+
+                # Cancel button and Escape leave confirmed value unchanged
+                popup3 = self._open_popup(picker)
+                QTest.keyClick(popup3.grid, Qt.Key_Left)
+                self.assertEqual(popup3.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                popup3.setTime(QTime(8, 0, 0))
+                popup3.cancelButton.click()
+                self._flush()
+                self.assertEqual(picker.dateTime(), expected)
+                self.assertEqual(dts, [expected])
+
+                popup4 = self._open_popup(picker)
+                QTest.keyClick(popup4.grid, Qt.Key_Left)
+                QTest.keyClick(popup4.grid, Qt.Key_Escape)
+                self._flush()
+                self.assertEqual(picker.dateTime(), expected)
+                self.assertEqual(dts, [expected])
+
+                # Trailing day click syncs header month; reset emits once
+                popup5 = self._open_popup(picker)
+                popup5._onGridDateClicked(QDate(2026, 12, 31))
+                self.assertEqual(popup5.grid.displayDate(), QDate(2026, 12, 1))
+                self.assertEqual(popup5.titleLabel.text(), self._expected_title(locale, 2026, 12))
+                popup5.resetButton.click()
+                self._flush()
+                self.assertFalse(picker.dateTime().isValid())
+                self.assertEqual(len(dts), 2)
+
+                picker.close()
 
 
 class TestWaterfallLayout(unittest.TestCase):
