@@ -63,7 +63,9 @@ class TestM29RealRepoLinkGate(unittest.TestCase):
     """Verify the real repository passes the clean-checkout Markdown link gate."""
 
     def test_real_repo_passes_with_zero_issues(self):
-        report = link_gate.check_clean_checkout_links()
+        # Verify the committed HEAD tree (clean checkout) so unrelated local
+        # uncommitted working-tree notes do not create false test failures.
+        report = link_gate.check_clean_checkout_links(git_ref="HEAD")
         self.assertTrue(report["ok"], json.dumps(report, ensure_ascii=False, indent=2))
         self.assertEqual(report["issueCount"], 0)
         self.assertEqual(report["issues"], [])
