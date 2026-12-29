@@ -483,7 +483,21 @@ def _resolve_output_targets(output_arg: Optional[Path]) -> Tuple[Optional[Path],
     return resolved / "summary.json", resolved
 
 
-def _build_env(repo_root: Path, tier: str) -> Dict[str, str]:
+OPENGL_QPA_ENV_VAR = "QFW_OPENGL_QPA_PLATFORM"
+OPENGL_XCB_SUITES = frozenset({
+    "test_drawingview_data_review.py",
+    "test_drawingview_interaction_fixes.py",
+    "test_drawingview_round2.py",
+    "test_drawingview_zones_and_blank.py",
+    "test_p2_data_and_pro_material.py",
+})
+
+
+def _build_env(
+    repo_root: Path,
+    tier: str,
+    suite_filename: Optional[str] = None,
+) -> Dict[str, str]:
     """Build subprocess environment variables for a test suite execution."""
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
@@ -496,7 +510,15 @@ def _build_env(repo_root: Path, tier: str) -> Dict[str, str]:
             env["PYTHONPATH"] = os.pathsep.join([repo_str, existing_pp])
     else:
         env["PYTHONPATH"] = repo_str
-    if tier != "native":
+    opengl_qpa = env.get(OPENGL_QPA_ENV_VAR, "").strip()
+    if (
+        sys.platform.startswith("linux")
+        and opengl_qpa == "xcb"
+        and tier == "full"
+        and suite_filename in OPENGL_XCB_SUITES
+    ):
+        env["QT_QPA_PLATFORM"] = "xcb"
+    elif tier != "native":
         env.setdefault("QT_QPA_PLATFORM", "offscreen")
     return env
 
@@ -526,7 +548,7 @@ def run_single_suite(
     """Run one test suite in a fresh isolated subprocess and return structured metadata."""
     search_dir, filename = _normalize_module_spec(suite_spec, tests_dir)
     category = classify_suite(filename)
-    env = _build_env(repo_root, tier)
+    env = _build_env(repo_root, tier, suite_filename=filename)
 
     cmd = [
         sys.executable,

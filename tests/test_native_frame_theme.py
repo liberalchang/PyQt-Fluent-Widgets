@@ -70,7 +70,29 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
             w.deleteLater()
             _flush()
 
-    @unittest.skipUnless(sys.platform == "win32", "DWM attribute fallback is Windows-only")
+    def test_non_windows_platform_is_safe_noop(self):
+        w = QWidget()
+        w.show()
+        _flush()
+        try:
+            with mock.patch.object(theme_a11y.sys, "platform", "linux"), mock.patch.object(
+                theme_a11y, "_is_offscreen_platform", return_value=False
+            ), mock.patch.object(
+                theme_a11y, "_call_dwm_set_window_attribute", return_value=0
+            ) as dwm:
+                with mock.patch.object(theme_a11y, "_request_dwm_dark_titlebar", return_value=True) as req:
+                    self.assertFalse(theme_a11y.apply_native_window_frame_theme(w, True))
+                    self.assertFalse(theme_a11y.apply_native_window_frame_theme(1234, True))
+                    self.assertEqual(theme_a11y.sync_native_window_frames(is_dark=True), 0)
+                    self.assertFalse(theme_a11y.install_native_frame_theme_sync(self.app))
+                    req.assert_not_called()
+                self.assertFalse(theme_a11y._request_dwm_dark_titlebar(4321, True))
+                dwm.assert_not_called()
+        finally:
+            w.close()
+            w.deleteLater()
+            _flush()
+
     def test_dwm_attribute_falls_back_to_legacy_attribute(self):
         calls = []
 
@@ -78,22 +100,25 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
             calls.append((hwnd, attr, is_dark))
             return 1 if attr == 20 else 0
 
-        with mock.patch.object(theme_a11y, "_call_dwm_set_window_attribute", side_effect=fake_dwm):
-            self.assertTrue(theme_a11y._request_dwm_dark_titlebar(4321, True))
-        self.assertEqual(calls[0], (4321, 20, True))
-        self.assertEqual(calls[-1], (4321, 19, True))
+        with mock.patch.object(theme_a11y.sys, "platform", "win32"):
+            with mock.patch.object(theme_a11y, "_call_dwm_set_window_attribute", side_effect=fake_dwm):
+                self.assertTrue(theme_a11y._request_dwm_dark_titlebar(4321, True))
+            self.assertEqual(calls[0], (4321, 20, True))
+            self.assertEqual(calls[-1], (4321, 19, True))
 
-        calls.clear()
-        with mock.patch.object(theme_a11y, "_call_dwm_set_window_attribute", return_value=0) as m:
-            self.assertTrue(theme_a11y._request_dwm_dark_titlebar(77, False))
-        m.assert_called_once_with(77, 20, False)
+            calls.clear()
+            with mock.patch.object(theme_a11y, "_call_dwm_set_window_attribute", return_value=0) as m:
+                self.assertTrue(theme_a11y._request_dwm_dark_titlebar(77, False))
+            m.assert_called_once_with(77, 20, False)
 
     def test_apply_uses_top_level_hwnd_and_theme_default(self):
         win = QWidget()
         win.show()
         _flush()
         try:
-            with mock.patch.object(theme_a11y, "_is_offscreen_platform", return_value=False), mock.patch.object(
+            with mock.patch.object(theme_a11y.sys, "platform", "win32"), mock.patch.object(
+                theme_a11y, "_is_offscreen_platform", return_value=False
+            ), mock.patch.object(
                 theme_a11y, "_request_dwm_dark_titlebar", return_value=True
             ) as req:
                 self.assertTrue(theme_a11y.apply_native_window_frame_theme(win, True))
@@ -117,7 +142,9 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
         tooltip = QWidget(None, Qt.ToolTip)
         popup = QWidget(None, Qt.Popup)
         try:
-            with mock.patch.object(theme_a11y, "_is_offscreen_platform", return_value=False), mock.patch.object(
+            with mock.patch.object(theme_a11y.sys, "platform", "win32"), mock.patch.object(
+                theme_a11y, "_is_offscreen_platform", return_value=False
+            ), mock.patch.object(
                 theme_a11y, "_request_dwm_dark_titlebar", return_value=True
             ) as req:
                 theme_a11y.apply_native_window_frame_theme(win)
@@ -141,7 +168,9 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
         win.show()
         _flush()
         try:
-            with mock.patch.object(theme_a11y, "_is_offscreen_platform", return_value=False), mock.patch.object(
+            with mock.patch.object(theme_a11y.sys, "platform", "win32"), mock.patch.object(
+                theme_a11y, "_is_offscreen_platform", return_value=False
+            ), mock.patch.object(
                 theme_a11y, "_call_dwm_set_window_attribute", return_value=0
             ) as dwm:
                 self.assertFalse(theme_a11y.apply_native_window_frame_theme(child_dlg, True))
@@ -169,7 +198,9 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
                 filt.eventFilter(win, QEvent(QEvent.Type.Show))
                 self.assertIn(win, captured)
 
-            with mock.patch.object(theme_a11y, "_is_offscreen_platform", return_value=False), mock.patch.object(
+            with mock.patch.object(theme_a11y.sys, "platform", "win32"), mock.patch.object(
+                theme_a11y, "_is_offscreen_platform", return_value=False
+            ), mock.patch.object(
                 theme_a11y, "sync_native_window_frames"
             ) as sync_mock, mock.patch.object(
                 theme_a11y, "install_native_frame_theme_sync", return_value=True

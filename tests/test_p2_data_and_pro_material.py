@@ -11,7 +11,7 @@ import sys
 import tempfile
 import types
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from PySide6.QtCore import QCoreApplication, QEvent, QObject, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QStandardItem, QStandardItemModel
@@ -434,65 +434,75 @@ class TestP2DataAndProfessionalMaterial(unittest.TestCase):
         host.setProperty("fluentMaterial", "mica")
         lay = QVBoxLayout(host)
 
-        for cls in (EChartsWidget, EChartsWidgetStrict):
-            setTheme(Theme.LIGHT, save=False)
-            host.setProperty("fluentMaterial", "mica")
+        chart = None
+        try:
+            for cls in (EChartsWidget, EChartsWidgetStrict):
+                setTheme(Theme.LIGHT, save=False)
+                host.setProperty("fluentMaterial", "mica")
+                _pump(2)
+                with patch.object(cls, "setUrl") as set_url_mock:
+                    chart = cls(host)
+                self.assertTrue(set_url_mock.called)
+                lay.addWidget(chart)
+
+                js_calls = []
+                bg_calls = []
+                fake_page = MagicMock()
+                fake_page.runJavaScript.side_effect = lambda code: js_calls.append(code)
+                fake_page.setBackgroundColor.side_effect = lambda c: bg_calls.append(QColor(c))
+                with patch.object(chart, "page", return_value=fake_page):
+                    chart.isLoaded = True
+
+                    # Default canvas is explicitly opaque
+                    payload_light = chart.syncTheme()
+                    self.assertEqual(payload_light["theme"], "light")
+                    self.assertEqual(payload_light["material"], "mica")
+                    self.assertEqual(chart.canvasBackgroundColor().alpha(), 255)
+                    self.assertIn("--fluent-surface-data", payload_light["cssVars"])
+                    self.assertIn("--fluent-surface-popup", payload_light["cssVars"])
+                    self.assertIn("--fluent-accent", payload_light["cssVars"])
+                    self.assertTrue(any("fluent-theme-change" in s for s in js_calls))
+                    self.assertTrue(any("--fluent-surface-data" in s for s in js_calls))
+
+                    # Switch to dark + solid fallback updates CSS vars & event
+                    setTheme(Theme.DARK, save=False)
+                    host.setProperty("fluentMaterial", "solid")
+                    payload_dark = chart.syncTheme()
+                    self.assertEqual(payload_dark["theme"], "dark")
+                    self.assertEqual(payload_dark["material"], "solid")
+                    self.assertEqual(payload_dark["cssVars"]["--fluent-effects-allowed"], "0")
+                    self.assertEqual(bg_calls[-1].alpha(), 255)
+
+                    # Business custom canvas background survives theme toggle
+                    chart.setCanvasBackgroundColor("#102030")
+                    setTheme(Theme.LIGHT, save=False)
+                    payload_custom = chart.syncTheme()
+                    self.assertTrue(payload_custom["customBackground"])
+                    self.assertEqual(chart.canvasBackgroundColor().name().lower(), "#102030")
+
+                    # Business chart option is never mutated and custom backgroundColor passes through verbatim
+                    business_option = {
+                        "backgroundColor": "#112233",
+                        "series": [{"type": "line", "data": [1, 2, 3]}],
+                    }
+                    snapshot = dict(business_option)
+                    chart.setOption(business_option)
+                    self.assertEqual(business_option, snapshot)
+                    self.assertTrue(any("#112233" in s for s in js_calls))
+
+                    # Reset custom canvas background returns to Fluent data surface
+                    chart.setCanvasBackgroundColor(None)
+                    self.assertFalse(chart.themePayload()["customBackground"])
+                chart.close()
+                chart.deleteLater()
+                chart = None
+                _pump(2)
+        finally:
+            if chart is not None:
+                chart.close()
+            host.close()
+            host.deleteLater()
             _pump(2)
-            chart = cls(host)
-            lay.addWidget(chart)
-
-            js_calls = []
-            bg_calls = []
-            fake_page = MagicMock()
-            fake_page.runJavaScript.side_effect = lambda code: js_calls.append(code)
-            fake_page.setBackgroundColor.side_effect = lambda c: bg_calls.append(QColor(c))
-            chart.page = lambda p=fake_page: p
-            chart.isLoaded = True
-
-            # Default canvas is explicitly opaque
-            payload_light = chart.syncTheme()
-            self.assertEqual(payload_light["theme"], "light")
-            self.assertEqual(payload_light["material"], "mica")
-            self.assertEqual(chart.canvasBackgroundColor().alpha(), 255)
-            self.assertIn("--fluent-surface-data", payload_light["cssVars"])
-            self.assertIn("--fluent-surface-popup", payload_light["cssVars"])
-            self.assertIn("--fluent-accent", payload_light["cssVars"])
-            self.assertTrue(any("fluent-theme-change" in s for s in js_calls))
-            self.assertTrue(any("--fluent-surface-data" in s for s in js_calls))
-
-            # Switch to dark + solid fallback updates CSS vars & event
-            setTheme(Theme.DARK, save=False)
-            host.setProperty("fluentMaterial", "solid")
-            payload_dark = chart.syncTheme()
-            self.assertEqual(payload_dark["theme"], "dark")
-            self.assertEqual(payload_dark["material"], "solid")
-            self.assertEqual(payload_dark["cssVars"]["--fluent-effects-allowed"], "0")
-            self.assertEqual(bg_calls[-1].alpha(), 255)
-
-            # Business custom canvas background survives theme toggle
-            chart.setCanvasBackgroundColor("#102030")
-            setTheme(Theme.LIGHT, save=False)
-            payload_custom = chart.syncTheme()
-            self.assertTrue(payload_custom["customBackground"])
-            self.assertEqual(chart.canvasBackgroundColor().name().lower(), "#102030")
-
-            # Business chart option is never mutated and custom backgroundColor passes through verbatim
-            business_option = {
-                "backgroundColor": "#112233",
-                "series": [{"type": "line", "data": [1, 2, 3]}],
-            }
-            snapshot = dict(business_option)
-            chart.setOption(business_option)
-            self.assertEqual(business_option, snapshot)
-            self.assertTrue(any("#112233" in s for s in js_calls))
-
-            # Reset custom canvas background returns to Fluent data surface
-            chart.setCanvasBackgroundColor(None)
-            self.assertFalse(chart.themePayload()["customBackground"])
-
-        host.close()
-        host.deleteLater()
-        _pump(2)
 
     # ------------------------------------------------------------------
     # 4. VisPy & DrawingView: opaque canvas, custom color & export intact
