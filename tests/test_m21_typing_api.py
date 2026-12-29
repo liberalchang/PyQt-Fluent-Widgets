@@ -122,9 +122,40 @@ class TestM21TypingAPI(unittest.TestCase):
         typing_info = report["typing"]
         self.assertIsNotNone(typing_info)
         self.assertTrue(typing_info["ok"])
-        self.assertEqual(typing_info["inspectableCount"], 531)
 
         counts = typing_info["counts"]
+        exemptions = typing_info["exemptions"]
+        inspectable_count = typing_info["inspectableCount"]
+        classified_inspectable = (
+            counts["stubbed"]
+            + counts["annotated_full"]
+            + counts["annotated_partial"]
+            + counts["unannotated"]
+        )
+        exempt_total = (
+            counts["exempt_non_callable"]
+            + counts["exempt_no_custom_init"]
+            + counts["exempt_uninspectable"]
+        )
+        # Stdlib/Qt callables (e.g. pathlib.Path.__init__ across Python versions)
+        # may move between object_init exemption and inspectable count.
+        manifest_entries = self.manifest["topLevel"].values()
+        manifest_non_callable = sum(
+            1 for meta in manifest_entries if meta["kind"] in ("enum", "module", "value")
+        )
+        manifest_callable = len(manifest_entries) - manifest_non_callable
+        self.assertGreaterEqual(inspectable_count, 531)
+        self.assertEqual(inspectable_count, classified_inspectable)
+        self.assertEqual(exemptions["nonCallable"], counts["exempt_non_callable"])
+        self.assertEqual(exemptions["noCustomInit"], counts["exempt_no_custom_init"])
+        self.assertEqual(exemptions["uninspectable"], counts["exempt_uninspectable"])
+        self.assertEqual(counts["exempt_non_callable"], manifest_non_callable)
+        self.assertEqual(
+            inspectable_count,
+            manifest_callable - counts["exempt_no_custom_init"] - counts["exempt_uninspectable"],
+        )
+        self.assertEqual(inspectable_count + exempt_total, report["checkedTopLevel"])
+
         self.assertGreaterEqual(counts["annotated_full"], 320)
         self.assertLess(counts["unannotated"], 100)
 
