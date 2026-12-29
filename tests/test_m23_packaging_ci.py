@@ -137,7 +137,165 @@ class TestM23SetupMetadata(unittest.TestCase):
         self.assertIn("full", extras_require)
         self.assertEqual(kwargs.get("license"), "GPLv3")
         self.assertIn("url", kwargs)
-        self.assertIsInstance(kwargs.get("project_urls"), dict)
+        project_urls = kwargs.get("project_urls")
+        self.assertIsInstance(project_urls, dict)
+        self.assertEqual(
+            project_urls.get("Documentation"),
+            "https://liberalchang.github.io/PyQt-Fluent-Widgets/",
+        )
+        self.assertEqual(
+            project_urls.get("Source Code"),
+            "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
+        )
+        self.assertEqual(
+            project_urls.get("Bug Tracker"),
+            "https://github.com/liberalchang/PyQt-Fluent-Widgets/issues",
+        )
+
+
+class TestPyPILongDescriptionAndLinks(unittest.TestCase):
+    """Verify setup.py Documentation URL and PyPI long_description link rewriting."""
+
+    def _load_setup_module(self) -> Tuple[Any, Dict[str, Any]]:
+        captured: Dict[str, Any] = {}
+
+        def fake_setup(**kwargs: Any) -> None:
+            captured.update(kwargs)
+
+        spec = importlib.util.spec_from_file_location("qfw_setup_under_test", SETUP_PY)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        with mock.patch("setuptools.setup", side_effect=fake_setup):
+            spec.loader.exec_module(module)
+        return module, captured
+
+    def test_simulated_setup_metadata_and_readme_untouched(self):
+        readme_path = REPO_ROOT / "README.md"
+        readme_before = readme_path.read_bytes()
+        expected_version = wheel_tool.read_static_version()
+        tag = f"v{expected_version}"
+        base = "https://github.com/liberalchang/PyQt-Fluent-Widgets"
+
+        _, captured = self._load_setup_module()
+
+        self.assertEqual(captured["name"], "PySide6-Fluent-Widgets-Liber")
+        self.assertEqual(captured["version"], expected_version)
+        self.assertEqual(
+            captured["project_urls"]["Documentation"],
+            "https://liberalchang.github.io/PyQt-Fluent-Widgets/",
+        )
+        self.assertEqual(captured["long_description_content_type"], "text/markdown")
+
+        # README.md on disk must never be mutated.
+        self.assertEqual(readme_path.read_bytes(), readme_before)
+
+        long_desc = captured["long_description"]
+        self.assertIn(f"{base}/blob/{tag}/README.md", long_desc)
+        self.assertIn(f"{base}/blob/{tag}/README.en.md", long_desc)
+        self.assertIn(f"{base}/blob/{tag}/CHANGELOG.md", long_desc)
+        self.assertIn(f"{base}/blob/{tag}/docs/build_whl.md", long_desc)
+        self.assertIn(f"{base}/blob/{tag}/LICENSE", long_desc)
+        self.assertIn(f"{base}/tree/{tag}/docs/site", long_desc)
+        self.assertIn(f"{base}/tree/{tag}/packaging", long_desc)
+        # Chinese characters and existing %20 must be encoded once (never %2520).
+        self.assertIn(
+            f"{base}/blob/{tag}/docs/%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/Liber%20Gallery%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md",
+            long_desc,
+        )
+        self.assertNotIn("%2520", long_desc)
+        self.assertNotIn("](README.md)", long_desc)
+        self.assertNotIn("](CHANGELOG.md)", long_desc)
+        self.assertNotIn("](docs/site/)", long_desc)
+        self.assertNotIn("](packaging/)", long_desc)
+        self.assertNotIn("](docs/设计文档/", long_desc)
+
+        # Ensure every non-code Markdown link in long_description is absolute.
+        import re
+
+        cleaned = re.sub(r"```.*?```", "", long_desc, flags=re.DOTALL)
+        cleaned = re.sub(r"`[^`\n]+`", "", cleaned)
+        targets = [m.group(1).strip() for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", cleaned)]
+        self.assertGreaterEqual(len(targets), 40)
+        relative_left = [
+            t for t in targets
+            if not t.startswith(("http://", "https://", "mailto:", "#", "data:"))
+        ]
+        self.assertEqual(relative_left, [], f"Unrewritten relative links left: {relative_left}")
+
+    def test_synthetic_rewrite_rules_edge_cases(self):
+        module, _ = self._load_setup_module()
+        version = "1.11.3.post6"
+        base = f"https://github.com/liberalchang/PyQt-Fluent-Widgets"
+        tag = f"v{version}"
+
+        with tempfile.TemporaryDirectory(prefix="qfw_setup_links_") as tmp:
+            root = Path(tmp)
+            (root / "docs" / "中文 目录").mkdir(parents=True)
+            (root / "docs" / "sub").mkdir(parents=True)
+            (root / "docs" / "中文 目录" / "说明 图.png").write_bytes(b"")
+            (root / "docs" / "sub" / "guide.md").write_text("# Guide\n", encoding="utf-8")
+            (root / "docs" / "a(1).md").write_text("# A\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "\n".join([
+                    "[dir trailing](docs/sub/)",
+                    "[dir no slash](docs/sub)",
+                    "[file](docs/sub/guide.md#节标题)",
+                    "[query](docs/sub/guide.md?tab=1#top)",
+                    "[pct](docs/%E4%B8%AD%E6%96%87%20%E7%9B%AE%E5%BD%95/%E8%AF%B4%E6%98%8E%20%E5%9B%BE.png)",
+                    "[angle](<docs/中文 目录/说明 图.png> \"标题\")",
+                    "[paren](docs/a(1).md)",
+                    "![img](docs/中文 目录/说明 图.png)",
+                    "[![nested](docs/中文 目录/说明 图.png)](docs/sub/guide.md#img)",
+                    "[abs](https://example.com/a/b.md)",
+                    "[http](http://example.com/x)",
+                    "[mail](mailto:dev@example.com)",
+                    "[anchor](#local-anchor)",
+                    "[root](.)",
+                    "[outside](../outside.md)",
+                    "Inline `[keep](docs/sub/guide.md)` and ``[keep2](docs/sub/)`` stay verbatim.",
+                    "```markdown",
+                    "[in fence](docs/sub/guide.md)",
+                    "![img fence](docs/中文 目录/说明 图.png)",
+                    "```",
+                    "~~~markdown",
+                    "[in tilde](docs/sub/guide.md)",
+                    "~~~",
+                    "[after](docs/sub/guide.md)",
+                ]) + "\n",
+                encoding="utf-8",
+            )
+            before = (root / "README.md").read_bytes()
+            rendered = module._build_long_description(version, repo_root=root)
+            self.assertEqual((root / "README.md").read_bytes(), before)
+
+            expected_lines = [
+                f"[dir trailing]({base}/tree/{tag}/docs/sub)",
+                f"[dir no slash]({base}/tree/{tag}/docs/sub)",
+                f"[file]({base}/blob/{tag}/docs/sub/guide.md#%E8%8A%82%E6%A0%87%E9%A2%98)",
+                f"[query]({base}/blob/{tag}/docs/sub/guide.md?tab=1#top)",
+                f"[pct]({base}/blob/{tag}/docs/%E4%B8%AD%E6%96%87%20%E7%9B%AE%E5%BD%95/%E8%AF%B4%E6%98%8E%20%E5%9B%BE.png)",
+                f"[angle]({base}/blob/{tag}/docs/%E4%B8%AD%E6%96%87%20%E7%9B%AE%E5%BD%95/%E8%AF%B4%E6%98%8E%20%E5%9B%BE.png \"标题\")",
+                f"[paren]({base}/blob/{tag}/docs/a%281%29.md)",
+                f"![img]({base}/raw/{tag}/docs/%E4%B8%AD%E6%96%87%20%E7%9B%AE%E5%BD%95/%E8%AF%B4%E6%98%8E%20%E5%9B%BE.png)",
+                f"[![nested]({base}/raw/{tag}/docs/%E4%B8%AD%E6%96%87%20%E7%9B%AE%E5%BD%95/%E8%AF%B4%E6%98%8E%20%E5%9B%BE.png)]({base}/blob/{tag}/docs/sub/guide.md#img)",
+                "[abs](https://example.com/a/b.md)",
+                "[http](http://example.com/x)",
+                "[mail](mailto:dev@example.com)",
+                "[anchor](#local-anchor)",
+                f"[root]({base}/tree/{tag})",
+                "[outside](../outside.md)",
+                "Inline `[keep](docs/sub/guide.md)` and ``[keep2](docs/sub/)`` stay verbatim.",
+                "```markdown",
+                "[in fence](docs/sub/guide.md)",
+                "![img fence](docs/中文 目录/说明 图.png)",
+                "```",
+                "~~~markdown",
+                "[in tilde](docs/sub/guide.md)",
+                "~~~",
+                f"[after]({base}/blob/{tag}/docs/sub/guide.md)",
+            ]
+            self.assertEqual(rendered.splitlines(), expected_lines)
+            self.assertNotIn("%25", rendered)
 
 
 class TestM23WorkflowMatrices(unittest.TestCase):
