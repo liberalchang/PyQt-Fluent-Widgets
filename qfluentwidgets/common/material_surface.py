@@ -814,7 +814,7 @@ class _WindowMaterialHub(QObject):
             if h is not None and not h._retired and _is_qt_valid(h):
                 h._on_theme_finished()
 
-        def _on_destroyed(_obj=None):
+        def _on_destroyed():
             h = hub_ref()
             if h is not None:
                 h._disconnect_theme_signal()
@@ -826,7 +826,7 @@ class _WindowMaterialHub(QObject):
         except Exception:
             self._theme_connected = False
         try:
-            self.destroyed.connect(_on_destroyed)
+            self.destroyed[()].connect(_on_destroyed)
         except Exception:
             pass
 
@@ -987,7 +987,7 @@ def _watch_widget_destroyed(widget: QWidget) -> None:
     _destroyed_watched.add(widget)
     wref = weakref.ref(widget)
 
-    def _on_widget_destroyed(_obj=None):
+    def _on_widget_destroyed():
         w = wref()
         if w is None:
             return
@@ -1001,7 +1001,7 @@ def _watch_widget_destroyed(widget: QWidget) -> None:
                 own_hub._retire()
 
     try:
-        widget.destroyed.connect(_on_widget_destroyed)
+        widget.destroyed[()].connect(_on_widget_destroyed)
     except (RuntimeError, TypeError):
         pass
 

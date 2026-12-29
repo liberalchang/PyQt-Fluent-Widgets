@@ -329,7 +329,15 @@ class StyleSheetManager(QObject):
 
         if widget not in self.widgets:
             wref = weakref.ref(widget)
-            widget.destroyed.connect(lambda _obj=None: (w := wref()) is not None and self.deregister(w))
+
+            # Even an optional positional argument makes PySide wrap the
+            # QObject during destruction. Only use the original weak reference.
+            def _on_widget_destroyed():
+                w = wref()
+                if w is not None:
+                    self.deregister(w)
+
+            widget.destroyed[()].connect(_on_widget_destroyed)
             widget.installEventFilter(CustomStyleSheetWatcher(widget))
             widget.installEventFilter(DirtyStyleSheetWatcher(widget))
             self.widgets[widget] = StyleSheetCompose([source, CustomStyleSheet(widget)])

@@ -1,6 +1,7 @@
 # coding:utf-8
 """StatusBar container with left message, right permanent widgets, separators, and timed messages."""
 from typing import List, Optional
+import weakref
 
 from PySide6.QtCore import QEvent, Qt, QTimer, Signal
 from PySide6.QtGui import QPainter, QPen
@@ -75,7 +76,14 @@ class StatusBar(QWidget):
         self.setAccessibleName("状态栏")
 
         subscribe_material_surface(self, self._onTokensChanged)
-        self.destroyed.connect(self._cleanup)
+        _self_ref = weakref.ref(self)
+
+        def _cleanup_on_destroyed():
+            w = _self_ref()
+            if w is not None:
+                w._cleanup()
+
+        self.destroyed[()].connect(_cleanup_on_destroyed)
         self._applyMetrics()
         self._applyColors()
 

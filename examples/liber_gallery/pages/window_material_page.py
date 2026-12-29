@@ -13,6 +13,7 @@ Three-pane acceptance workbench:
 from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional
+import weakref
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPainter
@@ -957,6 +958,20 @@ class WindowMaterialPage(QWidget):
             self.diagnosticSwitch.blockSignals(False)
         self.showcase.setDiagnosticMode(flag)
 
+    def _track_spawned_window(self, win: QWidget) -> None:
+        win.statusUpdated.connect(self._render_diagnostics)
+        page_ref = weakref.ref(self)
+        win_ref = weakref.ref(win)
+
+        def _on_destroyed():
+            page = page_ref()
+            window = win_ref()
+            if page is not None and not page._cleaned and window is not None:
+                page._on_spawned_closed(window)
+
+        win.destroyed[()].connect(_on_destroyed)
+        self._spawned_windows.append(win)
+
     def openStandaloneFluentWindow(self) -> StandaloneFluentMaterialWindow:
         win = StandaloneFluentMaterialWindow(
             initialRequest=self.selectedRequest(),
@@ -964,9 +979,7 @@ class WindowMaterialPage(QWidget):
             surface_resolver=self._surface_resolver,
             effects_checker=self._effects_checker,
         )
-        win.statusUpdated.connect(lambda _s: self._render_diagnostics())
-        win.destroyed.connect(lambda _o=None, w=win: self._on_spawned_closed(w))
-        self._spawned_windows.append(win)
+        self._track_spawned_window(win)
         win.show()
         self._render_diagnostics()
         return win
@@ -978,9 +991,7 @@ class WindowMaterialPage(QWidget):
             surface_resolver=self._surface_resolver,
             effects_checker=self._effects_checker,
         )
-        win.statusUpdated.connect(lambda _s: self._render_diagnostics())
-        win.destroyed.connect(lambda _o=None, w=win: self._on_spawned_closed(w))
-        self._spawned_windows.append(win)
+        self._track_spawned_window(win)
         win.show()
         self._render_diagnostics()
         return win
