@@ -11,6 +11,12 @@ from typing import TYPE_CHECKING
 from qfluentwidgets import _lazy_exports as _lazy
 
 if TYPE_CHECKING:
+    from .async_wizard import (
+        AsyncFormWizard,
+        WizardDraftSnapshot,
+        WizardStepSpec,
+        WizardValidationResult,
+    )
     from .contracts import (
         AsyncValidationRequest,
         AsyncValidationResult,
@@ -45,6 +51,15 @@ if TYPE_CHECKING:
     from .mock_source import MockPagedDataSource, default_file_filter_schema
     from .paged_adapter import PagedDataGridModel, PagedDataSourceController
     from .property_inspector import MIXED_PLACEHOLDER, PropertyInspector
+    from .remote_selector import (
+        Deterministic100kRemoteOptionSource,
+        RemoteMultiSelector,
+        RemoteOption,
+        RemoteOptionPage,
+        RemoteOptionSource,
+        RemoteSearchSelector,
+        RemoteSingleSelector,
+    )
     from .tree_grid import FluentTreeGrid, LazyTreeGridModel, TreeGridNode
     from .virtual_list import VirtualListModel, VirtualListView
     from .workflow_guard import (
@@ -56,6 +71,12 @@ if TYPE_CHECKING:
 
 _LAZY_EXPORTS = _lazy.build_lazy_map(
     {
+        ".async_wizard": (
+            "AsyncFormWizard",
+            "WizardDraftSnapshot",
+            "WizardStepSpec",
+            "WizardValidationResult",
+        ),
         ".contracts": (
             "AsyncValidationRequest",
             "AsyncValidationResult",
@@ -90,6 +111,15 @@ _LAZY_EXPORTS = _lazy.build_lazy_map(
         ".mock_source": ("MockPagedDataSource", "default_file_filter_schema"),
         ".paged_adapter": ("PagedDataGridModel", "PagedDataSourceController"),
         ".property_inspector": ("MIXED_PLACEHOLDER", "PropertyInspector"),
+        ".remote_selector": (
+            "Deterministic100kRemoteOptionSource",
+            "RemoteMultiSelector",
+            "RemoteOption",
+            "RemoteOptionPage",
+            "RemoteOptionSource",
+            "RemoteSearchSelector",
+            "RemoteSingleSelector",
+        ),
         ".tree_grid": ("FluentTreeGrid", "LazyTreeGridModel", "TreeGridNode"),
         ".virtual_list": ("VirtualListModel", "VirtualListView"),
         ".workflow_guard": (
