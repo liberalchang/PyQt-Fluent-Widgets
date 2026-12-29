@@ -1,4 +1,5 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtGui import QPainter, QColor
 from PySide6.QtWidgets import QWidget
 
@@ -8,7 +9,7 @@ from ...common.style_sheet import isDarkTheme
 class HorizontalSeparator(QWidget):
     """ Horizontal separator """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.setFixedHeight(3)
 
@@ -27,7 +28,7 @@ class HorizontalSeparator(QWidget):
 class VerticalSeparator(QWidget):
     """ Vertical separator """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.setFixedWidth(3)
 

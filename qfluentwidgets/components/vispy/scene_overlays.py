@@ -74,7 +74,7 @@ def _nice_scale_length(raw_value: float) -> float:
 class AxisIndicator(QWidget):
     """随相机方向实时同步的三轴指示器"""
 
-    def __init__(self, scene_view: Optional[VispySceneView] = None, parent=None):
+    def __init__(self, scene_view: Optional[VispySceneView] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._azimuth = 45.0
         self._elevation = 30.0
@@ -220,7 +220,7 @@ class ViewCube(QWidget):
 
     viewSelected = Signal(str)
 
-    def __init__(self, scene_view: Optional[VispySceneView] = None, parent=None):
+    def __init__(self, scene_view: Optional[VispySceneView] = None, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._azimuth = 45.0
         self._elevation = 30.0
@@ -453,8 +453,8 @@ class ScaleBar(QWidget):
         scene_view: Optional[VispySceneView] = None,
         *,
         unit: str = "",
-        parent=None,
-    ):
+        parent: Optional[QWidget] = None,
+    ) -> None:
         super().__init__(parent)
         self._unit = str(unit or "")
         self._world_length = 1.0

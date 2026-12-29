@@ -1,5 +1,6 @@
 # coding:utf-8
 
+from typing import Dict, Optional
 from PySide6.QtCore import Qt, Signal, QRectF
 from PySide6.QtGui import QPainter, QColor
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QSizePolicy
@@ -42,7 +43,7 @@ class Pivot(QWidget):
 
     currentItemChanged = Signal(str)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.items = {}  # type: Dict[str, PivotItem]
         self._currentRouteKey = None

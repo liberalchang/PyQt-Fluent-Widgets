@@ -1,7 +1,7 @@
 # coding:utf-8
 from enum import Enum
 import sys
-from typing import Union
+from typing import Optional, Union
 import weakref
 
 from PySide6.QtCore import (Qt, QEvent, QSize, QRectF, QObject, QPropertyAnimation,
@@ -81,8 +81,8 @@ class InfoBar(QFrame):
     _desktopView = None     # type: DesktopInfoBarView
 
     def __init__(self, icon: Union[InfoBarIcon, FluentIconBase, QIcon, str], title: str, content: str,
-                 orient=Qt.Horizontal, isClosable=True, duration=1000, position=InfoBarPosition.TOP_RIGHT,
-                 parent=None):
+                 orient: Qt.Orientation = Qt.Horizontal, isClosable: bool = True, duration: int = 1000,
+                 position: InfoBarPosition = InfoBarPosition.TOP_RIGHT, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -220,7 +220,7 @@ class InfoBar(QFrame):
         self.contentLabel.setText(TextWrap.wrap(self.content, chars, False)[0])
         self.adjustSize()
 
-    def addWidget(self, widget: QWidget, stretch=0):
+    def addWidget(self, widget: QWidget, stretch: int = 0) -> None:
         """ add widget to info bar """
         self.widgetLayout.addSpacing(6)
         align = Qt.AlignTop if self.orient == Qt.Vertical else Qt.AlignVCenter
@@ -290,31 +290,36 @@ class InfoBar(QFrame):
             painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), 6, 6)
 
     @classmethod
-    def new(cls, icon, title, content, orient=Qt.Horizontal, isClosable=True, duration=1000,
-            position=InfoBarPosition.TOP_RIGHT, parent=None):
+    def new(cls, icon: Union[InfoBarIcon, FluentIconBase, QIcon, str], title: str, content: str,
+            orient: Qt.Orientation = Qt.Horizontal, isClosable: bool = True, duration: int = 1000,
+            position: InfoBarPosition = InfoBarPosition.TOP_RIGHT, parent: Optional[QWidget] = None) -> 'InfoBar':
         w = InfoBar(icon, title, content, orient,
                     isClosable, duration, position, parent)
         w.show()
         return w
 
     @classmethod
-    def info(cls, title, content, orient=Qt.Horizontal, isClosable=True, duration=1000,
-             position=InfoBarPosition.TOP_RIGHT, parent=None):
+    def info(cls, title: str, content: str, orient: Qt.Orientation = Qt.Horizontal, isClosable: bool = True,
+             duration: int = 1000, position: InfoBarPosition = InfoBarPosition.TOP_RIGHT,
+             parent: Optional[QWidget] = None) -> 'InfoBar':
         return cls.new(InfoBarIcon.INFORMATION, title, content, orient, isClosable, duration, position, parent)
 
     @classmethod
-    def success(cls, title, content, orient=Qt.Horizontal, isClosable=True, duration=1000,
-                position=InfoBarPosition.TOP_RIGHT, parent=None):
+    def success(cls, title: str, content: str, orient: Qt.Orientation = Qt.Horizontal, isClosable: bool = True,
+                duration: int = 1000, position: InfoBarPosition = InfoBarPosition.TOP_RIGHT,
+                parent: Optional[QWidget] = None) -> 'InfoBar':
         return cls.new(InfoBarIcon.SUCCESS, title, content, orient, isClosable, duration, position, parent)
 
     @classmethod
-    def warning(cls, title, content, orient=Qt.Horizontal, isClosable=True, duration=1000,
-                position=InfoBarPosition.TOP_RIGHT, parent=None):
+    def warning(cls, title: str, content: str, orient: Qt.Orientation = Qt.Horizontal, isClosable: bool = True,
+                duration: int = 1000, position: InfoBarPosition = InfoBarPosition.TOP_RIGHT,
+                parent: Optional[QWidget] = None) -> 'InfoBar':
         return cls.new(InfoBarIcon.WARNING, title, content, orient, isClosable, duration, position, parent)
 
     @classmethod
-    def error(cls, title, content, orient=Qt.Horizontal, isClosable=True, duration=1000,
-              position=InfoBarPosition.TOP_RIGHT, parent=None):
+    def error(cls, title: str, content: str, orient: Qt.Orientation = Qt.Horizontal, isClosable: bool = True,
+              duration: int = 1000, position: InfoBarPosition = InfoBarPosition.TOP_RIGHT,
+              parent: Optional[QWidget] = None) -> 'InfoBar':
         return cls.new(InfoBarIcon.ERROR, title, content, orient, isClosable, duration, position, parent)
 
     @classmethod
@@ -341,7 +346,7 @@ class InfoBarManager(QObject):
 
         return cls._instance
 
-    def __init__(self):
+    def __init__(self) -> None:
         if self.__initialized:
             return
 

@@ -1,7 +1,7 @@
 # coding:utf-8
 from copy import deepcopy
 from enum import Enum
-from typing import Union
+from typing import Callable, Optional, Union
 from uuid import uuid1
 from PySide6.QtCore import Qt, Signal, Property, QRectF, QSize, QPoint, QPropertyAnimation, QEasingCurve, QRect
 from PySide6.QtGui import QPainter, QColor, QIcon, QPainterPath, QLinearGradient, QPen, QBrush, QMouseEvent
@@ -354,7 +354,7 @@ class TabBar(SingleDirectionScrollArea):
     tabAddRequested = Signal()
     tabMoved = Signal(int, int)  # (from, to)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent, orient=Qt.Horizontal)
         self.items = []  # type: List[TabItem]
         self.itemMap = {} # type: Dict[str, TabItem]
@@ -425,7 +425,8 @@ class TabBar(SingleDirectionScrollArea):
     def setAddButtonVisible(self, isVisible: bool):
         self.addButton.setVisible(isVisible)
 
-    def addTab(self, routeKey: str, text: str, icon: Union[QIcon, str, FluentIconBase] = None, onClick=None):
+    def addTab(self, routeKey: str, text: str, icon: Optional[Union[QIcon, str, FluentIconBase]] = None,
+               onClick: Optional[Callable[[], None]] = None) -> 'TabItem':
         """ add tab
 
         Parameters
@@ -444,8 +445,8 @@ class TabBar(SingleDirectionScrollArea):
         """
         return self.insertTab(-1, routeKey, text, icon, onClick)
 
-    def insertTab(self, index: int, routeKey: str, text: str, icon: Union[QIcon, str, FluentIconBase] = None,
-                  onClick=None):
+    def insertTab(self, index: int, routeKey: str, text: str, icon: Optional[Union[QIcon, str, FluentIconBase]] = None,
+                  onClick: Optional[Callable[[], None]] = None) -> 'TabItem':
         """ insert tab
 
         Parameters
@@ -503,7 +504,7 @@ class TabBar(SingleDirectionScrollArea):
 
         return item
 
-    def removeTab(self, index: int):
+    def removeTab(self, index: int) -> None:
         if not 0 <= index < len(self.items):
             return
 
@@ -537,7 +538,7 @@ class TabBar(SingleDirectionScrollArea):
 
         self.removeTab(self.items.index(self.tab(routeKey)))
 
-    def setCurrentIndex(self, index: int):
+    def setCurrentIndex(self, index: int) -> None:
         """ set current index """
         if index == self._currentIndex:
             return
@@ -548,7 +549,7 @@ class TabBar(SingleDirectionScrollArea):
         self._currentIndex = index
         self.items[index].setSelected(True)
 
-    def setCurrentTab(self, routeKey: str):
+    def setCurrentTab(self, routeKey: str) -> None:
         if routeKey not in self.itemMap:
             return
 
@@ -557,7 +558,7 @@ class TabBar(SingleDirectionScrollArea):
     def currentIndex(self):
         return self._currentIndex
 
-    def currentTab(self):
+    def currentTab(self) -> Optional['TabItem']:
         return self.tabItem(self.currentIndex())
 
     def _onItemPressed(self):
@@ -584,7 +585,7 @@ class TabBar(SingleDirectionScrollArea):
     def tabItem(self, index: int):
         return self.items[index]
 
-    def tab(self, routeKey: str):
+    def tab(self, routeKey: str) -> Optional['TabItem']:
         return self.itemMap.get(routeKey, None)
 
     def tabRegion(self) -> QRect:
@@ -870,7 +871,7 @@ class TabWidget(QWidget):
     tabAddRequested = Signal()
     tabBarDoubleClicked = Signal(int)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.tabBar = TabBar(self)
         self.stackedWidget = QStackedWidget(self)
@@ -972,7 +973,7 @@ class TabWidget(QWidget):
 
         return self.stackedWidget.indexOf(widget)
 
-    def removeTab(self, index: int):
+    def removeTab(self, index: int) -> None:
         """ Removes the tab at position index from this stack of widgets. The page widget itself is not deleted.
 
         Parameters
@@ -1099,7 +1100,7 @@ class TabWidget(QWidget):
         """ Returns the number of tabs in the tab bar. """
         return self.stackedWidget.count()
 
-    def setCurrentIndex(self, index: int):
+    def setCurrentIndex(self, index: int) -> None:
         """ the index of the tab bar's visible tab """
         self.tabBar.setCurrentIndex(index)
         self.stackedWidget.setCurrentIndex(index)

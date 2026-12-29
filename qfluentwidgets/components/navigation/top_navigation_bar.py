@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Optional, Union
 import weakref
 
 from PySide6.QtCore import Qt, QRect, QRectF, QPoint, QEvent
@@ -92,7 +92,8 @@ class TopNavigationToolTipFilter(ToolTipFilter):
 class TopNavigationBarPushButton(NavigationPushButton):
     """ Top navigation bar push button (horizontal layout) """
 
-    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool, selectedIcon=None, parent=None):
+    def __init__(self, icon: Union[str, QIcon, FIF], text: str, isSelectable: bool,
+                 selectedIcon: Optional[Union[str, QIcon, FIF]] = None, parent: Optional[QWidget] = None) -> None:
         _ensure_accessible_factory()
         super().__init__(icon, text, isSelectable, parent)
         self._selectedIcon = selectedIcon
@@ -406,7 +407,7 @@ class TopNavigationBarPushButton(NavigationPushButton):
 class TopNavigationBar(QWidget):
     """ Top navigation bar with horizontal layout """
 
-    def __init__(self, parent=None, showReturnButton=False):
+    def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = False) -> None:
         """
         Parameters
         ----------

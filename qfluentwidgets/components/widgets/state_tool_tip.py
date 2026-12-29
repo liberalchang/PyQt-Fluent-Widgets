@@ -1,4 +1,5 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import QPropertyAnimation, Qt, QTimer, Signal, QPoint, QRectF
 from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QLabel, QWidget, QToolButton, QGraphicsOpacityEffect
@@ -51,7 +52,7 @@ class StateToolTip(QWidget):
 
     closedSignal = Signal()
 
-    def __init__(self, title, content, parent=None):
+    def __init__(self, title: str, content: str, parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------

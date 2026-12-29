@@ -1,4 +1,5 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import QSize, QPoint, Qt, QEvent, QRect
 # from PySide6.QtGui import QResizeEvent
 from PySide6.QtWidgets import QLayout, QWidget
@@ -7,7 +8,7 @@ from PySide6.QtWidgets import QLayout, QWidget
 class ExpandLayout(QLayout):
     """ Expand layout """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.__items = []
         self.__widgets = []

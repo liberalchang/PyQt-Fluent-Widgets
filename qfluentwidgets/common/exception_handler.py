@@ -1,9 +1,10 @@
 # coding:utf-8
 from copy import deepcopy
+from typing import Any, Callable
 
 
 
-def exceptionHandler(*default):
+def exceptionHandler(*default: Any) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """ decorator for exception handling
 
     Parameters

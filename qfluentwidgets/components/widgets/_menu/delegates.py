@@ -1,5 +1,6 @@
 # coding:utf-8
 """Menu proxy style, item delegates, and submenu indicator widget (M12.3)."""
+from typing import Optional
 from PySide6.QtCore import QModelIndex, QRectF, Qt, Signal
 from PySide6.QtGui import QAction, QColor, QFontMetrics, QKeySequence, QPainter, QPen
 from PySide6.QtWidgets import (
@@ -60,7 +61,7 @@ class SubMenuItemWidget(QWidget):
 class MenuItemDelegate(QStyledItemDelegate):
     """ Menu item delegate """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.tooltipDelegate = None
 

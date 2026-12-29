@@ -1,9 +1,9 @@
 # coding:utf-8
-from typing import Union
+from typing import List, Optional, Union
 
 from PySide6.QtCore import Qt, Signal, QRect
 from PySide6.QtGui import QColor, QPainter, QIcon
-from PySide6.QtWidgets import QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QPushButton, QVBoxLayout, QWidget
 
 from ...common.icon import FluentIcon as FIF, toQIcon
 from ...common.style_sheet import isDarkTheme
@@ -59,8 +59,9 @@ class ColorButton(QPushButton):
 
     colorChanged = Signal(QColor)
 
-    def __init__(self, color: Union[QColor, str, Qt.GlobalColor], title: str, parent=None,
-                 icon: Union[str, QIcon, FIF] = None, showPreview=True, customColors=None):
+    def __init__(self, color: Union[QColor, str, Qt.GlobalColor], title: str, parent: Optional[QWidget] = None,
+                 icon: Optional[Union[str, QIcon, FIF]] = None, showPreview: bool = True,
+                 customColors: Optional[List[QColor]] = None) -> None:
         super().__init__(parent)
         self.setText(title)
         self.setCursor(Qt.PointingHandCursor)

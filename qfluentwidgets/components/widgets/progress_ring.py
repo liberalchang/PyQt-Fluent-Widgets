@@ -1,8 +1,9 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import (Qt, QRectF, QPropertyAnimation, QParallelAnimationGroup,
                           QSequentialAnimationGroup, Property)
 from PySide6.QtGui import QColor, QPen, QPainter
-from PySide6.QtWidgets import QProgressBar
+from PySide6.QtWidgets import QProgressBar, QWidget
 
 from .progress_bar import ProgressBar
 from ...common.font import setFont
@@ -12,7 +13,7 @@ from ...common.style_sheet import themeColor, isDarkTheme
 class ProgressRing(ProgressBar):
     """ Progress ring """
 
-    def __init__(self, parent=None, useAni=True):
+    def __init__(self, parent: Optional[QWidget] = None, useAni: bool = True) -> None:
         super().__init__(parent, useAni=useAni)
         self.lightBackgroundColor = QColor(0, 0, 0, 34)
         self.darkBackgroundColor = QColor(255, 255, 255, 34)
@@ -68,7 +69,7 @@ class ProgressRing(ProgressBar):
 class IndeterminateProgressRing(QProgressBar):
     """ Indeterminate progress ring """
 
-    def __init__(self, parent=None, start=True):
+    def __init__(self, parent: Optional[QWidget] = None, start: bool = True) -> None:
         super().__init__(parent=parent)
         self.lightBackgroundColor = QColor(0, 0, 0, 0)
         self.darkBackgroundColor = QColor(255, 255, 255, 0)

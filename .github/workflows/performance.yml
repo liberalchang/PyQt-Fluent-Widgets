@@ -168,3 +168,66 @@ jobs:
         with:
           name: m11-benchmark-report
           path: benchmark-report.json
+
+      - name: Run M27 high-frequency interaction & trend benchmark
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONUTF8: "1"
+          BENCH_SAMPLES: ${{ inputs.samples }}
+          BENCH_TOLERANCE_FACTOR: ${{ inputs.tolerance_factor }}
+          BENCH_ENFORCE_GATES: ${{ inputs.enforce_gates }}
+        shell: pwsh
+        run: |
+          $rawSamples = if ([string]::IsNullOrWhiteSpace($env:BENCH_SAMPLES)) { "5" } else { $env:BENCH_SAMPLES }
+          $samples = 0
+          if (-not [int]::TryParse($rawSamples, [ref]$samples) -or $samples -lt 1 -or $samples -gt 30) {
+            throw "Invalid BENCH_SAMPLES='$rawSamples': expected integer in range 1..30."
+          }
+
+          $rawFactor = if ([string]::IsNullOrWhiteSpace($env:BENCH_TOLERANCE_FACTOR)) { "1.25" } else { $env:BENCH_TOLERANCE_FACTOR }
+          $factor = 1.25
+          if (-not [double]::TryParse($rawFactor, [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$factor) -or $factor -lt 1.0 -or $factor -gt 3.0) {
+            throw "Invalid BENCH_TOLERANCE_FACTOR='$rawFactor': expected number in range 1.0..3.0."
+          }
+
+          $m27Args = @(
+            "-B", "scripts/benchmark_m27_trends.py",
+            "--samples", $samples.ToString(),
+            "--tolerance-factor", $factor.ToString([System.Globalization.CultureInfo]::InvariantCulture),
+            "--output", "benchmark-m27-trends.json"
+          )
+          if ($env:BENCH_ENFORCE_GATES -ne "false") {
+            $m27Args += "--enforce-gates"
+          }
+          python @m27Args
+          $exitCode = $LASTEXITCODE
+
+          if (Test-Path "benchmark-m27-trends.json") {
+            $m27 = Get-Content "benchmark-m27-trends.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+            $lines = New-Object System.Collections.Generic.List[string]
+            $lines.Add("")
+            $lines.Add("### M27 High-Frequency Interaction & Trend Gate Summary (tolerance factor = ${factor}x)")
+            $lines.Add("")
+            $lines.Add("| Check | Measured | Base Target | Gate Limit | Status |")
+            $lines.Add("|---|---:|---:|---:|---|")
+            foreach ($gate in $m27.gates.checks) {
+              $status = if ($gate.ok) { "PASS" } else { "FAIL" }
+              $lines.Add("| $($gate.name) | $($gate.measured) | $($gate.target) | $($gate.limit) | $status |")
+            }
+            $table = ($lines -join "`n")
+            Write-Host $table
+            if ($env:GITHUB_STEP_SUMMARY) {
+              Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $table -Encoding UTF8
+            }
+          }
+
+          if ($exitCode -ne 0) {
+            exit $exitCode
+          }
+
+      - name: Upload M27 trend benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m27-trend-benchmark-report
+          path: benchmark-m27-trends.json

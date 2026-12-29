@@ -4,7 +4,7 @@ Vispy Widget 控件层模块
 
 提供 VispyWidget2D 和 VispyWidget3D 控件，集成主题管理和数据接口。
 """
-from typing import Union, Optional
+from typing import Optional, Union
 import numpy as np
 from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtGui import QColor
@@ -41,7 +41,7 @@ class VispyWidget2D(QWidget):
     visualAdded = Signal(str)  # visual_id
     visualRemoved = Signal(str)
     
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._custom_bgcolor: Optional[str] = None
         self._current_bgcolor: str = "#F5F5F5"
@@ -343,7 +343,7 @@ class VispyWidget3D(QWidget):
     visualAdded = Signal(str)
     visualRemoved = Signal(str)
     
-    def __init__(self, parent=None, camera_mode: str = 'turntable'):
+    def __init__(self, parent: Optional[QWidget] = None, camera_mode: str = 'turntable') -> None:
         """
         Args:
             camera_mode: 相机模式 ('turntable', 'arcball', 'fly')

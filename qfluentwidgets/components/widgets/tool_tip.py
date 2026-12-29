@@ -1,5 +1,6 @@
 # coding:utf-8
 from enum import Enum
+from typing import Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QTimer, Qt, QPropertyAnimation, QModelIndex, QRect
 from PySide6.QtGui import QColor, QHelpEvent
@@ -44,7 +45,7 @@ class ItemViewToolTipType(Enum):
 class ToolTip(QFrame):
     """ Tool tip """
 
-    def __init__(self, text='', parent=None):
+    def __init__(self, text: str = '', parent: Optional[QWidget] = None) -> None:
         """
         Parameters
         ----------
@@ -329,7 +330,7 @@ class TableItemToolTipManager(ItemViewToolTipManager):
 class ToolTipFilter(QObject):
     """ Tool button with a tool tip """
 
-    def __init__(self, parent: QWidget, showDelay=300, position=ToolTipPosition.TOP):
+    def __init__(self, parent: QWidget, showDelay: int = 300, position: ToolTipPosition = ToolTipPosition.TOP) -> None:
         """
         Parameters
         ----------

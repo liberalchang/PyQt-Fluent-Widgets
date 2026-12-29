@@ -1,6 +1,6 @@
 # coding:utf-8
 from enum import Enum
-from typing import Union
+from typing import Optional, Union
 
 from PySide6.QtCore import Qt, QPoint, QObject, QPointF, QTimer, QPropertyAnimation, QEvent
 from PySide6.QtGui import QPainter, QColor, QPainterPath, QIcon, QPolygonF, QPixmap, QImage
@@ -39,9 +39,10 @@ class ImagePosition(Enum):
 class TeachingTipView(FlyoutView):
     """ Teaching tip view """
 
-    def __init__(self, title: str, content: str, icon: Union[FluentIconBase, QIcon, str] = None,
-                 image: Union[str, QPixmap, QImage] = None, isClosable=True, tailPosition=TeachingTipTailPosition.BOTTOM,
-                 parent=None):
+    def __init__(self, title: str, content: str, icon: Optional[Union[FluentIconBase, QIcon, str]] = None,
+                 image: Optional[Union[str, QPixmap, QImage]] = None, isClosable: bool = True,
+                 tailPosition: TeachingTipTailPosition = TeachingTipTailPosition.BOTTOM,
+                 parent: Optional[QWidget] = None) -> None:
         self.manager = TeachingTipManager.make(tailPosition)
         self.hBoxLayout = QHBoxLayout()
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
@@ -116,8 +117,9 @@ class TeachTipBubble(QWidget):
 class TeachingTip(QWidget):
     """ Teaching tip """
 
-    def __init__(self, view: FlyoutViewBase, target: QWidget, duration=1000,
-                 tailPosition=TeachingTipTailPosition.BOTTOM, parent=None, isDeleteOnClose=True):
+    def __init__(self, view: FlyoutViewBase, target: QWidget, duration: int = 1000,
+                 tailPosition: TeachingTipTailPosition = TeachingTipTailPosition.BOTTOM,
+                 parent: Optional[QWidget] = None, isDeleteOnClose: bool = True) -> None:
         """
         Parameters
         ----------
@@ -290,8 +292,9 @@ class TeachingTip(QWidget):
 class PopupTeachingTip(TeachingTip):
     """ Pop up teaching tip """
 
-    def __init__(self, view: FlyoutViewBase, target: QWidget, duration=1000,
-                 tailPosition=TeachingTipTailPosition.BOTTOM, parent=None, isDeleteOnClose=True):
+    def __init__(self, view: FlyoutViewBase, target: QWidget, duration: int = 1000,
+                 tailPosition: TeachingTipTailPosition = TeachingTipTailPosition.BOTTOM,
+                 parent: Optional[QWidget] = None, isDeleteOnClose: bool = True) -> None:
         super().__init__(view, target, duration, tailPosition, parent, isDeleteOnClose)
         self.setWindowFlags(Qt.Popup | Qt.FramelessWindowHint | Qt.NoDropShadowWindowHint)
 

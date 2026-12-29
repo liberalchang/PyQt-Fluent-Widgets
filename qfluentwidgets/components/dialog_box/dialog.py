@@ -1,7 +1,8 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import Qt, Signal, QEvent
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QLabel, QFrame, QVBoxLayout, QHBoxLayout, QPushButton
+from PySide6.QtWidgets import QLabel, QFrame, QVBoxLayout, QHBoxLayout, QPushButton, QWidget
 from qframelesswindow_liber import FramelessDialog
 
 from ...common.auto_wrap import TextWrap
@@ -135,7 +136,7 @@ class Dialog(FramelessDialog, Ui_MessageBox):
     yesSignal = Signal()
     cancelSignal = Signal()
 
-    def __init__(self, title: str, content: str, parent=None):
+    def __init__(self, title: str, content: str, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._setUpUi(title, content, self)
 
@@ -175,7 +176,7 @@ class MessageBox(MaskDialogBase, Ui_MessageBox):
     yesSignal = Signal()
     cancelSignal = Signal()
 
-    def __init__(self, title: str, content: str, parent=None):
+    def __init__(self, title: str, content: str, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._setUpUi(title, content, self.widget)
 

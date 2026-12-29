@@ -1,5 +1,6 @@
 # coding:utf-8
 from math import floor
+from typing import Optional
 
 from PySide6.QtCore import (
     QEasingCurve,
@@ -11,13 +12,13 @@ from PySide6.QtCore import (
     QLocale,
 )
 from PySide6.QtGui import QPainter, QColor
-from PySide6.QtWidgets import QProgressBar
+from PySide6.QtWidgets import QProgressBar, QWidget
 
 from ...common.style_sheet import themeColor, isDarkTheme
 
 
 class ProgressBar(QProgressBar):
-    def __init__(self, parent=None, useAni=True):
+    def __init__(self, parent: Optional[QWidget] = None, useAni: bool = True) -> None:
         super().__init__(parent)
         self._val = 0
         self.setFixedHeight(4)
@@ -171,7 +172,7 @@ class ProgressBar(QProgressBar):
 class IndeterminateProgressBar(QProgressBar):
     """Indeterminate progress bar"""
 
-    def __init__(self, parent=None, start=True):
+    def __init__(self, parent: Optional[QWidget] = None, start: bool = True) -> None:
         super().__init__(parent=parent)
         self._shortPos = 0
         self._longPos = 0

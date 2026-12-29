@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import Union
+from typing import Callable, Optional, Union
 
 from PySide6.QtCore import Qt, QEvent, Signal
 from PySide6.QtGui import QResizeEvent, QIcon
@@ -15,7 +15,8 @@ class NavigationInterface(QWidget):
 
     displayModeChanged = Signal(NavigationDisplayMode)
 
-    def __init__(self, parent=None, showMenuButton=True, showReturnButton=False, collapsible=True):
+    def __init__(self, parent: Optional[QWidget] = None, showMenuButton: bool = True,
+                 showReturnButton: bool = False, collapsible: bool = True) -> None:
         """
         Parameters
         ----------
@@ -42,9 +43,11 @@ class NavigationInterface(QWidget):
         self.setMinimumWidth(48)
         self.setAttribute(Qt.WA_TranslucentBackground)
 
-    def addItem(self, routeKey: str, icon: Union[str, QIcon, FluentIconBase], text: str, onClick=None,
-                selectable=True, position=NavigationItemPosition.TOP, tooltip: str = None,
-                parentRouteKey: str = None) -> NavigationTreeWidget:
+    def addItem(self, routeKey: str, icon: Union[str, QIcon, FluentIconBase], text: str,
+                onClick: Optional[Callable[[], None]] = None,
+                selectable: bool = True, position: NavigationItemPosition = NavigationItemPosition.TOP,
+                tooltip: Optional[str] = None,
+                parentRouteKey: Optional[str] = None) -> NavigationTreeWidget:
         """ add navigation item
 
         Parameters
@@ -75,8 +78,9 @@ class NavigationInterface(QWidget):
         """
         return self.insertItem(-1, routeKey, icon, text, onClick, selectable, position, tooltip, parentRouteKey)
 
-    def addWidget(self, routeKey: str, widget: NavigationWidget, onClick=None, position=NavigationItemPosition.TOP,
-                  tooltip: str = None, parentRouteKey: str = None):
+    def addWidget(self, routeKey: str, widget: NavigationWidget, onClick: Optional[Callable[[], None]] = None,
+                  position: NavigationItemPosition = NavigationItemPosition.TOP,
+                  tooltip: Optional[str] = None, parentRouteKey: Optional[str] = None) -> None:
         """ add custom widget
 
         Parameters
@@ -294,7 +298,7 @@ class NavigationInterface(QWidget):
         self.panel.insertSeparator(index, position)
         self.setMinimumHeight(self.panel.layoutMinHeight())
 
-    def removeWidget(self, routeKey: str):
+    def removeWidget(self, routeKey: str) -> None:
         """ remove widget
 
         Parameters
@@ -304,7 +308,7 @@ class NavigationInterface(QWidget):
         """
         self.panel.removeWidget(routeKey)
 
-    def setCurrentItem(self, name: str):
+    def setCurrentItem(self, name: str) -> None:
         """ set current selected item
 
         Parameters

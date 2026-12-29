@@ -116,7 +116,7 @@ class CodeBlockWidget(QFrame):
 
     copied = Signal(str)
 
-    def __init__(self, language: str = "", code: str = "", parent=None):
+    def __init__(self, language: str = "", code: str = "", parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("CodeBlockWidget")
         self.setFrameShape(QFrame.NoFrame)
@@ -353,7 +353,7 @@ class ChatTimestampLabel(CaptionLabel):
 class ChatBubble(QFrame):
     """消息气泡：自绘圆角卡片，保证主题切换后底色与描边正确"""
 
-    def __init__(self, role: ChatRole, parent=None):
+    def __init__(self, role: ChatRole, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("ChatBubble")
         self.setProperty("role", role.value)
@@ -452,7 +452,7 @@ class ChatMessageActionBar(QWidget):
     editClicked = Signal()
     deleteClicked = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("ChatMessageActionBar")
 
@@ -497,10 +497,10 @@ class ChatMessageWidget(QWidget):
         self,
         role: ChatRole = ChatRole.USER,
         text_or_segments: Union[str, Sequence[ChatSegment]] = "",
-        avatar: Union[str, None] = None,
+        avatar: Optional[str] = None,
         show_actions: bool = False,
-        parent=None,
-    ):
+        parent: Optional[QWidget] = None,
+    ) -> None:
         super().__init__(parent)
         self._role = role
         self._segments: List[ChatSegment] = []
@@ -593,7 +593,7 @@ class ChatConversationView(SmoothScrollArea):
 
     messageAdded = Signal(ChatMessageWidget)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setObjectName("ChatConversationView")
         self.setWidgetResizable(True)

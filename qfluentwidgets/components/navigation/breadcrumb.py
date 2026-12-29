@@ -1,5 +1,6 @@
 # coding:utf-8
 import math
+from typing import Dict, List, Optional
 
 from PySide6.QtCore import Qt, Signal, QRectF, Property, QPoint, QEvent
 from PySide6.QtGui import QPainter, QFont, QHoverEvent, QAction
@@ -68,7 +69,7 @@ class ElideButton(BreadcrumbWidget):
 class BreadcrumbItem(BreadcrumbWidget):
     """ Breadcrumb item """
 
-    def __init__(self, routeKey: str, text: str, index: int, parent=None):
+    def __init__(self, routeKey: str, text: str, index: int, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.text = text
         self.routeKey = routeKey
@@ -148,7 +149,7 @@ class BreadcrumbBar(QWidget):
     currentItemChanged = Signal(str)
     currentIndexChanged = Signal(int)
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self.itemMap = {}       # type: Dict[BreadcrumbItem]
         self.items = []         # type: List[BreadcrumbItem]

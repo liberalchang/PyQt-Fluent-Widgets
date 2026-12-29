@@ -1,5 +1,6 @@
 # coding:utf-8
-from PySide6.QtCore import QThread, Signal
+from typing import Optional
+from PySide6.QtCore import QObject, QThread, Signal
 
 from .config import Theme, qconfig
 import darkdetect
@@ -11,7 +12,7 @@ class SystemThemeListener(QThread):
 
     systemThemeChanged = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QObject] = None) -> None:
         super().__init__(parent=parent)
 
     def run(self):

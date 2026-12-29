@@ -1,5 +1,5 @@
 # coding:utf-8
-from typing import List
+from typing import Any, List, Optional
 
 from PySide6.QtCore import Qt, QEvent, QModelIndex, Property
 from PySide6.QtGui import QPainter, QPalette
@@ -171,13 +171,13 @@ class ListBase:
 class ListWidget(ListBase, QListWidget):
     """ List widget """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
 
-    def setCurrentItem(self, item, command=None):
+    def setCurrentItem(self, item: Any, command: Any = None) -> None:
         self.setCurrentRow(self.row(item), command)
 
-    def setCurrentRow(self, row: int, command=None):
+    def setCurrentRow(self, row: int, command: Any = None) -> None:
         if not command:
             super().setCurrentRow(row)
         else:
@@ -197,7 +197,7 @@ class ListWidget(ListBase, QListWidget):
 class ListView(ListBase, QListView):
     """ List view """
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
 
     def isSelectRightClickedRow(self):

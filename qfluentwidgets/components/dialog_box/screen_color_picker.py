@@ -1,4 +1,5 @@
 # coding:utf-8
+from typing import Optional, Union
 from PySide6.QtCore import Qt, Signal, QRect, QTimer
 from PySide6.QtGui import QColor, QPainter, QCursor, QGuiApplication, QPixmap, QPen, QPainterPath
 from PySide6.QtWidgets import QWidget, QLabel, QHBoxLayout
@@ -184,7 +185,7 @@ class ScreenColorPicker(QWidget):
     
     colorChanged = Signal(QColor)
     
-    def __init__(self, color=Qt.white, parent=None):
+    def __init__(self, color: Union[QColor, Qt.GlobalColor, str] = Qt.white, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.currentColor = QColor(color)
         

@@ -1,4 +1,5 @@
 # coding:utf-8
+from typing import Optional
 from PySide6.QtCore import QSize, Qt, Signal, QPoint, QRectF, QPropertyAnimation, Property, QTimer
 from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QProxyStyle, QSlider, QStyle, QStyleOptionSlider, QWidget, QToolTip
@@ -240,6 +241,14 @@ class ClickableSlider(QSlider):
     """ A slider can be clicked """
 
     clicked = Signal(int)
+
+    @singledispatchmethod
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
+        super().__init__(parent)
+
+    @__init__.register
+    def _(self, orientation: Qt.Orientation, parent: Optional[QWidget] = None) -> None:
+        super().__init__(orientation, parent=parent)
 
     def mousePressEvent(self, e: QMouseEvent):
         super().mousePressEvent(e)

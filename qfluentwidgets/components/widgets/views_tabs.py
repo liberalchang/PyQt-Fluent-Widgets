@@ -544,7 +544,7 @@ class _RoundTabItem(TabItem):
 class RoundTabBar(TabBar):
     """Pill-shaped rounded tab bar with synchronized selection, closing, and keyboard navigation."""
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent=parent)
         self._tabSpacing = 6
         self._tabRadius = 16
@@ -1170,7 +1170,7 @@ class RoundTabWidget(TabWidget):
 
     tabMoved = Signal(int, int)
 
-    def __init__(self, parent=None, autoClose: bool = False):
+    def __init__(self, parent: Optional[QWidget] = None, autoClose: bool = False) -> None:
         """Initialize RoundTabWidget.
 
         Parameters
