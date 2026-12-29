@@ -256,6 +256,12 @@ class MultiSelectionComboBox(QPushButton):
     selectionChanged = Signal()
     itemSelectionChanged = Signal(int, bool)
 
+    _ITEM_FLAGS_ENABLED = Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
+    _ITEM_FLAGS_DISABLED = Qt.ItemFlag.ItemIsSelectable
+    _ITEM_CHECKED = Qt.CheckState.Checked
+    _ITEM_UNCHECKED = Qt.CheckState.Unchecked
+    _ITEM_SIZE_HINT = QSize(0, 33)
+
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent=parent)
         self.isHover = False
@@ -302,8 +308,10 @@ class MultiSelectionComboBox(QPushButton):
         added = [ComboItem(text) for text in texts]
         self.items.extend(added)
         if added and self._dropMenu is not None and _is_qt_valid(self._dropMenu):
-            for combo_item in added:
-                self._dropMenu.view.addItem(self._createMenuListItem(combo_item, False))
+            view = self._dropMenu.view
+            with view._batchUpdates(adjustOnExit=False):
+                for combo_item in added:
+                    view.addItem(self._createMenuListItem(combo_item, False))
             self._refreshPopupMenuGeometry()
         self._updateDisplayText()
 
@@ -541,17 +549,15 @@ class MultiSelectionComboBox(QPushButton):
         self.update()
 
     def _menuItemFlags(self, item: ComboItem):
-        flags = Qt.ItemFlag.ItemIsSelectable
-        if item.isEnabled:
-            flags |= Qt.ItemFlag.ItemIsEnabled
-        return flags
+        return self._ITEM_FLAGS_ENABLED if item.isEnabled else self._ITEM_FLAGS_DISABLED
 
     def _createMenuListItem(self, item: ComboItem, checked: bool) -> QListWidgetItem:
-        list_item = QListWidgetItem(item.icon, item.text)
+        icon = item.icon
+        list_item = QListWidgetItem(item.text) if icon.isNull() else QListWidgetItem(icon, item.text)
         list_item.setFlags(self._menuItemFlags(item))
         list_item.setData(_MultiSelectMenu._ITEM_REF_ROLE, item)
-        list_item.setCheckState(Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
-        list_item.setSizeHint(QSize(0, 33))
+        list_item.setCheckState(self._ITEM_CHECKED if checked else self._ITEM_UNCHECKED)
+        list_item.setSizeHint(self._ITEM_SIZE_HINT)
         return list_item
 
     def _syncMenuItemEnabled(self, index: int):
@@ -610,14 +616,22 @@ class MultiSelectionComboBox(QPushButton):
         self._closePopupMenu()
 
         menu = _MultiSelectMenu(self)
-        for i, item in enumerate(self.items):
-            menu.view.addItem(self._createMenuListItem(item, i in self._selectedIndices))
+        view = menu.view
+        selected = self._selectedIndices
+        try:
+            with view._batchUpdates(adjustOnExit=False):
+                for i, item in enumerate(self.items):
+                    view.addItem(self._createMenuListItem(item, i in selected))
+                view.setMaxVisibleItems(self._maxVisibleItems)
+                if view.minimumWidth() < self.width():
+                    view.setMinimumWidth(self.width())
+        except Exception:
+            if _is_qt_valid(menu):
+                menu.close()
+                menu.deleteLater()
+            raise
 
         menu.itemToggled.connect(self._onMenuItemToggled)
-        menu.setMaxVisibleItems(self._maxVisibleItems)
-        if menu.view.width() < self.width():
-            menu.view.setMinimumWidth(self.width())
-        menu.adjustSize()
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
 
         self_ref = weakref.ref(self)
@@ -632,9 +646,10 @@ class MultiSelectionComboBox(QPushButton):
         menu.closedSignal.connect(_cleanup)
         self._dropMenu = menu
 
+        view.adjustSize()
+        menu.adjustSize()
         x = -menu.width() // 2 + menu.layout().contentsMargins().left() + self.width() // 2
         pd = self.mapToGlobal(QPoint(x, self.height()))
-        menu.view.adjustSize(pd, MenuAnimationType.DROP_DOWN)
         # PySide can bind a subclass instance's exec to QMenu.exec instead.
         ComboBoxMenu.exec(menu, pd, aniType=MenuAnimationType.DROP_DOWN)
 

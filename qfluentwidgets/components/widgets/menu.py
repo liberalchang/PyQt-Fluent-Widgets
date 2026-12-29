@@ -6,6 +6,7 @@ Implementation modules live under ``_menu/`` (M12.3):
 - ``_menu.delegates``: ``CustomMenuStyle``, ``SubMenuItemWidget``, and menu item delegates
 - ``_menu.animation``: ``MenuAnimationManager`` registry and concrete animation managers
 """
+from contextlib import contextmanager as _contextmanager
 from enum import Enum
 from typing import Dict, List, Tuple, Union
 import weakref
@@ -138,6 +139,8 @@ class MenuActionListWidget(QListWidget):
         self._itemHeight = 28
         self._maxVisibleItems = -1  # adjust visible items according to the size of screen
         self._suppressAdjust = False
+        self._batchDepth = 0
+        self._pendingAdjust = False
 
         self.setViewportMargins(0, 6, 0, 6)
         self.setTextElideMode(Qt.ElideNone)
@@ -152,47 +155,87 @@ class MenuActionListWidget(QListWidget):
         self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
 
+    def _isAdjustSuppressed(self) -> bool:
+        return bool(self._suppressAdjust or self._batchDepth > 0)
+
+    def _requestAdjustSize(self):
+        if self._batchDepth > 0:
+            self._pendingAdjust = True
+            return
+        if self._suppressAdjust:
+            return
+        self.adjustSize()
+
+    @_contextmanager
+    def _batchUpdates(self, *, adjustOnExit: bool = True):
+        """Nestable, exception-safe guard that defers adjustSize until outermost exit."""
+        self._batchDepth += 1
+        completed = False
+        try:
+            yield
+            completed = True
+        finally:
+            self._batchDepth -= 1
+            if self._batchDepth == 0:
+                pending = self._pendingAdjust
+                self._pendingAdjust = False
+                if (
+                    pending
+                    and (adjustOnExit or not completed)
+                    and not self._suppressAdjust
+                    and _isQtObjectValid(self)
+                ):
+                    self.adjustSize()
+                    parent = self.parentWidget()
+                    if isinstance(parent, RoundMenu) and parent.view is self:
+                        parent.adjustSize()
+
     def insertItem(self, row, item):
         """ inserts menu item at the position in the list given by row """
         super().insertItem(row, item)
-        if not self._suppressAdjust:
-            self.adjustSize()
+        self._requestAdjustSize()
 
     def addItem(self, item):
         """ add menu item at the end """
         super().addItem(item)
-        if not self._suppressAdjust:
-            self.adjustSize()
+        self._requestAdjustSize()
 
     def takeItem(self, row):
         """ delete item from list """
         item = super().takeItem(row)
-        if not self._suppressAdjust:
-            self.adjustSize()
+        self._requestAdjustSize()
         return item
 
     def adjustSize(self, pos=None, aniType=MenuAnimationType.NONE):
-        size = QSize()
+        width = -1
+        height = -1
         for i in range(self.count()):
             item = self.item(i)
             if item.isHidden():
                 continue
             s = item.sizeHint()
-            size.setWidth(max(s.width(), size.width(), 1))
-            size.setHeight(max(1, size.height() + s.height()))
+            sw = s.width()
+            if sw > width:
+                width = sw
+            if width < 1:
+                width = 1
+            height += s.height()
+            if height < 1:
+                height = 1
 
         w, h = MenuAnimationManager.make(self, aniType).availableViewSize(pos)
 
         m = self.viewportMargins()
-        size += QSize(m.left()+m.right()+2, m.top()+m.bottom())
-        size.setHeight(min(h, size.height()+3))
-        size.setWidth(max(min(w, size.width()), self.minimumWidth()))
+        margin_h = m.top() + m.bottom() + 3
+        width = max(min(w, width + m.left() + m.right() + 2), self.minimumWidth())
+        height = min(h, height + margin_h)
 
-        if self.maxVisibleItems() > 0:
-            size.setHeight(min(
-                size.height(), self.maxVisibleItems() * self._itemHeight + m.top()+m.bottom() + 3))
+        max_visible = self.maxVisibleItems()
+        if max_visible > 0:
+            height = min(height, max_visible * self._itemHeight + margin_h)
 
-        self.setFixedSize(size)
+        self.setFixedSize(width, height)
+        self._pendingAdjust = False
 
     def setItemHeight(self, height: int):
         """ set the height of item """
@@ -205,12 +248,12 @@ class MenuActionListWidget(QListWidget):
                 item.setSizeHint(QSize(item.sizeHint().width(), height))
 
         self._itemHeight = height
-        self.adjustSize()
+        self._requestAdjustSize()
 
     def setMaxVisibleItems(self, num: int):
         """ set the maximum visible items """
         self._maxVisibleItems = num
-        self.adjustSize()
+        self._requestAdjustSize()
 
     def maxVisibleItems(self):
         return self._maxVisibleItems
@@ -367,27 +410,28 @@ class RoundMenu(QMenu):
     def clear(self):
         """ clear all actions, submenus, and separators """
         self._batchDepth += 1
-        old_suppress = self.view._suppressAdjust
-        self.view._suppressAdjust = True
         try:
-            while self._actions:
-                self.removeAction(self._actions[-1])
+            with self.view._batchUpdates(adjustOnExit=False):
+                while self._actions:
+                    self.removeAction(self._actions[-1])
 
-            while self._subMenus:
-                self.removeMenu(self._subMenus[-1])
+                while self._subMenus:
+                    self.removeMenu(self._subMenus[-1])
 
-            while self.view.count() > 0:
-                item = self.view.item(0)
-                self._removeItem(item)
+                while self.view.count() > 0:
+                    item = self.view.item(0)
+                    self._removeItem(item)
         finally:
-            self.view._suppressAdjust = old_suppress
             self._batchDepth -= 1
 
         self._lastHasIcon = False
         self._lastMaxShortcutWidth = 0
         if self._batchDepth == 0 and _isQtObjectValid(self.view):
-            self.view.adjustSize()
-            self.adjustSize()
+            if self.view._isAdjustSuppressed():
+                self.view._requestAdjustSize()
+            else:
+                self.view.adjustSize()
+                self.adjustSize()
 
     def setIcon(self, icon: Union[QIcon, FluentIconBase]):
         """ set the icon of menu """
@@ -604,7 +648,7 @@ class RoundMenu(QMenu):
             self._layoutCache = None
         self._lastHasIcon = cache[0]
         self._lastMaxShortcutWidth = cache[1]
-        self.view.adjustSize()
+        self.view._requestAdjustSize()
 
     def _applyItemVisibility(self, item: QListWidgetItem, action: QAction):
         item.setHidden(not action.isVisible())
@@ -691,34 +735,32 @@ class RoundMenu(QMenu):
     def addActions(self, actions: List[Union[QAction, Action]]):
         """ add actions to menu """
         self._batchDepth += 1
-        old_suppress = self.view._suppressAdjust
-        self.view._suppressAdjust = True
         try:
-            for action in actions:
-                self.addAction(action)
+            with self.view._batchUpdates(adjustOnExit=False):
+                for action in actions:
+                    self.addAction(action)
         finally:
-            self.view._suppressAdjust = old_suppress
             self._batchDepth -= 1
 
         if self._batchDepth == 0 and _isQtObjectValid(self.view):
             self._refreshAllItemsLayout()
-            self.adjustSize()
+            if not self.view._isAdjustSuppressed():
+                self.adjustSize()
 
     def insertActions(self, before: Union[QAction, Action], actions: List[Union[QAction, Action]]):
         """ inserts the actions actions to menu, before the action before """
         self._batchDepth += 1
-        old_suppress = self.view._suppressAdjust
-        self.view._suppressAdjust = True
         try:
-            for action in actions:
-                self.insertAction(before, action)
+            with self.view._batchUpdates(adjustOnExit=False):
+                for action in actions:
+                    self.insertAction(before, action)
         finally:
-            self.view._suppressAdjust = old_suppress
             self._batchDepth -= 1
 
         if self._batchDepth == 0 and _isQtObjectValid(self.view):
             self._refreshAllItemsLayout()
-            self.adjustSize()
+            if not self.view._isAdjustSuppressed():
+                self.adjustSize()
 
     def removeAction(self, action: Union[QAction, Action]):
         """ remove action from menu """
