@@ -49,6 +49,14 @@ from shiboken6 import isValid
 
 from qfluentwidgets.common.design_tokens import SemanticColor, designTokens, semanticColor
 from qfluentwidgets.common.icon import FluentIcon as FIF
+from qfluentwidgets.common.material_surface import (
+    SurfaceRole,
+    SurfaceState,
+    is_high_contrast,
+    subscribe_material_surface,
+    surface_spec,
+)
+from qfluentwidgets.components.layout.flow_layout import FlowLayout
 from qfluentwidgets.components.widgets.button import PrimaryPushButton, PushButton
 from qfluentwidgets.components.widgets.check_box import CheckBox
 from qfluentwidgets.components.widgets.feedback_notification import ProgressInfoBar, ProgressToast, Toast
@@ -62,6 +70,7 @@ from qfluentwidgets.components.widgets.info_bar import InfoBarIcon, InfoBarPosit
 from qfluentwidgets.components.widgets.label import BodyLabel, CaptionLabel, SubtitleLabel
 from qfluentwidgets.components.widgets.line_edit import LineEdit
 from qfluentwidgets.components.widgets.media_drop_widgets import DropMultiFilesWidget
+from qfluentwidgets.components.widgets.scroll_area import ScrollArea
 from qfluentwidgets.components.widgets.state_view import StateView, ViewState
 from qfluentwidgets.components.widgets.table_view import TableWidget
 
@@ -290,6 +299,9 @@ class DropImportPipelinePage(QWidget):
         self._toasts: List[Toast] = []
         self._activeProgressToast: Optional[ProgressToast] = None
         self._syncingFromDrop = False
+        self._diagnosticsExpanded = True
+        self._diagnosticsUserToggled = False
+        self._syncingFlowHeights = False
 
         self._buildUI()
         self._wireSignals()
@@ -299,8 +311,9 @@ class DropImportPipelinePage(QWidget):
         self._updateActionStates()
         self._updateStepBar()
         self._updateSummaryLabel()
+        self._syncFlowContainerHeights()
 
-        designTokens.subscribe(self, self._onTokensChanged)
+        subscribe_material_surface(self, self._onTokensChanged)
         self._registerDestroyCleanup()
 
     # ------------------------------------------------------------------
@@ -317,86 +330,135 @@ class DropImportPipelinePage(QWidget):
         self.destroyed[()].connect(_cleanup_on_destroy)
 
     def _buildUI(self):
-        root = QVBoxLayout(self)
+        outerLayout = QVBoxLayout(self)
+        outerLayout.setContentsMargins(0, 0, 0, 0)
+        outerLayout.setSpacing(0)
+
+        self.scrollArea = ScrollArea(self)
+        self.scrollArea.setWidgetResizable(True)
+        self.scrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.scrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.scrollArea.setFocusPolicy(Qt.NoFocus)
+        for sb in (self.scrollArea.scrollDelagate.vScrollBar, self.scrollArea.scrollDelagate.hScrollBar):
+            sb.setFocusPolicy(Qt.NoFocus)
+            for child in sb.findChildren(QWidget):
+                child.setFocusPolicy(Qt.NoFocus)
+        self.scrollArea.enableTransparentBackground()
+        outerLayout.addWidget(self.scrollArea)
+
+        self.contentWidget = QWidget(self.scrollArea)
+        self.contentWidget.setObjectName("dropImportContentWidget")
+        root = QVBoxLayout(self.contentWidget)
         root.setContentsMargins(16, 14, 16, 14)
         root.setSpacing(10)
+        self._contentLayout = root
 
         # Header row
         headerRow = QHBoxLayout()
         headerRow.setSpacing(10)
         titleCol = QVBoxLayout()
         titleCol.setSpacing(2)
-        self.titleLabel = SubtitleLabel("", self)
-        self.subtitleLabel = CaptionLabel("", self)
+        self.titleLabel = SubtitleLabel("", self.contentWidget)
+        self.titleLabel.setWordWrap(True)
+        self.subtitleLabel = CaptionLabel("", self.contentWidget)
         self.subtitleLabel.setWordWrap(True)
         titleCol.addWidget(self.titleLabel)
         titleCol.addWidget(self.subtitleLabel)
         headerRow.addLayout(titleCol, 1)
 
-        self.localeButton = PushButton("", self)
+        self.localeButton = PushButton("", self.contentWidget)
         self.localeButton.setIcon(FIF.GLOBE)
         headerRow.addWidget(self.localeButton, 0, Qt.AlignTop)
         root.addLayout(headerRow)
 
         # Step Progress Bar
-        self.stepProgressBar = StepProgressBar(parent=self, orientation=Qt.Horizontal)
+        self.stepProgressBar = StepProgressBar(parent=self.contentWidget, orientation=Qt.Horizontal)
         self.stepProgressBar.setClickable(False)
         root.addWidget(self.stepProgressBar)
 
         # Drop Zone (accepts real files; preflight validates extensions/size/duplicates)
-        self.dropWidget = DropMultiFilesWidget(self)
+        self.dropWidget = DropMultiFilesWidget(self.contentWidget)
         self.dropWidget.setAllowedExtensions(None)
         self.dropWidget.setClearButtonVisible(True)
-        self.dropWidget.setMinimumHeight(138)
+        self.dropWidget.setMinimumHeight(168)
+        self.dropWidget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
         self.dropWidget.setDialogHandler(self._wrappedDialogHandler)
         root.addWidget(self.dropWidget)
 
-        # Action toolbar
-        actionsRow = QHBoxLayout()
-        actionsRow.setSpacing(8)
+        # Responsive Action Toolbar (FlowLayout prevents overlap & text clipping at 640px)
+        self.actionsContainer = QWidget(self.contentWidget)
+        self.actionsContainer.setObjectName("actionsContainer")
+        self.actionsContainer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.actionsLayout = FlowLayout(self.actionsContainer, needAni=False, isTight=False)
+        self.actionsLayout.setContentsMargins(0, 0, 0, 0)
+        self.actionsLayout.setHorizontalSpacing(8)
+        self.actionsLayout.setVerticalSpacing(8)
 
         self.preflightButton = IndeterminateProgressPushButton(
-            "", self, icon=FIF.CHECKBOX, loadingText="", disableWhileLoading=True
+            "", self.actionsContainer, icon=FIF.CHECKBOX, loadingText="", disableWhileLoading=True
         )
-        self.startButton = ProgressPushButton("", self, icon=FIF.PLAY, minimum=0, maximum=100, useAni=False)
-        self.startButton.setMinimumWidth(156)
-        self.startButton.setProgressTextVisible(True)
+        self.startButton = ProgressPushButton(
+            "", self.actionsContainer, icon=FIF.PLAY, minimum=0, maximum=100, useAni=False
+        )
+        # Progress percentage is appended cleanly to label text only while active/non-idle
+        # so PushButton never collides "Start Import" with right-aligned "0%".
+        self.startButton.setProgressTextVisible(False)
         self.startButton.setFormat("%p%")
-        self.cancelButton = PushButton("", self, icon=FIF.CANCEL)
-        self.retryButton = PrimaryPushButton("", self, icon=FIF.SYNC)
-        self.clearButton = PushButton("", self, icon=FIF.DELETE)
+        self.cancelButton = PushButton("", self.actionsContainer, icon=FIF.CANCEL)
+        self.retryButton = PrimaryPushButton("", self.actionsContainer, icon=FIF.SYNC)
+        self.clearButton = PushButton("", self.actionsContainer, icon=FIF.DELETE)
 
-        actionsRow.addWidget(self.preflightButton)
-        actionsRow.addWidget(self.startButton)
-        actionsRow.addWidget(self.cancelButton)
-        actionsRow.addWidget(self.retryButton)
-        actionsRow.addStretch(1)
-        actionsRow.addWidget(self.clearButton)
-        root.addLayout(actionsRow)
+        self.actionsLayout.addWidget(self.preflightButton)
+        self.actionsLayout.addWidget(self.startButton)
+        self.actionsLayout.addWidget(self.cancelButton)
+        self.actionsLayout.addWidget(self.retryButton)
+        self.actionsLayout.addWidget(self.clearButton)
+        root.addWidget(self.actionsContainer)
 
-        # Fault injection & idempotency controls (compact bar)
-        self.faultFrame = QFrame(self)
+        # Collapsible Fault Injection & Idempotency Diagnostics section
+        diagToggleRow = QHBoxLayout()
+        diagToggleRow.setContentsMargins(0, 0, 0, 0)
+        diagToggleRow.setSpacing(8)
+        self.faultToggleButton = PushButton("", self.contentWidget, icon=FIF.CHEVRON_DOWN_MED)
+        self.faultToggleButton.setCheckable(True)
+        self.faultToggleButton.setChecked(self._diagnosticsExpanded)
+        diagToggleRow.addWidget(self.faultToggleButton, 0, Qt.AlignLeft)
+        diagToggleRow.addStretch(1)
+        root.addLayout(diagToggleRow)
+
+        self.faultFrame = QFrame(self.contentWidget)
         self.faultFrame.setObjectName("faultControlsFrame")
-        faultRow = QHBoxLayout(self.faultFrame)
-        faultRow.setContentsMargins(10, 6, 10, 6)
-        faultRow.setSpacing(10)
+        self.faultFrame.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.faultLayout = FlowLayout(self.faultFrame, needAni=False, isTight=False)
+        self.faultLayout.setContentsMargins(10, 8, 10, 8)
+        self.faultLayout.setHorizontalSpacing(12)
+        self.faultLayout.setVerticalSpacing(8)
 
         self.faultTitleLabel = CaptionLabel("", self.faultFrame)
+        self.faultTitleLabel.setMinimumHeight(24)
+        self.faultTitleLabel.setAlignment(Qt.AlignVCenter | Qt.AlignLeft)
         self.faultPartialCheck = CheckBox("", self.faultFrame)
         self.faultSlowCheck = CheckBox("", self.faultFrame)
         self.deliverStaleButton = PushButton("", self.faultFrame, icon=FIF.HISTORY)
         self.deliverStaleButton.setEnabled(False)
-        self.idempotencyLabel = CaptionLabel("", self.faultFrame)
-        self.idempotencyEdit = LineEdit(self.faultFrame)
-        self.idempotencyEdit.setMaximumWidth(180)
 
-        faultRow.addWidget(self.faultTitleLabel)
-        faultRow.addWidget(self.faultPartialCheck)
-        faultRow.addWidget(self.faultSlowCheck)
-        faultRow.addWidget(self.deliverStaleButton)
-        faultRow.addStretch(1)
-        faultRow.addWidget(self.idempotencyLabel)
-        faultRow.addWidget(self.idempotencyEdit)
+        self._idempotencyGroup = QWidget(self.faultFrame)
+        idemLayout = QHBoxLayout(self._idempotencyGroup)
+        idemLayout.setContentsMargins(0, 0, 0, 0)
+        idemLayout.setSpacing(6)
+        self.idempotencyLabel = CaptionLabel("", self._idempotencyGroup)
+        self.idempotencyLabel.setAlignment(Qt.AlignVCenter | Qt.AlignLeft)
+        self.idempotencyEdit = LineEdit(self._idempotencyGroup)
+        self.idempotencyEdit.setMinimumWidth(168)
+        self.idempotencyEdit.setMaximumWidth(220)
+        idemLayout.addWidget(self.idempotencyLabel)
+        idemLayout.addWidget(self.idempotencyEdit)
+
+        self.faultLayout.addWidget(self.faultTitleLabel)
+        self.faultLayout.addWidget(self.faultPartialCheck)
+        self.faultLayout.addWidget(self.faultSlowCheck)
+        self.faultLayout.addWidget(self.deliverStaleButton)
+        self.faultLayout.addWidget(self._idempotencyGroup)
         root.addWidget(self.faultFrame)
 
         # Embedded ProgressInfoBar (persistent, never auto-destroyed unexpectedly)
@@ -408,7 +470,7 @@ class DropImportPipelinePage(QWidget):
             isClosable=False,
             duration=-1,
             position=InfoBarPosition.NONE,
-            parent=self,
+            parent=self.contentWidget,
             minimum=0,
             maximum=100,
             autoCloseOnFinish=False,
@@ -419,15 +481,15 @@ class DropImportPipelinePage(QWidget):
         root.addWidget(self.progressInfoBar)
 
         # Summary & diagnostics line
-        self.summaryLabel = BodyLabel("", self)
+        self.summaryLabel = BodyLabel("", self.contentWidget)
         self.summaryLabel.setWordWrap(True)
-        self.diagnosticsLabel = CaptionLabel("", self)
+        self.diagnosticsLabel = CaptionLabel("", self.contentWidget)
         self.diagnosticsLabel.setWordWrap(True)
         root.addWidget(self.summaryLabel)
         root.addWidget(self.diagnosticsLabel)
 
         # Traceable Result Table wrapped in StateView
-        self.resultTable = TableWidget(self)
+        self.resultTable = TableWidget(self.contentWidget)
         self.resultTable.setColumnCount(7)
         self.resultTable.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.resultTable.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -441,9 +503,12 @@ class DropImportPipelinePage(QWidget):
             header.setSectionResizeMode(col, QHeaderView.ResizeToContents)
         self.resultTable.setMinimumHeight(180)
 
-        self.stateView = StateView(self.resultTable, state=ViewState.EMPTY, parent=self)
+        self.stateView = StateView(self.resultTable, state=ViewState.EMPTY, parent=self.contentWidget)
         self.stateView.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.stateView.setMinimumHeight(196)
         root.addWidget(self.stateView, 1)
+
+        self.scrollArea.setWidget(self.contentWidget)
 
     def _wireSignals(self):
         self.dropWidget.pathsChanged.connect(self._onDropPathsChanged)
@@ -457,6 +522,7 @@ class DropImportPipelinePage(QWidget):
         self.clearButton.clicked.connect(self.clearAll)
         self.localeButton.clicked.connect(self.toggleLocale)
 
+        self.faultToggleButton.clicked.connect(self._onFaultToggleClicked)
         self.faultPartialCheck.toggled.connect(self._onFaultPartialToggled)
         self.faultSlowCheck.toggled.connect(self._onFaultSlowToggled)
         self.deliverStaleButton.clicked.connect(lambda: self.deliverNextDeferredCallback())
@@ -471,30 +537,159 @@ class DropImportPipelinePage(QWidget):
             self.cancelButton,
             self.retryButton,
             self.clearButton,
-            self.resultTable,
+            self.faultToggleButton,
             self.faultPartialCheck,
             self.faultSlowCheck,
             self.deliverStaleButton,
             self.idempotencyEdit,
+            self.resultTable,
             self.localeButton,
         ]
         for a, b in zip(chain, chain[1:]):
-            self.setTabOrder(a, b)
+            self.contentWidget.setTabOrder(a, b)
+
+    def isDiagnosticsExpanded(self) -> bool:
+        """Return whether the fault injection and diagnostics panel is expanded."""
+        return bool(self._diagnosticsExpanded)
+
+    def setDiagnosticsExpanded(self, expanded: bool, *, user_action: bool = True):
+        """Expand or collapse the fault injection and diagnostics controls."""
+        expanded = bool(expanded)
+        if user_action:
+            self._diagnosticsUserToggled = True
+        if not expanded and isValid(self.faultFrame):
+            focus_w = QApplication.focusWidget()
+            if focus_w is not None and self.faultFrame.isAncestorOf(focus_w):
+                self.faultToggleButton.setFocus(Qt.OtherFocusReason)
+        self._diagnosticsExpanded = expanded
+        if isValid(self.faultToggleButton):
+            self.faultToggleButton.blockSignals(True)
+            self.faultToggleButton.setChecked(expanded)
+            self.faultToggleButton.blockSignals(False)
+        if isValid(self.faultFrame):
+            self.faultFrame.setVisible(expanded)
+        self._updateFaultToggleVisual()
+        self._syncFlowContainerHeights()
+
+    def _onFaultToggleClicked(self, checked: bool):
+        self.setDiagnosticsExpanded(checked, user_action=True)
+
+    def _updateFaultToggleVisual(self):
+        if not isValid(self.faultToggleButton):
+            return
+        zh = _is_zh_widget(self)
+        self.faultToggleButton.setIcon(FIF.CHEVRON_DOWN_MED if self._diagnosticsExpanded else FIF.CHEVRON_RIGHT_MED)
+        self.faultToggleButton.setText("故障注入与诊断" if zh else "Diagnostics && Faults")
+        self.faultToggleButton.setAccessibleName("切换故障注入与诊断面板" if zh else "Toggle diagnostics and fault injection panel")
+        self.faultToggleButton.setAccessibleDescription(
+            ("已展开" if zh else "Expanded") if self._diagnosticsExpanded else ("已收起" if zh else "Collapsed")
+        )
+
+    def _syncFlowContainerHeights(self):
+        if self._syncingFlowHeights or not isValid(self) or not hasattr(self, "actionsContainer"):
+            return
+        self._syncingFlowHeights = True
+        try:
+            vp = self.scrollArea.viewport() if isValid(self.scrollArea) else None
+            vp_w = vp.width() if vp is not None and vp.width() > 0 else self.width()
+            m = self._contentLayout.contentsMargins()
+            avail = max(160, vp_w - m.left() - m.right())
+
+            self.actionsLayout.invalidate()
+            ah = self.actionsLayout.heightForWidth(avail)
+            if ah > 0 and (
+                self.actionsContainer.minimumHeight() != ah
+                or self.actionsContainer.maximumHeight() != ah
+            ):
+                self.actionsContainer.setFixedHeight(ah)
+
+            if isValid(self.faultFrame):
+                self.faultLayout.invalidate()
+                fh = self.faultLayout.heightForWidth(avail)
+                if fh > 0 and (
+                    self.faultFrame.minimumHeight() != fh
+                    or self.faultFrame.maximumHeight() != fh
+                ):
+                    self.faultFrame.setFixedHeight(fh)
+
+            self._contentLayout.activate()
+            if isValid(self.contentWidget):
+                self.contentWidget.updateGeometry()
+        finally:
+            self._syncingFlowHeights = False
+
+    def _updateStartButtonText(self):
+        if not isValid(self.startButton):
+            return
+        base = "开始导入" if _is_zh_widget(self) else "Start Import"
+        show_pct = self._phase in (
+            PipelinePhase.IMPORT_RUNNING,
+            PipelinePhase.PARTIAL_FAILURE,
+            PipelinePhase.COMPLETED,
+        ) or (self._phase == PipelinePhase.CANCELLED and self._activeRunTotal > 0)
+        self.startButton.setProgressTextVisible(False)
+        if show_pct and self.startButton.maximum() > self.startButton.minimum():
+            pct = int(round(self.startButton.progress() * 100))
+            new_text = f"{base} {pct}%"
+        else:
+            new_text = base
+        if self.startButton.text() != new_text:
+            self.startButton.setText(new_text)
+            self.startButton.updateGeometry()
+            self._syncFlowContainerHeights()
 
     def _applySurfaceStyle(self):
         if not isValid(self) or not isValid(self.faultFrame):
             return
-        bg = semanticColor(SemanticColor.BG_SURFACE, widget=self)
-        border = semanticColor(SemanticColor.BORDER_DEFAULT, widget=self)
+        hc = is_high_contrast(self)
+        content_spec = surface_spec(self, SurfaceRole.CONTENT, SurfaceState.NORMAL)
+        card_spec = surface_spec(self, SurfaceRole.CARD, SurfaceState.NORMAL)
+
+        page_bg = content_spec.background
+        bg = card_spec.background if hc else semanticColor(SemanticColor.BG_SURFACE, widget=self)
+        border = card_spec.border if hc else semanticColor(SemanticColor.BORDER_DEFAULT, widget=self)
+        border_w = max(2, card_spec.borderWidth) if hc else 1
+        fg_primary = content_spec.foreground
+        fg_secondary = content_spec.foreground if hc else semanticColor(SemanticColor.TEXT_SECONDARY, widget=self)
+
+        self.setAutoFillBackground(True)
+        pal = self.palette()
+        pal.setColor(self.backgroundRole(), page_bg)
+        self.setPalette(pal)
+
         self.faultFrame.setStyleSheet(
             f"#faultControlsFrame {{ background-color: {bg.name()}; "
-            f"border: 1px solid {border.name()}; border-radius: 6px; }}"
+            f"border: {border_w}px solid {border.name()}; border-radius: 6px; }}"
         )
+
+        # Ensure crisp WCAG-compliant label colors across Light, Dark, and High Contrast modes.
+        for lbl in (self.titleLabel, self.summaryLabel):
+            if isValid(lbl):
+                lbl.setStyleSheet(f"color: {fg_primary.name()};")
+        for lbl in (self.subtitleLabel, self.diagnosticsLabel, self.faultTitleLabel, self.idempotencyLabel):
+            if isValid(lbl):
+                lbl.setStyleSheet(f"color: {fg_secondary.name()};")
 
     def _onTokensChanged(self):
         if not self._isAlive or not isValid(self):
             return
         self._applySurfaceStyle()
+        self._renderTable()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if not self._diagnosticsUserToggled:
+            self.setDiagnosticsExpanded(self.width() > 720, user_action=False)
+        self._syncFlowContainerHeights()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if not self._diagnosticsUserToggled:
+            should_expand = self.width() > 720
+            if should_expand != self._diagnosticsExpanded:
+                self.setDiagnosticsExpanded(should_expand, user_action=False)
+                return
+        self._syncFlowContainerHeights()
 
     def _cleanupResources(self):
         if not self._isAlive:
@@ -676,8 +871,8 @@ class DropImportPipelinePage(QWidget):
         self.preflightButton.setLoadingText("预检中..." if zh else "Preflighting...")
         self.preflightButton.setAccessibleName("预检校验" if zh else "Run preflight validation")
 
-        self.startButton.setText("开始导入" if zh else "Start Import")
         self.startButton.setAccessibleName("开始导入" if zh else "Start import")
+        self._updateStartButtonText()
 
         self.cancelButton.setText("取消 (Esc)" if zh else "Cancel (Esc)")
         self.cancelButton.setAccessibleName("取消当前任务" if zh else "Cancel active run")
@@ -688,6 +883,7 @@ class DropImportPipelinePage(QWidget):
         self.clearButton.setText("清空" if zh else "Clear")
         self.clearButton.setAccessibleName("清空文件与结果" if zh else "Clear files and results")
 
+        self._updateFaultToggleVisual()
         self.faultTitleLabel.setText("故障注入：" if zh else "Fault Injection:")
         self.faultPartialCheck.setText("首轮模拟 2 项失败" if zh else "Transient fail 2 items on attempt 1")
         self.faultPartialCheck.setAccessibleName("首轮模拟部分失败开关" if zh else "Toggle transient partial failure")
@@ -748,17 +944,52 @@ class DropImportPipelinePage(QWidget):
         self._updateSummaryLabel()
         self._updateDiagnosticsLabel()
         self._updateActionStates()
+        self._syncFlowContainerHeights()
 
     # ------------------------------------------------------------------
     # Keyboard handling
     # ------------------------------------------------------------------
+    def _returnFocusAfterEscape(self, *, prefer_start: bool):
+        candidates = (
+            [self.startButton, self.dropWidget.browseButton, self.dropWidget]
+            if prefer_start
+            else [self.dropWidget.browseButton, self.startButton, self.dropWidget]
+        )
+        for target in candidates:
+            if isValid(target) and target.isVisible() and target.isEnabled():
+                target.setFocus(Qt.ShortcutFocusReason)
+                return
+
     def keyPressEvent(self, event: QKeyEvent):
         key = event.key()
         mods = event.modifiers()
-        if key == Qt.Key_Escape and self.isRunActive():
-            self.cancelActiveRun()
-            event.accept()
-            return
+        if key == Qt.Key_Escape:
+            if self.isRunActive():
+                self.cancelActiveRun()
+                self._returnFocusAfterEscape(prefer_start=True)
+                event.accept()
+                return
+            focused = QApplication.focusWidget()
+            secondary_controls = (
+                self.resultTable,
+                self.faultToggleButton,
+                self.faultPartialCheck,
+                self.faultSlowCheck,
+                self.deliverStaleButton,
+                self.idempotencyEdit,
+                self.retryButton,
+                self.clearButton,
+                self.preflightButton,
+                self.cancelButton,
+                self.localeButton,
+            )
+            if focused is not None and (
+                focused in secondary_controls
+                or any(isValid(c) and c.isAncestorOf(focused) for c in (self.faultFrame, self.resultTable))
+            ):
+                self._returnFocusAfterEscape(prefer_start=False)
+                event.accept()
+                return
         if key == Qt.Key_R and (mods & Qt.ControlModifier) and not (mods & (Qt.AltModifier | Qt.ShiftModifier)):
             if self.retryFailedOnly():
                 event.accept()
@@ -1376,6 +1607,7 @@ class DropImportPipelinePage(QWidget):
         self.startButton.setRange(0, max(1, self._activeRunTotal))
         self.startButton.resume()
         self.startButton.setValue(0)
+        self._updateStartButtonText()
 
         self.progressInfoBar.setRange(0, max(1, self._activeRunTotal))
         self.progressInfoBar.setValue(0)
@@ -1559,6 +1791,7 @@ class DropImportPipelinePage(QWidget):
 
         self._activeRunProcessed += 1
         self.startButton.setValue(self._activeRunProcessed)
+        self._updateStartButtonText()
         self.progressInfoBar.setValue(self._activeRunProcessed)
         self.progressInfoBar.setContent(f"{self._activeRunProcessed} / {self._activeRunTotal}")
         if self._activeProgressToast is not None and isValid(self._activeProgressToast):
@@ -1838,6 +2071,7 @@ class DropImportPipelinePage(QWidget):
         self.cancelButton.setEnabled(active)
         self.retryButton.setEnabled(not active and has_retryable)
         self.clearButton.setEnabled(has_items or active)
+        self._updateStartButtonText()
 
     def _updateSummaryLabel(self):
         zh = _is_zh_widget(self)

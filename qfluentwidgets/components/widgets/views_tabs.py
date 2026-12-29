@@ -3,14 +3,13 @@
 from typing import Optional, Union
 from uuid import uuid4
 
-from PySide6.QtCore import Property, QEvent, QLocale, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtCore import Property, QEvent, QLocale, QPoint, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import (
-    QBrush,
+    QAction,
     QColor,
     QFont,
     QIcon,
     QKeyEvent,
-    QLinearGradient,
     QPainter,
     QPen,
 )
@@ -19,16 +18,19 @@ from PySide6.QtWidgets import QWidget
 from ...common.color import autoFallbackThemeColor
 from ...common.design_tokens import designMetric
 from ...common.font import getFont
-from ...common.icon import FluentIconBase, drawIcon
+from ...common.icon import FluentIcon, FluentIconBase, drawIcon
 from ...common.material_surface import (
     SurfaceRole,
     control_state_spec,
+    has_user_custom_qss,
+    is_high_contrast,
     paint_focus_ring,
     subscribe_material_surface,
 )
 from ...common.router import qrouter
 from .acrylic_label import _is_qt_valid
-from .tab_view import TabBar, TabCloseButtonDisplayMode, TabItem, TabWidget, checkIndex
+from .menu import RoundMenu
+from .tab_view import TabBar, TabCloseButtonDisplayMode, TabItem, TabToolButton, TabWidget, checkIndex
 
 
 def _is_zh_locale(widget: Optional[QWidget] = None) -> bool:
@@ -113,7 +115,7 @@ def _apply_auto_fixed_size(widget: QWidget, size: int) -> None:
     widget.setProperty("_m20AutoSize", s)
 
 
-def _round_tab_metrics(widget: Optional[QWidget]):
+def _round_tab_metrics(widget: Optional[QWidget], font_metrics=None):
     ctrl_h = int(designMetric("controlHeight", widget=widget, default=32))
     bar_h = int(designMetric("tabBarHeight", widget=widget, default=max(36, ctrl_h + 16)))
     item_h = int(designMetric("tabItemHeight", widget=widget, default=max(28, ctrl_h + 4)))
@@ -126,18 +128,110 @@ def _round_tab_metrics(widget: Optional[QWidget]):
             default=designMetric("inputFontSize", widget=widget, default=13),
         )
     )
+    if font_metrics is not None:
+        needed_item_h = int(font_metrics.height()) + 16
+        if needed_item_h > item_h:
+            item_h = needed_item_h
+            bar_h = max(bar_h, item_h + 8)
     close_sz = max(18, min(28, item_h - 14))
     add_sz = max(24, min(38, bar_h - 18))
     return bar_h, item_h, font_px, close_sz, add_sz
 
 
+class _RoundTabToolButton(TabToolButton):
+    """Tab tool button with clean high-contrast idle appearance and keyboard activation."""
+
+    _hcBorderOnlyOnInteract = False
+
+    def setHcBorderOnlyOnInteract(self, enabled: bool):
+        self._hcBorderOnlyOnInteract = bool(enabled)
+        self.update()
+
+    def keyPressEvent(self, e: QKeyEvent):
+        if self.isEnabled() and e.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.click()
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def _drawIcon(self, icon, painter: QPainter, rect: QRectF, state=QIcon.Off):
+        spec = control_state_spec(
+            self,
+            SurfaceRole.NAV,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=self.hasFocus(),
+            disabled=not self.isEnabled(),
+        )
+        color = spec.foreground if spec.highContrast else ("#eaeaea" if spec.dark else "#484848")
+        if hasattr(icon, "icon"):
+            icon = icon.icon(color=color)
+        drawIcon(icon, painter, rect, state)
+
+    def paintEvent(self, e):
+        painter = QPainter(self)
+        painter.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+
+        enabled = self.isEnabled()
+        hc = is_high_contrast(self) and not has_user_custom_qss(self)
+        has_focus = self.hasFocus()
+        interacting = self.isHover or self.isPressed or has_focus
+
+        spec = control_state_spec(
+            self,
+            SurfaceRole.INPUT if hc else SurfaceRole.NAV,
+            hovered=self.isHover,
+            pressed=self.isPressed,
+            focused=has_focus,
+            selected=self.isChecked(),
+            disabled=not enabled,
+        )
+
+        if self.isHover or self.isPressed:
+            painter.setBrush(spec.background)
+        else:
+            painter.setBrush(Qt.NoBrush)
+
+        draw_hc_border = hc and (interacting or not self._hcBorderOnlyOnInteract)
+        if draw_hc_border:
+            pen_color = spec.focusRing if (has_focus and enabled) else spec.border
+            painter.setPen(QPen(pen_color, spec.borderWidth))
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 5.0, 5.0)
+        elif self.isHover or self.isPressed:
+            painter.setPen(Qt.NoPen)
+            painter.drawRoundedRect(QRectF(self.rect()).adjusted(1.0, 1.0, -1.0, -1.0), 5.0, 5.0)
+
+        if self._icon is not None:
+            painter.save()
+            if not enabled and not hc:
+                painter.setOpacity(0.43)
+            elif self.isPressed and not hc:
+                painter.setOpacity(0.63)
+
+            w, h = self.iconSize().width(), self.iconSize().height()
+            y = (self.height() - h) / 2.0
+            x = (self.width() - w) / 2.0
+            self._drawIcon(self._icon, painter, QRectF(x, y, w, h))
+            painter.restore()
+
+        if has_focus and enabled:
+            paint_focus_ring(painter, self, 5.0)
+
+
 class _RoundTabItem(TabItem):
-    """Pill-styled rounded tab item with theme, disabled, and focus-ring states."""
+    """Pill-styled rounded tab item with theme, disabled, elided-text, and focus-ring states."""
 
     def _postInit(self):
         self._settingAutoFont = False
         self._hasExplicitFont = False
         super()._postInit()
+        # Replace base TabToolButton with HC-clean close button (icon-only when idle)
+        old_close = self.closeButton
+        old_close.hide()
+        old_close.deleteLater()
+        self.closeButton = _RoundTabToolButton(FluentIcon.CLOSE, self)
+        self.closeButton.setHcBorderOnlyOnInteract(True)
+        self.closeButton.clicked.connect(self.closed)
         # Reset after TabItem.__initWidget() calls setFont(self, 12) internally
         self._hasExplicitFont = False
         self.borderRadius = 16
@@ -155,20 +249,70 @@ class _RoundTabItem(TabItem):
         self._applyDensityMetrics()
         self.update()
 
+    def _setAutoFont(self, font: QFont):
+        self._settingAutoFont = True
+        try:
+            self.setFont(font)
+        finally:
+            self._settingAutoFont = False
+
+    def _closeRightMargin(self) -> int:
+        return 4 if (self.width() < 96 and not self._hasIcon()) else 8
+
     def _applyDensityMetrics(self):
-        _bar_h, item_h, font_px, close_sz, _add_sz = _round_tab_metrics(self)
-        _apply_auto_fixed_height(self, item_h)
+        _bar_h, _item_h, font_px, _close_sz, _add_sz = _round_tab_metrics(self)
         if not self._hasExplicitFont:
-            self._settingAutoFont = True
-            try:
-                self.setFont(getFont(font_px))
-            finally:
-                self._settingAutoFont = False
+            bar = self._findTabBar()
+            if bar is not None and getattr(bar, "_hasExplicitFont", False):
+                self._setAutoFont(bar.font())
+            else:
+                self._setAutoFont(getFont(font_px))
+        _bar_h, item_h, _font_px, close_sz, _add_sz = _round_tab_metrics(self, self.fontMetrics())
+        _apply_auto_fixed_height(self, item_h)
         _apply_auto_fixed_size(self.closeButton, close_sz)
         self.closeButton.move(
-            self.width() - 8 - self.closeButton.width(),
+            self.width() - self._closeRightMargin() - self.closeButton.width(),
             int((self.height() - self.closeButton.height()) / 2),
         )
+
+    def _hasIcon(self) -> bool:
+        return not self._icon.isNull() if isinstance(self._icon, QIcon) else bool(self._icon)
+
+    def _textInsets(self, *, forPreferred: bool = False):
+        has_icon = self._hasIcon()
+        compact = (not forPreferred) and (not has_icon) and self.width() < 96
+        left = 34 if has_icon else (10 if compact else 14)
+        close_vis = self.closeButtonDisplayMode == TabCloseButtonDisplayMode.ALWAYS or (
+            self.closeButtonDisplayMode == TabCloseButtonDisplayMode.ON_HOVER
+            and (self.isSelected or self.isHover)
+        )
+        if close_vis:
+            margin = 4 if compact else 8
+            right = self.closeButton.width() + margin + 4
+        else:
+            right = 10 if compact else 14
+        return left, right
+
+    def preferredTabWidth(self) -> int:
+        """Compute ideal readable width for the tab title, clamped to bar min/max bounds."""
+        left, right = self._textInsets(forPreferred=True)
+        text_w = self.fontMetrics().horizontalAdvance(self.text())
+        raw = left + text_w + right + 8
+        bar = self._findTabBar()
+        min_w = bar.tabMinimumWidth() if bar is not None else 72
+        max_w = bar.tabMaximumWidth() if bar is not None else 220
+        return max(min_w, min(max_w, int(raw)))
+
+    def displayedText(self) -> str:
+        """Return the text actually rendered in the current tab width (elided with ellipsis if needed)."""
+        left, right = self._textInsets()
+        max_w = int(max(0, self.width() - left - right))
+        text = self.text()
+        if max_w <= 0:
+            return ""
+        if self.fontMetrics().horizontalAdvance(text) > max_w:
+            return self.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, max_w)
+        return text
 
     def _refreshCloseButtonA11y(self):
         text = self.text().strip()
@@ -179,17 +323,37 @@ class _RoundTabItem(TabItem):
         _set_auto_accessible_name(self.closeButton, label)
         _set_auto_tooltip(self.closeButton, label)
 
+    def setText(self, text: str):
+        super().setText(text)
+        _set_auto_accessible_name(self, text)
+        _set_auto_tooltip(self, text)
+        if hasattr(self, "closeButton"):
+            self._refreshCloseButtonA11y()
+        bar = self._findTabBar()
+        if bar is not None and not getattr(bar, "_inRelayout", False):
+            bar._relayoutTabs()
+
     def setFont(self, font: QFont):
-        if not getattr(self, "_settingAutoFont", False):
+        is_auto = getattr(self, "_settingAutoFont", False)
+        if not is_auto:
             self._hasExplicitFont = True
         super().setFont(font)
+        if not is_auto and hasattr(self, "closeButton"):
+            self._applyDensityMetrics()
+            bar = self._findTabBar()
+            if bar is not None and not getattr(bar, "_inRelayout", False):
+                bar._applyDensityMetrics()
+                bar._relayoutTabs()
 
     def sizeHint(self):
-        return QSize(self.maximumWidth(), self.height())
+        return QSize(self.preferredTabWidth(), self.height())
 
     def changeEvent(self, e: QEvent):
         if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
             self._refreshCloseButtonA11y()
+        elif e.type() == QEvent.Type.FontChange and not getattr(self, "_settingAutoFont", False):
+            if hasattr(self, "closeButton"):
+                self._applyDensityMetrics()
         super().changeEvent(e)
 
     def _effectiveRadius(self) -> float:
@@ -221,7 +385,10 @@ class _RoundTabItem(TabItem):
 
     def resizeEvent(self, e):
         btn = self.closeButton
-        btn.move(self.width() - 8 - btn.width(), int((self.height() - btn.height()) / 2))
+        btn.move(
+            self.width() - self._closeRightMargin() - btn.width(),
+            int((self.height() - btn.height()) / 2),
+        )
 
     def keyPressEvent(self, e: QKeyEvent):
         if not self.isEnabled():
@@ -309,8 +476,8 @@ class _RoundTabItem(TabItem):
             painter.setPen(QPen(border_color, spec.borderWidth if spec.highContrast else 1.0))
             painter.drawRoundedRect(rect, r, r)
 
-            # subtle bottom pill accent bar for active tab clarity
-            if enabled and not spec.highContrast:
+            # bottom pill accent bar for active tab clarity (including High Contrast)
+            if enabled:
                 bar_w = max(16.0, min(28.0, rect.width() * 0.34))
                 bar_rect = QRectF(
                     rect.center().x() - bar_w / 2.0,
@@ -321,7 +488,7 @@ class _RoundTabItem(TabItem):
                 painter.setPen(Qt.NoPen)
                 painter.setBrush(accent)
                 painter.drawRoundedRect(bar_rect, 1.1, 1.1)
-        elif enabled and (self.isPressed or self.isHover):
+        elif enabled and (self.isPressed or self.isHover or self.hasFocus()):
             spec = control_state_spec(
                 self,
                 SurfaceRole.NAV,
@@ -330,20 +497,22 @@ class _RoundTabItem(TabItem):
                 focused=self.hasFocus(),
                 disabled=False,
             )
-            painter.setBrush(spec.background)
-            painter.setPen(QPen(spec.border, spec.borderWidth) if spec.highContrast else Qt.NoPen)
-            painter.drawRoundedRect(rect, r, r)
+            painter.setBrush(spec.background if (self.isPressed or self.isHover) else Qt.NoBrush)
+            if spec.highContrast:
+                pen_color = spec.focusRing if self.hasFocus() else spec.border
+                painter.setPen(QPen(pen_color, spec.borderWidth))
+                painter.drawRoundedRect(rect, r, r)
+            elif self.isPressed or self.isHover:
+                painter.setPen(Qt.NoPen)
+                painter.drawRoundedRect(rect, r, r)
         else:
             spec = control_state_spec(self, SurfaceRole.NAV, disabled=not enabled)
             if not enabled and not spec.highContrast:
                 painter.setOpacity(0.5)
             painter.setBrush(Qt.NoBrush)
-            if spec.highContrast:
-                painter.setPen(QPen(spec.border, spec.borderWidth))
-                painter.drawRoundedRect(rect, r, r)
 
         # draw icon
-        has_icon = not self._icon.isNull() if isinstance(self._icon, QIcon) else bool(self._icon)
+        has_icon = self._hasIcon()
         if has_icon:
             if not enabled and not spec.highContrast:
                 painter.setOpacity(0.45)
@@ -361,24 +530,15 @@ class _RoundTabItem(TabItem):
             paint_focus_ring(painter, self, r)
 
     def _drawRoundText(self, painter: QPainter, has_icon: bool):
-        left = 34 if has_icon else 14
-        right_pad = (self.closeButton.width() + 12) if self.closeButton.isVisible() else 14
-        text_rect = QRectF(left, 0, max(0, self.width() - left - right_pad), self.height())
+        left, right_pad = self._textInsets()
+        text_rect = QRectF(left, 0, max(0.0, self.width() - left - right_pad), self.height())
+        if text_rect.width() <= 0:
+            return
         color = self._effectiveTextColor()
         painter.setFont(self.font())
-        tw = self.fontMetrics().horizontalAdvance(self.text())
-        pen = QPen()
-        if tw > text_rect.width() and text_rect.width() > 0:
-            gradient = QLinearGradient(text_rect.x(), 0, text_rect.x() + tw, 0)
-            gradient.setColorAt(0, color)
-            gradient.setColorAt(max(0.0, (text_rect.width() - 12) / tw), color)
-            gradient.setColorAt(min(1.0, text_rect.width() / tw), Qt.transparent)
-            gradient.setColorAt(1, Qt.transparent)
-            pen.setBrush(QBrush(gradient))
-        else:
-            pen.setColor(color)
-        painter.setPen(pen)
-        painter.drawText(text_rect, Qt.AlignVCenter | Qt.AlignLeft, self.text())
+        painter.setPen(QPen(color))
+        display_text = self.displayedText()
+        painter.drawText(text_rect, Qt.AlignVCenter | Qt.AlignLeft, display_text)
 
 
 class RoundTabBar(TabBar):
@@ -390,6 +550,17 @@ class RoundTabBar(TabBar):
         self._tabRadius = 16
         self._autoCloseOnRequest = False
         self._isTabShadowEnabled = False
+        self._settingAutoFont = False
+        self._hasExplicitFont = False
+        self._inRelayout = False
+        self._overflowMenu: Optional[RoundMenu] = None
+
+        self.overflowButton = _RoundTabToolButton(FluentIcon.MORE, self)
+        self.overflowButton.setHcBorderOnlyOnInteract(False)
+        self.overflowButton.setIconSize(QSize(14, 14))
+        self.overflowButton.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.overflowButton.clicked.connect(self._showOverflowMenu)
+        self.overflowButton.hide()
 
         self.itemLayout.setSpacing(self._tabSpacing)
         self.hBoxLayout.setContentsMargins(0, 0, 4, 0)
@@ -399,21 +570,51 @@ class RoundTabBar(TabBar):
         self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self._applyDensityMetrics()
         self._refreshAccessibleTexts()
+        self._relayoutTabs()
         subscribe_material_surface(self, self._onMaterialOrTokenChanged)
 
     def _onMaterialOrTokenChanged(self):
         self._applyDensityMetrics()
+        self._relayoutTabs()
         self.update()
 
+    def _setAutoFont(self, font: QFont):
+        self._settingAutoFont = True
+        try:
+            self.setFont(font)
+        finally:
+            self._settingAutoFont = False
+
+    def _positionOverflowButton(self):
+        btn = getattr(self, "overflowButton", None)
+        if btn is None or not _is_qt_valid(btn):
+            return
+        x = max(0, self.width() - 4 - btn.width())
+        y = max(0, int((self.height() - btn.height()) / 2))
+        btn.move(x, y)
+        btn.raise_()
+
     def _applyDensityMetrics(self):
-        bar_h, item_h, _font_px, _close_sz, add_sz = _round_tab_metrics(self)
+        _bar_h, _item_h, font_px, _close_sz, _add_sz = _round_tab_metrics(self)
+        if not getattr(self, "_hasExplicitFont", False):
+            self._setAutoFont(getFont(font_px))
+        max_item_h = 0
+        for item in self.items:
+            if isinstance(item, _RoundTabItem):
+                item._applyDensityMetrics()
+                if item.height() > max_item_h:
+                    max_item_h = item.height()
+        bar_h, item_h, _font_px, _close_sz, add_sz = _round_tab_metrics(self, self.fontMetrics())
+        if max_item_h > 0:
+            bar_h = max(bar_h, max_item_h + 8)
+            item_h = max(item_h, max_item_h)
         _apply_auto_fixed_height(self, bar_h)
         v_pad = max(2, (bar_h - item_h) // 2)
         self.itemLayout.setContentsMargins(6, v_pad, 6, v_pad)
         _apply_auto_fixed_size(self.addButton, add_sz)
-        for item in self.items:
-            if isinstance(item, _RoundTabItem):
-                item._applyDensityMetrics()
+        if hasattr(self, "overflowButton"):
+            _apply_auto_fixed_size(self.overflowButton, add_sz)
+            self._positionOverflowButton()
         self.itemLayout.invalidate()
         self.hBoxLayout.invalidate()
 
@@ -424,25 +625,237 @@ class RoundTabBar(TabBar):
                 self, "使用左右方向键、Home/End 切换标签页，Enter/Space 激活，Ctrl+W 关闭当前标签页"
             )
             add_label = "新建标签页"
+            overflow_label = "更多标签页"
         else:
             _set_auto_accessible_name(self, "Round tab bar")
             _set_auto_accessible_description(
                 self, "Use Left/Right, Home/End to navigate tabs, Enter/Space to activate, Ctrl+W to close"
             )
             add_label = "Add tab"
+            overflow_label = "More tabs"
         _set_auto_accessible_name(self.addButton, add_label)
         _set_auto_tooltip(self.addButton, add_label)
+        if hasattr(self, "overflowButton"):
+            _set_auto_accessible_name(self.overflowButton, overflow_label)
+            _set_auto_tooltip(self.overflowButton, overflow_label)
         for item in self.items:
             if isinstance(item, _RoundTabItem):
                 item._refreshCloseButtonA11y()
 
+    def _showOverflowMenu(self):
+        if self._overflowMenu is not None and _is_qt_valid(self._overflowMenu):
+            self._overflowMenu.close()
+            self._overflowMenu.deleteLater()
+            self._overflowMenu = None
+
+        visible_items = [(i, it) for i, it in enumerate(self.items) if not it.isHidden()]
+        if not visible_items:
+            return
+
+        menu = RoundMenu(parent=self)
+        for idx, item in visible_items:
+            is_active = idx == self._currentIndex
+            icon = FluentIcon.ACCEPT.icon() if is_active else QIcon()
+            act = QAction(icon, item.text(), menu)
+            act.setCheckable(True)
+            act.setChecked(is_active)
+            act.setEnabled(item.isEnabled())
+            act.triggered.connect(lambda _checked=False, _i=idx: self._selectFromOverflow(_i))
+            menu.addAction(act)
+
+        self._overflowMenu = menu
+        menu.view.adjustSize()
+        menu.adjustSize()
+        btn_right = self.overflowButton.mapToGlobal(QPoint(self.overflowButton.width(), 0)).x()
+        btn_bottom = self.overflowButton.mapToGlobal(QPoint(0, self.overflowButton.height())).y()
+        pos = QPoint(max(0, btn_right - menu.width()), btn_bottom + 2)
+        menu.exec(pos, ani=False)
+
+    def _selectFromOverflow(self, index: int):
+        if 0 <= index < len(self.items):
+            item = self.items[index]
+            if item.isEnabled() and not item.isHidden():
+                self._activateItem(item)
+                item.setFocus(Qt.OtherFocusReason)
+                self.ensureWidgetVisible(item, 6, 0)
+
+    def _relayoutTabs(self):
+        if getattr(self, "_inRelayout", False) or not hasattr(self, "overflowButton"):
+            return
+        self._inRelayout = True
+        try:
+            visible_items = [it for it in self.items if not it.isHidden()]
+            if not visible_items:
+                self.overflowButton.hide()
+                self.setViewportMargins(0, 0, 0, 0)
+                if self.view.minimumWidth() != 0:
+                    self.view.setMinimumWidth(0)
+                return
+
+            bar_w = self.width()
+            min_w = self.tabMinimumWidth()
+            max_w = self.tabMaximumWidth()
+            spacing = self._tabSpacing
+            n = len(visible_items)
+            total_gaps = max(0, (n - 1) * spacing)
+            m_item = self.itemLayout.contentsMargins()
+            m_hbox = self.hBoxLayout.contentsMargins()
+            base_chrome = m_item.left() + m_item.right() + m_hbox.left() + m_hbox.right()
+            add_w = (self.addButton.width() + 3) if not self.addButton.isHidden() else 0
+
+            preferred = [
+                it.preferredTabWidth() if isinstance(it, _RoundTabItem) else max(min_w, min(max_w, it.sizeHint().width()))
+                for it in visible_items
+            ]
+            total_pref = sum(preferred) + total_gaps
+
+            active_item = self.items[self._currentIndex] if 0 <= self._currentIndex < len(self.items) else None
+            active_pos = visible_items.index(active_item) if active_item in visible_items else -1
+
+            avail_no_ov = max(0, bar_w - base_chrome - add_w)
+            is_overflow = bar_w > 0 and total_pref > avail_no_ov
+
+            if not is_overflow:
+                self.overflowButton.hide()
+                self.setViewportMargins(0, 0, 0, 0)
+                widths = list(preferred)
+            else:
+                self.overflowButton.show()
+                self._positionOverflowButton()
+                ov_reserve = self.overflowButton.width() + 8
+                self.setViewportMargins(0, 0, ov_reserve, 0)
+                vp_w = max(0, bar_w - ov_reserve)
+                avail_with_ov = max(0, vp_w - base_chrome)
+
+                if self.isScrollable():
+                    widths = list(preferred)
+                else:
+                    widths = [min(p, min_w) for p in preferred]
+                    if active_pos >= 0:
+                        active_pref = preferred[active_pos]
+                        active_cap = max(min(min_w, avail_with_ov), min(max_w, avail_with_ov))
+                        active_w = min(active_pref, active_cap)
+                        widths[active_pos] = active_w
+                        remaining = avail_with_ov - total_gaps - active_w
+                        inactive_indices = [i for i in range(n) if i != active_pos]
+                        extra = remaining - sum(widths[i] for i in inactive_indices)
+                        if extra > 0 and inactive_indices:
+                            # Distribute spare viewport width fairly to inactive tabs up to preferred width
+                            growable = [i for i in inactive_indices if widths[i] < preferred[i]]
+                            while extra > 0 and growable:
+                                share = max(1, extra // len(growable))
+                                next_growable = []
+                                progressed = False
+                                for i in growable:
+                                    if extra <= 0:
+                                        break
+                                    need = preferred[i] - widths[i]
+                                    add = min(need, share, extra)
+                                    if add > 0:
+                                        widths[i] += add
+                                        extra -= add
+                                        progressed = True
+                                    if widths[i] < preferred[i]:
+                                        next_growable.append(i)
+                                if not progressed:
+                                    break
+                                growable = next_growable
+                    else:
+                        extra = (avail_with_ov - total_gaps) - sum(widths)
+                        if extra > 0:
+                            growable = [i for i in range(n) if widths[i] < preferred[i]]
+                            while extra > 0 and growable:
+                                share = max(1, extra // len(growable))
+                                next_growable = []
+                                progressed = False
+                                for i in growable:
+                                    if extra <= 0:
+                                        break
+                                    need = preferred[i] - widths[i]
+                                    add = min(need, share, extra)
+                                    if add > 0:
+                                        widths[i] += add
+                                        extra -= add
+                                        progressed = True
+                                    if widths[i] < preferred[i]:
+                                        next_growable.append(i)
+                                if not progressed:
+                                    break
+                                growable = next_growable
+
+            for item, w in zip(visible_items, widths):
+                w = max(1, int(w))
+                if item.minimumWidth() != w or item.maximumWidth() != w:
+                    item.setMinimumWidth(w)
+                    item.setMaximumWidth(w)
+
+            content_w = sum(max(1, int(w)) for w in widths) + total_gaps + base_chrome + add_w
+            vp_w_cur = self.viewport().width() if self.viewport() is not None else bar_w
+            target_view_w = max(vp_w_cur, content_w) if is_overflow else 0
+            if self.view.minimumWidth() != target_view_w:
+                self.view.setMinimumWidth(target_view_w)
+            if is_overflow and self.view.width() < content_w:
+                self.view.resize(content_w, max(self.view.height(), self.height()))
+
+            self.itemLayout.invalidate()
+            self.hBoxLayout.invalidate()
+            self.itemLayout.activate()
+            self.hBoxLayout.activate()
+
+            if active_item is not None and not active_item.isHidden() and is_overflow:
+                self.ensureWidgetVisible(active_item, 6, 0)
+        finally:
+            self._inRelayout = False
+
     def minimumSizeHint(self) -> QSize:
         return QSize(min(120, max(self.minimumWidth(), 80)), self.height())
+
+    def setFont(self, font: QFont):
+        is_auto = getattr(self, "_settingAutoFont", False)
+        if not is_auto:
+            self._hasExplicitFont = True
+        super().setFont(font)
+        if not is_auto and hasattr(self, "items") and not getattr(self, "_inRelayout", False):
+            self._applyDensityMetrics()
+            self._relayoutTabs()
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self._positionOverflowButton()
+        self._relayoutTabs()
 
     def changeEvent(self, e: QEvent):
         if e.type() in (QEvent.Type.LanguageChange, QEvent.Type.LocaleChange):
             self._refreshAccessibleTexts()
+        elif e.type() == QEvent.Type.FontChange and not getattr(self, "_settingAutoFont", False):
+            if hasattr(self, "items") and not getattr(self, "_inRelayout", False):
+                self._applyDensityMetrics()
+                self._relayoutTabs()
         super().changeEvent(e)
+
+    def setAddButtonVisible(self, isVisible: bool):
+        super().setAddButtonVisible(isVisible)
+        self._relayoutTabs()
+
+    def setCloseButtonDisplayMode(self, mode: TabCloseButtonDisplayMode):
+        super().setCloseButtonDisplayMode(mode)
+        self._relayoutTabs()
+
+    def setScrollable(self, scrollable: bool):
+        super().setScrollable(scrollable)
+        self._relayoutTabs()
+
+    def setTabMinimumWidth(self, width: int):
+        super().setTabMinimumWidth(width)
+        self._relayoutTabs()
+
+    def setTabMaximumWidth(self, width: int):
+        super().setTabMaximumWidth(width)
+        self._relayoutTabs()
+
+    def setTabIcon(self, index: int, icon: Union[QIcon, FluentIconBase, str]):
+        super().setTabIcon(index, icon)
+        self._relayoutTabs()
 
     def keyPressEvent(self, e: QKeyEvent):
         if not self.isEnabled():
@@ -495,6 +908,7 @@ class RoundTabBar(TabBar):
         """Set horizontal gap between tab items."""
         self._tabSpacing = max(0, int(spacing))
         self.itemLayout.setSpacing(self._tabSpacing)
+        self._relayoutTabs()
         self.update()
 
     def insertTab(
@@ -533,13 +947,14 @@ class RoundTabBar(TabBar):
         item = _RoundTabItem(text, self.view, icon)
         item.setRouteKey(routeKey)
         _set_auto_accessible_name(item, text)
+        _set_auto_tooltip(item, text)
         item._refreshCloseButtonA11y()
         if self._tabRadius != 16:
             item.setBorderRadius(self._tabRadius)
 
-        w = self.tabMaximumWidth() if self.isScrollable() else self.tabMinimumWidth()
+        w = item.preferredTabWidth()
         item.setMinimumWidth(w)
-        item.setMaximumWidth(self.tabMaximumWidth())
+        item.setMaximumWidth(w)
         item.setShadowEnabled(self.isTabShadowEnabled())
         item.setCloseButtonDisplayMode(self.closeButtonDisplayMode)
         if self.lightSelectedBackgroundColor != QColor(249, 249, 249) or self.darkSelectedBackgroundColor != QColor(40, 40, 40):
@@ -553,7 +968,7 @@ class RoundTabBar(TabBar):
         if onClick:
             item.pressed.connect(onClick)
 
-        self.itemLayout.insertWidget(index, item, 1)
+        self.itemLayout.insertWidget(index, item, 0)
         self.items.insert(index, item)
         self.itemMap[routeKey] = item
 
@@ -562,6 +977,8 @@ class RoundTabBar(TabBar):
             self.setCurrentIndex(0)
             self.currentChanged.emit(0)
 
+        self._applyDensityMetrics()
+        self._relayoutTabs()
         self.update()
         return item
 
@@ -612,6 +1029,7 @@ class RoundTabBar(TabBar):
             for item in self.items:
                 item.setSelected(False)
             self._currentIndex = -1
+            self._relayoutTabs()
             self.update()
             return
 
@@ -625,6 +1043,7 @@ class RoundTabBar(TabBar):
             item.setSelected(i == index)
 
         self._currentIndex = index
+        self._relayoutTabs()
         self.update()
 
     def removeTab(self, index: int):
@@ -656,6 +1075,7 @@ class RoundTabBar(TabBar):
                 it.setSelected(i == new_index)
             self.currentChanged.emit(new_index)
 
+        self._relayoutTabs()
         self.update()
 
     @checkIndex(False)
@@ -679,15 +1099,18 @@ class RoundTabBar(TabBar):
             )
             self.setCurrentIndex(next_idx)
             self.currentChanged.emit(next_idx)
+        self._relayoutTabs()
 
     @checkIndex()
     def setTabText(self, index: int, text: str):
-        """Set tab text and keep accessible name synchronized."""
+        """Set tab text and keep accessible name and tooltip synchronized."""
         item = self.tabItem(index)
         item.setText(text)
         _set_auto_accessible_name(item, text)
+        _set_auto_tooltip(item, text)
         if isinstance(item, _RoundTabItem):
             item._refreshCloseButtonA11y()
+        self._relayoutTabs()
 
     def clear(self):
         """Remove all tabs and emit currentChanged(-1) once if non-empty."""
@@ -702,6 +1125,7 @@ class RoundTabBar(TabBar):
             item.hide()
             item.deleteLater()
         self._currentIndex = -1
+        self._relayoutTabs()
         self.currentChanged.emit(-1)
         self.update()
 
