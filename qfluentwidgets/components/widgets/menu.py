@@ -288,6 +288,9 @@ class RoundMenu(QMenu):
         self._subMenus = []
         self._batchDepth = 0
         self._layoutCache = None
+        self._batchEmptyIcon = None
+        self._batchIsShortcutDelegate = None
+        self._batchNeedsFullRefresh = False
         self._lastHasIcon = False
         self._lastMaxShortcutWidth = 0
 
@@ -558,11 +561,23 @@ class RoundMenu(QMenu):
             for i in self._actions + self._subMenus
         )
 
+    def _hasSubMenuIcon(self) -> bool:
+        return any(
+            _isQtObjectValid(sm) and not sm.icon().isNull()
+            for sm in self._subMenus
+        )
+
     def _adjustItemText(self, item: QListWidgetItem, action: QAction):
         """ adjust the text of item """
         if self._layoutCache is not None:
             hasIcon, sw, fm = self._layoutCache
-            raw_sw = sw + 22 if (sw and isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate)) else 0
+            if sw:
+                is_sc = self._batchIsShortcutDelegate
+                if is_sc is None:
+                    is_sc = isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate)
+                raw_sw = sw + 22 if is_sc else 0
+            else:
+                raw_sw = 0
         else:
             hasIcon = self._hasItemIcon()
             if isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate):
@@ -611,9 +626,14 @@ class RoundMenu(QMenu):
 
         icon = w.icon()
         if icon.isNull():
+            if self._layoutCache is not None and self._batchEmptyIcon is not None:
+                return self._batchEmptyIcon
             pixmap = QPixmap(self.view.iconSize())
             pixmap.fill(Qt.transparent)
-            return QIcon(pixmap)
+            empty = QIcon(pixmap)
+            if self._layoutCache is not None:
+                self._batchEmptyIcon = empty
+            return empty
 
         return QIcon(FluentIconEngine(icon))
 
@@ -633,19 +653,29 @@ class RoundMenu(QMenu):
         )
         return (hasIcon, maxSw, self.view.fontMetrics())
 
+    def _refreshActionItems(self, actions):
+        for act in actions:
+            if not _isQtObjectValid(act):
+                continue
+            item = self._itemForAction(act)
+            if item is not None and not self.view.itemWidget(item):
+                item.setIcon(self._createItemIcon(act))
+                self._adjustItemText(item, act)
+
     def _refreshAllItemsLayout(self):
         cache = self._computeLayoutCache()
+        prev_cache = self._layoutCache
+        prev_empty_icon = self._batchEmptyIcon
+        prev_is_sc = self._batchIsShortcutDelegate
         self._layoutCache = cache
+        self._batchEmptyIcon = None
+        self._batchIsShortcutDelegate = isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate)
         try:
-            for act in list(self._actions):
-                if not _isQtObjectValid(act):
-                    continue
-                item = self._itemForAction(act)
-                if item is not None and not self.view.itemWidget(item):
-                    item.setIcon(self._createItemIcon(act))
-                    self._adjustItemText(item, act)
+            self._refreshActionItems(list(self._actions))
         finally:
-            self._layoutCache = None
+            self._layoutCache = prev_cache
+            self._batchEmptyIcon = prev_empty_icon
+            self._batchIsShortcutDelegate = prev_is_sc
         self._lastHasIcon = cache[0]
         self._lastMaxShortcutWidth = cache[1]
         self.view._requestAdjustSize()
@@ -732,35 +762,139 @@ class RoundMenu(QMenu):
             self.view.adjustSize()
         self.adjustSize()
 
-    def addActions(self, actions: List[Union[QAction, Action]]):
-        """ add actions to menu """
+    def _batchAddOrInsert(self, actions: List[Union[QAction, Action]], before=None):
+        is_insert = before is not None
+        if is_insert and (not self._hasAction(before) or not self._itemForAction(before)):
+            return
+
+        actions_list = list(actions)
+        if not actions_list:
+            return
+
+        is_outermost = self._batchDepth == 0
+        prev_cache = self._layoutCache
+        prev_empty_icon = self._batchEmptyIcon
+        prev_is_sc = self._batchIsShortcutDelegate
+        prev_has_icon = self._lastHasIcon
+        prev_max_sw = self._lastMaxShortcutWidth
+        prev_actions = list(self._actions) if (is_outermost and self._actions) else None
+        initial_count = len(self._actionItems)
+
+        new_has_icon = (
+            prev_has_icon
+            or (prev_cache[0] if prev_cache is not None else False)
+            or self._hasSubMenuIcon()
+        )
+        new_max_sw = max(prev_max_sw, prev_cache[1] if prev_cache is not None else 0)
+        seen_ids = set(self._actionItems.keys())
+        shortcut_fm = None
+        for act in actions_list:
+            if not _isQtObjectValid(act):
+                continue
+            act_id = id(act)
+            if act_id in seen_ids:
+                continue
+            seen_ids.add(act_id)
+            if not new_has_icon and not act.icon().isNull():
+                new_has_icon = True
+            if act.isVisible() and not act.shortcut().isEmpty():
+                if shortcut_fm is None:
+                    shortcut_fm = QFontMetrics(getFont(12))
+                sc_w = shortcut_fm.horizontalAdvance(
+                    act.shortcut().toString(QKeySequence.NativeText)
+                )
+                if sc_w > new_max_sw:
+                    new_max_sw = sc_w
+
+        view_valid = _isQtObjectValid(self.view)
+        fm = self.view.fontMetrics() if view_valid else None
+        is_sc = (
+            isinstance(self.view.itemDelegate(), ShortcutMenuItemDelegate)
+            if view_valid
+            else False
+        )
+
         self._batchDepth += 1
+        self._layoutCache = (new_has_icon, new_max_sw, fm) if fm is not None else None
+        self._batchEmptyIcon = None
+        self._batchIsShortcutDelegate = is_sc
+        completed = False
+        should_adjust = False
         try:
             with self.view._batchUpdates(adjustOnExit=False):
-                for action in actions:
-                    self.addAction(action)
+                try:
+                    if is_insert:
+                        for action in actions_list:
+                            self.insertAction(before, action)
+                    else:
+                        for action in actions_list:
+                            self.addAction(action)
+                    completed = True
+                finally:
+                    if not _isQtObjectValid(self.view):
+                        pass
+                    elif not completed:
+                        if is_outermost:
+                            actual_cache = self._computeLayoutCache()
+                            if actual_cache[0] != new_has_icon or actual_cache[1] != new_max_sw:
+                                self._refreshAllItemsLayout()
+                            else:
+                                self._lastHasIcon = actual_cache[0]
+                                self._lastMaxShortcutWidth = actual_cache[1]
+                                if len(self._actionItems) != initial_count:
+                                    self.view._requestAdjustSize()
+                        else:
+                            self._batchNeedsFullRefresh = True
+                    else:
+                        added_any = len(self._actionItems) != initial_count
+                        if is_outermost:
+                            if self._batchNeedsFullRefresh:
+                                self._batchNeedsFullRefresh = False
+                                self._refreshAllItemsLayout()
+                                should_adjust = True
+                            else:
+                                metrics_changed = (
+                                    new_has_icon != prev_has_icon
+                                    or new_max_sw != prev_max_sw
+                                )
+                                self._lastHasIcon = new_has_icon
+                                self._lastMaxShortcutWidth = new_max_sw
+                                if added_any and prev_actions and metrics_changed:
+                                    self._layoutCache = (new_has_icon, new_max_sw, fm)
+                                    self._batchIsShortcutDelegate = is_sc
+                                    self._refreshActionItems(prev_actions)
+                                if added_any:
+                                    should_adjust = True
+                                    self.view._requestAdjustSize()
+                        elif prev_cache is not None and (
+                            new_has_icon != prev_cache[0] or new_max_sw != prev_cache[1]
+                        ):
+                            self._batchNeedsFullRefresh = True
         finally:
             self._batchDepth -= 1
+            self._layoutCache = prev_cache
+            self._batchEmptyIcon = prev_empty_icon
+            self._batchIsShortcutDelegate = prev_is_sc
+            if self._batchDepth == 0:
+                self._batchNeedsFullRefresh = False
 
-        if self._batchDepth == 0 and _isQtObjectValid(self.view):
-            self._refreshAllItemsLayout()
-            if not self.view._isAdjustSuppressed():
-                self.adjustSize()
+        if (
+            completed
+            and is_outermost
+            and should_adjust
+            and _isQtObjectValid(self.view)
+            and not self.view._isAdjustSuppressed()
+        ):
+            self.view.adjustSize()
+            self.adjustSize()
+
+    def addActions(self, actions: List[Union[QAction, Action]]):
+        """ add actions to menu """
+        self._batchAddOrInsert(actions)
 
     def insertActions(self, before: Union[QAction, Action], actions: List[Union[QAction, Action]]):
         """ inserts the actions actions to menu, before the action before """
-        self._batchDepth += 1
-        try:
-            with self.view._batchUpdates(adjustOnExit=False):
-                for action in actions:
-                    self.insertAction(before, action)
-        finally:
-            self._batchDepth -= 1
-
-        if self._batchDepth == 0 and _isQtObjectValid(self.view):
-            self._refreshAllItemsLayout()
-            if not self.view._isAdjustSuppressed():
-                self.adjustSize()
+        self._batchAddOrInsert(actions, before=before)
 
     def removeAction(self, action: Union[QAction, Action]):
         """ remove action from menu """

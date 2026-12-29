@@ -449,18 +449,22 @@ class ComboBoxBase:
         def _on_view_item_clicked(list_item):
             _activate_list_item(list_item, restore_focus=False)
 
+        actions = []
         for item in self.items:
             action = QAction(item.icon, item.text)
             action.setEnabled(item.isEnabled)
-            menu.addAction(action)
-            action_bindings[id(action)] = (weakref.ref(action), weakref.ref(item))
+            act_ref = weakref.ref(action)
+            action_bindings[id(action)] = (act_ref, weakref.ref(item))
 
-            def _make_triggered_slot(act_ref):
+            def _make_triggered_slot(ref):
                 def _on_triggered():
-                    _activate_action(act_ref(), restore_focus=False)
+                    _activate_action(ref(), restore_focus=False)
                 return _on_triggered
 
-            action.triggered[()].connect(_make_triggered_slot(weakref.ref(action)))
+            action.triggered[()].connect(_make_triggered_slot(act_ref))
+            actions.append(action)
+
+        menu.addActions(actions)
 
         try:
             menu.view.itemClicked.disconnect(menu._onItemClicked)

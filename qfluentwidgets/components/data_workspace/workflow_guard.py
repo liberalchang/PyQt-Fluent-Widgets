@@ -12,6 +12,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 import threading
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
+import weakref
 
 from PySide6.QtCore import QObject, Signal
 
@@ -78,6 +79,29 @@ class RequestEpochGuard:
                 self._cancelled += 1
                 return 1
             return 0
+
+    def release(self, token: Optional[RequestToken]) -> bool:
+        """Non-destructively release ``token``'s scope iff it is still current.
+
+        Unlike ``cancel()``, this represents normal completion or ownership
+        reclamation and does not increment the ``cancelled`` counter. Returns
+        False without mutating state if ``token`` is invalid, stale, or has
+        already been superseded or released.
+        """
+        with self._lock:
+            if isinstance(token, RequestToken) and self._activeEpochs.get(token.scope) == token.epoch:
+                del self._activeEpochs[token.scope]
+                return True
+            return False
+
+    def _cancel_if_current(self, token: Optional[RequestToken]) -> bool:
+        """Atomically cancel ``token``'s scope iff ``token`` is still current."""
+        with self._lock:
+            if isinstance(token, RequestToken) and self._activeEpochs.get(token.scope) == token.epoch:
+                del self._activeEpochs[token.scope]
+                self._cancelled += 1
+                return True
+            return False
 
     def isCurrent(self, token: Optional[RequestToken]) -> bool:
         """Return True iff ``token`` matches the active epoch for its scope."""
@@ -245,6 +269,8 @@ class AsyncPagedWindowCache(QObject):
         self._scopePrefix = f"paged_cache:{id(self)}"
         self._pages: "OrderedDict[int, List[Mapping[str, Any]]]" = OrderedDict()
         self._inFlight: Dict[int, RequestToken] = {}
+        self._ownedScopes: Dict[str, RequestToken] = {}
+        self._disposed = False
 
         self._hits = 0
         self._misses = 0
@@ -252,6 +278,28 @@ class AsyncPagedWindowCache(QObject):
         self._evictions = 0
         self._staleDropped = 0
         self._failed = 0
+
+        weak_guard = weakref.ref(self._guard)
+        lock = self._lock
+        in_flight = self._inFlight
+        owned_scopes = self._ownedScopes
+        pages = self._pages
+
+        def _on_destroyed() -> None:
+            guard_obj = weak_guard()
+            with lock:
+                if guard_obj is not None:
+                    for tok in in_flight.values():
+                        guard_obj._cancel_if_current(tok)
+                    for tok in owned_scopes.values():
+                        guard_obj.release(tok)
+                in_flight.clear()
+                owned_scopes.clear()
+                pages.clear()
+
+        self._destroyed_handler = _on_destroyed
+        self._destroyed_connected = True
+        self.destroyed[()].connect(_on_destroyed)
 
     def _scope_for_page(self, pageIndex: int) -> str:
         return f"{self._scopePrefix}:page:{pageIndex}"
@@ -313,22 +361,64 @@ class AsyncPagedWindowCache(QObject):
         with self._lock:
             return int(pageIndex) in self._inFlight
 
+    def _track_token_locked(self, pageIndex: int, token: RequestToken) -> None:
+        self._inFlight[pageIndex] = token
+        self._ownedScopes[token.scope] = token
+
+    def _release_owned_locked(self, token: RequestToken) -> None:
+        self._guard.release(token)
+        if self._ownedScopes.get(token.scope) == token:
+            del self._ownedScopes[token.scope]
+
+    def _cancel_owned_locked(self, token: RequestToken) -> int:
+        cancelled = 1 if self._guard._cancel_if_current(token) else 0
+        if self._ownedScopes.get(token.scope) == token:
+            del self._ownedScopes[token.scope]
+        return cancelled
+
     def setTotalCount(self, totalCount: int, *, clearCache: bool = True) -> None:
-        """Update dataset size; cancels in-flight fetches and clears cache by default."""
+        """Update dataset size; cancels in-flight fetches and clears cache by default.
+
+        When ``clearCache=False``, out-of-range in-flight fetches are cancelled
+        and released, out-of-range resident pages are evicted, and a resident
+        new last page is clipped to the updated boundary.
+        """
         new_total = max(0, int(totalCount))
         with self._lock:
             self._totalCount = new_total
             if clearCache:
                 self._cancel_all_locked()
                 self._pages.clear()
+            else:
+                invalid_in_flight = [
+                    idx for idx in self._inFlight if not self._is_valid_page(idx)
+                ]
+                for idx in invalid_in_flight:
+                    token = self._inFlight.pop(idx)
+                    self._cancel_owned_locked(token)
+
+                invalid_pages = [
+                    idx for idx in self._pages if not self._is_valid_page(idx)
+                ]
+                for idx in invalid_pages:
+                    del self._pages[idx]
+
+                if new_total > 0:
+                    last_page = (new_total - 1) // self._pageSize
+                    _, last_limit = self._page_bounds(last_page)
+                    if last_page in self._pages and len(self._pages[last_page]) > last_limit:
+                        self._pages[last_page] = self._pages[last_page][:last_limit]
         if clearCache:
             self.cacheCleared.emit()
 
     def _cancel_all_locked(self) -> int:
         count = 0
         for token in self._inFlight.values():
-            count += self._guard.cancel(token.scope)
+            count += self._cancel_owned_locked(token)
         self._inFlight.clear()
+        for token in list(self._ownedScopes.values()):
+            self._guard.release(token)
+        self._ownedScopes.clear()
         return count
 
     def cancelPage(self, pageIndex: int) -> bool:
@@ -338,7 +428,7 @@ class AsyncPagedWindowCache(QObject):
             token = self._inFlight.pop(idx, None)
             if token is None:
                 return False
-            self._guard.cancel(token.scope)
+            self._cancel_owned_locked(token)
             return True
 
     def cancelAll(self) -> int:
@@ -352,6 +442,23 @@ class AsyncPagedWindowCache(QObject):
             self._cancel_all_locked()
             self._pages.clear()
         self.cacheCleared.emit()
+
+    def dispose(self) -> None:
+        """Cancel and release all scopes owned by this cache and evict resident pages.
+
+        Safe to call repeatedly or after Qt signal disconnection / teardown.
+        """
+        with self._lock:
+            self._disposed = True
+            self._cancel_all_locked()
+            self._pages.clear()
+            should_disconnect = self._destroyed_connected
+            self._destroyed_connected = False
+        if should_disconnect:
+            try:
+                self.destroyed[()].disconnect(self._destroyed_handler)
+            except (RuntimeError, TypeError):
+                pass
 
     def peekPage(self, pageIndex: int) -> Optional[List[Mapping[str, Any]]]:
         """Non-blocking cache lookup for a page; promotes LRU position on hit."""
@@ -390,10 +497,10 @@ class AsyncPagedWindowCache(QObject):
         """
         idx = int(pageIndex)
         with self._lock:
-            if not self._is_valid_page(idx):
+            if self._disposed or not self._is_valid_page(idx):
                 return None
             token = self._guard.begin(self._scope_for_page(idx))
-            self._inFlight[idx] = token
+            self._track_token_locked(idx, token)
             return token
 
     def completePageFetch(
@@ -419,14 +526,17 @@ class AsyncPagedWindowCache(QObject):
                 dropped = True
             elif not self._guard.accept(token):
                 self._inFlight.pop(idx, None)
+                self._release_owned_locked(token)
                 self._staleDropped += 1
                 dropped = True
             elif not self._is_valid_page(idx):
                 self._inFlight.pop(idx, None)
+                self._release_owned_locked(token)
                 self._staleDropped += 1
                 dropped = True
             else:
                 self._inFlight.pop(idx, None)
+                self._release_owned_locked(token)
                 _offset, limit = self._page_bounds(idx)
                 bounded = list(items)[:limit]
                 self._pages[idx] = bounded
@@ -457,10 +567,12 @@ class AsyncPagedWindowCache(QObject):
                 dropped = True
             elif not self._guard.accept(token):
                 self._inFlight.pop(idx, None)
+                self._release_owned_locked(token)
                 self._staleDropped += 1
                 dropped = True
             else:
                 self._inFlight.pop(idx, None)
+                self._release_owned_locked(token)
                 self._failed += 1
 
         if dropped:
@@ -486,7 +598,7 @@ class AsyncPagedWindowCache(QObject):
         """
         idx = int(pageIndex)
         with self._lock:
-            if not self._is_valid_page(idx):
+            if self._disposed or not self._is_valid_page(idx):
                 return None
             if not force and idx in self._pages:
                 self._pages.move_to_end(idx)
@@ -496,7 +608,7 @@ class AsyncPagedWindowCache(QObject):
                 return self._inFlight[idx]
             offset, limit = self._page_bounds(idx)
             token = self._guard.begin(self._scope_for_page(idx))
-            self._inFlight[idx] = token
+            self._track_token_locked(idx, token)
             self._misses += 1
 
         def _on_done(items: Sequence[Mapping[str, Any]]) -> None:

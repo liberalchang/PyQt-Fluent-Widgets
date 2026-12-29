@@ -606,6 +606,7 @@ class ModelComboBoxBase:
         menu_ref = weakref.ref(menu)
         model = self.model()
 
+        actions = []
         for i in range(self.count()):
             pidx = QPersistentModelIndex(model.index(i, 0))
             action = QAction(self.itemIcon(i), self.itemText(i), menu)
@@ -624,7 +625,9 @@ class ModelComboBoxBase:
                     combo._onItemClicked(row)
 
             action.triggered.connect(_on_triggered)
-            menu.addAction(action)
+            actions.append(action)
+
+        menu.addActions(actions)
 
         if menu.view.width() < self.width():
             menu.view.setMinimumWidth(self.width())
