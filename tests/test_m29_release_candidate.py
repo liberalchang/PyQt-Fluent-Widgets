@@ -10,6 +10,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -252,6 +254,276 @@ class TestM29MatrixHonestyAndSanitization(unittest.TestCase):
         self.assertNotIn("/home/", serialized)
         self.assertNotIn(str(Path.home()), serialized)
         self.assertNotIn(Path.home().as_posix(), serialized)
+
+
+def _git(repo: Path, *args: str) -> str:
+    proc = subprocess.run(
+        ["git", *args],
+        cwd=str(repo),
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    return proc.stdout.strip()
+
+
+def _write_text_lf(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
+def _init_release_temp_repo(
+    root: Path,
+    readme_text: str = "See [target](docs/target.md).\n",
+) -> str:
+    root.mkdir(parents=True, exist_ok=True)
+    _git(root, "init")
+    _git(root, "config", "user.email", "test@example.com")
+    _git(root, "config", "user.name", "Test User")
+    (root / "qfluentwidgets").mkdir(parents=True, exist_ok=True)
+    (root / "qfluentwidgets" / "__init__.py").write_text("", encoding="utf-8")
+    _write_text_lf(root / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post6"\n')
+    (root / "docs").mkdir(exist_ok=True)
+    _write_text_lf(root / "docs" / "target.md", "# Target\n")
+    _write_text_lf(root / "README.md", readme_text)
+    (root / "scripts").mkdir(exist_ok=True)
+    shutil.copy2(
+        SCRIPTS_DIR / "check_clean_checkout_links.py",
+        root / "scripts" / "check_clean_checkout_links.py",
+    )
+    _git(root, "add", ".")
+    _git(root, "commit", "-m", "clean baseline")
+    return _git(root, "rev-parse", "HEAD")
+
+
+def _manifest_for(
+    repo: Path,
+    out_dir: Path,
+    *,
+    wheel: Path | None = None,
+    **kwargs: object,
+) -> dict:
+    options: dict[str, object] = {
+        "repo_root": repo,
+        "out_dir": out_dir,
+        "wheel_path": wheel,
+        "verify_resources": False,
+        "verify_links": True,
+    }
+    options.update(kwargs)
+    return rc_tool.build_release_candidate_manifest(**options)
+
+
+class TestM29ReleaseGateCommitPinning(unittest.TestCase):
+    """Verify git-ref builds and link checks share one resolved commit SHA."""
+
+    def test_git_ref_ignores_dirty_readme_while_working_tree_checks_workspace(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m29_rc_dirty_") as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            out_dir = tmp_path / "out"
+            head_sha = _init_release_temp_repo(repo)
+            wheel = _create_synthetic_wheel(
+                tmp_path / "synthetic-1.11.3.post6-py3-none-any.whl",
+                "1.11.3.post6",
+            )
+
+            # Dirty local README with a broken link; never committed.
+            _write_text_lf(repo / "README.md", "Broken [missing](docs/missing.md).\n")
+
+            ref_manifest = _manifest_for(repo, out_dir, wheel=wheel, git_ref="HEAD")
+            self.assertTrue(
+                ref_manifest["ok"], json.dumps(ref_manifest, ensure_ascii=False, indent=2)
+            )
+            self.assertEqual(ref_manifest["git"]["commitSha"], head_sha)
+            self.assertTrue(ref_manifest["git"]["workingTreeDirty"])
+            self.assertTrue(ref_manifest["linkVerification"]["ok"])
+            self.assertEqual(ref_manifest["linkVerification"]["sourceMode"], "git-ref")
+            self.assertEqual(ref_manifest["linkVerification"]["gitRef"], head_sha)
+
+            wt_manifest = _manifest_for(
+                repo, out_dir, wheel=wheel, working_tree=True
+            )
+            self.assertFalse(wt_manifest["ok"])
+            self.assertFalse(wt_manifest["linkVerification"]["ok"])
+            self.assertEqual(wt_manifest["linkVerification"]["sourceMode"], "working-tree")
+            self.assertNotIn("gitRef", wt_manifest["linkVerification"])
+
+    def test_git_ref_checks_specified_commit_not_head_and_keeps_bad_link_gate(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m29_rc_refs_") as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            out_dir = tmp_path / "out"
+            wheel = _create_synthetic_wheel(
+                tmp_path / "synthetic-1.11.3.post6-py3-none-any.whl",
+                "1.11.3.post6",
+            )
+
+            clean_sha = _init_release_temp_repo(repo)
+            _write_text_lf(repo / "README.md", "Broken [missing](docs/missing.md).\n")
+            _git(repo, "add", "README.md")
+            _git(repo, "commit", "-m", "break README link")
+            broken_sha = _git(repo, "rev-parse", "HEAD")
+
+            _write_text_lf(repo / "README.md", "Clean [target](docs/target.md).\n")
+            _git(repo, "add", "README.md")
+            _git(repo, "commit", "-m", "restore README link")
+            head_sha = _git(repo, "rev-parse", "HEAD")
+            self.assertNotEqual(clean_sha, broken_sha)
+            self.assertNotEqual(broken_sha, head_sha)
+
+            clean_manifest = _manifest_for(repo, out_dir, wheel=wheel, git_ref=clean_sha)
+            self.assertTrue(
+                clean_manifest["ok"],
+                json.dumps(clean_manifest, ensure_ascii=False, indent=2),
+            )
+            self.assertEqual(clean_manifest["git"]["commitSha"], clean_sha)
+            self.assertEqual(clean_manifest["linkVerification"]["gitRef"], clean_sha)
+            self.assertTrue(clean_manifest["linkVerification"]["ok"])
+
+            # HEAD is clean, but the explicitly requested commit has a bad link.
+            broken_manifest = _manifest_for(repo, out_dir, wheel=wheel, git_ref=broken_sha)
+            self.assertFalse(broken_manifest["ok"])
+            self.assertEqual(broken_manifest["git"]["commitSha"], broken_sha)
+            self.assertEqual(broken_manifest["linkVerification"]["gitRef"], broken_sha)
+            self.assertFalse(broken_manifest["linkVerification"]["ok"])
+            self.assertEqual(broken_manifest["linkVerification"]["returncode"], 1)
+
+            head_manifest = _manifest_for(repo, out_dir, wheel=wheel, git_ref="HEAD")
+            self.assertTrue(
+                head_manifest["ok"],
+                json.dumps(head_manifest, ensure_ascii=False, indent=2),
+            )
+            self.assertEqual(head_manifest["git"]["commitSha"], head_sha)
+            self.assertEqual(head_manifest["linkVerification"]["gitRef"], head_sha)
+            self.assertTrue(head_manifest["linkVerification"]["ok"])
+
+    def test_git_ref_reads_version_from_pinned_commit_not_working_tree(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m29_rc_ver_") as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            out_dir = tmp_path / "out"
+            head_sha = _init_release_temp_repo(repo)
+            wheel = _create_synthetic_wheel(
+                tmp_path / "synthetic-1.11.3.post6-py3-none-any.whl",
+                "1.11.3.post6",
+            )
+
+            # Only the working tree is bumped to post7; commit stays post6.
+            _write_text_lf(repo / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post7"\n')
+
+            # Legacy entry point still reads the local working tree.
+            self.assertEqual(rc_tool.read_static_version(repo), "1.11.3.post7")
+            self.assertEqual(
+                rc_tool.read_static_version(repo, git_ref=head_sha), "1.11.3.post6"
+            )
+
+            manifest = _manifest_for(repo, out_dir, wheel=wheel, git_ref=head_sha)
+            self.assertTrue(
+                manifest["ok"], json.dumps(manifest, ensure_ascii=False, indent=2)
+            )
+            self.assertEqual(manifest["packageVersion"], "1.11.3.post6")
+            self.assertEqual(manifest["wheel"]["expectedVersion"], "1.11.3.post6")
+            self.assertEqual(manifest["git"]["commitSha"], head_sha)
+
+            # Working-tree mode still reads local version (post7 vs post6 wheel fails).
+            wt_manifest = _manifest_for(repo, out_dir, wheel=wheel, working_tree=True)
+            self.assertEqual(wt_manifest["packageVersion"], "1.11.3.post7")
+            self.assertFalse(wt_manifest["ok"])
+
+    def test_git_ref_missing_or_malformed_version_fails_without_fallback(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m29_rc_badver_") as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            out_dir = tmp_path / "out"
+            _init_release_temp_repo(repo)
+            wheel = _create_synthetic_wheel(
+                tmp_path / "synthetic-1.11.3.post6-py3-none-any.whl",
+                "1.11.3.post6",
+            )
+
+            # Commit without _version.py, but keep a valid local post7 copy on disk.
+            _git(repo, "rm", "qfluentwidgets/_version.py")
+            _git(repo, "commit", "-m", "remove version file")
+            missing_sha = _git(repo, "rev-parse", "HEAD")
+            _write_text_lf(repo / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post7"\n')
+
+            with self.assertRaises(RuntimeError) as missing_ctx:
+                rc_tool.read_static_version(repo, git_ref=missing_sha)
+            self.assertIn("qfluentwidgets/_version.py", str(missing_ctx.exception))
+            self.assertIn("git ref", str(missing_ctx.exception))
+            with self.assertRaises(RuntimeError):
+                _manifest_for(repo, out_dir, wheel=wheel, git_ref=missing_sha)
+
+            # Commit with malformed version syntax; local working tree stays valid.
+            _write_text_lf(repo / "qfluentwidgets" / "_version.py", "__version__ = (\n")
+            _git(repo, "add", "qfluentwidgets/_version.py")
+            _git(repo, "commit", "-m", "break version syntax")
+            malformed_sha = _git(repo, "rev-parse", "HEAD")
+            _write_text_lf(repo / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post7"\n')
+
+            with self.assertRaises(RuntimeError) as malformed_ctx:
+                rc_tool.read_static_version(repo, git_ref=malformed_sha)
+            self.assertIn("qfluentwidgets/_version.py", str(malformed_ctx.exception))
+            with self.assertRaises(RuntimeError):
+                _manifest_for(repo, out_dir, wheel=wheel, git_ref=malformed_sha)
+
+    def test_build_and_link_check_share_resolved_commit_sha(self):
+        with tempfile.TemporaryDirectory(prefix="qfw_m29_rc_sha_") as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            out_dir = tmp_path / "out"
+            wheel_src = _create_synthetic_wheel(
+                tmp_path / "synthetic-1.11.3.post6-py3-none-any.whl",
+                "1.11.3.post6",
+            )
+            build_log = tmp_path / "build_args.json"
+            _init_release_temp_repo(repo)
+
+            fake_build = repo / "scripts" / "build_and_verify_wheel.py"
+            _write_text_lf(
+                fake_build,
+                "import json, shutil, sys\n"
+                "from pathlib import Path\n"
+                f"log = Path({str(build_log)!r})\n"
+                "args = sys.argv[1:]\n"
+                "log.write_text(json.dumps(args), encoding='utf-8')\n"
+                "out_dir = Path(args[args.index('--out-dir') + 1])\n"
+                "out_dir.mkdir(parents=True, exist_ok=True)\n"
+                f"shutil.copy2({str(wheel_src)!r}, "
+                "out_dir / 'synthetic-1.11.3.post6-py3-none-any.whl')\n",
+            )
+            _git(repo, "add", "scripts/build_and_verify_wheel.py")
+            _git(repo, "commit", "-m", "add recording wheel builder")
+            head_sha = _git(repo, "rev-parse", "HEAD")
+
+            # Pass an abbreviated ref; resolution must pin the full commit SHA.
+            manifest = _manifest_for(repo, out_dir, git_ref=head_sha[:7])
+            self.assertTrue(
+                manifest["ok"], json.dumps(manifest, ensure_ascii=False, indent=2)
+            )
+            self.assertEqual(manifest["git"]["commitSha"], head_sha)
+            build_args = json.loads(build_log.read_text(encoding="utf-8"))
+            self.assertIn("--from-git", build_args)
+            self.assertEqual(build_args[build_args.index("--git-ref") + 1], head_sha)
+            self.assertEqual(manifest["linkVerification"]["sourceMode"], "git-ref")
+            self.assertEqual(manifest["linkVerification"]["gitRef"], head_sha)
+            self.assertTrue(manifest["linkVerification"]["ok"])
+
+            # Working-tree mode builds the workspace and checks it directly.
+            wt_manifest = _manifest_for(
+                repo, out_dir / "wt", working_tree=True
+            )
+            self.assertTrue(
+                wt_manifest["ok"], json.dumps(wt_manifest, ensure_ascii=False, indent=2)
+            )
+            wt_args = json.loads(build_log.read_text(encoding="utf-8"))
+            self.assertNotIn("--from-git", wt_args)
+            self.assertNotIn("--git-ref", wt_args)
+            self.assertEqual(wt_manifest["linkVerification"]["sourceMode"], "working-tree")
+            self.assertNotIn("gitRef", wt_manifest["linkVerification"])
 
 
 class TestM29WorkingTreeWheelDryRun(unittest.TestCase):
