@@ -5,12 +5,12 @@ window.DOCS_GUIDES = [
     category: '快速入门',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Widgets-Liber` 是基于上游 `PyQt-Fluent-Widgets` 的 `PySide6` 分支维护的二次开发组件库，当前版本 `1.11.3.post5`（2026-12-29）。在保留官方控件与 M1–M9 扩展的基础上，新增 **112 项 PRO 对标扩展控件**（达成 131 / 131 全覆盖），完整集成 M10–M17 路线图能力、Fluent 窗口材质与控件表面适配、DrawingView 绘图工作台、Liber Gallery G1–G5 重构（13 个功能类别 / 294 个控件级入口，兼容 53 个原始演示）、M13 双区主题设计器与 Windows 原生标题栏暗色同步。',
+    lead: '`PySide6-Fluent-Widgets-Liber` 是基于上游 `PyQt-Fluent-Widgets` 的 `PySide6` 分支维护的二次开发组件库，当前版本 `1.11.3.post6`（2026-12-30）。在完整覆盖官方开源与 **112 项 PRO 对标扩展控件**（131 / 131 全覆盖）及 M10–M17 能力的基础上，**M18–M29** 完成销毁安全根治、PEP 562 惰性导入与千项菜单 O(N) 性能治理、页面自适应与无障碍、模块拆分与 API 注解 505/531、以及 **M28 远程可搜索选择器**（`RemoteSearchSelector`）与 **异步表单步骤向导**（`AsyncFormWizard`）；统一桌面 Gallery 提供 13 个功能类别 / 294 个控件级入口（兼容 53 个原始演示）。',
     stats: [
-      { num: '1.11.3.post5', label: 'PEP 440 当前版本' },
+      { num: '1.11.3.post6', label: 'PEP 440 当前版本' },
       { num: '13 / 294', label: 'Gallery 类别 / 控件入口' },
-      { num: 'M10–M17', label: '完整集成里程碑' },
-      { num: 'qfluentwidgets', label: 'Python 导入包名' }
+      { num: 'M10–M29', label: '完整集成里程碑' },
+      { num: '731', label: '顶层公开导出' }
     ],
     callout: {
       type: 'warn',
@@ -19,13 +19,13 @@ window.DOCS_GUIDES = [
     overviewItems: [
       {
         title: '快速使用',
-        desc: '安装 `PySide6-Fluent-Widgets-Liber`（`1.11.3.post5`），运行最小 `FluentWindow` 示例并核对子包导入路径。',
+        desc: '安装 `PySide6-Fluent-Widgets-Liber`（`1.11.3.post6`），运行最小 `FluentWindow` 示例并核对子包导入路径。',
         href: '#/quick-start',
         linkText: '进入快速使用'
       },
       {
         title: '下载 Gallery（Windows x64）',
-        desc: '免配置体验 13 个功能类别、294 个控件级入口与 M13 主题设计器：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe',
+        desc: '免配置体验 13 个功能类别、294 个控件级入口、M13 主题设计器与 M14–M28 业务工作流：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe',
         href: '#/quick-start/download-gallery',
         linkText: '查看下载方式'
       },
@@ -37,9 +37,15 @@ window.DOCS_GUIDES = [
       },
       {
         title: '更新说明',
-        desc: '按版本倒序查阅 `1.11.3.post5`（112 项扩展 Fluent 控件与 17 张总览截图）、`1.11.3.post4`（修复 Hybrid 窗口 QtQml 导入崩溃）、`1.11.3.post3`（Fluent 材质、DrawingView 工作台、文档站扩充）、`1.11.3.post2`（M10–M17、Gallery G1–G5、M13 重构）、`1.11.3.post1` 及上游 `v1.11.3`–`v1.6.0` 变更。',
+        desc: '按版本倒序查阅 `1.11.3.post6`（M18–M29 稳定性/性能/无障碍/API 治理/远程选择器与异步向导）、`1.11.3.post5`（112 项扩展控件）、`1.11.3.post4`、`1.11.3.post3`、`1.11.3.post2`、`1.11.3.post1` 及上游 `v1.11.3`–`v1.6.0` 变更。',
         href: '#/changelog',
         linkText: '查看更新说明'
+      },
+      {
+        title: '数据工作区与 M28 业务组合',
+        desc: '查阅 `data_workspace`（54 项导出）与 `app_workflows`（4 个工作流示例 / 10 项导出）：`RemoteSearchSelector`、`AsyncFormWizard`、`FluentTreeGrid`、`FilterBuilder`、`PropertyInspector` 与 10 万行示例。',
+        href: '#/data-workspace',
+        linkText: '浏览业务组合'
       },
       {
         title: '官方控件',
@@ -65,8 +71,8 @@ window.DOCS_GUIDES = [
           '双栈聊天组件：WebEngine 驱动的 `StreamingChatView`（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 `ChatConversationView`。',
           '窗口与布局增强：`TopNavigationFluentWindow`、`DrawerWindow`、`FluentHybridWindow`、`FluentSplitter`、`DragOnlySplitter`、`MenuBar`。',
           '高频交互升级：`SortableTableWidget`、`MovableCommandBar`、`ResponsiveCommandBar`、`VerticalToolPanel`、`LabelLineEdit`、`ToolTipSlider`。',
-          'M1–M17 路线图与重构：涵盖 M1–M9 基础扩展、M10 稳定性与治理、M11 启动性能与资源缓存、M12 架构解耦与 API 快照、M13 双区主题设计器与真实 DWM Mica/Acrylic 材质、M14 多文档与数据工作区、M15 分块点云流式与表面拾取、M16 多会话 AI 交互 2.0、M17 属性编辑/模板/离线发布演练，以及 Windows 原生标题栏暗色同步 API。',
-          '统一桌面 Gallery（G1–G5 重构）：提供 13 个功能类别与 179 个控件级入口，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开），完成暗色主题适配与 M14–M16 扩展入口集成；在线文档站保留原有 11 个分组与路由。'
+          'M1–M29 路线图与重构：涵盖 M1–M9 基础扩展、M10–M17 工程治理/主题设计器/工作区/点云流式/多会话 AI 2.0/开发者工具、M18/M24 销毁安全与数据正确性、M19/M25 PEP 562 惰性导入（基础导入 ~79–95 ms）与千项菜单 O(N) 性能治理、M20/M26 自适应与无障碍、M21/M27 模块拆分与 API 注解 505/531、M22/M28 远程选择器 `RemoteSearchSelector` 与异步向导 `AsyncFormWizard`、M23/M29 兼容矩阵与干净检出链接门禁。',
+          '统一桌面 Gallery（G1–G5 重构）：提供 13 个功能类别与 294 个控件级入口，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开），完成暗色主题适配与 M14–M16/M28 扩展入口集成；在线文档站保留原有 11 个分组与旧路由。'
         ]
       },
       {
@@ -76,11 +82,10 @@ window.DOCS_GUIDES = [
           headers: ['用途', '地址或说明'],
           rows: [
             ['维护仓库（PySide6）', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6'],
-            ['GitHub Release v1.11.3.post5', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5'],
+            ['GitHub Release v1.11.3.post6', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6'],
             ['GitHub Releases 列表', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases'],
-            ['Gallery Windows 安装包直链', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe'],
+            ['Gallery Windows 安装包直链', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe'],
             ['在线文档站（GitHub Pages）', 'https://liberalchang.github.io/PyQt-Fluent-Widgets/'],
-            ['PyPI 新版本页（1.11.3.post5）', 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/'],
             ['PyPI 项目页', 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/'],
             ['配套窗口包 PyPI', 'https://pypi.org/project/PySide6-Frameless-Window-Liber/'],
             ['官方上游仓库', 'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6'],
@@ -93,7 +98,7 @@ window.DOCS_GUIDES = [
         heading: '许可证与问题反馈',
         paragraphs: [
           '非商业用途遵循 GPLv3 许可证；商用授权请参考上游 QFluentWidgets 说明。上游版权归 zhiyiYo，本仓库二次开发部分由 liber 维护。',
-          '反馈二开问题时，请附上操作系统、包版本（如 `1.11.3.post5`）、最小复现代码与步骤，联系 `changxianglong@outlook.com` 或提交 GitHub Issue。'
+          '反馈二开问题时，请附上操作系统、包版本（如 `1.11.3.post6`）、最小复现代码与步骤，联系 `changxianglong@outlook.com` 或提交 GitHub Issue。'
         ]
       }
     ]
@@ -110,8 +115,8 @@ window.DOCS_GUIDES = [
         id: 'pypi-install',
         heading: '通过 PyPI 安装',
         paragraphs: [
-          '当前最新版本为 `1.11.3.post5`（2026-12-29），版本页：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/ ；项目页：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/ 。自 `1.11.3.post3` 起依赖独立维护的窗口包 `PySide6-Frameless-Window-Liber==0.8.2.post1`（安装时自动解析）。',
-          '基础控件无须 `numpy` 即可直接导入（M1 已完成 `numpy` / `vispy` 懒加载隔离，M11 进一步延迟加载图像处理依赖）。三维场景数据组件与部分数据能力按需依赖 `numpy`，真实 3D 渲染与 `AcrylicLabel` 需要安装 `[full]`，压缩 PCD 读取另需可选 `open3d`。'
+          '本版为 `1.11.3.post6`（2026-12-30）。如果软件源尚未收录该版本，可以下载 [GitHub Release 中的 wheel](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/pyside6_fluent_widgets_liber-1.11.3.post6-py3-none-any.whl)，在下载目录运行 `python -m pip install ./pyside6_fluent_widgets_liber-1.11.3.post6-py3-none-any.whl`。自 `1.11.3.post3` 起依赖独立维护的窗口包 `PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0`（安装时自动解析，实测 `0.8.2.post1`）。',
+          '基础控件无须 `numpy` 即可直接导入（M1 已完成 `numpy` / `vispy` 懒加载隔离，M11 延迟加载图像处理依赖，M19 进一步启用 PEP 562 顶层按需导出，基础导入约 79–95 ms）。三维场景数据组件与部分数据能力按需依赖 `numpy`，真实 3D 渲染与 `AcrylicLabel` 需要安装 `[full]`，压缩 PCD 读取另需可选 `open3d`。'
         ],
         switcher: {
           id: 'install-edition',
@@ -121,15 +126,15 @@ window.DOCS_GUIDES = [
               key: 'lite',
               label: '精简版（基础控件）',
               lang: 'shell',
-              note: '基础依赖：`PySide6`、`PySide6-Frameless-Window-Liber==0.8.2.post1`、`darkdetect`（基础控件无须 `numpy`；三维数据组件按需补充 `numpy`）。',
-              code: 'pip install PySide6-Fluent-Widgets-Liber==1.11.3.post5 -i https://pypi.org/simple/'
+              note: '基础依赖：`PySide6`、`PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0`、`darkdetect`（基础控件无须 `numpy`；三维数据组件按需补充 `numpy`）。',
+              code: 'pip install PySide6-Fluent-Widgets-Liber==1.11.3.post6 -i https://pypi.org/simple/'
             },
             {
               key: 'full',
               label: '完整版 [full]',
               lang: 'shell',
               note: '额外依赖：`scipy`、`pillow`、`colorthief`、`PySide6-Addons`、`vispy>=0.9.0`、`numpy>=1.20.0`、`PyOpenGL>=3.1.0`（压缩 PCD 另需可选 `open3d`）。',
-              code: 'pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post5" -i https://pypi.org/simple/'
+              code: 'pip install "PySide6-Fluent-Widgets-Liber[full]==1.11.3.post6" -i https://pypi.org/simple/'
             }
           ]
         },
@@ -142,14 +147,14 @@ window.DOCS_GUIDES = [
         id: 'download-gallery',
         heading: '下载 Gallery 桌面演示安装包（Windows x64）',
         paragraphs: [
-          '无需配置 Python 环境，可直接下载预编译 Windows x64 安装包体验全部官方、增强与二开控件（含 13 个功能类别、179 个控件级入口、M10–M17 与 M13 双区主题设计器）：'
+          '无需配置 Python 环境，可直接下载预编译 Windows x64 安装包体验全部官方、增强与二开控件（含 13 个功能类别、294 个控件级入口、M10–M29 与 M13 双区主题设计器）：'
         ],
         table: {
           headers: ['渠道', '说明或地址'],
           rows: [
-            ['安装包文件名', '`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe`'],
-            ['安装包直链（v1.11.3.post5）', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe'],
-            ['GitHub Release 页面', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5'],
+            ['安装包文件名', '`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe`'],
+            ['安装包直链（v1.11.3.post6）', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe'],
+            ['GitHub Release 页面', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6'],
             ['全部 Releases 列表', 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases']
           ]
         },
@@ -174,7 +179,12 @@ window.DOCS_GUIDES = [
             ['QML Hybrid 混合窗口', '否', '`from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen`'],
             ['命令栏 / 工具面板 View 封装', '否', '`qfluentwidgets.components.widgets.command_bar_views` / `tool_panel_views`'],
             ['亚克力标签 `AcrylicLabel`', '否', '`from qfluentwidgets.components.widgets.acrylic_label import AcrylicLabel`'],
-            ['亚克力材质 / 多媒体', '否', '`qfluentwidgets.components.material` / `qfluentwidgets.multimedia`']
+            ['亚克力材质 / 多媒体', '否', '`qfluentwidgets.components.material` / `qfluentwidgets.multimedia`'],
+            ['数据工作区 / 远程选择器 / 异步向导 (M14/M22/M28)', '否', '`from qfluentwidgets.components.data_workspace import RemoteMultiSelector, AsyncFormWizard, FluentTreeGrid`'],
+            ['工作区与停靠外壳 (M14)', '否', '`from qfluentwidgets.components.workspace import DocumentTabView, WorkspaceManager, ResponsiveWorkspace`'],
+            ['多会话 AI 工作台 (M16)', '否', '`from qfluentwidgets.components.conversations import ConversationWorkspace, VirtualMessageList`'],
+            ['主题设计器 (M13)', '否', '`from qfluentwidgets.components.theme_designer import ThemeDesignerWidget, ThemeDesignerDialog`'],
+            ['窗口材质控制器与表面解析', '否', '`qfluentwidgets.window.material_controller` / `qfluentwidgets.common.material_surface`']
           ]
         }
       },
@@ -365,16 +375,16 @@ python tests\\test_command_bar_advanced.py`
           }
         ],
         paragraphsAfter: [
-          '统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表（179 个控件级入口，兼容 53 个原始演示），搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 `Ctrl+K` 聚焦搜索、`Esc` 清空、`Tab` 顺序焦点与方向键 / `Enter` 切换。兼容 API 保留 `selectEntry()` / `entrySelected`（仅父演示切换触发）与 `currentPreview()` 原版页面适配，并新增 `selectItem()` / `itemSelected` / `visibleItemIds()` / `activeItemId()`。',
-          'M14–M16 扩展入口保留各自独立子包与离线示例：`python -m examples.workspace.m14_workspace_demo`、`python examples/data_workspace/m14_data_workspace_demo.py`、`python examples/vispy/m15_stream_demo.py`、`python examples/vispy/m15_project_demo.py`、`python examples/vispy/m15_surface_pick_demo.py` 与 `python examples/widgets/m16_conversations_demo.py`。',
-          '预编译 Gallery Windows x64 安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe`）通过 GitHub Releases 按版本分发：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5 （直链：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe ）。如需本地打包，可通过 `packaging/build_gallery_installer.py`（Nuitka standalone + Inno Setup 6）构建，并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标。绘图工作台在桌面 Gallery 下提供 `vispy-2d-3d-drawing/drawing-view-workbench`（示例场景）与 `vispy-2d-3d-drawing/drawing-view-workbench-blank`（空白画布从零绘制）两个入口。'
+          '统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表（294 个控件级入口，兼容 53 个原始演示），搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 `Ctrl+K` 聚焦搜索、`Esc` 清空、`Tab` 顺序焦点与方向键 / `Enter` 切换。兼容 API 保留 `selectEntry()` / `entrySelected`（仅父演示切换触发）与 `currentPreview()` 原版页面适配，并新增 `selectItem()` / `itemSelected` / `visibleItemIds()` / `activeItemId()`。',
+          'M14–M16 与 M22/M28 扩展入口保留各自独立子包与离线示例：`python -m examples.workspace.m14_workspace_demo`、`python examples/data_workspace/m14_data_workspace_demo.py`、`python -B examples/app_workflows/filter_batch_edit_app.py`、`python -B examples/app_workflows/drop_import_pipeline_app.py`、`python -B examples/app_workflows/remote_selector_app.py`、`python -B examples/app_workflows/async_form_wizard_app.py`、`python examples/vispy/m15_stream_demo.py`、`python examples/vispy/m15_project_demo.py`、`python examples/vispy/m15_surface_pick_demo.py` 与 `python examples/widgets/m16_conversations_demo.py`。',
+          '预编译 Gallery Windows x64 安装包（`PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe`）通过 GitHub Releases 按版本分发：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6 （直链：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe ）。如需本地打包，可通过 `packaging/build_gallery_installer.py`（Nuitka standalone + Inno Setup 6）构建，并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标。绘图工作台在桌面 Gallery 下提供 `vispy-2d-3d-drawing/drawing-view-workbench`（示例场景）与 `vispy-2d-3d-drawing/drawing-view-workbench-blank`（空白画布从零绘制）两个入口，M28 两个业务组合在 `file-manager-page/paged-data-workspace` 内提供按需启动入口。'
         ]
       },
       {
         id: 'publish',
         heading: '发版校验与上传 PyPI',
         paragraphs: [
-          '发版前统一更新 `qfluentwidgets/_version.py` 中的 PEP 440 版本号（如 `1.11.3.post5`），`setup.py` 与包入口共用该单一版本源，并通过 `twine check --strict`：'
+          '发版前统一更新 `qfluentwidgets/_version.py` 中的 PEP 440 版本号（如 `1.11.3.post6`），`setup.py` 与包入口共用该单一版本源，并通过 `twine check --strict`：'
         ],
         codeBlocks: [
           {
@@ -396,8 +406,23 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     title: '更新说明',
     category: '快速入门',
     topGroup: 'guide',
-    lead: '按版本倒序记录 `PySide6-Fluent-Widgets-Liber`（当前 `1.11.3.post5`，发布日期 `2026-12-29`）新增能力、M10–M17 工程演进、`1.11.3.post1` 历史基线，以及上游 `CHANGELOG.md` 中 `v1.11.3`–`v1.6.0` 各版本主要变更。',
+    lead: '按版本倒序记录 `PySide6-Fluent-Widgets-Liber`（当前 `1.11.3.post6`，`2026-12-30`）新增能力、M10–M29 工程演进、`1.11.3.post1` 历史基线，以及上游 `CHANGELOG.md` 中 `v1.11.3`–`v1.6.0` 各版本主要变更。',
     sections: [
+      {
+        id: 'v1-11-3-post6',
+        heading: '1.11.3.post6（2026-12-30，M18–M29 稳定性、性能、无障碍、API 治理与业务组合）',
+        paragraphs: [
+          'Git Tag：`v1.11.3.post6`。GitHub Release：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6 ；PyPI：https://pypi.org/project/PySide6-Fluent-Widgets-Liber/ ；配套窗口依赖：`PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0`；Gallery Windows x64 安装包：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe 。'
+        ],
+        bullets: [
+          '稳定性与数据正确性（M18 / M24）：根治 PySide6 6.12.1 `destroyed(QObject*)` 销毁期包装重建引发的 Windows `0xC0000374` 崩溃（统一迁移至 `destroyed[()]` 零位置参数回调）；修复 `ComboBoxBase` 同名项错选、前导空格与弹出期删项越界（[下拉框](#/combos)）；修复 `ModelComboBoxBase` 参数位次、假值、批插反序与外部模型变更同步；修复 `DataEditHistory` / `PagedDataSourceController` / `FilterBatchEditPage` 乐观锁撤销覆盖（引入 `peekUndo` / `commitUndo`）与 `DropImportPipeline` 写入回调异常恢复（[数据工作区](#/data-workspace)）。',
+          '性能与缓存治理（M19 / M25）：启用 PEP 562 顶层惰性导出，基础导入由 ~514 ms 降至 ~79–95 ms（零重型可选依赖预载）；共享 `RoundMenu` O(N) 批量布局使千项普通单选由 ~3.50 s 降至 ~84 ms（千项多选 ~18 ms，[提示与菜单](#/flyout-menu)）；10 万行筛选改用异步可取消分块扫描（主线程发起 ~6 ms，端到端 ~25 ms）；`AsyncPagedWindowCache` 支持令牌作用域回收与缩容越界裁切（[数据工作区](#/data-workspace/RequestEpochGuard)）。',
+          '页面适配、无障碍与国际化（M20 / M26）：25 项 P1 控件无障碍、设计令牌、三档密度与对比度统一；`RoundTabBar` 支持 320px 活动标签优先宽度、双语溢出菜单与 125%–200% 字体缩放（[标签页与滚动](#/tabs-scroll)）；`DropImportPipeline`（640×520）与 `FilterBatchEdit`（960×680）完成自适应布局与动态双语切换不重置编辑状态，新增 `scripts/verify_m26_a11y_layout.py` 与读屏手工验收脚本。',
+          '架构边界、API 治理与持续集成（M21 / M27）：`qfluentwidgets.components.data_workspace` 启用惰性导出（仅导 `workflow_guard` 零 `QtWidgets`/`QtGui`）；拆分 6 个大文件（`workbench.py`、`designer_window.py`、`scene_view.py`、`feedback_progress.py`、`inputs_combos.py`、`feedback_notification.py`）；公开 API 维持 **731 项**（531 可检调用中 **505** 项完整注解、21 项部分注解、仅 5 项外部/Qt 未注解）；新增测试分类严格门禁与 `scripts/benchmark_m27_trends.py` 性能趋势基准。',
+          '常用业务组合（M22 / M28）：新增 [RemoteSearchSelector](#/data-workspace/RemoteSearchSelector)（`RemoteSingleSelector` / `RemoteMultiSelector` + 10 万条按页加载、业务 ID 保真、跨页保留已选、失效项解释与一键清理）与 [AsyncFormWizard](#/data-workspace/AsyncFormWizard)（同步+异步双阶段校验、提交前复验并撤销过期审批、草稿保留与快照恢复、取消重入、失败重试幂等），配套独立示例（[AppWorkflows](#/data-workspace/AppWorkflows)）与 Gallery 按需启动入口（`file-manager-page/paged-data-workspace`）。',
+          '发布、文档站补齐与长期支持（M23 / M29）：新增 `scripts/check_clean_checkout_links.py` 干净检出链接门禁与 `scripts/verify_m29_release_candidate.py` 候选包哈希/资源/平台矩阵可追溯校验；GitHub Pages 新增 [数据工作区 (M14/M22/M28)](#/data-workspace)、[工作区与停靠外壳 (M5/M14)](#/workspace-tools) 与 [多会话 AI 工作台 (M8/M16)](#/ai-conversations) 3 个专页，补齐材质 API、设计令牌、DrawingView 扩展协议与 12 项缺失顶层控件/别名（共 57 个静态页）。'
+        ]
+      },
       {
         id: 'v1-11-3-post5',
         aliases: ['ext-controls-2026-12-29'],
@@ -686,7 +711,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     title: '差异与覆盖清单',
     category: '快速入门',
     topGroup: 'guide',
-    lead: '本页保留 `1.11.3.post1` 历史基线相对 `upstream/PySide6`（`d6f5a01` / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 `1.11.3.post5`（新增 112 项 PRO 对标扩展控件与 17 张总览截图，达成 131 / 131 全覆盖），各版本变更详情见 [更新说明](#/changelog)。',
+    lead: '本页保留 `1.11.3.post1` 历史基线相对 `upstream/PySide6`（`d6f5a01` / v1.11.3）的精确模块统计与文档覆盖分类；当前版本为 `1.11.3.post6`（已完成 M18–M29、112 项 PRO 对标扩展控件与 3 个业务子包专页全量补齐，57 个静态页），各版本变更详情见 [更新说明](#/changelog)。',
     sections: [
       {
         id: 'module-diff',
@@ -727,7 +752,8 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
           headers: ['类别', '代表类名 / 符号', '文档处理方式'],
           rows: [
             ['面向用户的可视控件', '按钮全系列、输入、导航、反馈、数据视图、弹窗、设置卡、Vispy、ECharts、Chat、ToolPanel 等', '提供类名直达锚点/别名、对应预览图（同族变体共用已标注组合图）、API 规格与示例'],
-            ['内部辅助子控件 / 基类', '`BreadcrumbItem`、`PivotItem`、`SegmentedItem`、`TabItem`、`CircleColorItem`、`FluentTitleBarButton`、`FluentLabelBase`、`MaskDialogBase`、`SplitWidgetBase`、`ToggleButton`、`CommandButton`、`MoreToolsButton`、`LineEditButton`、`NavigationWidget`、`NavigationTreeWidgetBase`、`DragOnlySplitterHandle`、`FluentSplitterHandle`、`CollapseButton`、`PickerBase`、`PickerPanel`、`DatePickerBase`', '不单独作为独立页凑数；仅在父组件说明中提及'],
+            ['公开兼容别名', '`ToggleButton`（`TogglePushButton`）、`CodeBlock`（`CodeBlockWidget`）、`QmlSplashScreen`（`HybridSplashScreen`）', '在对应主控件 `aliases` 中收录，可搜索并直接定位到主控件锚点'],
+            ['内部辅助子控件 / 基类', '`BreadcrumbItem`、`PivotItem`、`SegmentedItem`、`TabItem`、`CircleColorItem`、`FluentTitleBarButton`、`FluentLabelBase`、`MaskDialogBase`、`SplitWidgetBase`、`CommandButton`、`MoreToolsButton`、`LineEditButton`、`NavigationWidget`、`NavigationTreeWidgetBase`、`DragOnlySplitterHandle`、`FluentSplitterHandle`、`CollapseButton`、`PickerBase`、`PickerPanel`、`DatePickerBase`', '不单独作为独立页凑数；仅在父组件说明中提及'],
             ['非视觉 / 枚举 / 管理 API', '`qconfig`、`Router`、`Theme`、`FluentTranslator`、`ChartManager`、`WEBENGINE_AVAILABLE`、`VISPY_AVAILABLE`、`DockPosition`、`ChatRole`', '在对应功能页给出签名与完整用法']
           ]
         }
@@ -822,6 +848,29 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
             ['[亚克力与多媒体](#/material-media)', '11', '`AvatarPicker`、`ImageCropper`、`ImageComparisonSlider`、`ImageMagnifierWidget`、`TextWatermarkWidget`、`ImageWatermarkWidget`、`AudiowaveformWidget`、4 种拖放选择器']
           ]
         }
+      },
+      {
+        id: 'm18-m29-and-subpackages',
+        heading: 'M18–M29 演进与业务子包覆盖矩阵（1.11.3.post6）',
+        paragraphs: [
+          '除顶层 `qfluentwidgets.__all__` 731 项导出外，`1.11.3.post6` 文档站已完成以下独立业务子包、工作流示例与内部/兼容符号的逐项核对与补齐：'
+        ],
+        table: {
+          headers: ['模块 / 子包', '导出数', '文档入口', '说明'],
+          rows: [
+            ['`qfluentwidgets.components.data_workspace`', '54', '[数据工作区与业务组合](#/data-workspace)', 'M14 树形/冻结列/筛选/属性检查器、M22 守卫与缓存、M28 `RemoteSearchSelector` & `AsyncFormWizard`'],
+            ['`qfluentwidgets.components.workspace`', '38', '[工作区与停靠外壳](#/workspace-tools)', 'M14 多文档标签、快照预设、响应式工作区、自动隐藏停靠、撤销重做、任务/日志/通知中心'],
+            ['`qfluentwidgets.components.conversations`', '60', '[多会话 AI 工作台](#/ai-conversations)', 'M16 虚拟消息列表、可编辑审批、附件、三维场景引用、事件协调器与回放器'],
+            ['`qfluentwidgets.components.theme_designer`', '3', '[主题与样式](#/theme)', 'M13 双区主题设计器与状态标本面板'],
+            ['`examples.app_workflows`', '10', '[M22/M28 示例](#/data-workspace/AppWorkflows)', '10 万行批量编辑、拖拽导入流水线、远程搜索选择器与异步表单步骤向导'],
+            ['`qfluentwidgets.common.material_*` / `window.material_controller`', '40+', '[通用与主题](#/common-utils/WindowMaterialAPIs)', '统一窗口材质模式、策略探测、表面角色/状态解析与原生 DWM 控制器'],
+            ['`qfluentwidgets.components.vispy.drawing` / `workbench`', '76 / 40', '[Vispy 绘图](#/vispy/DrawingWorkbenchAPI)', '功能区域 `Z`、空白画布、路径方向/自动建站、底图配准、`ColorPopover` 与扩展协议'],
+            ['`qfluentwidgets.components.vispy.{streaming,surface_picker,scene_project,io_ext}`', '80+', '[M15 工程三维进阶](#/vispy/VispyM15Extensions)', '分块点云流式与预算、表面拾取/裁剪面、场景工程保存重链接与 OBJ/XYZ/LAS 扩展读取']
+          ]
+        },
+        bullets: [
+          '明确排除项说明（不建独立控件页）：① 顶层模块重导出（`color_dialog`、`flow_layout`、`router`、`animation`、`image_utils` 等，属于包内子模块引用而非控件类）；② Python 标准库/Qt 重导出（`List`、`Path`、`Signal`、`deepcopy`、`qVersion`、`QT_VERSION`、`ALERT`）；③ 内部子控件/手柄/基类（`CircleColorItem`、`FluentSplitterHandle`、`DragOnlySplitterHandle`、`MoreToolsButton`、`LineEditButton`、`TabItem`、`PickerPanel`、`SplitWidgetBase`），仅在父控件页或本页说明；④ 公开兼容别名 `ToggleButton`（即 `TogglePushButton`）、`CodeBlock`（即 `CodeBlockWidget`）、`QmlSplashScreen`（即 `HybridSplashScreen`）已在对应主控件锚点 `aliases` 中收录，可搜索直达。'
+        ]
       }
     ]
   },
@@ -840,7 +889,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         id: 'builtin-icons',
         heading: '内置 FluentIcon 与扩展图标库',
         paragraphs: [
-          '`FluentIcon` 内置 174 个随亮/暗主题自动切换配色的矢量 SVG 图标，可直接传入 `PushButton`、`ToolButton`、`Action`、`NavigationInterface`、`IconWidget` 等所有 Fluent 组件。',
+          '`FluentIcon` 内置 174 个随亮/暗主题自动切换配色的矢量 SVG 图标，可直接传入 `PushButton`、`ToolButton`、`Action`、`NavigationInterface`、`IconWidget` 等所有 Fluent 组件。官方 Gallery 聚合演示入口 `official-icons` 对应 `examples.gallery.app.view.icon_interface.IconInterface`。',
           '此外，二开版在 `qfluentwidgets.common.icon` 中新增了两套继承自 `FluentIconBase` 的扩展图标枚举：`AntDesignIcon`（600 个）与 `DrawIcon`（9 个绘图工具专用图标），详见 [AntDesignIcon 与 DrawIcon](#/extra-icons) 与 [图标库浏览器](#/liber-icons)。'
         ],
         table: {

@@ -204,28 +204,32 @@ window.ASSET_DIMS = {
     797
   ],
   "assets/liber/adaptive-layout.png": [
-    920,
-    560
+    1350,
+    405
   ],
   "assets/liber/ai-cards-diff.png": [
-    920,
-    560
+    1380,
+    840
   ],
   "assets/liber/assistant-panel.png": [
-    920,
-    560
+    1380,
+    690
+  ],
+  "assets/liber/async-form-wizard-m28.png": [
+    1620,
+    1020
   ],
   "assets/liber/chat-input.png": [
-    920,
-    560
+    1290,
+    435
   ],
   "assets/liber/command-bar.png": [
-    920,
-    560
+    1290,
+    330
   ],
   "assets/liber/command-palette.png": [
-    920,
-    560
+    1290,
+    630
   ],
   "assets/liber/drawing-view-workbench-blank.png": [
     1920,
@@ -235,73 +239,97 @@ window.ASSET_DIMS = {
     1920,
     1140
   ],
+  "assets/liber/drop-import-pipeline-m22.png": [
+    1560,
+    1230
+  ],
   "assets/liber/echarts-chart.png": [
-    920,
-    560
+    1440,
+    840
+  ],
+  "assets/liber/extra-icons.png": [
+    1560,
+    930
   ],
   "assets/liber/file-manager-page.png": [
-    1120,
-    660
-  ],
-  "assets/liber/fluent-data-grid.png": [
-    920,
-    560
-  ],
-  "assets/liber/fluent-dock-widget.png": [
-    920,
-    560
-  ],
-  "assets/liber/fluent-form.png": [
-    920,
-    560
-  ],
-  "assets/liber/list-details-view.png": [
-    920,
-    560
-  ],
-  "assets/liber/number-box.png": [
-    920,
-    560
-  ],
-  "assets/liber/path-picker.png": [
-    920,
-    560
-  ],
-  "assets/liber/property-grid.png": [
-    920,
-    560
-  ],
-  "assets/liber/scene-overlays-measure.png": [
     1680,
     930
   ],
+  "assets/liber/filter-batch-edit-m22.png": [
+    1770,
+    1110
+  ],
+  "assets/liber/fluent-data-grid.png": [
+    1350,
+    480
+  ],
+  "assets/liber/fluent-dock-widget.png": [
+    1440,
+    600
+  ],
+  "assets/liber/fluent-form.png": [
+    1290,
+    525
+  ],
+  "assets/liber/list-details-view.png": [
+    1350,
+    510
+  ],
+  "assets/liber/m14-workspace-demo.png": [
+    2160,
+    1170
+  ],
+  "assets/liber/m16-conversations-demo.png": [
+    1770,
+    1080
+  ],
+  "assets/liber/number-box.png": [
+    1230,
+    285
+  ],
+  "assets/liber/path-picker.png": [
+    1230,
+    285
+  ],
+  "assets/liber/property-grid.png": [
+    1320,
+    585
+  ],
+  "assets/liber/remote-selector-m28.png": [
+    1740,
+    1080
+  ],
+  "assets/liber/scene-overlays-measure.png": [
+    1890,
+    1110
+  ],
   "assets/liber/scene-property-panel.png": [
-    1380,
-    840
+    1770,
+    1050
   ],
   "assets/liber/scene-viewer-page.png": [
-    1680,
-    990
+    2040,
+    1200
   ],
   "assets/liber/sortable-table.png": [
-    920,
-    560
+    1320,
+    540
   ],
   "assets/liber/state-feedback.png": [
-    920,
-    560
+    1320,
+    390
   ],
   "assets/liber/status-indicators.png": [
-    920,
-    560
+    1290,
+    360
   ],
   "assets/liber/top-navigation-bar.png": [
-    920,
-    560
+    1380,
+    420
   ],
   "assets/liber/unit-spin-box.png": [
-    920,
-    560
+    1230,
+    285
   ],
   "assets/material-media-preview.png": [
     620,

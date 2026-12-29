@@ -5,10 +5,10 @@
   #define MyAppName "PySide6-Fluent-Widgets-Liber Gallery"
 #endif
 #ifndef MyAppDisplayVersion
-  #define MyAppDisplayVersion "1.11.3.post5"
+  #define MyAppDisplayVersion "1.11.3.post6"
 #endif
 #ifndef MyAppNumericVersion
-  #define MyAppNumericVersion "1.11.3.5"
+  #define MyAppNumericVersion "1.11.3.6"
 #endif
 #ifndef MyAppPublisher
   #define MyAppPublisher "PySide6-Fluent-Widgets-Liber"
@@ -26,7 +26,7 @@
   #error "MyOutputDir must be passed via /DMyOutputDir=..."
 #endif
 #ifndef MyOutputBaseFilename
-  #define MyOutputBaseFilename "PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64"
+  #define MyOutputBaseFilename "PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64"
 #endif
 #ifndef MyIconFile
   #define MyIconFile "..\assets\gallery.ico"
@@ -86,11 +86,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-; Remove runtime-generated __pycache__ / .pyc inside app-owned uncompiled package trees
-Type: filesandordirs; Name: "{app}\examples"
-Type: filesandordirs; Name: "{app}\qfluentwidgets"
-Type: filesandordirs; Name: "{app}\qframelesswindow_liber"
-Type: filesandordirs; Name: "{app}\__pycache__"
+; Only remove empty directories; never recursively delete app/package folders
+; that could contain user files in a custom install directory.
+; Runtime bytecode (.pyc / __pycache__) is disabled in packaging/gallery_entry.py.
 Type: dirifempty; Name: "{app}\app\download"
 Type: dirifempty; Name: "{app}\app"
 Type: dirifempty; Name: "{app}"

@@ -984,7 +984,8 @@ class TestM9DocGaps(unittest.TestCase):
             preview = create_preview_widget("echarts_chart")
             try:
                 _flush()
-                self.assertIn("离屏", preview._info_label.text())
+                expected = "离屏" if os.environ["QT_QPA_PLATFORM"].lower() == "offscreen" else "WebEngine 环境就绪"
+                self.assertIn(expected, preview._info_label.text())
                 self.assertTrue(preview._mount_button.isEnabled())
 
                 preview._mount_real()
@@ -1197,6 +1198,157 @@ print('OK_NO_NUMPY_VISPY')
         )
         self.assertEqual(res.returncode, 0, f"stderr: {res.stderr}\nstdout: {res.stdout}")
         self.assertIn("OK_NO_NUMPY_VISPY", res.stdout)
+
+    def test_post6_new_pages_aliases_and_static_example_signatures(self):
+        """Regression: post6 pages/routes/search aliases, ToggleButton public alias, and static AST signature checks."""
+        import ast
+        import importlib
+        import inspect
+
+        site_dir = REPO_ROOT / "docs" / "site"
+        app_js = (site_dir / "app.js").read_text(encoding="utf-8")
+        sitemap = (site_dir / "sitemap.xml").read_text(encoding="utf-8")
+        index_html = (site_dir / "index.html").read_text(encoding="utf-8")
+        guides_txt = (site_dir / "data-guides.js").read_text(encoding="utf-8")
+
+        def _load_json_array(filename: str):
+            raw = (site_dir / filename).read_text(encoding="utf-8")
+            payload = raw.split("=", 1)[1].strip().rstrip(";")
+            return json.loads(payload)
+
+        official_pages = _load_json_array("data-official.js")
+        custom_pages = _load_json_array("data-custom.js")
+        custom_by_id = {p["id"]: p for p in custom_pages}
+        official_by_id = {p["id"]: p for p in official_pages}
+
+        # 1. New pages exist in data, nav, static HTML, sitemap, and noscript
+        new_page_ids = ("data-workspace", "workspace-tools", "ai-conversations")
+        for pid in new_page_ids:
+            self.assertIn(pid, custom_by_id)
+            self.assertIn(f"pageId: '{pid}'", app_js)
+            self.assertTrue((site_dir / "pages" / f"{pid}.html").exists())
+            self.assertIn(f"pages/{pid}.html", sitemap)
+            self.assertIn(f'href="pages/{pid}.html"', index_html)
+        self.assertTrue(any(w["id"] == "VispyM15Extensions" for w in custom_by_id["vispy"]["widgets"]))
+
+        # 2. Search indexes aliases; ToggleButton is mapped as public alias of TogglePushButton
+        self.assertIn("(w.aliases || []).join(' ')", app_js)
+        self.assertIs(q.ToggleButton, q.TogglePushButton)
+        tpb = next(
+            w
+            for g in official_by_id["buttons"]["widgetGroups"]
+            for w in g["widgets"]
+            if w["id"] == "TogglePushButton"
+        )
+        self.assertIn("ToggleButton", tpb.get("aliases", []))
+        self.assertIsNone(
+            re.search(r"内部辅助子控件 / 基类[^\n]*ToggleButton", guides_txt),
+            "ToggleButton must not be classified as an internal helper/base class",
+        )
+        chat_msg = next(w for w in custom_by_id["chat-native"]["widgets"] if w["id"] == "ChatMessageWidget")
+        self.assertIn("CodeBlock", chat_msg.get("aliases", []))
+
+        # 3. Static AST + importlib verification for importHint and key example calls (no arbitrary exec)
+        checked_widgets = []
+        for pid in new_page_ids:
+            page = custom_by_id[pid]
+            for stmt in (page.get("importHint") or "").splitlines():
+                stmt = stmt.strip()
+                if not stmt:
+                    continue
+                tree = ast.parse(stmt)
+                for node in tree.body:
+                    self.assertIsInstance(node, ast.ImportFrom)
+                    mod = importlib.import_module(node.module)
+                    for alias in node.names:
+                        self.assertTrue(hasattr(mod, alias.name), f"Missing {node.module}.{alias.name}")
+            checked_widgets.extend(page["widgets"])
+        checked_widgets.append(
+            next(w for w in custom_by_id["vispy"]["widgets"] if w["id"] == "VispyM15Extensions")
+        )
+
+        # Ensure ExtendedToolCallCard example directly demonstrates ExtendedToolCallCard & EditableApprovalCard
+        ext_card_entry = next(w for w in custom_by_id["ai-conversations"]["widgets"] if w["id"] == "ExtendedToolCallCard")
+        self.assertIn("ExtendedToolCallCard(", ext_card_entry["code"])
+        self.assertIn("EditableApprovalCard(", ext_card_entry["code"])
+        self.assertNotIn("SuggestionCardGroup(", ext_card_entry["code"])
+
+        key_classes = {
+            "TreeGridNode",
+            "FluentTreeGrid",
+            "AsyncPagedWindowCache",
+            "RequestEpochGuard",
+            "SubmissionLock",
+            "MockEventReplayer",
+            "ConversationCoordinator",
+            "ExtendedToolCallCard",
+            "EditableApprovalCard",
+            "ToolCallRecord",
+            "ApprovalRecord",
+            "WorkspaceManager",
+            "DocumentTabView",
+            "RemoteMultiSelector",
+            "AsyncFormWizard",
+            "SuggestionCardGroup",
+            "StreamingMarkdownParser",
+        }
+        seen_calls = set()
+        for w in checked_widgets:
+            code = w.get("code", "")
+            tree = ast.parse(code)
+            imported = {}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.module:
+                    mod = importlib.import_module(node.module)
+                    for alias in node.names:
+                        self.assertTrue(hasattr(mod, alias.name), f"{w['id']}: missing {node.module}.{alias.name}")
+                        imported[alias.asname or alias.name] = getattr(mod, alias.name)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in key_classes:
+                    target = imported.get(node.func.id)
+                    self.assertIsNotNone(target, f"{w['id']}: call to unimported {node.func.id}")
+                    sig = inspect.signature(target)
+                    args = [object() for _ in node.args]
+                    kwargs = {kw.arg: object() for kw in node.keywords if kw.arg is not None}
+                    try:
+                        sig.bind(*args, **kwargs)
+                    except TypeError as exc:
+                        self.fail(f"{w['id']}: invalid call signature for {node.func.id}: {exc}")
+                    seen_calls.add(node.func.id)
+        for req in ("TreeGridNode", "AsyncPagedWindowCache", "MockEventReplayer", "ExtendedToolCallCard", "EditableApprovalCard", "WorkspaceManager"):
+            self.assertIn(req, seen_calls, f"Expected static call verification for {req}")
+
+        # 4. Bounded controlled smoke check on fixed classes (direct Python calls, no exec)
+        from qfluentwidgets.components.data_workspace import AsyncPagedWindowCache, RequestEpochGuard, TreeGridNode
+        from qfluentwidgets.components.conversations import (
+            ApprovalRecord,
+            ConversationCoordinator,
+            EditableApprovalCard,
+            ExtendedToolCallCard,
+            MockEventReplayer,
+            StreamingMarkdownParser,
+            ToolCallRecord,
+            buildSampleEvents,
+        )
+        from qfluentwidgets.components.workspace import DocumentTabView, WorkspaceManager
+
+        node_obj = TreeGridNode(nodeId="root", data={"name": "工作区"}, children=[])
+        self.assertEqual(node_obj.nodeId, "root")
+        cache = AsyncPagedWindowCache(totalCount=100, pageSize=50, maxCachedPages=3, guard=RequestEpochGuard())
+        self.assertIsNotNone(cache)
+        coord = ConversationCoordinator()
+        replayer = MockEventReplayer(coord, buildSampleEvents())
+        replayer.replayAll()
+        tc = ExtendedToolCallCard(ToolCallRecord(callId="c1", toolName="read_file", status="succeeded"))
+        ec = EditableApprovalCard(ApprovalRecord(approvalId="a1", title="Apply patch", diffText="-a\n+b"))
+        host = q.FluentDockHost()
+        wm = WorkspaceManager(dockHost=host, documentTabs=DocumentTabView())
+        md = StreamingMarkdownParser()
+        self.assertTrue(len(md.parse("Hello **Fluent**\n\n```python\nprint(1)\n```", highlightCode=True)) >= 1)
+        self.assertIsNotNone(wm)
+        for widget in (tc, ec, host):
+            widget.deleteLater()
+        _flush()
 
 
 if __name__ == "__main__":

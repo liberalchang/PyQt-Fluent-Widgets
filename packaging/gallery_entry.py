@@ -11,6 +11,11 @@ import os
 from pathlib import Path
 import sys
 
+# Disable writing .pyc / __pycache__ into the install directory so Inno Setup's
+# file manifest can uninstall cleanly without recursive directory deletion.
+sys.dont_write_bytecode = True
+os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
+
 
 def _bootstrap_paths() -> Path:
     if getattr(sys, "frozen", False) or "__compiled__" in globals():

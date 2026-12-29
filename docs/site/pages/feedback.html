@@ -18,7 +18,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="消息条与徽标 | PySide6-Fluent-Widgets-Liber 文档">
   <meta name="twitter:description" content="覆盖非阻塞通知消息条、数字/红点徽标与后台任务状态浮窗。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"消息条与徽标 | PySide6-Fluent-Widgets-Liber 文档","description":"覆盖非阻塞通知消息条、数字/红点徽标与后台任务状态浮窗。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/feedback.html","inLanguage":"zh-CN","dateModified":"2026-12-29","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"消息条与徽标 | PySide6-Fluent-Widgets-Liber 文档","description":"覆盖非阻塞通知消息条、数字/红点徽标与后台任务状态浮窗。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/feedback.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
     .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
@@ -52,9 +53,9 @@
       <a class="seo-brand" href="../#/feedback">PySide6-Fluent-Widgets-Liber</a>
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="../#/feedback">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5" target="_blank" rel="noopener noreferrer">Release v1.11.3.post5</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -105,6 +106,9 @@
 <li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
 <li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
 <li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">多会话 AI 协作工作台 (M8 / M16)</a></li>
 <li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
 <li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
 <li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
@@ -287,6 +291,15 @@ widget = SingleScoreWidget()</code></pre>
 <pre class="seo-code"><code>from qfluentwidgets import MultiScoreWidget
 
 widget = MultiScoreWidget([(&quot;体验&quot;, 4.5), (&quot;速度&quot;, 4)])</code></pre>
+</section>
+      <section id="FeedbackHelpers" class="seo-widget">
+<h3>InfoLevel / InfoBadgePosition / InfoBadgeManager / InfoBarManager</h3>
+<p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import InfoLevel, InfoBadgePosition, InfoBadge, PushButton
+
+btn = PushButton(&quot;消息&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
 </section>
       <nav class="seo-pager" aria-label="页面翻页">
         <div><a href="./navigation-widgets.html">上一页：导航组件</a></div>

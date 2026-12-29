@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多会话 AI 协作工作台 (M8 / M16) | PySide6-Fluent-Widgets-Liber 文档</title>
+  <meta name="description" content="覆盖独立子包 qfluentwidgets.components.conversations 全部 60 项导出（M16 多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 M8 顶层配套枚举与卡片组。Gallery ">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 多会话 AI 协作工作台 (M8 / M16), 聊天与 AI, ConversationWorkspace, VirtualMessageList / VirtualMessageRowWidget / ScrollAnchor, ExtendedToolCallCard / EditableApprovalCard, SuggestionCardGroup / SuggestionCard / Diff 解析模型 (M8), AttachmentChip / AttachmentStrip / SceneCitationCard / SceneCitationList, ConversationCoordinator / ConversationRepository / MockEventReplayer, 视图、持久化、任务中心与宿主适配器, StreamingMarkdownParser 与行内渲染">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/ai-conversations.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:title" content="多会话 AI 协作工作台 (M8 / M16) | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:description" content="覆盖独立子包 qfluentwidgets.components.conversations 全部 60 项导出（M16 多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 M8 顶层配套枚举与卡片组。Gallery ">
+  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/ai-conversations.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="多会话 AI 协作工作台 (M8 / M16) | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:description" content="覆盖独立子包 qfluentwidgets.components.conversations 全部 60 项导出（M16 多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 M8 顶层配套枚举与卡片组。Gallery ">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"多会话 AI 协作工作台 (M8 / M16) | PySide6-Fluent-Widgets-Liber 文档","description":"覆盖独立子包 qfluentwidgets.components.conversations 全部 60 项导出（M16 多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 M8 顶层配套枚举与卡片组。Gallery ","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/ai-conversations.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../#/ai-conversations">PySide6-Fluent-Widgets-Liber</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="../#/ai-conversations">打开交互式文档（含搜索与目录）</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./buttons.html">按钮</a></li>
+<li><a href="./selection.html">复选框与开关</a></li>
+<li><a href="./combos.html">下拉框</a></li>
+<li><a href="./sliders.html">滑动条与数值输入</a></li>
+<li><a href="./text-inputs.html">文本与标签输入</a></li>
+<li><a href="./labels-icons.html">标签与图标</a></li>
+<li><a href="./cards-layout.html">卡片与布局</a></li>
+<li><a href="./windows.html">Fluent 窗口</a></li>
+<li><a href="./navigation-widgets.html">导航组件</a></li>
+<li><a href="./feedback.html">消息条与徽标</a></li>
+<li><a href="./flyout-menu.html">提示、浮出与菜单</a></li>
+<li><a href="./progress.html">进度指示</a></li>
+<li><a href="./data-views.html">列表、树与表格</a></li>
+<li><a href="./tabs-scroll.html">标签页、翻页与滚动</a></li>
+<li><a href="./date-time.html">日期与时间</a></li>
+<li><a href="./dialogs.html">弹窗与对话框</a></li>
+<li><a href="./settings.html">设置卡片</a></li>
+<li><a href="./material-media.html">亚克力与多媒体</a></li>
+<li><a href="./common-utils.html">主题、配置与路由</a></li>
+<li><a href="./top-navigation.html">顶部导航窗口与导航栏</a></li>
+<li><a href="./drawer-window.html">抽屉窗口</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid 混合窗口</a></li>
+<li><a href="./splitter.html">分割器</a></li>
+<li><a href="./menu-bar.html">菜单栏</a></li>
+<li><a href="./command-bar.html">命令栏（官方与增强）</a></li>
+<li><a href="./tool-panel.html">工具面板</a></li>
+<li><a href="./color-pickers.html">扩展颜色选择器</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D 与交互绘图</a></li>
+<li><a href="./echarts.html">ECharts 图表</a></li>
+<li><a href="./chat-streaming.html">流式对话 (WebEngine)</a></li>
+<li><a href="./chat-native.html">原生对话 (纯 Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
+<li><a href="./data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html" aria-current="page" class="is-active">多会话 AI 协作工作台 (M8 / M16)</a></li>
+<li><a href="./liber-input.html">输入（M3–M9 扩展）</a></li>
+<li><a href="./liber-data.html">数据（M3–M9 扩展）</a></li>
+<li><a href="./liber-navigation.html">导航（M3–M9 扩展）</a></li>
+<li><a href="./liber-command.html">命令（M3–M9 扩展）</a></li>
+<li><a href="./liber-windows.html">窗口（M3–M9 扩展）</a></li>
+<li><a href="./liber-layout.html">布局（M3–M9 扩展）</a></li>
+<li><a href="./liber-feedback.html">反馈（M3–M9 扩展）</a></li>
+<li><a href="./liber-icons.html">图标（M3–M9 扩展）</a></li>
+<li><a href="./liber-drawing.html">绘图（M3–M9 扩展）</a></li>
+<li><a href="./liber-charts.html">图表（M3–M9 扩展）</a></li>
+<li><a href="./liber-ai.html">AI（M3–M9 扩展）</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">聊天与 AI</p>
+      <h1>多会话 AI 协作工作台 (M8 / M16)</h1>
+      <p>覆盖独立子包 <code>qfluentwidgets.components.conversations</code> 全部 60 项导出（M16 多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 M8 顶层配套枚举与卡片组。Gallery 中通过 <code>assistant-panel/multi-conversation</code> 启动。</p>
+      <p class="seo-muted">模块：<code>qfluentwidgets.components.conversations</code></p>
+      <pre class="seo-code"><code>from qfluentwidgets.components.conversations import ConversationWorkspace, ConversationCoordinator, VirtualMessageList, ExtendedToolCallCard, EditableApprovalCard, MockEventReplayer</code></pre>
+      <h2>控件与示例</h2>
+      <section id="ConversationWorkspace" class="seo-widget">
+<h3>ConversationWorkspace</h3>
+<p>多会话 AI 协作主工作区，支持侧边会话列表、窄屏抽屉自适应、虚拟化消息流、草稿附件、审批与场景引用定位。</p>
+<div class="seo-images">
+<figure><img src="../assets/liber/m16-conversations-demo.png" alt="M16 多会话 AI 协作工作台示例窗口" loading="lazy">
+<figcaption>M16ConversationsDemoWindow：多会话列表、消息回放、工具调用卡片与右侧详情面板（Windows Qt 渲染）</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import ConversationWorkspace, ConversationCoordinator</code></td></tr><tr><th>构造签名</th><td><code>ConversationWorkspace(coordinator=None, parent=None, *, narrowBreakpoint=780, shortcutMode=SendShortcutMode.ENTER, virtualizationEnabled=True, stopTimeoutPollMs=500)</code></td></tr><tr><th>常用方法</th><td><code>createConversation(...)</code>、<code>switchConversation(id)</code>、<code>toggleSidebar()</code>、<code>toggleDetails()</code>、<code>closeDetails()</code>、<code>addDraftAttachment(...)</code>、<code>locateCitation(...)</code>、<code>dispose()</code></td></tr><tr><th>常用信号</th><td><code>conversationSwitched</code>、<code>citationLocated</code>、<code>approvalSubmitted</code>、<code>codeCopied</code></td></tr></tbody></table></div>
+<ul><li>独立示例：<code>python examples/widgets/m16_conversations_demo.py</code>。</li><li>M16 独立演示窗口：<code>examples/widgets/m16_conversations_demo.py</code>（<code>M16ConversationsDemoWindow(parent=None)</code>），对应 Gallery <code>assistant-panel/multi-conversation</code>。</li></ul>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import ConversationWorkspace
+
+ws = ConversationWorkspace()
+ws.resize(1120, 700)</code></pre>
+</section>
+      <section id="VirtualMessageList" class="seo-widget">
+<h3>VirtualMessageList / VirtualMessageRowWidget / ScrollAnchor</h3>
+<p>面向超长 AI 会话的虚拟化消息列表与对象池行控件，支持增量追加、流式更新、自动跟随底部与按宽度测量行高。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor</code></td></tr><tr><th>构造签名</th><td><code>VirtualMessageList(parent=None, *, overscan=3, defaultRowHeight=96, ...)</code></td></tr><tr><th>常用方法</th><td><code>setMessages(msgs)</code>、<code>appendMessage(msg)</code>、<code>updateMessage(msg)</code>、<code>setVirtualizationEnabled(bool)</code>、<code>totalCount()</code>、<code>activeRowCount()</code>、<code>poolSize()</code>、<code>visibleRange()</code>、<code>clear()</code></td></tr><tr><th>常用信号</th><td><code>retryRequested</code>、<code>copyRequested</code>、<code>citationClicked</code>、<code>attachmentClicked</code>、<code>messageSelected</code>、<code>followBottomChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import VirtualMessageList
+
+msg_list = VirtualMessageList(overscan=3)</code></pre>
+</section>
+      <section id="ExtendedToolCallCard" class="seo-widget">
+<h3>ExtendedToolCallCard / EditableApprovalCard</h3>
+<p>M16 扩展工具调用卡片 <code>ExtendedToolCallCard</code>（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 <code>EditableApprovalCard</code>（支持草稿修订、决裁原因与过期标记）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest</code></td></tr><tr><th>构造签名</th><td><code>ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>ExtendedToolCallCard.record()</code>、<code>updateRecord(rec)</code>；<code>EditableApprovalCard.draftDiff()</code>、<code>setViewIndex(idx)</code>、<code>copyOriginal()</code>、<code>markSuperseded(...)</code>、<code>submitDecision(...)</code>、<code>updateRecord(rec)</code></td></tr><tr><th>常用信号</th><td><code>ExtendedToolCallCard</code>: <code>copied</code>；<code>EditableApprovalCard</code>: <code>decisionSubmitted</code>、<code>draftChanged</code>、<code>copied</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import (
+    ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord
+)
+
+tool_rec = ToolCallRecord(callId=&quot;call-1&quot;, toolName=&quot;read_file&quot;, status=&quot;succeeded&quot;, durationMs=24)
+tool_card = ExtendedToolCallCard(tool_rec)
+
+app_rec = ApprovalRecord(
+    approvalId=&quot;apr-1&quot;,
+    title=&quot;应用配置补丁&quot;,
+    diffText=&quot;--- a/app.cfg\n+++ b/app.cfg\n@@ -1 +1 @@\n-debug=false\n+debug=true&quot;,
+)
+approval_card = EditableApprovalCard(app_rec)</code></pre>
+</section>
+      <section id="SuggestionCardGroup" class="seo-widget">
+<h3>SuggestionCardGroup / SuggestionCard / Diff 解析模型 (M8)</h3>
+<p>M8 顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 (M8)</a>。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>构造签名</th><td><code>SuggestionCardGroup(items=(), parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>常用方法</th><td><code>SuggestionCardGroup.layoutMode()</code>、<code>setLayoutMode(...)</code>、<code>columns()</code>、<code>setColumns(n)</code>、<code>cards()</code>、<code>setItems(items)</code>、<code>addSuggestion(item)</code></td></tr><tr><th>常用信号</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>；<code>SuggestionCard</code>: <code>clicked</code>、<code>promptSelected</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff
+
+group = SuggestionCardGroup([SuggestionItem(&quot;总结&quot;, &quot;提炼关键变更&quot;, &quot;请总结当前版本改动&quot;)])
+files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
+print(&quot;parsed files:&quot;, len(files))</code></pre>
+</section>
+      <section id="AttachmentChip" class="seo-widget">
+<h3>AttachmentChip / AttachmentStrip / SceneCitationCard / SceneCitationList</h3>
+<p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>常用信号</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>、<code>attachmentRemoved</code>；<code>SceneCitationList</code>: <code>locateRequested</code>、<code>copied</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import AttachmentStrip, SceneCitationList
+
+strip = AttachmentStrip(removable=True)
+cites = SceneCitationList()</code></pre>
+</section>
+      <section id="ConversationCoordinator" class="seo-widget">
+<h3>ConversationCoordinator / ConversationRepository / MockEventReplayer</h3>
+<p>多会话事件流协调器、仓储、核心状态模型与离线回放工具（含交错并发流事件构造与长会话压测生成器）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import ConversationCoordinator, ConversationRepository, CoordinatorNotification, MockEventReplayer, ConversationState, MessageRole, AttemptStatus, ResponseAttempt, ConversationMessage, ConversationRecord, formatByteSize, EventKind, IngestStatus, StreamEvent, EventIngestResult, SendRequest, StopRequest, RetryRequest, ReplayRequest, SAMPLE_DIFF, buildSampleEvents, buildInterleavedEvents, loadEventsFromJson, saveEventsToJson, populateLongConversation</code></td></tr><tr><th>构造签名</th><td><code>ConversationCoordinator(repository=None, host=None, *, gapWindowSize=8, maxBufferedEvents=64, stopTimeoutSec=5.0, clock=None) / MockEventReplayer(coordinator, events)</code></td></tr><tr><th>常用方法</th><td><code>MockEventReplayer.reset()</code>、<code>step()</code>、<code>replayAll()</code>、<code>play()</code>、<code>stopPlayback()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import (
+    ConversationCoordinator, buildSampleEvents, MockEventReplayer
+)
+
+coordinator = ConversationCoordinator()
+events = buildSampleEvents()
+replayer = MockEventReplayer(coordinator, events)
+replayer.replayAll()</code></pre>
+</section>
+      <section id="ConversationAdapters" class="seo-widget">
+<h3>视图、持久化、任务中心与宿主适配器</h3>
+<p>解耦多会话核心与具体渲染器（原生 Qt / WebEngine / 单会话回退）、本地持久化（内存 / JSON）、<code>TaskCenter</code> 桥接与宿主动作回调。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import ConversationViewAdapter, NativeConversationAdapter, WebConversationAdapter, SingleSessionFallbackAdapter, PersistenceAdapter, MemoryPersistenceAdapter, JsonFilePersistenceAdapter, TaskCenterBridge, InMemoryTaskCenterBridge, ConversationHostAdapter, RecordingHostAdapter</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import MemoryPersistenceAdapter, InMemoryTaskCenterBridge
+
+store = MemoryPersistenceAdapter()
+task_bridge = InMemoryTaskCenterBridge()</code></pre>
+</section>
+      <section id="StreamingMarkdownParser" class="seo-widget">
+<h3>StreamingMarkdownParser 与行内渲染</h3>
+<p>面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown</code></td></tr><tr><th>构造签名</th><td><code>StreamingMarkdownParser(*, maxCacheEntries=512)</code></td></tr><tr><th>常用方法</th><td><code>parse(text, *, citationIndices=(), accentColor=&quot;#0067c0&quot;, dark=False, highlightCode=False)</code>、<code>finalize(...)</code>、<code>renderHtml(...)</code>、<code>rawText()</code>、<code>clearCache()</code>、<code>cacheStats()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from qfluentwidgets.components.conversations import StreamingMarkdownParser
+
+parser = StreamingMarkdownParser()
+blocks = parser.parse(&quot;Hello **Fluent**\n\n```python\nprint(1)\n```&quot;, highlightCode=True)
+html = parser.renderHtml(&quot;Hello **Fluent**&quot;, final=True)
+print(&quot;blocks:&quot;, len(blocks), &quot;html len:&quot;, len(html))</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./workspace-tools.html">上一页：工作区与停靠外壳 (M5 / M14)</a></div>
+        <div><a href="./liber-input.html">下一页：输入（M3–M9 扩展）</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
