@@ -2,6 +2,29 @@
 """Reusable async form step wizard with epoch-gated validation, cancellation,
 draft snapshot recovery, and idempotent submission.
 
+Validation gating:
+- Every submission entry point (button, keyboard shortcut, public ``submit()``,
+  or restored draft) validates each step with pending or changed input before
+  the submit handler runs, including single-step and last-step forms.
+- Each re-validation attempt first revokes that step's earlier permission and
+  completion marker (before sync validation runs), so a failed, errored, or
+  cancelled re-check can never fall back to an older success.
+- Each async validation request is bound to an immutable deep-copied draft
+  snapshot and the draft revision it was started at. Any draft mutation
+  (direct editing, ``setStepFieldValues``, restore/clear, or silent form
+  commit) invalidates the in-flight request and its late result is dropped.
+- The payload handed to the submit handler is an immutable deep copy of the
+  exact snapshot that passed validation.
+
+Callback threading:
+- Validators, submit handlers, and returned cancel hooks are invoked on the
+  wizard's GUI thread.
+- ``on_done`` / ``on_error`` / ``on_success`` / ``on_error`` callbacks may be
+  invoked from any thread, but must be called at most once per request. They
+  never mutate widgets directly; delivery is marshaled back onto the wizard's
+  thread through a Qt signal. Foreign-thread callbacks must not touch UI
+  directly.
+
 Uses only stdlib, PySide6, core qfluentwidgets widgets, and workflow_guard
 (no heavy optional dependencies such as numpy, vispy, open3d, or PIL).
 """
@@ -41,7 +64,7 @@ from ...common.material_surface import (
 )
 from ..layout.flow_layout import FlowLayout
 from ..widgets._m3_utils import isQtValid
-from ..widgets._m4_utils import findFocusableWidget
+from ..widgets._m4_utils import findFocusableWidget, valuesEqual
 from ..widgets.button import PrimaryPushButton, PushButton
 from ..widgets.feedback_progress import (
     ProgressPushButton,
@@ -112,6 +135,19 @@ class WizardDraftSnapshot:
         )
 
 
+def _draftValueEquals(left: Any, right: Any) -> bool:
+    try:
+        return bool(valuesEqual(left, right))
+    except Exception:
+        return False
+
+
+def _draftMappingsEqual(left: Mapping[str, Any], right: Mapping[str, Any]) -> bool:
+    if set(left.keys()) != set(right.keys()):
+        return False
+    return all(_draftValueEquals(left[k], right[k]) for k in left)
+
+
 AsyncValidatorFn = Callable[
     [
         Dict[str, Any],
@@ -121,6 +157,13 @@ AsyncValidatorFn = Callable[
     ],
     Optional[Callable[[], None]],
 ]
+"""Async step validator invoked on the wizard's GUI thread.
+
+Receives an isolated deep copy of the draft snapshot, the request token, and
+``on_done`` / ``on_error`` callbacks. The callbacks may be invoked from any
+thread (at most once per request); delivery to the wizard is queued onto its
+GUI thread. The optional returned cancel hook is called on the GUI thread.
+"""
 
 SubmitHandlerFn = Callable[
     [
@@ -132,6 +175,13 @@ SubmitHandlerFn = Callable[
     ],
     Optional[Callable[[], None]],
 ]
+"""Final submit handler invoked on the wizard's GUI thread.
+
+Receives an isolated deep copy of the validated snapshot, the idempotency key,
+the request token, and ``on_success`` / ``on_error`` callbacks. Callbacks may
+be invoked from any thread (at most once per request) and are marshaled onto
+the wizard's GUI thread. The optional returned cancel hook runs on that thread.
+"""
 
 
 @dataclass
@@ -157,6 +207,7 @@ _WIZARD_STRINGS: Dict[str, Dict[str, str]] = {
         "cancel": "取消",
         "cancelled_val": "已取消异步校验，当前草稿已保留。",
         "cancelled_submit": "已取消提交，当前草稿已保留，可继续编辑或重新提交。",
+        "stale_val": "输入已变更，旧的校验结果已作废，请重新校验当前步骤。",
         "val_failed": "请先修正以下字段错误后再继续。",
         "submit_success": "提交成功。",
         "submit_failed": "提交失败：{msg}",
@@ -186,6 +237,7 @@ _WIZARD_STRINGS: Dict[str, Dict[str, str]] = {
         "cancel": "Cancel",
         "cancelled_val": "Validation cancelled. Draft values are preserved.",
         "cancelled_submit": "Submission cancelled. Draft values are preserved; you may edit or resubmit.",
+        "stale_val": "Input changed. The previous validation result was discarded; please validate this step again.",
         "val_failed": "Please resolve the highlighted errors before continuing.",
         "submit_success": "Submission completed successfully.",
         "submit_failed": "Submission failed: {msg}",
@@ -230,6 +282,7 @@ class AsyncFormWizard(QWidget):
     submissionFailed = Signal(str)
     draftRestored = Signal(object)
     stateChanged = Signal(str)
+    _asyncCallbackRequested = Signal(object)
 
     def __init__(
         self,
@@ -244,6 +297,7 @@ class AsyncFormWizard(QWidget):
         parent: Optional[QWidget] = None,
     ):
         super().__init__(parent)
+        self._asyncCallbackRequested.connect(self._dispatchAsyncCallback)
         self._lang = _normalize_lang(language, locale)
         if locale is not None:
             self.setLocale(locale)
@@ -271,11 +325,15 @@ class AsyncFormWizard(QWidget):
         self._completedSteps: Set[int] = set()
         self._draftValues: Dict[str, Any] = {}
         self._idempotencyKey = self._generateIdempotencyKey()
+        self._draftRevision = 0
+        self._validatedRevisions: Dict[int, int] = {}
+        self._validatedSnapshots: Dict[int, Dict[str, Any]] = {}
 
         self._state = "editing"
         self._activeOperation: Optional[str] = None
         self._activeCancelHook: Optional[Callable[[], None]] = None
         self._activeIdempotencyKey: Optional[str] = None
+        self._activeValidationStep: Optional[int] = None
         self._failedSubmitPendingRetry = False
         self._lastError = ""
         self._bannerKind = "info"
@@ -315,6 +373,7 @@ class AsyncFormWizard(QWidget):
                 obj._activeCancelHook = None
                 obj._activeIdempotencyKey = None
                 obj._activeOperation = None
+                obj._activeValidationStep = None
                 lock_obj = weak_lock()
                 if op == "submit" and idem and lock_obj is not None:
                     lock_obj.complete(idem, succeeded=False)
@@ -595,6 +654,26 @@ class AsyncFormWizard(QWidget):
                     pass
         self._activeInfoBars.clear()
 
+    def _dispatchAsyncCallback(self, callback: Callable[[], None]) -> None:
+        try:
+            callback()
+        except RuntimeError:
+            # Only ignore errors caused by this widget's C++ object being gone.
+            if not isQtValid(self):
+                return
+            raise
+
+    def _deliverAsync(self, callback: Callable[[], None]) -> None:
+        """Deliver ``callback`` on the wizard's thread from any caller thread."""
+        if not isQtValid(self):
+            return
+        try:
+            self._asyncCallbackRequested.emit(callback)
+        except RuntimeError:
+            if not isQtValid(self):
+                return
+            raise
+
     # ------------------------------------------------------------------
     # Public Configuration & Inspection API
     # ------------------------------------------------------------------
@@ -720,6 +799,9 @@ class AsyncFormWizard(QWidget):
         self._stepDescLabels.clear()
         self._completedSteps.clear()
         self._draftValues.clear()
+        self._draftRevision += 1
+        self._validatedRevisions.clear()
+        self._validatedSnapshots.clear()
         self._failedSubmitPendingRetry = False
         self._lastError = ""
         self._hideBanner()
@@ -806,23 +888,76 @@ class AsyncFormWizard(QWidget):
         self._state = new_state
         self.stateChanged.emit(new_state)
 
+    def _mergeDraftValues(self, values: Mapping[str, Any]) -> bool:
+        changed = False
+        for k, v in values.items():
+            new_v = copy.deepcopy(v)
+            if k not in self._draftValues or not _draftValueEquals(self._draftValues[k], new_v):
+                self._draftValues[k] = new_v
+                changed = True
+        return changed
+
+    def _revokeStepValidation(self, step_idx: int) -> None:
+        """Revoke any earlier validation permission and completion marker for a step."""
+        removed = self._validatedRevisions.pop(step_idx, None) is not None
+        self._validatedSnapshots.pop(step_idx, None)
+        if step_idx in self._completedSteps:
+            self._completedSteps.discard(step_idx)
+            removed = True
+        if removed and self._steps and not self._disposed:
+            self._updateStepStatuses()
+
+    def _markDraftMutated(self) -> None:
+        """Advance the draft revision and invalidate any validation bound to old input."""
+        self._draftRevision += 1
+        self._validatedRevisions.clear()
+        self._validatedSnapshots.clear()
+        if self._activeOperation == "validation":
+            self._discardInFlightValidation()
+
+    def _discardInFlightValidation(self) -> None:
+        hook = self._activeCancelHook
+        step_idx = self._activeValidationStep
+        self._activeOperation = None
+        self._activeCancelHook = None
+        self._activeValidationStep = None
+        self._guard.cancel(self._validateScope)
+        if step_idx is not None:
+            self._revokeStepValidation(step_idx)
+        if callable(hook):
+            try:
+                hook()
+            except Exception:
+                pass
+        self._setState("editing")
+        self._showBanner("warning", self._tr("stale_val"))
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+
     def _onFormFieldChanged(self, key: str, value: Any) -> None:
         if self._restoring or self._disposed:
             return
-        self._draftValues[key] = copy.deepcopy(value)
+        new_v = copy.deepcopy(value)
+        if key in self._draftValues and _draftValueEquals(self._draftValues[key], new_v):
+            return
+        self._draftValues[key] = new_v
+        self._markDraftMutated()
 
     def _collectCurrentStepDraft(self) -> None:
         if 0 <= self._currentStep < len(self._stepForms):
             form = self._stepForms[self._currentStep]
-            if form is not None:
-                for k, v in form.values().items():
-                    self._draftValues[k] = copy.deepcopy(v)
+            if form is not None and isQtValid(form):
+                if self._mergeDraftValues(form.values()):
+                    self._markDraftMutated()
 
     def _collectAllDrafts(self) -> None:
+        changed = False
         for form in self._stepForms:
-            if form is not None:
-                for k, v in form.values().items():
-                    self._draftValues[k] = copy.deepcopy(v)
+            if form is not None and isQtValid(form):
+                if self._mergeDraftValues(form.values()):
+                    changed = True
+        if changed:
+            self._markDraftMutated()
 
     def draftData(self) -> Dict[str, Any]:
         """Return a deep-copied merged dictionary of all draft values across all steps."""
@@ -830,11 +965,16 @@ class AsyncFormWizard(QWidget):
         return copy.deepcopy(self._draftValues)
 
     def setStepFieldValues(self, values: Mapping[str, Any]) -> None:
-        """Programmatically populate draft values across any matching step forms."""
+        """Programmatically populate draft values across any matching step forms.
+
+        Any change invalidates in-flight validation bound to the previous draft
+        revision so stale async results can never advance or submit new input.
+        """
         self._restoring = True
+        changed = False
         try:
-            for k, v in values.items():
-                self._draftValues[k] = copy.deepcopy(v)
+            if self._mergeDraftValues(values):
+                changed = True
             for form in self._stepForms:
                 if form is not None:
                     keys = set(form.fieldKeys())
@@ -843,6 +983,8 @@ class AsyncFormWizard(QWidget):
                         form.setValues(subset, emitSignal=False)
         finally:
             self._restoring = False
+        if changed:
+            self._markDraftMutated()
         if 0 <= self._currentStep < len(self._steps):
             self._refreshCustomWidget(self._currentStep)
 
@@ -913,6 +1055,10 @@ class AsyncFormWizard(QWidget):
                 self.submitBtn.setAccessibleName(self._tr("submitting_hint"))
                 # Keep submitBtn enabled while submitting so clicking verifies in-flight duplicate blocking.
                 self.submitBtn.setEnabled(True)
+            elif is_val:
+                self.submitBtn.setText(self._tr("validating"))
+                self.submitBtn.setAccessibleName(self._tr("validating_hint"))
+                self.submitBtn.setEnabled(False)
             elif self._failedSubmitPendingRetry:
                 self.submitBtn.setText(self._tr("retry_submit"))
                 self.submitBtn.setAccessibleName(self._tr("retry_a11y"))
@@ -1000,20 +1146,39 @@ class AsyncFormWizard(QWidget):
         self._navigateToStep(self._currentStep - 1)
         return True
 
-    def goNext(self) -> bool:
-        """Validate the current step (sync then async) and advance on success."""
-        if self._disposed or self._activeOperation is not None or not self._steps:
-            return False
-        if self.isLastStep():
-            return self.submit()
+    def _isStepValidated(self, step_idx: int) -> bool:
+        return self._validatedRevisions.get(step_idx) == self._draftRevision
 
-        step_idx = self._currentStep
+    def _formsMatchSnapshot(self, snapshot: Mapping[str, Any]) -> bool:
+        """Return True iff every current form value still equals the bound snapshot."""
+        for form in self._stepForms:
+            if form is None or not isQtValid(form):
+                continue
+            try:
+                values = form.values()
+            except RuntimeError:
+                return False
+            for k, v in values.items():
+                if k not in snapshot or not _draftValueEquals(snapshot[k], v):
+                    return False
+        return True
+
+    def _validateStep(self, step_idx: int, on_passed: Callable[[], None]) -> str:
+        """Run sync then optional async validation for ``step_idx``.
+
+        Returns ``"failed"`` (sync failure), ``"passed"`` (fully validated
+        synchronously), or ``"pending"`` (async validation in flight; on_passed
+        runs only if the result matches the current draft revision).
+        """
         spec = self._steps[step_idx]
         form = self._stepForms[step_idx]
         self._collectCurrentStepDraft()
+        # A new validation attempt must never reuse an earlier success, even if
+        # this attempt fails synchronously, returns ok=False, errors, or cancels.
+        self._revokeStepValidation(step_idx)
 
         # 1. Synchronous FluentForm validation
-        if form is not None:
+        if form is not None and isQtValid(form):
             if not form.validate(focusFirstError=True):
                 errs = form.errors()
                 summary = self._tr("val_failed")
@@ -1022,74 +1187,44 @@ class AsyncFormWizard(QWidget):
                 self._setState("error")
                 self._showBanner("error", summary)
                 self._updateStepStatuses()
+                self._updateTextsAndActions()
                 self.stepValidationFailed.emit(step_idx, res)
-                return False
+                return "failed"
             form.clearErrors()
 
-        self._hideBanner()
-        self._lastError = ""
+        # Collect any values committed during sync validation, then bind the
+        # request to an immutable snapshot and the exact draft revision.
+        self._collectAllDrafts()
+        revision = self._draftRevision
+        snapshot = copy.deepcopy(self._draftValues)
 
         # 2. Optional epoch-gated asynchronous validation
         if spec.asyncValidator is not None:
             token = self._guard.begin(self._validateScope)
             self._activeOperation = "validation"
             self._activeCancelHook = None
+            self._activeValidationStep = step_idx
             self._setState("validating")
             self._showBanner("info", self._tr("validating_hint"))
             self._updateTextsAndActions()
 
             def _finish_validation_ok(result: WizardValidationResult) -> None:
-                if self._disposed or not self._guard.accept(token):
-                    self._ignoredStaleCount += 1
-                    return
-                self._guard.release(token)
-                self._activeOperation = None
-                self._activeCancelHook = None
-
-                if not isinstance(result, WizardValidationResult):
-                    result = WizardValidationResult(ok=bool(result))
-
-                if result.ok:
-                    self._hideBanner()
-                    self._lastError = ""
-                    self._completedSteps.add(step_idx)
-                    self._setState("editing")
-                    self._navigateToStep(step_idx + 1)
-                else:
-                    if form is not None:
-                        form.clearErrors()
-                        for fk, msg in result.fieldErrors.items():
-                            form.setFieldError(fk, msg)
-                        self._focusFieldError(form, result.fieldErrors)
-                    summary = result.summary or (
-                        next(iter(result.fieldErrors.values()), self._tr("val_failed"))
+                self._deliverAsync(
+                    lambda: self._completeValidationOk(
+                        token, step_idx, form, revision, snapshot, on_passed, result
                     )
-                    self._lastError = summary
-                    self._setState("error")
-                    self._showBanner("error", summary)
-                    self._updateStepStatuses()
-                    self._updateTextsAndActions()
-                    self.stepValidationFailed.emit(step_idx, result)
+                )
 
             def _finish_validation_error(error_message: str) -> None:
-                if self._disposed or not self._guard.accept(token):
-                    self._ignoredStaleCount += 1
-                    return
-                self._guard.release(token)
-                self._activeOperation = None
-                self._activeCancelHook = None
-                msg = str(error_message or self._tr("val_failed"))
-                res = WizardValidationResult(ok=False, summary=msg)
-                self._lastError = msg
-                self._setState("error")
-                self._showBanner("error", msg)
-                self._updateStepStatuses()
-                self._updateTextsAndActions()
-                self.stepValidationFailed.emit(step_idx, res)
+                self._deliverAsync(
+                    lambda: self._completeValidationError(
+                        token, step_idx, revision, snapshot, error_message
+                    )
+                )
 
             try:
                 cancel_hook = spec.asyncValidator(
-                    self.draftData(),
+                    copy.deepcopy(snapshot),
                     token,
                     _finish_validation_ok,
                     _finish_validation_error,
@@ -1098,13 +1233,142 @@ class AsyncFormWizard(QWidget):
                     self._activeCancelHook = cancel_hook if callable(cancel_hook) else None
             except Exception as exc:
                 _finish_validation_error(str(exc))
-            return True
+            return "pending"
 
-        # No async validator: advance immediately
+        self._validatedRevisions[step_idx] = revision
+        self._validatedSnapshots[step_idx] = copy.deepcopy(snapshot)
         self._completedSteps.add(step_idx)
+        self._hideBanner()
+        self._lastError = ""
         self._setState("editing")
+        return "passed"
+
+    def _discardStaleValidationResult(self) -> None:
+        self._ignoredStaleCount += 1
+        self._activeOperation = None
+        self._activeCancelHook = None
+        self._activeValidationStep = None
+        self._setState("editing")
+        self._showBanner("warning", self._tr("stale_val"))
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+
+    def _completeValidationOk(
+        self,
+        token: RequestToken,
+        step_idx: int,
+        form: Optional[FluentForm],
+        revision: int,
+        snapshot: Dict[str, Any],
+        on_passed: Callable[[], None],
+        result: WizardValidationResult,
+    ) -> None:
+        if self._disposed or not self._guard.accept(token):
+            self._ignoredStaleCount += 1
+            return
+        if (
+            revision != self._draftRevision
+            or step_idx != self._currentStep
+            or not self._formsMatchSnapshot(snapshot)
+        ):
+            self._guard.release(token)
+            self._discardStaleValidationResult()
+            return
+        self._guard.release(token)
+        self._activeOperation = None
+        self._activeCancelHook = None
+        self._activeValidationStep = None
+
+        if not isinstance(result, WizardValidationResult):
+            result = WizardValidationResult(ok=bool(result))
+
+        if result.ok:
+            self._validatedRevisions[step_idx] = revision
+            self._validatedSnapshots[step_idx] = copy.deepcopy(snapshot)
+            self._completedSteps.add(step_idx)
+            self._hideBanner()
+            self._lastError = ""
+            self._setState("editing")
+            on_passed()
+            return
+
+        if form is not None and isQtValid(form):
+            form.clearErrors()
+            for fk, msg in result.fieldErrors.items():
+                form.setFieldError(fk, msg)
+            self._focusFieldError(form, result.fieldErrors)
+        summary = result.summary or (
+            next(iter(result.fieldErrors.values()), self._tr("val_failed"))
+        )
+        self._lastError = summary
+        self._setState("error")
+        self._showBanner("error", summary)
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+        self.stepValidationFailed.emit(step_idx, result)
+
+    def _completeValidationError(
+        self,
+        token: RequestToken,
+        step_idx: int,
+        revision: int,
+        snapshot: Dict[str, Any],
+        error_message: str,
+    ) -> None:
+        if self._disposed or not self._guard.accept(token):
+            self._ignoredStaleCount += 1
+            return
+        if (
+            revision != self._draftRevision
+            or step_idx != self._currentStep
+            or not self._formsMatchSnapshot(snapshot)
+        ):
+            self._guard.release(token)
+            self._discardStaleValidationResult()
+            return
+        self._guard.release(token)
+        self._activeOperation = None
+        self._activeCancelHook = None
+        self._activeValidationStep = None
+        msg = str(error_message or self._tr("val_failed"))
+        res = WizardValidationResult(ok=False, summary=msg)
+        self._lastError = msg
+        self._setState("error")
+        self._showBanner("error", msg)
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+        self.stepValidationFailed.emit(step_idx, res)
+
+    def goNext(self) -> bool:
+        """Validate the current step (sync then async) and advance on success."""
+        if self._disposed or self._activeOperation is not None or not self._steps:
+            return False
+        if self.isLastStep():
+            return self.submit()
+
+        self._collectAllDrafts()
+        if self._activeOperation is not None:
+            return False
+
+        step_idx = self._currentStep
+        outcome = self._validateStep(
+            step_idx, lambda: self._afterNextStepValidated(step_idx)
+        )
+        if outcome == "failed":
+            return False
+        if outcome == "pending":
+            return True
         self._navigateToStep(step_idx + 1)
         return True
+
+    def _afterNextStepValidated(self, step_idx: int) -> None:
+        if self._disposed or not self._steps:
+            return
+        if not (0 <= step_idx < len(self._steps)):
+            return
+        target = min(step_idx + 1, len(self._steps) - 1)
+        if target != step_idx:
+            self._navigateToStep(target)
 
     # ------------------------------------------------------------------
     # Cancellation & Safe Re-entry
@@ -1118,12 +1382,16 @@ class AsyncFormWizard(QWidget):
         op = self._activeOperation
         hook = self._activeCancelHook
         idem_key = self._activeIdempotencyKey
+        validation_step = self._activeValidationStep
         self._activeOperation = None
         self._activeCancelHook = None
         self._activeIdempotencyKey = None
+        self._activeValidationStep = None
 
         scope = self._validateScope if op == "validation" else self._submitScope
         self._guard.cancel(scope)
+        if validation_step is not None:
+            self._revokeStepValidation(validation_step)
 
         if op == "submit" and idem_key:
             self._submissionLock.complete(idem_key, succeeded=False)
@@ -1148,27 +1416,84 @@ class AsyncFormWizard(QWidget):
     # ------------------------------------------------------------------
     # Submission, Idempotency & Retry
     # ------------------------------------------------------------------
-    def submit(self) -> bool:
-        """Execute final async submission guarded by epoch token and SubmissionLock."""
+    def _recordBlockedDuplicate(self, key: str) -> bool:
+        self._blockedDuplicateCount += 1
+        msg = (
+            self._tr("dup_inflight")
+            if self._submissionLock.isInFlight(key)
+            else self._tr("dup_committed")
+        )
+        self._showBanner("warning", msg)
+        self._emitInfoBar("warning", self._tr("submit"), msg)
+        return False
+
+    def _rejectDuplicateSubmit(self, key: str) -> bool:
+        if self._submissionLock.acquire(key):
+            # Key freed between the active check and here; release it again.
+            self._submissionLock.complete(key, succeeded=False)
+        return self._recordBlockedDuplicate(key)
+
+    def _advanceSubmitPipeline(self) -> bool:
+        """Validate every unvalidated/changed step in order, then submit."""
+        attempts = 0
+        max_attempts = max(8, len(self._steps) * 4 + 4)
+        while attempts < max_attempts:
+            attempts += 1
+            if self._disposed or not self._steps or self._activeOperation is not None:
+                return False
+            next_idx: Optional[int] = None
+            for idx in range(len(self._steps)):
+                if not self._isStepValidated(idx):
+                    next_idx = idx
+                    break
+            if next_idx is None:
+                return self._beginSubmission()
+            if self._currentStep != next_idx:
+                self._navigateToStep(next_idx)
+                if self._activeOperation is not None:
+                    return False
+            outcome = self._validateStep(next_idx, self._advanceSubmitPipeline)
+            if outcome == "failed":
+                return False
+            if outcome == "pending":
+                return True
+        msg = self._tr("val_failed")
+        self._lastError = msg
+        self._setState("error")
+        self._showBanner("error", msg)
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+        return False
+
+    def _beginSubmission(self) -> bool:
         if self._disposed or not self._steps:
             return False
-        if self._activeOperation == "validation":
+        if self._activeOperation is not None:
             return False
 
+        last_idx = len(self._steps) - 1
+        if self._currentStep != last_idx:
+            self._navigateToStep(last_idx)
+            if self._activeOperation is not None:
+                return False
         self._collectAllDrafts()
-        key = self._idempotencyKey
-
-        if not self._submissionLock.acquire(key):
-            self._blockedDuplicateCount += 1
-            msg = (
-                self._tr("dup_inflight")
-                if self._submissionLock.isInFlight(key)
-                else self._tr("dup_committed")
-            )
-            self._showBanner("warning", msg)
-            self._emitInfoBar("warning", self._tr("submit"), msg)
+        if self._activeOperation is not None:
             return False
+        if not all(self._isStepValidated(i) for i in range(len(self._steps))):
+            return self._advanceSubmitPipeline()
 
+        snapshot = self._validatedSnapshots.get(last_idx)
+        current = copy.deepcopy(self._draftValues)
+        if snapshot is None or not _draftMappingsEqual(snapshot, current):
+            self._validatedRevisions.clear()
+            self._validatedSnapshots.clear()
+            return self._advanceSubmitPipeline()
+
+        key = self._idempotencyKey
+        if not self._submissionLock.acquire(key):
+            return self._recordBlockedDuplicate(key)
+
+        payload = copy.deepcopy(snapshot)
         token = self._guard.begin(self._submitScope)
         self._activeOperation = "submit"
         self._activeCancelHook = None
@@ -1183,58 +1508,24 @@ class AsyncFormWizard(QWidget):
         self._showBanner("info", self._tr("submitting_hint"))
         self._updateTextsAndActions()
 
-        def _finish_submit_ok(payload: Any = None) -> None:
-            if self._disposed or not self._guard.accept(token):
-                self._ignoredStaleCount += 1
-                return
-            self._guard.release(token)
-            self._activeOperation = None
-            self._activeCancelHook = None
-            self._activeIdempotencyKey = None
-            self._submissionLock.complete(key, succeeded=True)
-            self._completedSteps.update(range(len(self._steps)))
-            self._failedSubmitPendingRetry = False
-            self._lastError = ""
-            self.submitBtn.setError(False)
-            self.submitBtn.setValue(100)
-            self._setState("completed")
-            msg = self._tr("submit_success")
-            self._showBanner("success", msg)
-            self._emitInfoBar("success", self._tr("submit"), msg)
-            self._updateStepStatuses()
-            self._updateTextsAndActions()
-            self.submissionSucceeded.emit(payload)
+        def _finish_submit_ok(result: Any = None) -> None:
+            self._deliverAsync(
+                lambda: self._completeSubmissionSuccess(token, key, result)
+            )
 
         def _finish_submit_error(error_message: str) -> None:
-            if self._disposed or not self._guard.accept(token):
-                self._ignoredStaleCount += 1
-                return
-            self._guard.release(token)
-            self._activeOperation = None
-            self._activeCancelHook = None
-            self._activeIdempotencyKey = None
-            self._submissionLock.complete(key, succeeded=False)
-            err = str(error_message or "Unknown error")
-            self._failedSubmitPendingRetry = True
-            self._lastError = err
-            self.submitBtn.setError(True)
-            self.submitBtn.setValue(100)
-            self._setState("error")
-            msg = self._tr("submit_failed", msg=err)
-            self._showBanner("error", msg)
-            self._emitInfoBar("error", self._tr("submit"), msg)
-            self._updateStepStatuses()
-            self._updateTextsAndActions()
-            self.submissionFailed.emit(err)
+            self._deliverAsync(
+                lambda: self._completeSubmissionError(token, key, error_message)
+            )
 
         handler = self._submitHandler
         if handler is None:
-            _finish_submit_ok(self.draftData())
+            self._completeSubmissionSuccess(token, key, copy.deepcopy(payload))
             return True
 
         try:
             cancel_hook = handler(
-                self.draftData(),
+                copy.deepcopy(payload),
                 key,
                 token,
                 _finish_submit_ok,
@@ -1245,6 +1536,77 @@ class AsyncFormWizard(QWidget):
         except Exception as exc:
             _finish_submit_error(str(exc))
         return True
+
+    def _completeSubmissionSuccess(
+        self, token: RequestToken, key: str, payload: Any = None
+    ) -> None:
+        if self._disposed or not self._guard.accept(token):
+            self._ignoredStaleCount += 1
+            return
+        self._guard.release(token)
+        self._activeOperation = None
+        self._activeCancelHook = None
+        self._activeIdempotencyKey = None
+        self._submissionLock.complete(key, succeeded=True)
+        self._completedSteps.update(range(len(self._steps)))
+        self._failedSubmitPendingRetry = False
+        self._lastError = ""
+        self.submitBtn.setError(False)
+        self.submitBtn.setValue(100)
+        self._setState("completed")
+        msg = self._tr("submit_success")
+        self._showBanner("success", msg)
+        self._emitInfoBar("success", self._tr("submit"), msg)
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+        self.submissionSucceeded.emit(payload)
+
+    def _completeSubmissionError(
+        self, token: RequestToken, key: str, error_message: str
+    ) -> None:
+        if self._disposed or not self._guard.accept(token):
+            self._ignoredStaleCount += 1
+            return
+        self._guard.release(token)
+        self._activeOperation = None
+        self._activeCancelHook = None
+        self._activeIdempotencyKey = None
+        self._submissionLock.complete(key, succeeded=False)
+        err = str(error_message or "Unknown error")
+        self._failedSubmitPendingRetry = True
+        self._lastError = err
+        self.submitBtn.setError(True)
+        self.submitBtn.setValue(100)
+        self._setState("error")
+        msg = self._tr("submit_failed", msg=err)
+        self._showBanner("error", msg)
+        self._emitInfoBar("error", self._tr("submit"), msg)
+        self._updateStepStatuses()
+        self._updateTextsAndActions()
+        self.submissionFailed.emit(err)
+
+    def submit(self) -> bool:
+        """Validate any pending or changed steps, then submit the validated snapshot.
+
+        All entry points (button, shortcuts, and programmatic calls) share this
+        validation gate; single-step and last-step forms are never submitted
+        while required fields or async validators have not passed.
+        """
+        if self._disposed or not self._steps:
+            return False
+        if self._activeOperation == "validation":
+            return False
+        if self._activeOperation == "submit":
+            return self._rejectDuplicateSubmit(
+                self._activeIdempotencyKey or self._idempotencyKey
+            )
+        if self._submissionLock.isCommitted(self._idempotencyKey):
+            return self._rejectDuplicateSubmit(self._idempotencyKey)
+
+        self._collectAllDrafts()
+        if self._activeOperation is not None:
+            return False
+        return self._advanceSubmitPipeline()
 
     # ------------------------------------------------------------------
     # Draft Snapshot Export / Restore / Clear
@@ -1284,6 +1646,10 @@ class AsyncFormWizard(QWidget):
         self._completedSteps = valid_completed
         if snapshot.idempotencyKey:
             self._idempotencyKey = str(snapshot.idempotencyKey)
+        # Restored drafts are never trusted as validated; submit must re-validate.
+        self._draftRevision += 1
+        self._validatedRevisions.clear()
+        self._validatedSnapshots.clear()
         self._failedSubmitPendingRetry = False
         self._lastError = ""
         self.submitBtn.setError(False)
@@ -1316,6 +1682,9 @@ class AsyncFormWizard(QWidget):
 
         self._completedSteps.clear()
         self._idempotencyKey = self._generateIdempotencyKey()
+        self._draftRevision += 1
+        self._validatedRevisions.clear()
+        self._validatedSnapshots.clear()
         self._failedSubmitPendingRetry = False
         self._lastError = ""
         self.submitBtn.setError(False)
@@ -1340,6 +1709,7 @@ class AsyncFormWizard(QWidget):
         self._activeOperation = None
         self._activeCancelHook = None
         self._activeIdempotencyKey = None
+        self._activeValidationStep = None
 
         self._guard.cancel(self._validateScope)
         self._guard.cancel(self._submitScope)
