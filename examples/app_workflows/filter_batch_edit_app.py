@@ -11,6 +11,7 @@ Reusable imports:
         FilterBatchEditPage,
         FilterBatchEditWindow,
         WorkflowPagedController,
+        measure_100k_filtered_search,
         measure_100k_performance,
     )
 
@@ -20,9 +21,12 @@ Run standalone:
 
 from __future__ import annotations
 
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+import statistics
 import sys
+import threading
 import time
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 import uuid
@@ -93,6 +97,7 @@ from qfluentwidgets.components.widgets._m3_utils import isQtValid
 # ---------------------------------------------------------------------------
 
 _CATEGORIES = ("文件夹", "配置", "点云", "文档", "图像", "日志")
+_CATEGORIES_LOWER = tuple(c.lower() for c in _CATEGORIES)
 _EXTS = {
     "文件夹": "",
     "配置": ".json",
@@ -101,9 +106,15 @@ _EXTS = {
     "图像": ".png",
     "日志": ".log",
 }
+_IS_FOLDER = tuple(c == "文件夹" for c in _CATEGORIES)
+_EXTS_LIST = tuple(_EXTS[c] for c in _CATEGORIES)
+_PREFIXES = tuple("folder_" if _IS_FOLDER[s] else "asset_" for s in range(6))
+_SLOT_NAME_CHARS = tuple(frozenset(_PREFIXES[s] + "0123456789" + _EXTS_LIST[s].lower()) for s in range(6))
 _STATUSES = ("ready", "processing", "warning", "error", "archived")
 _OWNERS = ("liber", "lidar-team", "qa", "vision", "system", "docs")
 _BASE_TIME = datetime(2026, 12, 23, 18, 0)
+_DEFAULT_SEARCH_FIELDS = ("name", "type_label", "owner", "status", "notes")
+_SCAN_CHUNK_SIZE = 1024
 
 MAX_SYNTHETIC_SIZE_KB = 4600
 
@@ -328,6 +339,22 @@ def _sort_key_value(val: Any):
     return (0, str(val).lower())
 
 
+def _filter_uses_field(node: Any, field_name: str) -> bool:
+    if node is None:
+        return False
+    if isinstance(node, FilterCondition):
+        return node.field == field_name
+    if isinstance(node, FilterGroup):
+        return any(_filter_uses_field(child, field_name) for child in node.conditions)
+    return False
+
+
+class _AsyncFetchBridge(QObject):
+    """Qt main-thread signal bridge for delivering background scan results."""
+
+    responseReady = Signal(int, object)
+
+
 # ---------------------------------------------------------------------------
 # Data Contracts for Batch Edit & Conflict Recovery
 # ---------------------------------------------------------------------------
@@ -395,17 +422,32 @@ class Deterministic100kPagedDataSource:
         *,
         idField: str = "id",
         sourceId: str = "m22-100k-source",
-        searchFields: Sequence[str] = ("name", "type_label", "owner", "status", "notes"),
+        searchFields: Sequence[str] = _DEFAULT_SEARCH_FIELDS,
+        asyncFilteredQueries: bool = True,
+        asyncScanThreshold: int = 2000,
     ):
         self._sourceId = str(sourceId)
         self._idField = str(idField)
         self._totalRows = max(0, int(totalRows))
         self._schema = workflow_filter_schema()
         self._searchFields = tuple(searchFields)
+        self._defaultSearchFieldsOnly = (self._searchFields == _DEFAULT_SEARCH_FIELDS)
+        self._asyncFilteredQueries = bool(asyncFilteredQueries)
+        self._asyncScanThreshold = max(0, int(asyncScanThreshold))
 
         # Sparse mutations (keeps 100k source memory tiny)
+        self._stateLock = threading.RLock()
+        self._bridgeLock = threading.RLock()
         self._overrides: Dict[Any, Dict[str, Any]] = {}
         self._revisions: Dict[Any, int] = {}
+
+        # Async background scan state (lazily initialized executor)
+        self._executor: Optional[ThreadPoolExecutor] = None
+        self._asyncBridge: Optional[_AsyncFetchBridge] = _AsyncFetchBridge()
+        self._asyncBridge.responseReady.connect(self._onAsyncResponseReady, Qt.QueuedConnection)
+        self._cancelEvents: Dict[int, threading.Event] = {}
+        self._asyncFutures: Dict[int, Future] = {}
+        self._asyncCallbacks: Dict[int, Tuple[Callable[[DataSourceResponse], None], float]] = {}
 
         # Fault-injection state
         self._disposed = False
@@ -425,6 +467,10 @@ class Deterministic100kPagedDataSource:
         self.requestCount = 0
         self.completedFetchCount = 0
         self.cancelledCount = 0
+        self.abortedScanCount = 0
+        self.asyncFetchCount = 0
+        self.lastMainThreadDispatchMs = 0.0
+        self.lastEndToEndMs = 0.0
         self.backendWriteCount = 0
         self.duplicateRejectedCount = 0
         self.batchSubmitAttemptCount = 0
@@ -453,48 +499,75 @@ class Deterministic100kPagedDataSource:
     # ------------------------------------------------------------------
     # Row synthesis & revision helpers
     # ------------------------------------------------------------------
-    def _synthesize_row(self, idx: int) -> Dict[str, Any]:
+    def _synthesize_row_from_snapshot(
+        self,
+        idx: int,
+        overrides: Mapping[Any, Dict[str, Any]],
+        *,
+        include_mtime: bool = True,
+    ) -> Dict[str, Any]:
         rid = idx + 1
-        if rid in self._overrides:
-            return dict(self._overrides[rid])
-        cat = _CATEGORIES[idx % len(_CATEGORIES)]
-        is_folder = cat == "文件夹"
-        ext = _EXTS[cat]
-        name = f"folder_{idx:05d}" if is_folder else f"asset_{idx:05d}{ext}"
-        return {
+        ov = overrides.get(rid)
+        if ov is not None:
+            return dict(ov)
+        slot = idx % 6
+        cat = _CATEGORIES[slot]
+        is_folder = _IS_FOLDER[slot]
+        name = f"folder_{idx:05d}" if is_folder else f"asset_{idx:05d}{_EXTS_LIST[slot]}"
+        row: Dict[str, Any] = {
             self._idField: rid,
             "name": name,
             "type_label": cat,
-            "status": _STATUSES[idx % len(_STATUSES)],
+            "status": _STATUSES[idx % 5],
             "size_kb": 0.0 if is_folder else round(8.0 + ((idx * 37.3) % 4500.0), 1),
-            "owner": _OWNERS[idx % len(_OWNERS)],
+            "owner": _OWNERS[slot],
             "priority": (idx % 5) + 1,
             "readonly": (idx % 9 == 0),
-            "mtime": _BASE_TIME - timedelta(minutes=idx * 5),
             "notes": "",
         }
+        if include_mtime:
+            row["mtime"] = _BASE_TIME - timedelta(minutes=idx * 5)
+        return row
+
+    def _synthesize_row(self, idx: int) -> Dict[str, Any]:
+        rid = idx + 1
+        with self._stateLock:
+            ov = self._overrides.get(rid)
+            if ov is not None:
+                return dict(ov)
+        return self._synthesize_row_from_snapshot(idx, {})
+
+    def _snapshot_state(self) -> Tuple[Dict[Any, Dict[str, Any]], Dict[Any, int]]:
+        with self._stateLock:
+            overrides_snap = {k: dict(v) for k, v in self._overrides.items()}
+            revisions_snap = dict(self._revisions)
+        return overrides_snap, revisions_snap
 
     def getRecordById(self, rowId: Any) -> Optional[Dict[str, Any]]:
-        if rowId in self._overrides:
-            return dict(self._overrides[rowId])
+        with self._stateLock:
+            ov = self._overrides.get(rowId)
+            if ov is not None:
+                return dict(ov)
         if isinstance(rowId, int) and 1 <= rowId <= self._totalRows:
-            return self._synthesize_row(rowId - 1)
+            return self._synthesize_row_from_snapshot(rowId - 1, {})
         return None
 
     def getRevision(self, rowId: Any) -> int:
-        return int(self._revisions.get(rowId, 1))
+        with self._stateLock:
+            return int(self._revisions.get(rowId, 1))
 
     def bumpRevision(self, rowId: Any, patch: Optional[Mapping[str, Any]] = None) -> int:
         """Simulate an external/remote edit increasing row revision."""
-        rec = self.getRecordById(rowId)
-        if rec is None:
-            raise KeyError(f"Unknown rowId: {rowId!r}")
-        if patch:
-            rec.update(dict(patch))
-        self._overrides[rowId] = rec
-        new_rev = self.getRevision(rowId) + 1
-        self._revisions[rowId] = new_rev
-        return new_rev
+        with self._stateLock:
+            rec = self.getRecordById(rowId)
+            if rec is None:
+                raise KeyError(f"Unknown rowId: {rowId!r}")
+            if patch:
+                rec.update(dict(patch))
+            self._overrides[rowId] = rec
+            new_rev = int(self._revisions.get(rowId, 1)) + 1
+            self._revisions[rowId] = new_rev
+            return new_rev
 
     # ------------------------------------------------------------------
     # Fault-injection controls
@@ -548,7 +621,110 @@ class Deterministic100kPagedDataSource:
     # ------------------------------------------------------------------
     # Query build & fetch
     # ------------------------------------------------------------------
+    def _ensure_executor(self) -> ThreadPoolExecutor:
+        with self._stateLock:
+            if self._executor is None:
+                self._executor = ThreadPoolExecutor(
+                    max_workers=2,
+                    thread_name_prefix="qfw-100k-search",
+                )
+            return self._executor
+
+    def _query_requires_scan(self, query: DataSourceQuery) -> bool:
+        if query.searchText.strip():
+            return True
+        if query.filters is not None and not (
+            isinstance(query.filters, FilterGroup) and query.filters.isEmpty()
+        ):
+            return True
+        return bool(query.sort)
+
+    def hasPendingAsyncFetches(self) -> bool:
+        """Return True if any background filtered/sorted scan is still pending."""
+        with self._stateLock:
+            return bool(self._asyncCallbacks)
+
+    def waitForPendingFetches(self, timeoutMs: int = 5000) -> bool:
+        """Pump the Qt event loop until all active async scans complete."""
+        deadline = time.perf_counter() + max(0.0, float(timeoutMs) / 1000.0)
+        app = QApplication.instance()
+        while self.hasPendingAsyncFetches():
+            if self._disposed:
+                return False
+            if app is not None:
+                QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+                QApplication.processEvents()
+            if not self.hasPendingAsyncFetches():
+                return True
+            if time.perf_counter() >= deadline:
+                return False
+            time.sleep(0.002)
+        return True
+
     def _build_response(self, query: DataSourceQuery, force_error: Optional[str] = None) -> DataSourceResponse:
+        overrides_snap, revisions_snap = self._snapshot_state()
+        resp = self._build_response_from_snapshot(
+            query,
+            overrides_snap,
+            revisions_snap,
+            force_error=force_error,
+            cancel_event=None,
+        )
+        assert resp is not None
+        return resp
+
+    def _compile_default_needle(
+        self, needle: str, has_space: bool
+    ) -> Tuple[Tuple[bool, ...], Tuple[bool, ...], Tuple[bool, ...]]:
+        """Precompute exact per-slot and per-status predicates for default search fields."""
+        if has_space:
+            return (False,) * 6, (False,) * 5, (True,) * 6
+        needle_chars = frozenset(needle)
+        slot_always_hit = tuple(
+            (needle in _CATEGORIES_LOWER[s])
+            or (needle in _OWNERS[s])
+            or (needle in _PREFIXES[s])
+            or (needle in _EXTS_LIST[s])
+            for s in range(6)
+        )
+        status_hit = tuple(needle in _STATUSES[s] for s in range(5))
+        slot_needs_name = tuple(
+            (not slot_always_hit[s]) and (needle_chars <= _SLOT_NAME_CHARS[s])
+            for s in range(6)
+        )
+        return slot_always_hit, status_hit, slot_needs_name
+
+    def _matches_default_needle(
+        self,
+        idx: int,
+        needle: str,
+        has_space: bool,
+        slot_always_hit: Tuple[bool, ...],
+        status_hit: Tuple[bool, ...],
+        slot_needs_name: Tuple[bool, ...],
+    ) -> bool:
+        slot = idx % 6
+        if not has_space:
+            if slot_always_hit[slot]:
+                return True
+            if status_hit[idx % 5]:
+                return True
+            if not slot_needs_name[slot]:
+                return False
+            return needle in f"{_PREFIXES[slot]}{idx:05d}{_EXTS_LIST[slot]}"
+        name = f"{_PREFIXES[slot]}{idx:05d}{_EXTS_LIST[slot]}"
+        hay = f"{name} {_CATEGORIES_LOWER[slot]} {_OWNERS[slot]} {_STATUSES[idx % 5]} "
+        return needle in hay
+
+    def _build_response_from_snapshot(
+        self,
+        query: DataSourceQuery,
+        overrides: Mapping[Any, Dict[str, Any]],
+        revisions: Mapping[Any, int],
+        *,
+        force_error: Optional[str] = None,
+        cancel_event: Optional[threading.Event] = None,
+    ) -> Optional[DataSourceResponse]:
         if force_error is not None:
             return DataSourceResponse(
                 requestId=query.requestId,
@@ -571,19 +747,28 @@ class Deterministic100kPagedDataSource:
                 )
 
         needle = query.searchText.strip().lower()
+        has_space = " " in needle
         has_filter = query.filters is not None and not (
             isinstance(query.filters, FilterGroup) and query.filters.isEmpty()
         )
         has_sort = bool(query.sort)
+        total_rows = self._totalRows
+        offset = _decode_cursor(query.cursor, query.queryRevision)
+        end = offset + query.pageSize
+        id_field = self._idField
+        search_fields = self._searchFields
+        default_fields_only = self._defaultSearchFieldsOnly
 
         # Fast path: O(pageSize) direct slice over 100k rows
         if not needle and not has_filter and not has_sort:
-            total = self._totalRows
-            offset = _decode_cursor(query.cursor, query.queryRevision)
-            end = min(total, offset + query.pageSize)
-            rows = tuple(self._synthesize_row(i) for i in range(offset, end))
-            revs = {r[self._idField]: self.getRevision(r[self._idField]) for r in rows}
-            next_c = _encode_cursor(end, query.queryRevision) if end < total else None
+            total = total_rows
+            slice_end = min(total, end)
+            rows = tuple(
+                self._synthesize_row_from_snapshot(i, overrides, include_mtime=True)
+                for i in range(offset, slice_end)
+            )
+            revs = {r[id_field]: int(revisions.get(r[id_field], 1)) for r in rows}
+            next_c = _encode_cursor(slice_end, query.queryRevision) if slice_end < total else None
             prev_c = _encode_cursor(max(0, offset - query.pageSize), query.queryRevision) if offset > 0 else None
             return DataSourceResponse(
                 requestId=query.requestId,
@@ -597,28 +782,166 @@ class Deterministic100kPagedDataSource:
                 revisions=revs,
             )
 
-        matched: List[Dict[str, Any]] = []
-        for idx in range(self._totalRows):
-            rec = self._synthesize_row(idx)
-            if needle:
-                hay = " ".join(str(rec.get(f, "")) for f in self._searchFields).lower()
-                if needle not in hay:
+        filter_needs_mtime = has_filter and _filter_uses_field(query.filters, "mtime")
+        has_overrides = bool(overrides)
+        if needle and default_fields_only:
+            slot_always_hit, status_hit, slot_needs_name = self._compile_default_needle(needle, has_space)
+        else:
+            slot_always_hit = (False,) * 6
+            status_hit = (False,) * 5
+            slot_needs_name = (False,) * 6
+
+        # Unsorted scan: O(pageSize) memory streaming — only materialize rows in [offset, end)
+        if not has_sort:
+            page_list: List[Dict[str, Any]] = []
+            matched_count = 0
+            for idx in range(total_rows):
+                if cancel_event is not None and (idx & (_SCAN_CHUNK_SIZE - 1)) == 0:
+                    if cancel_event.is_set() or self._disposed:
+                        return None
+                rid = idx + 1
+                ov = overrides.get(rid) if has_overrides else None
+                if ov is not None:
+                    if needle:
+                        hay = " ".join(str(ov.get(f, "")) for f in search_fields).lower()
+                        if needle not in hay:
+                            continue
+                    if has_filter and not evaluate_filter(query.filters, ov):
+                        continue
+                    if offset <= matched_count < end:
+                        page_list.append(dict(ov))
+                    matched_count += 1
                     continue
-            if has_filter and not evaluate_filter(query.filters, rec):
+
+                if needle:
+                    if default_fields_only:
+                        if not self._matches_default_needle(
+                            idx, needle, has_space, slot_always_hit, status_hit, slot_needs_name
+                        ):
+                            continue
+                    else:
+                        rec_check = self._synthesize_row_from_snapshot(idx, overrides, include_mtime=False)
+                        hay = " ".join(str(rec_check.get(f, "")) for f in search_fields).lower()
+                        if needle not in hay:
+                            continue
+                        if has_filter and not evaluate_filter(
+                            query.filters,
+                            self._synthesize_row_from_snapshot(idx, overrides, include_mtime=True)
+                            if filter_needs_mtime
+                            else rec_check,
+                        ):
+                            continue
+                        if offset <= matched_count < end:
+                            if filter_needs_mtime:
+                                page_list.append(self._synthesize_row_from_snapshot(idx, overrides, include_mtime=True))
+                            else:
+                                rec_check["mtime"] = _BASE_TIME - timedelta(minutes=idx * 5)
+                                page_list.append(rec_check)
+                        matched_count += 1
+                        continue
+
+                if has_filter:
+                    rec_f = self._synthesize_row_from_snapshot(idx, overrides, include_mtime=filter_needs_mtime)
+                    if not evaluate_filter(query.filters, rec_f):
+                        continue
+                    if offset <= matched_count < end:
+                        if not filter_needs_mtime:
+                            rec_f["mtime"] = _BASE_TIME - timedelta(minutes=idx * 5)
+                        page_list.append(rec_f)
+                    matched_count += 1
+                    continue
+
+                if offset <= matched_count < end:
+                    page_list.append(self._synthesize_row_from_snapshot(idx, overrides, include_mtime=True))
+                matched_count += 1
+
+            if cancel_event is not None and (cancel_event.is_set() or self._disposed):
+                return None
+
+            total = matched_count
+            slice_end = min(total, end)
+            page_rows = tuple(page_list)
+            revs = {r[id_field]: int(revisions.get(r[id_field], 1)) for r in page_rows}
+            next_c = _encode_cursor(slice_end, query.queryRevision) if slice_end < total else None
+            prev_c = _encode_cursor(max(0, offset - query.pageSize), query.queryRevision) if offset > 0 else None
+            return DataSourceResponse(
+                requestId=query.requestId,
+                queryRevision=query.queryRevision,
+                records=page_rows,
+                nextCursor=next_c,
+                prevCursor=prev_c,
+                totalCount=total,
+                cursor=query.cursor,
+                sourceId=self._sourceId,
+                revisions=revs,
+            )
+
+        # Sorted scan: store compact sort-key tuples, drop immediately after page slice
+        sort_keys = tuple(k for k, _d in query.sort)
+        need_mtime = filter_needs_mtime or ("mtime" in sort_keys) or (id_field == "mtime")
+        entries: List[Tuple[Any, ...]] = []
+        for idx in range(total_rows):
+            if cancel_event is not None and (idx & (_SCAN_CHUNK_SIZE - 1)) == 0:
+                if cancel_event.is_set() or self._disposed:
+                    return None
+            rid = idx + 1
+            ov = overrides.get(rid) if has_overrides else None
+            if ov is not None:
+                if needle:
+                    hay = " ".join(str(ov.get(f, "")) for f in search_fields).lower()
+                    if needle not in hay:
+                        continue
+                if has_filter and not evaluate_filter(query.filters, ov):
+                    continue
+                entries.append(
+                    (idx, _sort_key_value(ov.get(id_field)), *(_sort_key_value(ov.get(k)) for k in sort_keys))
+                )
                 continue
-            matched.append(rec)
 
-        if has_sort:
-            matched.sort(key=lambda r: _sort_key_value(r.get(self._idField)))
-            for key, direction in reversed(query.sort):
-                matched.sort(key=lambda r, k=key: _sort_key_value(r.get(k)), reverse=(direction == "desc"))
+            if needle and default_fields_only:
+                if not self._matches_default_needle(
+                    idx, needle, has_space, slot_always_hit, status_hit, slot_needs_name
+                ):
+                    continue
+                rec = self._synthesize_row_from_snapshot(idx, overrides, include_mtime=need_mtime)
+                if has_filter and not evaluate_filter(query.filters, rec):
+                    continue
+            else:
+                rec = self._synthesize_row_from_snapshot(idx, overrides, include_mtime=need_mtime)
+                if needle:
+                    hay = " ".join(str(rec.get(f, "")) for f in search_fields).lower()
+                    if needle not in hay:
+                        continue
+                if has_filter and not evaluate_filter(query.filters, rec):
+                    continue
 
-        total = len(matched)
-        offset = _decode_cursor(query.cursor, query.queryRevision)
-        end = min(total, offset + query.pageSize)
-        page_rows = tuple(matched[offset:end])
-        revs = {r[self._idField]: self.getRevision(r[self._idField]) for r in page_rows}
-        next_c = _encode_cursor(end, query.queryRevision) if end < total else None
+            entries.append(
+                (idx, _sort_key_value(rec.get(id_field)), *(_sort_key_value(rec.get(k)) for k in sort_keys))
+            )
+
+        if cancel_event is not None and (cancel_event.is_set() or self._disposed):
+            return None
+
+        entries.sort(key=lambda e: e[1])
+        for pos in range(len(sort_keys) - 1, -1, -1):
+            if cancel_event is not None and (cancel_event.is_set() or self._disposed):
+                return None
+            direction = query.sort[pos][1]
+            col_idx = pos + 2
+            entries.sort(key=lambda e, p=col_idx: e[p], reverse=(direction == "desc"))
+
+        if cancel_event is not None and (cancel_event.is_set() or self._disposed):
+            return None
+
+        total = len(entries)
+        slice_end = min(total, end)
+        page_rows = tuple(
+            self._synthesize_row_from_snapshot(e[0], overrides, include_mtime=True)
+            for e in entries[offset:slice_end]
+        )
+        del entries
+        revs = {r[id_field]: int(revisions.get(r[id_field], 1)) for r in page_rows}
+        next_c = _encode_cursor(slice_end, query.queryRevision) if slice_end < total else None
         prev_c = _encode_cursor(max(0, offset - query.pageSize), query.queryRevision) if offset > 0 else None
         return DataSourceResponse(
             requestId=query.requestId,
@@ -631,6 +954,87 @@ class Deterministic100kPagedDataSource:
             sourceId=self._sourceId,
             revisions=revs,
         )
+
+    def _onAsyncResponseReady(self, requestId: int, response: DataSourceResponse):
+        with self._stateLock:
+            ev = self._cancelEvents.pop(requestId, None)
+            self._asyncFutures.pop(requestId, None)
+            cb_entry = self._asyncCallbacks.pop(requestId, None)
+            is_cancelled = (requestId in self._cancelledIds) or (ev is not None and ev.is_set())
+            self._cancelledIds.discard(requestId)
+            disposed = self._disposed
+            if disposed or cb_entry is None:
+                return
+            if is_cancelled:
+                self.abortedScanCount += 1
+                return
+            cb, start_t = cb_entry
+            self.completedFetchCount += 1
+            self.lastEndToEndMs = (time.perf_counter() - start_t) * 1000.0
+        cb(response)
+
+    def _run_async_scan(
+        self,
+        query: DataSourceQuery,
+        overrides_snap: Mapping[Any, Dict[str, Any]],
+        revisions_snap: Mapping[Any, int],
+        cancel_event: threading.Event,
+    ):
+        req_id = query.requestId
+        if cancel_event.is_set() or self._disposed:
+            with self._stateLock:
+                if self._cancelEvents.pop(req_id, None) is not None:
+                    self._asyncFutures.pop(req_id, None)
+                    self._asyncCallbacks.pop(req_id, None)
+                    self._cancelledIds.discard(req_id)
+                    self.abortedScanCount += 1
+            return
+
+        try:
+            resp = self._build_response_from_snapshot(
+                query,
+                overrides_snap,
+                revisions_snap,
+                force_error=None,
+                cancel_event=cancel_event,
+            )
+        except Exception as exc:
+            resp = DataSourceResponse(
+                requestId=req_id,
+                queryRevision=query.queryRevision,
+                cursor=query.cursor,
+                sourceId=self._sourceId,
+                error=f"Async query error: {exc}",
+            )
+
+        if resp is None or cancel_event.is_set() or self._disposed:
+            with self._stateLock:
+                if self._cancelEvents.pop(req_id, None) is not None:
+                    self._asyncFutures.pop(req_id, None)
+                    self._asyncCallbacks.pop(req_id, None)
+                    self._cancelledIds.discard(req_id)
+                    self.abortedScanCount += 1
+            return
+
+        with self._bridgeLock:
+            bridge = self._asyncBridge
+            if self._disposed or bridge is None or cancel_event.is_set():
+                with self._stateLock:
+                    if self._cancelEvents.pop(req_id, None) is not None:
+                        self._asyncFutures.pop(req_id, None)
+                        self._asyncCallbacks.pop(req_id, None)
+                        self._cancelledIds.discard(req_id)
+                        self.abortedScanCount += 1
+                return
+            try:
+                bridge.responseReady.emit(req_id, resp)
+            except RuntimeError:
+                with self._stateLock:
+                    if self._cancelEvents.pop(req_id, None) is not None:
+                        self._asyncFutures.pop(req_id, None)
+                        self._asyncCallbacks.pop(req_id, None)
+                        self._cancelledIds.discard(req_id)
+                        self.abortedScanCount += 1
 
     def _schedule_timer(self, delay_ms: int, fn: Callable[[], None]):
         if self._disposed:
@@ -652,6 +1056,7 @@ class Deterministic100kPagedDataSource:
     def fetch(self, query: DataSourceQuery, callback: Callable[[DataSourceResponse], None]) -> None:
         if self._disposed:
             return
+        t0 = time.perf_counter()
         self.requestCount += 1
         forced_err = self._failNextFetchError
         self._failNextFetchError = None
@@ -659,6 +1064,7 @@ class Deterministic100kPagedDataSource:
         if self._holdNextFetch:
             self._holdNextFetch = False
             self._pendingFetches[query.requestId] = (query, callback)
+            self.lastMainThreadDispatchMs = (time.perf_counter() - t0) * 1000.0
             return
 
         delay = self._slowNextDelayMs
@@ -680,62 +1086,120 @@ class Deterministic100kPagedDataSource:
                 cb(resp)
 
             self._schedule_timer(delay, _deliver)
+            self.lastMainThreadDispatchMs = (time.perf_counter() - t0) * 1000.0
+            return
+
+        use_async = (
+            forced_err is None
+            and self._asyncFilteredQueries
+            and self._totalRows >= self._asyncScanThreshold
+            and self._query_requires_scan(query)
+        )
+        if use_async:
+            overrides_snap, revisions_snap = self._snapshot_state()
+            cancel_event = threading.Event()
+            with self._stateLock:
+                if self._disposed:
+                    return
+                # Supersede and cancel any older in-flight async scans
+                for old_id, old_ev in list(self._cancelEvents.items()):
+                    if old_id != query.requestId and not old_ev.is_set():
+                        old_ev.set()
+                        self._cancelledIds.add(old_id)
+                        self.cancelledCount += 1
+                        old_fut = self._asyncFutures.get(old_id)
+                        if old_fut is not None and not old_fut.done() and old_fut.cancel():
+                            self._cancelEvents.pop(old_id, None)
+                            self._asyncFutures.pop(old_id, None)
+                            self._asyncCallbacks.pop(old_id, None)
+                            self._cancelledIds.discard(old_id)
+                            self.abortedScanCount += 1
+
+                self._cancelEvents[query.requestId] = cancel_event
+                self._asyncCallbacks[query.requestId] = (callback, t0)
+                self.asyncFetchCount += 1
+                executor = self._ensure_executor()
+                fut = executor.submit(
+                    self._run_async_scan,
+                    query,
+                    overrides_snap,
+                    revisions_snap,
+                    cancel_event,
+                )
+                self._asyncFutures[query.requestId] = fut
+            self.lastMainThreadDispatchMs = (time.perf_counter() - t0) * 1000.0
             return
 
         resp = self._build_response(query, force_error=forced_err)
         self.completedFetchCount += 1
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        self.lastMainThreadDispatchMs = elapsed_ms
+        self.lastEndToEndMs = elapsed_ms
         callback(resp)
 
     def cancel(self, requestId: int) -> bool:
-        self._cancelledIds.add(requestId)
-        if requestId in self._pendingFetches:
-            self.cancelledCount += 1
-            # Keep held manual fetches in _pendingFetches ONLY if caller wants to
-            # explicitly dispatch a stale response later? No: remove only timer-based
-            # unless manually re-injected via dispatchFetch; actually keeping them
-            # lets tests prove stale delivery is discarded by the controller!
-            return True
-        return False
+        with self._stateLock:
+            self._cancelledIds.add(requestId)
+            found = False
+            ev = self._cancelEvents.get(requestId)
+            if ev is not None:
+                ev.set()
+                found = True
+            fut = self._asyncFutures.get(requestId)
+            if fut is not None and not fut.done():
+                found = True
+                if fut.cancel():
+                    self._cancelEvents.pop(requestId, None)
+                    self._asyncFutures.pop(requestId, None)
+                    self._asyncCallbacks.pop(requestId, None)
+                    self._cancelledIds.discard(requestId)
+                    self.abortedScanCount += 1
+            if requestId in self._pendingFetches:
+                found = True
+            if found:
+                self.cancelledCount += 1
+            return found
 
     # ------------------------------------------------------------------
     # Single & Batch Mutations with Idempotency & Optimistic Concurrency
     # ------------------------------------------------------------------
     def _apply_single(self, request: MutationRequest) -> MutationResult:
-        current = self.getRecordById(request.rowId)
-        if current is None:
-            return MutationResult(
-                requestId=request.requestId,
-                rowId=request.rowId,
-                ok=False,
-                error=f"Record not found: {request.rowId!r}",
-            )
-        server_rev = self.getRevision(request.rowId)
-        if int(request.expectedRevision) != server_rev:
-            return MutationResult(
-                requestId=request.requestId,
-                rowId=request.rowId,
-                ok=False,
-                conflict=True,
-                serverRecord=dict(current),
-                serverRevision=server_rev,
-                error=f"Revision conflict: local v{request.expectedRevision}, remote v{server_rev}",
-            )
+        with self._stateLock:
+            current = self.getRecordById(request.rowId)
+            if current is None:
+                return MutationResult(
+                    requestId=request.requestId,
+                    rowId=request.rowId,
+                    ok=False,
+                    error=f"Record not found: {request.rowId!r}",
+                )
+            server_rev = int(self._revisions.get(request.rowId, 1))
+            if int(request.expectedRevision) != server_rev:
+                return MutationResult(
+                    requestId=request.requestId,
+                    rowId=request.rowId,
+                    ok=False,
+                    conflict=True,
+                    serverRecord=dict(current),
+                    serverRevision=server_rev,
+                    error=f"Revision conflict: local v{request.expectedRevision}, remote v{server_rev}",
+                )
 
-        updated = dict(current)
-        for k, v in request.changes.items():
-            if k != self._idField:
-                updated[k] = v
-        new_rev = server_rev + 1
-        self._overrides[request.rowId] = updated
-        self._revisions[request.rowId] = new_rev
-        self.backendWriteCount += 1
-        return MutationResult(
-            requestId=request.requestId,
-            rowId=request.rowId,
-            ok=True,
-            newRevision=new_rev,
-            record=dict(updated),
-        )
+            updated = dict(current)
+            for k, v in request.changes.items():
+                if k != self._idField:
+                    updated[k] = v
+            new_rev = server_rev + 1
+            self._overrides[request.rowId] = updated
+            self._revisions[request.rowId] = new_rev
+            self.backendWriteCount += 1
+            return MutationResult(
+                requestId=request.requestId,
+                rowId=request.rowId,
+                ok=True,
+                newRevision=new_rev,
+                record=dict(updated),
+            )
 
     def commitUpdate(self, request: MutationRequest, callback: Callable[[MutationResult], None]) -> None:
         callback(self._apply_single(request))
@@ -803,8 +1267,40 @@ class Deterministic100kPagedDataSource:
         callback(results, err_msg, False)
 
     def dispose(self):
-        """Stop all pending timers and clear queued callbacks."""
-        self._disposed = True
+        """Stop all pending timers, cancel background scans, and release bridge/executor."""
+        with self._stateLock:
+            self._disposed = True
+            for ev in self._cancelEvents.values():
+                ev.set()
+            for fut in self._asyncFutures.values():
+                if not fut.done():
+                    fut.cancel()
+            self._cancelEvents.clear()
+            self._asyncFutures.clear()
+            self._asyncCallbacks.clear()
+            self._cancelledIds.clear()
+            executor = self._executor
+            self._executor = None
+
+        if executor is not None:
+            try:
+                executor.shutdown(wait=False, cancel_futures=True)
+            except TypeError:
+                executor.shutdown(wait=False)
+
+        with self._bridgeLock:
+            bridge = self._asyncBridge
+            self._asyncBridge = None
+        if bridge is not None:
+            try:
+                bridge.responseReady.disconnect(self._onAsyncResponseReady)
+            except (RuntimeError, TypeError):
+                pass
+            try:
+                bridge.deleteLater()
+            except RuntimeError:
+                pass
+
         for timer in list(self._timers):
             try:
                 timer.stop()
@@ -2210,6 +2706,12 @@ class FilterBatchEditPage(QWidget):
     def dataSource(self) -> Deterministic100kPagedDataSource:
         return self._source
 
+    def hasPendingAsyncFetches(self) -> bool:
+        return self._source.hasPendingAsyncFetches()
+
+    def waitForPendingFetches(self, timeoutMs: int = 5000) -> bool:
+        return self._source.waitForPendingFetches(timeoutMs=timeoutMs)
+
     def isBatchInFlight(self) -> bool:
         return self._batchInFlight
 
@@ -2322,6 +2824,112 @@ def measure_100k_performance(
             "fetch_count": int(source.requestCount),
         }
     finally:
+        page.dispose()
+        page.close()
+        page.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        QApplication.processEvents()
+
+
+def measure_100k_filtered_search(
+    queries: Sequence[str] = ("asset", "asset_01234", "no_match_999999", "folder", "asset_999"),
+    page_size: int = 100,
+    max_cached_pages: int = 3,
+    timeout_ms: int = 10_000,
+) -> Dict[str, Any]:
+    """Measure main-thread initiation latency, end-to-end completion latency,
+    event-loop heartbeat stall, and bounded cache footprint for async filtered
+    queries over a 100,000-row dataset.
+    """
+    app = QApplication.instance()
+    if app is None:
+        raise RuntimeError("QApplication must exist before calling measure_100k_filtered_search()")
+
+    source = Deterministic100kPagedDataSource(totalRows=100_000)
+    page = FilterBatchEditPage(
+        source=source,
+        totalRows=100_000,
+        pageSize=page_size,
+        maxCachedPages=max_cached_pages,
+        autoFetch=True,
+    )
+    QApplication.processEvents()
+
+    per_query_init: Dict[str, float] = {}
+    per_query_e2e: Dict[str, float] = {}
+    total_counts: Dict[str, Optional[int]] = {}
+    max_stall_ms = 0.0
+    heartbeat_ticks = 0
+
+    heartbeat = QTimer()
+    heartbeat.setTimerType(Qt.PreciseTimer)
+    heartbeat.setInterval(5)
+    last_tick = [time.perf_counter()]
+
+    def _on_tick():
+        nonlocal max_stall_ms, heartbeat_ticks
+        now = time.perf_counter()
+        gap_ms = (now - last_tick[0]) * 1000.0
+        last_tick[0] = now
+        heartbeat_ticks += 1
+        if gap_ms > max_stall_ms:
+            max_stall_ms = gap_ms
+
+    heartbeat.timeout.connect(_on_tick)
+
+    try:
+        for q in queries:
+            last_tick[0] = time.perf_counter()
+            heartbeat.start()
+
+            t0 = time.perf_counter()
+            page.searchEdit.setText(q)
+            page.applyFilters()
+            init_ms = (time.perf_counter() - t0) * 1000.0
+            per_query_init[q] = round(init_ms, 3)
+
+            gap_after_init = (time.perf_counter() - last_tick[0]) * 1000.0
+            if gap_after_init > max_stall_ms:
+                max_stall_ms = gap_after_init
+
+            deadline = time.perf_counter() + (max(1, int(timeout_ms)) / 1000.0)
+            while source.hasPendingAsyncFetches():
+                QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+                QApplication.processEvents()
+                if not source.hasPendingAsyncFetches():
+                    break
+                if time.perf_counter() >= deadline:
+                    raise TimeoutError(f"Async 100k search timed out for query {q!r}")
+                time.sleep(0)
+
+            e2e_ms = (time.perf_counter() - t0) * 1000.0
+            per_query_e2e[q] = round(e2e_ms, 3)
+            total_counts[q] = page.controller.totalCount()
+            heartbeat.stop()
+
+        init_vals = list(per_query_init.values())
+        e2e_vals = list(per_query_e2e.values())
+        peaks = page.controller.peakMetrics()
+        return {
+            "total_rows": source.totalRows,
+            "page_size": int(page_size),
+            "max_cached_pages": int(max_cached_pages),
+            "queries": list(queries),
+            "main_thread_init_ms": per_query_init,
+            "main_thread_init_median_ms": round(statistics.median(init_vals), 3) if init_vals else 0.0,
+            "end_to_end_ms": per_query_e2e,
+            "end_to_end_median_ms": round(statistics.median(e2e_vals), 3) if e2e_vals else 0.0,
+            "max_event_loop_stall_ms": round(max_stall_ms, 3),
+            "heartbeat_ticks": int(heartbeat_ticks),
+            "total_counts": total_counts,
+            "max_resident_pages": int(peaks["max_resident_pages"]),
+            "max_resident_rows": int(peaks["max_resident_rows"]),
+            "async_fetch_count": int(source.asyncFetchCount),
+            "aborted_scan_count": int(source.abortedScanCount),
+        }
+    finally:
+        heartbeat.stop()
+        heartbeat.deleteLater()
         page.dispose()
         page.close()
         page.deleteLater()

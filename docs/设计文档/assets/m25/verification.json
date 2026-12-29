@@ -1,0 +1,110 @@
+{
+  "milestone": "M25",
+  "baseline_commit": "097c533",
+  "host": "Windows 11 x64 (build 26300)",
+  "python": "3.11.9",
+  "pyside6": "6.12.1",
+  "benchmarks": {
+    "single_select_combobox_offscreen_ms": {
+      "100": { "samples": [16.16, 17.99, 19.01, 15.52, 15.87], "median": 16.16, "before": 64.73 },
+      "500": { "samples": [45.56, 54.61, 43.18, 43.98, 50.13], "median": 45.56, "before": 926.07 },
+      "1000": { "samples": [83.56, 207.23, 75.75, 80.99, 79.42], "median": 80.99, "before": 3495.52, "target": 120.0 }
+    },
+    "windows_native_1000_item_median_ms": {
+      "ComboBox": 123.74,
+      "ModelComboBox": 127.18,
+      "MultiSelectionComboBox": 32.89
+    },
+    "multi_selection_combobox_offscreen_ms": {
+      "100": 10.66,
+      "500": 12.16,
+      "1000": 18.82,
+      "target_1000": 50.0
+    },
+    "gallery_lru_cache_2": {
+      "created": 3,
+      "reused": 10,
+      "destroyed": 0,
+      "evicted": 0
+    },
+    "async_100k_filtered_search": {
+      "probe_apply_filters_ms": {
+        "asset": 12.71,
+        "asset_01234": 1.3,
+        "no_match_999999": 0.99,
+        "folder": 0.74,
+        "asset_999": 2.08,
+        "median": 1.3,
+        "before_median": 255.59
+      },
+      "measure_100k_filtered_search": {
+        "main_thread_init_ms": {
+          "asset": 6.884,
+          "asset_01234": 0.737,
+          "no_match_999999": 0.709,
+          "folder": 0.783,
+          "asset_999": 0.754
+        },
+        "main_thread_init_median_ms": 0.754,
+        "target_init_ms": 30.0,
+        "end_to_end_ms": {
+          "asset": 22.849,
+          "asset_01234": 39.542,
+          "no_match_999999": 21.907,
+          "folder": 22.902,
+          "asset_999": 42.177
+        },
+        "end_to_end_median_ms": 22.902,
+        "max_event_loop_stall_ms": 40.033,
+        "heartbeat_ticks": 6,
+        "total_counts": {
+          "asset": 83333,
+          "asset_01234": 1,
+          "no_match_999999": 0,
+          "folder": 16667,
+          "asset_999": 83
+        },
+        "max_resident_pages": 1,
+        "max_resident_rows": 100
+      }
+    },
+    "async_paged_window_cache": {
+      "pages_fetched": 1000,
+      "resident_pages_after_1000": 3,
+      "resident_items_after_1000": 300,
+      "invalid_rows_after_shrink_to_50": 0,
+      "active_scopes_after_clear": 0,
+      "stress_rounds_verified": 32,
+      "stress_fetches_verified": 3200
+    }
+  },
+  "m25_new_suites": {
+    "test_m25_menu_perf.py": 9,
+    "test_m25_async_search.py": 7,
+    "test_m25_cache_governance.py": 8,
+    "total_new_tests": 24
+  },
+  "full_regression": {
+    "tier": "full",
+    "total_modules": 98,
+    "passed": 95,
+    "passed_with_skips": 3,
+    "assertion_failure": 0,
+    "crash": 0,
+    "timeout": 0,
+    "total_tests": 922,
+    "offscreen_passed": 914,
+    "offscreen_skipped_native": 8,
+    "windows_native_isolated_passed": "6/6 suites (M25.1/2/3 + OpenGL/DrawingView 8 native cases)",
+    "deduplicated_passed": 922
+  },
+  "checks": {
+    "m18_dual_cache_stability": "passed (rounds=1)",
+    "public_api_manifest": "passed (731 top-level, 27 identity, 386/531 full typed, 0 eager optional deps)",
+    "m17_devtools_validate": "passed (0 errors, 0 warnings)"
+  },
+  "notes": [
+    "max_event_loop_stall_ms (~38-40 ms) reflects CPython GIL residency during pure-Python 100k synthetic scan; true C-extension/SQLite/remote server backends release the GIL.",
+    "Windows native 1000-item ComboBox open median is 123.74 ms due to DirectWrite font shaping + DWM popup chrome vs 80.99 ms offscreen (both ~97% faster than the 3,495 ms O(N^2) baseline)."
+  ]
+}
