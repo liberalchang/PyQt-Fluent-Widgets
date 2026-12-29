@@ -1,7 +1,7 @@
 # coding:utf-8
 """Immutable data contracts, protocols, and state objects for M14 data workspace."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Any, Callable, Dict, List, Mapping, Optional, Protocol, Sequence, Tuple, runtime_checkable
 
@@ -168,6 +168,62 @@ class DataEditHistory:
 
     def canRedo(self) -> bool:
         return bool(self._redoStack)
+
+    def peekUndo(self) -> Optional[DataEditEntry]:
+        return self._undoStack[-1] if self._undoStack else None
+
+    def peekRedo(self) -> Optional[DataEditEntry]:
+        return self._redoStack[-1] if self._redoStack else None
+
+    def commitUndo(
+        self,
+        newRevision: Optional[int] = None,
+        *,
+        expectedEntry: Optional[DataEditEntry] = None,
+    ) -> Optional[DataEditEntry]:
+        if not self._undoStack:
+            return None
+        top = self._undoStack[-1]
+        if expectedEntry is not None and top is not expectedEntry and top != expectedEntry:
+            return None
+        entry = self._undoStack.pop()
+        moved = entry
+        if newRevision is not None:
+            rev = int(newRevision)
+            moved = replace(entry, beforeRevision=rev)
+            for i, e in enumerate(self._undoStack):
+                if e.rowId == entry.rowId and e.afterRevision in (entry.beforeRevision, entry.afterRevision):
+                    self._undoStack[i] = replace(e, afterRevision=rev)
+            for i, e in enumerate(self._redoStack):
+                if e.rowId == entry.rowId and e.beforeRevision == entry.afterRevision:
+                    self._redoStack[i] = replace(e, beforeRevision=rev)
+        self._redoStack.append(moved)
+        return moved
+
+    def commitRedo(
+        self,
+        newRevision: Optional[int] = None,
+        *,
+        expectedEntry: Optional[DataEditEntry] = None,
+    ) -> Optional[DataEditEntry]:
+        if not self._redoStack:
+            return None
+        top = self._redoStack[-1]
+        if expectedEntry is not None and top is not expectedEntry and top != expectedEntry:
+            return None
+        entry = self._redoStack.pop()
+        moved = entry
+        if newRevision is not None:
+            rev = int(newRevision)
+            moved = replace(entry, afterRevision=rev)
+            for i, e in enumerate(self._redoStack):
+                if e.rowId == entry.rowId and e.beforeRevision == entry.beforeRevision:
+                    self._redoStack[i] = replace(e, beforeRevision=rev)
+            for i, e in enumerate(self._undoStack):
+                if e.rowId == entry.rowId and e.afterRevision == entry.beforeRevision:
+                    self._undoStack[i] = replace(e, afterRevision=rev)
+        self._undoStack.append(moved)
+        return moved
 
     def popUndo(self) -> Optional[DataEditEntry]:
         if not self._undoStack:

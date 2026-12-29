@@ -3,7 +3,7 @@ import sys
 from typing import Union, Iterable, Optional
 import weakref
 
-from PySide6.QtCore import Qt, Signal, QRectF, QPoint, QEvent
+from PySide6.QtCore import Qt, Signal, QRectF, QPoint, QEvent, QObject
 from PySide6.QtGui import QPainter, QAction, QCursor, QIcon, QPen
 from PySide6.QtWidgets import QPushButton, QApplication, QWidget
 
@@ -65,6 +65,36 @@ class ComboItem:
             self._icon = QIcon()
 
 
+class _ComboBoxMenuKeyFilter(QObject):
+    """ Keyboard activation and escape filter for ComboBoxBase popup menus """
+
+    def __init__(self, combo, menu, activate_list_item):
+        super().__init__(menu)
+        self._combo_ref = weakref.ref(combo)
+        self._menu_ref = weakref.ref(menu)
+        self._activate_list_item = activate_list_item
+
+    def eventFilter(self, obj, e: QEvent):
+        if e.type() == QEvent.Type.KeyPress:
+            menu = self._menu_ref()
+            combo = self._combo_ref()
+            if menu is None or not _is_qt_valid(menu):
+                return False
+            key = e.key()
+            if key == Qt.Key.Key_Escape:
+                menu._hideMenu(False)
+                if combo is not None and _is_qt_valid(combo):
+                    combo.setFocus(Qt.FocusReason.PopupFocusReason)
+                e.accept()
+                return True
+            if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
+                current_item = menu.view.currentItem() if _is_qt_valid(menu.view) else None
+                self._activate_list_item(current_item, restore_focus=True)
+                e.accept()
+                return True
+        return super().eventFilter(obj, e)
+
+
 class ComboBoxBase:
     """ Combo box base """
     activated = Signal(int)
@@ -80,6 +110,7 @@ class ComboBoxBase:
         self._currentIndex = -1
         self._maxVisibleItems = -1
         self.dropMenu = None
+        self._dropMenuState = None
         self._placeholderText = ""
 
         FluentStyleSheet.COMBO_BOX.apply(self)
@@ -118,7 +149,18 @@ class ComboBoxBase:
         if not 0 <= index < len(self.items):
             return
 
+        old_index = self.currentIndex()
+        old_text = self.currentText()
+        self._closeComboMenu()
         self.items.pop(index)
+
+        if self.count() == 0:
+            self.clear()
+            if old_index >= 0:
+                if old_text != self.currentText():
+                    self.currentTextChanged.emit(self.currentText())
+                self.currentIndexChanged.emit(-1)
+            return
 
         if index < self.currentIndex():
             self.setCurrentIndex(self._currentIndex - 1)
@@ -129,9 +171,6 @@ class ComboBoxBase:
                 self.setText(self.itemText(0))
                 self.currentTextChanged.emit(self.currentText())
                 self.currentIndexChanged.emit(0)
-
-        if self.count() == 0:
-            self.clear()
 
     def currentIndex(self):
         return self._currentIndex
@@ -206,6 +245,7 @@ class ComboBoxBase:
         self.items[index].text = text
         if self.currentIndex() == index:
             self.setText(text)
+        self._syncOpenMenuAction(self.items[index], text=text)
 
     def itemData(self, index: int):
         """ Returns the data in the given index """
@@ -242,6 +282,7 @@ class ComboBoxBase:
         """ Sets the enabled status of the item on the given index """
         if 0 <= index < len(self.items):
             self.items[index].isEnabled = isEnabled
+            self._syncOpenMenuAction(self.items[index], isEnabled=isEnabled)
 
     def findData(self, data):
         """ Returns the index of the item containing the given data, otherwise returns -1 """
@@ -261,6 +302,7 @@ class ComboBoxBase:
 
     def clear(self):
         """ Clears the combobox, removing all items. """
+        self._closeComboMenu()
         if self.currentIndex() >= 0:
             self.setText('')
 
@@ -273,6 +315,7 @@ class ComboBoxBase:
 
     def insertItem(self, index: int, text: str, icon: Union[str, QIcon, FluentIconBase] = None, userData=None):
         """ Inserts item into the combobox at the given index. """
+        self._closeComboMenu()
         item = ComboItem(text, icon, userData)
         self.items.insert(index, item)
 
@@ -281,6 +324,7 @@ class ComboBoxBase:
 
     def insertItems(self, index: int, texts: Iterable[str]):
         """ Inserts items into the combobox, starting at the index specified. """
+        self._closeComboMenu()
         pos = index
         for text in texts:
             item = ComboItem(text)
@@ -296,7 +340,28 @@ class ComboBoxBase:
     def maxVisibleItems(self):
         return self._maxVisibleItems
 
+    def _syncOpenMenuAction(self, item: ComboItem, *, text: Optional[str] = None, isEnabled: Optional[bool] = None):
+        state = getattr(self, "_dropMenuState", None)
+        menu = self.dropMenu
+        if not state or not state.get("active") or not menu or not _is_qt_valid(menu):
+            return
+
+        for act_ref, item_ref in state["action_bindings"].values():
+            if item_ref() is item:
+                action = act_ref()
+                if action is not None and _is_qt_valid(action):
+                    if text is not None:
+                        action.setText(text)
+                    if isEnabled is not None:
+                        action.setEnabled(isEnabled)
+                break
+
     def _closeComboMenu(self):
+        state = getattr(self, "_dropMenuState", None)
+        if state is not None:
+            state["active"] = False
+            self._dropMenuState = None
+
         if not self.dropMenu:
             return
 
@@ -321,17 +386,88 @@ class ComboBoxBase:
         return ComboBoxMenu(self)
 
     def _showComboMenu(self):
+        self._closeComboMenu()
         if not self.items:
             return
 
         menu = self._createComboMenu()
+        action_bindings = {}
+        state = {
+            "active": True,
+            "action_bindings": action_bindings,
+        }
+        self_ref = weakref.ref(self)
+        menu_ref = weakref.ref(menu)
+
+        def _activate_action(action, restore_focus: bool = False):
+            combo = self_ref()
+            menu_obj = menu_ref()
+            if (
+                combo is None
+                or not _is_qt_valid(combo)
+                or menu_obj is None
+                or not _is_qt_valid(menu_obj)
+            ):
+                return False
+            if not state["active"] or combo.dropMenu is not menu_obj:
+                return False
+            if (
+                not isinstance(action, QAction)
+                or not _is_qt_valid(action)
+                or not action.isEnabled()
+                or not action.isVisible()
+            ):
+                return False
+            binding = action_bindings.get(id(action))
+            if binding is None:
+                return False
+            act_ref, item_ref = binding
+            if act_ref() is not action:
+                return False
+            item = item_ref()
+            if item is None:
+                return False
+            index = next((idx for idx, it in enumerate(combo.items) if it is item), -1)
+            if not 0 <= index < len(combo.items) or not combo.items[index].isEnabled:
+                return False
+
+            state["active"] = False
+            if getattr(combo, "_dropMenuState", None) is state:
+                combo._dropMenuState = None
+            menu_obj._hideMenu(False)
+            if restore_focus and _is_qt_valid(combo):
+                combo.setFocus(Qt.FocusReason.PopupFocusReason)
+            if _is_qt_valid(combo):
+                combo._onItemClicked(index)
+            return True
+
+        def _activate_list_item(list_item, restore_focus: bool = False):
+            if list_item is None:
+                return False
+            return _activate_action(list_item.data(Qt.UserRole), restore_focus=restore_focus)
+
+        def _on_view_item_clicked(list_item):
+            _activate_list_item(list_item, restore_focus=False)
+
         for item in self.items:
             action = QAction(item.icon, item.text)
             action.setEnabled(item.isEnabled)
             menu.addAction(action)
+            action_bindings[id(action)] = (weakref.ref(action), weakref.ref(item))
 
-        # fixes issue #468
-        menu.view.itemClicked.connect(lambda i: self._onItemClicked(self.findText(i.text().lstrip())))
+            def _make_triggered_slot(act_ref):
+                def _on_triggered():
+                    _activate_action(act_ref(), restore_focus=False)
+                return _on_triggered
+
+            action.triggered[()].connect(_make_triggered_slot(weakref.ref(action)))
+
+        try:
+            menu.view.itemClicked.disconnect(menu._onItemClicked)
+        except (TypeError, RuntimeError):
+            pass
+        menu.view.itemClicked.connect(_on_view_item_clicked)
+        menu.view.installEventFilter(_ComboBoxMenuKeyFilter(self, menu, _activate_list_item))
 
         if menu.view.width() < self.width():
             menu.view.setMinimumWidth(self.width())
@@ -339,16 +475,29 @@ class ComboBoxBase:
 
         menu.setMaxVisibleItems(self.maxVisibleItems())
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        menu.closedSignal.connect(self._onDropMenuClosed)
-        self_ref = weakref.ref(self)
-        menu_ref = weakref.ref(menu)
 
-        def _on_menu_destroyed(_obj=None, sref=self_ref, mref=menu_ref):
-            combo = sref()
-            if combo is not None and combo.dropMenu is mref():
-                combo.dropMenu = None
+        def _on_menu_closed():
+            state["active"] = False
+            combo = self_ref()
+            if combo is not None and _is_qt_valid(combo):
+                if getattr(combo, "_dropMenuState", None) is state:
+                    combo._dropMenuState = None
+                combo._onDropMenuClosed()
 
-        menu.destroyed.connect(_on_menu_destroyed)
+        menu.closedSignal.connect(_on_menu_closed)
+
+        def _on_menu_destroyed():
+            state["active"] = False
+            combo = self_ref()
+            if combo is not None and _is_qt_valid(combo):
+                if getattr(combo, "_dropMenuState", None) is state:
+                    combo._dropMenuState = None
+                    combo.dropMenu = None
+                elif combo.dropMenu is not None and not _is_qt_valid(combo.dropMenu):
+                    combo.dropMenu = None
+
+        menu.destroyed[()].connect(_on_menu_destroyed)
+        self._dropMenuState = state
         self.dropMenu = menu
 
         # set the selected item
@@ -373,12 +522,17 @@ class ComboBoxBase:
     def _toggleComboMenu(self):
         if self.dropMenu is not None and not _is_qt_valid(self.dropMenu):
             self.dropMenu = None
+            self._dropMenuState = None
         if self.dropMenu:
             self._closeComboMenu()
         else:
             self._showComboMenu()
 
     def _onItemClicked(self, index):
+        if not isinstance(index, int) or isinstance(index, bool):
+            return
+        if not 0 <= index < len(self.items):
+            return
         if not self.items[index].isEnabled:
             return
 

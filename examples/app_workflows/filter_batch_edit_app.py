@@ -185,6 +185,7 @@ _I18N: Dict[str, Dict[str, str]] = {
         "msg_keep_remote": "已保留远端数据（共 {n} 条冲突记录已同步）。",
         "msg_force_ok": "已强制覆盖 {n} 条冲突记录。",
         "msg_undo_ok": "已撤销上次批量编辑（恢复 {n} 条记录）。",
+        "msg_undo_conflict": "撤销部分完成：已恢复 {ok} 条，检测到 {cf} 条冲突或失败（已保留在撤销栈中）。",
         "msg_nothing_undo": "当前没有可撤销的批量编辑。",
         "msg_slow_dropped": "已丢弃过期乱序响应（忽略计数：{n}）。",
     },
@@ -265,6 +266,7 @@ _I18N: Dict[str, Dict[str, str]] = {
         "msg_keep_remote": "Kept remote values for {n} conflicting record(s).",
         "msg_force_ok": "Force-overwrote {n} conflicting record(s).",
         "msg_undo_ok": "Undid last batch edit ({n} record(s) restored).",
+        "msg_undo_conflict": "Undo incomplete: restored {ok} record(s); {cf} conflict(s) or failure(s) kept in undo stack.",
         "msg_nothing_undo": "Nothing to undo.",
         "msg_slow_dropped": "Discarded stale out-of-order response (ignored: {n}).",
     },
@@ -2010,44 +2012,163 @@ class FilterBatchEditPage(QWidget):
         self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
         return captured[0] if captured else BatchEditWorkflowResult(idempotencyKey=key)
 
+    def _advanceUndoChain(
+        self,
+        rowId: Any,
+        prevBeforeRev: int,
+        newRev: int,
+        *,
+        skip_batch: Optional[List[BatchUndoItem]] = None,
+    ):
+        for batch in self._batchUndoStack:
+            if batch is skip_batch:
+                continue
+            for i, entry in enumerate(batch):
+                if entry.rowId == rowId and entry.afterRevision == prevBeforeRev:
+                    batch[i] = BatchUndoItem(
+                        rowId=entry.rowId,
+                        before=dict(entry.before),
+                        after=dict(entry.after),
+                        beforeRevision=entry.beforeRevision,
+                        afterRevision=int(newRev),
+                    )
+
     def undoLastBatch(self) -> int:
+        if self._disposed:
+            return 0
         if not self._batchUndoStack:
             self._notify(self._tr("msg_nothing_undo"), "info")
             return 0
-        items = self._batchUndoStack.pop()
+        if self._batchInFlight:
+            self._notify(self._tr("msg_dup_blocked"), "warning")
+            return 0
+
+        original_batch = self._batchUndoStack[-1]
+        items = list(original_batch)
         requests: List[MutationRequest] = []
+        item_by_id: Dict[Any, BatchUndoItem] = {}
         for idx, item in enumerate(items, start=1):
-            cur_rev = self._source.getRevision(item.rowId)
+            item_by_id[item.rowId] = item
             requests.append(
                 MutationRequest(
                     requestId=idx,
                     rowId=item.rowId,
-                    expectedRevision=cur_rev,
+                    expectedRevision=int(item.afterRevision),
                     changes=dict(item.before),
                 )
             )
+
         key = f"undo-{uuid.uuid4().hex}"
+        self._batchInFlight = True
+        callback_ran = False
         restored = 0
 
-        def _done(results: List[MutationResult], _err: str, _dedup: bool):
-            nonlocal restored
+        def _done(results: List[MutationResult], err_msg: str, _dedup: bool):
+            nonlocal restored, callback_ran
+            callback_ran = True
+            self._batchInFlight = False
+            if self._disposed or not isQtValid(self):
+                return
+
+            if err_msg:
+                self.errorBannerLabel.setText(self._tr("err_banner_batch", msg=err_msg))
+                self.errorBanner.setVisible(True)
+                self._notify(self._tr("err_banner_batch", msg=err_msg), "error")
+                self._refreshTelemetryChips()
+                return
+
             updates: List[Tuple[Any, Dict[str, Any], int]] = []
+            succeeded_ids: Set[Any] = set()
+            remaining_items: List[BatchUndoItem] = []
+            new_conflicts: Dict[Any, ConflictRecord] = {}
+            failed_count = 0
+            seen_ids: Set[Any] = set()
+
             for r in results:
+                seen_ids.add(r.rowId)
+                item = item_by_id.get(r.rowId)
                 if r.ok and r.record is not None:
-                    new_rev = int(r.newRevision or self._source.getRevision(r.rowId))
+                    new_rev = int(r.newRevision if r.newRevision is not None else (item.afterRevision + 1 if item else 1))
                     updates.append((r.rowId, dict(r.record), new_rev))
                     if r.rowId in self._checkedSnapshots:
                         self._checkedSnapshots[r.rowId] = (new_rev, dict(r.record))
+                    succeeded_ids.add(r.rowId)
                     restored += 1
+                    if item is not None:
+                        self._advanceUndoChain(item.rowId, item.beforeRevision, new_rev, skip_batch=original_batch)
+                elif r.conflict and item is not None:
+                    srv_rec = dict(r.serverRecord or {})
+                    srv_rev = int(r.serverRevision if r.serverRevision is not None else item.afterRevision)
+                    snap = self._checkedSnapshots.get(r.rowId)
+                    snap_rec = snap[1] if snap is not None else {}
+                    new_conflicts[r.rowId] = ConflictRecord(
+                        rowId=r.rowId,
+                        name=str(srv_rec.get("name") or snap_rec.get("name") or r.rowId),
+                        localChanges=dict(item.before),
+                        remoteRecord=srv_rec,
+                        expectedRevision=int(item.afterRevision),
+                        serverRevision=srv_rev,
+                        beforeSnapshot=dict(item.after),
+                    )
+                    remaining_items.append(item)
+                else:
+                    if item is not None:
+                        remaining_items.append(item)
+                    failed_count += 1
+
+            for item in items:
+                if item.rowId not in seen_ids:
+                    remaining_items.append(item)
+                    failed_count += 1
+
             if updates:
                 self.controller.forceApplyRows(updates)
 
+            # Update undo stack ONLY after commit finishes
+            target_idx = -1
+            for i in range(len(self._batchUndoStack) - 1, -1, -1):
+                if self._batchUndoStack[i] is original_batch:
+                    target_idx = i
+                    break
+            if target_idx >= 0:
+                if not remaining_items:
+                    self._batchUndoStack.pop(target_idx)
+                else:
+                    self._batchUndoStack[target_idx] = remaining_items
+
+            # Preserve unrelated conflicts; only remove rowIds that succeeded
+            merged_conflicts: List[ConflictRecord] = []
+            replaced_ids: Set[Any] = set()
+            for existing in self._activeConflicts:
+                if existing.rowId in succeeded_ids:
+                    continue
+                if existing.rowId in new_conflicts:
+                    merged_conflicts.append(new_conflicts[existing.rowId])
+                    replaced_ids.add(existing.rowId)
+                else:
+                    merged_conflicts.append(existing)
+            for rid, rec in new_conflicts.items():
+                if rid not in replaced_ids:
+                    merged_conflicts.append(rec)
+
+            if merged_conflicts:
+                self._showConflicts(merged_conflicts)
+            else:
+                self._clearConflicts()
+
+            self._refreshTelemetryChips()
+            if new_conflicts or failed_count:
+                self._notify(
+                    self._tr("msg_undo_conflict", ok=restored, cf=len(new_conflicts) + failed_count),
+                    "warning",
+                )
+            else:
+                self._notify(self._tr("msg_undo_ok", n=restored), "info")
+
         self._source.commitBatch(requests, idempotencyKey=key, callback=_done)
-        if self._activeConflicts:
-            self._clearConflicts()
-        self._refreshTelemetryChips()
-        self._notify(self._tr("msg_undo_ok", n=restored), "info")
-        return restored
+        if callback_ran:
+            return restored
+        return 0
 
     # ------------------------------------------------------------------
     # UI Fault-Injection Triggers

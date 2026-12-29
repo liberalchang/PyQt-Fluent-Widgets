@@ -1,11 +1,16 @@
 # coding:utf-8
 import sys
+import weakref
 from typing import Union, Iterable
 
-from PySide6.QtCore import Qt, Signal, QRectF, QPoint, QEvent, QModelIndex, QAbstractItemModel
+from PySide6.QtCore import (
+    Qt, Signal, QRectF, QPoint, QEvent,
+    QModelIndex, QPersistentModelIndex, QAbstractItemModel,
+)
 from PySide6.QtGui import QPainter, QCursor, QIcon, QStandardItemModel, QStandardItem, QAction
 from PySide6.QtWidgets import QPushButton, QApplication
 
+from .acrylic_label import _is_qt_valid
 from .menu import MenuAnimationType
 from .line_edit import LineEdit, LineEditButton
 from .combo_box import ComboBoxMenu
@@ -14,6 +19,16 @@ from ...common.icon import FluentIconBase, isDarkTheme
 from ...common.icon import FluentIcon as FIF
 from ...common.font import setFont
 from ...common.style_sheet import FluentStyleSheet
+
+
+def _normalize_icon(icon) -> QIcon:
+    if isinstance(icon, QIcon):
+        return icon
+    if isinstance(icon, FluentIconBase):
+        return icon.icon()
+    if isinstance(icon, str) and icon:
+        return QIcon(icon)
+    return QIcon()
 
 
 class ModelComboBoxBase:
@@ -31,6 +46,8 @@ class ModelComboBoxBase:
         self.isHover = False
         self.isPressed = False
         self._currentIndex = -1
+        self._currentText = ""
+        self._currentPersistentIndex = QPersistentModelIndex()
         self._maxVisibleItems = -1
         self.dropMenu = None
         self._placeholderText = ""
@@ -41,38 +58,220 @@ class ModelComboBoxBase:
         FluentStyleSheet.COMBO_BOX.apply(self)
         self.installEventFilter(self)
 
+    def _disconnectModel(self, model):
+        if model is None or not _is_qt_valid(model):
+            return
+
+        connections = (
+            (model.rowsInserted, self._onModelRowInserted),
+            (model.dataChanged, self._onModelDataChanged),
+            (model.rowsRemoved, self._onRowsRemoved),
+            (model.modelReset, self._onModelReset),
+            (model.layoutChanged, self._onLayoutChanged),
+        )
+        for signal, slot in connections:
+            try:
+                signal.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+
     def setModel(self, model: QAbstractItemModel):
-        if self._model:
-            self._model.disconnect(self)
+        if model is self._model:
+            return
+
+        old_model = self._model
+        old_index = self._currentIndex
+        old_text = self._currentText
+
+        self._closeComboMenu()
+        self._disconnectModel(old_model)
 
         self._model = model
-        model.rowsInserted.connect(self._onModelRowInserted)
-        model.dataChanged.connect(self._onModelDataChanged)
-        model.rowsRemoved.connect(self._onRowsRemoved)
+        if model is not None and _is_qt_valid(model):
+            model.rowsInserted.connect(self._onModelRowInserted)
+            model.dataChanged.connect(self._onModelDataChanged)
+            model.rowsRemoved.connect(self._onRowsRemoved)
+            model.modelReset.connect(self._onModelReset)
+            model.layoutChanged.connect(self._onLayoutChanged)
+
+        if old_model is None:
+            self._currentIndex = -1
+            self._currentText = ""
+            self._currentPersistentIndex = QPersistentModelIndex()
+            return
+
+        self._applySelection(-1, old_index=old_index, old_text=old_text)
 
     def model(self) -> QAbstractItemModel:
         return self._model
 
+    def _updateCurrentPersistentIndex(self):
+        if (
+            self._model is not None
+            and _is_qt_valid(self._model)
+            and self._isValidIndex(self._currentIndex)
+        ):
+            self._currentPersistentIndex = QPersistentModelIndex(
+                self._model.index(self._currentIndex, 0)
+            )
+        else:
+            self._currentPersistentIndex = QPersistentModelIndex()
+
+    def _applyDisplayText(self, text: str):
+        self.setText(text)
+
+    def _applyEmptyDisplay(self):
+        self._applyDisplayText("")
+
+    def _updateDisplayIcon(self):
+        pass
+
+    def _applySelection(
+        self,
+        index: int,
+        old_index: int = None,
+        old_text: str = None,
+        emit_signals: bool = True,
+        force_emit_index: bool = False,
+    ):
+        if old_index is None:
+            old_index = self._currentIndex
+        if old_text is None:
+            old_text = self._currentText
+
+        if not self._isValidIndex(index):
+            self._currentIndex = -1
+            self._currentText = ""
+            self._currentPersistentIndex = QPersistentModelIndex()
+            self._applyEmptyDisplay()
+            if emit_signals:
+                if old_text != "":
+                    self.currentTextChanged.emit("")
+                if old_index != -1 or force_emit_index:
+                    self.currentIndexChanged.emit(-1)
+            return
+
+        new_text = self.itemText(index)
+        self._currentIndex = index
+        self._currentText = new_text
+        self._updateCurrentPersistentIndex()
+        self._applyDisplayText(new_text)
+        self._updateDisplayIcon()
+
+        if emit_signals:
+            if new_text != old_text:
+                self.currentTextChanged.emit(new_text)
+            if index != old_index or force_emit_index or new_text != old_text:
+                self.currentIndexChanged.emit(index)
+
+    def _handleRowsRemoved(self, first: int, last: int, old_index: int, old_text: str):
+        self._closeComboMenu()
+        count = self.count()
+        if count == 0:
+            self._applySelection(-1, old_index=old_index, old_text=old_text)
+            return
+
+        if old_index < 0:
+            return
+
+        if last < old_index:
+            new_index = old_index - (last - first + 1)
+            self._applySelection(new_index, old_index=old_index, old_text=old_text)
+        elif first <= old_index <= last:
+            new_index = min(first, count - 1)
+            self._applySelection(
+                new_index,
+                old_index=old_index,
+                old_text=old_text,
+                force_emit_index=True,
+            )
+        else:
+            self._updateCurrentPersistentIndex()
+
     def _onModelRowInserted(self, parentIndex: QModelIndex, first: int, last: int):
-        if first <= self.currentIndex():
-            self.setCurrentIndex(self.currentIndex() + last - first + 1)
+        if parentIndex.isValid():
+            return
+
+        self._closeComboMenu()
+        if self._currentIndex >= 0 and first <= self._currentIndex:
+            new_index = self._currentIndex + (last - first + 1)
+            self._currentIndex = new_index
+            self._updateCurrentPersistentIndex()
+            self.currentIndexChanged.emit(new_index)
 
     def _onRowsRemoved(self, parentIndex: QModelIndex, first: int, last: int):
-        if last < self.currentIndex():
-            self.setCurrentIndex(self.currentIndex() - (last - first + 1))
-        elif first < self.currentIndex() <= last:
-            self.setCurrentIndex(max(first - 1, 0))
+        if parentIndex.isValid():
+            return
 
+        self._handleRowsRemoved(first, last, self._currentIndex, self._currentText)
+
+    def _onModelReset(self):
+        self._closeComboMenu()
+        old_index = self._currentIndex
+        old_text = self._currentText
         if self.count() == 0:
-            self.clear()
+            self._applySelection(-1, old_index=old_index, old_text=old_text)
+        else:
+            self._applySelection(0, old_index=old_index, old_text=old_text)
 
-    def _onModelDataChanged(self, topLeft: QModelIndex, bottomRight: QModelIndex, roles):
-        if Qt.ItemDataRole.EditRole in roles:
-            for row in range(topLeft.row(), bottomRight.row() + 1):
-                self.setItemText(row, self.itemText(row))
-        if Qt.ItemDataRole.DecorationRole in roles:
-            for row in range(topLeft.row(), bottomRight.row() + 1):
-                self.setItemIcon(row, self.itemIcon(row))
+    def _onLayoutChanged(self):
+        self._closeComboMenu()
+        old_index = self._currentIndex
+        old_text = self._currentText
+        count = self.count()
+        if count == 0:
+            self._applySelection(-1, old_index=old_index, old_text=old_text)
+            return
+
+        if old_index < 0:
+            return
+
+        pidx = self._currentPersistentIndex
+        if (
+            pidx.isValid()
+            and pidx.model() is self._model
+            and 0 <= pidx.row() < count
+        ):
+            new_index = pidx.row()
+        else:
+            new_index = min(max(0, old_index), count - 1)
+
+        self._applySelection(new_index, old_index=old_index, old_text=old_text)
+
+    def _onModelDataChanged(self, topLeft: QModelIndex, bottomRight: QModelIndex, roles=None):
+        if self._model is None or not _is_qt_valid(self._model):
+            return
+        if topLeft.parent().isValid() or bottomRight.parent().isValid():
+            return
+        if not topLeft.isValid() or not bottomRight.isValid():
+            return
+        if topLeft.column() > 0 or bottomRight.column() < 0:
+            return
+
+        current = self._currentIndex
+        if not (topLeft.row() <= current <= bottomRight.row()):
+            return
+
+        role_set = set(roles) if roles else set()
+        all_roles = len(role_set) == 0
+
+        text_changed = (
+            all_roles
+            or Qt.ItemDataRole.EditRole in role_set
+            or Qt.ItemDataRole.DisplayRole in role_set
+        )
+        icon_changed = all_roles or Qt.ItemDataRole.DecorationRole in role_set
+
+        if text_changed:
+            old_text = self._currentText
+            new_text = self.itemText(current)
+            self._currentText = new_text
+            self._applyDisplayText(new_text)
+            if new_text != old_text:
+                self.currentTextChanged.emit(new_text)
+
+        if icon_changed:
+            self._updateDisplayIcon()
 
     def eventFilter(self, obj, e: QEvent):
         if obj is self:
@@ -87,62 +286,87 @@ class ModelComboBoxBase:
 
         return super().eventFilter(obj, e)
 
-    def insertItem(self, index: int, text: str, userData=None, icon: QIcon = None):
+    def insertItem(self, index: int, text: str, userData=None, icon: Union[str, QIcon, FluentIconBase] = None):
         """ Inserts item into the combobox at the given index. """
-        values = {}
-        values[Qt.ItemDataRole.EditRole] = text
+        values = {Qt.ItemDataRole.EditRole: text}
 
-        if icon:
-            values[Qt.ItemDataRole.DecorationRole] = icon
+        if icon is not None:
+            qicon = _normalize_icon(icon)
+            if not qicon.isNull():
+                values[Qt.ItemDataRole.DecorationRole] = qicon
 
-        if userData:
+        if userData is not None:
             values[Qt.ItemDataRole.UserRole] = userData
 
-        modelIndex = self._insertItemFromValues(index, values)
+        row = min(max(0, index), self.model().rowCount())
+        modelIndex = self._insertItemFromValues(row, values)
 
-        if index <= self.currentIndex():
-            self.setCurrentIndex(self.currentIndex() + 1)
+        if modelIndex.isValid():
+            self._closeComboMenu()
+            if self._currentIndex >= 0 and row <= self._currentIndex:
+                new_index = self._currentIndex + 1
+                self._currentIndex = new_index
+                self._updateCurrentPersistentIndex()
+                self.currentIndexChanged.emit(new_index)
 
         return modelIndex
 
     def insertItems(self, index: int, texts: Iterable[str]):
         """ Inserts items into the combobox, starting at the index specified. """
+        texts = list(texts)
+        if not texts:
+            return
+
+        was_blocked = self.signalsBlocked()
+        start_row = min(max(0, index), self.model().rowCount())
+        row = start_row
+        inserted = 0
+
         self.blockSignals(True)
+        try:
+            for text in texts:
+                values = {Qt.ItemDataRole.EditRole: text}
+                mi = self._insertItemFromValues(row, values)
+                if mi.isValid():
+                    row += 1
+                    inserted += 1
+        finally:
+            self.blockSignals(was_blocked)
 
-        row = index
-        for text in texts:
-            values = {}
-            values[Qt.ItemDataRole.EditRole] = text
-            self._insertItemFromValues(index, values)
-            row += 1
-
-        self.blockSignals(False)
-
-        if index <= self.currentIndex():
-            self.setCurrentIndex(self.currentIndex() + row - index)
+        if inserted > 0:
+            self._closeComboMenu()
+            if self._currentIndex >= 0 and start_row <= self._currentIndex:
+                new_index = self._currentIndex + inserted
+                self._currentIndex = new_index
+                self._updateCurrentPersistentIndex()
+                self.currentIndexChanged.emit(new_index)
+            elif self._currentIndex >= 0:
+                self._updateCurrentPersistentIndex()
 
     def _insertItemFromValues(self, row: int, values: dict) -> QModelIndex:
         ret = QModelIndex()
+        model = self.model()
+        was_model_blocked = model.signalsBlocked()
+        model.blockSignals(True)
+        try:
+            row = min(max(0, row), model.rowCount())
+            if isinstance(model, QStandardItemModel):
+                item = QStandardItem()
+                for role, value in values.items():
+                    item.setData(value, role)
 
-        self.model().blockSignals(True)
+                model.insertRow(row, item)
+                ret = item.index()
+            elif model.insertRows(row, 1):
+                ret = model.index(row, 0)
+                if values:
+                    model.setItemData(ret, values)
+        finally:
+            model.blockSignals(was_model_blocked)
 
-        row = min(max(0, row), self.model().rowCount())
-        if isinstance(self.model(), QStandardItemModel):
-            item = QStandardItem()
-            for role, value in values.items():
-                item.setData(value, role)
-
-            self.model().insertRow(row, item)
-            ret = item.index()
-        elif self.model().insertRows(row, 1):
-            ret = self.model().index(row, 0)
-            if values:
-                self.model().setItemData(ret, values)
-
-        self.model().blockSignals(False)
         return ret
 
-    def addItem(self, text: str, userData=None, icon: QIcon = None):
+    def addItem(self, text: str, userData=None, icon: Union[str, QIcon, FluentIconBase] = None):
         """ add item
 
         Parameters
@@ -150,9 +374,12 @@ class ModelComboBoxBase:
         text: str
             the text of item
 
+        userData: Any
+            user data stored in UserRole
+
         icon: str | QIcon | FluentIconBase
         """
-        self.insertItem(self.model().rowCount(), text, icon, userData)
+        self.insertItem(self.model().rowCount(), text, userData=userData, icon=icon)
         if self.count() == 1:
             self.setCurrentIndex(0)
 
@@ -174,22 +401,20 @@ class ModelComboBoxBase:
         if not self._isValidIndex(index):
             return
 
-        self.model().blockSignals(True)
-        self.model().removeRow(index)
-        self.model().blockSignals(False)
+        old_index = self._currentIndex
+        old_text = self._currentText
+        self._closeComboMenu()
 
-        if index < self.currentIndex():
-            self.setCurrentIndex(self._currentIndex - 1)
-        elif index == self.currentIndex():
-            if index > 0:
-                self.setCurrentIndex(self._currentIndex - 1)
-            else:
-                self.setText(self.itemText(0))
-                self.currentTextChanged.emit(self.currentText())
-                self.currentIndexChanged.emit(0)
+        model = self.model()
+        was_model_blocked = model.signalsBlocked()
+        model.blockSignals(True)
+        try:
+            removed = model.removeRow(index)
+        finally:
+            model.blockSignals(was_model_blocked)
 
-        if self.count() == 0:
-            self.clear()
+        if removed:
+            self._handleRowsRemoved(index, index, old_index, old_text)
 
     def currentIndex(self):
         return self._currentIndex
@@ -202,18 +427,16 @@ class ModelComboBoxBase:
         index: int
             current index
         """
+        if index < 0:
+            if self._currentIndex == -1:
+                return
+            self._applySelection(-1)
+            return
+
         if not self._isValidIndex(index) or index == self.currentIndex():
             return
 
-        oldText = self.currentText()
-
-        self._currentIndex = index
-        self.setText(self.itemText(index))
-
-        if oldText != self.currentText():
-            self.currentTextChanged.emit(self.currentText())
-
-        self.currentIndexChanged.emit(index)
+        self._applySelection(index)
 
     def setText(self, text: str):
         super().setText(text)
@@ -255,24 +478,36 @@ class ModelComboBoxBase:
         if not self._isValidIndex(index):
             return
 
-        oldText = self.text()
         self.setItemData(index, text, Qt.ItemDataRole.EditRole)
         if self.currentIndex() == index:
-            self.setText(text)
-            if oldText != text:
-                self.currentTextChanged.emit(text)
+            new_text = self.itemText(index)
+            if self._currentText != new_text:
+                self._currentText = new_text
+                self._applyDisplayText(new_text)
+                self.currentTextChanged.emit(new_text)
 
     def itemData(self, index: int):
         """ Returns the data in the given index """
+        if self._model is None or not _is_qt_valid(self._model) or not self._isValidIndex(index):
+            return None
         return self.model().data(self.model().index(index, 0), Qt.ItemDataRole.UserRole)
 
     def itemText(self, index: int):
         """ Returns the text in the given index """
-        return self.model().data(self.model().index(index, 0), Qt.ItemDataRole.EditRole) or ""
+        if self._model is None or not _is_qt_valid(self._model) or not self._isValidIndex(index):
+            return ""
+        mi = self.model().index(index, 0)
+        data = self.model().data(mi, Qt.ItemDataRole.EditRole)
+        if data is None:
+            data = self.model().data(mi, Qt.ItemDataRole.DisplayRole)
+        return "" if data is None else str(data)
 
-    def itemIcon(self, index: int):
+    def itemIcon(self, index: int) -> QIcon:
         """ Returns the icon in the given index """
-        return self.model().data(self.model().index(index, 0), Qt.ItemDataRole.DecorationRole) or QIcon()
+        if self._model is None or not _is_qt_valid(self._model) or not self._isValidIndex(index):
+            return QIcon()
+        icon = self.model().data(self.model().index(index, 0), Qt.ItemDataRole.DecorationRole)
+        return _normalize_icon(icon)
 
     def setItemData(self, index: int, value, role=Qt.ItemDataRole.UserRole):
         if self._isValidIndex(index):
@@ -280,13 +515,16 @@ class ModelComboBoxBase:
 
     def setItemIcon(self, index: int, icon: Union[str, QIcon, FluentIconBase]):
         """ Sets the data role for the item on the given index """
-        self.setItemData(index, icon, Qt.ItemDataRole.DecorationRole)
+        qicon = _normalize_icon(icon)
+        self.setItemData(index, qicon, Qt.ItemDataRole.DecorationRole)
 
     def _isValidIndex(self, index: int):
         return 0 <= index < self.count()
 
     def findData(self, data, role=Qt.ItemDataRole.UserRole, flags=Qt.MatchFlag.MatchExactly) -> int:
         """ Returns the index of the item containing the given data for the given role; otherwise returns -1. """
+        if self.count() == 0:
+            return -1
         mi = self.model().index(0, 0)
         result = self.model().match(mi, role, data, -1, flags | Qt.MatchFlag.MatchRecursive)
         for i in result:
@@ -300,17 +538,31 @@ class ModelComboBoxBase:
 
     def clear(self):
         """ Clears the combobox, removing all items. """
-        if self.currentIndex() >= 0:
-            self.setText('')
+        self._closeComboMenu()
+        old_index = self._currentIndex
+        old_text = self._currentText
 
-        self.model().blockSignals(True)
-        self.model().clear()
-        self._currentIndex = -1
-        self.model().blockSignals(False)
+        model = self.model()
+        if model is not None and _is_qt_valid(model):
+            was_model_blocked = model.signalsBlocked()
+            model.blockSignals(True)
+            try:
+                if isinstance(model, QStandardItemModel):
+                    model.clear()
+                elif hasattr(model, "clear") and callable(model.clear):
+                    model.clear()
+                elif model.rowCount() > 0:
+                    model.removeRows(0, model.rowCount())
+            finally:
+                model.blockSignals(was_model_blocked)
+
+        self._applySelection(-1, old_index=old_index, old_text=old_text, emit_signals=False)
 
     def count(self):
         """ Returns the number of items in the combobox """
-        return self.model().rowCount()
+        if self._model is None or not _is_qt_valid(self._model):
+            return 0
+        return self._model.rowCount()
 
     def setMaxVisibleItems(self, num: int):
         """ Set the maximum allowed size on screen of the combo box, measured in items, set to -1 indicates no restriction """
@@ -324,13 +576,14 @@ class ModelComboBoxBase:
         if not self.dropMenu:
             return
 
-        # drop menu could be deleted before this method
-        try:
-            self.dropMenu.close()
-        except:  # noqa: E722
-            pass
-
+        menu = self.dropMenu
         self.dropMenu = None
+        # drop menu could be deleted before this method
+        if _is_qt_valid(menu):
+            try:
+                menu.close()
+            except Exception:
+                pass
 
     def _onDropMenuClosed(self):
         if sys.platform != "win32":
@@ -347,10 +600,30 @@ class ModelComboBoxBase:
         if self.count() == 0:
             return
 
+        self._closeComboMenu()
         menu = self._createComboMenu()
+        self_ref = weakref.ref(self)
+        menu_ref = weakref.ref(menu)
+        model = self.model()
+
         for i in range(self.count()):
-            action = QAction(self.itemIcon(i), self.itemText(i),
-                             triggered=lambda c=True, x=i: self._onItemClicked(x))
+            pidx = QPersistentModelIndex(model.index(i, 0))
+            action = QAction(self.itemIcon(i), self.itemText(i), menu)
+
+            def _on_triggered(_checked=False, idx=pidx, sref=self_ref, mref=menu_ref):
+                combo = sref()
+                menu_obj = mref()
+                if combo is None or menu_obj is None:
+                    return
+                if combo.dropMenu is not menu_obj:
+                    return
+                if not idx.isValid() or idx.model() is not combo.model():
+                    return
+                row = idx.row()
+                if 0 <= row < combo.count():
+                    combo._onItemClicked(row)
+
+            action.triggered.connect(_on_triggered)
             menu.addAction(action)
 
         if menu.view.width() < self.width():
@@ -360,10 +633,20 @@ class ModelComboBoxBase:
         menu.setMaxVisibleItems(self.maxVisibleItems())
         menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         menu.closedSignal.connect(self._onDropMenuClosed)
+
+        def _on_menu_destroyed():
+            combo = self_ref()
+            if combo is None:
+                return
+            menu_obj = menu_ref()
+            if combo.dropMenu is menu_obj:
+                combo.dropMenu = None
+
+        menu.destroyed[()].connect(_on_menu_destroyed)
         self.dropMenu = menu
 
         # set the selected item
-        if self.currentIndex() >= 0:
+        if 0 <= self.currentIndex() < len(menu.actions()):
             menu.setDefaultAction(menu.actions()[self.currentIndex()])
 
         # determine the animation type by choosing the maximum height of view
@@ -382,12 +665,17 @@ class ModelComboBoxBase:
             menu.exec(pu, aniType=MenuAnimationType.PULL_UP)
 
     def _toggleComboMenu(self):
+        if self.dropMenu is not None and not _is_qt_valid(self.dropMenu):
+            self.dropMenu = None
         if self.dropMenu:
             self._closeComboMenu()
         else:
             self._showComboMenu()
 
     def _onItemClicked(self, index):
+        if not self._isValidIndex(index):
+            return
+
         if index != self.currentIndex():
             self.setCurrentIndex(index)
 
@@ -429,36 +717,45 @@ class ModelComboBox(QPushButton, ModelComboBoxBase):
             return
 
         icon = self.itemIcon(self.currentIndex())
-        if icon and not icon.isNull():
+        if isinstance(icon, QIcon) and not icon.isNull():
             self.setIcon(icon)
         else:
             self.setIcon(QIcon())
 
+    def _applyDisplayText(self, text: str):
+        self._updateTextState(False)
+        self.setText(text)
+
+    def _applyEmptyDisplay(self):
+        self._updateTextState(True)
+        self.setText(self._placeholderText)
+        self._updateIcon()
+
+    def _updateDisplayIcon(self):
+        self._updateIcon()
+
     def setPlaceholderText(self, text: str):
         self._placeholderText = text
 
-        if self.currentIndex() <= 0:
+        if self.currentIndex() < 0:
             self._updateTextState(True)
             self.setText(text)
 
     def setCurrentIndex(self, index: int):
-        if index < 0:
-            self._currentIndex = -1
-            self.setPlaceholderText(self._placeholderText)
-        elif self._isValidIndex(index):
-            self._updateTextState(False)
-            super().setCurrentIndex(index)
-
-        self._updateIcon()
+        if index < 0 and self._currentIndex == -1:
+            self._applyEmptyDisplay()
+            return
+        super().setCurrentIndex(index)
 
     def clear(self):
         super().clear()
-        self.setCurrentIndex(-1)
+        self._applyEmptyDisplay()
 
     def setItemIcon(self, index, icon):
-        super().setItemIcon(index, icon)
+        qicon = _normalize_icon(icon)
+        super().setItemIcon(index, qicon)
         if index == self.currentIndex() and self.isIconVisible():
-            self.setIcon(icon)
+            self.setIcon(qicon)
 
     def _updateTextState(self, isPlaceholder):
         if self.property("isPlaceholderText") == isPlaceholder:
@@ -497,6 +794,7 @@ class EditableModelComboBox(LineEdit, ModelComboBoxBase):
 
     def __init__(self, parent=None):
         super().__init__(parent=parent)
+        self._syncingText = False
         self.dropButton = LineEditButton(FIF.ARROW_DOWN, self)
         self._setUpUi()
 
@@ -525,24 +823,29 @@ class EditableModelComboBox(LineEdit, ModelComboBoxBase):
     def currentText(self):
         return self.text()
 
-    def setCurrentIndex(self, index: int):
-        if index >= self.count() or index == self.currentIndex():
-            return
+    def _applyDisplayText(self, text: str):
+        self._syncingText = True
+        try:
+            self.setText(text)
+        finally:
+            self._syncingText = False
 
-        if index < 0:
-            self._currentIndex = -1
-            self.setText("")
-            self.setPlaceholderText(self._placeholderText)
-        else:
-            self._currentIndex = index
-            self.setText(self.itemText(index))
+    def _applyEmptyDisplay(self):
+        self._applyDisplayText("")
+        LineEdit.setPlaceholderText(self, self._placeholderText)
+
+    def setCurrentIndex(self, index: int):
+        if index < 0 and self._currentIndex == -1:
+            self._applyEmptyDisplay()
+            return
+        ModelComboBoxBase.setCurrentIndex(self, index)
 
     def clear(self):
         ModelComboBoxBase.clear(self)
 
     def setPlaceholderText(self, text: str):
         self._placeholderText = text
-        super().setPlaceholderText(text)
+        LineEdit.setPlaceholderText(self, text)
 
     def _onReturnPressed(self):
         if not self.text():
@@ -551,23 +854,44 @@ class EditableModelComboBox(LineEdit, ModelComboBoxBase):
         index = self.findText(self.text())
         if index >= 0 and index != self.currentIndex():
             self._currentIndex = index
+            self._currentText = self.text()
+            self._updateCurrentPersistentIndex()
             self.currentIndexChanged.emit(index)
         elif index == -1:
             self.addItem(self.text())
             self.setCurrentIndex(self.count() - 1)
 
     def _onComboTextChanged(self, text: str):
+        if self._syncingText:
+            return
+
         self._currentIndex = -1
+        self._currentText = text
+        self._currentPersistentIndex = QPersistentModelIndex()
         self.currentTextChanged.emit(text)
 
         index = self.findText(text)
         if index >= 0:
             self._currentIndex = index
+            self._updateCurrentPersistentIndex()
             self.currentIndexChanged.emit(index)
 
     def _onDropMenuClosed(self):
         self.dropMenu = None
 
     def _onClearButtonClicked(self):
-        LineEdit.clear(self)
+        self._syncingText = True
+        try:
+            LineEdit.clear(self)
+        finally:
+            self._syncingText = False
+
+        old_index = self._currentIndex
+        old_text = self._currentText
         self._currentIndex = -1
+        self._currentText = ""
+        self._currentPersistentIndex = QPersistentModelIndex()
+        if old_text != "":
+            self.currentTextChanged.emit("")
+        if old_index != -1:
+            self.currentIndexChanged.emit(-1)
