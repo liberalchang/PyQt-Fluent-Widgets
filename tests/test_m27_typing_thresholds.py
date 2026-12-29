@@ -69,9 +69,16 @@ class TestM27TypingThresholds(unittest.TestCase):
         self.assertTrue(typing_info["ok"])
         self.assertTrue(typing_info["pyTyped"]["exists"])
         self.assertTrue(typing_info["pyTyped"]["packagedInSetupPy"])
-        self.assertEqual(typing_info["inspectableCount"], 531)
 
         counts = typing_info["counts"]
+        # M21 checks the manifest partition in detail. Some Python versions
+        # expose an additional constructor for pathlib.Path.
+        inspectable = typing_info["inspectableCount"]
+        self.assertGreaterEqual(inspectable, 531)
+        self.assertEqual(inspectable, sum(counts[k] for k in (
+            "stubbed", "annotated_full", "annotated_partial", "unannotated"
+        )))
+        self.assertEqual(sum(counts.values()), report["checkedTopLevel"])
         self.assertGreaterEqual(counts["annotated_full"], 450)
         self.assertLessEqual(counts["unannotated"], 30)
 
