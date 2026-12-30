@@ -229,6 +229,8 @@ def sync_asset_dims(
     liber_assets_dir: Path = LIBER_ASSETS_DIR,
 ) -> Dict[str, List[int]]:
     dims = _load_existing_asset_dims(asset_dims_path)
+    assets_root = asset_dims_path.parent / "assets"
+
     # Remove stale liber entries that no longer exist on disk
     for key in list(dims.keys()):
         if key.startswith("assets/liber/"):
@@ -242,9 +244,18 @@ def sync_asset_dims(
             w, h = _read_png_dimensions(png)
             dims[rel] = [w, h]
 
+    # Also update existing root-level assets/*.png dimensions when a local assets/ directory exists;
+    # keep GIF entries and do not delete root keys absent in partial/temp-dir sync calls.
+    if assets_root.is_dir():
+        for png in sorted(assets_root.glob("*.png")):
+            rel = f"assets/{png.name}"
+            w, h = _read_png_dimensions(png)
+            dims[rel] = [w, h]
+
     sorted_dims = {k: dims[k] for k in sorted(dims.keys())}
     content = f"window.ASSET_DIMS = {json.dumps(sorted_dims, ensure_ascii=False, indent=2)};\n"
-    asset_dims_path.write_text(content, encoding="utf-8", newline="\n")
+    with open(asset_dims_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
     return sorted_dims
 
 

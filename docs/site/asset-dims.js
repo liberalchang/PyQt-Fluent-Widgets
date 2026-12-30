@@ -8,8 +8,8 @@ window.ASSET_DIMS = {
     154
   ],
   "assets/breadcrumb-preview.png": [
-    580,
-    108
+    870,
+    162
   ],
   "assets/btn-dropdown.png": [
     680,
@@ -60,48 +60,48 @@ window.ASSET_DIMS = {
     74
   ],
   "assets/chat-native.png": [
-    760,
-    390
+    1440,
+    720
   ],
   "assets/chat-streaming.png": [
-    760,
-    360
+    1470,
+    780
   ],
   "assets/color-picker.png": [
-    2557,
-    1364
+    1440,
+    510
   ],
   "assets/combos-preview.png": [
     620,
     82
   ],
   "assets/command-bar-movable.png": [
-    1033,
-    879
+    1350,
+    510
   ],
   "assets/command-bar-views.png": [
-    620,
-    180
+    1320,
+    510
   ],
   "assets/command-bar.png": [
-    1633,
-    1082
+    1470,
+    660
   ],
   "assets/dialogs-preview.png": [
     480,
     204
   ],
   "assets/drawer-window.png": [
-    760,
-    290
+    1440,
+    660
   ],
   "assets/echarts-dynamic.png": [
-    1614,
-    876
+    1740,
+    870
   ],
   "assets/echarts-view.png": [
-    1497,
-    998
+    1860,
+    1080
   ],
   "assets/ext/ext-buttons.png": [
     1680,
@@ -200,8 +200,8 @@ window.ASSET_DIMS = {
     654
   ],
   "assets/label-line-edit.png": [
-    754,
-    797
+    1080,
+    480
   ],
   "assets/liber/adaptive-layout.png": [
     1350,
@@ -336,8 +336,8 @@ window.ASSET_DIMS = {
     150
   ],
   "assets/menu-bar.png": [
-    1203,
-    939
+    1380,
+    660
   ],
   "assets/official-cards.png": [
     760,
@@ -384,24 +384,24 @@ window.ASSET_DIMS = {
     199
   ],
   "assets/screen-color-picker.png": [
-    571,
-    86
+    1170,
+    270
   ],
   "assets/sliders-preview.png": [
-    680,
-    120
+    1110,
+    195
   ],
   "assets/sortable-table.png": [
-    1504,
-    1097
+    1440,
+    660
   ],
   "assets/splash-screen-preview.png": [
     520,
     290
   ],
   "assets/splitter.png": [
-    1426,
-    1126
+    1530,
+    780
   ],
   "assets/tabs-scroll-preview.png": [
     620,
@@ -412,36 +412,36 @@ window.ASSET_DIMS = {
     152
   ],
   "assets/tool-panel-views.png": [
-    580,
-    210
+    1320,
+    585
   ],
   "assets/tool-panel.png": [
-    1504,
-    1219
+    1350,
+    750
   ],
   "assets/tooltip-slider.png": [
-    1204,
-    947
+    1260,
+    696
   ],
   "assets/top-nav-bar.png": [
-    760,
-    92
+    1350,
+    390
   ],
   "assets/top-navigation.png": [
-    1501,
-    1052
+    1680,
+    930
   ],
   "assets/vispy-2d.png": [
-    2001,
-    1199
+    1800,
+    990
   ],
   "assets/vispy-3d.png": [
-    1999,
-    1198
+    1800,
+    990
   ],
   "assets/vispy-drawing.png": [
-    1804,
-    1247
+    1680,
+    990
   ],
   "assets/windows-nav-preview.png": [
     600,
