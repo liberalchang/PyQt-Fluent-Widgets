@@ -1,7 +1,7 @@
 API 参考文档
 =============
 
-本节包含 PySide6-Fluent-Widgets 的完整 API 文档，按模块组织。
+本节包含 PySide6-Fluent-Kit 的完整 API 文档，按模块组织。
 
 .. toctree::
    :maxdepth: 2
@@ -80,5 +80,5 @@ API 设计原则
    button.setStyleSheet("PushButton { background-color: #0078d4; }")
    
    # 使用主题 API
-   from qfluentwidgets import setThemeColor
+   from fluentkit import setThemeColor
    setThemeColor('#0078d4')

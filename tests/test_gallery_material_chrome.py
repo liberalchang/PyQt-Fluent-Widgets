@@ -32,7 +32,7 @@ from examples.liber_gallery._sidebar_widgets import (
 from examples.liber_gallery.gallery_navigation import ITEMS
 from examples.liber_gallery.gallery_sidebar import GallerySidebar
 from examples.liber_gallery.gallery_window import LiberGalleryWindow
-from qfluentwidgets import (
+from fluentkit import (
     DensityMode,
     SemanticColor,
     StatusBar,
@@ -45,8 +45,8 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.design_tokens import MaterialMode
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.design_tokens import MaterialMode
+from fluentkit.common.material_surface import (
     clear_surface_cache,
     effects_allowed,
     surface_color,
@@ -369,7 +369,7 @@ class TestGalleryMaterialChrome(unittest.TestCase):
                 calls.append(host.property("fluentMaterial"))
                 orig_cb()
 
-            from qfluentwidgets.common.material_surface import (
+            from fluentkit.common.material_surface import (
                 subscribe_material_surface,
                 unsubscribe_material_surface,
             )

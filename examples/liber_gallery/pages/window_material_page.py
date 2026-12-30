@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     CardWidget,
@@ -55,14 +55,14 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.material_surface import is_high_contrast
-from qfluentwidgets.common.theme_qss_adapter import build_scrollbar_qss
-from qfluentwidgets.components.theme_designer.catalog import (
+from fluentkit.common.material_surface import is_high_contrast
+from fluentkit.common.theme_qss_adapter import build_scrollbar_qss
+from fluentkit.components.theme_designer.catalog import (
     ACCENT_PRESETS,
     MATERIAL_MODE_LABELS,
     material_mode_label,
 )
-from qfluentwidgets.components.theme_designer.material_bridge import (
+from fluentkit.components.theme_designer.material_bridge import (
     ALL_MATERIAL_MODE_VALUES,
     MaterialDiagnosticSnapshot,
     WidgetSurfaceDiagnosis,
@@ -77,7 +77,7 @@ from qfluentwidgets.components.theme_designer.material_bridge import (
     to_baseline_material_mode,
     to_material_mode_or_str,
 )
-from qfluentwidgets.components.theme_designer.material_preview import MaterialSurfaceShowcase
+from fluentkit.components.theme_designer.material_preview import MaterialSurfaceShowcase
 
 
 _REQUEST_CHOICES = ("inherit",) + ALL_MATERIAL_MODE_VALUES
@@ -1077,7 +1077,7 @@ class WindowMaterialPage(QWidget):
         hc = is_high_contrast(scope)
         bw = 2 if hc else 1
 
-        from qfluentwidgets.common.material_surface import SurfaceRole, SurfaceState, surface_spec
+        from fluentkit.common.material_surface import SurfaceRole, SurfaceState, surface_spec
 
         card_spec = surface_spec(scope, SurfaceRole.CARD, SurfaceState.NORMAL, theme=eff_theme)
         data_spec = surface_spec(scope, SurfaceRole.DATA, SurfaceState.NORMAL, theme=eff_theme)

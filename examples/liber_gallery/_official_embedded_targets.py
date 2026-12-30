@@ -34,12 +34,12 @@ from ._official_target_base import (
 )
 
 
-_SRC_BASE = "https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/"
+_SRC_BASE = "https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/"
 
 
 def _host(item: Dict[str, object], content: QWidget, parent: Optional[QWidget], source_rel: str, stretch: int = 0, callbacks=None) -> QWidget:
     title = str(item.get("displayName") or item.get("title") or "")
-    subtitle = str(item.get("module") or "qfluentwidgets")
+    subtitle = str(item.get("module") or "fluentkit")
     return _create_gallery_control_host(
         title,
         subtitle,
@@ -55,7 +55,7 @@ def _host(item: Dict[str, object], content: QWidget, parent: Optional[QWidget], 
 # 1. official-basic-input
 # ------------------------------------------------------------------
 def _build_push_button(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         BodyLabel,
         CaptionLabel,
         FluentIcon,
@@ -101,7 +101,7 @@ def _build_push_button(item, parent):
 
 
 def _build_tool_button(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         CaptionLabel,
         FluentIcon,
         PillToolButton,
@@ -139,7 +139,7 @@ def _build_tool_button(item, parent):
 
 
 def _build_drop_down_button(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         Action,
         CaptionLabel,
         DropDownPushButton,
@@ -192,7 +192,7 @@ def _build_drop_down_button(item, parent):
 
 
 def _build_split_button(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         Action,
         CaptionLabel,
         FluentIcon,
@@ -245,7 +245,7 @@ def _build_split_button(item, parent):
 
 
 def _build_toggle_button(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         CaptionLabel,
         FluentIcon,
         ToggleButton,
@@ -282,20 +282,20 @@ def _build_toggle_button(item, parent):
 
 
 def _build_hyperlink_button(item, parent):
-    from qfluentwidgets import CaptionLabel, FluentIcon, HyperlinkButton
+    from fluentkit import CaptionLabel, FluentIcon, HyperlinkButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
     lay.setContentsMargins(0, 0, 0, 0)
     lay.setSpacing(8)
-    btn = HyperlinkButton("https://qfluentwidgets.com", "打开 QFluentWidgets 文档", box, FluentIcon.LINK)
+    btn = HyperlinkButton("https://liberalchang.github.io/PySide6-Fluent-Kit/", "打开 PySide6-Fluent-Kit 文档", box, FluentIcon.LINK)
     lay.addWidget(btn, 0, Qt.AlignLeft)
-    lay.addWidget(CaptionLabel("点击将跳转至目标 URI（https://qfluentwidgets.com）。", box))
+    lay.addWidget(CaptionLabel("点击将跳转至目标 URI（https://liberalchang.github.io/PySide6-Fluent-Kit/）。", box))
     return _host(item, box, parent, "basic_input/button/demo.py")
 
 
 def _build_check_box(item, parent):
-    from qfluentwidgets import CaptionLabel, CheckBox
+    from fluentkit import CaptionLabel, CheckBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -319,7 +319,7 @@ def _build_check_box(item, parent):
 
 
 def _build_radio_button(item, parent):
-    from qfluentwidgets import CaptionLabel, RadioButton
+    from fluentkit import CaptionLabel, RadioButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -339,7 +339,7 @@ def _build_radio_button(item, parent):
 
 
 def _build_combo_box(item, parent):
-    from qfluentwidgets import CaptionLabel, ComboBox
+    from fluentkit import CaptionLabel, ComboBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -357,7 +357,7 @@ def _build_combo_box(item, parent):
 
 
 def _build_editable_combo_box(item, parent):
-    from qfluentwidgets import CaptionLabel, EditableComboBox
+    from fluentkit import CaptionLabel, EditableComboBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -375,7 +375,7 @@ def _build_editable_combo_box(item, parent):
 
 
 def _build_switch_button(item, parent):
-    from qfluentwidgets import CaptionLabel, SwitchButton
+    from fluentkit import CaptionLabel, SwitchButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -395,7 +395,7 @@ def _build_switch_button(item, parent):
 
 
 def _build_slider(item, parent):
-    from qfluentwidgets import CaptionLabel, Slider
+    from fluentkit import CaptionLabel, Slider
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -426,7 +426,7 @@ def _build_slider(item, parent):
 # 2. official-date-time
 # ------------------------------------------------------------------
 def _build_calendar_picker(item, parent):
-    from qfluentwidgets import CalendarPicker, CaptionLabel, CheckBox
+    from fluentkit import CalendarPicker, CaptionLabel, CheckBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -446,7 +446,7 @@ def _build_calendar_picker(item, parent):
 
 
 def _build_fast_calendar_picker(item, parent):
-    from qfluentwidgets import CaptionLabel, FastCalendarPicker
+    from fluentkit import CaptionLabel, FastCalendarPicker
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -462,7 +462,7 @@ def _build_fast_calendar_picker(item, parent):
 
 
 def _build_date_picker(item, parent):
-    from qfluentwidgets import CaptionLabel, DatePicker
+    from fluentkit import CaptionLabel, DatePicker
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -478,7 +478,7 @@ def _build_date_picker(item, parent):
 
 
 def _build_zh_date_picker(item, parent):
-    from qfluentwidgets import CaptionLabel, ZhDatePicker
+    from fluentkit import CaptionLabel, ZhDatePicker
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -494,7 +494,7 @@ def _build_zh_date_picker(item, parent):
 
 
 def _build_time_picker(item, parent):
-    from qfluentwidgets import CaptionLabel, CheckBox, TimePicker
+    from fluentkit import CaptionLabel, CheckBox, TimePicker
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -514,7 +514,7 @@ def _build_time_picker(item, parent):
 
 
 def _build_am_time_picker(item, parent):
-    from qfluentwidgets import AMTimePicker, CaptionLabel
+    from fluentkit import AMTimePicker, CaptionLabel
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -533,7 +533,7 @@ def _build_am_time_picker(item, parent):
 # 3. official-text
 # ------------------------------------------------------------------
 def _build_line_edit(item, parent):
-    from qfluentwidgets import CaptionLabel, LineEdit
+    from fluentkit import CaptionLabel, LineEdit
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -552,7 +552,7 @@ def _build_line_edit(item, parent):
 
 
 def _build_search_line_edit(item, parent):
-    from qfluentwidgets import CaptionLabel, SearchLineEdit
+    from fluentkit import CaptionLabel, SearchLineEdit
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -580,7 +580,7 @@ def _build_search_line_edit(item, parent):
 
 
 def _build_password_line_edit(item, parent):
-    from qfluentwidgets import CaptionLabel, PasswordLineEdit
+    from fluentkit import CaptionLabel, PasswordLineEdit
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -597,7 +597,7 @@ def _build_password_line_edit(item, parent):
 
 
 def _build_spin_box(item, parent):
-    from qfluentwidgets import CaptionLabel, SpinBox
+    from fluentkit import CaptionLabel, SpinBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -614,7 +614,7 @@ def _build_spin_box(item, parent):
 
 
 def _build_double_spin_box(item, parent):
-    from qfluentwidgets import CaptionLabel, DoubleSpinBox
+    from fluentkit import CaptionLabel, DoubleSpinBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -633,7 +633,7 @@ def _build_double_spin_box(item, parent):
 
 
 def _build_date_edit(item, parent):
-    from qfluentwidgets import CaptionLabel, DateEdit
+    from fluentkit import CaptionLabel, DateEdit
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -649,7 +649,7 @@ def _build_date_edit(item, parent):
 
 
 def _build_time_edit(item, parent):
-    from qfluentwidgets import CaptionLabel, TimeEdit
+    from fluentkit import CaptionLabel, TimeEdit
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -665,7 +665,7 @@ def _build_time_edit(item, parent):
 
 
 def _build_date_time_edit(item, parent):
-    from qfluentwidgets import CaptionLabel, DateTimeEdit
+    from fluentkit import CaptionLabel, DateTimeEdit
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -681,7 +681,7 @@ def _build_date_time_edit(item, parent):
 
 
 def _build_text_edit(item, parent):
-    from qfluentwidgets import TextEdit
+    from fluentkit import TextEdit
 
     edit = TextEdit()
     edit.setMarkdown("## Steel Ball Run\n* Johnny Joestar\n* Gyro Zeppeli\n\n支持直接编辑与 Markdown 排版。")
@@ -693,7 +693,7 @@ def _build_text_edit(item, parent):
 # 4. official-layout
 # ------------------------------------------------------------------
 def _build_flow_layout(item, parent):
-    from qfluentwidgets import CheckBox, FlowLayout, PushButton
+    from fluentkit import CheckBox, FlowLayout, PushButton
 
     box = QWidget()
     outer = QVBoxLayout(box)
@@ -737,7 +737,7 @@ def _build_flow_layout(item, parent):
 # 5. official-scroll
 # ------------------------------------------------------------------
 def _build_scroll_area(item, parent):
-    from qfluentwidgets import ImageLabel, ScrollArea
+    from fluentkit import ImageLabel, ScrollArea
 
     area = ScrollArea()
     lbl = ImageLabel(area)
@@ -751,7 +751,7 @@ def _build_scroll_area(item, parent):
 
 
 def _build_smooth_scroll_area(item, parent):
-    from qfluentwidgets import ImageLabel, SmoothScrollArea
+    from fluentkit import ImageLabel, SmoothScrollArea
 
     area = SmoothScrollArea()
     lbl = ImageLabel(area)
@@ -764,7 +764,7 @@ def _build_smooth_scroll_area(item, parent):
 
 
 def _build_single_direction_scroll_area(item, parent):
-    from qfluentwidgets import ImageLabel, SingleDirectionScrollArea
+    from fluentkit import ImageLabel, SingleDirectionScrollArea
 
     area = SingleDirectionScrollArea(orient=Qt.Horizontal)
     lbl = ImageLabel(area)
@@ -777,7 +777,7 @@ def _build_single_direction_scroll_area(item, parent):
 
 
 def _build_pips_pager(item, parent):
-    from qfluentwidgets import CaptionLabel, HorizontalPipsPager, PipsScrollButtonDisplayMode, VerticalPipsPager
+    from fluentkit import CaptionLabel, HorizontalPipsPager, PipsScrollButtonDisplayMode, VerticalPipsPager
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -815,7 +815,7 @@ def _build_pips_pager(item, parent):
 # 6. official-view
 # ------------------------------------------------------------------
 def _build_list_widget(item, parent):
-    from qfluentwidgets import CaptionLabel, ListWidget
+    from fluentkit import CaptionLabel, ListWidget
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -837,7 +837,7 @@ def _build_list_widget(item, parent):
 
 
 def _build_table_widget(item, parent):
-    from qfluentwidgets import TableWidget
+    from fluentkit import TableWidget
 
     table = TableWidget()
     table.verticalHeader().hide()
@@ -865,7 +865,7 @@ def _build_table_widget(item, parent):
 
 
 def _build_tree_widget(item, parent):
-    from qfluentwidgets import CheckBox, TreeWidget
+    from fluentkit import CheckBox, TreeWidget
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -906,7 +906,7 @@ def _build_tree_widget(item, parent):
 
 
 def _build_horizontal_flip_view(item, parent):
-    from qfluentwidgets import HorizontalFlipView
+    from fluentkit import HorizontalFlipView
 
     flip = HorizontalFlipView()
     imgs = [
@@ -924,7 +924,7 @@ def _build_horizontal_flip_view(item, parent):
 # 7. official-navigation
 # ------------------------------------------------------------------
 def _build_breadcrumb_bar(item, parent):
-    from qfluentwidgets import BreadcrumbBar, CaptionLabel
+    from fluentkit import BreadcrumbBar, CaptionLabel
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -962,19 +962,19 @@ def _build_pivot_like(item, parent, cls, source_rel):
 
 
 def _build_pivot(item, parent):
-    from qfluentwidgets import Pivot
+    from fluentkit import Pivot
 
     return _build_pivot_like(item, parent, Pivot, "navigation/pivot/demo.py")
 
 
 def _build_segmented_widget(item, parent):
-    from qfluentwidgets import SegmentedWidget
+    from fluentkit import SegmentedWidget
 
     return _build_pivot_like(item, parent, SegmentedWidget, "navigation/segmented_widget/demo.py")
 
 
 def _build_segmented_toggle_tool_widget(item, parent):
-    from qfluentwidgets import CaptionLabel, FluentIcon, SegmentedToggleToolWidget
+    from fluentkit import CaptionLabel, FluentIcon, SegmentedToggleToolWidget
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -993,7 +993,7 @@ def _build_segmented_toggle_tool_widget(item, parent):
 
 
 def _build_tab_bar(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         CheckBox,
         ComboBox,
         FluentIcon,
@@ -1077,7 +1077,7 @@ def _build_tab_bar(item, parent):
 # 8. official-menus
 # ------------------------------------------------------------------
 def _build_round_menu(item, parent):
-    from qfluentwidgets import Action, CaptionLabel, FluentIcon, PushButton, RoundMenu
+    from fluentkit import Action, CaptionLabel, FluentIcon, PushButton, RoundMenu
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1106,7 +1106,7 @@ def _build_round_menu(item, parent):
 
 
 def _build_checkable_menu(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         Action,
         CaptionLabel,
         CheckableMenu,
@@ -1155,7 +1155,7 @@ def _build_checkable_menu(item, parent):
 
 
 def _build_command_bar_official(item, parent):
-    from qfluentwidgets import Action, CaptionLabel, CommandBar, FluentIcon
+    from fluentkit import Action, CaptionLabel, CommandBar, FluentIcon
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1176,7 +1176,7 @@ def _build_command_bar_official(item, parent):
 
 
 def _build_command_bar_view_official(item, parent):
-    from qfluentwidgets import Action, CaptionLabel, CommandBarView, FluentIcon
+    from fluentkit import Action, CaptionLabel, CommandBarView, FluentIcon
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1198,7 +1198,7 @@ def _build_command_bar_view_official(item, parent):
 # 9. official-status-info
 # ------------------------------------------------------------------
 def _build_state_tool_tip(item, parent):
-    from qfluentwidgets import CaptionLabel, PushButton, StateToolTip
+    from fluentkit import CaptionLabel, PushButton, StateToolTip
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1241,7 +1241,7 @@ def _build_state_tool_tip(item, parent):
 
 
 def _build_tool_tip_filter(item, parent):
-    from qfluentwidgets import BodyLabel, PushButton, ToolTipFilter
+    from fluentkit import BodyLabel, PushButton, ToolTipFilter
 
     box = QWidget()
     lay = QHBoxLayout(box)
@@ -1260,7 +1260,7 @@ def _build_tool_tip_filter(item, parent):
 
 
 def _build_info_badge(item, parent):
-    from qfluentwidgets import InfoBadge
+    from fluentkit import InfoBadge
 
     box = QWidget()
     lay = QHBoxLayout(box)
@@ -1280,7 +1280,7 @@ def _build_info_badge(item, parent):
 
 
 def _build_info_bar(item, parent):
-    from qfluentwidgets import InfoBar, InfoBarIcon, InfoBarPosition, PushButton
+    from fluentkit import InfoBar, InfoBarIcon, InfoBarPosition, PushButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1328,7 +1328,7 @@ def _build_info_bar(item, parent):
 
 
 def _build_progress_bar(item, parent):
-    from qfluentwidgets import ProgressBar, SpinBox
+    from fluentkit import ProgressBar, SpinBox
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1347,7 +1347,7 @@ def _build_progress_bar(item, parent):
 
 
 def _build_indeterminate_progress_bar(item, parent):
-    from qfluentwidgets import IndeterminateProgressBar, PushButton
+    from fluentkit import IndeterminateProgressBar, PushButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1374,7 +1374,7 @@ def _build_indeterminate_progress_bar(item, parent):
 
 
 def _build_progress_ring(item, parent):
-    from qfluentwidgets import ProgressRing, SpinBox
+    from fluentkit import ProgressRing, SpinBox
 
     box = QWidget()
     lay = QHBoxLayout(box)
@@ -1394,7 +1394,7 @@ def _build_progress_ring(item, parent):
 
 
 def _build_indeterminate_progress_ring(item, parent):
-    from qfluentwidgets import IndeterminateProgressRing, PushButton
+    from fluentkit import IndeterminateProgressRing, PushButton
 
     box = QWidget()
     lay = QHBoxLayout(box)
@@ -1425,7 +1425,7 @@ def _build_indeterminate_progress_ring(item, parent):
 # 10. official-dialogs (never open modal dialogs on construction!)
 # ------------------------------------------------------------------
 def _build_dialog(item, parent):
-    from qfluentwidgets import CaptionLabel, Dialog, PushButton
+    from fluentkit import CaptionLabel, Dialog, PushButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1446,7 +1446,7 @@ def _build_dialog(item, parent):
 
 
 def _build_message_box(item, parent):
-    from qfluentwidgets import CaptionLabel, MessageBox, PushButton
+    from fluentkit import CaptionLabel, MessageBox, PushButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1467,7 +1467,7 @@ def _build_message_box(item, parent):
 
 
 def _build_message_box_base(item, parent):
-    from qfluentwidgets import CaptionLabel, LineEdit, MessageBoxBase, PushButton, SubtitleLabel
+    from fluentkit import CaptionLabel, LineEdit, MessageBoxBase, PushButton, SubtitleLabel
 
     class _CustomUrlBox(MessageBoxBase):
         def __init__(self, p=None):
@@ -1504,7 +1504,7 @@ def _build_message_box_base(item, parent):
 
 
 def _build_color_dialog(item, parent):
-    from qfluentwidgets import CaptionLabel, ColorDialog, PushButton
+    from fluentkit import CaptionLabel, ColorDialog, PushButton
 
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -1525,7 +1525,7 @@ def _build_color_dialog(item, parent):
 
 
 def _build_flyout(item, parent):
-    from qfluentwidgets import Flyout, FlyoutAnimationType, FlyoutView, InfoBarIcon, PushButton
+    from fluentkit import Flyout, FlyoutAnimationType, FlyoutView, InfoBarIcon, PushButton
 
     box = QWidget()
     lay = QHBoxLayout(box)
@@ -1563,7 +1563,7 @@ def _build_flyout(item, parent):
 
 
 def _build_teaching_tip(item, parent):
-    from qfluentwidgets import InfoBarIcon, PushButton, TeachingTip, TeachingTipTailPosition, TeachingTipView
+    from fluentkit import InfoBarIcon, PushButton, TeachingTip, TeachingTipTailPosition, TeachingTipView
 
     box = QWidget()
     lay = QHBoxLayout(box)

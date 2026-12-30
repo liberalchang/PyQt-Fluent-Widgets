@@ -29,7 +29,7 @@ from ._official_target_base import (
 # 1. official-settings (in-memory ConfigItems, never touch disk)
 # ------------------------------------------------------------------
 def _build_switch_setting_card(item, parent):
-    from qfluentwidgets import BoolValidator, CaptionLabel, ConfigItem, FluentIcon, SwitchSettingCard
+    from fluentkit import BoolValidator, CaptionLabel, ConfigItem, FluentIcon, SwitchSettingCard
 
     outer, lay = _make_card_host("SwitchSettingCard", "内存 ConfigItem 演示（不写盘）。", parent)
     cfg_item = ConfigItem("Demo", "AutoSave", True, BoolValidator())
@@ -42,7 +42,7 @@ def _build_switch_setting_card(item, parent):
 
 
 def _build_combo_box_setting_card(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         CaptionLabel,
         ComboBoxSettingCard,
         FluentIcon,
@@ -61,7 +61,7 @@ def _build_combo_box_setting_card(item, parent):
 
 
 def _build_range_setting_card(item, parent):
-    from qfluentwidgets import CaptionLabel, FluentIcon, RangeConfigItem, RangeSettingCard, RangeValidator
+    from fluentkit import CaptionLabel, FluentIcon, RangeConfigItem, RangeSettingCard, RangeValidator
 
     outer, lay = _make_card_host("RangeSettingCard", "内存 RangeConfigItem 演示（不写盘）。", parent)
     cfg_item = RangeConfigItem("Demo", "Blur", 15, RangeValidator(0, 40))
@@ -74,7 +74,7 @@ def _build_range_setting_card(item, parent):
 
 
 def _build_color_setting_card(item, parent):
-    from qfluentwidgets import CaptionLabel, ColorConfigItem, ColorSettingCard, FluentIcon
+    from fluentkit import CaptionLabel, ColorConfigItem, ColorSettingCard, FluentIcon
 
     outer, lay = _make_card_host("ColorSettingCard", "内存 ColorConfigItem 演示（不写盘）。", parent)
     cfg_item = ColorConfigItem("Demo", "Accent", "#009faa")
@@ -87,7 +87,7 @@ def _build_color_setting_card(item, parent):
 
 
 def _build_push_setting_card(item, parent):
-    from qfluentwidgets import CaptionLabel, FluentIcon, PushSettingCard
+    from fluentkit import CaptionLabel, FluentIcon, PushSettingCard
 
     outer, lay = _make_card_host("PushSettingCard", "右侧附带操作按钮的设置项卡片。", parent)
     card = PushSettingCard("检查更新", FluentIcon.UPDATE, "软件版本", "当前为本地演示模式", outer)
@@ -100,7 +100,7 @@ def _build_push_setting_card(item, parent):
 
 
 def _build_options_setting_card(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         CaptionLabel,
         FluentIcon,
         OptionsConfigItem,
@@ -119,7 +119,7 @@ def _build_options_setting_card(item, parent):
 
 
 def _build_setting_card_group(item, parent):
-    from qfluentwidgets import (
+    from fluentkit import (
         BoolValidator,
         ConfigItem,
         FluentIcon,
@@ -141,7 +141,7 @@ def _build_setting_card_group(item, parent):
 # 2. official-windows (button-launched, never auto-open)
 # ------------------------------------------------------------------
 def _build_window_launcher(cls_name: str, label: str, desc: str, parent: Optional[QWidget]) -> QWidget:
-    from qfluentwidgets import CaptionLabel, FluentIcon, PrimaryPushButton, SubtitleLabel
+    from fluentkit import CaptionLabel, FluentIcon, PrimaryPushButton, SubtitleLabel
 
     outer, lay = _make_card_host(label, desc, parent)
     spawned: List[QWidget] = []
@@ -149,7 +149,7 @@ def _build_window_launcher(cls_name: str, label: str, desc: str, parent: Optiona
     btn = PrimaryPushButton(f"启动 {label}", outer, FluentIcon.APPLICATION)
 
     def _open():
-        import qfluentwidgets as qfw
+        import fluentkit as qfw
 
         cls = getattr(qfw, cls_name)
         w = cls()
@@ -170,7 +170,7 @@ def _build_window_launcher(cls_name: str, label: str, desc: str, parent: Optiona
 
 
 def _build_splash_screen(item, parent):
-    from qfluentwidgets import CaptionLabel, FluentIcon, FluentWindow, PushButton, SplashScreen, SubtitleLabel
+    from fluentkit import CaptionLabel, FluentIcon, FluentWindow, PushButton, SplashScreen, SubtitleLabel
 
     outer, lay = _make_card_host("SplashScreen", "在窗口初始化期间展示居中图标，完成后调用 finish() 关闭。", parent)
     spawned: List[QWidget] = []
@@ -201,7 +201,7 @@ def _build_splash_screen(item, parent):
 # 3. official-labels-avatars
 # ------------------------------------------------------------------
 def _build_text_label(cls_name: str, text: str, desc: str, parent: Optional[QWidget]) -> QWidget:
-    import qfluentwidgets as qfw
+    import fluentkit as qfw
 
     outer, lay = _make_card_host(cls_name, desc, parent)
     cls = getattr(qfw, cls_name)
@@ -213,16 +213,16 @@ def _build_text_label(cls_name: str, text: str, desc: str, parent: Optional[QWid
 
 
 def _build_hyperlink_label(item, parent):
-    from qfluentwidgets import HyperlinkLabel
+    from fluentkit import HyperlinkLabel
 
     outer, lay = _make_card_host("HyperlinkLabel", "带悬停反馈与链接跳转功能的 Fluent 文本标签。", parent)
-    link = HyperlinkLabel(QUrl("https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6"), "PySide6-Fluent-Widgets-Liber 仓库", outer)
+    link = HyperlinkLabel(QUrl("https://github.com/liberalchang/PySide6-Fluent-Kit"), "PySide6-Fluent-Kit 仓库", outer)
     lay.addWidget(link, 0, Qt.AlignLeft)
     return outer
 
 
 def _build_avatar_widget(item, parent):
-    from qfluentwidgets import AvatarWidget, CaptionLabel
+    from fluentkit import AvatarWidget, CaptionLabel
 
     outer, lay = _make_card_host("AvatarWidget", "自动裁剪为圆形的头像展示控件。", parent)
     row = QHBoxLayout()
@@ -240,7 +240,7 @@ def _build_avatar_widget(item, parent):
 
 
 def _build_image_label(item, parent):
-    from qfluentwidgets import ImageLabel
+    from fluentkit import ImageLabel
 
     outer, lay = _make_card_host("ImageLabel", "支持四角独立圆角与等比缩放的图片标签。", parent)
     lbl = ImageLabel(outer)
@@ -252,7 +252,7 @@ def _build_image_label(item, parent):
 
 
 def _build_icon_widget(item, parent):
-    from qfluentwidgets import FluentIcon, IconWidget
+    from fluentkit import FluentIcon, IconWidget
 
     outer, lay = _make_card_host("IconWidget", "轻量矢量图标渲染控件，自动适配深浅主题。", parent)
     row = QHBoxLayout()
@@ -272,7 +272,7 @@ def _build_icon_widget(item, parent):
 def _build_media_target(cls_name: str, title: str, desc: str, parent: Optional[QWidget]) -> QWidget:
     try:
         from PySide6 import QtMultimedia  # noqa: F401
-        from qfluentwidgets import multimedia as qfw_mm
+        from fluentkit import multimedia as qfw_mm
 
         cls = getattr(qfw_mm, cls_name)
     except Exception as exc:
@@ -308,7 +308,7 @@ def _build_media_target(cls_name: str, title: str, desc: str, parent: Optional[Q
 # 5. official-supplement (all 16 cross-category items individually)
 # ------------------------------------------------------------------
 def _build_model_combo_box(item, parent):
-    from qfluentwidgets import CaptionLabel, ModelComboBox
+    from fluentkit import CaptionLabel, ModelComboBox
 
     outer, lay = _make_card_host("ModelComboBox", "绑定 QAbstractItemModel 的数据驱动下拉选择框。", parent)
     combo = ModelComboBox(outer)
@@ -323,7 +323,7 @@ def _build_model_combo_box(item, parent):
 
 
 def _build_plain_text_edit(item, parent):
-    from qfluentwidgets import PlainTextEdit
+    from fluentkit import PlainTextEdit
 
     outer, lay = _make_card_host("PlainTextEdit", "Fluent 纯文本多行编辑控件。", parent)
     edit = PlainTextEdit(outer)
@@ -334,8 +334,8 @@ def _build_plain_text_edit(item, parent):
 
 
 def _build_acrylic_line_edit(item, parent):
-    from qfluentwidgets import CaptionLabel
-    from qfluentwidgets.components.material import AcrylicLineEdit
+    from fluentkit import CaptionLabel
+    from fluentkit.components.material import AcrylicLineEdit
 
     outer, lay = _make_card_host("AcrylicLineEdit", "带亚克力模糊上下文菜单的单行输入框。", parent)
     edit = AcrylicLineEdit(outer)
@@ -350,8 +350,8 @@ def _build_acrylic_line_edit(item, parent):
 
 
 def _build_acrylic_combo_box(item, parent):
-    from qfluentwidgets import CaptionLabel
-    from qfluentwidgets.components.material import AcrylicComboBox
+    from fluentkit import CaptionLabel
+    from fluentkit.components.material import AcrylicComboBox
 
     outer, lay = _make_card_host("AcrylicComboBox", "弹出列表采用亚克力模糊材质的下拉框。", parent)
     combo = AcrylicComboBox(outer)
@@ -366,7 +366,7 @@ def _build_acrylic_combo_box(item, parent):
 
 
 def _build_elevated_card_widget(item, parent):
-    from qfluentwidgets import BodyLabel, CaptionLabel, ElevatedCardWidget, StrongBodyLabel
+    from fluentkit import BodyLabel, CaptionLabel, ElevatedCardWidget, StrongBodyLabel
 
     outer, lay = _make_card_host("ElevatedCardWidget", "悬停呈现浮起阴影位移效果的官方卡片容器。", parent)
     card = ElevatedCardWidget(outer)
@@ -382,7 +382,7 @@ def _build_elevated_card_widget(item, parent):
 
 
 def _build_header_card_widget(item, parent):
-    from qfluentwidgets import BodyLabel, HeaderCardWidget
+    from fluentkit import BodyLabel, HeaderCardWidget
 
     outer, lay = _make_card_host("HeaderCardWidget", "内置标题栏与分隔线的官方卡片容器。", parent)
     card = HeaderCardWidget(outer)
@@ -393,7 +393,7 @@ def _build_header_card_widget(item, parent):
 
 
 def _build_adaptive_flow_layout(item, parent):
-    from qfluentwidgets import AdaptiveFlowLayout, CardWidget, PushButton
+    from fluentkit import AdaptiveFlowLayout, CardWidget, PushButton
 
     outer, lay = _make_card_host("AdaptiveFlowLayout", "随可用宽度自动换行的自适应流式布局。", parent)
     host = CardWidget(outer)
@@ -412,7 +412,7 @@ def _build_adaptive_flow_layout(item, parent):
 
 
 def _build_transition_stacked_widget(item, parent):
-    from qfluentwidgets import CardWidget, EntranceTransitionStackedWidget, PushButton, SubtitleLabel
+    from fluentkit import CardWidget, EntranceTransitionStackedWidget, PushButton, SubtitleLabel
 
     outer, lay = _make_card_host(
         "TransitionStackedWidget",
@@ -436,7 +436,7 @@ def _build_transition_stacked_widget(item, parent):
 
 
 def _build_navigation_interface(item, parent):
-    from qfluentwidgets import CaptionLabel, CardWidget, FluentIcon, NavigationInterface, NavigationItemPosition
+    from fluentkit import CaptionLabel, CardWidget, FluentIcon, NavigationInterface, NavigationItemPosition
 
     outer, lay = _make_card_host("NavigationInterface", "可展开/折叠的官方侧栏导航界面容器。", parent)
     box = CardWidget(outer)
@@ -468,7 +468,7 @@ def _build_navigation_interface(item, parent):
 
 
 def _build_navigation_panel(item, parent):
-    from qfluentwidgets import CaptionLabel, CardWidget, FluentIcon, NavigationPanel
+    from fluentkit import CaptionLabel, CardWidget, FluentIcon, NavigationPanel
 
     outer, lay = _make_card_host("NavigationPanel", "轻量独立的官方侧栏导航面板。", parent)
     box = CardWidget(outer)
@@ -500,7 +500,7 @@ def _build_navigation_panel(item, parent):
 
 
 def _build_dot_info_badge(item, parent):
-    from qfluentwidgets import BodyLabel, DotInfoBadge, InfoLevel
+    from fluentkit import BodyLabel, DotInfoBadge, InfoLevel
 
     outer, lay = _make_card_host("DotInfoBadge", "无文本语义圆点徽标，标记新消息或状态。", parent)
     row = QHBoxLayout()
@@ -520,7 +520,7 @@ def _build_dot_info_badge(item, parent):
 
 
 def _build_icon_info_badge(item, parent):
-    from qfluentwidgets import FluentIcon, IconInfoBadge
+    from fluentkit import FluentIcon, IconInfoBadge
 
     outer, lay = _make_card_host("IconInfoBadge", "内置矢量图标的语义圆形徽标。", parent)
     row = QHBoxLayout()
@@ -536,7 +536,7 @@ def _build_icon_info_badge(item, parent):
 
 
 def _build_folder_list_dialog(item, parent):
-    from qfluentwidgets import CaptionLabel, FolderListDialog, PushButton
+    from fluentkit import CaptionLabel, FolderListDialog, PushButton
 
     outer, lay = _make_card_host("FolderListDialog", "管理多个文件夹路径增删的对话框（点击按钮弹出）。", parent)
     status = CaptionLabel("当前尚未打开对话框", outer)
@@ -554,7 +554,7 @@ def _build_folder_list_dialog(item, parent):
 
 
 def _build_system_tray_menu(item, parent):
-    from qfluentwidgets import Action, CaptionLabel, FluentIcon, PushButton, SystemTrayMenu
+    from fluentkit import Action, CaptionLabel, FluentIcon, PushButton, SystemTrayMenu
 
     outer, lay = _make_card_host("SystemTrayMenu", "适配系统托盘图标场景的圆角菜单（点击按钮弹出）。", parent)
     status = CaptionLabel("点击按钮弹出 SystemTrayMenu", outer)
@@ -574,8 +574,8 @@ def _build_system_tray_menu(item, parent):
 
 
 def _build_acrylic_menu(item, parent):
-    from qfluentwidgets import Action, CaptionLabel, FluentIcon, PushButton
-    from qfluentwidgets.components.material import AcrylicMenu
+    from fluentkit import Action, CaptionLabel, FluentIcon, PushButton
+    from fluentkit.components.material import AcrylicMenu
 
     outer, lay = _make_card_host("AcrylicMenu", "采用亚克力模糊背景材质的圆角菜单（点击按钮弹出）。", parent)
     status = CaptionLabel("点击按钮弹出 AcrylicMenu", outer)
@@ -594,7 +594,7 @@ def _build_acrylic_menu(item, parent):
 
 
 def _build_text_browser(item, parent):
-    from qfluentwidgets import TextBrowser
+    from fluentkit import TextBrowser
 
     outer, lay = _make_card_host("TextBrowser", "Fluent 只读富文本浏览器，支持 HTML 排版与链接点击。", parent)
     tb = TextBrowser(outer)

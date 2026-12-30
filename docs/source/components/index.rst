@@ -96,7 +96,7 @@
 使用原则
 --------
 
-1. **导入组件**: 从 `qfluentwidgets` 导入需要的组件
+1. **导入组件**: 从 `fluentkit` 导入需要的组件
 2. **创建实例**: 像普通 Qt 组件一样创建实例
 3. **设置属性**: 使用属性方法或 QSS 设置样式
 4. **连接信号**: 使用 Qt 的信号槽机制处理交互
@@ -107,7 +107,7 @@
 
 .. code-block:: python
 
-   from qfluentwidgets import PushButton, LineEdit, ProgressBar
+   from fluentkit import PushButton, LineEdit, ProgressBar
    from PySide6.QtWidgets import QVBoxLayout, QWidget
 
    # 创建组件
@@ -139,7 +139,7 @@
 
 .. code-block:: python
 
-   from qfluentwidgets import setTheme, Theme
+   from fluentkit import setTheme, Theme
 
    # 设置主题
    setTheme(Theme.DARK)  # 暗色主题

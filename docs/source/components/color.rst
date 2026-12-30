@@ -23,7 +23,7 @@ Fluent Design 主题色彩枚举，提供完整的色彩规范。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import FluentThemeColor
+   from fluentkit.common.color import FluentThemeColor
    
    # 获取主题色彩
    blue = FluentThemeColor.DEFAULT_BLUE.color()
@@ -93,7 +93,7 @@ FluentSystemColor
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import FluentSystemColor, Theme
+   from fluentkit.common.color import FluentSystemColor, Theme
    
    # 获取成功状态颜色（自动适配主题）
    success_fg = FluentSystemColor.SUCCESS_FOREGROUND.color()
@@ -133,7 +133,7 @@ validColor()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import validColor
+   from fluentkit.common.color import validColor
    from PySide6.QtGui import QColor
    
    # 验证颜色
@@ -152,7 +152,7 @@ fallbackThemeColor()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import fallbackThemeColor
+   from fluentkit.common.color import fallbackThemeColor
    from PySide6.QtGui import QColor
    
    # 使用主题颜色作为回退
@@ -166,7 +166,7 @@ autoFallbackThemeColor()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import autoFallbackThemeColor
+   from fluentkit.common.color import autoFallbackThemeColor
    from PySide6.QtGui import QColor
    
    # 为不同主题设置不同颜色
@@ -184,8 +184,8 @@ UI组件着色
 
 .. code-block:: python
 
-   from qfluentwidgets import PushButton, InfoBar
-   from qfluentwidgets.common.color import FluentThemeColor, FluentSystemColor
+   from fluentkit import PushButton, InfoBar
+   from fluentkit.common.color import FluentThemeColor, FluentSystemColor
    
    # 使用主题色彩为按钮着色
    button = PushButton("重要操作")
@@ -211,8 +211,8 @@ UI组件着色
 
 .. code-block:: python
 
-   from qfluentwidgets import InfoBadge, Label
-   from qfluentwidgets.common.color import FluentSystemColor
+   from fluentkit import InfoBadge, Label
+   from fluentkit.common.color import FluentSystemColor
    
    class StatusIndicator:
        def __init__(self):
@@ -244,8 +244,8 @@ UI组件着色
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import FluentThemeColor, autoFallbackThemeColor
-   from qfluentwidgets import setTheme, Theme
+   from fluentkit.common.color import FluentThemeColor, autoFallbackThemeColor
+   from fluentkit import setTheme, Theme
    
    class ThemeAwareWidget:
        def __init__(self):
@@ -278,8 +278,8 @@ UI组件着色
 
 .. code-block:: python
 
-   from qfluentwidgets.common.color import FluentThemeColor
-   from qfluentwidgets import ComboBox, QVBoxLayout, QWidget
+   from fluentkit.common.color import FluentThemeColor
+   from fluentkit import ComboBox, QVBoxLayout, QWidget
    
    class ColorPicker(QWidget):
        def __init__(self):

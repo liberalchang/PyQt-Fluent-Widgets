@@ -24,9 +24,9 @@ Primitive
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import Primitive
-   from qfluentwidgets.components.vispy.drawing import PrimitiveData
-   from qfluentwidgets.components.vispy_visuals import VisualEntry
+   from fluentkit.components.vispy.drawing import Primitive
+   from fluentkit.components.vispy.drawing import PrimitiveData
+   from fluentkit.components.vispy_visuals import VisualEntry
    
    # 创建图元对象
    primitive = Primitive(
@@ -53,7 +53,7 @@ PrimitiveGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import PrimitiveGroup, Primitive
+   from fluentkit.components.vispy.drawing import PrimitiveGroup, Primitive
    
    # 创建类型分组
    group = PrimitiveGroup(type_name="line", layer_id="layer_001")
@@ -82,7 +82,7 @@ Layer
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import Layer, Primitive
+   from fluentkit.components.vispy.drawing import Layer, Primitive
    
    # 创建图层
    layer = Layer(
@@ -116,7 +116,7 @@ LayerManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import LayerManager, Primitive
+   from fluentkit.components.vispy.drawing import LayerManager, Primitive
    
    # 创建图层管理器
    manager = LayerManager()
@@ -154,9 +154,9 @@ LayerManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import LayerManager
-   from qfluentwidgets.components.vispy.drawing import PrimitiveData, LineData, CircleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import LayerManager
+   from fluentkit.components.vispy.drawing import PrimitiveData, LineData, CircleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -264,8 +264,8 @@ LayerManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import LayerManager
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import LayerManager
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    

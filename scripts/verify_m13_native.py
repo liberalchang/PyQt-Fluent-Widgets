@@ -82,16 +82,16 @@ def run_probe() -> Dict[str, Any]:
     from PySide6.QtGui import QAccessible
     from PySide6.QtWidgets import QApplication, QColorDialog, QWidget
 
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.design_tokens import (
+    from fluentkit.common.config import Theme
+    from fluentkit.common.design_tokens import (
         MaterialMode,
         MotionToken,
         resetDesignTokens,
         setMaterialMode,
         setReducedMotion,
     )
-    from qfluentwidgets.common.style_sheet import setTheme, setThemeColor
-    from qfluentwidgets.common.theme_a11y import (
+    from fluentkit.common.style_sheet import setTheme, setThemeColor
+    from fluentkit.common.theme_a11y import (
         apply_native_window_frame_theme,
         apply_window_material_effect,
         audit_theme_contrast,
@@ -100,11 +100,11 @@ def run_probe() -> Dict[str, Any]:
         dpi_scale_snapshot,
         restore_window_material_effect,
     )
-    from qfluentwidgets.components.theme_designer import (
+    from fluentkit.components.theme_designer import (
         StateSpecimenPanel,
         ThemeDesignerWidget,
     )
-    from qfluentwidgets.components.widgets.fluent_form import (
+    from fluentkit.components.widgets.fluent_form import (
         FluentForm,
         FormFieldSpec,
         FormFieldType,

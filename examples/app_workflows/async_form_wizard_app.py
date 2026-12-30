@@ -34,31 +34,31 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.design_tokens import (
     SemanticColor,
     colorToQss,
     designMetric,
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.material_surface import (
     control_state_spec,
     is_high_contrast,
     subscribe_material_surface,
 )
-from qfluentwidgets.components.data_workspace.async_wizard import (
+from fluentkit.components.data_workspace.async_wizard import (
     AsyncFormWizard,
     WizardDraftSnapshot,
     WizardStepSpec,
     WizardValidationResult,
 )
-from qfluentwidgets.components.data_workspace.workflow_guard import RequestToken
-from qfluentwidgets.components.layout.flow_layout import FlowLayout
-from qfluentwidgets.components.widgets._m3_utils import isQtValid
-from qfluentwidgets.components.widgets.button import PushButton
-from qfluentwidgets.components.widgets.check_box import CheckBox
-from qfluentwidgets.components.widgets.fluent_form import FormFieldSpec, FormFieldType
-from qfluentwidgets.components.widgets.label import BodyLabel, CaptionLabel, StrongBodyLabel
+from fluentkit.components.data_workspace.workflow_guard import RequestToken
+from fluentkit.components.layout.flow_layout import FlowLayout
+from fluentkit.components.widgets._m3_utils import isQtValid
+from fluentkit.components.widgets.button import PushButton
+from fluentkit.components.widgets.check_box import CheckBox
+from fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType
+from fluentkit.components.widgets.label import BodyLabel, CaptionLabel, StrongBodyLabel
 
 
 __all__ = [

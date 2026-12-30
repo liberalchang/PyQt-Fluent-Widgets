@@ -436,7 +436,7 @@ class TestM21DiscoveryAndWorkflow(unittest.TestCase):
             self.assertIn("PySide6", on_cfg[event]["branches"])
             paths = set(on_cfg[event]["paths"])
             for required in (
-                "qfluentwidgets/**",
+                "fluentkit/**",
                 "examples/liber_gallery/**",
                 "tests/**",
                 "scripts/**",

@@ -17,14 +17,14 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
 )
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.icon import FluentIcon
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.widgets.views_containers import (
+from fluentkit.common.config import Theme
+from fluentkit.common.icon import FluentIcon
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.widgets.views_containers import (
     NoInternetStatusWidget,
     ToolBox,
 )
-from qfluentwidgets.components.widgets.views_data import (
+from fluentkit.components.widgets.views_data import (
     BADGE_ROLE,
     CATEGORY_ROLE,
     SUBTITLE_ROLE,

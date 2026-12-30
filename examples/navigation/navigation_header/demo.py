@@ -3,7 +3,7 @@ import sys
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QStackedWidget, QFrame
-from qfluentwidgets import NavigationInterface, NavigationItemPosition, FluentIcon as FIF
+from fluentkit import NavigationInterface, NavigationItemPosition, FluentIcon as FIF
 
 
 class DemoInterface(QFrame):

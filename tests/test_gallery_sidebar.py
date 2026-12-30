@@ -31,7 +31,7 @@ from examples.liber_gallery._sidebar_widgets import (
     ROLE_ITEM_ID,
     ROLE_ORIGIN,
 )
-from qfluentwidgets import (
+from fluentkit import (
     DensityMode,
     Theme,
     isDarkThemeMode,

@@ -1,7 +1,7 @@
 图表组件 (Charts)
 ================
 
-本节介绍 PySide6-Fluent-Widgets 中的图表相关组件。
+本节介绍 PySide6-Fluent-Kit 中的图表相关组件。
 
 EChartsWidget
 ------------
@@ -10,7 +10,7 @@ EChartsWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import EChartsWidget
+   from fluentkit import EChartsWidget
 
    # 创建图表组件
    chart = EChartsWidget()
@@ -185,7 +185,7 @@ EChartsWidget
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QPushButton, QComboBox, QLabel)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class ChartDemoWindow(QMainWindow):
        def __init__(self):

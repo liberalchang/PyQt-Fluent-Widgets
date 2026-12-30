@@ -4,7 +4,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QStackedWidget, QVBoxLayout, QLabel, QSizePolicy
 
-from qfluentwidgets import Pivot, setTheme, Theme, SegmentedWidget, FluentIcon
+from fluentkit import Pivot, setTheme, Theme, SegmentedWidget, FluentIcon
 
 
 class Demo(QWidget):

@@ -18,7 +18,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWidgets import (QApplication, QHBoxLayout, QSizePolicy, QSpacerItem,
     QVBoxLayout, QWidget)
 
-from qfluentwidgets import (BodyLabel, PillToolButton, TitleLabel, ToggleToolButton,
+from fluentkit import (BodyLabel, PillToolButton, TitleLabel, ToggleToolButton,
     ToolButton)
 
 class Ui_StopWatchInterface(object):

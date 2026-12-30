@@ -27,8 +27,8 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from shiboken6 import isValid
 
-from qfluentwidgets import EditableModelComboBox, ModelComboBox
-from qfluentwidgets.common.icon import FluentIcon as FIF
+from fluentkit import EditableModelComboBox, ModelComboBox
+from fluentkit.common.icon import FluentIcon as FIF
 
 
 def _flush() -> None:
@@ -584,7 +584,7 @@ class TestM24ModelComboBox(unittest.TestCase):
 
     # 9. Zero-arg destroyed[()] closure AST check
     def test_destroyed_callbacks_use_zero_arg_subscript(self) -> None:
-        rel = "qfluentwidgets/components/widgets/model_combo_box.py"
+        rel = "fluentkit/components/widgets/model_combo_box.py"
         path = REPO_ROOT / rel
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
         funcs = {

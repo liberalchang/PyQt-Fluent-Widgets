@@ -20,9 +20,9 @@ class TestPhaseDStylesHostAndSnapshots(unittest.TestCase):
         cls.app = ensure_qapp()
 
     def test_heterogeneous_multiselect_mixed_values_and_partial_commit(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.data_models import StyleData
-        from qfluentwidgets.components.vispy.drawing.extensions import summarize_selection_styles, MIXED_VALUE
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.data_models import StyleData
+        from fluentkit.components.vispy.drawing.extensions import summarize_selection_styles, MIXED_VALUE
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -59,14 +59,14 @@ class TestPhaseDStylesHostAndSnapshots(unittest.TestCase):
             w.deleteLater()
 
     def test_remove_layer_and_clear_all_clean_hidden_objects(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
             removed = SignalRecorder().connect(w.primitiveRemoved)
             l2 = w.addLayer("HiddenLayer", zorder=5)
             w.setLayerVisible(l2.id, False)
-            from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, StyleData
+            from fluentkit.components.vispy.drawing.data_models import RectangleData, StyleData
             rid = w.canvas.addPrimitive(RectangleData(pos=(1.0, 1.0), size=(4.0, 4.0), style=StyleData()), layer_id=l2.id)
             self.assertIn(rid, w.canvas.document.entities)
 
@@ -87,7 +87,7 @@ class TestPhaseDStylesHostAndSnapshots(unittest.TestCase):
             w.deleteLater()
 
     def test_atomic_snapshot_load_rejects_corrupt_data(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -115,14 +115,14 @@ class TestPhaseDStylesHostAndSnapshots(unittest.TestCase):
         import tests.drawing_app  # noqa: F401
         import tests.test_new_interaction  # noqa: F401
         import tests.test_drawing_view  # noqa: F401
-        from qfluentwidgets import DrawingView, InteractiveDrawingWidget
+        from fluentkit import DrawingView, InteractiveDrawingWidget
         self.assertIsNotNone(DrawingView)
         self.assertIsNotNone(InteractiveDrawingWidget)
 
     def test_section_7_3_minimal_combined_scenario(self):
         """§7.3 minimal trial: A=(1,2), B=(3.5,2), 2500mm @ 0deg -> 2.5m path, single undo."""
-        from qfluentwidgets.components.vispy.drawing.document import DrawingDocument, RelationRecord, ChangeSet, EditOperation
-        from qfluentwidgets.components.vispy.drawing.data_models import PointData, LineData, StyleData
+        from fluentkit.components.vispy.drawing.document import DrawingDocument, RelationRecord, ChangeSet, EditOperation
+        from fluentkit.components.vispy.drawing.data_models import PointData, LineData, StyleData
 
         scene = make_two_station_scene()
         doc = DrawingDocument(unit="m", frame_id=scene["frameId"])
@@ -153,7 +153,7 @@ class TestPhaseDStylesHostAndSnapshots(unittest.TestCase):
         rel = RelationRecord(id="rel_P1", kind="path_endpoints", source_id="A", target_id="B", metadata={"pathId": "P1"})
 
         def _add_path(d: DrawingDocument) -> ChangeSet:
-            from qfluentwidgets.components.vispy.drawing.document import EntityRecord
+            from fluentkit.components.vispy.drawing.document import EntityRecord
             d._put_entity(EntityRecord(id="P1", kind="path", data=path_ent, layer_id="paths"))
             d.relations[rel.id] = rel.clone()
             return ChangeSet(revision=d.revision, added=["P1"], affected_layers=["paths"], added_relations=[rel.id])

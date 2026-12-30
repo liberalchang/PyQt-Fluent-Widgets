@@ -9,7 +9,7 @@ from PySide6.QtCore import Qt, QThread, QUrl
 from PySide6.QtGui import QColor, QPixmap
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     CardWidget,
@@ -161,7 +161,7 @@ def _create_gallery_control_host(
     host.addExampleCard(
         title,
         content,
-        source_path or "https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6/examples",
+        source_path or "https://github.com/liberalchang/PySide6-Fluent-Kit/tree/main/examples",
         stretch=stretch,
     )
     host.primaryControl = content  # type: ignore[attr-defined]

@@ -27,7 +27,7 @@ StackedWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.window.stacked_widget import StackedWidget
+   from fluentkit.window.stacked_widget import StackedWidget
    
    # 创建堆叠控件
    stacked_widget = StackedWidget()

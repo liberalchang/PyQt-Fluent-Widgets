@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>标签页、翻页与滚动 | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, SmoothScroll, SmoothScrollDelegate, FlipView / PipsPager / TransitionStackedWidget, FlipImageDelegate, ScrollBar, SmoothScrollBar, ScrollBarHandleDisplayMode / PipsScrollButtonDisplayMode, RoundTabBar, RoundTabWidget, Pager, HorizontalCarousel, VerticalCarousel">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 标签页、翻页与滚动, 数据视图与滚动, TabBar / TabWidget, ScrollArea / SingleDirectionScrollArea / SmoothScrollArea, SmoothScroll, SmoothScrollDelegate, FlipView / PipsPager / TransitionStackedWidget, FlipImageDelegate, ScrollBar, SmoothScrollBar, ScrollBarHandleDisplayMode / PipsScrollButtonDisplayMode, RoundTabBar, RoundTabWidget, Pager, HorizontalCarousel, VerticalCarousel">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="标签页、翻页与滚动 | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="标签页、翻页与滚动 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Widgets-Liber 文档","description":"提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"标签页、翻页与滚动 | PySide6-Fluent-Kit 文档","description":"提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/tabs-scroll">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/tabs-scroll">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/tabs-scroll">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,7 +127,7 @@
       <p class="seo-muted">数据视图与滚动</p>
       <h1>标签页、翻页与滚动</h1>
       <p>提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{tab_view, flip_view, pips_pager, scroll_area, scroll_bar, stacked_widget}</code></p>
+      <p class="seo-muted">模块：<code>fluentkit.components.widgets.{tab_view, flip_view, pips_pager, scroll_area, scroll_bar, stacked_widget}</code></p>
       <h2>核心标签、翻页与滚动控件</h2>
       <section id="TabBar" class="seo-widget">
 <h3>TabBar / TabWidget</h3>
@@ -136,8 +137,8 @@
 <figcaption>上：TabBar；左下：PipsPager；右下：SmoothScrollArea</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TabBar, TabWidget, TabCloseButtonDisplayMode</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import TabBar, FluentIcon
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TabBar, TabWidget, TabCloseButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TabBar, FluentIcon
 
 tabs = TabBar()
 tabs.addTab(&quot;t1&quot;, &quot;日志&quot;, icon=FluentIcon.DOCUMENT)
@@ -151,18 +152,18 @@ tabs.addTab(&quot;t2&quot;, &quot;性能&quot;, icon=FluentIcon.SPEED_HIGH)</cod
 <figcaption>共用图：右下为 SmoothScrollArea</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import SmoothScrollArea
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SmoothScrollArea
 
 scroll = SmoothScrollArea()</code></pre>
 </section>
       <section id="SmoothScroll" class="seo-widget">
 <h3>SmoothScroll</h3>
 <p>作用于 <code>QScrollArea</code> 的平滑滚动控制器，通过拦截滚轮事件并按 <code>SmoothMode</code> 阻尼插值驱动滚动条，支持开启动态帧率/缓动引擎。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SmoothScroll, SmoothMode</code></td></tr><tr><th>构造签名</th><td><code>SmoothScroll(widget: QScrollArea, orient=Qt.Vertical, dynamicEngineEnabled=True)</code></td></tr><tr><th>常用方法</th><td><code>setSmoothMode(smoothMode)</code>、<code>setDynamicEngineEnabled(isEnabled)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SmoothScroll, SmoothMode</code></td></tr><tr><th>构造签名</th><td><code>SmoothScroll(widget: QScrollArea, orient=Qt.Vertical, dynamicEngineEnabled=True)</code></td></tr><tr><th>常用方法</th><td><code>setSmoothMode(smoothMode)</code>、<code>setDynamicEngineEnabled(isEnabled)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QScrollArea
-from qfluentwidgets import SmoothScroll, SmoothMode
+from fluentkit import SmoothScroll, SmoothMode
 
 area = QScrollArea()
 smooth = SmoothScroll(area, Qt.Vertical)
@@ -171,9 +172,9 @@ smooth.setSmoothMode(SmoothMode.COSINE)</code></pre>
       <section id="SmoothScrollDelegate" class="seo-widget">
 <h3>SmoothScrollDelegate</h3>
 <p>面向任意 <code>QAbstractScrollArea</code>（如 <code>QListView</code>、<code>QTreeWidget</code>、<code>QTextEdit</code>）的平滑滚动与 Fluent 滚动条挂载代理，可在不更换基类的前提下启用流畅滚动。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SmoothScrollDelegate</code></td></tr><tr><th>构造签名</th><td><code>SmoothScrollDelegate(parent: QAbstractScrollArea, useAni=False)</code></td></tr><tr><th>常用方法</th><td><code>setVerticalScrollBarPolicy(policy)</code>、<code>setHorizontalScrollBarPolicy(policy)</code>、<code>eventFilter(obj, e)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SmoothScrollDelegate</code></td></tr><tr><th>构造签名</th><td><code>SmoothScrollDelegate(parent: QAbstractScrollArea, useAni=False)</code></td></tr><tr><th>常用方法</th><td><code>setVerticalScrollBarPolicy(policy)</code>、<code>setHorizontalScrollBarPolicy(policy)</code>、<code>eventFilter(obj, e)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QListWidget
-from qfluentwidgets import SmoothScrollDelegate
+from fluentkit import SmoothScrollDelegate
 
 lw = QListWidget()
 lw.addItems([f&quot;条目 {i}&quot; for i in range(50)])
@@ -187,8 +188,8 @@ delegate = SmoothScrollDelegate(lw, useAni=True)</code></pre>
 <figcaption>上：HorizontalFlipView 图片轮播；下：PipsPager 页码点指示（堆栈动画切换容器为无固定外观的页面容器）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import PipsPager
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalFlipView, VerticalFlipView, PipsPager, HorizontalPipsPager, VerticalPipsPager, PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager
 
 pager = PipsPager()
 pager.setPageNumber(6)
@@ -197,8 +198,8 @@ pager.setCurrentIndex(2)</code></pre>
       <section id="FlipImageDelegate" class="seo-widget">
 <h3>FlipImageDelegate</h3>
 <p><code>FlipView</code> 的默认图片绘制代理（继承 <code>QStyledItemDelegate</code>），负责圆角裁切与按比例渲染轮播图片。可通过 <code>setBorderRadius()</code> 调整圆角或继承自定义绘制逻辑。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import FlipImageDelegate</code></td></tr><tr><th>构造签名</th><td><code>FlipImageDelegate(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>itemSize(index)</code>、<code>setBorderRadius(radius)</code>、<code>paint(painter, option, index)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import HorizontalFlipView, FlipImageDelegate
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FlipImageDelegate</code></td></tr><tr><th>构造签名</th><td><code>FlipImageDelegate(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>itemSize(index)</code>、<code>setBorderRadius(radius)</code>、<code>paint(painter, option, index)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import HorizontalFlipView, FlipImageDelegate
 
 flip = HorizontalFlipView()
 delegate = FlipImageDelegate(flip)
@@ -209,10 +210,10 @@ flip.setItemDelegate(delegate)</code></pre>
       <section id="ScrollBar" class="seo-widget">
 <h3>ScrollBar</h3>
 <p>悬浮式 Fluent 滚动条（继承 <code>QWidget</code>），默认窄条显示、悬停自动展开，支持自定义滑块/箭头/轨道颜色与显示模式。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ScrollBar</code></td></tr><tr><th>构造签名</th><td><code>ScrollBar(orient: Qt.Orientation, parent: QAbstractScrollArea)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value)</code>、<code>setRange(min, max)</code>、<code>setPageStep(step)</code>、<code>setSingleStep(step)</code>、<code>setHandleColor(light, dark)</code>、<code>setArrowColor(light, dark)</code>、<code>setGrooveColor(light, dark)</code>、<code>setHandleDisplayMode(mode)</code>、<code>expand()</code>、<code>collapse()</code>、<code>setForceHidden(isHidden)</code></td></tr><tr><th>常用信号</th><td><code>rangeChanged(tuple)</code>、<code>valueChanged(int)</code>、<code>sliderPressed()</code>、<code>sliderReleased()</code>、<code>sliderMoved()</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ScrollBar</code></td></tr><tr><th>构造签名</th><td><code>ScrollBar(orient: Qt.Orientation, parent: QAbstractScrollArea)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value)</code>、<code>setRange(min, max)</code>、<code>setPageStep(step)</code>、<code>setSingleStep(step)</code>、<code>setHandleColor(light, dark)</code>、<code>setArrowColor(light, dark)</code>、<code>setGrooveColor(light, dark)</code>、<code>setHandleDisplayMode(mode)</code>、<code>expand()</code>、<code>collapse()</code>、<code>setForceHidden(isHidden)</code></td></tr><tr><th>常用信号</th><td><code>rangeChanged(tuple)</code>、<code>valueChanged(int)</code>、<code>sliderPressed()</code>、<code>sliderReleased()</code>、<code>sliderMoved()</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QScrollArea
-from qfluentwidgets import ScrollBar
+from fluentkit import ScrollBar
 
 area = QScrollArea()
 bar = ScrollBar(Qt.Vertical, area)</code></pre>
@@ -220,10 +221,10 @@ bar = ScrollBar(Qt.Vertical, area)</code></pre>
       <section id="SmoothScrollBar" class="seo-widget">
 <h3>SmoothScrollBar</h3>
 <p>继承 <code>ScrollBar</code> 的平滑滚动条，内置属性动画实现 <code>scrollValue()</code> / <code>scrollTo()</code> 缓动滚动。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SmoothScrollBar</code></td></tr><tr><th>构造签名</th><td><code>SmoothScrollBar(orient: Qt.Orientation, parent)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value, useAni=True)</code>、<code>scrollValue(value, useAni=True)</code>、<code>scrollTo(value, useAni=True)</code>、<code>resetValue(value)</code>、<code>setScrollAnimation(duration, easing=QEasingCurve.OutCubic)</code></td></tr><tr><th>常用信号</th><td>继承 <code>ScrollBar</code> 信号</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SmoothScrollBar</code></td></tr><tr><th>构造签名</th><td><code>SmoothScrollBar(orient: Qt.Orientation, parent)</code></td></tr><tr><th>常用方法</th><td><code>setValue(value, useAni=True)</code>、<code>scrollValue(value, useAni=True)</code>、<code>scrollTo(value, useAni=True)</code>、<code>resetValue(value)</code>、<code>setScrollAnimation(duration, easing=QEasingCurve.OutCubic)</code></td></tr><tr><th>常用信号</th><td>继承 <code>ScrollBar</code> 信号</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt, QEasingCurve
 from PySide6.QtWidgets import QScrollArea
-from qfluentwidgets import SmoothScrollBar
+from fluentkit import SmoothScrollBar
 
 area = QScrollArea()
 bar = SmoothScrollBar(Qt.Vertical, area)
@@ -232,8 +233,8 @@ bar.setScrollAnimation(350, QEasingCurve.OutCubic)</code></pre>
       <section id="ScrollDisplayModes" class="seo-widget">
 <h3>ScrollBarHandleDisplayMode / PipsScrollButtonDisplayMode</h3>
 <p>滚动条手柄显示模式（<code>ALWAYS</code> / <code>ON_HOVER</code>）与圆点翻页器 <code>PipsPager</code> 箭头按钮显示模式枚举（<code>ALWAYS</code> / <code>ON_HOVER</code> / <code>NEVER</code>）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import PipsPager, PipsScrollButtonDisplayMode, ScrollBarHandleDisplayMode
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager, PipsScrollButtonDisplayMode, ScrollBarHandleDisplayMode
 
 pager = PipsPager()
 pager.setNextButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)
@@ -242,78 +243,78 @@ pager.setPreviousButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)</code><
       <h2>扩展控件（PRO 对标）</h2>
       <section id="RoundTabBar" class="seo-widget">
 <h3>RoundTabBar</h3>
-<p>圆角标签栏。可通过 <code>from qfluentwidgets import RoundTabBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<p>圆角标签栏。可通过 <code>from fluentkit import RoundTabBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
 <figure><img src="../assets/ext/ext-tabs-scroll.png" alt="圆角标签页、分页、轮播、时间线与工具箱总览（9 个真实 Qt 渲染）" loading="lazy">
 <figcaption>圆角标签页、分页、轮播、时间线与工具箱总览（9 个真实 Qt 渲染）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundTabBar</code></td></tr><tr><th>构造签名</th><td><code>RoundTabBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTabBorderRadius</code>, <code>setTabSpacing</code>, <code>insertTab</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RoundTabBar
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTabBar</code></td></tr><tr><th>构造签名</th><td><code>RoundTabBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTabBorderRadius</code>, <code>setTabSpacing</code>, <code>insertTab</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTabBar
 
 widget = RoundTabBar()</code></pre>
 </section>
       <section id="RoundTabWidget" class="seo-widget">
 <h3>RoundTabWidget</h3>
-<p>圆角标签页组件。可通过 <code>from qfluentwidgets import RoundTabWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundTabWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTabWidget(parent=None, autoClose=False)</code></td></tr><tr><th>常用方法</th><td><code>setAutoCloseEnabled</code>, <code>insertTab</code>, <code>removeTab</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>tabCloseRequested</code>, <code>tabMoved</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RoundTabWidget
+<p>圆角标签页组件。可通过 <code>from fluentkit import RoundTabWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTabWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTabWidget(parent=None, autoClose=False)</code></td></tr><tr><th>常用方法</th><td><code>setAutoCloseEnabled</code>, <code>insertTab</code>, <code>removeTab</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>tabCloseRequested</code>, <code>tabMoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTabWidget
 
 widget = RoundTabWidget()</code></pre>
 </section>
       <section id="Pager" class="seo-widget">
 <h3>Pager</h3>
-<p>分页组件。可通过 <code>from qfluentwidgets import Pager</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import Pager</code></td></tr><tr><th>构造签名</th><td><code>Pager(pageCount=1, parent=None, maxVisiblePages=7, showFirstLast=True, showJumpInput=False, showTotalText=False)</code></td></tr><tr><th>常用方法</th><td><code>setPageCount</code>, <code>setTotalItems</code>, <code>setPageSize</code>, <code>setCurrentPage</code></td></tr><tr><th>常用信号</th><td><code>currentPageChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import Pager
+<p>分页组件。可通过 <code>from fluentkit import Pager</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import Pager</code></td></tr><tr><th>构造签名</th><td><code>Pager(pageCount=1, parent=None, maxVisiblePages=7, showFirstLast=True, showJumpInput=False, showTotalText=False)</code></td></tr><tr><th>常用方法</th><td><code>setPageCount</code>, <code>setTotalItems</code>, <code>setPageSize</code>, <code>setCurrentPage</code></td></tr><tr><th>常用信号</th><td><code>currentPageChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Pager
 
 widget = Pager(pageCount=18)</code></pre>
 </section>
       <section id="HorizontalCarousel" class="seo-widget">
 <h3>HorizontalCarousel</h3>
-<p>水平轮播图。可通过 <code>from qfluentwidgets import HorizontalCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HorizontalCarousel</code></td></tr><tr><th>构造签名</th><td><code>HorizontalCarousel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addWidget</code>, <code>addImage</code>, <code>insertWidget</code>, <code>removeWidget</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import HorizontalCarousel
+<p>水平轮播图。可通过 <code>from fluentkit import HorizontalCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HorizontalCarousel</code></td></tr><tr><th>构造签名</th><td><code>HorizontalCarousel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addWidget</code>, <code>addImage</code>, <code>insertWidget</code>, <code>removeWidget</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import HorizontalCarousel
 
 widget = HorizontalCarousel()</code></pre>
 </section>
       <section id="VerticalCarousel" class="seo-widget">
 <h3>VerticalCarousel</h3>
-<p>垂直轮播图。可通过 <code>from qfluentwidgets import VerticalCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VerticalCarousel</code></td></tr><tr><th>构造签名</th><td><code>VerticalCarousel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addWidget</code>, <code>addImage</code>, <code>insertWidget</code>, <code>removeWidget</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import VerticalCarousel
+<p>垂直轮播图。可通过 <code>from fluentkit import VerticalCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalCarousel</code></td></tr><tr><th>构造签名</th><td><code>VerticalCarousel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addWidget</code>, <code>addImage</code>, <code>insertWidget</code>, <code>removeWidget</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VerticalCarousel
 
 widget = VerticalCarousel()</code></pre>
 </section>
       <section id="SqueezeCarousel" class="seo-widget">
 <h3>SqueezeCarousel</h3>
-<p>挤压式轮播图。可通过 <code>from qfluentwidgets import SqueezeCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SqueezeCarousel</code></td></tr><tr><th>构造签名</th><td><code>SqueezeCarousel(parent=None, *, orientation=Qt.Horizontal, item_spacing=8, squeeze_ratio=0.62)</code></td></tr><tr><th>常用方法</th><td><code>setItemSpacing</code>, <code>setSqueezeRatio</code>, <code>insertWidget</code>, <code>removeAt</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import SqueezeCarousel
+<p>挤压式轮播图。可通过 <code>from fluentkit import SqueezeCarousel</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SqueezeCarousel</code></td></tr><tr><th>构造签名</th><td><code>SqueezeCarousel(parent=None, *, orientation=Qt.Horizontal, item_spacing=8, squeeze_ratio=0.62)</code></td></tr><tr><th>常用方法</th><td><code>setItemSpacing</code>, <code>setSqueezeRatio</code>, <code>insertWidget</code>, <code>removeAt</code></td></tr><tr><th>常用信号</th><td><code>currentIndexChanged</code>, <code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SqueezeCarousel
 
 widget = SqueezeCarousel()</code></pre>
 </section>
       <section id="TimeLineWidget" class="seo-widget">
 <h3>TimeLineWidget</h3>
-<p>时间线组件。可通过 <code>from qfluentwidgets import TimeLineWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TimeLineWidget</code></td></tr><tr><th>构造签名</th><td><code>TimeLineWidget(parent=None, *, item_spacing=12, indicator_side=&#39;left&#39;, reverse_order=False)</code></td></tr><tr><th>常用方法</th><td><code>setItemSpacing</code>, <code>setIndicatorSide</code>, <code>setReverseOrder</code>, <code>setLineWidth</code></td></tr><tr><th>常用信号</th><td><code>itemClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import TimeLineWidget
+<p>时间线组件。可通过 <code>from fluentkit import TimeLineWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TimeLineWidget</code></td></tr><tr><th>构造签名</th><td><code>TimeLineWidget(parent=None, *, item_spacing=12, indicator_side=&#39;left&#39;, reverse_order=False)</code></td></tr><tr><th>常用方法</th><td><code>setItemSpacing</code>, <code>setIndicatorSide</code>, <code>setReverseOrder</code>, <code>setLineWidth</code></td></tr><tr><th>常用信号</th><td><code>itemClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TimeLineWidget
 
 widget = TimeLineWidget()</code></pre>
 </section>
       <section id="TimeLineCard" class="seo-widget">
 <h3>TimeLineCard</h3>
-<p>时间线卡片。可通过 <code>from qfluentwidgets import TimeLineCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TimeLineCard</code></td></tr><tr><th>构造签名</th><td><code>TimeLineCard(title=&#39;&#39;, description=&#39;&#39;, timestamp=&#39;&#39;, parent=None, *, icon=None, status=&#39;default&#39;, dot_size=12, content_widget=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setDescription</code>, <code>setTimestamp</code>, <code>setIcon</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import TimeLineCard
+<p>时间线卡片。可通过 <code>from fluentkit import TimeLineCard</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TimeLineCard</code></td></tr><tr><th>构造签名</th><td><code>TimeLineCard(title=&#39;&#39;, description=&#39;&#39;, timestamp=&#39;&#39;, parent=None, *, icon=None, status=&#39;default&#39;, dot_size=12, content_widget=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setDescription</code>, <code>setTimestamp</code>, <code>setIcon</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TimeLineCard
 
 widget = TimeLineCard(&quot;开始测试&quot;)</code></pre>
 </section>
       <section id="ToolBox" class="seo-widget">
 <h3>ToolBox</h3>
-<p>工具箱。可通过 <code>from qfluentwidgets import ToolBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ToolBox</code></td></tr><tr><th>构造签名</th><td><code>ToolBox(parent=None, *, multipleExpand=False)</code></td></tr><tr><th>常用方法</th><td><code>setMultipleExpand</code>, <code>addItem</code>, <code>insertItem</code>, <code>removeItem</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>itemToggled</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import ToolBox
+<p>工具箱。可通过 <code>from fluentkit import ToolBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolBox</code></td></tr><tr><th>构造签名</th><td><code>ToolBox(parent=None, *, multipleExpand=False)</code></td></tr><tr><th>常用方法</th><td><code>setMultipleExpand</code>, <code>addItem</code>, <code>insertItem</code>, <code>removeItem</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>itemToggled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ToolBox
 
 widget = ToolBox()</code></pre>
 </section>

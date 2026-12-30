@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QCompleter
 
-from qfluentwidgets import LineEdit, PushButton, TextBrowser, setTheme, Theme
+from fluentkit import LineEdit, PushButton, TextBrowser, setTheme, Theme
 
 
 class Demo(QWidget):

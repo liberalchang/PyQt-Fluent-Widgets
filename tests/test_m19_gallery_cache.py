@@ -32,9 +32,9 @@ class TestM19GalleryLruCache(unittest.TestCase):
     def setUp(self) -> None:
         _app()
         from examples.liber_gallery.gallery_window import LiberGalleryWindow
-        from qfluentwidgets.common import config as cfg
-        from qfluentwidgets.common import design_tokens as dt
-        from qfluentwidgets.common import style_sheet as ss
+        from fluentkit.common import config as cfg
+        from fluentkit.common import design_tokens as dt
+        from fluentkit.common import style_sheet as ss
 
         self.LiberGalleryWindow = LiberGalleryWindow
         self.cfg = cfg

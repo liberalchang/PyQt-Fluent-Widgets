@@ -37,7 +37,7 @@ EditableModelComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.model_combo_box import ModelComboBox
+   from fluentkit.components.widgets.model_combo_box import ModelComboBox
    from PySide6.QtCore import QStringListModel
    
    # 创建模型组合框

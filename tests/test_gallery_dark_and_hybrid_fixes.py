@@ -15,7 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import (
+from fluentkit import (
     DensityMode,
     DragOnlySplitter,
     DrawerWindow,
@@ -155,8 +155,8 @@ class TestDrawerHybridAndDarkFixes(unittest.TestCase):
 
     def test_hybrid_window_no_opengl_fix_widget_and_window_title(self):
         from PySide6.QtQuickWidgets import QQuickWidget
-        from qfluentwidgets import FluentIcon, SubtitleLabel
-        from qfluentwidgets.hybrid import FluentHybridWindow
+        from fluentkit import FluentIcon, SubtitleLabel
+        from fluentkit.hybrid import FluentHybridWindow
         from PySide6.QtWidgets import QVBoxLayout, QWidget
 
         hw = FluentHybridWindow()
@@ -193,8 +193,8 @@ class TestDrawerHybridAndDarkFixes(unittest.TestCase):
             "    sys.stderr.write(msg + '\\n')\n"
             "qInstallMessageHandler(h)\n"
             "app = QApplication(sys.argv)\n"
-            "from qfluentwidgets import FluentIcon, SubtitleLabel\n"
-            "from qfluentwidgets.hybrid import FluentHybridWindow\n"
+            "from fluentkit import FluentIcon, SubtitleLabel\n"
+            "from fluentkit.hybrid import FluentHybridWindow\n"
             "hw = FluentHybridWindow()\n"
             "hw.setWindowTitle('QRhi Check')\n"
             "hw.resize(900, 580)\n"
@@ -212,7 +212,7 @@ class TestDrawerHybridAndDarkFixes(unittest.TestCase):
             "app.exec()\n"
         )
         env = dict(os.environ)
-        env["PYTHONPATH"] = str(REPO_ROOT)
+        env["PYTHONPATH"] = f"{REPO_ROOT}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH") else str(REPO_ROOT)
         env["QT_QPA_PLATFORM"] = "windows"
         proc = subprocess.run(
             [sys.executable, "-B", "-c", script],

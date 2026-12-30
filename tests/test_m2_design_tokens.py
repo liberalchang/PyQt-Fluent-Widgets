@@ -15,8 +15,8 @@ from PySide6.QtGui import QAction, QColor, QKeyEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLineEdit, QPushButton, QVBoxLayout, QWidget
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     CommandBar,
     CommandBarView,
     DensityMode,
@@ -57,9 +57,9 @@ from qfluentwidgets import (
     widgetDensity,
     widgetReducedMotion,
 )
-from qfluentwidgets.components.widgets.command_bar import CommandMenu
-from qfluentwidgets.components.widgets.menu import MenuAnimationType
-from qfluentwidgets.window.stacked_widget import StackedWidget
+from fluentkit.components.widgets.command_bar import CommandMenu
+from fluentkit.components.widgets.menu import MenuAnimationType
+from fluentkit.window.stacked_widget import StackedWidget
 
 
 def _flush_events(ms: int = 0):
@@ -785,7 +785,7 @@ class TestM2DesignTokens(unittest.TestCase):
             "sys.meta_path.insert(0, Block())\n"
             "from PySide6.QtWidgets import QApplication\n"
             "app = QApplication([])\n"
-            "from qfluentwidgets import (\n"
+            "from fluentkit import (\n"
             "    DensityMode, MotionToken, SemanticColor, designTokens,\n"
             "    setDensity, setReducedMotion, semanticColor,\n"
             "    TopNavigationBar, DrawerWindow, CommandBar,\n"

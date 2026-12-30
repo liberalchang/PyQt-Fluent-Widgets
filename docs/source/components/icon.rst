@@ -23,7 +23,7 @@ Fluent Design图标枚举，提供标准化的图标集合。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FluentIcon
+   from fluentkit.common.icon import FluentIcon
    
    # 使用Fluent图标
    icon = FluentIcon.DOWNLOAD
@@ -75,8 +75,8 @@ Icon
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import Icon, FluentIcon
-   from qfluentwidgets import PushButton, Label
+   from fluentkit.common.icon import Icon, FluentIcon
+   from fluentkit import PushButton, Label
    
    # 创建图标
    download_icon = Icon(FluentIcon.DOWNLOAD)
@@ -96,8 +96,8 @@ FluentIconBase
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FluentIconBase
-   from qfluentwidgets.common.config import Theme
+   from fluentkit.common.icon import FluentIconBase
+   from fluentkit.common.config import Theme
    
    class CustomIcon(FluentIconBase):
        def __init__(self, icon_name):
@@ -122,7 +122,7 @@ Fluent图标引擎，提供主题适配和颜色调整。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FluentIconEngine, FluentIcon
+   from fluentkit.common.icon import FluentIconEngine, FluentIcon
    
    # 创建图标引擎
    engine = FluentIconEngine(FluentIcon.DOWNLOAD)
@@ -140,7 +140,7 @@ SVG图标引擎，支持自定义SVG图标。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import SvgIconEngine
+   from fluentkit.common.icon import SvgIconEngine
    
    # SVG内容
    svg_content = """
@@ -160,7 +160,7 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FontIconEngine
+   from fluentkit.common.icon import FontIconEngine
    from PySide6.QtGui import QColor
    
    # 创建字体图标引擎
@@ -181,8 +181,8 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import Icon, FluentIcon
-   from qfluentwidgets import PushButton, PrimaryPushButton, ToolButton
+   from fluentkit.common.icon import Icon, FluentIcon
+   from fluentkit import PushButton, PrimaryPushButton, ToolButton
    
    # 基本按钮图标
    download_btn = PushButton("下载")
@@ -201,8 +201,8 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import Icon, FluentIcon
-   from qfluentwidgets import Menu, Action
+   from fluentkit.common.icon import Icon, FluentIcon
+   from fluentkit import Menu, Action
    
    # 创建菜单
    menu = Menu()
@@ -221,8 +221,8 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import Icon, FluentIcon
-   from qfluentwidgets import InfoBar, InfoBadge
+   from fluentkit.common.icon import Icon, FluentIcon
+   from fluentkit import InfoBar, InfoBadge
    
    # 状态信息栏
    InfoBar.success(
@@ -248,8 +248,8 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FluentIconBase, Icon
-   from qfluentwidgets.common.config import Theme
+   from fluentkit.common.icon import FluentIconBase, Icon
+   from fluentkit.common.config import Theme
    
    class CustomAppIcon(FluentIconBase):
        """自定义应用图标"""
@@ -264,7 +264,7 @@ FontIconEngine
        def icon(self, theme=Theme.AUTO):
            """返回指定主题的图标"""
            if theme == Theme.AUTO:
-               from qfluentwidgets.common.config import isDarkTheme
+               from fluentkit.common.config import isDarkTheme
                theme = Theme.DARK if isDarkTheme() else Theme.LIGHT
            
            color = self.color_map.get(theme, "#333333")
@@ -279,8 +279,8 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FluentIconEngine, FluentIcon
-   from qfluentwidgets.common.config import qconfig, Theme
+   from fluentkit.common.icon import FluentIconEngine, FluentIcon
+   from fluentkit.common.config import qconfig, Theme
    
    class ThemeAwareIcon:
        """主题感知图标"""
@@ -310,7 +310,7 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import FluentIcon
+   from fluentkit.common.icon import FluentIcon
    import json
    
    def export_icon_config():
@@ -333,7 +333,7 @@ FontIconEngine
    
    def create_icon_toolbar(icon_list):
        """根据配置创建图标工具栏"""
-       from qfluentwidgets import ToolBar, ToolButton
+       from fluentkit import ToolBar, ToolButton
        
        toolbar = ToolBar()
        
@@ -354,7 +354,7 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import Icon, FluentIcon
+   from fluentkit.common.icon import Icon, FluentIcon
    from PySide6.QtGui import QPainter, QPixmap
    from PySide6.QtCore import QSize
    
@@ -386,7 +386,7 @@ FontIconEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.icon import Icon, FluentIcon
+   from fluentkit.common.icon import Icon, FluentIcon
    from PySide6.QtCore import QTimer, Property
    from PySide6.QtGui import QIconEngine
    

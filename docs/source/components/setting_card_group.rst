@@ -23,9 +23,9 @@ SettingCardGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SettingCardGroup
-   from qfluentwidgets.components.settings import SwitchSettingCard, RangeSettingCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import SettingCardGroup
+   from fluentkit.components.settings import SwitchSettingCard, RangeSettingCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建设置卡片组
    setting_group = SettingCardGroup("系统设置")
@@ -50,14 +50,14 @@ SettingCardGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SettingCardGroup
-   from qfluentwidgets.components.settings import (
+   from fluentkit.components.settings import SettingCardGroup
+   from fluentkit.components.settings import (
        SwitchSettingCard, RangeSettingCard, PushSettingCard
    )
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicSettingGroupWidget(CardWidget):
        def __init__(self):
@@ -123,15 +123,15 @@ SettingCardGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SettingCardGroup
-   from qfluentwidgets.components.settings import (
+   from fluentkit.components.settings import SettingCardGroup
+   from fluentkit.components.settings import (
        SwitchSettingCard, RangeSettingCard, ColorSettingCard, ComboBoxSettingCard
    )
-   from qfluentwidgets.common.config import ConfigItem, RangeConfigItem, ColorConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.common.config import ConfigItem, RangeConfigItem, ColorConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AdvancedSettingGroupWidget(CardWidget):
        def __init__(self):
@@ -254,15 +254,15 @@ SettingCardGroup
            
            # 创建随机设置卡片
            if card_name == "通知":
-               from qfluentwidgets.components.settings import SwitchSettingCard
+               from fluentkit.components.settings import SwitchSettingCard
                card = SwitchSettingCard(card_icon, f"随机{card_name}", f"随机{card_name}设置")
            elif card_name in ["音量", "亮度"]:
-               from qfluentwidgets.components.settings import RangeSettingCard
+               from fluentkit.components.settings import RangeSettingCard
                card = RangeSettingCard(card_icon, f"随机{card_name}", f"调整随机{card_name}")
                card.setRange(0, 100)
                card.setValue(random.randint(0, 100))
            else:
-               from qfluentwidgets.components.settings import ColorSettingCard
+               from fluentkit.components.settings import ColorSettingCard
                card = ColorSettingCard(card_icon, f"随机{card_name}", f"选择随机{card_name}")
            
            # 添加到第一个组
@@ -283,12 +283,12 @@ SettingCardGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SettingCardGroup
-   from qfluentwidgets.components.settings import SwitchSettingCard
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import SettingCardGroup
+   from fluentkit.components.settings import SwitchSettingCard
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicSettingGroupWidget(CardWidget):
        def __init__(self):

@@ -32,7 +32,7 @@ IndeterminateProgressBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.progress_bar import ProgressBar
+   from fluentkit.components.widgets.progress_bar import ProgressBar
    
    # 创建进度条
    progress_bar = ProgressBar()

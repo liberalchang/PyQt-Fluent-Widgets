@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-echo PySide6-Fluent-Widgets 文档构建脚本
+echo PySide6-Fluent-Kit 文档构建脚本
 echo ========================================
 
 REM 统一使用项目根目录 .venv（不再使用 conda）

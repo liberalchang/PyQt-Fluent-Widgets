@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     BodyLabel,
     CaptionLabel,
@@ -73,7 +73,7 @@ def _attach_windows_cleanup(outer: QWidget, windows: List[QWidget]) -> None:
 
 # ---------------- enhanced-inputs ----------------
 def _target_label_line_edit(parent=None) -> QWidget:
-    from qfluentwidgets import LabelLineEdit
+    from fluentkit import LabelLineEdit
 
     outer, lay = _wrap_card("LabelLineEdit 前后缀标签输入框", "支持固定前缀与后缀显示，适合域名、端口、单位录入。", parent)
     le_url = LabelLineEdit(outer, prefix="https://", suffix=".com")
@@ -96,7 +96,7 @@ def _target_label_line_edit(parent=None) -> QWidget:
 
 
 def _target_clickable_slider(parent=None) -> QWidget:
-    from qfluentwidgets import ClickableSlider
+    from fluentkit import ClickableSlider
 
     outer, lay = _wrap_card("ClickableSlider 可点击跳转滑动条", "点击轨道任意位置可直接跳转至对应数值。", parent)
     slider = ClickableSlider(Qt.Horizontal, outer)
@@ -111,7 +111,7 @@ def _target_clickable_slider(parent=None) -> QWidget:
 
 
 def _target_tool_tip_slider(parent=None) -> QWidget:
-    from qfluentwidgets import ToolTipSlider
+    from fluentkit import ToolTipSlider
 
     outer, lay = _wrap_card("ToolTipSlider 浮标提示滑动条", "拖动或悬停时在滑块上方显示实时数值浮标。", parent)
     slider = ToolTipSlider(Qt.Horizontal, outer)
@@ -127,7 +127,7 @@ def _target_tool_tip_slider(parent=None) -> QWidget:
 
 # ---------------- color-pickers ----------------
 def _target_circle_color_picker(parent=None) -> QWidget:
-    from qfluentwidgets import CircleColorPicker
+    from fluentkit import CircleColorPicker
 
     outer, lay = _wrap_card("CircleColorPicker 预设色环选择器", "点击圆形色块快速切换主题颜色。", parent)
     status = StrongBodyLabel("当前颜色：#009faa", outer)
@@ -140,7 +140,7 @@ def _target_circle_color_picker(parent=None) -> QWidget:
 
 
 def _target_color_button(parent=None) -> QWidget:
-    from qfluentwidgets import ColorButton
+    from fluentkit import ColorButton
 
     outer, lay = _wrap_card("ColorButton 颜色按钮", "带当前色预览块的拾色按钮，点击弹出颜色对话框。", parent)
     status = StrongBodyLabel("当前颜色：#009faa", outer)
@@ -153,7 +153,7 @@ def _target_color_button(parent=None) -> QWidget:
 
 
 def _target_screen_color_picker(parent=None) -> QWidget:
-    from qfluentwidgets import ScreenColorPicker
+    from fluentkit import ScreenColorPicker
 
     outer, lay = _wrap_card("ScreenColorPicker 屏幕吸管", "点击启动屏幕像素采样（离屏环境下可交互验证状态）。", parent)
     status = StrongBodyLabel("当前颜色：#0078d4", outer)
@@ -166,7 +166,7 @@ def _target_screen_color_picker(parent=None) -> QWidget:
 
 
 def _target_color_palette(parent=None) -> QWidget:
-    from qfluentwidgets import ColorPalette
+    from fluentkit import ColorPalette
 
     outer, lay = _wrap_card("ColorPalette 调色板", "内嵌展示主题色与扩展色块的调色面板。", parent)
     status = StrongBodyLabel("当前颜色：未选择", outer)
@@ -179,7 +179,7 @@ def _target_color_palette(parent=None) -> QWidget:
 
 
 def _target_drop_down_color_palette(parent=None) -> QWidget:
-    from qfluentwidgets import DropDownColorPalette
+    from fluentkit import DropDownColorPalette
 
     outer, lay = _wrap_card("DropDownColorPalette 下拉调色板", "工具按钮形态的下拉调色板，适合紧凑工具栏。", parent)
     status = StrongBodyLabel("当前颜色：未选择", outer)
@@ -193,7 +193,7 @@ def _target_drop_down_color_palette(parent=None) -> QWidget:
 
 # ---------------- adaptive-layout ----------------
 def _target_adaptive_layout(parent=None) -> QWidget:
-    from qfluentwidgets import AdaptiveLayout
+    from fluentkit import AdaptiveLayout
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -215,7 +215,7 @@ def _target_adaptive_layout(parent=None) -> QWidget:
 
 
 def _target_adaptive_grid_layout(parent=None) -> QWidget:
-    from qfluentwidgets import AdaptiveGridLayout
+    from fluentkit import AdaptiveGridLayout
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -244,7 +244,7 @@ def _target_adaptive_grid_layout(parent=None) -> QWidget:
 
 
 def _target_adaptive_panel(parent=None) -> QWidget:
-    from qfluentwidgets import AdaptivePanel
+    from fluentkit import AdaptivePanel
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -272,7 +272,7 @@ def _target_adaptive_panel(parent=None) -> QWidget:
 
 # ---------------- fluent-splitter ----------------
 def _target_fluent_splitter(parent=None) -> QWidget:
-    from qfluentwidgets import FluentSplitter
+    from fluentkit import FluentSplitter
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -293,7 +293,7 @@ def _target_fluent_splitter(parent=None) -> QWidget:
 
 
 def _target_drag_only_splitter(parent=None) -> QWidget:
-    from qfluentwidgets import DragOnlySplitter
+    from fluentkit import DragOnlySplitter
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -353,37 +353,37 @@ def _make_command_bar_card(title: str, cls_getter: Callable[[], type], *, vertic
 
 
 def _target_responsive_command_bar(parent=None) -> QWidget:
-    from qfluentwidgets import ResponsiveCommandBar
+    from fluentkit import ResponsiveCommandBar
 
     return _make_command_bar_card("ResponsiveCommandBar（自动溢出）", lambda: ResponsiveCommandBar, parent=parent)
 
 
 def _target_vertical_command_bar(parent=None) -> QWidget:
-    from qfluentwidgets import VerticalCommandBar
+    from fluentkit import VerticalCommandBar
 
     return _make_command_bar_card("VerticalCommandBar（垂直命令栏）", lambda: VerticalCommandBar, vertical=True, parent=parent)
 
 
 def _target_movable_command_bar(parent=None) -> QWidget:
-    from qfluentwidgets import MovableCommandBar
+    from fluentkit import MovableCommandBar
 
     return _make_command_bar_card("MovableCommandBar（可拖拽排序）", lambda: MovableCommandBar, parent=parent)
 
 
 def _target_vertical_command_bar_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.command_bar_views import VerticalCommandBarView
+    from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView
 
     return _make_command_bar_card("VerticalCommandBarView（垂直浮出命令栏）", lambda: VerticalCommandBarView, vertical=True, parent=parent)
 
 
 def _target_responsive_command_bar_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.command_bar_views import ResponsiveCommandBarView
+    from fluentkit.components.widgets.command_bar_views import ResponsiveCommandBarView
 
     return _make_command_bar_card("ResponsiveCommandBarView（响应式浮出命令栏）", lambda: ResponsiveCommandBarView, parent=parent)
 
 
 def _target_movable_command_bar_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.command_bar_views import MovableCommandBarView
+    from fluentkit.components.widgets.command_bar_views import MovableCommandBarView
 
     return _make_command_bar_card("MovableCommandBarView（可拖拽浮出命令栏）", lambda: MovableCommandBarView, parent=parent)
 
@@ -396,7 +396,7 @@ def _make_tool_panel_card(
     vertical: bool = False,
     parent=None,
 ) -> QWidget:
-    from qfluentwidgets import DrawIcon
+    from fluentkit import DrawIcon
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -447,25 +447,25 @@ def _make_tool_panel_card(
 
 
 def _target_vertical_tool_panel(parent=None) -> QWidget:
-    from qfluentwidgets import VerticalToolPanel
+    from fluentkit import VerticalToolPanel
 
     return _make_tool_panel_card("VerticalToolPanel", VerticalToolPanel, vertical=True, parent=parent)
 
 
 def _target_vertical_tool_panel_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.tool_panel_views import VerticalToolPanelView
+    from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView
 
     return _make_tool_panel_card("VerticalToolPanelView", VerticalToolPanelView, vertical=True, parent=parent)
 
 
 def _target_horizontal_tool_panel_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.tool_panel_views import HorizontalToolPanelView
+    from fluentkit.components.widgets.tool_panel_views import HorizontalToolPanelView
 
     return _make_tool_panel_card("HorizontalToolPanelView", HorizontalToolPanelView, vertical=False, parent=parent)
 
 
 def _target_scrollable_tool_panel_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.tool_panel_views import ScrollableToolPanelView
+    from fluentkit.components.widgets.tool_panel_views import ScrollableToolPanelView
 
     return _make_tool_panel_card(
         "ScrollableToolPanelView",
@@ -476,7 +476,7 @@ def _target_scrollable_tool_panel_view(parent=None) -> QWidget:
 
 
 def _target_responsive_tool_panel_view(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.tool_panel_views import ResponsiveToolPanelView
+    from fluentkit.components.widgets.tool_panel_views import ResponsiveToolPanelView
 
     return _make_tool_panel_card(
         "ResponsiveToolPanelView",
@@ -488,7 +488,7 @@ def _target_responsive_tool_panel_view(parent=None) -> QWidget:
 
 # ---------------- drawer-window ----------------
 def _target_drawer(parent=None) -> QWidget:
-    from qfluentwidgets import Drawer
+    from fluentkit import Drawer
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -555,7 +555,7 @@ def _target_window_material(parent=None) -> QWidget:
 
 
 def _build_drawer_window_demo() -> QWidget:
-    from qfluentwidgets import DrawerWindow
+    from fluentkit import DrawerWindow
 
     dw = DrawerWindow()
     dw.setWindowTitle("DrawerWindow 示例")
@@ -633,7 +633,7 @@ def _target_drawer_window(parent=None) -> QWidget:
 
 # ---------------- state-feedback ----------------
 def _target_state_view(parent=None) -> QWidget:
-    from qfluentwidgets import StateView, ViewState
+    from fluentkit import StateView, ViewState
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -688,7 +688,7 @@ def _target_empty_state(parent=None) -> QWidget:
 
 
 def _target_skeleton(parent=None) -> QWidget:
-    from qfluentwidgets import Skeleton, SkeletonShape
+    from fluentkit import Skeleton, SkeletonShape
 
     outer, lay = _wrap_card("Skeleton 骨架屏", "在数据加载阶段提供文本、矩形与圆形占位反馈。", parent)
     row = QHBoxLayout()
@@ -705,7 +705,7 @@ def _target_skeleton(parent=None) -> QWidget:
 
 # ---------------- status-indicators ----------------
 def _target_status_badge(parent=None) -> QWidget:
-    from qfluentwidgets import StatusBadge, StatusLevel
+    from fluentkit import StatusBadge, StatusLevel
 
     outer, lay = _wrap_card("StatusBadge 语义状态徽标", "带语义圆点与等级配色的轻量状态指示器。", parent)
     row = QHBoxLayout()
@@ -723,7 +723,7 @@ def _target_status_badge(parent=None) -> QWidget:
 
 
 def _target_tag(parent=None) -> QWidget:
-    from qfluentwidgets import Tag, TagVariant
+    from fluentkit import Tag, TagVariant
 
     outer, lay = _wrap_card("Tag 语义标签", "支持可勾选、可关闭与多种语义配色。", parent)
     status = CaptionLabel("点击标签可切换选中态，点击 × 可关闭。", outer)
@@ -745,7 +745,7 @@ def _target_tag(parent=None) -> QWidget:
 
 
 def _target_status_bar(parent=None) -> QWidget:
-    from qfluentwidgets import StatusBadge, StatusBar, StatusLevel
+    from fluentkit import StatusBadge, StatusBar, StatusLevel
 
     outer, lay = _wrap_card("StatusBar 底部状态栏", "支持持久消息、临时通知与右侧常驻状态控件。", parent)
     sb = StatusBar(outer)
@@ -865,13 +865,13 @@ def _build_single_icon_browser(cls_name: str, enum_cls, parent=None) -> QWidget:
 
 
 def _target_ant_design_icon(parent=None) -> QWidget:
-    from qfluentwidgets import AntDesignIcon
+    from fluentkit import AntDesignIcon
 
     return _build_single_icon_browser("AntDesignIcon", AntDesignIcon, parent)
 
 
 def _target_draw_icon(parent=None) -> QWidget:
-    from qfluentwidgets import DrawIcon
+    from fluentkit import DrawIcon
 
     return _build_single_icon_browser("DrawIcon", DrawIcon, parent)
 
@@ -882,7 +882,7 @@ def _target_fluent_icon(parent=None) -> QWidget:
 
 # ---------------- ai-cards-diff ----------------
 def _target_tool_call_card(parent=None) -> QWidget:
-    from qfluentwidgets import ToolCallCard, ToolCallStatus
+    from fluentkit import ToolCallCard, ToolCallStatus
 
     outer, lay = _wrap_card("ToolCallCard 工具调用卡片", "展示工具名称、状态、耗时、参数与结果。", parent)
     card = ToolCallCard(
@@ -900,7 +900,7 @@ def _target_tool_call_card(parent=None) -> QWidget:
 
 
 def _target_diff_view(parent=None) -> QWidget:
-    from qfluentwidgets import DiffView, DiffViewMode
+    from fluentkit import DiffView, DiffViewMode
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -931,7 +931,7 @@ def _target_diff_view(parent=None) -> QWidget:
 
 
 def _target_approval_card(parent=None) -> QWidget:
-    from qfluentwidgets import ApprovalCard
+    from fluentkit import ApprovalCard
 
     outer, lay = _wrap_card("ApprovalCard 人工审批卡片", "用于确认或拒绝高风险操作。", parent)
     status = CaptionLabel("等待人工决策…", outer)
@@ -950,7 +950,7 @@ def _target_approval_card(parent=None) -> QWidget:
 
 
 def _target_citation_view(parent=None) -> QWidget:
-    from qfluentwidgets import CitationItem, CitationView
+    from fluentkit import CitationItem, CitationView
 
     outer, lay = _wrap_card("CitationView 引用来源列表", "展示可点击的回答参考来源。", parent)
     status = CaptionLabel("点击任意引用条目查看编号。", outer)
@@ -970,7 +970,7 @@ def _target_citation_view(parent=None) -> QWidget:
 
 # ---------------- chat-native ----------------
 def _target_chat_conversation_view(parent=None) -> QWidget:
-    from qfluentwidgets import ChatConversationView, ChatRole
+    from fluentkit import ChatConversationView, ChatRole
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -981,7 +981,7 @@ def _target_chat_conversation_view(parent=None) -> QWidget:
         ChatRole.ASSISTANT,
         [
             "以下是 `ChatConversationView` 内的代码块示例：",
-            ("python", "from qfluentwidgets import ChatConversationView, ChatRole\nconv = ChatConversationView()\n"),
+            ("python", "from fluentkit import ChatConversationView, ChatRole\nconv = ChatConversationView()\n"),
         ],
         show_actions=True,
     )
@@ -991,7 +991,7 @@ def _target_chat_conversation_view(parent=None) -> QWidget:
 
 
 def _target_chat_message_widget(parent=None) -> QWidget:
-    from qfluentwidgets import ChatMessageWidget, ChatRole
+    from fluentkit import ChatMessageWidget, ChatRole
 
     outer, lay = _wrap_card("ChatMessageWidget 单条对话消息", "承载单条用户或助手消息（含操作栏）。", parent)
     msg_user = ChatMessageWidget(ChatRole.USER, "请说明纯 Qt 对话组件的优点。", parent=outer)
@@ -1007,12 +1007,12 @@ def _target_chat_message_widget(parent=None) -> QWidget:
 
 
 def _target_code_block_widget(parent=None) -> QWidget:
-    from qfluentwidgets import CodeBlockWidget
+    from fluentkit import CodeBlockWidget
 
     outer, lay = _wrap_card("CodeBlockWidget 代码块控件", "原生代码块容器，支持语言标识与一键复制。", parent)
     code = CodeBlockWidget(
         "python",
-        "from qfluentwidgets import CodeBlockWidget\n\nblock = CodeBlockWidget('python', 'print(42)')\n",
+        "from fluentkit import CodeBlockWidget\n\nblock = CodeBlockWidget('python', 'print(42)')\n",
         outer,
     )
     lay.addWidget(code)
@@ -1021,7 +1021,7 @@ def _target_code_block_widget(parent=None) -> QWidget:
 
 
 def _target_chat_bubble(parent=None) -> QWidget:
-    from qfluentwidgets import ChatBubble, ChatRole
+    from fluentkit import ChatBubble, ChatRole
 
     outer, lay = _wrap_card("ChatBubble 对话气泡", "区分用户与助手语义配色的消息气泡。", parent)
     row = QHBoxLayout()

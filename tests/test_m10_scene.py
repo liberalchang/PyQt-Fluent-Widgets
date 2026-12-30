@@ -5,7 +5,7 @@ M10.2 VispySceneView async load lifecycle, cancellation, and file release tests.
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
     $env:PYTHONPATH='.'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m10_scene.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m10_scene.py -v
 """
 
 import contextlib
@@ -30,8 +30,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from qfluentwidgets.components.vispy.scene_assets import read_asset
-from qfluentwidgets.components.vispy.scene_view import (
+from fluentkit.components.vispy.scene_assets import read_asset
+from fluentkit.components.vispy.scene_view import (
     LoadJobState,
     LoadTaskHandle,
     VispySceneView,
@@ -50,10 +50,10 @@ def _force_no_vispy():
     """Force fallback mode so lifecycle tests run deterministically offscreen."""
     with contextlib.ExitStack() as stack:
         for mod_name in (
-            "qfluentwidgets.components.vispy.vispy_canvas",
-            "qfluentwidgets.components.vispy.vispy_visuals",
-            "qfluentwidgets.components.vispy.vispy_widget",
-            "qfluentwidgets.components.vispy.scene_view",
+            "fluentkit.components.vispy.vispy_canvas",
+            "fluentkit.components.vispy.vispy_visuals",
+            "fluentkit.components.vispy.vispy_widget",
+            "fluentkit.components.vispy.scene_view",
         ):
             stack.enter_context(mock.patch(f"{mod_name}.VISPY_AVAILABLE", False))
         yield
@@ -169,7 +169,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                         worker2_ran.set()
                     return real_read(path, opts)
 
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=fake_read):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=fake_read):
                     j1 = view.load_file(p1)
                     self.assertTrue(started1.wait(timeout=2.0))
                     j2 = view.load_file(p2)
@@ -235,7 +235,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                         closed_at[0] = time.monotonic()
                     return real_read(path, opts)
 
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=holding_read):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=holding_read):
                     jid = view.load_file(pcd)
                     handle = view.get_load_handle(jid)
                     self.assertTrue(opened.wait(timeout=2.0))
@@ -295,7 +295,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                     finally:
                         closed_at[0] = time.monotonic()
 
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=failing_read):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=failing_read):
                     j_err = view.load_file(p_err)
                     h_err = view.get_load_handle(j_err)
                     self._assert_released_and_deletable(h_err, p_err, "read_error", closed_at)
@@ -317,7 +317,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                         _ = f.read()
                     raise RuntimeError("取消后抛错不应上报失败")
 
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=cancel_then_fail):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=cancel_then_fail):
                     j_ce = view.load_file(p_ce)
                     h_ce = view.get_load_handle(j_ce)
                     self.assertTrue(started_ce.wait(timeout=2.0))
@@ -379,7 +379,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                         pcd = self.tmp_dir / f"reentrant_{action}.pcd"
                         _write_pcd(pcd)
                         with mock.patch(
-                            "qfluentwidgets.components.vispy.scene_view.read_asset",
+                            "fluentkit.components.vispy.scene_view.read_asset",
                             side_effect=lambda *a, **kw: worker_ran.set(),
                         ):
                             jid = view.load_file(pcd)
@@ -427,7 +427,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                     closed_at[0] = time.monotonic()
                 return real_read(path, opts)
 
-            with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=holding_read):
+            with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=holding_read):
                 jid = view.load_file(pcd)
                 handle = view.get_load_handle(jid)
                 self.assertTrue(opened.wait(timeout=2.0))
@@ -472,7 +472,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                     closed_at[0] = time.monotonic()
                 return real_read(path, opts)
 
-            with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=holding_read):
+            with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=holding_read):
                 jid = view.load_file(pcd)
                 handle = view.get_load_handle(jid)
                 self.assertTrue(opened.wait(timeout=2.0))
@@ -519,7 +519,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                         _ = f.read()
                     return real_read(path, opts)
 
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=holding_read):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=holding_read):
                     j1 = view.load_file(pcd)
                     j2 = view.load_file(alt_path)
                     self.assertTrue(_wait_until(lambda: len(started_events) == 2))
@@ -586,7 +586,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                             _ = f.read()
                     return real_read(path, opts)
 
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=staged_read):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=staged_read):
                     old_jid = view.load_file(old_pcd, name="stale")
                     h_old = view.get_load_handle(old_jid)
                     self.assertTrue(old_started.wait(timeout=2.0))
@@ -640,7 +640,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
 
                 # Simulate queued stale drain epoch 1 while a new job (epoch 2) is in flight
                 view._tracker._drain_epoch = 1
-                with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=holding_read):
+                with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=holding_read):
                     jid = view.load_file(pcd)
                     self.assertTrue(started.wait(timeout=2.0))
                     # Stale epoch 1 arrives on GUI thread before job completes
@@ -692,7 +692,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                                 return real_read(path, opts)
 
                             with mock.patch(
-                                "qfluentwidgets.components.vispy.scene_view.read_asset",
+                                "fluentkit.components.vispy.scene_view.read_asset",
                                 side_effect=holding_read,
                             ):
                                 jid = view.load_file(pcd)
@@ -738,7 +738,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                     return real_read(path, opts)
 
                 with mock.patch(
-                    "qfluentwidgets.components.vispy.scene_view.read_asset",
+                    "fluentkit.components.vispy.scene_view.read_asset",
                     side_effect=holding_read,
                 ):
                     jid = view.load_file(pcd)
@@ -793,7 +793,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                 marker_ref = weakref.ref(marker)
 
                 with mock.patch(
-                    "qfluentwidgets.components.vispy.scene_view.read_asset",
+                    "fluentkit.components.vispy.scene_view.read_asset",
                     return_value=real_asset,
                 ):
                     jid = view.load_file(pcd, name="big")
@@ -824,7 +824,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                     raise err
 
                 with mock.patch(
-                    "qfluentwidgets.components.vispy.scene_view.read_asset",
+                    "fluentkit.components.vispy.scene_view.read_asset",
                     side_effect=raise_tracked,
                 ):
                     ejid = view.load_file(pcd, name="err_big")
@@ -864,7 +864,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                     return real_read(path, opts)
 
                 with mock.patch(
-                    "qfluentwidgets.components.vispy.scene_view.read_asset",
+                    "fluentkit.components.vispy.scene_view.read_asset",
                     side_effect=maybe_block,
                 ):
                     stuck_jid = view.load_file(stuck_pcd)
@@ -948,7 +948,7 @@ class TestM10SceneLifecycle(unittest.TestCase):
                 destroyed_flags.append(destroyed)
 
                 with mock.patch(
-                    "qfluentwidgets.components.vispy.scene_view.read_asset",
+                    "fluentkit.components.vispy.scene_view.read_asset",
                     side_effect=raise_err,
                 ):
                     jid = view.load_file(pcd, name=f"err_{i}")

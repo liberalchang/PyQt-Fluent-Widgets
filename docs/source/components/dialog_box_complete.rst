@@ -1,7 +1,7 @@
 对话框组件 (Dialog Box)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的对话框相关组件。
+本节介绍 PySide6-Fluent-Kit 中的对话框相关组件。
 
 ColorDialog
 -----------
@@ -10,7 +10,7 @@ ColorDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import ColorDialog
+   from fluentkit import ColorDialog
    from PySide6.QtGui import QColor
 
    # 创建颜色对话框
@@ -32,7 +32,7 @@ Dialog
 
 .. code-block:: python
 
-   from qfluentwidgets import Dialog
+   from fluentkit import Dialog
 
    # 创建对话框
    dialog = Dialog('标题', '这是对话框内容', self)
@@ -50,7 +50,7 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets import MessageBox
+   from fluentkit import MessageBox
 
    # 创建消息框
    box = MessageBox(
@@ -70,7 +70,7 @@ FolderListDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import FolderListDialog
+   from fluentkit import FolderListDialog
 
    # 创建文件夹列表对话框
    dialog = FolderListDialog('选择文件夹', self)
@@ -88,7 +88,7 @@ MessageDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import MessageDialog
+   from fluentkit import MessageDialog
 
    # 创建消息对话框
    dialog = MessageDialog('消息', '这是消息内容', self)
@@ -104,7 +104,7 @@ MessageBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets import MessageBoxBase
+   from fluentkit import MessageBoxBase
 
    # 创建自定义消息框
    class CustomMessageBox(MessageBoxBase):
@@ -120,7 +120,7 @@ MaskDialogBase
 
 .. code-block:: python
 
-   from qfluentwidgets import MaskDialogBase
+   from fluentkit import MaskDialogBase
 
    # 创建遮罩对话框
    class CustomMaskDialog(MaskDialogBase):
@@ -136,7 +136,7 @@ DropDownColorPalette
 
 .. code-block:: python
 
-   from qfluentwidgets import DropDownColorPalette
+   from fluentkit import DropDownColorPalette
 
    # 创建下拉颜色面板
    palette = DropDownColorPalette()
@@ -153,7 +153,7 @@ ColorPalette
 
 .. code-block:: python
 
-   from qfluentwidgets import ColorPalette
+   from fluentkit import ColorPalette
 
    # 创建颜色面板
    palette = ColorPalette()
@@ -168,7 +168,7 @@ ColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets import ColorButton
+   from fluentkit import ColorButton
 
    # 创建颜色按钮
    color_btn = ColorButton()
@@ -184,7 +184,7 @@ ColorDialogButton
 
 .. code-block:: python
 
-   from qfluentwidgets import ColorDialogButton
+   from fluentkit import ColorDialogButton
 
    # 创建颜色对话框按钮
    dialog_btn = ColorDialogButton()
@@ -200,7 +200,7 @@ CircleColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets import CircleColorButton
+   from fluentkit import CircleColorButton
 
    # 创建圆形颜色按钮
    circle_btn = CircleColorButton()
@@ -216,7 +216,7 @@ ScreenColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets import ScreenColorButton
+   from fluentkit import ScreenColorButton
 
    # 创建屏幕颜色选择按钮
    screen_btn = ScreenColorButton()
@@ -231,7 +231,7 @@ CircleColorPicker
 
 .. code-block:: python
 
-   from qfluentwidgets import CircleColorPicker
+   from fluentkit import CircleColorPicker
 
    # 创建圆形颜色选择器
    picker = CircleColorPicker()
@@ -248,7 +248,7 @@ CircleColorItem
 
 .. code-block:: python
 
-   from qfluentwidgets import CircleColorItem
+   from fluentkit import CircleColorItem
 
    # 创建圆形颜色项
    color_item = CircleColorItem('#0078d4')
@@ -261,7 +261,7 @@ ScreenColorPicker
 
 .. code-block:: python
 
-   from qfluentwidgets import ScreenColorPicker
+   from fluentkit import ScreenColorPicker
 
    # 创建屏幕颜色选择器
    picker = ScreenColorPicker()
@@ -281,7 +281,7 @@ ScreenColorPicker
                                 QWidget, QPushButton, QLabel, QGroupBox)
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class DialogDemoWindow(QMainWindow):
        def __init__(self):

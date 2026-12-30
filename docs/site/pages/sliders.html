@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>滑动条与数值输入 | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 滑动条与数值输入, 基本输入, Slider, ClickableSlider, ToolTipSlider, SpinBox / DoubleSpinBox / Compact 系列, HollowHandleStyle, RangeSlider">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 滑动条与数值输入, 基本输入, Slider, ClickableSlider, ToolTipSlider, SpinBox / DoubleSpinBox / Compact 系列, HollowHandleStyle, RangeSlider">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="滑动条与数值输入 | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="滑动条与数值输入 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"滑动条与数值输入 | PySide6-Fluent-Widgets-Liber 文档","description":"官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/sliders.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"滑动条与数值输入 | PySide6-Fluent-Kit 文档","description":"官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/sliders">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/sliders">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/sliders">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,7 +127,7 @@
       <p class="seo-muted">基本输入</p>
       <h1>滑动条与数值输入</h1>
       <p>官方提供 <code>Slider</code> 与全套 <code>SpinBox</code> 家族；二开版补充点击直达的 <code>ClickableSlider</code> 与拖动悬浮提示的 <code>ToolTipSlider</code>。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{slider, spin_box}</code></p>
+      <p class="seo-muted">模块：<code>fluentkit.components.widgets.{slider, spin_box}</code></p>
       <h2>控件与示例</h2>
       <section id="Slider" class="seo-widget">
 <h3>Slider</h3>
@@ -136,9 +137,9 @@
 <figcaption>上排：Slider、ClickableSlider；下排：SpinBox、DoubleSpinBox、CompactSpinBox</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import Slider</code></td></tr><tr><th>构造签名</th><td><code>Slider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setRange(min, max)</code>、<code>setValue(val)</code>、<code>setThemeColor(color)</code></td></tr><tr><th>常用信号</th><td><code>valueChanged(int)</code>、<code>clicked(int)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import Slider</code></td></tr><tr><th>构造签名</th><td><code>Slider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setRange(min, max)</code>、<code>setValue(val)</code>、<code>setThemeColor(color)</code></td></tr><tr><th>常用信号</th><td><code>valueChanged(int)</code>、<code>clicked(int)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
-from qfluentwidgets import Slider
+from fluentkit import Slider
 
 s = Slider(Qt.Horizontal)
 s.setRange(0, 100)
@@ -152,9 +153,9 @@ s.setValue(60)</code></pre>
 <figcaption>共用图：上排右为 ClickableSlider（极简原生外观 + 点击直达）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ClickableSlider</code></td></tr><tr><th>常用信号</th><td><code>clicked(int)</code>、<code>valueChanged(int)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ClickableSlider</code></td></tr><tr><th>常用信号</th><td><code>clicked(int)</code>、<code>valueChanged(int)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
-from qfluentwidgets import ClickableSlider
+from fluentkit import ClickableSlider
 
 cs = ClickableSlider(Qt.Horizontal)
 cs.setRange(0, 100)
@@ -168,9 +169,9 @@ cs.setValue(45)</code></pre>
 <figcaption>ToolTipSlider：拖动时实时显示格式化气泡</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ToolTipSlider</code></td></tr><tr><th>构造签名</th><td><code>ToolTipSlider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setToolTipFormat(fmt)</code>（如 <code>&quot;{value}%&quot;</code>）、<code>setToolTipDelay(ms)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolTipSlider</code></td></tr><tr><th>构造签名</th><td><code>ToolTipSlider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setToolTipFormat(fmt)</code>（如 <code>&quot;{value}%&quot;</code>）、<code>setToolTipDelay(ms)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
-from qfluentwidgets import ToolTipSlider
+from fluentkit import ToolTipSlider
 
 slider = ToolTipSlider(Qt.Horizontal)
 slider.setRange(0, 100)
@@ -186,8 +187,8 @@ slider.setToolTipDelay(80)</code></pre>
 <figcaption>共用图：下排为 SpinBox / DoubleSpinBox / CompactSpinBox</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SpinBox, DoubleSpinBox, CompactSpinBox, CompactDoubleSpinBox, DateEdit, TimeEdit, DateTimeEdit, CompactDateEdit, CompactTimeEdit, CompactDateTimeEdit</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import SpinBox, DoubleSpinBox, CompactSpinBox
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SpinBox, DoubleSpinBox, CompactSpinBox, CompactDoubleSpinBox, DateEdit, TimeEdit, DateTimeEdit, CompactDateEdit, CompactTimeEdit, CompactDateTimeEdit</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SpinBox, DoubleSpinBox, CompactSpinBox
 
 n = SpinBox()
 n.setRange(1, 200)
@@ -198,11 +199,11 @@ compact = CompactSpinBox()</code></pre>
       <section id="HollowHandleStyle" class="seo-widget">
 <h3>HollowHandleStyle</h3>
 <p>继承 <code>QProxyStyle</code> 的中空圆环滑块样式代理，可用于定制原生 <code>QSlider</code> 的轨道与把手绘制（<code>Slider</code> 内部默认使用该样式）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import HollowHandleStyle</code></td></tr><tr><th>构造签名</th><td><code>HollowHandleStyle(config: dict = None)</code></td></tr><tr><th>常用方法</th><td><code>subControlRect(cc, opt, sc, widget)</code>、<code>drawComplexControl(cc, opt, painter, widget)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import HollowHandleStyle</code></td></tr><tr><th>构造签名</th><td><code>HollowHandleStyle(config: dict = None)</code></td></tr><tr><th>常用方法</th><td><code>subControlRect(cc, opt, sc, widget)</code>、<code>drawComplexControl(cc, opt, painter, widget)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QSlider
-from qfluentwidgets import HollowHandleStyle
+from fluentkit import HollowHandleStyle
 
 slider = QSlider(Qt.Horizontal)
 slider.setStyle(HollowHandleStyle({
@@ -212,14 +213,14 @@ slider.setStyle(HollowHandleStyle({
 </section>
       <section id="RangeSlider" class="seo-widget">
 <h3>RangeSlider</h3>
-<p>带两个滑块的范围滑动条。可通过 <code>from qfluentwidgets import RangeSlider</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<p>带两个滑块的范围滑动条。可通过 <code>from fluentkit import RangeSlider</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
 <figure><img src="../assets/ext/ext-sliders.png" alt="范围滑动条总览（真实 Qt 渲染）" loading="lazy">
 <figcaption>范围滑动条总览（真实 Qt 渲染）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RangeSlider</code></td></tr><tr><th>构造签名</th><td><code>RangeSlider(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setOrientation</code>, <code>setMinimum</code>, <code>setMaximum</code>, <code>setRange</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>lowValueChanged</code>, <code>highValueChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RangeSlider
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RangeSlider</code></td></tr><tr><th>构造签名</th><td><code>RangeSlider(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setOrientation</code>, <code>setMinimum</code>, <code>setMaximum</code>, <code>setRange</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>lowValueChanged</code>, <code>highValueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RangeSlider
 
 widget = RangeSlider()
 widget.setValues(20, 80)</code></pre>

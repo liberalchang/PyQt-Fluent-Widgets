@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QPainterPath, QPixmap
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush
+from fluentkit.components.widgets.acrylic_label import AcrylicBrush
 
 
 class Demo(QWidget):

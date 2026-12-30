@@ -174,7 +174,7 @@ def _save_grab(widget, out_path: Path, wait_ms: int = 160) -> None:
 
 
 def _set_light_theme() -> None:
-    from qfluentwidgets import DensityMode, Theme, resetDesignTokens, setDensity, setReducedMotion, setTheme, setThemeColor
+    from fluentkit import DensityMode, Theme, resetDesignTokens, setDensity, setReducedMotion, setTheme, setThemeColor
 
     resetDesignTokens()
     setTheme(Theme.LIGHT)
@@ -325,7 +325,7 @@ def _capture_scene_viewer_page(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_scene_property_panel(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import LayerTransform, ReadOptions, ScenePropertyPanel, VispySceneView, read_asset
+    from fluentkit import LayerTransform, ReadOptions, ScenePropertyPanel, VispySceneView, read_asset
     from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
     from PySide6.QtWidgets import QHBoxLayout, QWidget
 
@@ -382,7 +382,7 @@ def _capture_scene_property_panel(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_scene_overlays_measure(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import (
+    from fluentkit import (
         AxisIndicator,
         CaptionLabel,
         DragOnlySplitter,
@@ -496,7 +496,7 @@ def _capture_scene_overlays_measure(out_path: Path) -> Dict[str, Any]:
 
 def _capture_drawing_workbench(blank: bool) -> Callable[[Path], Dict[str, Any]]:
     def _run(out_path: Path) -> Dict[str, Any]:
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         _set_light_theme()
         wb = DrawingViewWorkbench()
@@ -528,8 +528,8 @@ def _capture_drawing_workbench(blank: bool) -> Callable[[Path], Dict[str, Any]]:
 
 
 def _capture_echarts_liber(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets.components.charts import ChartManager, EChartsWidget
-    from qfluentwidgets import CaptionLabel, CardWidget, StatusBadge, StatusLevel, StrongBodyLabel
+    from fluentkit.components.charts import ChartManager, EChartsWidget
+    from fluentkit import CaptionLabel, CardWidget, StatusBadge, StatusLevel, StrongBodyLabel
     from examples.liber_gallery.previews import _build_demo_echarts_option
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -592,9 +592,9 @@ def _capture_echarts_liber(out_path: Path) -> Dict[str, Any]:
 
 def _capture_echarts_view(out_path: Path) -> Dict[str, Any]:
     """Preset charts overview with clean unclipped axes (no bottom truncation)."""
-    from qfluentwidgets.components.charts import ChartManager, EChartsWidget
+    from fluentkit.components.charts import ChartManager, EChartsWidget
     from PySide6.QtWidgets import QGridLayout, QVBoxLayout, QWidget
-    from qfluentwidgets import CardWidget, StrongBodyLabel, SubtitleLabel
+    from fluentkit import CardWidget, StrongBodyLabel, SubtitleLabel
 
     _set_light_theme()
     outer = QWidget()
@@ -688,8 +688,8 @@ def _capture_echarts_view(out_path: Path) -> Dict[str, Any]:
 
 def _capture_echarts_dynamic(out_path: Path) -> Dict[str, Any]:
     """Smooth real-time area line chart with #009faa accent and unclipped labels."""
-    from qfluentwidgets.components.charts import ChartManager, EChartsWidget
-    from qfluentwidgets import CardWidget, CaptionLabel, SubtitleLabel
+    from fluentkit.components.charts import ChartManager, EChartsWidget
+    from fluentkit import CardWidget, CaptionLabel, SubtitleLabel
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -760,8 +760,8 @@ def _capture_echarts_dynamic(out_path: Path) -> Dict[str, Any]:
 
 def _capture_chat_streaming(out_path: Path) -> Dict[str, Any]:
     """StreamingChatView in unified LIGHT theme via real QtWebEngine."""
-    from qfluentwidgets.components.chat_web import StreamingChatView
-    from qfluentwidgets import CardWidget
+    from fluentkit.components.chat_web import StreamingChatView
+    from fluentkit import CardWidget
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -787,12 +787,12 @@ def _capture_chat_streaming(out_path: Path) -> Dict[str, Any]:
             raise RuntimeError("StreamingChatView pageReady signal did not fire within 15s")
 
         view.setTheme(False, "#009faa")
-        view.appendMessage("user", "如何在 PySide6-Fluent-Widgets-Liber 中启用流式对话？", msg_id="m1")
+        view.appendMessage("user", "如何在 PySide6-Fluent-Kit 中启用流式对话？", msg_id="m1")
         view.appendMessage(
             "assistant",
             "使用 `StreamingChatView`（QtWebEngine Markdown / KaTeX 渲染）：\n\n"
             "```python\n"
-            "from qfluentwidgets.components.chat_web import StreamingChatView\n\n"
+            "from fluentkit.components.chat_web import StreamingChatView\n\n"
             "chat = StreamingChatView(parent)\n"
             "chat.setTheme(False, '#009faa')\n"
             "mid = chat.beginStream('assistant')\n"
@@ -818,7 +818,7 @@ def _capture_chat_streaming(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_chat_native(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import ChatConversationView, ChatRole
+    from fluentkit import ChatConversationView, ChatRole
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -848,7 +848,7 @@ def _capture_chat_native(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_drawer_window(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import BodyLabel, CardWidget, Drawer, PushButton, SubtitleLabel
+    from fluentkit import BodyLabel, CardWidget, Drawer, PushButton, SubtitleLabel
     from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -898,7 +898,7 @@ def _capture_drawer_window(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_top_navigation(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import FluentIcon, SubtitleLabel, TopNavigationFluentWindow
+    from fluentkit import FluentIcon, SubtitleLabel, TopNavigationFluentWindow
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -927,7 +927,7 @@ def _capture_top_navigation(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_top_nav_bar(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CaptionLabel, CardWidget, FluentIcon, StrongBodyLabel, TopNavigationBar
+    from fluentkit import CaptionLabel, CardWidget, FluentIcon, StrongBodyLabel, TopNavigationBar
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -965,7 +965,7 @@ def _capture_top_nav_bar(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_menu_bar(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import Action, CardWidget, CaptionLabel, FluentIcon, MenuBar, RoundMenu, StrongBodyLabel
+    from fluentkit import Action, CardWidget, CaptionLabel, FluentIcon, MenuBar, RoundMenu, StrongBodyLabel
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -1052,7 +1052,7 @@ def _capture_menu_bar(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_splitter(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import BodyLabel, CardWidget, DragOnlySplitter, FluentSplitter, StrongBodyLabel
+    from fluentkit import BodyLabel, CardWidget, DragOnlySplitter, FluentSplitter, StrongBodyLabel
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -1098,7 +1098,7 @@ def _capture_splitter(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_command_bar(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import Action, CardWidget, CommandBar, FluentIcon, PrimaryPushButton, StrongBodyLabel, VerticalCommandBar
+    from fluentkit import Action, CardWidget, CommandBar, FluentIcon, PrimaryPushButton, StrongBodyLabel, VerticalCommandBar
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
@@ -1167,7 +1167,7 @@ def _capture_command_bar(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_command_bar_movable(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import Action, CardWidget, CaptionLabel, FluentIcon, MovableCommandBar, StrongBodyLabel
+    from fluentkit import Action, CardWidget, CaptionLabel, FluentIcon, MovableCommandBar, StrongBodyLabel
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -1214,8 +1214,8 @@ def _capture_command_bar_movable(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_command_bar_views(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import Action, CaptionLabel, CardWidget, FluentIcon, StrongBodyLabel
-    from qfluentwidgets.components.widgets.command_bar_views import (
+    from fluentkit import Action, CaptionLabel, CardWidget, FluentIcon, StrongBodyLabel
+    from fluentkit.components.widgets.command_bar_views import (
         MovableCommandBarView,
         ResponsiveCommandBarView,
         VerticalCommandBarView,
@@ -1271,7 +1271,7 @@ def _capture_command_bar_views(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_tool_panel(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CardWidget, DrawIcon, FluentIcon, StrongBodyLabel, VerticalToolPanel
+    from fluentkit import CardWidget, DrawIcon, FluentIcon, StrongBodyLabel, VerticalToolPanel
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -1328,8 +1328,8 @@ def _capture_tool_panel(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_tool_panel_views(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CaptionLabel, CardWidget, DrawIcon, FluentIcon, StrongBodyLabel
-    from qfluentwidgets.components.widgets.tool_panel_views import (
+    from fluentkit import CaptionLabel, CardWidget, DrawIcon, FluentIcon, StrongBodyLabel
+    from fluentkit.components.widgets.tool_panel_views import (
         HorizontalToolPanelView,
         ResponsiveToolPanelView,
         ScrollableToolPanelView,
@@ -1401,7 +1401,7 @@ def _capture_tool_panel_views(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_color_picker(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import (
+    from fluentkit import (
         CaptionLabel,
         CardWidget,
         CircleColorPicker,
@@ -1463,7 +1463,7 @@ def _capture_color_picker(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_screen_color_picker(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CaptionLabel, CardWidget, ScreenColorPicker, StrongBodyLabel
+    from fluentkit import CaptionLabel, CardWidget, ScreenColorPicker, StrongBodyLabel
     from PySide6.QtGui import QColor
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -1491,7 +1491,7 @@ def _capture_screen_color_picker(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_label_line_edit(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CardWidget, LabelLineEdit, StrongBodyLabel
+    from fluentkit import CardWidget, LabelLineEdit, StrongBodyLabel
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -1525,7 +1525,7 @@ def _capture_label_line_edit(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_sortable_table_root(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CardWidget, StrongBodyLabel, SortableTableWidget
+    from fluentkit import CardWidget, StrongBodyLabel, SortableTableWidget
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QHeaderView, QTableWidgetItem, QVBoxLayout, QWidget
 
@@ -1573,7 +1573,7 @@ def _capture_sortable_table_root(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_tooltip_slider(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import CaptionLabel, CardWidget, StrongBodyLabel, ToolTipSlider
+    from fluentkit import CaptionLabel, CardWidget, StrongBodyLabel, ToolTipSlider
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
@@ -1617,7 +1617,7 @@ def _capture_tooltip_slider(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_sliders_preview(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import BodyLabel, ClickableSlider, DoubleSpinBox, Slider, SpinBox
+    from fluentkit import BodyLabel, ClickableSlider, DoubleSpinBox, Slider, SpinBox
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
@@ -1658,7 +1658,7 @@ def _capture_sliders_preview(out_path: Path) -> Dict[str, Any]:
 
 def _capture_vispy_2d(out_path: Path) -> Dict[str, Any]:
     import numpy as np
-    from qfluentwidgets import CaptionLabel, CardWidget, CheckBox, PushButton, StrongBodyLabel, VispyWidget2D
+    from fluentkit import CaptionLabel, CardWidget, CheckBox, PushButton, StrongBodyLabel, VispyWidget2D
     from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -1730,7 +1730,7 @@ def _capture_vispy_2d(out_path: Path) -> Dict[str, Any]:
 
 def _capture_vispy_3d(out_path: Path) -> Dict[str, Any]:
     import numpy as np
-    from qfluentwidgets import CaptionLabel, CardWidget, PushButton, StrongBodyLabel, VispyWidget3D
+    from fluentkit import CaptionLabel, CardWidget, PushButton, StrongBodyLabel, VispyWidget3D
     from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
     _set_light_theme()
@@ -1796,8 +1796,8 @@ def _capture_vispy_3d(out_path: Path) -> Dict[str, Any]:
 
 def _capture_vispy_drawing(out_path: Path) -> Dict[str, Any]:
     import numpy as np
-    from qfluentwidgets import InteractiveDrawingWidget
-    from qfluentwidgets.components.vispy.drawing.data_models import StyleData
+    from fluentkit import InteractiveDrawingWidget
+    from fluentkit.components.vispy.drawing.data_models import StyleData
 
     _set_light_theme()
     idw = InteractiveDrawingWidget(grid_size=80.0, grid_spacing=10.0)
@@ -1927,7 +1927,7 @@ def _capture_drop_import_pipeline_m22(out_path: Path) -> Dict[str, Any]:
                         it.setText(f"samples/{fname}")
                         it.setToolTip(f"samples/{fname}")
             # Dismiss transient InfoBar toast so top-right English button & step 4 remain unobstructed
-            from qfluentwidgets import InfoBar
+            from fluentkit import InfoBar
             for bar in list(win.findChildren(InfoBar)) + list(page.findChildren(InfoBar)):
                 try:
                     bar.hide()
@@ -2007,7 +2007,7 @@ def _capture_command_palette_liber(out_path: Path) -> Dict[str, Any]:
 
 
 def _capture_list_details_liber(out_path: Path) -> Dict[str, Any]:
-    from qfluentwidgets import BodyLabel, CardWidget, ListDetailsView, StrongBodyLabel
+    from fluentkit import BodyLabel, CardWidget, ListDetailsView, StrongBodyLabel
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QVBoxLayout, QWidget
 
@@ -2063,7 +2063,7 @@ def _capture_extra_icons(out_path: Path) -> Dict[str, Any]:
 
 
 def _list_details_hook(w):
-    from qfluentwidgets import ListWidget
+    from fluentkit import ListWidget
 
     lst = w.findChild(ListWidget)
     if lst is not None and lst.count() > 0:

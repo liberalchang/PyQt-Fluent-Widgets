@@ -6,14 +6,14 @@
 import sys
 import os
 
-# Add parent directory to sys.path to import qfluentwidgets
+# Add parent directory to sys.path to import fluentkit
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from PySide6.QtCore import Qt, QEvent, QTimer
 from PySide6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget, QPushButton
 from PySide6.QtGui import QColor
 
-from qfluentwidgets.window.fluent_window import FluentWidget
+from fluentkit.window.fluent_window import FluentWidget
 
 
 class DetailedMicaTest(FluentWidget):
@@ -118,7 +118,7 @@ class DetailedMicaTest(FluentWidget):
 
     def toggle_theme(self):
         """切换主题测试"""
-        from qfluentwidgets.common.style_sheet import isDarkTheme, setTheme, Theme
+        from fluentkit.common.style_sheet import isDarkTheme, setTheme, Theme
         current_theme = Theme.DARK if isDarkTheme() else Theme.LIGHT
         new_theme = Theme.LIGHT if isDarkTheme() else Theme.DARK
         setTheme(new_theme)

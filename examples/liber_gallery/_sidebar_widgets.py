@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     DensityMode,
     ListWidget,
     ScrollArea,
@@ -29,9 +29,9 @@ from qfluentwidgets import (
     designMetric,
     semanticColor,
 )
-from qfluentwidgets.common.font import getFont
-from qfluentwidgets.common.material_surface import surface_spec
-from qfluentwidgets.components.widgets._m3_utils import blendColors, drawFocusRing
+from fluentkit.common.font import getFont
+from fluentkit.common.material_surface import surface_spec
+from fluentkit.components.widgets._m3_utils import blendColors, drawFocusRing
 
 
 # Custom item data roles for entryList rows

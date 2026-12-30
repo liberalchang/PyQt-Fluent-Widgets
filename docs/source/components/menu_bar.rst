@@ -31,7 +31,7 @@ MenuBarItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.menu_bar import MenuBar, MenuBarItem
+   from fluentkit.components.widgets.menu_bar import MenuBar, MenuBarItem
    
    # 创建菜单栏
    menu_bar = MenuBar()

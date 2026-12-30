@@ -4,7 +4,7 @@ M7 engineering visualization regression tests (offscreen, stdlib unittest).
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m7_engineering_visualization.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m7_engineering_visualization.py -v
 """
 
 import contextlib
@@ -33,8 +33,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     AssetFormat,
     AxisIndicator,
     AxisUp,
@@ -72,10 +72,10 @@ def _force_no_vispy():
     """Force degraded fallback mode regardless of whether vispy is installed in .venv."""
     with contextlib.ExitStack() as stack:
         for mod_name in (
-            "qfluentwidgets.components.vispy.vispy_canvas",
-            "qfluentwidgets.components.vispy.vispy_visuals",
-            "qfluentwidgets.components.vispy.vispy_widget",
-            "qfluentwidgets.components.vispy.scene_view",
+            "fluentkit.components.vispy.vispy_canvas",
+            "fluentkit.components.vispy.vispy_visuals",
+            "fluentkit.components.vispy.vispy_widget",
+            "fluentkit.components.vispy.scene_view",
         ):
             stack.enter_context(mock.patch(f"{mod_name}.VISPY_AVAILABLE", False))
         yield
@@ -391,10 +391,10 @@ class TestM7EngineeringVisualization(unittest.TestCase):
             "        return None\n"
             "sys.meta_path.insert(0, Block())\n"
             f"sys.path.insert(0, {REPO_ROOT!r})\n"
-            "import qfluentwidgets as q\n"
+            "import fluentkit as q\n"
             "assert 'VispySceneView' not in q.__all__\n"
             "assert 'LayerPanel' not in q.__all__\n"
-            "from qfluentwidgets import PushButton\n"
+            "from fluentkit import PushButton\n"
             "assert PushButton is not None\n"
             "print('OK')\n"
         )
@@ -565,7 +565,7 @@ class TestM7EngineeringVisualization(unittest.TestCase):
                 raise ImportError("no pillow")
             return real_import(name, *args, **kwargs)
 
-        with mock.patch("qfluentwidgets.components.vispy.scene_assets.importlib.import_module", side_effect=fake_import):
+        with mock.patch("fluentkit.components.vispy.scene_assets.importlib.import_module", side_effect=fake_import):
             asset_no_pil = read_asset(glb_path)
             self.assertTrue(asset_no_pil.payload.has_textures)
 
@@ -743,7 +743,7 @@ class TestM7EngineeringVisualization(unittest.TestCase):
                 gate.wait(timeout=2.0)
                 return real_read(path, opts)
 
-            with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=slow_read):
+            with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=slow_read):
                 cancel_jid = view.load_file(good_pcd, name="should_cancel")
                 cancel_handle = view.get_load_handle(cancel_jid)
                 self.assertIsNotNone(cancel_handle)
@@ -770,7 +770,7 @@ class TestM7EngineeringVisualization(unittest.TestCase):
                 gate2.wait(timeout=2.0)
                 return real_read(path, opts)
 
-            with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=slow_read2):
+            with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=slow_read2):
                 stale_jid = view.load_file(good_pcd, name="should_be_stale")
                 stale_handle = view.get_load_handle(stale_jid)
                 self.assertIsNotNone(stale_handle)
@@ -1101,7 +1101,7 @@ class TestM7EngineeringVisualization(unittest.TestCase):
         self.assertEqual(read_asset(p_fb).payload.face_count, 1)
 
         # 1.4 GLB accessor: bufferView bounds check, sparse warning, signed normalized 5120/5122
-        from qfluentwidgets.components.vispy.scene_assets import _read_gltf_accessor
+        from fluentkit.components.vispy.scene_assets import _read_gltf_accessor
 
         s_blob = struct.pack("<4b", -127, 0, 64, 127)
         s_gltf = {
@@ -1282,7 +1282,7 @@ class TestM7EngineeringVisualization(unittest.TestCase):
             v2.shutdown()
 
         # 7. Pure screen->viewport Y-flip, DPR scaling, and ray-plane unprojection
-        from qfluentwidgets.components.vispy.measure_tool import (
+        from fluentkit.components.vispy.measure_tool import (
             qt_to_viewport_coords,
             unproject_screen_point_to_plane,
         )
@@ -1325,8 +1325,8 @@ class TestM7EngineeringVisualization(unittest.TestCase):
 
     def test_16_gl_state_depth_mask_no_leak(self):
         """Ensure opaque entries explicitly write depth and translucent entries restore depth_mask=True."""
-        from qfluentwidgets.components.vispy import vispy_canvas as vc
-        from qfluentwidgets.components.vispy import vispy_visuals as vv
+        from fluentkit.components.vispy import vispy_canvas as vc
+        from fluentkit.components.vispy import vispy_visuals as vv
 
         if not vc.VISPY_AVAILABLE:
             self.skipTest("Vispy not installed")
@@ -1399,7 +1399,7 @@ class TestM7EngineeringVisualization(unittest.TestCase):
 
     def test_17_real_gl_window_maximize_resize_smoke(self):
         """Real Windows OpenGL smoke: translucent Mesh + alpha Image stay rendered across maximize/shrink."""
-        from qfluentwidgets.components.vispy import vispy_canvas as vc
+        from fluentkit.components.vispy import vispy_canvas as vc
 
         if not vc.VISPY_AVAILABLE:
             self.skipTest("Vispy not installed")

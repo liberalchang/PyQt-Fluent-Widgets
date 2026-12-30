@@ -1,7 +1,7 @@
 # coding:utf-8
 from PySide6.QtGui import QColor
-from qfluentwidgets.components.widgets.acrylic_label import AcrylicLabel
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit.components.widgets.acrylic_label import AcrylicLabel
+from fluentkit import FluentIcon as FIF
 
 from .gallery_interface import GalleryInterface
 from ..common.translator import Translator
@@ -15,7 +15,7 @@ class MaterialInterface(GalleryInterface):
         t = Translator()
         super().__init__(
             title=t.material,
-            subtitle='qfluentwidgets.components.widgets',
+            subtitle='fluentkit.components.widgets',
             parent=parent
         )
         self.setObjectName('materialInterface')
@@ -30,7 +30,7 @@ class MaterialInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Acrylic label'),
             self.label,
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/material/acrylic_label/demo.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/material/acrylic_label/demo.py',
             stretch=1
         )
 

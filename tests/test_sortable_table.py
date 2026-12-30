@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QHBoxLayout, QPushButton, QLabel
 from PySide6.QtCore import Qt
-from qfluentwidgets.components.widgets.table_view import SortableTableWidget
+from fluentkit.components.widgets.table_view import SortableTableWidget
 from PySide6.QtWidgets import QTableWidgetItem
 
 class SortableTableTest(QMainWindow):

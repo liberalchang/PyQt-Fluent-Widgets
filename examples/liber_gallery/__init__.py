@@ -1,5 +1,5 @@
 # coding:utf-8
-"""Unified desktop Gallery for PySide6-Fluent-Widgets-Liber (M9)."""
+"""Unified desktop Gallery for PySide6-Fluent-Kit (M9)."""
 
 from .catalog import (
     ALL_CATEGORIES,

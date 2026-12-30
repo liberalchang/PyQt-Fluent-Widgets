@@ -27,7 +27,7 @@ SplashScreen
 
 .. code-block:: python
 
-   from qfluentwidgets.window.splash_screen import SplashScreen
+   from fluentkit.window.splash_screen import SplashScreen
    
    # 创建启动画面
    splash = SplashScreen()

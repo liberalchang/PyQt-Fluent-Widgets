@@ -25,7 +25,7 @@ FlipView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flip_view import FlipView
+   from fluentkit.components.widgets.flip_view import FlipView
    from PySide6.QtCore import Qt, QSize
    from PySide6.QtGui import QImage
    
@@ -80,7 +80,7 @@ HorizontalFlipView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flip_view import HorizontalFlipView
+   from fluentkit.components.widgets.flip_view import HorizontalFlipView
    
    # 创建水平翻页视图
    horizontal_view = HorizontalFlipView(parent=parent)
@@ -104,7 +104,7 @@ VerticalFlipView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flip_view import VerticalFlipView
+   from fluentkit.components.widgets.flip_view import VerticalFlipView
    
    # 创建垂直翻页视图
    vertical_view = VerticalFlipView(parent=parent)
@@ -128,7 +128,7 @@ FlipImageDelegate
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flip_view import FlipImageDelegate
+   from fluentkit.components.widgets.flip_view import FlipImageDelegate
    
    # 委托通常由FlipView自动管理
    # 可以通过FlipView的delegate属性访问
@@ -153,8 +153,8 @@ ScrollButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flip_view import ScrollButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.flip_view import ScrollButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建滚动按钮（通常由FlipView自动管理）
    prev_button = ScrollButton(FIF.CARE_LEFT_SOLID, parent=parent)
@@ -182,7 +182,7 @@ ScrollButton
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
    from PySide6.QtCore import Qt, QSize
    from PySide6.QtGui import QImage
-   from qfluentwidgets.components.widgets.flip_view import FlipView
+   from fluentkit.components.widgets.flip_view import FlipView
    
    class ImageGallery(QWidget):
        def __init__(self):
@@ -234,7 +234,7 @@ ScrollButton
 .. code-block:: python
 
    from PySide6.QtWidgets import QHBoxLayout, QPushButton
-   from qfluentwidgets.components.widgets.button import PrimaryPushButton
+   from fluentkit.components.widgets.button import PrimaryPushButton
    
    class ProductShowcase(QWidget):
        def __init__(self):
@@ -325,7 +325,7 @@ ScrollButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flip_view import VerticalFlipView
+   from fluentkit.components.widgets.flip_view import VerticalFlipView
    
    class BannerShowcase(QWidget):
        def __init__(self):

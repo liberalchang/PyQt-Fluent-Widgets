@@ -9,7 +9,7 @@ Runs real Qt Windows platform checks without modifying user settings or files:
   4. Keyboard focus / accessibility metadata audit for Narrator/NVDA readiness
 
 Usage:
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B scripts/verify_m14_native.py
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B scripts/verify_m14_native.py
 """
 import json
 import sys
@@ -26,7 +26,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QWidget
 
 from examples.workspace.m14_workspace_demo import WorkspaceDemoWindow
-from qfluentwidgets.components.workspace import ScreenReference
+from fluentkit.components.workspace import ScreenReference
 
 
 def _pump(ms: int = 80):

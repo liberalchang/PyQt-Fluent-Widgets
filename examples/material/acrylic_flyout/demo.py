@@ -5,9 +5,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QVBoxLayout
 
-from qfluentwidgets import (PushButton, Flyout, InfoBarIcon, setTheme, Theme, FlyoutView, FlyoutViewBase,
+from fluentkit import (PushButton, Flyout, InfoBarIcon, setTheme, Theme, FlyoutView, FlyoutViewBase,
                             BodyLabel, setFont, PrimaryPushButton, FlyoutAnimationType)
-from qfluentwidgets.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicFlyout
+from fluentkit.components.material import AcrylicFlyoutView, AcrylicFlyoutViewBase, AcrylicFlyout
 
 
 class CustomFlyoutView(AcrylicFlyoutViewBase):

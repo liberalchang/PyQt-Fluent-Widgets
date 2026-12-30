@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QVBoxLayout
 
-from qfluentwidgets import ImageLabel
+from fluentkit import ImageLabel
 
 
 class Demo(QWidget):

@@ -23,8 +23,8 @@ ScreenColorPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPicker
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPicker
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -51,7 +51,7 @@ ScreenColorPickerOverlay
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPickerOverlay
+   from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPickerOverlay
    from PySide6.QtGui import QColor
    
    # 创建取色覆盖层
@@ -70,7 +70,7 @@ ColorPreview
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ColorPreview
+   from fluentkit.components.dialog_box.screen_color_picker import ColorPreview
    from PySide6.QtGui import QColor
    
    # 创建颜色预览
@@ -87,8 +87,8 @@ ColorPreview
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -145,8 +145,8 @@ ColorPreview
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -243,8 +243,8 @@ ColorPreview
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPickerOverlay, ColorPreview
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPickerOverlay, ColorPreview
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -299,7 +299,7 @@ ColorPreview
        
        def start_basic_picking(self):
            """开始基本取色"""
-           from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPicker
+           from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPicker
            color_picker = ScreenColorPicker()
            color_picker.colorChanged.connect(self.on_color_changed)
            color_picker.startPicking()
@@ -334,8 +334,8 @@ ColorPreview
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.screen_color_picker import ScreenColorPicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.screen_color_picker import ScreenColorPicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QListWidget, QListWidgetItem
    from PySide6.QtGui import QColor, QPixmap
    from PySide6.QtCore import Qt

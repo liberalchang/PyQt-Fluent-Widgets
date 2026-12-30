@@ -28,17 +28,17 @@
     ]
   },
   "wheel_export_counts": {
-    "qfluentwidgets": 731,
-    "qfluentwidgets.common": 127,
-    "qfluentwidgets.window": 20,
-    "qfluentwidgets.components": 587,
-    "qfluentwidgets.components.widgets": 310,
-    "qfluentwidgets.components.layout": 31,
-    "qfluentwidgets.components.material": 24,
-    "qfluentwidgets.components.navigation": 35,
-    "qfluentwidgets.components.settings": 22,
-    "qfluentwidgets.components.dialog_box": 26,
-    "qfluentwidgets.components.date_time": 16
+    "fluentkit": 731,
+    "fluentkit.common": 127,
+    "fluentkit.window": 20,
+    "fluentkit.components": 587,
+    "fluentkit.components.widgets": 310,
+    "fluentkit.components.layout": 31,
+    "fluentkit.components.material": 24,
+    "fluentkit.components.navigation": 35,
+    "fluentkit.components.settings": 22,
+    "fluentkit.components.dialog_box": 26,
+    "fluentkit.components.date_time": 16
   },
   "suites": {
     "test_controls_feedback_core": [

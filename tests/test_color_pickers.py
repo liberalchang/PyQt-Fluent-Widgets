@@ -2,14 +2,14 @@
 import sys
 import os
 
-# Add parent directory to sys.path to import qfluentwidgets
+# Add parent directory to sys.path to import fluentkit
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton
 
-from qfluentwidgets import (ColorDialog, DropDownColorPalette, CircleColorPicker, 
+from fluentkit import (ColorDialog, DropDownColorPalette, CircleColorPicker, 
                            ScreenColorPicker, FluentIcon as FIF, setTheme, Theme, 
                            setThemeColor, PrimaryPushButton, ToggleButton, ColorButton,
                            ColorDialogButton, CircleColorButton, ScreenColorButton,

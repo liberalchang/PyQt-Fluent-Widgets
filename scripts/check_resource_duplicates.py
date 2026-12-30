@@ -135,7 +135,7 @@ def main():
     # 获取项目根目录
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(script_dir)
-    qrc_path = os.path.join(project_root, 'qfluentwidgets', '_rc', 'resource.qrc')
+    qrc_path = os.path.join(project_root, 'fluentkit', '_rc', 'resource.qrc')
     
     print("🔍 检查 resource.qrc 重复文件")
     print(f"📁 文件路径: {qrc_path}")

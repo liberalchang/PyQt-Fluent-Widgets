@@ -18,11 +18,11 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QListWidgetItem
 from shiboken6 import isValid
 
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.components.widgets import inputs_combos as inputs_combos_mod
-from qfluentwidgets.components.widgets import menu as menu_mod
-from qfluentwidgets.components.widgets.inputs_combos import MultiSelectionComboBox
-from qfluentwidgets.components.widgets.menu import (
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.components.widgets import inputs_combos as inputs_combos_mod
+from fluentkit.components.widgets import menu as menu_mod
+from fluentkit.components.widgets.inputs_combos import MultiSelectionComboBox
+from fluentkit.components.widgets.menu import (
     MenuActionListWidget,
     MenuAnimationType,
     RoundMenu,

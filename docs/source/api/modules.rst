@@ -1,7 +1,7 @@
-qfluentwidgets
+fluentkit
 ==============
 
 .. toctree::
    :maxdepth: 4
 
-   qfluentwidgets
+   fluentkit

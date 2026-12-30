@@ -145,7 +145,7 @@ class TestM21RuntimeCatalogMapPure(unittest.TestCase):
         bad["items"][2]["parent"]["demoFile"] = "examples/no_such_demo.py"
         bad["items"][3]["docsPages"] = ["docs/site/pages/does-not-exist.html"]
         bad["items"][4]["testModules"] = ["tests/test_does_not_exist.py"]
-        bad["items"][5]["importPath"] = "from qfluentwidgets import NonExistentM21PublicClass"
+        bad["items"][5]["importPath"] = "from fluentkit import NonExistentM21PublicClass"
         bad["items"][5]["publicClass"] = "NonExistentM21PublicClass"
 
         rep = validate_runtime_catalog_map(bad, repo_root=REPO_ROOT)

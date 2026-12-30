@@ -4,9 +4,9 @@ import math
 import unittest
 import numpy as np
 
-from qfluentwidgets.components.vispy.drawing.document import DrawingDocument
-from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, LineData, CircleData, StyleData
-from qfluentwidgets.components.vispy.drawing.engineering import (
+from fluentkit.components.vispy.drawing.document import DrawingDocument
+from fluentkit.components.vispy.drawing.data_models import RectangleData, LineData, CircleData, StyleData
+from fluentkit.components.vispy.drawing.engineering import (
     convert_length,
     format_length,
     parse_length_input,

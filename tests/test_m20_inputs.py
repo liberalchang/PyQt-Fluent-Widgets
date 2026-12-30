@@ -11,8 +11,8 @@ from PySide6.QtGui import QAccessible, QColor, QMouseEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QSlider, QVBoxLayout, QWidget
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     SemanticColor,
@@ -21,23 +21,23 @@ from qfluentwidgets.common.design_tokens import (
     setDensity,
     setMaterialMode,
 )
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.material_surface import (
     clear_surface_cache,
     set_surface_material_override,
 )
-from qfluentwidgets.common.style_sheet import setTheme, themeColor
-from qfluentwidgets.common.theme_a11y import (
+from fluentkit.common.style_sheet import setTheme, themeColor
+from fluentkit.common.theme_a11y import (
     audit_widget_accessibility,
     composite_color,
     contrast_ratio,
 )
-from qfluentwidgets.components.widgets.inputs_editors import (
+from fluentkit.components.widgets.inputs_editors import (
     CodeEdit,
     PinBox,
     TokenLineEdit,
 )
-from qfluentwidgets.components.widgets.inputs_selection import Chip, RangeSlider
-from qfluentwidgets.components.widgets.inputs_shortcuts import ShortcutPicker
+from fluentkit.components.widgets.inputs_selection import Chip, RangeSlider
+from fluentkit.components.widgets.inputs_shortcuts import ShortcutPicker
 
 
 def _image_bytes(widget: QWidget) -> bytes:

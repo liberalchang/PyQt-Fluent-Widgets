@@ -10,10 +10,10 @@ from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from qfluentwidgets import (  # noqa: E402
+from fluentkit import (  # noqa: E402
     BodyLabel, LineEdit, PushButton, SubtitleLabel, Theme, setTheme,
 )
-from qfluentwidgets.components.chat_web import StreamingChatView  # noqa: E402
+from fluentkit.components.chat_web import StreamingChatView  # noqa: E402
 
 
 STREAM_CHUNKS = [

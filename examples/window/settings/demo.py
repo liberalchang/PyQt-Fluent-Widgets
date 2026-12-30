@@ -5,8 +5,8 @@ from PySide6.QtCore import Qt, QLocale, QTranslator
 from PySide6.QtGui import QIcon, QColor
 from PySide6.QtWidgets import QApplication, QHBoxLayout
 
-from qframelesswindow_liber import FramelessWindow, StandardTitleBar
-from qfluentwidgets import isDarkTheme, FluentTranslator
+from framelesskit import FramelessWindow, StandardTitleBar
+from fluentkit import isDarkTheme, FluentTranslator
 from setting_interface import SettingInterface
 from config import cfg, Language
 
@@ -23,8 +23,8 @@ class Window(FramelessWindow):
         self.hBoxLayout.setContentsMargins(0, 0, 0, 0)
         self.hBoxLayout.addWidget(self.settingInterface)
 
-        self.setWindowIcon(QIcon(":/qfluentwidgets/images/logo.png"))
-        self.setWindowTitle("PySide6-Fluent-Widgets")
+        self.setWindowIcon(QIcon(":/icon/images/logo.png"))
+        self.setWindowTitle("PySide6-Fluent-Kit")
 
         self.resize(1080, 784)
         desktop = QApplication.primaryScreen().size()

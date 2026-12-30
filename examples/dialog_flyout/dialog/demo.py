@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets import Dialog, setTheme, Theme, PrimaryPushButton
+from fluentkit import Dialog, setTheme, Theme, PrimaryPushButton
 
 
 class Demo(QWidget):

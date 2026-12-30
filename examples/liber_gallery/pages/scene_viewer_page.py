@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     AxisIndicator,
     CaptionLabel,
@@ -38,7 +38,7 @@ from qfluentwidgets import (
     semanticColor,
 )
 from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
-from qfluentwidgets.components.vispy.streaming import (
+from fluentkit.components.vispy.streaming import (
     PointCloudStreamController,
     RenderBudget,
     StreamMetrics,
@@ -202,7 +202,7 @@ class SceneViewerPage(QWidget):
         self.streamController.clear_all()
         self.sceneView.clear_scene()
         # Synchronous read + add_asset guarantees deterministic offscreen & preview loading
-        from qfluentwidgets import read_asset
+        from fluentkit import read_asset
 
         placements = [
             ("pcd", ReadOptions(sample_step=1), LayerTransform(position=(-3.0, 0.0, 0.0))),

@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QVBoxLayout, QApplication, QWidget
 
-from qfluentwidgets import TabWidget, SubtitleLabel, setFont, IconWidget
+from fluentkit import TabWidget, SubtitleLabel, setFont, IconWidget
 
 
 
@@ -52,8 +52,8 @@ class Window(QWidget):
 
     def initWindow(self):
         self.resize(1100, 750)
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
-        self.setWindowTitle('PyQt-Fluent-Widgets')
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
+        self.setWindowTitle('PySide6-Fluent-Kit')
 
     def addNewPage(self):
         text = f'硝子酱一级棒卡哇伊×{self.tabCount}'

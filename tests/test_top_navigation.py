@@ -2,13 +2,13 @@
 import sys
 import os
 
-# Add parent directory to sys.path to import qfluentwidgets
+# Add parent directory to sys.path to import fluentkit
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QLabel, QFrame, QWidget, QStackedWidget
 
-from qfluentwidgets import (NavigationItemPosition, TopNavigationBar,
+from fluentkit import (NavigationItemPosition, TopNavigationBar,
                             FluentIcon as FIF, themeColor, qrouter)
 
 

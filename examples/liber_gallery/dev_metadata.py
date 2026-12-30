@@ -127,31 +127,31 @@ _ENTRY_TYPE_ASSIGNMENTS: Dict[str, Tuple[str, str, str, Tuple[str, ...]]] = {
 
 # Verified real module paths for multi-module entries (and historical audit map).
 VERIFIED_MODULE_PATHS: Dict[str, Tuple[str, ...]] = {
-    "command-palette": ("qfluentwidgets.components.widgets.command_manager", "qfluentwidgets.components.widgets.command_palette"),
-    "fluent-dock-widget": ("qfluentwidgets.components.layout.fluent_dock_widget",),
-    "state-feedback": ("qfluentwidgets.components.widgets.state_view", "qfluentwidgets.components.widgets.skeleton"),
+    "command-palette": ("fluentkit.components.widgets.command_manager", "fluentkit.components.widgets.command_palette"),
+    "fluent-dock-widget": ("fluentkit.components.layout.fluent_dock_widget",),
+    "state-feedback": ("fluentkit.components.widgets.state_view", "fluentkit.components.widgets.skeleton"),
     "status-indicators": (
-        "qfluentwidgets.components.widgets.status_badge",
-        "qfluentwidgets.components.widgets.tag",
-        "qfluentwidgets.components.widgets.status_bar",
+        "fluentkit.components.widgets.status_badge",
+        "fluentkit.components.widgets.tag",
+        "fluentkit.components.widgets.status_bar",
     ),
-    "ai-cards-diff": ("qfluentwidgets.components.widgets.ai_cards", "qfluentwidgets.components.widgets.diff_view"),
-    "enhanced-inputs": ("qfluentwidgets.components.widgets.line_edit", "qfluentwidgets.components.widgets.slider"),
+    "ai-cards-diff": ("fluentkit.components.widgets.ai_cards", "fluentkit.components.widgets.diff_view"),
+    "enhanced-inputs": ("fluentkit.components.widgets.line_edit", "fluentkit.components.widgets.slider"),
     "color-pickers": (
-        "qfluentwidgets.components.dialog_box.circle_color_picker",
-        "qfluentwidgets.components.dialog_box.screen_color_picker",
-        "qfluentwidgets.components.dialog_box.color_palette",
+        "fluentkit.components.dialog_box.circle_color_picker",
+        "fluentkit.components.dialog_box.screen_color_picker",
+        "fluentkit.components.dialog_box.color_palette",
     ),
-    "top-navigation-window": ("qfluentwidgets.window.fluent_window",),
+    "top-navigation-window": ("fluentkit.window.fluent_window",),
     "command-bar-variants": (
-        "qfluentwidgets.components.widgets.command_bar",
-        "qfluentwidgets.components.widgets.command_bar_views",
+        "fluentkit.components.widgets.command_bar",
+        "fluentkit.components.widgets.command_bar_views",
     ),
     "tool-panel": (
-        "qfluentwidgets.components.widgets.tool_panel",
-        "qfluentwidgets.components.widgets.tool_panel_views",
+        "fluentkit.components.widgets.tool_panel",
+        "fluentkit.components.widgets.tool_panel_views",
     ),
-    "fluent-splitter": ("qfluentwidgets.components.layout.splitter",),
+    "fluent-splitter": ("fluentkit.components.layout.splitter",),
 }
 _VERIFIED_MODULE_PATHS = VERIFIED_MODULE_PATHS
 
@@ -230,12 +230,12 @@ def read_static_version(repo_root: Path = REPO_ROOT) -> Dict[str, Optional[str]]
     """Read package version statically from _version.py, setup.py, __init__.py, and CHANGELOG.md.
 
     Supports both:
-    - M10 unified source: ``qfluentwidgets/_version.py`` + ``_read_version()`` + ``from ._version import __version__``
+    - M10 unified source: ``fluentkit/_version.py`` + ``_read_version()`` + ``from ._version import __version__``
     - Legacy literal source: literal ``version=...`` in ``setup.py`` and ``__version__ = ...`` in ``__init__.py``
 
     Never imports Qt or executes package setup code.
     """
-    version_py = repo_root / "qfluentwidgets" / "_version.py"
+    version_py = repo_root / "fluentkit" / "_version.py"
     version_file_val = _extract_module_version(version_py)
 
     setup_version: Optional[str] = None
@@ -251,7 +251,7 @@ def read_static_version(repo_root: Path = REPO_ROOT) -> Dict[str, Optional[str]]
         if setup_version is None and version_file_val is not None and _setup_uses_read_version(setup_py):
             setup_version = version_file_val
 
-    init_py = repo_root / "qfluentwidgets" / "__init__.py"
+    init_py = repo_root / "fluentkit" / "__init__.py"
     init_version = _extract_module_version(init_py)
     if init_version is None and version_file_val is not None and _file_imports_version_module(init_py):
         init_version = version_file_val
@@ -269,7 +269,7 @@ def read_static_version(repo_root: Path = REPO_ROOT) -> Dict[str, Optional[str]]
         "setup_py": setup_version,
         "init_py": init_version,
         "changelog_head": changelog_version,
-        "source": "qfluentwidgets/_version.py" if version_file_val is not None else "literal",
+        "source": "fluentkit/_version.py" if version_file_val is not None else "literal",
     }
 
 
@@ -418,7 +418,7 @@ def build_versioned_metadata(
 
     return {
         "schemaVersion": METADATA_SCHEMA_VERSION,
-        "packageName": "PySide6-Fluent-Widgets-Liber",
+        "packageName": "PySide6-Fluent-Kit",
         "packageVersion": pkg_version,
         "versions": versions,
         "gitCommit": read_git_commit(repo_root),
@@ -644,7 +644,7 @@ def _module_exports_symbol_ast(
                         rel_mod = _resolve_relative_module(mod, is_pkg, node.level, node.module)
                         if rel_mod:
                             star_targets.append(rel_mod)
-                    elif node.module and node.module.startswith(("qfluentwidgets", "examples")):
+                    elif node.module and node.module.startswith(("fluentkit", "examples")):
                         star_targets.append(node.module)
 
     for star_mod in star_targets:
@@ -657,7 +657,7 @@ def _modules_align(catalog_modules: Sequence[str], manifest_module: str) -> bool
     """Return True if manifest_module matches or lives under any catalog module prefix."""
     if not manifest_module:
         return False
-    if manifest_module == "qfluentwidgets":
+    if manifest_module == "fluentkit":
         return True
     for cmod in catalog_modules:
         if not cmod:
@@ -737,10 +737,10 @@ def compare_api_with_manifest(
         extra_dep = str(rec.get("extraDep", "")).strip()
 
         for imp_mod, sym in pairs:
-            if imp_mod == "qfluentwidgets":
+            if imp_mod == "fluentkit":
                 m_entry = top_level.get(sym)
                 if m_entry is None:
-                    errors.append(f"entry {eid}: symbol '{sym}' imported from 'qfluentwidgets' is missing in M12 manifest")
+                    errors.append(f"entry {eid}: symbol '{sym}' imported from 'fluentkit' is missing in M12 manifest")
                     continue
 
                 required_fields = ("name", "module", "attribute", "kind", "stability", "optional")
@@ -796,7 +796,7 @@ def compare_api_with_manifest(
                             "detail": f"manifest marks '{sym}' optional='{m_entry['optional']}' while catalog extraDep is empty",
                         }
                     )
-            elif imp_mod.startswith("qfluentwidgets."):
+            elif imp_mod.startswith("fluentkit."):
                 mod_exists = _module_exists(imp_mod, repo_root)
                 sym_found = _module_exports_symbol_ast(imp_mod, sym, repo_root) if mod_exists else False
                 subpackage_exports.append(
@@ -930,7 +930,7 @@ def check_api_exports(metadata: Dict[str, Any], *, repo_root: Path = REPO_ROOT) 
                     errors.append(f"entry {eid}: resolved module path not found for '{rmod}'")
             if mod and mod != resolved[0] and not _module_exists(mod, repo_root):
                 warnings.append(f"entry {eid}: catalog.py module label '{mod}' mapped to {list(resolved)}")
-        elif mod.startswith("qfluentwidgets"):
+        elif mod.startswith("fluentkit"):
             checked_modules += 1
             if not _module_exists(mod, repo_root):
                 errors.append(f"entry {eid}: module path not found for '{mod}'")
@@ -1536,7 +1536,7 @@ def validate_runtime_catalog_map(
             errors.append(f"{label}: module '{mod_path}' not found on disk")
             api_ok = False
         for imp_mod, sym in specs:
-            if imp_mod == "qfluentwidgets":
+            if imp_mod == "fluentkit":
                 if manifest_top is None:
                     api_ok = False
                 elif sym not in manifest_top:

@@ -5,8 +5,8 @@ from PySide6.QtCore import Qt, QEventLoop, QTimer, QSize
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets import SplashScreen
-from qframelesswindow_liber import FramelessWindow, StandardTitleBar
+from fluentkit import SplashScreen
+from framelesskit import FramelessWindow, StandardTitleBar
 
 
 class Demo(FramelessWindow):
@@ -14,8 +14,8 @@ class Demo(FramelessWindow):
     def __init__(self):
         super().__init__()
         self.resize(700, 600)
-        self.setWindowTitle('PyQt-Fluent-Widgets')
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowTitle('PySide6-Fluent-Kit')
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
 
         # create splash screen and show window
         self.splashScreen = SplashScreen(self.windowIcon(), self)

@@ -37,7 +37,7 @@ TreeItemDelegate
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.tree_view import TreeWidget
+   from fluentkit.components.widgets.tree_view import TreeWidget
    from PySide6.QtWidgets import QTreeWidgetItem
    
    # 创建树形控件

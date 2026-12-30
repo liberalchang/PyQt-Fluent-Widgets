@@ -9,8 +9,8 @@ from PySide6.QtGui import QColor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QWidget
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.components.widgets.feedback_notification import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.components.widgets.feedback_notification import (
     IndeterminateProgressToast,
     Pager,
     ProgressInfoBar,
@@ -19,7 +19,7 @@ from qfluentwidgets.components.widgets.feedback_notification import (
     SimpleToastView,
     Toast,
 )
-from qfluentwidgets.components.widgets.feedback_progress import (
+from fluentkit.components.widgets.feedback_progress import (
     FilledProgressBar,
     IndeterminateProgressPushButton,
     IndeterminateProgressRingDialog,
@@ -30,7 +30,7 @@ from qfluentwidgets.components.widgets.feedback_progress import (
     StepProgressBar,
     StepStatus,
 )
-from qfluentwidgets.components.widgets.info_bar import InfoBarIcon, InfoBarPosition
+from fluentkit.components.widgets.info_bar import InfoBarIcon, InfoBarPosition
 
 
 def _ensure_app():

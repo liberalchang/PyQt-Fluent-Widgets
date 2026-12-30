@@ -32,7 +32,7 @@ def _flush():
 
 
 def _make_win11_env():
-    from qfluentwidgets.common.material_policy import MaterialEnvironment, SystemConstraints
+    from fluentkit.common.material_policy import MaterialEnvironment, SystemConstraints
 
     return MaterialEnvironment(
         platform="win32",
@@ -54,7 +54,7 @@ def _make_win11_env():
 
 
 def _make_recording_applier(calls):
-    from qfluentwidgets.window.platform.backdrop import BackdropResult, EXPECTED_DWM_BACKDROP_READBACK
+    from fluentkit.window.platform.backdrop import BackdropResult, EXPECTED_DWM_BACKDROP_READBACK
 
     def _apply(hwnd, mode, *, dark=False):
         calls.append((int(hwnd), str(mode), bool(dark)))
@@ -82,9 +82,9 @@ def test_fluent_widget_change_event():
     """Verify maximize/restore preserves and cleanly reapplies window material via WindowMaterialController."""
     from PySide6.QtCore import QEvent
     from PySide6.QtWidgets import QApplication
-    from qfluentwidgets import FluentWidget
-    from qfluentwidgets.common.design_tokens import MaterialMode
-    from qfluentwidgets.window.material_controller import WindowMaterialController
+    from fluentkit import FluentWidget
+    from fluentkit.common.design_tokens import MaterialMode
+    from fluentkit.window.material_controller import WindowMaterialController
 
     _get_app()
     calls = []
@@ -186,7 +186,7 @@ def test_fluent_widget_change_event():
 
 def test_window_effect_methods():
     """Verify FluentWidget exposes the public window material API methods."""
-    from qfluentwidgets import FluentWidget
+    from fluentkit import FluentWidget
 
     methods = (
         "setMicaEffectEnabled",
@@ -212,9 +212,9 @@ class TestFixVerification(unittest.TestCase):
     def test_maximize_restore_material_reapply_via_controller(self):
         from PySide6.QtCore import QEvent
         from PySide6.QtWidgets import QApplication
-        from qfluentwidgets import FluentWidget
-        from qfluentwidgets.common.design_tokens import MaterialMode
-        from qfluentwidgets.window.material_controller import WindowMaterialController
+        from fluentkit import FluentWidget
+        from fluentkit.common.design_tokens import MaterialMode
+        from fluentkit.window.material_controller import WindowMaterialController
 
         _get_app()
         calls = []

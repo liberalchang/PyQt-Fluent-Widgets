@@ -23,8 +23,8 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.expand_layout import ExpandLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.expand_layout import ExpandLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QWidget
    
    # 创建扩展布局
@@ -57,8 +57,8 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.expand_layout import ExpandLayout
-   from qfluentwidgets import CardWidget, Label, PushButton, LineEdit
+   from fluentkit.components.layout.expand_layout import ExpandLayout
+   from fluentkit import CardWidget, Label, PushButton, LineEdit
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    
    class BasicExpandLayoutWidget(CardWidget):
@@ -116,8 +116,8 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.expand_layout import ExpandLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.expand_layout import ExpandLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget, QTextEdit
    
    class DynamicExpandLayoutWidget(CardWidget):
@@ -231,8 +231,8 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.expand_layout import ExpandLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.expand_layout import ExpandLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget, QFrame
    from PySide6.QtGui import QColor
    
@@ -339,8 +339,8 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.expand_layout import ExpandLayout
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.layout.expand_layout import ExpandLayout
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    from PySide6.QtCore import QTimer
    

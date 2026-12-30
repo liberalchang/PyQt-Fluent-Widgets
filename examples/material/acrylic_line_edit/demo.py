@@ -3,8 +3,8 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QCompleter
 
-from qfluentwidgets import LineEdit, PushButton, SearchLineEdit, setTheme, Theme
-from qfluentwidgets.components.material import AcrylicSearchLineEdit
+from fluentkit import LineEdit, PushButton, SearchLineEdit, setTheme, Theme
+from fluentkit.components.material import AcrylicSearchLineEdit
 
 class Demo(QWidget):
 

@@ -1,7 +1,7 @@
 基础控件 (Widgets)
 ==================
 
-本节介绍 PySide6-Fluent-Widgets 中的基础控件。
+本节介绍 PySide6-Fluent-Kit 中的基础控件。
 
 按钮 (Buttons)
 -------------
@@ -13,7 +13,7 @@ PushButton
 
 .. code-block:: python
 
-   from qfluentwidgets import PushButton
+   from fluentkit import PushButton
 
    # 创建基本按钮
    button = PushButton('点击我')
@@ -31,7 +31,7 @@ PrimaryPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets import PrimaryPushButton
+   from fluentkit import PrimaryPushButton
 
    primary_btn = PrimaryPushButton('保存')
    primary_btn.clicked.connect(save_data)
@@ -43,7 +43,7 @@ DropDownButton
 
 .. code-block:: python
 
-   from qfluentwidgets import DropDownButton, Action, FluentIcon
+   from fluentkit import DropDownButton, Action, FluentIcon
 
    dropdown_btn = DropDownButton('更多选项')
    
@@ -58,7 +58,7 @@ HyperlinkButton
 
 .. code-block:: python
 
-   from qfluentwidgets import HyperlinkButton
+   from fluentkit import HyperlinkButton
 
    link_btn = HyperlinkButton('https://example.com', '访问网站')
 
@@ -72,7 +72,7 @@ LineEdit
 
 .. code-block:: python
 
-   from qfluentwidgets import LineEdit
+   from fluentkit import LineEdit
 
    # 基本输入框
    line_edit = LineEdit()
@@ -93,7 +93,7 @@ TextEdit
 
 .. code-block:: python
 
-   from qfluentwidgets import TextEdit
+   from fluentkit import TextEdit
 
    text_edit = TextEdit()
    text_edit.setPlaceholderText('请输入多行文本...')
@@ -106,7 +106,7 @@ SpinBox
 
 .. code-block:: python
 
-   from qfluentwidgets import SpinBox, DoubleSpinBox
+   from fluentkit import SpinBox, DoubleSpinBox
 
    # 整数输入框
    spin_box = SpinBox()
@@ -126,7 +126,7 @@ ComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets import ComboBox
+   from fluentkit import ComboBox
 
    combo_box = ComboBox()
    combo_box.addItems(['选项1', '选项2', '选项3'])
@@ -142,7 +142,7 @@ RadioButton
 
 .. code-block:: python
 
-   from qfluentwidgets import RadioButton
+   from fluentkit import RadioButton
 
    radio1 = RadioButton('选项1')
    radio2 = RadioButton('选项2')
@@ -162,7 +162,7 @@ CheckBox
 
 .. code-block:: python
 
-   from qfluentwidgets import CheckBox
+   from fluentkit import CheckBox
 
    checkbox = CheckBox('启用此功能')
    checkbox.setChecked(True)
@@ -177,7 +177,7 @@ Switch
 
 .. code-block:: python
 
-   from qfluentwidgets import Switch
+   from fluentkit import Switch
 
    switch = Switch()
    switch.setText('通知')
@@ -193,7 +193,7 @@ ProgressBar
 
 .. code-block:: python
 
-   from qfluentwidgets import ProgressBar
+   from fluentkit import ProgressBar
 
    progress_bar = ProgressBar()
    progress_bar.setValue(30)
@@ -206,7 +206,7 @@ ProgressRing
 
 .. code-block:: python
 
-   from qfluentwidgets import ProgressRing
+   from fluentkit import ProgressRing
 
    progress_ring = ProgressRing()
    progress_ring.setValue(60)
@@ -218,7 +218,7 @@ Slider
 
 .. code-block:: python
 
-   from qfluentwidgets import Slider
+   from fluentkit import Slider
 
    slider = Slider()
    slider.setRange(0, 100)
@@ -237,7 +237,7 @@ Label
 
 .. code-block:: python
 
-   from qfluentwidgets import Label, SubtitleLabel, CaptionLabel
+   from fluentkit import Label, SubtitleLabel, CaptionLabel
 
    # 基本标签
    label = Label('普通文本')
@@ -255,7 +255,7 @@ Icon Widget
 
 .. code-block:: python
 
-   from qfluentwidgets import IconWidget
+   from fluentkit import IconWidget
 
    icon_widget = IconWidget(FluentIcon.SETTING)
    icon_widget.setFixedSize(32, 32)
@@ -270,7 +270,7 @@ InfoBar
 
 .. code-block:: python
 
-   from qfluentwidgets import InfoBar, InfoBarPosition
+   from fluentkit import InfoBar, InfoBarPosition
 
    # 成功提示
    InfoBar.success(
@@ -301,7 +301,7 @@ ToolTip
 
 .. code-block:: python
 
-   from qfluentwidgets import ToolTip
+   from fluentkit import ToolTip
 
    button = PushButton('帮助')
    button.setToolTip('这是一个帮助按钮')

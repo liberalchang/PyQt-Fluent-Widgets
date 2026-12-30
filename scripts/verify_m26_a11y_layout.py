@@ -366,10 +366,10 @@ def check_accessible_names(widgets: Sequence[Any]) -> List[Dict[str, Any]]:
 
 def check_wcag_contrasts(widget) -> Dict[str, Any]:
     """Verify semantic & control-state WCAG contrast across Light, Dark, and High Contrast."""
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.design_tokens import MaterialMode, SemanticColor, designTokens, semanticColor
-    from qfluentwidgets.common.material_surface import clear_surface_cache, control_state_spec
-    from qfluentwidgets.common.theme_a11y import composite_color, contrast_ratio
+    from fluentkit.common.config import Theme
+    from fluentkit.common.design_tokens import MaterialMode, SemanticColor, designTokens, semanticColor
+    from fluentkit.common.material_surface import clear_surface_cache, control_state_spec
+    from fluentkit.common.theme_a11y import composite_color, contrast_ratio
 
     prev_mode = designTokens.materialMode()
     modes_spec: Tuple[Tuple[str, Any, Any], ...] = (
@@ -535,10 +535,10 @@ def check_tab_and_esc(
 # ---------------------------------------------------------------------------
 def _apply_env_state(locale_code: str, theme_mode: str) -> Any:
     from PySide6.QtCore import QLocale
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.design_tokens import MaterialMode, designTokens
-    from qfluentwidgets.common.material_surface import clear_surface_cache
-    from qfluentwidgets.common.style_sheet import setTheme
+    from fluentkit.common.config import Theme
+    from fluentkit.common.design_tokens import MaterialMode, designTokens
+    from fluentkit.common.material_surface import clear_surface_cache
+    from fluentkit.common.style_sheet import setTheme
 
     if locale_code == "zh_CN":
         loc = QLocale(QLocale.Language.Chinese, QLocale.Country.China)
@@ -581,7 +581,7 @@ def _build_panel_showcase(loc, locale_code: str):
     """Build 320x560 9-control P1 showcase + RoundTabBar with long titles & 125% font."""
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
-    from qfluentwidgets import (
+    from fluentkit import (
         Chip,
         DropSingleFileWidget,
         MultiSelectionComboBox,
@@ -818,10 +818,10 @@ def run_cli_audit(
 
     from PySide6.QtCore import QLocale
     from PySide6.QtWidgets import QApplication
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.design_tokens import resetDesignTokens
-    from qfluentwidgets.common.material_surface import clear_surface_cache
-    from qfluentwidgets.common.style_sheet import setTheme
+    from fluentkit.common.config import Theme
+    from fluentkit.common.design_tokens import resetDesignTokens
+    from fluentkit.common.material_surface import clear_surface_cache
+    from fluentkit.common.style_sheet import setTheme
 
     app = QApplication.instance() or QApplication([])
     orig_locale = QLocale()

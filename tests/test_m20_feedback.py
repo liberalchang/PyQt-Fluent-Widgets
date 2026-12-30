@@ -9,26 +9,26 @@ from PySide6.QtGui import QColor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     SemanticColor,
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.material_surface import (
     SurfaceRole,
     SurfaceState,
     clear_surface_cache,
     surface_spec,
 )
-from qfluentwidgets.common.theme_a11y import (
+from fluentkit.common.theme_a11y import (
     audit_widget_accessibility,
     composite_color,
     contrast_ratio,
 )
-from qfluentwidgets.components.widgets.feedback_notification import (
+from fluentkit.components.widgets.feedback_notification import (
     IndeterminateProgressToast,
     Pager,
     ProgressInfoBar,
@@ -38,7 +38,7 @@ from qfluentwidgets.components.widgets.feedback_notification import (
     Toast,
     _bestForeground as notif_best_fg,
 )
-from qfluentwidgets.components.widgets.feedback_progress import (
+from fluentkit.components.widgets.feedback_progress import (
     FilledProgressBar,
     IndeterminateProgressPushButton,
     MultiSegmentProgressRing,
@@ -49,7 +49,7 @@ from qfluentwidgets.components.widgets.feedback_progress import (
     StepStatus,
     _bestForeground as prog_best_fg,
 )
-from qfluentwidgets.components.widgets.info_bar import InfoBarIcon, InfoBarPosition
+from fluentkit.components.widgets.info_bar import InfoBarIcon, InfoBarPosition
 
 
 def _ensure_app():

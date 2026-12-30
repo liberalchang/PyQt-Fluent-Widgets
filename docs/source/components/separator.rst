@@ -32,7 +32,7 @@ VerticalSeparator
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.separator import HorizontalSeparator, VerticalSeparator
+   from fluentkit.components.widgets.separator import HorizontalSeparator, VerticalSeparator
    
    # 创建水平分隔符
    h_separator = HorizontalSeparator()

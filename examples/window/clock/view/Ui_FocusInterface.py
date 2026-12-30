@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (QApplication, QGridLayout, QHBoxLayout, QLayout,
     QProgressBar, QSizePolicy, QSpacerItem, QVBoxLayout,
     QWidget)
 
-from qfluentwidgets import (BodyLabel, CardWidget, CheckBox, IconWidget,
+from fluentkit import (BodyLabel, CardWidget, CheckBox, IconWidget,
     LargeTitleLabel, PrimaryPushButton, ProgressBar, ProgressRing,
     PushButton, StrongBodyLabel, SubtitleLabel, TimePicker,
     ToolButton, TransparentToolButton)

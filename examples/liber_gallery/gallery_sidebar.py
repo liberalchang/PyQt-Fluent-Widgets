@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     CaptionLabel,
     ComboBox,
     DragOnlySplitter,
@@ -39,13 +39,13 @@ from qfluentwidgets import (
     designMetric,
     semanticColor,
 )
-from qfluentwidgets.common.font import getFont
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.font import getFont
+from fluentkit.common.material_surface import (
     subscribe_material_surface,
     surface_spec,
     unsubscribe_material_surface,
 )
-from qfluentwidgets.components.widgets._m3_utils import isQtValid
+from fluentkit.components.widgets._m3_utils import isQtValid
 
 from ._sidebar_widgets import (
     CategoryGridWidget,

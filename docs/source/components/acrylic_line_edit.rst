@@ -23,8 +23,8 @@ AcrylicLineEdit
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicLineEdit
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.material.acrylic_line_edit import AcrylicLineEdit
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建亚克力输入框
@@ -46,8 +46,8 @@ AcrylicSearchLineEdit
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicSearchLineEdit
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.material.acrylic_line_edit import AcrylicSearchLineEdit
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建亚克力搜索输入框
@@ -64,7 +64,7 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicLineEditBase
+   from fluentkit.components.material.acrylic_line_edit import AcrylicLineEditBase
    
    # 创建自定义输入框
    class CustomLineEdit(AcrylicLineEditBase):
@@ -80,8 +80,8 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicLineEdit
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_line_edit import AcrylicLineEdit
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicAcrylicLineEditWidget(CardWidget):
@@ -133,8 +133,8 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicSearchLineEdit
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_line_edit import AcrylicSearchLineEdit
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class SearchLineEditWidget(CardWidget):
@@ -191,8 +191,8 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicLineEdit
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_line_edit import AcrylicLineEdit
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QStringListModel
    
@@ -269,8 +269,8 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicLineEdit, AcrylicSearchLineEdit
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.material.acrylic_line_edit import AcrylicLineEdit, AcrylicSearchLineEdit
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    
    class MultiLineEditWidget(CardWidget):
@@ -366,8 +366,8 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_line_edit import AcrylicLineEditBase
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_line_edit import AcrylicLineEditBase
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QValidator
    

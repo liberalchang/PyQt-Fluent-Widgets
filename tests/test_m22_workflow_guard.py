@@ -15,8 +15,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-import qfluentwidgets as q
-from qfluentwidgets.components.data_workspace import (
+import fluentkit as q
+from fluentkit.components.data_workspace import (
     AsyncPagedWindowCache,
     RequestEpochGuard,
     RequestToken,
@@ -63,7 +63,7 @@ class TestWorkflowGuardExportsAndDeps(unittest.TestCase):
             f"sys.path.insert(0, {str(REPO_ROOT)!r}); "
             "spec = importlib.util.spec_from_file_location("
             "'_wg_check', "
-            f"{str(REPO_ROOT / 'qfluentwidgets' / 'components' / 'data_workspace' / 'workflow_guard.py')!r}); "
+            f"{str(REPO_ROOT / 'fluentkit' / 'components' / 'data_workspace' / 'workflow_guard.py')!r}); "
             "mod = importlib.util.module_from_spec(spec); "
             "sys.modules['_wg_check'] = mod; "
             "spec.loader.exec_module(mod); "

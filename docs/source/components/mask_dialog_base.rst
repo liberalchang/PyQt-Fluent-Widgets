@@ -23,7 +23,7 @@ MaskDialogBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.mask_dialog_base import MaskDialogBase
+   from fluentkit.components.dialog_box.mask_dialog_base import MaskDialogBase
    from PySide6.QtWidgets import QFrame, QVBoxLayout, QLabel
    from PySide6.QtGui import QColor
    
@@ -64,8 +64,8 @@ MaskDialogBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.mask_dialog_base import MaskDialogBase
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.dialog_box.mask_dialog_base import MaskDialogBase
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -89,7 +89,7 @@ MaskDialogBase
            # 添加按钮
            button_layout = QHBoxLayout()
            
-           from qfluentwidgets import PrimaryPushButton
+           from fluentkit import PrimaryPushButton
            ok_btn = PrimaryPushButton("确定")
            cancel_btn = PushButton("取消")
            
@@ -153,8 +153,8 @@ MaskDialogBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.mask_dialog_base import MaskDialogBase
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.dialog_box.mask_dialog_base import MaskDialogBase
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -185,8 +185,8 @@ MaskDialogBase
            content_label.setStyleSheet("padding: 20px;")
            
            # 添加关闭按钮
-           from qfluentwidgets import TransparentToolButton
-           from qfluentwidgets.common.icon import FluentIcon as FIF
+           from fluentkit import TransparentToolButton
+           from fluentkit.common.icon import FluentIcon as FIF
            
            close_btn = TransparentToolButton(FIF.CLOSE, self.widget)
            close_btn.setFixedSize(30, 30)
@@ -246,8 +246,8 @@ MaskDialogBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.mask_dialog_base import MaskDialogBase
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.mask_dialog_base import MaskDialogBase
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QPropertyAnimation, QEasingCurve, QRect
    from PySide6.QtGui import QColor
@@ -373,8 +373,8 @@ MaskDialogBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.mask_dialog_base import MaskDialogBase
-   from qfluentwidgets import CardWidget, Label, PushButton, CheckBox, LineEdit
+   from fluentkit.components.dialog_box.mask_dialog_base import MaskDialogBase
+   from fluentkit import CardWidget, Label, PushButton, CheckBox, LineEdit
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -393,8 +393,8 @@ MaskDialogBase
            title_label = Label("多功能对话框")
            title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
            
-           from qfluentwidgets import TransparentToolButton
-           from qfluentwidgets.common.icon import FluentIcon as FIF
+           from fluentkit import TransparentToolButton
+           from fluentkit.common.icon import FluentIcon as FIF
            
            close_btn = TransparentToolButton(FIF.CLOSE, self.widget)
            close_btn.clicked.connect(self.reject)
@@ -421,7 +421,7 @@ MaskDialogBase
            # 按钮区域
            button_layout = QHBoxLayout()
            
-           from qfluentwidgets import PrimaryPushButton
+           from fluentkit import PrimaryPushButton
            self.ok_btn = PrimaryPushButton("确定")
            self.cancel_btn = PushButton("取消")
            

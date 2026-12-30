@@ -14,8 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QLabel
 from PySide6.QtCore import Qt
-from qfluentwidgets.components.widgets.slider import ToolTipSlider
-from qfluentwidgets import setTheme, Theme, FluentIcon
+from fluentkit.components.widgets.slider import ToolTipSlider
+from fluentkit import setTheme, Theme, FluentIcon
 
 
 class SimpleTooltipTest(QMainWindow):

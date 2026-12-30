@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from qfluentwidgets import LabelLineEdit, setTheme, Theme
+from fluentkit import LabelLineEdit, setTheme, Theme
 
 class Demo(QWidget):
     def __init__(self):

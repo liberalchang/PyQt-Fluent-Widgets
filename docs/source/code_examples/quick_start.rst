@@ -1,21 +1,21 @@
 快速开始示例
 =============
 
-这是一个完整的 PySide6-Fluent-Widgets 快速开始示例，展示了如何创建一个现代化的应用程序界面。
+这是一个完整的 PySide6-Fluent-Kit 快速开始示例，展示了如何创建一个现代化的应用程序界面。
 
 .. code-block:: python
 
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QHBoxLayout, QLabel
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MainWindow(QMainWindow):
        def __init__(self):
            super().__init__()
            
            # 设置窗口属性
-           self.setWindowTitle('PySide6-Fluent-Widgets 示例')
+           self.setWindowTitle('PySide6-Fluent-Kit 示例')
            self.resize(900, 700)
            
            # 设置主题
@@ -34,7 +34,7 @@
            layout.setContentsMargins(30, 30, 30, 30)
            
            # 添加标题
-           title = SubtitleLabel('PySide6-Fluent-Widgets 示例应用')
+           title = SubtitleLabel('PySide6-Fluent-Kit 示例应用')
            title.setAlignment(Qt.AlignCenter)
            layout.addWidget(title)
            
@@ -277,7 +277,7 @@
        app = QApplication(sys.argv)
        
        # 设置应用程序属性
-       app.setApplicationName('PySide6-Fluent-Widgets 示例')
+       app.setApplicationName('PySide6-Fluent-Kit 示例')
        app.setOrganizationName('示例公司')
        
        # 创建并显示主窗口
@@ -290,11 +290,11 @@
 运行方法
 --------
 
-1. 确保已安装 PySide6-Fluent-Widgets：
+1. 确保已安装 PySide6-Fluent-Kit：
 
 .. code-block:: bash
 
-   pip install PySide6-Fluent-Widgets
+   pip install PySide6-Fluent-Kit
 
 2. 将上述代码保存为 `example.py`
 

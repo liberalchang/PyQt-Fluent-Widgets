@@ -23,8 +23,8 @@ BreadcrumbBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbBar
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbBar
+   from fluentkit import CardWidget
    
    # 创建面包屑导航栏
    breadcrumb_bar = BreadcrumbBar()
@@ -54,7 +54,7 @@ BreadcrumbItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbItem
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbItem
    
    # 创建面包屑项
    item = BreadcrumbItem(routeKey="home", text="首页", index=0)
@@ -73,8 +73,8 @@ BreadcrumbItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbBar
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbBar
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicBreadcrumbWidget(CardWidget):
@@ -129,8 +129,8 @@ BreadcrumbItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbBar
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbBar
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    
    class DynamicBreadcrumbWidget(CardWidget):
@@ -229,8 +229,8 @@ BreadcrumbItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbBar
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbBar
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDir
    
@@ -351,8 +351,8 @@ BreadcrumbItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbBar
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbBar
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    
    class EcommerceBreadcrumbWidget(CardWidget):
@@ -443,8 +443,8 @@ BreadcrumbItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.breadcrumb import BreadcrumbBar, BreadcrumbItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.breadcrumb import BreadcrumbBar, BreadcrumbItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QFont
    

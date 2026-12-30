@@ -80,11 +80,11 @@
 
 在仓库根目录运行 `python examples/liber_gallery/main.py`。在搜索框中输入类名，可以查看独立预览、源码位置和调用示例。窗口、对话框和通知通过「打开预览」触发。设置卡使用示例配置，媒体预览使用本地生成的测试图和数值样本。
 
-应用从 `qfluentwidgets` 或 `qfluentwidgets.components` 导入控件。下面的表单用两个端点表示筛选范围，按回车添加标签。
+应用从 `fluentkit` 或 `fluentkit.components` 导入控件。下面的表单用两个端点表示筛选范围，按回车添加标签。
 
 ```python
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
-from qfluentwidgets import BodyLabel, MultiSelectionComboBox, RangeSlider, TokenLineEdit
+from fluentkit import BodyLabel, MultiSelectionComboBox, RangeSlider, TokenLineEdit
 
 app = QApplication([])
 page = QWidget()
@@ -125,7 +125,7 @@ app.exec()
 
 ## 合并检查
 
-1. 核对每个目标类可从 `qfluentwidgets` 导入，保留旧 API 清单和可选依赖的延迟加载。检查新模块名未意外进入顶层通配导出。
+1. 核对每个目标类可从 `fluentkit` 导入，保留旧 API 清单和可选依赖的延迟加载。检查新模块名未意外进入顶层通配导出。
 2. 在仓库根目录使用已安装项目依赖的 Python，执行以下 PowerShell 命令。按测试文件分别运行可隔离 QApplication 与全局主题状态。
 
 ```powershell

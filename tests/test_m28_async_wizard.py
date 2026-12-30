@@ -28,17 +28,17 @@ from examples.app_workflows.async_form_wizard_app import (
     AsyncFormWizardDemoPage,
     AsyncFormWizardDemoWindow,
 )
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import MaterialMode, designTokens
-from qfluentwidgets.common.material_surface import clear_surface_cache
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.data_workspace.async_wizard import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import MaterialMode, designTokens
+from fluentkit.common.material_surface import clear_surface_cache
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.data_workspace.async_wizard import (
     AsyncFormWizard,
     WizardDraftSnapshot,
     WizardStepSpec,
     WizardValidationResult,
 )
-from qfluentwidgets.components.widgets.fluent_form import FormFieldSpec, FormFieldType
+from fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType
 from scripts.verify_m26_a11y_layout import (
     _collect_interactive_widgets,
     check_accessible_names,
@@ -513,7 +513,7 @@ class TestAsyncFormWizard(unittest.TestCase):
         env["PYTHONPATH"] = str(REPO_ROOT) if not existing_pp else f"{REPO_ROOT}{os.pathsep}{existing_pp}"
         code = (
             "import json, sys; "
-            "from qfluentwidgets.components.data_workspace.async_wizard import "
+            "from fluentkit.components.data_workspace.async_wizard import "
             "AsyncFormWizard, WizardDraftSnapshot, WizardStepSpec, WizardValidationResult; "
             "heavy = [m for m in ('numpy', 'vispy', 'open3d', 'PIL') if m in sys.modules]; "
             "print(json.dumps({'heavy': heavy}))"

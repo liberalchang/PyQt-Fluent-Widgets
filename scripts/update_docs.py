@@ -54,7 +54,7 @@ def main():
         print(f"下一个需要更新的文件: {next_file}")
         
         # 检查文件是否存在
-        file_path = Path(__file__).parent.parent / 'qfluentwidgets' / next_file
+        file_path = Path(__file__).parent.parent / 'fluentkit' / next_file
         if file_path.exists():
             print(f"文件路径: {file_path}")
             

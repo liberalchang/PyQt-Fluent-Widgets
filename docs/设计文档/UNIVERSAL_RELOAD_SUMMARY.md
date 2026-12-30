@@ -56,7 +56,7 @@ get_chart_config(chart_id)
 ## 文件结构
 
 ```
-qfluentwidgets/components/charts/presets/
+fluentkit/components/charts/presets/
 ├── enhanced_presets.py          # 增强版预设核心实现
 ├── __init__.py                  # 导出增强版预设
 └── ...
@@ -73,7 +73,7 @@ tests/
 ### 基础集成
 
 ```python
-from qfluentwidgets.components.charts.presets import (
+from fluentkit.components.charts.presets import (
     managed_basic_line_chart,
     reload_chart,
     update_chart,

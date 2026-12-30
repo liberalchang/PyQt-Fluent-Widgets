@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
 
-from qfluentwidgets import FluentFontIconBase, Theme, PushButton, SwitchButton, TogglePushButton, toggleTheme, HyperlinkButton
+from fluentkit import FluentFontIconBase, Theme, PushButton, SwitchButton, TogglePushButton, toggleTheme, HyperlinkButton
 
 
 class PhotoFontIcon(FluentFontIconBase):
@@ -35,7 +35,7 @@ class Demo(QWidget):
         self.button1 = PushButton(PhotoFontIcon("\ue77b"), "Default")
         self.button2 = PushButton(PhotoFontIcon.fromName("cloud").colored("#275EFF", Qt.GlobalColor.darkCyan), "Custom")
         self.button3 = TogglePushButton(PhotoFontIcon.fromName("smile"), "Toggle")
-        self.button4 = HyperlinkButton(MediaPlayerFontIcon("\uf414"), "http://qfluentwidgets.com", "Hyperlink")
+        self.button4 = HyperlinkButton(MediaPlayerFontIcon("\uf414"), "https://liberalchang.github.io/PySide6-Fluent-Kit/", "Hyperlink")
         self.hBoxLayout = QHBoxLayout(self)
 
         self.hBoxLayout.addWidget(self.button1)

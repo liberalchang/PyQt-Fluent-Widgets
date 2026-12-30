@@ -70,7 +70,7 @@ def init_chart(self):
 
 #### 添加必要的图标导入
 ```python
-from qfluentwidgets import FluentIcon as FIF, AntDesignIcon as ADI
+from fluentkit import FluentIcon as FIF, AntDesignIcon as ADI
 ```
 
 #### 清理未使用的导入

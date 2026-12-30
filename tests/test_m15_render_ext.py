@@ -5,7 +5,7 @@ M15 D 批渲染扩展测试：线框/实体模式、法线光照、标量场色�
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
     $env:PYTHONPATH=(Get-Location).Path
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m15_render_ext.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m15_render_ext.py -v
 """
 
 import os
@@ -24,8 +24,8 @@ import numpy as np
 from PySide6.QtGui import QImage, QPainter
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.components.vispy import ColorBar
-from qfluentwidgets.components.vispy.scene_assets import (
+from fluentkit.components.vispy import ColorBar
+from fluentkit.components.vispy.scene_assets import (
     AssetFormat,
     ColorMode,
     ImagePlaneData,
@@ -34,13 +34,13 @@ from qfluentwidgets.components.vispy.scene_assets import (
     SceneAsset,
     SubMeshData,
 )
-from qfluentwidgets.components.vispy.scene_view import (
+from fluentkit.components.vispy.scene_view import (
     VispySceneView,
     compute_lambertian_colors,
     sample_scalar_colormap,
     scalar_to_colormap_with_range,
 )
-from qfluentwidgets.components.vispy.vispy_visuals import MeshEntry
+from fluentkit.components.vispy.vispy_visuals import MeshEntry
 
 
 def _get_app():
@@ -124,7 +124,7 @@ class TestM15RenderExt(unittest.TestCase):
     def test_01_mesh_entry_render_mode_and_lighting_fallback(self):
         mesh = _make_mesh_asset()
         sm = mesh.payload.submeshes[0]
-        with mock.patch("qfluentwidgets.components.vispy.vispy_visuals.VISPY_AVAILABLE", False):
+        with mock.patch("fluentkit.components.vispy.vispy_visuals.VISPY_AVAILABLE", False):
             entry = MeshEntry(None, "v1", sm.vertices, sm.faces, render_mode="solid")
             self.assertEqual(entry.render_mode, "solid")
             self.assertFalse(entry.lighting_enabled)
@@ -146,7 +146,7 @@ class TestM15RenderExt(unittest.TestCase):
                 entry.set_lighting(True, shading="phong_invalid")
 
     def test_02_scene_view_wireframe_and_lighting_mesh(self):
-        with mock.patch("qfluentwidgets.components.vispy.scene_view.VISPY_AVAILABLE", False):
+        with mock.patch("fluentkit.components.vispy.scene_view.VISPY_AVAILABLE", False):
             view = VispySceneView()
             try:
                 mesh_lid = view.add_asset(_make_mesh_asset())
@@ -195,7 +195,7 @@ class TestM15RenderExt(unittest.TestCase):
         np.testing.assert_allclose(lit[1, :3], [0.25, 0.25, 0.25], atol=1e-5)
         np.testing.assert_allclose(lit[:, 3], [1.0, 1.0], atol=1e-5)
 
-        with mock.patch("qfluentwidgets.components.vispy.scene_view.VISPY_AVAILABLE", False):
+        with mock.patch("fluentkit.components.vispy.scene_view.VISPY_AVAILABLE", False):
             view = VispySceneView()
             try:
                 pc_n = view.add_asset(_make_pointcloud_asset(with_normals=True))
@@ -233,7 +233,7 @@ class TestM15RenderExt(unittest.TestCase):
             r, g, b = sample_scalar_colormap(t)
             np.testing.assert_allclose(rgba[i, :3], [r, g, b], atol=1e-5)
 
-        with mock.patch("qfluentwidgets.components.vispy.scene_view.VISPY_AVAILABLE", False):
+        with mock.patch("fluentkit.components.vispy.scene_view.VISPY_AVAILABLE", False):
             view = VispySceneView()
             cb = ColorBar(view, orientation="vertical", unit="m")
             try:

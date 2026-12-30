@@ -1,6 +1,6 @@
 ## See also
 
-Here are some projects that use PyQt-Fluent-Widgets:
+Here are some projects that use PySide6-Fluent-Kit:
 
 - [**zhiyiYo/QMaterialWidgets**: A material design widgets library based on PySide](https://github.com/zhiyiYo/QMaterialWidgets)
   ![](https://raw.githubusercontent.com/zhiyiYo/QMaterialWidgets/master/docs/source/_static/Interface.jpg)

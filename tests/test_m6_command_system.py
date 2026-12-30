@@ -4,7 +4,7 @@ M6 command system regression tests (offscreen, reproducible with stdlib unittest
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m6_command_system.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m6_command_system.py -v
 """
 
 import os
@@ -30,8 +30,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     Action,
     CommandBar,
     CommandBarView,
@@ -49,7 +49,7 @@ from qfluentwidgets import (
     setDensity,
     setTheme,
 )
-from qfluentwidgets.components.widgets.command_bar import CommandMenu
+from fluentkit.components.widgets.command_bar import CommandMenu
 
 
 def _get_app():
@@ -97,7 +97,7 @@ class TestM6CommandSystem(unittest.TestCase):
         script = (
             "import sys; sys.modules['numpy'] = None; "
             f"sys.path.insert(0, {REPO_ROOT!r}); "
-            "from qfluentwidgets import CommandManager, CommandRegistration, CommandPalette, "
+            "from fluentkit import CommandManager, CommandRegistration, CommandPalette, "
             "CommandBar, ResponsiveCommandBar, VerticalCommandBar; "
             "print('OK')"
         )
@@ -864,7 +864,7 @@ class TestM6CommandSystem(unittest.TestCase):
         self.assertIn(keep_act, menu.menuActions())
 
         # Unregister last remaining overflow action -> open menu closes (and may deleteLater) automatically
-        from qfluentwidgets.components.widgets._m3_utils import isQtValid
+        from fluentkit.components.widgets._m3_utils import isQtValid
         mgr.unregister("keep")
         _flush_events()
         self.assertTrue(not isQtValid(menu) or not menu.isVisible())

@@ -151,7 +151,7 @@ def _validate_number_box_cross(values: Mapping[str, Any], key: str, _val: Any) -
 def _number_box_snippet(values: Mapping[str, Any]) -> str:
     decimals = int(values["decimals"])
     lines = [
-        "from qfluentwidgets import NumberBox",
+        "from fluentkit import NumberBox",
         "",
         "box = NumberBox(",
         f"    value={float(values['value'])!r},",
@@ -206,7 +206,7 @@ NUMBER_BOX_SCHEMA = WidgetPropertySchema(
     entryId="number-box",
     displayName="NumberBox",
     description="实时调整 NumberBox 的取值、范围、步长、小数位、占位提示与只读状态。",
-    imports=("from qfluentwidgets import NumberBox",),
+    imports=("from fluentkit import NumberBox",),
     properties=(
         EditableProperty("value", "当前值", "float", 42.0, group="数值", description="控件当前显示的数值", minimum=-10000.0, maximum=10000.0, step=1.0, decimals=4),
         EditableProperty("minimum", "最小值", "float", 0.0, group="范围与步进", description="允许输入的下限", minimum=-10000.0, maximum=10000.0, step=1.0, decimals=4),
@@ -240,7 +240,7 @@ def _data_grid_snippet(values: Mapping[str, Any]) -> str:
             'statusLevelMap={"ready": StatusLevel.SUCCESS, "syncing": StatusLevel.INFO, "error": StatusLevel.ERROR}),'
         )
     lines = [
-        "from qfluentwidgets import DataColumn, DataColumnType, FluentDataGrid, StatusLevel",
+        "from fluentkit import DataColumn, DataColumnType, FluentDataGrid, StatusLevel",
         "",
         "columns = [",
         *cols_lines,
@@ -302,7 +302,7 @@ FLUENT_DATA_GRID_SCHEMA = WidgetPropertySchema(
     entryId="fluent-data-grid",
     displayName="FluentDataGrid",
     description="实时切换数据网格的编辑/工具栏/底栏/行高/网格线/列显隐与筛选条件；修改 checkable 会安全重建并保留状态。",
-    imports=("from qfluentwidgets import DataColumn, DataColumnType, FluentDataGrid, StatusLevel",),
+    imports=("from fluentkit import DataColumn, DataColumnType, FluentDataGrid, StatusLevel",),
     properties=(
         EditableProperty("checkable", "启用勾选列（需重建）", "bool", True, group="结构", description="构造参数：变更后重建实例并保留筛选与选中状态", requiresRebuild=True),
         EditableProperty("editable", "允许编辑", "bool", True, group="交互", description="是否允许双击编辑单元格"),
@@ -372,7 +372,7 @@ def _echarts_snippet(values: Mapping[str, Any]) -> str:
     opt_literal = json.dumps(opt, ensure_ascii=False, indent=4).replace("true", "True").replace("false", "False").replace("null", "None")
     return (
         "# 可选依赖：PySide6-Addons (QtWebEngine) + numpy\n"
-        "from qfluentwidgets.components.charts import ChartManager, EChartsWidget\n\n"
+        "from fluentkit.components.charts import ChartManager, EChartsWidget\n\n"
         "mgr = ChartManager()\n"
         "chart = EChartsWidget(parent_window)  # 需要宿主页/父窗口\n"
         f"option = {opt_literal}\n"
@@ -389,8 +389,8 @@ def _echarts_full(values: Mapping[str, Any]) -> str:
         "# 可选依赖：pip install PySide6-Addons numpy\n"
         "import sys\n"
         "from PySide6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget\n"
-        "from qfluentwidgets.components.charts import ChartManager, EChartsWidget\n"
-        "from qfluentwidgets.components.charts import echarts_widget as _ec_mod\n\n"
+        "from fluentkit.components.charts import ChartManager, EChartsWidget\n"
+        "from fluentkit.components.charts import echarts_widget as _ec_mod\n\n"
         "def main():\n"
         "    app = QApplication.instance() or QApplication(sys.argv)\n"
         "    win = QWidget()\n"
@@ -419,7 +419,7 @@ ECHARTS_SCHEMA = WidgetPropertySchema(
     entryId="echarts-chart",
     displayName="EChartsWidget / ChartManager",
     description="配置需父窗口托管的 ECharts 图表参数；挂载真实图表时即时更新，缺依赖时仍输出完整可降级程序。",
-    imports=("from qfluentwidgets.components.charts import ChartManager, EChartsWidget",),
+    imports=("from fluentkit.components.charts import ChartManager, EChartsWidget",),
     optionalDep="PySide6-Addons + numpy (QtWebEngine)",
     requiresParentWindow=True,
     properties=(

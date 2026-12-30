@@ -2,7 +2,7 @@ Style Sheet 样式表模块
 ========================
 
 Style Sheet 模块提供完整的样式表管理系统，支持主题切换、自定义样式和动态样式更新。
-该模块是PySide6-Fluent-Widgets的核心样式系统，确保所有组件在不同主题下都有一致的视觉效果。
+该模块是PySide6-Fluent-Kit的核心样式系统，确保所有组件在不同主题下都有一致的视觉效果。
 
 主要功能
 --------
@@ -23,8 +23,8 @@ StyleSheetManager
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import styleSheetManager, StyleSheetFile
-   from qfluentwidgets import PushButton
+   from fluentkit.common.style_sheet import styleSheetManager, StyleSheetFile
+   from fluentkit import PushButton
    
    # 创建按钮
    button = PushButton("按钮")
@@ -48,7 +48,7 @@ Fluent样式表枚举，提供内置的样式表。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import FluentStyleSheet
+   from fluentkit.common.style_sheet import FluentStyleSheet
    
    # 使用内置样式表
    menu_style = FluentStyleSheet.MENU
@@ -73,7 +73,7 @@ ThemeColor
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import ThemeColor
+   from fluentkit.common.style_sheet import ThemeColor
    
    # 主题颜色
    ThemeColor.PRIMARY      # 主色调
@@ -93,7 +93,7 @@ StyleSheetBase
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import StyleSheetBase
+   from fluentkit.common.style_sheet import StyleSheetBase
    
    class CustomStyle(StyleSheetBase):
        def __init__(self, style_content):
@@ -112,7 +112,7 @@ StyleSheetFile
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import StyleSheetFile
+   from fluentkit.common.style_sheet import StyleSheetFile
    
    # 加载样式表文件
    style_file = StyleSheetFile("styles/custom.qss")
@@ -130,7 +130,7 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import CustomStyleSheet
+   from fluentkit.common.style_sheet import CustomStyleSheet
    
    # 创建自定义样式表
    custom_style = CustomStyleSheet()
@@ -161,8 +161,8 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import styleSheetManager, StyleSheetFile
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.common.style_sheet import styleSheetManager, StyleSheetFile
+   from fluentkit import PushButton, CardWidget
    
    class StyledWidget(CardWidget):
        def __init__(self):
@@ -194,8 +194,8 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import setTheme, Theme
-   from qfluentwidgets import ToggleButton, SwitchButton
+   from fluentkit.common.style_sheet import setTheme, Theme
+   from fluentkit import ToggleButton, SwitchButton
    
    class ThemeSwitcher(QWidget):
        def __init__(self):
@@ -224,7 +224,7 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import CustomStyleSheet, styleSheetManager
+   from fluentkit.common.style_sheet import CustomStyleSheet, styleSheetManager
    from PySide6.QtWidgets import QPushButton
    from PySide6.QtCore import QObject, Signal
    
@@ -323,7 +323,7 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import QssTemplate, applyThemeColor
+   from fluentkit.common.style_sheet import QssTemplate, applyThemeColor
    
    # 创建样式表模板
    template_str = """
@@ -352,7 +352,7 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import StyleSheetCompose, StyleSheetFile, CustomStyleSheet
+   from fluentkit.common.style_sheet import StyleSheetCompose, StyleSheetFile, CustomStyleSheet
    
    # 组合多个样式表
    base_style = StyleSheetFile("base.qss")
@@ -370,7 +370,7 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import CustomStyleSheetWatcher
+   from fluentkit.common.style_sheet import CustomStyleSheetWatcher
    from PySide6.QtCore import QEvent
    
    class StyleWatcher(QObject):
@@ -396,7 +396,7 @@ CustomStyleSheet
 
 .. code-block:: python
 
-   from qfluentwidgets.common.style_sheet import styleSheetManager
+   from fluentkit.common.style_sheet import styleSheetManager
    from PySide6.QtWidgets import QWidget
    
    class OptimizedStyleWidget(QWidget):

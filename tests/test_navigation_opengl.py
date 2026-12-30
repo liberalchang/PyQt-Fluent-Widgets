@@ -2,13 +2,13 @@
 import sys
 import os
 
-# Add parent directory to sys.path to import qfluentwidgets
+# Add parent directory to sys.path to import fluentkit
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from PySide6.QtCore import Qt, QTimer, QEvent
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QFrame
 
-from qfluentwidgets import (NavigationItemPosition, FluentWindow,
+from fluentkit import (NavigationItemPosition, FluentWindow,
                             FluentIcon as FIF, Theme, setTheme)
 
 # 尝试导入 OpenGL 相关模块
@@ -107,7 +107,7 @@ class Window(FluentWindow):
     def _forceMicaEffect(self):
         """强制重新应用云母特效"""
         try:
-            from qfluentwidgets.common.config import isDarkTheme
+            from fluentkit.common.config import isDarkTheme
             # 直接调用 windowEffect.setMicaEffect
             self.windowEffect.removeBackgroundEffect(self.winId())
             self.windowEffect.setMicaEffect(self.winId(), isDarkTheme())

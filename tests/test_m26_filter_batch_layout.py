@@ -21,7 +21,7 @@ from PySide6.QtCore import QCoreApplication, QEvent, QLocale, QRect, QSize, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QAbstractButton, QApplication, QLabel, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     DataColumn,
     DataColumnType,
     FluentDataGrid,
@@ -32,9 +32,9 @@ from qfluentwidgets import (
     semanticColor,
     setTheme,
 )
-from qfluentwidgets.common.design_tokens import MaterialMode
-from qfluentwidgets.common.material_surface import is_high_contrast
-from qfluentwidgets.common.theme_a11y import composite_color, contrast_ratio
+from fluentkit.common.design_tokens import MaterialMode
+from fluentkit.common.material_surface import is_high_contrast
+from fluentkit.common.theme_a11y import composite_color, contrast_ratio
 
 from examples.app_workflows.filter_batch_edit_app import (
     ConflictRecord,

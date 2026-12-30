@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>国际化与翻译 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>国际化与翻译 | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 国际化与翻译, 快速入门">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 国际化与翻译, 快速入门">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/i18n.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/i18n.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="国际化与翻译 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="国际化与翻译 | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/i18n.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/i18n.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="国际化与翻译 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="国际化与翻译 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"国际化与翻译 | PySide6-Fluent-Widgets-Liber 文档","description":"介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/i18n.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"国际化与翻译 | PySide6-Fluent-Kit 文档","description":"介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/i18n.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/i18n">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/i18n">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/i18n">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,11 +127,11 @@
       <p class="seo-muted">快速入门</p>
       <h1>国际化与翻译</h1>
       <p>介绍如何使用 <code>FluentTranslator</code> 加载组件库内置多语言翻译，以及如何与业务自身的 <code>.qm</code> 文件配合实现完整国际化。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.common.translator</code></p>
-      <pre class="seo-code"><code>from qfluentwidgets import FluentTranslator</code></pre>
+      <p class="seo-muted">模块：<code>fluentkit.common.translator</code></p>
+      <pre class="seo-code"><code>from fluentkit import FluentTranslator</code></pre>
       <section id="i18n-builtin" class="seo-section">
 <h2>内置语言包与 FluentTranslator</h2>
-<p><code>FluentTranslator</code> 继承自 <code>QTranslator</code>，构造时自动加载 <code>:/qm/i18n/qfluentwidgets.&lt;locale&gt;.qm</code>。未传入 <code>locale</code> 时默认使用系统 <code>QLocale()</code>。当前仓库内置以下 8 种语言资源（位于 <code>qfluentwidgets/_rc/i18n/</code>）：</p>
+<p><code>FluentTranslator</code> 继承自 <code>QTranslator</code>，构造时自动加载 <code>:/qm/i18n/fluentkit.&lt;locale&gt;.qm</code>。未传入 <code>locale</code> 时默认使用系统 <code>QLocale()</code>。当前仓库内置以下 8 种语言资源（位于 <code>fluentkit/_rc/i18n/</code>）：</p>
 <ul><li>中文：<code>zh_CN</code>、<code>zh_TW</code>、<code>zh_HK</code></li><li>英文 / 欧洲语言：<code>en_US</code>、<code>es_ES</code>、<code>pl_PL</code>、<code>ru_RU</code></li><li>阿拉伯语：<code>ar_AR</code></li></ul>
 </section>
       <section id="i18n-usage" class="seo-section">
@@ -140,11 +141,11 @@
 <pre class="seo-code"><code>import sys
 from PySide6.QtCore import QLocale, QTranslator
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import FluentTranslator
+from fluentkit import FluentTranslator
 
 app = QApplication(sys.argv)
 
-# 1. 安装 qfluentwidgets 内置翻译（如强制简体中文，或省略参数跟随系统）
+# 1. 安装 fluentkit 内置翻译（如强制简体中文，或省略参数跟随系统）
 locale = QLocale(QLocale.Chinese, QLocale.China)
 fluent_translator = FluentTranslator(locale)
 app.installTranslator(fluent_translator)

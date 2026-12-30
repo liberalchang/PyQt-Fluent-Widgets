@@ -1,7 +1,7 @@
 FramelessWindow 无边框窗口模块
 ===============================
 
-FramelessWindow 模块提供无边框窗口控件，支持Windows 11的Mica效果和现代化的窗口体验。该模块基于 qframelesswindow_liber 库，提供了专门为Fluent Design优化的无边框窗口实现。
+FramelessWindow 模块提供无边框窗口控件，支持Windows 11的Mica效果和现代化的窗口体验。该模块基于 framelesskit 库，提供了专门为Fluent Design优化的无边框窗口实现。
 
 主要功能
 --------
@@ -22,7 +22,7 @@ FramelessWindow
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.frameless_window import FramelessWindow
+   from fluentkit.components.widgets.frameless_window import FramelessWindow
    from PySide6.QtWidgets import QVBoxLayout, QLabel
    
    # 创建无边框窗口
@@ -44,7 +44,7 @@ FramelessWindow
 
 **特点：**
 - 自动应用Mica效果（Windows 11 22000+）
-- Windows 11 下继承自 qframelesswindow_liber 的 AcrylicWindow
+- Windows 11 下继承自 framelesskit 的 AcrylicWindow
 - 处理Windows消息以优化标题栏按钮交互
 - 支持窗口拖拽和调整大小
 
@@ -61,8 +61,8 @@ FramelessWindow
 
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QPushButton
-   from qfluentwidgets.components.widgets.frameless_window import FramelessWindow
-   from qfluentwidgets.components.widgets.button import PrimaryPushButton
+   from fluentkit.components.widgets.frameless_window import FramelessWindow
+   from fluentkit.components.widgets.button import PrimaryPushButton
    
    class MainWindow(FramelessWindow):
        def __init__(self):
@@ -97,7 +97,7 @@ FramelessWindow
            self.resize(800, 600)
            
        def on_button_clicked(self):
-           from qfluentwidgets.components.widgets.flyout import Flyout
+           from fluentkit.components.widgets.flyout import Flyout
            pos = self.mapToGlobal(self.rect().center())
            Flyout.show("按钮被点击了！", self, pos)
    
@@ -112,7 +112,7 @@ FramelessWindow
 
 1. **平台限制** - 仅支持Windows平台，其他平台会回退到基础功能
 2. **Windows版本** - Mica效果需要Windows 11 22000或更高版本
-3. **依赖库** - 需要安装 PySide6-Frameless-Window-Liber（Windows 自动安装 pywin32）
+3. **依赖库** - 需要安装 PySide6-Frameless-Kit（Windows 自动安装 pywin32）
 4. **性能考虑** - Mica效果可能对性能有一定影响
 5. **主题适配** - 窗口效果会自动适配系统主题
 

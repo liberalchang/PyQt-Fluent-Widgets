@@ -4,9 +4,9 @@ import sys
 from PySide6.QtCore import Qt, QSize, QPoint
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QVBoxLayout
 
-from qfluentwidgets import (InfoBadge, IconInfoBadge, setTheme, Theme, DotInfoBadge, ToolButton,
+from fluentkit import (InfoBadge, IconInfoBadge, setTheme, Theme, DotInfoBadge, ToolButton,
                             InfoBadgePosition, InfoBadgeManager)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 
 @InfoBadgeManager.register('Custom')

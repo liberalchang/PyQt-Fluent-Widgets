@@ -32,7 +32,7 @@ StateCloseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.state_tool_tip import StateToolTip
+   from fluentkit.components.widgets.state_tool_tip import StateToolTip
    
    # 创建状态提示
    tip = StateToolTip("成功", "操作已完成", parent=self)

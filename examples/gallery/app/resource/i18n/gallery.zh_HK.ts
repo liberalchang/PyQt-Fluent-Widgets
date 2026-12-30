@@ -265,7 +265,7 @@
     </message>
     <message>
         <location filename="../../view/basic_input_interface.py" line="186"/>
-        <source>QFluentWidgets official website</source>
+        <source>PySide6-Fluent-Kit official website</source>
         <translation></translation>
     </message>
 </context>
@@ -1225,8 +1225,8 @@ In that case, I would accept it no matter which side the ball falls on.</source>
     </message>
     <message>
         <location filename="../../view/setting_interface.py" line="119"/>
-        <source>Discover new features and learn useful tips about PyQt-Fluent-Widgets</source>
-        <translation>髮現新功能並了解有關 PyQt-Fluent-Widgets 的使用技巧</translation>
+        <source>Discover new features and learn useful tips about PySide6-Fluent-Kit</source>
+        <translation>髮現新功能並了解有關 PySide6-Fluent-Kit 的使用技巧</translation>
     </message>
     <message>
         <location filename="../../view/setting_interface.py" line="128"/>
@@ -1235,8 +1235,8 @@ In that case, I would accept it no matter which side the ball falls on.</source>
     </message>
     <message>
         <location filename="../../view/setting_interface.py" line="128"/>
-        <source>Help us improve PyQt-Fluent-Widgets by providing feedback</source>
-        <translation>通過提供反饋幫助我們改進 PyQt-Fluent-Widgets</translation>
+        <source>Help us improve PySide6-Fluent-Kit by providing feedback</source>
+        <translation>通過提供反饋幫助我們改進 PySide6-Fluent-Kit</translation>
     </message>
     <message>
         <location filename="../../view/setting_interface.py" line="135"/>

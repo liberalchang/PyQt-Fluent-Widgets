@@ -20,7 +20,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.m17_devtools import run_docs_check
 
-VERSION_FILE = REPO_ROOT / "qfluentwidgets" / "_version.py"
+VERSION_FILE = REPO_ROOT / "fluentkit" / "_version.py"
 MANIFEST_PATH = REPO_ROOT / "tests" / "fixtures" / "m12_public_api_manifest.json"
 COMPAT_DOC = REPO_ROOT / "docs" / "设计文档" / "M17长期支持与兼容矩阵.md"
 UPGRADE_DOC = REPO_ROOT / "docs" / "设计文档" / "升级指南.md"
@@ -81,9 +81,9 @@ class TestM23DocsConsistency(unittest.TestCase):
                 f"{doc.name} does not mention static version {self.version}",
             )
             self.assertIn(
-                "PySide6-Frameless-Window-Liber",
+                "PySide6-Frameless-Kit",
                 text,
-                f"{doc.name} does not mention PySide6-Frameless-Window-Liber",
+                f"{doc.name} does not mention PySide6-Frameless-Kit",
             )
 
     def test_03_compat_matrix_matches_manifest_and_untested_boundaries(self) -> None:

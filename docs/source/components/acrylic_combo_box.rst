@@ -23,8 +23,8 @@ AcrylicComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicComboBox
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.material.acrylic_combo_box import AcrylicComboBox
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建亚克力组合框
@@ -46,8 +46,8 @@ AcrylicEditableComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicEditableComboBox
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.material.acrylic_combo_box import AcrylicEditableComboBox
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建可编辑亚克力组合框
@@ -66,9 +66,9 @@ AcrylicComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicComboBoxSettingCard
-   from qfluentwidgets.common.config import OptionsConfigItem, qconfig
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.material.acrylic_combo_box import AcrylicComboBoxSettingCard
+   from fluentkit.common.config import OptionsConfigItem, qconfig
+   from fluentkit import FluentIcon as FIF
    
    # 创建配置项
    config_item = OptionsConfigItem("theme", "Light", options=["Light", "Dark", "Auto"])
@@ -91,8 +91,8 @@ AcrylicComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicComboBox
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_combo_box import AcrylicComboBox
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicAcrylicComboBoxWidget(CardWidget):
@@ -141,8 +141,8 @@ AcrylicComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicEditableComboBox
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.material.acrylic_combo_box import AcrylicEditableComboBox
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    
    class EditableAcrylicComboBoxWidget(CardWidget):
@@ -210,10 +210,10 @@ AcrylicComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicComboBoxSettingCard
-   from qfluentwidgets.common.config import OptionsConfigItem, qconfig, ConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.components.material.acrylic_combo_box import AcrylicComboBoxSettingCard
+   from fluentkit.common.config import OptionsConfigItem, qconfig, ConfigItem
+   from fluentkit import CardWidget, Label, PushButton
+   from fluentkit.common.icon import FluentIcon as FIF
    from PySide6.QtWidgets import QVBoxLayout
    
    class SettingCardComboBoxWidget(CardWidget):
@@ -340,8 +340,8 @@ AcrylicComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_combo_box import AcrylicComboBox, AcrylicEditableComboBox
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.material.acrylic_combo_box import AcrylicComboBox, AcrylicEditableComboBox
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    
    class DynamicComboBoxWidget(CardWidget):

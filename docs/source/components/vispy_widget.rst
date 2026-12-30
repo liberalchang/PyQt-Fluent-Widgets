@@ -24,7 +24,7 @@ VispyWidget2D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_widget import VispyWidget2D
+   from fluentkit.components.vispy.vispy_widget import VispyWidget2D
    import numpy as np
    
    # 创建2D图形控件
@@ -83,7 +83,7 @@ VispyWidget3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_widget import VispyWidget3D
+   from fluentkit.components.vispy.vispy_widget import VispyWidget3D
    import numpy as np
    
    # 创建3D图形控件
@@ -150,8 +150,8 @@ VispyWidget3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_widget import VispyWidget2D
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_widget import VispyWidget2D
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -327,8 +327,8 @@ VispyWidget3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_widget import VispyWidget3D
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_widget import VispyWidget3D
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -500,8 +500,8 @@ VispyWidget3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_widget import VispyWidget2D, VispyWidget3D
-   from qfluentwidgets import CardWidget, Label, PushButton, TabWidget
+   from fluentkit.components.vispy.vispy_widget import VispyWidget2D, VispyWidget3D
+   from fluentkit import CardWidget, Label, PushButton, TabWidget
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np

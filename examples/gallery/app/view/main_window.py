@@ -4,9 +4,9 @@ from PySide6.QtCore import Qt, Signal, QEasingCurve, QUrl, QSize, QTimer
 from PySide6.QtGui import QIcon, QDesktopServices, QColor
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QFrame, QWidget
 
-from qfluentwidgets import (NavigationAvatarWidget, NavigationItemPosition, MessageBox, FluentWindow,
+from fluentkit import (NavigationAvatarWidget, NavigationItemPosition, MessageBox, FluentWindow,
                             SplashScreen, SystemThemeListener, isDarkTheme)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 from .gallery_interface import GalleryInterface
 from .home_interface import HomeInterface
@@ -109,7 +109,7 @@ class MainWindow(FluentWindow):
         self.resize(960, 780)
         self.setMinimumWidth(760)
         self.setWindowIcon(QIcon(':/gallery/images/logo.png'))
-        self.setWindowTitle('PyQt-Fluent-Widgets')
+        self.setWindowTitle('PySide6-Fluent-Kit')
 
         self.setMicaEffectEnabled(cfg.get(cfg.micaEnabled))
 

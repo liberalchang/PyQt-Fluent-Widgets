@@ -13,7 +13,7 @@ Multimedia 模块提供媒体播放和处理功能，支持音频和视频的播
 使用方法：
 .. code-block:: python
 
-   from qfluentwidgets import MediaPlayer, MediaPlayBar, VideoWidget
+   from fluentkit import MediaPlayer, MediaPlayBar, VideoWidget
    
    # 创建媒体播放器
    player = MediaPlayer()
@@ -30,7 +30,7 @@ Multimedia 模块提供媒体播放和处理功能，支持音频和视频的播
    player.setSource('path/to/media.mp4')
    player.play()
 
-.. automodule:: qfluentwidgets.multimedia
+.. automodule:: fluentkit.multimedia
    :members:
    :undoc-members:
    :show-inheritance:
@@ -48,7 +48,7 @@ MediaPlayer
 
 基于 Qt MediaPlayer，提供稳定的媒体播放功能。
 
-.. automodule:: qfluentwidgets.multimedia.media_player
+.. automodule:: fluentkit.multimedia.media_player
    :members:
    :undoc-members:
    :show-inheritance:
@@ -66,7 +66,7 @@ MediaPlayBar
 
 采用 Fluent Design 风格的控制界面。
 
-.. automodule:: qfluentwidgets.multimedia.media_play_bar
+.. automodule:: fluentkit.multimedia.media_play_bar
    :members:
    :undoc-members:
    :show-inheritance:
@@ -84,7 +84,7 @@ VideoWidget
 
 支持各种视频格式和分辨率。
 
-.. automodule:: qfluentwidgets.multimedia.video_widget
+.. automodule:: fluentkit.multimedia.video_widget
    :members:
    :undoc-members:
    :show-inheritance:

@@ -23,8 +23,8 @@ FastCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastCalendarView
-   from qfluentwidgets import CardWidget, PushButton
+   from fluentkit.components.date_time.fast_calendar_view import FastCalendarView
+   from fluentkit import CardWidget, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -53,8 +53,8 @@ FastYearCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastYearCalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.fast_calendar_view import FastYearCalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -75,8 +75,8 @@ FastMonthCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastMonthCalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.fast_calendar_view import FastMonthCalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -97,8 +97,8 @@ FastDayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastDayCalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.fast_calendar_view import FastDayCalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -120,8 +120,8 @@ FastDayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastCalendarView
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.fast_calendar_view import FastCalendarView
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -194,8 +194,8 @@ FastDayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastCalendarView
-   from qfluentwidgets import PushButton, Flyout, FlyoutAnimationType
+   from fluentkit.components.date_time.fast_calendar_view import FastCalendarView
+   from fluentkit import PushButton, Flyout, FlyoutAnimationType
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate, QPoint
    
@@ -268,10 +268,10 @@ FastDayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import (
+   from fluentkit.components.date_time.fast_calendar_view import (
        FastCalendarView, FastYearCalendarView, FastMonthCalendarView, FastDayCalendarView
    )
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -343,7 +343,7 @@ FastDayCalendarView
            calendar.resetted.connect(self.on_reset)
            
            # 创建弹出层
-           from qfluentwidgets import Flyout, FlyoutAnimationType
+           from fluentkit import Flyout, FlyoutAnimationType
            flyout = Flyout.make(
                calendar,
                self,
@@ -387,8 +387,8 @@ FastDayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastCalendarView, FastScrollItemDelegate
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.fast_calendar_view import FastCalendarView, FastScrollItemDelegate
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate, Qt
    from PySide6.QtGui import QColor, QPainter
@@ -514,8 +514,8 @@ FastDayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.fast_calendar_view import FastCalendarView
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.fast_calendar_view import FastCalendarView
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate, QTimer
    from PySide6.QtGui import QPixmap

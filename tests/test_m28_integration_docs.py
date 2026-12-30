@@ -97,9 +97,9 @@ class TestM28LazyExports(unittest.TestCase):
     def test_package_workflow_guard_import_remains_lightweight(self) -> None:
         data = _run_python(
             "import json, sys; "
-            "from qfluentwidgets.components.data_workspace import "
+            "from fluentkit.components.data_workspace import "
             "RequestToken, RequestEpochGuard, SubmissionLock, AsyncPagedWindowCache; "
-            "qfw = sorted(m for m in sys.modules if m.startswith('qfluentwidgets')); "
+            "qfw = sorted(m for m in sys.modules if m.startswith('fluentkit')); "
             "print(json.dumps({"
             "'qfw_count': len(qfw), "
             "'qt_widgets': 'PySide6.QtWidgets' in sys.modules, "
@@ -118,7 +118,7 @@ class TestM28LazyExports(unittest.TestCase):
         script = "\n".join(
             [
                 "import importlib, json",
-                "import qfluentwidgets.components.data_workspace as dw",
+                "import fluentkit.components.data_workspace as dw",
                 f"m28_names = {list(M28_DATA_WORKSPACE_SYMBOLS)!r}",
                 "mismatches = []",
                 "for name, (mod_path, attr_name) in dw._LAZY_EXPORTS.items():",
@@ -179,7 +179,7 @@ class TestM28GalleryIntegration(unittest.TestCase):
             "from examples.liber_gallery import _custom_m14_m16_targets as targets; "
             "eager = [m for m in sys.modules if m.startswith(("
             "'examples.app_workflows',"
-            "'qfluentwidgets.components.data_workspace'"
+            "'fluentkit.components.data_workspace'"
             "))]; "
             "print(json.dumps({'eager': eager, 'has_helpers': "
             "hasattr(targets, 'build_m28_remote_selector_launcher') and "

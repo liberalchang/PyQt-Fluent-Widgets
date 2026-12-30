@@ -67,7 +67,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../.
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QGroupBox, QCheckBox
-from qfluentwidgets import (FluentWindow, NavigationItemPosition, FluentIcon as FIF, AntDesignIcon as AIF,
+from fluentkit import (FluentWindow, NavigationItemPosition, FluentIcon as FIF, AntDesignIcon as AIF,
                              PrimaryPushButton, PushButton, ToggleButton, Theme, setTheme, isDarkTheme)
 
 
@@ -79,7 +79,7 @@ class Scene2DInterface(QWidget):
         
         # 导入 VispyWidget2D（延迟导入，避免在未安装时报错）
         try:
-            from qfluentwidgets import VispyWidget2D
+            from fluentkit import VispyWidget2D
             self.has_vispy = True
         except ImportError:
             self.has_vispy = False
@@ -111,7 +111,7 @@ class Scene2DInterface(QWidget):
         """Vispy 不可用时的降级界面"""
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        label = QLabel("Vispy 未安装\n请运行: pip install 'PySide6-Fluent-Widgets[full]'")
+        label = QLabel("Vispy 未安装\n请运行: pip install 'PySide6-Fluent-Kit[full]'")
         label.setAlignment(Qt.AlignCenter)
         label.setStyleSheet("font-size: 16px; color: #666;")
         layout.addWidget(label)
@@ -360,7 +360,7 @@ class Scene3DInterface(QWidget):
         
         # 导入 VispyWidget3D
         try:
-            from qfluentwidgets import VispyWidget3D
+            from fluentkit import VispyWidget3D
             self.has_vispy = True
         except ImportError:
             self.has_vispy = False
@@ -392,7 +392,7 @@ class Scene3DInterface(QWidget):
         """Vispy 不可用时的降级界面"""
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        label = QLabel("Vispy 未安装\n请运行: pip install 'PySide6-Fluent-Widgets[full]'")
+        label = QLabel("Vispy 未安装\n请运行: pip install 'PySide6-Fluent-Kit[full]'")
         label.setAlignment(Qt.AlignCenter)
         label.setStyleSheet("font-size: 16px; color: #666;")
         layout.addWidget(label)

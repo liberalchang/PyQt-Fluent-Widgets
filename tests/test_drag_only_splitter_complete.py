@@ -12,7 +12,7 @@ sys.path.insert(0, str(project_root))
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QTextEdit, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     FluentSplitter, DragOnlySplitter, setTheme, Theme, 
     PushButton, BodyLabel, FluentWindow, FluentIcon
 )

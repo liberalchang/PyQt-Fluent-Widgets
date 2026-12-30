@@ -23,7 +23,7 @@ Router
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import Router, qrouter
+   from fluentkit.common.router import Router, qrouter
    from PySide6.QtWidgets import QStackedWidget, QWidget, QVBoxLayout, QPushButton
    from PySide6.QtCore import QObject
    
@@ -50,7 +50,7 @@ RouteItem
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import RouteItem
+   from fluentkit.common.router import RouteItem
    
    # 创建路由项
    route_item = RouteItem(stacked_widget, "page_key")
@@ -65,7 +65,7 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import StackedHistory
+   from fluentkit.common.router import StackedHistory
    
    # 创建历史记录
    history = StackedHistory(stacked_widget)
@@ -93,8 +93,8 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import qrouter
-   from qfluentwidgets import NavigationInterface, NavigationItemPosition
+   from fluentkit.common.router import qrouter
+   from fluentkit import NavigationInterface, NavigationItemPosition
    from PySide6.QtWidgets import QStackedWidget, QWidget, QVBoxLayout, QLabel, QPushButton
    
    class MainWindow(QWidget):
@@ -161,8 +161,8 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationInterface, NavigationItemPosition, FluentIcon
-   from qfluentwidgets.common.router import qrouter
+   from fluentkit import NavigationInterface, NavigationItemPosition, FluentIcon
+   from fluentkit.common.router import qrouter
    
    class NavigationWindow(QWidget):
        def __init__(self):
@@ -234,7 +234,7 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import qrouter
+   from fluentkit.common.router import qrouter
    from PySide6.QtWidgets import QStackedWidget, QWidget, QVBoxLayout, QPushButton, QLabel
    
    class MultiLevelNavigation(QWidget):
@@ -318,7 +318,7 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import qrouter
+   from fluentkit.common.router import qrouter
    from PySide6.QtCore import QObject, Signal
    
    class RouteManager(QObject):
@@ -368,7 +368,7 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import Router, StackedHistory
+   from fluentkit.common.router import Router, StackedHistory
    from PySide6.QtWidgets import QStackedWidget
    
    class CustomRouter(Router):
@@ -415,7 +415,7 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import qrouter
+   from fluentkit.common.router import qrouter
    from PySide6.QtWidgets import QMessageBox
    
    class RouteGuard:
@@ -450,7 +450,7 @@ StackedHistory
 
 .. code-block:: python
 
-   from qfluentwidgets.common.router import qrouter
+   from fluentkit.common.router import qrouter
    from PySide6.QtWidgets import QStackedWidget, QPropertyAnimation
    from PySide6.QtCore import QEasingCurve, QRect
    

@@ -1,7 +1,7 @@
 ## Theme
 
 ### Theme mode
-You can use the `setTheme()` method to switch the light/dark theme of PyQt-Fluent-Widgets. The parameter of `setTheme()` accepts the following three values:
+You can use the `setTheme()` method to switch the light/dark theme of PySide6-Fluent-Kit. The parameter of `setTheme()` accepts the following three values:
 * `Theme.LIGHT`: Light theme
 * `Theme.DARK`: Dark theme
 * `Theme.AUTO`: Follow system theme. If the system theme cannot be detected, the light theme will be used.
@@ -12,7 +12,7 @@ If you want to automatically switch the interface style when the theme changes, 
 
 ```python
 from enum import Enum
-from qfluentwidgets import StyleSheetBase, Theme, isDarkTheme, qconfig
+from fluentkit import StyleSheetBase, Theme, isDarkTheme, qconfig
 
 
 class StyleSheet(StyleSheetBase, Enum):
@@ -36,7 +36,7 @@ class MainWindow(QWidget):
 
 
 ### Theme color
-You can use `setThemeColor()` method to change the theme color of PyQt-Fluent-Widgets. This method accepts the following three types of parameters:
+You can use `setThemeColor()` method to change the theme color of PySide6-Fluent-Kit. This method accepts the following three types of parameters:
 * `QColor`
 * `Qt.GlobalColor`
 * `str`: Hex color strings or color names, such as `#0065d5` or `red`.

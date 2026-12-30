@@ -24,7 +24,7 @@ BezierCurveEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import BezierCurveEntry
+   from fluentkit.components.vispy.drawing import BezierCurveEntry
    import numpy as np
    
    # 创建贝塞尔曲线
@@ -54,7 +54,7 @@ ArcEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import ArcEntry
+   from fluentkit.components.vispy.drawing import ArcEntry
    
    # 创建圆弧
    arc = ArcEntry(
@@ -79,7 +79,7 @@ StyledPolygonEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import StyledPolygonEntry
+   from fluentkit.components.vispy.drawing import StyledPolygonEntry
    import numpy as np
    
    # 创建多边形
@@ -105,7 +105,7 @@ StyledRectangleEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import StyledRectangleEntry
+   from fluentkit.components.vispy.drawing import StyledRectangleEntry
    
    # 创建矩形
    rect = StyledRectangleEntry(
@@ -130,7 +130,7 @@ StyledEllipseEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import StyledEllipseEntry
+   from fluentkit.components.vispy.drawing import StyledEllipseEntry
    
    # 创建圆形
    circle = StyledEllipseEntry(
@@ -166,10 +166,10 @@ StyledEllipseEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import (
+   from fluentkit.components.vispy.drawing import (
        BezierCurveEntry, ArcEntry, StyledPolygonEntry, StyledRectangleEntry, StyledEllipseEntry
    )
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -268,8 +268,8 @@ StyledEllipseEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import StyledRectangleEntry, StyledEllipseEntry
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import StyledRectangleEntry, StyledEllipseEntry
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np

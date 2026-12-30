@@ -3,10 +3,10 @@ from PySide6.QtCore import QPoint, Qt, QStandardPaths
 from PySide6.QtGui import QColor
 from PySide6.QtGui import QAction, QActionGroup
 from  PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QFileDialog
-from qfluentwidgets import (RoundMenu, PushButton, Action, CommandBar, Action, TransparentDropDownPushButton,
+from fluentkit import (RoundMenu, PushButton, Action, CommandBar, Action, TransparentDropDownPushButton,
                             setFont, CommandBarView, Flyout, ImageLabel, FlyoutAnimationType, CheckableMenu,
                             MenuIndicatorType, AvatarWidget, isDarkTheme, BodyLabel, CaptionLabel, HyperlinkButton)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 from .gallery_interface import GalleryInterface
 from ..common.translator import Translator
@@ -19,7 +19,7 @@ class MenuInterface(GalleryInterface):
         t = Translator()
         super().__init__(
             title=t.menus,
-            subtitle='qfluentwidgets.components.widgets',
+            subtitle='fluentkit.components.widgets',
             parent=parent
         )
         self.setObjectName('menuInterface')
@@ -52,7 +52,7 @@ class MenuInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Rounded corners menu'),
             self.button1,
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/menu/menu/demo.py'
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/menu/menu/demo.py'
         )
 
         # custom widget menu
@@ -63,7 +63,7 @@ class MenuInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Rounded corners menu with custom widget'),
             self.button3,
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/menu/widget_menu/demo.py'
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/menu/widget_menu/demo.py'
         )
 
 
@@ -75,14 +75,14 @@ class MenuInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Checkable menu'),
             self.button2,
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/menu/menu/demo.py'
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/menu/menu/demo.py'
         )
 
         # command bar
         self.addExampleCard(
             self.tr('Command bar'),
             self.createCommandBar(),
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/menu/menu/command_bar.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/menu/menu/command_bar.py',
             stretch=1
         )
 
@@ -104,7 +104,7 @@ class MenuInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Command bar flyout'),
             widget,
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/menu/command_bar/demo.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/menu/command_bar/demo.py',
             stretch=1
         )
 
@@ -246,7 +246,7 @@ class ProfileCard(QWidget):
         self.nameLabel = BodyLabel(name, self)
         self.emailLabel = CaptionLabel(email, self)
         self.logoutButton = HyperlinkButton(
-            'https://qfluentwidgets.com', '注销', self)
+            'https://liberalchang.github.io/PySide6-Fluent-Kit/', '注销', self)
 
         color = QColor(206, 206, 206) if isDarkTheme() else QColor(96, 96, 96)
         self.emailLabel.setStyleSheet('QLabel{color: '+color.name()+'}')

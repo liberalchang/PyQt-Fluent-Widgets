@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>列表、树与表格 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>列表、树与表格 | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 列表、树与表格, 数据视图与滚动, ListWidget / ListView / TreeWidget / TreeView, TableWidget / TableView, SortableTableWidget / SortableTableView, RoundListWidget, RoundListView, TransparentRoundListWidget, TransparentRoundListView, CategoryCardListWidget, CategoryCardListView, RoundTableWidget, RoundTableView, LineTableWidget, LineTableView, GridTableWidget">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 列表、树与表格, 数据视图与滚动, ListWidget / ListView / TreeWidget / TreeView, TableWidget / TableView, SortableTableWidget / SortableTableView, RoundListWidget, RoundListView, TransparentRoundListWidget, TransparentRoundListView, CategoryCardListWidget, CategoryCardListView, RoundTableWidget, RoundTableView, LineTableWidget, LineTableView, GridTableWidget">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/data-views.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="列表、树与表格 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="列表、树与表格 | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/data-views.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="列表、树与表格 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="列表、树与表格 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"列表、树与表格 | PySide6-Fluent-Widgets-Liber 文档","description":"统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/data-views.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"列表、树与表格 | PySide6-Fluent-Kit 文档","description":"统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/data-views">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/data-views">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/data-views">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,7 +127,7 @@
       <p class="seo-muted">数据视图与滚动</p>
       <h1>列表、树与表格</h1>
       <p>统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{list_view, tree_view, table_view, cycle_list_widget}</code></p>
+      <p class="seo-muted">模块：<code>fluentkit.components.widgets.{list_view, tree_view, table_view, cycle_list_widget}</code></p>
       <h2>控件与示例</h2>
       <section id="ListAndTree" class="seo-widget">
 <h3>ListWidget / ListView / TreeWidget / TreeView</h3>
@@ -136,9 +137,9 @@
 <figcaption>左：ListWidget / 中：TreeWidget / 右：TableWidget</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ListWidget, ListView, TreeWidget, TreeView, CycleListWidget</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QListWidgetItem
-from qfluentwidgets import ListWidget
+from fluentkit import ListWidget
 
 lw = ListWidget()
 lw.addItem(QListWidgetItem(&quot;PushButton&quot;))
@@ -152,9 +153,9 @@ lw.addItem(QListWidgetItem(&quot;ComboBox&quot;))</code></pre>
 <figcaption>共用数据视图图：右侧为标准 TableWidget</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TableWidget, TableView</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TableWidget, TableView</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QTableWidgetItem
-from qfluentwidgets import TableWidget
+from fluentkit import TableWidget
 
 tbl = TableWidget()
 tbl.setColumnCount(2)
@@ -171,9 +172,9 @@ tbl.setItem(0, 1, QTableWidgetItem(&quot;26&quot;))</code></pre>
 <figcaption>SortableTableWidget 三态表头排序与文件大小/日期适配</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import SortableTableWidget, SortableTableView, SortableHeaderView, make_table_sortable, get_file_sort_key</code></td></tr><tr><th>常用方法</th><td><code>setSortKeyFunction(fn)</code>、<code>getSortColumn()</code>、<code>getSortOrder()</code>、<code>saveOriginalData()</code></td></tr><tr><th>常用信号</th><td><code>SortableHeaderView.sortRequested(int, object)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SortableTableWidget, SortableTableView, SortableHeaderView, make_table_sortable, get_file_sort_key</code></td></tr><tr><th>常用方法</th><td><code>setSortKeyFunction(fn)</code>、<code>getSortColumn()</code>、<code>getSortOrder()</code>、<code>saveOriginalData()</code></td></tr><tr><th>常用信号</th><td><code>SortableHeaderView.sortRequested(int, object)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QTableWidgetItem
-from qfluentwidgets import SortableTableWidget
+from fluentkit import SortableTableWidget
 
 table = SortableTableWidget()
 table.setColumnCount(3)
@@ -189,110 +190,110 @@ table.saveOriginalData()</code></pre>
 </section>
       <section id="RoundListWidget" class="seo-widget">
 <h3>RoundListWidget</h3>
-<p>圆角列表组件。可通过 <code>from qfluentwidgets import RoundListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<p>圆角列表组件。可通过 <code>from fluentkit import RoundListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
 <figure><img src="../assets/ext/ext-data-views.png" alt="圆角 / 分类卡片列表与表格总览（12 个真实 Qt 渲染）" loading="lazy">
 <figcaption>圆角 / 分类卡片列表与表格总览（12 个真实 Qt 渲染）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundListWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RoundListWidget
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundListWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundListWidget
 
 widget = RoundListWidget()</code></pre>
 </section>
       <section id="RoundListView" class="seo-widget">
 <h3>RoundListView</h3>
-<p>圆角列表视图。可通过 <code>from qfluentwidgets import RoundListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundListView</code></td></tr><tr><th>构造签名</th><td><code>RoundListView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RoundListView
+<p>圆角列表视图。可通过 <code>from fluentkit import RoundListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundListView</code></td></tr><tr><th>构造签名</th><td><code>RoundListView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundListView
 
 widget = RoundListView()</code></pre>
 </section>
       <section id="TransparentRoundListWidget" class="seo-widget">
 <h3>TransparentRoundListWidget</h3>
-<p>透明描边圆角列表组件。可通过 <code>from qfluentwidgets import TransparentRoundListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentRoundListWidget</code></td></tr><tr><th>构造签名</th><td><code>TransparentRoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>addItem</code>, <code>setCurrentRow</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import TransparentRoundListWidget
+<p>透明描边圆角列表组件。可通过 <code>from fluentkit import TransparentRoundListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TransparentRoundListWidget</code></td></tr><tr><th>构造签名</th><td><code>TransparentRoundListWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>addItem</code>, <code>setCurrentRow</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TransparentRoundListWidget
 
 widget = TransparentRoundListWidget()</code></pre>
 </section>
       <section id="TransparentRoundListView" class="seo-widget">
 <h3>TransparentRoundListView</h3>
-<p>透明描边圆角列表视图。可通过 <code>from qfluentwidgets import TransparentRoundListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import TransparentRoundListView</code></td></tr><tr><th>构造签名</th><td><code>TransparentRoundListView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import TransparentRoundListView
+<p>透明描边圆角列表视图。可通过 <code>from fluentkit import TransparentRoundListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TransparentRoundListView</code></td></tr><tr><th>构造签名</th><td><code>TransparentRoundListView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TransparentRoundListView
 
 widget = TransparentRoundListView()</code></pre>
 </section>
       <section id="CategoryCardListWidget" class="seo-widget">
 <h3>CategoryCardListWidget</h3>
-<p>分类卡片列表组件。可通过 <code>from qfluentwidgets import CategoryCardListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CategoryCardListWidget</code></td></tr><tr><th>构造签名</th><td><code>CategoryCardListWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addCardItem</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import CategoryCardListWidget
+<p>分类卡片列表组件。可通过 <code>from fluentkit import CategoryCardListWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CategoryCardListWidget</code></td></tr><tr><th>构造签名</th><td><code>CategoryCardListWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addCardItem</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CategoryCardListWidget
 
 widget = CategoryCardListWidget()</code></pre>
 </section>
       <section id="CategoryCardListView" class="seo-widget">
 <h3>CategoryCardListView</h3>
-<p>分类卡片列表视图。可通过 <code>from qfluentwidgets import CategoryCardListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CategoryCardListView</code></td></tr><tr><th>构造签名</th><td><code>CategoryCardListView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import CategoryCardListView
+<p>分类卡片列表视图。可通过 <code>from fluentkit import CategoryCardListView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CategoryCardListView</code></td></tr><tr><th>构造签名</th><td><code>CategoryCardListView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CategoryCardListView
 
 widget = CategoryCardListView()</code></pre>
 </section>
       <section id="RoundTableWidget" class="seo-widget">
 <h3>RoundTableWidget</h3>
-<p>圆角表格组件。可通过 <code>from qfluentwidgets import RoundTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundTableWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTableWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RoundTableWidget
+<p>圆角表格组件。可通过 <code>from fluentkit import RoundTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTableWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTableWidget(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTableWidget
 
 widget = RoundTableWidget()</code></pre>
 </section>
       <section id="RoundTableView" class="seo-widget">
 <h3>RoundTableView</h3>
-<p>圆角表格视图。可通过 <code>from qfluentwidgets import RoundTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RoundTableView</code></td></tr><tr><th>构造签名</th><td><code>RoundTableView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RoundTableView
+<p>圆角表格视图。可通过 <code>from fluentkit import RoundTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTableView</code></td></tr><tr><th>构造签名</th><td><code>RoundTableView(parent=None, radius=10)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundTableView
 
 widget = RoundTableView()</code></pre>
 </section>
       <section id="LineTableWidget" class="seo-widget">
 <h3>LineTableWidget</h3>
-<p>下边框表格组件。可通过 <code>from qfluentwidgets import LineTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import LineTableWidget</code></td></tr><tr><th>构造签名</th><td><code>LineTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import LineTableWidget
+<p>下边框表格组件。可通过 <code>from fluentkit import LineTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LineTableWidget</code></td></tr><tr><th>构造签名</th><td><code>LineTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import LineTableWidget
 
 widget = LineTableWidget()</code></pre>
 </section>
       <section id="LineTableView" class="seo-widget">
 <h3>LineTableView</h3>
-<p>下边框表格视图。可通过 <code>from qfluentwidgets import LineTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import LineTableView</code></td></tr><tr><th>构造签名</th><td><code>LineTableView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import LineTableView
+<p>下边框表格视图。可通过 <code>from fluentkit import LineTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LineTableView</code></td></tr><tr><th>构造签名</th><td><code>LineTableView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import LineTableView
 
 widget = LineTableView()</code></pre>
 </section>
       <section id="GridTableWidget" class="seo-widget">
 <h3>GridTableWidget</h3>
-<p>网状表格组件。可通过 <code>from qfluentwidgets import GridTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import GridTableWidget</code></td></tr><tr><th>构造签名</th><td><code>GridTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import GridTableWidget
+<p>网状表格组件。可通过 <code>from fluentkit import GridTableWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import GridTableWidget</code></td></tr><tr><th>构造签名</th><td><code>GridTableWidget(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItem</code>, <code>setRowCount</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import GridTableWidget
 
 widget = GridTableWidget()</code></pre>
 </section>
       <section id="GridTableView" class="seo-widget">
 <h3>GridTableView</h3>
-<p>网状表格视图。可通过 <code>from qfluentwidgets import GridTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import GridTableView</code></td></tr><tr><th>构造签名</th><td><code>GridTableView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import GridTableView
+<p>网状表格视图。可通过 <code>from fluentkit import GridTableView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import GridTableView</code></td></tr><tr><th>构造签名</th><td><code>GridTableView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setModel</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>clicked</code>, <code>doubleClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import GridTableView
 
 widget = GridTableView()</code></pre>
 </section>
       <section id="ViewDelegates" class="seo-widget">
 <h3>ListItemDelegate / TableItemDelegate / TreeItemDelegate</h3>
 <p><code>ListView</code>/<code>ListWidget</code>、<code>TableView</code>/<code>TableWidget</code>、<code>TreeView</code>/<code>TreeWidget</code> 配套的 Fluent 绘制委托基类，支持主题化悬停、选中指示条与材质表面缓存。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ListItemDelegate, TableItemDelegate, TreeItemDelegate</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import ListView, ListItemDelegate
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ListItemDelegate, TableItemDelegate, TreeItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ListView, ListItemDelegate
 
 view = ListView()
 view.setItemDelegate(ListItemDelegate(view))</code></pre>

@@ -5,10 +5,10 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
 
-from qfluentwidgets import (FluentIcon, TransparentDropDownPushButton, RoundMenu, CommandBar, Action,
+from fluentkit import (FluentIcon, TransparentDropDownPushButton, RoundMenu, CommandBar, Action,
                             setTheme, Theme, setFont, CommandBarView, Flyout, FlyoutAnimationType,
                             ImageLabel, ToolButton, PushButton)
-from qframelesswindow_liber import FramelessWindow, StandardTitleBar
+from framelesskit import FramelessWindow, StandardTitleBar
 
 
 class Demo1(QWidget):
@@ -89,7 +89,7 @@ class Demo2(FramelessWindow):
         self.vBoxLayout.setContentsMargins(0, 80, 0, 0)
         self.setStyleSheet('Demo2{background: white}')
         self.setWindowTitle('Click Image 👇️🥵')
-        self.setWindowIcon(QIcon(":/qfluentwidgets/images/logo.png"))
+        self.setWindowIcon(QIcon(":/icon/images/logo.png"))
 
     def showCommandBar(self):
         view = CommandBarView(self)

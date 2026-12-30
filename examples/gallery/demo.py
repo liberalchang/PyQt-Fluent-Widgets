@@ -25,7 +25,7 @@ def _run_legacy(argv: List[str]) -> int:
 
     from PySide6.QtCore import Qt, QTranslator
     from PySide6.QtWidgets import QApplication
-    from qfluentwidgets import FluentTranslator
+    from fluentkit import FluentTranslator
 
     from app.common.config import cfg
     from app.view.main_window import MainWindow

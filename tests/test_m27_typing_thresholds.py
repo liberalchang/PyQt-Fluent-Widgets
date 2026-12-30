@@ -25,8 +25,8 @@ from PySide6.QtCore import QCoreApplication, QEvent, QUrl, Qt
 from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QApplication, QWidget
 
-import qfluentwidgets as q
-from qfluentwidgets.common.icon import FluentIcon
+import fluentkit as q
+from fluentkit.common.icon import FluentIcon
 from scripts import check_public_api
 
 MANIFEST_PATH = REPO_ROOT / "tests" / "fixtures" / "m12_public_api_manifest.json"
@@ -93,7 +93,7 @@ class TestM27TypingThresholds(unittest.TestCase):
             "import json, os, sys\n"
             "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-            "import qfluentwidgets\n"
+            "import fluentkit\n"
             "optional = ('numpy', 'vispy', 'open3d', 'PIL')\n"
             "print(json.dumps({m: (m in sys.modules) for m in optional}))\n"
         )
@@ -106,7 +106,7 @@ class TestM27TypingThresholds(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stdout + proc.stderr)
         loaded = json.loads(proc.stdout.strip().splitlines()[-1])
         for mod, is_loaded in loaded.items():
-            self.assertFalse(is_loaded, f"Optional dependency eagerly imported on import qfluentwidgets: {mod}")
+            self.assertFalse(is_loaded, f"Optional dependency eagerly imported on import fluentkit: {mod}")
 
     def test_03_touched_widgets_and_singledispatch_smoke(self):
         parent = QWidget()

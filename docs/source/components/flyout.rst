@@ -24,7 +24,7 @@ Flyout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import Flyout
+   from fluentkit.components.widgets.flyout import Flyout
    from PySide6.QtWidgets import QLabel, QPushButton
    from PySide6.QtCore import QPoint
    
@@ -60,7 +60,7 @@ FlyoutView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import FlyoutView
+   from fluentkit.components.widgets.flyout import FlyoutView
    from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton
    
    # 创建弹出视图
@@ -94,7 +94,7 @@ FlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import FlyoutViewBase
+   from fluentkit.components.widgets.flyout import FlyoutViewBase
    
    # 创建自定义弹出视图
    class CustomFlyoutView(FlyoutViewBase):
@@ -114,7 +114,7 @@ FlyoutAnimationType
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import FlyoutAnimationType
+   from fluentkit.components.widgets.flyout import FlyoutAnimationType
    
    # 动画类型
    FlyoutAnimationType.PULL_UP      # 上拉动画
@@ -139,8 +139,8 @@ IconWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import IconWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.flyout import IconWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建图标控件
    icon_widget = IconWidget(FIF.INFORMATION, parent=parent)
@@ -161,7 +161,7 @@ FlyoutAnimationManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import FlyoutAnimationManager
+   from fluentkit.components.widgets.flyout import FlyoutAnimationManager
    
    # 动画管理器通常由系统自动管理
    # 可以通过注册方式扩展自定义动画
@@ -189,8 +189,8 @@ FlyoutAnimationManager
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QVBoxLayout
    from PySide6.QtCore import QPoint
-   from qfluentwidgets.components.widgets.flyout import Flyout, FlyoutAnimationType
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.flyout import Flyout, FlyoutAnimationType
+   from fluentkit import FluentIcon as FIF
    
    class FlyoutDemo(QWidget):
        def __init__(self):
@@ -258,8 +258,8 @@ FlyoutAnimationManager
 .. code-block:: python
 
    from PySide6.QtWidgets import QFormLayout, QLineEdit, QPushButton
-   from qfluentwidgets.components.widgets.line_edit import LineEdit
-   from qfluentwidgets.components.widgets.button import PrimaryPushButton
+   from fluentkit.components.widgets.line_edit import LineEdit
+   from fluentkit.components.widgets.button import PrimaryPushButton
    
    class ComplexFlyoutDemo(QWidget):
        def __init__(self):
@@ -472,7 +472,7 @@ FlyoutAnimationManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.flyout import FlyoutAnimationManager, FlyoutAnimationType
+   from fluentkit.components.widgets.flyout import FlyoutAnimationManager, FlyoutAnimationType
    
    # 创建自定义动画类型
    class CustomAnimationType:

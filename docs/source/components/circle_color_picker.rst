@@ -23,8 +23,8 @@ CircleColorPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.circle_color_picker import CircleColorPicker
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.dialog_box.circle_color_picker import CircleColorPicker
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -65,7 +65,7 @@ CircleColorItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.circle_color_picker import CircleColorItem
+   from fluentkit.components.dialog_box.circle_color_picker import CircleColorItem
    from PySide6.QtGui import QColor
    from PySide6.QtWidgets import QVBoxLayout
    
@@ -83,8 +83,8 @@ CircleColorItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.circle_color_picker import CircleColorPicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.circle_color_picker import CircleColorPicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -158,7 +158,7 @@ CircleColorItem
        def on_add_color(self):
            """添加颜色点击处理"""
            # 这里可以打开颜色选择对话框
-           from qfluentwidgets.components.dialog_box.color_dialog import ColorDialog
+           from fluentkit.components.dialog_box.color_dialog import ColorDialog
            
            color_dialog = ColorDialog(self)
            if color_dialog.exec():
@@ -195,8 +195,8 @@ CircleColorItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.circle_color_picker import CircleColorPicker
-   from qfluentwidgets import CardWidget, Label, PushButton, LineEdit
+   from fluentkit.components.dialog_box.circle_color_picker import CircleColorPicker
+   from fluentkit import CardWidget, Label, PushButton, LineEdit
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -319,8 +319,8 @@ CircleColorItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.circle_color_picker import CircleColorItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.dialog_box.circle_color_picker import CircleColorItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor, QPainter, QPen
    from PySide6.QtCore import Qt
@@ -409,8 +409,8 @@ CircleColorItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.circle_color_picker import CircleColorPicker
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit.components.dialog_box.circle_color_picker import CircleColorPicker
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    

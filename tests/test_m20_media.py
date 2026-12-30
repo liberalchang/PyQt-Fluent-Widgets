@@ -24,8 +24,8 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QSizePolicy, QWidget
 from shiboken6 import isValid
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     SemanticColor,
@@ -33,20 +33,20 @@ from qfluentwidgets.common.design_tokens import (
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.theme_a11y import audit_widget_accessibility, contrast_ratio
-from qfluentwidgets.components.widgets._m3_utils import blendColors
-from qfluentwidgets.components.widgets.media_calendar_pickers import (
+from fluentkit.common.theme_a11y import audit_widget_accessibility, contrast_ratio
+from fluentkit.components.widgets._m3_utils import blendColors
+from fluentkit.components.widgets.media_calendar_pickers import (
     CalendarTimePicker,
     ProCalendarPicker,
     RangeCalendarPicker,
 )
-from qfluentwidgets.components.widgets.media_drop_widgets import (
+from fluentkit.components.widgets.media_drop_widgets import (
     DropMultiFilesWidget,
     DropMultiFoldersWidget,
     DropSingleFileWidget,
     DropSingleFolderWidget,
 )
-from qfluentwidgets.components.widgets.media_waterfall_layout import WaterfallLayout
+from fluentkit.components.widgets.media_waterfall_layout import WaterfallLayout
 
 
 def _get_app():

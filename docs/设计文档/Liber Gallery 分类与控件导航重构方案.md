@@ -44,7 +44,7 @@
 │  外观与媒体      图表        │ └──────────────────────────────────────────────┘ │
 │  绘图与三维      AI 对话     │                                                  │
 ├──────────────────────────────┤ ┌─ 示例代码 ─── API 与说明 ────────────────────┐ │
-│ 输入 · 控件列表              │ │ from qfluentwidgets import NumberBox         │ │
+│ 输入 · 控件列表              │ │ from fluentkit import NumberBox         │ │
 │   LabelLineEdit       [增强] │ │                                              │ │
 │   LineEdit            [官方] │ │ box = NumberBox()                            │ │
 │ ▌ NumberBox           [二开] │ │ box.setRange(0, 100)                         │ │
@@ -161,7 +161,7 @@
 
 ### 5.1 分离演示数据、导航入口与页面状态
 
-建议在 `examples/liber_gallery/` 内扩展，不改动 `qfluentwidgets` 核心控件。
+建议在 `examples/liber_gallery/` 内扩展，不改动 `fluentkit` 核心控件。
 
 | 文件或职责 | 建议改动 |
 |---|---|

@@ -42,7 +42,7 @@ ListBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.list_view import ListWidget
+   from fluentkit.components.widgets.list_view import ListWidget
    
    # 创建列表控件
    list_widget = ListWidget()

@@ -38,9 +38,9 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
     # ---------- Blocker 3.1: large point / marker / thick line picking ----------
 
     def test_blocker3_large_point_marker_and_thick_line_pick(self):
-        from qfluentwidgets.components.vispy.drawing.layer_manager import LayerManager, Primitive
-        from qfluentwidgets.components.vispy.drawing.selection_manager import SelectionManager
-        from qfluentwidgets.components.vispy.drawing.data_models import PointData, MarkersData, LineData, StyleData
+        from fluentkit.components.vispy.drawing.layer_manager import LayerManager, Primitive
+        from fluentkit.components.vispy.drawing.selection_manager import SelectionManager
+        from fluentkit.components.vispy.drawing.data_models import PointData, MarkersData, LineData, StyleData
 
         lm = LayerManager()
         cs = _MockCS(scale_factor=1.0)
@@ -62,10 +62,10 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
     # ---------- Blocker 2: REAL editor §7.3 end-to-end flow & all 5 conflicts ----------
 
     def test_blocker2_real_editor_section_7_3_end_to_end(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.engineering import format_length
-        from qfluentwidgets.components.vispy.drawing.map_extension import BasemapCalibration
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.engineering import format_length
+        from fluentkit.components.vispy.drawing.map_extension import BasemapCalibration
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -114,9 +114,9 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
             w.deleteLater()
 
     def test_blocker2_real_editor_conflicts_tab_cycle_and_calibration(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.map_extension import BasemapCalibration
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.map_extension import BasemapCalibration
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -175,7 +175,7 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
     # ---------- Blocker 3.2: Workbench property undo discipline ----------
 
     def test_blocker3_workbench_property_undo_noop_and_slider_single_step(self):
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         wb = DrawingViewWorkbench()
         try:
@@ -209,8 +209,8 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
     # ---------- Blocker 3.3: Space temp pan, clearAll signals, legacy incremental move ----------
 
     def test_blocker3_space_pan_clear_all_signals_and_legacy_incremental_move(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -237,7 +237,7 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
             removed = SignalRecorder().connect(w.primitiveRemoved)
             r1 = w.addRectangle((0.0, 0.0), (5.0, 5.0))
             hl = w.addLayer("Hidden", zorder=5)
-            from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, StyleData
+            from fluentkit.components.vispy.drawing.data_models import RectangleData, StyleData
             r2 = w.canvas.addPrimitive(RectangleData(pos=(10.0, 0.0), size=(5.0, 5.0), style=StyleData()), layer_id=hl.id)
             w.setLayerVisible(hl.id, False)
             w.clearAll()
@@ -265,8 +265,8 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
     # ---------- Blocker 4: object tree hidden locate, interaction log, exports ----------
 
     def test_blocker4_object_tree_log_and_subpackage_exports(self):
-        from qfluentwidgets.components.vispy import drawing as drw
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy import drawing as drw
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         for sym in ("DrawingDocument", "EditorSession", "ExtensionRegistry", "EngineeringSnapProvider", "MapSnapProvider", "BasemapCalibration", "rgba_float", "rgba_u8"):
             self.assertTrue(hasattr(drw, sym), sym)
@@ -287,8 +287,8 @@ class TestDrawingViewReworkRound1(unittest.TestCase):
     # ---------- Blocker 5: 3 host samples real edit round-trip ----------
 
     def test_blocker5_three_hosts_real_edit_roundtrip(self):
-        from qfluentwidgets import DrawingView, InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit import DrawingView, InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
         from tests.drawing_app import DrawingApp
 
         for host_name, factory in (

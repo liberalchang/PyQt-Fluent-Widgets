@@ -19,7 +19,7 @@ ResourceQml 模块提供QML资源管理功能。支持QML资源的加载和管�
 
 .. code-block:: python
 
-   from qfluentwidgets.hybrid.resource_qml import ResourceQml
+   from fluentkit.hybrid.resource_qml import ResourceQml
    
    # 加载QML资源
    resource = ResourceQml("resource.qml")

@@ -6,14 +6,14 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.resolve(__dirname, '..');
 const PAGES_DIR = path.join(SITE_DIR, 'pages');
-const BASE_URL = 'https://liberalchang.github.io/PyQt-Fluent-Widgets';
-const REPO_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6';
-const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/';
-const RELEASES_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases';
-const RELEASE_TAG_URL = 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6';
-const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe';
-const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/${GALLERY_INSTALLER_NAME}`;
-const CURRENT_VERSION = '1.11.3.post6';
+const BASE_URL = 'https://liberalchang.github.io/PySide6-Fluent-Kit';
+const REPO_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit';
+const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Kit/';
+const RELEASES_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases';
+const RELEASE_TAG_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0';
+const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe';
+const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/${GALLERY_INSTALLER_NAME}`;
+const CURRENT_VERSION = '2.0.0';
 const LASTMOD = '2026-12-30';
 
 function loadDocsData() {
@@ -47,6 +47,43 @@ function stripMd(str) {
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function cleanMetaDescription(raw, maxLen = 155) {
+  let text = stripMd(raw)
+    // Remove internal milestone / process / patch codes
+    .replace(/\bM\d{1,2}(?:[–—-]\s*M?\d{1,2})?\b/g, '')
+    .replace(/\bG\d+(?:[–—-]\s*G?\d+)?\b/g, '')
+    .replace(/\bv?1\.11\.3\.post\d+\b/g, '')
+    .replace(/\bpost\d+\b/gi, '')
+    .replace(/（\s*）/g, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/[，、；：]\s*([。；])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([，。；：、）])/g, '$1')
+    .replace(/([（])\s+/g, '$1')
+    .trim();
+
+  if (text.length <= maxLen) {
+    return text;
+  }
+
+  const head = text.slice(0, maxLen);
+  const minCut = Math.floor(maxLen * 0.55);
+
+  // Prefer full sentence boundary, then clause boundary, then whitespace
+  for (const sep of ['。', '！', '？', '；', '. ', '; ', '，', '、', ', ', ' ']) {
+    const idx = head.lastIndexOf(sep);
+    if (idx >= minCut) {
+      const candidate = head.slice(0, idx + (sep.trim().length === 1 && !/[,，、；;]/.test(sep) ? 1 : 0)).trim();
+      const cleaned = candidate.replace(/[，、；：,\s]+$/, '');
+      if (cleaned.length >= minCut) {
+        return cleaned.endsWith('。') || cleaned.endsWith('.') ? cleaned : `${cleaned}。`;
+      }
+    }
+  }
+
+  return `${head.replace(/[，、；：,\s]+$/, '').trim()}…`;
 }
 
 function inlineMd(str) {
@@ -149,9 +186,8 @@ function renderSection(sec) {
 function renderStaticPage(page, allPages, idx) {
   const prev = idx > 0 ? allPages[idx - 1] : null;
   const next = idx < allPages.length - 1 ? allPages[idx + 1] : null;
-  const plainLead = stripMd(page.lead || `${page.title} - PySide6-Fluent-Widgets-Liber`);
-  const description = plainLead.slice(0, 155);
-  const fullTitle = `${page.title} | PySide6-Fluent-Widgets-Liber 文档`;
+  const description = cleanMetaDescription(page.lead || `${page.title} - PySide6-Fluent-Kit 控件库文档。`);
+  const fullTitle = `${page.title} | PySide6-Fluent-Kit 文档`;
   const canonical = pageUrl(page.id);
   const interactiveUrl = `../#/${page.id}`;
 
@@ -164,7 +200,7 @@ function renderStaticPage(page, allPages, idx) {
   if (Array.isArray(page.widgets)) {
     for (const w of page.widgets) widgetNames.push(w.name);
   }
-  const keywords = ['PySide6', 'Fluent Design', 'PySide6-Fluent-Widgets-Liber', 'qfluentwidgets', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 20).join(', ');
+  const keywords = ['PySide6', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 20).join(', ');
 
   const bodyParts = [];
   if (page.module) bodyParts.push(`<p class="seo-muted">模块：<code>${esc(page.module)}</code></p>`);
@@ -199,7 +235,7 @@ function renderStaticPage(page, allPages, idx) {
     author: { '@type': 'Person', name: 'liber' },
     isPartOf: {
       '@type': 'WebSite',
-      name: 'PySide6-Fluent-Widgets-Liber',
+      name: 'PySide6-Fluent-Kit',
       url: `${BASE_URL}/`
     }
   };
@@ -216,7 +252,7 @@ function renderStaticPage(page, allPages, idx) {
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${esc(canonical)}">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
@@ -256,9 +292,10 @@ function renderStaticPage(page, allPages, idx) {
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="${esc(interactiveUrl)}">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="${esc(interactiveUrl)}">打开交互式文档（含搜索与目录）</a>
+        <a href="./about.html">简介</a>
+        <a href="${esc(interactiveUrl)}">交互式文档</a>
         <a href="${esc(GALLERY_INSTALLER_URL)}" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
         <a href="${esc(RELEASE_TAG_URL)}" target="_blank" rel="noopener noreferrer">Release v${CURRENT_VERSION}</a>
         <a href="${esc(PYPI_URL)}" target="_blank" rel="noopener noreferrer">PyPI</a>
@@ -330,7 +367,7 @@ function main() {
   ].join('\n');
   fs.writeFileSync(path.join(SITE_DIR, 'sitemap.xml'), sitemap, 'utf8');
 
-  // Inject crawlable <noscript> directory into index.html
+  // Inject crawlable <noscript> directory AND visible footer directory into index.html
   const indexPath = path.join(SITE_DIR, 'index.html');
   let indexHtml = fs.readFileSync(indexPath, 'utf8');
   const startMarker = '<!-- SEO-NOSCRIPT-START -->';
@@ -342,9 +379,9 @@ function main() {
     startMarker,
     '      <noscript>',
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
-    '          <h1>PySide6-Fluent-Widgets-Liber 文档</h1>',
-          `          <p>PySide6-Fluent-Widgets-Liber 是基于上游 PyQt-Fluent-Widgets PySide6 分支维护的二次开发组件库，当前版本 ${CURRENT_VERSION}（${LASTMOD}），完整覆盖官方开源与 131 项 PRO 对标控件（新增 112 项扩展控件），集成 M10–M29 路线图能力（含 RemoteSearchSelector 远程可搜索选择器、AsyncFormWizard 异步表单步骤向导、多会话 AI 工作台、性能/无障碍与 API 治理）、Liber Gallery G1–G5 重构（13 个功能类别、294 个控件级入口，兼容 53 个原始演示）、Fluent 窗口材质与控件表面适配、DrawingView 绘图工作台、M13 双区主题设计器与 Windows 原生标题栏暗色同步；在线文档站保留原有 11 个分组与旧路由。基础控件无须 numpy：<code>pip install PySide6-Fluent-Widgets-Liber==${CURRENT_VERSION}</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Widgets-Liber[full]==${CURRENT_VERSION}&quot;</code>。</p>`,
-          `          <p><strong>下载 Gallery（Windows x64）：</strong><a href="${GALLERY_INSTALLER_URL}">${GALLERY_INSTALLER_NAME}</a> | <a href="${RELEASE_TAG_URL}">GitHub Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">全部 Releases</a></p>`,
+    '          <h1>PySide6-Fluent-Kit 文档</h1>',
+    `          <p>PySide6-Fluent-Kit 是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 ${CURRENT_VERSION}（${LASTMOD}），导入包名为 <code>fluentkit</code>，配套窗口库 <code>PySide6-Frameless-Kit</code>（<code>framelesskit</code>）。覆盖基础输入、导航、反馈、数据工作区、窗口材质、主题设计器、Vispy 2D/3D、DrawingView、ECharts 图表、AI 对话工作台与 QML Hybrid 混合窗口。基础控件无须 numpy：<code>pip install PySide6-Fluent-Kit==${CURRENT_VERSION}</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Kit[full]==${CURRENT_VERSION}&quot;</code>。</p>`,
+    `          <p><strong>下载 Gallery（Windows x64）：</strong><a href="${GALLERY_INSTALLER_URL}">${GALLERY_INSTALLER_NAME}</a> | <a href="${RELEASE_TAG_URL}">GitHub Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">全部 Releases</a></p>`,
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,
@@ -364,9 +401,37 @@ function main() {
       `<article class="doc-article" id="doc-article">\n${noscriptBlock}\n      </article>`
     );
   }
+
+  // Visible HTML page directory in footer (crawlable without relying on <noscript>)
+  const footerStart = '<!-- SEO-FOOTER-START -->';
+  const footerEnd = '<!-- SEO-FOOTER-END -->';
+  const compactItems = allPages.map(p =>
+    `          <li><a href="pages/${esc(p.id)}.html">${esc(p.title)}</a></li>`
+  ).join('\n');
+  const footerBlock = [
+    footerStart,
+    '      <nav class="seo-site-directory" aria-label="文档静态页面目录">',
+    '        <div><strong>文档目录</strong></div>',
+    '        <ul class="seo-site-directory-list">',
+    compactItems,
+    '        </ul>',
+    '      </nav>',
+    `      ${footerEnd}`
+  ].join('\n');
+
+  if (indexHtml.includes(footerStart) && indexHtml.includes(footerEnd)) {
+    const fre = new RegExp(`${footerStart}[\\s\\S]*?${footerEnd}`);
+    indexHtml = indexHtml.replace(fre, footerBlock);
+  } else {
+    indexHtml = indexHtml.replace(
+      '<footer class="doc-footer" id="doc-footer"></footer>',
+      `<footer class="doc-footer" id="doc-footer"></footer>\n${footerBlock}`
+    );
+  }
+
   fs.writeFileSync(indexPath, indexHtml, 'utf8');
 
-  console.log(`Generated ${allPages.length} static pages, sitemap.xml (${urls.length} URLs), robots.txt, and updated index.html noscript fallback.`);
+  console.log(`Generated ${allPages.length} static pages, sitemap.xml (${urls.length} URLs), robots.txt, and updated index.html noscript & visible footer directory.`);
 }
 
 main();

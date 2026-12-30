@@ -22,8 +22,8 @@ VerticalCommandBarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar_views import VerticalCommandBarView
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView
+   from fluentkit import FluentIcon as FIF
    
    # 创建垂直命令栏视图
    vertical_view = VerticalCommandBarView(parent=parent)
@@ -69,8 +69,8 @@ ResponsiveCommandBarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar_views import ResponsiveCommandBarView
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.command_bar_views import ResponsiveCommandBarView
+   from fluentkit import FluentIcon as FIF
    
    # 创建响应式命令栏视图
    responsive_view = ResponsiveCommandBarView(parent=parent)
@@ -117,9 +117,9 @@ MovableCommandBarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar_views import MovableCommandBarView
-   from qfluentwidgets.components.widgets.command_bar import DockPosition
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.command_bar_views import MovableCommandBarView
+   from fluentkit.components.widgets.command_bar import DockPosition
+   from fluentkit import FluentIcon as FIF
    
    # 创建可移动命令栏视图
    movable_view = MovableCommandBarView(parent=parent)
@@ -171,11 +171,11 @@ Flyout弹出命令栏示例：
    from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QAction
-   from qfluentwidgets.components.widgets.command_bar_views import (
+   from fluentkit.components.widgets.command_bar_views import (
        VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
    )
-   from qfluentwidgets.components.widgets.flyout import Flyout
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.flyout import Flyout
+   from fluentkit import FluentIcon as FIF
    
    class CommandBarViewDemo(QWidget):
        def __init__(self):

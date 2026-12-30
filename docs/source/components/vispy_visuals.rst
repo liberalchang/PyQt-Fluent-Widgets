@@ -24,7 +24,7 @@ Visual元素基类，所有场景图形元素的基础接口。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import VisualEntry
+   from fluentkit.components.vispy.vispy_visuals import VisualEntry
    
    # 创建自定义Visual元素
    class CustomVisual(VisualEntry):
@@ -65,7 +65,7 @@ LineEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import LineEntry
+   from fluentkit.components.vispy.vispy_visuals import LineEntry
    import numpy as np
    
    # 创建线条元素
@@ -93,7 +93,7 @@ MarkersEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import MarkersEntry
+   from fluentkit.components.vispy.vispy_visuals import MarkersEntry
    import numpy as np
    
    # 创建标记点元素
@@ -122,7 +122,7 @@ RectangleEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import RectangleEntry
+   from fluentkit.components.vispy.vispy_visuals import RectangleEntry
    
    # 创建矩形元素
    rect = RectangleEntry(
@@ -147,7 +147,7 @@ EllipseEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import EllipseEntry
+   from fluentkit.components.vispy.vispy_visuals import EllipseEntry
    
    # 创建圆形元素
    circle = EllipseEntry(
@@ -180,7 +180,7 @@ MeshEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import MeshEntry
+   from fluentkit.components.vispy.vispy_visuals import MeshEntry
    import numpy as np
    
    # 创建立方体网格
@@ -217,7 +217,7 @@ SurfacePlotEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import SurfacePlotEntry
+   from fluentkit.components.vispy.vispy_visuals import SurfacePlotEntry
    import numpy as np
    
    # 创建曲面数据
@@ -247,7 +247,7 @@ VolumeEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import VolumeEntry
+   from fluentkit.components.vispy.vispy_visuals import VolumeEntry
    import numpy as np
    
    # 创建3D体数据（3D MRI 数据示例）
@@ -272,7 +272,7 @@ AxesEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import AxesEntry
+   from fluentkit.components.vispy.vispy_visuals import AxesEntry
    
    # 创建坐标轴元素
    axes = AxesEntry(
@@ -291,7 +291,7 @@ GridLinesEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import GridLinesEntry
+   from fluentkit.components.vispy.vispy_visuals import GridLinesEntry
    
    # 创建网格线元素
    grid = GridLinesEntry(
@@ -312,11 +312,11 @@ GridLinesEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import (
+   from fluentkit.components.vispy.vispy_visuals import (
        LineEntry, MarkersEntry, RectangleEntry, EllipseEntry
    )
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas2D
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas2D
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -488,11 +488,11 @@ GridLinesEntry
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_visuals import (
+   from fluentkit.components.vispy.vispy_visuals import (
        MeshEntry, SurfacePlotEntry, VolumeEntry, AxesEntry, GridLinesEntry
    )
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas3D
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas3D
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np

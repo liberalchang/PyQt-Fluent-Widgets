@@ -14,14 +14,14 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.vispy.drawing.data_models import (
+from fluentkit.common.config import Theme
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.vispy.drawing.data_models import (
     PolygonData,
     RectangleData,
     StyleData,
 )
-from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 from tests._drawing_helpers import ensure_qapp
 
 HAS_VISPY = importlib.util.find_spec("vispy") is not None
@@ -389,7 +389,7 @@ class TestDrawingViewZonesAndBlank(unittest.TestCase):
             page.deleteLater()
 
     def test_perf_regressions_delete_visibility_style(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:

@@ -9,9 +9,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea
 from PySide6.QtGui import QColor
 
-from qfluentwidgets import (ToolPanel, VerticalToolPanel, FluentIcon, setTheme, Theme,
+from fluentkit import (ToolPanel, VerticalToolPanel, FluentIcon, setTheme, Theme,
                              setThemeColor, isDarkTheme)
-from qfluentwidgets.common.style_sheet import FluentStyleSheet
+from fluentkit.common.style_sheet import FluentStyleSheet
 
 
 class TextToolPanelDemo(QWidget):

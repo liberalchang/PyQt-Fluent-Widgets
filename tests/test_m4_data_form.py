@@ -16,8 +16,8 @@ from PySide6.QtGui import QStandardItem, QStandardItemModel
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QScrollArea, QStyledItemDelegate, QWidget
 
-import qfluentwidgets as qfw
-from qfluentwidgets import (
+import fluentkit as qfw
+from fluentkit import (
     DataColumn,
     DataColumnType,
     DataGridDateDelegate,
@@ -45,7 +45,7 @@ from qfluentwidgets import (
     setDensity,
     setTheme,
 )
-from qfluentwidgets.components.widgets._m4_utils import coerceNumericValue, isEmptyValue, valuesEqual
+from fluentkit.components.widgets._m4_utils import coerceNumericValue, isEmptyValue, valuesEqual
 
 
 _APP = None
@@ -111,7 +111,7 @@ class TestM4ExportsAndUtils(unittest.TestCase):
         # Verify base import works when numpy is blocked
         code = (
             "import sys; sys.modules['numpy'] = None; "
-            "from qfluentwidgets import FluentDataGrid, PropertyGrid, FluentForm; "
+            "from fluentkit import FluentDataGrid, PropertyGrid, FluentForm; "
             "print('OK')"
         )
         proc = subprocess.run(

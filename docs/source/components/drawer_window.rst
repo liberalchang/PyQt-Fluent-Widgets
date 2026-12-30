@@ -32,7 +32,7 @@ DrawerWindow
 
 .. code-block:: python
 
-   from qfluentwidgets.window.drawer_window import DrawerWindow
+   from fluentkit.window.drawer_window import DrawerWindow
    
    # 创建抽屉窗口
    drawer = DrawerWindow()

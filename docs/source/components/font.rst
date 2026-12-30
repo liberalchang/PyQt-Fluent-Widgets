@@ -23,7 +23,7 @@ setFontFamilies()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import setFontFamilies
+   from fluentkit.common.font import setFontFamilies
    
    # 设置字体族
    setFontFamilies(['Segoe UI', 'Microsoft YaHei', 'PingFang SC'])
@@ -47,7 +47,7 @@ fontFamilies()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import fontFamilies
+   from fluentkit.common.font import fontFamilies
    
    # 获取字体族列表
    families = fontFamilies()
@@ -60,8 +60,8 @@ setFont()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import setFont
-   from qfluentwidgets import PushButton, Label
+   from fluentkit.common.font import setFont
+   from fluentkit import PushButton, Label
    from PySide6.QtGui import QFont
    
    # 创建控件
@@ -84,7 +84,7 @@ getFont()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import getFont
+   from fluentkit.common.font import getFont
    from PySide6.QtGui import QFont
    
    # 创建不同大小的字体
@@ -103,7 +103,7 @@ fontStyleSheet()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import getFont, fontStyleSheet
+   from fluentkit.common.font import getFont, fontStyleSheet
    
    # 创建字体
    font = getFont(fontSize=16, weight=QFont.Bold)
@@ -128,8 +128,8 @@ fontStyleSheet()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import setFontFamilies, getFont
-   from qfluentwidgets import setTheme, Theme
+   from fluentkit.common.font import setFontFamilies, getFont
+   from fluentkit import setTheme, Theme
    import sys
    
    def setup_application_font():
@@ -148,7 +148,7 @@ fontStyleSheet()
    
    def get_theme_font():
        """根据主题获取合适的字体"""
-       from qfluentwidgets.common.config import qconfig
+       from fluentkit.common.config import qconfig
        
        # 亮色主题使用正常粗细
        if qconfig.theme == Theme.LIGHT:
@@ -162,8 +162,8 @@ fontStyleSheet()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import setFont, getFont, fontStyleSheet
-   from qfluentwidgets import PushButton, Label, CardWidget
+   from fluentkit.common.font import setFont, getFont, fontStyleSheet
+   from fluentkit import PushButton, Label, CardWidget
    from PySide6.QtGui import QFont
    
    class StyledWidget(CardWidget):
@@ -200,8 +200,8 @@ fontStyleSheet()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import setFont, getFont
-   from qfluentwidgets import Slider, Label, QVBoxLayout, QWidget
+   from fluentkit.common.font import setFont, getFont
+   from fluentkit import Slider, Label, QVBoxLayout, QWidget
    
    class FontAdjustWidget(QWidget):
        def __init__(self):
@@ -234,8 +234,8 @@ fontStyleSheet()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import getFont, fontStyleSheet
-   from qfluentwidgets.common.config import qconfig, Theme
+   from fluentkit.common.font import getFont, fontStyleSheet
+   from fluentkit.common.config import qconfig, Theme
    
    class ThemeAwareFont:
        def __init__(self):
@@ -276,8 +276,8 @@ fontStyleSheet()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.font import setFontFamilies, fontFamilies
-   from qfluentwidgets.common.config import qconfig
+   from fluentkit.common.font import setFontFamilies, fontFamilies
+   from fluentkit.common.config import qconfig
    import json
    
    def export_font_config():

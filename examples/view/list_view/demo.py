@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QListWidgetItem, QListWidget, QWidget, QHBoxLayout
 
-from qfluentwidgets import ListView, setTheme, Theme, ListWidget
+from fluentkit import ListView, setTheme, Theme, ListWidget
 
 
 
@@ -35,7 +35,7 @@ class Demo(QWidget):
         ]
         for stand in stands:
             item = QListWidgetItem(stand)
-            # item.setIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+            # item.setIcon(QIcon(':/icon/images/logo.png'))
             # item.setCheckState(Qt.Unchecked)
             self.listWidget.addItem(item)
 

@@ -24,7 +24,7 @@ CardWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import CardWidget
+   from fluentkit.components.widgets.card_widget import CardWidget
    
    # 创建基础卡片
    card = CardWidget(parent=parent)
@@ -60,7 +60,7 @@ SimpleCardWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import SimpleCardWidget
+   from fluentkit.components.widgets.card_widget import SimpleCardWidget
    
    # 创建简单卡片
    simple_card = SimpleCardWidget(parent=parent)
@@ -81,7 +81,7 @@ ElevatedCardWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import ElevatedCardWidget
+   from fluentkit.components.widgets.card_widget import ElevatedCardWidget
    
    # 创建悬浮卡片
    elevated_card = ElevatedCardWidget(parent=parent)
@@ -107,7 +107,7 @@ CardSeparator
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import CardSeparator
+   from fluentkit.components.widgets.card_widget import CardSeparator
    
    # 创建分隔符
    separator = CardSeparator(parent=parent)
@@ -128,7 +128,7 @@ HeaderCardWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import HeaderCardWidget
+   from fluentkit.components.widgets.card_widget import HeaderCardWidget
    
    # 创建标题卡片
    header_card = HeaderCardWidget("设置", parent=parent)
@@ -163,8 +163,8 @@ CardGroupWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import CardGroupWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.card_widget import CardGroupWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建卡片组
    group = CardGroupWidget(FIF.SETTING, "系统设置", "配置系统参数", parent=parent)
@@ -199,8 +199,8 @@ GroupHeaderCardWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.card_widget import GroupHeaderCardWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.card_widget import GroupHeaderCardWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建组标题卡片
    group_card = GroupHeaderCardWidget("应用程序", parent=parent)
@@ -241,10 +241,10 @@ GroupHeaderCardWidget
 
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QLabel
-   from qfluentwidgets.components.widgets.card_widget import (
+   from fluentkit.components.widgets.card_widget import (
        ElevatedCardWidget, HeaderCardWidget, GroupHeaderCardWidget
    )
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit import FluentIcon as FIF
    
    class SettingsWindow(QWidget):
        def __init__(self):

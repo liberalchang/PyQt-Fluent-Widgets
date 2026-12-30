@@ -18,7 +18,7 @@
 
 ```python
 from PySide6.QtCore import Qt
-from qfluentwidgets import FluentSplitter
+from fluentkit import FluentSplitter
 
 # 创建水平分割器
 splitter = FluentSplitter(Qt.Horizontal)
@@ -128,7 +128,7 @@ FluentSplitter::handle:hover {
 import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QTextEdit
-from qfluentwidgets import FluentSplitter
+from fluentkit import FluentSplitter
 
 class Demo(QWidget):
     def __init__(self):
@@ -184,4 +184,4 @@ FluentSplitter 遵循以下 Fluent Design 准则:
 
 - 完整示例: `examples/splitter_example.py`
 - 测试代码: `tests/test_splitter.py`
-- 源代码: `qfluentwidgets/components/layout/splitter.py`
+- 源代码: `fluentkit/components/layout/splitter.py`

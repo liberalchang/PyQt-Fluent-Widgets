@@ -11,7 +11,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "数值、单位、路径、增强输入、颜色选择器与对话输入控件。",
     "widgets": [
@@ -21,13 +21,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "遵循 Fluent 设计的通用数值输入框，支持上下限、步进、小数位、越界夹取与键盘步进。",
         "api": {
-          "importPath": "from qfluentwidgets import NumberBox",
+          "importPath": "from fluentkit import NumberBox",
           "signature": "NumberBox(parent=None, *, value=0.0, minimum=0.0, maximum=100.0, step=1.0, decimals=0, clampOnOutOfRange=True)",
           "methods": "value(), setValue(v), minimum(), maximum(), setRange(lo, hi), setStep(step), setDecimals(n)",
           "signals": "valueChanged(float), editingFinished(), validationErrorChanged(str)"
         },
         "keywords": "input number spinbox 数值 输入 步进",
-        "code": "from qfluentwidgets import NumberBox\n\nbox = NumberBox(value=42, minimum=0, maximum=200, step=2, decimals=0)\nbox.valueChanged.connect(lambda v: print(\"value:\", v))",
+        "code": "from fluentkit import NumberBox\n\nbox = NumberBox(value=42, minimum=0, maximum=200, step=2, decimals=0)\nbox.valueChanged.connect(lambda v: print(\"value:\", v))",
         "codeKind": "snippet",
         "codeTitle": "NumberBox 示例",
         "images": [
@@ -44,13 +44,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "带单位切换与系数换算的数值输入控件，自动维护基准值 baseValue()，适合工程参数录入。",
         "api": {
-          "importPath": "from qfluentwidgets import UnitSpinBox",
+          "importPath": "from fluentkit import UnitSpinBox",
           "signature": "UnitSpinBox(parent=None, *, value=0.0, unit='', units=None, minimum=0.0, maximum=100.0, decimals=2, convertOnUnitChange=True)",
           "methods": "value(), baseValue(), unit(), setUnit(u, convert=True), unitFactors()",
           "signals": "valueChanged(float), unitChanged(str)"
         },
         "keywords": "input unit spinbox 单位 换算 工程",
-        "code": "from qfluentwidgets import UnitSpinBox\n\nspin = UnitSpinBox(\n    value=12.5,\n    units=[(\"mm\", 1.0), (\"cm\", 10.0), (\"m\", 1000.0)],\n    minimum=0.0,\n    maximum=10000.0,\n    decimals=3,\n)\nspin.unitChanged.connect(lambda u: print(\"unit:\", u, \"base:\", spin.baseValue()))",
+        "code": "from fluentkit import UnitSpinBox\n\nspin = UnitSpinBox(\n    value=12.5,\n    units=[(\"mm\", 1.0), (\"cm\", 10.0), (\"m\", 1000.0)],\n    minimum=0.0,\n    maximum=10000.0,\n    decimals=3,\n)\nspin.unitChanged.connect(lambda u: print(\"unit:\", u, \"base:\", spin.baseValue()))",
         "codeKind": "snippet",
         "codeTitle": "UnitSpinBox 示例",
         "images": [
@@ -67,13 +67,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "统一的文件/目录路径选择控件，支持文件过滤、存在性校验、清空按钮与可注入对话框处理器。",
         "api": {
-          "importPath": "from qfluentwidgets import PathPicker, PathMode",
+          "importPath": "from fluentkit import PathPicker, PathMode",
           "signature": "PathPicker(parent=None, *, mode=PathMode.FILE, path='', filter='', placeholder='', clearable=True, mustExist=None)",
           "methods": "path(), setPath(p), validate(), setMode(mode), clear()",
           "signals": "pathChanged(str), pathSubmitted(str), validationErrorChanged(str)"
         },
         "keywords": "input path file folder 路径 文件 选择",
-        "code": "from qfluentwidgets import PathPicker, PathMode\n\npicker = PathPicker(\n    mode=PathMode.FILE,\n    filter=\"点云与模型 (*.pcd *.stl *.ply *.glb)\",\n    placeholder=\"请选择本地资源文件…\",\n)\npicker.pathChanged.connect(lambda p: print(\"path:\", p))",
+        "code": "from fluentkit import PathPicker, PathMode\n\npicker = PathPicker(\n    mode=PathMode.FILE,\n    filter=\"点云与模型 (*.pcd *.stl *.ply *.glb)\",\n    placeholder=\"请选择本地资源文件…\",\n)\npicker.pathChanged.connect(lambda p: print(\"path:\", p))",
         "codeKind": "snippet",
         "codeTitle": "PathPicker 示例",
         "images": [
@@ -90,13 +90,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "AI 对话多行输入控件，支持 Enter/Ctrl+Enter 发送模式切换、字符上限、流式停止按钮与自动增高。",
         "api": {
-          "importPath": "from qfluentwidgets import ChatInput, SendShortcutMode",
+          "importPath": "from fluentkit import ChatInput, SendShortcutMode",
           "signature": "ChatInput(placeholder='输入消息…', parent=None, *, maxLength=4000, shortcutMode=SendShortcutMode.ENTER, minLines=1, maxLines=6)",
           "methods": "text(), setText(s), setStopping(bool), setShortcutMode(mode), clear()",
           "signals": "sendRequested(str), stopRequested()"
         },
         "keywords": "input chat ai prompt 对话 输入框 发送",
-        "code": "from qfluentwidgets import ChatInput, SendShortcutMode\n\ninp = ChatInput(\n    placeholder=\"输入问题，Enter 发送 / Shift+Enter 换行…\",\n    shortcutMode=SendShortcutMode.ENTER,\n    maxLength=2000,\n)\ninp.sendRequested.connect(lambda text: print(\"send:\", text))",
+        "code": "from fluentkit import ChatInput, SendShortcutMode\n\ninp = ChatInput(\n    placeholder=\"输入问题，Enter 发送 / Shift+Enter 换行…\",\n    shortcutMode=SendShortcutMode.ENTER,\n    maxLength=2000,\n)\ninp.sendRequested.connect(lambda text: print(\"send:\", text))",
         "codeKind": "snippet",
         "codeTitle": "ChatInput 示例",
         "images": [
@@ -113,13 +113,13 @@ window.DOCS_LIBER = [
         "origin": "enhanced",
         "summary": "增强输入与滑动条：前后缀标签输入框 LabelLineEdit、支持点击跳转的 ClickableSlider 与带数值浮标提示的 ToolTipSlider。",
         "api": {
-          "importPath": "from qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider",
+          "importPath": "from fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider",
           "signature": "LabelLineEdit(parent=None, prefix=None, suffix=None) / ClickableSlider(orientation, parent=None) / ToolTipSlider(orientation=Qt.Horizontal, parent=None)",
           "methods": "setText(s), setRange(lo, hi), setValue(v), value()",
           "signals": "textChanged(str), valueChanged(int)"
         },
         "keywords": "input enhanced labellineedit clickableslider tooltipslider 前缀 后缀 滑动条 提示",
-        "code": "from PySide6.QtCore import Qt\nfrom qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider\n\nedit = LabelLineEdit(prefix=\"https://\", suffix=\".com\")\nedit.setText(\"github\")\ns1 = ClickableSlider(Qt.Horizontal)\ns2 = ToolTipSlider(Qt.Horizontal)",
+        "code": "from PySide6.QtCore import Qt\nfrom fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider\n\nedit = LabelLineEdit(prefix=\"https://\", suffix=\".com\")\nedit.setText(\"github\")\ns1 = ClickableSlider(Qt.Horizontal)\ns2 = ToolTipSlider(Qt.Horizontal)",
         "codeKind": "snippet",
         "codeTitle": "LabelLineEdit / ClickableSlider / ToolTipSlider 示例"
       },
@@ -129,13 +129,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "扩展颜色选择控件套件：CircleColorPicker 预设色环、ScreenColorPicker 屏幕吸管、ColorButton 颜色按钮、ColorPalette 调色板与 DropDownColorPalette。",
         "api": {
-          "importPath": "from qfluentwidgets import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette",
+          "importPath": "from fluentkit import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette",
           "signature": "CircleColorPicker(colors=None, parent=None) / ScreenColorPicker(color=Qt.white, parent=None) / ColorButton(color, title, parent=None)",
           "methods": "setColor(c), color()",
           "signals": "colorChanged(QColor)"
         },
         "keywords": "color picker circle screen palette button dropdown 颜色 选择器 吸管 调色板",
-        "code": "from qfluentwidgets import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon\n\nbtn = ColorButton(\"#009faa\", \"选择颜色\", icon=FluentIcon.PALETTE)\ncircle = CircleColorPicker([\"#009faa\", \"#0078d4\", \"#107c10\", \"#d83b01\"])\ncircle.colorChanged.connect(lambda c: print(\"color:\", c.name()))",
+        "code": "from fluentkit import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon\n\nbtn = ColorButton(\"#009faa\", \"选择颜色\", icon=FluentIcon.PALETTE)\ncircle = CircleColorPicker([\"#009faa\", \"#0078d4\", \"#107c10\", \"#d83b01\"])\ncircle.colorChanged.connect(lambda c: print(\"color:\", c.name()))",
         "codeKind": "snippet",
         "codeTitle": "扩展颜色选择器 (Circle / Screen / Palette) 示例"
       }
@@ -151,7 +151,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "数据管理组合页、可排序表格、数据网格、属性表与表单。",
     "widgets": [
@@ -184,13 +184,13 @@ window.DOCS_LIBER = [
         "origin": "enhanced",
         "summary": "修复 P0-01/P0-02/P1-01 后的可排序表格：完整保留 Item、UserRole、图标、勾选与稀疏行，支持降序/升序/恢复源顺序三态排序与批量更新。",
         "api": {
-          "importPath": "from qfluentwidgets import SortableTableWidget",
+          "importPath": "from fluentkit import SortableTableWidget",
           "signature": "SortableTableWidget(parent=None)",
           "methods": "setRowCount(n), setColumnCount(n), setItem(r, c, item), setUpdatesEnabled(bool), beginBatchUpdate()/endBatchUpdate()",
           "signals": "cellChanged(int, int), itemSelectionChanged()"
         },
         "keywords": "data table sort userrole 可排序 表格 P0-01 优先控件",
-        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QTableWidgetItem\nfrom qfluentwidgets import SortableTableWidget\n\ntable = SortableTableWidget()\ntable.setColumnCount(3)\ntable.setHorizontalHeaderLabels([\"名称\", \"大小(KB)\", \"状态\"])\ntable.setRowCount(3)\nitem = QTableWidgetItem(\"config.json\")\nitem.setData(Qt.UserRole, {\"id\": 101})\ntable.setItem(0, 0, item)",
+        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QTableWidgetItem\nfrom fluentkit import SortableTableWidget\n\ntable = SortableTableWidget()\ntable.setColumnCount(3)\ntable.setHorizontalHeaderLabels([\"名称\", \"大小(KB)\", \"状态\"])\ntable.setRowCount(3)\nitem = QTableWidgetItem(\"config.json\")\nitem.setData(Qt.UserRole, {\"id\": 101})\ntable.setItem(0, 0, item)",
         "codeKind": "snippet",
         "codeTitle": "SortableTableWidget 示例",
         "images": [
@@ -207,13 +207,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基于 Qt 模型/代理模型的数据网格，支持类型化排序筛选、列显隐配置、批量勾选、就地编辑、自定义委托、可配置行高/交替背景/分隔线以及加载空态。",
         "api": {
-          "importPath": "from qfluentwidgets import FluentDataGrid, DataColumn, DataColumnType",
+          "importPath": "from fluentkit import FluentDataGrid, DataColumn, DataColumnType",
           "signature": "FluentDataGrid(columns=None, records=None, *, checkable=True, editable=True, idField=None, showToolbar=True, showFooter=True)",
           "methods": "setRecords(rows), setFilterText(q), setRowHeight(px), setAlternatingRowColors(bool), setShowHorizontalGridLines(bool), setShowVerticalGridLines(bool), showColumnConfigMenu()",
           "signals": "currentRecordChanged(object), checkedChanged(list), cellEdited(object, str, object, object)"
         },
         "keywords": "data grid model proxy filter sort 数据网格 表格 列设置",
-        "code": "from qfluentwidgets import FluentDataGrid, DataColumn, DataColumnType\n\ncolumns = [\n    DataColumn(\"name\", \"名称\", DataColumnType.TEXT, stretch=True),\n    DataColumn(\"size_kb\", \"大小\", DataColumnType.NUMBER, unit=\"KB\", decimals=1),\n]\ngrid = FluentDataGrid(columns=columns, records=[{\"id\": 1, \"name\": \"map.pcd\", \"size_kb\": 4280.0}], idField=\"id\")\ngrid.setRowHeight(40)\ngrid.setAlternatingRowColors(True)",
+        "code": "from fluentkit import FluentDataGrid, DataColumn, DataColumnType\n\ncolumns = [\n    DataColumn(\"name\", \"名称\", DataColumnType.TEXT, stretch=True),\n    DataColumn(\"size_kb\", \"大小\", DataColumnType.NUMBER, unit=\"KB\", decimals=1),\n]\ngrid = FluentDataGrid(columns=columns, records=[{\"id\": 1, \"name\": \"map.pcd\", \"size_kb\": 4280.0}], idField=\"id\")\ngrid.setRowHeight(40)\ngrid.setAlternatingRowColors(True)",
         "codeKind": "snippet",
         "codeTitle": "FluentDataGrid 示例",
         "images": [
@@ -230,13 +230,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "分组可折叠、可搜索的属性编辑器，支持文本/整数/浮点/单位/布尔/枚举/路径/自定义编辑器、默认值与修改计数标识。",
         "api": {
-          "importPath": "from qfluentwidgets import PropertyGrid, PropertySpec, PropertyType",
+          "importPath": "from fluentkit import PropertyGrid, PropertySpec, PropertyType",
           "signature": "PropertyGrid(properties=None, *, showSearch=True, searchPlaceholder='搜索属性名称…', parent=None)",
           "methods": "setProperties(specs), value(k), setValue(k, v), setDefault(k, v), resetProperty(k), resetAll(), setSearchText(q)",
           "signals": "valueChanged(str, object), unitChanged(str, str), propertyReset(str, object), modifiedChanged(str, bool)"
         },
         "keywords": "data property inspector grid 属性面板 编辑器",
-        "code": "from qfluentwidgets import PropertyGrid, PropertySpec, PropertyType\n\npg = PropertyGrid(properties=[\n    PropertySpec(\"host\", \"主机地址\", group=\"连接\", valueType=PropertyType.TEXT, default=\"127.0.0.1\"),\n    PropertySpec(\"timeout\", \"超时\", group=\"连接\", valueType=PropertyType.FLOAT, default=5.0, unit=\"s\"),\n])\npg.valueChanged.connect(lambda k, v: print(k, v))",
+        "code": "from fluentkit import PropertyGrid, PropertySpec, PropertyType\n\npg = PropertyGrid(properties=[\n    PropertySpec(\"host\", \"主机地址\", group=\"连接\", valueType=PropertyType.TEXT, default=\"127.0.0.1\"),\n    PropertySpec(\"timeout\", \"超时\", group=\"连接\", valueType=PropertyType.FLOAT, default=5.0, unit=\"s\"),\n])\npg.valueChanged.connect(lambda k, v: print(k, v))",
         "codeKind": "snippet",
         "codeTitle": "PropertyGrid 示例",
         "images": [
@@ -253,13 +253,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "声明式表单容器，支持必填校验、就地错误提示、首个错误自动定位、条件显隐/必填联动以及一键重置。",
         "api": {
-          "importPath": "from qfluentwidgets import FluentForm, FormFieldSpec, FormFieldType",
+          "importPath": "from fluentkit import FluentForm, FormFieldSpec, FormFieldType",
           "signature": "FluentForm(fields=None, *, validateOnChange=False, revalidateInvalidOnChange=True, parent=None)",
           "methods": "validate(focusFirstError=True), values(), setValues(d), reset()",
           "signals": "fieldChanged(str, object), valuesChanged(dict), validationChanged(bool)"
         },
         "keywords": "data form validation 表单 校验 联动",
-        "code": "from qfluentwidgets import FluentForm, FormFieldSpec, FormFieldType\n\nform = FluentForm(fields=[\n    FormFieldSpec(\"name\", \"名称\", FormFieldType.TEXT, required=True, placeholder=\"请输入名称\"),\n    FormFieldSpec(\"readonly\", \"只读\", FormFieldType.BOOL, default=False),\n    FormFieldSpec(\"reason\", \"原因\", FormFieldType.TEXT, visibleWhen=lambda v: v.get(\"readonly\"), requiredWhen=lambda v: v.get(\"readonly\")),\n])\nok = form.validate(focusFirstError=True)",
+        "code": "from fluentkit import FluentForm, FormFieldSpec, FormFieldType\n\nform = FluentForm(fields=[\n    FormFieldSpec(\"name\", \"名称\", FormFieldType.TEXT, required=True, placeholder=\"请输入名称\"),\n    FormFieldSpec(\"readonly\", \"只读\", FormFieldType.BOOL, default=False),\n    FormFieldSpec(\"reason\", \"原因\", FormFieldType.TEXT, visibleWhen=lambda v: v.get(\"readonly\"), requiredWhen=lambda v: v.get(\"readonly\")),\n])\nok = form.validate(focusFirstError=True)",
         "codeKind": "snippet",
         "codeTitle": "FluentForm 示例",
         "images": [
@@ -282,7 +282,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。",
     "widgets": [
@@ -292,13 +292,13 @@ window.DOCS_LIBER = [
         "origin": "enhanced",
         "summary": "在既有卡片式（card）选中效果之外提供轻量模式（light）：以底部指示条为主、弱化选中背景；支持双阈值 setResponsiveWidth 响应式隐藏文字、图标提示与方向键焦距漫游。",
         "api": {
-          "importPath": "from qfluentwidgets import TopNavigationBar, FluentIcon",
+          "importPath": "from fluentkit import TopNavigationBar, FluentIcon",
           "signature": "TopNavigationBar(parent=None, showReturnButton=False)",
           "methods": "addItem(key, icon, text), setCurrentItem(key), setItemStyle('card'|'light'), setResponsiveWidth(hideW, showW), setTextVisible(bool)",
           "signals": "returnButton.clicked"
         },
         "keywords": "navigation topbar light responsive 顶部导航 轻量 响应 优先控件",
-        "code": "from qfluentwidgets import TopNavigationBar, FluentIcon\n\nnav = TopNavigationBar(showReturnButton=False)\nnav.setItemStyle(\"light\")  # 默认 'card' 保持不变\nnav.setResponsiveWidth(760, 960)\nnav.addItem(\"home\", FluentIcon.HOME, \"概览\")\nnav.addItem(\"data\", FluentIcon.DOCUMENT, \"数据\")\nnav.addItem(\"scene\", FluentIcon.VIEW, \"场景\")\nnav.setCurrentItem(\"home\")",
+        "code": "from fluentkit import TopNavigationBar, FluentIcon\n\nnav = TopNavigationBar(showReturnButton=False)\nnav.setItemStyle(\"light\")  # 默认 'card' 保持不变\nnav.setResponsiveWidth(760, 960)\nnav.addItem(\"home\", FluentIcon.HOME, \"概览\")\nnav.addItem(\"data\", FluentIcon.DOCUMENT, \"数据\")\nnav.addItem(\"scene\", FluentIcon.VIEW, \"场景\")\nnav.setCurrentItem(\"home\")",
         "codeKind": "snippet",
         "codeTitle": "TopNavigationBar 轻量模式 示例",
         "images": [
@@ -315,13 +315,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "集成 TopNavigationBar 的顶部水平导航主窗口，同时内嵌展示 card 与 light 两种风格对比及独立窗口启动按钮。",
         "api": {
-          "importPath": "from qfluentwidgets import TopNavigationFluentWindow",
+          "importPath": "from fluentkit import TopNavigationFluentWindow",
           "signature": "TopNavigationFluentWindow(parent=None, showReturnButton=False)",
           "methods": "addSubInterface(interface, icon, text, position=...)",
           "signals": "继承 FluentWindow"
         },
         "keywords": "window top navigation fluent 顶部 导航 窗口",
-        "code": "from PySide6.QtWidgets import QWidget\nfrom qfluentwidgets import TopNavigationFluentWindow, FluentIcon\n\nwin = TopNavigationFluentWindow()\npage = QWidget()\npage.setObjectName(\"homePage\")\nwin.addSubInterface(page, FluentIcon.HOME, \"首页\")",
+        "code": "from PySide6.QtWidgets import QWidget\nfrom fluentkit import TopNavigationFluentWindow, FluentIcon\n\nwin = TopNavigationFluentWindow()\npage = QWidget()\npage.setObjectName(\"homePage\")\nwin.addSubInterface(page, FluentIcon.HOME, \"首页\")",
         "codeKind": "snippet",
         "codeTitle": "TopNavigationFluentWindow 示例"
       },
@@ -331,13 +331,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "遵循 Fluent Design 的应用级顶部菜单栏，配合 RoundMenu 呈现文件、编辑、视图等下拉菜单。",
         "api": {
-          "importPath": "from qfluentwidgets import MenuBar, MenuBarItem",
+          "importPath": "from fluentkit import MenuBar, MenuBarItem",
           "signature": "MenuBar(parent=None) / MenuBarItem(text, menu=None, parent=None)",
           "methods": "addMenu(text, icon=None), addAction(action), addCheckableMenu(...)",
           "signals": "动作通过 RoundMenu / QAction triggered 触发"
         },
         "keywords": "menu menubar roundmenu 菜单栏 下拉菜单",
-        "code": "from qfluentwidgets import MenuBar, Action, FluentIcon\n\nbar = MenuBar()\nfile_menu = bar.addMenu(\"文件(&F)\", FluentIcon.FOLDER)\nfile_menu.addAction(Action(FluentIcon.SAVE, \"保存\"))",
+        "code": "from fluentkit import MenuBar, Action, FluentIcon\n\nbar = MenuBar()\nfile_menu = bar.addMenu(\"文件(&F)\", FluentIcon.FOLDER)\nfile_menu.addAction(Action(FluentIcon.SAVE, \"保存\"))",
         "codeKind": "snippet",
         "codeTitle": "MenuBar / MenuBarItem 示例"
       }
@@ -353,7 +353,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "共享 QAction 的命令栏、变体命令栏、工具面板与命令面板。",
     "widgets": [
@@ -363,13 +363,13 @@ window.DOCS_LIBER = [
         "origin": "enhanced",
         "summary": "修复 P1-02 并升级响应式溢出优先级：同步 Qt QAction 注册与更多菜单、避免孤立分隔符，宽窗口显示图标与文字、窄窗口仅保留图标或收入溢出菜单。",
         "api": {
-          "importPath": "from qfluentwidgets import CommandBar, Action, FluentIcon",
+          "importPath": "from fluentkit import CommandBar, Action, FluentIcon",
           "signature": "CommandBar(parent=None)",
           "methods": "addAction(action), addSeparator(), addHiddenAction(action), setToolButtonStyle(style), setSpacing(px)",
           "signals": "action.triggered"
         },
         "keywords": "command bar toolbar overflow action 命令栏 溢出 优先控件",
-        "code": "from qfluentwidgets import CommandBar, Action, FluentIcon\n\nbar = CommandBar()\nbar.addAction(Action(FluentIcon.ADD, \"新建\", triggered=lambda: print(\"new\")))\nbar.addAction(Action(FluentIcon.SAVE, \"保存\", triggered=lambda: print(\"save\")))\nbar.addSeparator()\nbar.addHiddenAction(Action(FluentIcon.SETTING, \"设置\", triggered=lambda: print(\"setting\")))",
+        "code": "from fluentkit import CommandBar, Action, FluentIcon\n\nbar = CommandBar()\nbar.addAction(Action(FluentIcon.ADD, \"新建\", triggered=lambda: print(\"new\")))\nbar.addAction(Action(FluentIcon.SAVE, \"保存\", triggered=lambda: print(\"save\")))\nbar.addSeparator()\nbar.addHiddenAction(Action(FluentIcon.SETTING, \"设置\", triggered=lambda: print(\"setting\")))",
         "codeKind": "snippet",
         "codeTitle": "CommandBar 示例",
         "images": [
@@ -386,13 +386,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基于单一真实 QAction 同步菜单、工具栏、快捷键与搜索面板状态；CommandPalette 支持模糊搜索、最近使用与可用状态实时映射。",
         "api": {
-          "importPath": "from qfluentwidgets import CommandManager, CommandPalette",
+          "importPath": "from fluentkit import CommandManager, CommandPalette",
           "signature": "CommandManager(parent=None, *, maxRecent=10) / CommandPalette(commandManager=None, parent=None)",
           "methods": "registerAction(id, action, group=..., keywords=...), execute(id), openPalette(), showPalette(), executeCommand(id), executeCurrent()",
           "signals": "commandExecuted(str), recentChanged(list)"
         },
         "keywords": "command manager palette shortcut search 命令面板 快捷键",
-        "code": "from PySide6.QtGui import QAction\nfrom qfluentwidgets import CommandManager, CommandPalette\n\nmgr = CommandManager()\nact = QAction(\"切换主题\")\nact.setShortcut(\"Ctrl+T\")\nmgr.registerAction(\"theme.toggle\", act, group=\"视图\", keywords=[\"theme\", \"dark\"])\npalette = CommandPalette(mgr)\npalette.showPalette()\n# 或直接通过管理器/面板执行：\nmgr.execute(\"theme.toggle\")",
+        "code": "from PySide6.QtGui import QAction\nfrom fluentkit import CommandManager, CommandPalette\n\nmgr = CommandManager()\nact = QAction(\"切换主题\")\nact.setShortcut(\"Ctrl+T\")\nmgr.registerAction(\"theme.toggle\", act, group=\"视图\", keywords=[\"theme\", \"dark\"])\npalette = CommandPalette(mgr)\npalette.showPalette()\n# 或直接通过管理器/面板执行：\nmgr.execute(\"theme.toggle\")",
         "codeKind": "snippet",
         "codeTitle": "CommandManager / CommandPalette 示例",
         "images": [
@@ -409,13 +409,13 @@ window.DOCS_LIBER = [
         "origin": "enhanced",
         "summary": "命令栏增强变体及 View 封装集：VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar 及对应 *CommandBarView。",
         "api": {
-          "importPath": "from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar",
+          "importPath": "from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar",
           "signature": "VerticalCommandBar(parent=None) / ResponsiveCommandBar(parent=None) / MovableCommandBar(parent=None)",
           "methods": "addAction(action), addHiddenAction(action), addSeparator()",
           "signals": "通过 QAction triggered 触发"
         },
         "keywords": "commandbar commandbarview vertical responsive movable 命令栏 垂直 响应式 可拖拽",
-        "code": "from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon\n\nbar = ResponsiveCommandBar()\nbar.addAction(Action(FluentIcon.ADD, \"新建\"))\nbar.addAction(Action(FluentIcon.SAVE, \"保存\"))",
+        "code": "from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon\n\nbar = ResponsiveCommandBar()\nbar.addAction(Action(FluentIcon.ADD, \"新建\"))\nbar.addAction(Action(FluentIcon.SAVE, \"保存\"))",
         "codeKind": "snippet",
         "codeTitle": "Vertical / Responsive / MovableCommandBar & Views 示例"
       },
@@ -425,13 +425,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "面向绘图与编辑器的紧凑工具栏面板：VerticalToolPanel、HorizontalToolPanelView、ScrollableToolPanelView 与 ResponsiveToolPanelView。",
         "api": {
-          "importPath": "from qfluentwidgets import VerticalToolPanel",
+          "importPath": "from fluentkit import VerticalToolPanel",
           "signature": "VerticalToolPanel(parent=None)",
           "methods": "addTool(data_dict), addSeparator(), addWidget(widget)",
           "signals": "工具按钮 clicked()"
         },
         "keywords": "tool panel vertical horizontal scrollable responsive 工具面板",
-        "code": "from qfluentwidgets import VerticalToolPanel, FluentIcon\n\npanel = VerticalToolPanel()\npanel.addTool({\"icon\": FluentIcon.EDIT, \"tooltip\": \"绘制\"})\npanel.addTool({\"icon\": FluentIcon.ZOOM_IN, \"tooltip\": \"放大\"})",
+        "code": "from fluentkit import VerticalToolPanel, FluentIcon\n\npanel = VerticalToolPanel()\npanel.addTool({\"icon\": FluentIcon.EDIT, \"tooltip\": \"绘制\"})\npanel.addTool({\"icon\": FluentIcon.ZOOM_IN, \"tooltip\": \"放大\"})",
         "codeKind": "snippet",
         "codeTitle": "VerticalToolPanel / ToolPanelViews 示例"
       }
@@ -447,7 +447,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。",
     "widgets": [
@@ -457,13 +457,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "支持左/右滑出抽屉面板的窗口容器组件，提供内嵌 Drawer 实时交互演示与独立 DrawerWindow 启动入口。",
         "api": {
-          "importPath": "from qfluentwidgets import DrawerWindow, Drawer",
+          "importPath": "from fluentkit import DrawerWindow, Drawer",
           "signature": "DrawerWindow(parent=None) / Drawer(parent_container, direction)",
           "methods": "show_drawer(), hide_drawer()",
           "signals": "继承 QWidget / FluentWindow"
         },
         "keywords": "drawer window 抽屉 侧边 窗口",
-        "code": "from PySide6.QtWidgets import QWidget\nfrom qfluentwidgets import Drawer\n\ncontainer = QWidget()\ndrawer = Drawer(container, \"left\")\ndrawer.show_drawer()",
+        "code": "from PySide6.QtWidgets import QWidget\nfrom fluentkit import Drawer\n\ncontainer = QWidget()\ndrawer = Drawer(container, \"left\")\ndrawer.show_drawer()",
         "codeKind": "snippet",
         "codeTitle": "DrawerWindow / Drawer 示例"
       },
@@ -473,13 +473,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基于 QML 标题栏/动效启动屏与 QWidget 内容页混合的桌面窗口框架（缺 QtQuick 时优雅降级）。",
         "api": {
-          "importPath": "from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen",
+          "importPath": "from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen",
           "signature": "FluentHybridWindow(parent=None) / HybridSplashScreen(parent=None)",
           "methods": "addSubInterface(...), show()",
           "signals": "继承 QWidget"
         },
         "keywords": "hybrid qml window splash 混合 窗口 启动页",
-        "code": "from qfluentwidgets.hybrid import FluentHybridWindow\n\nwin = FluentHybridWindow()\nwin.resize(900, 600)\nwin.show()",
+        "code": "from fluentkit.hybrid import FluentHybridWindow\n\nwin = FluentHybridWindow()\nwin.resize(900, 600)\nwin.show()",
         "codeKind": "snippet",
         "codeTitle": "FluentHybridWindow / HybridSplashScreen 示例",
         "extraDep": "需 QtQuick / QtQml（PySide6）"
@@ -496,7 +496,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "自适应布局、列表详情、停靠面板与分割器。",
     "widgets": [
@@ -506,13 +506,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "按容器宽度断点在宽/中/窄三档间自动调整列数与排列方式，适合仪表盘卡片网格与响应式工作区。",
         "api": {
-          "importPath": "from qfluentwidgets import AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel",
+          "importPath": "from fluentkit import AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel",
           "signature": "AdaptiveGridLayout(parent=None, minItemWidth=200, maxItemWidth=None, breakpoints=None, equalRowHeight=True)",
           "methods": "addWidget(w), currentBreakpoint(), currentColumnCount(), columnCountForWidth(w)",
           "signals": "breakpointChanged(object), columnCountChanged(int)"
         },
         "keywords": "layout adaptive grid responsive 自适应 响应式 布局",
-        "code": "from qfluentwidgets import AdaptiveGridLayout, CardWidget\n\ngrid = AdaptiveGridLayout(minItemWidth=160, equalRowHeight=True)\nfor i in range(6):\n    grid.addWidget(CardWidget())",
+        "code": "from fluentkit import AdaptiveGridLayout, CardWidget\n\ngrid = AdaptiveGridLayout(minItemWidth=160, equalRowHeight=True)\nfor i in range(6):\n    grid.addWidget(CardWidget())",
         "codeKind": "snippet",
         "codeTitle": "AdaptiveLayout / AdaptiveGridLayout 示例",
         "images": [
@@ -529,13 +529,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "经典主从视图：宽屏并排显示列表与详情，窄屏自动切为单页下钻，并保留当前选中项与滚动位置。",
         "api": {
-          "importPath": "from qfluentwidgets import ListDetailsView",
+          "importPath": "from fluentkit import ListDetailsView",
           "signature": "ListDetailsView(parent=None, breakpoints=None, singlePaneMaxWidth=None, listWidth=None)",
           "methods": "setListWidget(w), setDetailWidget(w), showDetail(), showList(), hasDetailOpen()",
           "signals": "breakpointChanged(object), detailOpened(object)"
         },
         "keywords": "layout list details master detail 列表 详情 主从",
-        "code": "from PySide6.QtWidgets import QListWidget, QLabel\nfrom qfluentwidgets import ListDetailsView\n\nview = ListDetailsView()\nview.setListWidget(QListWidget())\nview.setDetailWidget(QLabel(\"详情内容\"))",
+        "code": "from PySide6.QtWidgets import QListWidget, QLabel\nfrom fluentkit import ListDetailsView\n\nview = ListDetailsView()\nview.setListWidget(QListWidget())\nview.setDetailWidget(QLabel(\"详情内容\"))",
         "codeKind": "snippet",
         "codeTitle": "ListDetailsView 示例",
         "images": [
@@ -552,13 +552,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "适配 Fluent 主题与设计令牌的 QDockWidget，支持四向停靠、浮动、标签合并与默认布局恢复。",
         "api": {
-          "importPath": "from qfluentwidgets import FluentDockWidget",
+          "importPath": "from fluentkit import FluentDockWidget",
           "signature": "FluentDockWidget(title='', parent=None, objectName=None, widget=None, useCustomTitleBar=True)",
           "methods": "setWidget(w), setFloating(bool), toggleViewAction()",
           "signals": "dockLocationChanged(area), topLevelChanged(bool)"
         },
         "keywords": "layout dock panel float 停靠 浮动 工作区",
-        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QMainWindow, QLabel\nfrom qfluentwidgets import FluentDockWidget\n\nwin = QMainWindow()\ndock = FluentDockWidget(\"属性\", win, objectName=\"propDock\", widget=QLabel(\"停靠内容\"))\nwin.addDockWidget(Qt.RightDockWidgetArea, dock)",
+        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QMainWindow, QLabel\nfrom fluentkit import FluentDockWidget\n\nwin = QMainWindow()\ndock = FluentDockWidget(\"属性\", win, objectName=\"propDock\", widget=QLabel(\"停靠内容\"))\nwin.addDockWidget(Qt.RightDockWidgetArea, dock)",
         "codeKind": "snippet",
         "codeTitle": "FluentDockWidget 示例",
         "images": [
@@ -575,13 +575,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "定制 Fluent 样式分割器：FluentSplitter 支持折叠按钮与主题化手柄，DragOnlySplitter 提供极简拖拽分隔线。",
         "api": {
-          "importPath": "from qfluentwidgets import FluentSplitter, DragOnlySplitter",
+          "importPath": "from fluentkit import FluentSplitter, DragOnlySplitter",
           "signature": "FluentSplitter(orientation=Qt.Horizontal, parent=None) / DragOnlySplitter(orientation=Qt.Horizontal, parent=None)",
           "methods": "addWidget(w), setSizes(list), setOrientation(o)",
           "signals": "splitterMoved(int, int)"
         },
         "keywords": "splitter fluent dragonly layout 分割器 布局 折叠",
-        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QWidget\nfrom qfluentwidgets import FluentSplitter, DragOnlySplitter\n\nsp = FluentSplitter(Qt.Horizontal)\nsp.addWidget(QWidget())\nsp.addWidget(QWidget())",
+        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QWidget\nfrom fluentkit import FluentSplitter, DragOnlySplitter\n\nsp = FluentSplitter(Qt.Horizontal)\nsp.addWidget(QWidget())\nsp.addWidget(QWidget())",
         "codeKind": "snippet",
         "codeTitle": "FluentSplitter / DragOnlySplitter 示例"
       }
@@ -597,7 +597,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "状态视图、空态、骨架屏、状态徽标、标签与状态栏。",
     "widgets": [
@@ -607,13 +607,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。",
         "api": {
-          "importPath": "from qfluentwidgets import StateView, ViewState, EmptyState, Skeleton, SkeletonShape",
+          "importPath": "from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape",
           "signature": "StateView(content=None, state=ViewState.CONTENT, parent=None)",
           "methods": "setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)",
           "signals": "stateChanged(object), retryRequested()"
         },
         "keywords": "feedback state empty skeleton loading error 状态 空态 骨架屏 重试",
-        "code": "from PySide6.QtWidgets import QLabel\nfrom qfluentwidgets import StateView, ViewState\n\nsv = StateView(content=QLabel(\"数据内容\"), state=ViewState.CONTENT)\nsv.setState(ViewState.LOADING)\nsv.setState(ViewState.EMPTY)\nsv.setState(ViewState.ERROR)",
+        "code": "from PySide6.QtWidgets import QLabel\nfrom fluentkit import StateView, ViewState\n\nsv = StateView(content=QLabel(\"数据内容\"), state=ViewState.CONTENT)\nsv.setState(ViewState.LOADING)\nsv.setState(ViewState.EMPTY)\nsv.setState(ViewState.ERROR)",
         "codeKind": "snippet",
         "codeTitle": "StateView / EmptyState / Skeleton 示例",
         "images": [
@@ -630,13 +630,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。",
         "api": {
-          "importPath": "from qfluentwidgets import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar",
+          "importPath": "from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar",
           "signature": "StatusBadge(text='', level=StatusLevel.NEUTRAL) / Tag(text='', variant=TagVariant.NEUTRAL) / StatusBar(parent=None)",
           "methods": "setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)",
           "signals": "tag.closed(), tag.toggled(bool)"
         },
         "keywords": "feedback badge tag statusbar 状态 徽标 标签 状态栏",
-        "code": "from qfluentwidgets import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar\n\nbadge = StatusBadge(\"就绪\", level=StatusLevel.SUCCESS, showDot=True)\ntag = Tag(\"PCD\", variant=TagVariant.INFO, closable=False)\nbar = StatusBar()\nbar.setPersistentMessage(\"就绪\")",
+        "code": "from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar\n\nbadge = StatusBadge(\"就绪\", level=StatusLevel.SUCCESS, showDot=True)\ntag = Tag(\"PCD\", variant=TagVariant.INFO, closable=False)\nbar = StatusBar()\nbar.setPersistentMessage(\"就绪\")",
         "codeKind": "snippet",
         "codeTitle": "StatusBadge / Tag / StatusBar 示例",
         "images": [
@@ -659,7 +659,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon 图标库浏览。",
     "widgets": [
@@ -669,13 +669,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "统一图标浏览器：收录 AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon（174 个），支持分类切换、实时搜索、分页与点击复制枚举名。",
         "api": {
-          "importPath": "from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon",
+          "importPath": "from fluentkit import AntDesignIcon, DrawIcon, FluentIcon",
           "signature": "AntDesignIcon.HOME / DrawIcon.LINE / FluentIcon.ADD",
           "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
           "signals": "ToolButton clicked() 复制枚举名"
         },
         "keywords": "icon antdesign drawicon fluenticon 图标 浏览器 搜索 600",
-        "code": "from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton\n\nb1 = ToolButton(AntDesignIcon.HOME)\nb2 = ToolButton(DrawIcon.LINE)\nb3 = ToolButton(FluentIcon.ADD)",
+        "code": "from fluentkit import AntDesignIcon, DrawIcon, FluentIcon, ToolButton\n\nb1 = ToolButton(AntDesignIcon.HOME)\nb2 = ToolButton(DrawIcon.LINE)\nb3 = ToolButton(FluentIcon.ADD)",
         "codeKind": "snippet",
         "codeTitle": "AntDesignIcon / DrawIcon / FluentIcon 示例"
       }
@@ -691,7 +691,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。",
     "widgets": [
@@ -725,13 +725,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。",
         "api": {
-          "importPath": "from qfluentwidgets import ScenePropertyPanel, ScenePropertyBinder",
+          "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
           "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
           "methods": "bindScene(scene), unbind_scene(), activeLayerId(), refresh(), resetTransform(), resetMaterial(), fitActiveLayer(), shutdown()",
           "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
         },
         "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
-        "code": "from qfluentwidgets import VispySceneView, ScenePropertyPanel\n\nscene = VispySceneView()\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
+        "code": "from fluentkit import VispySceneView, ScenePropertyPanel\n\nscene = VispySceneView()\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
         "codeKind": "snippet",
         "codeTitle": "ScenePropertyPanel / ScenePropertyBinder 示例",
         "extraDep": "可选 numpy / vispy",
@@ -749,13 +749,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
         "api": {
-          "importPath": "from qfluentwidgets import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+          "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
           "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
           "methods": "measureTool.add_point((x, y, z)), measureTool.clear(), layerPanel.unbind_scene()",
           "signals": "measureTool.measurementChanged(dict)"
         },
         "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-        "code": "from qfluentwidgets import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool\n\nscene = VispySceneView()\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+        "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool\n\nscene = VispySceneView()\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
         "codeKind": "snippet",
         "codeTitle": "LayerPanel / 视角辅助 / 测量工具 示例",
         "extraDep": "可选 numpy / vispy",
@@ -773,13 +773,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基础 Vispy 二维/三维绘图与交互式画布套件，以多标签页聚合展示 2D 折线、3D 视口、DrawingViewWorkbench（含功能区域 Z 工具、空白画布从零绘制、路径自动建站/约束校验与正/反/双向方向、实时相机同步）、DrawingView 与 InteractiveDrawingWidget。",
         "api": {
-          "importPath": "from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget",
+          "importPath": "from fluentkit import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget",
           "signature": "VispyWidget2D(parent=None) / VispyWidget3D(parent=None, camera_mode='turntable') / DrawingViewWorkbench(parent=None, *, blank=False) / DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
           "methods": "add_line(pos, color='white', width=1.0), add_polygon(pos, color='white', border_color=None), addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addStation(x, y, name=''), addPath(start_station_id, end_station_id, direction='forward'), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible()",
           "signals": "VispyWidget2D/3D: visualAdded(str), visualRemoved(str); InteractiveDrawingWidget: primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)"
         },
         "keywords": "vispy 2d 3d drawing workbench blank zone station path direction camera interactive canvas 绘图 画布 工作台 空白画布 功能区域 站点 路径 方向 交互",
-        "code": "import numpy as np\nfrom qfluentwidgets import VispyWidget2D\n\nw2d = VispyWidget2D()\nxs = np.linspace(0, 10, 100)\nw2d.add_line(np.column_stack([xs, np.sin(xs)]), color=\"#009faa\", width=2.0)",
+        "code": "import numpy as np\nfrom fluentkit import VispyWidget2D\n\nw2d = VispyWidget2D()\nxs = np.linspace(0, 10, 100)\nw2d.add_line(np.column_stack([xs, np.sin(xs)]), color=\"#009faa\", width=2.0)",
         "codeKind": "snippet",
         "codeTitle": "VispyWidget2D / 3D / DrawingView / DrawingViewWorkbench / InteractiveDrawingWidget 示例",
         "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）"
@@ -796,7 +796,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "ECharts 可视化与图表管理器（缺依赖时优雅提示）。",
     "widgets": [
@@ -806,13 +806,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基于 QtWebEngine（PySide6-Addons）的 ECharts 图表组件与统一生命周期管理器 ChartManager（已修复 P2-01 注销信号泄漏）；缺失 WebEngine 或离屏环境下自动展示优雅降级提示。",
         "api": {
-          "importPath": "from qfluentwidgets.components.charts import EChartsWidget, ChartManager",
+          "importPath": "from fluentkit.components.charts import EChartsWidget, ChartManager",
           "signature": "EChartsWidget(parent) / ChartManager()",
           "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
           "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)"
         },
         "keywords": "charts echarts webengine chartmanager echartswidgetstrict 图表 可视化",
-        "code": "# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy\nfrom PySide6.QtWidgets import QVBoxLayout, QWidget\nfrom qfluentwidgets.components.charts import EChartsWidget, ChartManager\n\nconfig = {\n    \"title\": {\"text\": \"示例柱状图\"},\n    \"tooltip\": {\"trigger\": \"axis\"},\n    \"xAxis\": {\"type\": \"category\", \"data\": [\"M3\", \"M4\", \"M5\", \"M6\", \"M7\", \"M8\", \"M9\"]},\n    \"yAxis\": {\"type\": \"value\"},\n    \"series\": [{\"name\": \"用例数\", \"type\": \"bar\", \"data\": [52, 70, 90, 103, 118, 122, 134]}],\n}\n\nhost = QWidget()\nlayout = QVBoxLayout(host)\n# EChartsWidget 必须传入有效的 QWidget 父对象（qframelesswindow_liber 会调用 parent.window()）\nchart = EChartsWidget(host)\nlayout.addWidget(chart)\n\nmanager = ChartManager(host)\nmanager.register_chart(\"demo\", chart, config)\nchart.setOption(config)\n\nhost.resize(800, 500)\nhost.show()",
+        "code": "# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy\nfrom PySide6.QtWidgets import QVBoxLayout, QWidget\nfrom fluentkit.components.charts import EChartsWidget, ChartManager\n\nconfig = {\n    \"title\": {\"text\": \"示例柱状图\"},\n    \"tooltip\": {\"trigger\": \"axis\"},\n    \"xAxis\": {\"type\": \"category\", \"data\": [\"M3\", \"M4\", \"M5\", \"M6\", \"M7\", \"M8\", \"M9\"]},\n    \"yAxis\": {\"type\": \"value\"},\n    \"series\": [{\"name\": \"用例数\", \"type\": \"bar\", \"data\": [52, 70, 90, 103, 118, 122, 134]}],\n}\n\nhost = QWidget()\nlayout = QVBoxLayout(host)\n# EChartsWidget 必须传入有效的 QWidget 父对象（framelesskit 会调用 parent.window()）\nchart = EChartsWidget(host)\nlayout.addWidget(chart)\n\nmanager = ChartManager(host)\nmanager.register_chart(\"demo\", chart, config)\nchart.setOption(config)\n\nhost.resize(800, 500)\nhost.show()",
         "codeKind": "snippet",
         "codeTitle": "EChartsWidget / ChartManager 示例",
         "extraDep": "可选 PySide6-Addons (QtWebEngine) / numpy",
@@ -836,7 +836,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。",
     "widgets": [
@@ -846,13 +846,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。",
         "api": {
-          "importPath": "from qfluentwidgets import AssistantPanel, SuggestionItem, CitationItem",
+          "importPath": "from fluentkit import AssistantPanel, SuggestionItem, CitationItem",
           "signature": "AssistantPanel(parent=None, *, title='AI 助手', suggestions=(), shortcutMode=SendShortcutMode.ENTER)",
           "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
           "signals": "sendRequested(str), stopRequested(), retryRequested(str), citationClicked(object)"
         },
         "keywords": "ai assistant streaming chat 助手 流式 对话",
-        "code": "from qfluentwidgets import AssistantPanel, SuggestionItem\n\npanel = AssistantPanel(\n    title=\"AI 助手（模拟）\",\n    suggestions=[SuggestionItem(\"解释代码\", \"分析当前选中模块\", \"请解释 ScenePropertyPanel\")],\n)\nmsg_id = panel.beginStream(prompt=\"请解释 ScenePropertyPanel\")\npanel.appendStream(\"它基于 PropertyGrid 与 VispySceneView 双向联动。\", msg_id=msg_id)\npanel.endStream(msg_id=msg_id)",
+        "code": "from fluentkit import AssistantPanel, SuggestionItem\n\npanel = AssistantPanel(\n    title=\"AI 助手（模拟）\",\n    suggestions=[SuggestionItem(\"解释代码\", \"分析当前选中模块\", \"请解释 ScenePropertyPanel\")],\n)\nmsg_id = panel.beginStream(prompt=\"请解释 ScenePropertyPanel\")\npanel.appendStream(\"它基于 PropertyGrid 与 VispySceneView 双向联动。\", msg_id=msg_id)\npanel.endStream(msg_id=msg_id)",
         "codeKind": "snippet",
         "codeTitle": "AssistantPanel（模拟流式） 示例",
         "images": [
@@ -869,13 +869,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
         "api": {
-          "importPath": "from qfluentwidgets import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+          "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
           "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=())",
           "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve(), approvalCard.reject()",
           "signals": "approvalCard.decided(object, str), approvalCard.approved(), approvalCard.rejected(), citationView.citationActivated(int)"
         },
         "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
-        "code": "from qfluentwidgets import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem\n\ntool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = (\n    \"--- a/config.py\\n\"\n    \"+++ b/config.py\\n\"\n    \"@@ -1,2 +1,2 @@\\n\"\n    \"-old_value = 1\\n\"\n    \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
+        "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem\n\ntool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = (\n    \"--- a/config.py\\n\"\n    \"+++ b/config.py\\n\"\n    \"@@ -1,2 +1,2 @@\\n\"\n    \"-old_value = 1\\n\"\n    \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
         "codeKind": "snippet",
         "codeTitle": "ToolCallCard / DiffView / ApprovalCard / CitationView 示例",
         "images": [
@@ -892,13 +892,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "基于 QtWebEngine 的流式对话视图（Markdown / KaTeX / 代码高亮），在离屏或无 WebEngine 环境安全降级/手动挂载。",
         "api": {
-          "importPath": "from qfluentwidgets.components.chat_web import StreamingChatView",
+          "importPath": "from fluentkit.components.chat_web import StreamingChatView",
           "signature": "StreamingChatView(parent=None)",
           "methods": "appendMessage(...), beginStream(...), appendStream(...), endStream(...), clear()",
           "signals": "actionRequested, copyRequested"
         },
         "keywords": "chat streaming webengine markdown katex 流式 对话",
-        "code": "from PySide6.QtWidgets import QWidget, QVBoxLayout\nfrom qfluentwidgets.components.chat_web import StreamingChatView\n\nhost = QWidget()\nview = StreamingChatView(host)\nQVBoxLayout(host).addWidget(view)\nview.appendMessage(\"user\", \"你好\")",
+        "code": "from PySide6.QtWidgets import QWidget, QVBoxLayout\nfrom fluentkit.components.chat_web import StreamingChatView\n\nhost = QWidget()\nview = StreamingChatView(host)\nQVBoxLayout(host).addWidget(view)\nview.appendMessage(\"user\", \"你好\")",
         "codeKind": "snippet",
         "codeTitle": "StreamingChatView (WebEngine) 示例",
         "extraDep": "需 QtWebEngine（来自 PySide6-Addons）"
@@ -909,13 +909,13 @@ window.DOCS_LIBER = [
         "origin": "custom",
         "summary": "纯 Qt 原生对话组件家族（零 WebEngine 依赖）：多轮消息流、消息气泡与语法代码块。",
         "api": {
-          "importPath": "from qfluentwidgets import ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatRole",
+          "importPath": "from fluentkit import ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatRole",
           "signature": "ChatConversationView(parent=None) / CodeBlockWidget(language='', code='', parent=None) / ChatBubble(role, parent=None)",
           "methods": "addMessage(role, text_or_segments, avatar=None, show_actions=False)",
           "signals": "代码块复制与动作回调"
         },
         "keywords": "chat native conversation bubble codeblock 原生 对话 气泡 代码块",
-        "code": "from qfluentwidgets import ChatConversationView, ChatRole\n\nconv = ChatConversationView()\nconv.addMessage(ChatRole.USER, \"你好，演示原生对话\")\nconv.addMessage(ChatRole.ASSISTANT, \"已渲染纯 Qt 对话消息。\")",
+        "code": "from fluentkit import ChatConversationView, ChatRole\n\nconv = ChatConversationView()\nconv.addMessage(ChatRole.USER, \"你好，演示原生对话\")\nconv.addMessage(ChatRole.ASSISTANT, \"已渲染纯 Qt 对话消息。\")",
         "codeKind": "snippet",
         "codeTitle": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble 示例"
       }

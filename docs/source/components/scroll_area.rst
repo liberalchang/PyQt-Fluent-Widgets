@@ -31,7 +31,7 @@ ScrollArea
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.scroll_area import ScrollArea
+   from fluentkit.components.widgets.scroll_area import ScrollArea
    
    # 创建滚动区域
    scroll_area = ScrollArea()

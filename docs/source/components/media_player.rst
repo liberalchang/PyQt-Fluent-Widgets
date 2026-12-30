@@ -32,7 +32,7 @@ MediaPlayerBase
 
 .. code-block:: python
 
-   from qfluentwidgets.multimedia.media_player import MediaPlayer
+   from fluentkit.multimedia.media_player import MediaPlayer
    
    # 创建媒体播放器
    player = MediaPlayer()

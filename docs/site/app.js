@@ -8,15 +8,15 @@
   }
 
   var META = {
-    title: 'QFluentWidgets',
-    fullName: 'PySide6-Fluent-Widgets-Liber',
-    version: '1.11.3.post6',
-    upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (PySide6 d6f5a01 / v1.11.3)',
-    repoUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6',
-    pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Widgets-Liber/',
-    releasesUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases',
-    releaseTagUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6',
-    galleryInstallerUrl: 'https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe'
+    title: 'PySide6-Fluent-Kit',
+    fullName: 'PySide6-Fluent-Kit',
+    version: '2.0.0',
+    upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (GPLv3)',
+    repoUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit',
+    pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Kit/',
+    releasesUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases',
+    releaseTagUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0',
+    galleryInstallerUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe'
   };
 
   var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);

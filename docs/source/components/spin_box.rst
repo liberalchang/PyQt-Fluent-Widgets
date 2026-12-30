@@ -35,7 +35,7 @@ SpinBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.spin_box import SpinBox, DoubleSpinBox
+   from fluentkit.components.widgets.spin_box import SpinBox, DoubleSpinBox
    
    # 创建整数输入框
    spin_box = SpinBox()

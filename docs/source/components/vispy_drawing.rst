@@ -12,7 +12,7 @@ Vispy Drawing 模块提供基于 Vispy 的交互式 2D 绘图功能，支持多�
 - **交互管理** - 支持绘制、选择、移动等交互模式
 - **图层管理** - 提供三级层级结构的图层管理功能
 - **坐标系统** - 支持屏幕坐标与世界坐标的严格互逆转换
-- **重构扩展导出** - ``qfluentwidgets.components.vispy.drawing`` 子包导出 ``DrawingDocument``、``EditorSession``、``rgba_float``/``rgba_u8``、``ExtensionRegistry``、``EngineeringSnapProvider``、``MapSnapProvider``、``BasemapCalibration``、``PATH_DIRECTIONS``、``get_path_direction``/``set_path_direction``、``add_path_with_auto_stations`` 等；顶层 ``qfluentwidgets`` 保持既有公开 API 兼容。
+- **重构扩展导出** - ``fluentkit.components.vispy.drawing`` 子包导出 ``DrawingDocument``、``EditorSession``、``rgba_float``/``rgba_u8``、``ExtensionRegistry``、``EngineeringSnapProvider``、``MapSnapProvider``、``BasemapCalibration``、``PATH_DIRECTIONS``、``get_path_direction``/``set_path_direction``、``add_path_with_auto_stations`` 等；顶层 ``fluentkit`` 保持既有公开 API 兼容。
 - **性能与渲染说明** - 10,000 线段空白拾取采用按图层 NumPy bbox 粗筛 + 精确几何检测（P95 ≈ 0.036 ms）；合批 2D 渲染（``Batched2DRenderer``）已落地，1,000 混合对象拖动 20 个 P95 纯绘制 ≈ 11.12 ms、含回读 ≈ 22.54 ms；批量创建请使用 ``with canvas.batch_build():``，批量删除、图层显隐切换与多选颜色/透明度更新均为 O(1)/O(N) 单次上传。
 - **工作台、自动建站与路径方向** - ``DrawingViewWorkbench`` 提供专用「功能区域」工具（快捷键 ``Z``，支持矩形/多边形与区域预设）、``blank=True`` / ``new_blank_scene()`` / ``load_demo_basemap_only()`` 从零绘制流程、路径空白点击自动建站（原子撤销）、三种路径方向（``forward`` / ``reverse`` / ``bidirectional``，同步 UI/覆盖层箭头/SVG 标记）以及相机变更即时同步覆盖层与缩放标签；详见 :doc:`drawing_view`。
 
@@ -26,7 +26,7 @@ StyleData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import StyleData
+   from fluentkit.components.vispy import StyleData
    
    # 创建样式数据
    style = StyleData(
@@ -43,7 +43,7 @@ PrimitiveData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import PrimitiveData
+   from fluentkit.components.vispy import PrimitiveData
    
    # 创建基础图元数据
    primitive = PrimitiveData(
@@ -59,7 +59,7 @@ LineData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import LineData
+   from fluentkit.components.vispy import LineData
    
    # 创建线条数据
    line_data = LineData(
@@ -74,7 +74,7 @@ BezierData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import BezierData
+   from fluentkit.components.vispy import BezierData
    
    # 创建贝塞尔曲线数据
    bezier_data = BezierData(
@@ -89,7 +89,7 @@ ArcData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import ArcData
+   from fluentkit.components.vispy import ArcData
    
    # 创建圆弧数据
    arc_data = ArcData(
@@ -107,7 +107,7 @@ CircleData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import CircleData
+   from fluentkit.components.vispy import CircleData
    
    # 创建圆形数据
    circle_data = CircleData(
@@ -123,7 +123,7 @@ RectangleData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import RectangleData
+   from fluentkit.components.vispy import RectangleData
    
    # 创建矩形数据
    rect_data = RectangleData(
@@ -139,7 +139,7 @@ PolygonData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import PolygonData
+   from fluentkit.components.vispy import PolygonData
    
    # 创建多边形数据
    polygon_data = PolygonData(
@@ -154,7 +154,7 @@ MarkersData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import MarkersData
+   from fluentkit.components.vispy import MarkersData
    
    # 创建标记数据
    markers_data = MarkersData(
@@ -169,7 +169,7 @@ ImageData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import ImageData
+   from fluentkit.components.vispy import ImageData
    
    # 创建图像数据
    image_data = ImageData(
@@ -185,7 +185,7 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import InteractiveDrawingWidget
+   from fluentkit.components.vispy import InteractiveDrawingWidget
    
    # 创建交互式绘图控件
    drawing_widget = InteractiveDrawingWidget(parent=parent)
@@ -201,9 +201,9 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import InteractiveDrawingWidget
-   from qfluentwidgets.components.vispy import StyleData, LineData, CircleData
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.vispy import InteractiveDrawingWidget
+   from fluentkit.components.vispy import StyleData, LineData, CircleData
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    
@@ -263,9 +263,9 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy import InteractiveDrawingWidget
-   from qfluentwidgets.components.vispy import StyleData, BezierData, RectangleData, PolygonData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy import InteractiveDrawingWidget
+   from fluentkit.components.vispy import StyleData, BezierData, RectangleData, PolygonData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    

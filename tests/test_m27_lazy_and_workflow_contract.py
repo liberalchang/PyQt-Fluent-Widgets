@@ -32,7 +32,7 @@ from examples.app_workflows.filter_batch_edit_app import (
     Deterministic100kPagedDataSource,
     FilterBatchEditPage,
 )
-from qfluentwidgets.components.data_workspace.workflow_guard import (
+from fluentkit.components.data_workspace.workflow_guard import (
     RequestEpochGuard,
     SubmissionLock,
 )
@@ -75,9 +75,9 @@ class TestDataWorkspaceLazyExports(unittest.TestCase):
     def test_direct_workflow_guard_import_stays_lightweight(self):
         data = _run_python(
             "import json, sys; "
-            "from qfluentwidgets.components.data_workspace.workflow_guard import "
+            "from fluentkit.components.data_workspace.workflow_guard import "
             "RequestToken, RequestEpochGuard, SubmissionLock, AsyncPagedWindowCache; "
-            "qfw = sorted(m for m in sys.modules if m.startswith('qfluentwidgets')); "
+            "qfw = sorted(m for m in sys.modules if m.startswith('fluentkit')); "
             "print(json.dumps({"
             "'qfw_count': len(qfw), "
             "'qt_widgets': 'PySide6.QtWidgets' in sys.modules, "
@@ -88,14 +88,14 @@ class TestDataWorkspaceLazyExports(unittest.TestCase):
         self.assertFalse(data["qt_widgets"], f"QtWidgets unexpectedly imported: {data}")
         self.assertFalse(data["qt_gui"], f"QtGui unexpectedly imported: {data}")
         self.assertEqual(data["heavy"], [], f"Heavy optional deps imported: {data}")
-        self.assertLessEqual(data["qfw_count"], 20, f"Too many qfluentwidgets modules: {data}")
+        self.assertLessEqual(data["qfw_count"], 20, f"Too many fluentkit modules: {data}")
 
     def test_package_import_of_workflow_guard_symbols_stays_lightweight(self):
         data = _run_python(
             "import json, sys; "
-            "from qfluentwidgets.components.data_workspace import "
+            "from fluentkit.components.data_workspace import "
             "RequestToken, RequestEpochGuard, SubmissionLock, AsyncPagedWindowCache; "
-            "qfw = sorted(m for m in sys.modules if m.startswith('qfluentwidgets')); "
+            "qfw = sorted(m for m in sys.modules if m.startswith('fluentkit')); "
             "print(json.dumps({"
             "'qfw_count': len(qfw), "
             "'qt_widgets': 'PySide6.QtWidgets' in sys.modules, "
@@ -106,13 +106,13 @@ class TestDataWorkspaceLazyExports(unittest.TestCase):
         self.assertFalse(data["qt_widgets"], f"QtWidgets unexpectedly imported: {data}")
         self.assertFalse(data["qt_gui"], f"QtGui unexpectedly imported: {data}")
         self.assertEqual(data["heavy"], [], f"Heavy optional deps imported: {data}")
-        self.assertLessEqual(data["qfw_count"], 20, f"Too many qfluentwidgets modules: {data}")
+        self.assertLessEqual(data["qfw_count"], 20, f"Too many fluentkit modules: {data}")
 
     def test_lazy_ui_symbol_identity_and_wildcard_exports(self):
         script = "\n".join(
             [
                 "import importlib, json",
-                "import qfluentwidgets.components.data_workspace as dw",
+                "import fluentkit.components.data_workspace as dw",
                 "ui_names = [",
                 "    'FilterBuilder', 'PagedDataSourceController', 'FluentTreeGrid',",
                 "    'DataFormBinder', 'PropertyInspector', 'VirtualListView',",
@@ -126,7 +126,7 @@ class TestDataWorkspaceLazyExports(unittest.TestCase):
                 "    if actual is not expected:",
                 "        mismatches.append(name)",
                 "ns = {}",
-                "exec('from qfluentwidgets.components.data_workspace import *', ns)",
+                "exec('from fluentkit.components.data_workspace import *', ns)",
                 "missing_star = [n for n in dw.__all__ if n not in ns]",
                 "missing_dir = [n for n in dw.__all__ if n not in dir(dw)]",
                 "missing_ui = [n for n in ui_names if n not in ns]",

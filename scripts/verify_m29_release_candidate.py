@@ -4,7 +4,7 @@
 
 Produces a single sanitized JSON manifest tying together:
 - exact git commit SHA (and working-tree dirty flag)
-- static package version read from ``qfluentwidgets/_version.py``
+- static package version read from ``fluentkit/_version.py``
 - wheel (and optional sdist) SHA-256, size, METADATA, py.typed, M27 subpackages & M28 modules
 - resource verification via ``scripts/check_resources.py --strict-baseline --wheel <whl>``
 - optional clean-checkout link check via ``scripts/check_clean_checkout_links.py``
@@ -35,7 +35,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import zipfile
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PACKAGE_NAME = "PySide6-Fluent-Widgets-Liber"
+PACKAGE_NAME = "PySide6-Fluent-Kit"
 DEFAULT_OUT_DIR = Path("build") / "m29_rc"
 
 MATRIX_PLATFORMS: Tuple[str, ...] = ("Windows", "Ubuntu")
@@ -57,14 +57,14 @@ UNVERIFIED_BOUNDARIES: Tuple[str, ...] = (
 )
 
 M27_SUBPACKAGES: Tuple[str, ...] = (
-    "qfluentwidgets/components/widgets/_feedback_progress",
-    "qfluentwidgets/components/widgets/_inputs_combos",
-    "qfluentwidgets/components/widgets/_feedback_notification",
+    "fluentkit/components/widgets/_feedback_progress",
+    "fluentkit/components/widgets/_inputs_combos",
+    "fluentkit/components/widgets/_feedback_notification",
 )
 
 M28_MODULES: Tuple[str, ...] = (
-    "qfluentwidgets/components/data_workspace/remote_selector.py",
-    "qfluentwidgets/components/data_workspace/async_wizard.py",
+    "fluentkit/components/data_workspace/remote_selector.py",
+    "fluentkit/components/data_workspace/async_wizard.py",
 )
 
 _WINDOWS_ABS_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/][^\s\"'<>|;,)\]]+")
@@ -80,12 +80,12 @@ def read_static_version(
     *,
     git_ref: Optional[str] = None,
 ) -> str:
-    """Read ``__version__`` statically from ``qfluentwidgets/_version.py`` without importing Qt.
+    """Read ``__version__`` statically from ``fluentkit/_version.py`` without importing Qt.
 
     When ``git_ref`` is provided, the file is read strictly from that Git commit
     and never falls back to the working tree.
     """
-    rel_path = "qfluentwidgets/_version.py"
+    rel_path = "fluentkit/_version.py"
     if git_ref is not None:
         ref_text = str(git_ref).strip()
         if not ref_text:
@@ -197,10 +197,10 @@ def inspect_wheel_artifact(
             f"wheel version mismatch: expected {expected_version!r}, got {actual_version!r}"
         )
 
-    py_files = [n for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py")]
-    has_py_typed = "qfluentwidgets/py.typed" in name_set
+    py_files = [n for n in names if n.startswith("fluentkit/") and n.endswith(".py")]
+    has_py_typed = "fluentkit/py.typed" in name_set
     if not has_py_typed:
-        errors.append("missing qfluentwidgets/py.typed")
+        errors.append("missing fluentkit/py.typed")
 
     m27_status: Dict[str, bool] = {}
     for subpkg in M27_SUBPACKAGES:
@@ -219,12 +219,12 @@ def inspect_wheel_artifact(
             errors.append(f"missing M28 module: {mod}")
     has_m28_modules = all(m28_status.values())
 
-    has_main_qrc = "qfluentwidgets/_rc/resource.py" in name_set
-    has_hybrid_qrc = "qfluentwidgets/hybrid/resource_qml.py" in name_set
+    has_main_qrc = "fluentkit/_rc/resource.py" in name_set
+    has_hybrid_qrc = "fluentkit/hybrid/resource_qml.py" in name_set
     if not has_main_qrc:
-        errors.append("missing qfluentwidgets/_rc/resource.py")
+        errors.append("missing fluentkit/_rc/resource.py")
     if not has_hybrid_qrc:
-        errors.append("missing qfluentwidgets/hybrid/resource_qml.py")
+        errors.append("missing fluentkit/hybrid/resource_qml.py")
 
     return {
         "filename": path.name,

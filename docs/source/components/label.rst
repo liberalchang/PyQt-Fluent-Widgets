@@ -51,7 +51,7 @@ HyperlinkLabel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.label import (
+   from fluentkit.components.widgets.label import (
        TitleLabel, BodyLabel, CaptionLabel, SubtitleLabel
    )
    

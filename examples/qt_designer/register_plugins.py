@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from examples.qt_designer.qfluentwidgets_plugin import (
+from examples.qt_designer.fluentkit_plugin import (
     DESIGNER_AVAILABLE,
     PILOT_SPEC_MAP,
     PILOT_WIDGET_SPECS,
@@ -56,7 +56,7 @@ def load_ui_xml(xml_text: str, parent: Optional[QWidget] = None) -> QWidget:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Qt Designer pilot plugin helper for PySide6-Fluent-Widgets-Liber")
+    parser = argparse.ArgumentParser(description="Qt Designer pilot plugin helper for PySide6-Fluent-Kit")
     parser.add_argument("--list", action="store_true", help="List registered pilot lightweight widgets")
     parser.add_argument("--export-ui", type=Path, default=None, help="Export sample .ui XML file")
     parser.add_argument("--register", action="store_true", help="Register plugins with Qt Designer collection")

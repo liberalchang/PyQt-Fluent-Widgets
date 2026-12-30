@@ -83,17 +83,17 @@ class TestM23SetupMetadata(unittest.TestCase):
         source = SETUP_PY.read_text(encoding="utf-8")
         tree = ast.parse(source, filename=str(SETUP_PY))
 
-        # No Qt or qfluentwidgets imports at module level or inside _read_version().
+        # No Qt or fluentkit imports at module level or inside _read_version().
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     self.assertFalse(
-                        alias.name.startswith(("qfluentwidgets", "PySide6", "PyQt")),
+                        alias.name.startswith(("fluentkit", "PySide6", "PyQt")),
                         f"setup.py must not import {alias.name}",
                     )
             elif isinstance(node, ast.ImportFrom) and node.module:
                 self.assertFalse(
-                    node.module.startswith(("qfluentwidgets", "PySide6", "PyQt")),
+                    node.module.startswith(("fluentkit", "PySide6", "PyQt")),
                     f"setup.py must not import from {node.module}",
                 )
 
@@ -103,14 +103,14 @@ class TestM23SetupMetadata(unittest.TestCase):
         self.assertEqual(len(reader_defs), 1, "setup.py must define static _read_version()")
 
         kwargs = _extract_setup_kwargs(SETUP_PY)
-        self.assertEqual(kwargs.get("name"), "PySide6-Fluent-Widgets-Liber")
+        self.assertEqual(kwargs.get("name"), "PySide6-Fluent-Kit")
         self.assertEqual(kwargs.get("python_requires"), ">=3.9")
 
         install_requires = kwargs.get("install_requires")
         self.assertIsInstance(install_requires, list)
         for dep in (
             "PySide6>=6.5.0",
-            "PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
+            "PySide6-Frameless-Kit==1.0.0",
             "darkdetect",
         ):
             self.assertIn(dep, install_requires)
@@ -128,9 +128,9 @@ class TestM23SetupMetadata(unittest.TestCase):
 
         package_data = kwargs.get("package_data")
         self.assertIsInstance(package_data, dict)
-        self.assertIn("py.typed", package_data.get("qfluentwidgets", []))
-        self.assertIn("qfluentwidgets.components.chat_web", package_data)
-        self.assertGreaterEqual(len(package_data["qfluentwidgets.components.chat_web"]), 7)
+        self.assertIn("py.typed", package_data.get("fluentkit", []))
+        self.assertIn("fluentkit.components.chat_web", package_data)
+        self.assertGreaterEqual(len(package_data["fluentkit.components.chat_web"]), 7)
 
         extras_require = kwargs.get("extras_require")
         self.assertIsInstance(extras_require, dict)
@@ -141,15 +141,15 @@ class TestM23SetupMetadata(unittest.TestCase):
         self.assertIsInstance(project_urls, dict)
         self.assertEqual(
             project_urls.get("Documentation"),
-            "https://liberalchang.github.io/PyQt-Fluent-Widgets/",
+            "https://liberalchang.github.io/PySide6-Fluent-Kit/",
         )
         self.assertEqual(
             project_urls.get("Source Code"),
-            "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
+            "https://github.com/liberalchang/PySide6-Fluent-Kit",
         )
         self.assertEqual(
             project_urls.get("Bug Tracker"),
-            "https://github.com/liberalchang/PyQt-Fluent-Widgets/issues",
+            "https://github.com/liberalchang/PySide6-Fluent-Kit/issues",
         )
 
 
@@ -174,15 +174,15 @@ class TestPyPILongDescriptionAndLinks(unittest.TestCase):
         readme_before = readme_path.read_bytes()
         expected_version = wheel_tool.read_static_version()
         tag = f"v{expected_version}"
-        base = "https://github.com/liberalchang/PyQt-Fluent-Widgets"
+        base = "https://github.com/liberalchang/PySide6-Fluent-Kit"
 
         _, captured = self._load_setup_module()
 
-        self.assertEqual(captured["name"], "PySide6-Fluent-Widgets-Liber")
+        self.assertEqual(captured["name"], "PySide6-Fluent-Kit")
         self.assertEqual(captured["version"], expected_version)
         self.assertEqual(
             captured["project_urls"]["Documentation"],
-            "https://liberalchang.github.io/PyQt-Fluent-Widgets/",
+            "https://liberalchang.github.io/PySide6-Fluent-Kit/",
         )
         self.assertEqual(captured["long_description_content_type"], "text/markdown")
 
@@ -222,7 +222,7 @@ class TestPyPILongDescriptionAndLinks(unittest.TestCase):
     def test_synthetic_rewrite_rules_edge_cases(self):
         module, _ = self._load_setup_module()
         version = "1.11.3.post6"
-        base = f"https://github.com/liberalchang/PyQt-Fluent-Widgets"
+        base = f"https://github.com/liberalchang/PySide6-Fluent-Kit"
         tag = f"v{version}"
 
         with tempfile.TemporaryDirectory(prefix="qfw_setup_links_") as tmp:
@@ -388,11 +388,11 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                 whl = tmp_path / f"syn_{label}.whl"
                 metadata = eol.join([
                     "Metadata-Version: 2.1",
-                    "Name: PySide6-Fluent-Widgets-Liber",
+                    "Name: PySide6-Fluent-Kit",
                     f"Version: {version}",
                     "Requires-Python: >=3.9",
                     "Requires-Dist: PySide6>=6.5.0",
-                    "Requires-Dist: PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
+                    "Requires-Dist: PySide6-Frameless-Kit==1.0.0",
                     "Requires-Dist: darkdetect",
                     "",
                     "Long description body",
@@ -400,12 +400,12 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                 ]) + eol
                 with zipfile.ZipFile(whl, "w") as zf:
                     zf.writestr("pkg-1.0.0.dist-info/METADATA", metadata)
-                    zf.writestr("qfluentwidgets/_version.py", f'__version__ = "{version}"{eol}')
-                    zf.writestr("qfluentwidgets/_rc/resource.py", "")
-                    zf.writestr("qfluentwidgets/hybrid/resource_qml.py", "")
-                    zf.writestr("qfluentwidgets/py.typed", "")
+                    zf.writestr("fluentkit/_version.py", f'__version__ = "{version}"{eol}')
+                    zf.writestr("fluentkit/_rc/resource.py", "")
+                    zf.writestr("fluentkit/hybrid/resource_qml.py", "")
+                    zf.writestr("fluentkit/py.typed", "")
                     for idx in range(31):
-                        zf.writestr(f"qfluentwidgets/components/chat_web/web/f{idx}.js", "")
+                        zf.writestr(f"fluentkit/components/chat_web/web/f{idx}.js", "")
 
                 insp = wheel_tool.inspect_wheel(
                     whl,
@@ -420,7 +420,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                     insp["requires_dist"],
                     [
                         "PySide6>=6.5.0",
-                        "PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
+                        "PySide6-Frameless-Kit==1.0.0",
                         "darkdetect",
                     ],
                 )
@@ -457,15 +457,14 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
             normalized_dists = {d.replace(" ", "") for d in insp["requires_dist"]}
             self.assertIn("PySide6>=6.5.0", normalized_dists)
             frameless_entry = next(
-                (d for d in normalized_dists if d.startswith("PySide6-Frameless-Window-Liber")),
+                (d for d in normalized_dists if d.startswith("PySide6-Frameless-Kit")),
                 "",
             )
             self.assertTrue(frameless_entry, f"Missing frameless dependency in {insp['requires_dist']}")
             self.assertIn(
                 frameless_entry,
                 {
-                    "PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
-                    "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+                    "PySide6-Frameless-Kit==1.0.0",
                 },
             )
             self.assertIn("darkdetect", normalized_dists)
@@ -506,7 +505,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
             "ok": True,
             "python_version": "3.11.9",
             "pyside6_version": "6.12.1",
-            "frameless_version": "0.8.2.post1",
+            "frameless_version": "1.0.0",
             "darkdetect_version": "0.8.0",
             "core_smoke_ok": True,
         }
@@ -521,7 +520,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                 return subprocess.CompletedProcess(cmd, rc, "ok" if rc == 0 else "broken", "")
             if "uninstall" in cmd:
                 return subprocess.CompletedProcess(cmd, uninstall_rc, "", "uninstall err" if uninstall_rc else "")
-            if any("find_spec('qfluentwidgets')" in part for part in cmd):
+            if any("find_spec('fluentkit')" in part for part in cmd):
                 return subprocess.CompletedProcess(cmd, absent_rc, "", "")
             return subprocess.CompletedProcess(cmd, 0, json.dumps(runtime_payload), "")
 
@@ -551,7 +550,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
         self.assertTrue(res["post_uninstall_import_absent"])
         self.assertTrue(res["post_uninstall_pip_check_ok"])
         self.assertEqual(res["pyside6_version"], "6.12.1")
-        self.assertEqual(res["frameless_version"], "0.8.2.post1")
+        self.assertEqual(res["frameless_version"], "1.0.0")
         self.assertEqual(res["darkdetect_version"], "0.8.0")
         self.assertEqual(res["python_version"], "3.11.9")
         self.assertTrue(any("uninstall" in c and wheel_tool.PACKAGE_NAME in c for c in calls))

@@ -4,7 +4,7 @@ M8 AI assistant components regression tests (offscreen, stdlib unittest).
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m8_ai_assistant.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m8_ai_assistant.py -v
 """
 
 import os
@@ -23,8 +23,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     ApprovalCard,
     ApprovalStatus,
     AssistantMessage,
@@ -148,7 +148,7 @@ class TestM8AIAssistant(unittest.TestCase):
         script = (
             "import sys; sys.modules['numpy'] = None; sys.modules['vispy'] = None; "
             f"sys.path.insert(0, {REPO_ROOT!r}); "
-            "from qfluentwidgets import AssistantPanel, ChatInput, SuggestionCard, "
+            "from fluentkit import AssistantPanel, ChatInput, SuggestionCard, "
             "ToolCallCard, CodeBlock, DiffView, ApprovalCard, CitationView; "
             "print('OK')"
         )
@@ -170,7 +170,7 @@ class TestM8AIAssistant(unittest.TestCase):
         conv.clear()
         self.assertEqual(len(conv.messages()), 0)
 
-        from qfluentwidgets.components.chat_web import StreamingChatView
+        from fluentkit.components.chat_web import StreamingChatView
         self.assertTrue(callable(StreamingChatView))
         conv.deleteLater()
         _flush()

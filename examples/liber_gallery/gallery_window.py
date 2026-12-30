@@ -1,5 +1,5 @@
 # coding:utf-8
-"""Unified desktop Gallery window for PySide6-Fluent-Widgets-Liber (G3/G4)."""
+"""Unified desktop Gallery window for PySide6-Fluent-Kit (G3/G4)."""
 
 from collections import OrderedDict
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     ComboBox,
@@ -53,7 +53,7 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.font import getFont
+from fluentkit.common.font import getFont
 
 from ._sidebar_widgets import KIND_LABELS, ORIGIN_LABELS
 from .gallery_navigation import BY_ID, ITEMS, TYPES
@@ -308,7 +308,7 @@ class LiberGalleryWindow(QWidget):
     ):
         super().__init__(parent)
         self.setObjectName("LiberGalleryWindow")
-        self.setWindowTitle("PySide6-Fluent-Widgets-Liber · Liber Gallery")
+        self.setWindowTitle("PySide6-Fluent-Kit · Liber Gallery")
         logo_icon = official_logo_icon()
         if not logo_icon.isNull():
             self.setWindowIcon(logo_icon)
@@ -1430,7 +1430,7 @@ class LiberGalleryWindow(QWidget):
     def _attach_material_controller(self) -> Any:
         if self._cleaned or self._material_controller is not None:
             return self._material_controller
-        from qfluentwidgets.components.theme_designer.material_bridge import get_controller_for
+        from fluentkit.components.theme_designer.material_bridge import get_controller_for
 
         ctrl = get_controller_for(self, factory=self._controller_factory)
         if ctrl is not None:
@@ -1446,7 +1446,7 @@ class LiberGalleryWindow(QWidget):
 
     def openThemeDesigner(self):
         """Open the standalone M13 Theme Designer dialog from the top parameter bar."""
-        from qfluentwidgets.components.theme_designer.designer_window import ThemeDesignerDialog
+        from fluentkit.components.theme_designer.designer_window import ThemeDesignerDialog
 
         if self._theme_designer_dialog is not None:
             try:
@@ -1489,9 +1489,9 @@ class LiberGalleryWindow(QWidget):
         if self._cleaned:
             return
         self._sync_param_controls()
-        from qfluentwidgets.common.design_tokens import MaterialMode, materialMode
-        from qfluentwidgets.common.theme_a11y import apply_window_material_effect
-        from qfluentwidgets.components.theme_designer.material_bridge import (
+        from fluentkit.common.design_tokens import MaterialMode, materialMode
+        from fluentkit.common.theme_a11y import apply_window_material_effect
+        from fluentkit.components.theme_designer.material_bridge import (
             extract_material_snapshot,
             get_surface_color,
         )
@@ -1546,7 +1546,7 @@ class LiberGalleryWindow(QWidget):
         radius = designMetric("containerRadius", self, 8)
         ctrl_radius = designMetric("controlRadius", self, 4)
 
-        from qfluentwidgets.common.theme_qss_adapter import build_scrollbar_qss
+        from fluentkit.common.theme_qss_adapter import build_scrollbar_qss
 
         border_strong = colorToQss(semanticColor(SemanticColor.BORDER_STRONG, widget=self))
         self.setStyleSheet(

@@ -4,7 +4,7 @@
 
 ## 1. 组件清单与公开导出
 
-均可通过 `qfluentwidgets` 顶层导入（同时保持原有 `ChatMessageWidget`、`ChatConversationView`、`CodeBlockWidget`、`StreamingChatView` 兼容不变）：
+均可通过 `fluentkit` 顶层导入（同时保持原有 `ChatMessageWidget`、`ChatConversationView`、`CodeBlockWidget`、`StreamingChatView` 兼容不变）：
 
 | 组件 / 类型 | 说明 |
 |---|---|
@@ -24,7 +24,7 @@
 应用层通过信号或回调注入业务执行逻辑（发送、停止、重试）：
 
 ```python
-from qfluentwidgets import AssistantPanel, AssistantMessageRole, CitationItem
+from fluentkit import AssistantPanel, AssistantMessageRole, CitationItem
 
 panel = AssistantPanel(title="AI 助手")
 panel.setSendHandler(lambda text: start_mock_stream(text))
@@ -72,7 +72,7 @@ panel.retryMessage(mid)           # 触发 retryRequested / retryHandler
 示例脚本：
 
 ```powershell
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/widgets/ai_assistant_demo.py
+D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B examples/widgets/ai_assistant_demo.py
 ```
 
 首版不包含：真实大模型/HTTP 调用、完整 Markdown 渲染引擎、消息持久化存储、多会话后端、QWebEngine 依赖或 M9 Gallery 集成。
@@ -81,5 +81,5 @@ D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/widgets/ai
 
 ```powershell
 $env:QT_QPA_PLATFORM='offscreen'
-D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m8_ai_assistant.py -v
+D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m8_ai_assistant.py -v
 ```

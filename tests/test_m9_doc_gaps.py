@@ -30,8 +30,8 @@ from PySide6.QtGui import QKeyEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     ColorMode,
     DensityMode,
     LayerTransform,
@@ -360,8 +360,8 @@ class TestM9DocGaps(unittest.TestCase):
 
     def test_breadcrumb_positive_font_pixel_size_and_label_getter(self):
         """Regression: getFont() uses pointSizeF (pixelSize()==-1); BreadcrumbBar & Label must stay positive."""
-        from qfluentwidgets import BodyLabel, BreadcrumbBar
-        from qfluentwidgets.common.font import fontPixelSize, getFont
+        from fluentkit import BodyLabel, BreadcrumbBar
+        from fluentkit.common.font import fontPixelSize, getFont
 
         f = getFont(14)
         self.assertEqual(f.pixelSize(), -1)
@@ -481,7 +481,7 @@ class TestM9DocGaps(unittest.TestCase):
             _flush()
 
         # 4. FluentHybridWindow init must not fail with missing 'bridge' on early resizeEvent
-        from qfluentwidgets.hybrid import FluentHybridWindow, resource_qml  # noqa: F401
+        from fluentkit.hybrid import FluentHybridWindow, resource_qml  # noqa: F401
         hw = FluentHybridWindow()
         try:
             self.assertIsNotNone(hw.bridge)
@@ -852,8 +852,8 @@ class TestM9DocGaps(unittest.TestCase):
 
     def test_catalog_api_and_diff_sample_accuracy(self):
         """Verify catalog metadata APIs exist, ApprovalCard/CitationView signals match, and Diff parses."""
-        from qfluentwidgets.components.widgets.diff_view import parseUnifiedDiff
-        from qfluentwidgets.components.widgets.ai_cards import ApprovalCard, CitationView
+        from fluentkit.components.widgets.diff_view import parseUnifiedDiff
+        from fluentkit.components.widgets.ai_cards import ApprovalCard, CitationView
 
         ai_entry = get_catalog_entry("ai-cards-diff")
         self.assertIn("diffView.setViewMode", str(ai_entry["methods"]))
@@ -886,8 +886,8 @@ class TestM9DocGaps(unittest.TestCase):
         import inspect
         from unittest import mock
         from PySide6.QtWidgets import QWidget
-        from qfluentwidgets.components.charts import ChartManager, EChartsWidget
-        from qfluentwidgets.components.charts import echarts_widget as ec_mod
+        from fluentkit.components.charts import ChartManager, EChartsWidget
+        from fluentkit.components.charts import echarts_widget as ec_mod
 
         # 1. Catalog metadata matches real signatures
         ec_entry = get_catalog_entry("echarts-chart")
@@ -926,12 +926,12 @@ class TestM9DocGaps(unittest.TestCase):
         reg_sig = inspect.signature(ChartManager.register_chart)
         self.assertIn("config", reg_sig.parameters)
 
-        # Execute snippet with a strict parent-checking stub simulating qframelesswindow_liber parent.window()
+        # Execute snippet with a strict parent-checking stub simulating framelesskit parent.window()
         snip_options = []
 
         class _StrictParentStub(QWidget):
             def __init__(self, parent=None):
-                # Mimic qframelesswindow_liber.webengine requiring non-None parent with .window()
+                # Mimic framelesskit.webengine requiring non-None parent with .window()
                 assert parent is not None and parent.window() is not None, "parent must be a valid QWidget"
                 super().__init__(parent)
 
@@ -939,7 +939,7 @@ class TestM9DocGaps(unittest.TestCase):
                 snip_options.append(opt)
 
         ns = {}
-        with mock.patch("qfluentwidgets.components.charts.EChartsWidget", _StrictParentStub):
+        with mock.patch("fluentkit.components.charts.EChartsWidget", _StrictParentStub):
             exec(compile(code_text, "echarts-chart", "exec"), ns)
         try:
             self.assertEqual(ns["manager"].get_registered_charts(), ["demo"])
@@ -980,7 +980,7 @@ class TestM9DocGaps(unittest.TestCase):
                 self.closed = True
                 return super().close()
 
-        with mock.patch("qfluentwidgets.components.charts.EChartsWidget", _StubChart):
+        with mock.patch("fluentkit.components.charts.EChartsWidget", _StubChart):
             preview = create_preview_widget("echarts_chart")
             try:
                 _flush()
@@ -1183,8 +1183,8 @@ class TestM9DocGaps(unittest.TestCase):
 import sys
 sys.modules['numpy'] = None
 sys.modules['vispy'] = None
-import qfluentwidgets
-assert hasattr(qfluentwidgets, 'PushButton')
+import fluentkit
+assert hasattr(fluentkit, 'PushButton')
 from examples.liber_gallery.catalog import CATALOG, CATEGORIES
 assert len(CATEGORIES) == 11
 assert len(CATALOG) >= 36
@@ -1319,8 +1319,8 @@ print('OK_NO_NUMPY_VISPY')
             self.assertIn(req, seen_calls, f"Expected static call verification for {req}")
 
         # 4. Bounded controlled smoke check on fixed classes (direct Python calls, no exec)
-        from qfluentwidgets.components.data_workspace import AsyncPagedWindowCache, RequestEpochGuard, TreeGridNode
-        from qfluentwidgets.components.conversations import (
+        from fluentkit.components.data_workspace import AsyncPagedWindowCache, RequestEpochGuard, TreeGridNode
+        from fluentkit.components.conversations import (
             ApprovalRecord,
             ConversationCoordinator,
             EditableApprovalCard,
@@ -1330,7 +1330,7 @@ print('OK_NO_NUMPY_VISPY')
             ToolCallRecord,
             buildSampleEvents,
         )
-        from qfluentwidgets.components.workspace import DocumentTabView, WorkspaceManager
+        from fluentkit.components.workspace import DocumentTabView, WorkspaceManager
 
         node_obj = TreeGridNode(nodeId="root", data={"name": "工作区"}, children=[])
         self.assertEqual(node_obj.nodeId, "root")
@@ -1355,8 +1355,8 @@ print('OK_NO_NUMPY_VISPY')
         import weakref
         from unittest.mock import MagicMock, patch
         from PySide6.QtGui import QOpenGLContext
-        import qfluentwidgets.components.vispy.vispy_canvas as vc_mod
-        from qfluentwidgets.components.widgets._m3_utils import isQtValid
+        import fluentkit.components.vispy.vispy_canvas as vc_mod
+        from fluentkit.components.widgets._m3_utils import isQtValid
 
         # 1. Unit checks for ownership, weakref, idempotency, and strict RuntimeError handling
         self.assertFalse(vc_mod._release_secondary_context_if_current(None))

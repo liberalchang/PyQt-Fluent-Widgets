@@ -23,8 +23,8 @@ NavigationBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBar
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_bar import NavigationBar
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航栏
    nav_bar = NavigationBar()
@@ -50,8 +50,8 @@ NavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBarPushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_bar import NavigationBarPushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航按钮
    nav_button = NavigationBarPushButton(
@@ -68,11 +68,11 @@ NavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBar
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_bar import NavigationBar
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicNavigationWidget(CardWidget):
        def __init__(self):
@@ -117,11 +117,11 @@ NavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBar
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_bar import NavigationBar
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class ScrollableNavigationWidget(CardWidget):
        def __init__(self):
@@ -180,12 +180,12 @@ NavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBar, NavigationBarPushButton
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_bar import NavigationBar, NavigationBarPushButton
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor, QFont
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class CustomNavigationWidget(CardWidget):
        def __init__(self):
@@ -245,11 +245,11 @@ NavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBar
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.navigation_bar import NavigationBar
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicNavigationWidget(CardWidget):
        def __init__(self):
@@ -342,11 +342,11 @@ NavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_bar import NavigationBar
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_bar import NavigationBar
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class GroupedNavigationWidget(CardWidget):
        def __init__(self):

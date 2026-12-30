@@ -20,17 +20,17 @@ from PySide6.QtGui import QAction, QColor, QFontMetrics, QIcon, QKeySequence, QP
 from PySide6.QtWidgets import QApplication
 from shiboken6 import isValid
 
-from qfluentwidgets.common.font import getFont
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.components.widgets.combo_box import ComboBox
-from qfluentwidgets.components.widgets.inputs_combos import MultiSelectionComboBox
-from qfluentwidgets.components.widgets.menu import (
+from fluentkit.common.font import getFont
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.components.widgets.combo_box import ComboBox
+from fluentkit.components.widgets.inputs_combos import MultiSelectionComboBox
+from fluentkit.components.widgets.menu import (
     MenuActionListWidget,
     MenuAnimationType,
     RoundMenu,
     ShortcutMenuItemDelegate,
 )
-from qfluentwidgets.components.widgets.model_combo_box import ModelComboBox
+from fluentkit.components.widgets.model_combo_box import ModelComboBox
 
 
 def _flush() -> None:

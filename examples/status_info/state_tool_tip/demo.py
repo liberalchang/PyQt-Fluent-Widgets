@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets import StateToolTip, PushButton, setTheme, Theme
+from fluentkit import StateToolTip, PushButton, setTheme, Theme
 
 
 class Demo(QWidget):

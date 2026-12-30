@@ -17,8 +17,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.components.widgets.media_image_tools import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.components.widgets.media_image_tools import (
     AvatarPicker,
     CropShape,
     ImageComparisonSlider,

@@ -10,16 +10,16 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.icon import FluentIcon
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.widgets.views_filters import (
+from fluentkit.common.config import Theme
+from fluentkit.common.icon import FluentIcon
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.widgets.views_filters import (
     ExclusiveLiteFilter,
     MultiSelectionLiteFilter,
     OutlinedExclusiveLiteFilter,
     OutlinedMultiSelectionLiteFilter,
 )
-from qfluentwidgets.components.widgets.views_tabs import RoundTabBar, RoundTabWidget
+from fluentkit.components.widgets.views_tabs import RoundTabBar, RoundTabWidget
 
 app = QApplication.instance() or QApplication(sys.argv)
 

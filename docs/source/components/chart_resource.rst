@@ -22,7 +22,7 @@ ChartResource
 
 .. code-block:: python
 
-   from qfluentwidgets.common.chart_resource import ChartResource
+   from fluentkit.common.chart_resource import ChartResource
    
    # 获取资源路径
    html_path = ChartResource.ECHARTS_HTML.path()
@@ -92,8 +92,8 @@ Qt WebChannel 的 JavaScript 桥接文件。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.chart_resource import ChartResource
-   from qfluentwidgets.components import EChartsWidget
+   from fluentkit.common.chart_resource import ChartResource
+   from fluentkit.components import EChartsWidget
    
    # 创建图表组件
    chart = EChartsWidget()
@@ -115,7 +115,7 @@ Qt WebChannel 的 JavaScript 桥接文件。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.chart_resource import ChartResource
+   from fluentkit.common.chart_resource import ChartResource
    from PySide6.QtWebEngineWidgets import QWebEngineView
    from PySide6.QtCore import QUrl
    
@@ -151,7 +151,7 @@ Qt WebChannel 的 JavaScript 桥接文件。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.chart_resource import ChartResource
+   from fluentkit.common.chart_resource import ChartResource
    from PySide6.QtCore import QFile, QFileInfo
    
    def validate_resources():
@@ -180,7 +180,7 @@ Qt WebChannel 的 JavaScript 桥接文件。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.chart_resource import ChartResource
+   from fluentkit.common.chart_resource import ChartResource
    
    def get_resource_info():
        """获取所有资源的详细信息"""

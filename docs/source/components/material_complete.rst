@@ -1,7 +1,7 @@
 材质设计组件 (Material)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的材质设计相关组件。
+本节介绍 PySide6-Fluent-Kit 中的材质设计相关组件。
 
 AcrylicMenu
 -----------
@@ -10,7 +10,7 @@ AcrylicMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicMenu
+   from fluentkit import AcrylicMenu
 
    # 创建亚克力菜单
    menu = AcrylicMenu()
@@ -30,7 +30,7 @@ AcrylicLineEditMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicLineEditMenu
+   from fluentkit import AcrylicLineEditMenu
 
    # 创建亚克力行编辑菜单
    menu = AcrylicLineEditMenu()
@@ -45,7 +45,7 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicCheckableMenu
+   from fluentkit import AcrylicCheckableMenu
 
    # 创建可勾选亚克力菜单
    menu = AcrylicCheckableMenu()
@@ -59,7 +59,7 @@ AcrylicCheckableSystemTrayMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicCheckableSystemTrayMenu
+   from fluentkit import AcrylicCheckableSystemTrayMenu
 
    # 创建可勾选亚克力系统托盘菜单
    menu = AcrylicCheckableSystemTrayMenu()
@@ -73,7 +73,7 @@ AcrylicSystemTrayMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicSystemTrayMenu
+   from fluentkit import AcrylicSystemTrayMenu
 
    # 创建亚克力系统托盘菜单
    menu = AcrylicSystemTrayMenu()
@@ -87,7 +87,7 @@ AcrylicLineEditBase
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicLineEditBase
+   from fluentkit import AcrylicLineEditBase
 
    # 创建自定义亚克力行编辑
    class CustomAcrylicLineEdit(AcrylicLineEditBase):
@@ -102,7 +102,7 @@ AcrylicLineEdit
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicLineEdit
+   from fluentkit import AcrylicLineEdit
 
    # 创建亚克力行编辑框
    line_edit = AcrylicLineEdit()
@@ -116,7 +116,7 @@ AcrylicSearchLineEdit
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicSearchLineEdit
+   from fluentkit import AcrylicSearchLineEdit
 
    # 创建亚克力搜索框
    search_edit = AcrylicSearchLineEdit()
@@ -130,7 +130,7 @@ AcrylicComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicComboBox
+   from fluentkit import AcrylicComboBox
 
    # 创建亚克力下拉框
    combo = AcrylicComboBox()
@@ -144,7 +144,7 @@ AcrylicComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicComboBoxSettingCard
+   from fluentkit import AcrylicComboBoxSettingCard
 
    # 创建亚克力下拉框设置卡片
    card = AcrylicComboBoxSettingCard(
@@ -161,7 +161,7 @@ AcrylicEditableComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicEditableComboBox
+   from fluentkit import AcrylicEditableComboBox
 
    # 创建可编辑亚克力下拉框
    combo = AcrylicEditableComboBox()
@@ -175,7 +175,7 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicWidget
+   from fluentkit import AcrylicWidget
    from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton
 
    # 创建亚克力组件
@@ -194,7 +194,7 @@ AcrylicBrush
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicBrush
+   from fluentkit import AcrylicBrush
 
    # 创建亚克力画刷
    brush = AcrylicBrush()
@@ -208,7 +208,7 @@ AcrylicFlyoutView
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicFlyoutView
+   from fluentkit import AcrylicFlyoutView
 
    # 创建亚克力弹出视图
    flyout = AcrylicFlyoutView()
@@ -221,7 +221,7 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicFlyoutViewBase
+   from fluentkit import AcrylicFlyoutViewBase
 
    # 创建自定义亚克力弹出视图
    class CustomAcrylicFlyout(AcrylicFlyoutViewBase):
@@ -236,7 +236,7 @@ AcrylicFlyout
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicFlyout
+   from fluentkit import AcrylicFlyout
    from PySide6.QtWidgets import QLabel, QVBoxLayout, QPushButton
 
    # 创建亚克力弹出框
@@ -260,7 +260,7 @@ AcrylicToolTip
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicToolTip
+   from fluentkit import AcrylicToolTip
 
    # 创建亚克力工具提示
    tooltip = AcrylicToolTip('这是一个亚克力工具提示')
@@ -276,7 +276,7 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicToolTipFilter
+   from fluentkit import AcrylicToolTipFilter
 
    # 创建亚克力工具提示过滤器
    filter = AcrylicToolTipFilter()
@@ -293,7 +293,7 @@ AcrylicToolTipFilter
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, QScrollArea)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MaterialDemoWindow(QMainWindow):
        def __init__(self):

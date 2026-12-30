@@ -47,37 +47,37 @@ from PySide6.QtWidgets import (
 )
 from shiboken6 import isValid
 
-from qfluentwidgets.common.design_tokens import SemanticColor, designTokens, semanticColor
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.design_tokens import SemanticColor, designTokens, semanticColor
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.common.material_surface import (
     SurfaceRole,
     SurfaceState,
     is_high_contrast,
     subscribe_material_surface,
     surface_spec,
 )
-from qfluentwidgets.components.data_workspace import (
+from fluentkit.components.data_workspace import (
     RequestEpochGuard,
     RequestToken,
     SubmissionLock,
 )
-from qfluentwidgets.components.layout.flow_layout import FlowLayout
-from qfluentwidgets.components.widgets.button import PrimaryPushButton, PushButton
-from qfluentwidgets.components.widgets.check_box import CheckBox
-from qfluentwidgets.components.widgets.feedback_notification import ProgressInfoBar, ProgressToast, Toast
-from qfluentwidgets.components.widgets.feedback_progress import (
+from fluentkit.components.layout.flow_layout import FlowLayout
+from fluentkit.components.widgets.button import PrimaryPushButton, PushButton
+from fluentkit.components.widgets.check_box import CheckBox
+from fluentkit.components.widgets.feedback_notification import ProgressInfoBar, ProgressToast, Toast
+from fluentkit.components.widgets.feedback_progress import (
     IndeterminateProgressPushButton,
     ProgressPushButton,
     StepProgressBar,
     StepStatus,
 )
-from qfluentwidgets.components.widgets.info_bar import InfoBarIcon, InfoBarPosition
-from qfluentwidgets.components.widgets.label import BodyLabel, CaptionLabel, SubtitleLabel
-from qfluentwidgets.components.widgets.line_edit import LineEdit
-from qfluentwidgets.components.widgets.media_drop_widgets import DropMultiFilesWidget
-from qfluentwidgets.components.widgets.scroll_area import ScrollArea
-from qfluentwidgets.components.widgets.state_view import StateView, ViewState
-from qfluentwidgets.components.widgets.table_view import TableWidget
+from fluentkit.components.widgets.info_bar import InfoBarIcon, InfoBarPosition
+from fluentkit.components.widgets.label import BodyLabel, CaptionLabel, SubtitleLabel
+from fluentkit.components.widgets.line_edit import LineEdit
+from fluentkit.components.widgets.media_drop_widgets import DropMultiFilesWidget
+from fluentkit.components.widgets.scroll_area import ScrollArea
+from fluentkit.components.widgets.state_view import StateView, ViewState
+from fluentkit.components.widgets.table_view import TableWidget
 
 
 ALLOWED_EXTENSIONS: Tuple[str, ...] = (".csv", ".json", ".txt", ".md", ".png", ".jpg", ".pdf")

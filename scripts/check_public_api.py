@@ -71,8 +71,8 @@ def _canonical_module_and_attr(name: str, obj: Any, optional: Optional[str]) -> 
             attr = qual_name
         return str(mod_name), str(attr)
     if optional == "numpy":
-        return "qfluentwidgets.components.vispy", name
-    return "qfluentwidgets", name
+        return "fluentkit.components.vispy", name
+    return "fluentkit", name
 
 
 def _classify_stability(name: str, kind: str, mod_name: str, optional: Optional[str]) -> str:
@@ -87,7 +87,7 @@ def _classify_stability(name: str, kind: str, mod_name: str, optional: Optional[
         if kind in ("class", "enum", "function"):
             return "public"
         return "legacy_review"
-    if mod_name.startswith("qfluentwidgets."):
+    if mod_name.startswith("fluentkit."):
         if kind in ("class", "enum"):
             return "public"
         if kind == "function" and not name.startswith("_"):
@@ -115,16 +115,16 @@ def _safe_signature(obj: Any) -> Optional[str]:
 
 
 def build_manifest() -> Dict[str, Any]:
-    """收集当前 qfluentwidgets 顶层与 Vispy 资产模块的公共 API 清单"""
+    """收集当前 fluentkit 顶层与 Vispy 资产模块的公共 API 清单"""
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-    import qfluentwidgets as q
-    import qfluentwidgets.components as components
-    import qfluentwidgets.components.vispy as vispy_pkg
-    import qfluentwidgets.components.vispy.assets as assets_pkg
-    import qfluentwidgets.components.vispy.scene_assets as scene_assets_mod
+    import fluentkit as q
+    import fluentkit.components as components
+    import fluentkit.components.vispy as vispy_pkg
+    import fluentkit.components.vispy.assets as assets_pkg
+    import fluentkit.components.vispy.scene_assets as scene_assets_mod
 
     base_set = set(q._BASE_EXPORTS)
     vispy_set = set(q._VISPY_EXPORTS) | {"vispy"}
@@ -174,8 +174,8 @@ def build_manifest() -> Dict[str, Any]:
         },
         "topLevel": entries,
         "vispyAssets": {
-            "legacyModule": "qfluentwidgets.components.vispy.scene_assets",
-            "newPackage": "qfluentwidgets.components.vispy.assets",
+            "legacyModule": "fluentkit.components.vispy.scene_assets",
+            "newPackage": "fluentkit.components.vispy.assets",
             "legacyAll": scene_assets_exports,
             "newAll": assets_exports,
             "identityRequired": shared_asset_symbols,
@@ -186,8 +186,8 @@ def build_manifest() -> Dict[str, Any]:
                 "issue": "conditional_module_leak",
                 "owner": "M11.2 / 顶层导出整合",
                 "detail": (
-                    "acrylic_label.py 导入 common.image_utils 会在 qfluentwidgets.common 绑定子模块属性，"
-                    "随后 qfluentwidgets/__init__.py 执行 from .common import * 时将其泄露到顶层 __all__。"
+                    "acrylic_label.py 导入 common.image_utils 会在 fluentkit.common 绑定子模块属性，"
+                    "随后 fluentkit/__init__.py 执行 from .common import * 时将其泄露到顶层 __all__。"
                     "精简环境（无 numpy/PIL）不含该符号，完整环境包含该符号。"
                 ),
             },
@@ -219,8 +219,8 @@ def _check_minimal_env_subprocess(manifest: Dict[str, Any]) -> List[str]:
         "sys.meta_path.insert(0, Blocker())\n"
         f"sys.path.insert(0, {repo_str!r})\n"
         "ns = {}\n"
-        "exec('from qfluentwidgets import *', ns)\n"
-        "import qfluentwidgets as q\n"
+        "exec('from fluentkit import *', ns)\n"
+        "import fluentkit as q\n"
         "errors = []\n"
         f"base_names = {base_names!r}\n"
         f"vispy_names = {vispy_names!r}\n"
@@ -268,7 +268,7 @@ def _check_minimal_env_subprocess(manifest: Dict[str, Any]) -> List[str]:
 
 def _check_dependency_direction() -> List[str]:
     """用 AST 静态校验 assets/ 包的严格向下依赖方向"""
-    assets_dir = REPO_ROOT / "qfluentwidgets" / "components" / "vispy" / "assets"
+    assets_dir = REPO_ROOT / "fluentkit" / "components" / "vispy" / "assets"
     errors: List[str] = []
     forbidden_reader_refs = (
         "scene_view",
@@ -349,8 +349,8 @@ def _parse_setup_package_data(setup_path: Path) -> Dict[str, Any]:
 
 
 def _collect_pyi_stubs() -> Tuple[Dict[str, set], List[str], List[str]]:
-    """扫描 qfluentwidgets/ 下所有 .pyi 存根文件，校验语法并提取顶层声明符号。"""
-    pkg_root = REPO_ROOT / "qfluentwidgets"
+    """扫描 fluentkit/ 下所有 .pyi 存根文件，校验语法并提取顶层声明符号。"""
+    pkg_root = REPO_ROOT / "fluentkit"
     stubs_by_module: Dict[str, set] = {}
     stub_files: List[str] = []
     errors: List[str] = []
@@ -391,13 +391,13 @@ def _collect_pyi_stubs() -> Tuple[Dict[str, set], List[str], List[str]]:
 def _check_py_typed_and_packaging() -> Tuple[Dict[str, Any], List[str]]:
     """检查 PEP 561 py.typed 标记存在且被 setup.py package_data 打包。"""
     errors: List[str] = []
-    py_typed_path = REPO_ROOT / "qfluentwidgets" / "py.typed"
+    py_typed_path = REPO_ROOT / "fluentkit" / "py.typed"
     exists = py_typed_path.is_file()
     valid_marker = False
     marker_text = ""
 
     if not exists:
-        errors.append("缺少 PEP 561 标记文件: qfluentwidgets/py.typed")
+        errors.append("缺少 PEP 561 标记文件: fluentkit/py.typed")
     else:
         try:
             marker_text = py_typed_path.read_text(encoding="utf-8")
@@ -411,15 +411,15 @@ def _check_py_typed_and_packaging() -> Tuple[Dict[str, Any], List[str]]:
                 valid_marker = True
             else:
                 errors.append(
-                    f"qfluentwidgets/py.typed 内容不符合 PEP 561 约定: {stripped_lines!r}"
+                    f"fluentkit/py.typed 内容不符合 PEP 561 约定: {stripped_lines!r}"
                 )
         except (OSError, UnicodeDecodeError) as exc:
-            errors.append(f"无法读取 qfluentwidgets/py.typed: {exc}")
+            errors.append(f"无法读取 fluentkit/py.typed: {exc}")
 
     setup_path = REPO_ROOT / "setup.py"
     pkg_info = _parse_setup_package_data(setup_path) if setup_path.is_file() else {}
-    qfw_data = list(pkg_info.get("packageData", {}).get("qfluentwidgets", []))
-    qfw_exclude = list(pkg_info.get("excludePackageData", {}).get("qfluentwidgets", []))
+    qfw_data = list(pkg_info.get("packageData", {}).get("fluentkit", []))
+    qfw_exclude = list(pkg_info.get("excludePackageData", {}).get("fluentkit", []))
     all_exclude = list(pkg_info.get("excludePackageData", {}).get("", []))
 
     packaged = "py.typed" in qfw_data or any(p in qfw_data for p in ("*.typed", "*"))
@@ -428,12 +428,12 @@ def _check_py_typed_and_packaging() -> Tuple[Dict[str, Any], List[str]]:
         for pat in (qfw_exclude + all_exclude)
     )
     if not packaged:
-        errors.append("setup.py 的 package_data['qfluentwidgets'] 未声明 'py.typed'")
+        errors.append("setup.py 的 package_data['fluentkit'] 未声明 'py.typed'")
     if excluded:
         errors.append("setup.py 的 exclude_package_data 排除了 'py.typed'")
 
     return {
-        "path": "qfluentwidgets/py.typed",
+        "path": "fluentkit/py.typed",
         "exists": exists,
         "validMarker": valid_marker,
         "isPartial": marker_text.strip() == "partial",
@@ -451,7 +451,7 @@ def _classify_symbol_typing(
     """返回 (status, detail_reason) 以统计公开 API 类型声明覆盖率。"""
     mod_name = meta.get("module", "")
     attr_name = meta.get("attribute", name)
-    if name in stubs_by_module.get("qfluentwidgets", set()):
+    if name in stubs_by_module.get("fluentkit", set()):
         return "stubbed", "top_level_pyi"
     if attr_name in stubs_by_module.get(mod_name, set()):
         return "stubbed", "module_pyi"
@@ -513,7 +513,7 @@ def check_typing_coverage(
     if manifest is None:
         manifest = build_manifest()
 
-    import qfluentwidgets as q
+    import fluentkit as q
 
     py_typed_info, errors = _check_py_typed_and_packaging()
     stubs_by_module, stub_files, stub_errors = _collect_pyi_stubs()
@@ -538,7 +538,7 @@ def check_typing_coverage(
         status, reason = _classify_symbol_typing(name, obj, meta, stubs_by_module)
         counts[status] = counts.get(status, 0) + 1
         if status == "unannotated":
-            mod = meta.get("module", "qfluentwidgets")
+            mod = meta.get("module", "fluentkit")
             unannotated_by_module[mod] = unannotated_by_module.get(mod, 0) + 1
         if include_details:
             details[name] = {
@@ -583,7 +583,7 @@ def check_typing_coverage(
         },
         "topUnannotatedModules": top_unannotated,
         "rules": {
-            "pyTyped": "qfluentwidgets/py.typed 存在、符合 PEP 561 且在 setup.py package_data['qfluentwidgets'] 中声明",
+            "pyTyped": "fluentkit/py.typed 存在、符合 PEP 561 且在 setup.py package_data['fluentkit'] 中声明",
             "stubbed": "同名 .pyi 存根包含该符号的顶层声明且通过 AST 语法检查",
             "annotated_full": "函数需全部非 self/cls 参数与返回值均有注解；类 __init__ 有参时需全部非 self 参数有注解，无参时需 -> None",
             "annotated_partial": "至少存在一个参数或返回值注解但未达 annotated_full",
@@ -609,9 +609,9 @@ def verify_manifest(
     errors: List[str] = []
     warnings: List[str] = []
 
-    import qfluentwidgets as q
-    import qfluentwidgets.components.vispy.assets as assets_pkg
-    import qfluentwidgets.components.vispy.scene_assets as scene_assets_mod
+    import fluentkit as q
+    import fluentkit.components.vispy.assets as assets_pkg
+    import fluentkit.components.vispy.scene_assets as scene_assets_mod
 
     top_dir = set(dir(q))
     top_all = set(q.__all__)
@@ -637,7 +637,7 @@ def verify_manifest(
 
     # 2. 核对通配导入
     wildcard_ns: Dict[str, Any] = {}
-    exec("from qfluentwidgets import *", wildcard_ns)
+    exec("from fluentkit import *", wildcard_ns)
     missing_wildcard = sorted(top_all - set(wildcard_ns.keys()))
     if missing_wildcard:
         errors.append(f"通配导入缺少 __all__ 符号: {', '.join(missing_wildcard)}")
@@ -668,7 +668,7 @@ def verify_manifest(
         "import json, os, sys\n"
         "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
         f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-        "from qfluentwidgets import PushButton\n"
+        "from fluentkit import PushButton\n"
         "loaded = {m: (m in sys.modules) for m in ('numpy', 'vispy', 'open3d', 'PIL')}\n"
         "print(json.dumps(loaded))\n"
     )

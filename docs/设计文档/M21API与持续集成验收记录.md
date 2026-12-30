@@ -18,7 +18,7 @@
 ### 联调与审核修复
 
 - 联调期间及时发现并修正 `vispy/scene_view.py` 拆分中丢失的 `SceneLayerInfo` `@dataclass` 装饰器及 `VispySceneView.layers` 残留 `@property`，恢复 531 项可检调用与 `test_m12_public_api` 100% 通过。
-- 全量首轮捕获 2 处断言失败并全部修复：`qfluentwidgets/components/widgets/menu.py` 将 `Optional` 改为已导入的 `Union[..., None]` 消除模块命名空间泄露；`tests/test_m10_release.py` 同步校验新工作流的 `scripts/run_test_suites.py --tier full/slim` 接入。
+- 全量首轮捕获 2 处断言失败并全部修复：`fluentkit/components/widgets/menu.py` 将 `Optional` 改为已导入的 `Union[..., None]` 消除模块命名空间泄露；`tests/test_m10_release.py` 同步校验新工作流的 `scripts/run_test_suites.py --tier full/slim` 接入。
 - 扩充 `scripts/run_test_suites.py` 的 `FAST_SUITES`（纳入全部 4 组 M21 测试）与 `NATIVE_SUITES`（纳入 3 组 OpenGL/DrawingView 原生套件）。
 
 ## 二、自动化验收汇总

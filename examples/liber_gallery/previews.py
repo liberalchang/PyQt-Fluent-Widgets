@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     AdaptiveGridLayout,
     ApprovalCard,
@@ -599,7 +599,7 @@ def _preview_scene_viewer_page(parent=None) -> QWidget:
 def _preview_scene_property_panel(parent=None) -> QWidget:
     import tempfile
     from pathlib import Path
-    from qfluentwidgets import LayerTransform, ReadOptions, ScenePropertyPanel, VispySceneView, read_asset
+    from fluentkit import LayerTransform, ReadOptions, ScenePropertyPanel, VispySceneView, read_asset
     from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
 
     outer = QWidget(parent)
@@ -640,7 +640,7 @@ def _preview_scene_overlays_measure(parent=None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import (
+        from fluentkit import (
             AxisIndicator,
             LayerPanel,
             MeasureTool,
@@ -821,17 +821,17 @@ def _build_demo_echarts_option(is_dark: bool = False) -> dict:
 
 
 def _preview_echarts_chart(parent=None) -> QWidget:
-    from qfluentwidgets import isDarkThemeMode
+    from fluentkit import isDarkThemeMode
 
     try:
-        from qfluentwidgets.components.charts import ChartManager, EChartsWidget
-        from qfluentwidgets.components.charts import echarts_widget as _ec_mod
+        from fluentkit.components.charts import ChartManager, EChartsWidget
+        from fluentkit.components.charts import echarts_widget as _ec_mod
         webengine_ok = bool(getattr(_ec_mod, "WEBENGINE_AVAILABLE", False))
     except Exception as exc:
         return build_dependency_fallback(
             "图表依赖不可用",
             f"无法导入图表模块：{exc}",
-            "请安装可选依赖：pip install PySide6-Fluent-Widgets-Liber[charts]",
+            "请安装可选依赖：pip install PySide6-Fluent-Kit[charts]",
             parent,
         )
 

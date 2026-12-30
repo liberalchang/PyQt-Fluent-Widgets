@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QSystemTrayIcon, QHBoxLayout, QLabel
 
-from qfluentwidgets import Action, SystemTrayMenu, MessageBox, setTheme, Theme
+from fluentkit import Action, SystemTrayMenu, MessageBox, setTheme, Theme
 
 
 
@@ -62,7 +62,7 @@ class Demo(QWidget):
 
         self.resize(500, 500)
         self.setStyleSheet('Demo{background: white} QLabel{font-size: 20px}')
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
 
         self.systemTrayIcon = SystemTrayIcon(self)
         self.systemTrayIcon.show()

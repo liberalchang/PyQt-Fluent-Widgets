@@ -19,7 +19,7 @@ from PySide6.QtCore import QCoreApplication, QEvent, QTimer, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets import Theme, ViewState, resetDesignTokens, setTheme
+from fluentkit import Theme, ViewState, resetDesignTokens, setTheme
 from examples.app_workflows.filter_batch_edit_app import (
     Deterministic100kPagedDataSource,
     FilterBatchEditPage,

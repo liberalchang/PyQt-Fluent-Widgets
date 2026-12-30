@@ -26,7 +26,7 @@ def find_icon_blocks(qrc_path):
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(script_dir)
-    qrc_path = os.path.join(project_root, 'qfluentwidgets', '_rc', 'resource.qrc')
+    qrc_path = os.path.join(project_root, 'fluentkit', '_rc', 'resource.qrc')
     
     icon_blocks = find_icon_blocks(qrc_path)
     

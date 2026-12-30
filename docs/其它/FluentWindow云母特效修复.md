@@ -17,7 +17,7 @@
 ## 🔧 源码修复方案
 
 ### 修复位置
-文件: `qfluentwidgets/window/fluent_window.py`
+文件: `fluentkit/window/fluent_window.py`
 
 ### 修复内容
 
@@ -122,7 +122,7 @@ def _setupWindowEffectFix(self):
 无需任何代码修改！修复是自动的：
 
 ```python
-from qfluentwidgets import FluentWindow, WindowEffect
+from fluentkit import FluentWindow, WindowEffect
 
 class MainWindow(FluentWindow):
     def __init__(self):
@@ -186,4 +186,4 @@ python tests/test_navigation_acrylic.py
 - **高效性**: 性能影响微乎其微
 - **通用性**: 适用于所有 FluentWindow 子类
 
-现在所有基于 qfluentwidgets 的应用都能在 Windows 11 上享受稳定的窗口特效！🎨✨
+现在所有基于 fluentkit 的应用都能在 Windows 11 上享受稳定的窗口特效！🎨✨

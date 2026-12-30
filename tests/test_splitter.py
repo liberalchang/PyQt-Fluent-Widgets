@@ -12,7 +12,7 @@ sys.path.insert(0, str(project_root))
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QTextEdit, QLabel
 
-from qfluentwidgets import FluentSplitter, setTheme, Theme, PushButton, BodyLabel
+from fluentkit import FluentSplitter, setTheme, Theme, PushButton, BodyLabel
 
 
 class TestSplitterWindow(QWidget):

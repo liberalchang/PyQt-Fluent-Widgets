@@ -5,11 +5,11 @@ on:
     branches:
       - PySide6
     paths:
-      - "qfluentwidgets/_rc/**"
-      - "qfluentwidgets/hybrid/**"
-      - "qfluentwidgets/components/chat_web/**"
-      - "qfluentwidgets/common/icon.py"
-      - "qfluentwidgets/common/style_sheet.py"
+      - "fluentkit/_rc/**"
+      - "fluentkit/hybrid/**"
+      - "fluentkit/components/chat_web/**"
+      - "fluentkit/common/icon.py"
+      - "fluentkit/common/style_sheet.py"
       - "setup.py"
       - "scripts/check_resources.py"
       - ".github/workflows/resources.yml"
@@ -17,11 +17,11 @@ on:
     branches:
       - PySide6
     paths:
-      - "qfluentwidgets/_rc/**"
-      - "qfluentwidgets/hybrid/**"
-      - "qfluentwidgets/components/chat_web/**"
-      - "qfluentwidgets/common/icon.py"
-      - "qfluentwidgets/common/style_sheet.py"
+      - "fluentkit/_rc/**"
+      - "fluentkit/hybrid/**"
+      - "fluentkit/components/chat_web/**"
+      - "fluentkit/common/icon.py"
+      - "fluentkit/common/style_sheet.py"
       - "setup.py"
       - "scripts/check_resources.py"
       - ".github/workflows/resources.yml"

@@ -1,7 +1,7 @@
 Vispy 可视化组件 (Vispy)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的 Vispy 可视化组件。
+本节介绍 PySide6-Fluent-Kit 中的 Vispy 可视化组件。
 
 Canvas 层组件
 --------------
@@ -13,7 +13,7 @@ VispyCanvas2D
 
 .. code-block:: python
 
-   from qfluentwidgets import VispyCanvas2D, VISPY_AVAILABLE, initialize_vispy
+   from fluentkit import VispyCanvas2D, VISPY_AVAILABLE, initialize_vispy
 
    # 检查 Vispy 可用性
    if VISPY_AVAILABLE:
@@ -31,7 +31,7 @@ VispyCanvas3D
 
 .. code-block:: python
 
-   from qfluentwidgets import VispyCanvas3D
+   from fluentkit import VispyCanvas3D
 
    # 创建 3D 画布
    canvas = VispyCanvas3D()
@@ -47,7 +47,7 @@ VispyWidget2D
 
 .. code-block:: python
 
-   from qfluentwidgets import VispyWidget2D
+   from fluentkit import VispyWidget2D
    import numpy as np
 
    # 创建 2D 可视化组件
@@ -66,7 +66,7 @@ VispyWidget3D
 
 .. code-block:: python
 
-   from qfluentwidgets import VispyWidget3D
+   from fluentkit import VispyWidget3D
    import numpy as np
 
    # 创建 3D 可视化组件
@@ -86,7 +86,7 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets import DrawingView
+   from fluentkit import DrawingView
 
    # 创建绘图视图
    drawing_view = DrawingView()
@@ -102,7 +102,7 @@ VisualEntry
 
 .. code-block:: python
 
-   from qfluentwidgets import VisualEntry
+   from fluentkit import VisualEntry
 
    # 创建可视化元素
    visual = VisualEntry()
@@ -115,7 +115,7 @@ MarkersEntry
 
 .. code-block:: python
 
-   from qfluentwidgets import MarkersEntry
+   from fluentkit import MarkersEntry
 
    # 创建标记元素
    markers = MarkersEntry()
@@ -128,7 +128,7 @@ LineEntry
 
 .. code-block:: python
 
-   from qfluentwidgets import LineEntry
+   from fluentkit import LineEntry
 
    # 创建线条元素
    line = LineEntry()
@@ -141,7 +141,7 @@ MeshEntry
 
 .. code-block:: python
 
-   from qfluentwidgets import MeshEntry
+   from fluentkit import MeshEntry
 
    # 创建网格元素
    mesh = MeshEntry()
@@ -157,7 +157,7 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import InteractiveDrawingWidget, InteractionMode
+   from fluentkit import InteractiveDrawingWidget, InteractionMode
 
    # 创建交互式绘图组件
    drawing_widget = InteractiveDrawingWidget()
@@ -170,7 +170,7 @@ InteractionMode
 
 .. code-block:: python
 
-   from qfluentwidgets import InteractionMode
+   from fluentkit import InteractionMode
 
    # 设置交互模式
    mode = InteractionMode.SELECT  # 选择模式
@@ -187,7 +187,7 @@ StyleData
 
 .. code-block:: python
 
-   from qfluentwidgets import StyleData
+   from fluentkit import StyleData
 
    # 创建样式数据
    style = StyleData()
@@ -201,7 +201,7 @@ PrimitiveData
 
 .. code-block:: python
 
-   from qfluentwidgets import PrimitiveData
+   from fluentkit import PrimitiveData
 
    # 创建基础图元数据
    data = PrimitiveData()
@@ -214,7 +214,7 @@ LineData
 
 .. code-block:: python
 
-   from qfluentwidgets import LineData
+   from fluentkit import LineData
 
    # 创建线条数据
    line_data = LineData()
@@ -228,7 +228,7 @@ BezierData
 
 .. code-block:: python
 
-   from qfluentwidgets import BezierData
+   from fluentkit import BezierData
 
    # 创建贝塞尔曲线数据
    bezier_data = BezierData()
@@ -241,7 +241,7 @@ ArcData
 
 .. code-block:: python
 
-   from qfluentwidgets import ArcData
+   from fluentkit import ArcData
 
    # 创建弧形数据
    arc_data = ArcData()
@@ -257,7 +257,7 @@ CircleData
 
 .. code-block:: python
 
-   from qfluentwidgets import CircleData
+   from fluentkit import CircleData
 
    # 创建圆形数据
    circle_data = CircleData()
@@ -271,7 +271,7 @@ RectangleData
 
 .. code-block:: python
 
-   from qfluentwidgets import RectangleData
+   from fluentkit import RectangleData
 
    # 创建矩形数据
    rect_data = RectangleData()
@@ -285,7 +285,7 @@ PolygonData
 
 .. code-block:: python
 
-   from qfluentwidgets import PolygonData
+   from fluentkit import PolygonData
 
    # 创建多边形数据
    polygon_data = PolygonData()
@@ -298,7 +298,7 @@ MarkersData
 
 .. code-block:: python
 
-   from qfluentwidgets import MarkersData
+   from fluentkit import MarkersData
 
    # 创建标记数据
    markers_data = MarkersData()
@@ -312,7 +312,7 @@ ImageData
 
 .. code-block:: python
 
-   from qfluentwidgets import ImageData
+   from fluentkit import ImageData
 
    # 创建图像数据
    image_data = ImageData()
@@ -328,7 +328,7 @@ Primitive
 
 .. code-block:: python
 
-   from qfluentwidgets import Primitive
+   from fluentkit import Primitive
 
    # 创建基础图元
    primitive = Primitive()
@@ -342,7 +342,7 @@ PrimitiveGroup
 
 .. code-block:: python
 
-   from qfluentwidgets import PrimitiveGroup
+   from fluentkit import PrimitiveGroup
 
    # 创建图元组
    group = PrimitiveGroup()
@@ -356,7 +356,7 @@ Layer
 
 .. code-block:: python
 
-   from qfluentwidgets import Layer
+   from fluentkit import Layer
 
    # 创建图层
    layer = Layer()
@@ -370,7 +370,7 @@ LayerManager
 
 .. code-block:: python
 
-   from qfluentwidgets import LayerManager
+   from fluentkit import LayerManager
 
    # 创建图层管理器
    layer_manager = LayerManager()
@@ -389,7 +389,7 @@ LayerManager
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QPushButton, QLabel, QTabWidget)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class VispyDemoWindow(QMainWindow):
        def __init__(self):

@@ -10,15 +10,15 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import QApplication, QLabel
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.components.widgets.media_audio_waveform import AudiowaveformWidget
-from qfluentwidgets.components.widgets.media_carousel import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.components.widgets.media_audio_waveform import AudiowaveformWidget
+from fluentkit.components.widgets.media_carousel import (
     HorizontalCarousel,
     SqueezeCarousel,
     VerticalCarousel,
 )
-from qfluentwidgets.components.widgets.media_timeline import (
+from fluentkit.components.widgets.media_timeline import (
     TimeLineCard,
     TimeLineWidget,
 )

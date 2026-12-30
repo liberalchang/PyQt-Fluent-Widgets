@@ -23,7 +23,7 @@ SmoothScroll
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScroll, SmoothMode
+   from fluentkit.common.smooth_scroll import SmoothScroll, SmoothMode
    from PySide6.QtWidgets import QScrollArea, QTextEdit
    from PySide6.QtCore import Qt
    
@@ -52,7 +52,7 @@ SmoothMode
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothMode
+   from fluentkit.common.smooth_scroll import SmoothMode
    
    # 滚动模式
    SmoothMode.NO_SMOOTH    # 无平滑
@@ -71,7 +71,7 @@ SmoothScrollEngineBase
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScrollEngineBase
+   from fluentkit.common.smooth_scroll import SmoothScrollEngineBase
    
    # 自定义滚动引擎
    class CustomScrollEngine(SmoothScrollEngineBase):
@@ -90,7 +90,7 @@ FixedStepSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import FixedStepSmoothScrollEngine
+   from fluentkit.common.smooth_scroll import FixedStepSmoothScrollEngine
    
    # 创建固定步长引擎
    engine = FixedStepSmoothScrollEngine(scroll_area, Qt.Vertical)
@@ -108,7 +108,7 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import AdaptiveSmoothScrollEngine
+   from fluentkit.common.smooth_scroll import AdaptiveSmoothScrollEngine
    
    # 创建自适应引擎
    engine = AdaptiveSmoothScrollEngine(scroll_area, Qt.Vertical)
@@ -125,8 +125,8 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScroll, SmoothMode
-   from qfluentwidgets import ScrollArea, CardWidget
+   from fluentkit.common.smooth_scroll import SmoothScroll, SmoothMode
+   from fluentkit import ScrollArea, CardWidget
    from PySide6.QtWidgets import QVBoxLayout, QLabel
    from PySide6.QtCore import Qt
    
@@ -169,7 +169,7 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScroll, SmoothMode
+   from fluentkit.common.smooth_scroll import SmoothScroll, SmoothMode
    from PySide6.QtWidgets import QScrollArea, QWidget, QVBoxLayout, QPushButton
    from PySide6.QtCore import Qt
    
@@ -205,8 +205,8 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScroll, SmoothMode
-   from qfluentwidgets import ComboBox, PushButton
+   from fluentkit.common.smooth_scroll import SmoothScroll, SmoothMode
+   from fluentkit import ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    
    class ScrollModeSelector(QWidget):
@@ -267,7 +267,7 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScroll, SmoothMode
+   from fluentkit.common.smooth_scroll import SmoothScroll, SmoothMode
    from PySide6.QtWidgets import QApplication
    
    class PerformanceOptimizedScroll:
@@ -310,7 +310,7 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScroll, SmoothMode
+   from fluentkit.common.smooth_scroll import SmoothScroll, SmoothMode
    from PySide6.QtCore import QEvent
    from PySide6.QtGui import QTouchEvent
    
@@ -358,7 +358,7 @@ AdaptiveSmoothScrollEngine
 
 .. code-block:: python
 
-   from qfluentwidgets.common.smooth_scroll import SmoothScrollEngineBase, SmoothMode
+   from fluentkit.common.smooth_scroll import SmoothScrollEngineBase, SmoothMode
    from math import sin, pi
    
    class BounceScrollEngine(SmoothScrollEngineBase):

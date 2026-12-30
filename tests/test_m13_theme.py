@@ -20,8 +20,8 @@ from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     MotionToken,
@@ -48,8 +48,8 @@ from qfluentwidgets.common.design_tokens import (
     setWidgetMetric,
     setWidgetSemanticColor,
 )
-from qfluentwidgets.common.style_sheet import setTheme, setThemeColor
-from qfluentwidgets.common.theme_a11y import (
+from fluentkit.common.style_sheet import setTheme, setThemeColor
+from fluentkit.common.theme_a11y import (
     MaterialCapabilities,
     audit_theme_contrast,
     audit_widget_accessibility,
@@ -61,7 +61,7 @@ from qfluentwidgets.common.theme_a11y import (
     token_catalog_summary,
     wcag_grade,
 )
-from qfluentwidgets.common.theme_draft import (
+from fluentkit.common.theme_draft import (
     SCHEMA_VERSION,
     DraftHistory,
     DraftValidationError,
@@ -77,12 +77,12 @@ from qfluentwidgets.common.theme_draft import (
     save_draft_json,
     validate_draft,
 )
-from qfluentwidgets.common.theme_qss_adapter import (
+from fluentkit.common.theme_qss_adapter import (
     ThemeQssAdapter,
     build_design_system_qss,
     render_legacy_compat_qss,
 )
-from qfluentwidgets.components.theme_designer import (
+from fluentkit.components.theme_designer import (
     StateSpecimenPanel,
     ThemeDesignerDialog,
     ThemeDesignerWidget,
@@ -118,7 +118,7 @@ class TestM13ThemeSystem(unittest.TestCase):
     # ------------------------------------------------------------------
     def test_version_counter_and_batch_invalidation_order(self):
         # Verify fresh manager starts at 0
-        from qfluentwidgets.common.design_tokens import DesignTokensManager
+        from fluentkit.common.design_tokens import DesignTokensManager
 
         fresh = DesignTokensManager()
         self.assertEqual(fresh.version(), 0)
@@ -593,8 +593,8 @@ class TestM13ThemeSystem(unittest.TestCase):
             "sys.meta_path.insert(0, Block())\n"
             "from PySide6.QtWidgets import QApplication\n"
             "app = QApplication([])\n"
-            "from qfluentwidgets.common import design_tokens, theme_draft, theme_a11y, theme_qss_adapter\n"
-            "from qfluentwidgets.components.theme_designer import ThemeDesignerWidget, StateSpecimenPanel\n"
+            "from fluentkit.common import design_tokens, theme_draft, theme_a11y, theme_qss_adapter\n"
+            "from fluentkit.components.theme_designer import ThemeDesignerWidget, StateSpecimenPanel\n"
             "assert design_tokens.designTokens.version() >= 0\n"
             "print('SLIM_OK')\n"
         ) % REPO_ROOT
@@ -612,8 +612,8 @@ class TestM13ThemeSystem(unittest.TestCase):
     # 9. Unified catalog completeness, ranked search & non-destructive edits
     # ------------------------------------------------------------------
     def test_catalog_chinese_completeness_and_ranked_search(self):
-        from qfluentwidgets.common.design_tokens import DENSITY_METRICS
-        from qfluentwidgets.components.theme_designer.catalog import (
+        from fluentkit.common.design_tokens import DENSITY_METRICS
+        from fluentkit.components.theme_designer.catalog import (
             COLOR_META,
             DENSITY_LABELS,
             MATERIAL_LABELS,
@@ -680,8 +680,8 @@ class TestM13ThemeSystem(unittest.TestCase):
     # 10. All 7 motion tokens, reducedMotion 0ms/restore & no callback leak
     # ------------------------------------------------------------------
     def test_all_seven_motion_tokens_reduced_motion_and_replay_no_leak(self):
-        from qfluentwidgets.components.theme_designer.catalog import MOTION_LABELS
-        from qfluentwidgets.components.theme_designer.editors import NonLinearMotionSlider
+        from fluentkit.components.theme_designer.catalog import MOTION_LABELS
+        from fluentkit.components.theme_designer.editors import NonLinearMotionSlider
 
         # Piecewise slider round-trip across full 0–5000 ms including skeleton 1200 ms
         for ms in (0, 80, 140, 250, 500, 1200, 2600, 5000):
@@ -842,7 +842,7 @@ class TestM13ThemeSystem(unittest.TestCase):
     # 12. Invalid input guard, config save scope, save failure & conflicts
     # ------------------------------------------------------------------
     def test_validation_guard_config_scope_conflicts_and_merge(self):
-        from qfluentwidgets.common.theme_draft import (
+        from fluentkit.common.theme_draft import (
             detect_draft_conflicts,
             merge_drafts,
             resolve_three_way_draft,
@@ -967,7 +967,7 @@ class TestM13ThemeSystem(unittest.TestCase):
                     "import sys; sys.path.insert(0, %r)\n"
                     "from PySide6.QtWidgets import QApplication\n"
                     "app = QApplication([])\n"
-                    "from qfluentwidgets.common.config import qconfig, Theme\n"
+                    "from fluentkit.common.config import qconfig, Theme\n"
                     "qconfig.load(%r)\n"
                     "assert qconfig.get(qconfig.themeMode) == Theme.DARK\n"
                     "assert qconfig.get(qconfig.themeColor).name().lower() == '#0078d4'\n"
@@ -1039,7 +1039,7 @@ class TestM13ThemeSystem(unittest.TestCase):
     # 14. Dark-mode chrome semantic contrast & live theme-switch refresh
     # ------------------------------------------------------------------
     def test_dark_chrome_semantic_colors_and_live_theme_switch(self):
-        from qfluentwidgets.components.theme_designer.editors import (
+        from fluentkit.components.theme_designer.editors import (
             ImportDiffDialog,
             chrome_palette,
         )
@@ -1123,7 +1123,7 @@ class TestM13ThemeSystem(unittest.TestCase):
         self.assertIn(dark_pal["fg"].lower(), w._search_result_buttons[0].styleSheet().lower())
 
         # ImportDiffDialog warning boxes obey current Dark host palette
-        from qfluentwidgets.common.theme_draft import ValidationIssue
+        from fluentkit.common.theme_draft import ValidationIssue
 
         dlg = ImportDiffDialog(
             w.draft(),
@@ -1158,17 +1158,17 @@ class TestM13ThemeSystem(unittest.TestCase):
     def test_ui_feedback_fixes_fluent_controls_material_and_demo_clarity(self):
         from unittest import mock
 
-        from qfluentwidgets.common.theme_a11y import (
+        from fluentkit.common.theme_a11y import (
             WindowMaterialApplyResult,
             apply_window_material_effect,
         )
-        from qfluentwidgets.components.theme_designer.editors import ConflictResolveDialog
-        from qfluentwidgets.common.theme_draft import DraftConflict
-        from qfluentwidgets.components.widgets.button import DropDownPushButton
-        from qfluentwidgets.components.widgets.combo_box import ComboBox
-        from qfluentwidgets.components.widgets.menu import RoundMenu
-        from qfluentwidgets.components.widgets.scroll_area import ScrollArea
-        from qfluentwidgets.components.widgets.spin_box import SpinBox
+        from fluentkit.components.theme_designer.editors import ConflictResolveDialog
+        from fluentkit.common.theme_draft import DraftConflict
+        from fluentkit.components.widgets.button import DropDownPushButton
+        from fluentkit.components.widgets.combo_box import ComboBox
+        from fluentkit.components.widgets.menu import RoundMenu
+        from fluentkit.components.widgets.scroll_area import ScrollArea
+        from fluentkit.components.widgets.spin_box import SpinBox
 
         w = ThemeDesignerWidget()
         w.resize(1180, 740)
@@ -1267,10 +1267,10 @@ class TestM13ThemeSystem(unittest.TestCase):
             )
 
         with mock.patch(
-            "qfluentwidgets.components.theme_designer.designer_window.apply_window_material_effect",
+            "fluentkit.components.theme_designer.designer_window.apply_window_material_effect",
             side_effect=_fake_apply,
         ), mock.patch(
-            "qfluentwidgets.components.theme_designer.designer_window.restore_window_material_effect",
+            "fluentkit.components.theme_designer.designer_window.restore_window_material_effect",
             side_effect=lambda widget, prev, *, is_dark=False: _fake_apply(widget, prev, is_dark=is_dark),
         ):
             w._set_material(MaterialMode.MICA.value)
@@ -1306,7 +1306,7 @@ class TestM13ThemeSystem(unittest.TestCase):
     # 16. P1-5: config.py themeColorChanged forwarding (no double notify)
     # ------------------------------------------------------------------
     def test_config_load_forwards_theme_color_without_duplicates(self):
-        from qfluentwidgets.common.config import QConfig
+        from fluentkit.common.config import QConfig
 
         orig_cfg = qconfig._cfg
         orig_fwd = getattr(qconfig, "_forwardedThemeColorCfg", None)
@@ -1367,18 +1367,18 @@ class TestM13ThemeSystem(unittest.TestCase):
     # ------------------------------------------------------------------
     def test_p1_5_control_migrations_menu_form_and_datagrid_hc(self):
         from PySide6.QtGui import QAction
-        from qfluentwidgets.components.widgets.menu import RoundMenu
-        from qfluentwidgets.components.widgets._menu.delegates import (
+        from fluentkit.components.widgets.menu import RoundMenu
+        from fluentkit.components.widgets._menu.delegates import (
             MenuItemDelegate,
             RadioIndicatorMenuItemDelegate,
             ShortcutMenuItemDelegate,
         )
-        from qfluentwidgets.components.widgets.fluent_form import (
+        from fluentkit.components.widgets.fluent_form import (
             FluentForm,
             FormFieldSpec,
             FormFieldType,
         )
-        from qfluentwidgets.components.widgets.data_grid import DataColumn, FluentDataGrid
+        from fluentkit.components.widgets.data_grid import DataColumn, FluentDataGrid
 
         # RoundMenu default shadow derives from BG_MASK (no hardcoded QColor literal)
         menu = RoundMenu()
@@ -1392,12 +1392,12 @@ class TestM13ThemeSystem(unittest.TestCase):
         self.assertEqual(menu.shadowEffect.color().alpha(), 0)
 
         # Delegates source has no hardcoded QColor literals left
-        del_path = Path(REPO_ROOT) / "qfluentwidgets" / "components" / "widgets" / "_menu" / "delegates.py"
+        del_path = Path(REPO_ROOT) / "fluentkit" / "components" / "widgets" / "_menu" / "delegates.py"
         del_src = del_path.read_text(encoding="utf-8")
         self.assertNotIn("QColor(", del_src)
-        menu_path = Path(REPO_ROOT) / "qfluentwidgets" / "components" / "widgets" / "menu.py"
+        menu_path = Path(REPO_ROOT) / "fluentkit" / "components" / "widgets" / "menu.py"
         self.assertNotIn("QColor(0, 0, 0, 30)", menu_path.read_text(encoding="utf-8"))
-        cmd_path = Path(REPO_ROOT) / "qfluentwidgets" / "components" / "widgets" / "command_bar.py"
+        cmd_path = Path(REPO_ROOT) / "fluentkit" / "components" / "widgets" / "command_bar.py"
         self.assertNotIn("QColor(0, 0, 0, 0)", cmd_path.read_text(encoding="utf-8"))
 
         # Confirm delegates paint cleanly under light/dark/custom overrides
@@ -1427,7 +1427,7 @@ class TestM13ThemeSystem(unittest.TestCase):
         ctrl.setAccessibleDescription("初始提示")
         # Rebuild row base description expectation for a field created with base desc
         form2 = FluentForm()
-        from qfluentwidgets.components.widgets.line_edit import LineEdit
+        from fluentkit.components.widgets.line_edit import LineEdit
         custom_le = LineEdit()
         custom_le.setAccessibleDescription("原始说明")
         form2.addField(
@@ -1481,7 +1481,7 @@ class TestM13ThemeSystem(unittest.TestCase):
         rx_rgba = re.compile(r"rgba\([^)]+\)")
         rx_rgb = re.compile(r"\brgb\([^)]+\)")
 
-        qss_root = Path(REPO_ROOT) / "qfluentwidgets" / "_rc" / "qss"
+        qss_root = Path(REPO_ROOT) / "fluentkit" / "_rc" / "qss"
         unregistered = []
         regressed = []
         missing_meta = []

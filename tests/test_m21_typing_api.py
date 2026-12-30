@@ -5,7 +5,7 @@ M21 Public API Type Annotations & Runtime Dispatch Regression Tests (offscreen, 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
     $env:PYTHONUTF8='1'
-    D:/libercode/PySide6-Fluent-Liber/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -X faulthandler -m unittest tests/test_m21_typing_api.py -v
+    D:/libercode/PySide6-Fluent-Liber/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -X faulthandler -m unittest tests/test_m21_typing_api.py -v
 """
 
 import json
@@ -25,8 +25,8 @@ from PySide6.QtCore import QCoreApplication, QDate, QEvent, QTime, Qt
 from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import QApplication, QWidget
 
-import qfluentwidgets as q
-from qfluentwidgets.common.config import (
+import fluentkit as q
+from fluentkit.common.config import (
     BoolValidator,
     ColorConfigItem,
     ColorValidator,
@@ -42,7 +42,7 @@ from qfluentwidgets.common.config import (
     isDarkThemeMode,
     theme,
 )
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.design_tokens import (
     DensityMode,
     DesignTokensManager,
     MotionToken,
@@ -65,8 +65,8 @@ from qfluentwidgets.common.design_tokens import (
     setWidgetReducedMotion,
     setWidgetSemanticColor,
 )
-from qfluentwidgets.common.icon import Action, FluentIcon, getIconColor, writeSvg
-from qfluentwidgets.common.style_sheet import (
+from fluentkit.common.icon import Action, FluentIcon, getIconColor, writeSvg
+from fluentkit.common.style_sheet import (
     applyThemeColor,
     getStyleSheet,
     renderQss,
@@ -170,7 +170,7 @@ class TestM21TypingAPI(unittest.TestCase):
             "import json, os, sys\n"
             "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-            "from qfluentwidgets import (\n"
+            "from fluentkit import (\n"
             "    Action, PushButton, DropDownPushButton, LineEdit, CardWidget,\n"
             "    HeaderCardWidget, RoundMenu, CheckableMenu, CommandBar, SpinBox,\n"
             "    ComboBox, TableWidget, FlipView, ScrollArea, PipsPager,\n"

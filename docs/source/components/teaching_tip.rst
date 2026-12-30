@@ -32,7 +32,7 @@ TeachingTipManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.teaching_tip import TeachingTip
+   from fluentkit.components.widgets.teaching_tip import TeachingTip
    
    # 创建教学提示
    tip = TeachingTip("标题", "这是功能说明", target_widget, parent=self)

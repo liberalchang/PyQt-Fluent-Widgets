@@ -8,7 +8,7 @@
 
 - 站点所有用户可见内容（`data-guides.js`、`data-liber.js`、`data-custom.js`、`data-official.js`、`app.js`、`index.html`、`pages/*.html`、`generate_seo.mjs` 生成的 meta/noscript 等）不得再出现“尚未发布”“未发布”“尚未发包”“未发包”“目前仅位于 PySide6 源码分支”“not yet released/published”“源码分支专属不可用”等未发版提示。
 - 允许保留“源码安装”作为开发调试/离线构建的安装方式，但不得再以“功能未发布，请切换源码安装”作为原因说明。
-- 清理后安装说明、版本号（与 `qfluentwidgets/_version.py` / `qfluentwidgets.__version__` 一致，当前 `1.11.3.post5`）、依赖说明与导入路径仍保持技术准确，不得编造版本号或发布日期。
+- 清理后安装说明、版本号（与 `fluentkit/_version.py` / `fluentkit.__version__` 一致，当前 `1.11.3.post5`）、依赖说明与导入路径仍保持技术准确，不得编造版本号或发布日期。
 
 ### 2. 新增“更新说明”板块
 

@@ -2,7 +2,7 @@
 """M22 / M28 Application-Level Composite Workflows package.
 
 Provides complete, keyboard-accessible desktop workflows built on top of
-PySide6-Fluent-Widgets-Liber controls and ``qfluentwidgets.components.data_workspace``:
+PySide6-Fluent-Kit controls and ``fluentkit.components.data_workspace``:
 
 1. ``FilterBatchEditPage`` / ``FilterBatchEditWindow`` — filter, pagination,
    cross-page selection, batch edit, optimistic-concurrency conflict recovery,

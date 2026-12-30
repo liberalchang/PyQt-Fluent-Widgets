@@ -221,8 +221,8 @@ MovableCommandBar
 ## 实施范围
 
 ### 修改的文件:
-1. `qfluentwidgets/components/widgets/command_bar.py` - 主要实现
-2. `qfluentwidgets/components/widgets/__init__.py` - 导出更新
+1. `fluentkit/components/widgets/command_bar.py` - 主要实现
+2. `fluentkit/components/widgets/__init__.py` - 导出更新
 
 ### 新增的文件:
 1. `tests/test_command_bar_orientation.py` - 基础功能测试

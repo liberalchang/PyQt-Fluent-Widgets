@@ -16,16 +16,16 @@ from examples.app_workflows.drop_import_pipeline_app import (
     DropImportPipelineWindow,
     PipelinePhase,
 )
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.common.design_tokens import SemanticColor, semanticColor
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.common.design_tokens import SemanticColor, semanticColor
+from fluentkit.common.material_surface import (
     SurfaceRole,
     SurfaceState,
     is_high_contrast,
     surface_spec,
 )
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.common.theme_a11y import contrast_ratio
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.common.theme_a11y import contrast_ratio
 
 
 def _get_app():

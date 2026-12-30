@@ -12,10 +12,10 @@ from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from qfluentwidgets import (
+from fluentkit import (
     FluentIcon, setTheme, Theme
 )
-from qfluentwidgets.components.widgets.command_bar_views import (
+from fluentkit.components.widgets.command_bar_views import (
     VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
 )
 

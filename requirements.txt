@@ -1,5 +1,5 @@
 PySide6>=6.4.2
-PySide6-Frameless-Window-Liber==0.8.2.post1
+PySide6-Frameless-Kit==1.0.0
 darkdetect
 colorthief
 scipy

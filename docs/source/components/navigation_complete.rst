@@ -1,7 +1,7 @@
 导航组件 (Navigation)
 ====================
 
-本节介绍 PySide6-Fluent-Widgets 中的导航相关组件。
+本节介绍 PySide6-Fluent-Kit 中的导航相关组件。
 
 NavigationInterface
 -------------------
@@ -10,7 +10,7 @@ NavigationInterface
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationInterface, NavigationItemPosition, FluentIcon
+   from fluentkit import NavigationInterface, NavigationItemPosition, FluentIcon
 
    navigation = NavigationInterface()
    
@@ -30,7 +30,7 @@ NavigationPanel
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationPanel, NavigationItemPosition
+   from fluentkit import NavigationPanel, NavigationItemPosition
 
    panel = NavigationPanel()
    panel.addWidget(widget, '标题', FluentIcon.HOME)
@@ -42,7 +42,7 @@ NavigationBar
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationBar
+   from fluentkit import NavigationBar
 
    nav_bar = NavigationBar()
    nav_bar.addItem('项目1')
@@ -55,7 +55,7 @@ TopNavigationBar
 
 .. code-block:: python
 
-   from qfluentwidgets import TopNavigationBar
+   from fluentkit import TopNavigationBar
 
    top_nav = TopNavigationBar()
    top_nav.addItem('顶部项目1')
@@ -68,7 +68,7 @@ Pivot
 
 .. code-block:: python
 
-   from qfluentwidgets import Pivot
+   from fluentkit import Pivot
 
    pivot = Pivot()
    pivot.addItem('首页')
@@ -82,7 +82,7 @@ SegmentedWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import SegmentedWidget
+   from fluentkit import SegmentedWidget
 
    segmented = SegmentedWidget()
    segmented.addItem('选项1')
@@ -96,7 +96,7 @@ BreadcrumbBar
 
 .. code-block:: python
 
-   from qfluentwidgets import BreadcrumbBar, BreadcrumbItem
+   from fluentkit import BreadcrumbBar, BreadcrumbItem
 
    breadcrumb = BreadcrumbBar()
    breadcrumb.addItem(BreadcrumbItem('首页', 'home'))
@@ -109,7 +109,7 @@ NavigationWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationWidget
+   from fluentkit import NavigationWidget
 
    nav_widget = NavigationWidget(
        icon=FluentIcon.DOCUMENT,
@@ -124,7 +124,7 @@ NavigationPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationPushButton
+   from fluentkit import NavigationPushButton
 
    nav_btn = NavigationPushButton(
        icon=FluentIcon.SETTING,
@@ -138,7 +138,7 @@ NavigationSeparator
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationSeparator
+   from fluentkit import NavigationSeparator
 
    separator = NavigationSeparator()
 
@@ -149,7 +149,7 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationTreeWidget
+   from fluentkit import NavigationTreeWidget
 
    tree_widget = NavigationTreeWidget()
    tree_widget.addItem('根节点')
@@ -162,7 +162,7 @@ NavigationAvatarWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationAvatarWidget
+   from fluentkit import NavigationAvatarWidget
 
    avatar = NavigationAvatarWidget()
    avatar.setAvatar('path/to/avatar.png')
@@ -174,7 +174,7 @@ NavigationItemHeader
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationItemHeader
+   from fluentkit import NavigationItemHeader
 
    header = NavigationItemHeader('分组标题')
 
@@ -185,7 +185,7 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationUserCard
+   from fluentkit import NavigationUserCard
 
    user_card = NavigationUserCard()
    user_card.setName('用户名')
@@ -201,7 +201,7 @@ NavigationUserCard
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QLabel, QStackedWidget
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class NavigationDemoWindow(QMainWindow):
        def __init__(self):

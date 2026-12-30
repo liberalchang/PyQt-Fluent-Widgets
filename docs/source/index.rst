@@ -1,4 +1,4 @@
-.. PySide6-Fluent-Widgets 中文文档主文件
+.. PySide6-Fluent-Kit 中文文档主文件
 
 .. raw:: html
 
@@ -7,7 +7,7 @@
    </p>
 
    <h1 align="center">
-      PySide6-Fluent-Widgets
+      PySide6-Fluent-Kit
    </h1>
 
    <hr/>
@@ -35,10 +35,10 @@
    </p>
 
 
-欢迎使用 PySide6-Fluent-Widgets 中文文档！
+欢迎使用 PySide6-Fluent-Kit 中文文档！
 ==========================================
 
-本文档将为您介绍 PySide6-Fluent-Widgets 的所有功能特性和最佳实践。
+本文档将为您介绍 PySide6-Fluent-Kit 的所有功能特性和最佳实践。
 
 .. toctree::
    :maxdepth: 2
@@ -53,7 +53,7 @@
 项目介绍
 --------
 
-PySide6-Fluent-Widgets 是一个基于 PySide6 的 Fluent Design 风格组件库。
+PySide6-Fluent-Kit 是一个基于 PySide6 的 Fluent Design 风格组件库。
 它提供了丰富的现代化 UI 组件，帮助开发者快速构建美观的应用程序。
 
 主要特性
@@ -70,7 +70,7 @@ PySide6-Fluent-Widgets 是一个基于 PySide6 的 Fluent Design 风格组件库
 
 .. code-block:: python
 
-   from qfluentwidgets import *
+   from fluentkit import *
    from PySide6.QtWidgets import QApplication, QMainWindow
 
    app = QApplication([])

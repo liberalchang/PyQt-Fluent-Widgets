@@ -17,7 +17,7 @@ Covers:
 Run:
     $env:PYTHONFAULTHANDLER='1'
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -X faulthandler -B -m unittest discover -s tests -p test_m12_stability.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -X faulthandler -B -m unittest discover -s tests -p test_m12_stability.py -v
 """
 
 import ast
@@ -43,7 +43,7 @@ from PySide6.QtGui import QAction, QPaintEvent
 from PySide6.QtWidgets import QApplication
 from shiboken6 import isValid
 
-from qfluentwidgets import (
+from fluentkit import (
     CommandBar,
     CommandBarView,
     DensityMode,
@@ -58,9 +58,9 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.icon import clearSvgCache
-from qfluentwidgets.common.style_sheet import clearStyleSheetCache, styleSheetManager
-from qfluentwidgets.components.widgets.data_grid import (
+from fluentkit.common.icon import clearSvgCache
+from fluentkit.common.style_sheet import clearStyleSheetCache, styleSheetManager
+from fluentkit.components.widgets.data_grid import (
     DataColumn,
     DataColumnType,
     FluentDataGridModel,
@@ -145,7 +145,7 @@ class TestM12StabilityRegression(unittest.TestCase):
             "from PySide6.QtCore import QCoreApplication, QEvent\n"
             "from PySide6.QtGui import QAction\n"
             "from PySide6.QtWidgets import QApplication\n"
-            "from qfluentwidgets import CommandBar, CommandBarView, FluentIcon\n"
+            "from fluentkit import CommandBar, CommandBarView, FluentIcon\n"
             "from examples.layout.design_system_demo import DesignSystemDemoWindow\n"
             "app = QApplication([])\n"
             "view = CommandBarView()\n"
@@ -363,7 +363,7 @@ class TestM12StabilityRegression(unittest.TestCase):
         view.show()
 
         with mock.patch(
-            "qfluentwidgets.components.widgets.command_bar.designMetric",
+            "fluentkit.components.widgets.command_bar.designMetric",
             side_effect=RuntimeError("injected paint failure"),
         ):
             with self.assertRaisesRegex(RuntimeError, "injected paint failure"):
@@ -440,16 +440,16 @@ class TestM12StabilityRegression(unittest.TestCase):
         import symtable
 
         targets = [
-            REPO_ROOT / "qfluentwidgets/components/widgets/command_bar.py",
-            REPO_ROOT / "qfluentwidgets/components/widgets/data_grid.py",
-            REPO_ROOT / "qfluentwidgets/components/widgets/menu.py",
-            REPO_ROOT / "qfluentwidgets/components/layout/adaptive_layout.py",
+            REPO_ROOT / "fluentkit/components/widgets/command_bar.py",
+            REPO_ROOT / "fluentkit/components/widgets/data_grid.py",
+            REPO_ROOT / "fluentkit/components/widgets/menu.py",
+            REPO_ROOT / "fluentkit/components/layout/adaptive_layout.py",
         ]
         for subpkg in (
-            "qfluentwidgets/components/widgets/_command_bar",
-            "qfluentwidgets/components/widgets/_data_grid",
-            "qfluentwidgets/components/widgets/_menu",
-            "qfluentwidgets/components/layout/_adaptive_layout",
+            "fluentkit/components/widgets/_command_bar",
+            "fluentkit/components/widgets/_data_grid",
+            "fluentkit/components/widgets/_menu",
+            "fluentkit/components/layout/_adaptive_layout",
         ):
             targets.extend(sorted((REPO_ROOT / subpkg).glob("*.py")))
 

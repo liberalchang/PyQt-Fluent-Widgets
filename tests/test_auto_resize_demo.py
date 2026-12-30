@@ -2,11 +2,11 @@
 import sys
 import os
 
-# Add parent directory to sys.path to import qfluentwidgets
+# Add parent directory to sys.path to import fluentkit
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__))))
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QFrame
-from qfluentwidgets import (NavigationItemPosition, FluentWindow, FluentIcon as FIF)
+from fluentkit import (NavigationItemPosition, FluentWindow, FluentIcon as FIF)
 
 
 class Widget(QFrame):
@@ -45,7 +45,7 @@ class Window(FluentWindow):
         self.statusLabel.move(10, 50)
         
         self.resize(900, 700)
-        self.setWindowTitle('PySide6-Fluent-Widgets Navigation Test (自动伸缩测试)')
+        self.setWindowTitle('PySide6-Fluent-Kit Navigation Test (自动伸缩测试)')
         
     def initNavigation(self):
         self.addSubInterface(self.searchInterface, FIF.SEARCH, 'Search')

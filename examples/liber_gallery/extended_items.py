@@ -155,7 +155,7 @@ def _example(name, label):
         args = '["设计", "开发"]'
     elif name.endswith("ToolButton"):
         imports += ", FluentIcon"
-        args = 'FluentIcon.ADD' if name != 'HyperlinkToolButton' else '"https://qfluentwidgets.com/", FluentIcon.LINK'
+        args = 'FluentIcon.ADD' if name != 'HyperlinkToolButton' else '"https://liberalchang.github.io/PySide6-Fluent-Kit/", FluentIcon.LINK'
     after = {
         "RangeSlider": "widget.setValues(20, 80)",
         "MultiSelectionComboBox": 'widget.addItems(["设计", "开发"])',
@@ -167,7 +167,7 @@ def _example(name, label):
     }.get(name, "")
     if name.endswith(("Dialog", "Window", "Toast", "InfoBar")):
         after = "widget.show()"
-    return f"from qfluentwidgets import {imports}\n\n{before}widget = {name}({args})\n{after}\n"
+    return f"from fluentkit import {imports}\n\n{before}widget = {name}({args})\n{after}\n"
 
 
 def extensions():
@@ -181,8 +181,8 @@ def extensions():
             "aliases": [label],
             "keywords": f"{name} {label}",
             "summary": label,
-            "module": f"qfluentwidgets.components.widgets.{module}",
-            "importPath": f"from qfluentwidgets import {name}",
+            "module": f"fluentkit.components.widgets.{module}",
+            "importPath": f"from fluentkit import {name}",
             "signature": f"{name}({args})",
             "methods": methods,
             "signals": signals,

@@ -27,7 +27,7 @@ CommunicationBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.hybrid.communication_bridge import CommunicationBridge
+   from fluentkit.hybrid.communication_bridge import CommunicationBridge
    
    # 创建通信桥接
    bridge = CommunicationBridge()

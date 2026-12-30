@@ -44,11 +44,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-import qfluentwidgets
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.dialog_box.dialog import Dialog, MessageBox
-from qfluentwidgets.components.material import (
+import fluentkit
+from fluentkit.common.config import Theme
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.dialog_box.dialog import Dialog, MessageBox
+from fluentkit.components.material import (
     AcrylicComboBox,
     AcrylicFlyout,
     AcrylicFlyoutView,
@@ -57,20 +57,20 @@ from qfluentwidgets.components.material import (
     AcrylicToolTip,
     AcrylicWidget,
 )
-from qfluentwidgets.components.material.acrylic_menu import (
+from fluentkit.components.material.acrylic_menu import (
     AcrylicCompleterMenu,
     AcrylicSystemTrayMenu,
 )
-from qfluentwidgets.components.widgets import acrylic_label as al
-from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush, AcrylicLabel
-from qfluentwidgets.components.widgets.combo_box import ComboBox
-from qfluentwidgets.components.widgets.flyout import Flyout, FlyoutAnimationType, FlyoutView
-from qfluentwidgets.components.widgets.line_edit import LineEdit, PasswordLineEdit
-from qfluentwidgets.components.widgets.menu import MenuAnimationType, RoundMenu
-from qfluentwidgets.components.widgets.tool_tip import ToolTip
+from fluentkit.components.widgets import acrylic_label as al
+from fluentkit.components.widgets.acrylic_label import AcrylicBrush, AcrylicLabel
+from fluentkit.components.widgets.combo_box import ComboBox
+from fluentkit.components.widgets.flyout import Flyout, FlyoutAnimationType, FlyoutView
+from fluentkit.components.widgets.line_edit import LineEdit, PasswordLineEdit
+from fluentkit.components.widgets.menu import MenuAnimationType, RoundMenu
+from fluentkit.components.widgets.tool_tip import ToolTip
 
 FL_SURFACE_COMMON = (
-    REPO_ROOT.parent / "fl-surface" / "qfluentwidgets" / "common"
+    REPO_ROOT.parent / "fl-surface" / "fluentkit" / "common"
 )
 
 
@@ -162,11 +162,11 @@ class _MaterialSurfaceLoader:
         self.module = None
 
     def __enter__(self):
-        import qfluentwidgets.common as common_pkg
+        import fluentkit.common as common_pkg
 
-        self._prev_mod = sys.modules.get("qfluentwidgets.common.material_surface")
+        self._prev_mod = sys.modules.get("fluentkit.common.material_surface")
         try:
-            self.module = importlib.import_module("qfluentwidgets.common.material_surface")
+            self.module = importlib.import_module("fluentkit.common.material_surface")
             self.loaded_real = True
             return self
         except (ImportError, ModuleNotFoundError):
@@ -178,36 +178,36 @@ class _MaterialSurfaceLoader:
             if path_str not in common_pkg.__path__:
                 common_pkg.__path__.append(path_str)
                 self._added = True
-            sys.modules.pop("qfluentwidgets.common.material_surface", None)
+            sys.modules.pop("fluentkit.common.material_surface", None)
             importlib.invalidate_caches()
-            self.module = importlib.import_module("qfluentwidgets.common.material_surface")
+            self.module = importlib.import_module("fluentkit.common.material_surface")
             self.loaded_real = True
         else:
             # Fallback contract stub if sibling worktree file is absent
             stub = _make_contract_material_surface_stub()
-            sys.modules["qfluentwidgets.common.material_surface"] = stub
+            sys.modules["fluentkit.common.material_surface"] = stub
             self.module = stub
             self.loaded_real = False
         return self
 
     def __exit__(self, exc_type, exc, tb):
-        import qfluentwidgets.common as common_pkg
+        import fluentkit.common as common_pkg
 
         if self._added:
             path_str = str(FL_SURFACE_COMMON)
             if path_str in common_pkg.__path__:
                 common_pkg.__path__.remove(path_str)
         if self._prev_mod is None:
-            sys.modules.pop("qfluentwidgets.common.material_surface", None)
+            sys.modules.pop("fluentkit.common.material_surface", None)
         else:
-            sys.modules["qfluentwidgets.common.material_surface"] = self._prev_mod
+            sys.modules["fluentkit.common.material_surface"] = self._prev_mod
         importlib.invalidate_caches()
 
 
 def _make_contract_material_surface_stub():
     import types
 
-    mod = types.ModuleType("qfluentwidgets.common.material_surface")
+    mod = types.ModuleType("fluentkit.common.material_surface")
 
     def _eff(widget):
         cur = widget
@@ -258,11 +258,11 @@ class TestP1AcrylicBrushSafety(unittest.TestCase):
 
     def test_01_forbids_desktop_grab_window_in_source_and_runtime(self):
         # Static guard: no grabWindow calls remain in acrylic_label.py or components/material
-        al_src = (REPO_ROOT / "qfluentwidgets" / "components" / "widgets" / "acrylic_label.py").read_text(
+        al_src = (REPO_ROOT / "fluentkit" / "components" / "widgets" / "acrylic_label.py").read_text(
             encoding="utf-8"
         )
         self.assertNotIn("grabWindow(", al_src)
-        for p in (REPO_ROOT / "qfluentwidgets" / "components" / "material").glob("*.py"):
+        for p in (REPO_ROOT / "fluentkit" / "components" / "material").glob("*.py"):
             self.assertNotIn("grabWindow(", p.read_text(encoding="utf-8"), msg=str(p))
 
         # Runtime guard: QScreen.grabWindow must never be called
@@ -530,7 +530,7 @@ class TestP1AcrylicBrushSafety(unittest.TestCase):
             "from PySide6.QtCore import Qt, QPoint, QRect, QSize\n"
             "from PySide6.QtGui import QImage, QPainter\n"
             "from PySide6.QtWidgets import QApplication, QWidget\n"
-            "from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush\n"
+            "from fluentkit.components.widgets.acrylic_label import AcrylicBrush\n"
             "app = QApplication([])\n"
             "host = QWidget(); host.resize(300, 200); host.setProperty('fluentMaterial', 'acrylic'); host.show()\n"
             "app.processEvents()\n"
@@ -922,5 +922,5 @@ class TestP1StressAndScreenshots(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    print(f"qfluentwidgets.__file__ = {qfluentwidgets.__file__}")
+    print(f"fluentkit.__file__ = {fluentkit.__file__}")
     unittest.main(verbosity=2)

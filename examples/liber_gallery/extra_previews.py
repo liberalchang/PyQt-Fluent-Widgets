@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     AntDesignIcon,
     AvatarWidget,
@@ -376,7 +376,7 @@ def _preview_top_navigation_window(parent=None) -> QWidget:
     btn = PrimaryPushButton("启动独立 TopNavigationFluentWindow 示例", outer, FluentIcon.APPLICATION)
 
     def _launch():
-        from qfluentwidgets import TopNavigationFluentWindow
+        from fluentkit import TopNavigationFluentWindow
 
         w = TopNavigationFluentWindow()
         w.setWindowTitle("TopNavigationFluentWindow 示例")
@@ -466,8 +466,8 @@ def _preview_drawer_window(parent=None) -> QWidget:
 def _preview_hybrid_window(parent=None) -> QWidget:
     try:
         from PySide6 import QtQuick  # noqa: F401
-        from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen  # noqa: F401
-        from qfluentwidgets.hybrid import resource_qml  # noqa: F401
+        from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen  # noqa: F401
+        from fluentkit.hybrid import resource_qml  # noqa: F401
     except Exception as exc:
         return _fallback(
             "QML Hybrid 依赖不可用",
@@ -621,7 +621,7 @@ def _preview_fluent_splitter(parent=None) -> QWidget:
 
 
 def _preview_command_bar_variants(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.command_bar_views import (
+    from fluentkit.components.widgets.command_bar_views import (
         MovableCommandBarView,
         ResponsiveCommandBarView,
         VerticalCommandBarView,
@@ -706,7 +706,7 @@ def _preview_command_bar_variants(parent=None) -> QWidget:
 
 
 def _preview_tool_panel(parent=None) -> QWidget:
-    from qfluentwidgets.components.widgets.tool_panel_views import (
+    from fluentkit.components.widgets.tool_panel_views import (
         HorizontalToolPanelView,
         ResponsiveToolPanelView,
         ScrollableToolPanelView,
@@ -812,7 +812,7 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
     try:
         import numpy as np
         import vispy  # noqa: F401
-        from qfluentwidgets import DrawingView, InteractiveDrawingWidget, VispyWidget2D, VispyWidget3D
+        from fluentkit import DrawingView, InteractiveDrawingWidget, VispyWidget2D, VispyWidget3D
     except Exception as exc:
         return _fallback(
             "缺少 Vispy / NumPy 依赖",
@@ -891,8 +891,8 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
 # ---------------- Chat (WebEngine & Native Qt) ----------------
 def _preview_chat_streaming_web(parent=None) -> QWidget:
     try:
-        from qfluentwidgets.components.chat_web import StreamingChatView
-        from qfluentwidgets.components.chat_web import streaming_chat_view as _sc_mod
+        from fluentkit.components.chat_web import StreamingChatView
+        from fluentkit.components.chat_web import streaming_chat_view as _sc_mod
 
         web_ok = bool(getattr(_sc_mod, "WEBENGINE_AVAILABLE", True))
     except Exception as exc:
@@ -996,7 +996,7 @@ def _preview_chat_native(parent=None) -> QWidget:
         ChatRole.ASSISTANT,
         [
             "以下是 `ChatConversationView` 内的代码块示例：",
-            ("python", "from qfluentwidgets import ChatConversationView, ChatRole\nconv = ChatConversationView()\n"),
+            ("python", "from fluentkit import ChatConversationView, ChatRole\nconv = ChatConversationView()\n"),
         ],
         show_actions=True,
     )
@@ -1015,7 +1015,7 @@ def _preview_chat_native(parent=None) -> QWidget:
 
 # ---------------- Official Missing Demos ----------------
 def _preview_official_windows(parent=None) -> QWidget:
-    from qfluentwidgets import FluentWindow, MSFluentWindow, SplashScreen, SplitFluentWindow
+    from fluentkit import FluentWindow, MSFluentWindow, SplashScreen, SplitFluentWindow
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -1126,7 +1126,7 @@ def _preview_official_settings(parent=None) -> QWidget:
 def _preview_official_media(parent=None) -> QWidget:
     try:
         from PySide6 import QtMultimedia  # noqa: F401
-        from qfluentwidgets.multimedia import SimpleMediaPlayBar, StandardMediaPlayBar, VideoWidget
+        from fluentkit.multimedia import SimpleMediaPlayBar, StandardMediaPlayBar, VideoWidget
     except Exception as exc:
         return _fallback(
             "多媒体依赖不可用",
@@ -1186,7 +1186,7 @@ def _preview_official_labels_avatars(parent=None) -> QWidget:
     lay.addWidget(TitleLabel("TitleLabel 标题", outer))
     lay.addWidget(SubtitleLabel("SubtitleLabel 副标题", outer))
     lay.addWidget(BodyLabel("BodyLabel 正文说明文字", outer))
-    link = HyperlinkLabel(QUrl("https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6"), "HyperlinkLabel 仓库链接", outer)
+    link = HyperlinkLabel(QUrl("https://github.com/liberalchang/PySide6-Fluent-Kit"), "HyperlinkLabel 仓库链接", outer)
     lay.addWidget(link)
 
     row = QHBoxLayout()
@@ -1213,7 +1213,7 @@ def _preview_official_labels_avatars(parent=None) -> QWidget:
 def _preview_official_supplement(parent=None) -> QWidget:
     """Interactive showcase for official controls not covered in examples/gallery/app/view."""
     from PySide6.QtCore import QStringListModel
-    from qfluentwidgets import (
+    from fluentkit import (
         AdaptiveFlowLayout,
         DotInfoBadge,
         ElevatedCardWidget,
@@ -1230,7 +1230,7 @@ def _preview_official_supplement(parent=None) -> QWidget:
         TextBrowser,
         TransitionStackedWidget,
     )
-    from qfluentwidgets.components.material import AcrylicComboBox, AcrylicLineEdit, AcrylicMenu
+    from fluentkit.components.material import AcrylicComboBox, AcrylicLineEdit, AcrylicMenu
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)

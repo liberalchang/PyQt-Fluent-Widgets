@@ -296,7 +296,10 @@ def run_gallery_entry_smoke(
         env["QT_QPA_PLATFORM"] = "offscreen"
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         env["PYTHONUTF8"] = "1"
-        env["PYTHONPATH"] = str(repo_root)
+        existing_py_path = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            f"{repo_root}{os.pathsep}{existing_py_path}" if existing_py_path else str(repo_root)
+        )
         try:
             proc = subprocess.run(
                 cmd,
@@ -454,8 +457,8 @@ def _build_offscreen_runner_wrapper(script_path: Path, *, close_after_ms: int = 
         "os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')\n"
         "from PySide6.QtCore import QTimer\n"
         "from PySide6.QtWidgets import QApplication\n"
-        "import qfluentwidgets\n"
-        "print('__IMPORT_PATH__=' + str(getattr(qfluentwidgets, '__file__', '')), flush=True)\n"
+        "import fluentkit\n"
+        "print('__IMPORT_PATH__=' + str(getattr(fluentkit, '__file__', '')), flush=True)\n"
         "app = QApplication.instance() or QApplication(sys.argv)\n"
         f"QTimer.singleShot({int(close_after_ms)}, app.quit)\n"
         f"runpy.run_path({str(script_path)!r}, run_name='__main__')\n"
@@ -476,9 +479,9 @@ def _extract_wheel_to_dir(wheel_path: Path, target_dir: Path) -> Dict[str, Any]:
             m = re.search(r"(?m)^Version:\s*(\S+)", meta_text)
             if m:
                 version = m.group(1)
-        has_rc = any(n.startswith("qfluentwidgets/_rc/") for n in names)
-        has_chat_web = any(n.startswith("qfluentwidgets/components/chat_web/web/") for n in names)
-        py_files = [n for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py")]
+        has_rc = any(n.startswith("fluentkit/_rc/") for n in names)
+        has_chat_web = any(n.startswith("fluentkit/components/chat_web/web/") for n in names)
+        py_files = [n for n in names if n.startswith("fluentkit/") and n.endswith(".py")]
         zf.extractall(target_dir)
     return {
         "wheel": str(wheel_path),
@@ -520,7 +523,10 @@ def run_examples(
         env = os.environ.copy()
         env["QT_QPA_PLATFORM"] = "offscreen"
         env["PYTHONDONTWRITEBYTECODE"] = "1"
-        env["PYTHONPATH"] = str(pythonpath_dir)
+        existing_py_path = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            f"{pythonpath_dir}{os.pathsep}{existing_py_path}" if existing_py_path else str(pythonpath_dir)
+        )
 
         for eid in targets:
             schema = PROPERTY_SCHEMAS.get(eid)
@@ -588,10 +594,10 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
         "[project]\n"
         f'name = "{re.sub(r"[^a-zA-Z0-9_-]", "-", app_name).lower().strip("-") or "liber-app"}"\n'
         'version = "0.1.0"\n'
-        f'description = "{app_name} (built with PySide6-Fluent-Widgets-Liber)"\n'
+        f'description = "{app_name} (built with PySide6-Fluent-Kit)"\n'
         'requires-python = ">=3.9"\n'
         "dependencies = [\n"
-        f'    "PySide6-Fluent-Widgets-Liber{ver_range}",\n'
+        f'    "PySide6-Fluent-Kit{ver_range}",\n'
         "]\n"
     )
 
@@ -600,7 +606,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "# coding:utf-8\n"
             "import sys\n"
             "from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget\n"
-            "from qfluentwidgets import BodyLabel, NumberBox, PrimaryPushButton, TitleLabel\n\n\n"
+            "from fluentkit import BodyLabel, NumberBox, PrimaryPushButton, TitleLabel\n\n\n"
             "class MainWindow(QWidget):\n"
             "    def __init__(self):\n"
             "        super().__init__()\n"
@@ -630,7 +636,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
-        req = f"PySide6-Fluent-Widgets-Liber{ver_range}\n"
+        req = f"PySide6-Fluent-Kit{ver_range}\n"
         extra_note = "精简安装即可启动，无需 numpy / vispy / QtWebEngine。"
 
     elif template == "file-manager":
@@ -638,7 +644,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "# coding:utf-8\n"
             "import sys\n"
             "from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget\n"
-            "from qfluentwidgets import (\n"
+            "from fluentkit import (\n"
             "    DataColumn,\n"
             "    DataColumnType,\n"
             "    FluentDataGrid,\n"
@@ -679,7 +685,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
-        req = f"PySide6-Fluent-Widgets-Liber{ver_range}\n"
+        req = f"PySide6-Fluent-Kit{ver_range}\n"
         extra_note = "精简安装即可运行基础表格筛选、勾选与编辑功能。"
 
     elif template == "scene-3d":
@@ -687,7 +693,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "# coding:utf-8\n"
             "import sys\n"
             "from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget\n"
-            "from qfluentwidgets import EmptyState, FluentIcon, TitleLabel\n\n\n"
+            "from fluentkit import EmptyState, FluentIcon, TitleLabel\n\n\n"
             "class Scene3DWindow(QWidget):\n"
             "    def __init__(self):\n"
             "        super().__init__()\n"
@@ -696,14 +702,14 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "        lay = QVBoxLayout(self)\n"
             f"        lay.addWidget(TitleLabel({app_name!r}, self))\n"
             "        try:\n"
-            "            from qfluentwidgets.components.vispy import SceneView\n"
+            "            from fluentkit.components.vispy import SceneView\n"
             "            self.sceneView = SceneView(self)\n"
             "            lay.addWidget(self.sceneView, 1)\n"
             "        except Exception as exc:\n"
             "            self.sceneView = None\n"
             "            lay.addWidget(EmptyState(\n"
             '                title="三维视图可选依赖未安装",\n'
-            '                description=f"请安装 PySide6-Fluent-Widgets-Liber[full]（当前原因：{exc}）",\n'
+            '                description=f"请安装 PySide6-Fluent-Kit[full]（当前原因：{exc}）",\n'
             "                icon=FluentIcon.INFO,\n"
             "                parent=self,\n"
             "            ), 1)\n\n"
@@ -726,7 +732,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
-        req = f"PySide6-Fluent-Widgets-Liber[full]{ver_range}\n"
+        req = f"PySide6-Fluent-Kit[full]{ver_range}\n"
         extra_note = "完整依赖（vispy / numpy / PyOpenGL）下启用三维场景，精简环境会自动优雅降级。"
 
     elif template == "ai-assistant":
@@ -734,7 +740,7 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             "# coding:utf-8\n"
             "import sys\n"
             "from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget\n"
-            "from qfluentwidgets import (\n"
+            "from fluentkit import (\n"
             "    AssistantMessageRole,\n"
             "    AssistantPanel,\n"
             "    TitleLabel,\n"
@@ -765,16 +771,16 @@ def _template_files(template: str, app_name: str, pkg_version: str) -> Dict[str,
             'if __name__ == "__main__":\n'
             "    raise SystemExit(main())\n"
         )
-        req = f"PySide6-Fluent-Widgets-Liber{ver_range}\n"
+        req = f"PySide6-Fluent-Kit{ver_range}\n"
         extra_note = "默认纯离线演示，不发起网络请求或启动模型服务。"
     else:
         raise ValueError(f"Unknown template: {template!r} (expected one of {sorted(TEMPLATE_BATCHES)})")
 
     readme = (
         f"# {app_name}\n\n"
-        f"基于 `PySide6-Fluent-Widgets-Liber` 生成的 `{template}` 项目模板（批次：{TEMPLATE_BATCHES[template]}）。\n\n"
+        f"基于 `PySide6-Fluent-Kit` 生成的 `{template}` 项目模板（批次：{TEMPLATE_BATCHES[template]}）。\n\n"
         "## 依赖范围\n\n"
-        f"- `PySide6-Fluent-Widgets-Liber{ver_range}`\n"
+        f"- `PySide6-Fluent-Kit{ver_range}`\n"
         f"- 说明：{extra_note}\n\n"
         "## 运行方式\n\n"
         "```powershell\n"
@@ -809,7 +815,7 @@ def scaffold_project(
             "error": f"Unknown template '{template}', expected one of {sorted(TEMPLATE_BATCHES)}",
         }
     versions = read_static_version(repo_root)
-    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "1.11.3.post6"
+    pkg_version = versions.get("version_py") or versions.get("init_py") or versions.get("setup_py") or "2.0.0"
     name = app_name or f"Liber {template.replace('-', ' ').title()}"
     files = _template_files(template, name, pkg_version)
 
@@ -942,9 +948,9 @@ def run_release_dry_run(
                         f"Wheel version '{wheel_report['version']}' != package version '{pkg_version}'"
                     )
                 if not wheel_report["hasResources"]:
-                    errors.append("Wheel is missing qfluentwidgets/_rc resources")
+                    errors.append("Wheel is missing fluentkit/_rc resources")
                 if not wheel_report["hasChatWeb"]:
-                    errors.append("Wheel is missing qfluentwidgets/components/chat_web/web assets")
+                    errors.append("Wheel is missing fluentkit/components/chat_web/web assets")
                 # Smoke import strictly from extracted wheel outside repo
                 cwd_out = Path(tmp) / "outside"
                 cwd_out.mkdir(parents=True, exist_ok=True)
@@ -956,7 +962,7 @@ def run_release_dry_run(
                         sys.executable,
                         "-B",
                         "-c",
-                        "import qfluentwidgets, sys; print(qfluentwidgets.__file__); print(qfluentwidgets.__version__)",
+                        "import fluentkit, sys; print(fluentkit.__file__); print(fluentkit.__version__)",
                     ],
                     cwd=str(cwd_out),
                     env=env,
@@ -997,7 +1003,7 @@ def run_release_dry_run(
         "mode": "dry_run",
         "published": False,
         "status": "发布演练通过" if ok else "发布演练失败",
-        "packageName": "PySide6-Fluent-Widgets-Liber",
+        "packageName": "PySide6-Fluent-Kit",
         "packageVersion": pkg_version,
         "versions": versions,
         "gitCommit": read_git_commit(repo_root),

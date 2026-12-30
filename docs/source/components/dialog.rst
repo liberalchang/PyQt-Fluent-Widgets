@@ -23,7 +23,7 @@ Dialog
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.dialog import Dialog
+   from fluentkit.components.dialog_box.dialog import Dialog
    from PySide6.QtWidgets import QApplication
    
    # 创建对话框
@@ -51,7 +51,7 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.dialog import MessageBox
+   from fluentkit.components.dialog_box.dialog import MessageBox
    
    # 创建消息框
    message_box = MessageBox("提示", "操作成功完成！", parent)
@@ -76,8 +76,8 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.dialog import Dialog
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.dialog_box.dialog import Dialog
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicDialogWidget(CardWidget):
@@ -123,8 +123,8 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.dialog import MessageBox
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.dialog_box.dialog import MessageBox
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class MessageBoxWidget(CardWidget):
@@ -183,8 +183,8 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.dialog import Dialog
-   from qfluentwidgets import CardWidget, Label, LineEdit, PushButton
+   from fluentkit.components.dialog_box.dialog import Dialog
+   from fluentkit import CardWidget, Label, LineEdit, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    
    class CustomDialog(Dialog):
@@ -262,8 +262,8 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.dialog import MessageBox
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.dialog_box.dialog import MessageBox
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class ConfirmDialogWidget(CardWidget):

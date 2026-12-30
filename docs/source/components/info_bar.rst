@@ -22,7 +22,7 @@ InfoBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.info_bar import InfoBar, InfoBarIcon
+   from fluentkit.components.widgets.info_bar import InfoBar, InfoBarIcon
    
    # 创建信息栏
    info_bar = InfoBar(
@@ -64,7 +64,7 @@ DesktopInfoBarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.info_bar import InfoBar, InfoBarIcon
+   from fluentkit.components.widgets.info_bar import InfoBar, InfoBarIcon
    
    # 显示成功信息
    InfoBar.success(

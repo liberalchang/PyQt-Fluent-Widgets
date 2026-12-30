@@ -1,0 +1,103 @@
+fluentkit.components.widgets.info\_bar module
+===============================================
+
+.. automodule:: fluentkit.components.widgets.info_bar
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+InfoBarIcon
+-----------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.InfoBarIcon
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+InfoBarPosition
+---------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.InfoBarPosition
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+InfoIconWidget
+--------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.InfoIconWidget
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+InfoBar
+-------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.InfoBar
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+InfoBarManager
+--------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.InfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+TopInfoBarManager
+-----------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.TopInfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+TopRightInfoBarManager
+---------------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.TopRightInfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+BottomRightInfoBarManager
+------------------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.BottomRightInfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+TopLeftInfoBarManager
+-------------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.TopLeftInfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+BottomLeftInfoBarManager
+------------------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.BottomLeftInfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+BottomInfoBarManager
+-------------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.BottomInfoBarManager
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+DesktopInfoBarView
+-----------------
+
+.. autoclass:: fluentkit.components.widgets.info_bar.DesktopInfoBarView
+   :members:
+   :show-inheritance:
+   :undoc-members:

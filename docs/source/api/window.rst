@@ -14,7 +14,7 @@ Window 模块提供应用窗口和框架组件，用于构建现代化的桌面�
 使用方法：
 .. code-block:: python
 
-   from qfluentwidgets import FluentWindow, NavigationInterface, NavigationItemPosition
+   from fluentkit import FluentWindow, NavigationInterface, NavigationItemPosition
    
    # 创建主窗口
    window = FluentWindow()
@@ -30,7 +30,7 @@ Window 模块提供应用窗口和框架组件，用于构建现代化的桌面�
        onClick=lambda: print('主页点击')
    )
 
-.. automodule:: qfluentwidgets.window
+.. automodule:: fluentkit.window
    :members:
    :undoc-members:
    :show-inheritance:
@@ -48,7 +48,7 @@ Fluent 风格主窗口，提供现代化的应用窗口框架。
 
 适用于构建桌面应用的主窗口。
 
-.. automodule:: qfluentwidgets.window.fluent_window
+.. automodule:: fluentkit.window.fluent_window
    :members:
    :undoc-members:
    :show-inheritance:
@@ -66,7 +66,7 @@ DrawerWindow
 
 适用于需要侧边导航的应用。
 
-.. automodule:: qfluentwidgets.window.drawer_window
+.. automodule:: fluentkit.window.drawer_window
    :members:
    :undoc-members:
    :show-inheritance:
@@ -84,7 +84,7 @@ SplashScreen
 
 提升应用启动时的用户体验。
 
-.. automodule:: qfluentwidgets.window.splash_screen
+.. automodule:: fluentkit.window.splash_screen
    :members:
    :undoc-members:
    :show-inheritance:
@@ -102,7 +102,7 @@ StackedWidget
 
 适用于管理多个页面或视图。
 
-.. automodule:: qfluentwidgets.window.stacked_widget
+.. automodule:: fluentkit.window.stacked_widget
    :members:
    :undoc-members:
    :show-inheritance:

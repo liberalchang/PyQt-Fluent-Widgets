@@ -3,7 +3,7 @@
 M8 AI 辅助组件模拟流式集成示例（无真实模型/网络调用，无 WebEngine 依赖）。
 
 运行方式（从仓库根目录执行）:
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/widgets/ai_assistant_demo.py
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B examples/widgets/ai_assistant_demo.py
 """
 import os
 import sys
@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     ApprovalStatus,
     AssistantMessageRole,
     AssistantPanel,

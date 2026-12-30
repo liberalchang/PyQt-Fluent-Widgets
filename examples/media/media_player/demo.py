@@ -5,8 +5,8 @@ from pathlib import Path
 from PySide6.QtCore import QUrl, Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 
-from qfluentwidgets import setTheme, Theme
-from qfluentwidgets.multimedia import SimpleMediaPlayBar, StandardMediaPlayBar, VideoWidget
+from fluentkit import setTheme, Theme
+from fluentkit.multimedia import SimpleMediaPlayBar, StandardMediaPlayBar, VideoWidget
 
 
 class Demo1(QWidget):

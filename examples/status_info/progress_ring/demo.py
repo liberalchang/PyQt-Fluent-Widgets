@@ -3,7 +3,7 @@ import sys
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QVBoxLayout
-from qfluentwidgets import (ProgressRing, SpinBox, setTheme, Theme, IndeterminateProgressRing, setFont,
+from fluentkit import (ProgressRing, SpinBox, setTheme, Theme, IndeterminateProgressRing, setFont,
                             FluentThemeColor, ToggleToolButton, FluentIcon)
 
 

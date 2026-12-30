@@ -2,7 +2,7 @@
 import sys
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets import MessageDialog, MessageBox, setTheme, Theme, PrimaryPushButton
+from fluentkit import MessageDialog, MessageBox, setTheme, Theme, PrimaryPushButton
 
 
 class Demo(QWidget):

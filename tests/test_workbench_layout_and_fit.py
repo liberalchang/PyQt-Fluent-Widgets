@@ -193,8 +193,8 @@ class TestWorkbenchLayoutAndFit(unittest.TestCase):
             self._close_win(win)
 
     def test_gallery_drawing_metadata_matches_real_classes(self) -> None:
-        from qfluentwidgets import DrawingView, InteractiveDrawingWidget, VispyWidget2D, VispyWidget3D
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit import DrawingView, InteractiveDrawingWidget, VispyWidget2D, VispyWidget3D
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         specs = {s["targetKey"]: s for s in custom_items.SPECS["vispy-2d-3d-drawing"]}
 

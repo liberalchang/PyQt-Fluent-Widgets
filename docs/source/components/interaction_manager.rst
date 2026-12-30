@@ -24,7 +24,7 @@ InteractionMode
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractionMode
+   from fluentkit.components.vispy.drawing import InteractionMode
    
    # 基础模式
    DEFAULT = InteractionMode.DEFAULT            # 默认模式（光标模式：拖动平移，滚轮缩放）
@@ -49,8 +49,8 @@ InteractionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractionManager
-   from qfluentwidgets.components.vispy.drawing import CoordinateSystem, SelectionManager
+   from fluentkit.components.vispy.drawing import InteractionManager
+   from fluentkit.components.vispy.drawing import CoordinateSystem, SelectionManager
    
    # 创建交互管理器
    coord_system = CoordinateSystem(view, canvas)
@@ -91,10 +91,10 @@ InteractionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractionManager, InteractionMode
-   from qfluentwidgets.components.vispy.drawing import CoordinateSystem, SelectionManager
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import InteractionManager, InteractionMode
+   from fluentkit.components.vispy.drawing import CoordinateSystem, SelectionManager
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -215,9 +215,9 @@ InteractionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractionManager, InteractionMode
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import InteractionManager, InteractionMode
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    

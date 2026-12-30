@@ -1,20 +1,20 @@
-; Inno Setup 6 script for PySide6-Fluent-Widgets-Liber Gallery (Windows x64)
+; Inno Setup 6 script for PySide6-Fluent-Kit Gallery (Windows x64)
 ; Build via: python packaging/build_gallery_installer.py
 
 #ifndef MyAppName
-  #define MyAppName "PySide6-Fluent-Widgets-Liber Gallery"
+  #define MyAppName "PySide6-Fluent-Kit Gallery"
 #endif
 #ifndef MyAppDisplayVersion
-  #define MyAppDisplayVersion "1.11.3.post6"
+  #define MyAppDisplayVersion "2.0.0"
 #endif
 #ifndef MyAppNumericVersion
-  #define MyAppNumericVersion "1.11.3.6"
+  #define MyAppNumericVersion "2.0.0.0"
 #endif
 #ifndef MyAppPublisher
-  #define MyAppPublisher "PySide6-Fluent-Widgets-Liber"
+  #define MyAppPublisher "PySide6-Fluent-Kit"
 #endif
 #ifndef MyAppURL
-  #define MyAppURL "https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6"
+  #define MyAppURL "https://github.com/liberalchang/PySide6-Fluent-Kit"
 #endif
 #ifndef MyAppExeName
   #define MyAppExeName "LiberGallery.exe"
@@ -26,7 +26,7 @@
   #error "MyOutputDir must be passed via /DMyOutputDir=..."
 #endif
 #ifndef MyOutputBaseFilename
-  #define MyOutputBaseFilename "PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64"
+  #define MyOutputBaseFilename "PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64"
 #endif
 #ifndef MyIconFile
   #define MyIconFile "..\assets\gallery.ico"
@@ -45,7 +45,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={autopf}\PySide6-Fluent-Widgets-Liber Gallery
+DefaultDirName={autopf}\PySide6-Fluent-Kit Gallery
 DefaultGroupName={#MyAppName}
 UsePreviousAppDir=yes
 UsePreviousGroup=yes

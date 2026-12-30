@@ -38,20 +38,20 @@ def generate_state_matrix(
     from PySide6.QtGui import QImage, QPainter
     from PySide6.QtWidgets import QApplication
 
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.design_tokens import (
+    from fluentkit.common.config import Theme
+    from fluentkit.common.design_tokens import (
         DensityMode,
         designMetric,
         resetDesignTokens,
         setDensity,
     )
-    from qfluentwidgets.common.style_sheet import setTheme, setThemeColor
-    from qfluentwidgets.common.theme_a11y import (
+    from fluentkit.common.style_sheet import setTheme, setThemeColor
+    from fluentkit.common.theme_a11y import (
         audit_theme_contrast,
         audit_widget_accessibility,
         dpi_scale_snapshot,
     )
-    from qfluentwidgets.components.theme_designer import StateSpecimenPanel
+    from fluentkit.components.theme_designer import StateSpecimenPanel
 
     app = QApplication.instance() or QApplication([])
     platform_name = app.platformName().lower()

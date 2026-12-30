@@ -11,17 +11,17 @@ from PySide6.QtGui import QGuiApplication, QKeyEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets.common.config import ConfigItem, ConfigValidator, Theme, qconfig
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.widgets.inputs_combos import (
+from fluentkit.common.config import ConfigItem, ConfigValidator, Theme, qconfig
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.widgets.inputs_combos import (
     FontComboBox,
     MultiSelectionComboBox,
     MultiSelectionTreeComboBox,
     TransparentComboBox,
     TreeComboBox,
 )
-from qfluentwidgets.components.widgets.inputs_editors import (
+from fluentkit.components.widgets.inputs_editors import (
     CodeEdit,
     OutlinedPlainTextEdit,
     OutlinedTextBrowser,
@@ -29,11 +29,11 @@ from qfluentwidgets.components.widgets.inputs_editors import (
     PinBox,
     TokenLineEdit,
 )
-from qfluentwidgets.components.widgets.inputs_settings import (
+from fluentkit.components.widgets.inputs_settings import (
     MultiSelectionComboBoxSettingCard,
     ShortcutSettingCard,
 )
-from qfluentwidgets.components.widgets.inputs_shortcuts import (
+from fluentkit.components.widgets.inputs_shortcuts import (
     ShortcutDialog,
     ShortcutPicker,
 )

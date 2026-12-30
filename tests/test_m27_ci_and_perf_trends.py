@@ -124,7 +124,7 @@ class TestM27WorkflowTriggers(unittest.TestCase):
             "examples/liber_gallery/**",
             "docs/设计文档/**",
             "docs/site/**",
-            "qfluentwidgets/**",
+            "fluentkit/**",
             "tests/**",
             "scripts/**",
             "setup.py",

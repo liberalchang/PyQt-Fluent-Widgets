@@ -35,7 +35,7 @@ ToolPanelButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.tool_panel import ToolPanel
+   from fluentkit.components.widgets.tool_panel import ToolPanel
    
    # 创建工具面板
    panel = ToolPanel()

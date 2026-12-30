@@ -120,7 +120,7 @@ def verify_cleanup(qrc_path):
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(script_dir)
-    qrc_path = os.path.join(project_root, 'qfluentwidgets', '_rc', 'resource.qrc')
+    qrc_path = os.path.join(project_root, 'fluentkit', '_rc', 'resource.qrc')
     
     print("🧹 清理 table_view 图标重复项")
     print("=" * 60)

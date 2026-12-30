@@ -27,9 +27,9 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import build_and_verify_wheel as wheel_tool  # noqa: E402
 import check_resources as res_tool  # noqa: E402
-import qfluentwidgets  # noqa: E402
-from qfluentwidgets.common.config import Theme  # noqa: E402
-from qfluentwidgets.common.icon import FluentIcon  # noqa: E402
+import fluentkit  # noqa: E402
+from fluentkit.common.config import Theme  # noqa: E402
+from fluentkit.common.icon import FluentIcon  # noqa: E402
 
 
 class _QtTestCase(unittest.TestCase):
@@ -103,7 +103,7 @@ class TestM10Resources(_QtTestCase):
             "import json\n"
             "from PySide6.QtWidgets import QApplication\n"
             "from PySide6.QtQuickWidgets import QQuickWidget\n"
-            "from qfluentwidgets.hybrid import FluentHybridWindow\n"
+            "from fluentkit.hybrid import FluentHybridWindow\n"
             "app = QApplication([])\n"
             "w = FluentHybridWindow()\n"
             "te = [e.toString() for e in w.titleBarContainer.errors()]\n"
@@ -130,7 +130,7 @@ class TestM10Resources(_QtTestCase):
             "import json\n"
             "from PySide6.QtWidgets import QApplication\n"
             "from PySide6.QtQuickWidgets import QQuickWidget\n"
-            "from qfluentwidgets.hybrid import HybridSplashScreen\n"
+            "from fluentkit.hybrid import HybridSplashScreen\n"
             "app = QApplication([])\n"
             "s = HybridSplashScreen()\n"
             "errs = [e.toString() for e in s._container.errors()]\n"
@@ -161,10 +161,10 @@ class TestM10Resources(_QtTestCase):
                 "from PySide6.QtCore import QCoreApplication, QEvent\n"
                 "from PySide6.QtQuickWidgets import QQuickWidget\n"
                 "from PySide6.QtWidgets import QApplication\n"
-                "from qfluentwidgets.common.config import Theme\n"
-                "from qfluentwidgets.common.style_sheet import setTheme\n"
-                "from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen\n"
-                "from qfluentwidgets.hybrid.qml_manager import ensure_hybrid_qml_types_registered\n"
+                "from fluentkit.common.config import Theme\n"
+                "from fluentkit.common.style_sheet import setTheme\n"
+                "from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen\n"
+                "from fluentkit.hybrid.qml_manager import ensure_hybrid_qml_types_registered\n"
                 "app = QApplication([])\n"
                 "def check_w(w):\n"
                 "    te = [e.toString() for e in w.titleBarContainer.errors()]\n"
@@ -264,8 +264,8 @@ class TestM10VersionAndBuild(unittest.TestCase):
         payload = json.loads(proc.stdout.strip().splitlines()[-1])
         self.assertFalse(payload["qt_loaded"], "读取版本源不应导入 PySide6")
         self.assertTrue(payload["has_reader"], "setup.py 应使用静态 _read_version()")
-        self.assertEqual(payload["version"], qfluentwidgets.__version__)
-        self.assertNotIn("__version__", qfluentwidgets.__all__)
+        self.assertEqual(payload["version"], fluentkit.__version__)
+        self.assertNotIn("__version__", fluentkit.__all__)
 
     def test_changelog_aligned_with_version(self):
         version = wheel_tool.read_static_version()
@@ -296,7 +296,7 @@ class TestM10VersionAndBuild(unittest.TestCase):
             self.assertTrue(wheel_path.is_file())
             insp = provenance["inspection"]
             self.assertTrue(insp["ok"], json.dumps(insp, ensure_ascii=False, indent=2))
-            self.assertEqual(insp["metadata_version"], qfluentwidgets.__version__)
+            self.assertEqual(insp["metadata_version"], fluentkit.__version__)
             self.assertTrue(insp["python_files_set_checked"])
             self.assertTrue(insp["python_files_set_matches"])
             self.assertEqual(insp["missing_python_files"], [])
@@ -312,20 +312,20 @@ class TestM10VersionAndBuild(unittest.TestCase):
             self.assertEqual(provenance["git_ref"], provenance["git"]["commit"])
 
             # 拒绝同版本但缺失某个 Python 模块的 wheel（精确集合比对）
-            expected_with_extra = set(insp["python_files"]) | {"qfluentwidgets/missing_module_probe.py"}
+            expected_with_extra = set(insp["python_files"]) | {"fluentkit/missing_module_probe.py"}
             bad_insp = wheel_tool.inspect_wheel(
                 wheel_path,
-                expected_version=qfluentwidgets.__version__,
+                expected_version=fluentkit.__version__,
                 expected_python_files=expected_with_extra,
             )
             self.assertFalse(bad_insp["ok"])
             self.assertFalse(bad_insp["python_files_set_matches"])
-            self.assertEqual(bad_insp["missing_python_files"], ["qfluentwidgets/missing_module_probe.py"])
+            self.assertEqual(bad_insp["missing_python_files"], ["fluentkit/missing_module_probe.py"])
 
             # 拒绝 SHA-256 不匹配的 wheel
             bad_sha = wheel_tool.inspect_wheel(
                 wheel_path,
-                expected_version=qfluentwidgets.__version__,
+                expected_version=fluentkit.__version__,
                 expected_sha256="0" * 64,
             )
             self.assertFalse(bad_sha["ok"])
@@ -351,8 +351,8 @@ class TestM10VersionAndBuild(unittest.TestCase):
             fake_repo.mkdir()
             out_dir = tmp_path / "out"
             (fake_repo / "setup.py").write_text("print('stub')\n", encoding="utf-8")
-            (fake_repo / "qfluentwidgets").mkdir()
-            (fake_repo / "qfluentwidgets" / "__init__.py").write_text("", encoding="utf-8")
+            (fake_repo / "fluentkit").mkdir()
+            (fake_repo / "fluentkit" / "__init__.py").write_text("", encoding="utf-8")
 
             subprocess.run(["git", "init", "-q"], cwd=str(fake_repo), check=True)
             subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=str(fake_repo), check=True)
@@ -395,20 +395,20 @@ class TestM10VersionAndBuild(unittest.TestCase):
                         "demo-0.0.0.dist-info/METADATA",
                         f"Metadata-Version: 2.1{eol}Name: demo{eol}Version: {expected_version}{eol}",
                     )
-                    zf.writestr("qfluentwidgets/_version.py", f'__version__ = "{expected_version}"{eol}')
-                    zf.writestr("qfluentwidgets/_rc/resource.py", "")
-                    zf.writestr("qfluentwidgets/hybrid/resource_qml.py", "")
-                    zf.writestr("qfluentwidgets/py.typed", "")
+                    zf.writestr("fluentkit/_version.py", f'__version__ = "{expected_version}"{eol}')
+                    zf.writestr("fluentkit/_rc/resource.py", "")
+                    zf.writestr("fluentkit/hybrid/resource_qml.py", "")
+                    zf.writestr("fluentkit/py.typed", "")
                     for idx in range(31):
-                        zf.writestr(f"qfluentwidgets/components/chat_web/web/f{idx}.js", "")
+                        zf.writestr(f"fluentkit/components/chat_web/web/f{idx}.js", "")
 
                 insp = wheel_tool.inspect_wheel(
                     whl_file,
                     expected_version=expected_version,
                     expected_python_files={
-                        "qfluentwidgets/_version.py",
-                        "qfluentwidgets/_rc/resource.py",
-                        "qfluentwidgets/hybrid/resource_qml.py",
+                        "fluentkit/_version.py",
+                        "fluentkit/_rc/resource.py",
+                        "fluentkit/hybrid/resource_qml.py",
                     },
                 )
                 self.assertTrue(insp["ok"], f"{label}: {insp}")
@@ -424,7 +424,7 @@ class TestM10CleanupAndWorkflows(unittest.TestCase):
 
         # 其他候选项必须保留，不得误删
         preserved = (
-            "qfluentwidgets/_rc/images/table_view/zipfile.svg",
+            "fluentkit/_rc/images/table_view/zipfile.svg",
             "docs/vispy-vispy-8a5edab282632443.txt",
             "docs/zhiyiyo-pyqt-fluent-widgets-8a5edab282632443.txt",
             "docs/zhuzichu520-fluentui2-8a5edab282632443.txt",

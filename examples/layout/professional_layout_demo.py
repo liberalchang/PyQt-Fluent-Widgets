@@ -2,7 +2,7 @@
 """M5 专业布局综合示例：AdaptiveLayout / AdaptiveGridLayout / AdaptivePanel / ListDetailsView / FluentDockWidget。
 
 运行方式（请在当前源码根目录下执行）：
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m examples.layout.professional_layout_demo
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m examples.layout.professional_layout_demo
 """
 from pathlib import Path
 import sys
@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     AdaptiveGridLayout,
     AdaptiveLayout,
     AdaptivePanel,
@@ -107,7 +107,7 @@ class ProfessionalLayoutDemo(FluentDockHost):
 
     def __init__(self):
         super().__init__(stateVersion=1)
-        self.setWindowTitle("M5 专业布局综合示例 — PySide6-Fluent-Widgets-Liber")
+        self.setWindowTitle("M5 专业布局综合示例 — PySide6-Fluent-Kit")
         self.resize(1180, 760)
         self._savedState = None
         self._docksVisible = True

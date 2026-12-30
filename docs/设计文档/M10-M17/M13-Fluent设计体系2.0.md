@@ -5,7 +5,7 @@
 > [!NOTE]
 > **执行状态（2026-12-26）**：M13.1–M13.3 及后续项 P1-1 / P1-5 已合入本地 `PySide6`（合并提交 `c119b76`，分支提交 `9c77b10`、`1b5907e`、`91c2962`；集成修复 `be69ae7`）。已完成 Python 侧菜单/委托/命令栏迁色、`config.py` `themeColorChanged` 转发、无障碍错误描述/滚动条命名与高对比度边框、62 文件 663 字面量 QSS 豁免清单与回归门禁、24 组合逻辑 DPR 状态矩阵归档与 Windows 11 原生探针。**未验边界（待人工确认）**：Mica/Acrylic 真实毛玻璃视觉、系统高对比度、真实跨屏 125%/200% DPI、Narrator/NVDA 播报、中文 IME 候选框、手动抽屉/滑块/取色交互。详见 [后续优化追踪表](../M10-M17后续优化追踪表.md)、[M13指南](../M13Fluent设计体系与主题设计器使用指南.md) 与 [M13原生验证记录](../M13原生验证记录.md)。
 
-**首版范围**　统一导航、命令栏、输入与表单、Gallery 左侧和数据网格的视觉状态，提供可撤销的 Theme Designer 预览。沿用 [M2 设计体系](../M2设计体系使用指南.md)、[项目 Fluent 规范](../../fluent2/fluentdesign_style.md) 与现有 [设计令牌](../../../qfluentwidgets/common/design_tokens.py)。
+**首版范围**　统一导航、命令栏、输入与表单、Gallery 左侧和数据网格的视觉状态，提供可撤销的 Theme Designer 预览。沿用 [M2 设计体系](../M2设计体系使用指南.md)、[项目 Fluent 规范](../../fluent2/fluentdesign_style.md) 与现有 [设计令牌](../../../fluentkit/common/design_tokens.py)。
 
 ## M13.1 状态与令牌
 

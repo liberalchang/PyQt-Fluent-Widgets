@@ -23,7 +23,7 @@ CoordinateSystem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import CoordinateSystem
+   from fluentkit.components.vispy.drawing import CoordinateSystem
    
    # 创建坐标系统
    coord_system = CoordinateSystem(
@@ -57,8 +57,8 @@ CoordinateSystem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import CoordinateSystem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.vispy.drawing import CoordinateSystem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -126,8 +126,8 @@ CoordinateSystem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import CoordinateSystem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import CoordinateSystem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -246,8 +246,8 @@ CoordinateSystem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import CoordinateSystem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.vispy.drawing import CoordinateSystem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np

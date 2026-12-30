@@ -3,9 +3,9 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon, QAction
 from PySide6.QtWidgets import QApplication, QSystemTrayIcon
-from qfluentwidgets import MessageBox, setTheme, Theme, ImageLabel, Action, MenuAnimationType, MenuItemDelegate, CheckableMenu, MenuIndicatorType
-from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets.components.material import AcrylicMenu, AcrylicSystemTrayMenu, AcrylicCheckableMenu
+from fluentkit import MessageBox, setTheme, Theme, ImageLabel, Action, MenuAnimationType, MenuItemDelegate, CheckableMenu, MenuIndicatorType
+from fluentkit import FluentIcon as FIF
+from fluentkit.components.material import AcrylicMenu, AcrylicSystemTrayMenu, AcrylicCheckableMenu
 
 
 class SystemTrayIcon(QSystemTrayIcon):
@@ -55,7 +55,7 @@ class Demo(ImageLabel):
         self.setImage("resource/chidanta.jpg")
         self.scaledToWidth(500)
 
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
         #self.systemTrayIcon = SystemTrayIcon(self)
         #self.systemTrayIcon.show()
 

@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>图标指南 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>图标指南 | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 图标指南, 通用与扩展图标">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图标指南, 通用与扩展图标">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/icon.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/icon.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="图标指南 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="图标指南 | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/icon.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/icon.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="图标指南 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="图标指南 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"图标指南 | PySide6-Fluent-Widgets-Liber 文档","description":"全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/icon.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"图标指南 | PySide6-Fluent-Kit 文档","description":"全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/icon.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/icon">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/icon">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/icon">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,15 +127,15 @@
       <p class="seo-muted">通用与扩展图标</p>
       <h1>图标指南</h1>
       <p>全面介绍内置 <code>FluentIcon</code>（174 个）、适配原生 Qt 控件、图标改色与 <code>ColoredFluentIcon</code>、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 <a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a>，控件展示组件 <code>IconWidget</code> 见 <a href="./labels-icons.html">标签与图标</a>。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.common.icon</code></p>
-      <pre class="seo-code"><code>from qfluentwidgets import FluentIcon, FluentIconBase, ColoredFluentIcon, IconWidget</code></pre>
+      <p class="seo-muted">模块：<code>fluentkit.common.icon</code></p>
+      <pre class="seo-code"><code>from fluentkit import FluentIcon, FluentIconBase, ColoredFluentIcon, IconWidget</code></pre>
       <section id="builtin-icons" class="seo-section">
 <h2>内置 FluentIcon 与扩展图标库</h2>
 <p><code>FluentIcon</code> 内置 174 个随亮/暗主题自动切换配色的矢量 SVG 图标，可直接传入 <code>PushButton</code>、<code>ToolButton</code>、<code>Action</code>、<code>NavigationInterface</code>、<code>IconWidget</code> 等所有 Fluent 组件。官方 Gallery 聚合演示入口 <code>official-icons</code> 对应 <code>examples.gallery.app.view.icon_interface.IconInterface</code>。</p>
-<p>此外，二开版在 <code>qfluentwidgets.common.icon</code> 中新增了两套继承自 <code>FluentIconBase</code> 的扩展图标枚举：<code>AntDesignIcon</code>（600 个）与 <code>DrawIcon</code>（9 个绘图工具专用图标），详见 <a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a> 与 <a href="./liber-icons.html">图标库浏览器</a>。</p>
-<div class="table-wrap"><table><thead><tr><th>图标类 / 工具</th><th>数量 / 作用</th><th>导入路径</th></tr></thead><tbody><tr><td><code>FluentIcon</code></td><td>174 个官方 Fluent SVG 图标</td><td><code>from qfluentwidgets import FluentIcon</code></td></tr><tr><td><code>AntDesignIcon</code></td><td>600 个 Ant Design SVG 图标（如 <code>ZOOMIN</code>、<code>API</code>）</td><td><code>from qfluentwidgets import AntDesignIcon</code></td></tr><tr><td><code>DrawIcon</code></td><td>9 个二维绘图图标（<code>LINE</code>、<code>RECTANGLE</code> 等）</td><td><code>from qfluentwidgets import DrawIcon</code></td></tr><tr><td><code>Icon</code> / <code>toQIcon</code></td><td>将任意 <code>FluentIconBase</code> 或路径转为 <code>QIcon</code></td><td><code>from qfluentwidgets import Icon</code> / <code>from qfluentwidgets.common.icon import toQIcon</code></td></tr></tbody></table></div>
+<p>此外，二开版在 <code>fluentkit.common.icon</code> 中新增了两套继承自 <code>FluentIconBase</code> 的扩展图标枚举：<code>AntDesignIcon</code>（600 个）与 <code>DrawIcon</code>（9 个绘图工具专用图标），详见 <a href="./extra-icons.html">AntDesignIcon 与 DrawIcon</a> 与 <a href="./liber-icons.html">图标库浏览器</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>图标类 / 工具</th><th>数量 / 作用</th><th>导入路径</th></tr></thead><tbody><tr><td><code>FluentIcon</code></td><td>174 个官方 Fluent SVG 图标</td><td><code>from fluentkit import FluentIcon</code></td></tr><tr><td><code>AntDesignIcon</code></td><td>600 个 Ant Design SVG 图标（如 <code>ZOOMIN</code>、<code>API</code>）</td><td><code>from fluentkit import AntDesignIcon</code></td></tr><tr><td><code>DrawIcon</code></td><td>9 个二维绘图图标（<code>LINE</code>、<code>RECTANGLE</code> 等）</td><td><code>from fluentkit import DrawIcon</code></td></tr><tr><td><code>Icon</code> / <code>toQIcon</code></td><td>将任意 <code>FluentIconBase</code> 或路径转为 <code>QIcon</code></td><td><code>from fluentkit import Icon</code> / <code>from fluentkit.common.icon import toQIcon</code></td></tr></tbody></table></div>
 <p class="seo-muted">在 Fluent 组件中使用内置图标</p>
-<pre class="seo-code"><code>from qfluentwidgets import PushButton, ToolButton, Action, FluentIcon, Theme
+<pre class="seo-code"><code>from fluentkit import PushButton, ToolButton, Action, FluentIcon, Theme
 
 btn = PushButton(FluentIcon.FOLDER, &quot;打开目录&quot;)
 tool = ToolButton(FluentIcon.SETTING)
@@ -150,7 +151,7 @@ dark_qicon = FluentIcon.GITHUB.icon(Theme.DARK)</code></pre>
 <p class="seo-muted">传入原生 QPushButton / QAction</p>
 <pre class="seo-code"><code>from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QPushButton
-from qfluentwidgets import FluentIcon
+from fluentkit import FluentIcon
 
 native_btn = QPushButton(FluentIcon.SEARCH.icon(), &quot;原生按钮&quot;)
 # 传入 reverse=True 让图标在深浅主题下取反色
@@ -158,11 +159,11 @@ act = QAction(FluentIcon.ADD.qicon(reverse=True), &quot;新建&quot;)</code></pr
 </section>
       <section id="custom-svg-color" class="seo-section">
 <h2>自定义图标、改色与图标字体</h2>
-<ul><li>单次改色：使用 <code>FluentIcon.HEART.colored(lightColor, darkColor)</code> 返回 <code>ColoredFluentIcon</code>，自动按亮/暗主题渲染对应颜色。</li><li>自定义 SVG 图标集：继承 <code>FluentIconBase</code> 并重写 <code>path(self, theme=Theme.AUTO) -&gt; str</code>，返回本地或 Qt 资源路径（如 <code>:/icons/...</code>）。</li><li>自定义图标字体：继承 <code>FluentFontIconBase</code>，实现 <code>path()</code> 与 <code>iconNameMapPath()</code>，通过 <code>fromName()</code> 与 <code>bold()</code> 创建矢量字形图标。</li><li>SVG 渲染缓存：<code>qfluentwidgets.common.icon</code> 提供 <code>isSvgCacheEnabled()</code>、<code>setSvgCacheEnabled()</code>、<code>configureSvgCache()</code>、<code>clearSvgCache()</code>、<code>svgCacheStats()</code> 用于控制与监控 SVG 位图缓存（默认上限 8 MB）。</li></ul>
+<ul><li>单次改色：使用 <code>FluentIcon.HEART.colored(lightColor, darkColor)</code> 返回 <code>ColoredFluentIcon</code>，自动按亮/暗主题渲染对应颜色。</li><li>自定义 SVG 图标集：继承 <code>FluentIconBase</code> 并重写 <code>path(self, theme=Theme.AUTO) -&gt; str</code>，返回本地或 Qt 资源路径（如 <code>:/icons/...</code>）。</li><li>自定义图标字体：继承 <code>FluentFontIconBase</code>，实现 <code>path()</code> 与 <code>iconNameMapPath()</code>，通过 <code>fromName()</code> 与 <code>bold()</code> 创建矢量字形图标。</li><li>SVG 渲染缓存：<code>fluentkit.common.icon</code> 提供 <code>isSvgCacheEnabled()</code>、<code>setSvgCacheEnabled()</code>、<code>configureSvgCache()</code>、<code>clearSvgCache()</code>、<code>svgCacheStats()</code> 用于控制与监控 SVG 位图缓存（默认上限 8 MB）。</li></ul>
 <p class="seo-muted">改色图标与自定义 FluentIconBase 枚举</p>
 <pre class="seo-code"><code>from enum import Enum
 from PySide6.QtGui import QColor
-from qfluentwidgets import FluentIcon, FluentIconBase, Theme, ToolButton
+from fluentkit import FluentIcon, FluentIconBase, Theme, ToolButton
 
 # 1. 为内置图标指定亮/暗主题颜色
 fav_icon = FluentIcon.HEART.colored(QColor(&quot;#e81123&quot;), QColor(&quot;#ff5b6e&quot;))

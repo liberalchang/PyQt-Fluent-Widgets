@@ -3,7 +3,7 @@ from typing import List
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QFrame, QVBoxLayout, QLabel, QWidget, QHBoxLayout
-from qfluentwidgets import (FluentIcon, IconWidget, FlowLayout, isDarkTheme,
+from fluentkit import (FluentIcon, IconWidget, FlowLayout, isDarkTheme,
                             Theme, applyThemeColor, SmoothScrollArea, SearchLineEdit, StrongBodyLabel,
                             BodyLabel)
 
@@ -227,7 +227,7 @@ class IconInterface(GalleryInterface):
         t = Translator()
         super().__init__(
             title=t.icons,
-            subtitle="qfluentwidgets.common.icon",
+            subtitle="fluentkit.common.icon",
             parent=parent
         )
         self.setObjectName('iconInterface')

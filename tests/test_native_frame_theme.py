@@ -1,5 +1,5 @@
 # coding:utf-8
-"""Tests for native Windows title-bar theme sync exposed by qfluentwidgets."""
+"""Tests for native Windows title-bar theme sync exposed by fluentkit."""
 
 import os
 import sys
@@ -11,14 +11,14 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import QCoreApplication, QEvent, Qt
 from PySide6.QtWidgets import QApplication, QDialog, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     Theme,
     applyNativeWindowFrameTheme,
     installNativeWindowFrameSync,
     setTheme,
     syncNativeWindowFrames,
 )
-from qfluentwidgets.common import theme_a11y
+from fluentkit.common import theme_a11y
 
 
 def _flush():
@@ -214,7 +214,7 @@ class TestNativeWindowFrameTheme(unittest.TestCase):
             _flush()
 
     def test_set_theme_triggers_native_frame_sync(self):
-        with mock.patch("qfluentwidgets.common.theme_a11y.sync_native_window_frames") as sync_mock:
+        with mock.patch("fluentkit.common.theme_a11y.sync_native_window_frames") as sync_mock:
             setTheme(Theme.DARK, save=False)
             self.assertTrue(sync_mock.called)
         setTheme(Theme.LIGHT, save=False)

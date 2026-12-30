@@ -15,8 +15,8 @@ from PySide6.QtCore import QCoreApplication, QEvent, Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import (
     MaterialMode,
     SemanticColor,
     designTokens,
@@ -25,8 +25,8 @@ from qfluentwidgets.common.design_tokens import (
     setWidgetMaterialMode,
     setWidgetSemanticColor,
 )
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.common.material_surface import (
     SurfaceRole,
     SurfaceState,
     clear_surface_cache,
@@ -40,46 +40,46 @@ from qfluentwidgets.common.material_surface import (
     surface_color,
     surface_spec,
 )
-from qfluentwidgets.common.style_sheet import setCustomStyleSheet, setTheme, setThemeColor
-from qfluentwidgets.common.theme_qss_adapter import (
+from fluentkit.common.style_sheet import setCustomStyleSheet, setTheme, setThemeColor
+from fluentkit.common.theme_qss_adapter import (
     ThemeQssAdapter,
     build_control_material_qss,
     build_material_surface_qss,
 )
-from qfluentwidgets.components.navigation import (
+from fluentkit.components.navigation import (
     NavigationBar,
     NavigationDisplayMode,
     NavigationPanel,
     SegmentedWidget,
     TopNavigationBar,
 )
-from qfluentwidgets.components.settings import ExpandSettingCard, SettingCard
-from qfluentwidgets.components.widgets.button import (
+from fluentkit.components.settings import ExpandSettingCard, SettingCard
+from fluentkit.components.widgets.button import (
     PrimaryPushButton,
     PushButton,
     RadioButton,
     ToggleButton,
     ToolButton,
 )
-from qfluentwidgets.components.widgets.card_widget import (
+from fluentkit.components.widgets.card_widget import (
     CardSeparator,
     CardWidget,
     ElevatedCardWidget,
     SimpleCardWidget,
 )
-from qfluentwidgets.components.widgets.check_box import CheckBox
-from qfluentwidgets.components.widgets.combo_box import ComboBox, EditableComboBox
-from qfluentwidgets.components.widgets.info_bar import InfoBar, InfoBarIcon, InfoBarPosition
-from qfluentwidgets.components.widgets.line_edit import LineEdit, SearchLineEdit
-from qfluentwidgets.components.widgets.scroll_area import (
+from fluentkit.components.widgets.check_box import CheckBox
+from fluentkit.components.widgets.combo_box import ComboBox, EditableComboBox
+from fluentkit.components.widgets.info_bar import InfoBar, InfoBarIcon, InfoBarPosition
+from fluentkit.components.widgets.line_edit import LineEdit, SearchLineEdit
+from fluentkit.components.widgets.scroll_area import (
     ScrollArea,
     SingleDirectionScrollArea,
     SmoothScrollArea,
 )
-from qfluentwidgets.components.widgets.slider import Slider
-from qfluentwidgets.components.widgets.switch_button import SwitchButton
-from qfluentwidgets.components.widgets.tab_view import TabBar
-from qfluentwidgets.window.stacked_widget import StackedWidget
+from fluentkit.components.widgets.slider import Slider
+from fluentkit.components.widgets.switch_button import SwitchButton
+from fluentkit.components.widgets.tab_view import TabBar
+from fluentkit.window.stacked_widget import StackedWidget
 
 
 def _flush():
@@ -498,7 +498,7 @@ class TestMaterialSurfaceContract(unittest.TestCase):
     def test_09_weakref_gc_for_builtin_bound_methods_and_dedup(self):
         import gc
         import weakref
-        from qfluentwidgets.common.material_surface import (
+        from fluentkit.common.material_surface import (
             _window_hubs,
             _wrap_callback,
             subscribe_material_surface,
@@ -539,7 +539,7 @@ class TestMaterialSurfaceContract(unittest.TestCase):
         _flush()
 
     def test_10_reparent_parentless_widget_migrates_hub(self):
-        from qfluentwidgets.common.material_surface import _window_hubs, subscribe_material_surface
+        from fluentkit.common.material_surface import _window_hubs, subscribe_material_surface
 
         # Direct: PushButton() -> host layout
         host = QWidget()
@@ -588,8 +588,8 @@ class TestMaterialSurfaceContract(unittest.TestCase):
         _flush()
 
     def test_11_theme_changed_finished_redispatches_after_qss_polish(self):
-        from qfluentwidgets.common.config import qconfig
-        from qfluentwidgets.common.material_surface import subscribe_material_surface
+        from fluentkit.common.config import qconfig
+        from fluentkit.common.material_surface import subscribe_material_surface
 
         host = QWidget()
         host.setProperty("fluentMaterial", "mica")

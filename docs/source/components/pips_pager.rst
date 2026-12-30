@@ -41,7 +41,7 @@ PipsDelegate
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.pips_pager import PipsPager
+   from fluentkit.components.widgets.pips_pager import PipsPager
    
    # 创建分页指示器
    pager = PipsPager()

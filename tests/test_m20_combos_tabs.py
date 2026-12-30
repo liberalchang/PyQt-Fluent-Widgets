@@ -34,16 +34,16 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     SemanticColor,
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.common.material_surface import (
     SurfaceRole,
     clear_surface_cache,
     control_state_spec,
@@ -51,16 +51,16 @@ from qfluentwidgets.common.material_surface import (
     is_high_contrast,
     set_surface_material_override,
 )
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.common.theme_a11y import composite_color, contrast_ratio
-from qfluentwidgets.components.widgets.inputs_combos import (
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.common.theme_a11y import composite_color, contrast_ratio
+from fluentkit.components.widgets.inputs_combos import (
     FontComboBox,
     MultiSelectionComboBox,
     MultiSelectionTreeComboBox,
     TransparentComboBox,
     TreeComboBox,
 )
-from qfluentwidgets.components.widgets.views_tabs import RoundTabBar, RoundTabWidget
+from fluentkit.components.widgets.views_tabs import RoundTabBar, RoundTabWidget
 
 
 def _flush() -> None:
@@ -426,7 +426,7 @@ class TestM20Combos(_M20TestBase):
 
     def test_m19_1000_item_popup_speed_and_tree_combo_compat(self):
         from unittest.mock import patch
-        from qfluentwidgets.components.widgets.menu import MenuActionListWidget
+        from fluentkit.components.widgets.menu import MenuActionListWidget
 
         ms = MultiSelectionComboBox()
         ms.setMaxVisibleItems(8)

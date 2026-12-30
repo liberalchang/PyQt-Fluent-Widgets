@@ -1,6 +1,6 @@
 # coding:utf-8
 from PySide6.QtWidgets import QWidget
-from qfluentwidgets import FlowLayout, PushButton
+from fluentkit import FlowLayout, PushButton
 
 from .gallery_interface import GalleryInterface
 from ..common.translator import Translator
@@ -13,7 +13,7 @@ class LayoutInterface(GalleryInterface):
         t = Translator()
         super().__init__(
             title=t.layout,
-            subtitle="qfluentwidgets.components.layout",
+            subtitle="fluentkit.components.layout",
             parent=parent
         )
         self.setObjectName('layoutInterface')
@@ -21,14 +21,14 @@ class LayoutInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Flow layout without animation'),
             self.createWidget(),
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/layout/flow_layout/demo.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/layout/flow_layout/demo.py',
             stretch=1
         )
 
         self.addExampleCard(
             self.tr('Flow layout with animation'),
             self.createWidget(True),
-            'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/blob/PySide6/examples/layout/flow_layout/demo.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/layout/flow_layout/demo.py',
             stretch=1
         )
 

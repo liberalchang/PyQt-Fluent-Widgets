@@ -123,7 +123,7 @@ class TestDrawingGalleryIntegration(unittest.TestCase):
 
     def test_gallery_zone_button_visible_and_clickable_without_scroll(self):
         from examples.liber_gallery.gallery_window import LiberGalleryWindow
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         for entry_id in (
             "vispy-2d-3d-drawing/drawing-view-workbench",

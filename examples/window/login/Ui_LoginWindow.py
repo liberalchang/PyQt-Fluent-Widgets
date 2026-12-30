@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'd:\Python_Study\Github_Repositories\PyQt-Fluent-Widgets\resource\ui\LoginWindow.ui'
+# Form implementation generated from reading ui file 'd:\Python_Study\Github_Repositories\PySide6-Fluent-Kit\resource\ui\LoginWindow.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -134,5 +134,5 @@ class Ui_Form(object):
         self.checkBox.setText(_translate("Form", "记住密码"))
         self.pushButton.setText(_translate("Form", "登录"))
         self.pushButton_2.setText(_translate("Form", "找回密码"))
-from qfluentwidgets import BodyLabel, CheckBox, HyperlinkButton, LineEdit, PrimaryPushButton
+from fluentkit import BodyLabel, CheckBox, HyperlinkButton, LineEdit, PrimaryPushButton
 import resource_rc

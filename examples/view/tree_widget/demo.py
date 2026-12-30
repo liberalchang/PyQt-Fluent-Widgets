@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QTreeWidgetItem, QFileSystemModel, QHBoxLayout
 
-from qfluentwidgets import TreeWidget, setTheme, Theme, TreeView
+from fluentkit import TreeWidget, setTheme, Theme, TreeView
 
 
 class Demo(QWidget):

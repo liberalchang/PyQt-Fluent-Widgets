@@ -1,6 +1,6 @@
 # M10.2 Vispy 异步取消与文件释放使用指南
 
-本文说明 `qfluentwidgets.components.vispy.scene_view` 在 M10.2 中新增的后台读取生命周期跟踪、任务级完成凭据（`LoadTaskHandle`）、在途归零信号（`loadsDrained`）以及 Windows 文件立即替换/删除的安全用法。
+本文说明 `fluentkit.components.vispy.scene_view` 在 M10.2 中新增的后台读取生命周期跟踪、任务级完成凭据（`LoadTaskHandle`）、在途归零信号（`loadsDrained`）以及 Windows 文件立即替换/删除的安全用法。
 
 ## 1. 背景与原竞态复现
 
@@ -45,7 +45,7 @@ M10.2 将“界面展示状态”与“后台文件句柄释放状态”明确�
 
 ```python
 from pathlib import Path
-from qfluentwidgets.components.vispy.scene_view import VispySceneView
+from fluentkit.components.vispy.scene_view import VispySceneView
 
 view = VispySceneView()
 pcd_path = Path("data/scan.pcd")
@@ -120,7 +120,7 @@ $env:PYTHONPATH = '.'
 
 ## 6. 兼容性与未验边界
 
-- 保留 `VispySceneView` 原有全部公开方法、信号签名及 `qfluentwidgets.components.vispy.scene_view.read_asset` patch 点；M10 本身未修改 `scene_assets.py` 与 `vispy/__init__.py`（后续 M15 集成 `09cede3` 在 `vispy/__init__.py` 补充了 D 批渲染导出，仍未修改 `scene_assets.py`）。
+- 保留 `VispySceneView` 原有全部公开方法、信号签名及 `fluentkit.components.vispy.scene_view.read_asset` patch 点；M10 本身未修改 `scene_assets.py` 与 `vispy/__init__.py`（后续 M15 集成 `09cede3` 在 `vispy/__init__.py` 补充了 D 批渲染导出，仍未修改 `scene_assets.py`）。
 - 未在真实 OpenGL 桌面窗口下重跑 `test_17_real_gl_window_maximize_resize_smoke`（当前环境为 Qt offscreen）。
 - 可选依赖 Open3D（压缩 PCD）在当前 `.venv` 中未安装，未验证其底层 C++ 文件句柄释放行为。
-- `LoadTaskHandle` 与 `LoadJobState` 目前从 `qfluentwidgets.components.vispy.scene_view` 导出，按范围约定未改动 `vispy/__init__.py`。
+- `LoadTaskHandle` 与 `LoadJobState` 目前从 `fluentkit.components.vispy.scene_view` 导出，按范围约定未改动 `vispy/__init__.py`。

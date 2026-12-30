@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import QEasingCurve, Qt
 from PySide6.QtWidgets import QApplication, QWidget, QPushButton
 
-from qfluentwidgets import FlowLayout, PushButton, PrimaryPushButton
+from fluentkit import FlowLayout, PushButton, PrimaryPushButton
 
 
 class Demo(QWidget):

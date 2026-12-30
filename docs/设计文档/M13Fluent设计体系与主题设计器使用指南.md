@@ -2,44 +2,44 @@
 
 本文说明 M13 的设计令牌审计与批处理刷新、版本计数（供 M11 缓存失效）、可撤销与隔离预览的 **Theme Designer（主题设计器）**、草稿 JSON 导入/导出/校验/回滚、无障碍与 WCAG 对比度检查、材质降级（Mica/Acrylic/高对比度）以及解耦的 QSS 适配层。
 
-> **交付状态说明（已按 P1-1 / P1-5 审计校正）**：核心 A–C 能力与 Theme Designer 重构已完成并回归通过；D 批中的 Python 侧硬编码（`menu.py`、`_menu/delegates.py`、`command_bar.py`）、`config.py` 的 `themeColorChanged` 转发、`FluentForm` 错误读屏描述与 `FluentDataGrid` 高对比度边框/指示色已在本轮落地；`qfluentwidgets/_rc/qss/` 下 62 个文件共 **663 处**色值字面量（16 hex + 433 rgba + 214 rgb）为保持 QRC 一致性采用**显式豁免清单 + 回归检查 + 适配层覆盖**，未声称全部迁移。真机验证现状详见 [M13原生验证记录.md](M13原生验证记录.md)。
+> **交付状态说明（已按 P1-1 / P1-5 审计校正）**：核心 A–C 能力与 Theme Designer 重构已完成并回归通过；D 批中的 Python 侧硬编码（`menu.py`、`_menu/delegates.py`、`command_bar.py`）、`config.py` 的 `themeColorChanged` 转发、`FluentForm` 错误读屏描述与 `FluentDataGrid` 高对比度边框/指示色已在本轮落地；`fluentkit/_rc/qss/` 下 62 个文件共 **663 处**色值字面量（16 hex + 433 rgba + 214 rgb）为保持 QRC 一致性采用**显式豁免清单 + 回归检查 + 适配层覆盖**，未声称全部迁移。真机验证现状详见 [M13原生验证记录.md](M13原生验证记录.md)。
 
-> 所有新增 M13 模块均采用**显式子模块导入**，未修改全局 `qfluentwidgets/__init__.py`、`adaptive_layout.py`、`style_sheet.py` 与 `icon.py`。
+> 所有新增 M13 模块均采用**显式子模块导入**，未修改全局 `fluentkit/__init__.py`、`adaptive_layout.py`、`style_sheet.py` 与 `icon.py`。
 
 ## 1. 模块清单与导入路径
 
 | 模块 | 职责 |
 |---|---|
-| `qfluentwidgets.common.design_tokens` | 扩展 `MaterialMode`、`batchTokenUpdates()`、`designTokens.version()`、M11 缓存失效钩子 `registerCacheInvalidator()`、全局/局部 `snapshot` / `restore`、来源查询（`colorSource` / `metricSource` / `motionSource`）与高对比度默认调色板；完整保留 M2 既有 API |
-| `qfluentwidgets.common.theme_draft` | 声明式草稿模型 `ThemeDraft`（`schemaVersion=1`）、严格校验（禁止脚本/任意 QSS 注入与未来版本覆盖）、结构化差异 `diff_drafts()`、原子 JSON 读写、`DraftHistory`（滑动合并撤销/重做）及原子批提交 |
-| `qfluentwidgets.common.theme_a11y` | WCAG 2.1 相对亮度与对比度（含透明合成）、核心语义对审计 `audit_theme_contrast()`、诚实的平台材质探测与降级 `detect_material_support()` / `resolve_effective_material()`、原生 Windows DWM Mica/Acrylic 窗口材质应用与恢复 `apply_window_material_effect()` / `restore_window_material_effect()`、DPI 与字体度量快照 `dpi_scale_snapshot()`、交互控件无障碍扫描 `audit_widget_accessibility()` 及 M13.1 审计表 |
-| `qfluentwidgets.common.theme_qss_adapter` | 解耦 QSS 适配层（页面层次 / 导航 / 命令栏 / 输入与报错 / 数据网格 / 状态反馈）、旧 `--ThemeColor*` 与 `--FontFamilies` QSS 兼容渲染 `render_legacy_compat_qss()` 以及自动订阅/销毁的 `ThemeQssAdapter` |
-| `qfluentwidgets.components.theme_designer.catalog` | 统一中文设置目录（29 颜色 + 99 尺寸 + 7 动效 + 6 常用，100% 中文覆盖）、别名与精确优先排序搜索 |
-| `qfluentwidgets.components.theme_designer.editors` | 可复用行内编辑与辅助组件（分段 0–5000 ms 动效滑块、主题色色块选择器、三行密度示意、字体回退编辑器、修改清单、导入合并/替换差异对话框、外部冲突确认对话框、只读检查详情） |
-| `qfluentwidgets.components.theme_designer.specimens` | `StateSpecimenPanel`（「预览示例 · 项目管理」模拟示例页，全部假数据且按钮不写文件）、七类动效上下文单次演示舞台（`MotionContextPreview`）、示例状态切换及独立标准状态样例（兼容旧版 API） |
-| `qfluentwidgets.components.theme_designer.designer_window` | `ThemeDesignerWidget` / `ThemeDesignerDialog` 双区重构设计器（左侧设置 + 右侧实时预览 + 固定底栏、三档响应式断点、原效果对比、隔离草稿求值、显式槽位移除、外部冲突三方合并） |
+| `fluentkit.common.design_tokens` | 扩展 `MaterialMode`、`batchTokenUpdates()`、`designTokens.version()`、M11 缓存失效钩子 `registerCacheInvalidator()`、全局/局部 `snapshot` / `restore`、来源查询（`colorSource` / `metricSource` / `motionSource`）与高对比度默认调色板；完整保留 M2 既有 API |
+| `fluentkit.common.theme_draft` | 声明式草稿模型 `ThemeDraft`（`schemaVersion=1`）、严格校验（禁止脚本/任意 QSS 注入与未来版本覆盖）、结构化差异 `diff_drafts()`、原子 JSON 读写、`DraftHistory`（滑动合并撤销/重做）及原子批提交 |
+| `fluentkit.common.theme_a11y` | WCAG 2.1 相对亮度与对比度（含透明合成）、核心语义对审计 `audit_theme_contrast()`、诚实的平台材质探测与降级 `detect_material_support()` / `resolve_effective_material()`、原生 Windows DWM Mica/Acrylic 窗口材质应用与恢复 `apply_window_material_effect()` / `restore_window_material_effect()`、DPI 与字体度量快照 `dpi_scale_snapshot()`、交互控件无障碍扫描 `audit_widget_accessibility()` 及 M13.1 审计表 |
+| `fluentkit.common.theme_qss_adapter` | 解耦 QSS 适配层（页面层次 / 导航 / 命令栏 / 输入与报错 / 数据网格 / 状态反馈）、旧 `--ThemeColor*` 与 `--FontFamilies` QSS 兼容渲染 `render_legacy_compat_qss()` 以及自动订阅/销毁的 `ThemeQssAdapter` |
+| `fluentkit.components.theme_designer.catalog` | 统一中文设置目录（29 颜色 + 99 尺寸 + 7 动效 + 6 常用，100% 中文覆盖）、别名与精确优先排序搜索 |
+| `fluentkit.components.theme_designer.editors` | 可复用行内编辑与辅助组件（分段 0–5000 ms 动效滑块、主题色色块选择器、三行密度示意、字体回退编辑器、修改清单、导入合并/替换差异对话框、外部冲突确认对话框、只读检查详情） |
+| `fluentkit.components.theme_designer.specimens` | `StateSpecimenPanel`（「预览示例 · 项目管理」模拟示例页，全部假数据且按钮不写文件）、七类动效上下文单次演示舞台（`MotionContextPreview`）、示例状态切换及独立标准状态样例（兼容旧版 API） |
+| `fluentkit.components.theme_designer.designer_window` | `ThemeDesignerWidget` / `ThemeDesignerDialog` 双区重构设计器（左侧设置 + 右侧实时预览 + 固定底栏、三档响应式断点、原效果对比、隔离草稿求值、显式槽位移除、外部冲突三方合并） |
 | `examples/liber_gallery/gallery_window.py` | 仅在顶栏 `paramBar` 增加「主题设计器」按钮及 `openThemeDesigner()` 方法，并在 `cleanup()` 两处 `qconfig` 断开块之间对称关闭对话框 |
 | `examples/layout/theme_designer_demo.py` | 可运行组合示例（设计器 + `TopNavigationBar` + `CommandBar` + `FluentForm` + `FluentDataGrid`） |
 
 ## 2. M13.1 令牌与硬编码基线审计表
 
-基于当前仓库源码静态盘点（`qfluentwidgets/_rc/qss/light/*.qss` 与 `dark/*.qss` 共 62 个含色值文件，合计 **663 处**字面量：16 `hex` + 433 `rgba` + 214 `rgb`；其中 `hex`+`rgba` 为 449 处）：
+基于当前仓库源码静态盘点（`fluentkit/_rc/qss/light/*.qss` 与 `dark/*.qss` 共 62 个含色值文件，合计 **663 处**字面量：16 `hex` + 433 `rgba` + 214 `rgb`；其中 `hex`+`rgba` 为 449 处）：
 
 | 控件 | 状态覆盖 | 对应令牌 | 当前硬编码基线 | 文件 | 当前状态 |
 |---|---|---|---|---|---|
-| `TopNavigationBar` / `PageTab` | 普通 / 悬停 / 选中 / 焦点 | `BG_HOVER` / `BG_SELECTED` / `FOCUS_RING` / `navItemHeight` | `lightSelectedColor` / `darkSelectedColor` 初始为空 `QColor()` | `qfluentwidgets/components/navigation/top_navigation_bar.py` | 已接入令牌，支持 `FOCUS_RING` 与局部覆盖 |
-| `CommandBar` / `CommandButton` | 普通 / 按下 / 禁用 / 溢出 | `commandBarHeight` / `commandSpacing` / `BG_HOVER` / `BG_PRESSED` | 0 处颜色字面量（禁用阴影已改用 `QColor(Qt.transparent)`） | `qfluentwidgets/components/widgets/command_bar.py` | 已订阅 `designTokens`，无硬编码颜色 |
-| `RoundMenu` / `CheckableMenu` | 边框 / 文字 / 阴影 / 单选点 | `BORDER_SUBTLE` / `TEXT_PRIMARY` / `TEXT_SECONDARY` / `BG_MASK` | Python 侧已迁移（0 处 `QColor` 字面量）；`menu.qss`(浅8/深7) 见豁免清单 | `qfluentwidgets/components/widgets/menu.py`、`qfluentwidgets/components/widgets/_menu/delegates.py` | Python 侧已迁移；QSS 底色/边框列入显式豁免 |
-| `PushButton` / `PrimaryPushButton` | 普通 / 悬停 / 按下 / 禁用 | `TEXT_PRIMARY` / `BG_SURFACE` / `ACCENT` / `BG_DISABLED` | `button.qss` 浅/深各 43 处色值字面量（3 hex + 25 rgba + 15 rgb） | `qfluentwidgets/_rc/qss/light/button.qss` | 已提供 `render_legacy_compat_qss()` 兼容桥接，QSS 列入显式豁免 |
-| `LineEdit` / `SpinBox` / `ComboBox` | 普通 / 焦点 / 错误 / 禁用 | `BORDER_DEFAULT` / `FOCUS_RING` / `ERROR` / `ERROR_BG` | `line_edit.qss`(13) / `spin_box.qss`(13) / `combo_box.qss`(12) | `qfluentwidgets/_rc/qss/light/*.qss` | 已提供 `build_input_form_qss()` 适配器，QSS 列入显式豁免 |
-| `FluentDataGrid` | 表头 / 交替行 / 选中 / 状态列 / 高对比度 | `gridHeaderHeight` / `tableRowHeight` / `BG_SELECTED` / `FOCUS_RING` | 0 处 hex 硬编码 | `qfluentwidgets/components/widgets/data_grid.py` | 已订阅 `designTokens`，高对比度下加粗表头边框并采用 `FOCUS_RING` 指示 |
-| `FluentForm` | 标签 / 帮助 / 报错 / 聚焦 | `formFieldSpacing` / `formLabelFontSize` / `ERROR` / `ERROR_BG` | 0 处 hex 硬编码 | `qfluentwidgets/components/widgets/fluent_form.py` | 已订阅 `designTokens`，错误态已联结控件 `accessibleDescription` |
-| `AdaptiveLayout` | 断点边距 / 折叠栏 | `adaptiveGutter` / `adaptiveCompactMargin` / `adaptivePanelCollapsedWidth` | 0 处硬编码色值 | `qfluentwidgets/components/layout/adaptive_layout.py` | 解耦，保持原 API |
+| `TopNavigationBar` / `PageTab` | 普通 / 悬停 / 选中 / 焦点 | `BG_HOVER` / `BG_SELECTED` / `FOCUS_RING` / `navItemHeight` | `lightSelectedColor` / `darkSelectedColor` 初始为空 `QColor()` | `fluentkit/components/navigation/top_navigation_bar.py` | 已接入令牌，支持 `FOCUS_RING` 与局部覆盖 |
+| `CommandBar` / `CommandButton` | 普通 / 按下 / 禁用 / 溢出 | `commandBarHeight` / `commandSpacing` / `BG_HOVER` / `BG_PRESSED` | 0 处颜色字面量（禁用阴影已改用 `QColor(Qt.transparent)`） | `fluentkit/components/widgets/command_bar.py` | 已订阅 `designTokens`，无硬编码颜色 |
+| `RoundMenu` / `CheckableMenu` | 边框 / 文字 / 阴影 / 单选点 | `BORDER_SUBTLE` / `TEXT_PRIMARY` / `TEXT_SECONDARY` / `BG_MASK` | Python 侧已迁移（0 处 `QColor` 字面量）；`menu.qss`(浅8/深7) 见豁免清单 | `fluentkit/components/widgets/menu.py`、`fluentkit/components/widgets/_menu/delegates.py` | Python 侧已迁移；QSS 底色/边框列入显式豁免 |
+| `PushButton` / `PrimaryPushButton` | 普通 / 悬停 / 按下 / 禁用 | `TEXT_PRIMARY` / `BG_SURFACE` / `ACCENT` / `BG_DISABLED` | `button.qss` 浅/深各 43 处色值字面量（3 hex + 25 rgba + 15 rgb） | `fluentkit/_rc/qss/light/button.qss` | 已提供 `render_legacy_compat_qss()` 兼容桥接，QSS 列入显式豁免 |
+| `LineEdit` / `SpinBox` / `ComboBox` | 普通 / 焦点 / 错误 / 禁用 | `BORDER_DEFAULT` / `FOCUS_RING` / `ERROR` / `ERROR_BG` | `line_edit.qss`(13) / `spin_box.qss`(13) / `combo_box.qss`(12) | `fluentkit/_rc/qss/light/*.qss` | 已提供 `build_input_form_qss()` 适配器，QSS 列入显式豁免 |
+| `FluentDataGrid` | 表头 / 交替行 / 选中 / 状态列 / 高对比度 | `gridHeaderHeight` / `tableRowHeight` / `BG_SELECTED` / `FOCUS_RING` | 0 处 hex 硬编码 | `fluentkit/components/widgets/data_grid.py` | 已订阅 `designTokens`，高对比度下加粗表头边框并采用 `FOCUS_RING` 指示 |
+| `FluentForm` | 标签 / 帮助 / 报错 / 聚焦 | `formFieldSpacing` / `formLabelFontSize` / `ERROR` / `ERROR_BG` | 0 处 hex 硬编码 | `fluentkit/components/widgets/fluent_form.py` | 已订阅 `designTokens`，错误态已联结控件 `accessibleDescription` |
+| `AdaptiveLayout` | 断点边距 / 折叠栏 | `adaptiveGutter` / `adaptiveCompactMargin` / `adaptivePanelCollapsedWidth` | 0 处硬编码色值 | `fluentkit/components/layout/adaptive_layout.py` | 解耦，保持原 API |
 | `LiberGalleryWindow` | 顶栏 / 侧栏 / 标签页 | `BG_BASE` / `BG_ALT` / `BG_SURFACE` / `BORDER_SUBTLE` / `ACCENT` | `ACCENT_PRESETS` 5 组预设 hex | `examples/liber_gallery/gallery_window.py` | 顶栏新增主题设计器入口 |
 
 ### QSS 硬编码显式豁免清单与回归门禁
 
-由于 `qfluentwidgets/common/style_sheet.py` 的 `renderQss()` 当前仅替换 `--ThemeColor*` 与 `--FontFamilies`，且 `tests/test_m11_perf.py::test_compiled_qss_drift_report_is_clean` 强制校验 84 个 `.qss` 文件与 `resource.py` 完全一致，本轮**未直接改写 `_rc/qss/*.qss`**，而是建立机读豁免基线 [tests/m13_qss_color_exemptions.json](../../tests/m13_qss_color_exemptions.json) 并在 `tests/test_m13_theme.py` 增加回归门禁：
+由于 `fluentkit/common/style_sheet.py` 的 `renderQss()` 当前仅替换 `--ThemeColor*` 与 `--FontFamilies`，且 `tests/test_m11_perf.py::test_compiled_qss_drift_report_is_clean` 强制校验 84 个 `.qss` 文件与 `resource.py` 完全一致，本轮**未直接改写 `_rc/qss/*.qss`**，而是建立机读豁免基线 [tests/m13_qss_color_exemptions.json](../../tests/m13_qss_color_exemptions.json) 并在 `tests/test_m13_theme.py` 增加回归门禁：
 
 - `adapter_covered`：24 个文件（294 处字面量），核心语义已由 `theme_qss_adapter.py` 提供作用域适配覆盖；
 - `partial_python_migrated`：4 个文件（25 处字面量，`menu.qss` / `menu_bar.qss` 浅深），Python 侧菜单绘制已迁移至 `SemanticColor`；
@@ -51,7 +51,7 @@
 ## 3. 批处理刷新与 M11 缓存失效契约
 
 ```python
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.design_tokens import (
     DensityMode, MaterialMode, SemanticColor,
     batchTokenUpdates, designTokens, setDensity, setMaterialMode, setSemanticColorOverride,
 )
@@ -76,7 +76,7 @@ with batchTokenUpdates():
 - 递增发生在 `_emitCacheInvalidation()` 调用回调**之前**；
 - `reset()` 保持版本号单调递增，不归零。
 
-> **`config.py` `themeColorChanged` 转发状态（已落地）**：`qfluentwidgets/common/config.py` 在 `QConfig.load(path, cfg)` 替换 `_cfg` 时已断开旧配置对象连接并同时转发 `themeChanged` 与 `themeColorChanged`（记录 `_forwardedThemeColorCfg`）；`design_tokens.py` 保留的弱引用连接仅作为直接修改 `qconfig._cfg` 时的兜底，避免重复通知与回归。
+> **`config.py` `themeColorChanged` 转发状态（已落地）**：`fluentkit/common/config.py` 在 `QConfig.load(path, cfg)` 替换 `_cfg` 时已断开旧配置对象连接并同时转发 `themeChanged` 与 `themeColorChanged`（记录 `_forwardedThemeColorCfg`）；`design_tokens.py` 保留的弱引用连接仅作为直接修改 `qconfig._cfg` 时的兜底，避免重复通知与回归。
 
 ## 4. Theme Designer 使用与草稿格式
 
@@ -92,7 +92,7 @@ with batchTokenUpdates():
 3. 或在代码中嵌入 `ThemeDesignerWidget` / `ThemeDesignerDialog`：
 
 ```python
-from qfluentwidgets.components.theme_designer import ThemeDesignerDialog
+from fluentkit.components.theme_designer import ThemeDesignerDialog
 
 dlg = ThemeDesignerDialog(parent, saveConfigOnApply=False)
 dlg.exec()
@@ -129,16 +129,16 @@ dlg.exec()
 
 ### 原生窗口暗色标题栏同步（Windows）
 
-普通 `QWidget` / `QDialog` 的系统原生标题栏（非无边框窗口）会随 `qfluentwidgets` 主题自动切换深浅色，无需业务代码干预：
+普通 `QWidget` / `QDialog` 的系统原生标题栏（非无边框窗口）会随 `fluentkit` 主题自动切换深浅色，无需业务代码干预：
 
 - `setTheme()` / `qconfig.themeChanged` 触发时调用 `syncNativeWindowFrames()`，对已存在且有原生边框的顶层窗口设置 `DWMWA_USE_IMMERSIVE_DARK_MODE`（Windows 11/10 2004+ 用属性 20，旧版回退属性 19）；
 - 首次创建 Fluent 控件时自动安装应用级事件过滤器，新窗口首次显示/句柄变化（`Show` / `WinIdChange`）时按当前主题同步；
 - 跳过无边框、`Popup`、`Tool`、`ToolTip` 等窗口；非 Windows 或 `offscreen/minimal` 平台安全空操作。
 
-可手动调用公共 API（已从 `qfluentwidgets` 顶层导出）：
+可手动调用公共 API（已从 `fluentkit` 顶层导出）：
 
 ```python
-from qfluentwidgets import (
+from fluentkit import (
     applyNativeWindowFrameTheme,  # (widget_or_hwnd, isDark=None) -> bool
     syncNativeWindowFrames,       # (app=None, *, isDark=None) -> int
     installNativeWindowFrameSync, # (app=None) -> bool
@@ -172,12 +172,12 @@ syncNativeWindowFrames(isDark=True)           # 同步全部原生边框顶层�
 
 以下集成项的状态如下：
 
-1. `qfluentwidgets/common/config.py`：**已完成**。`qconfig.load()` 替换 `_cfg` 后断开旧连接并转发 `themeChanged` 与 `themeColorChanged`，`design_tokens.py` 兜底仅在绕过 `load()` 直接替换 `_cfg` 时启用，无重复通知。
-2. `qfluentwidgets/components/widgets/menu.py` 与 `_menu/delegates.py`：**Python 侧已完成**。阴影默认色由 `SemanticColor.BG_MASK` 按比例派生，分隔线/快捷键/单选点分别改用 `BORDER_SUBTLE`、`TEXT_SECONDARY`、`TEXT_PRIMARY`；`menu.qss` 底色与边框列入豁免清单。
-3. `qfluentwidgets/components/widgets/command_bar.py`：**已完成**。禁用阴影由 `QColor(0, 0, 0, 0)` 改为 `QColor(Qt.transparent)`，焦点环/选中态区分规则仍可按需复用 `build_command_bar_qss()`。
-4. `qfluentwidgets/components/widgets/data_grid.py`：**已完成**。高对比度模式（`MaterialMode.HIGH_CONTRAST`）下加粗表头底边框至 `2px` 并将选中指示条/调色板高亮切换为 `FOCUS_RING` / `BG_SELECTED`。
-5. `qfluentwidgets/common/style_sheet.py`：**待后续版本评估**。可将 `renderQss()` 与 `render_legacy_compat_qss()` 对齐，或在引入语义令牌 QRC 编译流水线后逐步消化豁免清单中的 663 处字面量。
-6. `qfluentwidgets/components/widgets/fluent_form.py`：**已完成**。校验失败时同步设置控件 `accessibleDescription`，修复/清除后恢复原始描述，并与 Qt `QAccessible` UIA 桥接验证。
+1. `fluentkit/common/config.py`：**已完成**。`qconfig.load()` 替换 `_cfg` 后断开旧连接并转发 `themeChanged` 与 `themeColorChanged`，`design_tokens.py` 兜底仅在绕过 `load()` 直接替换 `_cfg` 时启用，无重复通知。
+2. `fluentkit/components/widgets/menu.py` 与 `_menu/delegates.py`：**Python 侧已完成**。阴影默认色由 `SemanticColor.BG_MASK` 按比例派生，分隔线/快捷键/单选点分别改用 `BORDER_SUBTLE`、`TEXT_SECONDARY`、`TEXT_PRIMARY`；`menu.qss` 底色与边框列入豁免清单。
+3. `fluentkit/components/widgets/command_bar.py`：**已完成**。禁用阴影由 `QColor(0, 0, 0, 0)` 改为 `QColor(Qt.transparent)`，焦点环/选中态区分规则仍可按需复用 `build_command_bar_qss()`。
+4. `fluentkit/components/widgets/data_grid.py`：**已完成**。高对比度模式（`MaterialMode.HIGH_CONTRAST`）下加粗表头底边框至 `2px` 并将选中指示条/调色板高亮切换为 `FOCUS_RING` / `BG_SELECTED`。
+5. `fluentkit/common/style_sheet.py`：**待后续版本评估**。可将 `renderQss()` 与 `render_legacy_compat_qss()` 对齐，或在引入语义令牌 QRC 编译流水线后逐步消化豁免清单中的 663 处字面量。
+6. `fluentkit/components/widgets/fluent_form.py`：**已完成**。校验失败时同步设置控件 `accessibleDescription`，修复/清除后恢复原始描述，并与 Qt `QAccessible` UIA 桥接验证。
 
 ## 6. 24 组合状态矩阵归档与自动化测试
 
@@ -191,7 +191,7 @@ syncNativeWindowFrames(isDark=True)           # 同步全部原生边框顶层�
 # 原生字体渲染（推荐）
 Remove-Item Env:QT_QPA_PLATFORM -ErrorAction SilentlyContinue
 $env:PYTHONPATH = (Get-Location).Path
-& "D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe" -B scripts/generate_m13_state_matrix.py --platform windows
+& "D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe" -B scripts/generate_m13_state_matrix.py --platform windows
 
 # 或在无桌面 CI 中使用 offscreen（注意缺少系统字体时中文将显示为方框）
 $env:QT_QPA_PLATFORM = 'offscreen'

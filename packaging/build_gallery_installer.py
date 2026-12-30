@@ -29,11 +29,11 @@ ENTRY_SCRIPT = REPO_ROOT / "packaging" / "gallery_entry.py"
 ISS_SCRIPT = REPO_ROOT / "packaging" / "installer" / "gallery.iss"
 ICON_FILE = REPO_ROOT / "packaging" / "assets" / "gallery.ico"
 
-APP_NAME = "PySide6-Fluent-Widgets-Liber Gallery"
-APP_DISPLAY_VERSION = "1.11.3.post6"
-APP_NUMERIC_VERSION = "1.11.3.6"
+APP_NAME = "PySide6-Fluent-Kit Gallery"
+APP_DISPLAY_VERSION = "2.0.0"
+APP_NUMERIC_VERSION = "2.0.0.0"
 EXE_NAME = "LiberGallery.exe"
-INSTALLER_BASENAME = f"PySide6-Fluent-Widgets-Liber-Gallery_Setup_{APP_DISPLAY_VERSION}_x64"
+INSTALLER_BASENAME = f"PySide6-Fluent-Kit-Gallery_Setup_{APP_DISPLAY_VERSION}_x64"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "build" / "gallery_installer"
 
 EXCLUDED_DIRS = {"__pycache__", ".pytest_cache", ".mypy_cache", "tests"}
@@ -95,7 +95,7 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
         "--include-qt-plugins=platforms,imageformats,styles,iconengines",
         f"--output-dir={build_dir}",
         f"--output-filename={EXE_NAME}",
-        f"--windows-company-name=PySide6-Fluent-Widgets-Liber",
+        f"--windows-company-name=PySide6-Fluent-Kit",
         f"--windows-product-name={APP_NAME}",
         f"--windows-file-version={APP_NUMERIC_VERSION}",
         f"--windows-product-version={APP_NUMERIC_VERSION}",
@@ -109,8 +109,8 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
     # entry script and PySide6 runtime are processed by Nuitka, mirroring MooeTool's
     # approach where dependency packages are copied into the dist instead of compiled.
     for mod in (
-        "qfluentwidgets",
-        "qframelesswindow_liber",
+        "fluentkit",
+        "framelesskit",
         "examples",
         "numpy",
         "scipy",
@@ -150,7 +150,7 @@ def build_nuitka_command(python_exe: str, build_dir: Path, mode: str) -> List[st
     for pkg in ("darkdetect", "colorthief", "shiboken6"):
         cmd.append(f"--include-package={pkg}")
 
-    # Windows pywin32 helpers used by qframelesswindow_liber
+    # Windows pywin32 helpers used by framelesskit
     for mod in ("win32api", "win32con", "win32gui", "win32print", "pywintypes", "win32com"):
         cmd.append(f"--include-module={mod}")
 
@@ -181,12 +181,12 @@ _COPIED_EXAMPLE_SUBDIRS = (
 
 def copy_runtime_sources(dist_dir: Path, python_exe: str) -> None:
     """Copy uncompiled packages and Gallery example sources/resources into main.dist."""
-    print("[post-build] Copying qfluentwidgets & qframelesswindow_liber packages...")
-    qfw_src = REPO_ROOT / "qfluentwidgets"
-    _copy_tree_filtered(qfw_src, dist_dir / "qfluentwidgets")
+    print("[post-build] Copying fluentkit & framelesskit packages...")
+    qfw_src = REPO_ROOT / "fluentkit"
+    _copy_tree_filtered(qfw_src, dist_dir / "fluentkit")
 
-    qfw_frame_src = _locate_package_dir("qframelesswindow_liber", python_exe)
-    _copy_tree_filtered(qfw_frame_src, dist_dir / "qframelesswindow_liber")
+    qfw_frame_src = _locate_package_dir("framelesskit", python_exe)
+    _copy_tree_filtered(qfw_frame_src, dist_dir / "framelesskit")
 
     # Copy third-party runtime packages as-is (not compiled by Nuitka)
     _copy_third_party_runtime(dist_dir, python_exe)
@@ -404,11 +404,11 @@ def verify_dist_layout(dist_dir: Path) -> List[str]:
     """Return list of missing critical files in main.dist (empty means OK)."""
     checks = [
         dist_dir / EXE_NAME,
-        dist_dir / "qfluentwidgets" / "_rc" / "html",
-        dist_dir / "qfluentwidgets" / "_version.py",
-        dist_dir / "qfluentwidgets" / "components" / "data_workspace" / "remote_selector.py",
-        dist_dir / "qfluentwidgets" / "components" / "data_workspace" / "_remote_selector_views.py",
-        dist_dir / "qfluentwidgets" / "components" / "data_workspace" / "async_wizard.py",
+        dist_dir / "fluentkit" / "_rc" / "html",
+        dist_dir / "fluentkit" / "_version.py",
+        dist_dir / "fluentkit" / "components" / "data_workspace" / "remote_selector.py",
+        dist_dir / "fluentkit" / "components" / "data_workspace" / "_remote_selector_views.py",
+        dist_dir / "fluentkit" / "components" / "data_workspace" / "async_wizard.py",
         dist_dir / "numpy" / "__init__.py",
         dist_dir / "scipy" / "__init__.py",
         dist_dir / "PIL" / "__init__.py",

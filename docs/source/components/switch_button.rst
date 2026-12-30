@@ -37,7 +37,7 @@ IndicatorPosition
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.switch_button import SwitchButton
+   from fluentkit.components.widgets.switch_button import SwitchButton
    
    # 创建开关按钮
    switch = SwitchButton()

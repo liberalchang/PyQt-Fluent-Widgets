@@ -9,8 +9,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea
 from PySide6.QtGui import QColor
 
-from qfluentwidgets import (FluentIcon, setTheme, Theme, setThemeColor, isDarkTheme)
-from qfluentwidgets.components.widgets.tool_panel_views import (
+from fluentkit import (FluentIcon, setTheme, Theme, setThemeColor, isDarkTheme)
+from fluentkit.components.widgets.tool_panel_views import (
     VerticalToolPanelView, HorizontalToolPanelView, 
     ScrollableToolPanelView, ResponsiveToolPanelView
 )

@@ -23,8 +23,8 @@ DatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import DatePicker
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.date_picker import DatePicker
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -59,8 +59,8 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import ZhDatePicker
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.date_picker import ZhDatePicker
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -86,8 +86,8 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import DatePicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.date_picker import DatePicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -156,8 +156,8 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import DatePicker
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit.components.date_time.date_picker import DatePicker
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -238,8 +238,8 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import ZhDatePicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.date_picker import ZhDatePicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -310,8 +310,8 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import DatePickerBase, PickerColumnFormatter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.date_picker import DatePickerBase, PickerColumnFormatter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -406,8 +406,8 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.date_picker import DatePicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.date_picker import DatePicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    

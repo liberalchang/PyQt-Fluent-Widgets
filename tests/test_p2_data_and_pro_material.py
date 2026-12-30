@@ -25,41 +25,41 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-import qfluentwidgets
-from qfluentwidgets.common.config import Theme, WindowEffect, qconfig
-from qfluentwidgets.common.design_tokens import MaterialMode, designTokens
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.charts.echarts_widget import (
+import fluentkit
+from fluentkit.common.config import Theme, WindowEffect, qconfig
+from fluentkit.common.design_tokens import MaterialMode, designTokens
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.charts.echarts_widget import (
     EChartsWidget,
     _build_echarts_theme_js,
     _build_echarts_theme_payload,
 )
-from qfluentwidgets.components.charts.echarts_widget_strict import EChartsWidgetStrict
-from qfluentwidgets.components.data_workspace.frozen_grouping import FrozenColumnTableView
-from qfluentwidgets.components.layout.fluent_dock_widget import (
+from fluentkit.components.charts.echarts_widget_strict import EChartsWidgetStrict
+from fluentkit.components.data_workspace.frozen_grouping import FrozenColumnTableView
+from fluentkit.components.layout.fluent_dock_widget import (
     FluentDockHost,
     FluentDockWidget,
 )
-from qfluentwidgets.components.vispy.drawing_view import DrawingView
-from qfluentwidgets.components.vispy.scene_view import VispySceneView
-from qfluentwidgets.components.vispy.vispy_widget import VispyWidget2D, VispyWidget3D
-from qfluentwidgets.components.widgets.data_grid import (
+from fluentkit.components.vispy.drawing_view import DrawingView
+from fluentkit.components.vispy.scene_view import VispySceneView
+from fluentkit.components.vispy.vispy_widget import VispyWidget2D, VispyWidget3D
+from fluentkit.components.widgets.data_grid import (
     DataColumn,
     DataColumnType,
     FluentDataGrid,
 )
-from qfluentwidgets.components.widgets.list_view import ListWidget
-from qfluentwidgets.components.widgets.table_view import (
+from fluentkit.components.widgets.list_view import ListWidget
+from fluentkit.components.widgets.table_view import (
     SortableTableWidget,
     TableWidget,
     _resolve_surface_color,
 )
-from qfluentwidgets.components.widgets.tree_view import TreeWidget
-from qfluentwidgets.components.workspace.auto_hide_dock import (
+from fluentkit.components.widgets.tree_view import TreeWidget
+from fluentkit.components.workspace.auto_hide_dock import (
     AutoHideDockManager,
     AutoHideSide,
 )
-from qfluentwidgets.hybrid.fluent_hybrid_window import FluentHybridWindow
+from fluentkit.hybrid.fluent_hybrid_window import FluentHybridWindow
 
 
 def _pump(rounds: int = 4):
@@ -141,7 +141,7 @@ class _StubMaterialController(QObject):
 
 
 class _InjectedMaterialControllerContext:
-    """Temporarily inject a stub qfluentwidgets.window.material_controller module."""
+    """Temporarily inject a stub fluentkit.window.material_controller module."""
 
     def __init__(self, default_effective: str = "mica"):
         self._default_effective = default_effective
@@ -151,9 +151,9 @@ class _InjectedMaterialControllerContext:
         self._had_attr = False
 
     def __enter__(self):
-        import qfluentwidgets.window as window_pkg
+        import fluentkit.window as window_pkg
 
-        mod_name = "qfluentwidgets.window.material_controller"
+        mod_name = "fluentkit.window.material_controller"
         self._prev_mod = sys.modules.get(mod_name)
         self._had_attr = hasattr(window_pkg, "material_controller")
         self._prev_attr = getattr(window_pkg, "material_controller", None)
@@ -175,9 +175,9 @@ class _InjectedMaterialControllerContext:
         return self
 
     def __exit__(self, exc_type, exc, tb):
-        import qfluentwidgets.window as window_pkg
+        import fluentkit.window as window_pkg
 
-        mod_name = "qfluentwidgets.window.material_controller"
+        mod_name = "fluentkit.window.material_controller"
         if self._prev_mod is None:
             sys.modules.pop(mod_name, None)
         else:
@@ -374,7 +374,7 @@ class TestP2DataAndProfessionalMaterial(unittest.TestCase):
     # 2. Hybrid: no direct windowEffect.setMicaEffect; controller refresh
     # ------------------------------------------------------------------
     def test_hybrid_window_uses_material_controller_and_no_direct_set_mica(self):
-        hybrid_src = Path(qfluentwidgets.__file__).parent / "hybrid" / "fluent_hybrid_window.py"
+        hybrid_src = Path(fluentkit.__file__).parent / "hybrid" / "fluent_hybrid_window.py"
         src_text = hybrid_src.read_text(encoding="utf-8")
         self.assertNotIn("setMicaEffect", src_text)
 
@@ -509,7 +509,7 @@ class TestP2DataAndProfessionalMaterial(unittest.TestCase):
         and must block right-click/context menu only on itself and owned descendants."""
         from PySide6.QtCore import QChildEvent, QPointF
         from PySide6.QtGui import QContextMenuEvent, QKeyEvent, QMouseEvent
-        from qfluentwidgets.components.charts import echarts_widget_strict as strict_mod
+        from fluentkit.components.charts import echarts_widget_strict as strict_mod
 
         if not strict_mod.WEBENGINE_AVAILABLE:
             self.skipTest("QtWebEngine unavailable")
@@ -625,7 +625,7 @@ class TestP2DataAndProfessionalMaterial(unittest.TestCase):
             self.assertIn("2px solid", drawing.configPanel.styleSheet())
 
             # Drawing export paths remain untouched & functional
-            from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+            from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
             self.assertTrue(hasattr(drawing.drawingWidget, "exportMapSnapshot"))
             self.assertTrue(hasattr(DrawingViewWorkbench, "export_svg_string"))

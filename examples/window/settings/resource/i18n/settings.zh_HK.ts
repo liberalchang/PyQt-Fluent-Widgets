@@ -181,8 +181,8 @@
             <translation>關閉後最小化到托盤</translation>
         </message>
         <message>
-            <source>PyQt-Fluent-Widgets will continue to run in the background</source>
-            <translation>PyQt-Fluent-Widgets 將在後臺繼續運行</translation>
+            <source>PySide6-Fluent-Kit will continue to run in the background</source>
+            <translation>PySide6-Fluent-Kit 將在後臺繼續運行</translation>
         </message>
         <message>
             <location filename="../../View/setting_interface/setting_interface.py" line="156" />
@@ -206,16 +206,16 @@
             <translation>打開幫助頁面</translation>
         </message>
         <message>
-            <source>Discover new features and learn useful tips about PyQt-Fluent-Widgets</source>
-            <translation>發現新功能並了解有關 PyQt-Fluent-Widgets 的使用技巧</translation>
+            <source>Discover new features and learn useful tips about PySide6-Fluent-Kit</source>
+            <translation>發現新功能並了解有關 PySide6-Fluent-Kit 的使用技巧</translation>
         </message>
         <message>
             <source>Provide feedback</source>
             <translation>提供反饋</translation>
         </message>
         <message>
-            <source>Help us improve PyQt-Fluent-Widgets by providing feedback</source>
-            <translation>通過提供反饋幫助我們改進 PyQt-Fluent-Widgets</translation>
+            <source>Help us improve PySide6-Fluent-Kit by providing feedback</source>
+            <translation>通過提供反饋幫助我們改進 PySide6-Fluent-Kit</translation>
         </message>
         <message>
             <source>Check update</source>

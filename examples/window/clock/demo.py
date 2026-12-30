@@ -4,9 +4,9 @@ import sys
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QIcon, QDesktopServices
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import (NavigationItemPosition, MessageBox, setTheme, Theme,
+from fluentkit import (NavigationItemPosition, MessageBox, setTheme, Theme,
                             NavigationAvatarWidget,  SplitFluentWindow, FluentTranslator)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 from view.focus_interface import FocusInterface
 from view.stop_watch_interface import StopWatchInterface
@@ -46,8 +46,8 @@ class Window(SplitFluentWindow):
 
     def initWindow(self):
         self.resize(900, 700)
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
-        self.setWindowTitle('PyQt-Fluent-Widgets')
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
+        self.setWindowTitle('PySide6-Fluent-Kit')
 
         desktop = QApplication.screens()[0].availableGeometry()
         w, h = desktop.width(), desktop.height()

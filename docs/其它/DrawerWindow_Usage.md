@@ -2,7 +2,7 @@
 
 ## 简介
 
-`DrawerWindow` 是一个通用的带抽屉功能的窗口组件，位于 `qfluentwidgets.window` 模块下。它支持从窗口的四个方向（左、右、顶、底）滑出抽屉，并带有平滑的动画效果和背景遮罩。该组件设计用于方便地集成到现有的 `FluentWindow` 或作为独立的窗口容器使用。
+`DrawerWindow` 是一个通用的带抽屉功能的窗口组件，位于 `fluentkit.window` 模块下。它支持从窗口的四个方向（左、右、顶、底）滑出抽屉，并带有平滑的动画效果和背景遮罩。该组件设计用于方便地集成到现有的 `FluentWindow` 或作为独立的窗口容器使用。
 
 ### 主要特性
 
@@ -30,7 +30,7 @@
 
 ### DrawerWindow 类
 
-`qfluentwidgets.window.DrawerWindow`
+`fluentkit.window.DrawerWindow`
 
 #### 方法
 
@@ -61,7 +61,7 @@
 
 ### Drawer 类
 
-`qfluentwidgets.window.drawer_window.Drawer`
+`fluentkit.window.drawer_window.Drawer`
 
 通常不需要直接实例化该类，而是通过 `DrawerWindow` 的属性访问。
 
@@ -81,8 +81,8 @@
 
 ```python
 from PySide6.QtWidgets import QLabel, QPushButton
-from qfluentwidgets import PrimaryPushButton
-from qfluentwidgets.window import DrawerWindow
+from fluentkit import PrimaryPushButton
+from fluentkit.window import DrawerWindow
 
 class MyInterface(DrawerWindow):
     def __init__(self, parent=None):

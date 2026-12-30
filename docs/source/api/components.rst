@@ -1,7 +1,7 @@
 Components 模块 API
 ===================
 
-Components 模块是 PySide6-Fluent-Widgets 的核心，包含所有的 UI 组件。
+Components 模块是 PySide6-Fluent-Kit 的核心，包含所有的 UI 组件。
 这些组件按照功能进行了分类，包括基础控件、导航组件、对话框、设置组件等。
 
 主要特点：
@@ -13,7 +13,7 @@ Components 模块是 PySide6-Fluent-Widgets 的核心，包含所有的 UI 组�
 使用方法：
 .. code-block:: python
 
-   from qfluentwidgets import PushButton, ComboBox, InfoBar
+   from fluentkit import PushButton, ComboBox, InfoBar
    
    # 创建基础组件
    button = PushButton('点击我')
@@ -22,7 +22,7 @@ Components 模块是 PySide6-Fluent-Widgets 的核心，包含所有的 UI 组�
    # 连接信号
    button.clicked.connect(lambda: InfoBar.success(title='成功', content='按钮被点击'))
 
-.. automodule:: qfluentwidgets.components
+.. automodule:: fluentkit.components
    :members:
    :undoc-members:
    :show-inheritance:
@@ -42,7 +42,7 @@ Widgets
 
 这些组件是构建应用界面的基础，支持完整的主题系统和交互功能。
 
-.. automodule:: qfluentwidgets.components.widgets
+.. automodule:: fluentkit.components.widgets
    :members:
    :undoc-members:
    :show-inheritance:
@@ -61,7 +61,7 @@ Navigation
 
 适用于构建具有复杂导航结构的应用程序。
 
-.. automodule:: qfluentwidgets.components.navigation
+.. automodule:: fluentkit.components.navigation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -80,7 +80,7 @@ Dialog Box
 
 支持模态和非模态对话框，提供丰富的自定义选项。
 
-.. automodule:: qfluentwidgets.components.dialog_box
+.. automodule:: fluentkit.components.dialog_box
    :members:
    :undoc-members:
    :show-inheritance:
@@ -99,7 +99,7 @@ Settings
 
 专门用于构建应用的设置界面，支持分组和展开功能。
 
-.. automodule:: qfluentwidgets.components.settings
+.. automodule:: fluentkit.components.settings
    :members:
    :undoc-members:
    :show-inheritance:
@@ -118,7 +118,7 @@ Material
 
 实现毛玻璃效果和材质设计语言，提供现代化的视觉体验。
 
-.. automodule:: qfluentwidgets.components.material
+.. automodule:: fluentkit.components.material
    :members:
    :undoc-members:
    :show-inheritance:
@@ -135,7 +135,7 @@ Charts
 支持多种图表类型：折线图、柱状图、饼图、散点图等。
 集成了 Apache ECharts，提供丰富的交互和动画效果。
 
-.. automodule:: qfluentwidgets.components.charts
+.. automodule:: fluentkit.components.charts
    :members:
    :undoc-members:
    :show-inheritance:
@@ -153,7 +153,7 @@ Date Time
 
 支持多种日期格式和本地化设置，提供友好的用户界面。
 
-.. automodule:: qfluentwidgets.components.date_time
+.. automodule:: fluentkit.components.date_time
    :members:
    :undoc-members:
    :show-inheritance:
@@ -171,7 +171,7 @@ Layout
 
 这些布局管理器补充了 Qt 内置的布局，提供更灵活的界面布局选项。
 
-.. automodule:: qfluentwidgets.components.layout
+.. automodule:: fluentkit.components.layout
    :members:
    :undoc-members:
    :show-inheritance:
@@ -189,7 +189,7 @@ Vispy
 
 适用于科学计算、数据可视化和 3D 图形应用开发。
 
-.. automodule:: qfluentwidgets.components.vispy
+.. automodule:: fluentkit.components.vispy
    :members:
    :undoc-members:
    :show-inheritance:

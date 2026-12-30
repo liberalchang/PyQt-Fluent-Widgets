@@ -23,8 +23,8 @@ Fluent Design风格的分割器，提供完整的分割功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.layout.splitter import FluentSplitter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QWidget
    from PySide6.QtCore import Qt
    
@@ -54,7 +54,7 @@ FluentSplitterHandle
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitterHandle
+   from fluentkit.components.layout.splitter import FluentSplitterHandle
    from PySide6.QtCore import Qt
    
    # 创建分割器手柄
@@ -70,7 +70,7 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import CollapseButton
+   from fluentkit.components.layout.splitter import CollapseButton
    from PySide6.QtCore import Qt
    
    # 创建折叠按钮
@@ -87,8 +87,8 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.layout.splitter import FluentSplitter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    from PySide6.QtCore import Qt
    
@@ -145,8 +145,8 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.layout.splitter import FluentSplitter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    from PySide6.QtCore import Qt
    
@@ -206,8 +206,8 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitter
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.splitter import FluentSplitter
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -301,8 +301,8 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.layout.splitter import FluentSplitter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    from PySide6.QtCore import Qt
    
@@ -365,8 +365,8 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.splitter import FluentSplitter
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.splitter import FluentSplitter
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget, QHBoxLayout
    from PySide6.QtCore import Qt
    

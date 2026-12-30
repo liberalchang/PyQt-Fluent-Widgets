@@ -19,8 +19,8 @@ if str(REPO_ROOT) not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent, QTimer, Qt
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets import Theme, ViewState, resetDesignTokens, setTheme
-from qfluentwidgets.components.data_workspace import (
+from fluentkit import Theme, ViewState, resetDesignTokens, setTheme
+from fluentkit.components.data_workspace import (
     DataSourceQuery,
     FilterCondition,
     FilterGroup,

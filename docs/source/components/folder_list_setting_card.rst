@@ -23,9 +23,9 @@ FolderListSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import FolderListSettingCard
-   from qfluentwidgets.common.config import ConfigItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import FolderListSettingCard
+   from fluentkit.common.config import ConfigItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建文件夹配置项
    folder_config = ConfigItem("App", "DownloadFolders", ["C:/Downloads"])
@@ -55,7 +55,7 @@ FolderItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import FolderItem
+   from fluentkit.components.settings import FolderItem
    
    # 创建文件夹项
    folder_item = FolderItem(
@@ -74,12 +74,12 @@ FolderItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import FolderListSettingCard
-   from qfluentwidgets.common.config import ConfigItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import FolderListSettingCard
+   from fluentkit.common.config import ConfigItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicFolderListWidget(CardWidget):
        def __init__(self):
@@ -131,12 +131,12 @@ FolderItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import FolderListSettingCard
-   from qfluentwidgets.common.config import ConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import FolderListSettingCard
+   from fluentkit.common.config import ConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AdvancedFolderListWidget(CardWidget):
        def __init__(self):
@@ -259,12 +259,12 @@ FolderItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import FolderListSettingCard
-   from qfluentwidgets.common.config import ConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import FolderListSettingCard
+   from fluentkit.common.config import ConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicFolderListWidget(CardWidget):
        def __init__(self):

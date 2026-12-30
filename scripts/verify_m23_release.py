@@ -175,15 +175,15 @@ def _pixmap_stats(widget, save_path: Optional[Path] = None) -> Dict[str, Any]:
 
 def _build_release_controls(parent):
     from PySide6.QtCore import QDate, Qt
-    from qfluentwidgets.components.widgets.feedback_notification import Pager
-    from qfluentwidgets.components.widgets.feedback_progress import ProgressPushButton
-    from qfluentwidgets.components.widgets.inputs_combos import MultiSelectionComboBox
-    from qfluentwidgets.components.widgets.inputs_editors import PinBox
-    from qfluentwidgets.components.widgets.inputs_selection import RangeSlider
-    from qfluentwidgets.components.widgets.inputs_shortcuts import ShortcutPicker
-    from qfluentwidgets.components.widgets.media_calendar_pickers import ProCalendarPicker
-    from qfluentwidgets.components.widgets.media_drop_widgets import DropSingleFileWidget
-    from qfluentwidgets.components.widgets.views_tabs import RoundTabBar
+    from fluentkit.components.widgets.feedback_notification import Pager
+    from fluentkit.components.widgets.feedback_progress import ProgressPushButton
+    from fluentkit.components.widgets.inputs_combos import MultiSelectionComboBox
+    from fluentkit.components.widgets.inputs_editors import PinBox
+    from fluentkit.components.widgets.inputs_selection import RangeSlider
+    from fluentkit.components.widgets.inputs_shortcuts import ShortcutPicker
+    from fluentkit.components.widgets.media_calendar_pickers import ProCalendarPicker
+    from fluentkit.components.widgets.media_drop_widgets import DropSingleFileWidget
+    from fluentkit.components.widgets.views_tabs import RoundTabBar
 
     combo = MultiSelectionComboBox(parent)
     combo.setPlaceholderText("Select tags")
@@ -475,12 +475,12 @@ def run_ime_checks() -> Dict[str, Any]:
     from PySide6.QtGui import QAccessible
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QLineEdit, QVBoxLayout, QWidget
-    from qfluentwidgets.components.widgets.inputs_editors import (
+    from fluentkit.components.widgets.inputs_editors import (
         CodeEdit,
         PinBox,
         TokenLineEdit,
     )
-    from qfluentwidgets.components.widgets.line_edit import LineEdit, SearchLineEdit
+    from fluentkit.components.widgets.line_edit import LineEdit, SearchLineEdit
 
     host = QWidget()
     layout = QVBoxLayout(host)
@@ -581,12 +581,12 @@ def run_a11y_checks() -> Dict[str, Any]:
     from PySide6.QtCore import QDate, QLocale, Qt
     from PySide6.QtGui import QAccessible
     from PySide6.QtWidgets import QVBoxLayout, QWidget
-    from qfluentwidgets.components.widgets.feedback_notification import Pager
-    from qfluentwidgets.components.widgets.inputs_editors import PinBox
-    from qfluentwidgets.components.widgets.inputs_selection import RangeSlider
-    from qfluentwidgets.components.widgets.media_calendar_pickers import ProCalendarPicker
-    from qfluentwidgets.components.widgets.media_drop_widgets import DropSingleFileWidget
-    from qfluentwidgets.components.widgets.views_tabs import RoundTabBar
+    from fluentkit.components.widgets.feedback_notification import Pager
+    from fluentkit.components.widgets.inputs_editors import PinBox
+    from fluentkit.components.widgets.inputs_selection import RangeSlider
+    from fluentkit.components.widgets.media_calendar_pickers import ProCalendarPicker
+    from fluentkit.components.widgets.media_drop_widgets import DropSingleFileWidget
+    from fluentkit.components.widgets.views_tabs import RoundTabBar
 
     orig_locale = QLocale()
     QLocale.setDefault(QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
@@ -752,7 +752,7 @@ def run_a11y_checks() -> Dict[str, Any]:
 
 
 def _make_win11_env():
-    from qfluentwidgets.common.material_policy import MaterialEnvironment, SystemConstraints
+    from fluentkit.common.material_policy import MaterialEnvironment, SystemConstraints
 
     return MaterialEnvironment(
         platform="win32",
@@ -774,7 +774,7 @@ def _make_win11_env():
 
 
 def _make_recording_applier(calls: List[Tuple[int, str, bool]]):
-    from qfluentwidgets.window.platform.backdrop import (
+    from fluentkit.window.platform.backdrop import (
         EXPECTED_DWM_BACKDROP_READBACK,
         BackdropResult,
     )
@@ -795,9 +795,9 @@ def _make_recording_applier(calls: List[Tuple[int, str, bool]]):
 def run_maximize_restore_checks() -> Dict[str, Any]:
     from PySide6.QtCore import QEvent
     from PySide6.QtWidgets import QApplication
-    from qfluentwidgets import FluentWidget, FluentWindow
-    from qfluentwidgets.common.design_tokens import MaterialMode
-    from qfluentwidgets.window.material_controller import WindowMaterialController
+    from fluentkit import FluentWidget, FluentWindow
+    from fluentkit.common.design_tokens import MaterialMode
+    from fluentkit.window.material_controller import WindowMaterialController
 
     results: Dict[str, Any] = {}
     errors: List[str] = []

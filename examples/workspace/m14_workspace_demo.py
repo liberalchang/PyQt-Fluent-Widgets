@@ -2,12 +2,12 @@
 """
 M14 多文档与工作区组合示例（M14.3 / M14.4 B & D）
 
-展示如何通过独立子包 `qfluentwidgets.components.workspace` 显式导入并与已有
+展示如何通过独立子包 `fluentkit.components.workspace` 显式导入并与已有
 `FluentDockHost`、`FluentDockWidget`、`CommandManager`、`ResponsiveCommandBar`、
 `CommandPalette`、`MenuBar` 协作，不改动顶层导出和 Gallery 入口。
 
 运行方式（请在当前源码根目录下执行）：
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m examples.workspace.m14_workspace_demo
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m examples.workspace.m14_workspace_demo
 """
 from pathlib import Path
 import sys
@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     CommandManager,
@@ -55,7 +55,7 @@ from qfluentwidgets import (
     setDensity,
     setTheme,
 )
-from qfluentwidgets.components.workspace import (
+from fluentkit.components.workspace import (
     AutoHideDockManager,
     AutoHideSide,
     CloseDecision,
@@ -611,13 +611,13 @@ class WorkspaceDemoWindow(QWidget):
         self.palette.openPalette(self)
 
     def _toggleTheme(self):
-        from qfluentwidgets.common.config import qconfig
+        from fluentkit.common.config import qconfig
 
         next_theme = Theme.LIGHT if qconfig.theme == Theme.DARK else Theme.DARK
         setTheme(next_theme)
 
     def _toggleDensity(self):
-        from qfluentwidgets.common.design_tokens import density
+        from fluentkit.common.design_tokens import density
 
         next_density = (
             DensityMode.COMPACT
