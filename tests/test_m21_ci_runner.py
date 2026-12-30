@@ -416,8 +416,8 @@ class TestM21DiscoveryAndWorkflow(unittest.TestCase):
         self.assertIn("test_fix_verification.py", full_set)
 
         # Legacy manual/GUI scripts must stay excluded.
-        self.assertNotIn("test_auto_resize_demo.py", full_set)
-        self.assertNotIn("test_detailed_mica.py", full_set)
+        self.assertNotIn("test_chat_dialog.py", full_set)
+        self.assertNotIn("test_vispy_widget.py", full_set)
 
         specialized_tier = set(self._list_tier("specialized"))
         self.assertGreaterEqual(len(specialized_tier), 33)
