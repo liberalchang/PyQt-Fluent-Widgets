@@ -52,20 +52,20 @@ Try all controls and window materials on Windows x64 without setting up Python:
 
 ## Installation
 
-Requirements: `Python >= 3.9`, `PySide6 >= 6.5.0`, `PySide6-Frameless-Kit==1.0.0`, `darkdetect`.
+Requirements: `Python >= 3.9`, `PySide6 >= 6.5.0`, `PySide6-Frameless-Kit==1.0.1`, `darkdetect`.
 
 ### Option 1: Install from PyPI
 
 Lite (basic widgets do not require `numpy`):
 
 ```shell
-pip install PySide6-Fluent-Kit==2.0.0
+pip install PySide6-Fluent-Kit==2.0.1
 ```
 
 Full (includes optional `vispy`, `numpy`, `PyOpenGL`, `scipy`, `pillow`, `colorthief`, `PySide6-Addons`, etc.):
 
 ```shell
-pip install "PySide6-Fluent-Kit[full]==2.0.0"
+pip install "PySide6-Fluent-Kit[full]==2.0.1"
 ```
 
 ### Option 2: Install from Local Source

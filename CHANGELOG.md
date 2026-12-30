@@ -1,5 +1,13 @@
 # 更新日志
 
+## v2.0.1 (2026-12-30)
+
+> 干净重打包修订版（PyPI: `PySide6-Fluent-Kit==2.0.1`，配套 `PySide6-Frameless-Kit==1.0.1`）。
+
+* **打包修复**：
+  * `setup.py` 收紧包发现为 `setuptools.find_packages(include=["fluentkit", "fluentkit.*"])`，并清理旧 `build/lib/` 缓存，修复 `2.0.0` wheel 误包含旧包 `qfluentwidgets` 的问题。
+  * 依赖更新为干净重打包的 `PySide6-Frameless-Kit==1.0.1`。
+
 ## v2.0.0 (2026-12-30)
 
 > 全面独立命名与版本化迁移版本（GitHub: `liberalchang/PySide6-Fluent-Kit`，PyPI: `PySide6-Fluent-Kit`，导入名: `fluentkit`）。

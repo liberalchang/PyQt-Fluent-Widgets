@@ -52,20 +52,20 @@ sys.exit(app.exec())
 
 ## 安装
 
-环境要求：`Python >= 3.9`、`PySide6 >= 6.5.0`、`PySide6-Frameless-Kit==1.0.0`、`darkdetect`。
+环境要求：`Python >= 3.9`、`PySide6 >= 6.5.0`、`PySide6-Frameless-Kit==1.0.1`、`darkdetect`。
 
 ### 方式一：PyPI 安装
 
 精简版（基础控件无需 `numpy`）：
 
 ```shell
-pip install PySide6-Fluent-Kit==2.0.0
+pip install PySide6-Fluent-Kit==2.0.1
 ```
 
 完整版（含 `vispy`、`numpy`、`PyOpenGL`、`scipy`、`pillow`、`colorthief`、`PySide6-Addons` 等可选依赖）：
 
 ```shell
-pip install "PySide6-Fluent-Kit[full]==2.0.0"
+pip install "PySide6-Fluent-Kit[full]==2.0.1"
 ```
 
 ### 方式二：本地源码安装

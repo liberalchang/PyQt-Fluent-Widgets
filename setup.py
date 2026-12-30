@@ -311,7 +311,7 @@ setuptools.setup(
     license="GPLv3",
     python_requires=">=3.9",
     url="https://github.com/liberalchang/PySide6-Fluent-Kit",
-    packages=setuptools.find_packages(),
+    packages=setuptools.find_packages(include=["fluentkit", "fluentkit.*"]),
     package_data={
         "fluentkit": [
             "py.typed",
@@ -330,7 +330,7 @@ setuptools.setup(
     include_package_data=True,
     install_requires=[
         "PySide6>=6.5.0",
-        "PySide6-Frameless-Kit==1.0.0",
+        "PySide6-Frameless-Kit==1.0.1",
         "darkdetect",
     ],
     extras_require = {
