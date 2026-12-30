@@ -1,7 +1,9 @@
 import ast
+import os
 from pathlib import Path
 import posixpath
 import re
+import shutil
 import tempfile
 from typing import Tuple
 from urllib.parse import quote, unquote
@@ -322,23 +324,43 @@ def _is_matching_dist_info(dirname: str, expected_dist_name: str, expected_versi
 
 
 def _verify_built_wheel_archive(wheel_path: Path, expected_dist_name: str, expected_version: str) -> None:
-    """Reject any wheel containing unexpected top-level entries or mismatched dist-info."""
-    with zipfile.ZipFile(wheel_path, "r") as zf:
-        raw_names = list(zf.namelist())
+    """Reject any wheel containing unsafe/duplicate paths, pseudo root files, or mismatched dist-info."""
     top_level = set()
     dist_info_dirs = set()
-    for raw in raw_names:
-        if "\\" in raw:
-            raise RuntimeError(f"Refusing wheel with backslash archive path: {raw!r}")
-        if not raw or raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
+    seen_raw = set()
+    seen_trimmed = set()
+    duplicates = []
+
+    with zipfile.ZipFile(wheel_path, "r") as zf:
+        infos = list(zf.infolist())
+
+    for zi in infos:
+        raw = zi.orig_filename
+        if raw in seen_raw:
+            duplicates.append(raw)
+        seen_raw.add(raw)
+        if not raw or "\x00" in raw or "\\" in raw:
             raise RuntimeError(f"Refusing wheel with unsafe archive path: {raw!r}")
-        parts = raw.split("/")
-        if ".." in parts:
-            raise RuntimeError(f"Refusing wheel with unsafe archive path: {raw!r}")
+        if raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
+            raise RuntimeError(f"Refusing wheel with absolute archive path: {raw!r}")
+        is_dir = raw.endswith("/") or zi.is_dir()
+        trimmed = raw[:-1] if raw.endswith("/") else raw
+        if trimmed in seen_trimmed:
+            duplicates.append(raw)
+        seen_trimmed.add(trimmed)
+        parts = trimmed.split("/")
+        if any(seg in ("", ".", "..") for seg in parts):
+            raise RuntimeError(f"Refusing wheel with non-canonical archive path: {raw!r}")
+        if len(parts) == 1 and not is_dir:
+            raise RuntimeError(f"Refusing wheel with root-level file entry: {raw!r}")
         top = parts[0]
         top_level.add(top)
         if top.endswith(".dist-info"):
             dist_info_dirs.add(top)
+
+    if duplicates:
+        raise RuntimeError(f"Refusing wheel with duplicate archive entries: {sorted(set(duplicates))}")
+
     matching_dist_info = [
         d for d in dist_info_dirs if _is_matching_dist_info(d, expected_dist_name, expected_version)
     ]
@@ -359,6 +381,7 @@ def _make_cmdclass() -> dict:
 
         def run(self) -> None:
             orig_bdist_dir = self.bdist_dir
+            orig_dist_dir = self.dist_dir
             build_cmd = self.get_finalized_command("build")
             build_py_cmd = self.get_finalized_command("build_py")
             orig_build_base = build_cmd.build_base
@@ -366,42 +389,60 @@ def _make_cmdclass() -> dict:
             orig_build_temp = build_cmd.build_temp
             orig_py_build_lib = build_py_cmd.build_lib
 
-            dist_dir = Path(self.dist_dir) if self.dist_dir else Path("dist")
-            existing_whls = set(dist_dir.glob("*.whl")) if dist_dir.is_dir() else set()
+            final_dist_dir = Path(orig_dist_dir) if orig_dist_dir else Path("dist")
+            dist_files_before = len(self.distribution.dist_files)
 
             with tempfile.TemporaryDirectory(prefix="fluentkit_wheel_stage_") as stage:
                 stage_path = Path(stage)
                 stage_lib = str(stage_path / "lib")
                 stage_temp = str(stage_path / "temp")
                 stage_bdist = str(stage_path / "bdist")
+                stage_dist = stage_path / "dist"
+                stage_dist.mkdir(parents=True, exist_ok=True)
 
                 build_cmd.build_base = str(stage_path / "build")
                 build_cmd.build_lib = stage_lib
                 build_cmd.build_temp = stage_temp
                 build_py_cmd.build_lib = stage_lib
                 self.bdist_dir = stage_bdist
+                self.dist_dir = str(stage_dist)
                 self.skip_build = False
 
                 try:
                     super().run()
+                    staged_whls = sorted(stage_dist.glob("*.whl"))
+                    if len(staged_whls) != 1:
+                        raise RuntimeError(
+                            f"Expected exactly 1 staged wheel, found {[w.name for w in staged_whls]}"
+                        )
+                    staged_whl = staged_whls[0]
+                    _verify_built_wheel_archive(
+                        staged_whl,
+                        self.distribution.get_name(),
+                        self.distribution.get_version(),
+                    )
+                    final_dist_dir.mkdir(parents=True, exist_ok=True)
+                    final_whl = final_dist_dir / staged_whl.name
+                    tmp_final = final_dist_dir / f".{staged_whl.name}.tmp.{os.getpid()}"
+                    try:
+                        shutil.copy2(staged_whl, tmp_final)
+                        os.replace(tmp_final, final_whl)
+                    finally:
+                        tmp_final.unlink(missing_ok=True)
+
+                    staged_str = str(staged_whl)
+                    staged_resolved = staged_whl.resolve()
+                    for idx in range(dist_files_before, len(self.distribution.dist_files)):
+                        cmd_name, py_ver, file_path = self.distribution.dist_files[idx]
+                        if file_path == staged_str or Path(file_path).resolve() == staged_resolved:
+                            self.distribution.dist_files[idx] = (cmd_name, py_ver, str(final_whl))
                 finally:
                     self.bdist_dir = orig_bdist_dir
+                    self.dist_dir = orig_dist_dir
                     build_cmd.build_base = orig_build_base
                     build_cmd.build_lib = orig_build_lib
                     build_cmd.build_temp = orig_build_temp
                     build_py_cmd.build_lib = orig_py_build_lib
-
-            new_whls = sorted(set(dist_dir.glob("*.whl")) - existing_whls) if dist_dir.is_dir() else []
-            for wheel_path in new_whls:
-                try:
-                    _verify_built_wheel_archive(
-                        wheel_path,
-                        self.distribution.get_name(),
-                        self.distribution.get_version(),
-                    )
-                except Exception:
-                    wheel_path.unlink(missing_ok=True)
-                    raise
 
     return {"bdist_wheel": _CleanStageBdistWheel}
 

@@ -178,13 +178,14 @@ def inspect_wheel_artifact(
     metadata_found = False
 
     with zipfile.ZipFile(path, "r") as zf:
-        raw_names = list(zf.namelist())
-        names = [entry.replace("\\", "/") for entry in raw_names]
+        infos = list(zf.infolist())
+        names = [zi.orig_filename for zi in infos]
         name_set = set(names)
-        for entry in names:
-            if entry.count("/") == 1 and entry.endswith(".dist-info/METADATA"):
+        for zi in infos:
+            entry = zi.orig_filename
+            if not zi.is_dir() and entry.count("/") == 1 and entry.endswith(".dist-info/METADATA"):
                 metadata_found = True
-                raw_meta = zf.read(entry).decode("utf-8", errors="replace")
+                raw_meta = zf.read(zi).decode("utf-8", errors="replace")
                 meta_headers = _parse_metadata_headers(raw_meta)
                 break
 
@@ -194,18 +195,34 @@ def inspect_wheel_artifact(
     norm_expected_dist = re.sub(r"[-_.]+", "_", PACKAGE_NAME).lower()
     expected_dist_info = f"{norm_expected_dist}-{expected_version}.dist-info"
     bad_paths: List[str] = []
+    duplicate_members: List[str] = []
+    seen_raw: set[str] = set()
+    seen_trimmed: set[str] = set()
     top_level: set[str] = set()
     dist_info_dirs: set[str] = set()
-    for raw in raw_names:
-        if "\\" in raw:
-            bad_paths.append(raw)
-        norm = raw.replace("\\", "/")
-        if not norm or norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+    for zi in infos:
+        raw = zi.orig_filename
+        if raw in seen_raw:
+            duplicate_members.append(raw)
+        seen_raw.add(raw)
+        if not raw or "\x00" in raw or "\\" in raw:
             bad_paths.append(raw)
             continue
-        parts = norm.split("/")
-        if ".." in parts:
+        if raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
             bad_paths.append(raw)
+            continue
+        is_dir = raw.endswith("/") or zi.is_dir()
+        trimmed = raw[:-1] if raw.endswith("/") else raw
+        if trimmed in seen_trimmed:
+            duplicate_members.append(raw)
+        seen_trimmed.add(trimmed)
+        parts = trimmed.split("/")
+        if any(seg in ("", ".", "..") for seg in parts):
+            bad_paths.append(raw)
+            continue
+        if len(parts) == 1 and not is_dir:
+            bad_paths.append(raw)
+            top_level.add(parts[0])
             continue
         top = parts[0]
         top_level.add(top)
@@ -224,6 +241,8 @@ def inspect_wheel_artifact(
     unexpected_top = sorted(top_level - {"fluentkit"} - matching_dist_info)
     if bad_paths:
         errors.append(f"unsafe wheel member paths: {sorted(set(bad_paths))}")
+    if duplicate_members:
+        errors.append(f"duplicate wheel member entries: {sorted(set(duplicate_members))}")
     if unexpected_top:
         errors.append(f"unexpected top-level wheel entries: {unexpected_top}")
     if len(dist_info_dirs) != 1 or len(matching_dist_info) != 1:
@@ -276,10 +295,12 @@ def inspect_wheel_artifact(
 
     allowlist_ok = (
         not bad_paths
+        and not duplicate_members
         and not unexpected_top
         and len(dist_info_dirs) == 1
         and len(matching_dist_info) == 1
         and name_matches
+        and "fluentkit" in top_level
     )
     return {
         "filename": path.name,
@@ -297,6 +318,7 @@ def inspect_wheel_artifact(
         "distInfoDirs": sorted(dist_info_dirs),
         "expectedDistInfo": expected_dist_info,
         "badMemberPaths": sorted(set(bad_paths)),
+        "duplicateMembers": sorted(set(duplicate_members)),
         "allowlistOk": allowlist_ok,
         "pythonFileCount": len(py_files),
         "totalFileCount": len(names),

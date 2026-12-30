@@ -448,14 +448,14 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
     import re
 
     with zipfile.ZipFile(wheel_path, "r") as zf:
-        raw_names = list(zf.namelist())
-        names = {n.replace("\\", "/") for n in raw_names}
+        infos = list(zf.infolist())
+        names = {zi.orig_filename for zi in infos}
         metadata_name = None
         metadata_version = None
-        for n in raw_names:
-            norm = n.replace("\\", "/")
-            if norm.count("/") == 1 and norm.endswith(".dist-info/METADATA"):
-                header = zf.read(n).decode("utf-8", errors="replace").replace("\r\n", "\n").split("\n\n", 1)[0]
+        for zi in infos:
+            raw = zi.orig_filename
+            if not zi.is_dir() and raw.count("/") == 1 and raw.endswith(".dist-info/METADATA"):
+                header = zf.read(zi).decode("utf-8", errors="replace").replace("\r\n", "\n").split("\n\n", 1)[0]
                 mn = re.search(r"^Name:\s*(.+)$", header, re.MULTILINE)
                 if mn:
                     metadata_name = mn.group(1).strip()
@@ -465,18 +465,34 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
                 break
 
     bad_paths: list[str] = []
+    duplicate_members: list[str] = []
+    seen_raw: set[str] = set()
+    seen_trimmed: set[str] = set()
     top_level: set[str] = set()
     dist_info_dirs: set[str] = set()
-    for raw in raw_names:
-        if "\\" in raw:
-            bad_paths.append(raw)
-        norm = raw.replace("\\", "/")
-        if not norm or norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+    for zi in infos:
+        raw = zi.orig_filename
+        if raw in seen_raw:
+            duplicate_members.append(raw)
+        seen_raw.add(raw)
+        if not raw or "\x00" in raw or "\\" in raw:
             bad_paths.append(raw)
             continue
-        parts = norm.split("/")
-        if ".." in parts:
+        if raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
             bad_paths.append(raw)
+            continue
+        is_dir = raw.endswith("/") or zi.is_dir()
+        trimmed = raw[:-1] if raw.endswith("/") else raw
+        if trimmed in seen_trimmed:
+            duplicate_members.append(raw)
+        seen_trimmed.add(trimmed)
+        parts = trimmed.split("/")
+        if any(seg in ("", ".", "..") for seg in parts):
+            bad_paths.append(raw)
+            continue
+        if len(parts) == 1 and not is_dir:
+            bad_paths.append(raw)
+            top_level.add(parts[0])
             continue
         top = parts[0]
         top_level.add(top)
@@ -501,7 +517,13 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
         and len(matching_dist_info) == 1
         and norm_actual_name == norm_expected
     )
-    allowlist_ok = not bad_paths and not unexpected_top and dist_info_ok and "fluentkit" in top_level
+    allowlist_ok = (
+        not bad_paths
+        and not duplicate_members
+        and not unexpected_top
+        and dist_info_ok
+        and "fluentkit" in top_level
+    )
 
     required = [
         "fluentkit/_version.py",
@@ -524,6 +546,7 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
         "unexpected_top_level": unexpected_top,
         "dist_info_dirs": sorted(dist_info_dirs),
         "bad_member_paths": sorted(set(bad_paths)),
+        "duplicate_members": sorted(set(duplicate_members)),
         "dist_info_ok": dist_info_ok,
         "allowlist_ok": allowlist_ok,
     }
