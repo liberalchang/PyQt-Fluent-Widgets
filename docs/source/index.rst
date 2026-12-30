@@ -21,12 +21,12 @@
          <img src="https://img.shields.io/badge/Platform-Win32%20|%20Linux%20|%20macOS-blue?color=#4ec820" alt="Platform Win32 | Linux | macOS"/>
       </a>
 
-      <a style="text-decoration:none">
-         <img src="https://static.pepy.tech/personalized-badge/pyqt-fluent-widgets?period=total&units=international_system&left_color=grey&right_color=brightgreen&left_text=Downloads" alt="Download"/>
+      <a style="text-decoration:none" href="https://pypi.org/project/PySide6-Fluent-Kit/">
+         <img src="https://img.shields.io/pypi/v/PySide6-Fluent-Kit?color=%2334D058&label=Version" alt="Version"/>
       </a>
 
       <a style="text-decoration:none">
-         <img src="https://img.shields.io/badge/License-LGPLv3-blue?color=#4ec820" alt="LGPLv3"/>
+         <img src="https://img.shields.io/badge/License-GPLv3-blue?color=#4ec820" alt="GPLv3"/>
       </a>
    </p>
 

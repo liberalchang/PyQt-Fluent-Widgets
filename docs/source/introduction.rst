@@ -23,7 +23,7 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 * **主题支持**: 内置亮色/暗色主题，支持系统主题自动切换
 * **易于集成**: 简单的 API 设计，快速上手
 * **跨平台**: 支持 Windows、Linux、macOS
-* **开源免费**: LGPLv3 协议，商业友好
+* **开源免费**: GPLv3 协议
 
 安装方法
 --------
@@ -38,16 +38,19 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 
 .. code-block:: bash
 
-   git clone https://github.com/zhiyiYo/PyQt-Fluent-Widgets.git
+   git clone -b PySide6 https://github.com/liberalchang/PySide6-Frameless-Kit.git
+   git clone -b PySide6 https://github.com/liberalchang/PySide6-Fluent-Kit.git
    cd PySide6-Fluent-Kit
+   pip install -e ../PySide6-Frameless-Kit
    pip install -r requirements.txt
-   python setup.py install
+   pip install -e .
 
 系统要求
 --------
 
-* Python 3.8+
-* PySide6 6.4.2+
+* Python 3.9+（主力实测 3.11+）
+* PySide6 6.5.0+
+* PySide6-Frameless-Kit==1.0.1
 * 支持 Windows、Linux、macOS
 
 快速开始

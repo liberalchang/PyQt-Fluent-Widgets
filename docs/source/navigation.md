@@ -1,7 +1,7 @@
 ## Navigation
 ### Structure
 
-PyQt Fluent Widgets provides a side navigation class `NavigationInterface`. You can use it with `QStackWidget` and put them in `QHBoxLayout`. Examples are available at https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/master/examples/navigation2.
+PySide6-Fluent-Kit provides a side navigation class `NavigationInterface`. You can use it with `QStackWidget` and put them in `QHBoxLayout`. Examples are available at https://github.com/liberalchang/PySide6-Fluent-Kit/tree/PySide6/examples/navigation.
 
 ![](_static/NavigationInterface_Structure.jpg)
 
@@ -89,16 +89,16 @@ The navigation panel has four display modes:
 * `NavigationDisplayMode.MENU`: An expanded left menu (1007px or less).
   ![](_static/NavigationInterface_Menu.jpg)
 
-* `NavigationDisplayMode.MINIMAL`: Only a menu button on small window widths (you should add and manage the menu button to main window by yourself like [navigation3](https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/master/examples/navigation3) does).
+* `NavigationDisplayMode.MINIMAL`: Only a menu button on small window widths (you should add and manage the menu button to main window by yourself like [examples/navigation](https://github.com/liberalchang/PySide6-Fluent-Kit/tree/PySide6/examples/navigation) does).
 
 If you call `NavigationInterface.setExpandWidth()`, the large window width (1008px) will change accordingly.
 
 
 ### More examples
-Here is an another style of navigation interface, and its corresponding example program is available at https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/master/examples/navigation.
+Here is an another style of navigation interface, and its corresponding example program is available at https://github.com/liberalchang/PySide6-Fluent-Kit/tree/PySide6/examples/navigation.
 
 ![](_static/NavigationInterfacee.jpg)
 
-Minimal display mode navigation interface is available at [navigation3](https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/master/examples/navigation3).
+Minimal display mode navigation interface is available at [examples/navigation](https://github.com/liberalchang/PySide6-Fluent-Kit/tree/PySide6/examples/navigation).
 
 ![](_static/NavigationInterface_Minimal.jpg)

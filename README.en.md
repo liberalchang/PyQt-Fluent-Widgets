@@ -40,15 +40,16 @@ window.show()
 sys.exit(app.exec())
 ```
 
-## Download Gallery
+## Gallery App
 
-Try all controls and window materials on Windows x64 without setting up Python:
+Check GitHub Releases for any published prebuilt installer assets, or launch **Liber Gallery** directly from local source:
 
-| Channel | Link |
+| Channel | Link / Command |
 | --- | --- |
-| Windows x64 Installer (`v2.0.0`) | [PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe](https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe) |
 | GitHub Releases | https://github.com/liberalchang/PySide6-Fluent-Kit/releases |
-| PyPI Project | https://pypi.org/project/PySide6-Fluent-Kit/ |
+| PyPI Project (published baseline `2.0.1`) | https://pypi.org/project/PySide6-Fluent-Kit/ |
+| Run locally from source | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` |
+| Build installer locally | `.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --mode prod --installer full` |
 
 ## Installation
 
@@ -87,7 +88,9 @@ pip install -e .
 ```
 
 > [!TIP]
-> This package uses the independent import namespace `fluentkit` (paired with `framelesskit`), with no legacy compatibility shim, so it can coexist safely alongside other Qt Fluent widget libraries in the same virtual environment.
+> Starting from the clean baseline `2.0.1` (paired with `PySide6-Frameless-Kit==1.0.1`), this package uses the independent import namespace `fluentkit` (`framelesskit` for the window package) with no legacy compatibility shim, so it can coexist safely with upstream `PySide6-Fluent-Widgets` (`qfluentwidgets`) in the same virtual environment.
+> If you previously installed the polluted first releases `2.0.0` / `1.0.0`, run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` and install `2.0.1` + `1.0.1`; if upstream `PySide6-Fluent-Widgets` shares the same environment, reinstall it afterwards (`pip install --force-reinstall PySide6-Fluent-Widgets`) to restore any overwritten files.
+> When upgrading `QConfig`, legacy `QFluentWidgets` group values are loaded automatically (new `FluentKit` keys take priority) and backed up to `<config>.legacy-backup` before the first `save()`.
 
 ## Run Examples
 

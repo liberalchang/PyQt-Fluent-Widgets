@@ -4,10 +4,10 @@
 
 > 桌面导航采用 **13 个功能类别 + 控件级入口**，默认兼容全部 **53 个原始演示**（17 个官方、5 个增强、31 个二开）及各拆分控件入口（当前共 **294 个**控件级入口，具体总数由 `examples/liber_gallery/gallery_navigation.py` 的 `ITEMS` 动态计算）。在线文档站（`docs/site/`）仍保留原有 11 个分组、旧路由与截图路径，不受桌面重分类影响。
 >
-> **预编译下载（Windows x64，`v1.11.3.post5`）**：
-> - 安装包直链：[PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post5_x64.exe](https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post5/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post5_x64.exe)
-> - GitHub Release 页面：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post5
-> - 全部 Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases
+> **获取与运行**：
+> - 本地源码直接启动：`python -B examples/liber_gallery/main.py`（推荐）
+> - GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases （历史改名前安装包请见仓库历史 Release）
+> - 本地构建 Windows x64 安装包：`python -B packaging/build_gallery_installer.py --mode prod --installer full`
 
 ## 1. 快速启动
 

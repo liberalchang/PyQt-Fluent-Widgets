@@ -1,5 +1,13 @@
 # 更新日志
 
+## Unreleased
+
+> 本地任务分支修复（尚未发布至 PyPI 或打 Git 标签；当前已发布基线为 `2.0.1` / `PySide6-Frameless-Kit==1.0.1`）。
+
+* **打包防回归与严格审计**：`setup.py` 新增隔离临时目录的 `_CleanStageBdistWheel` 并在生成后校验顶层白名单，防止已有 `build/lib/` 旧缓存污染 wheel（不删除用户缓存）；统一收紧 `scripts/build_and_verify_wheel.py`、`scripts/verify_m29_release_candidate.py`、`scripts/check_resources.py` 的全归档顶层白名单与 `dist-info` 身份审计；`packaging/build_gallery_installer.py` 补齐复制后 `framelesskit` 关键文件校验。
+* **配置迁移与国际化修复**：`QConfig` 自动迁移旧组 `QFluentWidgets` 至 `FluentKit`（新组键值优先），首次 `save()` 前自动备份原文件至 `<config>.legacy-backup`；`FluentTranslator` 新增语言级回退，修复 `ar_EG` / `ar_SA` 等阿拉伯语区域无法加载 `ar_AR.qm` 的问题。
+* **文档、链接与测试清理**：修正 `docs/site/`、`README`、`docs/README_zh.md`、`docs/source/quick-start.rst`、升级指南与兼容矩阵中的版本、下载入口、共存/污染修复指引与历史链接；修复 `hybrid-window.html` SEO 残句；`tests/test_m15_project.py` 改为自包含真实联测；清理已淘汰且无引用的旧手工脚本并同步引用。
+
 ## v2.0.1 (2026-12-30)
 
 > 干净重打包修订版（PyPI: `PySide6-Fluent-Kit==2.0.1`，配套 `PySide6-Frameless-Kit==1.0.1`）。

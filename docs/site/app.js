@@ -10,13 +10,11 @@
   var META = {
     title: 'PySide6-Fluent-Kit',
     fullName: 'PySide6-Fluent-Kit',
-    version: '2.0.0',
+    version: '2.0.1',
     upstreamBase: 'zhiyiYo/PyQt-Fluent-Widgets (GPLv3)',
     repoUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit',
     pypiUrl: 'https://pypi.org/project/PySide6-Fluent-Kit/',
-    releasesUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases',
-    releaseTagUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0',
-    galleryInstallerUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe'
+    releasesUrl: 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases'
   };
 
   var ASSET_DIMS = window.ASSET_DIMS || Object.create(null);
@@ -613,8 +611,8 @@
       html += '<p class="doc-lead">' + formatInlineCode(page.lead) + '</p>';
       html += '<div class="hero-actions">';
       html += '<a class="btn-primary" href="#/quick-start">快速使用</a>';
-      html += '<a class="btn-secondary" href="' + escapeHtml(META.galleryInstallerUrl) + '" target="_blank" rel="noopener noreferrer">下载 Gallery (Windows)</a>';
-      html += '<a class="btn-secondary" href="' + escapeHtml(META.releaseTagUrl) + '" target="_blank" rel="noopener noreferrer">Release v' + escapeHtml(META.version) + '</a>';
+      html += '<a class="btn-secondary" href="#/quick-start/download-gallery">运行 / 获取 Gallery</a>';
+      html += '<a class="btn-secondary" href="' + escapeHtml(META.releasesUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Releases</a>';
       html += '<a class="btn-secondary" href="#/vispy">浏览二开控件</a>';
       html += '<a class="btn-secondary" href="#/buttons">浏览官方控件</a>';
       html += '</div>';

@@ -8,17 +8,15 @@ To install lite version (``AcrylicLabel`` is not available) use pip:
 
 .. code:: shell
 
-   pip install PySide6-Fluent-Kit -i https://pypi.org/simple/
+   pip install PySide6-Fluent-Kit==2.0.1 -i https://pypi.org/simple/
 
 Or install full-featured version use pip:
 
 .. code:: shell
 
-   pip install "PySide6-Fluent-Kit[full]" -i https://pypi.org/simple/
+   pip install "PySide6-Fluent-Kit[full]==2.0.1" -i https://pypi.org/simple/
 
-If you are using PySide2, PySide6 or PyQt6, you can download the code in `PySide2 <https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide2>`__, `PySide6 <https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6>`__ or `PyQt6 <https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PyQt6>`__ branch.
-
-.. warning:: Don't install PyQt-Fluent-Widgets, PyQt6-Fluent-Widgets, PySide2-Fluent-Widgets and PySide6-Fluent-Kit at the same time, because their package names are all ``fluentkit``.
+.. note:: Starting from clean release ``2.0.1`` (paired with ``PySide6-Frameless-Kit==1.0.1``), import names are ``fluentkit`` and ``framelesskit`` with no legacy shim, so this package can coexist safely with upstream ``PySide6-Fluent-Widgets`` (``qfluentwidgets``). If you previously installed the polluted first release ``2.0.0`` / ``1.0.0``, uninstall both packages first and install ``2.0.1`` + ``1.0.1``.
 
 Run example
 ~~~~~~~~~~~

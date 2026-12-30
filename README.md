@@ -40,15 +40,16 @@ window.show()
 sys.exit(app.exec())
 ```
 
-## 下载 Gallery
+## 获取 Gallery
 
-无需配置 Python 环境，可直接下载 Windows x64 安装包体验全部控件与材质效果：
+无需配置 Python 环境时，可从 GitHub Releases 查看可用预编译安装包（若有对应版本资产）；也可以在本地从源码直接启动 **Liber Gallery**：
 
-| 渠道 | 链接 |
+| 渠道 | 链接 / 说明 |
 | --- | --- |
-| Windows x64 安装包（`v2.0.0`） | [PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe](https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe) |
 | GitHub Releases | https://github.com/liberalchang/PySide6-Fluent-Kit/releases |
-| PyPI 项目页 | https://pypi.org/project/PySide6-Fluent-Kit/ |
+| PyPI 项目页（当前已发布基线 `2.0.1`） | https://pypi.org/project/PySide6-Fluent-Kit/ |
+| 本地直接启动 | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` |
+| 本地打包安装包 | `.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --mode prod --installer full` |
 
 ## 安装
 
@@ -87,7 +88,9 @@ pip install -e .
 ```
 
 > [!TIP]
-> 本包使用独立导入包名 `fluentkit`（窗口库为 `framelesskit`），无旧包名兼容垫片，可与其它 Qt Fluent 控件库在同一虚拟环境中安全共存。
+> 本包自 `2.0.1`（配套 `PySide6-Frameless-Kit==1.0.1`）起使用独立导入包名 `fluentkit` / `framelesskit` 且无旧包名兼容垫片，可与官方 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）在同一虚拟环境中安全共存。
+> 若此前误装了包含旧包文件的首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.0.1` + `1.0.1`；若同环境装有上游 `PySide6-Fluent-Widgets`，升级后请执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。
+> 从旧版升级 `QConfig` 配置时，读取 `QFluentWidgets` 旧组后会在首次 `save()` 前自动生成 `<配置文件>.legacy-backup` 备份并迁移至 `FluentKit` 新组（新组键值优先）。
 
 ## 运行示例
 

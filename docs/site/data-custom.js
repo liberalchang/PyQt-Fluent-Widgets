@@ -103,7 +103,7 @@ window.DOCS_CUSTOM = [
     "importHint": "from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen",
     "origin": "custom",
     "extraDep": "非顶层导出 / 需 QtQuick",
-    "lead": "结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。自 `1.11.3.post2` 起，`fluentkit.hybrid` 包入口已自动导入 `resource_qml`（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突，直接导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可使用。",
+    "lead": "结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。`fluentkit.hybrid` 包入口已自动导入 `resource_qml`（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突，直接导入 `FluentHybridWindow` 或 `HybridSplashScreen` 即可使用。",
     "callout": {
       "type": "warn",
       "text": "兼容性提示：多窗口模式下每个 Hybrid 窗口各自持有通信桥；自定义 QML 如曾使用全局 `FluentUI.Bridge`，请改用窗口上下文属性 `bridge`。同一进程中同时使用 `FluentHybridWindow` 与 `HybridSplashScreen` 时建议按目标环境实测启动顺序。"
