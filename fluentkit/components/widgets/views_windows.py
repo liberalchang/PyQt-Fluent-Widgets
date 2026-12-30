@@ -201,6 +201,7 @@ class FilledFluentWindow(_FilledSidebarMixin, FluentWindow):
         showReturnButton: bool = True,
         autoResizeNavigation: bool = False,
         autoExpandWidth: bool = False,
+        autoDetectContentMinimumWidth: bool = False,
     ):
         """Initialize FilledFluentWindow."""
         super().__init__(
@@ -208,6 +209,7 @@ class FilledFluentWindow(_FilledSidebarMixin, FluentWindow):
             showReturnButton=showReturnButton,
             autoResizeNavigation=autoResizeNavigation,
             autoExpandWidth=autoExpandWidth,
+            autoDetectContentMinimumWidth=autoDetectContentMinimumWidth,
         )
         self._initFilledSidebar()
 
@@ -220,12 +222,14 @@ class FilledSplitFluentWindow(_FilledSidebarMixin, SplitFluentWindow):
         parent: Optional[QWidget] = None,
         autoResizeNavigation: bool = False,
         autoExpandWidth: bool = False,
+        autoDetectContentMinimumWidth: bool = False,
     ):
         """Initialize FilledSplitFluentWindow."""
         super().__init__(
             parent=parent,
             autoResizeNavigation=autoResizeNavigation,
             autoExpandWidth=autoExpandWidth,
+            autoDetectContentMinimumWidth=autoDetectContentMinimumWidth,
         )
         self._initFilledSidebar()
 

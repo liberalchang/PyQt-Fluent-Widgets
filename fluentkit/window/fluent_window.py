@@ -519,7 +519,8 @@ class FluentWindow(FluentWindowBase):
     """ Fluent window """
 
     def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = True,
-                 autoResizeNavigation: bool = False, autoExpandWidth: bool = False) -> None:
+                 autoResizeNavigation: bool = False, autoExpandWidth: bool = False,
+                 autoDetectContentMinimumWidth: bool = False) -> None:
         super().__init__(parent)
         self.setTitleBar(FluentTitleBar(self))
 
@@ -545,6 +546,8 @@ class FluentWindow(FluentWindowBase):
 
         if autoExpandWidth:
             self.navigationInterface.setAutoExpandWidthEnabled(True)
+        if autoDetectContentMinimumWidth:
+            self.navigationInterface.setAutoDetectContentMinimumWidthEnabled(True)
         if autoResizeNavigation:
             self.navigationInterface.setAutoResizeEnabled(True)
 
@@ -771,11 +774,13 @@ class SplitFluentWindow(FluentWindow):
     """ Fluent window with split style """
 
     def __init__(self, parent: Optional[QWidget] = None,
-                 autoResizeNavigation: bool = False, autoExpandWidth: bool = False) -> None:
+                 autoResizeNavigation: bool = False, autoExpandWidth: bool = False,
+                 autoDetectContentMinimumWidth: bool = False) -> None:
         super().__init__(
             parent,
             autoResizeNavigation=autoResizeNavigation,
             autoExpandWidth=autoExpandWidth,
+            autoDetectContentMinimumWidth=autoDetectContentMinimumWidth,
         )
         self.setTitleBar(SplitTitleBar(self))
 

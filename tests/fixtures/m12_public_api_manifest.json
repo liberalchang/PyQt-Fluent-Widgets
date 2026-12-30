@@ -1405,7 +1405,7 @@
       "module": "fluentkit.components.widgets.views_windows",
       "name": "FilledFluentWindow",
       "optional": null,
-      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showReturnButton: bool = True, autoResizeNavigation: bool = False, autoExpandWidth: bool = False)",
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showReturnButton: bool = True, autoResizeNavigation: bool = False, autoExpandWidth: bool = False, autoDetectContentMinimumWidth: bool = False)",
       "stability": "public"
     },
     "FilledMSFluentWindow": {
@@ -1459,7 +1459,7 @@
       "module": "fluentkit.components.widgets.views_windows",
       "name": "FilledSplitFluentWindow",
       "optional": null,
-      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, autoResizeNavigation: bool = False, autoExpandWidth: bool = False)",
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, autoResizeNavigation: bool = False, autoExpandWidth: bool = False, autoDetectContentMinimumWidth: bool = False)",
       "stability": "public"
     },
     "FilledToolButton": {
@@ -1711,7 +1711,7 @@
       "module": "fluentkit.window.fluent_window",
       "name": "FluentWindow",
       "optional": null,
-      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showReturnButton: bool = True, autoResizeNavigation: bool = False, autoExpandWidth: bool = False) -> None",
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, showReturnButton: bool = True, autoResizeNavigation: bool = False, autoExpandWidth: bool = False, autoDetectContentMinimumWidth: bool = False) -> None",
       "stability": "public"
     },
     "Flyout": {
@@ -3970,7 +3970,7 @@
       "module": "fluentkit.window.fluent_window",
       "name": "SplitFluentWindow",
       "optional": null,
-      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, autoResizeNavigation: bool = False, autoExpandWidth: bool = False) -> None",
+      "signature": "(self, parent: Optional[PySide6.QtWidgets.QWidget] = None, autoResizeNavigation: bool = False, autoExpandWidth: bool = False, autoDetectContentMinimumWidth: bool = False) -> None",
       "stability": "public"
     },
     "SplitPushButton": {
