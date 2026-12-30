@@ -115,6 +115,7 @@ class WindowMaterialController(QObject):
         self._applying = False
         self._reapplyNeeded = False
         self._weSetTranslucent = False
+        self._noSystemBackgroundBeforeTranslucent = False
         self._nativeBackdropDirty = False
         self._lastHwnd: int = 0
         self._handleGeneration: int = 0
@@ -289,6 +290,10 @@ class WindowMaterialController(QObject):
         w = self._windowRef()
         if w is not None and _isQtObjectValid(w):
             try:
+                self._set_translucent_attribute(w, False)
+            except RuntimeError:
+                pass
+            try:
                 w.removeEventFilter(self)
             except Exception:
                 pass
@@ -439,12 +444,24 @@ class WindowMaterialController(QObject):
     def _set_translucent_attribute(self, window: QWidget, enabled: bool) -> None:
         if enabled:
             if not window.testAttribute(Qt.WA_TranslucentBackground):
+                # Qt implicitly enables WA_NoSystemBackground alongside
+                # WA_TranslucentBackground; remember the caller's original state so
+                # leaving translucent mode does not leave QSS backgrounds unpainted.
+                self._noSystemBackgroundBeforeTranslucent = window.testAttribute(
+                    Qt.WA_NoSystemBackground
+                )
                 window.setAttribute(Qt.WA_TranslucentBackground, True)
                 self._weSetTranslucent = True
         else:
             if self._weSetTranslucent and window.testAttribute(Qt.WA_TranslucentBackground):
                 window.setAttribute(Qt.WA_TranslucentBackground, False)
+                if (
+                    not self._noSystemBackgroundBeforeTranslucent
+                    and window.testAttribute(Qt.WA_NoSystemBackground)
+                ):
+                    window.setAttribute(Qt.WA_NoSystemBackground, False)
             self._weSetTranslucent = False
+            self._noSystemBackgroundBeforeTranslucent = False
 
     def _publish_result(self, window: QWidget, result: WindowMaterialApplyResult) -> WindowMaterialApplyResult:
         prev = self._result

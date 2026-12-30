@@ -3,10 +3,12 @@ import weakref
 
 from PySide6.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QEvent, QAbstractAnimation
 from typing import Optional
+from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QWidget, QFrame, QVBoxLayout, QLabel, QPushButton, QHBoxLayout, QApplication
 
 from ..common.config import Theme, qconfig
 from ..common.design_tokens import (
+    MaterialMode,
     MotionToken,
     SemanticColor,
     colorToQss,
@@ -16,6 +18,7 @@ from ..common.design_tokens import (
     semanticColor,
 )
 from ..common.style_sheet import StyleSheetBase, getStyleSheet, setStyleSheet
+from .material_controller import controller_for
 
 
 class _DrawerStyleSheet(StyleSheetBase):
@@ -461,7 +464,8 @@ class DrawerWindow(QWidget):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WA_StyledBackground, True)
-        
+        self._generated_mask_style = ""
+
         # 中心内容布局
         self.layout = QVBoxLayout(self)
         self.layout.setContentsMargins(0, 0, 0, 0)
@@ -476,18 +480,77 @@ class DrawerWindow(QWidget):
         self.mask = QFrame(self)
         self.mask.hide()
         self.mask.installEventFilter(self)
-        self._apply_mask_style()
-        
+
         # 记录当前激活的抽屉
         self.active_drawer = None
+        self._materialController = None
+        if self.isWindow():
+            self._materialController = controller_for(self)
+            if self._materialController is not None:
+                self._materialController.resultChanged.connect(self._onMaterialResultChanged)
         designTokens.subscribe(self, self._apply_mask_style)
+        self._apply_mask_style()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.StyleChange and hasattr(self, "_generated_mask_style"):
+            self._syncCustomStyleBackground()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self._hasCustomStyleSheet():
+            self.style().unpolish(self)
+            self.style().polish(self)
+            self._syncCustomStyleBackground()
+
+    def _isTranslucentBackdropActive(self) -> bool:
+        ctrl = self._materialController
+        if ctrl is None:
+            return False
+        res = ctrl.result
+        return bool(
+            res.appliedToWindow
+            and res.apiAccepted
+            and res.effective in (MaterialMode.MICA, MaterialMode.MICA_ALT, MaterialMode.ACRYLIC)
+        )
+
+    def _hasCustomStyleSheet(self) -> bool:
+        current = self.styleSheet()
+        return bool(current) and current != self._generated_mask_style
+
+    def _syncCustomStyleBackground(self):
+        # Qt sets WA_NoSystemBackground with WA_TranslucentBackground, which makes it
+        # skip QSS background painting. A caller-supplied QSS must keep painting.
+        if (
+            self._hasCustomStyleSheet()
+            and self.testAttribute(Qt.WA_TranslucentBackground)
+            and self.testAttribute(Qt.WA_NoSystemBackground)
+        ):
+            self.setAttribute(Qt.WA_NoSystemBackground, False)
+
+    def _onMaterialResultChanged(self, _result=None):
+        self._apply_mask_style()
+        self._syncCustomStyleBackground()
+        self.update()
+
+    def paintEvent(self, event):
+        if self._isTranslucentBackdropActive() and not self._hasCustomStyleSheet():
+            painter = QPainter(self)
+            painter.setCompositionMode(QPainter.CompositionMode_Clear)
+            painter.fillRect(self.rect(), Qt.transparent)
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+            painter.end()
+        super().paintEvent(event)
 
     def _apply_mask_style(self):
         bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=self))
         fg = colorToQss(semanticColor(SemanticColor.TEXT_PRIMARY, widget=self))
-        self.setStyleSheet(
-            f"DrawerWindow {{ background-color: {bg}; color: {fg}; }}"
-        )
+        win_bg = "transparent" if self._isTranslucentBackdropActive() else bg
+        generated = f"DrawerWindow {{ background-color: {win_bg}; color: {fg}; }}"
+        current = self.styleSheet()
+        if not current or current == self._generated_mask_style:
+            self._generated_mask_style = generated
+            self.setStyleSheet(generated)
         mask_bg = colorToQss(semanticColor(SemanticColor.BG_MASK, widget=self.mask))
         self.mask.setStyleSheet(f"background: {mask_bg};")
 

@@ -29,8 +29,8 @@ from PySide6.QtGui import QColor, QImage, QPainter, QRegion
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
-from fluentkit.common.config import Theme
-from fluentkit.common.design_tokens import MaterialMode, resetDesignTokens
+from fluentkit.common.config import Theme, WindowEffect
+from fluentkit.common.design_tokens import MaterialMode, designTokens, resetDesignTokens
 from fluentkit.common.icon import FluentIcon as FIF
 from fluentkit.common.material_policy import MaterialEnvironment, SystemConstraints
 from fluentkit.common.material_surface import (
@@ -142,6 +142,30 @@ def _sample_logical(img: QImage, x: float, y: float) -> QColor:
     return img.pixelColor(px, py)
 
 
+def _assert_translucent_popup(case, img: QImage, panel, *, x: float = 180, y: float = 200) -> QColor:
+    """Assert a native-material MENU overlay preserves popup alpha, seam and rounded fill."""
+    spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
+    expected = QColor(spec.background)
+    case.assertLess(expected.alpha(), 255)
+    case.assertGreater(expected.alpha(), 0)
+    inner = _sample_logical(img, x, y)
+    seam = _sample_logical(img, 48, y)
+    case.assertEqual(inner.alpha(), expected.alpha())
+    case.assertEqual(seam.getRgb(), inner.getRgb(), f"x=48 seam differs: {seam.getRgb()} vs {inner.getRgb()}")
+    for got, want in zip(inner.getRgb()[:3], expected.getRgb()[:3]):
+        case.assertLessEqual(
+            abs(got - want),
+            1,
+            f"popup fill {inner.getRgb()} differs from surface spec {expected.getRgb()}",
+        )
+    # The preserved alpha must let the native backdrop modulate the visible fill.
+    a = inner.alphaF()
+    over_dark = tuple(round(c * a + b * (1.0 - a)) for c, b in zip(inner.getRgb()[:3], (20, 20, 20)))
+    over_light = tuple(round(c * a + b * (1.0 - a)) for c, b in zip(inner.getRgb()[:3], (240, 240, 240)))
+    case.assertGreater(sum(abs(p - q) for p, q in zip(over_dark, over_light)), 30)
+    return inner
+
+
 def _make_pages(win, labels, prefix="mat_pg"):
     for i, text in enumerate(labels):
         page = QLabel(text)
@@ -173,7 +197,7 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
         resetDesignTokens()
         _flush()
 
-    def test_mica_and_acrylic_narrow_expand_keeps_material_and_opaque_drawer(self):
+    def test_mica_and_acrylic_narrow_expand_keeps_material_and_translucent_drawer(self):
         for cls in WINDOW_CLASSES:
             for material in MATERIALS:
                 with self.subTest(window=cls.__name__, material=material.value):
@@ -214,19 +238,12 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                             self.assertTrue(win.testAttribute(Qt.WA_TranslucentBackground))
                             self.assertEqual(len(driver.calls), calls_after_material)
 
-                            # Expanded drawer: opaque, uniform popup surface, rounded top-right corner
+                            # Expanded drawer: uniform translucent popup surface (native material
+                            # stays visible), no x=48 seam, transparent rounded top-right corner
                             img = _render_widget(panel)
-                            seam = _sample_logical(img, 48, 200)
-                            inner = _sample_logical(img, 180, 200)
+                            inner = _assert_translucent_popup(self, img, panel)
                             top_border = _sample_logical(img, 180, 0)
                             right_edge = _sample_logical(img, panel.width() - 1, 20)
-                            spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
-                            expected = QColor(spec.background)
-                            expected.setAlpha(255)
-                            self.assertEqual(seam.alpha(), 255)
-                            self.assertEqual(inner.alpha(), 255)
-                            self.assertEqual(inner.getRgb(), expected.getRgb())
-                            self.assertEqual(seam.getRgb(), inner.getRgb())
                             self.assertGreater(top_border.alpha(), 0)
                             self.assertGreater(right_edge.alpha(), 0)
                             corner_phys = img.pixelColor(img.width() - 1, 0)
@@ -352,8 +369,7 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                     )
                     self.assertLessEqual(max_delta, 16, f"unexpected seam delta: {seam.getRgb()} vs {inner.getRgb()}")
                 else:
-                    self.assertEqual(inner.alpha(), 255)
-                    self.assertEqual(seam.getRgb(), inner.getRgb())
+                    _assert_translucent_popup(self, img, panel)
             finally:
                 win.close()
                 win.deleteLater()
@@ -379,14 +395,554 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                 self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
                 self.assertEqual(win.property("fluentMaterial"), "acrylic")
                 img = _render_widget(panel)
-                inner = _sample_logical(img, 180, 200)
-                self.assertEqual(inner.alpha(), 255)
-                self.assertEqual(_sample_logical(img, 48, 200).getRgb(), inner.getRgb())
+                _assert_translucent_popup(self, img, panel)
                 self.assertEqual(img.pixelColor(img.width() - 1, 0).alpha(), 0)
             finally:
                 win.close()
                 win.deleteLater()
                 _flush()
+
+    def test_solid_high_contrast_and_effects_disabled_menu_stays_opaque(self):
+        for cls in WINDOW_CLASSES:
+            with self.subTest(window=cls.__name__):
+                driver = _FakeBackdropDriver()
+                with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+                    win = cls()
+                    _make_pages(win, ["概览", "设置"])
+                    win.resize(NARROW_WIDTH, NARROW_HEIGHT)
+                    win.show()
+                    _flush()
+                    ctrl = _apply_material(win, MaterialMode.MICA)
+                    panel = win.navigationInterface.panel
+                    try:
+                        panel.expand(useAni=False)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        # Effect-disabled fallback: opaque popup, still uniform / seam-free
+                        panel.setProperty("fluentEffectsAllowed", False)
+                        _flush()
+                        img = _render_widget(panel)
+                        inner = _sample_logical(img, 180, 200)
+                        self.assertEqual(inner.alpha(), 255)
+                        self.assertEqual(_sample_logical(img, 48, 200).getRgb(), inner.getRgb())
+                        spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
+                        self.assertEqual(inner.getRgb()[:3], QColor(spec.background).getRgb()[:3])
+                        self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
+                        panel.setProperty("fluentEffectsAllowed", None)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        win.setProperty("fluentTransparencyDisabled", True)
+                        _flush()
+                        self.assertEqual(_sample_logical(_render_widget(panel), 180, 200).alpha(), 255)
+                        win.setProperty("fluentTransparencyDisabled", None)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        win.setMaterialMode(MaterialMode.HIGH_CONTRAST)
+                        _flush()
+                        self.assertEqual(ctrl.result.effective, MaterialMode.HIGH_CONTRAST)
+                        self.assertFalse(ctrl.result.appliedToWindow)
+                        hc_spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
+                        self.assertTrue(hc_spec.highContrast)
+                        self.assertEqual(hc_spec.background.alpha(), 255)
+                        img = _render_widget(panel)
+                        inner = _sample_logical(img, 180, 200)
+                        self.assertEqual(inner.alpha(), 255)
+                        self.assertEqual(_sample_logical(img, 48, 200).getRgb(), inner.getRgb())
+
+                        win.setMaterialMode(MaterialMode.SOLID)
+                        _flush()
+                        self.assertEqual(ctrl.result.effective, MaterialMode.SOLID)
+                        img = _render_widget(panel)
+                        inner = _sample_logical(img, 180, 200)
+                        self.assertEqual(inner.alpha(), 255)
+                        self.assertEqual(_sample_logical(img, 48, 200).getRgb(), inner.getRgb())
+                        self.assertGreater(inner.red(), 100)  # light solid popup, not black
+                    finally:
+                        win.close()
+                        win.deleteLater()
+                        _flush()
+
+    def test_menu_overlay_occludes_page_content_seam_and_round_corner(self):
+        class _ColorPage(QWidget):
+            def __init__(self, color):
+                super().__init__()
+                self.color = QColor(color)
+
+            def paintEvent(self, e):
+                painter = QPainter(self)
+                painter.fillRect(self.rect(), self.color)
+                painter.end()
+
+        for cls in WINDOW_CLASSES:
+            for material in MATERIALS:
+                with self.subTest(window=cls.__name__, material=material.value):
+                    driver = _FakeBackdropDriver()
+                    with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+                        win = cls()
+                        page = _ColorPage(QColor(255, 0, 0))
+                        page.setObjectName(f"color_page_{id(win)}")
+                        win.addSubInterface(page, FIF.HOME, "内容")
+                        win.resize(NARROW_WIDTH, NARROW_HEIGHT)
+                        win.show()
+                        _flush()
+                        ctrl = _apply_material(win, material)
+                        panel = win.navigationInterface.panel
+                        try:
+                            panel.expand(useAni=False)
+                            _flush()
+                            expected_alpha = QColor(
+                                surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL).background
+                            ).alpha()
+                            local_point = QPoint(180, panel.height() - 40)
+                            win_point = panel.mapTo(win, local_point)
+                            seam_point = panel.mapTo(win, QPoint(48, 200))
+                            inner_point = panel.mapTo(win, QPoint(180, 200))
+                            corner_point = panel.mapTo(win, QPoint(panel.width() - 1, 0))
+
+                            img_red = _render_widget(win)
+                            px_red = _sample_logical(img_red, win_point.x(), win_point.y())
+                            self.assertEqual(px_red.alpha(), expected_alpha)
+                            self.assertGreater(px_red.alpha(), 0)
+                            self.assertLess(px_red.alpha(), 255)
+                            self.assertEqual(
+                                _sample_logical(img_red, seam_point.x(), seam_point.y()).getRgb(),
+                                _sample_logical(img_red, inner_point.x(), inner_point.y()).getRgb(),
+                            )
+                            self.assertEqual(
+                                _sample_logical(img_red, corner_point.x(), corner_point.y()).alpha(), 0
+                            )
+                            uncovered_red = _sample_logical(img_red, 700, 300)
+                            self.assertEqual(uncovered_red.getRgb(), (255, 0, 0, 255))
+
+                            # Underlying page content changes; overlay interior stays identical
+                            # (CompositionMode_Source erases leaked page pixels) while the
+                            # uncovered content area visibly changes.
+                            page.color = QColor(0, 255, 0)
+                            page.update()
+                            _flush()
+                            img_green = _render_widget(win)
+                            px_green = _sample_logical(img_green, win_point.x(), win_point.y())
+                            self.assertEqual(px_green.getRgb(), px_red.getRgb())
+                            uncovered_green = _sample_logical(img_green, 700, 300)
+                            self.assertEqual(uncovered_green.getRgb(), (0, 255, 0, 255))
+                            self.assertEqual(ctrl.result.effective, material)
+                        finally:
+                            win.close()
+                            win.deleteLater()
+                            _flush()
+
+    def test_menu_overlay_material_survives_mode_theme_and_material_switches(self):
+        for cls in WINDOW_CLASSES:
+            with self.subTest(window=cls.__name__):
+                driver = _FakeBackdropDriver()
+                with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+                    win = cls()
+                    _make_pages(win, ["概览", "设置"])
+                    win.resize(NARROW_WIDTH, NARROW_HEIGHT)
+                    win.show()
+                    _flush()
+                    ctrl = _apply_material(win, MaterialMode.MICA)
+                    panel = win.navigationInterface.panel
+                    try:
+                        panel.expand(useAni=False)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        panel.collapse()
+                        _wait_ani(panel)
+                        _flush()
+                        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                        self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
+                        panel.expand(useAni=False)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        setTheme(Theme.DARK, save=False)
+                        _flush()
+                        dark_inner = _assert_translucent_popup(self, _render_widget(panel), panel)
+                        self.assertLess(dark_inner.red(), 100)
+                        setTheme(Theme.LIGHT, save=False)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        win.setMaterialMode(MaterialMode.ACRYLIC)
+                        _flush()
+                        self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        win.setMaterialMode(MaterialMode.SOLID)
+                        _flush()
+                        img = _render_widget(panel)
+                        inner = _sample_logical(img, 180, 200)
+                        self.assertEqual(inner.alpha(), 255)
+                        self.assertEqual(_sample_logical(img, 48, 200).getRgb(), inner.getRgb())
+
+                        win.setMaterialMode(MaterialMode.MICA)
+                        _flush()
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+
+                        win.resize(1300, 700)
+                        _flush()
+                        panel.expand(useAni=False)
+                        _flush()
+                        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                        self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
+
+                        win.resize(NARROW_WIDTH, NARROW_HEIGHT)
+                        _flush()
+                        _wait_ani(panel)
+                        panel.expand(useAni=False)
+                        _flush()
+                        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+                        _assert_translucent_popup(self, _render_widget(panel), panel)
+                    finally:
+                        win.close()
+                        win.deleteLater()
+                        _flush()
+
+    def test_hybrid_window_unified_material_policy_and_explicit_override(self):
+        from fluentkit.hybrid import FluentHybridWindow
+
+        driver = _FakeBackdropDriver()
+        with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+            designTokens.clearExplicitMaterialMode()
+            hw = FluentHybridWindow()
+            try:
+                ctrl = hw.materialController()
+                ctrl.set_environment_provider(_win11_env)
+                hw.show()
+                _flush()
+                # Legacy qconfig.windowEffect is an input to policy, not a pinned window request.
+                self.assertIsNone(ctrl.request)
+
+                designTokens.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.SOLID)
+                self.assertEqual(hw.property("fluentMaterial"), "solid")
+
+                designTokens.setMaterialMode(MaterialMode.ACRYLIC)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
+                self.assertEqual(hw.property("fluentMaterial"), "acrylic")
+                self.assertEqual(
+                    surface_spec(hw, SurfaceRole.BASE, SurfaceState.NORMAL).background.alpha(), 0
+                )
+
+                # Refresh from legacy effect signal must keep inheriting global tokens.
+                hw._onWindowEffectChanged()
+                _flush()
+                self.assertIsNone(ctrl.request)
+                self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
+
+                # Explicit per-window override keeps winning over later global changes.
+                hw.setWindowEffect(WindowEffect.MICA)
+                _flush()
+                self.assertEqual(ctrl.request, MaterialMode.MICA)
+                self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
+                designTokens.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
+                hw.setWindowEffect(WindowEffect.DISABLE)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.SOLID)
+                self.assertEqual(hw.property("fluentMaterial"), "solid")
+
+                ctrl.set_request(None)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.SOLID)
+                designTokens.setMaterialMode(MaterialMode.ACRYLIC)
+                _flush()
+                self.assertIsNone(ctrl.request)
+                self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
+            finally:
+                designTokens.clearExplicitMaterialMode()
+                resetDesignTokens()
+                hw.close()
+                hw.deleteLater()
+                _flush()
+
+    def test_drawer_window_inherits_global_material_and_solid_fallback(self):
+        from fluentkit.window.drawer_window import DrawerWindow
+        from fluentkit.window.material_controller import controller_for
+
+        driver = _FakeBackdropDriver()
+        with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+            try:
+                designTokens.setMaterialMode(MaterialMode.MICA)
+                dw = DrawerWindow()
+                dw.set_central_widget(QLabel("抽屉内容"))
+                dw.resize(720, 480)
+                ctrl = controller_for(dw)
+                ctrl.set_environment_provider(_win11_env)
+                dw.show()
+                _flush()
+
+                self.assertIsNone(ctrl.request)
+                self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
+                self.assertTrue(ctrl.result.appliedToWindow)
+                self.assertEqual(dw.property("fluentMaterial"), "mica")
+                self.assertTrue(dw.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertIn("transparent", dw.styleSheet())
+                self.assertEqual(_sample_logical(_render_widget(dw), 200, 400).alpha(), 0)
+
+                designTokens.setMaterialMode(MaterialMode.ACRYLIC)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
+                self.assertTrue(dw.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertEqual(_sample_logical(_render_widget(dw), 200, 400).alpha(), 0)
+
+                designTokens.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                self.assertEqual(ctrl.result.effective, MaterialMode.SOLID)
+                self.assertFalse(dw.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertFalse(dw.testAttribute(Qt.WA_NoSystemBackground))
+                self.assertIn("f3f3f3", dw.styleSheet().lower())
+                expected_solid = QColor(243, 243, 243, 255)
+                self.assertEqual(dw.grab().toImage().pixelColor(200, 400), expected_solid)
+                self.assertEqual(_sample_logical(_render_widget(dw), 200, 400), expected_solid)
+
+                designTokens.setMaterialMode(MaterialMode.MICA)
+                _flush()
+                self.assertTrue(dw.testAttribute(Qt.WA_TranslucentBackground))
+                ctrl.set_request(MaterialMode.SOLID)
+                _flush()
+                self.assertFalse(dw.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertFalse(dw.testAttribute(Qt.WA_NoSystemBackground))
+                self.assertEqual(dw.grab().toImage().pixelColor(200, 400), expected_solid)
+
+                # detach restores attributes owned by the controller
+                ctrl.set_request(MaterialMode.MICA)
+                _flush()
+                self.assertTrue(dw.testAttribute(Qt.WA_TranslucentBackground))
+                ctrl.detach()
+                self.assertFalse(dw.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertFalse(dw.testAttribute(Qt.WA_NoSystemBackground))
+                dw.close()
+                dw.deleteLater()
+                _flush()
+
+                # First show directly as SOLID stays opaque
+                designTokens.setMaterialMode(MaterialMode.MICA)
+                dw2 = DrawerWindow()
+                dw2.set_central_widget(QLabel("solid first"))
+                dw2.resize(720, 480)
+                c2 = controller_for(dw2)
+                c2.set_environment_provider(_win11_env)
+                c2.set_request(MaterialMode.SOLID)
+                dw2.show()
+                _flush()
+                self.assertFalse(dw2.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertFalse(dw2.testAttribute(Qt.WA_NoSystemBackground))
+                self.assertEqual(dw2.grab().toImage().pixelColor(200, 400), expected_solid)
+                dw2.close()
+                dw2.deleteLater()
+                _flush()
+
+                # Caller-owned WA_NoSystemBackground is preserved across material cycles
+                designTokens.setMaterialMode(MaterialMode.SOLID)
+                _flush()
+                dw3 = DrawerWindow()
+                dw3.setAttribute(Qt.WA_NoSystemBackground, True)
+                dw3.set_central_widget(QLabel("custom"))
+                dw3.resize(720, 480)
+                c3 = controller_for(dw3)
+                c3.set_environment_provider(_win11_env)
+                dw3.show()
+                _flush()
+                c3.set_request(MaterialMode.MICA)
+                _flush()
+                c3.set_request(MaterialMode.SOLID)
+                _flush()
+                self.assertFalse(dw3.testAttribute(Qt.WA_TranslucentBackground))
+                self.assertTrue(dw3.testAttribute(Qt.WA_NoSystemBackground))
+                dw3.close()
+                dw3.deleteLater()
+                _flush()
+
+                # Embedded DrawerWindow is not turned into an independent material host
+                host = QWidget()
+                host.resize(600, 400)
+                host.show()
+                _flush()
+                embedded = DrawerWindow(host)
+                embedded.resize(300, 200)
+                embedded.show()
+                _flush()
+                self.assertIsNone(embedded._materialController)
+                self.assertFalse(embedded.testAttribute(Qt.WA_TranslucentBackground))
+                host.close()
+                host.deleteLater()
+                _flush()
+            finally:
+                designTokens.clearExplicitMaterialMode()
+                resetDesignTokens()
+
+    def test_drawer_window_preserves_caller_custom_qss_across_material_switches(self):
+        from fluentkit.window.drawer_window import DrawerWindow
+        from fluentkit.window.material_controller import controller_for
+
+        driver = _FakeBackdropDriver()
+        custom_before = "DrawerWindow { background-color: #123456; color: #ffffff; }"
+        custom_after = "DrawerWindow { background-color: #654321; color: #eeeeee; }"
+        with override_backdrop_applier(driver.apply, forgetter=driver.forget):
+            try:
+                designTokens.clearExplicitMaterialMode()
+
+                # Custom QSS set before show survives MICA -> SOLID.
+                dw = DrawerWindow()
+                dw.set_central_widget(QLabel("custom before"))
+                dw.resize(600, 400)
+                dw.setStyleSheet(custom_before)
+                ctrl = controller_for(dw)
+                ctrl.set_environment_provider(_win11_env)
+                dw.show()
+                _flush()
+                ctrl.set_request(MaterialMode.MICA)
+                _flush()
+                self.assertEqual(dw.styleSheet(), custom_before)
+                self.assertEqual(
+                    dw.grab().toImage().pixelColor(200, 300),
+                    QColor(0x12, 0x34, 0x56, 255),
+                )
+                ctrl.set_request(MaterialMode.SOLID)
+                _flush()
+                self.assertEqual(dw.styleSheet(), custom_before)
+                self.assertEqual(
+                    dw.grab().toImage().pixelColor(200, 300),
+                    QColor(0x12, 0x34, 0x56, 255),
+                )
+                self.assertFalse(dw.testAttribute(Qt.WA_TranslucentBackground))
+                dw.close()
+                dw.deleteLater()
+                _flush()
+
+                # Custom QSS set after show survives MICA -> SOLID.
+                dw2 = DrawerWindow()
+                dw2.set_central_widget(QLabel("custom after"))
+                dw2.resize(600, 400)
+                c2 = controller_for(dw2)
+                c2.set_environment_provider(_win11_env)
+                dw2.show()
+                _flush()
+                dw2.setStyleSheet(custom_after)
+                _flush()
+                c2.set_request(MaterialMode.MICA)
+                _flush()
+                self.assertEqual(dw2.styleSheet(), custom_after)
+                self.assertEqual(
+                    dw2.grab().toImage().pixelColor(200, 300),
+                    QColor(0x65, 0x43, 0x21, 255),
+                )
+                c2.set_request(MaterialMode.SOLID)
+                _flush()
+                self.assertEqual(dw2.styleSheet(), custom_after)
+                self.assertEqual(
+                    dw2.grab().toImage().pixelColor(200, 300),
+                    QColor(0x65, 0x43, 0x21, 255),
+                )
+                dw2.close()
+                dw2.deleteLater()
+                _flush()
+            finally:
+                designTokens.clearExplicitMaterialMode()
+                resetDesignTokens()
+
+    @unittest.skipUnless(
+        sys.platform == "win32" and sys.getwindowsversion().build >= 22621,
+        "Requires Windows 11 Build >= 22621 for real DWM backdrop readback",
+    )
+    def test_real_windows_qpa_drawer_window_material_and_solid_fallback(self):
+        script = r"""
+import ctypes
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QLabel
+
+app = QApplication([])
+assert app.platformName().lower() == "windows", app.platformName()
+
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import MaterialMode, designTokens, resetDesignTokens
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.window.drawer_window import DrawerWindow
+from fluentkit.window.material_controller import controller_for
+
+resetDesignTokens()
+setTheme(Theme.LIGHT, save=False)
+
+
+def read_dwm38(w):
+    v = ctypes.c_int(-1)
+    hr = ctypes.windll.dwmapi.DwmGetWindowAttribute(ctypes.c_void_p(int(w.winId())), 38, ctypes.byref(v), 4)
+    return (int(hr), int(v.value))
+
+
+designTokens.setMaterialMode(MaterialMode.MICA)
+w = DrawerWindow()
+w.setAttribute(Qt.WA_DontShowOnScreen, True)
+w.set_central_widget(QLabel("drawer"))
+w.resize(720, 480)
+ctrl = controller_for(w)
+w.show()
+app.processEvents()
+
+if ctrl.result.fallbackReason in (
+    "system_high_contrast",
+    "transparency_disabled",
+    "power_saver_active",
+):
+    print("REAL_WIN_DRAWER_CONSTRAINED")
+    w.close()
+    raise SystemExit(0)
+
+assert ctrl.result.effective == MaterialMode.MICA, ctrl.result
+assert ctrl.result.appliedToWindow and ctrl.result.apiAccepted, ctrl.result
+assert read_dwm38(w) == (0, 2), read_dwm38(w)
+assert w.testAttribute(Qt.WA_TranslucentBackground)
+
+ctrl.set_request(MaterialMode.SOLID)
+app.processEvents()
+assert ctrl.result.effective == MaterialMode.SOLID, ctrl.result
+assert not w.testAttribute(Qt.WA_TranslucentBackground)
+assert not w.testAttribute(Qt.WA_NoSystemBackground)
+assert w.grab().toImage().pixelColor(200, 400).getRgb() == (243, 243, 243, 255), w.grab().toImage().pixelColor(200, 400).getRgb()
+
+ctrl.set_request(MaterialMode.ACRYLIC)
+app.processEvents()
+assert ctrl.result.effective == MaterialMode.ACRYLIC, ctrl.result
+assert w.testAttribute(Qt.WA_TranslucentBackground)
+ctrl.set_request(MaterialMode.SOLID)
+app.processEvents()
+assert ctrl.result.effective == MaterialMode.SOLID, ctrl.result
+assert not w.testAttribute(Qt.WA_TranslucentBackground)
+assert not w.testAttribute(Qt.WA_NoSystemBackground)
+assert w.grab().toImage().pixelColor(200, 400).getRgb() == (243, 243, 243, 255), w.grab().toImage().pixelColor(200, 400).getRgb()
+
+w.close()
+app.processEvents()
+print("REAL_WIN_DRAWER_SOLID_OK")
+"""
+        env = os.environ.copy()
+        env["QT_QPA_PLATFORM"] = "windows"
+        existing_py_path = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            f"{REPO_ROOT}{os.pathsep}{existing_py_path}" if existing_py_path else str(REPO_ROOT)
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", script],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+        self.assertIn(
+            "REAL_WIN_DRAWER_SOLID_OK",
+            proc.stdout,
+            proc.stdout + proc.stderr,
+        )
 
     @unittest.skipUnless(
         sys.platform == "win32" and sys.getwindowsversion().build >= 22621,
@@ -395,7 +951,7 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
     def test_real_windows_mica_and_acrylic_narrow_expand_material(self):
         script = r"""
 import ctypes
-from PySide6.QtCore import QPoint, Qt
+from PySide6.QtCore import QPoint, Qt, qVersion
 from PySide6.QtGui import QColor, QImage, QPainter, QRegion
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
@@ -423,6 +979,28 @@ def read_dwm38(w):
     v = ctypes.c_int(-1)
     hr = fn_get(ctypes.c_void_p(int(w.winId())), 38, ctypes.byref(v), 4)
     return (int(hr), int(v.value))
+
+
+user32 = ctypes.windll.user32
+use_no_titlebar_hint = hasattr(Qt, "NoTitleBarBackgroundHint") and tuple(
+    int(x) for x in qVersion().split(".")[:2]
+) >= (6, 10)
+
+
+def assert_effective_hwnd(w, name):
+    hwnd = int(w.winId())
+    assert hwnd != 0 and bool(user32.IsWindow(ctypes.c_void_p(hwnd))), (name, hwnd)
+    style = user32.GetWindowLongW(ctypes.c_void_p(hwnd), -16) & 0xFFFFFFFF
+    assert style != 0, (name, hex(style))
+    assert (style & 0x40000000) == 0, (name, hex(style))
+    assert (style & 0x00080000) == 0, (name, hex(style))
+    flags = w.windowFlags()
+    assert bool(flags & Qt.Window), (name, flags)
+    if use_no_titlebar_hint:
+        assert not bool(flags & Qt.FramelessWindowHint), (name, flags)
+        assert bool(flags & Qt.NoTitleBarBackgroundHint), (name, flags)
+    else:
+        assert bool(flags & Qt.FramelessWindowHint), (name, flags)
 
 
 def render_widget(widget):
@@ -482,6 +1060,7 @@ for cls in (FilledFluentWindow, FluentWindow):
         assert read_dwm38(w) == (0, expected_rb), read_dwm38(w)
         assert w.property("fluentMaterial") == material.value, w.property("fluentMaterial")
         assert w.testAttribute(Qt.WA_TranslucentBackground)
+        assert_effective_hwnd(w, f"{cls.__name__}:{material.value}:before_expand")
 
         panel = w.navigationInterface.panel
         panel.expand(useAni=False)
@@ -494,6 +1073,7 @@ for cls in (FilledFluentWindow, FluentWindow):
         assert w.property("fluentMaterial") == material.value
         assert w.testAttribute(Qt.WA_TranslucentBackground)
         assert not panel._canDrawAcrylic(), "top-level material must not nest panel acrylic"
+        assert_effective_hwnd(w, f"{cls.__name__}:{material.value}:menu")
 
         img = render_widget(panel)
         seam = sample_logical(img, 48, 200)
@@ -502,10 +1082,14 @@ for cls in (FilledFluentWindow, FluentWindow):
         right_edge = sample_logical(img, panel.width() - 1, 20)
         spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
         expected = QColor(spec.background)
-        expected.setAlpha(255)
-        assert seam.alpha() == 255 and inner.alpha() == 255, (seam.getRgb(), inner.getRgb())
-        assert inner.getRgb() == expected.getRgb(), (inner.getRgb(), expected.getRgb())
+        assert 0 < expected.alpha() < 255, expected.getRgb()
+        assert seam.alpha() == expected.alpha() and inner.alpha() == expected.alpha(), (
+            seam.getRgb(), inner.getRgb(), expected.getRgb(),
+        )
         assert seam.getRgb() == inner.getRgb(), (seam.getRgb(), inner.getRgb())
+        assert all(abs(a - b) <= 1 for a, b in zip(inner.getRgb()[:3], expected.getRgb()[:3])), (
+            inner.getRgb(), expected.getRgb(),
+        )
         assert top_border.alpha() > 0 and right_edge.alpha() > 0, (top_border.getRgb(), right_edge.getRgb())
         corner_phys = img.pixelColor(img.width() - 1, 0)
         corner_cutout = sample_logical(img, panel.width() - 1, 1)
@@ -517,6 +1101,7 @@ for cls in (FilledFluentWindow, FluentWindow):
         app.processEvents()
         assert read_dwm38(w) == (0, expected_rb), read_dwm38(w)
         assert ctrl.result.effective == material, ctrl.result
+        assert_effective_hwnd(w, f"{cls.__name__}:{material.value}:resized")
         verified.append(f"{cls.__name__}:{material.value}:rb={expected_rb}")
 
         w.close()
