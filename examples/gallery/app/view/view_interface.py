@@ -24,14 +24,14 @@ class ViewInterface(GalleryInterface):
         self.addExampleCard(
             title=self.tr('A simple ListView'),
             widget=ListFrame(self),
-            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/view/list_view/demo.py'
+            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/view/list_view/demo.py'
         )
 
         # table view
         self.addExampleCard(
             title=self.tr('A simple TableView'),
             widget=TableFrame(self),
-            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/view/table_view/demo.py'
+            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/view/table_view/demo.py'
         )
 
         # tree view
@@ -39,14 +39,14 @@ class ViewInterface(GalleryInterface):
         self.addExampleCard(
             title=self.tr('A simple TreeView'),
             widget=frame,
-            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/view/tree_view/demo.py'
+            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/view/tree_view/demo.py'
         )
 
         frame = TreeFrame(self, True)
         self.addExampleCard(
             title=self.tr('A TreeView with Multi-selection enabled'),
             widget=frame,
-            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/view/tree_view/demo.py'
+            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/view/tree_view/demo.py'
         )
 
         # flip view
@@ -60,7 +60,7 @@ class ViewInterface(GalleryInterface):
         self.addExampleCard(
             title=self.tr('Flip view'),
             widget=w,
-            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/view/flip_view/demo.py'
+            sourcePath='https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/view/flip_view/demo.py'
         )
 
 

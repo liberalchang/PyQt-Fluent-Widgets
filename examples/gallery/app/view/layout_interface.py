@@ -21,14 +21,14 @@ class LayoutInterface(GalleryInterface):
         self.addExampleCard(
             self.tr('Flow layout without animation'),
             self.createWidget(),
-            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/layout/flow_layout/demo.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/layout/flow_layout/demo.py',
             stretch=1
         )
 
         self.addExampleCard(
             self.tr('Flow layout with animation'),
             self.createWidget(True),
-            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/layout/flow_layout/demo.py',
+            'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/layout/flow_layout/demo.py',
             stretch=1
         )
 

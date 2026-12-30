@@ -34,7 +34,7 @@ from ._official_target_base import (
 )
 
 
-_SRC_BASE = "https://github.com/liberalchang/PySide6-Fluent-Kit/blob/main/examples/"
+_SRC_BASE = "https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/examples/"
 
 
 def _host(item: Dict[str, object], content: QWidget, parent: Optional[QWidget], source_rel: str, stretch: int = 0, callbacks=None) -> QWidget:

@@ -111,7 +111,7 @@ class Config(QConfig):
 YEAR = 2023
 AUTHOR = "zhiyiYo"
 VERSION = __version__
-HELP_URL = "https://pyqt-fluent-widgets.readthedocs.io"
+HELP_URL = "https://liberalchang.github.io/PySide6-Fluent-Kit/"
 FEEDBACK_URL = "https://github.com/liberalchang/PySide6-Fluent-Kit/issues"
 RELEASE_URL = "https://github.com/liberalchang/PySide6-Fluent-Kit/releases/latest"
 

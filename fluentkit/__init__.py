@@ -6,7 +6,7 @@ A modern Fluent Design widgets library based on PySide6.
 Documentation is available in the docstrings and
 online at https://liberalchang.github.io/PySide6-Fluent-Kit/.
 
-Examples are available at https://github.com/liberalchang/PySide6-Fluent-Kit/tree/main/examples.
+Examples are available at https://github.com/liberalchang/PySide6-Fluent-Kit/tree/PySide6/examples.
 
 :license: GPLv3 for non-commercial project, see README for more details.
 Originally derived from zhiyiYo/PyQt-Fluent-Widgets (GPLv3).

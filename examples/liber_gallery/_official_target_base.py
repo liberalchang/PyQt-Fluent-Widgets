@@ -161,7 +161,7 @@ def _create_gallery_control_host(
     host.addExampleCard(
         title,
         content,
-        source_path or "https://github.com/liberalchang/PySide6-Fluent-Kit/tree/main/examples",
+        source_path or "https://github.com/liberalchang/PySide6-Fluent-Kit/tree/PySide6/examples",
         stretch=stretch,
     )
     host.primaryControl = content  # type: ignore[attr-defined]
