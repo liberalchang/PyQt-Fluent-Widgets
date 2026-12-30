@@ -60,6 +60,10 @@ def _data_view(cls):
 
 
 def _popup(cls, host):
+    if cls in (q.FilledFluentWindow, q.FilledSplitFluentWindow):
+        from ._adaptive_nav_window_demo import create_adaptive_nav_window_demo
+
+        return create_adaptive_nav_window_demo(cls, f"{cls.__name__} · 自适应导航示例")
     if issubclass(cls, q.ProgressInfoBar):
         window = cls(q.InfoBarIcon.INFORMATION, "文件校验", parent=host, duration=3500)
         window.setValue(64)

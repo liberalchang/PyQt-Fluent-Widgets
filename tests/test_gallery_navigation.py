@@ -626,5 +626,308 @@ class TestTempOverlayIntegration(unittest.TestCase):
             self.assertIn("nonexistent_dep_xyz", bad.stderr)
 
 
+class TestAdaptiveNavWindows(unittest.TestCase):
+    """Consolidated regressions for the 4 adaptive-navigation sidebar windows."""
+
+    @classmethod
+    def setUpClass(cls):
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        from fluentkit import (
+            FilledFluentWindow,
+            FilledMSFluentWindow,
+            FilledSplitFluentWindow,
+            FluentMainWindow,
+            FluentWindow,
+            GuideWindow,
+            MSFluentWindow,
+            SplitFluentWindow,
+            TopNavigationFluentWindow,
+        )
+
+        cls.app = QApplication.instance() or QApplication(sys.argv[:1])
+        cls.adaptive_entries = (
+            ("official-windows/fluent-window", FluentWindow, "启动 FluentWindow", "win"),
+            ("official-windows/split-fluent-window", SplitFluentWindow, "启动 SplitFluentWindow", "win"),
+            ("drawer-window/filled-fluent-window", FilledFluentWindow, "打开预览", "widget"),
+            ("drawer-window/filled-split-fluent-window", FilledSplitFluentWindow, "打开预览", "widget"),
+        )
+        cls.unaffected_entries = (
+            ("official-windows/ms-fluent-window", MSFluentWindow, "启动 MSFluentWindow"),
+            ("drawer-window/filled-msfluent-window", FilledMSFluentWindow, "打开预览"),
+            ("drawer-window/guide-window", GuideWindow, "打开预览"),
+            ("drawer-window/fluent-main-window", FluentMainWindow, "打开预览"),
+            ("top-navigation-window", TopNavigationFluentWindow, "启动独立 TopNavigationFluentWindow 示例"),
+        )
+        cls.adaptive_params = (
+            "autoResizeNavigation",
+            "autoExpandWidth",
+            "autoDetectContentMinimumWidth",
+        )
+
+    @staticmethod
+    def _flush():
+        from PySide6.QtCore import QCoreApplication, QEvent
+
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        if TestAdaptiveNavWindows.app is not None:
+            TestAdaptiveNavWindows.app.processEvents()
+
+    @classmethod
+    def _wait_until(cls, predicate, timeout_ms: int = 800, step_ms: int = 20):
+        from PySide6.QtTest import QTest
+
+        elapsed = 0
+        while not predicate() and elapsed < timeout_ms:
+            QTest.qWait(step_ms)
+            cls._flush()
+            elapsed += step_ms
+        cls._flush()
+        return bool(predicate())
+
+    @staticmethod
+    def _find_button(container, text: str):
+        from PySide6.QtWidgets import QAbstractButton
+
+        return next((b for b in container.findChildren(QAbstractButton) if b.text() == text), None)
+
+    def _launch_one(self, trigger_btn, cls):
+        before = set(self.app.topLevelWidgets())
+        trigger_btn.click()
+        self._flush()
+        opened = [w for w in set(self.app.topLevelWidgets()) - before if isinstance(w, cls)]
+        self.assertEqual(len(opened), 1)
+        return opened[0]
+
+    def _assert_adaptive_interactions(self, win, cls, check_multi_open_btn=None):
+        from PySide6.QtCore import Qt
+        from shiboken6 import isValid
+        from fluentkit import LineEdit, NavigationDisplayMode, PushButton, Slider, SwitchButton
+
+        self.assertIsInstance(win, cls)
+        self.assertTrue(win.testAttribute(Qt.WA_DeleteOnClose))
+        nav = win.navigationInterface
+        self.assertTrue(nav.isAutoExpandWidthEnabled())
+        self.assertTrue(nav.isAutoResizeEnabled())
+        self.assertTrue(nav.isAutoDetectContentMinimumWidthEnabled())
+
+        sw_expand = win.findChild(SwitchButton, "autoExpandSwitch")
+        sw_resize = win.findChild(SwitchButton, "autoResizeSwitch")
+        sw_detect = win.findChild(SwitchButton, "autoDetectSwitch")
+        short_btn = win.findChild(PushButton, "shortNavTextBtn")
+        long_btn = win.findChild(PushButton, "longNavTextBtn")
+        cmin_slider = win.findChild(Slider, "contentMinWidthSlider")
+        self.assertIsNotNone(win.findChild(LineEdit, "navTextEdit"))
+        for sw in (sw_expand, sw_resize, sw_detect):
+            self.assertIsNotNone(sw)
+            self.assertTrue(sw.isChecked())
+
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.EXPAND))
+
+        # Two switchable pages
+        self.assertGreaterEqual(win.stackedWidget.count(), 2)
+        overview, detail = win.stackedWidget.widget(0), win.stackedWidget.widget(1)
+        win.switchTo(detail)
+        self._flush()
+        self.assertIs(win.stackedWidget.currentWidget(), detail)
+        win.findChild(PushButton, "backToOverviewBtn").click()
+        self.assertTrue(self._wait_until(lambda: win.stackedWidget.currentWidget() is overview))
+
+        # Nav text change + autoExpand switch
+        short_btn.click()
+        self._flush()
+        short_w = nav.effectiveExpandWidth()
+        long_btn.click()
+        self.assertTrue(self._wait_until(lambda: nav.effectiveExpandWidth() > short_w))
+        long_w = nav.effectiveExpandWidth()
+
+        sw_expand.setChecked(False)
+        self._flush()
+        self.assertFalse(nav.isAutoExpandWidthEnabled())
+        short_btn.click()
+        self._flush()
+        self.assertEqual(nav.effectiveExpandWidth(), long_w)
+        sw_expand.setChecked(True)
+        self.assertTrue(self._wait_until(lambda: nav.effectiveExpandWidth() == short_w))
+
+        # Content-aware minimum width + autoDetect switch
+        base_range = nav.getAutoResizeRange()
+        cmin_slider.setValue(760)
+        self.assertTrue(self._wait_until(lambda: nav.getAutoResizeRange()[0] > base_range[0]))
+        raised_range = nav.getAutoResizeRange()
+        self.assertGreater(raised_range[1], base_range[1])
+        from PySide6.QtWidgets import QLabel
+        feedback = win.findChild(QLabel, "adaptiveNavRangeValue")
+        self.assertTrue(self._wait_until(lambda: all(str(v) in feedback.text() for v in raised_range)))
+
+        sw_detect.setChecked(False)
+        self.assertTrue(self._wait_until(lambda: nav.getAutoResizeRange() == base_range))
+        sw_detect.setChecked(True)
+        self.assertTrue(self._wait_until(lambda: nav.getAutoResizeRange() == raised_range))
+
+        # Narrow COMPACT -> extreme 300px zero horizontal overflow -> MENU overlay -> wide EXPAND
+        cmin_slider.setValue(300)
+        self.assertTrue(self._wait_until(lambda: overview.minimumWidth() == 300 and win.minimumWidth() <= 560))
+        win.resize(560, 620)
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.COMPACT))
+
+        win.resize(348, 620)
+        self.assertTrue(self._wait_until(lambda: win.width() <= 360))
+        self.assertEqual(overview.horizontalScrollBar().maximum(), 0)
+        sw_right = sw_expand.mapTo(overview.viewport(), sw_expand.rect().topRight()).x()
+        self.assertLessEqual(sw_right, overview.viewport().width())
+
+        win.resize(560, 620)
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.COMPACT))
+        nav.toggle()
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.MENU))
+
+        win.resize(960, 620)
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.EXPAND))
+
+        # With autoResize OFF: single-threshold collapse still happens on narrow,
+        # widening back does NOT auto-expand, and re-enabling autoResize expands again.
+        sw_resize.setChecked(False)
+        self._flush()
+        self.assertFalse(nav.isAutoResizeEnabled())
+        win.resize(560, 620)
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.COMPACT))
+        win.resize(960, 620)
+        self._flush()
+        self.assertEqual(nav.panel.displayMode, NavigationDisplayMode.COMPACT)
+        sw_resize.setChecked(True)
+        self.assertTrue(self._wait_until(lambda: nav.panel.displayMode == NavigationDisplayMode.EXPAND))
+
+        # Optional multi-open routeKey uniqueness check
+        if check_multi_open_btn is not None:
+            win2 = self._launch_one(check_multi_open_btn, cls)
+            self.assertNotEqual(overview.objectName(), win2.stackedWidget.widget(0).objectName())
+            self.assertNotEqual(detail.objectName(), win2.stackedWidget.widget(1).objectName())
+            win2.close()
+            self.assertTrue(self._wait_until(lambda: not isValid(win2)))
+
+    def test_four_sidebar_windows_entrypoints_lifecycle_and_unaffected(self):
+        from PySide6.QtCore import Qt
+        from shiboken6 import isValid
+        from examples.liber_gallery.gallery_window import LiberGalleryWindow
+        from examples.liber_gallery.previews import create_preview_widget
+        from fluentkit import FluentWindow, MSFluentWindow, SplitFluentWindow
+
+        # Library constructor defaults remain False
+        for _iid, cls, _btn, _var in self.adaptive_entries:
+            raw = cls()
+            try:
+                self.assertFalse(raw.navigationInterface.isAutoExpandWidthEnabled())
+                self.assertFalse(raw.navigationInterface.isAutoResizeEnabled())
+                self.assertFalse(raw.navigationInterface.isAutoDetectContentMinimumWidthEnabled())
+            finally:
+                raw.close()
+                raw.deleteLater()
+        self._flush()
+
+        gallery = LiberGalleryWindow(cacheMode="none")
+        try:
+            for item_id, cls, btn_text, _var in self.adaptive_entries:
+                with self.subTest(entrypoint=item_id):
+                    self.assertTrue(gallery.selectItem(item_id))
+                    self._flush()
+                    btn = self._find_button(gallery.currentPreview(), btn_text)
+                    self.assertIsNotNone(btn)
+
+                    win = self._launch_one(btn, cls)
+                    multi_btn = btn if item_id.startswith("official-windows/") else None
+                    self._assert_adaptive_interactions(win, cls, check_multi_open_btn=multi_btn)
+
+                    # Close (X) destroys via WA_DeleteOnClose, then reopen cleanly
+                    win.close()
+                    self.assertTrue(self._wait_until(lambda: not isValid(win)))
+                    win_reopen = self._launch_one(btn, cls)
+
+                    # Switching away under cacheMode='none' disposes preview and cleans up window
+                    self.assertTrue(gallery.selectItem("number-box"))
+                    self.assertTrue(self._wait_until(lambda: not (isValid(win_reopen) and win_reopen.isVisible())))
+
+            # Non-applicable window classes launch cleanly and stay unaffected
+            for item_id, cls, btn_text in self.unaffected_entries:
+                with self.subTest(unaffected=item_id):
+                    meta = nav.BY_ID[item_id]
+                    for param in self.adaptive_params:
+                        self.assertNotIn(param, meta["signature"])
+                        self.assertNotIn(param, meta["code"])
+                    self.assertTrue(gallery.selectItem(item_id))
+                    self._flush()
+                    btn = self._find_button(gallery.currentPreview(), btn_text)
+                    self.assertIsNotNone(btn)
+                    w = self._launch_one(btn, cls)
+                    self.assertFalse(hasattr(getattr(w, "navigationInterface", None), "isAutoExpandWidthEnabled"))
+                    self.assertTrue(gallery.selectItem("number-box"))
+                    self._flush()
+        finally:
+            gallery.cleanup()
+            gallery.close()
+            gallery.deleteLater()
+            self._flush()
+
+        # Aggregate official_windows preview factory (extra_previews.py)
+        agg = create_preview_widget("official_windows")
+        try:
+            for cls, btn_text in ((FluentWindow, "启动 FluentWindow"), (SplitFluentWindow, "启动 SplitFluentWindow")):
+                btn = self._find_button(agg, btn_text)
+                self.assertIsNotNone(btn)
+                w = self._launch_one(btn, cls)
+                self.assertTrue(w.testAttribute(Qt.WA_DeleteOnClose))
+                self.assertTrue(w.navigationInterface.isAutoExpandWidthEnabled())
+                self.assertTrue(w.navigationInterface.isAutoResizeEnabled())
+                self.assertTrue(w.navigationInterface.isAutoDetectContentMinimumWidthEnabled())
+                w.close()
+                self.assertTrue(self._wait_until(lambda: not isValid(w)))
+            ms_btn = self._find_button(agg, "启动 MSFluentWindow")
+            self.assertIsNotNone(ms_btn)
+            ms_w = self._launch_one(ms_btn, MSFluentWindow)
+            self.assertFalse(hasattr(ms_w.navigationInterface, "isAutoExpandWidthEnabled"))
+        finally:
+            agg.cleanup()
+            agg.close()
+            agg.deleteLater()
+            self._flush()
+
+    def test_metadata_signatures_and_snippets_match_real_api(self):
+        import inspect
+        from shiboken6 import isValid
+
+        for item_id, cls, _btn_text, expected_var in self.adaptive_entries:
+            with self.subTest(metadata=item_id):
+                item = nav.BY_ID[item_id]
+                sig = inspect.signature(cls.__init__)
+                for param in self.adaptive_params:
+                    self.assertIs(sig.parameters[param].default, False)
+                    self.assertIn(f"{param}=False", item["signature"])
+                    self.assertIn(f"{param}=True", item["code"])
+                self.assertIn("setMinimumWidth(560)", item["code"])
+                env = {}
+                exec(compile(item["code"], item_id, "exec"), env)
+                self.assertIn(expected_var, env)
+                win = env[expected_var]
+                try:
+                    self.assertIsInstance(win, cls)
+                    self.assertTrue(win.navigationInterface.isAutoExpandWidthEnabled())
+                    self.assertTrue(win.navigationInterface.isAutoResizeEnabled())
+                    self.assertTrue(win.navigationInterface.isAutoDetectContentMinimumWidthEnabled())
+                    self.assertGreaterEqual(win.stackedWidget.count(), 2)
+                finally:
+                    if isValid(win):
+                        win.close()
+                        win.deleteLater()
+                self._flush()
+
+        # Catalog family entry official-windows keeps original id/factory & synced signature/code
+        cat_entry = next(e for e in OFFICIAL_DEMOS if e["id"] == "official-windows")
+        self.assertEqual(cat_entry["previewFactory"], "official_windows")
+        for param in self.adaptive_params:
+            self.assertIn(f"{param}=False", str(cat_entry["signature"]))
+            self.assertIn(f"{param}=True", str(cat_entry["code"]))
+        self.assertIn("setMinimumWidth(560)", str(cat_entry["code"]))
+
+
 if __name__ == "__main__":
     unittest.main()

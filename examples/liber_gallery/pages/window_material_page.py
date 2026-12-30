@@ -168,7 +168,12 @@ class StandaloneFluentMaterialWindow(FluentWindow):
         surface_resolver: Optional[Callable[..., QColor]] = None,
         effects_checker: Optional[Callable[[Optional[QWidget]], bool]] = None,
     ):
-        super().__init__(parent)
+        super().__init__(
+            parent,
+            autoExpandWidth=True,
+            autoResizeNavigation=True,
+            autoDetectContentMinimumWidth=True,
+        )
         self.setObjectName("StandaloneFluentMaterialWindow")
         self.setWindowTitle("窗口与材质对照 · 独立 FluentWindow")
         self.resize(980, 680)
