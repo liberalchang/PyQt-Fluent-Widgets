@@ -139,6 +139,24 @@ def ensure_official_translators(app: Optional[QApplication] = None) -> bool:
     return True
 
 
+def liber_gallery_icon() -> QIcon:
+    """Return the Liber Gallery app/window icon without eagerly loading QRC resources."""
+    assets_dir = Path(__file__).resolve().parent / "assets"
+    # Prefer multi-size ICO on Windows for crisp titlebar, taskbar, and Alt+Tab rendering.
+    candidates = (
+        ("gallery_icon.ico", "gallery_icon.png")
+        if sys.platform == "win32"
+        else ("gallery_icon.png", "gallery_icon.ico")
+    )
+    for name in candidates:
+        path = assets_dir / name
+        if path.is_file():
+            icon = QIcon(str(path))
+            if not icon.isNull():
+                return icon
+    return official_logo_icon()
+
+
 def official_logo_icon() -> QIcon:
     """Return the official Gallery logo icon without eagerly importing full resources."""
     if _RESOURCE_LOADED:

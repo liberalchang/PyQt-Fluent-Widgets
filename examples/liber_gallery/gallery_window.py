@@ -59,7 +59,7 @@ from ._sidebar_widgets import KIND_LABELS, ORIGIN_LABELS
 from .gallery_navigation import BY_ID, ITEMS, TYPES
 from .gallery_selection import select_state
 from .gallery_sidebar import GallerySidebar
-from .official_loader import official_logo_icon
+from .official_loader import liber_gallery_icon
 from .previews import create_preview_widget
 
 
@@ -309,7 +309,7 @@ class LiberGalleryWindow(QWidget):
         super().__init__(parent)
         self.setObjectName("LiberGalleryWindow")
         self.setWindowTitle("PySide6-Fluent-Kit · Liber Gallery")
-        logo_icon = official_logo_icon()
+        logo_icon = liber_gallery_icon()
         if not logo_icon.isNull():
             self.setWindowIcon(logo_icon)
         self.setAttribute(Qt.WA_StyledBackground, True)
