@@ -67,6 +67,7 @@ MILESTONE_PATTERN = re.compile(r"^test_m(\d+)_.+\.py$")
 STANDALONE_SUITES: Tuple[str, ...] = (
     "test_cleanup_regressions.py",
     "test_fix_verification.py",
+    "test_window_titlebar_nav_regressions.py",
 )
 
 # Explicitly documented legacy manual/GUI scripts excluded from automated CI discovery.
