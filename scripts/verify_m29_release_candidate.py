@@ -178,10 +178,11 @@ def inspect_wheel_artifact(
     metadata_found = False
 
     with zipfile.ZipFile(path, "r") as zf:
-        names = [entry.replace("\\", "/") for entry in zf.namelist()]
+        raw_names = list(zf.namelist())
+        names = [entry.replace("\\", "/") for entry in raw_names]
         name_set = set(names)
         for entry in names:
-            if entry.endswith(".dist-info/METADATA"):
+            if entry.count("/") == 1 and entry.endswith(".dist-info/METADATA"):
                 metadata_found = True
                 raw_meta = zf.read(entry).decode("utf-8", errors="replace")
                 meta_headers = _parse_metadata_headers(raw_meta)
@@ -189,6 +190,53 @@ def inspect_wheel_artifact(
 
     if not metadata_found:
         errors.append("missing .dist-info/METADATA entry")
+
+    norm_expected_dist = re.sub(r"[-_.]+", "_", PACKAGE_NAME).lower()
+    expected_dist_info = f"{norm_expected_dist}-{expected_version}.dist-info"
+    bad_paths: List[str] = []
+    top_level: set[str] = set()
+    dist_info_dirs: set[str] = set()
+    for raw in raw_names:
+        if "\\" in raw:
+            bad_paths.append(raw)
+        norm = raw.replace("\\", "/")
+        if not norm or norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+            bad_paths.append(raw)
+            continue
+        parts = norm.split("/")
+        if ".." in parts:
+            bad_paths.append(raw)
+            continue
+        top = parts[0]
+        top_level.add(top)
+        if top.endswith(".dist-info"):
+            dist_info_dirs.add(top)
+
+    matching_dist_info: set[str] = set()
+    for d in dist_info_dirs:
+        stem = d[:-len(".dist-info")]
+        parts = stem.split("-", 1)
+        if len(parts) == 2:
+            norm_dir_dist = re.sub(r"[-_.]+", "_", parts[0]).lower()
+            if norm_dir_dist == norm_expected_dist and parts[1] == expected_version:
+                matching_dist_info.add(d)
+
+    unexpected_top = sorted(top_level - {"fluentkit"} - matching_dist_info)
+    if bad_paths:
+        errors.append(f"unsafe wheel member paths: {sorted(set(bad_paths))}")
+    if unexpected_top:
+        errors.append(f"unexpected top-level wheel entries: {unexpected_top}")
+    if len(dist_info_dirs) != 1 or len(matching_dist_info) != 1:
+        errors.append(
+            f"wheel dist-info mismatch: expected {expected_dist_info!r}, got {sorted(dist_info_dirs)}"
+        )
+    actual_name = meta_headers["name"]
+    norm_actual_name = re.sub(r"[-_.]+", "_", actual_name).lower() if actual_name else None
+    name_matches = norm_actual_name == norm_expected_dist
+    if not name_matches:
+        errors.append(
+            f"wheel Name mismatch: expected {PACKAGE_NAME!r}, got {actual_name!r}"
+        )
 
     actual_version = meta_headers["version"]
     version_matches = actual_version == expected_version
@@ -226,16 +274,30 @@ def inspect_wheel_artifact(
     if not has_hybrid_qrc:
         errors.append("missing fluentkit/hybrid/resource_qml.py")
 
+    allowlist_ok = (
+        not bad_paths
+        and not unexpected_top
+        and len(dist_info_dirs) == 1
+        and len(matching_dist_info) == 1
+        and name_matches
+    )
     return {
         "filename": path.name,
         "sizeBytes": path.stat().st_size,
         "sha256": compute_sha256(path),
-        "metadataName": meta_headers["name"],
+        "metadataName": actual_name,
+        "nameMatches": name_matches,
         "version": actual_version,
         "expectedVersion": expected_version,
         "versionMatches": version_matches,
         "requiresPython": meta_headers["requiresPython"],
         "requiresDist": meta_headers["requiresDist"],
+        "topLevelEntries": sorted(top_level),
+        "unexpectedTopLevel": unexpected_top,
+        "distInfoDirs": sorted(dist_info_dirs),
+        "expectedDistInfo": expected_dist_info,
+        "badMemberPaths": sorted(set(bad_paths)),
+        "allowlistOk": allowlist_ok,
         "pythonFileCount": len(py_files),
         "totalFileCount": len(names),
         "hasPyTyped": has_py_typed,

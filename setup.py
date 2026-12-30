@@ -2,10 +2,20 @@ import ast
 from pathlib import Path
 import posixpath
 import re
+import tempfile
 from typing import Tuple
 from urllib.parse import quote, unquote
+import zipfile
 
 import setuptools
+
+try:
+    from wheel.bdist_wheel import bdist_wheel as _BaseBdistWheel
+except ImportError:  # pragma: no cover - fallback when wheel is unavailable
+    try:
+        from setuptools.command.bdist_wheel import bdist_wheel as _BaseBdistWheel  # type: ignore[no-redef]
+    except ImportError:
+        _BaseBdistWheel = None  # type: ignore[assignment]
 
 REPO_ROOT = Path(__file__).resolve().parent
 GITHUB_REPO_URL = "https://github.com/liberalchang/PySide6-Fluent-Kit"
@@ -297,11 +307,111 @@ def _build_long_description(version: str, repo_root: Path = REPO_ROOT) -> str:
     return _rewrite_markdown_links(readme_text, repo_root=repo_root, version=version)
 
 
+def _is_matching_dist_info(dirname: str, expected_dist_name: str, expected_version: str) -> bool:
+    """Return True if dirname matches <dist>-<version>.dist-info per PEP 427."""
+    if not dirname.endswith(".dist-info"):
+        return False
+    stem = dirname[:-len(".dist-info")]
+    parts = stem.split("-", 1)
+    if len(parts) != 2:
+        return False
+    dist_part, ver_part = parts
+    norm_expected = re.sub(r"[-_.]+", "_", expected_dist_name).lower()
+    norm_actual = re.sub(r"[-_.]+", "_", dist_part).lower()
+    return norm_actual == norm_expected and ver_part == expected_version
+
+
+def _verify_built_wheel_archive(wheel_path: Path, expected_dist_name: str, expected_version: str) -> None:
+    """Reject any wheel containing unexpected top-level entries or mismatched dist-info."""
+    with zipfile.ZipFile(wheel_path, "r") as zf:
+        raw_names = list(zf.namelist())
+    top_level = set()
+    dist_info_dirs = set()
+    for raw in raw_names:
+        if "\\" in raw:
+            raise RuntimeError(f"Refusing wheel with backslash archive path: {raw!r}")
+        if not raw or raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
+            raise RuntimeError(f"Refusing wheel with unsafe archive path: {raw!r}")
+        parts = raw.split("/")
+        if ".." in parts:
+            raise RuntimeError(f"Refusing wheel with unsafe archive path: {raw!r}")
+        top = parts[0]
+        top_level.add(top)
+        if top.endswith(".dist-info"):
+            dist_info_dirs.add(top)
+    matching_dist_info = [
+        d for d in dist_info_dirs if _is_matching_dist_info(d, expected_dist_name, expected_version)
+    ]
+    unexpected = sorted(top_level - {"fluentkit"} - set(matching_dist_info))
+    if unexpected or len(dist_info_dirs) != 1 or len(matching_dist_info) != 1:
+        raise RuntimeError(
+            f"Built wheel {wheel_path.name} failed top-level allowlist check: "
+            f"top_level={sorted(top_level)}, dist_info={sorted(dist_info_dirs)}"
+        )
+
+
+def _make_cmdclass() -> dict:
+    if _BaseBdistWheel is None:
+        return {}
+
+    class _CleanStageBdistWheel(_BaseBdistWheel):
+        """Build wheels in an isolated temporary stage so stale build/lib/ caches cannot leak in."""
+
+        def run(self) -> None:
+            orig_bdist_dir = self.bdist_dir
+            build_cmd = self.get_finalized_command("build")
+            build_py_cmd = self.get_finalized_command("build_py")
+            orig_build_base = build_cmd.build_base
+            orig_build_lib = build_cmd.build_lib
+            orig_build_temp = build_cmd.build_temp
+            orig_py_build_lib = build_py_cmd.build_lib
+
+            dist_dir = Path(self.dist_dir) if self.dist_dir else Path("dist")
+            existing_whls = set(dist_dir.glob("*.whl")) if dist_dir.is_dir() else set()
+
+            with tempfile.TemporaryDirectory(prefix="fluentkit_wheel_stage_") as stage:
+                stage_path = Path(stage)
+                stage_lib = str(stage_path / "lib")
+                stage_temp = str(stage_path / "temp")
+                stage_bdist = str(stage_path / "bdist")
+
+                build_cmd.build_base = str(stage_path / "build")
+                build_cmd.build_lib = stage_lib
+                build_cmd.build_temp = stage_temp
+                build_py_cmd.build_lib = stage_lib
+                self.bdist_dir = stage_bdist
+                self.skip_build = False
+
+                try:
+                    super().run()
+                finally:
+                    self.bdist_dir = orig_bdist_dir
+                    build_cmd.build_base = orig_build_base
+                    build_cmd.build_lib = orig_build_lib
+                    build_cmd.build_temp = orig_build_temp
+                    build_py_cmd.build_lib = orig_py_build_lib
+
+            new_whls = sorted(set(dist_dir.glob("*.whl")) - existing_whls) if dist_dir.is_dir() else []
+            for wheel_path in new_whls:
+                try:
+                    _verify_built_wheel_archive(
+                        wheel_path,
+                        self.distribution.get_name(),
+                        self.distribution.get_version(),
+                    )
+                except Exception:
+                    wheel_path.unlink(missing_ok=True)
+                    raise
+
+    return {"bdist_wheel": _CleanStageBdistWheel}
+
+
 long_description = _build_long_description(_read_version())
 
 setuptools.setup(
     name="PySide6-Fluent-Kit",
     version=_read_version(),
+    cmdclass=_make_cmdclass(),
     keywords="pyside6 fluent widgets",
     author="liber",
     author_email="changxianglong@outlook.com",

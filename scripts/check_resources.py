@@ -444,9 +444,64 @@ def check_chat_web(strict_baseline: bool = False) -> dict[str, Any]:
 
 
 def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[str, Any]:
-    """核对 wheel 归档内的关键资源与静态版本模块。"""
+    """核对 wheel 归档内的关键资源、静态版本模块、顶层白名单与 dist-info 身份。"""
+    import re
+
     with zipfile.ZipFile(wheel_path, "r") as zf:
-        names = set(zf.namelist())
+        raw_names = list(zf.namelist())
+        names = {n.replace("\\", "/") for n in raw_names}
+        metadata_name = None
+        metadata_version = None
+        for n in raw_names:
+            norm = n.replace("\\", "/")
+            if norm.count("/") == 1 and norm.endswith(".dist-info/METADATA"):
+                header = zf.read(n).decode("utf-8", errors="replace").replace("\r\n", "\n").split("\n\n", 1)[0]
+                mn = re.search(r"^Name:\s*(.+)$", header, re.MULTILINE)
+                if mn:
+                    metadata_name = mn.group(1).strip()
+                mv = re.search(r"^Version:\s*(.+)$", header, re.MULTILINE)
+                if mv:
+                    metadata_version = mv.group(1).strip()
+                break
+
+    bad_paths: list[str] = []
+    top_level: set[str] = set()
+    dist_info_dirs: set[str] = set()
+    for raw in raw_names:
+        if "\\" in raw:
+            bad_paths.append(raw)
+        norm = raw.replace("\\", "/")
+        if not norm or norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+            bad_paths.append(raw)
+            continue
+        parts = norm.split("/")
+        if ".." in parts:
+            bad_paths.append(raw)
+            continue
+        top = parts[0]
+        top_level.add(top)
+        if top.endswith(".dist-info"):
+            dist_info_dirs.add(top)
+
+    norm_expected = "pyside6_fluent_kit"
+    matching_dist_info: set[str] = set()
+    if metadata_version:
+        for d in dist_info_dirs:
+            stem = d[:-len(".dist-info")]
+            parts = stem.split("-", 1)
+            if len(parts) == 2:
+                norm_dir_dist = re.sub(r"[-_.]+", "_", parts[0]).lower()
+                if norm_dir_dist == norm_expected and parts[1] == metadata_version:
+                    matching_dist_info.add(d)
+    allowed_top = {"fluentkit"} | matching_dist_info
+    unexpected_top = sorted(top_level - allowed_top)
+    norm_actual_name = re.sub(r"[-_.]+", "_", metadata_name).lower() if metadata_name else None
+    dist_info_ok = (
+        len(dist_info_dirs) == 1
+        and len(matching_dist_info) == 1
+        and norm_actual_name == norm_expected
+    )
+    allowlist_ok = not bad_paths and not unexpected_top and dist_info_ok and "fluentkit" in top_level
 
     required = [
         "fluentkit/_version.py",
@@ -457,12 +512,20 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
     missing = [item for item in required if item not in names]
     py_count = sum(1 for n in names if n.startswith("fluentkit/") and n.endswith(".py"))
     return {
-        "ok": not missing,
+        "ok": (not missing) and allowlist_ok,
         "wheel": str(wheel_path),
         "total_entries": len(names),
         "python_files": py_count,
         "required_checked": len(required),
         "missing": missing,
+        "metadata_name": metadata_name,
+        "metadata_version": metadata_version,
+        "top_level_entries": sorted(top_level),
+        "unexpected_top_level": unexpected_top,
+        "dist_info_dirs": sorted(dist_info_dirs),
+        "bad_member_paths": sorted(set(bad_paths)),
+        "dist_info_ok": dist_info_ok,
+        "allowlist_ok": allowlist_ok,
     }
 
 
