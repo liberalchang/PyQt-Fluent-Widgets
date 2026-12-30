@@ -444,9 +444,86 @@ def check_chat_web(strict_baseline: bool = False) -> dict[str, Any]:
 
 
 def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[str, Any]:
-    """核对 wheel 归档内的关键资源与静态版本模块。"""
+    """核对 wheel 归档内的关键资源、静态版本模块、顶层白名单与 dist-info 身份。"""
+    import re
+
     with zipfile.ZipFile(wheel_path, "r") as zf:
-        names = set(zf.namelist())
+        infos = list(zf.infolist())
+        names = {zi.orig_filename for zi in infos}
+        metadata_name = None
+        metadata_version = None
+        for zi in infos:
+            raw = zi.orig_filename
+            if not zi.is_dir() and raw.count("/") == 1 and raw.endswith(".dist-info/METADATA"):
+                header = zf.read(zi).decode("utf-8", errors="replace").replace("\r\n", "\n").split("\n\n", 1)[0]
+                mn = re.search(r"^Name:\s*(.+)$", header, re.MULTILINE)
+                if mn:
+                    metadata_name = mn.group(1).strip()
+                mv = re.search(r"^Version:\s*(.+)$", header, re.MULTILINE)
+                if mv:
+                    metadata_version = mv.group(1).strip()
+                break
+
+    bad_paths: list[str] = []
+    duplicate_members: list[str] = []
+    seen_raw: set[str] = set()
+    seen_trimmed: set[str] = set()
+    top_level: set[str] = set()
+    dist_info_dirs: set[str] = set()
+    for zi in infos:
+        raw = zi.orig_filename
+        if raw in seen_raw:
+            duplicate_members.append(raw)
+        seen_raw.add(raw)
+        if not raw or "\x00" in raw or "\\" in raw:
+            bad_paths.append(raw)
+            continue
+        if raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
+            bad_paths.append(raw)
+            continue
+        is_dir = raw.endswith("/") or zi.is_dir()
+        trimmed = raw[:-1] if raw.endswith("/") else raw
+        if trimmed in seen_trimmed:
+            duplicate_members.append(raw)
+        seen_trimmed.add(trimmed)
+        parts = trimmed.split("/")
+        if any(seg in ("", ".", "..") for seg in parts):
+            bad_paths.append(raw)
+            continue
+        if len(parts) == 1 and not is_dir:
+            bad_paths.append(raw)
+            top_level.add(parts[0])
+            continue
+        top = parts[0]
+        top_level.add(top)
+        if top.endswith(".dist-info"):
+            dist_info_dirs.add(top)
+
+    norm_expected = "pyside6_fluent_kit"
+    matching_dist_info: set[str] = set()
+    if metadata_version:
+        for d in dist_info_dirs:
+            stem = d[:-len(".dist-info")]
+            parts = stem.split("-", 1)
+            if len(parts) == 2:
+                norm_dir_dist = re.sub(r"[-_.]+", "_", parts[0]).lower()
+                if norm_dir_dist == norm_expected and parts[1] == metadata_version:
+                    matching_dist_info.add(d)
+    allowed_top = {"fluentkit"} | matching_dist_info
+    unexpected_top = sorted(top_level - allowed_top)
+    norm_actual_name = re.sub(r"[-_.]+", "_", metadata_name).lower() if metadata_name else None
+    dist_info_ok = (
+        len(dist_info_dirs) == 1
+        and len(matching_dist_info) == 1
+        and norm_actual_name == norm_expected
+    )
+    allowlist_ok = (
+        not bad_paths
+        and not duplicate_members
+        and not unexpected_top
+        and dist_info_ok
+        and "fluentkit" in top_level
+    )
 
     required = [
         "fluentkit/_version.py",
@@ -457,12 +534,21 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
     missing = [item for item in required if item not in names]
     py_count = sum(1 for n in names if n.startswith("fluentkit/") and n.endswith(".py"))
     return {
-        "ok": not missing,
+        "ok": (not missing) and allowlist_ok,
         "wheel": str(wheel_path),
         "total_entries": len(names),
         "python_files": py_count,
         "required_checked": len(required),
         "missing": missing,
+        "metadata_name": metadata_name,
+        "metadata_version": metadata_version,
+        "top_level_entries": sorted(top_level),
+        "unexpected_top_level": unexpected_top,
+        "dist_info_dirs": sorted(dist_info_dirs),
+        "bad_member_paths": sorted(set(bad_paths)),
+        "duplicate_members": sorted(set(duplicate_members)),
+        "dist_info_ok": dist_info_ok,
+        "allowlist_ok": allowlist_ok,
     }
 
 

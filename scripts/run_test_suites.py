@@ -65,33 +65,26 @@ MILESTONE_PATTERN = re.compile(r"^test_m(\d+)_.+\.py$")
 
 # Standalone non-interactive verification suites converted to unittest.
 STANDALONE_SUITES: Tuple[str, ...] = (
+    "test_cleanup_regressions.py",
     "test_fix_verification.py",
 )
 
 # Explicitly documented legacy manual/GUI scripts excluded from automated CI discovery.
 EXCLUDED_LEGACY_SCRIPTS: Tuple[str, ...] = (
-    "test_auto_resize_demo.py",
     "test_chat_dialog.py",
     "test_color_pickers.py",
     "test_command_bar_advanced.py",
     "test_command_bar_orientation.py",
     "test_command_bar_views.py",
-    "test_detailed_mica.py",
     "test_drag_only_splitter_complete.py",
     "test_drawing_view.py",
-    "test_maximize_fix.py",
     "test_maximize_mica_effect.py",
     "test_menu_bar.py",
     "test_navigation.py",
     "test_navigation_acrylic.py",
-    "test_navigation_layout_fix.py",
-    "test_navigation_opengl.py",
-    "test_navigation_titlebar_fix.py",
     "test_new_interaction.py",
     "test_presets_icons.py",
-    "test_pywinstyles.py",
     "test_qml_splash.py",
-    "test_simple_maximize.py",
     "test_sortable_table.py",
     "test_splitter.py",
     "test_streaming_chat.py",
@@ -107,6 +100,7 @@ EXCLUDED_LEGACY_SCRIPTS: Tuple[str, ...] = (
 )
 
 FAST_SUITES: Tuple[str, ...] = (
+    "test_cleanup_regressions.py",
     "test_fix_verification.py",
     "test_m1_stability.py",
     "test_m2_design_tokens.py",

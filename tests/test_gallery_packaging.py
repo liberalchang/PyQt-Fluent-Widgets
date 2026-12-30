@@ -173,6 +173,11 @@ class TestGalleryPackagingConfig(unittest.TestCase):
                 dist / "fluentkit" / "components" / "data_workspace" / "remote_selector.py",
                 dist / "fluentkit" / "components" / "data_workspace" / "_remote_selector_views.py",
                 dist / "fluentkit" / "components" / "data_workspace" / "async_wizard.py",
+                dist / "framelesskit" / "__init__.py",
+                dist / "framelesskit" / "titlebar" / "__init__.py",
+                dist / "framelesskit" / "windows" / "backdrop.py",
+                dist / "framelesskit" / "windows" / "window_effect.py",
+                dist / "framelesskit" / "_rc" / "resource.py",
                 dist / "numpy" / "__init__.py",
                 dist / "scipy" / "__init__.py",
                 dist / "PIL" / "__init__.py",
@@ -197,6 +202,8 @@ class TestGalleryPackagingConfig(unittest.TestCase):
 
             for rel in (
                 "fluentkit/components/data_workspace/_remote_selector_views.py",
+                "framelesskit/__init__.py",
+                "framelesskit/windows/backdrop.py",
                 "examples/app_workflows/remote_selector_app.py",
                 "examples/app_workflows/async_form_wizard_app.py",
                 "examples/app_workflows/filter_batch_edit_app.py",

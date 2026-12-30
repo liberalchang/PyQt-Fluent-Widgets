@@ -5,21 +5,20 @@
   PySide6-Fluent-Kit
 </h1>
 <p align="center">
-  基于 PySide6 的 Fluent Design 风格组件库（二开分支，导入名仍为 <code>fluentkit</code>）
+  基于 PySide6 的 Fluent Design 风格组件库（独立发行名 `PySide6-Fluent-Kit`，导入名 `fluentkit`）
 </p>
 
 
 <div align="center">
 
-[![Version](https://img.shields.io/pypi/v/pyside6-fluent-widgets?color=%2334D058&label=Version)](https://pypi.org/project/PyQt-Fluent-Widgets)
-[![Download](https://static.pepy.tech/personalized-badge/pyside6-fluent-widgets?period=total&units=international_system&left_color=grey&right_color=brightgreen&left_text=Downloads)]()
-[![GPLv3](https://img.shields.io/badge/License-GPLv3-blue?color=#4ec820)](LICENSE)
+[![Version](https://img.shields.io/pypi/v/PySide6-Fluent-Kit?color=%2334D058&label=Version)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![GPLv3](https://img.shields.io/badge/License-GPLv3-blue?color=#4ec820)](../LICENSE)
 [![Platform Win32 | Linux | macOS](https://img.shields.io/badge/Platform-Win32%20|%20Linux%20|%20macOS-blue?color=#4ec820)]()
 
 </div>
 
 <p align="center">
-<a href="../README.md">English</a> | 简体中文 | <a href="https://qfluentwidgets.com/">官网</a>
+<a href="../README.en.md">English</a> | 简体中文 | <a href="https://liberalchang.github.io/PySide6-Fluent-Kit/">在线文档</a>
 </p>
 
 ![Interface](https://raw.githubusercontent.com/zhiyiYo/PyQt-Fluent-Widgets/master/docs/source/_static/Interface.jpg)
@@ -29,72 +28,49 @@
 ### 方式一：PyPI 安装
 安装轻量版 (亚克力组件不可用)：
 ```shell
-pip install PySide6-Fluent-Kit -i https://pypi.org/simple/
+pip install PySide6-Fluent-Kit==2.0.1 -i https://pypi.org/simple/
 ```
 安装完整版：
 ```shell
-pip install "PySide6-Fluent-Kit[full]" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Kit[full]==2.0.1" -i https://pypi.org/simple/
 ```
 
 ### 方式二：本地源码安装
 ```shell
+git clone -b PySide6 https://github.com/liberalchang/PySide6-Frameless-Kit.git
 git clone -b PySide6 https://github.com/liberalchang/PySide6-Fluent-Kit.git
-cd PyQt-Fluent-Widgets
+cd PySide6-Fluent-Kit
 python -m venv .venv
 .venv\Scripts\activate
 pip install -U pip
+pip install -e ../PySide6-Frameless-Kit
 pip install -r requirements.txt
 pip install -e .
 # 完整版：
 # pip install -e ".[full]"
 ```
 
-
-[商用高级版](https://qfluentwidgets.com/zh/pages/pro) 组件库包含更多组件，可从 [发行页面](https://github.com/zhiyiYo/PyQt-Fluent-Widgets/releases) 下载体验编译好的示例程序 `PyQt-Fluent-Widgets-Pro-Gallery.zip`。
-
-C++ QFluentWidgets 组件库非开源，可从 [发行页面](https://github.com/zhiyiYo/PyQt-Fluent-Widgets/releases) 下载体验编译好的示例程序 `C++_QFluentWidgets.zip`，价格见 [官网](https://qfluentwidgets.com/zh/price)。
-
-> [!Warning]
-> 请勿同时安装 PyQt-Fluent-Widgets、PyQt6-Fluent-Widgets、PySide2-Fluent-Widgets、官方 PySide6-Fluent-Kit 和 PySide6-Fluent-Kit，因为他们的包名都是 `fluentkit`
+> [!TIP]
+> 自干净修订版 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1` 起，导入包名分别为 `fluentkit` 与 `framelesskit`，无旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）安全共存。
+> 若此前误装了首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.0.1` + `1.0.1`；若同环境安装了上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对恢复上游文件。
 
 
 ## 运行示例▶️
-使用 pip 安装好 PySide6-Fluent-Kit 包并下载好此仓库的代码之后，就可以运行 examples 目录下的任意示例程序，比如：
 ```shell
-cd examples/gallery
-python demo.py
+python -B examples/liber_gallery/main.py
 ```
 
-如果遇到 `ImportError: cannot import name 'XXX' from 'fluentkit'`，这表明安装的包版本过低。可以按照上面的安装指令将 pypi 源替换为 https://pypi.org/simple 并重新安装.
-
 ## 在线文档📕
-想要了解 PyQt-Fluent-Widgets 的正确使用姿势？请仔细阅读 [帮助文档](https://qfluentwidgets.com/zh/) 👈
+请查阅 [PySide6-Fluent-Kit 在线文档](https://liberalchang.github.io/PySide6-Fluent-Kit/) 👈
 
 ## 许可证📄
-PySide6-Fluent-Kit 使用双许可证。非商业用途使用 [GPLv3](../LICENSE) 许可证进行授权，商用请购买 [商用许可证](https://qfluentwidgets.com/zh/price) 以获得商用授权。
-
-组件库受软件著作权保护，软著登字第12532763号，任何盗用、破解组件库或未经授权的商业使用均被视为侵权行为。
-
-Copyright © 2021 by zhiyiYo.
-
-
-
-## Fluent Client🚩
-[Fluent Client](https://qfluentwidgets.com/zh/pages/designer) 集成了设计师插件和脚手架功能，支持在 Designer 中直接拖拽使用 QFluentWidgets 的组件，所见即所得，让现代化界面搭建如丝般顺滑！可在 [淘宝](https://item.taobao.com/item.htm?ft=t&id=767961666600) 购买使用 Fluent Client。
-
-![Fluent Designer](./source/_static/Designer_plugin.jpg)
+PySide6-Fluent-Kit 非商业用途遵循 [GPLv3](../LICENSE) 许可证。
+Originally derived from zhiyiYo/PyQt-Fluent-Widgets (GPLv3).
 
 ## 问题反馈💡
 如果在使用过程中遇到问题，请先查阅官网文档与本仓库 README。若确认问题为**本二次开发分支**的 bug，请将操作系统信息、组件库版本、最小复现代码和复现步骤发送至 [changxianglong@outlook.com](mailto:changxianglong@outlook.com)，或到 GitHub 提 Issue：https://github.com/liberalchang/PySide6-Fluent-Kit/issues 。
 
-> 上游官方组件库问题请联系上游维护者，或查阅 [qfluentwidgets.com](https://qfluentwidgets.com/zh/)。
-
-
-## 另见👀
-下面是一些基于 PyQt-Fluent-Widgets 的项目：
-* [**zhiyiYo/Fluent-M3U8**: 美观易用的跨平台 m3u8 下载器](https://fluent-m3u8.org)
-* [**zhiyiYo/Groove**: 基于 PyQt5 的跨平台音乐播放器](https://github.com/zhiyiYo/Groove)
-* [**zhiyiYo/Alpha-Gobang-Zero**: 基于强化学习的五子棋机器人](https://github.com/zhiyiYo/Alpha-Gobang-Zero)
+> 本说明文档聚焦 `PySide6-Fluent-Kit`；上游原始项目信息请见 [README.md](../README.md) 底部归属致谢。
 
 ## 参考
 * [**Windows design**: Design guidelines and toolkits for creating native app experiences](https://learn.microsoft.com/zh-cn/windows/apps/design/)

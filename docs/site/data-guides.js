@@ -5,29 +5,29 @@ window.DOCS_GUIDES = [
     category: '快速入门',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Kit`（Python 导入包名 `fluentkit`）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 `2.0.0`（2026-12-30）。覆盖全套基础与扩展控件、Fluent 窗口材质与主题设计器、数据工作区（分页表格、远程选择器、异步向导）、Vispy 2D/3D 与 `DrawingView` 工作台、ECharts 图表、多会话 AI 对话工作台与 QML Hybrid 混合窗口；统一桌面 Gallery 提供 13 个功能类别与 294 个控件级入口。',
+    lead: '`PySide6-Fluent-Kit`（Python 导入包名 `fluentkit`）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前已发布基线版本 `2.0.1`（2026-12-30）。覆盖全套基础与扩展控件、Fluent 窗口材质与主题设计器、数据工作区（分页表格、远程选择器、异步向导）、Vispy 2D/3D 与 `DrawingView` 工作台、ECharts 图表、多会话 AI 对话工作台与 QML Hybrid 混合窗口；统一桌面 Gallery 提供 13 个功能类别与 294 个控件级入口。',
     stats: [
-      { num: '2.0.0', label: '当前语义化版本' },
+      { num: '2.0.1', label: '当前语义化版本' },
       { num: '13 / 294', label: 'Gallery 类别 / 控件入口' },
       { num: '131 / 131', label: 'PRO 对标覆盖' },
       { num: '731', label: '顶层公开导出' }
     ],
     callout: {
       type: 'info',
-      text: '分发包名为 `PySide6-Fluent-Kit`，Python 顶层导入包名为 `fluentkit`（配套窗口库 `PySide6-Frameless-Kit` / `framelesskit`），无旧包名兼容垫片，可与其他 Qt Fluent 库安全共存。基础控件无须 `numpy`；三维场景与数据可视化组件按需安装 `[full]`；版本变更见 [更新说明](#/changelog)。'
+      text: '分发包名为 `PySide6-Fluent-Kit`，Python 顶层导入包名为 `fluentkit`（配套窗口库 `PySide6-Frameless-Kit==1.0.1` / `framelesskit`），自 `2.0.1` 起无旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（`qfluentwidgets`）安全共存。基础控件无须 `numpy`；三维场景与数据可视化组件按需安装 `[full]`；版本变更见 [更新说明](#/changelog)。'
     },
     overviewItems: [
       {
         title: '快速使用',
-        desc: '安装 `PySide6-Fluent-Kit`（`2.0.0`），运行最小 `FluentWindow` 示例并核对子包导入路径。',
+        desc: '安装 `PySide6-Fluent-Kit==2.0.1`，运行最小 `FluentWindow` 示例并核对子包导入路径。',
         href: '#/quick-start',
         linkText: '进入快速使用'
       },
       {
-        title: '下载 Gallery（Windows x64）',
-        desc: '免配置体验 13 个功能类别、294 个控件级入口、双区主题设计器与窗口材质切换：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe',
+        title: '运行 / 获取 Gallery',
+        desc: '本地从源码启动统一桌面 Gallery 体验 13 个功能类别与 294 个控件级入口，或查看 GitHub Releases 与本地打包脚本。',
         href: '#/quick-start/download-gallery',
-        linkText: '查看下载方式'
+        linkText: '查看获取方式'
       },
       {
         title: '源码安装',
@@ -37,7 +37,7 @@ window.DOCS_GUIDES = [
       },
       {
         title: '更新说明',
-        desc: '按版本倒序查阅 `2.0.0`（独立命名 `PySide6-Fluent-Kit` / `fluentkit`）、`1.11.3.post6` 及历史版本变更。',
+        desc: '按版本倒序查阅 `2.0.1`（干净重打包修订版）、`2.0.0`、`1.11.3.post6` 及历史版本变更。',
         href: '#/changelog',
         linkText: '查看更新说明'
       },
@@ -82,12 +82,10 @@ window.DOCS_GUIDES = [
           headers: ['用途', '地址或说明'],
           rows: [
             ['维护仓库（PySide6）', 'https://github.com/liberalchang/PySide6-Fluent-Kit'],
-            ['GitHub Release v2.0.0', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0'],
             ['GitHub Releases 列表', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases'],
-            ['Gallery Windows 安装包直链', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe'],
             ['在线文档站（GitHub Pages）', 'https://liberalchang.github.io/PySide6-Fluent-Kit/'],
-            ['PyPI 项目页', 'https://pypi.org/project/PySide6-Fluent-Kit/'],
-            ['配套窗口包 PyPI', 'https://pypi.org/project/PySide6-Frameless-Kit/'],
+            ['PyPI 项目页（`2.0.1`）', 'https://pypi.org/project/PySide6-Fluent-Kit/'],
+            ['配套窗口包 PyPI（`1.0.1`）', 'https://pypi.org/project/PySide6-Frameless-Kit/'],
             ['官方上游仓库', 'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6'],
             ['Gitee 旧存档', '已停止维护，仅作历史存档']
           ]
@@ -98,7 +96,7 @@ window.DOCS_GUIDES = [
         heading: '许可证与问题反馈',
         paragraphs: [
           '非商业用途遵循 GPLv3 许可证；维护者：liber。Originally derived from zhiyiYo/PyQt-Fluent-Widgets (GPLv3)。',
-          '反馈问题时，请附上操作系统、包版本（如 `2.0.0`）、最小复现代码与步骤，联系 `changxianglong@outlook.com` 或提交 GitHub Issue。'
+          '反馈问题时，请附上操作系统、包版本（如 `2.0.1`）、最小复现代码与步骤，联系 `changxianglong@outlook.com` 或提交 GitHub Issue。'
         ]
       }
     ]
@@ -115,7 +113,7 @@ window.DOCS_GUIDES = [
         id: 'pypi-install',
         heading: '通过 PyPI 安装',
         paragraphs: [
-          '本版为 `2.0.0`（2026-12-30）。如果软件源尚未收录该版本，可以下载 [GitHub Release 中的 wheel](https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/pyside6_fluent_kit-2.0.0-py3-none-any.whl)，在下载目录运行 `python -m pip install ./pyside6_fluent_kit-2.0.0-py3-none-any.whl`。本版依赖独立窗口包 `PySide6-Frameless-Kit==1.0.0`（导入名 `framelesskit`）。',
+          '当前推荐安装的干净已发布基线为 `2.0.1`（配套 `PySide6-Frameless-Kit==1.0.1`，导入名分别为 `fluentkit` 与 `framelesskit`）。请直接从 PyPI 安装该版本；请勿安装存在旧缓存污染的首版 `2.0.0` / `1.0.0`。如需离线安装，请按 [源码安装](#/source-install) 本地构建 wheel。',
           '基础控件无须 `numpy` 即可直接导入（M1 已完成 `numpy` / `vispy` 懒加载隔离，M11 延迟加载图像处理依赖，M19 进一步启用 PEP 562 顶层按需导出，基础导入约 79–95 ms）。三维场景数据组件与部分数据能力按需依赖 `numpy`，真实 3D 渲染与 `AcrylicLabel` 需要安装 `[full]`，压缩 PCD 读取另需可选 `open3d`。'
         ],
         switcher: {
@@ -126,41 +124,41 @@ window.DOCS_GUIDES = [
               key: 'lite',
               label: '精简版（基础控件）',
               lang: 'shell',
-              note: '基础依赖：`PySide6`、`PySide6-Frameless-Kit==1.0.0`、`darkdetect`（基础控件无须 `numpy`；三维数据组件按需补充 `numpy`）。',
-              code: 'pip install PySide6-Fluent-Kit==2.0.0'
+              note: '基础依赖：`PySide6>=6.5.0`、`PySide6-Frameless-Kit==1.0.1`、`darkdetect`（基础控件无须 `numpy`；三维数据组件按需补充 `numpy`）。',
+              code: 'pip install PySide6-Fluent-Kit==2.0.1'
             },
             {
               key: 'full',
               label: '完整版 [full]',
               lang: 'shell',
               note: '额外依赖：`scipy`、`pillow`、`colorthief`、`PySide6-Addons`、`vispy>=0.9.0`、`numpy>=1.20.0`、`PyOpenGL>=3.1.0`（压缩 PCD 另需可选 `open3d`）。',
-              code: 'pip install "PySide6-Fluent-Kit[full]==2.0.0"'
+              code: 'pip install "PySide6-Fluent-Kit[full]==2.0.1"'
             }
           ]
         },
         callout: {
           type: 'warn',
-          text: '如果当前环境已安装官方 `PySide6-Fluent-Kit`，请先执行 `pip uninstall -y PySide6-Fluent-Kit` 再安装本包。本版新增组件与版本变更清单见 [更新说明](#/changelog)；如需调试源码或构建离线 wheel，请参考 [源码安装](#/source-install)。'
+          text: '若环境中此前误装了首版 `2.0.0` / `1.0.0`（其中曾误含 `qfluentwidgets` / `qframelesswindow_liber` 文件），请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit`，再安装 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1`。若同一环境同时装有上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。版本变更见 [更新说明](#/changelog)。'
         }
       },
       {
         id: 'download-gallery',
-        heading: '下载 Gallery 桌面演示安装包（Windows x64）',
+        heading: '运行或获取 Gallery 桌面演示',
         paragraphs: [
-          '无需配置 Python 环境，可直接下载预编译 Windows x64 安装包体验全部官方、增强与二开控件（含 13 个功能类别、294 个控件级入口、M10–M29 与 M13 双区主题设计器）：'
+          '统一桌面 **Liber Gallery** 集成 13 个功能类别、294 个控件级入口、双区主题设计器与窗口材质实时切换。当前可通过本地源码直接启动，或查看 GitHub Releases 获取可用安装包：'
         ],
         table: {
-          headers: ['渠道', '说明或地址'],
+          headers: ['方式', '说明或地址'],
           rows: [
-            ['安装包文件名', '`PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe`'],
-            ['安装包直链（v2.0.0）', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe'],
-            ['GitHub Release 页面', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0'],
-            ['全部 Releases 列表', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases']
+            ['本地源码直接启动（推荐）', '`python -B examples/liber_gallery/main.py`（或 `python -B -m examples.liber_gallery`）'],
+            ['本地打包 Windows x64 安装包', '`python -B packaging/build_gallery_installer.py --mode prod --installer full`'],
+            ['GitHub Releases 列表', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases'],
+            ['PyPI 项目页', 'https://pypi.org/project/PySide6-Fluent-Kit/']
           ]
         },
         callout: {
           type: 'info',
-          text: '预编译安装包通过 GitHub Releases 按版本分发；如需自行打包，可在本地执行 `packaging/build_gallery_installer.py`（见 [源码安装](#/source-install)）。'
+          text: '如需查看本地打包脚本参数与自检命令，请参阅 [源码安装](#/source-install)；如需跳过完整编译检查构建计划，可执行 `python -B packaging/build_gallery_installer.py --dry-run`。'
         }
       },
       {
@@ -338,7 +336,7 @@ $wheels = @(Get-ChildItem dist\\pyside6_fluent_kit-*-py3-none-any.whl)
 if ($wheels.Count -ne 1) { throw "期望唯一 wheel，实际找到 $($wheels.Count) 个" }
 $whl = $wheels[0].FullName
 
-pip uninstall -y PySide6-Fluent-Kit PySide6-Fluent-Kit
+pip uninstall -y PySide6-Fluent-Kit
 # 源码分支基础控件无须 numpy；三维数据组件需 numpy，真实 3D 渲染需 vispy，压缩 PCD 需 open3d：
 pip install $whl
 # 如需完整依赖：
@@ -377,14 +375,14 @@ python tests\\test_command_bar_advanced.py`
         paragraphsAfter: [
           '统一桌面 Gallery 左上提供“全部类别”与 13 个功能类别网格（含输入、布局、卡片与设置、数据与表单、导航、菜单与命令、窗口、反馈与弹窗、图标、外观与媒体、图表、绘图与三维、AI 对话），左下展示同类控件列表（294 个控件级入口，兼容 53 个原始演示），搜索栏常驻并提供来源筛选（全部来源 / 官方 / 增强 / 二开）与重置，右侧同步展示实时演示、示例代码、API 与说明及属性编辑页。支持 `Ctrl+K` 聚焦搜索、`Esc` 清空、`Tab` 顺序焦点与方向键 / `Enter` 切换。兼容 API 保留 `selectEntry()` / `entrySelected`（仅父演示切换触发）与 `currentPreview()` 原版页面适配，并新增 `selectItem()` / `itemSelected` / `visibleItemIds()` / `activeItemId()`。',
           'M14–M16 与 M22/M28 扩展入口保留各自独立子包与离线示例：`python -m examples.workspace.m14_workspace_demo`、`python examples/data_workspace/m14_data_workspace_demo.py`、`python -B examples/app_workflows/filter_batch_edit_app.py`、`python -B examples/app_workflows/drop_import_pipeline_app.py`、`python -B examples/app_workflows/remote_selector_app.py`、`python -B examples/app_workflows/async_form_wizard_app.py`、`python examples/vispy/m15_stream_demo.py`、`python examples/vispy/m15_project_demo.py`、`python examples/vispy/m15_surface_pick_demo.py` 与 `python examples/widgets/m16_conversations_demo.py`。',
-          '预编译 Gallery Windows x64 安装包（`PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe`）通过 GitHub Releases 按版本分发：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0 （直链：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe ）。如需本地打包，可通过 `packaging/build_gallery_installer.py`（Nuitka standalone + Inno Setup 6）构建，并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标。绘图工作台在桌面 Gallery 下提供 `vispy-2d-3d-drawing/drawing-view-workbench`（示例场景）与 `vispy-2d-3d-drawing/drawing-view-workbench-blank`（空白画布从零绘制）两个入口，两个业务组合示例在 `file-manager-page/paged-data-workspace` 内提供按需启动入口。'
+          '预编译 Gallery Windows x64 安装包通过 GitHub Releases 页面（https://github.com/liberalchang/PySide6-Fluent-Kit/releases ）分发；如目标版本暂无预编译资产，可直接运行 `python -B examples/liber_gallery/main.py` 启动。如需本地打包，可通过 `packaging/build_gallery_installer.py`（Nuitka standalone + Inno Setup 6）构建，并通过 `packaging/gallery_entry.py --smoke-report`（可选 `--smoke-items`、`--smoke-items-only`）验证 53 个原始演示、12 个原版 `GalleryInterface` 页面与全部控件级目标。绘图工作台在桌面 Gallery 下提供 `vispy-2d-3d-drawing/drawing-view-workbench`（示例场景）与 `vispy-2d-3d-drawing/drawing-view-workbench-blank`（空白画布从零绘制）两个入口，两个业务组合示例在 `file-manager-page/paged-data-workspace` 内提供按需启动入口。'
         ]
       },
       {
         id: 'publish',
         heading: '发版校验与上传 PyPI',
         paragraphs: [
-          '发版前统一更新 `fluentkit/_version.py` 中的语义化版本号（如 `2.0.0`），`setup.py` 与包入口共用该单一版本源，并通过 `twine check --strict`：'
+          '发版前统一更新 `fluentkit/_version.py` 中的语义化版本号（当前已发布基线 `2.0.1`），`setup.py` 与包入口共用该单一版本源，先推送对应 Git 标签 `v<version>`，并通过 `twine check --strict`：'
         ],
         codeBlocks: [
           {
@@ -406,16 +404,27 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     title: '更新说明',
     category: '快速入门',
     topGroup: 'guide',
-    lead: '按版本倒序记录 `PySide6-Fluent-Kit`（当前 `2.0.0`，`2026-12-30`）及历史版本的主要变更。',
+    lead: '按版本倒序记录 `PySide6-Fluent-Kit`（当前已发布基线 `2.0.1`，`2026-12-30`）及历史版本的主要变更。',
     sections: [
       {
-        id: 'v2-0-0',
-        heading: '2.0.0（2026-12-30，全面独立命名与版本化迁移）',
+        id: 'v2-0-1',
+        heading: '2.0.1（2026-12-30，干净重打包修订版）',
         paragraphs: [
-          'Git Tag：`v2.0.0`。GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0 ；PyPI：https://pypi.org/project/PySide6-Fluent-Kit/2.0.0/ ；配套窗口依赖：`PySide6-Frameless-Kit==1.0.0`（导入名 `framelesskit`）；Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe 。'
+          'PyPI：`https://pypi.org/project/PySide6-Fluent-Kit/2.0.1/`；配套窗口依赖：`PySide6-Frameless-Kit==1.0.1`（导入名 `framelesskit`）；GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases 。'
         ],
         bullets: [
-          '独立包名与导入名：PyPI 分发包名迁移为 `PySide6-Fluent-Kit`，Python 顶层包迁移为 `fluentkit`，移除旧包名兼容垫片，可与其他 Qt Fluent 库同环境安全共存。',
+          '打包修复：收紧 `setup.py` 包发现为 `find_packages(include=["fluentkit", "fluentkit.*"])` 并以干净目录重建，修复首版 `2.0.0` wheel 误包含旧包 `qfluentwidgets` 文件的问题。',
+          '依赖更新：切换为干净重打包的 `PySide6-Frameless-Kit==1.0.1`。'
+        ]
+      },
+      {
+        id: 'v2-0-0',
+        heading: '2.0.0（2026-12-30，全面独立命名与版本化迁移；已由 2.0.1 替代）',
+        paragraphs: [
+          '注意：首版 `2.0.0` 与窗口库 `1.0.0` 的 PyPI 构建误带入旧缓存文件，请改用 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1`。GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases 。'
+        ],
+        bullets: [
+          '独立包名与导入名：PyPI 分发包名迁移为 `PySide6-Fluent-Kit`，Python 顶层包迁移为 `fluentkit`，源码目录移除旧包名转发壳。',
           '独立版本号与依赖：启用语义化版本 `2.0.0`，配套窗口库切换为 `PySide6-Frameless-Kit==1.0.0`。',
           '资源与文档站同步：Qt 翻译资源重命名为 `fluentkit.<locale>.ts/.qm` 并重编 `resource.py`；`.ui` 提升控件头切换为 `<header>fluentkit</header>`；文档站品牌、规范 URL、SEO 描述与静态页页脚目录全面同步。'
         ]
@@ -424,7 +433,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         id: 'v1-11-3-post6',
         heading: '1.11.3.post6（2026-12-30，M18–M29 稳定性、性能、无障碍、API 治理与业务组合）',
         paragraphs: [
-          'Git Tag：`v1.11.3.post6`。GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post6 ；PyPI：https://pypi.org/project/PySide6-Fluent-Kit/ ；配套窗口依赖：`PySide6-Frameless-Kit>=0.8.2.post1,<0.9.0`；Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post6/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post6_x64.exe 。'
+          '历史版本（改名前分发包 `PySide6-Fluent-Widgets-Liber`）。Git Tag：`v1.11.3.post6`；配套窗口依赖：`PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0`；完整历史记录见仓库 `CHANGELOG.md`。'
         ],
         bullets: [
           '稳定性与数据正确性（M18 / M24）：根治 PySide6 6.12.1 `destroyed(QObject*)` 销毁期包装重建引发的 Windows `0xC0000374` 崩溃（统一迁移至 `destroyed[()]` 零位置参数回调）；修复 `ComboBoxBase` 同名项错选、前导空格与弹出期删项越界（[下拉框](#/combos)）；修复 `ModelComboBoxBase` 参数位次、假值、批插反序与外部模型变更同步；修复 `DataEditHistory` / `PagedDataSourceController` / `FilterBatchEditPage` 乐观锁撤销覆盖（引入 `peekUndo` / `commitUndo`）与 `DropImportPipeline` 写入回调异常恢复（[数据工作区](#/data-workspace)）。',
@@ -440,7 +449,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         aliases: ['ext-controls-2026-12-29'],
         heading: '1.11.3.post5（2026-12-29，112 项扩展 Fluent 控件与 GitHub Pages 同步）',
         paragraphs: [
-          'Git Tag：`v1.11.3.post5`。GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post5 ；PyPI：https://pypi.org/project/PySide6-Fluent-Kit/1.11.3.post5/ ；Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post5/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post5_x64.exe 。'
+          '历史版本（改名前分发包 `PySide6-Fluent-Widgets-Liber`，PyPI：`https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/`，Git Tag：`v1.11.3.post5`）。完整历史链接见仓库 `CHANGELOG.md`。'
         ],
         bullets: [
           '完成 **112 项扩展 Fluent 控件**实现（达成原站 131 项 PRO 对标清单全覆盖）、11 个单元测试文件及 Liber Gallery 交互预览合入（扩展至 13 个功能类别、294 个控件级入口，顶层导出 731 项）。',
@@ -453,7 +462,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         id: 'v1-11-3-post4',
         heading: '1.11.3.post4（2026-12-28，修复 Linux 下 Hybrid 窗口 QtQml 导入崩溃）',
         paragraphs: [
-          'Git Tag：`v1.11.3.post4`。GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post4 ；PyPI：https://pypi.org/project/PySide6-Fluent-Kit/1.11.3.post4/ ；Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post4/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post4_x64.exe 。'
+          '历史版本（改名前分发包 `PySide6-Fluent-Widgets-Liber`，PyPI：`https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/`，Git Tag：`v1.11.3.post4`）。完整历史链接见仓库 `CHANGELOG.md`。'
         ],
         bullets: [
           '修复 Linux/离屏环境中在多个界面测试后首次切换到 Hybrid 窗口入口时，`PySide6.QtQml` 在 `PySide6.QtQuickWidgets` 之后首次导入触发段错误的问题：调整 `fluentkit/hybrid/fluent_hybrid_window.py` 导入顺序，先导入 `QtQml.QQmlPropertyMap` 再导入 `QtQuickWidgets.QQuickWidget`。',
@@ -464,14 +473,14 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         id: 'v1-11-3-post3',
         heading: '1.11.3.post3（2026-12-28，Fluent 材质、DrawingView 工作台与文档站扩充）',
         paragraphs: [
-          'Git Tag：`v1.11.3.post3`。GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post3 ；PyPI：https://pypi.org/project/PySide6-Fluent-Kit/1.11.3.post3/ ；配套窗口包 PyPI：https://pypi.org/project/PySide6-Frameless-Kit/0.8.2.post1/ ；Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post3/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post3_x64.exe 。'
+          '历史版本（改名前分发包 `PySide6-Fluent-Widgets-Liber`，PyPI：`https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post3/`；配套旧窗口包 PyPI：`https://pypi.org/project/PySide6-Frameless-Window-Liber/0.8.2.post1/`，Git Tag：`v1.11.3.post3`）。完整历史链接见仓库 `CHANGELOG.md`。'
         ],
         bullets: [
           'Fluent 窗口材质与控件表面：新增统一 `WindowMaterialController` 与 `material_policy` / `material_surface`（`surface_spec`、`surface_color`、`effects_allowed`、`subscribe_material_surface`），支持 `solid` / `mica` / `mica_alt` / `acrylic` / `high_contrast` 及 `base` / `nav` / `content` / `card` / `input` / `popup` / `data` 角色与交互状态；窗口仓库新增 DWM SystemBackdrop（属性 38）与旧版 WCA 回退、回读诊断及清理 API；新增 `windowMaterial` 配置并兼容旧 `windowEffect` 迁移。',
           '材质适配覆盖容器、导航、基础控件、菜单/提示/抽屉/弹出层安全采样与数据/专业模块（表格绘制缓存）；Gallery 新增窗口材质验收页，主题设计器接入材质桥接；修复云母悬停提示黑框、非全屏滚动条与控件重叠、暗色滚动条/弹层/高对比度样式，左侧导航与底部状态栏跟随 `fluentMaterial` 动态刷新。',
           'DrawingView 二维绘图工作台：功能区域 `Z`、空白画布从零绘制与按需底图、路径自动建站（约束校验、冲突双选项与原子撤销）、路径正向/反向/双向方向（属性面板、对象列表、叠加层箭头与 SVG 标记）、对象重命名与相机实时同步；批量删除/改色/图层显隐与覆盖层缓存优化。',
           '其他增强与修复：Vispy 线框/实体模式、法线光照、ColorBar 与 PCD 分块读取器注册；新增 `ResponsiveWorkspace`；修复 M14/M15/M16 演示暗色主题与原生标题栏同步跳过隐藏子对话框。',
-          '文档站与发布：GitHub Pages 文档站补齐 43 个官方开源控件（含 `ComboBoxMenu` 原站 `ComboMenu` 差异说明）、新增 6 个独立指南页（图标、主题与样式、QConfig 配置、Qt Designer 提升控件、国际化与翻译、常见问题 FAQ）与 PRO 覆盖对照表，共 54 个静态页；控件库依赖切换为独立维护的 `PySide6-Frameless-Kit==0.8.2.post1`。'
+          '文档站与发布：GitHub Pages 文档站补齐 43 个官方开源控件（含 `ComboBoxMenu` 原站 `ComboMenu` 差异说明）、新增 6 个独立指南页（图标、主题与样式、QConfig 配置、Qt Designer 提升控件、国际化与翻译、常见问题 FAQ）与 PRO 覆盖对照表，共 54 个静态页；控件库依赖切换为历史版本 `PySide6-Frameless-Window-Liber==0.8.2.post1`。'
         ]
       },
       {
@@ -489,7 +498,7 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
         id: 'v1-11-3-post2',
         heading: '1.11.3.post2（2026-12-26，M10–M17、Gallery G1–G5 与 M13 重构）',
         paragraphs: [
-          'Git Tag：`v1.11.3.post2`。GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post2 ；PyPI：https://pypi.org/project/PySide6-Fluent-Kit/1.11.3.post2/ ；Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post2/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post2_x64.exe 。'
+          '历史版本（改名前分发包 `PySide6-Fluent-Widgets-Liber`，PyPI：`https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/`，Git Tag：`v1.11.3.post2`）。完整历史链接见仓库 `CHANGELOG.md`。'
         ],
         bullets: [
           'M10 稳定性与工程治理：提供 Vispy 加载任务句柄、按路径等待文件释放与全部任务排空通知；统一静态版本源至 `fluentkit/_version.py` 并新增资源一致性检查、干净构建/双环境 wheel 验证及 CI 工作流。',
@@ -1271,7 +1280,7 @@ class MainWindow(FluentWindow):
         bullets: [
           '中文：`zh_CN`、`zh_TW`、`zh_HK`',
           '英文 / 欧洲语言：`en_US`、`es_ES`、`pl_PL`、`ru_RU`',
-          '阿拉伯语：`ar_AR`'
+          '阿拉伯语：`ar_AR`（`FluentTranslator` 支持语言级回退，`ar_EG`、`ar_SA` 等阿拉伯语地区 `QLocale` 会自动回退加载 `fluentkit.ar_AR.qm`）'
         ]
       },
       {
@@ -1331,9 +1340,9 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
     sections: [
       {
         id: 'faq-install',
-        heading: '1. 同时安装了官方包与 Liber 包导致导入异常',
+        heading: '1. 误装首版 2.0.0 / 1.0.0 或与上游包共存异常',
         paragraphs: [
-          '两者虽然在 PyPI 上包名不同，但 Python 导入包名均为 `fluentkit`。请在干净的虚拟环境中只安装其中一个：`pip uninstall -y PySide6-Fluent-Kit PySide6-Fluent-Kit` 后再重装 `PySide6-Fluent-Kit`。'
+          '自干净修订版 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1` 起，导入名分别为 `fluentkit` 与 `framelesskit`，无旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）安全共存。若此前误装了首版 `2.0.0` / `1.0.0`，请执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 后重装 `2.0.1` + `1.0.1`；若同环境安装了上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对恢复上游文件。'
         ]
       },
       {

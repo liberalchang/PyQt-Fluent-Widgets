@@ -16,7 +16,7 @@ on:
         type: string
         default: ""
       tag_plan:
-        description: "Optional tag plan (e.g. v1.11.3.post2) to verify alignment"
+        description: "Optional tag plan (e.g. v2.0.1) to verify alignment"
         required: false
         type: string
         default: ""

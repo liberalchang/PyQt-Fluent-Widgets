@@ -54,8 +54,8 @@
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="./about.html">简介</a>
         <a href="../#/i18n">交互式文档</a>
-        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -132,7 +132,7 @@
       <section id="i18n-builtin" class="seo-section">
 <h2>内置语言包与 FluentTranslator</h2>
 <p><code>FluentTranslator</code> 继承自 <code>QTranslator</code>，构造时自动加载 <code>:/qm/i18n/fluentkit.&lt;locale&gt;.qm</code>。未传入 <code>locale</code> 时默认使用系统 <code>QLocale()</code>。当前仓库内置以下 8 种语言资源（位于 <code>fluentkit/_rc/i18n/</code>）：</p>
-<ul><li>中文：<code>zh_CN</code>、<code>zh_TW</code>、<code>zh_HK</code></li><li>英文 / 欧洲语言：<code>en_US</code>、<code>es_ES</code>、<code>pl_PL</code>、<code>ru_RU</code></li><li>阿拉伯语：<code>ar_AR</code></li></ul>
+<ul><li>中文：<code>zh_CN</code>、<code>zh_TW</code>、<code>zh_HK</code></li><li>英文 / 欧洲语言：<code>en_US</code>、<code>es_ES</code>、<code>pl_PL</code>、<code>ru_RU</code></li><li>阿拉伯语：<code>ar_AR</code>（<code>FluentTranslator</code> 支持语言级回退，<code>ar_EG</code>、<code>ar_SA</code> 等阿拉伯语地区 <code>QLocale</code> 会自动回退加载 <code>fluentkit.ar_AR.qm</code>）</li></ul>
 </section>
       <section id="i18n-usage" class="seo-section">
 <h2>同时加载组件库与应用翻译</h2>

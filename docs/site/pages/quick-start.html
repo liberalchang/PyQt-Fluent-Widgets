@@ -54,8 +54,8 @@
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="./about.html">简介</a>
         <a href="../#/quick-start">交互式文档</a>
-        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -129,21 +129,21 @@
       <p>两步接入 <code>PySide6-Fluent-Kit</code>：安装对应依赖，然后从 <code>fluentkit</code> 或对应子包导入控件。</p>
       <section id="pypi-install" class="seo-section">
 <h2>通过 PyPI 安装</h2>
-<p>本版为 <code>2.0.0</code>（2026-12-30）。如果软件源尚未收录该版本，可以下载 [GitHub Release 中的 wheel](<a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/pyside6_fluent_kit-2.0.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/pyside6_fluent_kit-2.0.0-py3-none-any.whl</a>)，在下载目录运行 <code>python -m pip install ./pyside6_fluent_kit-2.0.0-py3-none-any.whl</code>。本版依赖独立窗口包 <code>PySide6-Frameless-Kit==1.0.0</code>（导入名 <code>framelesskit</code>）。</p>
+<p>当前推荐安装的干净已发布基线为 <code>2.0.1</code>（配套 <code>PySide6-Frameless-Kit==1.0.1</code>，导入名分别为 <code>fluentkit</code> 与 <code>framelesskit</code>）。请直接从 PyPI 安装该版本；请勿安装存在旧缓存污染的首版 <code>2.0.0</code> / <code>1.0.0</code>。如需离线安装，请按 <a href="./source-install.html">源码安装</a> 本地构建 wheel。</p>
 <p>基础控件无须 <code>numpy</code> 即可直接导入（M1 已完成 <code>numpy</code> / <code>vispy</code> 懒加载隔离，M11 延迟加载图像处理依赖，M19 进一步启用 PEP 562 顶层按需导出，基础导入约 79–95 ms）。三维场景数据组件与部分数据能力按需依赖 <code>numpy</code>，真实 3D 渲染与 <code>AcrylicLabel</code> 需要安装 <code>[full]</code>，压缩 PCD 读取另需可选 <code>open3d</code>。</p>
-<blockquote class="seo-callout">如果当前环境已安装官方 <code>PySide6-Fluent-Kit</code>，请先执行 <code>pip uninstall -y PySide6-Fluent-Kit</code> 再安装本包。本版新增组件与版本变更清单见 <a href="./changelog.html">更新说明</a>；如需调试源码或构建离线 wheel，请参考 <a href="./source-install.html">源码安装</a>。</blockquote>
+<blockquote class="seo-callout">若环境中此前误装了首版 <code>2.0.0</code> / <code>1.0.0</code>（其中曾误含 <code>qfluentwidgets</code> / <code>qframelesswindow_liber</code> 文件），请先执行 <code>pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit</code>，再安装 <code>PySide6-Fluent-Kit==2.0.1</code> 与 <code>PySide6-Frameless-Kit==1.0.1</code>。若同一环境同时装有上游 <code>PySide6-Fluent-Widgets</code>，请再执行 <code>pip install --force-reinstall PySide6-Fluent-Widgets</code> 核对并恢复上游文件。版本变更见 <a href="./changelog.html">更新说明</a>。</blockquote>
 <h3>精简版（基础控件）</h3>
-<p>基础依赖：<code>PySide6</code>、<code>PySide6-Frameless-Kit==1.0.0</code>、<code>darkdetect</code>（基础控件无须 <code>numpy</code>；三维数据组件按需补充 <code>numpy</code>）。</p>
-<pre class="seo-code"><code>pip install PySide6-Fluent-Kit==2.0.0</code></pre>
+<p>基础依赖：<code>PySide6&gt;=6.5.0</code>、<code>PySide6-Frameless-Kit==1.0.1</code>、<code>darkdetect</code>（基础控件无须 <code>numpy</code>；三维数据组件按需补充 <code>numpy</code>）。</p>
+<pre class="seo-code"><code>pip install PySide6-Fluent-Kit==2.0.1</code></pre>
 <h3>完整版 [full]</h3>
 <p>额外依赖：<code>scipy</code>、<code>pillow</code>、<code>colorthief</code>、<code>PySide6-Addons</code>、<code>vispy&gt;=0.9.0</code>、<code>numpy&gt;=1.20.0</code>、<code>PyOpenGL&gt;=3.1.0</code>（压缩 PCD 另需可选 <code>open3d</code>）。</p>
-<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Kit[full]==2.0.0&quot;</code></pre>
+<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Kit[full]==2.0.1&quot;</code></pre>
 </section>
       <section id="download-gallery" class="seo-section">
-<h2>下载 Gallery 桌面演示安装包（Windows x64）</h2>
-<p>无需配置 Python 环境，可直接下载预编译 Windows x64 安装包体验全部官方、增强与二开控件（含 13 个功能类别、294 个控件级入口、M10–M29 与 M13 双区主题设计器）：</p>
-<blockquote class="seo-callout">预编译安装包通过 GitHub Releases 按版本分发；如需自行打包，可在本地执行 <code>packaging/build_gallery_installer.py</code>（见 <a href="./source-install.html">源码安装</a>）。</blockquote>
-<div class="table-wrap"><table><thead><tr><th>渠道</th><th>说明或地址</th></tr></thead><tbody><tr><td>安装包文件名</td><td><code>PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe</code></td></tr><tr><td>安装包直链（v2.0.0）</td><td><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe</a></td></tr><tr><td>GitHub Release 页面</td><td><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0</a></td></tr><tr><td>全部 Releases 列表</td><td><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a></td></tr></tbody></table></div>
+<h2>运行或获取 Gallery 桌面演示</h2>
+<p>统一桌面 <strong>Liber Gallery</strong> 集成 13 个功能类别、294 个控件级入口、双区主题设计器与窗口材质实时切换。当前可通过本地源码直接启动，或查看 GitHub Releases 获取可用安装包：</p>
+<blockquote class="seo-callout">如需查看本地打包脚本参数与自检命令，请参阅 <a href="./source-install.html">源码安装</a>；如需跳过完整编译检查构建计划，可执行 <code>python -B packaging/build_gallery_installer.py --dry-run</code>。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>方式</th><th>说明或地址</th></tr></thead><tbody><tr><td>本地源码直接启动（推荐）</td><td><code>python -B examples/liber_gallery/main.py</code>（或 <code>python -B -m examples.liber_gallery</code>）</td></tr><tr><td>本地打包 Windows x64 安装包</td><td><code>python -B packaging/build_gallery_installer.py --mode prod --installer full</code></td></tr><tr><td>GitHub Releases 列表</td><td><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a></td></tr><tr><td>PyPI 项目页</td><td><a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">https://pypi.org/project/PySide6-Fluent-Kit/</a></td></tr></tbody></table></div>
 </section>
       <section id="import-rules" class="seo-section">
 <h2>导入路径约定</h2>

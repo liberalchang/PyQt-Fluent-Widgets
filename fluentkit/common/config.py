@@ -326,6 +326,9 @@ class ColorConfigItem(ConfigItem):
 class QConfig(QObject):
     """ Config of app """
 
+    LEGACY_GROUP = "QFluentWidgets"
+    CURRENT_GROUP = "FluentKit"
+
     appRestartSig = Signal()
     themeChanged = Signal(Theme)
     themeChangedFinished = Signal()
@@ -349,10 +352,45 @@ class QConfig(QObject):
         self._cfg = self
         self._forwardedThemeColorCfg = None
         self._windowMaterialExplicit = False
+        self._pendingLegacyBackup = False
+        self._migratedLegacyKeys = ()
 
     def hasExplicitWindowMaterial(self) -> bool:
         """Return True if WindowMaterial was explicitly loaded from config or set."""
         return bool(getattr(self._cfg, "_windowMaterialExplicit", False))
+
+    def hasPendingLegacyMigration(self) -> bool:
+        """Return True if legacy QFluentWidgets keys were loaded and await save/backup."""
+        return bool(getattr(self._cfg, "_pendingLegacyBackup", False))
+
+    def backupLegacyConfig(self) -> Optional[Path]:
+        """Create a one-time backup of the current config file before overwriting legacy settings."""
+        cfg_file = Path(self._cfg.file)
+        if not cfg_file.is_file():
+            return None
+        backup_path = cfg_file.with_name(f"{cfg_file.name}.legacy-backup")
+        if backup_path.exists():
+            if backup_path.is_dir():
+                raise IsADirectoryError(
+                    f"Legacy config backup path is occupied by a directory: {backup_path}"
+                )
+            if not backup_path.is_file():
+                raise OSError(
+                    f"Legacy config backup path exists and is not a regular file: {backup_path}"
+                )
+            return backup_path
+        import shutil
+        shutil.copy2(cfg_file, backup_path)
+        return backup_path
+
+    def save(self):
+        """ save config """
+        self._cfg.file.parent.mkdir(parents=True, exist_ok=True)
+        if getattr(self._cfg, "_pendingLegacyBackup", False) and self._cfg.file.is_file():
+            self.backupLegacyConfig()
+        with open(self._cfg.file, "w", encoding="utf-8") as f:
+            json.dump(self._cfg.toDict(), f, ensure_ascii=False, indent=4)
+        self._cfg._pendingLegacyBackup = False
 
     def get(self, item):
         """ get the value of config item """
@@ -446,12 +484,6 @@ class QConfig(QObject):
 
         return items
 
-    def save(self):
-        """ save config """
-        self._cfg.file.parent.mkdir(parents=True, exist_ok=True)
-        with open(self._cfg.file, "w", encoding="utf-8") as f:
-            json.dump(self._cfg.toDict(), f, ensure_ascii=False, indent=4)
-
     @exceptionHandler()
     def load(self, file=None, config=None):
         """ load config
@@ -503,7 +535,11 @@ class QConfig(QObject):
             if isinstance(item, ConfigItem):
                 items[item.key] = item
 
-        # update the value of config item
+        # Reset legacy migration tracking on every load
+        self._cfg._pendingLegacyBackup = False
+        self._cfg._migratedLegacyKeys = ()
+
+        # update the value of config item (current group always takes priority over legacy group)
         loaded_keys = set()
         for k, v in cfg.items():
             if not isinstance(v, dict) and items.get(k) is not None:
@@ -516,8 +552,28 @@ class QConfig(QObject):
                         items[full_key].deserializeFrom(value)
                         loaded_keys.add(full_key)
 
+        migrated_keys = []
+        legacy_section = cfg.get(self.LEGACY_GROUP)
         wm_key = self._cfg.windowMaterial.key
         we_key = self._cfg.windowEffect.key
+        current_has_wm = wm_key in loaded_keys
+        current_has_we = we_key in loaded_keys
+        if isinstance(legacy_section, dict) and self.LEGACY_GROUP != self.CURRENT_GROUP:
+            self._cfg._pendingLegacyBackup = True
+            for key, value in legacy_section.items():
+                target_key = f"{self.CURRENT_GROUP}.{key}"
+                if target_key in loaded_keys:
+                    continue
+                if target_key == we_key and current_has_wm:
+                    continue
+                if target_key == wm_key and current_has_we:
+                    continue
+                if items.get(target_key) is not None:
+                    items[target_key].deserializeFrom(value)
+                    loaded_keys.add(target_key)
+                    migrated_keys.append(target_key)
+        self._cfg._migratedLegacyKeys = tuple(migrated_keys)
+
         if wm_key in loaded_keys:
             self._cfg._windowMaterialExplicit = True
             if we_key not in loaded_keys:

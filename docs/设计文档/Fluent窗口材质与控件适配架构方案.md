@@ -23,7 +23,7 @@
 
 - **[liberalchang/PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit)**。以完整 PySide6 分支历史为起点，默认分支 PySide6，origin 指向自维护仓，upstream 只用于获取原作者更新。保留[上游 LICENSE](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/LICENSE)、作者信息和变更记录。提供命中测试、拖动缩放、贴靠、窗口标志、DPI、原生材质设置与清理，以及可检查的返回值。后续目标为普通窗口构造不写入材质，保留显式 AcrylicWindow 兼容类。
 - **[liberalchang/PySide6-Fluent-Kit](https://github.com/liberalchang/PySide6-Fluent-Kit)**。目标是只依赖自维护窗口库的公开接口，统一管理模式选择、启动与切换时序、降级、主题令牌、控件绘制、Gallery 及设计器。同一个 HWND 由一个控制器发出请求，原生写入只走窗口库。窗口库不得依赖控件库。
-- **包名与导入**。本地发行名 `PySide6-Frameless-Kit==0.8.2.post1`，导入名 `framelesskit`。独立命名避免两个发行包覆盖同名文件。已迁移 [WebEngine 绝对导入](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/webengine/__init__.py#L6) 和资源路径。已切换 8 个产品文件、9 个示例文件及 Gallery 打包入口。使用 fluentkit 公开入口的业务代码尽量保持不变，直接导入旧包或依赖旧类身份的应用需迁移并验证。禁止在同一窗口对象树混用两套类型。
+- **包名与导入**。历史基线发行名 `PySide6-Frameless-Window-Liber==0.8.2.post1`（导入名 `qframelesswindow_liber`），自独立版本化后迁移为 `PySide6-Frameless-Kit==1.0.1`（导入名 `framelesskit`）。独立命名避免两个发行包覆盖同名文件。已迁移 [WebEngine 绝对导入](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/webengine/__init__.py#L6) 和资源路径。已切换 8 个产品文件、9 个示例文件及 Gallery 打包入口。使用 fluentkit 公开入口的业务代码尽量保持不变，直接导入旧包或依赖旧类身份的应用需迁移并验证。禁止在同一窗口对象树混用两套类型。
 - **开发与构建**。本地以相邻仓库和可编辑安装联调。CI 锁定测试过的提交或 wheel，不强制 submodule。先验证窗口库最小示例，再验证控件库两种宿主和 Gallery。同步上游时只提取已验证修复，避免自动跟踪分支头。
 - **发布与回退**。本地两个 wheel 位于共同父目录的 wheelhouse 中。 [setup.py](../../setup.py#L52) 和 [requirements.txt](../../requirements.txt) 已固定窗口库版本。远程 CI 或公开发布前，先将窗口 wheel 提供给目标包索引，控件库正式发布需另升版本。验证干净安装、旧包升级和两包共存时的导入路径，确认仅安装主包就能启动 Gallery。回退时恢复上一组通过验证的两包版本，首次迁移失败则恢复旧主包与原 0.8.2 组合。
 

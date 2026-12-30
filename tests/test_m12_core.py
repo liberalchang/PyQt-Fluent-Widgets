@@ -156,7 +156,10 @@ class TestM12TypingAndPyTyped(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="qfw_pytyped_whl_") as tmp:
             whl = Path(tmp) / "dummy-0.0.1-py3-none-any.whl"
             with zipfile.ZipFile(whl, "w") as zf:
-                zf.writestr("pkg.dist-info/METADATA", "Metadata-Version: 2.1\nVersion: 0.0.1\n")
+                zf.writestr(
+                    "pyside6_fluent_kit-0.0.1.dist-info/METADATA",
+                    "Metadata-Version: 2.1\nName: PySide6-Fluent-Kit\nVersion: 0.0.1\n",
+                )
                 zf.writestr("fluentkit/_version.py", "__version__ = '0.0.1'\n")
                 zf.writestr("fluentkit/_rc/resource.py", "")
                 zf.writestr("fluentkit/hybrid/resource_qml.py", "")

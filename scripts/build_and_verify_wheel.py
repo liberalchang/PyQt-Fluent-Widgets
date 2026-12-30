@@ -162,6 +162,90 @@ def _pkg_version(name: str) -> str | None:
         return None
 
 
+def _audit_wheel_identity(
+    infos: list[zipfile.ZipInfo],
+    metadata_name: str | None,
+    metadata_version: str | None,
+    expected_version: str | None,
+) -> dict[str, Any]:
+    """Strictly validate all wheel member orig_filename paths, duplicates, top-level allowlist, and dist-info identity."""
+    norm_expected_dist = re.sub(r"[-_.]+", "_", PACKAGE_NAME).lower()
+    bad_paths: list[str] = []
+    duplicate_members: list[str] = []
+    seen_raw: set[str] = set()
+    seen_trimmed: set[str] = set()
+    top_level: set[str] = set()
+    dist_info_dirs: set[str] = set()
+
+    for zi in infos:
+        raw = zi.orig_filename
+        if raw in seen_raw:
+            duplicate_members.append(raw)
+        seen_raw.add(raw)
+        if not raw or "\x00" in raw or "\\" in raw:
+            bad_paths.append(raw)
+            continue
+        if raw.startswith("/") or re.match(r"^[A-Za-z]:", raw):
+            bad_paths.append(raw)
+            continue
+        is_dir = raw.endswith("/") or zi.is_dir()
+        trimmed = raw[:-1] if raw.endswith("/") else raw
+        if trimmed in seen_trimmed:
+            duplicate_members.append(raw)
+        seen_trimmed.add(trimmed)
+        parts = trimmed.split("/")
+        if any(seg in ("", ".", "..") for seg in parts):
+            bad_paths.append(raw)
+            continue
+        if len(parts) == 1 and not is_dir:
+            bad_paths.append(raw)
+            top_level.add(parts[0])
+            continue
+        top = parts[0]
+        top_level.add(top)
+        if top.endswith(".dist-info"):
+            dist_info_dirs.add(top)
+
+    ver_for_dist = expected_version or metadata_version
+    expected_dist_info = f"{norm_expected_dist}-{ver_for_dist}.dist-info" if ver_for_dist else None
+    matching_dist_info = set()
+    if ver_for_dist:
+        for d in dist_info_dirs:
+            stem = d[:-len(".dist-info")]
+            parts = stem.split("-", 1)
+            if len(parts) == 2:
+                norm_dir_dist = re.sub(r"[-_.]+", "_", parts[0]).lower()
+                if norm_dir_dist == norm_expected_dist and parts[1] == ver_for_dist:
+                    matching_dist_info.add(d)
+    allowed_top = {"fluentkit"} | matching_dist_info
+    unexpected_top = sorted(top_level - allowed_top)
+    norm_meta_name = re.sub(r"[-_.]+", "_", metadata_name).lower() if metadata_name else None
+    name_ok = norm_meta_name == norm_expected_dist
+    dist_info_ok = (
+        len(dist_info_dirs) == 1
+        and len(matching_dist_info) == 1
+        and name_ok
+    )
+    return {
+        "top_level_entries": sorted(top_level),
+        "unexpected_top_level": unexpected_top,
+        "dist_info_dirs": sorted(dist_info_dirs),
+        "expected_dist_info": expected_dist_info,
+        "bad_member_paths": sorted(set(bad_paths)),
+        "duplicate_members": sorted(set(duplicate_members)),
+        "metadata_name": metadata_name,
+        "name_matches": name_ok,
+        "dist_info_ok": dist_info_ok,
+        "allowlist_ok": (
+            not unexpected_top
+            and not bad_paths
+            and not duplicate_members
+            and dist_info_ok
+            and "fluentkit" in top_level
+        ),
+    }
+
+
 def inspect_wheel(
     wheel_path: Path,
     expected_version: str | None = None,
@@ -169,17 +253,23 @@ def inspect_wheel(
     expected_sha256: str | None = None,
     expected_requires_python: str | None = None,
 ) -> dict[str, Any]:
-    """检查 wheel 归档内容、元数据版本、Python 文件集合、资源文件与已删除遗留文件。"""
+    """检查 wheel 归档内容、元数据版本、顶层白名单、dist-info 身份、Python 文件集合与资源文件。"""
     with zipfile.ZipFile(wheel_path, "r") as zf:
-        names = [n.replace("\\", "/") for n in zf.namelist()]
+        infos = list(zf.infolist())
+        names = [zi.orig_filename for zi in infos]
         name_set = set(names)
+        metadata_name = None
         metadata_version = None
         requires_python = None
         requires_dist: list[str] = []
-        for n in names:
-            if n.endswith(".dist-info/METADATA"):
-                meta_text = _normalize_newlines(zf.read(n).decode("utf-8", errors="replace"))
+        for zi in infos:
+            raw = zi.orig_filename
+            if not zi.is_dir() and raw.count("/") == 1 and raw.endswith(".dist-info/METADATA"):
+                meta_text = _normalize_newlines(zf.read(zi).decode("utf-8", errors="replace"))
                 header_text = meta_text.split("\n\n", 1)[0]
+                mn = re.search(r"^Name:\s*(.+)$", header_text, re.MULTILINE)
+                if mn:
+                    metadata_name = mn.group(1).strip()
                 m = re.search(r"^Version:\s*(.+)$", header_text, re.MULTILINE)
                 if m:
                     metadata_version = m.group(1).strip()
@@ -192,6 +282,8 @@ def inspect_wheel(
                     if line.startswith("Requires-Dist:")
                 ]
                 break
+
+    identity = _audit_wheel_identity(infos, metadata_name, metadata_version, expected_version)
 
     py_files = sorted(n for n in names if n.startswith("fluentkit/") and n.endswith(".py"))
     py_file_set = set(py_files)
@@ -218,12 +310,22 @@ def inspect_wheel(
         "wheel_size_bytes": wheel_path.stat().st_size,
         "wheel_sha256": sha256,
         "sha256_matches": sha256_ok,
+        "metadata_name": metadata_name,
+        "name_matches": identity["name_matches"],
         "metadata_version": metadata_version,
         "version_matches": version_ok,
         "requires_python": requires_python,
         "requires_python_matches": requires_python_ok,
         "requires_dist": requires_dist,
         "total_entries": len(names),
+        "top_level_entries": identity["top_level_entries"],
+        "unexpected_top_level": identity["unexpected_top_level"],
+        "dist_info_dirs": identity["dist_info_dirs"],
+        "expected_dist_info": identity["expected_dist_info"],
+        "dist_info_ok": identity["dist_info_ok"],
+        "bad_member_paths": identity["bad_member_paths"],
+        "duplicate_members": identity["duplicate_members"],
+        "allowlist_ok": identity["allowlist_ok"],
         "python_files_count": len(py_files),
         "expected_python_files_count": len(expected_python_files) if expected_python_files is not None else None,
         "python_files_set_checked": py_set_checked,
@@ -242,6 +344,7 @@ def inspect_wheel(
             and requires_python_ok
             and sha256_ok
             and py_set_ok
+            and identity["allowlist_ok"]
             and "fluentkit/py.typed" in name_set
             and "fluentkit/_version.py" in name_set
             and "fluentkit/_rc/resource.py" in name_set

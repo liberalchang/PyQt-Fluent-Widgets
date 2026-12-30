@@ -10,10 +10,7 @@ const BASE_URL = 'https://liberalchang.github.io/PySide6-Fluent-Kit';
 const REPO_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Kit/';
 const RELEASES_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases';
-const RELEASE_TAG_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0';
-const GALLERY_INSTALLER_NAME = 'PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe';
-const GALLERY_INSTALLER_URL = `https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/${GALLERY_INSTALLER_NAME}`;
-const CURRENT_VERSION = '2.0.0';
+const CURRENT_VERSION = '2.0.1';
 const LASTMOD = '2026-12-30';
 
 function loadDocsData() {
@@ -296,8 +293,8 @@ function renderStaticPage(page, allPages, idx) {
       <nav class="seo-actions" aria-label="快捷导航">
         <a href="./about.html">简介</a>
         <a href="${esc(interactiveUrl)}">交互式文档</a>
-        <a href="${esc(GALLERY_INSTALLER_URL)}" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="${esc(RELEASE_TAG_URL)}" target="_blank" rel="noopener noreferrer">Release v${CURRENT_VERSION}</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="${esc(RELEASES_URL)}" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="${esc(PYPI_URL)}" target="_blank" rel="noopener noreferrer">PyPI</a>
         <a href="${esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -381,12 +378,12 @@ function main() {
     '        <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">',
     '          <h1>PySide6-Fluent-Kit 文档</h1>',
     `          <p>PySide6-Fluent-Kit 是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 ${CURRENT_VERSION}（${LASTMOD}），导入包名为 <code>fluentkit</code>，配套窗口库 <code>PySide6-Frameless-Kit</code>（<code>framelesskit</code>）。覆盖基础输入、导航、反馈、数据工作区、窗口材质、主题设计器、Vispy 2D/3D、DrawingView、ECharts 图表、AI 对话工作台与 QML Hybrid 混合窗口。基础控件无须 numpy：<code>pip install PySide6-Fluent-Kit==${CURRENT_VERSION}</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Kit[full]==${CURRENT_VERSION}&quot;</code>。</p>`,
-    `          <p><strong>下载 Gallery（Windows x64）：</strong><a href="${GALLERY_INSTALLER_URL}">${GALLERY_INSTALLER_NAME}</a> | <a href="${RELEASE_TAG_URL}">GitHub Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">全部 Releases</a></p>`,
+    `          <p><strong>Gallery 与发行页：</strong><a href="pages/quick-start.html#download-gallery">本地启动与打包说明</a> | <a href="${RELEASES_URL}">GitHub Releases</a> | <a href="${PYPI_URL}">PyPI（${CURRENT_VERSION}）</a></p>`,
     '          <h2>全部文档页面</h2>',
     '          <ul>',
     listItems,
     '          </ul>',
-    `          <p><a href="${RELEASE_TAG_URL}">Release v${CURRENT_VERSION}</a> | <a href="${RELEASES_URL}">GitHub Releases</a> | <a href="${REPO_URL}">GitHub 仓库</a> | <a href="${PYPI_URL}">PyPI</a></p>`,
+    `          <p><a href="${RELEASES_URL}">GitHub Releases</a> | <a href="${REPO_URL}">GitHub 仓库</a> | <a href="${PYPI_URL}">PyPI</a></p>`,
     '        </div>',
     '      </noscript>',
     `      ${endMarker}`

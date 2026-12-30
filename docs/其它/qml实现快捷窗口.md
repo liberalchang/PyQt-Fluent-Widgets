@@ -221,7 +221,7 @@ FluentHybridWindow（主窗口）
 ## 八、部署与使用
 ### 1. 项目目录扩展（不修改原有结构）
 ```
-zhiyiyo-pyqt-fluent-widgets/
+PySide6-Fluent-Kit/
 ├─ fluentkit/
 │  └─ hybrid/（新增混合架构模块）
 │     ├─ __init__.py
