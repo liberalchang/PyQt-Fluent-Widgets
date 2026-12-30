@@ -473,6 +473,10 @@ class TestWindowMaterialAcceptance(unittest.TestCase):
             self.assertIsInstance(fluent_win, StandaloneFluentMaterialWindow)
             self.assertIsInstance(plain_win, StandalonePlainMaterialWindow)
             self.assertNotIsInstance(plain_win, FluentWindow)
+            nav = fluent_win.navigationInterface
+            self.assertTrue(nav.isAutoExpandWidthEnabled())
+            self.assertTrue(nav.isAutoResizeEnabled())
+            self.assertTrue(nav.isAutoDetectContentMinimumWidthEnabled())
 
             f_snap = fluent_win.materialSnapshot()
             p_snap = plain_win.materialSnapshot()

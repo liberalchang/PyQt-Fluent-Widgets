@@ -1016,6 +1016,7 @@ def _preview_chat_native(parent=None) -> QWidget:
 # ---------------- Official Missing Demos ----------------
 def _preview_official_windows(parent=None) -> QWidget:
     from fluentkit import FluentWindow, MSFluentWindow, SplashScreen, SplitFluentWindow
+    from ._adaptive_nav_window_demo import ADAPTIVE_NAV_WINDOW_NAMES, create_adaptive_nav_window_demo
 
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
@@ -1023,17 +1024,26 @@ def _preview_official_windows(parent=None) -> QWidget:
     lay.setSpacing(12)
 
     spawned: List[QWidget] = []
-    status = CaptionLabel("点击按钮体验各官方窗口形态（关闭或切换页面时自动清理）", outer)
+    status = CaptionLabel(
+        "点击按钮体验各官方窗口形态（FluentWindow / SplitFluentWindow 示例默认启用三项自适应导航参数；预览释放或关闭窗口时自动清理）",
+        outer,
+    )
+    status.setWordWrap(True)
 
     def _open_window(cls, title: str):
-        w = cls()
-        w.setWindowTitle(title)
-        w.resize(820, 520)
-        page = QWidget()
-        page.setObjectName(f"page_{cls.__name__}")
-        QVBoxLayout(page).addWidget(SubtitleLabel(f"{title} 内容页", page))
-        w.addSubInterface(page, FluentIcon.HOME, "首页")
+        if cls.__name__ in ADAPTIVE_NAV_WINDOW_NAMES:
+            w = create_adaptive_nav_window_demo(cls, f"{title} · 自适应导航示例")
+            w.setAttribute(Qt.WA_DeleteOnClose)
+        else:
+            w = cls()
+            w.setWindowTitle(title)
+            w.resize(820, 520)
+            page = QWidget()
+            page.setObjectName(f"page_{cls.__name__}")
+            QVBoxLayout(page).addWidget(SubtitleLabel(f"{title} 内容页", page))
+            w.addSubInterface(page, FluentIcon.HOME, "首页")
         spawned.append(w)
+        w.destroyed.connect(lambda _obj=None, win=w: spawned.remove(win) if win in spawned else None)
         w.show()
         status.setText(f"已启动：{title}")
 

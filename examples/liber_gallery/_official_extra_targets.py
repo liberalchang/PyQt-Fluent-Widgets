@@ -142,24 +142,35 @@ def _build_setting_card_group(item, parent):
 # ------------------------------------------------------------------
 def _build_window_launcher(cls_name: str, label: str, desc: str, parent: Optional[QWidget]) -> QWidget:
     from fluentkit import CaptionLabel, FluentIcon, PrimaryPushButton, SubtitleLabel
+    from ._adaptive_nav_window_demo import ADAPTIVE_NAV_WINDOW_NAMES, create_adaptive_nav_window_demo
 
     outer, lay = _make_card_host(label, desc, parent)
     spawned: List[QWidget] = []
-    status = CaptionLabel("点击按钮启动独立窗口预览（切换页面时自动关闭清理）", outer)
+    if cls_name in ADAPTIVE_NAV_WINDOW_NAMES:
+        hint = "点击按钮启动独立窗口预览（示例默认启用三项自适应导航参数；预览释放或关闭 Gallery 时自动清理）"
+    else:
+        hint = "点击按钮启动独立窗口预览（预览释放或关闭 Gallery 时自动清理）"
+    status = CaptionLabel(hint, outer)
+    status.setWordWrap(True)
     btn = PrimaryPushButton(f"启动 {label}", outer, FluentIcon.APPLICATION)
 
     def _open():
         import fluentkit as qfw
 
         cls = getattr(qfw, cls_name)
-        w = cls()
-        w.setWindowTitle(label)
-        w.resize(820, 520)
-        page = QWidget()
-        page.setObjectName(f"page_{cls_name}")
-        QVBoxLayout(page).addWidget(SubtitleLabel(f"{label} 内容页", page))
-        w.addSubInterface(page, FluentIcon.HOME, "首页")
+        if cls_name in ADAPTIVE_NAV_WINDOW_NAMES:
+            w = create_adaptive_nav_window_demo(cls, f"{label} · 自适应导航示例")
+            w.setAttribute(Qt.WA_DeleteOnClose)
+        else:
+            w = cls()
+            w.setWindowTitle(label)
+            w.resize(820, 520)
+            page = QWidget()
+            page.setObjectName(f"page_{cls_name}")
+            QVBoxLayout(page).addWidget(SubtitleLabel(f"{label} 内容页", page))
+            w.addSubInterface(page, FluentIcon.HOME, "首页")
         spawned.append(w)
+        w.destroyed.connect(lambda _obj=None, win=w: spawned.remove(win) if win in spawned else None)
         w.show()
         status.setText(f"已启动：{label}")
 
@@ -618,9 +629,19 @@ EXTRA_BUILDERS: Dict[str, Callable[[Dict[str, object], Optional[QWidget]], QWidg
     "official-settings/options-setting-card": _build_options_setting_card,
     "official-settings/setting-card-group": _build_setting_card_group,
     # official-windows
-    "official-windows/fluent-window": lambda _it, p: _build_window_launcher("FluentWindow", "FluentWindow", "标准侧栏导航 Fluent 主窗口。", p),
+    "official-windows/fluent-window": lambda _it, p: _build_window_launcher(
+        "FluentWindow",
+        "FluentWindow",
+        "标准侧栏导航 Fluent 主窗口；本示例启用 autoExpandWidth、autoResizeNavigation 与 autoDetectContentMinimumWidth（库构造默认均为 False）。",
+        p,
+    ),
     "official-windows/ms-fluent-window": lambda _it, p: _build_window_launcher("MSFluentWindow", "MSFluentWindow", "Microsoft Store 风格紧凑图标侧栏窗口。", p),
-    "official-windows/split-fluent-window": lambda _it, p: _build_window_launcher("SplitFluentWindow", "SplitFluentWindow", "标题栏横跨右侧内容区的分栏式 Fluent 主窗口。", p),
+    "official-windows/split-fluent-window": lambda _it, p: _build_window_launcher(
+        "SplitFluentWindow",
+        "SplitFluentWindow",
+        "标题栏横跨右侧内容区的分栏式 Fluent 主窗口；本示例启用 autoExpandWidth、autoResizeNavigation 与 autoDetectContentMinimumWidth（库构造默认均为 False）。",
+        p,
+    ),
     "official-windows/splash-screen": _build_splash_screen,
     # official-labels-avatars
     "official-labels-avatars/display-label": lambda _it, p: _build_text_label("DisplayLabel", "DisplayLabel", "Fluent 最大号展示标题标签。", p),

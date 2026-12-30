@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
+from .catalog import adaptive_nav_window_code
+
 
 def _item(
     target_key: str,
@@ -1111,23 +1113,14 @@ view.resizeToSuitableWidth()
             "fluent-window",
             "FluentWindow",
             aliases=["Fluent窗口", "主窗口"],
-            summary="标准侧栏导航 Fluent 主窗口（按钮启动独立窗口预览，关闭时自动清理）。",
+            summary="标准侧栏导航 Fluent 主窗口；支持可选 autoExpandWidth、autoResizeNavigation 与 autoDetectContentMinimumWidth（库构造默认均为 False，本示例默认启用，释放预览或关闭时自动清理）。",
             module="fluentkit.window.fluent_window",
             import_path="from fluentkit import FluentWindow, FluentIcon",
-            signature="FluentWindow(parent=None, showReturnButton=True)",
-            methods="addSubInterface(interface, icon, text, position=...), switchTo(interface)",
+            signature="FluentWindow(parent=None, showReturnButton=True, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False)",
+            methods="addSubInterface(interface, icon, text, position=...), switchTo(interface), removeInterface(interface, isDelete=False)",
             signals="继承 FluentWindowBase",
-            keywords="fluentwindow window navigation 窗口 主窗口",
-            code="""from PySide6.QtWidgets import QWidget
-from fluentkit import FluentWindow, FluentIcon
-
-win = FluentWindow()
-win.resize(900, 600)
-home = QWidget()
-home.setObjectName("homeInterface")
-win.addSubInterface(home, FluentIcon.HOME, "首页")
-win.show()
-""",
+            keywords="fluentwindow window navigation autoExpandWidth autoResizeNavigation autoDetectContentMinimumWidth 自适应 窗口 主窗口",
+            code=adaptive_nav_window_code("FluentWindow"),
         ),
         _item(
             "ms-fluent-window",
@@ -1155,23 +1148,14 @@ win.show()
             "split-fluent-window",
             "SplitFluentWindow",
             aliases=["分栏Fluent窗口", "通栏窗口"],
-            summary="标题栏横跨右侧内容区的分栏式 Fluent 主窗口（按钮启动独立窗口预览）。",
+            summary="标题栏横跨右侧内容区的分栏式 Fluent 主窗口；支持可选 autoExpandWidth、autoResizeNavigation 与 autoDetectContentMinimumWidth（库构造默认均为 False，本示例默认启用，释放预览或关闭时自动清理）。",
             module="fluentkit.window.fluent_window",
             import_path="from fluentkit import SplitFluentWindow, FluentIcon",
-            signature="SplitFluentWindow(parent=None)",
-            methods="addSubInterface(interface, icon, text, position=...)",
+            signature="SplitFluentWindow(parent=None, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False)",
+            methods="addSubInterface(interface, icon, text, position=...), switchTo(interface), removeInterface(interface, isDelete=False)",
             signals="继承 FluentWindow",
-            keywords="splitfluentwindow split window 分栏 窗口",
-            code="""from PySide6.QtWidgets import QWidget
-from fluentkit import SplitFluentWindow, FluentIcon
-
-win = SplitFluentWindow()
-win.resize(900, 600)
-home = QWidget()
-home.setObjectName("homeInterface")
-win.addSubInterface(home, FluentIcon.HOME, "首页")
-win.show()
-""",
+            keywords="splitfluentwindow split window autoExpandWidth autoResizeNavigation autoDetectContentMinimumWidth 自适应 分栏 窗口",
+            code=adaptive_nav_window_code("SplitFluentWindow"),
         ),
         _item(
             "splash-screen",

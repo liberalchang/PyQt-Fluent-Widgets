@@ -9,6 +9,29 @@ can always import it safely.
 from typing import Dict, List, Optional, Tuple
 
 
+def adaptive_nav_window_code(cls_name: str, var_name: str = "win") -> str:
+    """Shared pure-Python snippet template for sidebar windows with adaptive navigation."""
+    v = var_name
+    return (
+        "from PySide6.QtWidgets import QWidget\n"
+        f"from fluentkit import {cls_name}, FluentIcon\n\n"
+        f"{v} = {cls_name}(\n"
+        "    autoExpandWidth=True,\n"
+        "    autoResizeNavigation=True,\n"
+        "    autoDetectContentMinimumWidth=True,\n"
+        ")\n"
+        f"{v}.resize(960, 620)\n"
+        "overview = QWidget()\n"
+        'overview.setObjectName("overviewInterface")\n'
+        "overview.setMinimumWidth(560)\n"
+        "detail = QWidget()\n"
+        'detail.setObjectName("detailInterface")\n'
+        f'{v}.addSubInterface(overview, FluentIcon.HOME, "概览")\n'
+        f'{v}.addSubInterface(detail, FluentIcon.DOCUMENT, "自适应详情")\n'
+        f"{v}.show()\n"
+    )
+
+
 CATEGORIES: List[Dict[str, str]] = [
     {"id": "input", "label": "输入", "pageId": "liber-input", "description": "数值、单位、路径、增强输入、颜色选择器与对话输入控件。"},
     {"id": "data", "label": "数据", "pageId": "liber-data", "description": "数据管理组合页、可排序表格、数据网格、属性表与表单。"},
@@ -1374,24 +1397,16 @@ page.show()
         "extraDep": "",
         "isComposite": False,
         "isPriority": False,
-        "summary": "上游官方窗口框架：FluentWindow、MSFluentWindow、SplitFluentWindow 与 SplashScreen 启动页。",
+        "summary": "上游官方窗口框架：FluentWindow、SplitFluentWindow（支持可选 autoExpandWidth / autoResizeNavigation / autoDetectContentMinimumWidth，库默认 False，本示例默认开启）、MSFluentWindow 与 SplashScreen 启动页。",
         "module": "fluentkit.window",
         "importPath": "from fluentkit import FluentWindow, MSFluentWindow, SplitFluentWindow, SplashScreen",
-        "signature": "FluentWindow(parent=None, showReturnButton=True) / MSFluentWindow(parent=None) / SplitFluentWindow(parent=None)",
+        "signature": "FluentWindow(parent=None, showReturnButton=True, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False) / MSFluentWindow(parent=None) / SplitFluentWindow(parent=None, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False)",
         "methods": "addSubInterface(interface, icon, text, position=...)",
         "signals": "继承 QWidget",
         "previewFactory": "official_windows",
         "screenshot": "",
-        "keywords": "official 官方 window fluentwindow msfluentwindow splitfluentwindow splashscreen 窗口",
-        "code": """from PySide6.QtWidgets import QWidget
-from fluentkit import FluentWindow, FluentIcon
-
-win = FluentWindow()
-page = QWidget()
-page.setObjectName("home")
-win.addSubInterface(page, FluentIcon.HOME, "首页")
-win.show()
-""",
+        "keywords": "official 官方 window fluentwindow msfluentwindow splitfluentwindow splashscreen autoExpandWidth autoResizeNavigation autoDetectContentMinimumWidth 自适应 窗口",
+        "code": adaptive_nav_window_code("FluentWindow"),
     },
     {
         "id": "official-settings",

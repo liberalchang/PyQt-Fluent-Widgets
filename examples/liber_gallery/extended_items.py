@@ -2,6 +2,8 @@
 
 import re
 
+from .catalog import adaptive_nav_window_code
+
 # Class, caption, gallery family, functional type, source module, constructor, methods, signals.
 _CONTROLS = (
     ("Chip", "纸片组件", "enhanced-inputs", "input", "inputs_selection", "parent=None", "setText, setIcon, setIconSize, setUserData", "clicked, toggled, closed"),
@@ -58,9 +60,9 @@ _CONTROLS = (
     ("OutlinedExclusiveLiteFilter", "描边互斥过滤器", "drawer-window", "navigation", "views_filters", "items=None, parent=None, *, deselectable=False", "setDeselectable, setCurrentIndex, setCurrentText, clearSelection", "currentChanged"),
     ("OutlinedMultiSelectionLiteFilter", "描边多选过滤器", "drawer-window", "navigation", "views_filters", "items=None, parent=None", "setItemSelected, setSelectedIndexes, setSelectedTexts, clearSelection", "itemToggled"),
     ("GuideWindow", "分步引导窗口", "drawer-window", "windows", "views_windows", "parent=None, showReturnButton=False, *, prevText='上一步', nextText='下一步', finishText='完成'", "addStep, addSubInterface, removeInterface, setCurrentIndex", "stepChanged, finished"),
-    ("FilledFluentWindow", "填充流畅窗口", "drawer-window", "windows", "views_windows", "parent=None, showReturnButton=True", "addSubInterface", "objectNameChanged"),
+    ("FilledFluentWindow", "填充流畅窗口", "drawer-window", "windows", "views_windows", "parent=None, showReturnButton=True, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False", "addSubInterface", "objectNameChanged"),
     ("FilledMSFluentWindow", "填充微软商店样式的流畅窗口", "drawer-window", "windows", "views_windows", "parent=None", "addSubInterface, switchTo", "objectNameChanged"),
-    ("FilledSplitFluentWindow", "填充拆分流畅窗口", "drawer-window", "windows", "views_windows", "parent=None", "addSubInterface", "objectNameChanged"),
+    ("FilledSplitFluentWindow", "填充拆分流畅窗口", "drawer-window", "windows", "views_windows", "parent=None, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False", "addSubInterface", "objectNameChanged"),
     ("FluentMainWindow", "流畅主窗口", "drawer-window", "windows", "views_windows", "parent=None", "setMenuBar, addMenu, setMenuBarVisible, addToolBar", "statusMessageChanged"),
     ("IndeterminateProgressPushButton", "加载状态按钮", "status-indicators", "feedback", "feedback_progress", "text='', parent=None, icon=None, loadingText='', disableWhileLoading=True", "setText, setLoadingText, setLoading, start", "loadingChanged"),
     ("ProgressInfoBar", "进度消息条", "status-indicators", "feedback", "feedback_notification", "icon, title, content='', orient=Qt.Vertical, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False", "setRange, setValue, setProgress, setProgressTextVisible", "valueChanged, finished"),
@@ -119,7 +121,12 @@ _CONTROLS = (
 )
 
 
+_ADAPTIVE_SIDEBAR_WINDOWS = frozenset({"FilledFluentWindow", "FilledSplitFluentWindow"})
+
+
 def _example(name, label):
+    if name in _ADAPTIVE_SIDEBAR_WINDOWS:
+        return adaptive_nav_window_code(name, var_name="widget")
     args = {
         "Chip": '"仅看已完成", checked=True',
         "StepProgressBar": '["选择文件", "校验", "完成"]',
@@ -173,14 +180,26 @@ def _example(name, label):
 def extensions():
     """Yield new child entries without replacing existing catalog parents or defaults."""
     for name, label, entry, category, module, args, methods, signals in _CONTROLS:
+        is_adaptive = name in _ADAPTIVE_SIDEBAR_WINDOWS
+        summary = (
+            f"{label}；支持可选 autoExpandWidth、autoResizeNavigation 与 autoDetectContentMinimumWidth"
+            "（库构造默认均为 False，本示例默认启用）。"
+            if is_adaptive
+            else label
+        )
+        keywords = (
+            f"{name} {label} autoExpandWidth autoResizeNavigation autoDetectContentMinimumWidth 自适应 导航"
+            if is_adaptive
+            else f"{name} {label}"
+        )
         yield entry, {
             "targetKey": re.sub(r"(?<=[a-z])(?=[A-Z])", "-", name).lower(),
             "displayName": name,
             "typeId": category,
             "kind": "control",
             "aliases": [label],
-            "keywords": f"{name} {label}",
-            "summary": label,
+            "keywords": keywords,
+            "summary": summary,
             "module": f"fluentkit.components.widgets.{module}",
             "importPath": f"from fluentkit import {name}",
             "signature": f"{name}({args})",
