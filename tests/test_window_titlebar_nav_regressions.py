@@ -1200,5 +1200,812 @@ class TestF2AutoResizeNavigation(unittest.TestCase):
                 _flush()
 
 
+class TestF3AutoDetectContentMinimumWidth(unittest.TestCase):
+    def tearDown(self):
+        setTheme(Theme.LIGHT)
+        _flush()
+
+    def test_default_disabled_and_constructor_flags_on_four_variants(self):
+        """Default is off (zero content-detection calls); constructor flag works on all 4 sidebar variants."""
+        for cls in (FluentWindow, SplitFluentWindow, FilledFluentWindow, FilledSplitFluentWindow):
+            with self.subTest(window=cls.__name__):
+                default_win = cls(autoResizeNavigation=True, autoExpandWidth=True)
+                _make_pages(default_win, ["概览", "设置"], prefix=f"f3_def_{cls.__name__}")
+                default_win.stackedWidget.setMinimumWidth(750)
+                self.assertFalse(default_win.navigationInterface.isAutoDetectContentMinimumWidthEnabled())
+                self.assertEqual(default_win.navigationInterface.effectiveExpandWidth(), 120)
+                self.assertEqual(default_win.navigationInterface.getAutoResizeRange(), (606, 806))
+
+                # With default disabled, steady drag never calls _contentMinimumWidth
+                default_win.resize(1250, 700)
+                default_win.show()
+                _wait_ani(default_win.navigationInterface.panel)
+                panel_def = default_win.navigationInterface.panel
+                detect_calls = 0
+                orig_detect = panel_def._contentMinimumWidth
+
+                def _spy_detect():
+                    nonlocal detect_calls
+                    detect_calls += 1
+                    return orig_detect()
+
+                panel_def._contentMinimumWidth = _spy_detect
+                try:
+                    for k in range(20):
+                        w = 1150 + k
+                        panel_def.eventFilter(default_win, QResizeEvent(QSize(w, 700), QSize(w - 1, 700)))
+                    self.assertEqual(detect_calls, 0)
+                finally:
+                    panel_def._contentMinimumWidth = orig_detect
+                default_win.deleteLater()
+
+                # Enabled via constructor on all 4 variants
+                win = cls(
+                    autoResizeNavigation=True,
+                    autoExpandWidth=True,
+                    autoDetectContentMinimumWidth=True,
+                )
+                _make_pages(win, ["概览", "设置"], prefix=f"f3_on_{cls.__name__}")
+                win.stackedWidget.setMinimumWidth(750)
+                self.assertTrue(win.navigationInterface.isAutoDetectContentMinimumWidthEnabled())
+                self.assertTrue(win.navigationInterface.isAutoResizeEnabled())
+                self.assertTrue(win.navigationInterface.isAutoExpandWidthEnabled())
+                self.assertEqual(win.navigationInterface.effectiveExpandWidth(), 120)
+                self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1071))
+
+                # Auto-detect alone does NOT enable auto-resize
+                detect_only = cls(autoExpandWidth=True, autoDetectContentMinimumWidth=True)
+                _make_pages(detect_only, ["概览", "设置"], prefix=f"f3_only_{cls.__name__}")
+                detect_only.stackedWidget.setMinimumWidth(750)
+                self.assertTrue(detect_only.navigationInterface.isAutoDetectContentMinimumWidthEnabled())
+                self.assertFalse(detect_only.navigationInterface.isAutoResizeEnabled())
+                detect_only.resize(1300, 700)
+                detect_only.show()
+                _flush(40)
+                self.assertEqual(detect_only.navigationInterface.panel.displayMode, NavigationDisplayMode.COMPACT)
+
+                win.deleteLater()
+                detect_only.deleteLater()
+                _flush()
+
+    def test_baseline_short_nav_120_content_750_drag_boundaries(self):
+        """W=120, C=750 -> default range (871, 1071); 1250->870 collapses & shrinks to 798; 1070 stays, 1071 expands."""
+        for cls in (FluentWindow, SplitFluentWindow, FilledFluentWindow, FilledSplitFluentWindow):
+            with self.subTest(window=cls.__name__):
+                win = cls(
+                    autoResizeNavigation=True,
+                    autoExpandWidth=True,
+                    autoDetectContentMinimumWidth=True,
+                )
+                _make_pages(win, ["概览", "设置"], prefix=f"f3_base_{cls.__name__}")
+                win.stackedWidget.setMinimumWidth(750)
+                panel = win.navigationInterface.panel
+
+                self.assertEqual(win.navigationInterface.effectiveExpandWidth(), 120)
+                self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1071))
+
+                win.resize(1250, 700)
+                win.show()
+                _wait_ani(panel)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self.assertEqual(win.navigationInterface.width(), 120)
+
+                # 871 stays EXPAND (strict < 871 to collapse)
+                win.resize(871, 700)
+                _wait_ani(panel)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+                # 870 collapses -> COMPACT, allowing window to continue shrinking to 798 (48 + 750)
+                win.resize(870, 700)
+                _wait_ani(panel)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+                self.assertEqual(win.navigationInterface.width(), 48)
+
+                win.resize(798, 700)
+                _flush(20)
+                self.assertEqual(win.width(), 798)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+                # 1070 stays COMPACT
+                win.resize(1070, 700)
+                _wait_ani(panel)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+                # 1071 expands back to EXPAND
+                win.resize(1071, 700)
+                _wait_ani(panel)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self.assertEqual(win.navigationInterface.width(), 120)
+
+                win.deleteLater()
+                _flush()
+
+    def test_layout_overhead_hidden_page_child_layout_and_fallbacks(self):
+        """Covers outer/inner margins, spacing, extra sibling (C=889), hidden page minWidth (801),
+        child layout minimumSizeHint, window setMinimumWidth non-accumulation, and no-layout/vertical fallbacks."""
+        # 1. Extra layout overhead: outer margins 13+17, spacing 7*2, inner margins 6+9, sibling 80, stacked 750 -> C=889
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        _make_pages(win, ["概览", "设置"], prefix="f3_ovh")
+        win.stackedWidget.setMinimumWidth(750)
+        win.hBoxLayout.setContentsMargins(13, 0, 17, 0)
+        win.hBoxLayout.setSpacing(7)
+        win.widgetLayout.setContentsMargins(6, 48, 9, 0)
+        sibling = QWidget(win)
+        sibling.setFixedWidth(80)
+        win.hBoxLayout.addWidget(sibling)
+
+        panel = win.navigationInterface.panel
+        self.assertEqual(panel._contentMinimumWidth(), 889)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1010, 1210))
+
+        # Top-level window.setMinimumWidth must NOT corrupt C
+        win.setMinimumWidth(1150)
+        self.assertEqual(panel._contentMinimumWidth(), 889)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1010, 1210))
+        win.setMinimumWidth(0)
+
+        win.resize(1300, 700)
+        win.show()
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(panel._contentMinimumWidth(), 889)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1010, 1210))
+
+        # During collapse animation C stays constant (889)
+        win.resize(1009, 700)
+        QTest.qWait(25)
+        self.assertEqual(panel._contentMinimumWidth(), 889)
+        _wait_ani(panel)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(panel._contentMinimumWidth(), 889)
+        win.deleteLater()
+        _flush()
+
+        # 2. Hidden page minWidth (800 -> stackedWidget 801) & child layout minimumSizeHint
+        win2 = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        p1 = QLabel("Short")
+        p1.setObjectName("f3_hid_p1")
+        win2.addSubInterface(p1, FIF.HOME, "概览")
+
+        p_hidden = QWidget()
+        p_hidden.setObjectName("f3_hid_p2")
+        p_hidden.setMinimumWidth(800)
+        win2.addSubInterface(p_hidden, FIF.SETTING, "设置")
+        self.assertIs(win2.stackedWidget.currentWidget(), p1)
+        self.assertEqual(win2.navigationInterface.panel._contentMinimumWidth(), 801)
+        self.assertEqual(win2.navigationInterface.getAutoResizeRange(), (922, 1122))
+
+        # Page driven by inner layout minimumSizeHint (760 + 10 + 10 = 780, plus stackedWidget 1px border = 781)
+        win2.removeInterface(p_hidden, isDelete=True)
+        p_lay = QWidget()
+        p_lay.setObjectName("f3_hid_p3")
+        lay = QHBoxLayout(p_lay)
+        lay.setContentsMargins(10, 0, 10, 0)
+        inner = QWidget(p_lay)
+        inner.setMinimumWidth(760)
+        lay.addWidget(inner)
+        win2.addSubInterface(p_lay, FIF.INFO, "布局")
+        self.assertEqual(win2.navigationInterface.panel._contentMinimumWidth(), 781)
+        self.assertEqual(win2.navigationInterface.getAutoResizeRange(), (902, 1102))
+        win2.deleteLater()
+        _flush()
+
+        # 3. Safe fallbacks: no layout on host, vertical-only layout, and standalone panel in CardWidget (incl. MENU)
+        no_lay_host = QWidget()
+        no_lay_host.resize(900, 500)
+        p_nolay = NavigationPanel(no_lay_host)
+        p_nolay.setAutoExpandWidthEnabled(True)
+        p_nolay.addItem("nl_a", FIF.HOME, "概览")
+        p_nolay.setAutoDetectContentMinimumWidthEnabled(True)
+        self.assertIsNone(p_nolay._contentMinimumWidth())
+        self.assertEqual(p_nolay.getAutoResizeRange(), (606, 806))
+        no_lay_host.deleteLater()
+
+        v_host = QWidget()
+        v_lay = QVBoxLayout(v_host)
+        p_vert = NavigationPanel(v_host)
+        p_vert.setAutoExpandWidthEnabled(True)
+        p_vert.addItem("vt_a", FIF.HOME, "概览")
+        wide_below = QWidget(v_host)
+        wide_below.setMinimumWidth(800)
+        v_lay.addWidget(p_vert)
+        v_lay.addWidget(wide_below)
+        p_vert.setAutoDetectContentMinimumWidthEnabled(True)
+        self.assertIsNone(p_vert._contentMinimumWidth())
+        self.assertEqual(p_vert.getAutoResizeRange(), (606, 806))
+        v_host.deleteLater()
+
+        # Standalone panel in CardWidget horizontal layout (normal and MENU)
+        card_host = QWidget()
+        outer = QHBoxLayout(card_host)
+        outer.setContentsMargins(10, 0, 12, 0)
+        card = CardWidget(card_host)
+        cl = QHBoxLayout(card)
+        cl.setContentsMargins(5, 5, 7, 5)
+        cl.setSpacing(9)
+        pnl = NavigationPanel(card)
+        pnl.setAutoExpandWidthEnabled(True)
+        pnl.addItem("st_a", FIF.HOME, "概览")
+        pnl.setAutoDetectContentMinimumWidthEnabled(True)
+        sib = QWidget(card)
+        sib.setMinimumWidth(600)
+        cl.addWidget(pnl)
+        cl.addWidget(sib)
+        outer.addWidget(card)
+        card_host.resize(750, 500)
+        card_host.show()
+        _flush(30)
+        # C = 600 + 5 + 7 + 9 + 10 + 12 = 643
+        self.assertEqual(pnl._contentMinimumWidth(), 643)
+        self.assertEqual(pnl.getAutoResizeRange(), (764, 964))
+        # At 750 < 120 + 643 = 763, manual expand opens MENU and preserves C=643 while detached
+        pnl.expand(useAni=False)
+        _flush(20)
+        self.assertEqual(pnl.displayMode, NavigationDisplayMode.MENU)
+        self.assertEqual(card_host.width(), 750)
+        self.assertEqual(pnl._contentMinimumWidth(), 643)
+        card_host.deleteLater()
+        _flush()
+
+    def test_dynamic_page_and_min_width_changes_refresh_without_drag(self):
+        """Adding/removing/switching pages and mutating min widths refresh auto-resize without another drag."""
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        p1 = QLabel("Base")
+        p1.setObjectName("f3_dyn_p1")
+        win.addSubInterface(p1, FIF.HOME, "概览")
+        panel = win.navigationInterface.panel
+
+        win.resize(900, 600)
+        win.show()
+        _wait_ani(panel)
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (606, 806))
+
+        # 1. Add a hidden page with minWidth=800 -> C=801, range=(922, 1122) -> collapses without drag
+        p_wide = QWidget()
+        p_wide.setObjectName("f3_dyn_wide")
+        p_wide.setMinimumWidth(800)
+        win.addSubInterface(p_wide, FIF.SETTING, "宽页")
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (922, 1122))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # 2. Remove the wide page -> C drops back, range=(606, 806) -> expands without drag
+        win.removeInterface(p_wide, isDelete=True)
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (606, 806))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        # 3. Dynamic stackedWidget.setMinimumWidth increase & decrease without drag
+        win.resize(950, 600)
+        _wait_ani(panel)
+        _flush(20)
+        win.stackedWidget.setMinimumWidth(900)
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1021, 1221))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        win.stackedWidget.setMinimumWidth(400)
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (606, 806))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        # 4. Hidden page increases minWidth while hidden, then switchTo(page) refreshes without drag
+        win.stackedWidget.setMinimumWidth(0)
+        _flush(30)
+        p_switch = QWidget()
+        p_switch.setObjectName("f3_dyn_switch")
+        win.addSubInterface(p_switch, FIF.INFO, "切换")
+        _flush(30)
+        win.resize(1000, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        p_switch.setMinimumWidth(950)
+        win.switchTo(p_switch)
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1072, 1272))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        win.deleteLater()
+        _flush()
+
+    def test_nav_rename_auto_and_manual_width_and_runtime_toggle(self):
+        """Nav rename/auto-width, manual setExpandWidth, and runtime toggle refresh without next drag."""
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        pages = _make_pages(win, ["概览", "设置"], prefix="f3_navw")
+        win.stackedWidget.setMinimumWidth(750)
+        panel = win.navigationInterface.panel
+        item0 = panel.widget(pages[0].objectName())
+
+        # Start at 1200 -> EXPAND, then resize to 950 (still EXPAND within 871..1071)
+        win.resize(1200, 600)
+        win.show()
+        _wait_ani(panel)
+        win.resize(950, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.width(), 950)
+
+        # 1. Auto-width rename grows W so W + 750 + 1 > 950 -> collapses immediately without stretching window
+        item0.setText("Extraordinarily Long Navigation Label Name")
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        wide_w = win.navigationInterface.effectiveExpandWidth()
+        self.assertGreater(wide_w, 200)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (wide_w + 751, wide_w + 951))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(win.width(), 950)
+
+        # 2. At width 1100 (< wide_w + 951), shrinking name back to short expands immediately without drag
+        win.resize(1100, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        item0.setText("概览")
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.effectiveExpandWidth(), 120)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1071))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        # 3. Manual setExpandWidth(260) at width 950 -> collapses without stretching; setExpandWidth(120) at 1100 -> expands
+        win.resize(950, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        win.navigationInterface.setExpandWidth(260)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertFalse(win.navigationInterface.isAutoExpandWidthEnabled())
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1011, 1211))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(win.width(), 950)
+
+        win.resize(1100, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        win.navigationInterface.setExpandWidth(120)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1071))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        # 4. Runtime toggle on/off at width 870 (auto-detect off -> range (606, 806) EXPAND; on -> (871, 1071) COMPACT)
+        win.navigationInterface.setAutoDetectContentMinimumWidthEnabled(False)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (606, 806))
+        win.resize(870, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        win.navigationInterface.setAutoDetectContentMinimumWidthEnabled(True)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1071))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        win.navigationInterface.setAutoDetectContentMinimumWidthEnabled(False)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (606, 806))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        win.deleteLater()
+        _flush()
+
+    def test_custom_range_combination_and_restore_on_disable(self):
+        """Custom setAutoResizeRange preserves user hysteresis when safe or shifted, and restores when disabled."""
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        _make_pages(win, ["概览", "设置"], prefix="f3_cust")
+        win.stackedWidget.setMinimumWidth(750)  # W=120, C=750 -> floor=871, side-by-side=870
+
+        # Case 1: user range already above floor -> keep exact user range & gap (100)
+        win.navigationInterface.setAutoResizeRange(900, 1000)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (900, 1000))
+
+        # Case 2: user collapse below floor -> lift collapse to 871, keep user gap (150)
+        win.navigationInterface.setAutoResizeRange(600, 750)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1021))
+
+        # Disabling content detection restores original custom range (constrained only by base threshold 806)
+        win.navigationInterface.setAutoDetectContentMinimumWidthEnabled(False)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (600, 806))
+
+        # Re-enabling reapplies floor cleanly
+        win.navigationInterface.setAutoDetectContentMinimumWidthEnabled(True)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1021))
+
+        # Case 3: user range with wide gap (600, 1400 -> gap 800) preserves 800 gap on lift, restores on disable
+        win.navigationInterface.setAutoResizeRange(600, 1400)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (871, 1671))
+        win.navigationInterface.setAutoDetectContentMinimumWidthEnabled(False)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (600, 1400))
+
+        win.deleteLater()
+        _flush()
+
+    def test_manual_expand_menu_preserves_state_modes_and_drag_cache_performance(self):
+        """Narrow manual expand enters MENU without stretching; LayoutRequest/manual state/non-collapsible/minimal/
+        height-only/rapid reversal/cache reuse are all preserved."""
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        pages = _make_pages(win, ["概览", "设置"], prefix="f3_pres")
+        win.stackedWidget.setMinimumWidth(750)  # W=120, C=750 -> W+C=870, range=(871, 1071)
+        panel = win.navigationInterface.panel
+
+        # 1. Width < W + C (869 < 870) -> manual expand enters MENU and does NOT stretch window
+        win.resize(869, 600)
+        win.show()
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        panel.expand(useAni=True)
+        _wait_ani(panel)
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertEqual(win.width(), 869)
+
+        # Ordinary LayoutRequest and even growing C while MENU is open must NOT collapse MENU
+        QCoreApplication.sendEvent(win, QEvent(QEvent.LayoutRequest))
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        win.stackedWidget.setMinimumWidth(780)
+        _flush(40)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        win.stackedWidget.setMinimumWidth(750)
+        _flush(40)
+        panel.collapse()
+        _wait_ani(panel)
+
+        # 2. Manual collapse in wide window (1250) survives LayoutRequest, height-only resize, and C shrink
+        win.resize(1250, 600)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        panel.collapse()
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # Ordinary LayoutRequest / label update must not undo manual collapse
+        pages[0].setText("Updated Label Text")
+        QCoreApplication.sendEvent(win, QEvent(QEvent.LayoutRequest))
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # Height-only resize must not undo manual collapse
+        win.resize(1250, 680)
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # Shrinking C while already in wide zone (1250 >= old_expand 1071) must not undo manual collapse
+        win.stackedWidget.setMinimumWidth(400)
+        _flush(40)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        win.stackedWidget.setMinimumWidth(750)
+        _flush(40)
+
+        # 3. Rapid resize reversal settles cleanly at final width (use a real width change from 1250)
+        win.resize(1280, 680)
+        _wait_ani(panel)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        win.resize(840, 680)
+        QTest.qWait(25)
+        win.resize(1280, 680)
+        _wait_ani(panel)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        win.resize(840, 680)
+        _wait_ani(panel)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        win.resize(1280, 680)
+        QTest.qWait(25)
+        win.resize(840, 680)
+        _wait_ani(panel)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # 4. Steady drag with content detection enabled reuses cached width and avoids hidden box scan
+        win.resize(1200, 680)
+        _wait_ani(panel)
+        _flush(20)
+        measure_calls = 0
+        hidden_scan_calls = 0
+        orig_measure = panel._measureWidgetWidth
+        orig_hidden_scan = panel._hiddenBoxNonNavWidth
+
+        def _spy_measure(w):
+            nonlocal measure_calls
+            measure_calls += 1
+            return orig_measure(w)
+
+        def _spy_hidden_scan(layout, skip_idx=-1, count_skipped_slot=True):
+            nonlocal hidden_scan_calls
+            hidden_scan_calls += 1
+            return orig_hidden_scan(layout, skip_idx=skip_idx, count_skipped_slot=count_skipped_slot)
+
+        panel._measureWidgetWidth = _spy_measure
+        panel._hiddenBoxNonNavWidth = _spy_hidden_scan
+        try:
+            for k in range(50):
+                w = 1150 + (k % 50)
+                panel.eventFilter(win, QResizeEvent(QSize(w, 680), QSize(w - 1, 680)))
+            self.assertEqual(measure_calls, 0, "Steady drag unexpectedly re-measured navigation widgets")
+            self.assertEqual(hidden_scan_calls, 0, "Steady drag on visible window unexpectedly ran hidden layout scan")
+        finally:
+            panel._measureWidgetWidth = orig_measure
+            panel._hiddenBoxNonNavWidth = orig_hidden_scan
+
+        # 5. Non-collapsible stays EXPAND even below W+C+1
+        win.navigationInterface.setCollapsible(False)
+        win.resize(870, 680)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        win.deleteLater()
+
+        # 6. Minimal mode never auto-opens MENU even with content detection enabled
+        m_host = QWidget()
+        m_lay = QHBoxLayout(m_host)
+        m_panel = NavigationPanel(m_host, isMinimalEnabled=True)
+        m_panel.addItem("min_a", FIF.HOME, "概览")
+        m_content = QWidget(m_host)
+        m_content.setMinimumWidth(600)
+        m_lay.addWidget(m_panel)
+        m_lay.addWidget(m_content)
+        m_panel.setAutoDetectContentMinimumWidthEnabled(True)
+        m_panel.setAutoResizeEnabled(True)
+        m_host.resize(1300, 600)
+        m_host.show()
+        _wait_ani(m_panel)
+        _flush(30)
+        self.assertEqual(m_panel.displayMode, NavigationDisplayMode.MINIMAL)
+        m_content.setMinimumWidth(200)
+        _flush(40)
+        self.assertEqual(m_panel.displayMode, NavigationDisplayMode.MINIMAL)
+        m_host.deleteLater()
+        _flush()
+
+    def test_exact_w_plus_c_manual_expand_uses_menu_and_never_traps_shrink(self):
+        """Review #1: W=120, C=750 -> 1250->870 collapses; manual expand(False) at exact W+C (870)
+        with autoResize+detect enters MENU so window can still shrink to 798; at 871 enters EXPAND and still shrinks."""
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        _make_pages(win, ["概览", "设置"], prefix="f3_trap")
+        win.stackedWidget.setMinimumWidth(750)
+        panel = win.navigationInterface.panel
+
+        win.resize(1250, 700)
+        win.show()
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        # Collapse at 870 (== W + C)
+        win.resize(870, 700)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(win.navigationInterface.width(), 48)
+
+        # Manual expand(False) at exact W + C (870) must open MENU (not EXPAND) so window is NOT trapped at 870
+        panel.expand(useAni=False)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertEqual(win.navigationInterface.width(), 48)
+        self.assertEqual(win.width(), 870)
+
+        # Shrinking below 870 down to 798 must succeed cleanly
+        win.resize(798, 700)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.width(), 798)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # At 871 (W + C + 1), manual expand(False) enters side-by-side EXPAND, and dragging to 870 still collapses to 798
+        win.resize(871, 700)
+        _flush(20)
+        panel.expand(useAni=False)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.navigationInterface.width(), 120)
+
+        win.resize(870, 700)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        win.resize(798, 700)
+        _flush(20)
+        self.assertEqual(win.width(), 798)
+
+        win.deleteLater()
+        _flush()
+
+    def test_same_custom_range_set_expand_width_keeps_panel_and_items_synced(self):
+        """Review #2 & #3: 960px window, C=450, W=120, custom range (1000, 1250), manual expand(False) then
+        setExpandWidth(200) must sync panel width=200, nav width=200, and item width=190 (both detect off and on)."""
+        for detect in (False, True):
+            with self.subTest(autoDetect=detect):
+                win = FluentWindow(
+                    autoResizeNavigation=True,
+                    autoExpandWidth=True,
+                    autoDetectContentMinimumWidth=detect,
+                )
+                _make_pages(win, ["概览", "设置"], prefix=f"f3_sync_{detect}")
+                win.stackedWidget.setMinimumWidth(450)
+                win.navigationInterface.setAutoResizeRange(1000, 1250)
+                panel = win.navigationInterface.panel
+
+                win.resize(960, 600)
+                win.show()
+                _wait_ani(panel)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+                panel.expand(useAni=False)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self.assertEqual(panel.width(), 120)
+
+                win.navigationInterface.setExpandWidth(200)
+                _flush(20)
+                self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+                self.assertEqual(panel.width(), 200)
+                self.assertEqual(win.navigationInterface.width(), 200)
+                for item_obj in panel.items.values():
+                    self.assertEqual(item_obj.widget.width(), 190)
+
+                win.deleteLater()
+                _flush()
+
+    def test_default_off_preserves_legacy_hidden_auto_resize_and_dynamic_c_shrink_after_collapse(self):
+        """Review #3 & #4: Default-off preserves legacy hidden setAutoResizeEnabled; dynamic C=350->910 at 1000px
+        collapses cleanly so the window can immediately shrink to 958 (48 + 910)."""
+        # Review #3: Default-off hidden setAutoResizeEnabled on wide unshown window preserves legacy behavior
+        legacy = FluentWindow(autoExpandWidth=True)
+        _make_pages(legacy, ["概览", "设置"], prefix="f3_legacy_hid")
+        legacy.resize(1300, 700)
+        self.assertFalse(legacy.isVisible())
+        legacy.navigationInterface.setAutoResizeEnabled(True)
+        _wait_ani(legacy.navigationInterface.panel)
+        self.assertEqual(legacy.navigationInterface.panel.displayMode, NavigationDisplayMode.EXPAND)
+        legacy.deleteLater()
+        _flush()
+
+        # Review #4: Dynamic C=350->910 at 1000px collapses cleanly and allows shrinking down to 958
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        _make_pages(win, ["概览", "设置"], prefix="f3_c910")
+        win.stackedWidget.setMinimumWidth(350)
+        panel = win.navigationInterface.panel
+        win.resize(1000, 600)
+        win.show()
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        win.stackedWidget.setMinimumWidth(910)
+        _flush(40)
+        _wait_ani(panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1031, 1231))
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(win.navigationInterface.width(), 48)
+
+        win.resize(958, 600)
+        _flush(20)
+        self.assertEqual(win.width(), 958)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        win.deleteLater()
+        _flush()
+
+    def test_hidden_window_spacer_and_retain_size_when_hidden(self):
+        """Hidden/unshown window accounts for addSpacing(125) without extra spacing and honors retainSizeWhenHidden."""
+        win = FluentWindow(
+            autoResizeNavigation=True,
+            autoExpandWidth=True,
+            autoDetectContentMinimumWidth=True,
+        )
+        _make_pages(win, ["概览", "设置"], prefix="f3_sp")
+        win.stackedWidget.setMinimumWidth(750)
+        win.hBoxLayout.setSpacing(7)
+        win.hBoxLayout.addSpacing(125)
+        # C = 750 + 7 (nav<->widgetLayout) + 125 (spacer, no extra spacing) = 882; W=120 -> (1003, 1203)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1003, 1203))
+
+        # Check plain addSpacing(125) with default spacing=0 -> C = 875, range = (996, 1196)
+        win.hBoxLayout.setSpacing(0)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (996, 1196))
+
+        # Show and verify identical to Qt visible layout, then hide and verify still identical
+        win.resize(1250, 600)
+        win.show()
+        _wait_ani(win.navigationInterface.panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (996, 1196))
+
+        win.hide()
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (996, 1196))
+
+        # Hidden sibling with retainSizeWhenHidden=True keeps its minimum width; plain hidden sibling does not
+        retained = QWidget(win)
+        retained.setFixedWidth(40)
+        sp_ret = retained.sizePolicy()
+        sp_ret.setRetainSizeWhenHidden(True)
+        retained.setSizePolicy(sp_ret)
+        retained.hide()
+        win.hBoxLayout.addWidget(retained)
+
+        plain_hidden = QWidget(win)
+        plain_hidden.setFixedWidth(60)
+        plain_hidden.hide()
+        win.hBoxLayout.addWidget(plain_hidden)
+
+        # C = 750 + 125 + 40 = 915 -> range = (1036, 1236) both hidden and shown
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1036, 1236))
+        win.show()
+        _wait_ani(win.navigationInterface.panel)
+        _flush(20)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (1036, 1236))
+
+        win.deleteLater()
+        _flush()
+
+
 if __name__ == "__main__":
     unittest.main()

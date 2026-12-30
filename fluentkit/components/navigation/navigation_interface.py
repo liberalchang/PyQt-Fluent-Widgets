@@ -399,6 +399,14 @@ class NavigationInterface(QWidget):
         """ whether the auto resize is enabled """
         return self.panel.isAutoResizeEnabled()
 
+    def setAutoDetectContentMinimumWidthEnabled(self, enabled: bool = True):
+        """ set whether horizontal non-navigation content minimum width is auto-detected """
+        self.panel.setAutoDetectContentMinimumWidthEnabled(enabled)
+
+    def isAutoDetectContentMinimumWidthEnabled(self) -> bool:
+        """ whether content minimum width auto-detection is enabled """
+        return self.panel.isAutoDetectContentMinimumWidthEnabled()
+
     def getAutoResizeRange(self) -> tuple:
         """ get the auto resize range (collapse_width, expand_width) """
         return self.panel.getAutoResizeRange()

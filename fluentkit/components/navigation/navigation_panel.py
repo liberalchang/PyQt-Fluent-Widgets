@@ -5,7 +5,8 @@ from typing import Optional, Union
 
 from PySide6.QtCore import Qt, QPropertyAnimation, QRect, QRectF, QSize, QEvent, QEasingCurve, Signal, QPoint, QTimer
 from PySide6.QtGui import QResizeEvent, QIcon, QColor, QFont, QFontMetrics, QPainter, QPainterPath, QPen
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QFrame, QApplication, QHBoxLayout, QBoxLayout, QGridLayout
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFrame, QApplication, QHBoxLayout,
+                               QBoxLayout, QGridLayout, QSizePolicy, QStackedWidget)
 try:
     from shiboken6 import isValid as _is_valid_qobject
 except Exception:
@@ -104,6 +105,10 @@ class NavigationPanel(QFrame):
         self._autoResizeCollapseWidth = self.DEFAULT_MINIMUM_EXPAND_WIDTH - self.AUTO_RESIZE_DEFAULT_HYSTERESIS
         self._autoResizeExpandWidth = self.DEFAULT_MINIMUM_EXPAND_WIDTH
         self._lastAutoResizeWidth: Optional[int] = None
+        self._isAutoDetectContentMinimumWidthEnabled = False
+        self._lastAutoResizeRange: Optional[tuple] = None
+        self._autoResizeRefreshScheduled = False
+        self._inAutoResizeRefresh = False
 
         # 自动计算展开宽度相关属性与增量缓存
         self._isAutoExpandWidthEnabled = False
@@ -372,19 +377,303 @@ class NavigationPanel(QFrame):
         elif mode == NavigationDisplayMode.MINIMAL:
             self.hide()
 
+    @staticmethod
+    def _isHorizontalBoxLayout(layout) -> bool:
+        return isinstance(layout, QBoxLayout) and layout.direction() in (
+            QBoxLayout.LeftToRight,
+            QBoxLayout.RightToLeft,
+        )
+
+    @staticmethod
+    def _hasOtherNonEmptyItem(layout, skip_idx: int = -1) -> bool:
+        for i in range(layout.count()):
+            if i == skip_idx:
+                continue
+            item = layout.itemAt(i)
+            if item is not None and not item.isEmpty():
+                return True
+        return False
+
+    @staticmethod
+    def _findLayoutChainForWidget(layout, widget: QWidget):
+        if layout is None or not _is_valid_qobject(layout):
+            return None
+        idx = layout.indexOf(widget)
+        if idx >= 0:
+            return [(layout, idx)]
+        for i in range(layout.count()):
+            item = layout.itemAt(i)
+            sub = item.layout() if item is not None else None
+            if sub is not None:
+                sub_chain = NavigationPanel._findLayoutChainForWidget(sub, widget)
+                if sub_chain is not None:
+                    return [(layout, i)] + sub_chain
+        return None
+
+    @staticmethod
+    def _findLayoutChainForLayout(root_layout, target_layout):
+        if root_layout is None or not _is_valid_qobject(root_layout):
+            return None
+        if root_layout is target_layout:
+            return []
+        for i in range(root_layout.count()):
+            item = root_layout.itemAt(i)
+            sub = item.layout() if item is not None else None
+            if sub is not None:
+                if sub is target_layout:
+                    return [(root_layout, i)]
+                sub_chain = NavigationPanel._findLayoutChainForLayout(sub, target_layout)
+                if sub_chain is not None:
+                    return [(root_layout, i)] + sub_chain
+        return None
+
+    @staticmethod
+    def _hiddenWidgetMinWidth(wid: QWidget) -> int:
+        if wid is None or not _is_valid_qobject(wid):
+            return 0
+        sp = wid.sizePolicy()
+        if wid.isHidden() and not sp.retainSizeWhenHidden():
+            return 0
+        max_w = wid.maximumWidth()
+        mw = wid.minimumWidth()
+        if mw > 0:
+            return min(max_w, mw)
+        if sp.horizontalPolicy() == QSizePolicy.Ignored:
+            return 0
+        view = getattr(wid, "view", None)
+        if isinstance(view, QStackedWidget):
+            v_mw = view.minimumWidth()
+            v_min = (
+                min(view.maximumWidth(), v_mw)
+                if v_mw > 0
+                else max(0, view.minimumSizeHint().width())
+            )
+            cm = wid.contentsMargins()
+            lay = wid.layout()
+            lm = lay.contentsMargins() if lay is not None else None
+            extra = (lm.left() + lm.right()) if lm is not None else 0
+            return min(max_w, cm.left() + cm.right() + extra + v_min)
+        return min(max_w, max(0, wid.minimumSizeHint().width()))
+
+    @staticmethod
+    def _hiddenBoxNonNavWidth(layout: QBoxLayout, skip_idx: int = -1, count_skipped_slot: bool = True) -> int:
+        is_horiz = NavigationPanel._isHorizontalBoxLayout(layout)
+        m = layout.contentsMargins()
+        sp = max(0, layout.spacing())
+        total = 0
+        max_w = 0
+        visible_items = 1 if (skip_idx >= 0 and count_skipped_slot) else 0
+        for i in range(layout.count()):
+            if i == skip_idx:
+                continue
+            item = layout.itemAt(i)
+            if item is None:
+                continue
+            sub = item.layout()
+            if sub is not None:
+                if item.isEmpty():
+                    continue
+                if isinstance(sub, QBoxLayout):
+                    w_item = NavigationPanel._hiddenBoxNonNavWidth(sub, skip_idx=-1, count_skipped_slot=False)
+                else:
+                    w_item = max(0, sub.minimumSize().width())
+                visible_items += 1
+            else:
+                wid = item.widget()
+                if wid is not None:
+                    if wid.isHidden() and not wid.sizePolicy().retainSizeWhenHidden():
+                        continue
+                    w_item = NavigationPanel._hiddenWidgetMinWidth(wid)
+                    visible_items += 1
+                else:
+                    # QSpacerItem.isEmpty() is always True yet still contributes its fixed minimum width
+                    # without adding inter-item layout spacing.
+                    w_item = max(0, item.minimumSize().width())
+                    if w_item <= 0 and item.isEmpty():
+                        continue
+                    if not item.isEmpty():
+                        visible_items += 1
+            if is_horiz:
+                total += w_item
+            elif w_item > max_w:
+                max_w = w_item
+        if is_horiz:
+            gaps = max(0, visible_items - 1) * sp
+            return m.left() + m.right() + total + gaps
+        return m.left() + m.right() + max_w
+
+    def _contentMinimumWidth(self) -> Optional[int]:
+        """ Derive horizontal non-navigation minimum width C from Qt layout minimum sizes. """
+        window = self.window()
+        if window is None or not _is_valid_qobject(window):
+            return None
+
+        nav_if = self._navigationInterfaceParent()
+        if nav_if is not None:
+            nav_widget = nav_if
+            host_widget = nav_if.parentWidget()
+            saved_layout = None
+        else:
+            nav_widget = self
+            if self.parent() is self._parent:
+                host_widget = self.parentWidget()
+                saved_layout = None
+            else:
+                host_widget = (
+                    self._parent
+                    if (self._parent is not None and _is_valid_qobject(self._parent))
+                    else None
+                )
+                layout_info = self._menuOriginState.get("layout") if self._menuOriginState else None
+                saved_layout = (
+                    layout_info[0]
+                    if (layout_info is not None and _is_valid_qobject(layout_info[0]))
+                    else None
+                )
+
+        if host_widget is None or not _is_valid_qobject(host_widget):
+            return None
+
+        is_hidden = not window.isVisible()
+        total_c = 0
+        found_horizontal = False
+        cur_widget = nav_widget
+        cur_host = host_widget
+        pending_saved_layout = saved_layout
+
+        while cur_host is not None and _is_valid_qobject(cur_host):
+            host_layout = cur_host.layout()
+            if host_layout is None or not _is_valid_qobject(host_layout):
+                return None
+
+            if pending_saved_layout is not None:
+                chain = self._findLayoutChainForLayout(host_layout, pending_saved_layout)
+                if chain is None:
+                    return None
+                leaf = pending_saved_layout
+                if self._isHorizontalBoxLayout(leaf):
+                    found_horizontal = True
+                    if is_hidden:
+                        leaf_c = self._hiddenBoxNonNavWidth(leaf, skip_idx=-1, count_skipped_slot=False)
+                        if self._hasOtherNonEmptyItem(leaf):
+                            sp = leaf.spacing()
+                            if sp > 0:
+                                leaf_c += sp
+                    else:
+                        leaf_c = max(0, leaf.minimumSize().width())
+                        if self._hasOtherNonEmptyItem(leaf):
+                            sp = leaf.spacing()
+                            if sp > 0:
+                                leaf_c += sp
+                    total_c += leaf_c
+                elif isinstance(leaf, QGridLayout) and leaf.columnCount() > 1:
+                    found_horizontal = True
+                    leaf_c = max(0, leaf.minimumSize().width())
+                    if self._hasOtherNonEmptyItem(leaf):
+                        hsp = leaf.horizontalSpacing()
+                        if hsp > 0:
+                            leaf_c += hsp
+                    total_c += leaf_c
+                else:
+                    m = leaf.contentsMargins()
+                    total_c += m.left() + m.right()
+                pending_saved_layout = None
+            else:
+                chain = self._findLayoutChainForWidget(host_layout, cur_widget)
+                if chain is None:
+                    return None
+
+            for lay, idx in reversed(chain):
+                item = lay.itemAt(idx)
+                if item is None:
+                    return None
+                if self._isHorizontalBoxLayout(lay):
+                    found_horizontal = True
+                    if is_hidden:
+                        part = self._hiddenBoxNonNavWidth(lay, skip_idx=idx, count_skipped_slot=True)
+                    else:
+                        part = max(0, lay.minimumSize().width() - item.minimumSize().width())
+                        if item.isEmpty() and self._hasOtherNonEmptyItem(lay, idx):
+                            sp = lay.spacing()
+                            if sp > 0:
+                                part += sp
+                    total_c += part
+                elif isinstance(lay, QGridLayout) and lay.columnCount() > 1:
+                    found_horizontal = True
+                    part = max(0, lay.minimumSize().width() - item.minimumSize().width())
+                    if item.isEmpty() and self._hasOtherNonEmptyItem(lay, idx):
+                        hsp = lay.horizontalSpacing()
+                        if hsp > 0:
+                            part += hsp
+                    total_c += part
+                else:
+                    m = lay.contentsMargins()
+                    total_c += m.left() + m.right()
+
+            cm = cur_host.contentsMargins()
+            total_c += cm.left() + cm.right()
+
+            if cur_host is window or cur_host.isWindow():
+                break
+            cur_widget = cur_host
+            cur_host = cur_host.parentWidget()
+
+        return total_c if found_horizontal else None
+
+    def _baseExpandModeThreshold(self) -> int:
+        """ Default minimum window width where expand() enters side-by-side EXPAND mode. """
+        return self.minimumExpandWidth + self.effectiveExpandWidth() - self.DEFAULT_EXPAND_WIDTH
+
     def _expandModeThreshold(self) -> int:
         """ Minimum window width where expand() enters side-by-side EXPAND mode. """
-        return self.minimumExpandWidth + self.effectiveExpandWidth() - self.DEFAULT_EXPAND_WIDTH
+        base_threshold = self._baseExpandModeThreshold()
+        if not self._isAutoDetectContentMinimumWidthEnabled:
+            return base_threshold
+        content_min = self._contentMinimumWidth()
+        if content_min is None:
+            return base_threshold
+        content_floor = self.effectiveExpandWidth() + content_min
+        if self._isAutoResizeEnabled and self._isCollapsible:
+            content_floor += 1
+        return max(base_threshold, content_floor)
+
+    def setAutoDetectContentMinimumWidthEnabled(self, enabled: bool = True):
+        """ Enable or disable automatic detection of horizontal non-navigation content minimum width.
+
+        When enabled, effective auto-resize thresholds and side-by-side expand checks
+        account for the layout's horizontal non-navigation minimum width C so side-by-side
+        expansion never traps the window at W + C or stretches a narrow window.
+        """
+        enabled = bool(enabled)
+        if self._isAutoDetectContentMinimumWidthEnabled == enabled:
+            return
+        old_range = self._lastAutoResizeRange
+        if old_range is None and self._isAutoResizeEnabled:
+            old_range = self.getAutoResizeRange()
+        self._isAutoDetectContentMinimumWidthEnabled = enabled
+        if self._isAutoResizeEnabled:
+            self._refreshAutoResizeForRangeChange(old_range=old_range)
+
+    def isAutoDetectContentMinimumWidthEnabled(self) -> bool:
+        """ Return whether content minimum width auto-detection is enabled. """
+        return self._isAutoDetectContentMinimumWidthEnabled
 
     def setAutoExpandWidthEnabled(self, enabled: bool = True):
         """ Enable or disable automatic expand width calculation from navigation items. """
-        self._isAutoExpandWidthEnabled = bool(enabled)
+        enabled = bool(enabled)
+        old_range = self._lastAutoResizeRange
+        if old_range is None and self._isAutoResizeEnabled and self._isAutoDetectContentMinimumWidthEnabled:
+            old_range = self.getAutoResizeRange()
+        self._isAutoExpandWidthEnabled = enabled
         if self._isAutoExpandWidthEnabled:
             self._autoExpandWidthDirty = True
             self._updateAutoExpandWidth()
-            if self._isAutoResizeEnabled and self.window() is not None:
-                self._lastAutoResizeWidth = None
-                self._checkAutoResize(self.window().width())
+            if self._isAutoResizeEnabled:
+                if self._isAutoDetectContentMinimumWidthEnabled:
+                    self._refreshAutoResizeForRangeChange(old_range=old_range)
+                elif self.window() is not None:
+                    self._lastAutoResizeWidth = None
+                    self._checkAutoResize(self.window().width())
 
     def isAutoExpandWidthEnabled(self) -> bool:
         """ Return whether automatic expand width calculation is enabled. """
@@ -665,17 +954,42 @@ class NavigationPanel(QFrame):
 
         new_width = self._clampAutoExpandWidth(self._cachedMaxItemWidth)
         prev_width = self.expandWidth
+        track_range = (
+            new_width != prev_width
+            and self._isAutoResizeEnabled
+            and self._isAutoDetectContentMinimumWidthEnabled
+        )
+        old_range = self._lastAutoResizeRange
+        if track_range and old_range is None:
+            old_range = self.getAutoResizeRange()
         self._cachedAutoExpandWidth = new_width
         self.expandWidth = new_width
 
         self._applyItemExpandWidth(new_width, widget)
         if new_width != prev_width or self._lastAppliedItemExpandWidth != max(40, new_width - 10):
             self._applyItemExpandWidth(new_width)
+        if track_range:
+            new_range = self.getAutoResizeRange()
+            if self._shouldCollapseOnRangeChange(old_range, new_range):
+                self._refreshAutoResizeForRangeChange(old_range=old_range, new_range=new_range)
+                return
+            self._syncExpandedWidth(new_width)
+            self._refreshAutoResizeForRangeChange(old_range=old_range, new_range=new_range)
+            return
         self._syncExpandedWidth(new_width)
 
     def _updateAutoExpandWidth(self, resizeIfExpanded: bool = True) -> int:
         if not self._isAutoExpandWidthEnabled:
             return int(self.expandWidth)
+
+        track_range = (
+            resizeIfExpanded
+            and self._isAutoResizeEnabled
+            and self._isAutoDetectContentMinimumWidthEnabled
+        )
+        old_range = self._lastAutoResizeRange
+        if track_range and old_range is None:
+            old_range = self.getAutoResizeRange()
 
         if self._autoExpandWidthDirty:
             new_width = self._recomputeAutoExpandWidth()
@@ -685,14 +999,119 @@ class NavigationPanel(QFrame):
         self.expandWidth = new_width
         self._applyItemExpandWidth(new_width)
         if resizeIfExpanded:
+            if track_range:
+                new_range = self.getAutoResizeRange()
+                if self._shouldCollapseOnRangeChange(old_range, new_range):
+                    self._refreshAutoResizeForRangeChange(old_range=old_range, new_range=new_range)
+                    return new_width
+                self._syncExpandedWidth(new_width)
+                self._refreshAutoResizeForRangeChange(old_range=old_range, new_range=new_range)
+                return new_width
             self._syncExpandedWidth(new_width)
         return new_width
+
+    def _shouldCollapseOnRangeChange(self, old_range: Optional[tuple], new_range: tuple) -> bool:
+        if (
+            not self._isAutoResizeEnabled
+            or not self._isAutoDetectContentMinimumWidthEnabled
+            or not self._isCollapsible
+            or old_range == new_range
+        ):
+            return False
+        window = self.window()
+        if window is None or not _is_valid_qobject(window) or not window.isVisible():
+            return False
+        is_running = self.expandAni.state() == QPropertyAnimation.Running
+        is_expanding = is_running and bool(self.expandAni.property('expand'))
+        if self.displayMode != NavigationDisplayMode.EXPAND and not (
+            is_expanding and self.displayMode != NavigationDisplayMode.MENU
+        ):
+            return False
+        return window.width() < new_range[0]
+
+    def _applyAutoResizeRangeChange(
+        self,
+        old_range: Optional[tuple],
+        new_range: tuple,
+        window_width: int,
+    ):
+        if not self._isAutoResizeEnabled or self._inAutoResizeRefresh or window_width <= 0:
+            return
+
+        new_collapse, new_expand = new_range
+        old_expand = old_range[1] if old_range is not None else None
+
+        is_running = self.expandAni.state() == QPropertyAnimation.Running
+        is_expanding = is_running and bool(self.expandAni.property('expand'))
+        is_collapsing = is_running and not bool(self.expandAni.property('expand'))
+
+        self._inAutoResizeRefresh = True
+        try:
+            if window_width < new_collapse:
+                if self._isCollapsible and (
+                    self.displayMode == NavigationDisplayMode.EXPAND
+                    or (is_expanding and self.displayMode != NavigationDisplayMode.MENU)
+                ):
+                    self.collapse()
+            elif window_width >= new_expand:
+                if (
+                    (old_expand is None or window_width < old_expand)
+                    and (not self.isMinimalEnabled or not self._isCollapsible)
+                    and (
+                        self.displayMode in (
+                            NavigationDisplayMode.COMPACT,
+                            NavigationDisplayMode.MINIMAL,
+                            NavigationDisplayMode.MENU,
+                        )
+                        or is_collapsing
+                    )
+                ):
+                    self.expand()
+        finally:
+            self._inAutoResizeRefresh = False
+
+    def _refreshAutoResizeForRangeChange(
+        self,
+        old_range: Optional[tuple] = None,
+        new_range: Optional[tuple] = None,
+    ):
+        if not self._isAutoResizeEnabled or self._inAutoResizeRefresh:
+            return
+        window = self.window()
+        if window is None or not _is_valid_qobject(window) or not window.isVisible():
+            return
+        w = window.width()
+        if w <= 0:
+            return
+        prev_range = old_range if old_range is not None else self._lastAutoResizeRange
+        resolved_range = new_range if new_range is not None else self.getAutoResizeRange()
+        self._lastAutoResizeRange = resolved_range
+        if prev_range == resolved_range:
+            return
+        self._applyAutoResizeRangeChange(prev_range, resolved_range, w)
+
+    def _scheduleAutoResizeRefresh(self):
+        if self._autoResizeRefreshScheduled or self._inAutoResizeRefresh:
+            return
+        self._autoResizeRefreshScheduled = True
+        QTimer.singleShot(0, self._flushAutoResizeRefresh)
+
+    def _flushAutoResizeRefresh(self):
+        self._autoResizeRefreshScheduled = False
+        if not _is_valid_qobject(self):
+            return
+        if not (self._isAutoResizeEnabled and self._isAutoDetectContentMinimumWidthEnabled):
+            return
+        self._refreshAutoResizeForRangeChange()
 
     def setAutoResizeEnabled(self, enabled: bool):
         """ 设置是否启用自动伸缩功能 """
         self._isAutoResizeEnabled = bool(enabled)
         self._lastAutoResizeWidth = None
+        self._lastAutoResizeRange = None
         if self._isAutoResizeEnabled and self.window() is not None:
+            if self._isAutoDetectContentMinimumWidthEnabled and not self.window().isVisible():
+                return
             w = self.window().width()
             if w > 0:
                 self._lastAutoResizeWidth = w
@@ -712,10 +1131,16 @@ class NavigationPanel(QFrame):
         if collapse_width >= expand_width:
             raise ValueError("折叠宽度必须小于展开宽度")
         
+        track_range = self._isAutoResizeEnabled and self._isAutoDetectContentMinimumWidthEnabled
+        old_range = self._lastAutoResizeRange
+        if track_range and old_range is None:
+            old_range = self.getAutoResizeRange()
         self._hasCustomAutoResizeRange = True
         self._autoResizeCollapseWidth = int(collapse_width)
         self._autoResizeExpandWidth = int(expand_width)
         self._lastAutoResizeWidth = None
+        if track_range:
+            self._refreshAutoResizeForRangeChange(old_range=old_range)
 
     def isAutoResizeEnabled(self) -> bool:
         """ 是否启用自动伸缩 """
@@ -723,27 +1148,59 @@ class NavigationPanel(QFrame):
 
     def getAutoResizeRange(self) -> tuple:
         """ 获取当前有效的自动伸缩范围 (collapse_width, expand_width) """
-        expand_mode_threshold = self._expandModeThreshold()
+        expand_width = self.effectiveExpandWidth()
+        base_expand_threshold = self.minimumExpandWidth + expand_width - self.DEFAULT_EXPAND_WIDTH
+        content_min = (
+            self._contentMinimumWidth()
+            if self._isAutoDetectContentMinimumWidthEnabled
+            else None
+        )
+
+        if content_min is not None:
+            expand_mode_threshold = max(base_expand_threshold, expand_width + content_min)
+            safe_collapse_floor = expand_width + content_min + 1
+        else:
+            expand_mode_threshold = base_expand_threshold
+            safe_collapse_floor = 0
+
         if self._hasCustomAutoResizeRange:
-            eff_expand = max(self._autoResizeExpandWidth, expand_mode_threshold)
-            eff_collapse = min(self._autoResizeCollapseWidth, eff_expand - 1)
+            user_collapse = max(0, self._autoResizeCollapseWidth)
+            user_expand = self._autoResizeExpandWidth
+            if content_min is not None:
+                user_hysteresis = max(1, user_expand - user_collapse)
+                eff_collapse = max(user_collapse, safe_collapse_floor)
+                eff_expand = max(user_expand, expand_mode_threshold, eff_collapse + user_hysteresis)
+                return (eff_collapse, eff_expand)
+            eff_expand = max(user_expand, expand_mode_threshold)
+            eff_collapse = min(user_collapse, eff_expand - 1)
             return (max(0, eff_collapse), eff_expand)
 
-        eff_expand = expand_mode_threshold
-        eff_collapse = max(
+        base_collapse = max(
             self.MIN_AUTO_RESIZE_COLLAPSE_WIDTH,
-            eff_expand - self.AUTO_RESIZE_DEFAULT_HYSTERESIS,
+            base_expand_threshold - self.AUTO_RESIZE_DEFAULT_HYSTERESIS,
         )
-        if eff_collapse >= eff_expand:
-            eff_collapse = max(0, eff_expand - 1)
-        return (eff_collapse, eff_expand)
+        if base_collapse >= base_expand_threshold:
+            base_collapse = max(0, base_expand_threshold - 1)
+
+        if content_min is not None:
+            eff_collapse = max(base_collapse, safe_collapse_floor)
+            hysteresis = (
+                self.AUTO_RESIZE_DEFAULT_HYSTERESIS
+                if eff_collapse > base_collapse
+                else max(1, base_expand_threshold - base_collapse)
+            )
+            eff_expand = max(base_expand_threshold, expand_mode_threshold, eff_collapse + hysteresis)
+            return (max(0, eff_collapse), eff_expand)
+
+        return (base_collapse, base_expand_threshold)
 
     def _checkAutoResize(self, window_width: int):
         """ 检查是否需要自动伸缩 """
-        if not self._isAutoResizeEnabled:
+        if not self._isAutoResizeEnabled or self._inAutoResizeRefresh:
             return
 
         collapse_width, expand_width = self.getAutoResizeRange()
+        self._lastAutoResizeRange = (collapse_width, expand_width)
 
         # 宽进严出策略：
         # - 折叠：窗口宽度 < 折叠阈值时自动折叠（若正在展开动画中，立即反向折叠）
@@ -753,22 +1210,26 @@ class NavigationPanel(QFrame):
         is_expanding = is_running and bool(self.expandAni.property('expand'))
         is_collapsing = is_running and not bool(self.expandAni.property('expand'))
 
-        if window_width < collapse_width:
-            if self._isCollapsible and (
-                self.displayMode in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU)
-                or is_expanding
-            ):
-                self.collapse()
-        elif window_width >= expand_width:
-            if (not self.isMinimalEnabled or not self._isCollapsible) and (
-                self.displayMode in (
-                    NavigationDisplayMode.COMPACT,
-                    NavigationDisplayMode.MINIMAL,
-                    NavigationDisplayMode.MENU,
-                )
-                or is_collapsing
-            ):
-                self.expand()
+        self._inAutoResizeRefresh = True
+        try:
+            if window_width < collapse_width:
+                if self._isCollapsible and (
+                    self.displayMode in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU)
+                    or is_expanding
+                ):
+                    self.collapse()
+            elif window_width >= expand_width:
+                if (not self.isMinimalEnabled or not self._isCollapsible) and (
+                    self.displayMode in (
+                        NavigationDisplayMode.COMPACT,
+                        NavigationDisplayMode.MINIMAL,
+                        NavigationDisplayMode.MENU,
+                    )
+                    or is_collapsing
+                ):
+                    self.expand()
+        finally:
+            self._inAutoResizeRefresh = False
 
     def widget(self, routeKey: str):
         if routeKey not in self.items:
@@ -1095,14 +1556,32 @@ class NavigationPanel(QFrame):
         if width <= 42:
             return
 
+        track_range = self._isAutoResizeEnabled and self._isAutoDetectContentMinimumWidthEnabled
+        old_range = self._lastAutoResizeRange
+        if track_range and old_range is None:
+            old_range = self.getAutoResizeRange()
         self._isAutoExpandWidthEnabled = False
         self.expandWidth = int(width)
         self._applyItemExpandWidth(self.expandWidth)
+        if track_range:
+            new_range = self.getAutoResizeRange()
+            if self._shouldCollapseOnRangeChange(old_range, new_range):
+                self._refreshAutoResizeForRangeChange(old_range=old_range, new_range=new_range)
+                return
+            self._syncExpandedWidth(self.expandWidth)
+            self._refreshAutoResizeForRangeChange(old_range=old_range, new_range=new_range)
+            return
         self._syncExpandedWidth(self.expandWidth)
 
     def setMinimumExpandWidth(self, width: int):
         """ Set the minimum window width that allows panel to be expanded """
+        track_range = self._isAutoResizeEnabled and self._isAutoDetectContentMinimumWidthEnabled
+        old_range = self._lastAutoResizeRange
+        if track_range and old_range is None:
+            old_range = self.getAutoResizeRange()
         self.minimumExpandWidth = width
+        if track_range:
+            self._refreshAutoResizeForRangeChange(old_range=old_range)
 
     def setAcrylicEnabled(self, isEnabled: bool):
         if isEnabled == self.isAcrylicEnabled():
@@ -1408,9 +1887,16 @@ class NavigationPanel(QFrame):
         elif e.type() == QEvent.Show:
             if self._isAutoResizeEnabled:
                 w = self.window().width()
-                if w != self._lastAutoResizeWidth:
+                range_changed = (
+                    self._isAutoDetectContentMinimumWidthEnabled
+                    and self.getAutoResizeRange() != self._lastAutoResizeRange
+                )
+                if w != self._lastAutoResizeWidth or range_changed:
                     self._lastAutoResizeWidth = w
                     self._checkAutoResize(w)
+        elif e.type() == QEvent.LayoutRequest:
+            if self._isAutoDetectContentMinimumWidthEnabled and self._isAutoResizeEnabled:
+                self._scheduleAutoResizeRefresh()
         elif e.type() == QEvent.Resize:
             w = QResizeEvent(e).size().width()
             
