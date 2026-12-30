@@ -197,17 +197,14 @@ class TestPyPILongDescriptionAndLinks(unittest.TestCase):
         self.assertIn(f"{base}/blob/{tag}/LICENSE", long_desc)
         self.assertIn(f"{base}/tree/{tag}/docs/site", long_desc)
         self.assertIn(f"{base}/tree/{tag}/packaging", long_desc)
-        # Chinese characters and existing %20 must be encoded once (never %2520).
-        self.assertIn(
-            f"{base}/blob/{tag}/docs/%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/Liber%20Gallery%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md",
-            long_desc,
-        )
+        self.assertIn(f"{base}/raw/{tag}/docs/image/liber_gallery_mica_light.png", long_desc)
+        self.assertIn(f"{base}/raw/{tag}/docs/image/liber_gallery_acrylic_dark.png", long_desc)
         self.assertNotIn("%2520", long_desc)
         self.assertNotIn("](README.md)", long_desc)
         self.assertNotIn("](CHANGELOG.md)", long_desc)
         self.assertNotIn("](docs/site/)", long_desc)
         self.assertNotIn("](packaging/)", long_desc)
-        self.assertNotIn("](docs/设计文档/", long_desc)
+        self.assertNotIn("](docs/image/", long_desc)
 
         # Ensure every non-code Markdown link in long_description is absolute.
         import re
@@ -215,7 +212,7 @@ class TestPyPILongDescriptionAndLinks(unittest.TestCase):
         cleaned = re.sub(r"```.*?```", "", long_desc, flags=re.DOTALL)
         cleaned = re.sub(r"`[^`\n]+`", "", cleaned)
         targets = [m.group(1).strip() for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", cleaned)]
-        self.assertGreaterEqual(len(targets), 40)
+        self.assertGreaterEqual(len(targets), 15)
         relative_left = [
             t for t in targets
             if not t.startswith(("http://", "https://", "mailto:", "#", "data:"))

@@ -238,9 +238,9 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
         readme_zh = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
         readme_en = (REPO_ROOT / "README.en.md").read_text(encoding="utf-8")
         self.assertIn("13 个功能类别", readme_zh)
-        self.assertIn("M14", readme_zh)
+        self.assertIn("Liber Gallery", readme_zh)
         self.assertIn("13 functional categories", readme_en)
-        self.assertIn("M14", readme_en)
+        self.assertIn("Liber Gallery", readme_en)
 
         demo_txt = (REPO_ROOT / "examples" / "gallery" / "demo.py").read_text(encoding="utf-8")
         self.assertNotIn("9 大分类", demo_txt)
