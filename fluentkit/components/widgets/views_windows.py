@@ -137,24 +137,17 @@ class _FilledSidebarMixin:
     """Shared mixin adding accent-filled navigation items to sidebar Fluent windows."""
 
     def _initFilledSidebar(self):
+        if hasattr(self, "navigationInterface") and hasattr(self.navigationInterface, "panel"):
+            self.navigationInterface.panel.setProperty("filledSidebar", True)
         subscribe_material_surface(self, self._applyFilledSidebarStyle)
         self._applyFilledSidebarStyle()
 
     def _applyFilledSidebarStyle(self):
-        spec = surface_spec(self, SurfaceRole.NAV, "normal")
-        border_rgba = (
-            f"rgba({spec.border.red()}, {spec.border.green()}, "
-            f"{spec.border.blue()}, {spec.border.alpha()})"
-        )
-        bg_rgba = (
-            f"rgba({spec.background.red()}, {spec.background.green()}, "
-            f"{spec.background.blue()}, {spec.background.alpha()})"
-        )
         if hasattr(self, "navigationInterface") and hasattr(self.navigationInterface, "panel"):
-            self.navigationInterface.panel.setStyleSheet(
-                f"NavigationPanel {{ background-color: {bg_rgba}; "
-                f"border-right: 1px solid {border_rgba}; }}"
-            )
+            panel = self.navigationInterface.panel
+            if not panel.property("filledSidebar"):
+                panel.setProperty("filledSidebar", True)
+            panel.update()
 
     def addSubInterface(
         self,
@@ -201,18 +194,38 @@ class _FilledSidebarMixin:
 class FilledFluentWindow(_FilledSidebarMixin, FluentWindow):
     """FluentWindow variant with a filled sidebar surface and solid accent active items."""
 
-    def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = True):
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        showReturnButton: bool = True,
+        autoResizeNavigation: bool = False,
+        autoExpandWidth: bool = False,
+    ):
         """Initialize FilledFluentWindow."""
-        super().__init__(parent=parent, showReturnButton=showReturnButton)
+        super().__init__(
+            parent=parent,
+            showReturnButton=showReturnButton,
+            autoResizeNavigation=autoResizeNavigation,
+            autoExpandWidth=autoExpandWidth,
+        )
         self._initFilledSidebar()
 
 
 class FilledSplitFluentWindow(_FilledSidebarMixin, SplitFluentWindow):
     """SplitFluentWindow variant with a filled sidebar surface and solid accent active items."""
 
-    def __init__(self, parent: Optional[QWidget] = None):
+    def __init__(
+        self,
+        parent: Optional[QWidget] = None,
+        autoResizeNavigation: bool = False,
+        autoExpandWidth: bool = False,
+    ):
         """Initialize FilledSplitFluentWindow."""
-        super().__init__(parent=parent)
+        super().__init__(
+            parent=parent,
+            autoResizeNavigation=autoResizeNavigation,
+            autoExpandWidth=autoExpandWidth,
+        )
         self._initFilledSidebar()
 
 

@@ -5,7 +5,6 @@ from ...window.platform.frameless import (
     FramelessWindowBase,
     TitleBarButtonState,
     is_offscreen_platform,
-    qt_version,
 )
 
 if sys.platform != "win32" or sys.getwindowsversion().build < 22000:
@@ -20,7 +19,7 @@ else:
 
     class FramelessWindow(FramelessWindowBase):
         """Effect-free Windows 11 frameless window preserving snap-layout hit-test,
-        Alt+F4 handling, mouse forwarding, and Qt 6.10+ window-flag compatibility.
+        Alt+F4 handling, and mouse forwarding.
 
         Native backdrop materials (Mica/Mica Alt/Acrylic/Solid) are NOT applied
         during construction; they are owned exclusively by WindowMaterialController.
@@ -37,11 +36,20 @@ else:
                 if self.windowFlags() & Qt.WindowStaysOnTopHint
                 else Qt.WindowType(0)
             )
-            if qt_version() < (6, 10, 0) or not hasattr(Qt, "NoTitleBarBackgroundHint"):
-                self.setWindowFlags(self.windowFlags() | Qt.FramelessWindowHint | stay_on_top)
-            else:
-                # Preserve Qt 6.10+ frameless/DWM compatibility (upstream issue #206)
-                self.setWindowFlags(Qt.Window | Qt.NoTitleBarBackgroundHint | stay_on_top)
+            # Strip caption/system-menu hints (especially WindowSystemMenuHint -> WS_SYSMENU)
+            # so addWindowAnimation's WS_CAPTION/MIN/MAX styles do not cause DWM to draw
+            # native caption buttons over sheet-of-glass backdrops (Mica/Mica Alt/Acrylic).
+            clear_mask = (
+                Qt.WindowSystemMenuHint
+                | Qt.WindowTitleHint
+                | Qt.WindowMinMaxButtonsHint
+                | Qt.WindowCloseButtonHint
+            )
+            if hasattr(Qt, "NoTitleBarBackgroundHint"):
+                clear_mask |= Qt.NoTitleBarBackgroundHint
+            self.setWindowFlags(
+                (self.windowFlags() & ~clear_mask) | Qt.FramelessWindowHint | stay_on_top
+            )
 
             # Ensure Qt creates the underlying QWindow before _initFrameless()
             # connects self.windowHandle().screenChanged (including offscreen tests).

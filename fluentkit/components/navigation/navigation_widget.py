@@ -45,6 +45,7 @@ class NavigationWidget(QWidget):
         self.isSelectable = isSelectable
         self.treeParent = None
         self.nodeDepth = 0
+        self._expandWidthOverride: Optional[int] = None
 
         # text color
         self.lightTextColor = QColor(0, 0, 0)
@@ -82,6 +83,20 @@ class NavigationWidget(QWidget):
     def click(self):
         self.clicked.emit(True)
 
+    def _expandWidth(self) -> int:
+        override = getattr(self, "_expandWidthOverride", None)
+        return int(override) if override is not None else self.EXPAND_WIDTH
+
+    def setExpandWidth(self, width: int):
+        """ set per-instance expand width without mutating NavigationWidget.EXPAND_WIDTH """
+        width = int(width)
+        if width <= 0:
+            return
+        self._expandWidthOverride = width
+        if not self.isCompacted:
+            self.setFixedWidth(width)
+        self.update()
+
     def setCompacted(self, isCompacted: bool):
         """ set whether the widget is compacted """
         if isCompacted == self.isCompacted:
@@ -91,7 +106,7 @@ class NavigationWidget(QWidget):
         if isCompacted:
             self.setFixedSize(40, 36)
         else:
-            self.setFixedSize(self.EXPAND_WIDTH, 36)
+            self.setFixedSize(self._expandWidth(), 36)
 
         self.update()
 
@@ -270,6 +285,9 @@ class NavigationToolButton(NavigationPushButton):
     def __init__(self, icon: Union[str, QIcon, FIF], parent: Optional[QWidget] = None) -> None:
         super().__init__(icon, '', False, parent)
 
+    def setExpandWidth(self, width: int):
+        pass
+
     def setCompacted(self, isCompacted: bool):
         self.setFixedSize(40, 36)
 
@@ -281,11 +299,21 @@ class NavigationSeparator(NavigationWidget):
         super().__init__(False, parent=parent)
         self.setCompacted(True)
 
+    def setExpandWidth(self, width: int):
+        width = int(width)
+        if width <= 0:
+            return
+        self._expandWidthOverride = width
+        if not self.isCompacted:
+            self.setFixedSize(width + 10, 3)
+        self.update()
+
     def setCompacted(self, isCompacted: bool):
+        self.isCompacted = isCompacted
         if isCompacted:
             self.setFixedSize(48, 3)
         else:
-            self.setFixedSize(self.EXPAND_WIDTH + 10, 3)
+            self.setFixedSize(self._expandWidth() + 10, 3)
 
         self.update()
 
@@ -344,7 +372,7 @@ class NavigationItemHeader(NavigationWidget):
             self.heightAni.setEndValue(0)
         else:
             # in expand mode, animate to full height
-            self.setFixedWidth(self.EXPAND_WIDTH)
+            self.setFixedWidth(self._expandWidth())
             self.setVisible(True)  # ensure visible before expanding
             self.heightAni.setStartValue(self.height())
             self.heightAni.setEndValue(self._targetHeight)
@@ -712,6 +740,12 @@ class NavigationTreeWidget(NavigationTreeWidgetBase):
     def mouseReleaseEvent(self, e):
         pass
 
+    def setExpandWidth(self, width: int):
+        super().setExpandWidth(width)
+        self.itemWidget.setExpandWidth(width)
+        for child in self.treeChildren:
+            child.setExpandWidth(width)
+
     def setCompacted(self, isCompacted: bool):
         super().setCompacted(isCompacted)
         self.itemWidget.setCompacted(isCompacted)
@@ -1004,7 +1038,7 @@ class NavigationUserCard(NavigationAvatarWidget):
             self._opacityAni.setEndValue(0.0)
         else:
             # expanded mode: large avatar with text
-            self.setFixedSize(self.EXPAND_WIDTH, 80)
+            self.setFixedSize(self._expandWidth(), 80)
             self._radiusAni.setStartValue(self.avatar.radius)
             self._radiusAni.setEndValue(32)  # 64px diameter
             self._opacityAni.setStartValue(self._textOpacity)

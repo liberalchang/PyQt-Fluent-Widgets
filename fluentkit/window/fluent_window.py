@@ -518,7 +518,8 @@ class FluentTitleBar(TitleBar):
 class FluentWindow(FluentWindowBase):
     """ Fluent window """
 
-    def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = True) -> None:
+    def __init__(self, parent: Optional[QWidget] = None, showReturnButton: bool = True,
+                 autoResizeNavigation: bool = False, autoExpandWidth: bool = False) -> None:
         super().__init__(parent)
         self.setTitleBar(FluentTitleBar(self))
 
@@ -541,6 +542,11 @@ class FluentWindow(FluentWindowBase):
 
         self.navigationInterface.displayModeChanged.connect(self.titleBar.raise_)
         self.titleBar.raise_()
+
+        if autoExpandWidth:
+            self.navigationInterface.setAutoExpandWidthEnabled(True)
+        if autoResizeNavigation:
+            self.navigationInterface.setAutoResizeEnabled(True)
 
     def addSubInterface(self, interface: QWidget, icon: Union[FluentIconBase, QIcon, str], text: str,
                         position=NavigationItemPosition.TOP, parent=None, isTransparent=False) -> NavigationTreeWidget:
@@ -611,22 +617,6 @@ class FluentWindow(FluentWindowBase):
             interface.deleteLater()
 
     def resizeEvent(self, e):
-        # 确保初始化已完成，避免在初始化完成前触发展开导致标题栏布局错乱问题
-        if not hasattr(self, 'navigationItems'):
-            super().resizeEvent(e)
-            return
-            
-        # 如果启用了自动伸缩，则由NavigationPanel内部处理，这里不再重复处理
-        if self.navigationInterface.isAutoResizeEnabled():
-            super().resizeEvent(e)
-            return
-            
-        # 实现滞后逻辑：
-        # 当窗口宽度 >= 1200 且未展开时，强制展开
-        # 注意：NavigationPanel 内置逻辑会在 width < minimumExpandWidth (800) 时自动折叠
-        if self.width() >= 1200 and self.navigationInterface.panel.displayMode != NavigationDisplayMode.EXPAND:
-            self.navigationInterface.expand()
-            
         super().resizeEvent(e)
 
     def setMenuBar(self, menuBar):
@@ -780,8 +770,13 @@ class SplitTitleBar(TitleBar):
 class SplitFluentWindow(FluentWindow):
     """ Fluent window with split style """
 
-    def __init__(self, parent: Optional[QWidget] = None) -> None:
-        super().__init__(parent)
+    def __init__(self, parent: Optional[QWidget] = None,
+                 autoResizeNavigation: bool = False, autoExpandWidth: bool = False) -> None:
+        super().__init__(
+            parent,
+            autoResizeNavigation=autoResizeNavigation,
+            autoExpandWidth=autoExpandWidth,
+        )
         self.setTitleBar(SplitTitleBar(self))
 
         if sys.platform == "darwin":
