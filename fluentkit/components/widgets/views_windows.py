@@ -130,6 +130,7 @@ class _FilledNavigationTreeWidget(NavigationTreeWidget):
         old_item.deleteLater()
         self.itemWidget = _FilledNavigationTreeItem(icon, text, isSelectable, self)
         self.itemWidget.itemClicked.connect(self._onClicked)
+        self.itemWidget._contentWidthChanged.connect(self._contentWidthChanged)
         self.vBoxLayout.insertWidget(0, self.itemWidget, 0, Qt.AlignTop)
 
 

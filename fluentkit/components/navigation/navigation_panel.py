@@ -3,9 +3,14 @@ from enum import Enum
 import math
 from typing import Optional, Union
 
-from PySide6.QtCore import Qt, QPropertyAnimation, QRect, QRectF, QSize, QEvent, QEasingCurve, Signal, QPoint
+from PySide6.QtCore import Qt, QPropertyAnimation, QRect, QRectF, QSize, QEvent, QEasingCurve, Signal, QPoint, QTimer
 from PySide6.QtGui import QResizeEvent, QIcon, QColor, QFont, QFontMetrics, QPainter, QPainterPath, QPen
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QFrame, QApplication, QHBoxLayout
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QFrame, QApplication, QHBoxLayout, QBoxLayout, QGridLayout
+try:
+    from shiboken6 import isValid as _is_valid_qobject
+except Exception:
+    def _is_valid_qobject(obj) -> bool:
+        return obj is not None
 
 from .navigation_widget import (NavigationTreeWidgetBase, NavigationToolButton, NavigationWidget, NavigationSeparator,
                                 NavigationTreeWidget, NavigationTreeItem, NavigationPushButton,
@@ -87,6 +92,8 @@ class NavigationPanel(QFrame):
                  showReturnButton: bool = False) -> None:
         super().__init__(parent=parent)
         self._parent = parent   # type: QWidget
+        self._isNavInterfaceParent: Optional[bool] = None
+        self._menuOriginState: Optional[dict] = None
         self._isMenuButtonVisible = True
         self._isCollapsible = True
         self._isAcrylicEnabled = False
@@ -98,8 +105,16 @@ class NavigationPanel(QFrame):
         self._autoResizeExpandWidth = self.DEFAULT_MINIMUM_EXPAND_WIDTH
         self._lastAutoResizeWidth: Optional[int] = None
 
-        # 自动计算展开宽度相关属性
+        # 自动计算展开宽度相关属性与增量缓存
         self._isAutoExpandWidthEnabled = False
+        self._autoExpandWidthDirty = False
+        self._autoExpandSyncScheduled = False
+        self._cachedAutoExpandWidth = self.DEFAULT_EXPAND_WIDTH
+        self._cachedMaxItemWidth = 0.0
+        self._widgetWidthCache = {}
+        self._lastAppliedItemExpandWidth: Optional[int] = None
+        self._headers = []
+        self._separators = []
 
         self._isIndicatorAnimationEnabled = True
         self._isUpdateIndicatorPosOnCollapseFinished = False
@@ -168,6 +183,8 @@ class NavigationPanel(QFrame):
 
     def _onMaterialSurfaceChanged(self):
         if self._isAutoExpandWidthEnabled:
+            self._widgetWidthCache.clear()
+            self._autoExpandWidthDirty = True
             self._updateAutoExpandWidth()
         self.update()
 
@@ -213,6 +230,148 @@ class NavigationPanel(QFrame):
     def setUpdateIndicatorPosOnCollapseFinished(self, update: bool):
         self._isUpdateIndicatorPosOnCollapseFinished = update
 
+    def _navigationInterfaceParent(self) -> Optional[QWidget]:
+        if self._parent is None or not _is_valid_qobject(self._parent) or self._parent.isWindow():
+            return None
+        if self._isNavInterfaceParent is None:
+            from .navigation_interface import NavigationInterface
+            self._isNavInterfaceParent = isinstance(self._parent, NavigationInterface)
+        return self._parent if self._isNavInterfaceParent else None
+
+    @staticmethod
+    def _findContainingLayout(layout, widget: QWidget):
+        if layout is None or not _is_valid_qobject(layout):
+            return None, -1
+        idx = layout.indexOf(widget)
+        if idx >= 0:
+            return layout, idx
+        for i in range(layout.count()):
+            item = layout.itemAt(i)
+            child_layout = item.layout() if item is not None else None
+            if child_layout is not None:
+                found_layout, found_idx = NavigationPanel._findContainingLayout(child_layout, widget)
+                if found_layout is not None:
+                    return found_layout, found_idx
+        return None, -1
+
+    @staticmethod
+    def _isLayoutInHierarchy(root_layout, target_layout) -> bool:
+        if root_layout is None or not _is_valid_qobject(root_layout):
+            return False
+        if root_layout is target_layout:
+            return True
+        for i in range(root_layout.count()):
+            item = root_layout.itemAt(i)
+            child_layout = item.layout() if item is not None else None
+            if child_layout is not None and NavigationPanel._isLayoutInHierarchy(child_layout, target_layout):
+                return True
+        return False
+
+    def _isManagedByParentLayout(self) -> bool:
+        if self._parent is None or not _is_valid_qobject(self._parent) or self._parent.isWindow():
+            return False
+        if self._navigationInterfaceParent() is not None:
+            return False
+        if self.parent() is not self._parent:
+            return False
+        containing, _ = self._findContainingLayout(self._parent.layout(), self)
+        return containing is not None
+
+    def _releaseOwnWidthConstraint(self):
+        self.setMinimumWidth(0)
+        self.setMaximumWidth(16777215)
+
+    def _saveMenuOriginState(self):
+        if (
+            self._parent is None
+            or not _is_valid_qobject(self._parent)
+            or self._parent.isWindow()
+            or self.parent() is not self._parent
+            or self._menuOriginState is not None
+        ):
+            return
+        state = {"local_pos": self.pos(), "layout": None}
+        if self._navigationInterfaceParent() is None:
+            layout, idx = self._findContainingLayout(self._parent.layout(), self)
+            if layout is not None and idx >= 0:
+                item = layout.itemAt(idx)
+                alignment = item.alignment() if item is not None else Qt.Alignment()
+                stretch = layout.stretch(idx) if isinstance(layout, QBoxLayout) else 0
+                grid_pos = layout.getItemPosition(idx) if isinstance(layout, QGridLayout) else None
+                state["layout"] = (layout, idx, stretch, alignment, grid_pos)
+        self._menuOriginState = state
+
+    def _restoreFromMenuToParent(
+        self,
+        mode: NavigationDisplayMode,
+        target_width: Optional[int] = None,
+        animating: bool = False,
+    ):
+        nav_if = self._navigationInterfaceParent()
+        state = self._menuOriginState
+        self._menuOriginState = None
+
+        if nav_if is not None:
+            if self.parent() is not nav_if:
+                self.setParent(nav_if)
+            self.move(0, 0)
+            if mode == NavigationDisplayMode.EXPAND:
+                if nav_if.height() > 0:
+                    self.setFixedHeight(nav_if.height())
+                nav_if.setFixedWidth(int(target_width if target_width is not None else self.width()))
+                self.show()
+            else:
+                if nav_if.height() > 0:
+                    self.resize(48, nav_if.height())
+                nav_if.setFixedWidth(48)
+                if mode == NavigationDisplayMode.MINIMAL:
+                    self.hide()
+                else:
+                    self.show()
+            return
+
+        if self._parent is not None and _is_valid_qobject(self._parent) and not self._parent.isWindow():
+            reparented = self.parent() is not self._parent
+            if reparented:
+                self.setParent(self._parent)
+
+            restored_to_layout = False
+            layout_info = state["layout"] if state is not None else None
+            if layout_info is not None:
+                layout, idx, stretch, alignment, grid_pos = layout_info
+                if _is_valid_qobject(layout) and self._isLayoutInHierarchy(self._parent.layout(), layout):
+                    if layout.indexOf(self) < 0:
+                        if isinstance(layout, QBoxLayout):
+                            layout.insertWidget(min(idx, layout.count()), self, stretch, alignment)
+                        elif isinstance(layout, QGridLayout) and grid_pos is not None:
+                            r, c, rs, cs = grid_pos
+                            layout.addWidget(self, r, c, rs, cs, alignment)
+                        else:
+                            layout.addWidget(self)
+                    restored_to_layout = True
+            elif reparented and state is not None:
+                self.move(state["local_pos"])
+
+            in_layout = restored_to_layout or self._isManagedByParentLayout()
+            if in_layout:
+                if mode == NavigationDisplayMode.EXPAND:
+                    if animating:
+                        self._releaseOwnWidthConstraint()
+                    else:
+                        self.setFixedWidth(int(target_width if target_width is not None else self.width()))
+                else:
+                    self.setFixedWidth(48)
+                self.updateGeometry()
+                if self._parent.layout() is not None:
+                    self._parent.layout().activate()
+
+            if mode == NavigationDisplayMode.MINIMAL:
+                self.hide()
+            else:
+                self.show()
+        elif mode == NavigationDisplayMode.MINIMAL:
+            self.hide()
+
     def _expandModeThreshold(self) -> int:
         """ Minimum window width where expand() enters side-by-side EXPAND mode. """
         return self.minimumExpandWidth + self.effectiveExpandWidth() - self.DEFAULT_EXPAND_WIDTH
@@ -221,6 +380,7 @@ class NavigationPanel(QFrame):
         """ Enable or disable automatic expand width calculation from navigation items. """
         self._isAutoExpandWidthEnabled = bool(enabled)
         if self._isAutoExpandWidthEnabled:
+            self._autoExpandWidthDirty = True
             self._updateAutoExpandWidth()
             if self._isAutoResizeEnabled and self.window() is not None:
                 self._lastAutoResizeWidth = None
@@ -233,118 +393,299 @@ class NavigationPanel(QFrame):
     def effectiveExpandWidth(self) -> int:
         """ Return the currently effective expand width. """
         if self._isAutoExpandWidthEnabled:
-            return self._calculateAutoExpandWidth()
+            if self._autoExpandWidthDirty:
+                new_width = self._recomputeAutoExpandWidth()
+                self.expandWidth = new_width
+            return self._cachedAutoExpandWidth
         return int(self.expandWidth)
 
-    def _calculateAutoExpandWidth(self, exclude=None) -> int:
-        """ Measure registered navigation items and compute a suitable panel expand width. """
-        excluded = set(exclude) if exclude else set()
-        max_item_width = 0.0
-        # 10 = panel-to-item width delta (4+4 layout margins + 2px breathing),
-        # 8 = safety margin for text rendering and hover scrollbar overlap.
-        panel_padding = 18.0
-
-        seen = set()
-        for w in self.findChildren(NavigationWidget):
-            if w in excluded or id(w) in seen:
-                continue
-            seen.add(id(w))
-
-            if isinstance(w, (NavigationToolButton, NavigationSeparator)):
-                continue
-
-            if isinstance(w, NavigationTreeWidget):
-                item = w.itemWidget
-                if item in excluded:
-                    continue
-                text = item.text()
-                if not text:
-                    continue
-                m = item._margins()
-                left = (44.0 + m.left()) if not item.icon().isNull() else (16.0 + m.left())
-                right_pad = 13.0 + m.right()
-                tw = QFontMetrics(item.font()).horizontalAdvance(text)
-                max_item_width = max(max_item_width, left + tw + right_pad)
-                continue
-
-            if isinstance(w, NavigationTreeItem) and isinstance(w.parentWidget(), NavigationTreeWidget):
-                continue
-
-            if isinstance(w, NavigationItemHeader):
-                text = w.text()
-                if not text:
-                    continue
-                tw = QFontMetrics(w.font()).horizontalAdvance(text)
-                max_item_width = max(max_item_width, 16.0 + tw + 16.0)
-                continue
-
-            if isinstance(w, NavigationUserCard):
-                title = w.title()
-                subtitle = w.subtitle()
-                if not title and not subtitle:
-                    continue
-                title_w = QFontMetrics(getFont(w._titleSize, QFont.Bold)).horizontalAdvance(title) if title else 0
-                sub_w = QFontMetrics(getFont(w._subtitleSize)).horizontalAdvance(subtitle) if subtitle else 0
-                # Expanded avatar radius=32 (diameter 64) + left margin 16 + gap 12 = 92, right pad 16.
-                max_item_width = max(max_item_width, 92.0 + max(title_w, sub_w) + 16.0)
-                continue
-
-            if isinstance(w, NavigationAvatarWidget):
-                name = w.name
-                if not name:
-                    continue
-                tw = QFontMetrics(w.font()).horizontalAdvance(name)
-                max_item_width = max(max_item_width, 44.0 + tw + 13.0)
-                continue
-
-            if isinstance(w, NavigationPushButton):
-                text = w.text()
-                if not text:
-                    continue
-                m = w._margins()
-                left = (44.0 + m.left()) if not w.icon().isNull() else (16.0 + m.left())
-                right_pad = 13.0 + m.right()
-                tw = QFontMetrics(w.font()).horizontalAdvance(text)
-                max_item_width = max(max_item_width, left + tw + right_pad)
-
+    def _clampAutoExpandWidth(self, max_item_width: float) -> int:
         if max_item_width <= 0:
             return self.DEFAULT_EXPAND_WIDTH
-
-        width = int(math.ceil(max_item_width + panel_padding))
+        # 10 = panel-to-item width delta (4+4 layout margins + 2px breathing),
+        # 8 = safety margin for text rendering and hover scrollbar overlap.
+        width = int(math.ceil(max_item_width + 18.0))
         return max(self.MIN_AUTO_EXPAND_WIDTH, min(self.MAX_AUTO_EXPAND_WIDTH, width))
+
+    def _measureWidgetWidth(self, w: NavigationWidget) -> float:
+        if not _is_valid_qobject(w) or getattr(w, "_navPendingDelete", False):
+            return 0.0
+
+        if isinstance(w, (NavigationToolButton, NavigationSeparator)):
+            return 0.0
+
+        if isinstance(w, NavigationTreeWidget):
+            item = w.itemWidget
+            if not _is_valid_qobject(item) or getattr(item, "_navPendingDelete", False):
+                return 0.0
+            text = item.text()
+            if not text:
+                return 0.0
+            m = item._margins()
+            left = (44.0 + m.left()) if not item.icon().isNull() else (16.0 + m.left())
+            right_pad = 13.0 + m.right()
+            tw = QFontMetrics(item.font()).horizontalAdvance(text)
+            return left + tw + right_pad
+
+        if isinstance(w, NavigationTreeItem) and isinstance(w.parentWidget(), NavigationTreeWidget):
+            return 0.0
+
+        if isinstance(w, NavigationItemHeader):
+            text = w.text()
+            if not text:
+                return 0.0
+            tw = QFontMetrics(w.font()).horizontalAdvance(text)
+            return 16.0 + tw + 16.0
+
+        if isinstance(w, NavigationUserCard):
+            title = w.title()
+            subtitle = w.subtitle()
+            if not title and not subtitle:
+                return 0.0
+            title_w = QFontMetrics(getFont(w._titleSize, QFont.Bold)).horizontalAdvance(title) if title else 0
+            sub_w = QFontMetrics(getFont(w._subtitleSize)).horizontalAdvance(subtitle) if subtitle else 0
+            # Expanded avatar radius=32 (diameter 64) + left margin 16 + gap 12 = 92, right pad 16.
+            return 92.0 + max(title_w, sub_w) + 16.0
+
+        if isinstance(w, NavigationAvatarWidget):
+            name = w.name
+            if not name:
+                return 0.0
+            tw = QFontMetrics(w.font()).horizontalAdvance(name)
+            return 44.0 + tw + 13.0
+
+        if isinstance(w, NavigationPushButton):
+            text = w.text()
+            if not text:
+                return 0.0
+            m = w._margins()
+            left = (44.0 + m.left()) if not w.icon().isNull() else (16.0 + m.left())
+            right_pad = 13.0 + m.right()
+            tw = QFontMetrics(w.font()).horizontalAdvance(text)
+            return left + tw + right_pad
+
+        return 0.0
+
+    def _connectWidgetWidthSignal(self, w: NavigationWidget):
+        if not _is_valid_qobject(w) or getattr(w, "_navWidthSignalConnected", False):
+            return
+        sig = getattr(w, "_contentWidthChanged", None)
+        if sig is not None:
+            sig.connect(self._onItemContentWidthChanged)
+            w._navWidthSignalConnected = True
+
+    def _onItemContentWidthChanged(self):
+        sender = self.sender()
+        if sender is not None:
+            self._widgetWidthCache.pop(id(sender), None)
+        self._autoExpandWidthDirty = True
+        if self._isAutoExpandWidthEnabled:
+            self._scheduleAutoExpandSync()
+
+    def _onHeaderDestroyed(self):
+        self._autoExpandWidthDirty = True
+        if self._isAutoExpandWidthEnabled:
+            self._scheduleAutoExpandSync()
+
+    def _scheduleAutoExpandSync(self):
+        if self._autoExpandSyncScheduled:
+            return
+        self._autoExpandSyncScheduled = True
+        QTimer.singleShot(0, self._flushScheduledAutoExpandWidth)
+
+    def _flushScheduledAutoExpandWidth(self):
+        self._autoExpandSyncScheduled = False
+        if not _is_valid_qobject(self) or not self._isAutoExpandWidthEnabled:
+            return
+        self._updateAutoExpandWidth()
+
+    def _iterTrackedWidgets(self):
+        seen = set()
+
+        def _walk_tree(node):
+            if not _is_valid_qobject(node) or getattr(node, "_navPendingDelete", False):
+                return
+            nid = id(node)
+            if nid in seen:
+                return
+            seen.add(nid)
+            self._connectWidgetWidthSignal(node)
+            yield node
+            if isinstance(node, NavigationTreeWidget):
+                for child in node.treeChildren:
+                    yield from _walk_tree(child)
+
+        for item in self.items.values():
+            yield from _walk_tree(item.widget)
+
+        alive_headers = []
+        for h in self._headers:
+            if not _is_valid_qobject(h) or getattr(h, "_navPendingDelete", False) or h.parent() is None:
+                continue
+            alive_headers.append(h)
+            hid = id(h)
+            if hid not in seen:
+                seen.add(hid)
+                self._connectWidgetWidthSignal(h)
+                yield h
+        self._headers = alive_headers
+
+    def _measureSubtreeIntoCache(self, widget: NavigationWidget) -> float:
+        if not _is_valid_qobject(widget) or getattr(widget, "_navPendingDelete", False):
+            return 0.0
+        self._connectWidgetWidthSignal(widget)
+        max_w = self._measureWidgetWidth(widget)
+        self._widgetWidthCache[id(widget)] = max_w
+        if isinstance(widget, NavigationTreeWidget):
+            for child in widget.treeChildren:
+                cw = self._measureSubtreeIntoCache(child)
+                if cw > max_w:
+                    max_w = cw
+        return max_w
+
+    def _recomputeAutoExpandWidth(self) -> int:
+        max_item_width = 0.0
+        active_ids = set()
+        for w in self._iterTrackedWidgets():
+            wid = id(w)
+            active_ids.add(wid)
+            cached = self._widgetWidthCache.get(wid)
+            if cached is None:
+                cached = self._measureWidgetWidth(w)
+                self._widgetWidthCache[wid] = cached
+            if cached > max_item_width:
+                max_item_width = cached
+
+        if len(self._widgetWidthCache) > len(active_ids):
+            for wid in list(self._widgetWidthCache.keys()):
+                if wid not in active_ids:
+                    self._widgetWidthCache.pop(wid, None)
+
+        self._cachedMaxItemWidth = max_item_width
+        self._cachedAutoExpandWidth = self._clampAutoExpandWidth(max_item_width)
+        self._autoExpandWidthDirty = False
+        return self._cachedAutoExpandWidth
+
+    def _calculateAutoExpandWidth(self) -> int:
+        """ Measure registered navigation items and compute a suitable panel expand width. """
+        return self._recomputeAutoExpandWidth()
 
     def _applyItemExpandWidth(self, panel_width: int, widget: Optional[NavigationWidget] = None):
         """ Apply per-instance expand width to one or all items belonging to this panel. """
         item_width = max(40, int(panel_width) - 10)
         if widget is not None:
-            widget.setExpandWidth(item_width)
+            if _is_valid_qobject(widget) and not getattr(widget, "_navPendingDelete", False):
+                widget.setExpandWidth(item_width)
             return
-        for w in self.findChildren(NavigationWidget):
-            w.setExpandWidth(item_width)
+        if self._lastAppliedItemExpandWidth == item_width:
+            return
+        self._lastAppliedItemExpandWidth = item_width
+        for item in self.items.values():
+            w = item.widget
+            if _is_valid_qobject(w) and not getattr(w, "_navPendingDelete", False):
+                w.setExpandWidth(item_width)
+        alive_headers = []
+        for h in self._headers:
+            if _is_valid_qobject(h) and not getattr(h, "_navPendingDelete", False):
+                h.setExpandWidth(item_width)
+                alive_headers.append(h)
+        self._headers = alive_headers
+        alive_seps = []
+        for s in self._separators:
+            if _is_valid_qobject(s) and not getattr(s, "_navPendingDelete", False):
+                s.setExpandWidth(item_width)
+                alive_seps.append(s)
+        self._separators = alive_seps
 
-    def _updateAutoExpandWidth(self, exclude=None, resizeIfExpanded: bool = True) -> int:
+    def _syncExpandedWidth(self, new_width: int):
+        """ Sync expanded panel, dedicated NavigationInterface or layout width, and running expand animation. """
+        if self.displayMode not in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU):
+            return
+
+        is_running = self.expandAni.state() == QPropertyAnimation.Running
+        if is_running:
+            if bool(self.expandAni.property('expand')):
+                end_rect = self.expandAni.endValue()
+                if isinstance(end_rect, QRect) and end_rect.width() != new_width:
+                    self.expandAni.setEndValue(
+                        QRect(end_rect.topLeft(), QSize(new_width, end_rect.height()))
+                    )
+                    if self.displayMode == NavigationDisplayMode.MENU and self._canDrawAcrylic():
+                        self.acrylicBrush.grabImage(
+                            QRect(self.mapToGlobal(QPoint()), QSize(new_width, self.height()))
+                        )
+            return
+
+        if self.width() != new_width:
+            if self.displayMode == NavigationDisplayMode.EXPAND and self._isManagedByParentLayout():
+                self.setFixedWidth(new_width)
+            self.resize(new_width, self.height())
+            if self.displayMode == NavigationDisplayMode.EXPAND:
+                nav_if = self._navigationInterfaceParent()
+                if nav_if is not None and self.parent() is nav_if:
+                    nav_if.setFixedWidth(new_width)
+                elif self._isManagedByParentLayout():
+                    self.updateGeometry()
+                    if self._parent.layout() is not None:
+                        self._parent.layout().activate()
+            elif self.displayMode == NavigationDisplayMode.MENU and self._canDrawAcrylic():
+                self.acrylicBrush.grabImage(
+                    QRect(self.mapToGlobal(QPoint()), QSize(new_width, self.height()))
+                )
+
+    def _onWidgetAddedForAutoWidth(self, widget: NavigationWidget, parentWidget: Optional[NavigationWidget] = None):
+        self._connectWidgetWidthSignal(widget)
+        if isinstance(widget, NavigationTreeWidget):
+            for child in widget.treeChildren:
+                self._connectWidgetWidthSignal(child)
+
+        if not self._isAutoExpandWidthEnabled:
+            self._autoExpandWidthDirty = True
+            self._applyItemExpandWidth(self.expandWidth, widget)
+            return
+
+        if self._autoExpandWidthDirty:
+            self._applyItemExpandWidth(self.expandWidth, widget)
+            self._updateAutoExpandWidth()
+            return
+
+        added_max = self._measureSubtreeIntoCache(widget)
+        if (
+            parentWidget is not None
+            and _is_valid_qobject(parentWidget)
+            and not getattr(parentWidget, "_navPendingDelete", False)
+        ):
+            pw_w = self._measureWidgetWidth(parentWidget)
+            self._widgetWidthCache[id(parentWidget)] = pw_w
+            if pw_w > added_max:
+                added_max = pw_w
+
+        if added_max > self._cachedMaxItemWidth:
+            self._cachedMaxItemWidth = added_max
+
+        new_width = self._clampAutoExpandWidth(self._cachedMaxItemWidth)
+        prev_width = self.expandWidth
+        self._cachedAutoExpandWidth = new_width
+        self.expandWidth = new_width
+
+        self._applyItemExpandWidth(new_width, widget)
+        if new_width != prev_width or self._lastAppliedItemExpandWidth != max(40, new_width - 10):
+            self._applyItemExpandWidth(new_width)
+        self._syncExpandedWidth(new_width)
+
+    def _updateAutoExpandWidth(self, resizeIfExpanded: bool = True) -> int:
         if not self._isAutoExpandWidthEnabled:
             return int(self.expandWidth)
 
-        new_width = self._calculateAutoExpandWidth(exclude=exclude)
+        if self._autoExpandWidthDirty:
+            new_width = self._recomputeAutoExpandWidth()
+        else:
+            new_width = self._cachedAutoExpandWidth
+
         self.expandWidth = new_width
         self._applyItemExpandWidth(new_width)
-
-        if (
-            resizeIfExpanded
-            and self.displayMode in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU)
-            and self.expandAni.state() != QPropertyAnimation.Running
-            and self.width() != new_width
-        ):
-            self.resize(new_width, self.height())
-            if (
-                self.displayMode == NavigationDisplayMode.EXPAND
-                and self._parent is not None
-                and not self._parent.isWindow()
-                and self.parent() is self._parent
-            ):
-                self._parent.setFixedWidth(new_width)
-
+        if resizeIfExpanded:
+            self._syncExpandedWidth(new_width)
         return new_width
 
     def setAutoResizeEnabled(self, enabled: bool):
@@ -413,10 +754,13 @@ class NavigationPanel(QFrame):
         is_collapsing = is_running and not bool(self.expandAni.property('expand'))
 
         if window_width < collapse_width:
-            if self.displayMode in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU) or is_expanding:
+            if self._isCollapsible and (
+                self.displayMode in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU)
+                or is_expanding
+            ):
                 self.collapse()
         elif window_width >= expand_width:
-            if (
+            if (not self.isMinimalEnabled or not self._isCollapsible) and (
                 self.displayMode in (
                     NavigationDisplayMode.COMPACT,
                     NavigationDisplayMode.MINIMAL,
@@ -561,13 +905,13 @@ class NavigationPanel(QFrame):
             return
 
         self._registerWidget(routeKey, parentRouteKey, widget, onClick, tooltip)
+        parent_widget = None
         if parentRouteKey:
-            self.widget(parentRouteKey).insertChild(index, widget)
+            parent_widget = self.widget(parentRouteKey)
+            parent_widget.insertChild(index, widget)
         else:
             self._insertWidgetToLayout(index, widget, position)
-        self._applyItemExpandWidth(self.expandWidth, widget)
-        if self._isAutoExpandWidthEnabled:
-            self._updateAutoExpandWidth()
+        self._onWidgetAddedForAutoWidth(widget, parentWidget=parent_widget)
 
     def addSeparator(self, position=NavigationItemPosition.TOP):
         """ add separator
@@ -592,9 +936,8 @@ class NavigationPanel(QFrame):
         """
         separator = NavigationSeparator(self)
         self._insertWidgetToLayout(index, separator, position)
-        self._applyItemExpandWidth(self.expandWidth, separator)
-        if self._isAutoExpandWidthEnabled:
-            self._updateAutoExpandWidth()
+        self._separators.append(separator)
+        self._applyItemExpandWidth(self.effectiveExpandWidth(), separator)
 
     def addItemHeader(self, text: str, position=NavigationItemPosition.TOP):
         """ add item header
@@ -635,13 +978,13 @@ class NavigationPanel(QFrame):
         """
         header = NavigationItemHeader(text, self)
         self._insertWidgetToLayout(index, header, position)
+        self._headers.append(header)
+        header.destroyed.connect(self._onHeaderDestroyed)
 
         # set compacted state based on current display mode
         isCompacted = self.displayMode not in [NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU]
-        self._applyItemExpandWidth(self.expandWidth, header)
+        self._onWidgetAddedForAutoWidth(header)
         header.setCompacted(isCompacted)
-        if self._isAutoExpandWidthEnabled:
-            self._updateAutoExpandWidth()
 
         return header
 
@@ -692,26 +1035,47 @@ class NavigationPanel(QFrame):
             self._currentRouteKey = None
 
         item = self.items.pop(routeKey)
+        parent_widget = None
 
-        if item.parentRouteKey is not None:
-            self.widget(item.parentRouteKey).removeChild(item.widget)
+        if item.parentRouteKey is not None and item.parentRouteKey in self.items:
+            parent_widget = self.widget(item.parentRouteKey)
+            parent_widget.removeChild(item.widget)
 
-        removed = {item.widget}
+        removed_widgets = [item.widget]
         if isinstance(item.widget, NavigationTreeWidgetBase):
             for child in item.widget.findChildren(NavigationWidget, options=Qt.FindChildrenRecursively):
-                removed.add(child)
+                removed_widgets.append(child)
                 key = child.property('routeKey')
                 if key is None:
                     continue
 
-                self.items.pop(key)
+                self.items.pop(key, None)
                 child.deleteLater()
                 self.history.remove(key)
+
+        removed_max = 0.0
+        for w in removed_widgets:
+            w._navPendingDelete = True
+            prev_w = self._widgetWidthCache.pop(id(w), None)
+            if prev_w is not None and prev_w > removed_max:
+                removed_max = prev_w
+            if isinstance(w, NavigationTreeWidget) and hasattr(w, "itemWidget"):
+                w.itemWidget._navPendingDelete = True
+                self._widgetWidthCache.pop(id(w.itemWidget), None)
+
+        if parent_widget is not None:
+            prev_pw = self._widgetWidthCache.pop(id(parent_widget), None)
+            if prev_pw is not None and prev_pw > removed_max:
+                removed_max = prev_pw
 
         item.widget.deleteLater()
         self.history.remove(routeKey)
         if self._isAutoExpandWidthEnabled:
-            self._updateAutoExpandWidth(exclude=removed)
+            if self._autoExpandWidthDirty or parent_widget is not None or removed_max >= self._cachedMaxItemWidth:
+                self._autoExpandWidthDirty = True
+                self._updateAutoExpandWidth()
+        else:
+            self._autoExpandWidthDirty = True
 
     def setMenuButtonVisible(self, isVisible: bool):
         """ set whether the menu button is visible """
@@ -734,19 +1098,7 @@ class NavigationPanel(QFrame):
         self._isAutoExpandWidthEnabled = False
         self.expandWidth = int(width)
         self._applyItemExpandWidth(self.expandWidth)
-        if (
-            self.displayMode in (NavigationDisplayMode.EXPAND, NavigationDisplayMode.MENU)
-            and self.expandAni.state() != QPropertyAnimation.Running
-            and self.width() != self.expandWidth
-        ):
-            self.resize(self.expandWidth, self.height())
-            if (
-                self.displayMode == NavigationDisplayMode.EXPAND
-                and self._parent is not None
-                and not self._parent.isWindow()
-                and self.parent() is self._parent
-            ):
-                self._parent.setFixedWidth(self.expandWidth)
+        self._syncExpandedWidth(self.expandWidth)
 
     def setMinimumExpandWidth(self, width: int):
         """ Set the minimum window width that allows panel to be expanded """
@@ -801,18 +1153,21 @@ class NavigationPanel(QFrame):
         self.menuButton.setToolTip(self.tr('Close Navigation'))
 
         self.displayMode = new_mode
+        nav_if = self._navigationInterfaceParent()
         if new_mode == NavigationDisplayMode.EXPAND:
             if self.property('menu'):
                 self.setProperty('menu', False)
                 self.setStyle(QApplication.style())
             if self._parent is not None and not self._parent.isWindow() and self.parent() is not self._parent:
-                self.setParent(self._parent)
-                self.move(0, 0)
-                if self._parent.height() > 0:
-                    self.setFixedHeight(self._parent.height())
-                self.show()
-            if prev_mode == NavigationDisplayMode.MENU and self._parent is not None and not self._parent.isWindow():
-                self._parent.setFixedWidth(target_width)
+                self._restoreFromMenuToParent(
+                    NavigationDisplayMode.EXPAND,
+                    target_width=target_width,
+                    animating=useAni,
+                )
+            elif prev_mode == NavigationDisplayMode.MENU and nav_if is not None:
+                nav_if.setFixedWidth(target_width)
+            elif useAni and self._isManagedByParentLayout():
+                self._releaseOwnWidthConstraint()
         else:
             self.setProperty('menu', True)
             self.setStyle(QApplication.style())
@@ -823,11 +1178,18 @@ class NavigationPanel(QFrame):
                     QRect(self.mapToGlobal(QPoint()), QSize(target_width, self.height())))
 
             if self._parent is not None and not self._parent.isWindow() and self.parent() is not self.window():
-                pos = self._parent.pos()
+                self._saveMenuOriginState()
+                pos = self.mapTo(self.window(), QPoint(0, 0))
+                cur_h = self.height()
+                if nav_if is None:
+                    self._releaseOwnWidthConstraint()
                 self.setParent(self.window())
                 self.move(pos)
+                if cur_h > 0:
+                    self.resize(self.width(), cur_h)
 
             self.show()
+            self.raise_()
 
         if useAni:
             start_width = self.width()
@@ -841,6 +1203,8 @@ class NavigationPanel(QFrame):
                 QRect(self.pos(), QSize(target_width, self.height())))
             self.expandAni.start()
         else:
+            if new_mode == NavigationDisplayMode.EXPAND and self._isManagedByParentLayout():
+                self.setFixedWidth(target_width)
             self.resize(target_width, self.height())
             self._onExpandAniFinished()
             if prev_mode != self.displayMode:
@@ -865,6 +1229,9 @@ class NavigationPanel(QFrame):
             if isinstance(w, NavigationTreeWidgetBase) and w.isRoot():
                 w.saveExpandState()
                 w.setExpanded(False)
+
+        if self._isManagedByParentLayout():
+            self._releaseOwnWidthConstraint()
 
         self.expandAni.setStartValue(
             QRect(self.pos(), QSize(self.width(), self.height())))
@@ -1024,8 +1391,11 @@ class NavigationPanel(QFrame):
         return self.displayMode == NavigationDisplayMode.COMPACT
 
     def changeEvent(self, e: QEvent):
-        if self._isAutoExpandWidthEnabled and e.type() in (QEvent.FontChange, QEvent.ApplicationFontChange):
-            self._updateAutoExpandWidth()
+        if e.type() in (QEvent.FontChange, QEvent.ApplicationFontChange):
+            self._widgetWidthCache.clear()
+            self._autoExpandWidthDirty = True
+            if self._isAutoExpandWidthEnabled:
+                self._updateAutoExpandWidth()
         super().changeEvent(e)
 
     def eventFilter(self, obj, e: QEvent):
@@ -1050,11 +1420,16 @@ class NavigationPanel(QFrame):
                     self._lastAutoResizeWidth = w
                     self._checkAutoResize(w)
             elif self._isCollapsible:
-                # 原有的逻辑（尊重 _isCollapsible）
-                if w < self.minimumExpandWidth and self.displayMode == NavigationDisplayMode.EXPAND:
+                # 统一使用实际展开阈值（尊重 _isCollapsible）
+                expand_threshold = self._expandModeThreshold()
+                if w < expand_threshold and self.displayMode == NavigationDisplayMode.EXPAND:
                     self.collapse()
-                elif w >= self.minimumExpandWidth and self.displayMode == NavigationDisplayMode.COMPACT and \
-                        not self._isMenuButtonVisible:
+                elif (
+                    w >= expand_threshold
+                    and self.displayMode == NavigationDisplayMode.COMPACT
+                    and not self._isMenuButtonVisible
+                    and not self.isMinimalEnabled
+                ):
                     self.expand()
 
         return super().eventFilter(obj, e)
@@ -1073,33 +1448,23 @@ class NavigationPanel(QFrame):
             if self.isUpdateIndicatorPosOnCollapseFinished():
                 self._stopIndicatorAnimation()
 
-            if self._parent is not None and not self._parent.isWindow():
-                if self.parent() is not self._parent:
-                    self.setParent(self._parent)
-                self.move(0, 0)
-                if self._parent.height() > 0:
-                    self.resize(48, self._parent.height())
-                self._parent.setFixedWidth(48)
-                if self.displayMode == NavigationDisplayMode.MINIMAL:
-                    self.hide()
-                else:
-                    self.show()
-            elif self.displayMode == NavigationDisplayMode.MINIMAL:
-                self.hide()
-
+            self._restoreFromMenuToParent(self.displayMode, target_width=48, animating=False)
             self.displayModeChanged.emit(self.displayMode)
-        elif self.displayMode == NavigationDisplayMode.EXPAND:
-            if self.property('menu'):
-                self.setProperty('menu', False)
-                self.setStyle(QApplication.style())
-            if self._parent is not None and not self._parent.isWindow():
-                if self.parent() is not self._parent:
-                    self.setParent(self._parent)
-                self.move(0, 0)
-                if self._parent.height() > 0:
-                    self.setFixedHeight(self._parent.height())
-                self._parent.setFixedWidth(self.width())
-                self.show()
+        else:
+            target = self.effectiveExpandWidth()
+            if self.width() != target:
+                self._applyItemExpandWidth(target)
+                self.resize(target, self.height())
+
+            if self.displayMode == NavigationDisplayMode.EXPAND:
+                if self.property('menu'):
+                    self.setProperty('menu', False)
+                    self.setStyle(QApplication.style())
+                self._restoreFromMenuToParent(
+                    NavigationDisplayMode.EXPAND,
+                    target_width=self.width(),
+                    animating=False,
+                )
 
     def _onExpandValueChanged(self):
         """ update window when animation runs to prevent ghosting in acrylic mode """

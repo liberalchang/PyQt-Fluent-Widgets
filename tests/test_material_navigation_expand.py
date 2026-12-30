@@ -25,9 +25,9 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from PySide6.QtCore import QCoreApplication, QEvent, QPoint, Qt
-from PySide6.QtGui import QColor, QImage, QPainter
+from PySide6.QtGui import QColor, QImage, QPainter, QRegion
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QLabel
+from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
 from fluentkit.common.config import Theme
 from fluentkit.common.design_tokens import MaterialMode, resetDesignTokens
@@ -125,9 +125,21 @@ def _render_widget(widget, bg=QColor(0, 0, 0, 0)) -> QImage:
     img.setDevicePixelRatio(dpr)
     img.fill(bg)
     painter = QPainter(img)
-    widget.render(painter, QPoint())
+    widget.render(painter, QPoint(), QRegion(), QWidget.RenderFlag.DrawChildren)
     painter.end()
     return img
+
+
+def _logical_to_physical(img: QImage, x: float, y: float):
+    dpr = img.devicePixelRatio() or 1.0
+    px = max(0, min(img.width() - 1, int(round(x * dpr))))
+    py = max(0, min(img.height() - 1, int(round(y * dpr))))
+    return px, py
+
+
+def _sample_logical(img: QImage, x: float, y: float) -> QColor:
+    px, py = _logical_to_physical(img, x, y)
+    return img.pixelColor(px, py)
 
 
 def _make_pages(win, labels, prefix="mat_pg"):
@@ -202,10 +214,12 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                             self.assertTrue(win.testAttribute(Qt.WA_TranslucentBackground))
                             self.assertEqual(len(driver.calls), calls_after_material)
 
-                            # Expanded drawer: opaque, uniform popup surface, rounded corner
+                            # Expanded drawer: opaque, uniform popup surface, rounded top-right corner
                             img = _render_widget(panel)
-                            seam = img.pixelColor(48, 200)
-                            inner = img.pixelColor(180, 200)
+                            seam = _sample_logical(img, 48, 200)
+                            inner = _sample_logical(img, 180, 200)
+                            top_border = _sample_logical(img, 180, 0)
+                            right_edge = _sample_logical(img, panel.width() - 1, 20)
                             spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
                             expected = QColor(spec.background)
                             expected.setAlpha(255)
@@ -213,8 +227,14 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                             self.assertEqual(inner.alpha(), 255)
                             self.assertEqual(inner.getRgb(), expected.getRgb())
                             self.assertEqual(seam.getRgb(), inner.getRgb())
-                            corner = img.pixelColor(panel.width() - 1, 0)
-                            self.assertNotEqual(corner.getRgb(), inner.getRgb())
+                            self.assertGreater(top_border.alpha(), 0)
+                            self.assertGreater(right_edge.alpha(), 0)
+                            corner_phys = img.pixelColor(img.width() - 1, 0)
+                            corner_cutout = _sample_logical(img, panel.width() - 1, 1)
+                            self.assertEqual(corner_phys.alpha(), 0)
+                            self.assertEqual(corner_cutout.alpha(), 0)
+                            self.assertNotEqual(corner_phys.getRgb(), top_border.getRgb())
+                            self.assertNotEqual(corner_phys.getRgb(), inner.getRgb())
 
                             # Resize while the overlay is open must keep the material intact
                             win.resize(700, 560)
@@ -258,8 +278,8 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                         std_img = _render_widget(std.navigationInterface.panel)
                         for x in (48, 180, 300):
                             self.assertEqual(
-                                filled_img.pixelColor(x, 200).getRgb(),
-                                std_img.pixelColor(x, 200).getRgb(),
+                                _sample_logical(filled_img, x, 200).getRgb(),
+                                _sample_logical(std_img, x, 200).getRgb(),
                                 f"overlay mismatch at x={x} for {material.value}",
                             )
                         self.assertEqual(
@@ -287,18 +307,53 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
             try:
                 self.assertTrue(panel.isAcrylicEnabled())
                 calls_before = len(driver.calls)
-                panel.expand(useAni=False)
-                _flush()
+                grab_calls = []
+                controlled_bg = QImage(360, 560, QImage.Format_ARGB32_Premultiplied)
+                controlled_bg.fill(QColor(120, 160, 200, 255))
+                orig_grab = panel.acrylicBrush.grabImage
+
+                def _controlled_grab(rect, host=None, asyncBlur=True):
+                    grab_calls.append(rect)
+                    panel.acrylicBrush.setImage(controlled_bg)
+
+                panel.acrylicBrush.grabImage = _controlled_grab
+                try:
+                    panel.expand(useAni=False)
+                    _flush()
+                finally:
+                    panel.acrylicBrush.grabImage = orig_grab
+
                 self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
                 self.assertEqual(ctrl.result.effective, MaterialMode.MICA)
                 self.assertEqual(win.property("fluentMaterial"), "mica")
                 self.assertEqual(len(driver.calls), calls_before)
+
+                img = _render_widget(panel)
+                inner = _sample_logical(img, 180, 200)
+                seam = _sample_logical(img, 48, 200)
+                corner_phys = img.pixelColor(img.width() - 1, 0)
+                corner_cutout = _sample_logical(img, panel.width() - 1, 1)
+                self.assertEqual(corner_phys.alpha(), 0)
+                self.assertEqual(corner_cutout.alpha(), 0)
+
                 if panel.acrylicBrush.isAvailable():
                     self.assertTrue(panel._canDrawAcrylic())
-                img = _render_widget(panel)
-                inner = img.pixelColor(180, 200)
-                self.assertEqual(inner.alpha(), 255)
-                self.assertEqual(img.pixelColor(48, 200).getRgb(), inner.getRgb())
+                    self.assertGreaterEqual(len(grab_calls), 1)
+                    self.assertFalse(panel.acrylicBrush._fallbackActive)
+                    self.assertFalse(panel.acrylicBrush.image.isNull())
+                    self.assertEqual(inner.alpha(), 255)
+                    self.assertEqual(seam.alpha(), 255)
+                    # Acrylic tint composited on top of controlled uniform bg, with noise tolerance and no x=48 seam
+                    self.assertNotEqual(inner.getRgb()[:3], (120, 160, 200))
+                    max_delta = max(
+                        abs(seam.red() - inner.red()),
+                        abs(seam.green() - inner.green()),
+                        abs(seam.blue() - inner.blue()),
+                    )
+                    self.assertLessEqual(max_delta, 16, f"unexpected seam delta: {seam.getRgb()} vs {inner.getRgb()}")
+                else:
+                    self.assertEqual(inner.alpha(), 255)
+                    self.assertEqual(seam.getRgb(), inner.getRgb())
             finally:
                 win.close()
                 win.deleteLater()
@@ -324,9 +379,10 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
                 self.assertEqual(ctrl.result.effective, MaterialMode.ACRYLIC)
                 self.assertEqual(win.property("fluentMaterial"), "acrylic")
                 img = _render_widget(panel)
-                inner = img.pixelColor(180, 200)
+                inner = _sample_logical(img, 180, 200)
                 self.assertEqual(inner.alpha(), 255)
-                self.assertEqual(img.pixelColor(48, 200).getRgb(), inner.getRgb())
+                self.assertEqual(_sample_logical(img, 48, 200).getRgb(), inner.getRgb())
+                self.assertEqual(img.pixelColor(img.width() - 1, 0).alpha(), 0)
             finally:
                 win.close()
                 win.deleteLater()
@@ -340,8 +396,8 @@ class TestNarrowExpandMaterialOverlay(unittest.TestCase):
         script = r"""
 import ctypes
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtGui import QColor, QImage, QPainter
-from PySide6.QtWidgets import QApplication, QLabel
+from PySide6.QtGui import QColor, QImage, QPainter, QRegion
+from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
 app = QApplication([])
 assert app.platformName().lower() == "windows", app.platformName()
@@ -379,9 +435,16 @@ def render_widget(widget):
     img.setDevicePixelRatio(dpr)
     img.fill(QColor(0, 0, 0, 0))
     p = QPainter(img)
-    widget.render(p, QPoint())
+    widget.render(p, QPoint(), QRegion(), QWidget.RenderFlag.DrawChildren)
     p.end()
     return img
+
+
+def sample_logical(img, x, y):
+    dpr = img.devicePixelRatio() or 1.0
+    px = max(0, min(img.width() - 1, int(round(x * dpr))))
+    py = max(0, min(img.height() - 1, int(round(y * dpr))))
+    return img.pixelColor(px, py)
 
 
 constrained = False
@@ -433,15 +496,22 @@ for cls in (FilledFluentWindow, FluentWindow):
         assert not panel._canDrawAcrylic(), "top-level material must not nest panel acrylic"
 
         img = render_widget(panel)
-        seam = img.pixelColor(48, 200)
-        inner = img.pixelColor(180, 200)
+        seam = sample_logical(img, 48, 200)
+        inner = sample_logical(img, 180, 200)
+        top_border = sample_logical(img, 180, 0)
+        right_edge = sample_logical(img, panel.width() - 1, 20)
         spec = surface_spec(panel, SurfaceRole.POPUP, SurfaceState.NORMAL)
         expected = QColor(spec.background)
         expected.setAlpha(255)
         assert seam.alpha() == 255 and inner.alpha() == 255, (seam.getRgb(), inner.getRgb())
         assert inner.getRgb() == expected.getRgb(), (inner.getRgb(), expected.getRgb())
         assert seam.getRgb() == inner.getRgb(), (seam.getRgb(), inner.getRgb())
-        assert img.pixelColor(panel.width() - 1, 0).getRgb() != inner.getRgb()
+        assert top_border.alpha() > 0 and right_edge.alpha() > 0, (top_border.getRgb(), right_edge.getRgb())
+        corner_phys = img.pixelColor(img.width() - 1, 0)
+        corner_cutout = sample_logical(img, panel.width() - 1, 1)
+        assert corner_phys.alpha() == 0, ("top-right corner not rounded:", corner_phys.getRgb())
+        assert corner_cutout.alpha() == 0, ("top-right cutout not rounded:", corner_cutout.getRgb())
+        assert corner_phys.getRgb() != top_border.getRgb() and corner_phys.getRgb() != inner.getRgb()
 
         w.resize(700, 560)
         app.processEvents()
