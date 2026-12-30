@@ -56,4 +56,6 @@ class FluentTranslator(QTranslator):
         for path in self._candidate_resources(locale):
             if QFile.exists(path) and super().load(path):
                 return True
+        # Clear any previously loaded translation so failed reloads leave translator empty.
+        super().load("")
         return False

@@ -363,15 +363,24 @@ class QConfig(QObject):
         """Return True if legacy QFluentWidgets keys were loaded and await save/backup."""
         return bool(getattr(self._cfg, "_pendingLegacyBackup", False))
 
-    def backupLegacyConfig(self) -> Path | None:
+    def backupLegacyConfig(self) -> Optional[Path]:
         """Create a one-time backup of the current config file before overwriting legacy settings."""
         cfg_file = Path(self._cfg.file)
         if not cfg_file.is_file():
             return None
         backup_path = cfg_file.with_name(f"{cfg_file.name}.legacy-backup")
-        if not backup_path.exists():
-            import shutil
-            shutil.copy2(cfg_file, backup_path)
+        if backup_path.exists():
+            if backup_path.is_dir():
+                raise IsADirectoryError(
+                    f"Legacy config backup path is occupied by a directory: {backup_path}"
+                )
+            if not backup_path.is_file():
+                raise OSError(
+                    f"Legacy config backup path exists and is not a regular file: {backup_path}"
+                )
+            return backup_path
+        import shutil
+        shutil.copy2(cfg_file, backup_path)
         return backup_path
 
     def save(self):
