@@ -392,8 +392,8 @@ class TestM10VersionAndBuild(unittest.TestCase):
                 whl_file = tmp_path / f"sample_{label}.whl"
                 with zipfile.ZipFile(whl_file, "w") as zf:
                     zf.writestr(
-                        "demo-0.0.0.dist-info/METADATA",
-                        f"Metadata-Version: 2.1{eol}Name: demo{eol}Version: {expected_version}{eol}",
+                        f"pyside6_fluent_kit-{expected_version}.dist-info/METADATA",
+                        f"Metadata-Version: 2.1{eol}Name: PySide6-Fluent-Kit{eol}Version: {expected_version}{eol}",
                     )
                     zf.writestr("fluentkit/_version.py", f'__version__ = "{expected_version}"{eol}')
                     zf.writestr("fluentkit/_rc/resource.py", "")

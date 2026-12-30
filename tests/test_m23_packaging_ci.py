@@ -110,7 +110,7 @@ class TestM23SetupMetadata(unittest.TestCase):
         self.assertIsInstance(install_requires, list)
         for dep in (
             "PySide6>=6.5.0",
-            "PySide6-Frameless-Kit==1.0.0",
+            "PySide6-Frameless-Kit==1.0.1",
             "darkdetect",
         ):
             self.assertIn(dep, install_requires)
@@ -392,14 +392,14 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                     f"Version: {version}",
                     "Requires-Python: >=3.9",
                     "Requires-Dist: PySide6>=6.5.0",
-                    "Requires-Dist: PySide6-Frameless-Kit==1.0.0",
+                    "Requires-Dist: PySide6-Frameless-Kit==1.0.1",
                     "Requires-Dist: darkdetect",
                     "",
                     "Long description body",
                     "Requires-Dist: should-be-ignored-in-body",
                 ]) + eol
                 with zipfile.ZipFile(whl, "w") as zf:
-                    zf.writestr("pkg-1.0.0.dist-info/METADATA", metadata)
+                    zf.writestr(f"pyside6_fluent_kit-{version}.dist-info/METADATA", metadata)
                     zf.writestr("fluentkit/_version.py", f'__version__ = "{version}"{eol}')
                     zf.writestr("fluentkit/_rc/resource.py", "")
                     zf.writestr("fluentkit/hybrid/resource_qml.py", "")
@@ -420,7 +420,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                     insp["requires_dist"],
                     [
                         "PySide6>=6.5.0",
-                        "PySide6-Frameless-Kit==1.0.0",
+                        "PySide6-Frameless-Kit==1.0.1",
                         "darkdetect",
                     ],
                 )
@@ -464,7 +464,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
             self.assertIn(
                 frameless_entry,
                 {
-                    "PySide6-Frameless-Kit==1.0.0",
+                    "PySide6-Frameless-Kit==1.0.1",
                 },
             )
             self.assertIn("darkdetect", normalized_dists)
@@ -505,7 +505,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
             "ok": True,
             "python_version": "3.11.9",
             "pyside6_version": "6.12.1",
-            "frameless_version": "1.0.0",
+            "frameless_version": "1.0.1",
             "darkdetect_version": "0.8.0",
             "core_smoke_ok": True,
         }
@@ -550,7 +550,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
         self.assertTrue(res["post_uninstall_import_absent"])
         self.assertTrue(res["post_uninstall_pip_check_ok"])
         self.assertEqual(res["pyside6_version"], "6.12.1")
-        self.assertEqual(res["frameless_version"], "1.0.0")
+        self.assertEqual(res["frameless_version"], "1.0.1")
         self.assertEqual(res["darkdetect_version"], "0.8.0")
         self.assertEqual(res["python_version"], "3.11.9")
         self.assertTrue(any("uninstall" in c and wheel_tool.PACKAGE_NAME in c for c in calls))

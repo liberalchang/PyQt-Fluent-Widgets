@@ -72,7 +72,7 @@ def _create_synthetic_wheel(
         f"Version: {version}",
         "Requires-Python: >=3.9",
         "Requires-Dist: PySide6>=6.5.0",
-        "Requires-Dist: PySide6-Frameless-Kit==1.0.0",
+        "Requires-Dist: PySide6-Frameless-Kit==1.0.1",
         "Requires-Dist: darkdetect",
         "",
         "Body line that must not be parsed as headers.",
@@ -150,7 +150,7 @@ class TestM29WheelAndDigest(unittest.TestCase):
                 info["requiresDist"],
                 [
                     "PySide6>=6.5.0",
-                    "PySide6-Frameless-Kit==1.0.0",
+                    "PySide6-Frameless-Kit==1.0.1",
                     "darkdetect",
                 ],
             )
