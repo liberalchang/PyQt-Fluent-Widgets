@@ -23,8 +23,8 @@ AcrylicFlyout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyout
-   from qfluentwidgets import PushButton
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyout
+   from fluentkit import PushButton
    from PySide6.QtCore import QPoint
    
    # 创建亚克力弹出框
@@ -47,7 +47,7 @@ AcrylicFlyoutView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyoutView
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyoutView
    from PySide6.QtWidgets import QVBoxLayout, QLabel
    
    # 创建自定义视图
@@ -66,7 +66,7 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyoutViewBase
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyoutViewBase
    
    # 创建自定义视图基类
    class CustomFlyoutView(AcrylicFlyoutViewBase):
@@ -86,8 +86,8 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyout
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyout
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicAcrylicFlyoutWidget(CardWidget):
@@ -127,7 +127,7 @@ AcrylicFlyoutViewBase
        
        def show_warning_flyout(self):
            """显示警告弹出框"""
-           from qfluentwidgets.common.icon import FluentIcon as FIF
+           from fluentkit.common.icon import FluentIcon as FIF
            
            AcrylicFlyout.create(
                title="警告提示",
@@ -139,7 +139,7 @@ AcrylicFlyoutViewBase
        
        def show_success_flyout(self):
            """显示成功弹出框"""
-           from qfluentwidgets.common.icon import FluentIcon as FIF
+           from fluentkit.common.icon import FluentIcon as FIF
            
            AcrylicFlyout.create(
                title="成功提示",
@@ -154,10 +154,10 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyout
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyout
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class ClosableFlyoutWidget(CardWidget):
        def __init__(self):
@@ -238,10 +238,10 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyoutView, AcrylicFlyout
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyoutView, AcrylicFlyout
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class CustomFlyoutView(AcrylicFlyoutView):
        """自定义弹出框视图"""
@@ -262,7 +262,7 @@ AcrylicFlyoutViewBase
            # 添加按钮
            button_layout = QHBoxLayout()
            
-           from qfluentwidgets import PrimaryPushButton, PushButton
+           from fluentkit import PrimaryPushButton, PushButton
            
            self.ok_btn = PrimaryPushButton("确定")
            self.cancel_btn = PushButton("取消")
@@ -325,11 +325,11 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyout
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyout
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
-   from qfluentwidgets.widgets.flyout import FlyoutAnimationType
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.widgets.flyout import FlyoutAnimationType
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AnimationFlyoutWidget(CardWidget):
        def __init__(self):
@@ -397,10 +397,10 @@ AcrylicFlyoutViewBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyout
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_flyout import AcrylicFlyout
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    from PySide6.QtGui import QPixmap
    
    class ImageFlyoutWidget(CardWidget):

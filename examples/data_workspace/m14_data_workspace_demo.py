@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     DragOnlySplitter,
     PropertySpec,
     PropertyType,
@@ -32,7 +32,7 @@ from qfluentwidgets import (
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.components.data_workspace import (
+from fluentkit.components.data_workspace import (
     FluentTreeGrid,
     FrozenColumnTableView,
     GroupedDataModel,
@@ -41,7 +41,7 @@ from qfluentwidgets.components.data_workspace import (
     TreeGridNode,
     VirtualListView,
 )
-from qfluentwidgets.components.widgets.data_grid import DataColumn, DataColumnType, FluentDataGridModel
+from fluentkit.components.widgets.data_grid import DataColumn, DataColumnType, FluentDataGridModel
 from examples.liber_gallery.pages.file_manager_page import FileManagerPage
 
 

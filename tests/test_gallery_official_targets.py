@@ -312,7 +312,7 @@ class TestOfficialTargetsRuntime(unittest.TestCase):
                     env.clear()
 
     def test_key_controls_are_interactive_and_isolated(self):
-        from qfluentwidgets import (
+        from fluentkit import (
             HeaderCardWidget,
             LineEdit,
             RangeSettingCard,

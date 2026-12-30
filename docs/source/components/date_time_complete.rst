@@ -1,7 +1,7 @@
 日期时间组件 (Date Time)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的日期时间相关组件。
+本节介绍 PySide6-Fluent-Kit 中的日期时间相关组件。
 
 CalendarPicker
 --------------
@@ -10,7 +10,7 @@ CalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets import CalendarPicker
+   from fluentkit import CalendarPicker
 
    # 创建日历选择器
    calendar_picker = CalendarPicker()
@@ -26,7 +26,7 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets import FastCalendarPicker
+   from fluentkit import FastCalendarPicker
 
    # 创建快速日历选择器
    fast_calendar = FastCalendarPicker()
@@ -42,7 +42,7 @@ DatePickerBase
 
 .. code-block:: python
 
-   from qfluentwidgets import DatePickerBase
+   from fluentkit import DatePickerBase
 
    # 创建自定义日期选择器
    class CustomDatePicker(DatePickerBase):
@@ -57,7 +57,7 @@ DatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets import DatePicker
+   from fluentkit import DatePicker
 
    # 创建日期选择器
    date_picker = DatePicker()
@@ -77,7 +77,7 @@ ZhDatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets import ZhDatePicker
+   from fluentkit import ZhDatePicker
 
    # 创建中文日期选择器
    zh_date_picker = ZhDatePicker()
@@ -93,7 +93,7 @@ PickerBase
 
 .. code-block:: python
 
-   from qfluentwidgets import PickerBase
+   from fluentkit import PickerBase
 
    # 创建自定义选择器
    class CustomPicker(PickerBase):
@@ -108,7 +108,7 @@ PickerPanel
 
 .. code-block:: python
 
-   from qfluentwidgets import PickerPanel
+   from fluentkit import PickerPanel
 
    # 创建选择器面板
    panel = PickerPanel()
@@ -121,7 +121,7 @@ PickerColumnFormatter
 
 .. code-block:: python
 
-   from qfluentwidgets import PickerColumnFormatter
+   from fluentkit import PickerColumnFormatter
 
    # 创建格式化器
    formatter = PickerColumnFormatter()
@@ -134,7 +134,7 @@ TimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets import TimePicker
+   from fluentkit import TimePicker
 
    # 创建时间选择器
    time_picker = TimePicker()
@@ -154,7 +154,7 @@ AM/PM 时间选择器，支持12小时制。
 
 .. code-block:: python
 
-   from qfluentwidgets import AMTimePicker
+   from fluentkit import AMTimePicker
 
    # 创建AM/PM时间选择器
    am_time_picker = AMTimePicker()
@@ -174,7 +174,7 @@ AM/PM 时间选择器，支持12小时制。
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, QGroupBox)
    from PySide6.QtCore import Qt, QDate, QTime, QDateTime
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class DateTimeDemoWindow(QMainWindow):
        def __init__(self):

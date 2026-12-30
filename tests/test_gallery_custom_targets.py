@@ -31,7 +31,7 @@ from examples.liber_gallery.dev_metadata import (
     VALID_TYPE_IDS,
     _ENTRY_TYPE_ASSIGNMENTS,
 )
-from qfluentwidgets import DensityMode, Theme, resetDesignTokens, setDensity, setTheme
+from fluentkit import DensityMode, Theme, resetDesignTokens, setDensity, setTheme
 
 
 def _flush() -> None:
@@ -262,14 +262,14 @@ class TestCustomTargets(unittest.TestCase):
             "from examples.liber_gallery import custom_targets; "
             "heavy = [m for m in sys.modules if m.startswith(("
             "'numpy','vispy','PySide6.QtWebEngineWidgets',"
-            "'qfluentwidgets.components.data_workspace',"
-            "'qfluentwidgets.components.workspace',"
-            "'qfluentwidgets.components.conversations'))]; "
+            "'fluentkit.components.data_workspace',"
+            "'fluentkit.components.workspace',"
+            "'fluentkit.components.conversations'))]; "
             "assert not heavy, heavy; "
             "print('OK')"
         )
         env = dict(os.environ)
-        env["PYTHONPATH"] = str(REPO_ROOT)
+        env["PYTHONPATH"] = f"{REPO_ROOT}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH") else str(REPO_ROOT)
         env["QT_QPA_PLATFORM"] = "offscreen"
         res = subprocess.run(
             [sys.executable, "-B", "-c", code],
@@ -369,7 +369,7 @@ class TestCustomTargets(unittest.TestCase):
         # DiffView mode switch
         w = create_target(by_id["ai-cards-diff/diff-view"])
         try:
-            from qfluentwidgets import DiffViewMode
+            from fluentkit import DiffViewMode
 
             w.diffView.setViewMode(DiffViewMode.SPLIT)
             w.diffView.setViewMode(DiffViewMode.UNIFIED)

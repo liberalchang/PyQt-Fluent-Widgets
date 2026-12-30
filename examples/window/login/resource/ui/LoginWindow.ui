@@ -330,27 +330,27 @@
   <customwidget>
    <class>LineEdit</class>
    <extends>QLineEdit</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>CheckBox</class>
    <extends>QCheckBox</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>PrimaryPushButton</class>
    <extends>QPushButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>HyperlinkButton</class>
    <extends>QPushButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>BodyLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
  </customwidgets>
  <resources>

@@ -12,8 +12,8 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.style_sheet import setTheme
+from fluentkit.common.config import Theme
+from fluentkit.common.style_sheet import setTheme
 from tests._drawing_helpers import ensure_qapp, SignalRecorder
 
 HAS_VISPY = importlib.util.find_spec("vispy") is not None
@@ -32,9 +32,9 @@ class TestDrawingViewRound2Events(unittest.TestCase):
         cls.app = ensure_qapp()
 
     def test_blocker_b_esc_single_layer_keeps_canvas_visible_on_three_widgets(self):
-        from qfluentwidgets import DrawingView, InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit import DrawingView, InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         # 1. InteractiveDrawingWidget
         iw = InteractiveDrawingWidget(scale_factor=0.05)
@@ -110,8 +110,8 @@ class TestDrawingViewRound2Events(unittest.TestCase):
             wb.shutdown(); wb.close(); wb.deleteLater()
 
     def test_blocker_c_batched_1000_objects_node_count_and_slice_cancel(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, LineData, StyleData
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, LineData, StyleData
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -144,9 +144,9 @@ class TestDrawingViewRound2Events(unittest.TestCase):
             w.shutdown(); w.deleteLater()
 
     def test_blocker_e_workbench_conflict_buttons_and_rect_anchor(self):
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.data_models import RectangleData
 
         wb = DrawingViewWorkbench()
         wb.resize(1280, 760)
@@ -202,9 +202,9 @@ class TestDrawingViewRound2Events(unittest.TestCase):
             wb.shutdown(); wb.deleteLater()
 
     def test_blocker_e_workbench_qtest_flows(self):
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.data_models import RectangleData
 
         wb = DrawingViewWorkbench()
         wb.resize(1280, 760)
@@ -302,8 +302,8 @@ class TestDrawingViewRound2Events(unittest.TestCase):
             wb.shutdown(); wb.close(); wb.deleteLater()
 
     def test_blocker_e_real_qtest_drag_on_widget_and_persistent_length_conflict(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         w.resize(800, 600)
@@ -348,8 +348,8 @@ class TestDrawingViewRound2Events(unittest.TestCase):
 
     @unittest.skipIf(IS_OFFSCREEN, "需要原生 OpenGL 上下文")
     def test_round3_interleaved_painter_order_markers_symbol_and_local_origin(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.data_models import (
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.data_models import (
             ImageData,
             LineData,
             MarkersData,
@@ -494,9 +494,9 @@ class TestDrawingViewRound2Events(unittest.TestCase):
 
     @unittest.skipIf(IS_OFFSCREEN, "需要原生 OpenGL 上下文")
     def test_blocker_a_native_gl_painter_order_and_dark_floor(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.data_models import StyleData
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.data_models import StyleData
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         w.resize(640, 480)

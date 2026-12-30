@@ -30,20 +30,20 @@
   },
   "hotspotSplit": {
     "beforeLines": {
-      "qfluentwidgets/components/widgets/feedback_progress.py": 2066,
-      "qfluentwidgets/components/widgets/inputs_combos.py": 1878,
-      "qfluentwidgets/components/widgets/feedback_notification.py": 1869
+      "fluentkit/components/widgets/feedback_progress.py": 2066,
+      "fluentkit/components/widgets/inputs_combos.py": 1878,
+      "fluentkit/components/widgets/feedback_notification.py": 1869
     },
     "afterLines": {
-      "qfluentwidgets/components/widgets/feedback_progress.py": 817,
-      "qfluentwidgets/components/widgets/inputs_combos.py": 658,
-      "qfluentwidgets/components/widgets/feedback_notification.py": 813
+      "fluentkit/components/widgets/feedback_progress.py": 817,
+      "fluentkit/components/widgets/inputs_combos.py": 658,
+      "fluentkit/components/widgets/feedback_notification.py": 813
     },
     "coreOver1000LineCount": 40,
     "newPrivateSubpackages": [
-      "qfluentwidgets.components.widgets._feedback_progress",
-      "qfluentwidgets.components.widgets._inputs_combos",
-      "qfluentwidgets.components.widgets._feedback_notification"
+      "fluentkit.components.widgets._feedback_progress",
+      "fluentkit.components.widgets._inputs_combos",
+      "fluentkit.components.widgets._feedback_notification"
     ],
     "setuptoolsFindPackagesComplete": true
   },

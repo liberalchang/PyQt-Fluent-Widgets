@@ -23,7 +23,7 @@ CharType
 
 .. code-block:: python
 
-   from qfluentwidgets.common.auto_wrap import CharType
+   from fluentkit.common.auto_wrap import CharType
    
    # 字符类型
    char_type = CharType.SPACE    # 空格字符
@@ -42,7 +42,7 @@ TextWrap
 
 .. code-block:: python
 
-   from qfluentwidgets.common.auto_wrap import TextWrap
+   from fluentkit.common.auto_wrap import TextWrap
    
    # 基本换行
    text = "这是一个很长的中文文本，需要自动换行处理"
@@ -92,7 +92,7 @@ get_char_type()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.auto_wrap import CharType
+   from fluentkit.common.auto_wrap import CharType
    
    char_type = TextWrap.get_char_type('A')     # CharType.LATIN
    char_type = TextWrap.get_char_type('中')    # CharType.ASIAN
@@ -122,10 +122,10 @@ wrap()
 .. code-block:: python
 
    # 示例1：基本换行
-   text = "PySide6-Fluent-Widgets是一个现代化的UI组件库"
+   text = "PySide6-Fluent-Kit是一个现代化的UI组件库"
    result, wrapped = TextWrap.wrap(text, width=20)
    print(result)
-   # 输出: PySide6-Fluent-Widgets是\n一个现代化的UI组件库
+   # 输出: PySide6-Fluent-Kit是\n一个现代化的UI组件库
    
    # 示例2：只换行一次
    text = "这是一个非常长的文本，需要换行处理"
@@ -141,7 +141,7 @@ wrap()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.auto_wrap import TextWrap, CharType
+   from fluentkit.common.auto_wrap import TextWrap, CharType
    
    class CustomTextWrapper:
        def __init__(self, width=20):
@@ -192,8 +192,8 @@ UI组件中的文本换行
 
 .. code-block:: python
 
-   from qfluentwidgets import Label, QVBoxLayout, QWidget
-   from qfluentwidgets.common.auto_wrap import TextWrap
+   from fluentkit import Label, QVBoxLayout, QWidget
+   from fluentkit.common.auto_wrap import TextWrap
    
    class AutoWrapLabel(Label):
        def __init__(self, text, max_width=200):
@@ -215,8 +215,8 @@ UI组件中的文本换行
 
 .. code-block:: python
 
-   from qfluentwidgets import TextEdit
-   from qfluentwidgets.common.auto_wrap import TextWrap
+   from fluentkit import TextEdit
+   from fluentkit.common.auto_wrap import TextWrap
    
    class SmartTextEdit(TextEdit):
        def __init__(self):

@@ -48,7 +48,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     Chip,
@@ -75,9 +75,9 @@ from qfluentwidgets import (
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.material_surface import is_high_contrast
-from qfluentwidgets.components.layout import FlowLayout
-from qfluentwidgets.components.data_workspace import (
+from fluentkit.common.material_surface import is_high_contrast
+from fluentkit.components.layout import FlowLayout
+from fluentkit.components.data_workspace import (
     DataSourceQuery,
     DataSourceResponse,
     FilterCondition,
@@ -95,7 +95,7 @@ from qfluentwidgets.components.data_workspace import (
     evaluate_filter,
     validate_filter,
 )
-from qfluentwidgets.components.widgets._m3_utils import isQtValid
+from fluentkit.components.widgets._m3_utils import isQtValid
 
 
 # ---------------------------------------------------------------------------

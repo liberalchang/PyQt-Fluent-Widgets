@@ -1,7 +1,7 @@
 架构概览
 ========
 
-PySide6-Fluent-Widgets 是一个基于 PySide6 的现代化 UI 组件库，采用模块化设计架构。
+PySide6-Fluent-Kit 是一个基于 PySide6 的现代化 UI 组件库，采用模块化设计架构。
 本文档详细介绍项目的整体架构、模块组织和设计原则。
 
 整体架构
@@ -9,7 +9,7 @@ PySide6-Fluent-Widgets 是一个基于 PySide6 的现代化 UI 组件库，采�
 
 .. code-block:: text
 
-   qfluentwidgets/
+   fluentkit/
    ├── __init__.py                 # 主入口文件，导出所有公共API
    ├── common/                     # 通用工具和基础类
    │   ├── animation.py            # 动画引擎和过渡效果
@@ -268,7 +268,7 @@ hybrid 模块 - 混合开发
 
 .. code-block:: python
 
-   from qfluentwidgets import PushButton, FluentStyleSheet
+   from fluentkit import PushButton, FluentStyleSheet
    
    # 创建自定义按钮
    custom_button = PushButton('自定义按钮')
@@ -321,7 +321,7 @@ hybrid 模块 - 混合开发
 总结
 ----
 
-PySide6-Fluent-Widgets 采用现代软件架构设计原则，提供了：
+PySide6-Fluent-Kit 采用现代软件架构设计原则，提供了：
 
 * **105个组件文件** 的完整 UI 组件库
 * **模块化架构** 便于维护和扩展

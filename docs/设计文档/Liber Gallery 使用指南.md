@@ -5,9 +5,9 @@
 > 桌面导航采用 **13 个功能类别 + 控件级入口**，默认兼容全部 **53 个原始演示**（17 个官方、5 个增强、31 个二开）及各拆分控件入口（当前共 **294 个**控件级入口，具体总数由 `examples/liber_gallery/gallery_navigation.py` 的 `ITEMS` 动态计算）。在线文档站（`docs/site/`）仍保留原有 11 个分组、旧路由与截图路径，不受桌面重分类影响。
 >
 > **预编译下载（Windows x64，`v1.11.3.post5`）**：
-> - 安装包直链：[PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe](https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post5/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post5_x64.exe)
-> - GitHub Release 页面：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post5
-> - 全部 Releases：https://github.com/liberalchang/PyQt-Fluent-Widgets/releases
+> - 安装包直链：[PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post5_x64.exe](https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v1.11.3.post5/PySide6-Fluent-Kit-Gallery_Setup_1.11.3.post5_x64.exe)
+> - GitHub Release 页面：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v1.11.3.post5
+> - 全部 Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases
 
 ## 1. 快速启动
 
@@ -96,12 +96,12 @@ M14–M16 新增能力保持各自独立可选子包导入，不污染核心库�
 
 | 里程碑 | 独立子包与主要能力 | 独立示例入口 | 专项指南 |
 |---|---|---|---|
-| M14 工作区与多文档 | `qfluentwidgets.components.workspace`（版本化快照、恢复顺序、多文档草稿、自动隐藏停靠、撤销栈、任务/日志/通知中心） | `python -m examples.workspace.m14_workspace_demo` | [M14 多文档与工作区使用指南](M14多文档与工作区使用指南.md) |
-| M14 数据与表单工作区 | `qfluentwidgets.components.data_workspace`（异步分页数据源、安全过滤 AST、草稿与表单联动、多对象属性检查、懒加载树网格、虚拟化列表、冻结列） | `python examples/data_workspace/m14_data_workspace_demo.py` | [M14 数据与表单工作区使用指南](M14数据与表单工作区使用指南.md) |
-| M15 分块点云与渲染预算 | `qfluentwidgets.components.vispy.streaming`（二进制 PCD 分块流式读取、视锥裁剪、LOD 与内存预算） | `python examples/vispy/m15_stream_demo.py` | [M15 分块点云与渲染预算使用指南](M15分块点云与渲染预算使用指南.md) |
-| M15 场景工程与扩展格式 | `qfluentwidgets.components.vispy.scene_project`、`io_ext`（OBJ / XYZ / LAS / 导出） | `python examples/vispy/m15_project_demo.py` | [M15 场景工程与扩展格式使用指南](M15场景工程与扩展格式使用指南.md) |
-| M15 真实表面拾取与测量 | `qfluentwidgets.components.vispy.surface_picker`、`scene_interaction`（射线求交、剖切、角度/面积、多视口联动） | `python examples/vispy/m15_surface_pick_demo.py` | [M15 真实表面拾取与测量使用指南](M15真实表面拾取与测量使用指南.md) |
-| M16 AI 交互组件 2.0 | `qfluentwidgets.components.conversations`（多会话事件协调、去重与乱序窗口、流式 Markdown、虚拟化消息列表、离线回放、M14/M15 桥接） | `python examples/widgets/m16_conversations_demo.py` | [M16 AI 交互组件 2.0 使用指南](M16AI交互组件2.0使用指南.md) |
+| M14 工作区与多文档 | `fluentkit.components.workspace`（版本化快照、恢复顺序、多文档草稿、自动隐藏停靠、撤销栈、任务/日志/通知中心） | `python -m examples.workspace.m14_workspace_demo` | [M14 多文档与工作区使用指南](M14多文档与工作区使用指南.md) |
+| M14 数据与表单工作区 | `fluentkit.components.data_workspace`（异步分页数据源、安全过滤 AST、草稿与表单联动、多对象属性检查、懒加载树网格、虚拟化列表、冻结列） | `python examples/data_workspace/m14_data_workspace_demo.py` | [M14 数据与表单工作区使用指南](M14数据与表单工作区使用指南.md) |
+| M15 分块点云与渲染预算 | `fluentkit.components.vispy.streaming`（二进制 PCD 分块流式读取、视锥裁剪、LOD 与内存预算） | `python examples/vispy/m15_stream_demo.py` | [M15 分块点云与渲染预算使用指南](M15分块点云与渲染预算使用指南.md) |
+| M15 场景工程与扩展格式 | `fluentkit.components.vispy.scene_project`、`io_ext`（OBJ / XYZ / LAS / 导出） | `python examples/vispy/m15_project_demo.py` | [M15 场景工程与扩展格式使用指南](M15场景工程与扩展格式使用指南.md) |
+| M15 真实表面拾取与测量 | `fluentkit.components.vispy.surface_picker`、`scene_interaction`（射线求交、剖切、角度/面积、多视口联动） | `python examples/vispy/m15_surface_pick_demo.py` | [M15 真实表面拾取与测量使用指南](M15真实表面拾取与测量使用指南.md) |
+| M16 AI 交互组件 2.0 | `fluentkit.components.conversations`（多会话事件协调、去重与乱序窗口、流式 Markdown、虚拟化消息列表、离线回放、M14/M15 桥接） | `python examples/widgets/m16_conversations_demo.py` | [M16 AI 交互组件 2.0 使用指南](M16AI交互组件2.0使用指南.md) |
 
 > 更多关于 M17 元数据校验、Gallery 右侧“属性”编辑标签页与离线发布演练的说明见 [M17 开发者工具与离线交付使用指南](M17开发者工具与离线交付使用指南.md)。
 

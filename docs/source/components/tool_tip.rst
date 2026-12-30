@@ -32,7 +32,7 @@ ToolTipPositionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.tool_tip import ToolTip
+   from fluentkit.components.widgets.tool_tip import ToolTip
    
    # 创建工具提示
    tooltip = ToolTip("这是工具提示")

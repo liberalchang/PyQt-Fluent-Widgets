@@ -14,15 +14,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 APP = QApplication.instance() or QApplication([])
 
 HOTSPOT_MAIN_FILES = [
-    REPO_ROOT / "qfluentwidgets/components/vispy/drawing/workbench.py",
-    REPO_ROOT / "qfluentwidgets/components/theme_designer/designer_window.py",
-    REPO_ROOT / "qfluentwidgets/components/vispy/scene_view.py",
+    REPO_ROOT / "fluentkit/components/vispy/drawing/workbench.py",
+    REPO_ROOT / "fluentkit/components/theme_designer/designer_window.py",
+    REPO_ROOT / "fluentkit/components/vispy/scene_view.py",
 ]
 
 HELPER_GLOBS = [
-    (REPO_ROOT / "qfluentwidgets/components/vispy/drawing", "_workbench_*.py"),
-    (REPO_ROOT / "qfluentwidgets/components/theme_designer", "_designer_*.py"),
-    (REPO_ROOT / "qfluentwidgets/components/vispy", "_scene_view_*.py"),
+    (REPO_ROOT / "fluentkit/components/vispy/drawing", "_workbench_*.py"),
+    (REPO_ROOT / "fluentkit/components/theme_designer", "_designer_*.py"),
+    (REPO_ROOT / "fluentkit/components/vispy", "_scene_view_*.py"),
 ]
 
 
@@ -69,12 +69,12 @@ class TestCompatibilityAndIsolation(unittest.TestCase):
     """Verify public identities, Qt Signal placement, no __all__ leaks, and lazy imports."""
 
     def test_public_imports_identities_and_modules(self):
-        import qfluentwidgets
-        from qfluentwidgets.components import vispy as vispy_pkg
-        from qfluentwidgets.components import theme_designer as td_pkg
-        from qfluentwidgets.components.vispy import scene_view as sv_mod
-        from qfluentwidgets.components.vispy.drawing import workbench as wb_mod
-        from qfluentwidgets.components.theme_designer import designer_window as dw_mod
+        import fluentkit
+        from fluentkit.components import vispy as vispy_pkg
+        from fluentkit.components import theme_designer as td_pkg
+        from fluentkit.components.vispy import scene_view as sv_mod
+        from fluentkit.components.vispy.drawing import workbench as wb_mod
+        from fluentkit.components.theme_designer import designer_window as dw_mod
 
         # Class identities across package re-exports and canonical modules
         self.assertIs(vispy_pkg.VispySceneView, sv_mod.VispySceneView)
@@ -91,7 +91,7 @@ class TestCompatibilityAndIsolation(unittest.TestCase):
             sv_mod.CameraState,
             sv_mod.SceneLayerInfo,
         ):
-            self.assertEqual(cls.__module__, "qfluentwidgets.components.vispy.scene_view")
+            self.assertEqual(cls.__module__, "fluentkit.components.vispy.scene_view")
 
         # Expected re-exports remain importable from original modules
         for name in (
@@ -126,15 +126,15 @@ class TestCompatibilityAndIsolation(unittest.TestCase):
 
         # No internal helper submodule names leaked into top-level __all__ or dir()
         forbidden_prefixes = ("_workbench_", "_designer_", "_scene_view_")
-        leaked_all = [n for n in qfluentwidgets.__all__ if n.startswith(forbidden_prefixes)]
-        leaked_dir = [n for n in dir(qfluentwidgets) if n.startswith(forbidden_prefixes)]
+        leaked_all = [n for n in fluentkit.__all__ if n.startswith(forbidden_prefixes)]
+        leaked_dir = [n for n in dir(fluentkit) if n.startswith(forbidden_prefixes)]
         self.assertEqual(leaked_all, [])
         self.assertEqual(leaked_dir, [])
 
     def test_signals_stay_on_qobject_classes_not_plain_mixins(self):
-        from qfluentwidgets.components.vispy import scene_view as sv_mod
-        from qfluentwidgets.components.vispy.drawing import workbench as wb_mod
-        from qfluentwidgets.components.theme_designer import designer_window as dw_mod
+        from fluentkit.components.vispy import scene_view as sv_mod
+        from fluentkit.components.vispy.drawing import workbench as wb_mod
+        from fluentkit.components.theme_designer import designer_window as dw_mod
 
         plain_mixins = (
             sv_mod._SceneViewMaterialMixin,
@@ -183,10 +183,10 @@ class TestCompatibilityAndIsolation(unittest.TestCase):
         env["QT_QPA_PLATFORM"] = "offscreen"
         env["PYTHONPATH"] = str(REPO_ROOT)
         code = (
-            "import sys, qfluentwidgets\n"
+            "import sys, fluentkit\n"
             "loaded = [m for m in ('numpy', 'vispy', 'open3d', 'PIL') if m in sys.modules]\n"
             "assert not loaded, f'Optional deps eagerly imported: {loaded}'\n"
-            "priv = [n for n in qfluentwidgets.__all__ if n.startswith(('_workbench_', '_designer_', '_scene_view_'))]\n"
+            "priv = [n for n in fluentkit.__all__ if n.startswith(('_workbench_', '_designer_', '_scene_view_'))]\n"
             "assert not priv, f'Private names leaked into __all__: {priv}'\n"
         )
         proc = subprocess.run(
@@ -207,7 +207,7 @@ class TestSmokeWorkflowsOffscreen(unittest.TestCase):
             import numpy  # noqa: F401
         except ImportError:
             self.skipTest("numpy not installed")
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         wb = DrawingViewWorkbench(blank=False)
         try:
@@ -230,7 +230,7 @@ class TestSmokeWorkflowsOffscreen(unittest.TestCase):
             APP.processEvents()
 
     def test_theme_designer_smoke(self):
-        from qfluentwidgets.components.theme_designer.designer_window import (
+        from fluentkit.components.theme_designer.designer_window import (
             ThemeDesignerDialog,
             ThemeDesignerWidget,
             parse_compat_draft_json,
@@ -277,13 +277,13 @@ class TestSmokeWorkflowsOffscreen(unittest.TestCase):
             import numpy as np
         except ImportError:
             self.skipTest("numpy not installed")
-        from qfluentwidgets.components.vispy.scene_assets import (
+        from fluentkit.components.vispy.scene_assets import (
             AssetFormat,
             ColorMode,
             PointCloudData,
             SceneAsset,
         )
-        from qfluentwidgets.components.vispy.scene_view import CameraState, VispySceneView
+        from fluentkit.components.vispy.scene_view import CameraState, VispySceneView
 
         view = VispySceneView()
         try:

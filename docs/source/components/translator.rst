@@ -23,7 +23,7 @@ Fluent Widgets翻译器，继承自QTranslator。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.translator import FluentTranslator
+   from fluentkit.common.translator import FluentTranslator
    from PySide6.QtCore import QLocale, QApplication
    from PySide6.QtWidgets import QWidget
    
@@ -50,7 +50,7 @@ Fluent Widgets翻译器，继承自QTranslator。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.translator import FluentTranslator
+   from fluentkit.common.translator import FluentTranslator
    from PySide6.QtCore import QLocale, QApplication
    from PySide6.QtWidgets import QApplication, QWidget
    import sys
@@ -72,7 +72,7 @@ Fluent Widgets翻译器，继承自QTranslator。
        
        def setup_ui(self):
            """设置UI"""
-           from qfluentwidgets import PushButton, Label
+           from fluentkit import PushButton, Label
            
            layout = QVBoxLayout()
            
@@ -108,8 +108,8 @@ Fluent Widgets翻译器，继承自QTranslator。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.translator import FluentTranslator
-   from qfluentwidgets import ComboBox, PushButton, FluentIcon
+   from fluentkit.common.translator import FluentTranslator
+   from fluentkit import ComboBox, PushButton, FluentIcon
    from PySide6.QtCore import QLocale, QApplication
    
    class LanguageSwitcher(QWidget):
@@ -179,7 +179,7 @@ Fluent Widgets翻译器，继承自QTranslator。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.translator import FluentTranslator
+   from fluentkit.common.translator import FluentTranslator
    from PySide6.QtCore import QLocale, QTranslator
    import os
    
@@ -220,7 +220,7 @@ Fluent Widgets翻译器，继承自QTranslator。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.translator import FluentTranslator
+   from fluentkit.common.translator import FluentTranslator
    from PySide6.QtCore import QLocale, QCoreApplication
    import requests
    
@@ -248,7 +248,7 @@ Fluent Widgets翻译器，继承自QTranslator。
            api_url = "https://api.example.com/translations"
            params = {
                'locale': self.locale.name(),
-               'module': 'qfluentwidgets'
+               'module': 'fluentkit'
            }
            
            response = requests.get(api_url, params=params)
@@ -271,7 +271,7 @@ Fluent Widgets翻译器，继承自QTranslator。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.translator import FluentTranslator
+   from fluentkit.common.translator import FluentTranslator
    from PySide6.QtCore import QLocale, QCoreApplication, QObject, Signal
    
    class TranslationManager(QObject):

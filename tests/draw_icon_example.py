@@ -6,7 +6,7 @@ DrawIcon使用示例
 """
 
 from PySide6.QtWidgets import QApplication, QMainWindow, QToolBar, QAction
-from qfluentwidgets.common import DrawIcon
+from fluentkit.common import DrawIcon
 
 class DrawingApp(QMainWindow):
     def __init__(self):

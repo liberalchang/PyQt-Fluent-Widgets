@@ -3,11 +3,11 @@
 """M10.1 资源一致性与公开入口检查脚本。
 
 检查范围：
-1. 主 QRC (`qfluentwidgets/_rc/resource.qrc`)：XML 解析前缀/别名/相对路径、重复 URI、
+1. 主 QRC (`fluentkit/_rc/resource.qrc`)：XML 解析前缀/别名/相对路径、重复 URI、
    源文件存在性、Qt QFile 可读性、二进制逐字节比对、文本换行差异说明、基线数量对比。
 2. 样式表枚举 (`FluentStyleSheet`)：浅/深两套样式可读性。
 3. 图标枚举 (`FluentIcon` / `DrawIcon` / `AntDesignIcon`)：浅/深两主题路径存在性与 24×24 Pixmap 非空。
-4. Hybrid 自注册 (`qfluentwidgets/hybrid/resource_qml.qrc`)：独立新进程分别只导入窗口类、
+4. Hybrid 自注册 (`fluentkit/hybrid/resource_qml.qrc`)：独立新进程分别只导入窗口类、
    启动画面类以及显式导入 `resource_qml`，验证 4 个 QML 与 2 个 QSS 全部可读且内容一致。
 5. Chat Web 资源：静态解析 `setup.py` 的 `package_data`，核对 31 个文件及 HTML/CSS 相对引用。
 6. 可选 `--wheel <path>`：核对 wheel 归档内 Chat Web 资源、编译资源与静态版本模块完整无遗漏。
@@ -30,10 +30,10 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-MAIN_QRC = REPO_ROOT / "qfluentwidgets" / "_rc" / "resource.qrc"
-HYBRID_QRC = REPO_ROOT / "qfluentwidgets" / "hybrid" / "resource_qml.qrc"
+MAIN_QRC = REPO_ROOT / "fluentkit" / "_rc" / "resource.qrc"
+HYBRID_QRC = REPO_ROOT / "fluentkit" / "hybrid" / "resource_qml.qrc"
 SETUP_PY = REPO_ROOT / "setup.py"
-CHAT_WEB_PKG_DIR = REPO_ROOT / "qfluentwidgets" / "components" / "chat_web"
+CHAT_WEB_PKG_DIR = REPO_ROOT / "fluentkit" / "components" / "chat_web"
 
 MAIN_BASELINE_COUNTS = {
     "icon": 1680,
@@ -199,8 +199,8 @@ def check_qrc_against_qt(
 def check_stylesheets() -> dict[str, Any]:
     """核对全部 FluentStyleSheet 在浅色与深色主题下均存在且可读。"""
     from PySide6.QtCore import QFile
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.style_sheet import FluentStyleSheet
+    from fluentkit.common.config import Theme
+    from fluentkit.common.style_sheet import FluentStyleSheet
 
     missing: list[dict[str, str]] = []
     checked = 0
@@ -222,8 +222,8 @@ def check_stylesheets() -> dict[str, Any]:
 def check_icons(size: int = 24) -> dict[str, Any]:
     """遍历 FluentIcon / DrawIcon / AntDesignIcon，验证深浅主题路径与 24×24 Pixmap。"""
     from PySide6.QtCore import QFile
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.icon import AntDesignIcon, DrawIcon, FluentIcon
+    from fluentkit.common.config import Theme
+    from fluentkit.common.icon import AntDesignIcon, DrawIcon, FluentIcon
 
     summary: dict[str, Any] = {}
     failures: list[dict[str, Any]] = []
@@ -267,14 +267,17 @@ def check_hybrid_isolated(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     entries, duplicates = parse_qrc(HYBRID_QRC)
     uris = [e.uri for e in entries]
     scenarios = {
-        "window_only": "from qfluentwidgets.hybrid import FluentHybridWindow",
-        "splash_only": "from qfluentwidgets.hybrid import HybridSplashScreen",
-        "explicit_resource": "from qfluentwidgets.hybrid import FluentHybridWindow, resource_qml",
+        "window_only": "from fluentkit.hybrid import FluentHybridWindow",
+        "splash_only": "from fluentkit.hybrid import HybridSplashScreen",
+        "explicit_resource": "from fluentkit.hybrid import FluentHybridWindow, resource_qml",
     }
 
     env = os.environ.copy()
     env["QT_QPA_PLATFORM"] = "offscreen"
-    env["PYTHONPATH"] = str(repo_root)
+    existing_py_path = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = (
+        f"{repo_root}{os.pathsep}{existing_py_path}" if existing_py_path else str(repo_root)
+    )
 
     results: dict[str, Any] = {}
     all_ok = not duplicates
@@ -286,7 +289,7 @@ def check_hybrid_isolated(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             f"{import_stmt}\n"
             f"uris = {uris!r}\n"
             "status = {u: QFile.exists(u) for u in uris}\n"
-            "loaded = 'qfluentwidgets.hybrid.resource_qml' in sys.modules\n"
+            "loaded = 'fluentkit.hybrid.resource_qml' in sys.modules\n"
             "print(json.dumps({'resource_qml_loaded': loaded, 'uris': status}))\n"
         )
         proc = subprocess.run(
@@ -319,7 +322,7 @@ def check_hybrid_isolated(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
         }
 
     # 在当前进程显式导入后比对内容
-    import qfluentwidgets.hybrid.resource_qml  # noqa: F401
+    import fluentkit.hybrid.resource_qml  # noqa: F401
     content_check = check_qrc_against_qt(
         HYBRID_QRC,
         baseline_counts=HYBRID_BASELINE_COUNTS,
@@ -345,10 +348,10 @@ def extract_chat_web_patterns(setup_py: Path = SETUP_PY) -> list[str]:
             for kw in node.keywords:
                 if kw.arg == "package_data":
                     data = ast.literal_eval(kw.value)
-                    patterns = data.get("qfluentwidgets.components.chat_web")
+                    patterns = data.get("fluentkit.components.chat_web")
                     if isinstance(patterns, list):
                         return [str(p) for p in patterns]
-    raise RuntimeError("未在 setup.py 中找到 qfluentwidgets.components.chat_web 的 package_data 声明")
+    raise RuntimeError("未在 setup.py 中找到 fluentkit.components.chat_web 的 package_data 声明")
 
 
 def _list_chat_web_files(patterns: list[str], pkg_dir: Path = CHAT_WEB_PKG_DIR) -> list[str]:
@@ -446,13 +449,13 @@ def check_wheel_resources(wheel_path: Path, chat_web_files: list[str]) -> dict[s
         names = set(zf.namelist())
 
     required = [
-        "qfluentwidgets/_version.py",
-        "qfluentwidgets/_rc/resource.py",
-        "qfluentwidgets/hybrid/resource_qml.py",
-    ] + [f"qfluentwidgets/components/chat_web/{rel}" for rel in chat_web_files]
+        "fluentkit/_version.py",
+        "fluentkit/_rc/resource.py",
+        "fluentkit/hybrid/resource_qml.py",
+    ] + [f"fluentkit/components/chat_web/{rel}" for rel in chat_web_files]
 
     missing = [item for item in required if item not in names]
-    py_count = sum(1 for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py"))
+    py_count = sum(1 for n in names if n.startswith("fluentkit/") and n.endswith(".py"))
     return {
         "ok": not missing,
         "wheel": str(wheel_path),
@@ -473,7 +476,7 @@ def run_all_checks(
         sys.path.insert(0, str(REPO_ROOT))
 
     from PySide6.QtWidgets import QApplication
-    import qfluentwidgets  # noqa: F401 - 确保主资源注册
+    import fluentkit  # noqa: F401 - 确保主资源注册
 
     _app = QApplication.instance() or QApplication([])
 

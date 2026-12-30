@@ -10,17 +10,17 @@ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
 from PySide6.QtCore import Qt, Signal, QSize, QEvent
 from PySide6.QtGui import QColor, QIcon, QPainter
 
-from qfluentwidgets import (CaptionLabel, DoubleSpinBox, SpinBox, ColorDialog, 
+from fluentkit import (CaptionLabel, DoubleSpinBox, SpinBox, ColorDialog, 
                             FluentIcon, PushButton, ToolButton, Theme, isDarkTheme,
                             CheckBox, DrawIcon)
-from qfluentwidgets.components.widgets.tool_tip import ToolTipFilter
+from fluentkit.components.widgets.tool_tip import ToolTipFilter
 
-from qfluentwidgets.components.vispy import (
+from fluentkit.components.vispy import (
     InteractiveDrawingWidget,
     InteractionMode,
     StyleData
 )
-from qfluentwidgets.components.widgets import VerticalToolPanel
+from fluentkit.components.widgets import VerticalToolPanel
 
 class ColorPickerButton(PushButton):
     """颜色选择按钮"""

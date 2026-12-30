@@ -6,9 +6,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon, QColor
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QHBoxLayout
 
-from qfluentwidgets import (RoundMenu, FluentIcon, Action, AvatarWidget, BodyLabel,
+from fluentkit import (RoundMenu, FluentIcon, Action, AvatarWidget, BodyLabel,
                             HyperlinkButton, CaptionLabel, setFont, setTheme, Theme, isDarkTheme)
-from qfluentwidgets.components.material import AcrylicMenu
+from fluentkit.components.material import AcrylicMenu
 
 
 class ProfileCard(QWidget):
@@ -20,7 +20,7 @@ class ProfileCard(QWidget):
         self.nameLabel = BodyLabel(name, self)
         self.emailLabel = CaptionLabel(email, self)
         self.logoutButton = HyperlinkButton(
-            'https://qfluentwidgets.com', '注销', self)
+            'https://liberalchang.github.io/PySide6-Fluent-Kit/', '注销', self)
 
         color = QColor(206, 206, 206) if isDarkTheme() else QColor(96, 96, 96)
         self.emailLabel.setStyleSheet('QLabel{color: '+color.name()+'}')

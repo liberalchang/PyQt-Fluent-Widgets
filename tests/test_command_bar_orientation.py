@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, Q
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from qfluentwidgets import (
+from fluentkit import (
     CommandBar, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar,
     DockPosition, FluentIcon, setTheme, Theme
 )

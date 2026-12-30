@@ -27,7 +27,7 @@ ProgressRing
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.progress_ring import ProgressRing
+   from fluentkit.components.widgets.progress_ring import ProgressRing
    
    # 创建环形进度条
    progress_ring = ProgressRing()

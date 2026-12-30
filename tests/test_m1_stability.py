@@ -3,7 +3,7 @@
 M1 stability regression tests (offscreen, reproducible with stdlib unittest).
 
 Run:
-    QT_QPA_PLATFORM=offscreen D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m1_stability.py -v
+    QT_QPA_PLATFORM=offscreen D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m1_stability.py -v
 """
 
 import importlib.util
@@ -49,9 +49,9 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-import qfluentwidgets as q
-from qfluentwidgets.components.charts.chart_manager import ChartManager
-from qfluentwidgets.window.drawer_window import Drawer, DrawerWindow
+import fluentkit as q
+from fluentkit.components.charts.chart_manager import ChartManager
+from fluentkit.window.drawer_window import Drawer, DrawerWindow
 
 
 def _get_app():
@@ -497,7 +497,7 @@ class TestM1Stability(unittest.TestCase):
 
     @unittest.skipUnless(importlib.util.find_spec("numpy") is not None, "需要 numpy 可选依赖")
     def test_p1_04_drawing_view_config_panel_theme(self):
-        from qfluentwidgets.components.vispy.drawing_view import ConfigPanel, PropertyGroup
+        from fluentkit.components.vispy.drawing_view import ConfigPanel, PropertyGroup
 
         q.setTheme(q.Theme.LIGHT)
         panel = ConfigPanel()
@@ -566,14 +566,14 @@ class TestM1Stability(unittest.TestCase):
             "from PySide6.QtWidgets import QApplication\n"
             "app = QApplication([])\n"
             "ns = {}\n"
-            "exec('from qfluentwidgets import *', ns)\n"
+            "exec('from fluentkit import *', ns)\n"
             "assert 'PushButton' in ns and 'VispyWidget3D' not in ns and 'vispy' not in ns\n"
             "assert ns['PushButton']('OK').text() == 'OK'\n"
             "ns2 = {}\n"
-            "exec('from qfluentwidgets.components import *', ns2)\n"
+            "exec('from fluentkit.components import *', ns2)\n"
             "assert 'TableWidget' in ns2 and 'VispyWidget3D' not in ns2 and 'vispy' not in ns2\n"
             "try:\n"
-            "    import qfluentwidgets.components.vispy\n"
+            "    import fluentkit.components.vispy\n"
             "    raise AssertionError('expected ModuleNotFoundError')\n"
             "except ModuleNotFoundError:\n"
             "    pass\n"
@@ -594,21 +594,21 @@ class TestM1Stability(unittest.TestCase):
             return
         code_with_numpy = (
             "import sys; sys.path.insert(0, %r)\n"
-            "import qfluentwidgets as q\n"
-            "assert 'qfluentwidgets.components.vispy' not in sys.modules\n"
+            "import fluentkit as q\n"
+            "assert 'fluentkit.components.vispy' not in sys.modules\n"
             "assert q.__version__ and q.__author__\n"
             "assert '__version__' not in q.__all__ and '__author__' not in q.__all__\n"
-            "from qfluentwidgets import vispy as top_vispy\n"
-            "from qfluentwidgets.components import vispy as comp_vispy\n"
+            "from fluentkit import vispy as top_vispy\n"
+            "from fluentkit.components import vispy as comp_vispy\n"
             "assert top_vispy is comp_vispy\n"
             "ns = {}\n"
-            "exec('from qfluentwidgets import *', ns)\n"
+            "exec('from fluentkit import *', ns)\n"
             "assert 'vispy' in ns and ns['vispy'] is top_vispy\n"
             "assert 'VispyWidget3D' in ns and 'DrawingView' in ns\n"
             "assert '__version__' not in ns and '__author__' not in ns\n"
             "assert 'sys' not in ns and 'importlib' not in ns\n"
             "ns2 = {}\n"
-            "exec('from qfluentwidgets.components import *', ns2)\n"
+            "exec('from fluentkit.components import *', ns2)\n"
             "assert 'vispy' in ns2 and ns2['vispy'] is comp_vispy\n"
             "assert 'VispyCanvas2D' in ns2 and 'DrawingView' in ns2\n"
             "assert 'sys' not in ns2 and 'importlib' not in ns2\n"

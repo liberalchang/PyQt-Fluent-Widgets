@@ -37,7 +37,7 @@ Fluent标题栏控件，提供Fluent风格的标题栏。
 
 .. code-block:: python
 
-   from qfluentwidgets.window.fluent_window import FluentWindow
+   from fluentkit.window.fluent_window import FluentWindow
    
    # 创建Fluent窗口
    window = FluentWindow()

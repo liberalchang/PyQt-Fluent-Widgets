@@ -13,7 +13,7 @@ CommandBar 组件现在支持以下新功能:
 ```python
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
-from qfluentwidgets import CommandBar, FluentIcon
+from fluentkit import CommandBar, FluentIcon
 
 # 创建水平命令栏 (默认)
 bar = CommandBar(parent)
@@ -34,7 +34,7 @@ bar.resizeToSuitableWidth()
 ### 方法 1: 使用 VerticalCommandBar 类
 
 ```python
-from qfluentwidgets import VerticalCommandBar, FluentIcon
+from fluentkit import VerticalCommandBar, FluentIcon
 
 # 创建竖直命令栏
 bar = VerticalCommandBar(parent)
@@ -53,7 +53,7 @@ bar.resizeToSuitableHeight()
 ### 方法 2: 动态设置方向
 
 ```python
-from qfluentwidgets import CommandBar
+from fluentkit import CommandBar
 
 # 创建命令栏
 bar = CommandBar(parent)
@@ -72,7 +72,7 @@ bar.resizeToSuitableWidth()
 响应式命令栏会在空间不足时自动隐藏按钮,并将其放入"更多"菜单中:
 
 ```python
-from qfluentwidgets import ResponsiveCommandBar
+from fluentkit import ResponsiveCommandBar
 
 # 创建响应式命令栏
 bar = ResponsiveCommandBar(parent)
@@ -98,7 +98,7 @@ if bar.isResponsive():
 MovableCommandBar 支持拖动并自动停靠到窗口边缘:
 
 ```python
-from qfluentwidgets import MovableCommandBar, DockPosition
+from fluentkit import MovableCommandBar, DockPosition
 
 # 创建可移动命令栏
 bar = MovableCommandBar(parent)
@@ -148,7 +148,7 @@ bar.addSeparator()
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout
-from qfluentwidgets import (
+from fluentkit import (
     CommandBar, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar,
     DockPosition, FluentIcon
 )

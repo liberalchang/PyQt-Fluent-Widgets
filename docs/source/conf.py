@@ -6,7 +6,7 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'PySide6-Fluent-Widgets'
+project = 'PySide6-Fluent-Kit'
 copyright = '2023, zhiyiYo'
 author = 'zhiyiYo'
 release = 'v1.11.0'
@@ -68,7 +68,7 @@ html_theme_options = {
 }
 
 html_show_sourcelink = True
-html_title = "PySide6-Fluent-Widgets 中文文档"
+html_title = "PySide6-Fluent-Kit 中文文档"
 html_favicon = "_static/logo.png"
 html_css_files = [
     'css/fancybox.css',

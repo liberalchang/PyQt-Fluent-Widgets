@@ -1,6 +1,6 @@
-# PySide6-Fluent-Widgets 中文文档
+# PySide6-Fluent-Kit 中文文档
 
-本目录包含了 PySide6-Fluent-Widgets 包的完整中文文档。
+本目录包含了 PySide6-Fluent-Kit 包的完整中文文档。
 
 ## 文档结构
 
@@ -48,7 +48,7 @@ python build_docs.py
 
 ```bash
 # 生成 API 文档
-sphinx-apidoc -o docs/source/api qfluentwidgets --force --module-first
+sphinx-apidoc -o docs/source/api fluentkit --force --module-first
 
 # 构建 HTML 文档
 cd docs
@@ -66,7 +66,7 @@ sphinx-build -b html source build
 ## 文档内容
 
 ### 项目介绍
-- PySide6-Fluent-Widgets 简介
+- PySide6-Fluent-Kit 简介
 - 主要特性和优势
 - 安装和配置方法
 - 快速开始示例
@@ -138,7 +138,7 @@ html_css_files = [
 A: 确保系统支持 UTF-8 编码，在 Windows 上可以运行 `chcp 65001`。
 
 ### Q: API 文档没有生成？
-A: 检查 `qfluentwidgets` 包是否在 Python 路径中，确保能正常导入。
+A: 检查 `fluentkit` 包是否在 Python 路径中，确保能正常导入。
 
 ### Q: 文档显示异常？
 A: 清理构建目录后重新构建：删除 `docs/build` 目录后重新运行构建脚本。

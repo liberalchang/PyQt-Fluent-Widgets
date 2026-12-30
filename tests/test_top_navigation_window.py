@@ -5,9 +5,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
 from PySide6.QtGui import QIcon
 
-# Add parent directory to sys.path to import qfluentwidgets
+# Add parent directory to sys.path to import fluentkit
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from qfluentwidgets import (TopNavigationFluentWindow, FluentIcon as FIF, 
+from fluentkit import (TopNavigationFluentWindow, FluentIcon as FIF, 
                              setTheme, Theme, NavigationItemPosition)
 
 
@@ -98,7 +98,7 @@ class TopNavigationWindow(TopNavigationFluentWindow):
     def initWindow(self):
         self.resize(1000, 700)
         self.setWindowTitle('TopNavigationFluentWindow Demo')
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
         
         # Center window on screen
         desktop = QApplication.screens()[0].availableGeometry()
@@ -137,7 +137,7 @@ class SimpleTopNavigationWindow(TopNavigationFluentWindow):
     def initWindow(self):
         self.resize(900, 650)
         self.setWindowTitle('Simple TopNavigationFluentWindow')
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
         
         desktop = QApplication.screens()[0].availableGeometry()
         w, h = desktop.width(), desktop.height()

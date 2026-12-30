@@ -15,7 +15,7 @@ from typing import Callable, Dict, Optional
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
-from qfluentwidgets import CaptionLabel, PushButton
+from fluentkit import CaptionLabel, PushButton
 
 from .previews import build_dependency_fallback
 
@@ -31,7 +31,7 @@ def _missing_vispy_fallback(title: str, exc: Exception, parent: Optional[QWidget
 
 def _load_sample_scene(scene, tmp_dir: Path, kinds=("pcd", "stl")) -> str:
     from examples.vispy.m7_scene_viewer_demo import generate_synthetic_samples
-    from qfluentwidgets import ReadOptions, read_asset
+    from fluentkit import ReadOptions, read_asset
 
     first_lid = ""
     samples = generate_synthetic_samples(tmp_dir)
@@ -84,7 +84,7 @@ def _target_layer_panel(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import LayerPanel, VispySceneView
+        from fluentkit import LayerPanel, VispySceneView
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
@@ -126,7 +126,7 @@ def _target_axis_indicator(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import AxisIndicator, VispySceneView
+        from fluentkit import AxisIndicator, VispySceneView
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
@@ -159,7 +159,7 @@ def _target_view_cube(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import ViewCube, VispySceneView
+        from fluentkit import ViewCube, VispySceneView
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
@@ -192,7 +192,7 @@ def _target_scale_bar(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import ScaleBar, VispySceneView
+        from fluentkit import ScaleBar, VispySceneView
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
@@ -225,7 +225,7 @@ def _target_measure_tool(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import MeasureTool, VispySceneView
+        from fluentkit import MeasureTool, VispySceneView
     except Exception as exc:
         return _missing_vispy_fallback("缺少三维可视化依赖", exc, parent)
 
@@ -291,7 +291,7 @@ def _target_vispy_2d(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np
         import vispy  # noqa: F401
-        from qfluentwidgets import VispyWidget2D
+        from fluentkit import VispyWidget2D
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
@@ -311,7 +311,7 @@ def _target_vispy_3d(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np
         import vispy  # noqa: F401
-        from qfluentwidgets import VispyWidget3D
+        from fluentkit import VispyWidget3D
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
@@ -343,7 +343,7 @@ def _target_drawing_view(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
         import vispy  # noqa: F401
-        from qfluentwidgets import DrawingView
+        from fluentkit import DrawingView
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 
@@ -360,7 +360,7 @@ def _target_drawing_view(parent: Optional[QWidget] = None) -> QWidget:
 def _target_drawing_view_workbench(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
     except Exception as exc:
         return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
 
@@ -377,7 +377,7 @@ def _target_drawing_view_workbench(parent: Optional[QWidget] = None) -> QWidget:
 def _target_drawing_view_workbench_blank(parent: Optional[QWidget] = None) -> QWidget:
     try:
         import numpy as np  # noqa: F401
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
     except Exception as exc:
         return _missing_vispy_fallback("缺少 DrawingView 工作台依赖", exc, parent)
 
@@ -395,7 +395,7 @@ def _target_interactive_drawing_widget(parent: Optional[QWidget] = None) -> QWid
     try:
         import numpy as np
         import vispy  # noqa: F401
-        from qfluentwidgets import InteractiveDrawingWidget
+        from fluentkit import InteractiveDrawingWidget
     except Exception as exc:
         return _missing_vispy_fallback("缺少 Vispy / NumPy 依赖", exc, parent)
 

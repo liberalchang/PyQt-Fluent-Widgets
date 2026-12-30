@@ -9,10 +9,10 @@ from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, Q
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from qfluentwidgets import FluentWindow, SubtitleLabel
-from qfluentwidgets import FluentIcon as FIF, AntDesignIcon as ADI
-from qfluentwidgets.components.charts import EChartsWidget
-from qfluentwidgets.components.charts.presets import (
+from fluentkit import FluentWindow, SubtitleLabel
+from fluentkit import FluentIcon as FIF, AntDesignIcon as ADI
+from fluentkit.components.charts import EChartsWidget
+from fluentkit.components.charts.presets import (
     # 折线图
     basic_line_chart,
     smooth_line_chart,

@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     CardWidget,
     DensityMode,
     EmptyState,

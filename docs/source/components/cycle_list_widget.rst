@@ -24,7 +24,7 @@ CycleListWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.cycle_list_widget import CycleListWidget
+   from fluentkit.components.widgets.cycle_list_widget import CycleListWidget
    from PySide6.QtCore import QSize
    from PySide6.QtCore import Qt
    
@@ -76,8 +76,8 @@ ScrollButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.cycle_list_widget import ScrollButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.cycle_list_widget import ScrollButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建滚动按钮（通常由CycleListWidget自动管理）
    up_button = ScrollButton(FIF.CARE_UP_SOLID, parent=parent)
@@ -102,7 +102,7 @@ ScrollButton
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
    from PySide6.QtCore import QSize, Qt
-   from qfluentwidgets.components.widgets.cycle_list_widget import CycleListWidget
+   from fluentkit.components.widgets.cycle_list_widget import CycleListWidget
    
    class CycleListDemo(QWidget):
        def __init__(self):
@@ -149,7 +149,7 @@ ScrollButton
 .. code-block:: python
 
    from PySide6.QtWidgets import QHBoxLayout
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit import FluentIcon as FIF
    
    class MusicPlayer(QWidget):
        def __init__(self):
@@ -182,7 +182,7 @@ ScrollButton
            # 控制按钮
            control_layout = QHBoxLayout()
            
-           from qfluentwidgets.components.widgets.button import PushButton
+           from fluentkit.components.widgets.button import PushButton
            
            self.play_btn = PushButton(FIF.PLAY, "播放", self)
            self.next_btn = PushButton(FIF.NEXT, "下一首", self)
@@ -401,8 +401,8 @@ ScrollButton
            # 控制面板
            control_layout = QHBoxLayout()
            
-           from qfluentwidgets.components.widgets.button import PushButton
-           from qfluentwidgets.components.widgets.line_edit import LineEdit
+           from fluentkit.components.widgets.button import PushButton
+           from fluentkit.components.widgets.line_edit import LineEdit
            
            # 搜索框
            self.search_box = LineEdit(self)

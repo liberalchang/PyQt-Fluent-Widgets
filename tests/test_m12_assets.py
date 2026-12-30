@@ -4,7 +4,7 @@ M12.2 三维资产读取器拆分与注册表回归测试（离屏，stdlib unit
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m12_assets.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m12_assets.py -v
 """
 
 import ast
@@ -32,9 +32,9 @@ from PySide6.QtCore import QBuffer, QIODevice, Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.components.vispy import assets as assets_pkg
-from qfluentwidgets.components.vispy import scene_assets as scene_assets_mod
-from qfluentwidgets.components.vispy.assets import (
+from fluentkit.components.vispy import assets as assets_pkg
+from fluentkit.components.vispy import scene_assets as scene_assets_mod
+from fluentkit.components.vispy.assets import (
     AssetChunk,
     AssetFormat,
     AssetRegistry,
@@ -54,7 +54,7 @@ from qfluentwidgets.components.vispy.assets import (
     supports_chunked_read,
     unregister_reader,
 )
-from qfluentwidgets.components.vispy.assets.image_decode import _decode_image_bytes
+from fluentkit.components.vispy.assets.image_decode import _decode_image_bytes
 
 
 def _get_app():
@@ -264,7 +264,7 @@ class TestM12Assets(unittest.TestCase):
 
     def test_01_dependency_direction_ast(self):
         """验证读取器只依赖共享类型与工具，不反向导入视图、注册表或旧入口"""
-        assets_dir = REPO_ROOT / "qfluentwidgets" / "components" / "vispy" / "assets"
+        assets_dir = REPO_ROOT / "fluentkit" / "components" / "vispy" / "assets"
         forbidden = (
             "scene_view",
             "layer_panel",
@@ -473,7 +473,7 @@ class TestM12Assets(unittest.TestCase):
             return real_import(name, *args, **kwargs)
 
         with mock.patch(
-            "qfluentwidgets.components.vispy.scene_assets.importlib.import_module",
+            "fluentkit.components.vispy.scene_assets.importlib.import_module",
             side_effect=no_open3d,
         ):
             with self.assertRaises(SceneError) as ctx:
@@ -506,7 +506,7 @@ class TestM12Assets(unittest.TestCase):
             return real_import(name, *args, **kwargs)
 
         with mock.patch(
-            "qfluentwidgets.components.vispy.scene_assets.importlib.import_module",
+            "fluentkit.components.vispy.scene_assets.importlib.import_module",
             side_effect=with_fake_o3d,
         ):
             asset = read_asset(comp_pcd)
@@ -524,7 +524,7 @@ class TestM12Assets(unittest.TestCase):
             return real_import(name, *args, **kwargs)
 
         with mock.patch(
-            "qfluentwidgets.components.vispy.scene_assets.importlib.import_module",
+            "fluentkit.components.vispy.scene_assets.importlib.import_module",
             side_effect=no_pillow,
         ):
             rgba_raw, has_alpha = _decode_image_bytes(png_bytes, flip_v=False)
@@ -590,7 +590,7 @@ class TestM12Assets(unittest.TestCase):
         self.assertEqual(a_hint.payload.point_count, 2)
 
         # 在全局注册表临时注册并直接配合 VispySceneView（不改 scene_view.py）
-        from qfluentwidgets.components.vispy.scene_view import VispySceneView
+        from fluentkit.components.vispy.scene_view import VispySceneView
 
         register_reader("xyz_test", [".xyzt"], read_xyz)
         try:
@@ -598,7 +598,7 @@ class TestM12Assets(unittest.TestCase):
             xyzt.write_text("0 0 0\n1 1 1\n", encoding="utf-8")
             loaded = read_asset(xyzt)
             self.assertEqual(loaded.payload.point_count, 2)
-            with mock.patch("qfluentwidgets.components.vispy.scene_view.VISPY_AVAILABLE", False):
+            with mock.patch("fluentkit.components.vispy.scene_view.VISPY_AVAILABLE", False):
                 view = VispySceneView()
                 try:
                     lid = view.add_asset(loaded)

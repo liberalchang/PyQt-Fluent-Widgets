@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import Qt, QTranslator, QLocale, QRect
 from PySide6.QtGui import QIcon, QPixmap, QColor
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import setThemeColor, FluentTranslator, setTheme, Theme, SplitTitleBar, isDarkTheme, FluentWidget
+from fluentkit import setThemeColor, FluentTranslator, setTheme, Theme, SplitTitleBar, isDarkTheme, FluentWidget
 from Ui_LoginWindow import Ui_Form
 
 

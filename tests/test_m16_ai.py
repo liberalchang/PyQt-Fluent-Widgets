@@ -4,7 +4,7 @@ M16 AI 交互组件 2.0 regression tests (offscreen, stdlib unittest).
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m16_ai.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m16_ai.py -v
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     AssistantPanel,
     DensityMode,
     SendShortcutMode,
@@ -37,7 +37,7 @@ from qfluentwidgets import (
     setDensity,
     setTheme,
 )
-from qfluentwidgets.components.conversations import (
+from fluentkit.components.conversations import (
     ApprovalRecord,
     AttachmentRef,
     AttemptStatus,
@@ -180,7 +180,7 @@ class TestM16AI(unittest.TestCase):
         env["QT_QPA_PLATFORM"] = "offscreen"
         code = (
             "import sys; "
-            "import qfluentwidgets.components.conversations as m; "
+            "import fluentkit.components.conversations as m; "
             "assert 'PySide6.QtWebEngineWidgets' not in sys.modules; "
             "assert 'PySide6.QtWebEngineCore' not in sys.modules; "
             "assert hasattr(m, 'ConversationWorkspace')"
@@ -669,7 +669,7 @@ class TestM16AI(unittest.TestCase):
             "import sys",
             "for blocked in ('numpy', 'vispy', 'PySide6.QtWebEngineWidgets', 'PySide6.QtWebEngineCore'):",
             "    sys.modules[blocked] = None",
-            "import qfluentwidgets.components.conversations as m",
+            "import fluentkit.components.conversations as m",
             "assert hasattr(m, 'ConversationCoordinator')",
             "loaded = [k for k in sys.modules if 'point_cloud' in k or 'viewport3d' in k or 'task_center' in k]",
             "assert not loaded, f'unexpected hard deps: {loaded}'",
@@ -831,7 +831,7 @@ class TestM16AI(unittest.TestCase):
         vlist.close()
 
         # AttachmentChip stale resolve token rejection
-        from qfluentwidgets.components.conversations import AttachmentChip, AttachmentResolveResult
+        from fluentkit.components.conversations import AttachmentChip, AttachmentResolveResult
         chip = AttachmentChip(AttachmentRef("att-tok", "preview.png", "image/png", 512, kind="image"))
         tok1 = chip.nextResolveToken()
         tok2 = chip.nextResolveToken()
@@ -934,7 +934,7 @@ class TestM16AI(unittest.TestCase):
 
 
     def test_workspace_dark_theme_styles_list_and_details(self):
-        from qfluentwidgets import (
+        from fluentkit import (
             SemanticColor,
             colorToQss,
             isDarkThemeMode,

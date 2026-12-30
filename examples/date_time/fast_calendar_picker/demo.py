@@ -4,7 +4,7 @@ import sys
 from PySide6.QtCore import Qt, QCalendar, QDate
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
 
-from qfluentwidgets import FastCalendarPicker, setTheme, Theme, FluentTranslator, FlyoutAnimationType
+from fluentkit import FastCalendarPicker, setTheme, Theme, FluentTranslator, FlyoutAnimationType
 
 
 class Demo(QWidget):

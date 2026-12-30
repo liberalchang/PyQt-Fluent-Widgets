@@ -83,8 +83,8 @@ show_charts_btn.clicked.connect(self.show_registered_charts)
 
 #### 优化前的导入
 ```python
-from qfluentwidgets import FluentIcon as FIF, AntDesignIcon as ADI
-from qfluentwidgets.components.charts import (
+from fluentkit import FluentIcon as FIF, AntDesignIcon as ADI
+from fluentkit.components.charts import (
     get_chart_manager,
     reload_chart,
     reload_all_charts,
@@ -94,7 +94,7 @@ from qfluentwidgets.components.charts import (
 
 #### 优化后的导入
 ```python
-from qfluentwidgets.components.charts import (
+from fluentkit.components.charts import (
     get_chart_manager,
     update_chart
 )

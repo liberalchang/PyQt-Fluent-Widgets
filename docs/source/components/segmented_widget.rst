@@ -23,8 +23,8 @@ SegmentedWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.segmented_widget import SegmentedWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建分段控件
    segmented = SegmentedWidget()
@@ -50,7 +50,7 @@ SegmentedItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedItem
+   from fluentkit.components.navigation.segmented_widget import SegmentedItem
    
    # 创建分段项
    segmented_item = SegmentedItem(text="首页", parent=segmented)
@@ -62,8 +62,8 @@ SegmentedToolWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedToolWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.segmented_widget import SegmentedToolWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建分段工具控件
    segmented_tool = SegmentedToolWidget()
@@ -80,8 +80,8 @@ SegmentedToggleToolWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedToggleToolWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.segmented_widget import SegmentedToggleToolWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建分段切换工具控件
    segmented_toggle = SegmentedToggleToolWidget()
@@ -98,11 +98,11 @@ SegmentedToggleToolWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.segmented_widget import SegmentedWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicSegmentedWidget(CardWidget):
        def __init__(self):
@@ -165,11 +165,11 @@ SegmentedToggleToolWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedToolWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.segmented_widget import SegmentedToolWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class ToolSegmentedWidget(CardWidget):
        def __init__(self):
@@ -239,11 +239,11 @@ SegmentedToggleToolWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedToggleToolWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.segmented_widget import SegmentedToggleToolWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class ToggleSegmentedWidget(CardWidget):
        def __init__(self):
@@ -308,11 +308,11 @@ SegmentedToggleToolWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.segmented_widget import SegmentedWidget
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.segmented_widget import SegmentedWidget
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicSegmentedWidget(CardWidget):
        def __init__(self):

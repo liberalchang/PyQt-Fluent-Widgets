@@ -1,7 +1,7 @@
 项目介绍
 ========
 
-PySide6-Fluent-Widgets 是一个基于 PySide6 的 Fluent Design 风格组件库。
+PySide6-Fluent-Kit 是一个基于 PySide6 的 Fluent Design 风格组件库。
 它提供了丰富的现代化 UI 组件，帮助开发者快速构建美观的应用程序。
 
 什么是 Fluent Design？
@@ -15,7 +15,7 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 * **动画**: 流畅的过渡动画提升用户体验
 * **缩放**: 适应不同屏幕尺寸的响应式设计
 
-为什么选择 PySide6-Fluent-Widgets？
+为什么选择 PySide6-Fluent-Kit？
 ----------------------------------
 
 * **现代化外观**: 符合当前设计趋势的 UI 组件
@@ -32,14 +32,14 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 
 .. code-block:: bash
 
-   pip install PySide6-Fluent-Widgets
+   pip install PySide6-Fluent-Kit
 
 或者从源码安装：
 
 .. code-block:: bash
 
    git clone https://github.com/zhiyiYo/PyQt-Fluent-Widgets.git
-   cd PyQt-Fluent-Widgets
+   cd PySide6-Fluent-Kit
    pip install -r requirements.txt
    python setup.py install
 
@@ -59,7 +59,7 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MainWindow(QMainWindow):
        def __init__(self):
@@ -84,7 +84,7 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
            # 连接信号
            button.clicked.connect(self.on_button_clicked)
            
-           self.setWindowTitle('PySide6-Fluent-Widgets 示例')
+           self.setWindowTitle('PySide6-Fluent-Kit 示例')
            self.resize(400, 300)
 
        def on_button_clicked(self):
@@ -107,11 +107,11 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 主题设置
 --------
 
-PySide6-Fluent-Widgets 支持多种主题模式：
+PySide6-Fluent-Kit 支持多种主题模式：
 
 .. code-block:: python
 
-   from qfluentwidgets import setTheme, Theme, isDarkTheme
+   from fluentkit import setTheme, Theme, isDarkTheme
 
    # 设置亮色主题
    setTheme(Theme.LIGHT)
@@ -139,7 +139,7 @@ A: 可以使用 QSS 样式表或者主题配置：
    button.setStyleSheet("PushButton { background-color: #0078d4; }")
    
    # 使用主题配置
-   from qfluentwidgets import setThemeColor
+   from fluentkit import setThemeColor
    setThemeColor('#0078d4')
 
 **Q: 如何支持中文？**
@@ -160,7 +160,7 @@ A: 只需要导入需要的组件即可：
 
 .. code-block:: python
 
-   from qfluentwidgets import PushButton, LineEdit, ComboBox
+   from fluentkit import PushButton, LineEdit, ComboBox
    # 然后像普通 PySide6 组件一样使用
 
 下一步

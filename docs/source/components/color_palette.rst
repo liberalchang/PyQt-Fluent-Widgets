@@ -23,7 +23,7 @@ ColorPalette
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import ColorPalette
+   from fluentkit.components.dialog_box.color_palette import ColorPalette
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -57,8 +57,8 @@ DropDownColorPalette
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import DropDownColorPalette
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.color_palette import DropDownColorPalette
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -75,7 +75,7 @@ ColorSwatch
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import ColorSwatch
+   from fluentkit.components.dialog_box.color_palette import ColorSwatch
    from PySide6.QtGui import QColor
    
    # 创建颜色样本
@@ -92,8 +92,8 @@ ColorSwatch
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import ColorPalette
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.color_palette import ColorPalette
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -186,8 +186,8 @@ ColorSwatch
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import DropDownColorPalette
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.color_palette import DropDownColorPalette
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -265,8 +265,8 @@ ColorSwatch
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import ColorPalette, ColorSwatch
-   from qfluentwidgets import CardWidget, Label, LineEdit
+   from fluentkit.components.dialog_box.color_palette import ColorPalette, ColorSwatch
+   from fluentkit import CardWidget, Label, LineEdit
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QGridLayout
    from PySide6.QtGui import QColor
    
@@ -378,8 +378,8 @@ ColorSwatch
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_palette import ColorPalette
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit.components.dialog_box.color_palette import ColorPalette
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    

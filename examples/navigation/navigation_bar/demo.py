@@ -5,11 +5,11 @@ from PySide6.QtCore import Qt, Signal, QEasingCurve, QUrl
 from PySide6.QtGui import QIcon, QDesktopServices
 from PySide6.QtWidgets import QLabel, QHBoxLayout, QVBoxLayout, QApplication, QFrame, QWidget
 
-from qfluentwidgets import (NavigationBar, NavigationItemPosition, NavigationWidget, MessageBox,
+from fluentkit import (NavigationBar, NavigationItemPosition, NavigationWidget, MessageBox,
                             isDarkTheme, setTheme, Theme, setThemeColor, SearchLineEdit,
                             PopUpAniStackedWidget, getFont)
-from qfluentwidgets import FluentIcon as FIF
-from qframelesswindow_liber import FramelessWindow, TitleBar
+from fluentkit import FluentIcon as FIF
+from framelesskit import FramelessWindow, TitleBar
 
 
 class Widget(QWidget):
@@ -174,8 +174,8 @@ class Window(FramelessWindow):
 
     def initWindow(self):
         self.resize(900, 700)
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
-        self.setWindowTitle('PyQt-Fluent-Widgets')
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
+        self.setWindowTitle('PySide6-Fluent-Kit')
         self.titleBar.setAttribute(Qt.WA_StyledBackground)
 
         desktop = QApplication.screens()[0].availableGeometry()

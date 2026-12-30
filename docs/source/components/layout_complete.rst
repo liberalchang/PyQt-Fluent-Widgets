@@ -1,7 +1,7 @@
 布局组件 (Layout)
 =================
 
-本节介绍 PySide6-Fluent-Widgets 中的布局相关组件。
+本节介绍 PySide6-Fluent-Kit 中的布局相关组件。
 
 ExpandLayout
 ------------
@@ -10,7 +10,7 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets import ExpandLayout
+   from fluentkit import ExpandLayout
 
    # 创建可展开布局
    expand_layout = ExpandLayout()
@@ -37,7 +37,7 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets import FlowLayout
+   from fluentkit import FlowLayout
    from PySide6.QtWidgets import QPushButton, QLabel
 
    # 创建流式布局
@@ -57,7 +57,7 @@ VBoxLayout
 
 .. code-block:: python
 
-   from qfluentwidgets import VBoxLayout
+   from fluentkit import VBoxLayout
 
    # 创建垂直盒子布局
    v_layout = VBoxLayout()
@@ -77,7 +77,7 @@ Fluent风格分割器。
 
 .. code-block:: python
 
-   from qfluentwidgets import FluentSplitter
+   from fluentkit import FluentSplitter
 
    # 创建分割器
    splitter = FluentSplitter(Qt.Horizontal)
@@ -105,7 +105,7 @@ Fluent风格分割器手柄。
 
 .. code-block:: python
 
-   from qfluentwidgets import FluentSplitterHandle
+   from fluentkit import FluentSplitterHandle
 
    # 创建分割器手柄
    handle = FluentSplitterHandle(Qt.Horizontal)
@@ -118,7 +118,7 @@ CollapseButton
 
 .. code-block:: python
 
-   from qfluentwidgets import CollapseButton
+   from fluentkit import CollapseButton
 
    # 创建折叠按钮
    collapse_btn = CollapseButton()
@@ -138,7 +138,7 @@ CollapseButton
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, QGroupBox, QScrollArea)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class LayoutDemoWindow(QMainWindow):
        def __init__(self):

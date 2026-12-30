@@ -14,8 +14,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QListWidget, QTableWidget, QTableWidgetItem, QWidget
 
-import qfluentwidgets as q
-from qfluentwidgets import FluentIcon as Icon
+import fluentkit as q
+from fluentkit import FluentIcon as Icon
 
 from .previews import _wrap_card
 
@@ -179,8 +179,8 @@ def _control(cls, label, parent):
     elif name.endswith("ToolButton"):
         w.setIcon(Icon.LINK if cls is q.HyperlinkToolButton else Icon.ADD)
         if cls is q.HyperlinkToolButton:
-            w.setUrl("https://qfluentwidgets.com/")
-            w.setToolTip("https://qfluentwidgets.com/")
+            w.setUrl("https://liberalchang.github.io/PySide6-Fluent-Kit/")
+            w.setToolTip("https://liberalchang.github.io/PySide6-Fluent-Kit/")
     elif cls is q.Chip:
         w.setText("仅看已完成")
         w.setCheckable(True)

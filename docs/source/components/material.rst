@@ -1,7 +1,7 @@
 材质设计组件 (Material)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的材质设计相关组件。
+本节介绍 PySide6-Fluent-Kit 中的材质设计相关组件。
 
 AcrylicWidget
 ------------
@@ -10,7 +10,7 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicWidget
+   from fluentkit import AcrylicWidget
    from PySide6.QtWidgets import QVBoxLayout, QLabel, QPushButton
 
    # 创建亚克力组件
@@ -29,7 +29,7 @@ AcrylicLabel
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicLabel
+   from fluentkit import AcrylicLabel
 
    # 创建亚克力标签
    label = AcrylicLabel('亚克力标签')
@@ -43,7 +43,7 @@ AcrylicLineEdit
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicLineEdit
+   from fluentkit import AcrylicLineEdit
 
    # 创建亚克力输入框
    line_edit = AcrylicLineEdit()
@@ -57,7 +57,7 @@ AcrylicComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicComboBox
+   from fluentkit import AcrylicComboBox
 
    # 创建亚克力下拉框
    combo = AcrylicComboBox()
@@ -71,7 +71,7 @@ AcrylicMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicMenu
+   from fluentkit import AcrylicMenu
    from PySide6.QtWidgets import QPushButton, QApplication
 
    # 创建亚克力菜单
@@ -92,7 +92,7 @@ AcrylicFlyout
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicFlyout
+   from fluentkit import AcrylicFlyout
    from PySide6.QtWidgets import QLabel, QVBoxLayout, QPushButton
 
    # 创建亚克力弹出框
@@ -116,7 +116,7 @@ AcrylicToolTip
 
 .. code-block:: python
 
-   from qfluentwidgets import AcrylicToolTip
+   from fluentkit import AcrylicToolTip
 
    # 创建亚克力工具提示
    tooltip = AcrylicToolTip('这是一个亚克力工具提示')
@@ -136,7 +136,7 @@ AcrylicToolTip
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, ScrollArea)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MaterialDemoWindow(QMainWindow):
        def __init__(self):

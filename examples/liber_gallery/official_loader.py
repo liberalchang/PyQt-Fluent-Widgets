@@ -20,7 +20,7 @@ from PySide6.QtCore import QLocale, QTranslator
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets import FluentTranslator, qconfig
+from fluentkit import FluentTranslator, qconfig
 
 
 # factory_key -> (module_path, class_name)
@@ -57,7 +57,7 @@ def _ensure_repo_on_path() -> None:
 
 def _safe_base_dir() -> Path:
     base = os.environ.get("LOCALAPPDATA") or tempfile.gettempdir()
-    return Path(base) / "PySide6-Fluent-Widgets-Liber-Gallery"
+    return Path(base) / "PySide6-Fluent-Kit-Gallery"
 
 
 def _safe_config_file() -> Path:
@@ -95,7 +95,7 @@ def ensure_official_resources() -> bool:
                 except Exception:
                     pass
         if need_chdir and saved_theme_mode is not None:
-            from qfluentwidgets import Theme, setTheme, setThemeColor
+            from fluentkit import Theme, setTheme, setThemeColor
             if saved_theme_mode != Theme.AUTO and qconfig.themeMode.value != saved_theme_mode:
                 setTheme(saved_theme_mode, save=False)
             if saved_theme_color and qconfig.themeColor.value.name().lower() != saved_theme_color.lower():

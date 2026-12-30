@@ -45,14 +45,14 @@ from examples.liber_gallery.property_schemas import (
     generate_snippet,
     validate_property_change,
 )
-from examples.qt_designer.qfluentwidgets_plugin import (
+from examples.qt_designer.fluentkit_plugin import (
     PILOT_WIDGET_SPECS,
     PLUGIN_CLASSES,
     export_sample_ui_xml,
     register_pilot_plugins,
 )
 from examples.qt_designer.register_plugins import load_ui_xml
-from qfluentwidgets import FluentDataGrid, NumberBox, Theme, resetDesignTokens, setTheme, setThemeColor
+from fluentkit import FluentDataGrid, NumberBox, Theme, resetDesignTokens, setTheme, setThemeColor
 from scripts.m17_devtools import (
     TEMPLATE_BATCHES,
     inspect_installer_plan,
@@ -84,17 +84,17 @@ def _make_synthetic_wheel(
 ) -> Path:
     """Create a minimal deterministic wheel archive for offline verification tests."""
     dest.mkdir(parents=True, exist_ok=True)
-    whl = dest / f"PySide6_Fluent_Widgets_Liber-{version}-py3-none-any.whl"
-    dist_info = f"PySide6_Fluent_Widgets_Liber-{version}.dist-info"
+    whl = dest / f"PySide6_Fluent_Kit-{version}-py3-none-any.whl"
+    dist_info = f"PySide6_Fluent_Kit-{version}.dist-info"
     with zipfile.ZipFile(whl, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("qfluentwidgets/__init__.py", f'__version__ = "{version}"\n')
+        zf.writestr("fluentkit/__init__.py", f'__version__ = "{version}"\n')
         if include_rc:
-            zf.writestr("qfluentwidgets/_rc/__init__.py", "")
+            zf.writestr("fluentkit/_rc/__init__.py", "")
         if include_chat_web:
-            zf.writestr("qfluentwidgets/components/chat_web/web/index.html", "<html></html>")
+            zf.writestr("fluentkit/components/chat_web/web/index.html", "<html></html>")
         zf.writestr(
             f"{dist_info}/METADATA",
-            f"Metadata-Version: 2.1\nName: PySide6-Fluent-Widgets-Liber\nVersion: {version}\n",
+            f"Metadata-Version: 2.1\nName: PySide6-Fluent-Kit\nVersion: {version}\n",
         )
         zf.writestr(f"{dist_info}/WHEEL", "Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n")
         zf.writestr(f"{dist_info}/RECORD", "")
@@ -113,7 +113,7 @@ class TestM17Metadata(unittest.TestCase):
             "print('PURE_OK')\n"
         )
         env = os.environ.copy()
-        env["PYTHONPATH"] = str(REPO_ROOT)
+        env["PYTHONPATH"] = f"{REPO_ROOT}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH") else str(REPO_ROOT)
         res = subprocess.run(
             [sys.executable, "-B", "-c", code],
             cwd=str(REPO_ROOT),
@@ -164,7 +164,7 @@ class TestM17Metadata(unittest.TestCase):
             mod = str(entry.get("module", "")).strip()
             self.assertNotIn(" / ", mod, f"{entry['id']} still uses shorthand module path: {mod}")
             self.assertNotIn("*", mod, f"{entry['id']} still uses wildcard module path: {mod}")
-            if mod.startswith(("qfluentwidgets", "examples")):
+            if mod.startswith(("fluentkit", "examples")):
                 self.assertTrue(_module_exists(mod, REPO_ROOT), f"{entry['id']} module missing on disk: {mod}")
 
     def test_api_diff_against_m12_manifest_and_anomaly_detection(self):
@@ -188,14 +188,14 @@ class TestM17Metadata(unittest.TestCase):
 
         # Anomaly 1: missing top-level symbol in manifest
         bad_meta = build_versioned_metadata()
-        bad_meta["entries"]["number-box"]["importPath"] = "from qfluentwidgets import NonExistentM17Widget"
+        bad_meta["entries"]["number-box"]["importPath"] = "from fluentkit import NonExistentM17Widget"
         bad_diff = compare_api_with_manifest(bad_meta, manifest_path=DEFAULT_API_MANIFEST_PATH, repo_root=REPO_ROOT)
         self.assertFalse(bad_diff["ok"])
         self.assertTrue(any("NonExistentM17Widget" in e for e in bad_diff["errors"]))
 
         # Anomaly 2: missing subpackage symbol in AST
         bad_sub = build_versioned_metadata()
-        bad_sub["entries"]["echarts-chart"]["importPath"] = "from qfluentwidgets.components.charts import MissingChartSymbol"
+        bad_sub["entries"]["echarts-chart"]["importPath"] = "from fluentkit.components.charts import MissingChartSymbol"
         bad_sub_diff = compare_api_with_manifest(bad_sub, manifest_path=DEFAULT_API_MANIFEST_PATH, repo_root=REPO_ROOT)
         self.assertFalse(bad_sub_diff["ok"])
         self.assertTrue(any("MissingChartSymbol" in e for e in bad_sub_diff["errors"]))
@@ -213,7 +213,7 @@ class TestM17Metadata(unittest.TestCase):
     def test_static_version_supports_m10_version_module_and_legacy_literal(self):
         with tempfile.TemporaryDirectory(prefix="m17_ver_") as tmp:
             root = Path(tmp)
-            pkg = root / "qfluentwidgets"
+            pkg = root / "fluentkit"
             pkg.mkdir(parents=True)
             # M10 unified layout: _version.py + _read_version() + re-export
             (pkg / "_version.py").write_text('__version__ = "2.3.4"\n', encoding="utf-8")
@@ -229,7 +229,7 @@ class TestM17Metadata(unittest.TestCase):
             self.assertEqual(vers["version_py"], "2.3.4")
             self.assertEqual(vers["setup_py"], "2.3.4")
             self.assertEqual(vers["init_py"], "2.3.4")
-            self.assertEqual(vers["source"], "qfluentwidgets/_version.py")
+            self.assertEqual(vers["source"], "fluentkit/_version.py")
 
             # Mismatch between _version.py and __init__.py literal must fail validation
             (pkg / "__init__.py").write_text('__version__ = "2.3.0"\n', encoding="utf-8")
@@ -441,12 +441,12 @@ class TestM17PropertyEditor(unittest.TestCase):
             # Theme export reuses designTokens format and tracks live M13/designTokens updates
             setTheme(Theme.DARK)
             setThemeColor("#0078d4")
-            from qfluentwidgets import DensityMode, setDensity, setReducedMotion
+            from fluentkit import DensityMode, setDensity, setReducedMotion
             setDensity(DensityMode.COMPACT)
             setReducedMotion(True)
             _flush()
             theme_data = json.loads(win.exportThemeJson())
-            self.assertEqual(theme_data["format"], "qfluentwidgets.designTokens.v1")
+            self.assertEqual(theme_data["format"], "fluentkit.designTokens.v1")
             self.assertEqual(theme_data["theme"], "Dark")
             self.assertEqual(theme_data["themeColor"], "#0078d4")
             self.assertEqual(theme_data["density"], DensityMode.COMPACT.value)
@@ -567,7 +567,7 @@ class TestM17TemplatesAndExamples(unittest.TestCase):
                 self.assertTrue((dest / "requirements.txt").exists())
                 self.assertTrue((dest / "pyproject.toml").exists())
                 req_text = (dest / "requirements.txt").read_text(encoding="utf-8")
-                expected_pkg = "PySide6-Fluent-Widgets-Liber[full]>=" if tpl == "scene-3d" else "PySide6-Fluent-Widgets-Liber>="
+                expected_pkg = "PySide6-Fluent-Kit[full]>=" if tpl == "scene-3d" else "PySide6-Fluent-Kit>="
                 self.assertIn(expected_pkg, req_text)
                 ast.parse((dest / "main.py").read_text(encoding="utf-8"))
 
@@ -583,7 +583,7 @@ class TestM17TemplatesAndExamples(unittest.TestCase):
                 )
                 env = os.environ.copy()
                 env["QT_QPA_PLATFORM"] = "offscreen"
-                env["PYTHONPATH"] = str(REPO_ROOT)
+                env["PYTHONPATH"] = f"{REPO_ROOT}{os.pathsep}{env['PYTHONPATH']}" if env.get("PYTHONPATH") else str(REPO_ROOT)
                 proc = subprocess.run(
                     [sys.executable, "-B", "-c", wrapper],
                     cwd=str(dest),
@@ -646,7 +646,7 @@ class TestM17DesignerPilot(unittest.TestCase):
 
         self.assertEqual(threading.active_count(), threads_before)
         # Ensure heavy GPU / WebEngine stacks were not pulled in by plugin pilot
-        # (scipy/numpy eager import in qfluentwidgets baseline is tracked separately by M11.2)
+        # (scipy/numpy eager import in fluentkit baseline is tracked separately by M11.2)
         for heavy_mod in ("vispy", "PySide6.QtWebEngineWidgets", "OpenGL"):
             self.assertNotIn(heavy_mod, sys.modules)
 

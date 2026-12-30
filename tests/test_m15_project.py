@@ -5,7 +5,7 @@ M15.3 场景工程文件 & M15.4 C/E 扩展格式、注册表与导出回归测�
 运行命令：
     $env:QT_QPA_PLATFORM='offscreen'
     $env:PYTHONPATH=(Get-Location).Path
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m15_project.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m15_project.py -v
 """
 
 import contextlib
@@ -31,7 +31,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from qfluentwidgets.components.vispy.io_ext import (
+from fluentkit.components.vispy.io_ext import (
     ExtAssetFormat,
     export_asset,
     export_layer,
@@ -47,8 +47,8 @@ from qfluentwidgets.components.vispy.io_ext import (
     supported_extensions,
     unregister_reader,
 )
-from qfluentwidgets.components.vispy.measure_tool import MeasureTool
-from qfluentwidgets.components.vispy.scene_assets import (
+from fluentkit.components.vispy.measure_tool import MeasureTool
+from fluentkit.components.vispy.scene_assets import (
     AssetFormat,
     ColorMode,
     LayerTransform,
@@ -59,7 +59,7 @@ from qfluentwidgets.components.vispy.scene_assets import (
     SceneError,
     SubMeshData,
 )
-from qfluentwidgets.components.vispy.scene_project import (
+from fluentkit.components.vispy.scene_project import (
     AnnotationAnchor,
     AnnotationRecord,
     LayerGroup,
@@ -73,7 +73,7 @@ from qfluentwidgets.components.vispy.scene_project import (
     save_scene_project,
     set_group_visible,
 )
-from qfluentwidgets.components.vispy.scene_view import VispySceneView
+from fluentkit.components.vispy.scene_view import VispySceneView
 
 
 def _get_app():
@@ -84,10 +84,10 @@ def _get_app():
 def _force_no_vispy():
     with contextlib.ExitStack() as stack:
         for mod_name in (
-            "qfluentwidgets.components.vispy.vispy_canvas",
-            "qfluentwidgets.components.vispy.vispy_visuals",
-            "qfluentwidgets.components.vispy.vispy_widget",
-            "qfluentwidgets.components.vispy.scene_view",
+            "fluentkit.components.vispy.vispy_canvas",
+            "fluentkit.components.vispy.vispy_visuals",
+            "fluentkit.components.vispy.vispy_widget",
+            "fluentkit.components.vispy.scene_view",
         ):
             stack.enter_context(mock.patch(f"{mod_name}.VISPY_AVAILABLE", False))
         yield
@@ -594,7 +594,7 @@ class TestExtendedReadersAndRegistry(unittest.TestCase):
             self.skipTest("本地不存在 task/liber-next 分支，跳过真实 M12 联测")
 
         archive = subprocess.run(
-            ["git", "archive", "task/liber-next", "qfluentwidgets/components/vispy/assets"],
+            ["git", "archive", "task/liber-next", "fluentkit/components/vispy/assets"],
             cwd=REPO_ROOT,
             capture_output=True,
         )
@@ -606,7 +606,7 @@ class TestExtendedReadersAndRegistry(unittest.TestCase):
             with tarfile.open(fileobj=io.BytesIO(archive.stdout), mode="r:") as tf:
                 tf.extractall(root)
 
-            vispy_dir = str(root / "qfluentwidgets" / "components" / "vispy")
+            vispy_dir = str(root / "fluentkit" / "components" / "vispy")
             sys.path.insert(0, vispy_dir)
             try:
                 # 清理可能残留的同名模块名
@@ -1048,7 +1048,7 @@ class TestSceneProjectRoundTripAndSafety(unittest.TestCase):
                     save_scene_project(good_proj, target)
                     original_bytes = target.read_bytes()
 
-                    with mock.patch("qfluentwidgets.components.vispy.scene_project.os.replace", side_effect=OSError("disk full")):
+                    with mock.patch("fluentkit.components.vispy.scene_project.os.replace", side_effect=OSError("disk full")):
                         with self.assertRaises(OSError):
                             save_scene_project(SceneProject(name="新内容"), target)
                     self.assertEqual(target.read_bytes(), original_bytes)

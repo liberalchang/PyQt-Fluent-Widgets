@@ -4,7 +4,7 @@ M12-CORE（P1-8）回归测试：PEP 561 py.typed 与类型覆盖检查、废弃
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m12_core.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m12_core.py -v
 """
 
 import inspect
@@ -29,8 +29,8 @@ if str(REPO_ROOT) not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtWidgets import QApplication
 
-import qfluentwidgets as q
-from qfluentwidgets.common import deprecation
+import fluentkit as q
+from fluentkit.common import deprecation
 from scripts import build_and_verify_wheel as wheel_tool
 from scripts import check_public_api
 from scripts import scaffold_component
@@ -59,7 +59,7 @@ class TestM12TypingAndPyTyped(unittest.TestCase):
         self.assertTrue(info["exists"])
         self.assertTrue(info["validMarker"])
         self.assertTrue(info["packagedInSetupPy"])
-        self.assertTrue((REPO_ROOT / "qfluentwidgets" / "py.typed").is_file())
+        self.assertTrue((REPO_ROOT / "fluentkit" / "py.typed").is_file())
 
     def test_typing_coverage_report_matches_manifest(self):
         report = check_public_api.check_typing_coverage(
@@ -157,17 +157,17 @@ class TestM12TypingAndPyTyped(unittest.TestCase):
             whl = Path(tmp) / "dummy-0.0.1-py3-none-any.whl"
             with zipfile.ZipFile(whl, "w") as zf:
                 zf.writestr("pkg.dist-info/METADATA", "Metadata-Version: 2.1\nVersion: 0.0.1\n")
-                zf.writestr("qfluentwidgets/_version.py", "__version__ = '0.0.1'\n")
-                zf.writestr("qfluentwidgets/_rc/resource.py", "")
-                zf.writestr("qfluentwidgets/hybrid/resource_qml.py", "")
+                zf.writestr("fluentkit/_version.py", "__version__ = '0.0.1'\n")
+                zf.writestr("fluentkit/_rc/resource.py", "")
+                zf.writestr("fluentkit/hybrid/resource_qml.py", "")
                 for i in range(31):
-                    zf.writestr(f"qfluentwidgets/components/chat_web/web/f{i}.js", "")
+                    zf.writestr(f"fluentkit/components/chat_web/web/f{i}.js", "")
             without = wheel_tool.inspect_wheel(whl, expected_version="0.0.1")
             self.assertFalse(without["has_py_typed"])
             self.assertFalse(without["ok"])
 
             with zipfile.ZipFile(whl, "a") as zf:
-                zf.writestr("qfluentwidgets/py.typed", "")
+                zf.writestr("fluentkit/py.typed", "")
             with_marker = wheel_tool.inspect_wheel(whl, expected_version="0.0.1")
             self.assertTrue(with_marker["has_py_typed"])
             self.assertTrue(with_marker["ok"])

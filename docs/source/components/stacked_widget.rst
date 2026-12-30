@@ -33,7 +33,7 @@ TransitionStackedWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.stacked_widget import TransitionStackedWidget
+   from fluentkit.components.widgets.stacked_widget import TransitionStackedWidget
    
    # 创建堆叠控件
    stacked_widget = TransitionStackedWidget()

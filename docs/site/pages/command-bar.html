@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>命令栏（官方与增强） | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 命令栏（官方与增强）, 窗口与导航, CommandBar / CommandBarView, VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar, VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 命令栏（官方与增强）, 窗口与导航, CommandBar / CommandBarView, VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar, VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/command-bar.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="命令栏（官方与增强） | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/command-bar.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="命令栏（官方与增强） | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"命令栏（官方与增强） | PySide6-Fluent-Widgets-Liber 文档","description":"包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/command-bar.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"命令栏（官方与增强） | PySide6-Fluent-Kit 文档","description":"包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/command-bar">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/command-bar">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/command-bar">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,8 +127,8 @@
       <p class="seo-muted">窗口与导航</p>
       <h1>命令栏（官方与增强）</h1>
       <p>包含官方水平 <code>CommandBar</code> / <code>CommandBarView</code>，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.widgets.{command_bar, command_bar_views}</code></p>
-      <pre class="seo-code"><code>from qfluentwidgets import CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition</code></pre>
+      <p class="seo-muted">模块：<code>fluentkit.components.widgets.{command_bar, command_bar_views}</code></p>
+      <pre class="seo-code"><code>from fluentkit import CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition</code></pre>
       <h2>控件与示例</h2>
       <section id="CommandBar" class="seo-widget">
 <h3>CommandBar / CommandBarView</h3>
@@ -137,8 +138,8 @@
 <figcaption>官方 CommandBar 与二开 VerticalCommandBar</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>addAction(action)</code>、<code>addHiddenAction(action)</code>、<code>addSeparator()</code>、<code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import CommandBar, Action, FluentIcon
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>addAction(action)</code>、<code>addHiddenAction(action)</code>、<code>addSeparator()</code>、<code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CommandBar, Action, FluentIcon
 
 bar = CommandBar()
 bar.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
@@ -155,9 +156,9 @@ bar.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))</code></pre>
 <figcaption>MovableCommandBar 四边停靠</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive()</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition()</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive()</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition()</code></td></tr></tbody></table></div>
 <ul><li>源码注意：<code>CommandBar</code> 基类间距方法存在历史拼写 <code>setSpaing()</code>；使用 View 封装类时为标准命名 <code>setSpacing()</code>。</li></ul>
-<pre class="seo-code"><code>from qfluentwidgets import MovableCommandBar, DockPosition, Action, FluentIcon
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon
 
 cmd = MovableCommandBar()
 cmd.setResponsive(True)
@@ -168,17 +169,17 @@ cmd.addAction(Action(FluentIcon.DELETE, &quot;删除&quot;))</code></pre>
 </section>
       <section id="VerticalCommandBarView" class="seo-widget">
 <h3>VerticalCommandBarView / ResponsiveCommandBarView / MovableCommandBarView</h3>
-<p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>qfluentwidgets</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
+<p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>fluentkit</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
 <div class="seo-images">
 <figure><img src="../assets/command-bar-views.png" alt="三种 CommandBarView 真实 Qt 渲染预览" loading="lazy">
 <figcaption>左：VerticalCommandBarView；右上：ResponsiveCommandBarView；右下：MovableCommandBarView</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth()</code> / <code>resizeToSuitableHeight()</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth()</code> / <code>resizeToSuitableHeight()</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>import sys
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
-from qfluentwidgets import Action, FluentIcon, DockPosition
-from qfluentwidgets.components.widgets.command_bar_views import (
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import (
     VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
 )
 

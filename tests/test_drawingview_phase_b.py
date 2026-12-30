@@ -21,7 +21,7 @@ class TestPhaseBColorAndDocument(unittest.TestCase):
         cls.app = ensure_qapp()
 
     def test_color_explicit_float_and_u8_no_ambiguity(self):
-        from qfluentwidgets.components.vispy.drawing.color_utils import (
+        from fluentkit.components.vispy.drawing.color_utils import (
             rgba_float,
             rgba_u8,
             normalize_legacy_color,
@@ -57,7 +57,7 @@ class TestPhaseBColorAndDocument(unittest.TestCase):
             rgba_u8(1.0, 0, 0, 255)  # type: ignore[arg-type]
 
     def test_d05_color_picker_button_preserves_alpha_and_cancels_cleanly(self):
-        from qfluentwidgets.components.vispy.drawing_view import ColorPickerButton
+        from fluentkit.components.vispy.drawing_view import ColorPickerButton
 
         host = QWidget()
         btn = ColorPickerButton((0.0, 0.6, 1.0, 0.3), parent=host)
@@ -79,12 +79,12 @@ class TestPhaseBColorAndDocument(unittest.TestCase):
             def exec(self):
                 return False
 
-        with patch("qfluentwidgets.components.vispy.drawing_view.ColorDialog", _FakeDialogUnchanged):
+        with patch("fluentkit.components.vispy.drawing_view.ColorDialog", _FakeDialogUnchanged):
             btn._showColorDialog()
         self.assertEqual(rec.count, 0)
         self.assertAlmostEqual(btn.getColor()[3], 0.3, places=6)
 
-        with patch("qfluentwidgets.components.vispy.drawing_view.ColorDialog", _FakeDialogCancel):
+        with patch("fluentkit.components.vispy.drawing_view.ColorDialog", _FakeDialogCancel):
             btn._showColorDialog()
         self.assertEqual(rec.count, 0)
         self.assertAlmostEqual(btn.getColor()[3], 0.3, places=6)
@@ -93,12 +93,12 @@ class TestPhaseBColorAndDocument(unittest.TestCase):
         host.deleteLater()
 
     def test_document_noop_commit_and_snapshot_roundtrip(self):
-        from qfluentwidgets.components.vispy.drawing.document import (
+        from fluentkit.components.vispy.drawing.document import (
             DrawingDocument,
             EditOperation,
             ChangeSet,
         )
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, LineData, StyleData
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, LineData, StyleData
 
         doc = DrawingDocument(unit="m", frame_id="world")
         doc.ensure_layer("L1", name="Main", zorder=0)
@@ -133,9 +133,9 @@ class TestPhaseBColorAndDocument(unittest.TestCase):
             DrawingDocument.from_snapshot(bad_snap)
 
     def test_rectangle_full_lifecycle_d03_d06_d07_d11_d12(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.data_models import StyleData
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.data_models import StyleData
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -222,7 +222,7 @@ class TestPhaseBColorAndDocument(unittest.TestCase):
             w.deleteLater()
 
     def test_d07_config_panel_handles_checkbox_sync(self):
-        from qfluentwidgets.components.vispy.drawing_view import ConfigPanel
+        from fluentkit.components.vispy.drawing_view import ConfigPanel
 
         panel = ConfigPanel()
         rec = SignalRecorder().connect(panel.handlesChanged)

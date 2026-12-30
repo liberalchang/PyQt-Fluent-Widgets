@@ -1,7 +1,7 @@
 多媒体组件 (Multimedia)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的多媒体相关组件。
+本节介绍 PySide6-Fluent-Kit 中的多媒体相关组件。
 
 MediaPlayer
 ----------
@@ -10,7 +10,7 @@ MediaPlayer
 
 .. code-block:: python
 
-   from qfluentwidgets import MediaPlayer
+   from fluentkit import MediaPlayer
    from PySide6.QtCore import QUrl
 
    # 创建媒体播放器
@@ -32,7 +32,7 @@ MediaPlayerBase
 
 .. code-block:: python
 
-   from qfluentwidgets import MediaPlayerBase
+   from fluentkit import MediaPlayerBase
 
    # 创建自定义媒体播放器
    class CustomMediaPlayer(MediaPlayerBase):
@@ -47,7 +47,7 @@ MediaPlayBarButton
 
 .. code-block:: python
 
-   from qfluentwidgets import MediaPlayBarButton
+   from fluentkit import MediaPlayBarButton
 
    # 创建媒体播放按钮
    play_btn = MediaPlayBarButton()
@@ -63,7 +63,7 @@ SimpleMediaPlayBar
 
 .. code-block:: python
 
-   from qfluentwidgets import SimpleMediaPlayBar
+   from fluentkit import SimpleMediaPlayBar
 
    # 创建简单播放控制栏
    play_bar = SimpleMediaPlayBar()
@@ -81,7 +81,7 @@ StandardMediaPlayBar
 
 .. code-block:: python
 
-   from qfluentwidgets import StandardMediaPlayBar
+   from fluentkit import StandardMediaPlayBar
 
    # 创建标准播放控制栏
    play_bar = StandardMediaPlayBar()
@@ -100,7 +100,7 @@ VideoWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import VideoWidget
+   from fluentkit import VideoWidget
 
    # 创建视频组件
    video_widget = VideoWidget()
@@ -120,7 +120,7 @@ VideoWidget
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, QFileDialog, QSlider)
    from PySide6.QtCore import Qt, QUrl, QTimer
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MultimediaDemoWindow(QMainWindow):
        def __init__(self):

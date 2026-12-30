@@ -54,7 +54,7 @@ class TestGalleryDrawingEscape(unittest.TestCase):
         _flush(20)
 
     def test_drawing_view_esc_three_layers_then_gallery_search(self) -> None:
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         win = self._make_window()
         try:

@@ -3,7 +3,7 @@
 
 Measures:
 1. Fresh-subprocess base import, first PushButton creation & paint, working set,
-   qfluentwidgets module count, and strict optional dependency isolation.
+   fluentkit module count, and strict optional dependency isolation.
 2. High-frequency interaction timing and deterministic algorithmic invariants:
    - ComboBox 1,000-item popup open + MenuActionListWidget.adjustSize call count (0 intermediate, <= 5 total per M25).
    - MultiSelectionComboBox 1,000-item popup open + adjustSize call count (0 intermediate, <= 3 total).
@@ -238,14 +238,14 @@ def _startup_worker(repo_root: str) -> int:
         sys.path.insert(0, repo_root)
 
     t0 = time.perf_counter()
-    import qfluentwidgets  # noqa: F401
+    import fluentkit  # noqa: F401
     t1 = time.perf_counter()
     base_import_ms = (t1 - t0) * 1000.0
     ws_after_import_mib = _mib(_process_working_set_bytes())
 
     loaded_optional_deps = {dep: (dep in sys.modules) for dep in OPTIONAL_DEPS}
     qfw_module_count = sum(
-        1 for name in sys.modules if name == "qfluentwidgets" or name.startswith("qfluentwidgets.")
+        1 for name in sys.modules if name == "fluentkit" or name.startswith("fluentkit.")
     )
 
     from PySide6.QtCore import QCoreApplication, QEvent
@@ -253,7 +253,7 @@ def _startup_worker(repo_root: str) -> int:
 
     app = QApplication.instance() or QApplication([])
     tb0 = time.perf_counter()
-    btn = qfluentwidgets.PushButton("M27 Bench")
+    btn = fluentkit.PushButton("M27 Bench")
     btn.resize(120, 36)
     btn.show()
     app.processEvents()
@@ -415,7 +415,7 @@ def _measure_popup_interaction(
 
 def _measure_cache_governance(app, qcore_app_cls, qevent_cls) -> Dict[str, Any]:
     """Verify AsyncPagedWindowCache scope reclamation and shrink clipping invariants."""
-    from qfluentwidgets.components.data_workspace import AsyncPagedWindowCache
+    from fluentkit.components.data_workspace import AsyncPagedWindowCache
 
     cache = AsyncPagedWindowCache(totalCount=25_000, pageSize=100, maxCachedPages=3)
     guard = cache.guard()
@@ -473,9 +473,9 @@ def measure_interactions(samples: int) -> Dict[str, Any]:
 
     app = QApplication.instance() or QApplication([])
 
-    from qfluentwidgets.components.widgets.combo_box import ComboBox
-    from qfluentwidgets.components.widgets.inputs_combos import MultiSelectionComboBox
-    from qfluentwidgets.components.widgets.menu import MenuActionListWidget
+    from fluentkit.components.widgets.combo_box import ComboBox
+    from fluentkit.components.widgets.inputs_combos import MultiSelectionComboBox
+    from fluentkit.components.widgets.menu import MenuActionListWidget
     from examples.app_workflows.filter_batch_edit_app import measure_100k_filtered_search
 
     combo_1000 = _measure_popup_interaction(

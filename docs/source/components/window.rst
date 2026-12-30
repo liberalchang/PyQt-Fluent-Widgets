@@ -1,7 +1,7 @@
 窗口组件 (Window)
 ==================
 
-本节介绍 PySide6-Fluent-Widgets 中的窗口相关组件。
+本节介绍 PySide6-Fluent-Kit 中的窗口相关组件。
 
 FluentWindow
 -----------
@@ -22,7 +22,7 @@ Fluent 风格的主窗口组件，提供现代化的窗口界面。支持标题�
 
 .. code-block:: python
 
-   from qfluentwidgets import FluentWindow, NavigationItemPosition, FluentIcon
+   from fluentkit import FluentWindow, NavigationItemPosition, FluentIcon
 
    class MainWindow(FluentWindow):
        def __init__(self):
@@ -129,7 +129,7 @@ DrawerWindow
 
 .. code-block:: python
 
-   from qfluentwidgets import DrawerWindow
+   from fluentkit import DrawerWindow
    from PySide6.QtWidgets import QPushButton, QVBoxLayout, QWidget, QLabel
 
    class MainWindow(QMainWindow):
@@ -192,7 +192,7 @@ Drawer
 
 .. code-block:: python
 
-   from qfluentwidgets import Drawer
+   from fluentkit import Drawer
    from PySide6.QtWidgets import QPushButton, QVBoxLayout, QWidget, QLabel
 
    class MainWindow(QMainWindow):
@@ -258,7 +258,7 @@ SplashScreen
 
 .. code-block:: python
 
-   from qfluentwidgets import SplashScreen
+   from fluentkit import SplashScreen
    from PySide6.QtCore import QTimer
 
    class MainWindow(QMainWindow):
@@ -293,7 +293,7 @@ StackedWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import StackedWidget
+   from fluentkit import StackedWidget
    from PySide6.QtWidgets import QVBoxLayout, QWidget, QLabel, QPushButton
 
    class MainWindow(QMainWindow):
@@ -360,7 +360,7 @@ StackedWidget
 
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QLabel, QPushButton
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MainWindow(QMainWindow):
        def __init__(self):

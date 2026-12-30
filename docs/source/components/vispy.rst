@@ -1,7 +1,7 @@
 Vispy 可视化组件 (Vispy)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的 Vispy 可视化组件。
+本节介绍 PySide6-Fluent-Kit 中的 Vispy 可视化组件。
 
 VispyWidget2D
 -------------
@@ -10,7 +10,7 @@ VispyWidget2D
 
 .. code-block:: python
 
-   from qfluentwidgets import VispyWidget2D
+   from fluentkit import VispyWidget2D
    import numpy as np
 
    # 创建 2D 可视化组件
@@ -29,7 +29,7 @@ VispyWidget3D
 
 .. code-block:: python
 
-   from qfluentwidgets import VispyWidget3D
+   from fluentkit import VispyWidget3D
    import numpy as np
 
    # 创建 3D 可视化组件
@@ -49,7 +49,7 @@ PointCloudViewer
 
 .. code-block:: python
 
-   from qfluentwidgets import PointCloudViewer
+   from fluentkit import PointCloudViewer
    import numpy as np
 
    # 创建点云查看器
@@ -73,7 +73,7 @@ PointCloudViewer
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QPushButton, QLabel, QTabWidget)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class VispyDemoWindow(QMainWindow):
        def __init__(self):

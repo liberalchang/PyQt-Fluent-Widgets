@@ -10,7 +10,7 @@ from PySide6.QtCore import QDate, QDateTime, QEvent, QLocale, QTime, Qt
 from PySide6.QtGui import QAccessible, QColor
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     CalendarTimePicker,
     Chip,
     CodeEdit,
@@ -37,16 +37,16 @@ from qfluentwidgets import (
     TransparentComboBox,
     WaterfallLayout,
 )
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     designTokens,
     resetDesignTokens,
 )
-from qfluentwidgets.common.material_surface import clear_surface_cache
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.common.theme_a11y import audit_theme_contrast
+from fluentkit.common.material_surface import clear_surface_cache
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.common.theme_a11y import audit_theme_contrast
 
 
 P1_25_CONTROLS = (

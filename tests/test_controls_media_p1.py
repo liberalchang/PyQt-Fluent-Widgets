@@ -22,19 +22,19 @@ from PySide6.QtGui import QDragEnterEvent, QDropEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.components.widgets.media_calendar_pickers import (
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.components.widgets.media_calendar_pickers import (
     CalendarTimePicker,
     ProCalendarPicker,
     RangeCalendarPicker,
 )
-from qfluentwidgets.components.widgets.media_drop_widgets import (
+from fluentkit.components.widgets.media_drop_widgets import (
     DropMultiFilesWidget,
     DropMultiFoldersWidget,
     DropSingleFileWidget,
     DropSingleFolderWidget,
 )
-from qfluentwidgets.components.widgets.media_waterfall_layout import WaterfallLayout
+from fluentkit.components.widgets.media_waterfall_layout import WaterfallLayout
 
 
 def _get_app():

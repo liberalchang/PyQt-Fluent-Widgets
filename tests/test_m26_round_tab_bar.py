@@ -16,23 +16,23 @@ from PySide6.QtGui import QFont
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import (
     DensityMode,
     MaterialMode,
     SemanticColor,
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.material_surface import (
     SurfaceRole,
     clear_surface_cache,
     control_state_spec,
     set_surface_material_override,
 )
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.common.theme_a11y import composite_color, contrast_ratio
-from qfluentwidgets.components.widgets.views_tabs import RoundTabBar, RoundTabWidget
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.common.theme_a11y import composite_color, contrast_ratio
+from fluentkit.components.widgets.views_tabs import RoundTabBar, RoundTabWidget
 
 
 def _flush() -> None:

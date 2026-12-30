@@ -1421,7 +1421,7 @@
       "expected_source_ref": "working-tree",
       "changelog_has_version": true,
       "inspection": {
-        "wheel_filename": "pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl",
+        "wheel_filename": "pyside6_fluent_kit-1.11.3.post5-py3-none-any.whl",
         "wheel_size_bytes": 4118050,
         "wheel_sha256": "060946783f6de2d9697103a8bf10e8f75dcb24fe1b60b807e4bef38d311d4f6d",
         "sha256_matches": true,
@@ -1431,7 +1431,7 @@
         "requires_python_matches": true,
         "requires_dist": [
           "PySide6>=6.5.0",
-          "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+          "PySide6-Frameless-Kit<0.9.0,>=0.8.2.post1",
           "darkdetect",
           "scipy; extra == \"full\"",
           "pillow; extra == \"full\"",
@@ -1459,7 +1459,7 @@
       "verifications": {
         "slim": {
           "profile": "slim",
-          "package_file": "<temp_venv>/Lib/site-packages/qfluentwidgets/__init__.py",
+          "package_file": "<temp_venv>/Lib/site-packages/fluentkit/__init__.py",
           "in_venv": true,
           "runtime_version": "1.11.3.post5",
           "metadata_version": "1.11.3.post5",
@@ -1527,7 +1527,7 @@
       "expected_source_ref": "working-tree",
       "changelog_has_version": true,
       "inspection": {
-        "wheel_filename": "pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl",
+        "wheel_filename": "pyside6_fluent_kit-1.11.3.post5-py3-none-any.whl",
         "wheel_size_bytes": 4118050,
         "wheel_sha256": "d8b2d51e5d85a97322287341e0d971caca23477946172e377411764979b10412",
         "sha256_matches": true,
@@ -1537,7 +1537,7 @@
         "requires_python_matches": true,
         "requires_dist": [
           "PySide6>=6.5.0",
-          "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+          "PySide6-Frameless-Kit<0.9.0,>=0.8.2.post1",
           "darkdetect",
           "scipy; extra == \"full\"",
           "pillow; extra == \"full\"",
@@ -1565,7 +1565,7 @@
       "verifications": {
         "full": {
           "profile": "full",
-          "package_file": "<temp_venv>/Lib/site-packages/qfluentwidgets/__init__.py",
+          "package_file": "<temp_venv>/Lib/site-packages/fluentkit/__init__.py",
           "in_venv": true,
           "runtime_version": "1.11.3.post5",
           "metadata_version": "1.11.3.post5",
@@ -1613,7 +1613,7 @@
       "expected_source_ref": "working-tree",
       "changelog_has_version": true,
       "inspection": {
-        "wheel_filename": "pyside6_fluent_widgets_liber-1.11.3.post5-py3-none-any.whl",
+        "wheel_filename": "pyside6_fluent_kit-1.11.3.post5-py3-none-any.whl",
         "wheel_size_bytes": 4118050,
         "wheel_sha256": "d8b2d51e5d85a97322287341e0d971caca23477946172e377411764979b10412",
         "sha256_matches": true,
@@ -1623,7 +1623,7 @@
         "requires_python_matches": true,
         "requires_dist": [
           "PySide6>=6.5.0",
-          "PySide6-Frameless-Window-Liber<0.9.0,>=0.8.2.post1",
+          "PySide6-Frameless-Kit<0.9.0,>=0.8.2.post1",
           "darkdetect",
           "scipy; extra == \"full\"",
           "pillow; extra == \"full\"",
@@ -1651,7 +1651,7 @@
       "verifications": {
         "slim": {
           "profile": "slim",
-          "package_file": "<temp_venv>/Lib/site-packages/qfluentwidgets/__init__.py",
+          "package_file": "<temp_venv>/Lib/site-packages/fluentkit/__init__.py",
           "in_venv": true,
           "runtime_version": "1.11.3.post5",
           "metadata_version": "1.11.3.post5",

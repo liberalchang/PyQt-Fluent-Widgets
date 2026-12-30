@@ -4,7 +4,7 @@ Drawing View 绘图视图模块
 Drawing View 模块提供完整的绘图视图界面，集成工具面板、配置面板和交互式绘图控件。
 新版默认激活「选择」工具（``InteractionMode.MOVE``），显式 ``InteractionMode.DEFAULT`` 仍保持平移；
 如需恢复旧版启动时默认激活平移工具的行为，可传入 ``DrawingView(legacy_defaults=True)``。
-需要工程辅助与地图标注综合体验时，可使用 ``from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench``。
+需要工程辅助与地图标注综合体验时，可使用 ``from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench``。
 该模块提供用户友好的绘图界面，支持多种绘图工具和样式配置。
 
 主要功能
@@ -27,7 +27,7 @@ ColorPickerButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import ColorPickerButton
+   from fluentkit.components.vispy.drawing_view import ColorPickerButton
    
    # 创建颜色选择按钮
    color_btn = ColorPickerButton(
@@ -58,8 +58,8 @@ PropertyGroup
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import PropertyGroup
-   from qfluentwidgets.components.widgets import PushButton
+   from fluentkit.components.vispy.drawing_view import PropertyGroup
+   from fluentkit.components.widgets import PushButton
    
    # 创建属性组
    group = PropertyGroup("线条属性", parent)
@@ -81,8 +81,8 @@ ConfigPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import ConfigPanel
-   from qfluentwidgets.components.vispy.drawing import StyleData
+   from fluentkit.components.vispy.drawing_view import ConfigPanel
+   from fluentkit.components.vispy.drawing import StyleData
    
    # 创建配置面板
    config_panel = ConfigPanel(parent=parent)
@@ -115,7 +115,7 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import DrawingView
+   from fluentkit.components.vispy.drawing_view import DrawingView
    
    # 创建绘图视图
    drawing_view = DrawingView(parent=parent)
@@ -140,8 +140,8 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import DrawingView
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing_view import DrawingView
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -228,9 +228,9 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import DrawingView
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing_view import DrawingView
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -311,7 +311,7 @@ DrawingView
        
        def switch_mode(self):
            """切换交互模式"""
-           from qfluentwidgets.components.vispy.drawing import InteractionMode
+           from fluentkit.components.vispy.drawing import InteractionMode
            
            # 获取当前模式
            current_mode = self.drawing_view.drawingWidget.getInteractionMode()
@@ -379,9 +379,9 @@ DrawingView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing_view import DrawingView, ConfigPanel
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing_view import DrawingView, ConfigPanel
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -544,7 +544,7 @@ DrawingView
 DrawingViewWorkbench 功能区域工具与空白画布
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-工作台（``from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench``）支持从演示场景或空白画布启动，并提供专用的「功能区域」绘制工具：
+工作台（``from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench``）支持从演示场景或空白画布启动，并提供专用的「功能区域」绘制工具：
 
 - **功能区域工具（快捷键 ``Z``）**：左侧工具栏提供独立「功能区域」按钮，激活后画布上方显示上下文选项栏，可切换 **矩形区域 / 多边形区域** 以及 **功能区 / 备货区 / 库位 / 复核区 / 充电区** 类型预设（自动赋予区分配色、递增语义名称与 ``userData={"role": "zone", "zoneType": ...}``，一步撤销并写入「功能区域」图层 ``zones``；矩形区域同时支持上方精确宽高输入创建）。
 - **空白画布与从零绘制**：传入 ``DrawingViewWorkbench(blank=True)``、调用 ``new_blank_scene()`` 或点击顶栏「空白」按钮即可清空全部示例对象/关系/底图配准/历史，保留 ``stations``、``paths``、``zones``、``basemap`` 四个语义图层（空画布 SVG 与覆盖层不包含任何示例底图残留）。默认 ``DrawingViewWorkbench()`` 仍加载一号仓库示例场景并选中 ``zone_a``。
@@ -556,7 +556,7 @@ DrawingViewWorkbench 功能区域工具与空白画布
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+   from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
    # 默认加载示例场景
    wb_demo = DrawingViewWorkbench()

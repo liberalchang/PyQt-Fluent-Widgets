@@ -10,7 +10,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel, ChatConversationView, ChatRole, PushButton,
     SubtitleLabel, Theme, isDarkTheme, setTheme,
 )

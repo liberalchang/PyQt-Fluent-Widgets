@@ -21,10 +21,10 @@ if str(REPO_ROOT) not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent, QLocale, Qt
 from PySide6.QtWidgets import QApplication
 
-import qfluentwidgets as q
-from qfluentwidgets import DensityMode, Theme, setTheme, designTokens
-from qfluentwidgets.common import material_surface
-from qfluentwidgets.components.widgets import (
+import fluentkit as q
+from fluentkit import DensityMode, Theme, setTheme, designTokens
+from fluentkit.common import material_surface
+from fluentkit.components.widgets import (
     feedback_notification as fn_mod,
     feedback_progress as fp_mod,
     inputs_combos as ic_mod,
@@ -108,7 +108,7 @@ class TestM27HotspotSplit(unittest.TestCase):
 
     def test_hotspot_files_under_1000_lines(self) -> None:
         for mod_name in _PUBLIC_MODULES:
-            path = REPO_ROOT / "qfluentwidgets" / "components" / "widgets" / f"{mod_name}.py"
+            path = REPO_ROOT / "fluentkit" / "components" / "widgets" / f"{mod_name}.py"
             line_count = len(path.read_text(encoding="utf-8").splitlines())
             self.assertLess(
                 line_count,
@@ -117,7 +117,7 @@ class TestM27HotspotSplit(unittest.TestCase):
             )
 
     def test_new_subpackages_have_init_and_zero_arg_destroyed_safety(self) -> None:
-        widgets_dir = REPO_ROOT / "qfluentwidgets" / "components" / "widgets"
+        widgets_dir = REPO_ROOT / "fluentkit" / "components" / "widgets"
         audited: list[Path] = [
             widgets_dir / f"{mod_name}.py" for mod_name in _PUBLIC_MODULES
         ]
@@ -178,7 +178,7 @@ class TestM27HotspotSplit(unittest.TestCase):
 
         total = 0
         for mod_name, (mod, names) in _PUBLIC_MODULES.items():
-            expected_mod = f"qfluentwidgets.components.widgets.{mod_name}"
+            expected_mod = f"fluentkit.components.widgets.{mod_name}"
             for name in names:
                 total += 1
                 top_cls = getattr(q, name)

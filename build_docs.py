@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 文档构建脚本
-用于构建 PySide6-Fluent-Widgets 的中文文档
+用于构建 PySide6-Fluent-Kit 的中文文档
 """
 
 import os
@@ -50,7 +50,7 @@ def generate_api_docs():
         result = subprocess.run([
             "sphinx-apidoc", 
             "-o", "docs/source/api", 
-            "qfluentwidgets", 
+            "fluentkit", 
             "--force", 
             "--module-first"
         ], capture_output=True, text=True)
@@ -102,7 +102,7 @@ def open_docs():
 
 def main():
     """主函数"""
-    print("PySide6-Fluent-Widgets 文档构建脚本")
+    print("PySide6-Fluent-Kit 文档构建脚本")
     print("=" * 50)
     
     # 检查依赖

@@ -23,7 +23,7 @@ FolderListDialog
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import FolderListDialog
+   from fluentkit.components.dialog_box.folder_list_dialog import FolderListDialog
    from PySide6.QtWidgets import QApplication
    
    # 创建文件夹列表对话框
@@ -50,7 +50,7 @@ FolderCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import FolderCard
+   from fluentkit.components.dialog_box.folder_list_dialog import FolderCard
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建文件夹卡片
@@ -66,7 +66,7 @@ AddFolderCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import AddFolderCard
+   from fluentkit.components.dialog_box.folder_list_dialog import AddFolderCard
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建添加文件夹卡片
@@ -83,8 +83,8 @@ AddFolderCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import FolderListDialog
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.dialog_box.folder_list_dialog import FolderListDialog
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicFolderListDialogWidget(CardWidget):
@@ -148,8 +148,8 @@ AddFolderCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import FolderListDialog
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.dialog_box.folder_list_dialog import FolderListDialog
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    import os
    
@@ -248,8 +248,8 @@ AddFolderCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import FolderListDialog, FolderCard, AddFolderCard
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.dialog_box.folder_list_dialog import FolderListDialog, FolderCard, AddFolderCard
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    import os
    
@@ -348,8 +348,8 @@ AddFolderCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.folder_list_dialog import FolderListDialog
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.folder_list_dialog import FolderListDialog
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    import os
    

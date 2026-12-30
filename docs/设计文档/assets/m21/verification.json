@@ -56,17 +56,17 @@
     "fallbackErrorCount": 0
   },
   "hotspot_line_counts": {
-    "qfluentwidgets/components/vispy/drawing/workbench.py": {
+    "fluentkit/components/vispy/drawing/workbench.py": {
       "before": 3419,
       "after": 1398,
       "helpers": 4
     },
-    "qfluentwidgets/components/theme_designer/designer_window.py": {
+    "fluentkit/components/theme_designer/designer_window.py": {
       "before": 3237,
       "after": 1367,
       "helpers": 3
     },
-    "qfluentwidgets/components/vispy/scene_view.py": {
+    "fluentkit/components/vispy/scene_view.py": {
       "before": 2095,
       "after": 1032,
       "helpers": 3

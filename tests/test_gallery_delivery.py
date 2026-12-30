@@ -395,7 +395,7 @@ class TestGalleryDeliveryPackagingAndEntrypoints(unittest.TestCase):
                 "typeId": "input",
                 "displayName": "LineEdit",
                 "targetKey": "line-edit",
-                "code": "from qfluentwidgets import LineEdit\n",
+                "code": "from fluentkit import LineEdit\n",
             },
             {
                 "itemId": "official-supplement/header-card-widget",
@@ -403,7 +403,7 @@ class TestGalleryDeliveryPackagingAndEntrypoints(unittest.TestCase):
                 "typeId": "cards",
                 "displayName": "HeaderCardWidget",
                 "targetKey": "header-card-widget",
-                "code": "from qfluentwidgets import HeaderCardWidget\n",
+                "code": "from fluentkit import HeaderCardWidget\n",
             },
             {
                 "itemId": "number-box",
@@ -411,7 +411,7 @@ class TestGalleryDeliveryPackagingAndEntrypoints(unittest.TestCase):
                 "typeId": "input",
                 "displayName": "NumberBox",
                 "targetKey": "",
-                "code": "from qfluentwidgets import NumberBox\n",
+                "code": "from fluentkit import NumberBox\n",
             },
         ]
 

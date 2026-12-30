@@ -24,7 +24,7 @@ initialize_vispy
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import initialize_vispy
+   from fluentkit.components.vispy.vispy_canvas import initialize_vispy
    
    # 初始化Vispy后端
    initialize_vispy()
@@ -36,8 +36,8 @@ Vispy Canvas基类，管理SceneCanvas、相机、网格、主题等基础功能
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvasBase
-   from qfluentwidgets.components.vispy.vispy_visuals import VisualEntry
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvasBase
+   from fluentkit.components.vispy.vispy_visuals import VisualEntry
    
    # 创建画布基类
    canvas = VispyCanvasBase(camera_mode='panzoom')
@@ -68,7 +68,7 @@ VispyCanvas2D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas2D
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas2D
    
    # 创建2D画布
    canvas_2d = VispyCanvas2D(
@@ -92,7 +92,7 @@ VispyCanvas3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas3D
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas3D
    
    # 创建3D画布
    canvas_3d = VispyCanvas3D(camera_mode='turntable')
@@ -115,9 +115,9 @@ VispyCanvas3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas2D
-   from qfluentwidgets.components.vispy.vispy_visuals import VisualEntry
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas2D
+   from fluentkit.components.vispy.vispy_visuals import VisualEntry
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -194,9 +194,9 @@ VispyCanvas3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas3D
-   from qfluentwidgets.components.vispy.vispy_visuals import VisualEntry
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas3D
+   from fluentkit.components.vispy.vispy_visuals import VisualEntry
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -290,9 +290,9 @@ VispyCanvas3D
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.vispy_canvas import VispyCanvas2D
-   from qfluentwidgets.components.vispy.vispy_visuals import VisualEntry
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.vispy_canvas import VispyCanvas2D
+   from fluentkit.components.vispy.vispy_visuals import VisualEntry
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np

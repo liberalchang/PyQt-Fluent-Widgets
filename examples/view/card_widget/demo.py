@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt, QPoint, QSize, QUrl, QRect, QPropertyAnimation
 from PySide6.QtGui import QIcon, QFont, QColor, QPainter
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QVBoxLayout, QGraphicsOpacityEffect
 
-from qfluentwidgets import (CardWidget, setTheme, Theme, IconWidget, BodyLabel, CaptionLabel, PushButton,
+from fluentkit import (CardWidget, setTheme, Theme, IconWidget, BodyLabel, CaptionLabel, PushButton,
                             TransparentToolButton, FluentIcon, RoundMenu, Action, ElevatedCardWidget,
                             ImageLabel, isDarkTheme, FlowLayout, MSFluentTitleBar, SimpleCardWidget,
                             HeaderCardWidget, InfoBarIcon, HyperlinkLabel, HorizontalFlipView,
@@ -14,7 +14,7 @@ from qfluentwidgets import (CardWidget, setTheme, Theme, IconWidget, BodyLabel, 
                             VerticalSeparator, MSFluentWindow, NavigationItemPosition, GroupHeaderCardWidget,
                             ComboBox, SearchLineEdit)
 
-from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush
+from fluentkit.components.widgets.acrylic_label import AcrylicBrush
 
 
 def isWin11():
@@ -22,9 +22,9 @@ def isWin11():
 
 
 if isWin11():
-    from qframelesswindow_liber import AcrylicWindow as Window
+    from framelesskit import AcrylicWindow as Window
 else:
-    from qframelesswindow_liber import FramelessWindow as Window
+    from framelesskit import FramelessWindow as Window
 
 
 class AppCard(CardWidget):
@@ -118,14 +118,14 @@ class AppInfoCard(SimpleCardWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.iconLabel = ImageLabel(":/qfluentwidgets/images/logo.png", self)
+        self.iconLabel = ImageLabel(":/icon/images/logo.png", self)
         self.iconLabel.setBorderRadius(8, 8, 8, 8)
         self.iconLabel.scaledToWidth(120)
 
-        self.nameLabel = TitleLabel('QFluentWidgets', self)
+        self.nameLabel = TitleLabel('PySide6-Fluent-Kit', self)
         self.installButton = PrimaryPushButton('安装', self)
         self.companyLabel = HyperlinkLabel(
-            QUrl('https://qfluentwidgets.com'), 'Shokokawaii Inc.', self)
+            QUrl('https://liberalchang.github.io/PySide6-Fluent-Kit/'), 'Shokokawaii Inc.', self)
         self.installButton.setFixedWidth(160)
 
         self.scoreWidget = StatisticsWidget('平均', '5.0', self)
@@ -133,7 +133,7 @@ class AppInfoCard(SimpleCardWidget):
         self.commentWidget = StatisticsWidget('评论数', '3K', self)
 
         self.descriptionLabel = BodyLabel(
-            'PyQt-Fluent-Widgets 是一个基于 PyQt/PySide 的 Fluent Design 风格组件库，包含许多美观实用的组件，支持亮暗主题无缝切换和自定义主题色，帮助开发者快速实现美观优雅的现代化界面。', self)
+            'PySide6-Fluent-Kit 是一个基于 PyQt/PySide 的 Fluent Design 风格组件库，包含许多美观实用的组件，支持亮暗主题无缝切换和自定义主题色，帮助开发者快速实现美观优雅的现代化界面。', self)
         self.descriptionLabel.setWordWrap(True)
 
         self.tagButton = PillPushButton('组件库', self)
@@ -227,7 +227,7 @@ class DescriptionCard(HeaderCardWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.descriptionLabel = BodyLabel(
-            'PyQt-Fluent-Widgets 是一个基于 PyQt/PySide 的 Fluent Design 风格组件库，包含许多美观实用的组件，支持亮暗主题无缝切换和自定义主题色，搭配所见即所得的 QtDesigner，帮助开发者快速实现美观优雅的现代化界面。', self)
+            'PySide6-Fluent-Kit 是一个基于 PyQt/PySide 的 Fluent Design 风格组件库，包含许多美观实用的组件，支持亮暗主题无缝切换和自定义主题色，搭配所见即所得的 QtDesigner，帮助开发者快速实现美观优雅的现代化界面。', self)
 
         self.descriptionLabel.setWordWrap(True)
         self.viewLayout.addWidget(self.descriptionLabel)
@@ -388,7 +388,7 @@ class Demo1(MicaWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
         self.setWindowTitle('Fluent Emoji gallery')
 
         self.flowLayout = FlowLayout(self)
@@ -418,11 +418,11 @@ class Demo2(MicaWindow):
         self.vBoxLayout.setContentsMargins(30, 60, 30, 30)
         self.vBoxLayout.setAlignment(Qt.AlignTop)
 
-        suffix = ":/qfluentwidgets/images/controls"
-        self.addCard(f":/qfluentwidgets/images/logo.png",
-                     "PyQt-Fluent-Widgets", 'Shokokawaii Inc.')
+        suffix = ":/icon/images/controls"
+        self.addCard(f":/icon/images/logo.png",
+                     "PySide6-Fluent-Kit", 'Shokokawaii Inc.')
         self.addCard(f"{suffix}/TitleBar.png",
-                     "PyQt-Frameless-Window", 'Shokokawaii Inc.')
+                     "PySide6-Frameless-Kit", 'Shokokawaii Inc.')
         self.addCard(f"{suffix}/RatingControl.png",
                      "反馈中心", 'Microsoft Corporation')
         self.addCard(f"{suffix}/Checkbox.png",
@@ -495,8 +495,8 @@ class Demo3(MSFluentWindow):
             "settingInterface", FluentIcon.SETTING, "设置", position=NavigationItemPosition.BOTTOM, selectable=False)
 
         self.resize(880, 760)
-        self.setWindowTitle('PyQt-Fluent-Widgets')
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowTitle('PySide6-Fluent-Kit')
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
 
         self.titleBar.raise_()
 

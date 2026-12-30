@@ -8,7 +8,7 @@ M15.3 & M15.4 C/E 端到端示例：
 运行方式（无头离屏亦可验证）：
     $env:QT_QPA_PLATFORM='offscreen'
     $env:PYTHONPATH=(Get-Location).Path
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/vispy/m15_project_demo.py
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B examples/vispy/m15_project_demo.py
 """
 
 import json
@@ -28,10 +28,10 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from qfluentwidgets.components.vispy.io_ext import export_layer, optional_dependency_status
-from qfluentwidgets.components.vispy.measure_tool import MeasureTool
-from qfluentwidgets.components.vispy.scene_assets import ColorMode, LayerTransform
-from qfluentwidgets.components.vispy.scene_project import (
+from fluentkit.components.vispy.io_ext import export_layer, optional_dependency_status
+from fluentkit.components.vispy.measure_tool import MeasureTool
+from fluentkit.components.vispy.scene_assets import ColorMode, LayerTransform
+from fluentkit.components.vispy.scene_project import (
     AnnotationAnchor,
     AnnotationRecord,
     SceneProject,
@@ -39,7 +39,7 @@ from qfluentwidgets.components.vispy.scene_project import (
     relink_resource,
     save_scene_project,
 )
-from qfluentwidgets.components.vispy.scene_view import VispySceneView
+from fluentkit.components.vispy.scene_view import VispySceneView
 
 
 def _make_sample_files(asset_dir: Path):

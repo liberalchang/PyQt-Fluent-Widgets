@@ -3,7 +3,7 @@
 M15 真实表面拾取与测量交互独立示例
 
 可从仓库根目录直接启动：
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe examples/vispy/m15_surface_pick_demo.py
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe examples/vispy/m15_surface_pick_demo.py
 
 无 GPU 离屏冒烟：
     QT_QPA_PLATFORM=offscreen PYTHONPATH=. python examples/vispy/m15_surface_pick_demo.py --smoke
@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     AssetFormat,
     AxisIndicator,
     BodyLabel,
@@ -69,14 +69,14 @@ from qfluentwidgets import (
     setDensity,
     setTheme,
 )
-from qfluentwidgets.components.vispy.scene_interaction import (
+from fluentkit.components.vispy.scene_interaction import (
     AnnotationManager,
     ClipPlaneController,
     MultiViewportSync,
     TransformGizmoController,
     ViewportInteractionController,
 )
-from qfluentwidgets.components.vispy.surface_picker import (
+from fluentkit.components.vispy.surface_picker import (
     PickMode,
     PickOptions,
     SurfacePicker,

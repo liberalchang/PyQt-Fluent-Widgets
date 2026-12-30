@@ -15,7 +15,7 @@ def enhance_api_docs():
     # 增强主要模块的API文档
     enhancements = {
         'components.rst': {
-            'description': '''Components 模块是 PySide6-Fluent-Widgets 的核心，包含所有的 UI 组件。
+            'description': '''Components 模块是 PySide6-Fluent-Kit 的核心，包含所有的 UI 组件。
 这些组件按照功能进行了分类，包括基础控件、导航组件、对话框、设置组件等。
 
 主要特点：
@@ -27,7 +27,7 @@ def enhance_api_docs():
 使用方法：
 .. code-block:: python
 
-   from qfluentwidgets import PushButton, ComboBox, InfoBar
+   from fluentkit import PushButton, ComboBox, InfoBar
    
    # 创建基础组件
    button = PushButton('点击我')
@@ -136,7 +136,7 @@ def enhance_api_docs():
         },
         
         'common.rst': {
-            'description': '''Common 模块是 PySide6-Fluent-Widgets 的基础设施，提供整个组件库的基础功能。
+            'description': '''Common 模块是 PySide6-Fluent-Kit 的基础设施，提供整个组件库的基础功能。
 
 主要功能：
 - 动画引擎和过渡效果

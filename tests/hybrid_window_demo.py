@@ -4,14 +4,14 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout
 from PySide6.QtQuick import QQuickWindow, QSGRendererInterface
 
-# Ensure qfluentwidgets is in path
+# Ensure fluentkit is in path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets import CaptionLabel, PrimaryPushButton, ListWidget, ComboBox
-from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen
-from qfluentwidgets.common.config import Theme, WindowEffect, qconfig
-from qfluentwidgets.common.style_sheet import setTheme
+from fluentkit import FluentIcon as FIF
+from fluentkit import CaptionLabel, PrimaryPushButton, ListWidget, ComboBox
+from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen
+from fluentkit.common.config import Theme, WindowEffect, qconfig
+from fluentkit.common.style_sheet import setTheme
 
 class HomeInterface(QWidget):
     def __init__(self, parent=None):

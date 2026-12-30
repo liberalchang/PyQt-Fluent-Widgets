@@ -4,8 +4,8 @@ from PySide6.QtCore import QEvent, QPoint, Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
 
-from qfluentwidgets import setTheme, Theme, PushButton, ToolTipPosition
-from qfluentwidgets.components.material import AcrylicToolTipFilter
+from fluentkit import setTheme, Theme, PushButton, ToolTipPosition
+from fluentkit.components.material import AcrylicToolTipFilter
 
 class Demo(QWidget):
 

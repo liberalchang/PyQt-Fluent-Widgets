@@ -23,7 +23,7 @@ Win10风格消息对话框，提供简洁的消息显示功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_dialog import MessageDialog
+   from fluentkit.components.dialog_box.message_dialog import MessageDialog
    from PySide6.QtWidgets import QApplication
    
    # 创建消息对话框
@@ -52,8 +52,8 @@ Win10风格消息对话框，提供简洁的消息显示功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_dialog import MessageDialog
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.dialog_box.message_dialog import MessageDialog
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicMessageDialogWidget(CardWidget):
@@ -129,8 +129,8 @@ Win10风格消息对话框，提供简洁的消息显示功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_dialog import MessageDialog
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.dialog_box.message_dialog import MessageDialog
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class LongTextMessageDialogWidget(CardWidget):
@@ -224,8 +224,8 @@ Win10风格消息对话框，提供简洁的消息显示功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_dialog import MessageDialog
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.message_dialog import MessageDialog
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -335,8 +335,8 @@ Win10风格消息对话框，提供简洁的消息显示功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_dialog import MessageDialog
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.message_dialog import MessageDialog
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    

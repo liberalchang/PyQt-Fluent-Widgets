@@ -42,7 +42,7 @@ ResponsiveToolPanelView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.tool_panel_views import VerticalToolPanelView
+   from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView
    
    # 创建垂直工具面板视图
    panel_view = VerticalToolPanelView()

@@ -1,7 +1,7 @@
 # coding:utf-8
 """Gallery right-side collapsible Property Editor panel (M17.2).
 
-Uses ``PropertyGrid`` and ``FluentForm`` from ``qfluentwidgets`` to edit only
+Uses ``PropertyGrid`` and ``FluentForm`` from ``fluentkit`` to edit only
 explicitly declared widget properties, validate before applying, roll back with
 inline field error messages on failure, safely rebuild constructor-only options
 while preserving state/focus, copy snippets or full runnable programs, and
@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     DataColumn,
@@ -74,7 +74,7 @@ def export_active_theme_payload(widget: Optional[QWidget] = None) -> Dict[str, A
         except Exception:
             continue
     return {
-        "format": "qfluentwidgets.designTokens.v1",
+        "format": "fluentkit.designTokens.v1",
         "theme": cur_theme.value,
         "themeColor": qconfig.themeColor.value.name().lower(),
         "density": density().value,

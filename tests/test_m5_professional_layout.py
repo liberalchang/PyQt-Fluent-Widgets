@@ -21,8 +21,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-import qfluentwidgets as qfw
-from qfluentwidgets import (
+import fluentkit as qfw
+from fluentkit import (
     AdaptiveGridLayout,
     AdaptiveLayout,
     AdaptiveLayoutMode,
@@ -105,7 +105,7 @@ class TestM5ExportsAndBreakpoints(unittest.TestCase):
 
         code = (
             "import sys; sys.modules['numpy'] = None; "
-            "from qfluentwidgets import ("
+            "from fluentkit import ("
             "AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, "
             "ListDetailsView, FluentDockWidget, FluentDockHost"
             "); print('OK')"
@@ -880,7 +880,7 @@ class TestListDetailsView(unittest.TestCase):
         self.assertEqual(view.items()[0].id, "ok")
 
         # Replacing built-in list disconnects old signals so stale widget cannot change selection
-        from qfluentwidgets import ListWidget as _LW
+        from fluentkit import ListWidget as _LW
         view.setItems(["a", "b"])
         view.selectItem("b")
         _pump()

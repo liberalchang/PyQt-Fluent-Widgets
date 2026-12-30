@@ -42,7 +42,7 @@ def _bootstrap_paths() -> Path:
 
 
 def _nuitka_keep_imports() -> None:
-    """Import stdlib/runtime modules required by uncompiled qfluentwidgets/examples trees.
+    """Import stdlib/runtime modules required by uncompiled fluentkit/examples trees.
 
     Must actually execute (never ``if False:``) so Nuitka keeps them in the bundle.
     """
@@ -328,12 +328,12 @@ def _run_smoke_report(
     win.close()
     _pump(200)
 
-    import qfluentwidgets
+    import fluentkit
     report = {
         "frozen": bool(getattr(sys, "frozen", False) or "__compiled__" in globals()),
         "exe": sys.executable,
         "cwd": os.getcwd(),
-        "qfluentwidgets_file": str(getattr(qfluentwidgets, "__file__", "")),
+        "fluentkit_file": str(getattr(fluentkit, "__file__", "")),
         "mode": "items_only" if items_only else "full",
         "total_entries": len(ALL_ENTRIES),
         "switched_ok": switched,
@@ -378,8 +378,8 @@ def main() -> int:
     from examples.liber_gallery.gallery_window import LiberGalleryWindow
 
     app = QApplication.instance() or QApplication(sys.argv)
-    app.setApplicationName("PySide6-Fluent-Widgets-Liber Gallery")
-    app.setOrganizationName("PySide6-Fluent-Widgets-Liber")
+    app.setApplicationName("PySide6-Fluent-Kit Gallery")
+    app.setOrganizationName("PySide6-Fluent-Kit")
 
     ensure_official_translators(app)
     icon = official_logo_icon()

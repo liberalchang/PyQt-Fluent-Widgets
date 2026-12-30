@@ -4,7 +4,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication, QWidget, QSlider
 
-from qfluentwidgets import HollowHandleStyle, Slider, setTheme, Theme
+from fluentkit import HollowHandleStyle, Slider, setTheme, Theme
 
 
 class Demo1(QWidget):

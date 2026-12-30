@@ -1012,73 +1012,73 @@
   <customwidget>
    <class>CheckBox</class>
    <extends>QCheckBox</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>PushButton</class>
    <extends>QPushButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>PrimaryPushButton</class>
    <extends>PushButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>ToolButton</class>
    <extends>QToolButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>TransparentToolButton</class>
    <extends>ToolButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>IconWidget</class>
    <extends>QWidget</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>CardWidget</class>
    <extends>QFrame</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>TimePicker</class>
    <extends>QPushButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>BodyLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>StrongBodyLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>SubtitleLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>LargeTitleLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>ProgressBar</class>
    <extends>QProgressBar</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>ProgressRing</class>
    <extends>ProgressBar</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
  </customwidgets>
  <resources>

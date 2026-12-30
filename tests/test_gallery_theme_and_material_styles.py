@@ -14,7 +14,7 @@ from PySide6.QtCore import QPoint, Qt, Signal, QObject
 from PySide6.QtGui import QColor, QImage
 from PySide6.QtWidgets import QApplication, QScrollBar, QTableWidget, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     CardWidget,
     CheckBox,
     ComboBox,
@@ -38,8 +38,8 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.design_tokens import MaterialMode
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.design_tokens import MaterialMode
+from fluentkit.common.material_surface import (
     SurfaceRole,
     SurfaceState,
     clear_surface_cache,
@@ -47,24 +47,24 @@ from qfluentwidgets.common.material_surface import (
     surface_color,
     surface_spec,
 )
-from qfluentwidgets.common.theme_qss_adapter import (
+from fluentkit.common.theme_qss_adapter import (
     build_control_material_qss,
     build_data_grid_qss,
     build_scrollbar_qss,
 )
-from qfluentwidgets.components.dialog_box.mask_dialog_base import MaskDialogBase
-from qfluentwidgets.components.material.acrylic_flyout import AcrylicFlyoutView
-from qfluentwidgets.components.material.acrylic_menu import AcrylicMenuActionListWidget
-from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTipContainer
-from qfluentwidgets.components.theme_designer.designer_window import ThemeDesignerDialog
-from qfluentwidgets.components.widgets.ai_cards import ApprovalCard, ToolCallCard
-from qfluentwidgets.components.widgets.chat import CodeBlockWidget
-from qfluentwidgets.components.widgets.diff_view import DiffView
-from qfluentwidgets.components.widgets.flyout import FlyoutView
-from qfluentwidgets.components.widgets.menu import RoundMenu
-from qfluentwidgets.components.widgets.property_grid import PropertyGrid, PropertySpec, PropertyType
-from qfluentwidgets.components.widgets.tool_tip import ToolTip
-from qfluentwidgets.window.drawer_window import DrawerWindow
+from fluentkit.components.dialog_box.mask_dialog_base import MaskDialogBase
+from fluentkit.components.material.acrylic_flyout import AcrylicFlyoutView
+from fluentkit.components.material.acrylic_menu import AcrylicMenuActionListWidget
+from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTipContainer
+from fluentkit.components.theme_designer.designer_window import ThemeDesignerDialog
+from fluentkit.components.widgets.ai_cards import ApprovalCard, ToolCallCard
+from fluentkit.components.widgets.chat import CodeBlockWidget
+from fluentkit.components.widgets.diff_view import DiffView
+from fluentkit.components.widgets.flyout import FlyoutView
+from fluentkit.components.widgets.menu import RoundMenu
+from fluentkit.components.widgets.property_grid import PropertyGrid, PropertySpec, PropertyType
+from fluentkit.components.widgets.tool_tip import ToolTip
+from fluentkit.window.drawer_window import DrawerWindow
 from examples.liber_gallery.gallery_window import LiberGalleryWindow
 from examples.liber_gallery.pages.window_material_page import (
     StandaloneFluentMaterialWindow,
@@ -513,7 +513,7 @@ class TestGalleryThemeAndMaterialStyles(unittest.TestCase):
 
         # SplashScreen repaints when theme toggles while visible
         setTheme(Theme.LIGHT)
-        splash = SplashScreen(":/qfluentwidgets/images/logo.png")
+        splash = SplashScreen(":/icon/images/logo.png")
         splash.resize(400, 300)
         splash.show()
         self.app.processEvents()

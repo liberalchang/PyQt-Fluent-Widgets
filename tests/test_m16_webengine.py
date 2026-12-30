@@ -12,7 +12,7 @@ real-WebEngine tests are cleanly skipped with an explicit reason.
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m16_webengine.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m16_webengine.py -v
 """
 from __future__ import annotations
 
@@ -54,13 +54,13 @@ from PySide6.QtWidgets import QApplication
 QApplication.setAttribute(Qt.AA_ShareOpenGLContexts, True)
 app = QApplication(sys.argv[:1])
 
-from qfluentwidgets import Theme, setTheme, setThemeColor
-from qfluentwidgets.components.chat_web.streaming_chat_view import (
+from fluentkit import Theme, setTheme, setThemeColor
+from fluentkit.components.chat_web.streaming_chat_view import (
     IMPORT_ERROR,
     WEBENGINE_AVAILABLE,
     StreamingChatView,
 )
-from qfluentwidgets.components.conversations import (
+from fluentkit.components.conversations import (
     ConversationCoordinator,
     MockEventReplayer,
     NativeConversationAdapter,
@@ -277,7 +277,7 @@ sys.modules["PySide6.QtWebChannel"] = None
 from PySide6.QtWidgets import QApplication, QLabel
 app = QApplication(sys.argv[:1])
 
-from qfluentwidgets.components.chat_web.streaming_chat_view import (
+from fluentkit.components.chat_web.streaming_chat_view import (
     IMPORT_ERROR,
     WEBENGINE_AVAILABLE,
     StreamingChatView,
@@ -312,7 +312,7 @@ from PySide6.QtWidgets import QApplication
 QApplication.setAttribute(Qt.AA_ShareOpenGLContexts, True)
 app = QApplication(sys.argv[:1])
 
-from qfluentwidgets.components.conversations import (
+from fluentkit.components.conversations import (
     ConversationCoordinator,
     WebConversationAdapter,
 )

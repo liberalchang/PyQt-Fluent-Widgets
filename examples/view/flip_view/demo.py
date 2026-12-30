@@ -6,7 +6,7 @@ from PySide6.QtCore import QModelIndex, Qt, QRect, QSize
 from PySide6.QtGui import QIcon, QPainter, QFont, QColor
 from PySide6.QtWidgets import QApplication, QStyleOptionViewItem, QWidget, QHBoxLayout, QVBoxLayout
 
-from qfluentwidgets import (FlipImageDelegate, setTheme, Theme, HorizontalPipsPager, HorizontalFlipView,
+from fluentkit import (FlipImageDelegate, setTheme, Theme, HorizontalPipsPager, HorizontalFlipView,
                             VerticalFlipView, getFont)
 
 

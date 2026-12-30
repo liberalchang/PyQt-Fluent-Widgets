@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QApplication, QPushButton, QToolTip, QVBoxLayout, 
 
 from examples.liber_gallery.gallery_window import LiberGalleryWindow
 from examples.liber_gallery.pages.window_material_page import WindowMaterialPage
-from qfluentwidgets import (
+from fluentkit import (
     DensityMode,
     ScrollArea,
     SingleDirectionScrollArea,
@@ -27,8 +27,8 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.design_tokens import MaterialMode
-from qfluentwidgets.common.material_surface import clear_surface_cache
+from fluentkit.common.design_tokens import MaterialMode
+from fluentkit.common.material_surface import clear_surface_cache
 
 
 class _FakeMaterialController(QObject):

@@ -23,9 +23,9 @@ OptionsSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import OptionsSettingCard
-   from qfluentwidgets.common.config import OptionsConfigItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import OptionsSettingCard
+   from fluentkit.common.config import OptionsConfigItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建选项配置项
    options_config = OptionsConfigItem(
@@ -59,12 +59,12 @@ OptionsSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import OptionsSettingCard
-   from qfluentwidgets.common.config import OptionsConfigItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import OptionsSettingCard
+   from fluentkit.common.config import OptionsConfigItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicOptionsWidget(CardWidget):
        def __init__(self):
@@ -116,12 +116,12 @@ OptionsSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import OptionsSettingCard
-   from qfluentwidgets.common.config import OptionsConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import OptionsSettingCard
+   from fluentkit.common.config import OptionsConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AdvancedOptionsWidget(CardWidget):
        def __init__(self):
@@ -250,12 +250,12 @@ OptionsSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import OptionsSettingCard
-   from qfluentwidgets.common.config import OptionsConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import OptionsSettingCard
+   from fluentkit.common.config import OptionsConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicOptionsWidget(CardWidget):
        def __init__(self):

@@ -23,8 +23,8 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.flow_layout import FlowLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.flow_layout import FlowLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QWidget
    from PySide6.QtCore import QEasingCurve
    
@@ -62,8 +62,8 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.flow_layout import FlowLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.flow_layout import FlowLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    
    class BasicFlowLayoutWidget(CardWidget):
@@ -114,8 +114,8 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.flow_layout import FlowLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.flow_layout import FlowLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    from PySide6.QtCore import QEasingCurve
    
@@ -230,8 +230,8 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.flow_layout import FlowLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.flow_layout import FlowLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget, QFrame
    from PySide6.QtCore import QEasingCurve, QTimer
    from PySide6.QtGui import QColor
@@ -358,8 +358,8 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.flow_layout import FlowLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.flow_layout import FlowLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QWidget
    from PySide6.QtCore import QTimer, QEasingCurve
    

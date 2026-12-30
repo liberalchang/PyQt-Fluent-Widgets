@@ -24,7 +24,7 @@
 ### 1.3 目录结构
 
 ```
-qfluentwidgets/
+fluentkit/
 ├── components/
 │   └── charts/
 │       ├── __init__.py
@@ -45,14 +45,14 @@ qfluentwidgets/
 确保安装了包含 WebEngine 的 PySide6 组件（通常在 `full` 模式下安装）：
 
 ```bash
-pip install PySide6-Fluent-Widgets[full]
+pip install PySide6-Fluent-Kit[full]
 ```
 
 ### 2.2 基础使用
 
 ```python
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets.components.charts import EChartsWidget
+from fluentkit.components.charts import EChartsWidget
 
 app = QApplication([])
 
@@ -87,7 +87,7 @@ app.exec()
 
 ### EChartsWidget
 
-`qfluentwidgets.components.charts.EChartsWidget`
+`fluentkit.components.charts.EChartsWidget`
 
 继承自 `PySide6.QtWebEngineWidgets.QWebEngineView`。
 

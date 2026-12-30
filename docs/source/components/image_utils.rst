@@ -23,7 +23,7 @@ gaussianBlur()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import gaussianBlur
+   from fluentkit.common.image_utils import gaussianBlur
    from PySide6.QtGui import QPixmap
    
    # 基本模糊
@@ -54,7 +54,7 @@ fromqpixmap()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import fromqpixmap
+   from fluentkit.common.image_utils import fromqpixmap
    from PySide6.QtGui import QPixmap, QImage
    from PIL import Image
    
@@ -77,7 +77,7 @@ DominantColor
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import DominantColor
+   from fluentkit.common.image_utils import DominantColor
    
    # 提取主色
    dominant_color = DominantColor.getDominantColor("image.jpg")
@@ -102,7 +102,7 @@ rgb2hsv()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import DominantColor
+   from fluentkit.common.image_utils import DominantColor
    
    # RGB转HSV
    r, g, b = 255, 0, 0  # 红色
@@ -116,7 +116,7 @@ hsv2rgb()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import DominantColor
+   from fluentkit.common.image_utils import DominantColor
    
    # HSV转RGB
    h, s, v = 120, 1, 1  # 绿色
@@ -130,7 +130,7 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import DominantColor
+   from fluentkit.common.image_utils import DominantColor
    
    # 计算色彩丰富度
    richness = DominantColor.colorfulness(255, 0, 0)    # 红色
@@ -146,8 +146,8 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import gaussianBlur
-   from qfluentwidgets import BackgroundMaskWidget, FluentIcon
+   from fluentkit.common.image_utils import gaussianBlur
+   from fluentkit import BackgroundMaskWidget, FluentIcon
    from PySide6.QtGui import QPixmap
    
    class BlurredBackgroundWidget(BackgroundMaskWidget):
@@ -176,8 +176,8 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import DominantColor
-   from qfluentwidgets.common.color import FluentThemeColor
+   from fluentkit.common.image_utils import DominantColor
+   from fluentkit.common.color import FluentThemeColor
    from PySide6.QtGui import QColor
    
    class ThemeColorExtractor:
@@ -218,7 +218,7 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import gaussianBlur, fromqpixmap, DominantColor
+   from fluentkit.common.image_utils import gaussianBlur, fromqpixmap, DominantColor
    from PySide6.QtGui import QPixmap, QImage
    from PIL import Image, ImageEnhance
    
@@ -274,7 +274,7 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import DominantColor
+   from fluentkit.common.image_utils import DominantColor
    import matplotlib.pyplot as plt
    
    class ColorAnalyzer:
@@ -344,7 +344,7 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import gaussianBlur, DominantColor
+   from fluentkit.common.image_utils import gaussianBlur, DominantColor
    import os
    from concurrent.futures import ThreadPoolExecutor
    
@@ -410,7 +410,7 @@ colorfulness()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.image_utils import gaussianBlur, DominantColor
+   from fluentkit.common.image_utils import gaussianBlur, DominantColor
    from PySide6.QtCore import QTimer, QThread, Signal
    from PySide6.QtGui import QPixmap
    

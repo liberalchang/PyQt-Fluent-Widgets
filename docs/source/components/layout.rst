@@ -1,7 +1,7 @@
 布局组件 (Layout)
 =================
 
-本节介绍 PySide6-Fluent-Widgets 中的布局相关组件。
+本节介绍 PySide6-Fluent-Kit 中的布局相关组件。
 
 FlowLayout
 ----------
@@ -10,7 +10,7 @@ FlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets import FlowLayout
+   from fluentkit import FlowLayout
    from PySide6.QtWidgets import QPushButton, QLabel
 
    # 创建流式布局
@@ -30,7 +30,7 @@ VFlowLayout
 
 .. code-block:: python
 
-   from qfluentwidgets import VFlowLayout
+   from fluentkit import VFlowLayout
 
    # 创建垂直流式布局
    vflow_layout = VFlowLayout()
@@ -50,7 +50,7 @@ ExpandLayout
 
 .. code-block:: python
 
-   from qfluentwidgets import ExpandLayout
+   from fluentkit import ExpandLayout
 
    # 创建可展开布局
    expand_layout = ExpandLayout()
@@ -81,7 +81,7 @@ ExpandLayout
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, QGroupBox, QScrollArea)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class LayoutDemoWindow(QMainWindow):
        def __init__(self):

@@ -24,7 +24,7 @@ checkAcrylicAvailability
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import checkAcrylicAvailability
+   from fluentkit.components.widgets.acrylic_label import checkAcrylicAvailability
    
    # 检查亚克力效果是否可用
    is_available = checkAcrylicAvailability()
@@ -41,7 +41,7 @@ BlurCoverThread
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import BlurCoverThread
+   from fluentkit.components.widgets.acrylic_label import BlurCoverThread
    from PySide6.QtCore import QObject
    
    class BlurProcessor(QObject):
@@ -76,7 +76,7 @@ AcrylicTextureLabel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import AcrylicTextureLabel
+   from fluentkit.components.widgets.acrylic_label import AcrylicTextureLabel
    from PySide6.QtGui import QColor
    
    # 创建亚克力纹理标签
@@ -100,7 +100,7 @@ AcrylicLabel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import AcrylicLabel
+   from fluentkit.components.widgets.acrylic_label import AcrylicLabel
    from PySide6.QtGui import QColor
    
    # 创建亚克力标签
@@ -129,7 +129,7 @@ AcrylicBrush
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush
+   from fluentkit.components.widgets.acrylic_label import AcrylicBrush
    from PySide6.QtGui import QColor, QPainterPath
    from PySide6.QtWidgets import QWidget
    
@@ -176,8 +176,8 @@ AcrylicBrush
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import AcrylicLabel
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.widgets.acrylic_label import AcrylicLabel
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
@@ -280,8 +280,8 @@ AcrylicBrush
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import AcrylicBrush, checkAcrylicAvailability
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.widgets.acrylic_label import AcrylicBrush, checkAcrylicAvailability
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor, QPainter, QPainterPath
@@ -434,8 +434,8 @@ AcrylicBrush
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.acrylic_label import AcrylicTextureLabel
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.widgets.acrylic_label import AcrylicTextureLabel
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor

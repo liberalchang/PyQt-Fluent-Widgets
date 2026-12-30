@@ -37,7 +37,7 @@ TabItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.tab_view import TabWidget
+   from fluentkit.components.widgets.tab_view import TabWidget
    
    # 创建标签控件
    tab_widget = TabWidget()

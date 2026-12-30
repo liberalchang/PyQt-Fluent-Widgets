@@ -14,7 +14,7 @@ from PySide6.QtGui import QDropEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QWidget
 
-import qfluentwidgets as q
+import fluentkit as q
 from examples.liber_gallery.extended_items import extensions
 from examples.liber_gallery.extended_targets import create_extension
 

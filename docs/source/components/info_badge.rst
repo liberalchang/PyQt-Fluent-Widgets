@@ -22,7 +22,7 @@ InfoBadge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.info_badge import InfoBadge, InfoLevel
+   from fluentkit.components.widgets.info_badge import InfoBadge, InfoLevel
    
    # 创建信息徽章
    badge = InfoBadge("5", InfoLevel.ERROR, parent=parent)
@@ -57,7 +57,7 @@ InfoBadgeManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.info_badge import InfoBadge, InfoLevel
+   from fluentkit.components.widgets.info_badge import InfoBadge, InfoLevel
    
    # 创建不同级别的徽章
    info_badge = InfoBadge("新", InfoLevel.INFOAMTION, parent)

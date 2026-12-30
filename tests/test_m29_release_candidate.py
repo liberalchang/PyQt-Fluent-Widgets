@@ -68,11 +68,11 @@ def _create_synthetic_wheel(
 ) -> Path:
     metadata = eol.join([
         "Metadata-Version: 2.1",
-        "Name: PySide6-Fluent-Widgets-Liber",
+        "Name: PySide6-Fluent-Kit",
         f"Version: {version}",
         "Requires-Python: >=3.9",
         "Requires-Dist: PySide6>=6.5.0",
-        "Requires-Dist: PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
+        "Requires-Dist: PySide6-Frameless-Kit==1.0.0",
         "Requires-Dist: darkdetect",
         "",
         "Body line that must not be parsed as headers.",
@@ -81,14 +81,14 @@ def _create_synthetic_wheel(
     ]) + eol
 
     with zipfile.ZipFile(dest, "w") as zf:
-        zf.writestr(f"pyside6_fluent_widgets_liber-{version}.dist-info/METADATA", metadata)
-        zf.writestr("qfluentwidgets/__init__.py", "")
-        zf.writestr("qfluentwidgets/_version.py", f'__version__ = "{version}"{eol}')
+        zf.writestr(f"pyside6_fluent_kit-{version}.dist-info/METADATA", metadata)
+        zf.writestr("fluentkit/__init__.py", "")
+        zf.writestr("fluentkit/_version.py", f'__version__ = "{version}"{eol}')
         if include_py_typed:
-            zf.writestr("qfluentwidgets/py.typed", "")
+            zf.writestr("fluentkit/py.typed", "")
         if include_qrc:
-            zf.writestr("qfluentwidgets/_rc/resource.py", "")
-            zf.writestr("qfluentwidgets/hybrid/resource_qml.py", "")
+            zf.writestr("fluentkit/_rc/resource.py", "")
+            zf.writestr("fluentkit/hybrid/resource_qml.py", "")
         if include_m27:
             for subpkg in rc_tool.M27_SUBPACKAGES:
                 zf.writestr(f"{subpkg}/__init__.py", "")
@@ -107,12 +107,12 @@ class TestM29VersionConsistency(unittest.TestCase):
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         manifest_ver = manifest["packageVersion"]
 
-        self.assertEqual(version_py, "1.11.3.post6")
+        self.assertEqual(version_py, "2.0.0")
         self.assertEqual(setup_ver, version_py)
         self.assertEqual(manifest_ver, version_py)
         self.assertGreater(
             _parse_post_version(version_py),
-            _parse_post_version("1.11.3.post5"),
+            _parse_post_version("1.11.3.post6"),
         )
         # Ensure manifest counts/schema were not disturbed.
         self.assertEqual(manifest["schemaVersion"], 1)
@@ -127,7 +127,7 @@ class TestM29WheelAndDigest(unittest.TestCase):
     def test_compute_sha256_is_deterministic(self):
         with tempfile.TemporaryDirectory(prefix="qfw_m29_sha_") as tmp:
             sample = Path(tmp) / "artifact.bin"
-            payload = b"qfluentwidgets-m29-deterministic-payload"
+            payload = b"fluentkit-m29-deterministic-payload"
             sample.write_bytes(payload)
             expected = hashlib.sha256(payload).hexdigest()
             self.assertEqual(rc_tool.compute_sha256(sample), expected)
@@ -150,7 +150,7 @@ class TestM29WheelAndDigest(unittest.TestCase):
                 info["requiresDist"],
                 [
                     "PySide6>=6.5.0",
-                    "PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
+                    "PySide6-Frameless-Kit==1.0.0",
                     "darkdetect",
                 ],
             )
@@ -242,13 +242,13 @@ class TestM29MatrixHonestyAndSanitization(unittest.TestCase):
             "linuxPath": "/home/bob/work/report.json",
             "embedded": r"failed reading C:\Users\alice\secret.txt and /home/bob/data.log",
             "homePath": str(Path.home() / "private" / "file.txt"),
-            "url": "https://example.com/PyQt-Fluent-Widgets",
+            "url": "https://example.com/PySide6-Fluent-Kit",
         }
         sanitized = rc_tool.sanitize_value(sample, repo_root=REPO_ROOT)
         serialized = json.dumps(sanitized, ensure_ascii=False)
 
         self.assertEqual(sanitized["repoFile"], "build/m29_rc/pkg.whl")
-        self.assertEqual(sanitized["url"], "https://example.com/PyQt-Fluent-Widgets")
+        self.assertEqual(sanitized["url"], "https://example.com/PySide6-Fluent-Kit")
         self.assertNotRegex(serialized, r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/]")
         self.assertNotIn("/Users/", serialized)
         self.assertNotIn("/home/", serialized)
@@ -282,9 +282,9 @@ def _init_release_temp_repo(
     _git(root, "init")
     _git(root, "config", "user.email", "test@example.com")
     _git(root, "config", "user.name", "Test User")
-    (root / "qfluentwidgets").mkdir(parents=True, exist_ok=True)
-    (root / "qfluentwidgets" / "__init__.py").write_text("", encoding="utf-8")
-    _write_text_lf(root / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post6"\n')
+    (root / "fluentkit").mkdir(parents=True, exist_ok=True)
+    (root / "fluentkit" / "__init__.py").write_text("", encoding="utf-8")
+    _write_text_lf(root / "fluentkit" / "_version.py", '__version__ = "1.11.3.post6"\n')
     (root / "docs").mkdir(exist_ok=True)
     _write_text_lf(root / "docs" / "target.md", "# Target\n")
     _write_text_lf(root / "README.md", readme_text)
@@ -412,7 +412,7 @@ class TestM29ReleaseGateCommitPinning(unittest.TestCase):
             )
 
             # Only the working tree is bumped to post7; commit stays post6.
-            _write_text_lf(repo / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post7"\n')
+            _write_text_lf(repo / "fluentkit" / "_version.py", '__version__ = "1.11.3.post7"\n')
 
             # Legacy entry point still reads the local working tree.
             self.assertEqual(rc_tool.read_static_version(repo), "1.11.3.post7")
@@ -445,28 +445,28 @@ class TestM29ReleaseGateCommitPinning(unittest.TestCase):
             )
 
             # Commit without _version.py, but keep a valid local post7 copy on disk.
-            _git(repo, "rm", "qfluentwidgets/_version.py")
+            _git(repo, "rm", "fluentkit/_version.py")
             _git(repo, "commit", "-m", "remove version file")
             missing_sha = _git(repo, "rev-parse", "HEAD")
-            _write_text_lf(repo / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post7"\n')
+            _write_text_lf(repo / "fluentkit" / "_version.py", '__version__ = "1.11.3.post7"\n')
 
             with self.assertRaises(RuntimeError) as missing_ctx:
                 rc_tool.read_static_version(repo, git_ref=missing_sha)
-            self.assertIn("qfluentwidgets/_version.py", str(missing_ctx.exception))
+            self.assertIn("fluentkit/_version.py", str(missing_ctx.exception))
             self.assertIn("git ref", str(missing_ctx.exception))
             with self.assertRaises(RuntimeError):
                 _manifest_for(repo, out_dir, wheel=wheel, git_ref=missing_sha)
 
             # Commit with malformed version syntax; local working tree stays valid.
-            _write_text_lf(repo / "qfluentwidgets" / "_version.py", "__version__ = (\n")
-            _git(repo, "add", "qfluentwidgets/_version.py")
+            _write_text_lf(repo / "fluentkit" / "_version.py", "__version__ = (\n")
+            _git(repo, "add", "fluentkit/_version.py")
             _git(repo, "commit", "-m", "break version syntax")
             malformed_sha = _git(repo, "rev-parse", "HEAD")
-            _write_text_lf(repo / "qfluentwidgets" / "_version.py", '__version__ = "1.11.3.post7"\n')
+            _write_text_lf(repo / "fluentkit" / "_version.py", '__version__ = "1.11.3.post7"\n')
 
             with self.assertRaises(RuntimeError) as malformed_ctx:
                 rc_tool.read_static_version(repo, git_ref=malformed_sha)
-            self.assertIn("qfluentwidgets/_version.py", str(malformed_ctx.exception))
+            self.assertIn("fluentkit/_version.py", str(malformed_ctx.exception))
             with self.assertRaises(RuntimeError):
                 _manifest_for(repo, out_dir, wheel=wheel, git_ref=malformed_sha)
 

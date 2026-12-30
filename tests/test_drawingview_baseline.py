@@ -56,10 +56,10 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
         cls.app = ensure_qapp()
 
     def _make_gl_free_stack(self):
-        from qfluentwidgets.components.vispy.drawing.layer_manager import LayerManager, Primitive
-        from qfluentwidgets.components.vispy.drawing.selection_manager import SelectionManager
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionManager
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, LineData, StyleData, MarkersData
+        from fluentkit.components.vispy.drawing.layer_manager import LayerManager, Primitive
+        from fluentkit.components.vispy.drawing.selection_manager import SelectionManager
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionManager
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, LineData, StyleData, MarkersData
 
         lm = LayerManager()
         cs = _MockCoordinateSystem(scale_factor=0.05)
@@ -76,8 +76,8 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d01_mode_semantics_and_toolbar_default_select(self):
         """D01: explicit DEFAULT remains pan, MOVE picks; DrawingView defaults to MOVE."""
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing_view import DrawingView
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing_view import DrawingView
 
         lm, cs, sm, im, RectangleData, _, StyleData, _, Primitive = self._make_gl_free_stack()
         rect = RectangleData(pos=(0.0, 0.0), size=(10.0, 10.0), style=StyleData())
@@ -100,7 +100,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d02_ctrl_multiselect_works(self):
         """D02: Ctrl+click toggles second item into selection."""
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, RectangleData, _, StyleData, _, Primitive = self._make_gl_free_stack()
         r1 = RectangleData(pos=(-10.0, 0.0), size=(6.0, 6.0), style=StyleData())
@@ -119,7 +119,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d03_drag_cancel_emits_no_committed_move(self):
         """D03: Drag emits preview only; cancel emits zero committed primitiveMoved."""
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, RectangleData, _, StyleData, _, Primitive = self._make_gl_free_stack()
         rect = RectangleData(pos=(0.0, 0.0), size=(10.0, 10.0), style=StyleData())
@@ -137,7 +137,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d04_box_select_emits_single_selection_signal(self):
         """D04: Box selecting 2 rects emits selectionChanged exactly once."""
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, RectangleData, _, StyleData, _, Primitive = self._make_gl_free_stack()
         r1 = RectangleData(pos=(-10.0, -5.0), size=(6.0, 6.0), style=StyleData())
@@ -157,7 +157,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d05_color_picker_enables_alpha_and_preserves_original(self):
         """D05: ColorPickerButton opens ColorDialog with enableAlpha=True and keeps exact alpha."""
-        from qfluentwidgets.components.vispy.drawing_view import ColorPickerButton
+        from fluentkit.components.vispy.drawing_view import ColorPickerButton
 
         host = QWidget()
         btn = ColorPickerButton((0.0, 0.6, 1.0, 0.3), parent=host)
@@ -170,7 +170,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
             def exec(self):
                 return True
 
-        with patch("qfluentwidgets.components.vispy.drawing_view.ColorDialog", _FakeDlg):
+        with patch("fluentkit.components.vispy.drawing_view.ColorDialog", _FakeDlg):
             btn._showColorDialog()
         self.assertAlmostEqual(btn.getColor()[3], 0.3, places=6)
         btn.deleteLater()
@@ -178,8 +178,8 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d06_update_primitive_style_syncs_model_and_visual(self):
         """D06: updatePrimitive(style=...) syncs both model and Visual fill_color."""
-        from qfluentwidgets.components.vispy.drawing.data_models import StyleData
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.data_models import StyleData
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -197,8 +197,8 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d07_create_handles_does_not_spawn_extra_primitives(self):
         """D07: setCreateHandles(True) uses overlay handles, zero orphan PointData."""
-        from qfluentwidgets.components.vispy.drawing.data_models import StyleData, RectangleData, CircleData
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.data_models import StyleData, RectangleData, CircleData
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -245,7 +245,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d10_polygon_close_threshold_uses_logical_pixels(self):
         """D10: polygon does NOT prematurely close at 30 px when threshold is 6 logical px."""
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, _, _, _, _, _ = self._make_gl_free_stack()
         created = SignalRecorder().connect(im.primitiveCreated)
@@ -261,8 +261,8 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d11_interactive_create_and_remove_emit_widget_signals(self):
         """D11: interactive creation and removal both emit widget signals once."""
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:
@@ -284,7 +284,7 @@ class TestDrawingViewD01ToD12Fixed(unittest.TestCase):
 
     def test_d12_rect_press_release_without_move_creates_rect(self):
         """D12: press + release with no intermediate Move still creates rectangle using release point."""
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, _, _, _, _, _ = self._make_gl_free_stack()
         created = SignalRecorder().connect(im.primitiveCreated)

@@ -27,7 +27,7 @@ SVG图标项控件，提供基础的SVG图标显示功能。
 
 .. code-block:: python
 
-   from qfluentwidgets.hybrid.svg_icon_item import SvgIconItem
+   from fluentkit.hybrid.svg_icon_item import SvgIconItem
    
    # 创建SVG图标项
    svg_icon = SvgIconItem("icon.svg")

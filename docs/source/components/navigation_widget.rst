@@ -23,7 +23,7 @@ NavigationWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationWidget
+   from fluentkit.components.navigation.navigation_widget import NavigationWidget
    
    # 创建导航控件
    nav_widget = NavigationWidget(isSelectable=True)
@@ -50,8 +50,8 @@ NavigationPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationPushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_widget import NavigationPushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航按钮
    nav_button = NavigationPushButton(
@@ -67,8 +67,8 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationTreeWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_widget import NavigationTreeWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航树控件
    tree_widget = NavigationTreeWidget(
@@ -87,8 +87,8 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationUserCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_widget import NavigationUserCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建用户卡片
    user_card = NavigationUserCard()
@@ -104,11 +104,11 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_widget import NavigationWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicNavigationWidget(CardWidget):
        def __init__(self):
@@ -159,11 +159,11 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationPushButton
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_widget import NavigationPushButton
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class NavigationButtonWidget(CardWidget):
        def __init__(self):
@@ -212,11 +212,11 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationTreeWidget
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.navigation_widget import NavigationTreeWidget
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class TreeNavigationWidget(CardWidget):
        def __init__(self):
@@ -308,11 +308,11 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationUserCard
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.navigation_widget import NavigationUserCard
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class UserCardWidget(CardWidget):
        def __init__(self):
@@ -390,8 +390,8 @@ NavigationUserCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_widget import NavigationWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_widget import NavigationWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor, QFont

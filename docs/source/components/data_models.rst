@@ -24,7 +24,7 @@ StyleData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import StyleData
+   from fluentkit.components.vispy.drawing import StyleData
    
    # 创建样式数据
    style = StyleData(
@@ -48,7 +48,7 @@ PrimitiveData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import PrimitiveData, StyleData
+   from fluentkit.components.vispy.drawing import PrimitiveData, StyleData
    
    # 创建基础图元数据
    primitive = PrimitiveData(
@@ -69,7 +69,7 @@ PointData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import PointData
+   from fluentkit.components.vispy.drawing import PointData
    
    # 创建点数据
    point = PointData(
@@ -89,7 +89,7 @@ LineData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import LineData
+   from fluentkit.components.vispy.drawing import LineData
    import numpy as np
    
    # 创建线条数据
@@ -109,7 +109,7 @@ BezierData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import BezierData
+   from fluentkit.components.vispy.drawing import BezierData
    import numpy as np
    
    # 创建二阶贝塞尔曲线
@@ -133,7 +133,7 @@ ArcData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import ArcData
+   from fluentkit.components.vispy.drawing import ArcData
    
    # 创建圆弧数据
    arc = ArcData(
@@ -154,7 +154,7 @@ CircleData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import CircleData
+   from fluentkit.components.vispy.drawing import CircleData
    
    # 创建圆形
    circle = CircleData(
@@ -180,7 +180,7 @@ RectangleData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import RectangleData
+   from fluentkit.components.vispy.drawing import RectangleData
    
    # 创建矩形
    rect = RectangleData(
@@ -202,7 +202,7 @@ PolygonData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import PolygonData
+   from fluentkit.components.vispy.drawing import PolygonData
    import numpy as np
    
    # 创建三角形
@@ -222,7 +222,7 @@ MarkersData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import MarkersData
+   from fluentkit.components.vispy.drawing import MarkersData
    import numpy as np
    
    # 创建标记点
@@ -242,7 +242,7 @@ ImageData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import ImageData
+   from fluentkit.components.vispy.drawing import ImageData
    import numpy as np
    
    # 创建图像数据
@@ -266,10 +266,10 @@ ImageData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import (
+   from fluentkit.components.vispy.drawing import (
        StyleData, LineData, CircleData, RectangleData
    )
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -354,10 +354,10 @@ ImageData
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import (
+   from fluentkit.components.vispy.drawing import (
        StyleData, BezierData, ArcData, PolygonData, MarkersData
    )
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np

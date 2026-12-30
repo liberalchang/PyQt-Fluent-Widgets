@@ -36,7 +36,7 @@ SliderHandle
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.slider import Slider
+   from fluentkit.components.widgets.slider import Slider
    
    # 创建滑块
    slider = Slider(Qt.Horizontal)

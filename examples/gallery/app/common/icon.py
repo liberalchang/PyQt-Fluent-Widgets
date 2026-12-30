@@ -1,7 +1,7 @@
 # coding: utf-8
 from enum import Enum
 
-from qfluentwidgets import FluentIconBase, getIconColor, Theme
+from fluentkit import FluentIconBase, getIconColor, Theme
 
 
 class Icon(FluentIconBase, Enum):

@@ -23,7 +23,7 @@ exceptionHandler
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    
    # 基本用法
    @exceptionHandler("默认值")
@@ -72,7 +72,7 @@ default
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    
    # 情况1：无默认值
    @exceptionHandler()
@@ -103,7 +103,7 @@ default
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    import requests
    
    @exceptionHandler({})
@@ -129,7 +129,7 @@ default
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    import json
    
    @exceptionHandler({})
@@ -154,8 +154,8 @@ UI组件保护
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
-   from qfluentwidgets import InfoBar
+   from fluentkit.common.exception_handler import exceptionHandler
+   from fluentkit import InfoBar
    
    @exceptionHandler(None)
    def get_data_from_api():
@@ -184,7 +184,7 @@ UI组件保护
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    
    @exceptionHandler("默认主题", "蓝色", 12)
    def load_theme_config():
@@ -210,7 +210,7 @@ UI组件保护
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    import time
    import functools
    
@@ -242,7 +242,7 @@ UI组件保护
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    
    class DataManager:
        def __init__(self):
@@ -277,7 +277,7 @@ UI组件保护
 
 .. code-block:: python
 
-   from qfluentwidgets.common.exception_handler import exceptionHandler
+   from fluentkit.common.exception_handler import exceptionHandler
    import asyncio
    
    @exceptionHandler("默认结果")

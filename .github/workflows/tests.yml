@@ -5,7 +5,7 @@ on:
     branches:
       - PySide6
     paths:
-      - "qfluentwidgets/**"
+      - "fluentkit/**"
       - "examples/liber_gallery/**"
       - "examples/app_workflows/**"
       - "docs/设计文档/**"
@@ -19,7 +19,7 @@ on:
     branches:
       - PySide6
     paths:
-      - "qfluentwidgets/**"
+      - "fluentkit/**"
       - "examples/liber_gallery/**"
       - "examples/app_workflows/**"
       - "docs/设计文档/**"

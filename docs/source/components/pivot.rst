@@ -23,8 +23,8 @@ Pivot
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.pivot import Pivot
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.pivot import Pivot
+   from fluentkit import FluentIcon as FIF
    
    # 创建透视导航
    pivot = Pivot()
@@ -53,7 +53,7 @@ PivotItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.pivot import PivotItem
+   from fluentkit.components.navigation.pivot import PivotItem
    
    # 创建透视导航项
    pivot_item = PivotItem(text="首页", parent=pivot)
@@ -66,11 +66,11 @@ PivotItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.pivot import Pivot
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.pivot import Pivot
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicPivotWidget(CardWidget):
        def __init__(self):
@@ -133,11 +133,11 @@ PivotItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.pivot import Pivot
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.pivot import Pivot
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class IconPivotWidget(CardWidget):
        def __init__(self):
@@ -203,11 +203,11 @@ PivotItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.pivot import Pivot
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.pivot import Pivot
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicPivotWidget(CardWidget):
        def __init__(self):
@@ -328,12 +328,12 @@ PivotItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.pivot import Pivot
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.pivot import Pivot
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class CustomStylePivotWidget(CardWidget):
        def __init__(self):

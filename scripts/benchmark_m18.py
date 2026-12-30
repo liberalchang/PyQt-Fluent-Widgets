@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def measure_popups(app):
     from PySide6.QtCore import QCoreApplication, QEvent
 
-    import qfluentwidgets
+    import fluentkit
 
     start = perf_counter()
-    first = qfluentwidgets.MultiSelectionComboBox()
+    first = fluentkit.MultiSelectionComboBox()
     first_create_ms = round((perf_counter() - start) * 1000, 2)
 
     def open_once(size, combo):
@@ -44,7 +44,7 @@ def measure_popups(app):
     times = {size: [] for size in (100, 500, 1000)}
     for _ in range(5):
         for size, samples in times.items():
-            samples.append(open_once(size, qfluentwidgets.MultiSelectionComboBox()))
+            samples.append(open_once(size, fluentkit.MultiSelectionComboBox()))
     return {**summarize(times), "first_resolve_and_create_ms": first_create_ms}
 
 

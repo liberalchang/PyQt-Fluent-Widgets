@@ -6,7 +6,7 @@ import sys
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QLabel, QPushButton, QCheckBox
 from PySide6.QtCore import Qt, QTimer
 
-from qfluentwidgets.components.vispy import InteractiveDrawingWidget, InteractionMode
+from fluentkit.components.vispy import InteractiveDrawingWidget, InteractionMode
 
 
 class NewInteractionTest(QMainWindow):

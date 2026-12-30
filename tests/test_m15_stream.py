@@ -5,7 +5,7 @@ M15 分块二进制 PCD 流式加载、有界队列/预算、取消/所有权、
 运行方式：
     $env:QT_QPA_PLATFORM = 'offscreen'
     $env:PYTHONPATH = (Get-Location).Path
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m15_stream.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m15_stream.py -v
 """
 
 import os
@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from qfluentwidgets.components.vispy.scene_assets import (
+from fluentkit.components.vispy.scene_assets import (
     AssetFormat,
     ColorMode,
     LayerTransform,
@@ -34,8 +34,8 @@ from qfluentwidgets.components.vispy.scene_assets import (
     SceneError,
     read_asset,
 )
-from qfluentwidgets.components.vispy.scene_view import CameraState, VispySceneView
-from qfluentwidgets.components.vispy.streaming import (
+from fluentkit.components.vispy.scene_view import CameraState, VispySceneView
+from fluentkit.components.vispy.streaming import (
     BoundedChunkQueue,
     ChunkMetadata,
     LodPolicy,
@@ -58,7 +58,7 @@ from qfluentwidgets.components.vispy.streaming import (
     query_gpu_memory_info,
     query_process_memory,
 )
-import qfluentwidgets.components.vispy.streaming.controller as stream_controller_mod
+import fluentkit.components.vispy.streaming.controller as stream_controller_mod
 
 
 def _ensure_qapp() -> QApplication:
@@ -155,7 +155,7 @@ class TestM15Stream(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_01_import_origin_and_memory_helpers(self):
-        import qfluentwidgets.components.vispy.streaming as s
+        import fluentkit.components.vispy.streaming as s
 
         self.assertIn(str(REPO_ROOT), str(Path(s.__file__).resolve()))
         est = estimate_pointcloud_bytes(10_000_000, has_rgb=True, has_intensity=False)
@@ -852,7 +852,7 @@ class TestM15Stream(unittest.TestCase):
             return real_read(path, opts)
 
         try:
-            with mock.patch("qfluentwidgets.components.vispy.scene_view.read_asset", side_effect=_gated_read):
+            with mock.patch("fluentkit.components.vispy.scene_view.read_asset", side_effect=_gated_read):
                 m10_job = view.load_file(ascii_pcd)
                 self.assertTrue(m10_entered.wait(timeout=2.0))
                 ticket = view.load_pointcloud_stream(stream_pcd)
@@ -891,8 +891,8 @@ class TestM15Stream(unittest.TestCase):
 
 
     def test_17_stream_demo_theme_tokens(self):
-        from qfluentwidgets import SemanticColor, colorToQss, isDarkThemeMode, semanticColor, setTheme, Theme
-        from qfluentwidgets.components.vispy.streaming import StreamingSceneView
+        from fluentkit import SemanticColor, colorToQss, isDarkThemeMode, semanticColor, setTheme, Theme
+        from fluentkit.components.vispy.streaming import StreamingSceneView
         from examples.vispy.m15_stream_demo import M15StreamDemoWindow
 
         app = _ensure_qapp()

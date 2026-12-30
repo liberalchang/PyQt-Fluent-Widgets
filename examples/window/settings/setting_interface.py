@@ -1,11 +1,11 @@
 # coding:utf-8
 from config import cfg, HELP_URL, FEEDBACK_URL, AUTHOR, VERSION, YEAR
-from qfluentwidgets import (SettingCardGroup, SwitchSettingCard, FolderListSettingCard,
+from fluentkit import (SettingCardGroup, SwitchSettingCard, FolderListSettingCard,
                             OptionsSettingCard, RangeSettingCard, PushSettingCard,
                             ColorSettingCard, HyperlinkCard, PrimaryPushSettingCard, ScrollArea,
                             ComboBoxSettingCard, ExpandLayout, Theme, InfoBar, CustomColorSettingCard,
                             setTheme, setThemeColor, isDarkTheme)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 from PySide6.QtCore import Qt, Signal, QUrl, QStandardPaths
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget, QLabel, QFontDialog, QFileDialog
@@ -163,7 +163,7 @@ class SettingInterface(ScrollArea):
         self.minimizeToTrayCard = SwitchSettingCard(
             FIF.MINIMIZE,
             self.tr('Minimize to tray after closing'),
-            self.tr('PyQt-Fluent-Widgets will continue to run in the background'),
+            self.tr('PySide6-Fluent-Kit will continue to run in the background'),
             configItem=cfg.minimizeToTray,
             parent=self.mainPanelGroup
         )
@@ -185,14 +185,14 @@ class SettingInterface(ScrollArea):
             self.tr('Open help page'),
             FIF.HELP,
             self.tr('Help'),
-            self.tr('Discover new features and learn useful tips about PyQt-Fluent-Widgets'),
+            self.tr('Discover new features and learn useful tips about PySide6-Fluent-Kit'),
             self.aboutGroup
         )
         self.feedbackCard = PrimaryPushSettingCard(
             self.tr('Provide feedback'),
             FIF.FEEDBACK,
             self.tr('Provide feedback'),
-            self.tr('Help us improve PyQt-Fluent-Widgets by providing feedback'),
+            self.tr('Help us improve PySide6-Fluent-Kit by providing feedback'),
             self.aboutGroup
         )
         self.aboutCard = PrimaryPushSettingCard(
@@ -298,7 +298,7 @@ class SettingInterface(ScrollArea):
 
     def __onThemeChanged(self, theme: Theme):
         """ theme changed slot """
-        # change the theme of qfluentwidgets
+        # change the theme of fluentkit
         setTheme(theme)
 
         # chang the theme of setting interface

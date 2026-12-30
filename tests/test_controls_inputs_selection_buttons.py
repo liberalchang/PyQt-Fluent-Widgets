@@ -8,10 +8,10 @@ from PySide6.QtCore import QPointF, Qt, QUrl
 from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent
 from PySide6.QtWidgets import QApplication, QButtonGroup, QWidget
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.widgets.inputs_buttons import (
+from fluentkit.common.config import Theme
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.widgets.inputs_buttons import (
     FilledPushButton,
     FilledToolButton,
     GlassPushButton,
@@ -25,7 +25,7 @@ from qfluentwidgets.components.widgets.inputs_buttons import (
     TextToolButton,
     TransparentCircleToolButton,
 )
-from qfluentwidgets.components.widgets.inputs_selection import (
+from fluentkit.components.widgets.inputs_selection import (
     Chip,
     RangeSlider,
     SubtitleCheckBox,

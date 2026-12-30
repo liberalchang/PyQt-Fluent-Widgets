@@ -1,6 +1,6 @@
 # 颜色组件文档
 
-本文档提供了 `qfluentwidgets` 中颜色相关组件的架构、API 参考和使用指南。
+本文档提供了 `fluentkit` 中颜色相关组件的架构、API 参考和使用指南。
 
 ## 目录
 1. [CircleColorPicker (圆形颜色选择器)](#circlecolorpicker)
@@ -12,7 +12,7 @@
 ---
 
 ## CircleColorPicker
-**文件:** `qfluentwidgets/components/dialog_box/circle_color_picker.py`
+**文件:** `fluentkit/components/dialog_box/circle_color_picker.py`
 
 ### 架构
 `CircleColorPicker` 管理一组圆形颜色按钮 (`CircleColorItem`)。它使用 `QButtonGroup` 确保单一选择（单选按钮行为），并提供一个“添加”按钮来追加新颜色。每个颜色项都支持通过右键菜单进行删除。
@@ -46,7 +46,7 @@
 ### 使用示例
 ```python
 from PySide6.QtCore import Qt
-from qfluentwidgets import CircleColorPicker
+from fluentkit import CircleColorPicker
 
 picker = CircleColorPicker(parent=self)
 picker.setColors(["#FF0000", "#00FF00", "#0000FF"])
@@ -61,7 +61,7 @@ picker.addColor(Qt.cyan)
 ---
 
 ## ColorPalette
-**文件:** `qfluentwidgets/components/dialog_box/color_palette.py`
+**文件:** `fluentkit/components/dialog_box/color_palette.py`
 
 ### 架构
 该模块提供了下拉颜色选择面板的实现。
@@ -88,7 +88,7 @@ picker.addColor(Qt.cyan)
 ---
 
 ## ColorPickerButton
-**文件:** `qfluentwidgets/components/dialog_box/color_picker_button.py`
+**文件:** `fluentkit/components/dialog_box/color_picker_button.py`
 
 ### 架构
 该模块提供了一组下拉按钮，用于以不同形式展示颜色选择功能。所有按钮都继承自 `ColorButton`。
@@ -132,7 +132,7 @@ picker.addColor(Qt.cyan)
 
 ### 使用示例
 ```python
-from qfluentwidgets import ColorButton, ColorDialogButton, CircleColorButton, ScreenColorButton, FluentIcon as FIF
+from fluentkit import ColorButton, ColorDialogButton, CircleColorButton, ScreenColorButton, FluentIcon as FIF
 
 # 1. 标准下拉颜色面板
 btn1 = ColorButton(Qt.red, "标准颜色面板", icon=FIF.PALETTE)
@@ -155,7 +155,7 @@ for btn in [btn1, btn2, btn3, btn4]:
 ---
 
 ## ColorDialog
-**文件:** `qfluentwidgets/components/dialog_box/color_dialog.py`
+**文件:** `fluentkit/components/dialog_box/color_dialog.py`
 
 ### 架构
 `ColorDialog` 是继承自 `MaskDialogBase` 的模态对话框。它提供了用于精确颜色选择的完整界面：
@@ -182,7 +182,7 @@ for btn in [btn1, btn2, btn3, btn4]:
 
 ### 使用示例
 ```python
-from qfluentwidgets import ColorDialog
+from fluentkit import ColorDialog
 
 dialog = ColorDialog(Qt.blue, "选择颜色", parent=self, enableAlpha=True)
 if dialog.exec():
@@ -193,7 +193,7 @@ if dialog.exec():
 ---
 
 ## ScreenColorPicker
-**文件:** `qfluentwidgets/components/dialog_box/screen_color_picker.py`
+**文件:** `fluentkit/components/dialog_box/screen_color_picker.py`
 
 ### 架构
 `ScreenColorPicker` 允许从屏幕上的任何像素选取颜色。
@@ -227,7 +227,7 @@ if dialog.exec():
 
 ### 使用示例
 ```python
-from qfluentwidgets import ScreenColorPicker
+from fluentkit import ScreenColorPicker
 
 picker = ScreenColorPicker(parent=self)
 picker.colorChanged.connect(lambda c: print(f"屏幕颜色: {c.name()}"))

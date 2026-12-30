@@ -13,14 +13,14 @@ from PySide6.QtWidgets import (QAbstractItemView, QStyledItemDelegate, QApplicat
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from qfluentwidgets.components.widgets.check_box import CheckBoxIcon
-from qfluentwidgets.common.font import getFont
-from qfluentwidgets.common.color import autoFallbackThemeColor
-from qfluentwidgets.common.style_sheet import isDarkTheme, FluentStyleSheet, updateDynamicStyle, setCustomStyleSheet
-from qfluentwidgets.components.widgets.line_edit import LineEdit
-from qfluentwidgets.components.widgets.scroll_bar import SmoothScrollDelegate
-from qfluentwidgets.components.widgets.tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
-from qfluentwidgets.common.icon import AntDesignIcon as AIF
+from fluentkit.components.widgets.check_box import CheckBoxIcon
+from fluentkit.common.font import getFont
+from fluentkit.common.color import autoFallbackThemeColor
+from fluentkit.common.style_sheet import isDarkTheme, FluentStyleSheet, updateDynamicStyle, setCustomStyleSheet
+from fluentkit.components.widgets.line_edit import LineEdit
+from fluentkit.components.widgets.scroll_bar import SmoothScrollDelegate
+from fluentkit.components.widgets.tool_tip import ItemViewToolTipDelegate, ItemViewToolTipType
+from fluentkit.common.icon import AntDesignIcon as AIF
 
 
 class TableItemDelegate(QStyledItemDelegate):

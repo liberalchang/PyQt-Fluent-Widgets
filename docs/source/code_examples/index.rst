@@ -1,7 +1,7 @@
 示例代码
 =========
 
-本节提供了丰富的示例代码，帮助您快速掌握 PySide6-Fluent-Widgets 的使用方法。
+本节提供了丰富的示例代码，帮助您快速掌握 PySide6-Fluent-Kit 的使用方法。
 
 .. toctree::
    :maxdepth: 2
@@ -24,14 +24,14 @@
 
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MainWindow(QMainWindow):
        def __init__(self):
            super().__init__()
            
            # 设置窗口属性
-           self.setWindowTitle('PySide6-Fluent-Widgets 示例')
+           self.setWindowTitle('PySide6-Fluent-Kit 示例')
            self.resize(800, 600)
            
            # 创建中央窗口
@@ -42,7 +42,7 @@
            layout = QVBoxLayout(self.central_widget)
            
            # 添加标题
-           title = SubtitleLabel('PySide6-Fluent-Widgets 示例')
+           title = SubtitleLabel('PySide6-Fluent-Kit 示例')
            layout.addWidget(title)
            
            # 创建按钮组
@@ -124,11 +124,11 @@
 运行示例
 --------
 
-要运行这些示例，请确保已安装 PySide6-Fluent-Widgets：
+要运行这些示例，请确保已安装 PySide6-Fluent-Kit：
 
 .. code-block:: bash
 
-   pip install PySide6-Fluent-Widgets
+   pip install PySide6-Fluent-Kit
 
 然后将示例代码保存为 `.py` 文件并运行：
 
@@ -164,7 +164,7 @@ A: 组件会自动适配主题，只需要设置应用主题即可：
 
 .. code-block:: python
 
-   from qfluentwidgets import setTheme, Theme
+   from fluentkit import setTheme, Theme
    setTheme(Theme.DARK)
 
 **Q: 如何自定义组件大小？**

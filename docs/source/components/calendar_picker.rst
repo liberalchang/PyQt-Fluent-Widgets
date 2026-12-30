@@ -23,8 +23,8 @@ CalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import CalendarPicker
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.calendar_picker import CalendarPicker
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -58,8 +58,8 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import FastCalendarPicker
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.calendar_picker import FastCalendarPicker
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -67,7 +67,7 @@ FastCalendarPicker
    fast_calendar = FastCalendarPicker()
    
    # 设置动画类型
-   from qfluentwidgets.components.widgets.flyout import FlyoutAnimationType
+   from fluentkit.components.widgets.flyout import FlyoutAnimationType
    fast_calendar.setFlyoutAnimationType(FlyoutAnimationType.DROP_DOWN)
    
    # 设置日期
@@ -81,8 +81,8 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import CalendarPicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.calendar_picker import CalendarPicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -148,8 +148,8 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import CalendarPicker
-   from qfluentwidgets import CardWidget, Label, ComboBox
+   from fluentkit.components.date_time.calendar_picker import CalendarPicker
+   from fluentkit import CardWidget, Label, ComboBox
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate, Qt
    
@@ -230,9 +230,9 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import FastCalendarPicker
-   from qfluentwidgets import CardWidget, Label
-   from qfluentwidgets.components.widgets.flyout import FlyoutAnimationType
+   from fluentkit.components.date_time.calendar_picker import FastCalendarPicker
+   from fluentkit import CardWidget, Label
+   from fluentkit.components.widgets.flyout import FlyoutAnimationType
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -253,7 +253,7 @@ FastCalendarPicker
            animation_layout = QHBoxLayout()
            
            animation_label = Label("动画类型:")
-           from qfluentwidgets import ComboBox
+           from fluentkit import ComboBox
            
            self.animation_combo = ComboBox()
            self.animation_combo.addItems([
@@ -306,8 +306,8 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import CalendarPicker
-   from qfluentwidgets import FluentIcon
+   from fluentkit.components.date_time.calendar_picker import CalendarPicker
+   from fluentkit import FluentIcon
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate, Signal
    
@@ -373,8 +373,8 @@ FastCalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_picker import CalendarPicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.calendar_picker import CalendarPicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QGroupBox
    from PySide6.QtCore import QDate
    

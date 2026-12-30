@@ -23,7 +23,7 @@ MessageBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_box_base import MessageBoxBase
+   from fluentkit.components.dialog_box.message_box_base import MessageBoxBase
    from PySide6.QtWidgets import QLabel, QVBoxLayout
    
    class CustomMessageBox(MessageBoxBase):
@@ -64,8 +64,8 @@ MessageBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_box_base import MessageBoxBase
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.dialog_box.message_box_base import MessageBoxBase
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicMessageBox(MessageBoxBase):
@@ -137,8 +137,8 @@ MessageBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_box_base import MessageBoxBase
-   from qfluentwidgets import PushButton, CardWidget, Label, LineEdit
+   from fluentkit.components.dialog_box.message_box_base import MessageBoxBase
+   from fluentkit import PushButton, CardWidget, Label, LineEdit
    from PySide6.QtWidgets import QVBoxLayout
    
    class FormMessageBox(MessageBoxBase):
@@ -238,8 +238,8 @@ MessageBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_box_base import MessageBoxBase
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.message_box_base import MessageBoxBase
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout
    
    class CustomButtonMessageBox(MessageBoxBase):
@@ -349,8 +349,8 @@ MessageBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.message_box_base import MessageBoxBase
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.message_box_base import MessageBoxBase
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QProgressBar
    from PySide6.QtCore import QTimer
    

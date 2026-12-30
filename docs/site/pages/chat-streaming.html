@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>流式对话 (WebEngine) | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>流式对话 (WebEngine) | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 &quot;dark&quot; / &quot;light&quot;。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 流式对话 (WebEngine), 聊天, StreamingChatView">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 流式对话 (WebEngine), 聊天, StreamingChatView">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/chat-streaming.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="流式对话 (WebEngine) | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="流式对话 (WebEngine) | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 &quot;dark&quot; / &quot;light&quot;。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/chat-streaming.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="流式对话 (WebEngine) | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="流式对话 (WebEngine) | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 &quot;dark&quot; / &quot;light&quot;。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"流式对话 (WebEngine) | PySide6-Fluent-Widgets-Liber 文档","description":"基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 \"dark\" / \"light\"。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/chat-streaming.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"流式对话 (WebEngine) | PySide6-Fluent-Kit 文档","description":"基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 \"dark\" / \"light\"。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/chat-streaming">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/chat-streaming">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/chat-streaming">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,8 +127,8 @@
       <p class="seo-muted">聊天</p>
       <h1>流式对话 (WebEngine)</h1>
       <p>基于 <code>QWebEngineView</code> + <code>marked</code> + <code>highlight.js</code> + <code>KaTeX</code> 构建的 AI 流式对话组件。注意 <code>setTheme(dark: bool, accent: str=None)</code> 第一个参数为布尔值，而非字符串 <code>&quot;dark&quot;</code> / <code>&quot;light&quot;</code>。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.chat_web</code></p>
-      <pre class="seo-code"><code>from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE</code></pre>
+      <p class="seo-muted">模块：<code>fluentkit.components.chat_web</code></p>
+      <pre class="seo-code"><code>from fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE</code></pre>
       <blockquote class="seo-callout">打包提示：<code>setup.py</code> 已将 <code>chat_web/web/**</code> 静态资源加入 <code>package_data</code>。构建 wheel 时请使用 <code>python -m build --sdist --wheel</code> 以避开 Windows 长路径限制。</blockquote>
       <h2>控件与示例</h2>
       <section id="StreamingChatView" class="seo-widget">
@@ -139,11 +140,11 @@
 <figcaption>StreamingChatView 暗色主题、Markdown 与代码块实拍（QtWebEngine 离屏渲染）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE</code></td></tr><tr><th>构造签名</th><td><code>StreamingChatView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTheme(dark: bool, accent: str=None)</code>、<code>appendMessage(role, content_md, msg_id=None, show_actions=False) -&gt; str</code>、<code>beginStream(role=&quot;assistant&quot;, msg_id=None, show_actions=False) -&gt; str</code>、<code>appendStream(msg_id, chunk)</code>、<code>endStream(msg_id)</code>、<code>removeMessage(msg_id)</code>、<code>clear()</code>、<code>scrollToBottom()</code></td></tr><tr><th>常用信号</th><td><code>copyRequested(str, str)</code>、<code>actionRequested(str, str)</code>、<code>pageReady()</code>、<code>scrollStateChanged(bool)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE</code></td></tr><tr><th>构造签名</th><td><code>StreamingChatView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTheme(dark: bool, accent: str=None)</code>、<code>appendMessage(role, content_md, msg_id=None, show_actions=False) -&gt; str</code>、<code>beginStream(role=&quot;assistant&quot;, msg_id=None, show_actions=False) -&gt; str</code>、<code>appendStream(msg_id, chunk)</code>、<code>endStream(msg_id)</code>、<code>removeMessage(msg_id)</code>、<code>clear()</code>、<code>scrollToBottom()</code></td></tr><tr><th>常用信号</th><td><code>copyRequested(str, str)</code>、<code>actionRequested(str, str)</code>、<code>pageReady()</code>、<code>scrollStateChanged(bool)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>import sys
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import ChatConversationView, ChatRole
-from qfluentwidgets.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE
+from fluentkit import ChatConversationView, ChatRole
+from fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE
 
 app = QApplication(sys.argv)
 

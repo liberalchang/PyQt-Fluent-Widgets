@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     BodyLabel,
     CaptionLabel,
     CardWidget,
@@ -223,7 +223,7 @@ def build_m28_remote_selector_launcher(parent: Optional[QWidget] = None) -> QWid
         ],
         button_text="启动远程搜索选择器示例 (M28)",
         window_factory=_factory,
-        required_modules=["qfluentwidgets.components.data_workspace"],
+        required_modules=["fluentkit.components.data_workspace"],
         parent=parent,
     )
 
@@ -246,7 +246,7 @@ def build_m28_async_wizard_launcher(parent: Optional[QWidget] = None) -> QWidget
         ],
         button_text="启动异步表单步骤向导示例 (M28)",
         window_factory=_factory,
-        required_modules=["qfluentwidgets.components.data_workspace"],
+        required_modules=["fluentkit.components.data_workspace"],
         parent=parent,
     )
 
@@ -279,7 +279,7 @@ def _build_m14_paged_data_workspace(parent: Optional[QWidget] = None) -> QWidget
         ],
         button_text="启动分页数据工作区示例 (M14)",
         window_factory=_factory,
-        required_modules=["qfluentwidgets.components.data_workspace"],
+        required_modules=["fluentkit.components.data_workspace"],
         parent=parent,
     )
 
@@ -330,7 +330,7 @@ def _build_m14_multi_doc_workspace(parent: Optional[QWidget] = None) -> QWidget:
         ],
         button_text="启动多文档工作区示例 (M14)",
         window_factory=_factory,
-        required_modules=["qfluentwidgets.components.workspace"],
+        required_modules=["fluentkit.components.workspace"],
         parent=parent,
     )
 
@@ -448,10 +448,10 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
         tmp = tempfile.TemporaryDirectory(prefix="liber_m15_proj_")
         try:
             from examples.vispy.m15_project_demo import _make_sample_files
-            from qfluentwidgets.components.vispy.io_ext import export_layer, optional_dependency_status
-            from qfluentwidgets.components.vispy.measure_tool import MeasureTool
-            from qfluentwidgets.components.vispy.scene_assets import ColorMode, LayerTransform
-            from qfluentwidgets.components.vispy.scene_project import (
+            from fluentkit.components.vispy.io_ext import export_layer, optional_dependency_status
+            from fluentkit.components.vispy.measure_tool import MeasureTool
+            from fluentkit.components.vispy.scene_assets import ColorMode, LayerTransform
+            from fluentkit.components.vispy.scene_project import (
                 AnnotationAnchor,
                 AnnotationRecord,
                 SceneProject,
@@ -459,7 +459,7 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
                 relink_resource,
                 save_scene_project,
             )
-            from qfluentwidgets.components.vispy.scene_view import VispySceneView
+            from fluentkit.components.vispy.scene_view import VispySceneView
 
             lines.append(f"可选依赖状态: {optional_dependency_status()}")
             base = Path(tmp.name)
@@ -604,7 +604,7 @@ def _build_m16_multi_conversation(parent: Optional[QWidget] = None) -> QWidget:
         ],
         button_text="启动多会话协作工作台 (M16)",
         window_factory=_factory,
-        required_modules=["qfluentwidgets.components.conversations"],
+        required_modules=["fluentkit.components.conversations"],
         parent=parent,
     )
 

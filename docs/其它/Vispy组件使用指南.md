@@ -20,7 +20,7 @@ pip install vispy
 ### 基本导入
 
 ```python
-from qfluentwidgets import VispyWidget2D, VispyWidget3D
+from fluentkit import VispyWidget2D, VispyWidget3D
 import numpy as np
 ```
 
@@ -28,7 +28,7 @@ import numpy as np
 
 ```python
 from PySide6.QtWidgets import QApplication, QMainWindow
-from qfluentwidgets import VispyWidget2D
+from fluentkit import VispyWidget2D
 import numpy as np
 
 class MainWindow(QMainWindow):
@@ -427,7 +427,7 @@ except Exception as e:
 ### 4. 主题适配
 
 ```python
-from qfluentwidgets import isDarkTheme
+from fluentkit import isDarkTheme
 
 class ThemedVisualization(QMainWindow):
     def __init__(self):
@@ -496,7 +496,7 @@ image_data = vispy_widget.get_screenshot()
 
 **A**: 集成到 FluentWindow：
 ```python
-from qfluentwidgets import FluentWindow, NavigationItemPosition, FluentIcon as FIF
+from fluentkit import FluentWindow, NavigationItemPosition, FluentIcon as FIF
 
 class VispyWindow(FluentWindow):
     def __init__(self):

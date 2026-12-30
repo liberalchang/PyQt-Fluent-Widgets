@@ -173,7 +173,7 @@ class TestM26A11yAuditHarness(unittest.TestCase):
 
         # Adaptive RoundTabBar: intentionally elided inactive tabs with full tooltip/a11y
         # and overflow menu pass, while a manually squashed active tab is still flagged.
-        from qfluentwidgets.components.widgets.views_tabs import RoundTabBar
+        from fluentkit.components.widgets.views_tabs import RoundTabBar
 
         tab_host = self._make_host(320, 80)
         try:

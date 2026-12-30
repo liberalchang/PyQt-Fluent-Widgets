@@ -1,5 +1,5 @@
 # coding:utf-8
-"""Structured isolated-subprocess unittest runner for PySide6-Fluent-Widgets-Liber.
+"""Structured isolated-subprocess unittest runner for PySide6-Fluent-Kit.
 
 Discovers and classifies all non-interactive regression suites under ``tests/test_*.py``
 while explicitly excluding legacy manual/GUI demo scripts. Each suite runs in a fresh

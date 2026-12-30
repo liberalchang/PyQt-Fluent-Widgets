@@ -11,20 +11,20 @@ from PySide6.QtGui import QAction
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QPushButton, QWidget
 
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.icon import FluentIcon
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.navigation.navigation_bar import NavigationBar
-from qfluentwidgets.components.navigation.navigation_panel import NavigationItemPosition
-from qfluentwidgets.components.widgets.views_dialogs import (
+from fluentkit.common.config import Theme
+from fluentkit.common.icon import FluentIcon
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.navigation.navigation_bar import NavigationBar
+from fluentkit.components.navigation.navigation_panel import NavigationItemPosition
+from fluentkit.components.widgets.views_dialogs import (
     FlyoutDialog,
     TopNavigationDialog,
 )
-from qfluentwidgets.components.widgets.views_navigation import (
+from fluentkit.components.widgets.views_navigation import (
     FilledMSNavigationBar,
     FilledNavigationBar,
 )
-from qfluentwidgets.components.widgets.views_windows import (
+from fluentkit.components.widgets.views_windows import (
     FilledFluentWindow,
     FilledMSFluentWindow,
     FilledSplitFluentWindow,

@@ -25,7 +25,7 @@
 
 ```python
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from qfluentwidgets import ToolPanel, FluentIcon, FluentStyleSheet
+from fluentkit import ToolPanel, FluentIcon, FluentStyleSheet
 
 class Demo(QWidget):
     def __init__(self):
@@ -271,7 +271,7 @@ panel.resizeToSuitableHeight()  # 垂直布局
 ### 应用内置主题
 
 ```python
-from qfluentwidgets import FluentStyleSheet
+from fluentkit import FluentStyleSheet
 
 # 应用 Fluent 样式
 FluentStyleSheet.TOOL_PANEL.apply(panel)
@@ -280,8 +280,8 @@ FluentStyleSheet.TOOL_PANEL.apply(panel)
 ### 自定义样式
 
 工具面板的样式文件位于：
-- 深色主题: `qfluentwidgets/_rc/qss/dark/tool_panel.qss`
-- 浅色主题: `qfluentwidgets/_rc/qss/light/tool_panel.qss`
+- 深色主题: `fluentkit/_rc/qss/dark/tool_panel.qss`
+- 浅色主题: `fluentkit/_rc/qss/light/tool_panel.qss`
 
 可以修改这些文件来自定义样式，或者直接使用 `setStyleSheet()`:
 
@@ -308,7 +308,7 @@ panel.setStyleSheet("""
 工具提示使用 `ToolTipFilter` 实现，支持显示快捷键和自定义位置。
 
 ```python
-from qfluentwidgets.components.widgets.tool_tip import ToolTipPosition
+from fluentkit.components.widgets.tool_tip import ToolTipPosition
 
 # 添加工具时指定工具提示
 button = panel.addTool(
@@ -329,7 +329,7 @@ button = panel.addTool(
 快捷键通过 `qconfig` 全局配置管理：
 
 ```python
-from qfluentwidgets import qconfig, ConfigItem
+from fluentkit import qconfig, ConfigItem
 
 # 定义快捷键配置项
 BRUSH_TOOL_SHORTCUT = ConfigItem("Shortcuts", "BrushTool", "B")
@@ -355,7 +355,7 @@ tools = [
 ```python
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout
 from PySide6.QtCore import Qt
-from qfluentwidgets import (
+from fluentkit import (
     ToolPanel, VerticalToolPanel, FluentIcon, FluentStyleSheet
 )
 
@@ -483,7 +483,7 @@ if __name__ == '__main__':
 竖直工具面板视图封装，提供自动布局和样式管理。
 
 ```python
-from qfluentwidgets.components.widgets.tool_panel_views import VerticalToolPanelView
+from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView
 
 # 创建竖直工具面板视图
 panelView = VerticalToolPanelView(parent)
@@ -511,7 +511,7 @@ panelView.toolClicked.connect(lambda btn: print(f"点击: {btn.toolData()['name'
 水平工具面板视图封装，支持混合样式。
 
 ```python
-from qfluentwidgets.components.widgets.tool_panel_views import HorizontalToolPanelView
+from fluentkit.components.widgets.tool_panel_views import HorizontalToolPanelView
 from PySide6.QtCore import Qt
 
 # 创建水平工具面板视图
@@ -542,7 +542,7 @@ panelView.resizeToSuitableWidth()
 可滚动工具面板视图，支持大量工具显示。
 
 ```python
-from qfluentwidgets.components.widgets.tool_panel_views import ScrollableToolPanelView
+from fluentkit.components.widgets.tool_panel_views import ScrollableToolPanelView
 from PySide6.QtCore import Qt
 
 # 创建可滚动竖直面板
@@ -568,7 +568,7 @@ panelView.scrollArea.widget().resize(panelView.panel.sizeHint())
 响应式工具面板视图，智能适应空间。
 
 ```python
-from qfluentwidgets.components.widgets.tool_panel_views import ResponsiveToolPanelView
+from fluentkit.components.widgets.tool_panel_views import ResponsiveToolPanelView
 from PySide6.QtCore import Qt
 
 # 创建响应式水平面板

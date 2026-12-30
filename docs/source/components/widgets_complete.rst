@@ -1,7 +1,7 @@
 基础控件 (Widgets)
 ==================
 
-本节介绍 PySide6-Fluent-Widgets 中的基础控件，包含所有可用的UI组件。
+本节介绍 PySide6-Fluent-Kit 中的基础控件，包含所有可用的UI组件。
 
 按钮组件 (Buttons)
 -----------------
@@ -826,7 +826,7 @@ ToolTip
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QLabel, QGroupBox
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class WidgetsDemoWindow(QMainWindow):
        def __init__(self):

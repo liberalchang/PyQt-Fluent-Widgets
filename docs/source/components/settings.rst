@@ -1,7 +1,7 @@
 设置组件 (Settings)
 ===================
 
-本节介绍 PySide6-Fluent-Widgets 中的设置相关组件。
+本节介绍 PySide6-Fluent-Kit 中的设置相关组件。
 
 SettingCard
 -----------
@@ -10,7 +10,7 @@ SettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import SettingCard, FluentIcon
+   from fluentkit import SettingCard, FluentIcon
 
    # 创建基础设置卡片
    card = SettingCard(
@@ -26,7 +26,7 @@ SwitchSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import SwitchSettingCard, FluentIcon
+   from fluentkit import SwitchSettingCard, FluentIcon
 
    # 创建开关设置卡片
    switch_card = SwitchSettingCard(
@@ -48,7 +48,7 @@ RangeSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import RangeSettingCard, FluentIcon
+   from fluentkit import RangeSettingCard, FluentIcon
 
    # 创建范围设置卡片
    range_card = RangeSettingCard(
@@ -71,7 +71,7 @@ PushSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import PushSettingCard, FluentIcon
+   from fluentkit import PushSettingCard, FluentIcon
 
    # 创建按钮设置卡片
    push_card = PushSettingCard(
@@ -90,7 +90,7 @@ PrimaryPushSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import PrimaryPushSettingCard, FluentIcon
+   from fluentkit import PrimaryPushSettingCard, FluentIcon
 
    # 创建主要按钮设置卡片
    primary_card = PrimaryPushSettingCard(
@@ -109,7 +109,7 @@ ColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import ColorSettingCard, FluentIcon
+   from fluentkit import ColorSettingCard, FluentIcon
 
    # 创建颜色设置卡片
    color_card = ColorSettingCard(
@@ -131,7 +131,7 @@ ComboBoxSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import ComboBoxSettingCard, FluentIcon
+   from fluentkit import ComboBoxSettingCard, FluentIcon
 
    # 创建下拉框设置卡片
    combo_card = ComboBoxSettingCard(
@@ -154,7 +154,7 @@ HyperlinkCard
 
 .. code-block:: python
 
-   from qfluentwidgets import HyperlinkCard, FluentIcon
+   from fluentkit import HyperlinkCard, FluentIcon
 
    # 创建超链接卡片
    link_card = HyperlinkCard(
@@ -171,7 +171,7 @@ ExpandSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import ExpandSettingCard, FluentIcon, SwitchSettingCard
+   from fluentkit import ExpandSettingCard, FluentIcon, SwitchSettingCard
 
    # 创建可展开设置卡片
    expand_card = ExpandSettingCard(
@@ -194,7 +194,7 @@ ExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import ExpandGroupSettingCard, FluentIcon, SwitchSettingCard
+   from fluentkit import ExpandGroupSettingCard, FluentIcon, SwitchSettingCard
 
    # 创建分组可展开设置卡片
    group_card = ExpandGroupSettingCard(
@@ -221,7 +221,7 @@ FolderListSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import FolderListSettingCard, FluentIcon
+   from fluentkit import FolderListSettingCard, FluentIcon
 
    # 创建文件夹列表设置卡片
    folder_card = FolderListSettingCard(
@@ -243,7 +243,7 @@ OptionsSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import OptionsSettingCard, FluentIcon
+   from fluentkit import OptionsSettingCard, FluentIcon
 
    # 创建选项设置卡片
    options_card = OptionsSettingCard(
@@ -266,7 +266,7 @@ CustomColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets import CustomColorSettingCard, FluentIcon
+   from fluentkit import CustomColorSettingCard, FluentIcon
 
    # 创建自定义颜色设置卡片
    custom_color_card = CustomColorSettingCard(
@@ -289,7 +289,7 @@ SettingCardGroup
 
 .. code-block:: python
 
-   from qfluentwidgets import (SettingCardGroup, SwitchSettingCard, 
+   from fluentkit import (SettingCardGroup, SwitchSettingCard, 
                               RangeSettingCard, ComboBoxSettingCard, FluentIcon)
 
    # 创建设置卡片组
@@ -319,7 +319,7 @@ SettingCardGroup
 
 .. code-block:: python
 
-   from qfluentwidgets import qconfig, ConfigItem, OptionsConfigItem, RangeConfigItem
+   from fluentkit import qconfig, ConfigItem, OptionsConfigItem, RangeConfigItem
 
    # 定义配置项
    class AppConfig:
@@ -360,7 +360,7 @@ SettingCardGroup
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QWidget, 
                                 QHBoxLayout, ScrollArea)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class SettingsWindow(QMainWindow):
        def __init__(self):

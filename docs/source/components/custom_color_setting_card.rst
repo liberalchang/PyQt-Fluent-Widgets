@@ -23,9 +23,9 @@ CustomColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import CustomColorSettingCard
-   from qfluentwidgets.common.config import ColorConfigItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import CustomColorSettingCard
+   from fluentkit.common.config import ColorConfigItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建颜色配置项
    color_config = ColorConfigItem("App", "ThemeColor", "#0078d4")
@@ -57,13 +57,13 @@ CustomColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import CustomColorSettingCard
-   from qfluentwidgets.common.config import ColorConfigItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import CustomColorSettingCard
+   from fluentkit.common.config import ColorConfigItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicCustomColorWidget(CardWidget):
        def __init__(self):
@@ -125,13 +125,13 @@ CustomColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import CustomColorSettingCard
-   from qfluentwidgets.common.config import ColorConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import CustomColorSettingCard
+   from fluentkit.common.config import ColorConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AdvancedCustomColorWidget(CardWidget):
        def __init__(self):
@@ -240,13 +240,13 @@ CustomColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import CustomColorSettingCard
-   from qfluentwidgets.common.config import ColorConfigItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import CustomColorSettingCard
+   from fluentkit.common.config import ColorConfigItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AlphaCustomColorWidget(CardWidget):
        def __init__(self):

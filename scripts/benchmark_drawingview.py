@@ -14,9 +14,9 @@ if REPO_ROOT not in sys.path:
 
 import numpy as np
 
-from qfluentwidgets.components.vispy.drawing.data_models import LineData, RectangleData, StyleData
-from qfluentwidgets.components.vispy.drawing.layer_manager import LayerManager, Primitive
-from qfluentwidgets.components.vispy.drawing.selection_manager import SelectionManager
+from fluentkit.components.vispy.drawing.data_models import LineData, RectangleData, StyleData
+from fluentkit.components.vispy.drawing.layer_manager import LayerManager, Primitive
+from fluentkit.components.vispy.drawing.selection_manager import SelectionManager
 
 
 class _BenchCS:
@@ -97,7 +97,7 @@ def bench_gl_drag_20_of_1000(warmup: int = 10, trials: int = 60):
     """
     from PySide6.QtWidgets import QApplication
     from PySide6.QtTest import QTest
-    from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+    from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
     app = QApplication.instance() or QApplication([])
     w = InteractiveDrawingWidget(scale_factor=0.05)
@@ -159,7 +159,7 @@ def bench_large_layer_ops(count: int = 1000):
     """Benchmark batch add, non-batch add (100), select, multi-style update, layer toggle, and bulk delete."""
     from PySide6.QtWidgets import QApplication
     from PySide6.QtTest import QTest
-    from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+    from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
 
     app = QApplication.instance() or QApplication([])
     w = InteractiveDrawingWidget(scale_factor=0.05)
@@ -228,9 +228,9 @@ def bench_workbench_ops():
     """Benchmark demo/blank switch, idle mousemove, overlay repaint, theme switch, and SVG export (1,000 objs)."""
     from PySide6.QtWidgets import QApplication
     from PySide6.QtTest import QTest
-    from qfluentwidgets.common.config import Theme
-    from qfluentwidgets.common.style_sheet import setTheme
-    from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+    from fluentkit.common.config import Theme
+    from fluentkit.common.style_sheet import setTheme
+    from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
     app = QApplication.instance() or QApplication([])
     wb = DrawingViewWorkbench()
@@ -300,9 +300,9 @@ def bench_qtest_interaction_steps(steps: int = 10):
     from PySide6.QtCore import QPoint, Qt
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QApplication
-    from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-    from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-    from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+    from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+    from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+    from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
     app = QApplication.instance() or QApplication([])
 

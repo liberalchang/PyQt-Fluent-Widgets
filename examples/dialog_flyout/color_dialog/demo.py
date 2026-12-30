@@ -3,7 +3,7 @@ import sys
 
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication, QWidget
-from qfluentwidgets import ColorPickerButton, setTheme, Theme
+from fluentkit import ColorPickerButton, setTheme, Theme
 
 
 class Demo(QWidget):

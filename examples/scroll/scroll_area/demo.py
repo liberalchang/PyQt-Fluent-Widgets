@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import QEasingCurve, Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import SmoothScrollArea, PixmapLabel, ScrollBarHandleDisplayMode
+from fluentkit import SmoothScrollArea, PixmapLabel, ScrollBarHandleDisplayMode
 
 
 class Demo(SmoothScrollArea):

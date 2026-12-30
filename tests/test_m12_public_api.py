@@ -4,7 +4,7 @@ M12.1 公共兼容清单与 M12.4 重复创建销毁回归测试（离屏，stdl
 
 Run:
     $env:QT_QPA_PLATFORM='offscreen'
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m12_public_api.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m12_public_api.py -v
 """
 
 import importlib
@@ -25,11 +25,11 @@ if str(REPO_ROOT) not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent, SIGNAL
 from PySide6.QtWidgets import QApplication
 
-import qfluentwidgets as q
-from qfluentwidgets.common.design_tokens import designTokens, resetDesignTokens
-from qfluentwidgets.components import vispy as vispy_pkg
-from qfluentwidgets.components.vispy import assets as assets_pkg
-from qfluentwidgets.components.vispy import scene_assets as scene_assets_mod
+import fluentkit as q
+from fluentkit.common.design_tokens import designTokens, resetDesignTokens
+from fluentkit.components import vispy as vispy_pkg
+from fluentkit.components.vispy import assets as assets_pkg
+from fluentkit.components.vispy import scene_assets as scene_assets_mod
 from scripts import check_public_api
 
 MANIFEST_PATH = REPO_ROOT / "tests" / "fixtures" / "m12_public_api_manifest.json"
@@ -88,10 +88,10 @@ class TestM12PublicAPI(unittest.TestCase):
         self.assertFalse(report["eagerLoadedOnBaseImport"].get("open3d", False))
 
     def test_03_explicit_module_and_wildcard_imports(self):
-        from qfluentwidgets import PushButton
-        from qfluentwidgets.components.layout import AdaptiveLayout
-        from qfluentwidgets.components.vispy import VispySceneView
-        from qfluentwidgets.components.vispy.assets import read_asset
+        from fluentkit import PushButton
+        from fluentkit.components.layout import AdaptiveLayout
+        from fluentkit.components.vispy import VispySceneView
+        from fluentkit.components.vispy.assets import read_asset
 
         self.assertIsNotNone(PushButton)
         self.assertIsNotNone(AdaptiveLayout)
@@ -99,7 +99,7 @@ class TestM12PublicAPI(unittest.TestCase):
         self.assertTrue(callable(read_asset))
 
         wildcard_ns = {}
-        exec("from qfluentwidgets import *", wildcard_ns)
+        exec("from fluentkit import *", wildcard_ns)
         for name in q.__all__:
             self.assertIn(name, wildcard_ns, f"通配导入缺少 {name}")
 
@@ -153,13 +153,13 @@ class TestM12PublicAPI(unittest.TestCase):
             "import json, os, sys\n"
             "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-            "from qfluentwidgets import PushButton\n"
+            "from fluentkit import PushButton\n"
             "assert PushButton is not None\n"
             "print(json.dumps({\n"
             "    'vispy': 'vispy' in sys.modules,\n"
             "    'open3d': 'open3d' in sys.modules,\n"
-            "    'vispy_pkg': 'qfluentwidgets.components.vispy' in sys.modules,\n"
-            "    'assets_pkg': 'qfluentwidgets.components.vispy.assets' in sys.modules,\n"
+            "    'vispy_pkg': 'fluentkit.components.vispy' in sys.modules,\n"
+            "    'assets_pkg': 'fluentkit.components.vispy.assets' in sys.modules,\n"
             "}))\n"
         )
         proc = subprocess.run(
@@ -177,21 +177,21 @@ class TestM12PublicAPI(unittest.TestCase):
 
     def test_06_import_no_third_party_scanner_in_assets(self):
         """单独导入 assets 包本身不能扫描或导入 open3d / vispy"""
-        assets_init = REPO_ROOT / "qfluentwidgets" / "components" / "vispy" / "assets" / "__init__.py"
+        assets_init = REPO_ROOT / "fluentkit" / "components" / "vispy" / "assets" / "__init__.py"
         code = (
             "import importlib.util, json, os, sys, types\n"
             "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
             # 仅占位父包路径，避免触发 vispy/__init__.py -> vispy_canvas -> vispy
             "for name, path in (\n"
-            f"    ('qfluentwidgets', {str(REPO_ROOT / 'qfluentwidgets')!r}),\n"
-            f"    ('qfluentwidgets.components', {str(REPO_ROOT / 'qfluentwidgets' / 'components')!r}),\n"
-            f"    ('qfluentwidgets.components.vispy', {str(REPO_ROOT / 'qfluentwidgets' / 'components' / 'vispy')!r}),\n"
+            f"    ('fluentkit', {str(REPO_ROOT / 'fluentkit')!r}),\n"
+            f"    ('fluentkit.components', {str(REPO_ROOT / 'fluentkit' / 'components')!r}),\n"
+            f"    ('fluentkit.components.vispy', {str(REPO_ROOT / 'fluentkit' / 'components' / 'vispy')!r}),\n"
             "):\n"
             "    pkg = types.ModuleType(name)\n"
             "    pkg.__path__ = [path]\n"
             "    sys.modules[name] = pkg\n"
-            "import qfluentwidgets.components.vispy.assets as assets\n"
+            "import fluentkit.components.vispy.assets as assets\n"
             "print(json.dumps({\n"
             "    'open3d': 'open3d' in sys.modules,\n"
             "    'vispy': 'vispy' in sys.modules,\n"
@@ -212,7 +212,7 @@ class TestM12PublicAPI(unittest.TestCase):
 
     def test_07_repeated_create_destroy_30x_no_subscription_leak(self):
         """M12.4：重复创建和销毁 30 次，检查设计令牌订阅计数无持续增长且回调无异常"""
-        from qfluentwidgets.components.vispy import (
+        from fluentkit.components.vispy import (
             AxisIndicator,
             LayerPanel,
             MeasureTool,
@@ -222,7 +222,7 @@ class TestM12PublicAPI(unittest.TestCase):
         )
 
         # 强制使用降级模式，避免 offscreen 下反复创建 GL 上下文干扰计数
-        with mock.patch("qfluentwidgets.components.vispy.scene_view.VISPY_AVAILABLE", False):
+        with mock.patch("fluentkit.components.vispy.scene_view.VISPY_AVAILABLE", False):
             # 预热一次消除首次初始化影响
             w0 = VispySceneView()
             p0 = LayerPanel(w0)
@@ -265,21 +265,21 @@ class TestM12PublicAPI(unittest.TestCase):
 
     def test_08_image_utils_lazy_export_m11_compat(self):
         """联合 M11：模拟启动不预载 image_utils 时，完整环境仍保留 __all__/dir()/通配/显式导入，最小环境不暴露"""
-        # 1. 完整环境模拟 M11（仅在导入 qfluentwidgets 期间阻止 acrylic_label 提前拉入 common.image_utils）
+        # 1. 完整环境模拟 M11（仅在导入 fluentkit 期间阻止 acrylic_label 提前拉入 common.image_utils）
         code_m11_full = (
             "import importlib, importlib.abc, json, os, sys\n"
             "os.environ['QT_QPA_PLATFORM'] = 'offscreen'\n"
             "class BlockOnce(importlib.abc.MetaPathFinder):\n"
             "    active = True\n"
             "    def find_spec(self, name, path, target=None):\n"
-            "        if self.active and name == 'qfluentwidgets.common.image_utils':\n"
+            "        if self.active and name == 'fluentkit.common.image_utils':\n"
             "            raise ModuleNotFoundError('simulated M11 lazy acrylic')\n"
             "        return None\n"
             "blocker = BlockOnce()\n"
             "sys.meta_path.insert(0, blocker)\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-            "from qfluentwidgets import PushButton\n"
-            "import qfluentwidgets as q\n"
+            "from fluentkit import PushButton\n"
+            "import fluentkit as q\n"
             "assert PushButton is not None\n"
             "eager = {m: (m in sys.modules) for m in ('numpy', 'PIL', 'scipy', 'colorthief', 'vispy', 'open3d')}\n"
             "in_all = 'image_utils' in q.__all__\n"
@@ -295,10 +295,10 @@ class TestM12PublicAPI(unittest.TestCase):
             "# 解除阻断后：显式导入与通配导入均应延迟解析为同一模块对象并缓存\n"
             "blocker.active = False\n"
             "importlib.invalidate_caches()\n"
-            "from qfluentwidgets import image_utils as top_iu\n"
-            "from qfluentwidgets.common import image_utils as common_iu\n"
+            "from fluentkit import image_utils as top_iu\n"
+            "from fluentkit.common import image_utils as common_iu\n"
             "ns = {}\n"
-            "exec('from qfluentwidgets import *', ns)\n"
+            "exec('from fluentkit import *', ns)\n"
             "print(json.dumps({\n"
             "    'eager': eager,\n"
             "    'in_all': in_all,\n"
@@ -346,9 +346,9 @@ class TestM12PublicAPI(unittest.TestCase):
                 "        return None\n"
                 "sys.meta_path.insert(0, Blocker())\n"
                 f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-                "import qfluentwidgets as q\n"
+                "import fluentkit as q\n"
                 "ns = {}\n"
-                "exec('from qfluentwidgets import *', ns)\n"
+                "exec('from fluentkit import *', ns)\n"
                 "err = ''\n"
                 "try:\n"
                 "    _ = q.image_utils\n"
@@ -390,9 +390,9 @@ class TestM12PublicAPI(unittest.TestCase):
             "sys.meta_path.insert(0, blocker)\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
             # 预先放入可无依赖导入的占位 common.image_utils，模拟 M11 函数内部惰性加载
-            "fake_iu = types.ModuleType('qfluentwidgets.common.image_utils')\n"
-            "sys.modules['qfluentwidgets.common.image_utils'] = fake_iu\n"
-            "import qfluentwidgets as q\n"
+            "fake_iu = types.ModuleType('fluentkit.common.image_utils')\n"
+            "sys.modules['fluentkit.common.image_utils'] = fake_iu\n"
+            "import fluentkit as q\n"
             "in_all = 'image_utils' in q.__all__\n"
             "in_dir = 'image_utils' in dir(q)\n"
             "err = ''\n"

@@ -23,8 +23,8 @@ AcrylicMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicMenu
-   from qfluentwidgets import Action
+   from fluentkit.components.material.acrylic_menu import AcrylicMenu
+   from fluentkit import Action
    from PySide6.QtWidgets import QApplication
    
    # 创建亚克力菜单
@@ -49,8 +49,8 @@ AcrylicCompleterMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicCompleterMenu
-   from qfluentwidgets import LineEdit
+   from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu
+   from fluentkit import LineEdit
    
    # 创建输入框
    line_edit = LineEdit()
@@ -68,8 +68,8 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicCheckableMenu
-   from qfluentwidgets import Action
+   from fluentkit.components.material.acrylic_menu import AcrylicCheckableMenu
+   from fluentkit import Action
    
    # 创建可勾选菜单
    checkable_menu = AcrylicCheckableMenu("选择选项", parent)
@@ -86,8 +86,8 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicMenu
-   from qfluentwidgets import PushButton, CardWidget, Action
+   from fluentkit.components.material.acrylic_menu import AcrylicMenu
+   from fluentkit import PushButton, CardWidget, Action
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    
@@ -208,8 +208,8 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicCompleterMenu
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_menu import AcrylicCompleterMenu
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class AutoCompleteMenuWidget(CardWidget):
@@ -226,7 +226,7 @@ AcrylicCheckableMenu
            title_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
            
            # 创建输入框
-           from qfluentwidgets import LineEdit
+           from fluentkit import LineEdit
            
            self.line_edit = LineEdit()
            self.line_edit.setPlaceholderText("输入编程语言名称...")
@@ -275,8 +275,8 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicCheckableMenu
-   from qfluentwidgets import PushButton, CardWidget, Action
+   from fluentkit.components.material.acrylic_menu import AcrylicCheckableMenu
+   from fluentkit import PushButton, CardWidget, Action
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    
@@ -368,8 +368,8 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu
-   from qfluentwidgets import Action
+   from fluentkit.components.material.acrylic_menu import AcrylicSystemTrayMenu, AcrylicCheckableSystemTrayMenu
+   from fluentkit import Action
    from PySide6.QtWidgets import QSystemTrayIcon, QApplication
    from PySide6.QtGui import QIcon
    
@@ -427,8 +427,8 @@ AcrylicCheckableMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_menu import AcrylicMenu
-   from qfluentwidgets import PushButton, CardWidget, Action
+   from fluentkit.components.material.acrylic_menu import AcrylicMenu
+   from fluentkit import PushButton, CardWidget, Action
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    

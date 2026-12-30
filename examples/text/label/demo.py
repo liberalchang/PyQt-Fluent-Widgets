@@ -3,7 +3,7 @@ import sys
 
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from qfluentwidgets import (CaptionLabel, BodyLabel, StrongBodyLabel, SubtitleLabel, TitleLabel,
+from fluentkit import (CaptionLabel, BodyLabel, StrongBodyLabel, SubtitleLabel, TitleLabel,
                             LargeTitleLabel, DisplayLabel, setTheme, Theme, HyperlinkLabel, setFont)
 
 
@@ -16,7 +16,7 @@ class Demo(QWidget):
         self.vBoxLayout.setSpacing(20)
 
         self.hyperlinkLabel = HyperlinkLabel(QUrl('https://github.com/'), 'GitHub')
-        # self.hyperlinkLabel.setUrl('https://qfluentwidgets.com')
+        # self.hyperlinkLabel.setUrl('https://liberalchang.github.io/PySide6-Fluent-Kit/')
         # self.hyperlinkLabel.setUnderlineVisible(True)
         # setFont(self.hyperlinkLabel, 18)
 

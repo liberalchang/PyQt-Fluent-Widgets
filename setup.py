@@ -8,14 +8,14 @@ from urllib.parse import quote, unquote
 import setuptools
 
 REPO_ROOT = Path(__file__).resolve().parent
-GITHUB_REPO_URL = "https://github.com/liberalchang/PyQt-Fluent-Widgets"
+GITHUB_REPO_URL = "https://github.com/liberalchang/PySide6-Fluent-Kit"
 _SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 _FENCE_OPEN_RE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
 
 
 def _read_version() -> str:
-    """Read package version statically without importing qfluentwidgets or Qt."""
-    version_file = Path(__file__).resolve().parent / 'qfluentwidgets' / '_version.py'
+    """Read package version statically without importing fluentkit or Qt."""
+    version_file = Path(__file__).resolve().parent / 'fluentkit' / '_version.py'
     tree = ast.parse(version_file.read_text(encoding='utf-8'), filename=str(version_file))
     for node in tree.body:
         if isinstance(node, ast.Assign):
@@ -300,23 +300,23 @@ def _build_long_description(version: str, repo_root: Path = REPO_ROOT) -> str:
 long_description = _build_long_description(_read_version())
 
 setuptools.setup(
-    name="PySide6-Fluent-Widgets-Liber",
+    name="PySide6-Fluent-Kit",
     version=_read_version(),
     keywords="pyside6 fluent widgets",
     author="liber",
     author_email="changxianglong@outlook.com",
-    description="A fluent design widgets library based on PySide6 (liber fork)",
+    description="A modern Fluent Design widgets library based on PySide6",
     long_description=long_description,
     long_description_content_type='text/markdown',
     license="GPLv3",
     python_requires=">=3.9",
-    url="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6",
+    url="https://github.com/liberalchang/PySide6-Fluent-Kit",
     packages=setuptools.find_packages(),
     package_data={
-        "qfluentwidgets": [
+        "fluentkit": [
             "py.typed",
         ],
-        "qfluentwidgets.components.chat_web": [
+        "fluentkit.components.chat_web": [
             "web/*.html",
             "web/*.css",
             "web/*.js",
@@ -330,7 +330,7 @@ setuptools.setup(
     include_package_data=True,
     install_requires=[
         "PySide6>=6.5.0",
-        "PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0",
+        "PySide6-Frameless-Kit==1.0.0",
         "darkdetect",
     ],
     extras_require = {
@@ -346,8 +346,8 @@ setuptools.setup(
         'Operating System :: OS Independent'
     ],
     project_urls={
-        'Documentation': 'https://liberalchang.github.io/PyQt-Fluent-Widgets/',
-        'Source Code': 'https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6',
-        'Bug Tracker': 'https://github.com/liberalchang/PyQt-Fluent-Widgets/issues',
+        'Documentation': 'https://liberalchang.github.io/PySide6-Fluent-Kit/',
+        'Source Code': 'https://github.com/liberalchang/PySide6-Fluent-Kit',
+        'Bug Tracker': 'https://github.com/liberalchang/PySide6-Fluent-Kit/issues',
     }
 )

@@ -21,8 +21,8 @@ IconWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.icon_widget import IconWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.icon_widget import IconWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建图标控件
    icon_widget = IconWidget(FIF.SETTING, parent=parent)
@@ -55,8 +55,8 @@ IconWidget
 
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QLabel
-   from qfluentwidgets.components.widgets.icon_widget import IconWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.icon_widget import IconWidget
+   from fluentkit import FluentIcon as FIF
    
    class IconDemo(QWidget):
        def __init__(self):

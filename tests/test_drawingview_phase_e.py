@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.common.config import Theme, qconfig
-from qfluentwidgets.common.style_sheet import setTheme
+from fluentkit.common.config import Theme, qconfig
+from fluentkit.common.style_sheet import setTheme
 from tests._drawing_helpers import ensure_qapp
 
 HAS_VISPY = importlib.util.find_spec("vispy") is not None
@@ -20,8 +20,8 @@ class TestPhaseEWorkbenchLifecycleAndPerf(unittest.TestCase):
         cls.app = ensure_qapp()
 
     def test_workbench_uses_real_document_vispy_stack_and_svg(self):
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
-        from qfluentwidgets.components.vispy.drawing.drawing_canvas import InteractiveDrawingCanvas
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.drawing_canvas import InteractiveDrawingCanvas
 
         wb = DrawingViewWorkbench()
         wb.resize(1280, 760)
@@ -91,8 +91,8 @@ class TestPhaseEWorkbenchLifecycleAndPerf(unittest.TestCase):
             wb.deleteLater()
 
     def test_workbench_lifecycle_30_cycles_returns_to_baseline(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_canvas import active_drawing_canvas_count
-        from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+        from fluentkit.components.vispy.drawing.drawing_canvas import active_drawing_canvas_count
+        from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
         base_live = active_drawing_canvas_count()
         for _ in range(30):

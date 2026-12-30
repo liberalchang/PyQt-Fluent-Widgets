@@ -3,8 +3,8 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QCompleter, QVBoxLayout
 
-from qfluentwidgets import ComboBox, setTheme, Theme, setThemeColor, EditableComboBox, setFont
-from qfluentwidgets.components.material import AcrylicComboBox, AcrylicEditableComboBox
+from fluentkit import ComboBox, setTheme, Theme, setThemeColor, EditableComboBox, setFont
+from fluentkit.components.material import AcrylicComboBox, AcrylicEditableComboBox
 
 
 class Demo(QWidget):

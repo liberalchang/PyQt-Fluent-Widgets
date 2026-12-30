@@ -38,15 +38,15 @@ CATALOG: List[Dict[str, object]] = [
         "isComposite": False,
         "isPriority": False,
         "summary": "遵循 Fluent 设计的通用数值输入框，支持上下限、步进、小数位、越界夹取与键盘步进。",
-        "module": "qfluentwidgets.components.widgets.number_box",
-        "importPath": "from qfluentwidgets import NumberBox",
+        "module": "fluentkit.components.widgets.number_box",
+        "importPath": "from fluentkit import NumberBox",
         "signature": "NumberBox(parent=None, *, value=0.0, minimum=0.0, maximum=100.0, step=1.0, decimals=0, clampOnOutOfRange=True)",
         "methods": "value(), setValue(v), minimum(), maximum(), setRange(lo, hi), setStep(step), setDecimals(n)",
         "signals": "valueChanged(float), editingFinished(), validationErrorChanged(str)",
         "previewFactory": "number_box",
         "screenshot": "assets/liber/number-box.png",
         "keywords": "input number spinbox 数值 输入 步进",
-        "code": """from qfluentwidgets import NumberBox
+        "code": """from fluentkit import NumberBox
 
 box = NumberBox(value=42, minimum=0, maximum=200, step=2, decimals=0)
 box.valueChanged.connect(lambda v: print("value:", v))
@@ -62,15 +62,15 @@ box.valueChanged.connect(lambda v: print("value:", v))
         "isComposite": False,
         "isPriority": False,
         "summary": "带单位切换与系数换算的数值输入控件，自动维护基准值 baseValue()，适合工程参数录入。",
-        "module": "qfluentwidgets.components.widgets.unit_spin_box",
-        "importPath": "from qfluentwidgets import UnitSpinBox",
+        "module": "fluentkit.components.widgets.unit_spin_box",
+        "importPath": "from fluentkit import UnitSpinBox",
         "signature": "UnitSpinBox(parent=None, *, value=0.0, unit='', units=None, minimum=0.0, maximum=100.0, decimals=2, convertOnUnitChange=True)",
         "methods": "value(), baseValue(), unit(), setUnit(u, convert=True), unitFactors()",
         "signals": "valueChanged(float), unitChanged(str)",
         "previewFactory": "unit_spin_box",
         "screenshot": "assets/liber/unit-spin-box.png",
         "keywords": "input unit spinbox 单位 换算 工程",
-        "code": """from qfluentwidgets import UnitSpinBox
+        "code": """from fluentkit import UnitSpinBox
 
 spin = UnitSpinBox(
     value=12.5,
@@ -92,15 +92,15 @@ spin.unitChanged.connect(lambda u: print("unit:", u, "base:", spin.baseValue()))
         "isComposite": False,
         "isPriority": False,
         "summary": "统一的文件/目录路径选择控件，支持文件过滤、存在性校验、清空按钮与可注入对话框处理器。",
-        "module": "qfluentwidgets.components.widgets.path_picker",
-        "importPath": "from qfluentwidgets import PathPicker, PathMode",
+        "module": "fluentkit.components.widgets.path_picker",
+        "importPath": "from fluentkit import PathPicker, PathMode",
         "signature": "PathPicker(parent=None, *, mode=PathMode.FILE, path='', filter='', placeholder='', clearable=True, mustExist=None)",
         "methods": "path(), setPath(p), validate(), setMode(mode), clear()",
         "signals": "pathChanged(str), pathSubmitted(str), validationErrorChanged(str)",
         "previewFactory": "path_picker",
         "screenshot": "assets/liber/path-picker.png",
         "keywords": "input path file folder 路径 文件 选择",
-        "code": """from qfluentwidgets import PathPicker, PathMode
+        "code": """from fluentkit import PathPicker, PathMode
 
 picker = PathPicker(
     mode=PathMode.FILE,
@@ -120,15 +120,15 @@ picker.pathChanged.connect(lambda p: print("path:", p))
         "isComposite": False,
         "isPriority": False,
         "summary": "AI 对话多行输入控件，支持 Enter/Ctrl+Enter 发送模式切换、字符上限、流式停止按钮与自动增高。",
-        "module": "qfluentwidgets.components.widgets.chat_input",
-        "importPath": "from qfluentwidgets import ChatInput, SendShortcutMode",
+        "module": "fluentkit.components.widgets.chat_input",
+        "importPath": "from fluentkit import ChatInput, SendShortcutMode",
         "signature": "ChatInput(placeholder='输入消息…', parent=None, *, maxLength=4000, shortcutMode=SendShortcutMode.ENTER, minLines=1, maxLines=6)",
         "methods": "text(), setText(s), setStopping(bool), setShortcutMode(mode), clear()",
         "signals": "sendRequested(str), stopRequested()",
         "previewFactory": "chat_input",
         "screenshot": "assets/liber/chat-input.png",
         "keywords": "input chat ai prompt 对话 输入框 发送",
-        "code": """from qfluentwidgets import ChatInput, SendShortcutMode
+        "code": """from fluentkit import ChatInput, SendShortcutMode
 
 inp = ChatInput(
     placeholder="输入问题，Enter 发送 / Shift+Enter 换行…",
@@ -173,8 +173,8 @@ page.show()
         "isComposite": False,
         "isPriority": True,
         "summary": "修复 P0-01/P0-02/P1-01 后的可排序表格：完整保留 Item、UserRole、图标、勾选与稀疏行，支持降序/升序/恢复源顺序三态排序与批量更新。",
-        "module": "qfluentwidgets.components.widgets.table_view",
-        "importPath": "from qfluentwidgets import SortableTableWidget",
+        "module": "fluentkit.components.widgets.table_view",
+        "importPath": "from fluentkit import SortableTableWidget",
         "signature": "SortableTableWidget(parent=None)",
         "methods": "setRowCount(n), setColumnCount(n), setItem(r, c, item), setUpdatesEnabled(bool), beginBatchUpdate()/endBatchUpdate()",
         "signals": "cellChanged(int, int), itemSelectionChanged()",
@@ -183,7 +183,7 @@ page.show()
         "keywords": "data table sort userrole 可排序 表格 P0-01 优先控件",
         "code": """from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTableWidgetItem
-from qfluentwidgets import SortableTableWidget
+from fluentkit import SortableTableWidget
 
 table = SortableTableWidget()
 table.setColumnCount(3)
@@ -204,15 +204,15 @@ table.setItem(0, 0, item)
         "isComposite": False,
         "isPriority": False,
         "summary": "基于 Qt 模型/代理模型的数据网格，支持类型化排序筛选、列显隐配置、批量勾选、就地编辑、自定义委托、可配置行高/交替背景/分隔线以及加载空态。",
-        "module": "qfluentwidgets.components.widgets.data_grid",
-        "importPath": "from qfluentwidgets import FluentDataGrid, DataColumn, DataColumnType",
+        "module": "fluentkit.components.widgets.data_grid",
+        "importPath": "from fluentkit import FluentDataGrid, DataColumn, DataColumnType",
         "signature": "FluentDataGrid(columns=None, records=None, *, checkable=True, editable=True, idField=None, showToolbar=True, showFooter=True)",
         "methods": "setRecords(rows), setFilterText(q), setRowHeight(px), setAlternatingRowColors(bool), setShowHorizontalGridLines(bool), setShowVerticalGridLines(bool), showColumnConfigMenu()",
         "signals": "currentRecordChanged(object), checkedChanged(list), cellEdited(object, str, object, object)",
         "previewFactory": "fluent_data_grid",
         "screenshot": "assets/liber/fluent-data-grid.png",
         "keywords": "data grid model proxy filter sort 数据网格 表格 列设置",
-        "code": """from qfluentwidgets import FluentDataGrid, DataColumn, DataColumnType
+        "code": """from fluentkit import FluentDataGrid, DataColumn, DataColumnType
 
 columns = [
     DataColumn("name", "名称", DataColumnType.TEXT, stretch=True),
@@ -233,15 +233,15 @@ grid.setAlternatingRowColors(True)
         "isComposite": False,
         "isPriority": False,
         "summary": "分组可折叠、可搜索的属性编辑器，支持文本/整数/浮点/单位/布尔/枚举/路径/自定义编辑器、默认值与修改计数标识。",
-        "module": "qfluentwidgets.components.widgets.property_grid",
-        "importPath": "from qfluentwidgets import PropertyGrid, PropertySpec, PropertyType",
+        "module": "fluentkit.components.widgets.property_grid",
+        "importPath": "from fluentkit import PropertyGrid, PropertySpec, PropertyType",
         "signature": "PropertyGrid(properties=None, *, showSearch=True, searchPlaceholder='搜索属性名称…', parent=None)",
         "methods": "setProperties(specs), value(k), setValue(k, v), setDefault(k, v), resetProperty(k), resetAll(), setSearchText(q)",
         "signals": "valueChanged(str, object), unitChanged(str, str), propertyReset(str, object), modifiedChanged(str, bool)",
         "previewFactory": "property_grid",
         "screenshot": "assets/liber/property-grid.png",
         "keywords": "data property inspector grid 属性面板 编辑器",
-        "code": """from qfluentwidgets import PropertyGrid, PropertySpec, PropertyType
+        "code": """from fluentkit import PropertyGrid, PropertySpec, PropertyType
 
 pg = PropertyGrid(properties=[
     PropertySpec("host", "主机地址", group="连接", valueType=PropertyType.TEXT, default="127.0.0.1"),
@@ -260,15 +260,15 @@ pg.valueChanged.connect(lambda k, v: print(k, v))
         "isComposite": False,
         "isPriority": False,
         "summary": "声明式表单容器，支持必填校验、就地错误提示、首个错误自动定位、条件显隐/必填联动以及一键重置。",
-        "module": "qfluentwidgets.components.widgets.fluent_form",
-        "importPath": "from qfluentwidgets import FluentForm, FormFieldSpec, FormFieldType",
+        "module": "fluentkit.components.widgets.fluent_form",
+        "importPath": "from fluentkit import FluentForm, FormFieldSpec, FormFieldType",
         "signature": "FluentForm(fields=None, *, validateOnChange=False, revalidateInvalidOnChange=True, parent=None)",
         "methods": "validate(focusFirstError=True), values(), setValues(d), reset()",
         "signals": "fieldChanged(str, object), valuesChanged(dict), validationChanged(bool)",
         "previewFactory": "fluent_form",
         "screenshot": "assets/liber/fluent-form.png",
         "keywords": "data form validation 表单 校验 联动",
-        "code": """from qfluentwidgets import FluentForm, FormFieldSpec, FormFieldType
+        "code": """from fluentkit import FluentForm, FormFieldSpec, FormFieldType
 
 form = FluentForm(fields=[
     FormFieldSpec("name", "名称", FormFieldType.TEXT, required=True, placeholder="请输入名称"),
@@ -289,15 +289,15 @@ ok = form.validate(focusFirstError=True)
         "isComposite": False,
         "isPriority": True,
         "summary": "在既有卡片式（card）选中效果之外提供轻量模式（light）：以底部指示条为主、弱化选中背景；支持双阈值 setResponsiveWidth 响应式隐藏文字、图标提示与方向键焦距漫游。",
-        "module": "qfluentwidgets.components.navigation.top_navigation_bar",
-        "importPath": "from qfluentwidgets import TopNavigationBar, FluentIcon",
+        "module": "fluentkit.components.navigation.top_navigation_bar",
+        "importPath": "from fluentkit import TopNavigationBar, FluentIcon",
         "signature": "TopNavigationBar(parent=None, showReturnButton=False)",
         "methods": "addItem(key, icon, text), setCurrentItem(key), setItemStyle('card'|'light'), setResponsiveWidth(hideW, showW), setTextVisible(bool)",
         "signals": "returnButton.clicked",
         "previewFactory": "top_navigation_bar",
         "screenshot": "assets/liber/top-navigation-bar.png",
         "keywords": "navigation topbar light responsive 顶部导航 轻量 响应 优先控件",
-        "code": """from qfluentwidgets import TopNavigationBar, FluentIcon
+        "code": """from fluentkit import TopNavigationBar, FluentIcon
 
 nav = TopNavigationBar(showReturnButton=False)
 nav.setItemStyle("light")  # 默认 'card' 保持不变
@@ -319,15 +319,15 @@ nav.setCurrentItem("home")
         "isComposite": False,
         "isPriority": True,
         "summary": "修复 P1-02 并升级响应式溢出优先级：同步 Qt QAction 注册与更多菜单、避免孤立分隔符，宽窗口显示图标与文字、窄窗口仅保留图标或收入溢出菜单。",
-        "module": "qfluentwidgets.components.widgets.command_bar",
-        "importPath": "from qfluentwidgets import CommandBar, Action, FluentIcon",
+        "module": "fluentkit.components.widgets.command_bar",
+        "importPath": "from fluentkit import CommandBar, Action, FluentIcon",
         "signature": "CommandBar(parent=None)",
         "methods": "addAction(action), addSeparator(), addHiddenAction(action), setToolButtonStyle(style), setSpacing(px)",
         "signals": "action.triggered",
         "previewFactory": "command_bar",
         "screenshot": "assets/liber/command-bar.png",
         "keywords": "command bar toolbar overflow action 命令栏 溢出 优先控件",
-        "code": """from qfluentwidgets import CommandBar, Action, FluentIcon
+        "code": """from fluentkit import CommandBar, Action, FluentIcon
 
 bar = CommandBar()
 bar.addAction(Action(FluentIcon.ADD, "新建", triggered=lambda: print("new")))
@@ -346,8 +346,8 @@ bar.addHiddenAction(Action(FluentIcon.SETTING, "设置", triggered=lambda: print
         "isComposite": False,
         "isPriority": False,
         "summary": "基于单一真实 QAction 同步菜单、工具栏、快捷键与搜索面板状态；CommandPalette 支持模糊搜索、最近使用与可用状态实时映射。",
-        "module": "qfluentwidgets.components.widgets.command_manager",
-        "importPath": "from qfluentwidgets import CommandManager, CommandPalette",
+        "module": "fluentkit.components.widgets.command_manager",
+        "importPath": "from fluentkit import CommandManager, CommandPalette",
         "signature": "CommandManager(parent=None, *, maxRecent=10) / CommandPalette(commandManager=None, parent=None)",
         "methods": "registerAction(id, action, group=..., keywords=...), execute(id), openPalette(), showPalette(), executeCommand(id), executeCurrent()",
         "signals": "commandExecuted(str), recentChanged(list)",
@@ -355,7 +355,7 @@ bar.addHiddenAction(Action(FluentIcon.SETTING, "设置", triggered=lambda: print
         "screenshot": "assets/liber/command-palette.png",
         "keywords": "command manager palette shortcut search 命令面板 快捷键",
         "code": """from PySide6.QtGui import QAction
-from qfluentwidgets import CommandManager, CommandPalette
+from fluentkit import CommandManager, CommandPalette
 
 mgr = CommandManager()
 act = QAction("切换主题")
@@ -378,15 +378,15 @@ mgr.execute("theme.toggle")
         "isComposite": False,
         "isPriority": False,
         "summary": "按容器宽度断点在宽/中/窄三档间自动调整列数与排列方式，适合仪表盘卡片网格与响应式工作区。",
-        "module": "qfluentwidgets.components.layout.adaptive_layout",
-        "importPath": "from qfluentwidgets import AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel",
+        "module": "fluentkit.components.layout.adaptive_layout",
+        "importPath": "from fluentkit import AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel",
         "signature": "AdaptiveGridLayout(parent=None, minItemWidth=200, maxItemWidth=None, breakpoints=None, equalRowHeight=True)",
         "methods": "addWidget(w), currentBreakpoint(), currentColumnCount(), columnCountForWidth(w)",
         "signals": "breakpointChanged(object), columnCountChanged(int)",
         "previewFactory": "adaptive_layout",
         "screenshot": "assets/liber/adaptive-layout.png",
         "keywords": "layout adaptive grid responsive 自适应 响应式 布局",
-        "code": """from qfluentwidgets import AdaptiveGridLayout, CardWidget
+        "code": """from fluentkit import AdaptiveGridLayout, CardWidget
 
 grid = AdaptiveGridLayout(minItemWidth=160, equalRowHeight=True)
 for i in range(6):
@@ -403,8 +403,8 @@ for i in range(6):
         "isComposite": False,
         "isPriority": False,
         "summary": "经典主从视图：宽屏并排显示列表与详情，窄屏自动切为单页下钻，并保留当前选中项与滚动位置。",
-        "module": "qfluentwidgets.components.layout.list_details_view",
-        "importPath": "from qfluentwidgets import ListDetailsView",
+        "module": "fluentkit.components.layout.list_details_view",
+        "importPath": "from fluentkit import ListDetailsView",
         "signature": "ListDetailsView(parent=None, breakpoints=None, singlePaneMaxWidth=None, listWidth=None)",
         "methods": "setListWidget(w), setDetailWidget(w), showDetail(), showList(), hasDetailOpen()",
         "signals": "breakpointChanged(object), detailOpened(object)",
@@ -412,7 +412,7 @@ for i in range(6):
         "screenshot": "assets/liber/list-details-view.png",
         "keywords": "layout list details master detail 列表 详情 主从",
         "code": """from PySide6.QtWidgets import QListWidget, QLabel
-from qfluentwidgets import ListDetailsView
+from fluentkit import ListDetailsView
 
 view = ListDetailsView()
 view.setListWidget(QListWidget())
@@ -429,8 +429,8 @@ view.setDetailWidget(QLabel("详情内容"))
         "isComposite": False,
         "isPriority": False,
         "summary": "适配 Fluent 主题与设计令牌的 QDockWidget，支持四向停靠、浮动、标签合并与默认布局恢复。",
-        "module": "qfluentwidgets.components.layout.fluent_dock_widget",
-        "importPath": "from qfluentwidgets import FluentDockWidget",
+        "module": "fluentkit.components.layout.fluent_dock_widget",
+        "importPath": "from fluentkit import FluentDockWidget",
         "signature": "FluentDockWidget(title='', parent=None, objectName=None, widget=None, useCustomTitleBar=True)",
         "methods": "setWidget(w), setFloating(bool), toggleViewAction()",
         "signals": "dockLocationChanged(area), topLevelChanged(bool)",
@@ -439,7 +439,7 @@ view.setDetailWidget(QLabel("详情内容"))
         "keywords": "layout dock panel float 停靠 浮动 工作区",
         "code": """from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMainWindow, QLabel
-from qfluentwidgets import FluentDockWidget
+from fluentkit import FluentDockWidget
 
 win = QMainWindow()
 dock = FluentDockWidget("属性", win, objectName="propDock", widget=QLabel("停靠内容"))
@@ -457,8 +457,8 @@ win.addDockWidget(Qt.RightDockWidgetArea, dock)
         "isComposite": False,
         "isPriority": False,
         "summary": "统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。",
-        "module": "qfluentwidgets.components.widgets.state_view",
-        "importPath": "from qfluentwidgets import StateView, ViewState, EmptyState, Skeleton, SkeletonShape",
+        "module": "fluentkit.components.widgets.state_view",
+        "importPath": "from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape",
         "signature": "StateView(content=None, state=ViewState.CONTENT, parent=None)",
         "methods": "setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)",
         "signals": "stateChanged(object), retryRequested()",
@@ -466,7 +466,7 @@ win.addDockWidget(Qt.RightDockWidgetArea, dock)
         "screenshot": "assets/liber/state-feedback.png",
         "keywords": "feedback state empty skeleton loading error 状态 空态 骨架屏 重试",
         "code": """from PySide6.QtWidgets import QLabel
-from qfluentwidgets import StateView, ViewState
+from fluentkit import StateView, ViewState
 
 sv = StateView(content=QLabel("数据内容"), state=ViewState.CONTENT)
 sv.setState(ViewState.LOADING)
@@ -484,15 +484,15 @@ sv.setState(ViewState.ERROR)
         "isComposite": False,
         "isPriority": False,
         "summary": "轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。",
-        "module": "qfluentwidgets.components.widgets.status_badge",
-        "importPath": "from qfluentwidgets import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar",
+        "module": "fluentkit.components.widgets.status_badge",
+        "importPath": "from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar",
         "signature": "StatusBadge(text='', level=StatusLevel.NEUTRAL) / Tag(text='', variant=TagVariant.NEUTRAL) / StatusBar(parent=None)",
         "methods": "setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)",
         "signals": "tag.closed(), tag.toggled(bool)",
         "previewFactory": "status_indicators",
         "screenshot": "assets/liber/status-indicators.png",
         "keywords": "feedback badge tag statusbar 状态 徽标 标签 状态栏",
-        "code": """from qfluentwidgets import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar
+        "code": """from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar
 
 badge = StatusBadge("就绪", level=StatusLevel.SUCCESS, showDot=True)
 tag = Tag("PCD", variant=TagVariant.INFO, closable=False)
@@ -535,15 +535,15 @@ viewer.show()
         "isComposite": False,
         "isPriority": True,
         "summary": "基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。",
-        "module": "qfluentwidgets.components.vispy.scene_property_panel",
-        "importPath": "from qfluentwidgets import ScenePropertyPanel, ScenePropertyBinder",
+        "module": "fluentkit.components.vispy.scene_property_panel",
+        "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
         "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
         "methods": "bindScene(scene), unbind_scene(), activeLayerId(), refresh(), resetTransform(), resetMaterial(), fitActiveLayer(), shutdown()",
         "signals": "boundLayerChanged(str), propertyApplied(str, str, object)",
         "previewFactory": "scene_property_panel",
         "screenshot": "assets/liber/scene-property-panel.png",
         "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
-        "code": """from qfluentwidgets import VispySceneView, ScenePropertyPanel
+        "code": """from fluentkit import VispySceneView, ScenePropertyPanel
 
 scene = VispySceneView()
 panel = ScenePropertyPanel(scene)
@@ -560,15 +560,15 @@ panel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))
         "isComposite": False,
         "isPriority": False,
         "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
-        "module": "qfluentwidgets.components.vispy",
-        "importPath": "from qfluentwidgets import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+        "module": "fluentkit.components.vispy",
+        "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
         "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
         "methods": "measureTool.add_point((x, y, z)), measureTool.clear(), layerPanel.unbind_scene()",
         "signals": "measureTool.measurementChanged(dict)",
         "previewFactory": "scene_overlays_measure",
         "screenshot": "assets/liber/scene-overlays-measure.png",
         "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-        "code": """from qfluentwidgets import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool
+        "code": """from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool
 
 scene = VispySceneView()
 axis = AxisIndicator(scene)
@@ -590,8 +590,8 @@ measure.add_point((3, 4, 0))
         "isComposite": False,
         "isPriority": False,
         "summary": "基于 QtWebEngine（PySide6-Addons）的 ECharts 图表组件与统一生命周期管理器 ChartManager（已修复 P2-01 注销信号泄漏）；缺失 WebEngine 或离屏环境下自动展示优雅降级提示。",
-        "module": "qfluentwidgets.components.charts",
-        "importPath": "from qfluentwidgets.components.charts import EChartsWidget, ChartManager",
+        "module": "fluentkit.components.charts",
+        "importPath": "from fluentkit.components.charts import EChartsWidget, ChartManager",
         "signature": "EChartsWidget(parent) / ChartManager()",
         "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
         "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)",
@@ -600,7 +600,7 @@ measure.add_point((3, 4, 0))
         "keywords": "charts echarts webengine chartmanager echartswidgetstrict 图表 可视化",
         "code": """# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy
 from PySide6.QtWidgets import QVBoxLayout, QWidget
-from qfluentwidgets.components.charts import EChartsWidget, ChartManager
+from fluentkit.components.charts import EChartsWidget, ChartManager
 
 config = {
     "title": {"text": "示例柱状图"},
@@ -612,7 +612,7 @@ config = {
 
 host = QWidget()
 layout = QVBoxLayout(host)
-# EChartsWidget 必须传入有效的 QWidget 父对象（qframelesswindow_liber 会调用 parent.window()）
+# EChartsWidget 必须传入有效的 QWidget 父对象（framelesskit 会调用 parent.window()）
 chart = EChartsWidget(host)
 layout.addWidget(chart)
 
@@ -635,15 +635,15 @@ host.show()
         "isComposite": False,
         "isPriority": False,
         "summary": "无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。",
-        "module": "qfluentwidgets.components.widgets.assistant_panel",
-        "importPath": "from qfluentwidgets import AssistantPanel, SuggestionItem, CitationItem",
+        "module": "fluentkit.components.widgets.assistant_panel",
+        "importPath": "from fluentkit import AssistantPanel, SuggestionItem, CitationItem",
         "signature": "AssistantPanel(parent=None, *, title='AI 助手', suggestions=(), shortcutMode=SendShortcutMode.ENTER)",
         "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
         "signals": "sendRequested(str), stopRequested(), retryRequested(str), citationClicked(object)",
         "previewFactory": "assistant_panel",
         "screenshot": "assets/liber/assistant-panel.png",
         "keywords": "ai assistant streaming chat 助手 流式 对话",
-        "code": """from qfluentwidgets import AssistantPanel, SuggestionItem
+        "code": """from fluentkit import AssistantPanel, SuggestionItem
 
 panel = AssistantPanel(
     title="AI 助手（模拟）",
@@ -664,15 +664,15 @@ panel.endStream(msg_id=msg_id)
         "isComposite": False,
         "isPriority": False,
         "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
-        "module": "qfluentwidgets.components.widgets.ai_cards",
-        "importPath": "from qfluentwidgets import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+        "module": "fluentkit.components.widgets.ai_cards",
+        "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
         "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=())",
         "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve(), approvalCard.reject()",
         "signals": "approvalCard.decided(object, str), approvalCard.approved(), approvalCard.rejected(), citationView.citationActivated(int)",
         "previewFactory": "ai_cards_diff",
         "screenshot": "assets/liber/ai-cards-diff.png",
         "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
-        "code": """from qfluentwidgets import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem
+        "code": """from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem
 
 tool = ToolCallCard("read_asset", status=ToolCallStatus.SUCCEEDED, durationMs=18)
 diff_text = (
@@ -698,8 +698,8 @@ cites = CitationView([CitationItem(1, "规划文档", "docs/项目分析与开�
         "isComposite": False,
         "isPriority": False,
         "summary": "增强输入与滑动条：前后缀标签输入框 LabelLineEdit、支持点击跳转的 ClickableSlider 与带数值浮标提示的 ToolTipSlider。",
-        "module": "qfluentwidgets.components.widgets.line_edit",
-        "importPath": "from qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider",
+        "module": "fluentkit.components.widgets.line_edit",
+        "importPath": "from fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider",
         "signature": "LabelLineEdit(parent=None, prefix=None, suffix=None) / ClickableSlider(orientation, parent=None) / ToolTipSlider(orientation=Qt.Horizontal, parent=None)",
         "methods": "setText(s), setRange(lo, hi), setValue(v), value()",
         "signals": "textChanged(str), valueChanged(int)",
@@ -707,7 +707,7 @@ cites = CitationView([CitationItem(1, "规划文档", "docs/项目分析与开�
         "screenshot": "",
         "keywords": "input enhanced labellineedit clickableslider tooltipslider 前缀 后缀 滑动条 提示",
         "code": """from PySide6.QtCore import Qt
-from qfluentwidgets import LabelLineEdit, ClickableSlider, ToolTipSlider
+from fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider
 
 edit = LabelLineEdit(prefix="https://", suffix=".com")
 edit.setText("github")
@@ -725,15 +725,15 @@ s2 = ToolTipSlider(Qt.Horizontal)
         "isComposite": False,
         "isPriority": False,
         "summary": "扩展颜色选择控件套件：CircleColorPicker 预设色环、ScreenColorPicker 屏幕吸管、ColorButton 颜色按钮、ColorPalette 调色板与 DropDownColorPalette。",
-        "module": "qfluentwidgets.components.dialog_box.circle_color_picker",
-        "importPath": "from qfluentwidgets import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette",
+        "module": "fluentkit.components.dialog_box.circle_color_picker",
+        "importPath": "from fluentkit import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette",
         "signature": "CircleColorPicker(colors=None, parent=None) / ScreenColorPicker(color=Qt.white, parent=None) / ColorButton(color, title, parent=None)",
         "methods": "setColor(c), color()",
         "signals": "colorChanged(QColor)",
         "previewFactory": "color_pickers",
         "screenshot": "",
         "keywords": "color picker circle screen palette button dropdown 颜色 选择器 吸管 调色板",
-        "code": """from qfluentwidgets import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon
+        "code": """from fluentkit import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon
 
 btn = ColorButton("#009faa", "选择颜色", icon=FluentIcon.PALETTE)
 circle = CircleColorPicker(["#009faa", "#0078d4", "#107c10", "#d83b01"])
@@ -750,8 +750,8 @@ circle.colorChanged.connect(lambda c: print("color:", c.name()))
         "isComposite": False,
         "isPriority": False,
         "summary": "集成 TopNavigationBar 的顶部水平导航主窗口，同时内嵌展示 card 与 light 两种风格对比及独立窗口启动按钮。",
-        "module": "qfluentwidgets.window.fluent_window",
-        "importPath": "from qfluentwidgets import TopNavigationFluentWindow",
+        "module": "fluentkit.window.fluent_window",
+        "importPath": "from fluentkit import TopNavigationFluentWindow",
         "signature": "TopNavigationFluentWindow(parent=None, showReturnButton=False)",
         "methods": "addSubInterface(interface, icon, text, position=...)",
         "signals": "继承 FluentWindow",
@@ -759,7 +759,7 @@ circle.colorChanged.connect(lambda c: print("color:", c.name()))
         "screenshot": "",
         "keywords": "window top navigation fluent 顶部 导航 窗口",
         "code": """from PySide6.QtWidgets import QWidget
-from qfluentwidgets import TopNavigationFluentWindow, FluentIcon
+from fluentkit import TopNavigationFluentWindow, FluentIcon
 
 win = TopNavigationFluentWindow()
 page = QWidget()
@@ -777,15 +777,15 @@ win.addSubInterface(page, FluentIcon.HOME, "首页")
         "isComposite": False,
         "isPriority": False,
         "summary": "遵循 Fluent Design 的应用级顶部菜单栏，配合 RoundMenu 呈现文件、编辑、视图等下拉菜单。",
-        "module": "qfluentwidgets.components.widgets.menu_bar",
-        "importPath": "from qfluentwidgets import MenuBar, MenuBarItem",
+        "module": "fluentkit.components.widgets.menu_bar",
+        "importPath": "from fluentkit import MenuBar, MenuBarItem",
         "signature": "MenuBar(parent=None) / MenuBarItem(text, menu=None, parent=None)",
         "methods": "addMenu(text, icon=None), addAction(action), addCheckableMenu(...)",
         "signals": "动作通过 RoundMenu / QAction triggered 触发",
         "previewFactory": "menu_bar",
         "screenshot": "",
         "keywords": "menu menubar roundmenu 菜单栏 下拉菜单",
-        "code": """from qfluentwidgets import MenuBar, Action, FluentIcon
+        "code": """from fluentkit import MenuBar, Action, FluentIcon
 
 bar = MenuBar()
 file_menu = bar.addMenu("文件(&F)", FluentIcon.FOLDER)
@@ -802,15 +802,15 @@ file_menu.addAction(Action(FluentIcon.SAVE, "保存"))
         "isComposite": False,
         "isPriority": False,
         "summary": "命令栏增强变体及 View 封装集：VerticalCommandBar / ResponsiveCommandBar / MovableCommandBar 及对应 *CommandBarView。",
-        "module": "qfluentwidgets.components.widgets.command_bar",
-        "importPath": "from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar",
+        "module": "fluentkit.components.widgets.command_bar",
+        "importPath": "from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar",
         "signature": "VerticalCommandBar(parent=None) / ResponsiveCommandBar(parent=None) / MovableCommandBar(parent=None)",
         "methods": "addAction(action), addHiddenAction(action), addSeparator()",
         "signals": "通过 QAction triggered 触发",
         "previewFactory": "command_bar_variants",
         "screenshot": "",
         "keywords": "commandbar commandbarview vertical responsive movable 命令栏 垂直 响应式 可拖拽",
-        "code": """from qfluentwidgets import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon
+        "code": """from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon
 
 bar = ResponsiveCommandBar()
 bar.addAction(Action(FluentIcon.ADD, "新建"))
@@ -827,15 +827,15 @@ bar.addAction(Action(FluentIcon.SAVE, "保存"))
         "isComposite": False,
         "isPriority": False,
         "summary": "面向绘图与编辑器的紧凑工具栏面板：VerticalToolPanel、HorizontalToolPanelView、ScrollableToolPanelView 与 ResponsiveToolPanelView。",
-        "module": "qfluentwidgets.components.widgets.tool_panel",
-        "importPath": "from qfluentwidgets import VerticalToolPanel",
+        "module": "fluentkit.components.widgets.tool_panel",
+        "importPath": "from fluentkit import VerticalToolPanel",
         "signature": "VerticalToolPanel(parent=None)",
         "methods": "addTool(data_dict), addSeparator(), addWidget(widget)",
         "signals": "工具按钮 clicked()",
         "previewFactory": "tool_panel",
         "screenshot": "",
         "keywords": "tool panel vertical horizontal scrollable responsive 工具面板",
-        "code": """from qfluentwidgets import VerticalToolPanel, FluentIcon
+        "code": """from fluentkit import VerticalToolPanel, FluentIcon
 
 panel = VerticalToolPanel()
 panel.addTool({"icon": FluentIcon.EDIT, "tooltip": "绘制"})
@@ -852,8 +852,8 @@ panel.addTool({"icon": FluentIcon.ZOOM_IN, "tooltip": "放大"})
         "isComposite": False,
         "isPriority": False,
         "summary": "支持左/右滑出抽屉面板的窗口容器组件，提供内嵌 Drawer 实时交互演示与独立 DrawerWindow 启动入口。",
-        "module": "qfluentwidgets.window.drawer_window",
-        "importPath": "from qfluentwidgets import DrawerWindow, Drawer",
+        "module": "fluentkit.window.drawer_window",
+        "importPath": "from fluentkit import DrawerWindow, Drawer",
         "signature": "DrawerWindow(parent=None) / Drawer(parent_container, direction)",
         "methods": "show_drawer(), hide_drawer()",
         "signals": "继承 QWidget / FluentWindow",
@@ -861,7 +861,7 @@ panel.addTool({"icon": FluentIcon.ZOOM_IN, "tooltip": "放大"})
         "screenshot": "",
         "keywords": "drawer window 抽屉 侧边 窗口",
         "code": """from PySide6.QtWidgets import QWidget
-from qfluentwidgets import Drawer
+from fluentkit import Drawer
 
 container = QWidget()
 drawer = Drawer(container, "left")
@@ -878,15 +878,15 @@ drawer.show_drawer()
         "isComposite": False,
         "isPriority": False,
         "summary": "基于 QML 标题栏/动效启动屏与 QWidget 内容页混合的桌面窗口框架（缺 QtQuick 时优雅降级）。",
-        "module": "qfluentwidgets.hybrid.fluent_hybrid_window",
-        "importPath": "from qfluentwidgets.hybrid import FluentHybridWindow, HybridSplashScreen",
+        "module": "fluentkit.hybrid.fluent_hybrid_window",
+        "importPath": "from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen",
         "signature": "FluentHybridWindow(parent=None) / HybridSplashScreen(parent=None)",
         "methods": "addSubInterface(...), show()",
         "signals": "继承 QWidget",
         "previewFactory": "hybrid_window",
         "screenshot": "",
         "keywords": "hybrid qml window splash 混合 窗口 启动页",
-        "code": """from qfluentwidgets.hybrid import FluentHybridWindow
+        "code": """from fluentkit.hybrid import FluentHybridWindow
 
 win = FluentHybridWindow()
 win.resize(900, 600)
@@ -903,8 +903,8 @@ win.show()
         "isComposite": False,
         "isPriority": False,
         "summary": "定制 Fluent 样式分割器：FluentSplitter 支持折叠按钮与主题化手柄，DragOnlySplitter 提供极简拖拽分隔线。",
-        "module": "qfluentwidgets.components.layout.splitter",
-        "importPath": "from qfluentwidgets import FluentSplitter, DragOnlySplitter",
+        "module": "fluentkit.components.layout.splitter",
+        "importPath": "from fluentkit import FluentSplitter, DragOnlySplitter",
         "signature": "FluentSplitter(orientation=Qt.Horizontal, parent=None) / DragOnlySplitter(orientation=Qt.Horizontal, parent=None)",
         "methods": "addWidget(w), setSizes(list), setOrientation(o)",
         "signals": "splitterMoved(int, int)",
@@ -913,7 +913,7 @@ win.show()
         "keywords": "splitter fluent dragonly layout 分割器 布局 折叠",
         "code": """from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget
-from qfluentwidgets import FluentSplitter, DragOnlySplitter
+from fluentkit import FluentSplitter, DragOnlySplitter
 
 sp = FluentSplitter(Qt.Horizontal)
 sp.addWidget(QWidget())
@@ -930,15 +930,15 @@ sp.addWidget(QWidget())
         "isComposite": False,
         "isPriority": False,
         "summary": "统一图标浏览器：收录 AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon（174 个），支持分类切换、实时搜索、分页与点击复制枚举名。",
-        "module": "qfluentwidgets.common.icon",
-        "importPath": "from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon",
+        "module": "fluentkit.common.icon",
+        "importPath": "from fluentkit import AntDesignIcon, DrawIcon, FluentIcon",
         "signature": "AntDesignIcon.HOME / DrawIcon.LINE / FluentIcon.ADD",
         "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
         "signals": "ToolButton clicked() 复制枚举名",
         "previewFactory": "extra_icons",
         "screenshot": "",
         "keywords": "icon antdesign drawicon fluenticon 图标 浏览器 搜索 600",
-        "code": """from qfluentwidgets import AntDesignIcon, DrawIcon, FluentIcon, ToolButton
+        "code": """from fluentkit import AntDesignIcon, DrawIcon, FluentIcon, ToolButton
 
 b1 = ToolButton(AntDesignIcon.HOME)
 b2 = ToolButton(DrawIcon.LINE)
@@ -955,8 +955,8 @@ b3 = ToolButton(FluentIcon.ADD)
         "isComposite": False,
         "isPriority": False,
         "summary": "基础 Vispy 二维/三维绘图与交互式画布套件，以多标签页聚合展示 2D 折线、3D 视口、DrawingViewWorkbench（含功能区域 Z 工具、空白画布从零绘制、路径自动建站/约束校验与正/反/双向方向、实时相机同步）、DrawingView 与 InteractiveDrawingWidget。",
-        "module": "qfluentwidgets.components.vispy",
-        "importPath": "from qfluentwidgets import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget",
+        "module": "fluentkit.components.vispy",
+        "importPath": "from fluentkit import VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget",
         "signature": "VispyWidget2D(parent=None) / VispyWidget3D(parent=None, camera_mode='turntable') / DrawingViewWorkbench(parent=None, *, blank=False) / DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
         "methods": "add_line(pos, color='white', width=1.0), add_polygon(pos, color='white', border_color=None), addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addStation(x, y, name=''), addPath(start_station_id, end_station_id, direction='forward'), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible()",
         "signals": "VispyWidget2D/3D: visualAdded(str), visualRemoved(str); InteractiveDrawingWidget: primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)",
@@ -964,7 +964,7 @@ b3 = ToolButton(FluentIcon.ADD)
         "screenshot": "",
         "keywords": "vispy 2d 3d drawing workbench blank zone station path direction camera interactive canvas 绘图 画布 工作台 空白画布 功能区域 站点 路径 方向 交互",
         "code": """import numpy as np
-from qfluentwidgets import VispyWidget2D
+from fluentkit import VispyWidget2D
 
 w2d = VispyWidget2D()
 xs = np.linspace(0, 10, 100)
@@ -981,8 +981,8 @@ w2d.add_line(np.column_stack([xs, np.sin(xs)]), color="#009faa", width=2.0)
         "isComposite": False,
         "isPriority": False,
         "summary": "基于 QtWebEngine 的流式对话视图（Markdown / KaTeX / 代码高亮），在离屏或无 WebEngine 环境安全降级/手动挂载。",
-        "module": "qfluentwidgets.components.chat_web.streaming_chat_view",
-        "importPath": "from qfluentwidgets.components.chat_web import StreamingChatView",
+        "module": "fluentkit.components.chat_web.streaming_chat_view",
+        "importPath": "from fluentkit.components.chat_web import StreamingChatView",
         "signature": "StreamingChatView(parent=None)",
         "methods": "appendMessage(...), beginStream(...), appendStream(...), endStream(...), clear()",
         "signals": "actionRequested, copyRequested",
@@ -990,7 +990,7 @@ w2d.add_line(np.column_stack([xs, np.sin(xs)]), color="#009faa", width=2.0)
         "screenshot": "",
         "keywords": "chat streaming webengine markdown katex 流式 对话",
         "code": """from PySide6.QtWidgets import QWidget, QVBoxLayout
-from qfluentwidgets.components.chat_web import StreamingChatView
+from fluentkit.components.chat_web import StreamingChatView
 
 host = QWidget()
 view = StreamingChatView(host)
@@ -1008,15 +1008,15 @@ view.appendMessage("user", "你好")
         "isComposite": False,
         "isPriority": False,
         "summary": "纯 Qt 原生对话组件家族（零 WebEngine 依赖）：多轮消息流、消息气泡与语法代码块。",
-        "module": "qfluentwidgets.components.widgets.chat",
-        "importPath": "from qfluentwidgets import ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatRole",
+        "module": "fluentkit.components.widgets.chat",
+        "importPath": "from fluentkit import ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatRole",
         "signature": "ChatConversationView(parent=None) / CodeBlockWidget(language='', code='', parent=None) / ChatBubble(role, parent=None)",
         "methods": "addMessage(role, text_or_segments, avatar=None, show_actions=False)",
         "signals": "代码块复制与动作回调",
         "previewFactory": "chat_native",
         "screenshot": "",
         "keywords": "chat native conversation bubble codeblock 原生 对话 气泡 代码块",
-        "code": """from qfluentwidgets import ChatConversationView, ChatRole
+        "code": """from fluentkit import ChatConversationView, ChatRole
 
 conv = ChatConversationView()
 conv.addMessage(ChatRole.USER, "你好，演示原生对话")
@@ -1375,8 +1375,8 @@ page.show()
         "isComposite": False,
         "isPriority": False,
         "summary": "上游官方窗口框架：FluentWindow、MSFluentWindow、SplitFluentWindow 与 SplashScreen 启动页。",
-        "module": "qfluentwidgets.window",
-        "importPath": "from qfluentwidgets import FluentWindow, MSFluentWindow, SplitFluentWindow, SplashScreen",
+        "module": "fluentkit.window",
+        "importPath": "from fluentkit import FluentWindow, MSFluentWindow, SplitFluentWindow, SplashScreen",
         "signature": "FluentWindow(parent=None, showReturnButton=True) / MSFluentWindow(parent=None) / SplitFluentWindow(parent=None)",
         "methods": "addSubInterface(interface, icon, text, position=...)",
         "signals": "继承 QWidget",
@@ -1384,7 +1384,7 @@ page.show()
         "screenshot": "",
         "keywords": "official 官方 window fluentwindow msfluentwindow splitfluentwindow splashscreen 窗口",
         "code": """from PySide6.QtWidgets import QWidget
-from qfluentwidgets import FluentWindow, FluentIcon
+from fluentkit import FluentWindow, FluentIcon
 
 win = FluentWindow()
 page = QWidget()
@@ -1403,15 +1403,15 @@ win.show()
         "isComposite": False,
         "isPriority": False,
         "summary": "上游官方设置页面组件：SettingCardGroup、Switch/ComboBox/Range/Color/Push/OptionsSettingCard（内存配置不写盘）。",
-        "module": "qfluentwidgets.components.settings",
-        "importPath": "from qfluentwidgets import SettingCardGroup, SwitchSettingCard, ComboBoxSettingCard, RangeSettingCard, ColorSettingCard, PushSettingCard, OptionsSettingCard",
+        "module": "fluentkit.components.settings",
+        "importPath": "from fluentkit import SettingCardGroup, SwitchSettingCard, ComboBoxSettingCard, RangeSettingCard, ColorSettingCard, PushSettingCard, OptionsSettingCard",
         "signature": "SettingCardGroup(title, parent=None)",
         "methods": "addSettingCard(card)",
         "signals": "各卡片值变更信号",
         "previewFactory": "official_settings",
         "screenshot": "",
         "keywords": "official 官方 setting settingcard switch range color options 设置 卡片",
-        "code": """from qfluentwidgets import SettingCardGroup, SwitchSettingCard, ConfigItem, BoolValidator, FluentIcon
+        "code": """from fluentkit import SettingCardGroup, SwitchSettingCard, ConfigItem, BoolValidator, FluentIcon
 
 item = ConfigItem("Demo", "AutoSave", True, BoolValidator())
 group = SettingCardGroup("常规")
@@ -1428,15 +1428,15 @@ group.addSettingCard(SwitchSettingCard(FluentIcon.SAVE, "自动保存", "示例�
         "isComposite": False,
         "isPriority": False,
         "summary": "上游官方多媒体控件：SimpleMediaPlayBar、StandardMediaPlayBar 与 VideoWidget（缺依赖时优雅降级）。",
-        "module": "qfluentwidgets.multimedia",
-        "importPath": "from qfluentwidgets.multimedia import SimpleMediaPlayBar, StandardMediaPlayBar, VideoWidget",
+        "module": "fluentkit.multimedia",
+        "importPath": "from fluentkit.multimedia import SimpleMediaPlayBar, StandardMediaPlayBar, VideoWidget",
         "signature": "SimpleMediaPlayBar(parent=None) / StandardMediaPlayBar(parent=None) / VideoWidget(parent=None)",
         "methods": "play(), pause(), stop(), setVolume(v)",
         "signals": "继承 QWidget",
         "previewFactory": "official_media",
         "screenshot": "",
         "keywords": "official 官方 media video player playbar 多媒体 视频 播放",
-        "code": """from qfluentwidgets.multimedia import StandardMediaPlayBar, VideoWidget
+        "code": """from fluentkit.multimedia import StandardMediaPlayBar, VideoWidget
 
 bar = StandardMediaPlayBar()
 video = VideoWidget()
@@ -1452,15 +1452,15 @@ video = VideoWidget()
         "isComposite": False,
         "isPriority": False,
         "summary": "上游官方排版标签与图片展示：DisplayLabel、TitleLabel、SubtitleLabel、BodyLabel、HyperlinkLabel、AvatarWidget、ImageLabel 与 IconWidget。",
-        "module": "qfluentwidgets.components.widgets.label",
-        "importPath": "from qfluentwidgets import DisplayLabel, TitleLabel, BodyLabel, HyperlinkLabel, AvatarWidget, ImageLabel, IconWidget",
+        "module": "fluentkit.components.widgets.label",
+        "importPath": "from fluentkit import DisplayLabel, TitleLabel, BodyLabel, HyperlinkLabel, AvatarWidget, ImageLabel, IconWidget",
         "signature": "DisplayLabel(text, parent=None) / AvatarWidget(parent=None) / ImageLabel(parent=None)",
         "methods": "setImage(img), setRadius(r), setBorderRadius(tl, tr, br, bl)",
         "signals": "clicked()（AvatarWidget / HyperlinkLabel）",
         "previewFactory": "official_labels_avatars",
         "screenshot": "",
         "keywords": "official 官方 label display title body hyperlink avatar image icon 标签 头像 图片",
-        "code": """from qfluentwidgets import DisplayLabel, TitleLabel, BodyLabel, AvatarWidget, ImageLabel
+        "code": """from fluentkit import DisplayLabel, TitleLabel, BodyLabel, AvatarWidget, ImageLabel
 
 title = TitleLabel("标题")
 avatar = AvatarWidget()
@@ -1477,16 +1477,16 @@ avatar.setRadius(32)
         "isComposite": False,
         "isPriority": False,
         "summary": "补齐上游 12 个示例页未涵盖的官方控件：ModelComboBox、PlainTextEdit、TextBrowser、ElevatedCardWidget、HeaderCardWidget、AdaptiveFlowLayout、NavigationInterface、NavigationPanel、DotInfoBadge、IconInfoBadge、TransitionStackedWidget、SystemTrayMenu、FolderListDialog、AcrylicLineEdit、AcrylicComboBox 与 AcrylicMenu。",
-        "module": "qfluentwidgets.components",
-        "importPath": "from qfluentwidgets import ModelComboBox, ElevatedCardWidget, HeaderCardWidget, AdaptiveFlowLayout, NavigationInterface, NavigationPanel, DotInfoBadge, IconInfoBadge, SystemTrayMenu, TransitionStackedWidget, FolderListDialog",
+        "module": "fluentkit.components",
+        "importPath": "from fluentkit import ModelComboBox, ElevatedCardWidget, HeaderCardWidget, AdaptiveFlowLayout, NavigationInterface, NavigationPanel, DotInfoBadge, IconInfoBadge, SystemTrayMenu, TransitionStackedWidget, FolderListDialog",
         "signature": "多标签页交互演示（输入与卡片 / 布局与导航 / 徽标·过渡·菜单 / 亚克力材质）",
         "methods": "详见各控件 API 与 docs/site 官方控件文档",
         "signals": "详见各控件信号",
         "previewFactory": "official_supplement",
         "screenshot": "",
         "keywords": "official 官方 ModelComboBox PlainTextEdit TextBrowser ElevatedCardWidget HeaderCardWidget AdaptiveFlowLayout NavigationInterface NavigationPanel DotInfoBadge IconInfoBadge SystemTrayMenu TransitionStackedWidget FolderListDialog AcrylicMenu AcrylicLineEdit AcrylicComboBox",
-        "code": """from qfluentwidgets import ElevatedCardWidget, HeaderCardWidget, DotInfoBadge, InfoLevel, TransitionStackedWidget
-from qfluentwidgets.components.material import AcrylicLineEdit, AcrylicComboBox, AcrylicMenu
+        "code": """from fluentkit import ElevatedCardWidget, HeaderCardWidget, DotInfoBadge, InfoLevel, TransitionStackedWidget
+from fluentkit.components.material import AcrylicLineEdit, AcrylicComboBox, AcrylicMenu
 
 card = ElevatedCardWidget()
 header = HeaderCardWidget()

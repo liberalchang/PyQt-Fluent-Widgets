@@ -31,17 +31,17 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PACKAGE_NAME = "PySide6-Fluent-Widgets-Liber"
-VERSION_FILE = REPO_ROOT / "qfluentwidgets" / "_version.py"
+PACKAGE_NAME = "PySide6-Fluent-Kit"
+VERSION_FILE = REPO_ROOT / "fluentkit" / "_version.py"
 CHANGELOG_FILE = REPO_ROOT / "CHANGELOG.md"
 
 REMOVED_LEGACY_FILES = (
-    "qfluentwidgets/_rc/resource.qrc.backup",
-    "qfluentwidgets/_rc/resource.qrc.backup2",
-    "qfluentwidgets/components/vispy/drawing/backup/data_models.py.bak",
-    "qfluentwidgets/components/vispy/drawing/backup/drawing_canvas.py.bak",
-    "qfluentwidgets/components/vispy/drawing/backup/interaction_manager.py.bak",
-    "qfluentwidgets/untitled.ui",
+    "fluentkit/_rc/resource.qrc.backup",
+    "fluentkit/_rc/resource.qrc.backup2",
+    "fluentkit/components/vispy/drawing/backup/data_models.py.bak",
+    "fluentkit/components/vispy/drawing/backup/drawing_canvas.py.bak",
+    "fluentkit/components/vispy/drawing/backup/interaction_manager.py.bak",
+    "fluentkit/untitled.ui",
 )
 
 
@@ -50,7 +50,7 @@ def _normalize_newlines(text: str) -> str:
 
 
 def read_static_version(version_file: Path = VERSION_FILE) -> str:
-    """静态解析 qfluentwidgets/_version.py 中的 __version__，不导入 Qt。"""
+    """静态解析 fluentkit/_version.py 中的 __version__，不导入 Qt。"""
     source = _normalize_newlines(version_file.read_text(encoding="utf-8"))
     tree = ast.parse(source, filename=str(version_file))
     for node in tree.body:
@@ -97,8 +97,8 @@ def _resolve_git_commit(ref: str, cwd: Path | None = None) -> str:
 
 
 def _list_source_python_files(src_root: Path) -> set[str]:
-    """列出源码树中 qfluentwidgets/ 下的全部 Python 文件相对路径（POSIX）。"""
-    pkg_root = src_root / "qfluentwidgets"
+    """列出源码树中 fluentkit/ 下的全部 Python 文件相对路径（POSIX）。"""
+    pkg_root = src_root / "fluentkit"
     if not pkg_root.is_dir():
         return set()
     return {
@@ -109,10 +109,10 @@ def _list_source_python_files(src_root: Path) -> set[str]:
 
 
 def _list_git_python_files(commit_sha: str, cwd: Path | None = None) -> set[str]:
-    """从固定 git commit 读取 qfluentwidgets/ 下的全部 Python 文件集合。"""
+    """从固定 git commit 读取 fluentkit/ 下的全部 Python 文件集合。"""
     work_dir = REPO_ROOT if cwd is None else cwd
     proc = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", commit_sha, "--", "qfluentwidgets"],
+        ["git", "ls-tree", "-r", "--name-only", commit_sha, "--", "fluentkit"],
         cwd=str(work_dir),
         capture_output=True,
         text=True,
@@ -193,11 +193,11 @@ def inspect_wheel(
                 ]
                 break
 
-    py_files = sorted(n for n in names if n.startswith("qfluentwidgets/") and n.endswith(".py"))
+    py_files = sorted(n for n in names if n.startswith("fluentkit/") and n.endswith(".py"))
     py_file_set = set(py_files)
     chat_web_files = [
         n for n in names
-        if n.startswith("qfluentwidgets/components/chat_web/web/") and not n.endswith("/")
+        if n.startswith("fluentkit/components/chat_web/web/") and not n.endswith("/")
     ]
     legacy_present = [f for f in REMOVED_LEGACY_FILES if f in name_set]
 
@@ -232,20 +232,20 @@ def inspect_wheel(
         "extra_python_files": extra_py_files,
         "python_files": py_files,
         "chat_web_files_count": len(chat_web_files),
-        "has_py_typed": "qfluentwidgets/py.typed" in name_set,
-        "has_version_module": "qfluentwidgets/_version.py" in name_set,
-        "has_main_qrc": "qfluentwidgets/_rc/resource.py" in name_set,
-        "has_hybrid_qrc": "qfluentwidgets/hybrid/resource_qml.py" in name_set,
+        "has_py_typed": "fluentkit/py.typed" in name_set,
+        "has_version_module": "fluentkit/_version.py" in name_set,
+        "has_main_qrc": "fluentkit/_rc/resource.py" in name_set,
+        "has_hybrid_qrc": "fluentkit/hybrid/resource_qml.py" in name_set,
         "forbidden_legacy_files_present": legacy_present,
         "ok": (
             version_ok
             and requires_python_ok
             and sha256_ok
             and py_set_ok
-            and "qfluentwidgets/py.typed" in name_set
-            and "qfluentwidgets/_version.py" in name_set
-            and "qfluentwidgets/_rc/resource.py" in name_set
-            and "qfluentwidgets/hybrid/resource_qml.py" in name_set
+            and "fluentkit/py.typed" in name_set
+            and "fluentkit/_version.py" in name_set
+            and "fluentkit/_rc/resource.py" in name_set
+            and "fluentkit/hybrid/resource_qml.py" in name_set
             and len(chat_web_files) >= 31
             and not legacy_present
         ),
@@ -295,7 +295,7 @@ def build_wheel(
         build_src = _export_git_archive(tmp_path, pinned_commit) if (from_git and pinned_commit) else REPO_ROOT
 
         # 从实际待构建源码目录读取版本与 CHANGELOG，并采集精确 Python 文件集合
-        expected_version = read_static_version(build_src / "qfluentwidgets" / "_version.py")
+        expected_version = read_static_version(build_src / "fluentkit" / "_version.py")
         changelog_ok = check_changelog_version(expected_version, build_src / "CHANGELOG.md")
         if check_changelog and not changelog_ok:
             raise RuntimeError(f"待构建源码 CHANGELOG.md 中未找到版本 {expected_version} 的条目")
@@ -376,15 +376,15 @@ def _safe_ver(name):
 expected_version = sys.argv[1]
 venv_prefix = pathlib.Path(sys.prefix).resolve()
 
-import qfluentwidgets
-pkg_file = pathlib.Path(qfluentwidgets.__file__).resolve()
+import fluentkit
+pkg_file = pathlib.Path(fluentkit.__file__).resolve()
 in_venv = venv_prefix in pkg_file.parents
-meta_ver = md.version("PySide6-Fluent-Widgets-Liber")
+meta_ver = md.version("PySide6-Fluent-Kit")
 has_numpy = importlib.util.find_spec("numpy") is not None
 
 from PySide6.QtCore import QFile
 from PySide6.QtWidgets import QApplication
-from qfluentwidgets import (
+from fluentkit import (
     FluentDataGrid,
     FluentIcon,
     FluentWindow,
@@ -396,7 +396,7 @@ from qfluentwidgets import (
     Theme,
     setTheme,
 )
-from qfluentwidgets.components.data_workspace.workflow_guard import RequestEpochGuard
+from fluentkit.components.data_workspace.workflow_guard import RequestEpochGuard
 
 core_smoke_symbols = {
     "FluentWindow": FluentWindow,
@@ -426,7 +426,7 @@ hy_proc = subprocess.run(
     [
         sys.executable, "-B", "-c",
         "import json; from PySide6.QtCore import QFile; "
-        "from qfluentwidgets.hybrid import FluentHybridWindow; "
+        "from fluentkit.hybrid import FluentHybridWindow; "
         "uris=[':/qml/SideNavigation.qml',':/qml/TitleBar.qml',':/qml/NavigationItem.qml',':/qml/Splash.qml',':/qss/qss/light/theme.qss',':/qss/qss/dark/theme.qss']; "
         "print(json.dumps({u: QFile.exists(u) for u in uris}))",
     ],
@@ -443,13 +443,13 @@ result = {
     "profile": "slim",
     "package_file": str(pkg_file),
     "in_venv": in_venv,
-    "runtime_version": qfluentwidgets.__version__,
+    "runtime_version": fluentkit.__version__,
     "metadata_version": meta_ver,
     "python_version": platform.python_version(),
     "pyside6_version": _safe_ver("PySide6"),
-    "frameless_version": _safe_ver("PySide6-Frameless-Window-Liber"),
+    "frameless_version": _safe_ver("PySide6-Frameless-Kit"),
     "darkdetect_version": _safe_ver("darkdetect"),
-    "version_ok": qfluentwidgets.__version__ == expected_version and meta_ver == expected_version,
+    "version_ok": fluentkit.__version__ == expected_version and meta_ver == expected_version,
     "numpy_installed": has_numpy,
     "stop_watch": sw,
     "stop_watch_ok": all(v["exists"] and not v["is_null"] for v in sw.values()),
@@ -491,10 +491,10 @@ def _safe_ver(name):
 expected_version = sys.argv[1]
 venv_prefix = pathlib.Path(sys.prefix).resolve()
 
-import qfluentwidgets
-pkg_file = pathlib.Path(qfluentwidgets.__file__).resolve()
+import fluentkit
+pkg_file = pathlib.Path(fluentkit.__file__).resolve()
 in_venv = venv_prefix in pkg_file.parents
-meta_ver = md.version("PySide6-Fluent-Widgets-Liber")
+meta_ver = md.version("PySide6-Fluent-Kit")
 
 from PySide6.QtCore import QFile
 from PySide6.QtWidgets import QApplication
@@ -508,11 +508,11 @@ for mod in ("numpy", "scipy", "PIL", "colorthief", "vispy", "OpenGL"):
     except Exception as exc:
         deps[mod] = f"ERROR: {exc}"
 
-from qfluentwidgets.common import image_utils
+from fluentkit.common import image_utils
 image_utils_ok = hasattr(image_utils, "gaussianBlur")
 
 try:
-    from qfluentwidgets.components.vispy import VispySceneView, scene_assets
+    from fluentkit.components.vispy import VispySceneView, scene_assets
     vispy_ok = VispySceneView is not None and scene_assets is not None
     vispy_error = ""
 except Exception as exc:
@@ -553,13 +553,13 @@ result = {
     "profile": "full",
     "package_file": str(pkg_file),
     "in_venv": in_venv,
-    "runtime_version": qfluentwidgets.__version__,
+    "runtime_version": fluentkit.__version__,
     "metadata_version": meta_ver,
     "python_version": platform.python_version(),
     "pyside6_version": _safe_ver("PySide6"),
-    "frameless_version": _safe_ver("PySide6-Frameless-Window-Liber"),
+    "frameless_version": _safe_ver("PySide6-Frameless-Kit"),
     "darkdetect_version": _safe_ver("darkdetect"),
-    "version_ok": qfluentwidgets.__version__ == expected_version and meta_ver == expected_version,
+    "version_ok": fluentkit.__version__ == expected_version and meta_ver == expected_version,
     "deps": deps,
     "image_utils_ok": image_utils_ok,
     "vispy_ok": vispy_ok,
@@ -683,7 +683,7 @@ def verify_wheel_in_venv(
                     str(py),
                     "-B",
                     "-c",
-                    "import importlib.util; raise SystemExit(0 if importlib.util.find_spec('qfluentwidgets') is None else 1)",
+                    "import importlib.util; raise SystemExit(0 if importlib.util.find_spec('fluentkit') is None else 1)",
                 ],
                 cwd=str(outside_cwd),
                 env=clean_env,
@@ -771,9 +771,9 @@ def main(argv: list[str] | None = None) -> int:
             git_py_files = _list_git_python_files(pinned_expected)
             expected_py_files = git_py_files
             if not args.provenance:
-                ver_blob = _run_git(["show", f"{pinned_expected}:qfluentwidgets/_version.py"])
+                ver_blob = _run_git(["show", f"{pinned_expected}:fluentkit/_version.py"])
                 if not ver_blob:
-                    raise RuntimeError(f"commit {pinned_expected} 中未找到 qfluentwidgets/_version.py")
+                    raise RuntimeError(f"commit {pinned_expected} 中未找到 fluentkit/_version.py")
                 tree = ast.parse(_normalize_newlines(ver_blob))
                 parsed_ver = None
                 for node in tree.body:
@@ -782,7 +782,7 @@ def main(argv: list[str] | None = None) -> int:
                             if isinstance(target, ast.Name) and target.id == "__version__":
                                 parsed_ver = str(ast.literal_eval(node.value)).strip()
                 if not parsed_ver:
-                    raise RuntimeError(f"无法从 {pinned_expected}:qfluentwidgets/_version.py 解析 __version__")
+                    raise RuntimeError(f"无法从 {pinned_expected}:fluentkit/_version.py 解析 __version__")
                 expected_version = parsed_ver
             source_ref_used = pinned_expected
 

@@ -8,7 +8,7 @@
 
 **新的文件结构**:
 ```
-qfluentwidgets/
+fluentkit/
 ├── components/
 │   ├── vispy/                    # ✅ 新建独立目录
 │   │   ├── __init__.py           # ✅ 包初始化文件
@@ -23,7 +23,7 @@ qfluentwidgets/
 ```
 
 **修改内容**:
-- ✅ 创建 `qfluentwidgets/components/vispy/` 目录
+- ✅ 创建 `fluentkit/components/vispy/` 目录
 - ✅ 移动 3 个核心文件到新目录
 - ✅ 创建包初始化文件 `__init__.py`
 - ✅ 更新主包导入路径
@@ -66,7 +66,7 @@ qfluentwidgets/
 
 ### ✅ 导入测试
 ```bash
-python -c "from qfluentwidgets import VispyWidget2D, VispyWidget3D; print('✅ Import successful')"
+python -c "from fluentkit import VispyWidget2D, VispyWidget3D; print('✅ Import successful')"
 ```
 **结果**: ✅ 成功
 
@@ -87,7 +87,7 @@ python tests/vispy/test_vispy_widget.py
 
 ### 📦 包管理改进
 
-1. **独立包**: `qfluentwidgets.components.vispy` 独立模块
+1. **独立包**: `fluentkit.components.vispy` 独立模块
 2. **清晰导出**: 通过 `__init__.py` 明确导出接口
 3. **向后兼容**: 保持原有导入路径有效
 4. **依赖管理**: 可选依赖，优雅降级
@@ -115,7 +115,7 @@ python tests/vispy/test_vispy_widget.py
 
 ### 基本导入
 ```python
-from qfluentwidgets import VispyWidget2D, VispyWidget3D
+from fluentkit import VispyWidget2D, VispyWidget3D
 ```
 
 ### 2D 可视化

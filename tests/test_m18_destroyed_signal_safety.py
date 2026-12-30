@@ -28,9 +28,9 @@ from shiboken6 import isValid
 
 from examples.liber_gallery.gallery_sidebar import GallerySidebar
 from examples.liber_gallery.gallery_window import LiberGalleryWindow
-from qfluentwidgets import RoundMenu, StatusBar, Theme, designTokens, setTheme
-from qfluentwidgets.common import material_surface
-from qfluentwidgets.common.style_sheet import StyleSheetManager
+from fluentkit import RoundMenu, StatusBar, Theme, designTokens, setTheme
+from fluentkit.common import material_surface
+from fluentkit.common.style_sheet import StyleSheetManager
 
 
 def _flush() -> None:
@@ -39,12 +39,12 @@ def _flush() -> None:
 
 
 _AUDITED_FILES = (
-    "qfluentwidgets/common/style_sheet.py",
-    "qfluentwidgets/common/material_surface.py",
-    "qfluentwidgets/common/design_tokens.py",
-    "qfluentwidgets/components/widgets/menu.py",
-    "qfluentwidgets/components/widgets/inputs_combos.py",
-    "qfluentwidgets/components/widgets/status_bar.py",
+    "fluentkit/common/style_sheet.py",
+    "fluentkit/common/material_surface.py",
+    "fluentkit/common/design_tokens.py",
+    "fluentkit/components/widgets/menu.py",
+    "fluentkit/components/widgets/inputs_combos.py",
+    "fluentkit/components/widgets/status_bar.py",
     "examples/liber_gallery/gallery_sidebar.py",
     "examples/liber_gallery/pages/window_material_page.py",
 )

@@ -23,7 +23,7 @@ Fluent Design风格的复选框控件，提供丰富的交互状态和自定义�
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.check_box import CheckBox
+   from fluentkit.components.widgets.check_box import CheckBox
    
    # 创建基础复选框
    check_box = CheckBox("启用通知", parent=parent)
@@ -78,7 +78,7 @@ CheckBoxIcon
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.check_box import CheckBoxIcon
+   from fluentkit.components.widgets.check_box import CheckBoxIcon
    
    # 图标类型（通常不需要直接使用）
    CheckBoxIcon.ACCEPT        # 全选图标
@@ -95,7 +95,7 @@ CheckBoxState
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.check_box import CheckBoxState
+   from fluentkit.components.widgets.check_box import CheckBoxState
    
    # 状态常量（通常不需要直接使用）
    CheckBoxState.NORMAL           # 普通状态
@@ -127,7 +127,7 @@ CheckBoxState
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
    from PySide6.QtCore import Qt
-   from qfluentwidgets.components.widgets.check_box import CheckBox
+   from fluentkit.components.widgets.check_box import CheckBox
    
    class SettingsWindow(QWidget):
        def __init__(self):
@@ -182,7 +182,7 @@ CheckBoxState
 .. code-block:: python
 
    from PySide6.QtWidgets import QHBoxLayout
-   from qfluentwidgets.components.widgets.check_box import CheckBox
+   from fluentkit.components.widgets.check_box import CheckBox
    
    class BatchSelection(QWidget):
        def __init__(self):

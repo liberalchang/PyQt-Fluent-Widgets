@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
-from qfluentwidgets import FluentWindow, NavigationItemPosition
-from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets.components.vispy import DrawingView
+from fluentkit import FluentWindow, NavigationItemPosition
+from fluentkit import FluentIcon as FIF
+from fluentkit.components.vispy import DrawingView
 
 class Window(FluentWindow):
     def __init__(self):

@@ -24,8 +24,8 @@ ComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.combo_box import ComboBox
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.combo_box import ComboBox
+   from fluentkit import FluentIcon as FIF
    
    # 创建下拉框
    combo_box = ComboBox(parent=parent)
@@ -82,8 +82,8 @@ EditableComboBox
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.combo_box import EditableComboBox
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.combo_box import EditableComboBox
+   from fluentkit import FluentIcon as FIF
    
    # 创建可编辑下拉框
    editable_combo = EditableComboBox(parent=parent)
@@ -120,8 +120,8 @@ ComboItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.combo_box import ComboItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.combo_box import ComboItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建下拉框项（通常不需要直接使用）
    item = ComboItem(
@@ -147,7 +147,7 @@ ComboBoxBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.combo_box import ComboBoxBase
+   from fluentkit.components.widgets.combo_box import ComboBoxBase
    
    # 基类通常不直接使用，而是通过ComboBox或EditableComboBox使用
    # 提供了所有下拉框的核心功能
@@ -165,7 +165,7 @@ ComboBoxMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.combo_box import ComboBoxMenu
+   from fluentkit.components.widgets.combo_box import ComboBoxMenu
    
    # 菜单类通常不需要直接使用，由ComboBox自动创建和管理
    # 提供了下拉选项的显示和交互功能
@@ -185,8 +185,8 @@ ComboBoxMenu
 
    import sys
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
-   from qfluentwidgets.components.widgets.combo_box import ComboBox, EditableComboBox
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.combo_box import ComboBox, EditableComboBox
+   from fluentkit import FluentIcon as FIF
    
    class ComboBoxDemo(QWidget):
        def __init__(self):
@@ -334,7 +334,7 @@ ComboBoxMenu
            self.load_cities()
            
            # 搜索框
-           from qfluentwidgets.components.widgets.line_edit import LineEdit
+           from fluentkit.components.widgets.line_edit import LineEdit
            self.search_box = LineEdit(self)
            self.search_box.setPlaceholderText("搜索城市...")
            self.search_box.textChanged.connect(self.filter_cities)

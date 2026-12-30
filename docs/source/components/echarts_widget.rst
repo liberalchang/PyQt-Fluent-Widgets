@@ -23,8 +23,8 @@ ECharts图表控件，基于WebEngine的图表展示组件。
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import EChartsWidget
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.charts.echarts_widget import EChartsWidget
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建图表控件
@@ -71,7 +71,7 @@ ChartBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import ChartBridge
+   from fluentkit.components.charts.echarts_widget import ChartBridge
    from PySide6.QtCore import QObject, Slot
    
    class CustomChartBridge(ChartBridge):
@@ -95,8 +95,8 @@ ChartBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import EChartsWidget
-   from qfluentwidgets import CardWidget, PushButton
+   from fluentkit.components.charts.echarts_widget import EChartsWidget
+   from fluentkit import CardWidget, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    import numpy as np
    
@@ -221,8 +221,8 @@ ChartBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import EChartsWidget
-   from qfluentwidgets import CardWidget, PushButton
+   from fluentkit.components.charts.echarts_widget import EChartsWidget
+   from fluentkit import CardWidget, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QTimer, QDateTime
    import numpy as np
@@ -352,8 +352,8 @@ ChartBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import EChartsWidget
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.charts.echarts_widget import EChartsWidget
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    import numpy as np
    
@@ -427,10 +427,10 @@ ChartBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import EChartsWidget
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.charts.echarts_widget import EChartsWidget
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
-   from qfluentwidgets.common.config import qconfig, Theme
+   from fluentkit.common.config import qconfig, Theme
    
    class ThemedChartWidget(CardWidget):
        def __init__(self):
@@ -535,8 +535,8 @@ ChartBridge
 
 .. code-block:: python
 
-   from qfluentwidgets.components.charts.echarts_widget import EChartsWidget
-   from qfluentwidgets import CardWidget, PushButton
+   from fluentkit.components.charts.echarts_widget import EChartsWidget
+   from fluentkit import CardWidget, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QFileDialog
    import json
    

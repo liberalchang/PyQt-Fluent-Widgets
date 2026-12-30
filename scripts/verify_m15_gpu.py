@@ -5,7 +5,7 @@ M15 P1-2 真实 Windows GPU / OpenGL / 双屏混合 DPR / 百万与千万点流�
 用法：
     $env:QT_QPA_PLATFORM='windows'
     $env:PYTHONPATH=(Get-Location).Path
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B scripts/verify_m15_gpu.py --sizes 1000000 10000000 --json-out gpu_report.json
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B scripts/verify_m15_gpu.py --sizes 1000000 10000000 --json-out gpu_report.json
 
 说明：
 - 所有性能与显存数值均为本机实时测量，严禁伪造。
@@ -38,8 +38,8 @@ from PySide6.QtWidgets import QApplication
 import PySide6
 import vispy
 
-from qfluentwidgets.components.vispy import ColorBar, VispySceneView
-from qfluentwidgets.components.vispy.scene_assets import (
+from fluentkit.components.vispy import ColorBar, VispySceneView
+from fluentkit.components.vispy.scene_assets import (
     AssetFormat,
     ColorMode,
     LayerTransform,
@@ -48,17 +48,17 @@ from qfluentwidgets.components.vispy.scene_assets import (
     SceneAsset,
     SubMeshData,
 )
-from qfluentwidgets.components.vispy.scene_interaction import (
+from fluentkit.components.vispy.scene_interaction import (
     AnnotationManager,
     ClipPlaneController,
 )
-from qfluentwidgets.components.vispy.streaming import (
+from fluentkit.components.vispy.streaming import (
     RenderBudget,
     StreamingSceneView,
     generate_synthetic_binary_pcd,
     query_process_memory,
 )
-from qfluentwidgets.components.vispy.surface_picker import (
+from fluentkit.components.vispy.surface_picker import (
     PickMode,
     PickOptions,
     SurfacePicker,

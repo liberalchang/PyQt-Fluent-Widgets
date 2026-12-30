@@ -23,7 +23,7 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_widget import AcrylicWidget
+   from fluentkit.components.material.acrylic_widget import AcrylicWidget
    from PySide6.QtWidgets import QWidget
    
    # 创建自定义亚克力控件
@@ -54,8 +54,8 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_widget import AcrylicWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_widget import AcrylicWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QPainterPath, QRectF
    from PySide6.QtCore import Qt
@@ -116,8 +116,8 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_widget import AcrylicWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_widget import AcrylicWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QPainterPath, QRectF
    from PySide6.QtCore import Qt
@@ -187,8 +187,8 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_widget import AcrylicWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_widget import AcrylicWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QPainterPath, QRectF
    from PySide6.QtCore import Qt
@@ -273,8 +273,8 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_widget import AcrylicWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_widget import AcrylicWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QPainterPath, QRectF
    from PySide6.QtCore import Qt, QTimer
@@ -363,7 +363,7 @@ AcrylicWidget
            dynamic_widget.setFixedSize(200, 120)
            
            # 控制按钮
-           from qfluentwidgets import PushButton
+           from fluentkit import PushButton
            
            self.restart_btn = PushButton("重新开始")
            self.restart_btn.clicked.connect(dynamic_widget.setup_animation)
@@ -378,8 +378,8 @@ AcrylicWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_widget import AcrylicWidget
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.material.acrylic_widget import AcrylicWidget
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QPainterPath, QRectF, QLinearGradient, QColor
    from PySide6.QtCore import Qt

@@ -37,13 +37,13 @@ from PySide6.QtWidgets import QApplication
 
 from shiboken6 import isValid
 
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.components.material.acrylic_combo_box import (
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.components.material.acrylic_combo_box import (
     AcrylicComboBox,
     AcrylicEditableComboBox,
 )
-from qfluentwidgets.components.widgets.combo_box import ComboBox, EditableComboBox
-from qfluentwidgets.components.widgets.inputs_combos import (
+from fluentkit.components.widgets.combo_box import ComboBox, EditableComboBox
+from fluentkit.components.widgets.inputs_combos import (
     FontComboBox,
     TransparentComboBox,
 )
@@ -445,7 +445,7 @@ class TestM24ComboBox(unittest.TestCase):
             self._cleanup(fc)
 
     def test_10_combo_box_destroyed_callbacks_take_zero_positional_args(self) -> None:
-        rel = "qfluentwidgets/components/widgets/combo_box.py"
+        rel = "fluentkit/components/widgets/combo_box.py"
         path = REPO_ROOT / rel
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
         funcs = {

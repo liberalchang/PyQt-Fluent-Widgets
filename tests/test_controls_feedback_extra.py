@@ -9,9 +9,9 @@ from PySide6.QtGui import QColor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel
 
-from qfluentwidgets.common.config import ColorConfigItem, Theme, qconfig
-from qfluentwidgets.common.icon import FluentIcon as FIF
-from qfluentwidgets.components.widgets.feedback_cards import (
+from fluentkit.common.config import ColorConfigItem, Theme, qconfig
+from fluentkit.common.icon import FluentIcon as FIF
+from fluentkit.components.widgets.feedback_cards import (
     AccentCardWidget,
     ArticleSkeleton,
     CirclePersonaSkeleton,
@@ -19,7 +19,7 @@ from qfluentwidgets.components.widgets.feedback_cards import (
     DashboardCardWidget,
     SquarePersonaSkeleton,
 )
-from qfluentwidgets.components.widgets.feedback_color import (
+from fluentkit.components.widgets.feedback_color import (
     ColorPaletteSettingCard,
     ColorPickerSettingCard,
     CustomColorPaletteSettingCard,
@@ -30,7 +30,7 @@ from qfluentwidgets.components.widgets.feedback_color import (
     HorizontalCircleColorPicker,
     VerticalCircleColorPicker,
 )
-from qfluentwidgets.components.widgets.feedback_score import (
+from fluentkit.components.widgets.feedback_score import (
     MultiScoreWidget,
     SingleScoreWidget,
     StarWidget,

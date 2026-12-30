@@ -32,7 +32,7 @@ Widget
 
 .. code-block:: python
 
-   from qfluentwidgets.hybrid.fluent_hybrid_window import FluentHybridWindow
+   from fluentkit.hybrid.fluent_hybrid_window import FluentHybridWindow
    
    # 创建混合窗口
    window = FluentHybridWindow()

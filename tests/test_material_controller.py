@@ -24,33 +24,33 @@ from PySide6.QtGui import QColor
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QWidget
 
-from qfluentwidgets.common.config import QConfig, Theme, WindowEffect, qconfig
-from qfluentwidgets.common.design_tokens import MaterialMode, designTokens, resetDesignTokens
-from qfluentwidgets.common.material_policy import (
+from fluentkit.common.config import QConfig, Theme, WindowEffect, qconfig
+from fluentkit.common.design_tokens import MaterialMode, designTokens, resetDesignTokens
+from fluentkit.common.material_policy import (
     MaterialEnvironment,
     MaterialPolicy,
     SystemConstraints,
     normalize_material_mode,
 )
-from qfluentwidgets.common.style_sheet import setTheme, setThemeColor
-from qfluentwidgets.common.theme_a11y import (
+from fluentkit.common.style_sheet import setTheme, setThemeColor
+from fluentkit.common.theme_a11y import (
     WindowMaterialApplyResult,
     apply_window_material_effect,
     restore_window_material_effect,
 )
-from qfluentwidgets.common.theme_draft import (
+from fluentkit.common.theme_draft import (
     ThemeDraft,
     apply_draft_global,
     apply_draft_to_widget,
     parse_draft_json,
 )
-from qfluentwidgets.window.fluent_window import FluentWidget
-from qfluentwidgets.window.material_controller import (
+from fluentkit.window.fluent_window import FluentWidget
+from fluentkit.window.material_controller import (
     WindowMaterialController,
     active_controllers,
     controller_for,
 )
-from qfluentwidgets.window.platform.backdrop import (
+from fluentkit.window.platform.backdrop import (
     BackdropResult,
     EXPECTED_DWM_BACKDROP_READBACK,
     apply_native_backdrop,
@@ -106,7 +106,7 @@ class _FakeNativeResult:
 
 
 class _FakeBackdropDriver:
-    """In-memory stand-in matching qframelesswindow_liber.windows.backdrop contract."""
+    """In-memory stand-in matching framelesskit.windows.backdrop contract."""
 
     def __init__(self, *, fail_modes=None):
         self.calls = []
@@ -271,7 +271,7 @@ class TestMaterialPolicyAndController(unittest.TestCase):
             with tempfile.TemporaryDirectory(prefix="fl_ctrl_cfg_") as tmp:
                 # (a) Old config with only WindowEffect migrates without writing disk
                 old_path = Path(tmp) / "legacy.json"
-                old_raw = json.dumps({"QFluentWidgets": {"WindowEffect": "Acrylic"}}, indent=2)
+                old_raw = json.dumps({"FluentKit": {"WindowEffect": "Acrylic"}}, indent=2)
                 old_path.write_text(old_raw, encoding="utf-8")
                 qconfig.load(old_path)
                 self.assertFalse(qconfig.hasExplicitWindowMaterial())
@@ -284,22 +284,22 @@ class TestMaterialPolicyAndController(unittest.TestCase):
                 qconfig._cfg.file = cfg_path
                 qconfig.set(qconfig.windowMaterial, "mica", save=True)
                 saved_before = json.loads(cfg_path.read_text(encoding="utf-8"))
-                self.assertEqual(saved_before["QFluentWidgets"]["WindowMaterial"], "mica")
-                self.assertEqual(saved_before["QFluentWidgets"]["WindowEffect"], "Mica")
+                self.assertEqual(saved_before["FluentKit"]["WindowMaterial"], "mica")
+                self.assertEqual(saved_before["FluentKit"]["WindowEffect"], "Mica")
 
                 apply_draft_global(ThemeDraft(materialMode="acrylic"), saveConfig=False)
                 self.assertEqual(designTokens.materialMode(), MaterialMode.ACRYLIC)
                 # Mutate & save an unrelated setting
                 qconfig.set(qconfig.themeColor, QColor("#0078D4"), save=True)
                 saved_after_other = json.loads(cfg_path.read_text(encoding="utf-8"))
-                self.assertEqual(saved_after_other["QFluentWidgets"]["WindowMaterial"], "mica")
-                self.assertEqual(saved_after_other["QFluentWidgets"]["WindowEffect"], "Mica")
+                self.assertEqual(saved_after_other["FluentKit"]["WindowMaterial"], "mica")
+                self.assertEqual(saved_after_other["FluentKit"]["WindowEffect"], "Mica")
 
                 # (c) saveConfig=True writes BOTH WindowMaterial and mirrored legacy WindowEffect (mica_alt -> Mica)
                 apply_draft_global(ThemeDraft(materialMode="mica_alt"), saveConfig=True)
                 saved_alt = json.loads(cfg_path.read_text(encoding="utf-8"))
-                self.assertEqual(saved_alt["QFluentWidgets"]["WindowMaterial"], "mica_alt")
-                self.assertEqual(saved_alt["QFluentWidgets"]["WindowEffect"], "Mica")
+                self.assertEqual(saved_alt["FluentKit"]["WindowMaterial"], "mica_alt")
+                self.assertEqual(saved_alt["FluentKit"]["WindowEffect"], "Mica")
 
                 # (d) Reloading new config preserves mica_alt over mirrored Mica
                 qconfig.load(cfg_path)
@@ -315,8 +315,8 @@ class TestMaterialPolicyAndController(unittest.TestCase):
                 # (e) Explicit save of solid mirrors WindowEffect.Disable
                 apply_draft_global(ThemeDraft(materialMode="solid"), saveConfig=True)
                 saved_solid = json.loads(cfg_path.read_text(encoding="utf-8"))
-                self.assertEqual(saved_solid["QFluentWidgets"]["WindowMaterial"], "solid")
-                self.assertEqual(saved_solid["QFluentWidgets"]["WindowEffect"], "Disable")
+                self.assertEqual(saved_solid["FluentKit"]["WindowMaterial"], "solid")
+                self.assertEqual(saved_solid["FluentKit"]["WindowEffect"], "Disable")
 
                 # (f) Old draft missing materialMode keeps inheriting current material
                 old_draft, issues = parse_draft_json(json.dumps({"schemaVersion": 1, "density": "compact"}))
@@ -606,8 +606,8 @@ class TestMaterialPolicyAndController(unittest.TestCase):
     # ------------------------------------------------------------------
     @unittest.skipUnless(sys.platform == "win32", "Windows frameless base check")
     def test_frameless_window_uses_effect_free_base_class(self):
-        from qframelesswindow_liber import AcrylicWindow
-        from qfluentwidgets.components.widgets.frameless_window import FramelessWindow
+        from framelesskit import AcrylicWindow
+        from fluentkit.components.widgets.frameless_window import FramelessWindow
 
         self.assertFalse(issubclass(FramelessWindow, AcrylicWindow))
         self.assertTrue(hasattr(FramelessWindow, "nativeEvent"))
@@ -623,9 +623,9 @@ class TestMaterialPolicyAndController(unittest.TestCase):
     def test_real_windows_native_backdrop_readback_and_one_second_stability(self):
         script = r"""
 import ctypes, os, sys
-import qfluentwidgets, qframelesswindow_liber
-from qframelesswindow_liber.windows import backdrop as native_backdrop
-from qframelesswindow_liber.windows.window_effect import WindowsWindowEffect
+import fluentkit, framelesskit
+from framelesskit.windows import backdrop as native_backdrop
+from framelesskit.windows.window_effect import WindowsWindowEffect
 
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
@@ -634,12 +634,12 @@ from PySide6.QtWidgets import QApplication, QWidget
 app = QApplication([])
 assert app.platformName().lower() == "windows", app.platformName()
 
-from qfluentwidgets.common.config import WindowEffect, Theme
-from qfluentwidgets.common.design_tokens import MaterialMode
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.common.theme_a11y import apply_window_material_effect
-from qfluentwidgets.window.fluent_window import FluentWidget
-from qfluentwidgets.window.material_controller import controller_for
+from fluentkit.common.config import WindowEffect, Theme
+from fluentkit.common.design_tokens import MaterialMode
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.common.theme_a11y import apply_window_material_effect
+from fluentkit.window.fluent_window import FluentWidget
+from fluentkit.window.material_controller import controller_for
 
 fn_get = ctypes.windll.dwmapi.DwmGetWindowAttribute
 def read_dwm38(w):
@@ -728,8 +728,9 @@ app.processEvents()
 """
         env = os.environ.copy()
         env["QT_QPA_PLATFORM"] = "windows"
-        env["PYTHONPATH"] = os.pathsep.join(
-            [REPO_ROOT, r"C:\Users\Administrator\orca\workspaces\PyQt-Frameless-Window\fl-native"]
+        existing_py_path = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            f"{REPO_ROOT}{os.pathsep}{existing_py_path}" if existing_py_path else str(REPO_ROOT)
         )
         proc = subprocess.run(
             [sys.executable, "-B", "-c", script],

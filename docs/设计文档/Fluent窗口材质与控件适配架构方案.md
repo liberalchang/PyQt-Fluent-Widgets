@@ -10,9 +10,9 @@
 
 ### 1.1 两种自维护方式
 
-已通过 Git 核对上游 PySide6 分支，基线 [fc00919，版本 0.8.2](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/setup.py)。qframelesswindow 自身包含 Windows、macOS、Linux、标题栏、WebEngine 和资源代码，未发现反向导入 qfluentwidgets。两个项目可以独立构建。当前 [AcrylicWindow.updateFrameless](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/windows/__init__.py#L216) 主动应用亚克力，[removeBackgroundEffect](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/windows/window_effect.py#L175) 只处理 WCA。两处都是适合直接修改并在窗口库中独立回归的边界。
+已通过 Git 核对上游 PySide6 分支，基线 [fc00919，版本 0.8.2](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/setup.py)。qframelesswindow 自身包含 Windows、macOS、Linux、标题栏、WebEngine 和资源代码，未发现反向导入 fluentkit。两个项目可以独立构建。当前 [AcrylicWindow.updateFrameless](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/windows/__init__.py#L216) 主动应用亚克力，[removeBackgroundEffect](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/windows/window_effect.py#L175) 只处理 WCA。两处都是适合直接修改并在窗口库中独立回归的边界。
 
-| 评估项 | 内置到 qfluentwidgets | 独立维护 PySide6 分支（推荐） |
+| 评估项 | 内置到 fluentkit | 独立维护 PySide6 分支（推荐） |
 |---|---|---|
 | 修改与发布 | 窗口和控件一次提交、一次发版 | 可单独修复 Qt、系统消息或 DPI 问题，需管理两包兼容性 |
 | 同步上游 | 需处理目录迁移、资源、绝对导入和补丁差异 | 保留共同历史，可按提交对比、合并和回退 |
@@ -21,13 +21,13 @@
 
 ### 1.2 仓库分工与交付
 
-- **[liberalchang/PyQt-Frameless-Window](https://github.com/liberalchang/PyQt-Frameless-Window/tree/PySide6)**。以完整 PySide6 分支历史为起点，默认分支 PySide6，origin 指向自维护仓，upstream 只用于获取原作者更新。保留[上游 LICENSE](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/LICENSE)、作者信息和变更记录。提供命中测试、拖动缩放、贴靠、窗口标志、DPI、原生材质设置与清理，以及可检查的返回值。后续目标为普通窗口构造不写入材质，保留显式 AcrylicWindow 兼容类。
-- **[liberalchang/PyQt-Fluent-Widgets](https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6)**。目标是只依赖自维护窗口库的公开接口，统一管理模式选择、启动与切换时序、降级、主题令牌、控件绘制、Gallery 及设计器。同一个 HWND 由一个控制器发出请求，原生写入只走窗口库。窗口库不得依赖控件库。
-- **包名与导入**。本地发行名 `PySide6-Frameless-Window-Liber==0.8.2.post1`，导入名 `qframelesswindow_liber`。独立命名避免两个发行包覆盖同名文件。已迁移 [WebEngine 绝对导入](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/webengine/__init__.py#L6) 和资源路径。已切换 8 个产品文件、9 个示例文件及 Gallery 打包入口。使用 qfluentwidgets 公开入口的业务代码尽量保持不变，直接导入旧包或依赖旧类身份的应用需迁移并验证。禁止在同一窗口对象树混用两套类型。
+- **[liberalchang/PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit)**。以完整 PySide6 分支历史为起点，默认分支 PySide6，origin 指向自维护仓，upstream 只用于获取原作者更新。保留[上游 LICENSE](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/LICENSE)、作者信息和变更记录。提供命中测试、拖动缩放、贴靠、窗口标志、DPI、原生材质设置与清理，以及可检查的返回值。后续目标为普通窗口构造不写入材质，保留显式 AcrylicWindow 兼容类。
+- **[liberalchang/PySide6-Fluent-Kit](https://github.com/liberalchang/PySide6-Fluent-Kit)**。目标是只依赖自维护窗口库的公开接口，统一管理模式选择、启动与切换时序、降级、主题令牌、控件绘制、Gallery 及设计器。同一个 HWND 由一个控制器发出请求，原生写入只走窗口库。窗口库不得依赖控件库。
+- **包名与导入**。本地发行名 `PySide6-Frameless-Kit==0.8.2.post1`，导入名 `framelesskit`。独立命名避免两个发行包覆盖同名文件。已迁移 [WebEngine 绝对导入](https://github.com/zhiyiYo/PyQt-Frameless-Window/blob/fc00919f4915c91a2b6320a8ae7eb1d977ca4f57/qframelesswindow/webengine/__init__.py#L6) 和资源路径。已切换 8 个产品文件、9 个示例文件及 Gallery 打包入口。使用 fluentkit 公开入口的业务代码尽量保持不变，直接导入旧包或依赖旧类身份的应用需迁移并验证。禁止在同一窗口对象树混用两套类型。
 - **开发与构建**。本地以相邻仓库和可编辑安装联调。CI 锁定测试过的提交或 wheel，不强制 submodule。先验证窗口库最小示例，再验证控件库两种宿主和 Gallery。同步上游时只提取已验证修复，避免自动跟踪分支头。
 - **发布与回退**。本地两个 wheel 位于共同父目录的 wheelhouse 中。 [setup.py](../../setup.py#L52) 和 [requirements.txt](../../requirements.txt) 已固定窗口库版本。远程 CI 或公开发布前，先将窗口 wheel 提供给目标包索引，控件库正式发布需另升版本。验证干净安装、旧包升级和两包共存时的导入路径，确认仅安装主包就能启动 Gallery。回退时恢复上一组通过验证的两包版本，首次迁移失败则恢复旧主包与原 0.8.2 组合。
 
-**替换边界**覆盖 [窗口封装](../../qfluentwidgets/components/widgets/frameless_window.py)、[标题栏](../../qfluentwidgets/window/fluent_window.py)、[启动屏](../../qfluentwidgets/window/splash_screen.py)、[对话框](../../qfluentwidgets/components/dialog_box/dialog.py)、[菜单阴影](../../qfluentwidgets/components/widgets/menu.py)、[图表](../../qfluentwidgets/components/charts/echarts_widget.py)与[严格模式图表](../../qfluentwidgets/components/charts/echarts_widget_strict.py)、[M13 后端](../../qfluentwidgets/common/theme_a11y.py)。将直接 import 收口到适配模块，WebEngine 延迟导入，保留既有公开类型和继承兼容测试。
+**替换边界**覆盖 [窗口封装](../../fluentkit/components/widgets/frameless_window.py)、[标题栏](../../fluentkit/window/fluent_window.py)、[启动屏](../../fluentkit/window/splash_screen.py)、[对话框](../../fluentkit/components/dialog_box/dialog.py)、[菜单阴影](../../fluentkit/components/widgets/menu.py)、[图表](../../fluentkit/components/charts/echarts_widget.py)与[严格模式图表](../../fluentkit/components/charts/echarts_widget_strict.py)、[M13 后端](../../fluentkit/common/theme_a11y.py)。将直接 import 收口到适配模块，WebEngine 延迟导入，保留既有公开类型和继承兼容测试。
 
 ### 1.3 开发入口与任务归属
 
@@ -36,9 +36,9 @@
 | 顺序 | 仓库 | 主要改动 | 该步交付 |
 |---|---|---|---|
 | 0 已完成 | 两仓 | 独立包、资源路径、依赖、示例、安装文档 | 可编辑联调与双 wheel 本地安装 |
-| 1 | PyQt-Frameless-Window | `qframelesswindow_liber/windows/__init__.py` 分离窗口创建和特效。由 `windows/window_effect.py` 负责应用、回读和清除 | 单独的无边框窗口切换示例与回归测试 |
-| 2 | PyQt-Fluent-Widgets | 统一 FluentWidget、Gallery、设计器和 Hybrid 的请求，收口到控制器 | 同一设置在两种宿主中一致，旧 API 可继续使用 |
-| 3 | PyQt-Fluent-Widgets | 按第 5 节的 P0、P1、P2 逐批迁移表面 | 每批提供组件清单、状态对比与实色降级截图 |
+| 1 | PySide6-Frameless-Kit | `framelesskit/windows/__init__.py` 分离窗口创建和特效。由 `windows/window_effect.py` 负责应用、回读和清除 | 单独的无边框窗口切换示例与回归测试 |
+| 2 | PySide6-Fluent-Kit | 统一 FluentWidget、Gallery、设计器和 Hybrid 的请求，收口到控制器 | 同一设置在两种宿主中一致，旧 API 可继续使用 |
+| 3 | PySide6-Fluent-Kit | 按第 5 节的 P0、P1、P2 逐批迁移表面 | 每批提供组件清单、状态对比与实色降级截图 |
 | 4 | 两仓 | 双 wheel、兼容性、Gallery 安装包联测 | 记录两边提交与版本，先发底层再发控件库 |
 
 接口约定由底层返回请求是否被平台接受、调用状态码、可选回读值。控件库保留用户偏好，决定本次绘制模式及降级说明。第一批不承诺原生视觉问题已经修复。
@@ -47,13 +47,13 @@
 
 | 发现 | 证据 | 改进 |
 |---|---|---|
-| 不同窗口读不同默认值 | [qconfig](../../qfluentwidgets/common/config.py#L280) 默认 Mica 且 restart=True。[designTokens](../../qfluentwidgets/common/design_tokens.py#L716) 默认 SOLID。[Gallery](../../examples/liber_gallery/gallery_window.py#L1401) 是 QWidget，使用后一套，另配硬编码透明度 | 由同一解析器产生请求，保留显式实色和旧配置 |
-| 初始化有多方写入 | Windows 11 的 [FramelessWindow](../../qfluentwidgets/components/widgets/frameless_window.py#L13) 继承上游 AcrylicWindow。0.8.2 在构造时两次应用亚克力。随后 [FluentWidget](../../qfluentwidgets/window/fluent_window.py#L45) 再选材质 | 优先验证普通 FramelessWindow 基类，保留最大化命中、Alt+F4、阴影、系统动画及 Qt 6.10+ 窗口标志兼容 |
+| 不同窗口读不同默认值 | [qconfig](../../fluentkit/common/config.py#L280) 默认 Mica 且 restart=True。[designTokens](../../fluentkit/common/design_tokens.py#L716) 默认 SOLID。[Gallery](../../examples/liber_gallery/gallery_window.py#L1401) 是 QWidget，使用后一套，另配硬编码透明度 | 由同一解析器产生请求，保留显式实色和旧配置 |
+| 初始化有多方写入 | Windows 11 的 [FramelessWindow](../../fluentkit/components/widgets/frameless_window.py#L13) 继承上游 AcrylicWindow。0.8.2 在构造时两次应用亚克力。随后 [FluentWidget](../../fluentkit/window/fluent_window.py#L45) 再选材质 | 优先验证普通 FramelessWindow 基类，保留最大化命中、Alt+F4、阴影、系统动画及 Qt 6.10+ 窗口标志兼容 |
 | 关闭后仍有云母请求 | **实测** 同一 HWND 依次 Mica、Acrylic、Disable，属性 38 回读 2、2、2。上游 removeBackgroundEffect 只清 WCA。M13 路径回读 2、1、1 | 分清 DWM 系统背景与旧版窗口合成策略 WCA，退出时清理各自状态 |
-| 启动旧请求覆盖新选择 | **实测** 立即关闭后等待 640 ms，Mica 被重新开启。等启动完成再关则未反弹。[延时回调](../../qfluentwidgets/window/fluent_window.py#L212) 固定重开云母，还会调整窗口宽度 | 按当前请求和句柄代次重放，取消过期操作 |
-| 设计器可以误报成功 | [M13 应用函数](../../qfluentwidgets/common/theme_a11y.py#L346) 忽略 DWM 返回值。模拟失败仍回报 True。其亚克力能力门槛为 17134，FluentWidget 为 22000 | 使用统一能力表，记录返回码、可回读的属性和失败原因 |
-| 子控件各自决定如何绘制 | [导航](../../qfluentwidgets/components/navigation/navigation_panel.py#L828) 仅 MENU 且开关允许时绘制模糊。[普通菜单](../../qfluentwidgets/_rc/qss/dark/menu.qss#L10) 有实色背景。[AcrylicComboBox](../../qfluentwidgets/components/material/acrylic_combo_box.py#L34) 单独创建弹窗 | 同一控件按所在表面选择样式，逐项检查 QSS、viewport、delegate、paintEvent |
-| 局部亚克力和系统材质能力不同 | [AcrylicBrush](../../qfluentwidgets/components/widgets/acrylic_label.py#L479) 可抓屏并做一次模糊。[图像工具](../../qfluentwidgets/common/image_utils.py#L15) 依赖 Pillow、NumPy、SciPy。启用原生材质不会给每个子控件生成模糊纹理 | 单独报告局部模糊能力，限制采样区域和频率，缺依赖时保留可读表面 |
+| 启动旧请求覆盖新选择 | **实测** 立即关闭后等待 640 ms，Mica 被重新开启。等启动完成再关则未反弹。[延时回调](../../fluentkit/window/fluent_window.py#L212) 固定重开云母，还会调整窗口宽度 | 按当前请求和句柄代次重放，取消过期操作 |
+| 设计器可以误报成功 | [M13 应用函数](../../fluentkit/common/theme_a11y.py#L346) 忽略 DWM 返回值。模拟失败仍回报 True。其亚克力能力门槛为 17134，FluentWidget 为 22000 | 使用统一能力表，记录返回码、可回读的属性和失败原因 |
+| 子控件各自决定如何绘制 | [导航](../../fluentkit/components/navigation/navigation_panel.py#L828) 仅 MENU 且开关允许时绘制模糊。[普通菜单](../../fluentkit/_rc/qss/dark/menu.qss#L10) 有实色背景。[AcrylicComboBox](../../fluentkit/components/material/acrylic_combo_box.py#L34) 单独创建弹窗 | 同一控件按所在表面选择样式，逐项检查 QSS、viewport、delegate、paintEvent |
+| 局部亚克力和系统材质能力不同 | [AcrylicBrush](../../fluentkit/components/widgets/acrylic_label.py#L479) 可抓屏并做一次模糊。[图像工具](../../fluentkit/common/image_utils.py#L15) 依赖 Pillow、NumPy、SciPy。启用原生材质不会给每个子控件生成模糊纹理 | 单独报告局部模糊能力，限制采样区域和频率，缺依赖时保留可读表面 |
 
 回读仅证明 Windows 保存的请求。屏幕上是否可见还受系统策略、窗口激活状态和各层绘制影响。以上没有把所有未适配控件都认定为缺陷。
 

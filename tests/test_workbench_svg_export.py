@@ -20,8 +20,8 @@ if str(REPO_ROOT) not in sys.path:
 
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.components.vispy.drawing.data_models import StyleData
-from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+from fluentkit.components.vispy.drawing.data_models import StyleData
+from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 from tests._drawing_helpers import ensure_qapp
 
 HAS_VISPY = importlib.util.find_spec("vispy") is not None

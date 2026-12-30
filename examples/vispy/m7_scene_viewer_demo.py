@@ -33,7 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     AxisIndicator,
     ColorMode,
@@ -200,7 +200,7 @@ def _write_synthetic_glb(path: Path) -> Path:
     tex_off, tex_len = append_bytes(tex_bytes)
 
     gltf = {
-        "asset": {"version": "2.0", "generator": "PySide6-Fluent-Widgets M7 Demo"},
+        "asset": {"version": "2.0", "generator": "PySide6-Fluent-Kit M7 Demo"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": [
@@ -271,7 +271,7 @@ class M7SceneViewerDemo(QWidget):
 
     def __init__(self, temp_dir: Path, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("PySide6-Fluent-Widgets · M7 工程可视化示例")
+        self.setWindowTitle("PySide6-Fluent-Kit · M7 工程可视化示例")
         self.setAttribute(Qt.WA_StyledBackground, True)
         self.resize(1160, 720)
         self._sample_dir = temp_dir

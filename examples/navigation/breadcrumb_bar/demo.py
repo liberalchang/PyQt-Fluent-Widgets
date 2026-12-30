@@ -5,7 +5,7 @@ from uuid import uuid1
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QStackedWidget, QVBoxLayout
 
-from qfluentwidgets import (BreadcrumbBar, setFont, setTheme, Theme, LineEdit, PrimaryToolButton,
+from fluentkit import (BreadcrumbBar, setFont, setTheme, Theme, LineEdit, PrimaryToolButton,
                             SubtitleLabel, FluentIcon)
 
 

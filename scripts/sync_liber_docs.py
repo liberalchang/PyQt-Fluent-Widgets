@@ -134,7 +134,7 @@ def build_docs_liber_pages(metadata: Optional[Dict[str, Any]] = None) -> List[Di
                 "origin": page_origin,
                 "callout": {
                     "type": "info",
-                    "text": "本页收录 Liber 新增与增强组件，均可从 `qfluentwidgets` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+                    "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
                 },
                 "lead": cat["description"],
                 "widgets": widgets,
@@ -275,7 +275,7 @@ def generate_screenshots(
     from PySide6.QtCore import QSize
     from PySide6.QtGui import QFont, QFontDatabase
     from PySide6.QtWidgets import QApplication
-    from qfluentwidgets import Theme, resetDesignTokens, setTheme, setThemeColor
+    from fluentkit import Theme, resetDesignTokens, setTheme, setThemeColor
     from examples.liber_gallery.previews import create_preview_widget
 
     app = QApplication.instance() or QApplication([])

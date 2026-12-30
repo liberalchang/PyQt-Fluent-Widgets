@@ -46,7 +46,7 @@ VolumeButton
 
 .. code-block:: python
 
-   from qfluentwidgets.multimedia.media_play_bar import StandardMediaPlayBar
+   from fluentkit.multimedia.media_play_bar import StandardMediaPlayBar
    
    # 创建媒体播放栏
    play_bar = StandardMediaPlayBar()

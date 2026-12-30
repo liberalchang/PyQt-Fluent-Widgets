@@ -23,7 +23,7 @@ PickerBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.picker_base import PickerBase
+   from fluentkit.components.date_time.picker_base import PickerBase
    from PySide6.QtWidgets import QVBoxLayout
    
    class CustomPicker(PickerBase):
@@ -55,7 +55,7 @@ PickerColumnFormatter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.picker_base import PickerColumnFormatter
+   from fluentkit.components.date_time.picker_base import PickerColumnFormatter
    
    class CustomFormatter(PickerColumnFormatter):
        def encode(self, value):
@@ -73,7 +73,7 @@ PickerPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.picker_base import PickerPanel
+   from fluentkit.components.date_time.picker_base import PickerPanel
    from PySide6.QtWidgets import QVBoxLayout
    
    # 创建选择器面板
@@ -93,8 +93,8 @@ PickerPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.picker_base import PickerBase, PickerColumnFormatter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.picker_base import PickerBase, PickerColumnFormatter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    
@@ -148,8 +148,8 @@ PickerPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.picker_base import PickerBase, PickerColumnFormatter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.picker_base import PickerBase, PickerColumnFormatter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    
    class WeekdayFormatter(PickerColumnFormatter):
@@ -221,8 +221,8 @@ PickerPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.picker_base import PickerBase
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.picker_base import PickerBase
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    

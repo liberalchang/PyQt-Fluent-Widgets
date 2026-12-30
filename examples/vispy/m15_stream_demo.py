@@ -13,7 +13,7 @@ import tempfile
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     CaptionLabel,
     PushButton,
     SemanticColor,
@@ -22,8 +22,8 @@ from qfluentwidgets import (
     isDarkThemeMode,
     semanticColor,
 )
-from qfluentwidgets.components.vispy.scene_assets import ReadOptions
-from qfluentwidgets.components.vispy.streaming import (
+from fluentkit.components.vispy.scene_assets import ReadOptions
+from fluentkit.components.vispy.streaming import (
     LoadTicket,
     RenderBudget,
     StreamMetrics,

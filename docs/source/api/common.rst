@@ -1,7 +1,7 @@
 Common 模块 API
 ================
 
-Common 模块是 PySide6-Fluent-Widgets 的基础设施，提供整个组件库的基础功能。
+Common 模块是 PySide6-Fluent-Kit 的基础设施，提供整个组件库的基础功能。
 这些基础功能确保了所有组件的一致性和可扩展性。
 
 主要功能：
@@ -15,7 +15,7 @@ Common 模块是 PySide6-Fluent-Widgets 的基础设施，提供整个组件库�
 使用方法：
 .. code-block:: python
 
-   from qfluentwidgets.common import qconfig, Theme, setTheme, FluentIcon
+   from fluentkit.common import qconfig, Theme, setTheme, FluentIcon
    
    # 主题管理
    setTheme(Theme.DARK)
@@ -26,7 +26,7 @@ Common 模块是 PySide6-Fluent-Widgets 的基础设施，提供整个组件库�
    # 图标使用
    icon = FluentIcon.SETTING
 
-.. automodule:: qfluentwidgets.common
+.. automodule:: fluentkit.common
    :members:
    :undoc-members:
    :show-inheritance:
@@ -43,7 +43,7 @@ Animation
 
 支持缓动函数和动画链，提供流畅的用户体验。
 
-.. automodule:: qfluentwidgets.common.animation
+.. automodule:: fluentkit.common.animation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -61,7 +61,7 @@ Color
 
 确保应用在不同主题下都有良好的视觉效果。
 
-.. automodule:: qfluentwidgets.common.color
+.. automodule:: fluentkit.common.color
    :members:
    :undoc-members:
    :show-inheritance:
@@ -79,7 +79,7 @@ Config
 
 支持配置文件的导入导出，便于用户迁移设置。
 
-.. automodule:: qfluentwidgets.common.config
+.. automodule:: fluentkit.common.config
    :members:
    :undoc-members:
    :show-inheritance:
@@ -97,7 +97,7 @@ Icon
 
 提供完整的 Fluent Design 图标库，支持 SVG 和位图格式。
 
-.. automodule:: qfluentwidgets.common.icon
+.. automodule:: fluentkit.common.icon
    :members:
    :undoc-members:
    :show-inheritance:
@@ -115,7 +115,7 @@ Style Sheet
 
 确保所有组件的视觉一致性，支持运行时样式切换。
 
-.. automodule:: qfluentwidgets.common.style_sheet
+.. automodule:: fluentkit.common.style_sheet
    :members:
    :undoc-members:
    :show-inheritance:
@@ -133,7 +133,7 @@ Font
 
 确保应用在不同系统上都有良好的字体显示效果。
 
-.. automodule:: qfluentwidgets.common.font
+.. automodule:: fluentkit.common.font
    :members:
    :undoc-members:
    :show-inheritance:
@@ -141,7 +141,7 @@ Font
 Image Utils
 -----------
 
-.. automodule:: qfluentwidgets.common.image_utils
+.. automodule:: fluentkit.common.image_utils
    :members:
    :undoc-members:
    :show-inheritance:
@@ -149,7 +149,7 @@ Image Utils
 Router
 ------
 
-.. automodule:: qfluentwidgets.common.router
+.. automodule:: fluentkit.common.router
    :members:
    :undoc-members:
    :show-inheritance:
@@ -157,7 +157,7 @@ Router
 Screen
 ------
 
-.. automodule:: qfluentwidgets.common.screen
+.. automodule:: fluentkit.common.screen
    :members:
    :undoc-members:
    :show-inheritance:
@@ -165,7 +165,7 @@ Screen
 Smooth Scroll
 -------------
 
-.. automodule:: qfluentwidgets.common.smooth_scroll
+.. automodule:: fluentkit.common.smooth_scroll
    :members:
    :undoc-members:
    :show-inheritance:
@@ -173,7 +173,7 @@ Smooth Scroll
 Theme Listener
 --------------
 
-.. automodule:: qfluentwidgets.common.theme_listener
+.. automodule:: fluentkit.common.theme_listener
    :members:
    :undoc-members:
    :show-inheritance:
@@ -181,7 +181,7 @@ Theme Listener
 Translator
 ----------
 
-.. automodule:: qfluentwidgets.common.translator
+.. automodule:: fluentkit.common.translator
    :members:
    :undoc-members:
    :show-inheritance:

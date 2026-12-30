@@ -38,9 +38,9 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         cls.app = ensure_qapp()
 
     def _stack(self, scale=0.05):
-        from qfluentwidgets.components.vispy.drawing.layer_manager import LayerManager, Primitive
-        from qfluentwidgets.components.vispy.drawing.selection_manager import SelectionManager
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionManager
+        from fluentkit.components.vispy.drawing.layer_manager import LayerManager, Primitive
+        from fluentkit.components.vispy.drawing.selection_manager import SelectionManager
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionManager
 
         lm = LayerManager()
         cs = _MockCS(scale_factor=scale)
@@ -49,8 +49,8 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         return lm, cs, sm, im, Primitive
 
     def test_d01_drawing_view_default_select_and_legacy_opt_in(self):
-        from qfluentwidgets.components.vispy.drawing_view import DrawingView
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing_view import DrawingView
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         dv_modern = DrawingView()
         dv_legacy = DrawingView(legacy_defaults=True)
@@ -64,8 +64,8 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
             dv_legacy.deleteLater()
 
     def test_d02_ctrl_shift_modifiers_and_ctrl_precedence(self):
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, StyleData
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, StyleData
 
         lm, cs, sm, im, Primitive = self._stack()
         r1 = RectangleData(pos=(-10.0, 0.0), size=(6.0, 6.0), style=StyleData())
@@ -98,8 +98,8 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertEqual(sm.getSelectedPrimitives(), [r1.id])
 
     def test_d03_d04_drag_cancel_and_single_selection_signal_box_select(self):
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, StyleData
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, StyleData
 
         lm, cs, sm, im, Primitive = self._stack()
         r1 = RectangleData(pos=(-10.0, -3.0), size=(6.0, 6.0), style=StyleData())
@@ -137,7 +137,7 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertFalse(im.handleEscape())
 
     def test_d08_locked_and_hidden_layer_filter_everything(self):
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, StyleData
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, StyleData
 
         lm, cs, sm, _, Primitive = self._stack()
         layer = lm.getAllLayers()[0]
@@ -156,7 +156,7 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertEqual(sm.getSelectedPrimitives(), [])
 
     def test_d09_exact_hit_hollow_rect_concave_poly_and_direction_box(self):
-        from qfluentwidgets.components.vispy.drawing.data_models import (
+        from fluentkit.components.vispy.drawing.data_models import (
             RectangleData, LineData, PolygonData, StyleData,
         )
 
@@ -195,7 +195,7 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertEqual(sm.boxSelect(29.0, -1.0, 41.0, 11.0, mode='contain'), [diag.id])
 
     def test_d10_polygon_close_radius_uses_logical_pixels(self):
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, _ = self._stack(scale=0.05)
         created = SignalRecorder().connect(im.primitiveCreated)
@@ -215,7 +215,7 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertEqual(created.count, 1)
 
     def test_double_click_finish_no_duplicate_and_backspace(self):
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         lm, cs, sm, im, _ = self._stack()
         created = SignalRecorder().connect(im.primitiveCreated)
@@ -235,8 +235,8 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertEqual(len(line_data.points), 2)
 
     def test_alt_cycle_pick_and_handle_drag_rect(self):
-        from qfluentwidgets.components.vispy.drawing.data_models import RectangleData, StyleData
-        from qfluentwidgets.components.vispy.drawing.geometry import extract_edit_handles, apply_handle_drag
+        from fluentkit.components.vispy.drawing.data_models import RectangleData, StyleData
+        from fluentkit.components.vispy.drawing.geometry import extract_edit_handles, apply_handle_drag
 
         lm, cs, sm, im, Primitive = self._stack()
         r1 = RectangleData(pos=(0.0, 0.0), size=(10.0, 10.0), style=StyleData())
@@ -257,8 +257,8 @@ class TestPhaseCAllDefectsFixed(unittest.TestCase):
         self.assertEqual(resized.size, (15.0, 20.0))
 
     def test_d11_and_d12_via_widget_api(self):
-        from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-        from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
+        from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+        from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
 
         w = InteractiveDrawingWidget(scale_factor=0.05)
         try:

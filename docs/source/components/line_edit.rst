@@ -44,7 +44,7 @@ CompleterMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.line_edit import LineEdit, SearchLineEdit
+   from fluentkit.components.widgets.line_edit import LineEdit, SearchLineEdit
    
    # 创建普通行编辑器
    line_edit = LineEdit()

@@ -1,7 +1,7 @@
 表格组件 (Table Widgets)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的表格相关组件。
+本节介绍 PySide6-Fluent-Kit 中的表格相关组件。
 
 TableWidget
 -----------
@@ -10,7 +10,7 @@ TableWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import TableWidget
+   from fluentkit import TableWidget
    from PySide6.QtWidgets import QTableWidgetItem
 
    # 创建表格
@@ -39,7 +39,7 @@ SortableTableWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import SortableTableWidget
+   from fluentkit import SortableTableWidget
    from PySide6.QtWidgets import QTableWidgetItem
 
    # 创建可排序表格
@@ -76,7 +76,7 @@ TableView
 
 .. code-block:: python
 
-   from qfluentwidgets import TableView
+   from fluentkit import TableView
    from PySide6.QtCore import QAbstractTableModel, Qt
 
    class TableModel(QAbstractTableModel):
@@ -123,7 +123,7 @@ SortableTableView
 
 .. code-block:: python
 
-   from qfluentwidgets import SortableTableView
+   from fluentkit import SortableTableView
    from PySide6.QtCore import QAbstractTableModel, Qt
 
    class SortableTableModel(QAbstractTableModel):
@@ -191,7 +191,7 @@ SortableTableView
 
 .. code-block:: python
 
-   from qfluentwidgets import TableWidget, TableItemDelegate
+   from fluentkit import TableWidget, TableItemDelegate
    from PySide6.QtWidgets import QComboBox
 
    class CustomDelegate(TableItemDelegate):
@@ -359,7 +359,7 @@ SortableTableView
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QWidget, 
                                 QHBoxLayout, QPushButton, LineEdit, QLabel)
    from PySide6.QtCore import Qt
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class TableDemoWindow(QMainWindow):
        def __init__(self):

@@ -23,8 +23,8 @@ SystemThemeListener
 
 .. code-block:: python
 
-   from qfluentwidgets.common.theme_listener import SystemThemeListener
-   from qfluentwidgets.common.config import qconfig, Theme
+   from fluentkit.common.theme_listener import SystemThemeListener
+   from fluentkit.common.config import qconfig, Theme
    
    # 创建主题监听器
    theme_listener = SystemThemeListener()
@@ -50,9 +50,9 @@ SystemThemeListener
 
 .. code-block:: python
 
-   from qfluentwidgets.common.theme_listener import SystemThemeListener
-   from qfluentwidgets.common.config import qconfig, Theme, setTheme
-   from qfluentwidgets import FluentIcon, InfoBar
+   from fluentkit.common.theme_listener import SystemThemeListener
+   from fluentkit.common.config import qconfig, Theme, setTheme
+   from fluentkit import FluentIcon, InfoBar
    from PySide6.QtWidgets import QApplication, QWidget
    
    class ThemeAwareWidget(QWidget):
@@ -97,9 +97,9 @@ SystemThemeListener
 
 .. code-block:: python
 
-   from qfluentwidgets.common.theme_listener import SystemThemeListener
-   from qfluentwidgets.common.config import qconfig, Theme, setTheme
-   from qfluentwidgets import SwitchButton, Label, QVBoxLayout, QWidget
+   from fluentkit.common.theme_listener import SystemThemeListener
+   from fluentkit.common.config import qconfig, Theme, setTheme
+   from fluentkit import SwitchButton, Label, QVBoxLayout, QWidget
    
    class AutoThemeWidget(QWidget):
        def __init__(self):
@@ -172,8 +172,8 @@ SystemThemeListener
 
 .. code-block:: python
 
-   from qfluentwidgets.common.theme_listener import SystemThemeListener
-   from qfluentwidgets.common.config import qconfig, Theme
+   from fluentkit.common.theme_listener import SystemThemeListener
+   from fluentkit.common.config import qconfig, Theme
    from PySide6.QtCore import QObject, Signal
    
    class CustomThemeManager(QObject):
@@ -243,8 +243,8 @@ SystemThemeListener
 
 .. code-block:: python
 
-   from qfluentwidgets.common.theme_listener import SystemThemeListener
-   from qfluentwidgets.common.config import qconfig, Theme
+   from fluentkit.common.theme_listener import SystemThemeListener
+   from fluentkit.common.config import qconfig, Theme
    from PySide6.QtCore import QTimer
    import time
    
@@ -320,7 +320,7 @@ SystemThemeListener
 
 .. code-block:: python
 
-   from qfluentwidgets.common.theme_listener import SystemThemeListener
+   from fluentkit.common.theme_listener import SystemThemeListener
    import sys
    import platform
    
@@ -362,7 +362,7 @@ SystemThemeListener
        
        def on_theme_changed(self):
            """主题变化处理"""
-           from qfluentwidgets.common.config import qconfig, Theme
+           from fluentkit.common.config import qconfig, Theme
            
            current_theme = qconfig.theme
            platform_name = self.get_platform_name()

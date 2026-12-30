@@ -25,8 +25,8 @@ SettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SettingCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import SettingCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建基础设置卡片
    setting_card = SettingCard(
@@ -42,9 +42,9 @@ SwitchSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SwitchSettingCard
-   from qfluentwidgets.common.config import ConfigItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import SwitchSettingCard
+   from fluentkit.common.config import ConfigItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建配置项
    switch_config = ConfigItem("App", "EnableNotification", True)
@@ -67,9 +67,9 @@ RangeSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import RangeSettingCard
-   from qfluentwidgets.common.config import RangeConfigItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import RangeSettingCard
+   from fluentkit.common.config import RangeConfigItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建范围配置项
    range_config = RangeConfigItem("App", "Volume", 50, 0, 100)
@@ -92,8 +92,8 @@ PushSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import PushSettingCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import PushSettingCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建按钮设置卡片
    push_card = PushSettingCard(
@@ -112,9 +112,9 @@ ColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import ColorSettingCard
-   from qfluentwidgets.common.config import ColorConfigItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import ColorSettingCard
+   from fluentkit.common.config import ColorConfigItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建颜色配置项
    color_config = ColorConfigItem("App", "ThemeColor", "#0078d4")
@@ -138,15 +138,15 @@ ColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import (
+   from fluentkit.components.settings import (
        SettingCard, SwitchSettingCard, RangeSettingCard,
        PushSettingCard, ColorSettingCard, ComboBoxSettingCard
    )
-   from qfluentwidgets.common.config import ConfigItem, RangeConfigItem, ColorConfigItem
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.common.config import ConfigItem, RangeConfigItem, ColorConfigItem
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QScrollArea
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class ComprehensiveSettingsWidget(CardWidget):
        def __init__(self):
@@ -236,15 +236,15 @@ ColorSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import (
+   from fluentkit.components.settings import (
        SettingCard, SwitchSettingCard, RangeSettingCard,
        PrimaryPushSettingCard, HyperlinkCard, ComboBoxSettingCard
    )
-   from qfluentwidgets.common.config import ConfigItem, RangeConfigItem, OptionsConfigItem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.common.config import ConfigItem, RangeConfigItem, OptionsConfigItem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QScrollArea
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AdvancedSettingsWidget(CardWidget):
        def __init__(self):

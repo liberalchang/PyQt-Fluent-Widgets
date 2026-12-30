@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 API 文档生成脚本
-自动扫描 qfluentwidgets 包并生成 API 文档
+自动扫描 fluentkit 包并生成 API 文档
 """
 
 import os
@@ -15,14 +15,14 @@ sys.path.insert(0, str(project_root))
 def generate_api_docs():
     """生成 API 文档"""
     
-    # 获取 qfluentwidgets 包路径
-    qfluentwidgets_path = project_root / "qfluentwidgets"
+    # 获取 fluentkit 包路径
+    fluentkit_path = project_root / "fluentkit"
     
-    if not qfluentwidgets_path.exists():
-        print(f"错误: 找不到 qfluentwidgets 包路径: {qfluentwidgets_path}")
+    if not fluentkit_path.exists():
+        print(f"错误: 找不到 fluentkit 包路径: {fluentkit_path}")
         return False
     
-    print(f"正在扫描 qfluentwidgets 包: {qfluentwidgets_path}")
+    print(f"正在扫描 fluentkit 包: {fluentkit_path}")
     
     # 生成 API 文档的目录
     api_source_path = project_root / "docs" / "source" / "api"
@@ -35,7 +35,7 @@ def generate_api_docs():
         "sphinx-apidoc",
         "-f",  # 强制覆盖
         "-o", str(api_source_path),  # 输出目录
-        str(qfluentwidgets_path),  # 源目录
+        str(fluentkit_path),  # 源目录
         "--module-first",  # 按模块优先排序
         "--separate",  # 为每个模块创建单独的文件
     ]

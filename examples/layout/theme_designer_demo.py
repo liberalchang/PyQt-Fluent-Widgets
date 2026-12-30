@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     CommandBar,
     DataColumn,
     DataColumnType,
@@ -29,7 +29,7 @@ from qfluentwidgets import (
     FormFieldType,
     TopNavigationBar,
 )
-from qfluentwidgets.components.theme_designer import ThemeDesignerWidget
+from fluentkit.components.theme_designer import ThemeDesignerWidget
 
 
 def build_composite_preview(parent: QWidget = None) -> QWidget:

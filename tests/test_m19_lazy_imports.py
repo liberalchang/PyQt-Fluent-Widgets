@@ -52,9 +52,9 @@ class TestM19LazyImports(unittest.TestCase):
     def test_plain_import_defers_heavy_deps_and_registers_resources(self):
         code = (
             "import json, sys\n"
-            "import qfluentwidgets\n"
-            "assert 'qfluentwidgets.components.widgets.button' not in sys.modules\n"
-            "assert 'qfluentwidgets.components.widgets.inputs_combos' not in sys.modules\n"
+            "import fluentkit\n"
+            "assert 'fluentkit.components.widgets.button' not in sys.modules\n"
+            "assert 'fluentkit.components.widgets.inputs_combos' not in sys.modules\n"
             "from PySide6.QtCore import QDir\n"
             f"heavy = {{m: (m in sys.modules) for m in {HEAVY_DEPS!r}}}\n"
             "roots = QDir(':/').entryList()\n"
@@ -62,9 +62,9 @@ class TestM19LazyImports(unittest.TestCase):
             "    'heavy': heavy,\n"
             "    'has_qss': 'qss' in roots,\n"
             "    'has_icon': 'icon' in roots,\n"
-            "    'all_count': len(qfluentwidgets.__all__),\n"
-            "    'base_count': len(qfluentwidgets._BASE_EXPORTS),\n"
-            "    'vispy_count': len(qfluentwidgets._VISPY_EXPORTS),\n"
+            "    'all_count': len(fluentkit.__all__),\n"
+            "    'base_count': len(fluentkit._BASE_EXPORTS),\n"
+            "    'vispy_count': len(fluentkit._VISPY_EXPORTS),\n"
             "    'module_count': len(sys.modules),\n"
             "}))\n"
         )
@@ -83,7 +83,7 @@ class TestM19LazyImports(unittest.TestCase):
     def test_single_widget_import_defers_heavy_deps(self):
         code = (
             "import json, sys\n"
-            "from qfluentwidgets import PushButton\n"
+            "from fluentkit import PushButton\n"
             "assert PushButton is not None\n"
             f"heavy = {{m: (m in sys.modules) for m in {HEAVY_DEPS!r}}}\n"
             "print(json.dumps({'heavy': heavy, 'modules': len(sys.modules)}))\n"
@@ -97,17 +97,17 @@ class TestM19LazyImports(unittest.TestCase):
     def test_wildcard_dir_and_subpackage_parity(self):
         code = (
             "import json\n"
-            "import qfluentwidgets as q\n"
-            "import qfluentwidgets.common as cm\n"
-            "import qfluentwidgets.window as win\n"
-            "import qfluentwidgets.components as comp\n"
-            "import qfluentwidgets.components.widgets as wg\n"
-            "import qfluentwidgets.components.dialog_box as db\n"
-            "import qfluentwidgets.components.layout as ly\n"
-            "import qfluentwidgets.components.settings as st\n"
-            "import qfluentwidgets.components.navigation as nv\n"
-            "import qfluentwidgets.components.date_time as dt\n"
-            "import qfluentwidgets.components.material as mt\n"
+            "import fluentkit as q\n"
+            "import fluentkit.common as cm\n"
+            "import fluentkit.window as win\n"
+            "import fluentkit.components as comp\n"
+            "import fluentkit.components.widgets as wg\n"
+            "import fluentkit.components.dialog_box as db\n"
+            "import fluentkit.components.layout as ly\n"
+            "import fluentkit.components.settings as st\n"
+            "import fluentkit.components.navigation as nv\n"
+            "import fluentkit.components.date_time as dt\n"
+            "import fluentkit.components.material as mt\n"
             "layers = [q, cm, win, comp, wg, db, ly, st, nv, dt, mt]\n"
             "errors = []\n"
             "for mod in layers:\n"
@@ -157,14 +157,14 @@ class TestM19LazyImports(unittest.TestCase):
 
     def test_identity_shadowing_and_aliases(self):
         code = (
-            "import qfluentwidgets as q\n"
-            "import qfluentwidgets.components as comp\n"
-            "import qfluentwidgets.components.widgets as wg\n"
-            "import qfluentwidgets.components.widgets.button as btn\n"
-            "import qfluentwidgets.components.widgets.chat as chat\n"
-            "import qfluentwidgets.window as win\n"
-            "import qfluentwidgets.window.stacked_widget as win_sw\n"
-            "import qfluentwidgets.components.widgets.stacked_widget as wg_sw\n"
+            "import fluentkit as q\n"
+            "import fluentkit.components as comp\n"
+            "import fluentkit.components.widgets as wg\n"
+            "import fluentkit.components.widgets.button as btn\n"
+            "import fluentkit.components.widgets.chat as chat\n"
+            "import fluentkit.window as win\n"
+            "import fluentkit.window.stacked_widget as win_sw\n"
+            "import fluentkit.components.widgets.stacked_widget as wg_sw\n"
             "assert q.PushButton is comp.PushButton is wg.PushButton is btn.PushButton\n"
             "assert q.TogglePushButton is comp.TogglePushButton is wg.TogglePushButton is btn.TogglePushButton\n"
             "assert q.CodeBlock is comp.CodeBlock is wg.CodeBlock is chat.CodeBlock\n"
@@ -186,14 +186,14 @@ class TestM19LazyImports(unittest.TestCase):
 
     def test_fresh_process_import_orders(self):
         snippets = [
-            "import qfluentwidgets; from qfluentwidgets.common import FluentIcon",
-            "from qfluentwidgets.common import FluentIcon; import qfluentwidgets",
-            "from qfluentwidgets.components.widgets.button import PushButton; import qfluentwidgets",
-            "from qfluentwidgets.components.dialog_box import MessageBox; import qfluentwidgets",
-            "from qfluentwidgets.components.material import AcrylicMenu; import qfluentwidgets",
-            "from qfluentwidgets.window import FluentWindow; import qfluentwidgets",
-            "import qfluentwidgets.common.style_sheet; from qfluentwidgets import PushButton",
-            "from qfluentwidgets.components.vispy import VispySceneView; import qfluentwidgets",
+            "import fluentkit; from fluentkit.common import FluentIcon",
+            "from fluentkit.common import FluentIcon; import fluentkit",
+            "from fluentkit.components.widgets.button import PushButton; import fluentkit",
+            "from fluentkit.components.dialog_box import MessageBox; import fluentkit",
+            "from fluentkit.components.material import AcrylicMenu; import fluentkit",
+            "from fluentkit.window import FluentWindow; import fluentkit",
+            "import fluentkit.common.style_sheet; from fluentkit import PushButton",
+            "from fluentkit.components.vispy import VispySceneView; import fluentkit",
         ]
         for snippet in snippets:
             with self.subTest(snippet=snippet):
@@ -211,7 +211,7 @@ class TestM19LazyImports(unittest.TestCase):
             "            raise ModuleNotFoundError(f'blocked {name}')\n"
             "        return None\n"
             "sys.meta_path.insert(0, Blocker())\n"
-            "import qfluentwidgets as q\n"
+            "import fluentkit as q\n"
             "assert 'image_utils' not in q.__all__ and 'image_utils' not in dir(q)\n"
             "assert 'VispySceneView' not in q.__all__ and 'VispySceneView' in dir(q)\n"
             "for name in ('image_utils', 'VispySceneView'):\n"
@@ -229,17 +229,17 @@ class TestM19LazyImports(unittest.TestCase):
 
     def test_typed_exports_match_runtime_targets(self):
         init_files = [
-            REPO_ROOT / "qfluentwidgets" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "common" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "window" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "widgets" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "dialog_box" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "layout" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "settings" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "navigation" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "date_time" / "__init__.py",
-            REPO_ROOT / "qfluentwidgets" / "components" / "material" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "common" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "window" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "widgets" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "dialog_box" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "layout" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "settings" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "navigation" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "date_time" / "__init__.py",
+            REPO_ROOT / "fluentkit" / "components" / "material" / "__init__.py",
         ]
         for path in init_files:
             with self.subTest(path=str(path.relative_to(REPO_ROOT))):
@@ -263,7 +263,7 @@ class TestM19LazyImports(unittest.TestCase):
                 # their children. Check all explicitly grouped symbols both ways.
                 expected = {}
                 groups = getattr(mod, "_EXPORTS", {})
-                if mod.__name__ == "qfluentwidgets.components":
+                if mod.__name__ == "fluentkit.components":
                     groups = {".widgets" + key: names for key, names in mod.widgets._COMPOSITE_EXPORTS.items()}
                 for source, names in groups.items():
                     if source == ".config":

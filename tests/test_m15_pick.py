@@ -16,7 +16,7 @@ M15 真实表面拾取与测量交互回归测试（离屏，stdlib unittest）
 运行：
     $env:QT_QPA_PLATFORM='offscreen'
     $env:PYTHONPATH=(Get-Location).Path
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m unittest tests/test_m15_pick.py -v
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m unittest tests/test_m15_pick.py -v
 """
 
 import contextlib
@@ -39,14 +39,14 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from qfluentwidgets.components.vispy.measure_tool import (
+from fluentkit.components.vispy.measure_tool import (
     MeasureTool,
     compute_angle_measurement,
     compute_polygon_area_measurement,
     qt_to_viewport_coords,
     unproject_screen_point_to_plane,
 )
-from qfluentwidgets.components.vispy.scene_assets import (
+from fluentkit.components.vispy.scene_assets import (
     AssetFormat,
     ColorMode,
     ImagePlaneData,
@@ -56,7 +56,7 @@ from qfluentwidgets.components.vispy.scene_assets import (
     SceneAsset,
     SubMeshData,
 )
-from qfluentwidgets.components.vispy.scene_interaction import (
+from fluentkit.components.vispy.scene_interaction import (
     Annotation3D,
     AnnotationManager,
     ClipPlaneController,
@@ -64,8 +64,8 @@ from qfluentwidgets.components.vispy.scene_interaction import (
     TransformGizmoController,
     ViewportInteractionController,
 )
-from qfluentwidgets.components.vispy.scene_view import VispySceneView
-from qfluentwidgets.components.vispy.surface_picker import (
+from fluentkit.components.vispy.scene_view import VispySceneView
+from fluentkit.components.vispy.surface_picker import (
     ClipPlane,
     PickMode,
     PickOptions,
@@ -101,10 +101,10 @@ def _flush_events(ms: int = 0):
 def _force_no_vispy():
     with contextlib.ExitStack() as stack:
         for mod_name in (
-            "qfluentwidgets.components.vispy.vispy_canvas",
-            "qfluentwidgets.components.vispy.vispy_visuals",
-            "qfluentwidgets.components.vispy.vispy_widget",
-            "qfluentwidgets.components.vispy.scene_view",
+            "fluentkit.components.vispy.vispy_canvas",
+            "fluentkit.components.vispy.vispy_visuals",
+            "fluentkit.components.vispy.vispy_widget",
+            "fluentkit.components.vispy.scene_view",
         ):
             stack.enter_context(mock.patch(f"{mod_name}.VISPY_AVAILABLE", False))
         yield
@@ -686,7 +686,7 @@ class TestM15SurfacePicking(unittest.TestCase):
             # 切换主题不报错，且页面/主从视口同步深色适配
             win.btnTheme.click()
             _flush_events(10)
-            from qfluentwidgets import SemanticColor, colorToQss, isDarkThemeMode, semanticColor
+            from fluentkit import SemanticColor, colorToQss, isDarkThemeMode, semanticColor
 
             expected_bg = colorToQss(semanticColor(SemanticColor.BG_BASE, widget=win))
             self.assertIn(f"background-color: {expected_bg}", win.styleSheet())

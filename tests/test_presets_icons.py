@@ -10,7 +10,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
-    from qfluentwidgets import FluentIcon as FIF, AntDesignIcon as ADI
+    from fluentkit import FluentIcon as FIF, AntDesignIcon as ADI
     
     # 测试图标是否存在
     icons_to_test = [

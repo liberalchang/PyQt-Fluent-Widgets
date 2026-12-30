@@ -32,7 +32,7 @@ def _read_static_version(version_file: Path) -> str:
 
 class TestGalleryPackagingConfig(unittest.TestCase):
     def test_version_alignment_with_package_and_iss_defaults(self):
-        pkg_version = _read_static_version(REPO_ROOT / "qfluentwidgets" / "_version.py")
+        pkg_version = _read_static_version(REPO_ROOT / "fluentkit" / "_version.py")
         self.assertEqual(bgi.APP_DISPLAY_VERSION, pkg_version)
 
         iss_text = (PACKAGING_DIR / "installer" / "gallery.iss").read_text(encoding="utf-8")
@@ -104,8 +104,8 @@ class TestGalleryPackagingConfig(unittest.TestCase):
         protected_dirs = (
             "examples",
             "packaging",
-            "qfluentwidgets",
-            "qframelesswindow_liber",
+            "fluentkit",
+            "framelesskit",
             *tuple(p for p in bgi._COPIED_RUNTIME_PACKAGES if not p.endswith(".py")),
         )
         joined = "\n".join(entries).lower()
@@ -154,7 +154,7 @@ class TestGalleryPackagingConfig(unittest.TestCase):
                     mod_name = node.module.split(".")[0]
                 elif isinstance(node, ast.Import) and node.names:
                     mod_name = node.names[0].name.split(".")[0]
-                if mod_name in ("qfluentwidgets", "examples", "PySide6", "shiboken6"):
+                if mod_name in ("fluentkit", "examples", "PySide6", "shiboken6"):
                     if first_non_stdlib_import_line is None:
                         first_non_stdlib_import_line = node.lineno
 
@@ -169,10 +169,10 @@ class TestGalleryPackagingConfig(unittest.TestCase):
             dist = Path(tmp)
             required_files = [
                 dist / bgi.EXE_NAME,
-                dist / "qfluentwidgets" / "_version.py",
-                dist / "qfluentwidgets" / "components" / "data_workspace" / "remote_selector.py",
-                dist / "qfluentwidgets" / "components" / "data_workspace" / "_remote_selector_views.py",
-                dist / "qfluentwidgets" / "components" / "data_workspace" / "async_wizard.py",
+                dist / "fluentkit" / "_version.py",
+                dist / "fluentkit" / "components" / "data_workspace" / "remote_selector.py",
+                dist / "fluentkit" / "components" / "data_workspace" / "_remote_selector_views.py",
+                dist / "fluentkit" / "components" / "data_workspace" / "async_wizard.py",
                 dist / "numpy" / "__init__.py",
                 dist / "scipy" / "__init__.py",
                 dist / "PIL" / "__init__.py",
@@ -190,13 +190,13 @@ class TestGalleryPackagingConfig(unittest.TestCase):
             for f in required_files:
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text("", encoding="utf-8")
-            (dist / "qfluentwidgets" / "_rc" / "html").mkdir(parents=True, exist_ok=True)
+            (dist / "fluentkit" / "_rc" / "html").mkdir(parents=True, exist_ok=True)
             (dist / "PySide6" / "resources").mkdir(parents=True, exist_ok=True)
 
             self.assertEqual(bgi.verify_dist_layout(dist), [])
 
             for rel in (
-                "qfluentwidgets/components/data_workspace/_remote_selector_views.py",
+                "fluentkit/components/data_workspace/_remote_selector_views.py",
                 "examples/app_workflows/remote_selector_app.py",
                 "examples/app_workflows/async_form_wizard_app.py",
                 "examples/app_workflows/filter_batch_edit_app.py",

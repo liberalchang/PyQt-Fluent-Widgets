@@ -37,7 +37,7 @@ from examples.liber_gallery.pages.window_material_page import (
     StandalonePlainMaterialWindow,
     WindowMaterialPage,
 )
-from qfluentwidgets import (
+from fluentkit import (
     DensityMode,
     FluentWindow,
     Theme,
@@ -47,15 +47,15 @@ from qfluentwidgets import (
     setTheme,
     setThemeColor,
 )
-from qfluentwidgets.common.design_tokens import MaterialMode, materialMode, setMaterialMode
-from qfluentwidgets.common.theme_draft import ThemeDraft
-from qfluentwidgets.components.theme_designer import ThemeDesignerDialog, ThemeDesignerWidget
-from qfluentwidgets.components.theme_designer.designer_window import parse_compat_draft_json
-from qfluentwidgets.components.theme_designer.material_bridge import (
+from fluentkit.common.design_tokens import MaterialMode, materialMode, setMaterialMode
+from fluentkit.common.theme_draft import ThemeDraft
+from fluentkit.components.theme_designer import ThemeDesignerDialog, ThemeDesignerWidget
+from fluentkit.components.theme_designer.designer_window import parse_compat_draft_json
+from fluentkit.components.theme_designer.material_bridge import (
     diagnose_widget_surface,
     normalize_material_value,
 )
-from qfluentwidgets.components.theme_designer.material_preview import (
+from fluentkit.components.theme_designer.material_preview import (
     FluentMiniChartWidget,
     MaterialSurfaceShowcase,
 )

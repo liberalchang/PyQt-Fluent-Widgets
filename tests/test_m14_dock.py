@@ -22,15 +22,15 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-import qfluentwidgets as qfw
-from qfluentwidgets import (
+import fluentkit as qfw
+from fluentkit import (
     CommandManager,
     CommandPalette,
     FluentDockHost,
     FluentDockWidget,
     ResponsiveCommandBar,
 )
-from qfluentwidgets.components.workspace import (
+from fluentkit.components.workspace import (
     AutoHideDockManager,
     AutoHideSide,
     CloseDecision,
@@ -135,7 +135,7 @@ class TestM14IsolationAndImports(unittest.TestCase):
         env["QT_QPA_PLATFORM"] = "offscreen"
         code = (
             "import sys; sys.modules['numpy'] = None; "
-            "from qfluentwidgets.components.workspace import ("
+            "from fluentkit.components.workspace import ("
             "WorkspaceManager, DocumentTabView, WorkspaceSnapshot, PresetStore, "
             "AutoHideDockManager, UndoRedoManager, TaskCenter, LogConsole, NotificationCenter"
             "); print('OK')"
@@ -781,7 +781,7 @@ class TestM14ResponsiveWorkspace(unittest.TestCase):
 
     def test_breakpoints_state_preservation_and_preset_isolation(self):
         from PySide6.QtWidgets import QListWidget
-        from qfluentwidgets.components.layout._m5_utils import Breakpoint
+        from fluentkit.components.layout._m5_utils import Breakpoint
 
         nav = QWidget()
         nav_lay = QVBoxLayout(nav)
@@ -940,7 +940,7 @@ class TestM14DemoSmoke(unittest.TestCase):
 
     def test_workspace_demo_window_smoke(self):
         from examples.workspace.m14_workspace_demo import WorkspaceDemoWindow
-        from qfluentwidgets.components.layout._m5_utils import Breakpoint
+        from fluentkit.components.layout._m5_utils import Breakpoint
 
         win = WorkspaceDemoWindow()
         win.show()

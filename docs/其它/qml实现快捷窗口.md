@@ -1,6 +1,6 @@
 # FluentWindow 混合架构设计文档（QML 标题栏+侧边栏 + Widget 功能窗）
 ## 一、设计目标
-1. 基于现有 `PySide6-Fluent-Widgets` 项目扩展，不取代原有 `FluentWindow` 实现；
+1. 基于现有 `PySide6-Fluent-Kit` 项目扩展，不取代原有 `FluentWindow` 实现；
 2. 采用「QML 负责交互层 + Widget 负责功能层」混合架构：
    - QML 实现标题栏（窗口控制、主题切换、动画）和侧边栏（导航、菜单、动态交互）；
    - 保留 Widget 承载核心业务功能窗口，复用项目现有 Widget 组件生态；
@@ -222,7 +222,7 @@ FluentHybridWindow（主窗口）
 ### 1. 项目目录扩展（不修改原有结构）
 ```
 zhiyiyo-pyqt-fluent-widgets/
-├─ qfluentwidgets/
+├─ fluentkit/
 │  └─ hybrid/（新增混合架构模块）
 │     ├─ __init__.py
 │     ├─ fluent_hybrid_window.py（FluentHybridWindow 主类）
@@ -238,8 +238,8 @@ zhiyiyo-pyqt-fluent-widgets/
 
 ### 2. 快速使用示例
 ```python
-from qfluentwidgets import FluentHybridWindow, SettingInterface, HomeInterface
-from qfluentwidgets.hybrid import FluentHybridWindow
+from fluentkit import FluentHybridWindow, SettingInterface, HomeInterface
+from fluentkit.hybrid import FluentHybridWindow
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

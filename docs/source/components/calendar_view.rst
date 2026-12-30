@@ -23,8 +23,8 @@ CalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import CalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.calendar_view import CalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -53,8 +53,8 @@ YearCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import YearCalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.calendar_view import YearCalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -75,8 +75,8 @@ MonthCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import MonthCalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.calendar_view import MonthCalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -97,8 +97,8 @@ DayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import DayCalendarView
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.date_time.calendar_view import DayCalendarView
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate
    
@@ -120,8 +120,8 @@ DayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import CalendarView
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.calendar_view import CalendarView
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -197,10 +197,10 @@ DayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import (
+   from fluentkit.components.date_time.calendar_view import (
        CalendarView, YearCalendarView, MonthCalendarView, DayCalendarView
    )
-   from qfluentwidgets import CardWidget, Label, ComboBox
+   from fluentkit import CardWidget, Label, ComboBox
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QStackedWidget
    from PySide6.QtCore import QDate
    
@@ -289,8 +289,8 @@ DayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import CalendarView
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.calendar_view import CalendarView
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QDate, Qt
    from PySide6.QtGui import QColor, QPainter
@@ -374,8 +374,8 @@ DayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import CalendarView
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.calendar_view import CalendarView
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    
@@ -502,8 +502,8 @@ DayCalendarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.calendar_view import CalendarView
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.calendar_view import CalendarView
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QDate
    from PySide6.QtGui import QColor

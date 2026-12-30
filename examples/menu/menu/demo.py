@@ -3,8 +3,8 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout, QLabel
-from qfluentwidgets import RoundMenu, setTheme, Theme, Action, MenuAnimationType, MenuItemDelegate, CheckableMenu, MenuIndicatorType
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import RoundMenu, setTheme, Theme, Action, MenuAnimationType, MenuItemDelegate, CheckableMenu, MenuIndicatorType
+from fluentkit import FluentIcon as FIF
 
 
 class Demo(QWidget):

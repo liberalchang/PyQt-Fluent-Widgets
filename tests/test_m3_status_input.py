@@ -16,8 +16,8 @@ from PySide6.QtGui import QColor, QKeyEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QLineEdit, QPushButton, QVBoxLayout, QWidget
 
-import qfluentwidgets as q
-from qfluentwidgets import (
+import fluentkit as q
+from fluentkit import (
     DensityMode,
     EmptyState,
     FluentIcon,
@@ -51,7 +51,7 @@ from qfluentwidgets import (
     setWidgetReducedMotion,
     setWidgetSemanticColor,
 )
-from qfluentwidgets.components import widgets as qw
+from fluentkit.components import widgets as qw
 
 
 def _flush_events(ms: int = 0):
@@ -112,7 +112,7 @@ class TestM3StatusAndInput(unittest.TestCase):
             "sys.path.insert(0, %r)\n"
             "from PySide6.QtWidgets import QApplication\n"
             "app = QApplication.instance() or QApplication([])\n"
-            "from qfluentwidgets import (\n"
+            "from fluentkit import (\n"
             "    StateView, EmptyState, Skeleton, StatusBadge, Tag,\n"
             "    StatusBar, NumberBox, UnitSpinBox, PathPicker,\n"
             ")\n"

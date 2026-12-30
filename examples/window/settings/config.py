@@ -3,7 +3,7 @@ from enum import Enum
 
 from PySide6.QtCore import Qt, QLocale
 from PySide6.QtGui import QGuiApplication, QFont
-from qfluentwidgets import (qconfig, QConfig, ConfigItem, OptionsConfigItem, BoolValidator,
+from fluentkit import (qconfig, QConfig, ConfigItem, OptionsConfigItem, BoolValidator,
                             ColorConfigItem, OptionsValidator, RangeConfigItem, RangeValidator,
                             FolderListValidator, EnumSerializer, FolderValidator, ConfigSerializer, __version__)
 
@@ -112,8 +112,8 @@ YEAR = 2023
 AUTHOR = "zhiyiYo"
 VERSION = __version__
 HELP_URL = "https://pyqt-fluent-widgets.readthedocs.io"
-FEEDBACK_URL = "https://github.com/zhiyiYo/PyQt-Fluent-Widgets/issues"
-RELEASE_URL = "https://github.com/zhiyiYo/PyQt-Fluent-Widgets/releases/latest"
+FEEDBACK_URL = "https://github.com/liberalchang/PySide6-Fluent-Kit/issues"
+RELEASE_URL = "https://github.com/liberalchang/PySide6-Fluent-Kit/releases/latest"
 
 
 cfg = Config()

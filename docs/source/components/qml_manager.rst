@@ -27,7 +27,7 @@ HybridQml
 
 .. code-block:: python
 
-   from qfluentwidgets.hybrid.qml_manager import HybridQml
+   from fluentkit.hybrid.qml_manager import HybridQml
    
    # 创建QML管理器
    qml_manager = HybridQml()

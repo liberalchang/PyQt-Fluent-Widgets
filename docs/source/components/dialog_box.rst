@@ -1,7 +1,7 @@
 对话框组件 (Dialog Box)
 ======================
 
-本节介绍 PySide6-Fluent-Widgets 中的对话框组件。
+本节介绍 PySide6-Fluent-Kit 中的对话框组件。
 
 MessageBox
 ----------
@@ -10,7 +10,7 @@ MessageBox
 
 .. code-block:: python
 
-   from qfluentwidgets import MessageBox
+   from fluentkit import MessageBox
 
    # 信息对话框
    info_dialog = MessageBox(
@@ -46,7 +46,7 @@ FileDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import FileDialog
+   from fluentkit import FileDialog
 
    # 选择单个文件
    file_path, _ = FileDialog.getOpenFileName(
@@ -89,7 +89,7 @@ ColorDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import ColorDialog
+   from fluentkit import ColorDialog
 
    # 创建颜色对话框
    color_dialog = ColorDialog(
@@ -112,7 +112,7 @@ FolderListDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import FolderListDialog
+   from fluentkit import FolderListDialog
 
    # 创建文件夹列表对话框
    folder_dialog = FolderListDialog(
@@ -135,7 +135,7 @@ InputDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import LineEditDialog, TextEditDialog
+   from fluentkit import LineEditDialog, TextEditDialog
 
    # 单行输入对话框
    input_dialog = LineEditDialog(
@@ -166,7 +166,7 @@ ProgressDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import ProgressDialog
+   from fluentkit import ProgressDialog
    from PySide6.QtCore import QTimer
 
    # 创建进度对话框
@@ -203,7 +203,7 @@ QuestionDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import QuestionDialog
+   from fluentkit import QuestionDialog
 
    # 创建问题对话框
    question_dialog = QuestionDialog(
@@ -225,7 +225,7 @@ QuestionDialog
 
 .. code-block:: python
 
-   from qfluentwidgets import MessageBoxBase, SubtitleLabel, LineEdit, PushButton
+   from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit, PushButton
 
    class CustomDialog(MessageBoxBase):
        """自定义对话框"""
@@ -278,7 +278,7 @@ QuestionDialog
 
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, PushButton
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MainWindow(QMainWindow):
        def __init__(self):

@@ -1,10 +1,10 @@
 ## Icon
-Many widgets need icons, if you want PyQt-Fluent-Widgets change your icons automatically when the theme changes, then you can inherit `FluentIconBase` and overide `path()` method. Here is an example:
+Many widgets need icons, if you want PySide6-Fluent-Kit change your icons automatically when the theme changes, then you can inherit `FluentIconBase` and overide `path()` method. Here is an example:
 
 ```python
 from enum import Enum
 
-from qfluentwidgets import getIconColor, Theme, FluentIconBase
+from fluentkit import getIconColor, Theme, FluentIconBase
 
 
 class MyFluentIcon(FluentIconBase, Enum):

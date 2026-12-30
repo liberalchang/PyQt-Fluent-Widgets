@@ -1,4 +1,4 @@
-# PySide6-Fluent-Widgets-Liber · M10–M17 开发计划与设计索引
+# PySide6-Fluent-Kit · M10–M17 开发计划与设计索引
 
 2026-12-25 · PySide6 分支 · 原始规划稿（状态已于 2026-12-26 归档更新）
 

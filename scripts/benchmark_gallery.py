@@ -114,7 +114,7 @@ def _run_worker(args: argparse.Namespace) -> int:
 
     # 1. Measure base import
     t0 = time.perf_counter()
-    import qfluentwidgets  # noqa: F401
+    import fluentkit  # noqa: F401
     t1 = time.perf_counter()
     import_ms = (t1 - t0) * 1000.0
     ws_after_import = _process_working_set_bytes()
@@ -129,8 +129,8 @@ def _run_worker(args: argparse.Namespace) -> int:
     }
 
     # Optional cache toggles (for ablation comparisons)
-    from qfluentwidgets.common import style_sheet as _ss_mod
-    from qfluentwidgets.common import icon as _icon_mod
+    from fluentkit.common import style_sheet as _ss_mod
+    from fluentkit.common import icon as _icon_mod
 
     if args.disable_qss_cache and hasattr(_ss_mod, "setStyleSheetCacheEnabled"):
         _ss_mod.setStyleSheetCacheEnabled(False)
@@ -145,7 +145,7 @@ def _run_worker(args: argparse.Namespace) -> int:
 
     # First button creation + paint + grab
     tb0 = time.perf_counter()
-    btn = qfluentwidgets.PushButton("Benchmark")
+    btn = fluentkit.PushButton("Benchmark")
     btn.resize(120, 36)
     btn.show()
     app.processEvents()
@@ -158,11 +158,11 @@ def _run_worker(args: argparse.Namespace) -> int:
 
     # First SVG icon render cost
     ts0 = time.perf_counter()
-    svg_pm = qfluentwidgets.FluentIcon.HOME.icon().pixmap(24, 24)
+    svg_pm = fluentkit.FluentIcon.HOME.icon().pixmap(24, 24)
     img = QImage(24, 24, QImage.Format_ARGB32_Premultiplied)
     img.fill(Qt.transparent)
     p = QPainter(img)
-    qfluentwidgets.FluentIcon.HOME.render(p, img.rect())
+    fluentkit.FluentIcon.HOME.render(p, img.rect())
     p.end()
     ts1 = time.perf_counter()
     first_svg_ms = (ts1 - ts0) * 1000.0 if not svg_pm.isNull() else None
@@ -171,7 +171,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     tsr0 = time.perf_counter()
     for _ in range(20):
         p = QPainter(img)
-        qfluentwidgets.FluentIcon.HOME.render(p, img.rect())
+        fluentkit.FluentIcon.HOME.render(p, img.rect())
         p.end()
     tsr1 = time.perf_counter()
     repeat_svg_20_ms = (tsr1 - tsr0) * 1000.0
@@ -209,20 +209,20 @@ def _run_worker(args: argparse.Namespace) -> int:
     theme_switch_ms: List[float] = []
     for i in range(args.theme_switches):
         target_theme = (
-            qfluentwidgets.Theme.DARK if i % 2 == 0 else qfluentwidgets.Theme.LIGHT
+            fluentkit.Theme.DARK if i % 2 == 0 else fluentkit.Theme.LIGHT
         )
         tt0 = time.perf_counter()
         if args.lazy_theme:
-            qfluentwidgets.setTheme(target_theme, lazy=True)
+            fluentkit.setTheme(target_theme, lazy=True)
         else:
-            qfluentwidgets.setTheme(target_theme)
+            fluentkit.setTheme(target_theme)
         app.processEvents()
         _ = win.grab()
         tt1 = time.perf_counter()
         theme_switch_ms.append((tt1 - tt0) * 1000.0)
 
     # Restore light theme before page switches
-    qfluentwidgets.setTheme(qfluentwidgets.Theme.LIGHT, lazy=bool(args.lazy_theme))
+    fluentkit.setTheme(fluentkit.Theme.LIGHT, lazy=bool(args.lazy_theme))
     app.processEvents()
 
     # Page switch rounds: number-box -> fluent-data-grid -> file-manager-page
@@ -247,7 +247,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     if not args.skip_blur:
         src_pm = QPixmap(160, 120)
         src_pm.fill(Qt.blue)
-        from qfluentwidgets.components.widgets.acrylic_label import (
+        from fluentkit.components.widgets.acrylic_label import (
             gaussianBlur,
             checkAcrylicAvailability,
         )
@@ -288,7 +288,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     sample = {
         "label": args.label,
         "target_path": str(target_path),
-        "package_file": qfluentwidgets.__file__,
+        "package_file": fluentkit.__file__,
         "python": platform.python_version(),
         "qt": qVersion(),
         "platform": os.environ.get("QT_QPA_PLATFORM", ""),
@@ -489,7 +489,7 @@ def _print_summary(report: Dict[str, Any]) -> None:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="PySide6-Fluent-Widgets-Liber M11 benchmark")
+    parser = argparse.ArgumentParser(description="PySide6-Fluent-Kit M11 benchmark")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--label", default="candidate")
     parser.add_argument("--target-path", default=str(REPO_ROOT))

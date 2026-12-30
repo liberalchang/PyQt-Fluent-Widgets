@@ -4,7 +4,7 @@ import sys
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QGridLayout
-from qfluentwidgets import (Action, Action, DropDownPushButton, DropDownToolButton, PushButton, PrimaryPushButton,
+from fluentkit import (Action, Action, DropDownPushButton, DropDownToolButton, PushButton, PrimaryPushButton,
                             HyperlinkButton, setTheme, Theme, ToolButton, ToggleButton, RoundMenu,
                             SplitPushButton, SplitToolButton, PrimaryToolButton, PrimarySplitPushButton,
                             PrimarySplitToolButton, PrimaryDropDownPushButton, PrimaryDropDownToolButton,
@@ -12,7 +12,7 @@ from qfluentwidgets import (Action, Action, DropDownPushButton, DropDownToolButt
                             TransparentToggleToolButton, TransparentTogglePushButton, TransparentDropDownToolButton,
                             TransparentDropDownPushButton, PillPushButton, PillToolButton, setCustomStyleSheet,
                             CustomStyleSheet)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 
 class ButtonView(QWidget):
@@ -172,12 +172,12 @@ class PushButtonDemo(ButtonView):
 
         # hyperlink button
         self.hyperlinkButton1 = HyperlinkButton(
-            url='https://qfluentwidgets.com',
+            url='https://liberalchang.github.io/PySide6-Fluent-Kit/',
             text='Hyper link button',
             parent=self
         )
         self.hyperlinkButton2 = HyperlinkButton(
-            url='https://qfluentwidgets.com',
+            url='https://liberalchang.github.io/PySide6-Fluent-Kit/',
             text='Hyper link button',
             parent=self,
             icon=FIF.LINK

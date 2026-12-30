@@ -23,7 +23,7 @@ ColorDialog
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import ColorDialog
+   from fluentkit.components.dialog_box.color_dialog import ColorDialog
    from PySide6.QtWidgets import QPushButton
    from PySide6.QtGui import QColor
    
@@ -53,8 +53,8 @@ ColorPickerWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import ColorPickerWidget
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.color_dialog import ColorPickerWidget
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -74,7 +74,7 @@ HuePanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import HuePanel
+   from fluentkit.components.dialog_box.color_dialog import HuePanel
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -91,7 +91,7 @@ BrightnessSlider
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import BrightnessSlider
+   from fluentkit.components.dialog_box.color_dialog import BrightnessSlider
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -112,8 +112,8 @@ BrightnessSlider
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import ColorDialog
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.dialog_box.color_dialog import ColorDialog
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -186,8 +186,8 @@ BrightnessSlider
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import ColorPickerWidget
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.dialog_box.color_dialog import ColorPickerWidget
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -274,8 +274,8 @@ BrightnessSlider
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import ColorPickerWidget, HuePanel, BrightnessSlider
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.dialog_box.color_dialog import ColorPickerWidget, HuePanel, BrightnessSlider
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -349,8 +349,8 @@ BrightnessSlider
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_dialog import ColorDialog
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit.components.dialog_box.color_dialog import ColorDialog
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    

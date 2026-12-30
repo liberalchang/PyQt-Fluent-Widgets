@@ -9,8 +9,8 @@
   },
   "deliverables": {
     "reusableComponents": [
-      "qfluentwidgets/components/data_workspace/remote_selector.py",
-      "qfluentwidgets/components/data_workspace/async_wizard.py"
+      "fluentkit/components/data_workspace/remote_selector.py",
+      "fluentkit/components/data_workspace/async_wizard.py"
     ],
     "standaloneWorkflowApps": [
       "examples/app_workflows/remote_selector_app.py",

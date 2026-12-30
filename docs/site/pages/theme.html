@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>主题与样式 | PySide6-Fluent-Widgets-Liber 文档</title>
-  <meta name="description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 主题与样式, 通用与扩展图标">
+  <title>主题与样式 | PySide6-Fluent-Kit 文档</title>
+  <meta name="description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 主题设计器。基础 API 速览见 主题、配置与路由。">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 主题与样式, 通用与扩展图标">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/theme.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/theme.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="主题与样式 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta property="og:description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/theme.html">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="主题与样式 | PySide6-Fluent-Kit 文档">
+  <meta property="og:description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 主题设计器。基础 API 速览见 主题、配置与路由。">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/theme.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="主题与样式 | PySide6-Fluent-Widgets-Liber 文档">
-  <meta name="twitter:description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"主题与样式 | PySide6-Fluent-Widgets-Liber 文档","description":"系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 主题、配置与路由。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/theme.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <meta name="twitter:title" content="主题与样式 | PySide6-Fluent-Kit 文档">
+  <meta name="twitter:description" content="系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 主题设计器。基础 API 速览见 主题、配置与路由。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"主题与样式 | PySide6-Fluent-Kit 文档","description":"系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 主题设计器。基础 API 速览见 主题、配置与路由。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/theme.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/theme">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/theme">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/theme">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,15 +127,15 @@
       <p class="seo-muted">通用与扩展图标</p>
       <h1>主题与样式</h1>
       <p>系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 M13 主题设计器。基础 API 速览见 <a href="./common-utils.html">主题、配置与路由</a>。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.common.{style_sheet, theme_listener, font, design_tokens}</code></p>
-      <pre class="seo-code"><code>from qfluentwidgets import setTheme, setThemeColor, Theme, SystemThemeListener, setCustomStyleSheet</code></pre>
+      <p class="seo-muted">模块：<code>fluentkit.common.{style_sheet, theme_listener, font, design_tokens}</code></p>
+      <pre class="seo-code"><code>from fluentkit import setTheme, setThemeColor, Theme, SystemThemeListener, setCustomStyleSheet</code></pre>
       <section id="switch-theme" class="seo-section">
 <h2>切换主题与主题色</h2>
 <p>通过 <code>setTheme(Theme.LIGHT | Theme.DARK | Theme.AUTO, save=False, lazy=False)</code> 与 <code>toggleTheme()</code> 切换全局明暗模式；通过 <code>setThemeColor(color, save=False, lazy=False)</code> 更改强调色，控件会自动重绘并刷新 QSS。</p>
 <p>当主题切换时，仓库内置的 <code>qconfig.themeChanged</code> 钩子会自动通过 <code>applyNativeWindowFrameTheme</code> 同步 Windows 原生标题栏暗色外观。</p>
 <p class="seo-muted">主题与强调色切换示例</p>
 <pre class="seo-code"><code>from PySide6.QtGui import QColor
-from qfluentwidgets import (
+from fluentkit import (
     Theme, setTheme, toggleTheme, setThemeColor,
     isDarkTheme, isDarkThemeMode, themeColor,
 )
@@ -148,7 +149,7 @@ print(&quot;dark?&quot;, isDarkTheme(), &quot;mode dark?&quot;, isDarkThemeMode(
 <h2>跟随系统主题（SystemThemeListener）</h2>
 <p>使用 <code>setTheme(Theme.AUTO)</code> 可在启动时匹配操作系统明暗偏好；若需要在应用运行期间实时响应系统主题切换，请启动 <code>SystemThemeListener</code> 后台监听线程，并在窗口关闭时调用 <code>terminate()</code>。</p>
 <p class="seo-muted">监听系统深浅色变化</p>
-<pre class="seo-code"><code>from qfluentwidgets import FluentWindow, SystemThemeListener, Theme, setTheme
+<pre class="seo-code"><code>from fluentkit import FluentWindow, SystemThemeListener, Theme, setTheme
 
 class MainWindow(FluentWindow):
     def __init__(self):
@@ -165,10 +166,10 @@ class MainWindow(FluentWindow):
       <section id="custom-qss" class="seo-section">
 <h2>自定义样式表与动态刷新</h2>
 <p>直接调用 <code>widget.setStyleSheet(...)</code> 会覆盖控件内置的 Fluent QSS。推荐使用 <code>setCustomStyleSheet(widget, lightQss, darkQss)</code>、<code>CustomStyleSheet(widget)</code> 或 <code>StyleSheetFile(path)</code> / <code>FluentStyleSheet</code>，让自定义样式与主题切换自动叠加。</p>
-<p>性能与调试接口：<code>qfluentwidgets.common.style_sheet</code> 提供 <code>batchStyleSheetUpdates()</code> 批量合并刷新，以及 <code>setStyleSheetDevMode(True)</code> 方便开发期直接读取包内 <code>_rc/qss/</code> 源文件。</p>
+<p>性能与调试接口：<code>fluentkit.common.style_sheet</code> 提供 <code>batchStyleSheetUpdates()</code> 批量合并刷新，以及 <code>setStyleSheetDevMode(True)</code> 方便开发期直接读取包内 <code>_rc/qss/</code> 源文件。</p>
 <p class="seo-muted">为控件叠加亮/暗自定义 QSS</p>
-<pre class="seo-code"><code>from qfluentwidgets import PushButton, setCustomStyleSheet, StyleSheetFile
-from qfluentwidgets.common.style_sheet import addStyleSheet
+<pre class="seo-code"><code>from fluentkit import PushButton, setCustomStyleSheet, StyleSheetFile
+from fluentkit.common.style_sheet import addStyleSheet
 
 btn = PushButton(&quot;自定义圆角&quot;)
 setCustomStyleSheet(
@@ -182,10 +183,10 @@ setCustomStyleSheet(
 </section>
       <section id="font-and-designer" class="seo-section">
 <h2>全局字体、设计令牌与主题设计器</h2>
-<ul><li>字体辅助函数（<code>qfluentwidgets.common.font</code>）：<code>getFont(fontSize=14, weight=QFont.Normal)</code>、<code>setFont(widget, fontSize=14, weight=QFont.Normal)</code>、<code>setFontFamilies(families)</code>、<code>fontFamilies()</code>、<code>fontPixelSize(font)</code>。</li><li>设计令牌（M2/M13）：支持 <code>setDensity(DensityMode.COMPACT | STANDARD | COMFORTABLE)</code>、<code>setReducedMotion(bool)</code>、<code>resetDesignTokens()</code>。</li><li>主题设计器子包（非顶层导出）：可通过 <code>from qfluentwidgets.components.theme_designer import ThemeDesignerWidget, ThemeDesignerDialog, StateSpecimenPanel</code> 嵌入应用或以弹窗形式可视化调试语义色、密度、动效与材质预览。</li></ul>
+<ul><li>字体辅助函数（<code>fluentkit.common.font</code>）：<code>getFont(fontSize=14, weight=QFont.Normal)</code>、<code>setFont(widget, fontSize=14, weight=QFont.Normal)</code>、<code>setFontFamilies(families)</code>、<code>fontFamilies()</code>、<code>fontPixelSize(font)</code>。</li><li>设计令牌（M2/M13）：支持 <code>setDensity(DensityMode.COMPACT | STANDARD | COMFORTABLE)</code>、<code>setReducedMotion(bool)</code>、<code>resetDesignTokens()</code>。</li><li>主题设计器子包（非顶层导出）：可通过 <code>from fluentkit.components.theme_designer import ThemeDesignerWidget, ThemeDesignerDialog, StateSpecimenPanel</code> 嵌入应用或以弹窗形式可视化调试语义色、密度、动效与材质预览。</li></ul>
 <p class="seo-muted">配置字体与打开主题设计器</p>
-<pre class="seo-code"><code>from qfluentwidgets import DensityMode, setDensity, setFontFamilies
-from qfluentwidgets.components.theme_designer import ThemeDesignerDialog
+<pre class="seo-code"><code>from fluentkit import DensityMode, setDensity, setFontFamilies
+from fluentkit.components.theme_designer import ThemeDesignerDialog
 
 setFontFamilies([&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;])
 setDensity(DensityMode.STANDARD)

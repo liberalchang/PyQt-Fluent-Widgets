@@ -23,8 +23,8 @@ NavigationPanel
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationPanel
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_panel import NavigationPanel
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航面板
    nav_panel = NavigationPanel(
@@ -58,8 +58,8 @@ NavigationItem
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationItem
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_panel import NavigationItem
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航项
    nav_item = NavigationItem(
@@ -75,8 +75,8 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationTreeWidget
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.navigation_panel import NavigationTreeWidget
+   from fluentkit import FluentIcon as FIF
    
    # 创建导航树控件
    tree_widget = NavigationTreeWidget(
@@ -93,11 +93,11 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationPanel
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_panel import NavigationPanel
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicNavigationPanelWidget(CardWidget):
        def __init__(self):
@@ -165,11 +165,11 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationPanel
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_panel import NavigationPanel
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class TreeNavigationPanelWidget(CardWidget):
        def __init__(self):
@@ -261,11 +261,11 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationPanel
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_panel import NavigationPanel
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AcrylicNavigationPanelWidget(CardWidget):
        def __init__(self):
@@ -325,11 +325,11 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationPanel
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.navigation_panel import NavigationPanel
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class AutoResizeNavigationPanelWidget(CardWidget):
        def __init__(self):
@@ -420,11 +420,11 @@ NavigationTreeWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.navigation_panel import NavigationPanel
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.navigation_panel import NavigationPanel
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class MinimalNavigationPanelWidget(CardWidget):
        def __init__(self):

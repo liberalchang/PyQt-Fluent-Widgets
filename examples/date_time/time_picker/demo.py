@@ -5,7 +5,7 @@ from PySide6.QtCore import QDate, Qt, QTime
 from PySide6.QtWidgets import QApplication
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 
-from qfluentwidgets import TimePicker, AMTimePicker, DatePicker, ZhDatePicker, setTheme, Theme, PickerColumnFormatter
+from fluentkit import TimePicker, AMTimePicker, DatePicker, ZhDatePicker, setTheme, Theme, PickerColumnFormatter
 
 
 class SecondsFormatter(PickerColumnFormatter):

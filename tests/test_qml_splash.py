@@ -7,9 +7,9 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtGui import QColor
 
-from qfluentwidgets import (FluentWindow, NavigationItemPosition,
+from fluentkit import (FluentWindow, NavigationItemPosition,
                             FluentIcon as FIF, Theme, setTheme)
-from qfluentwidgets.hybrid import HybridSplashScreen
+from fluentkit.hybrid import HybridSplashScreen
 
 
 class DemoWindow(FluentWindow):

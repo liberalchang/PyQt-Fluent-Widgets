@@ -44,7 +44,7 @@ MenuItemDelegate
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.menu import RoundMenu
+   from fluentkit.components.widgets.menu import RoundMenu
    
    # 创建菜单
    menu = RoundMenu(parent=self)

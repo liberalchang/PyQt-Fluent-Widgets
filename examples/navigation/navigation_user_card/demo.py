@@ -4,9 +4,9 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout
-from qfluentwidgets import (NavigationItemPosition,
+from fluentkit import (NavigationItemPosition,
                             MessageBox, FluentWindow, SubtitleLabel, setFont)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 
 class Widget(QFrame):
@@ -70,7 +70,7 @@ class Window(FluentWindow):
 
     def initWindow(self):
         self.resize(900, 700)
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
         self.setWindowTitle('Navigation User Card')
 
         desktop = QApplication.screens()[0].availableGeometry()

@@ -3,7 +3,7 @@
 M12.4 可复用组件脚手架与结构校验工具（仅依赖标准库）。
 
 依据 `docs/设计文档/M12核心架构与兼容迁移使用指南.md` 第 3 节规范生成：
-- 公开入口与显式 ``__all__``（不修改顶层 ``qfluentwidgets/__init__.py``）
+- 公开入口与显式 ``__all__``（不修改顶层 ``fluentkit/__init__.py``）
 - 轻量纯数据类型（``models.py``，无 Qt / 重依赖）
 - 可选第三方依赖边界适配器（``adapter.py``，按需解析、缺失时显式报错或确定性回退）
 - 控件骨架（``widget.py``，订阅 ``designTokens``、``isValid`` 守卫、幂等 ``shutdown()``）
@@ -197,7 +197,7 @@ from typing import Optional
 from PySide6.QtCore import QTimer, Signal
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
-from qfluentwidgets.common.design_tokens import SemanticColor, designTokens, semanticColor
+from fluentkit.common.design_tokens import SemanticColor, designTokens, semanticColor
 
 from .models import {class_name}Options, {class_name}State
 
@@ -344,7 +344,7 @@ if __name__ == "__main__":
 
     readme_md = f'''# {class_name} 组件（M12.4 模板生成）
 
-本目录由 `scripts/scaffold_component.py` 生成，演示符合 M12.4 规范的组件目录与生命周期边界。生成后不会自动修改顶层 `qfluentwidgets/__init__.py` 公开导出清单。
+本目录由 `scripts/scaffold_component.py` 生成，演示符合 M12.4 规范的组件目录与生命周期边界。生成后不会自动修改顶层 `fluentkit/__init__.py` 公开导出清单。
 
 ## 目录职责
 
@@ -397,7 +397,7 @@ if str(ROOT) not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent, SIGNAL
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.common.design_tokens import designTokens, resetDesignTokens
+from fluentkit.common.design_tokens import designTokens, resetDesignTokens
 
 from {slug} import (
     {class_name},

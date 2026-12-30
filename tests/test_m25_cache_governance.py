@@ -23,7 +23,7 @@ from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtWidgets import QApplication
 from shiboken6 import isValid
 
-from qfluentwidgets.components.data_workspace import (
+from fluentkit.components.data_workspace import (
     AsyncPagedWindowCache,
     RequestEpochGuard,
     RequestToken,
@@ -363,7 +363,7 @@ class TestM25CacheGovernance(unittest.TestCase):
     def test_workflow_guard_no_heavy_imports_and_zero_arg_destroyed(self):
         wg_path = (
             REPO_ROOT
-            / "qfluentwidgets"
+            / "fluentkit"
             / "components"
             / "data_workspace"
             / "workflow_guard.py"

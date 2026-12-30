@@ -7,7 +7,7 @@ from PySide6.QtGui import QColor
 # Insert the package path to ensure we use the local version
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from qfluentwidgets import FluentWindow, SubtitleLabel, PrimaryPushButton, Slider, ComboBox, qconfig, WindowEffect, setTheme, Theme
+from fluentkit import FluentWindow, SubtitleLabel, PrimaryPushButton, Slider, ComboBox, qconfig, WindowEffect, setTheme, Theme
 
 import logging
 

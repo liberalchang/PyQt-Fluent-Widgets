@@ -24,8 +24,8 @@ PushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import PushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建基础按钮
    button = PushButton("点击我", parent=parent)
@@ -52,8 +52,8 @@ PrimaryPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PrimaryPushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import PrimaryPushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建主要按钮
    primary_button = PrimaryPushButton("保存", parent=parent)
@@ -76,8 +76,8 @@ TransparentPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import TransparentPushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import TransparentPushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建透明按钮
    transparent_button = TransparentPushButton("取消", parent=parent)
@@ -96,8 +96,8 @@ ToggleButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import ToggleButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import ToggleButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建切换按钮
    toggle_button = ToggleButton("开关", parent=parent)
@@ -120,7 +120,7 @@ TransparentTogglePushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import TransparentTogglePushButton
+   from fluentkit.components.widgets.button import TransparentTogglePushButton
    
    # 创建透明切换按钮
    transparent_toggle = TransparentTogglePushButton("静音", parent=parent)
@@ -135,8 +135,8 @@ HyperlinkButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import HyperlinkButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import HyperlinkButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建超链接按钮
    link_button = HyperlinkButton("https://example.com", "访问网站", parent=parent)
@@ -162,7 +162,7 @@ RadioButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import RadioButton
+   from fluentkit.components.widgets.button import RadioButton
    
    # 创建单选按钮
    radio1 = RadioButton("选项1", parent=parent)
@@ -187,8 +187,8 @@ ToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import ToolButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import ToolButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建工具按钮
    tool_button = ToolButton(FIF.SETTING, parent=parent)
@@ -214,8 +214,8 @@ DropDownButtonBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import DropDownButtonBase
-   from qfluentwidgets import RoundMenu, Action
+   from fluentkit.components.widgets.button import DropDownButtonBase
+   from fluentkit import RoundMenu, Action
    
    class CustomDropDownButton(DropDownButtonBase):
        def __init__(self, text, parent=None):
@@ -236,8 +236,8 @@ DropDownPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import DropDownPushButton
-   from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
+   from fluentkit.components.widgets.button import DropDownPushButton
+   from fluentkit import RoundMenu, Action, FluentIcon as FIF
    
    # 创建下拉按钮
    dropdown_button = DropDownPushButton("文件", parent=parent)
@@ -257,7 +257,7 @@ TransparentDropDownPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import TransparentDropDownPushButton
+   from fluentkit.components.widgets.button import TransparentDropDownPushButton
    
    # 创建透明下拉按钮
    transparent_dropdown = TransparentDropDownPushButton("编辑", parent=parent)
@@ -276,8 +276,8 @@ DropDownToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import DropDownToolButton
-   from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
+   from fluentkit.components.widgets.button import DropDownToolButton
+   from fluentkit import RoundMenu, Action, FluentIcon as FIF
    
    # 创建下拉工具按钮
    dropdown_tool = DropDownToolButton(FIF.MORE, parent=parent)
@@ -296,8 +296,8 @@ PrimaryDropDownButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PrimaryDropDownButton
-   from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
+   from fluentkit.components.widgets.button import PrimaryDropDownButton
+   from fluentkit import RoundMenu, Action, FluentIcon as FIF
    
    # 创建主要下拉按钮
    primary_dropdown = PrimaryDropDownButton("操作", parent=parent)
@@ -319,7 +319,7 @@ SplitWidgetBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import SplitWidgetBase
+   from fluentkit.components.widgets.button import SplitWidgetBase
    
    class CustomSplitButton(SplitWidgetBase):
        def __init__(self, text, parent=None):
@@ -333,8 +333,8 @@ SplitPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import SplitPushButton
-   from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
+   from fluentkit.components.widgets.button import SplitPushButton
+   from fluentkit import RoundMenu, Action, FluentIcon as FIF
    
    # 创建分割按钮
    split_button = SplitPushButton("保存", parent=parent)
@@ -356,8 +356,8 @@ PrimarySplitPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PrimarySplitPushButton
-   from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
+   from fluentkit.components.widgets.button import PrimarySplitPushButton
+   from fluentkit import RoundMenu, Action, FluentIcon as FIF
    
    # 创建主要分割按钮
    primary_split = PrimarySplitPushButton("导出", parent=parent)
@@ -376,8 +376,8 @@ SplitToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import SplitToolButton
-   from qfluentwidgets import RoundMenu, Action, FluentIcon as FIF
+   from fluentkit.components.widgets.button import SplitToolButton
+   from fluentkit import RoundMenu, Action, FluentIcon as FIF
    
    # 创建分割工具按钮
    split_tool = SplitToolButton(FIF.SHARE, parent=parent)
@@ -396,7 +396,7 @@ PrimarySplitToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PrimarySplitToolButton
+   from fluentkit.components.widgets.button import PrimarySplitToolButton
    
    # 创建主要分割工具按钮
    primary_split_tool = PrimarySplitToolButton(FIF.SYNC, parent=parent)
@@ -418,7 +418,7 @@ PillButtonBase
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PillButtonBase
+   from fluentkit.components.widgets.button import PillButtonBase
    
    class CustomPillButton(PillButtonBase):
        def __init__(self, text, parent=None):
@@ -432,8 +432,8 @@ PillPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PillPushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import PillPushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建药丸按钮
    pill_button = PillPushButton("选项1", parent=parent)
@@ -456,8 +456,8 @@ PillToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import PillToolButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.button import PillToolButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建药丸工具按钮
    pill_tool = PillToolButton(FIF.VIEW, parent=parent)
@@ -473,10 +473,10 @@ PillToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import (
+   from fluentkit.components.widgets.button import (
        PushButton, PrimaryPushButton, TransparentPushButton
    )
-   from qfluentwidgets import CardWidget, Label, QVBoxLayout
+   from fluentkit import CardWidget, Label, QVBoxLayout
    from PySide6.QtCore import Qt
    
    class BasicButtonWidget(CardWidget):
@@ -540,10 +540,10 @@ PillToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import (
+   from fluentkit.components.widgets.button import (
        ToggleButton, TransparentTogglePushButton, PillPushButton
    )
-   from qfluentwidgets import CardWidget, Label, QVBoxLayout
+   from fluentkit import CardWidget, Label, QVBoxLayout
    from PySide6.QtCore import Qt
    
    class ToggleButtonWidget(CardWidget):
@@ -610,11 +610,11 @@ PillToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import (
+   from fluentkit.components.widgets.button import (
        DropDownPushButton, PrimaryDropDownButton, SplitPushButton
    )
-   from qfluentwidgets import RoundMenu, Action, CardWidget, Label, QVBoxLayout
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit import RoundMenu, Action, CardWidget, Label, QVBoxLayout
+   from fluentkit import FluentIcon as FIF
    from PySide6.QtCore import Qt
    
    class DropdownButtonWidget(CardWidget):
@@ -692,11 +692,11 @@ PillToolButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.button import (
+   from fluentkit.components.widgets.button import (
        HyperlinkButton, RadioButton, ToolButton
    )
-   from qfluentwidgets import CardWidget, Label, QVBoxLayout, QHBoxLayout
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit import CardWidget, Label, QVBoxLayout, QHBoxLayout
+   from fluentkit import FluentIcon as FIF
    from PySide6.QtCore import Qt
    from PySide6.QtWidgets import QButtonGroup
    

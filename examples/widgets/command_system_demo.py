@@ -3,9 +3,9 @@
 M6 命令体系中文组合示例
 
 运行方式（从当前源码根目录执行）:
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/widgets/command_system_demo.py
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B examples/widgets/command_system_demo.py
     或
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B -m examples.widgets.command_system_demo
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B -m examples.widgets.command_system_demo
 """
 
 import os
@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     BodyLabel,
     CaptionLabel,
@@ -312,7 +312,7 @@ class CommandSystemDemo(QWidget):
         self.langBtn.setText("面板语言：中" if next_lang == "zh" else "面板语言：EN")
 
     def _toggleTheme(self):
-        from qfluentwidgets.common.config import isDarkTheme
+        from fluentkit.common.config import isDarkTheme
 
         if isDarkTheme():
             setTheme(Theme.LIGHT)

@@ -15,35 +15,35 @@ from PySide6.QtCore import QCoreApplication, QDateTime, QEvent, QModelIndex, QPo
 from PySide6.QtGui import QAction, QActionGroup, QIcon, QKeyEvent, QMouseEvent, QPixmap
 from PySide6.QtWidgets import QApplication, QLabel, QWidget
 
-import qfluentwidgets.components.layout.adaptive_layout as adaptive_mod
-import qfluentwidgets.components.layout._adaptive_layout as adaptive_pkg
-import qfluentwidgets.components.layout._adaptive_layout.base as adaptive_base
-import qfluentwidgets.components.layout._adaptive_layout.geometry as adaptive_geom
-import qfluentwidgets.components.layout._adaptive_layout.panel as adaptive_panel
-import qfluentwidgets.components.layout._adaptive_layout.types as adaptive_types
-from qfluentwidgets.components.layout._m5_utils import Breakpoint
+import fluentkit.components.layout.adaptive_layout as adaptive_mod
+import fluentkit.components.layout._adaptive_layout as adaptive_pkg
+import fluentkit.components.layout._adaptive_layout.base as adaptive_base
+import fluentkit.components.layout._adaptive_layout.geometry as adaptive_geom
+import fluentkit.components.layout._adaptive_layout.panel as adaptive_panel
+import fluentkit.components.layout._adaptive_layout.types as adaptive_types
+from fluentkit.components.layout._m5_utils import Breakpoint
 
-import qfluentwidgets.components.widgets.command_bar as cb_mod
-import qfluentwidgets.components.widgets._command_bar as cb_pkg
-import qfluentwidgets.components.widgets._command_bar.binding as cb_binding
-import qfluentwidgets.components.widgets._command_bar.focus as cb_focus
-import qfluentwidgets.components.widgets._command_bar.overflow as cb_overflow
-import qfluentwidgets.components.widgets._command_bar.widgets as cb_widgets
+import fluentkit.components.widgets.command_bar as cb_mod
+import fluentkit.components.widgets._command_bar as cb_pkg
+import fluentkit.components.widgets._command_bar.binding as cb_binding
+import fluentkit.components.widgets._command_bar.focus as cb_focus
+import fluentkit.components.widgets._command_bar.overflow as cb_overflow
+import fluentkit.components.widgets._command_bar.widgets as cb_widgets
 
-import qfluentwidgets.components.widgets.data_grid as dg_mod
-import qfluentwidgets.components.widgets._data_grid as dg_pkg
-import qfluentwidgets.components.widgets._data_grid.delegates as dg_delegates
-import qfluentwidgets.components.widgets._data_grid.model as dg_model
-import qfluentwidgets.components.widgets._data_grid.proxy as dg_proxy
-import qfluentwidgets.components.widgets._data_grid.types as dg_types
+import fluentkit.components.widgets.data_grid as dg_mod
+import fluentkit.components.widgets._data_grid as dg_pkg
+import fluentkit.components.widgets._data_grid.delegates as dg_delegates
+import fluentkit.components.widgets._data_grid.model as dg_model
+import fluentkit.components.widgets._data_grid.proxy as dg_proxy
+import fluentkit.components.widgets._data_grid.types as dg_types
 
-import qfluentwidgets.components.widgets.menu as menu_mod
-import qfluentwidgets.components.widgets._menu as menu_pkg
-import qfluentwidgets.components.widgets._menu.animation as menu_anim
-import qfluentwidgets.components.widgets._menu.delegates as menu_delegates
-import qfluentwidgets.components.widgets._menu.state as menu_state
+import fluentkit.components.widgets.menu as menu_mod
+import fluentkit.components.widgets._menu as menu_pkg
+import fluentkit.components.widgets._menu.animation as menu_anim
+import fluentkit.components.widgets._menu.delegates as menu_delegates
+import fluentkit.components.widgets._menu.state as menu_state
 
-from qfluentwidgets.common.design_tokens import designTokens
+from fluentkit.common.design_tokens import designTokens
 
 
 _REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -75,14 +75,14 @@ class TestM12ModuleBoundaries(unittest.TestCase):
 
     def test_no_exec_or_star_imports_in_target_modules(self):
         paths = [
-            _REPO_ROOT / "qfluentwidgets/components/widgets/data_grid.py",
-            _REPO_ROOT / "qfluentwidgets/components/widgets/command_bar.py",
-            _REPO_ROOT / "qfluentwidgets/components/layout/adaptive_layout.py",
-            _REPO_ROOT / "qfluentwidgets/components/widgets/menu.py",
+            _REPO_ROOT / "fluentkit/components/widgets/data_grid.py",
+            _REPO_ROOT / "fluentkit/components/widgets/command_bar.py",
+            _REPO_ROOT / "fluentkit/components/layout/adaptive_layout.py",
+            _REPO_ROOT / "fluentkit/components/widgets/menu.py",
         ]
         for subpkg in ("_data_grid", "_command_bar", "_menu"):
-            paths.extend((_REPO_ROOT / "qfluentwidgets/components/widgets" / subpkg).glob("*.py"))
-        paths.extend((_REPO_ROOT / "qfluentwidgets/components/layout/_adaptive_layout").glob("*.py"))
+            paths.extend((_REPO_ROOT / "fluentkit/components/widgets" / subpkg).glob("*.py"))
+        paths.extend((_REPO_ROOT / "fluentkit/components/layout/_adaptive_layout").glob("*.py"))
 
         for path in paths:
             src = path.read_text(encoding="utf-8")
@@ -144,16 +144,16 @@ class TestM12ModuleBoundaries(unittest.TestCase):
         import subprocess
 
         pairs = [
-            ("qfluentwidgets/components/widgets/data_grid.py", dg_mod),
-            ("qfluentwidgets/components/widgets/command_bar.py", cb_mod),
-            ("qfluentwidgets/components/layout/adaptive_layout.py", adaptive_mod),
-            ("qfluentwidgets/components/widgets/menu.py", menu_mod),
+            ("fluentkit/components/widgets/data_grid.py", dg_mod),
+            ("fluentkit/components/widgets/command_bar.py", cb_mod),
+            ("fluentkit/components/layout/adaptive_layout.py", adaptive_mod),
+            ("fluentkit/components/widgets/menu.py", menu_mod),
         ]
         # Spot-check key historical project exports and identities
-        from qfluentwidgets.components.widgets.number_box import NumberBox
-        from qfluentwidgets.common.icon import FluentIcon
-        from qfluentwidgets.common.config import isDarkTheme as cfg_is_dark
-        from qfluentwidgets.common.style_sheet import isDarkTheme as ss_is_dark, themeColor
+        from fluentkit.components.widgets.number_box import NumberBox
+        from fluentkit.common.icon import FluentIcon
+        from fluentkit.common.config import isDarkTheme as cfg_is_dark
+        from fluentkit.common.style_sheet import isDarkTheme as ss_is_dark, themeColor
 
         self.assertIn("NumberBox", dg_mod.__all__)
         self.assertIs(dg_mod.NumberBox, NumberBox)
@@ -216,7 +216,7 @@ class TestM12ModuleBoundaries(unittest.TestCase):
             )
 
     def test_no_vispy_loaded(self):
-        # Root qfluentwidgets.__init__ currently imports image_utils (numpy/scipy/PIL, tracked by M11.2);
+        # Root fluentkit.__init__ currently imports image_utils (numpy/scipy/PIL, tracked by M11.2);
         # M12.3 modules must never eagerly pull in vispy.
         self.assertNotIn("vispy", sys.modules)
 

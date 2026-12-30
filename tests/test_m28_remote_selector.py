@@ -28,11 +28,11 @@ from examples.app_workflows.remote_selector_app import (
     RemoteSelectorDemoPage,
     RemoteSelectorDemoWindow,
 )
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.design_tokens import MaterialMode, designTokens
-from qfluentwidgets.common.material_surface import clear_surface_cache
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.data_workspace.remote_selector import (
+from fluentkit.common.config import Theme
+from fluentkit.common.design_tokens import MaterialMode, designTokens
+from fluentkit.common.material_surface import clear_surface_cache
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.data_workspace.remote_selector import (
     Deterministic100kRemoteOptionSource,
     RemoteMultiSelector,
     RemoteOption,
@@ -41,7 +41,7 @@ from qfluentwidgets.components.data_workspace.remote_selector import (
     RemoteSearchSelector,
     RemoteSingleSelector,
 )
-from qfluentwidgets.components.data_workspace.workflow_guard import (
+from fluentkit.components.data_workspace.workflow_guard import (
     AsyncPagedWindowCache,
     RequestEpochGuard,
 )
@@ -640,7 +640,7 @@ class TestRemoteSelectorCore(unittest.TestCase):
     def test_08_fresh_subprocess_zero_heavy_optional_deps(self) -> None:
         data = _run_python(
             "import json, sys; "
-            "from qfluentwidgets.components.data_workspace.remote_selector import ("
+            "from fluentkit.components.data_workspace.remote_selector import ("
             "RemoteOption, RemoteOptionPage, RemoteOptionSource, "
             "Deterministic100kRemoteOptionSource, RemoteSearchSelector, "
             "RemoteSingleSelector, RemoteMultiSelector"

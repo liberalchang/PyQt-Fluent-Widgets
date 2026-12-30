@@ -1,7 +1,7 @@
 日期时间组件 (Date Time)
 =======================
 
-本节介绍 PySide6-Fluent-Widgets 中的日期时间相关组件。
+本节介绍 PySide6-Fluent-Kit 中的日期时间相关组件。
 
 Calendar
 --------
@@ -10,7 +10,7 @@ Calendar
 
 .. code-block:: python
 
-   from qfluentwidgets import Calendar
+   from fluentkit import Calendar
 
    # 创建日历
    calendar = Calendar()
@@ -26,7 +26,7 @@ DatePicker
 
 .. code-block:: python
 
-   from qfluentwidgets import DatePicker
+   from fluentkit import DatePicker
 
    # 创建日期选择器
    date_picker = DatePicker()
@@ -46,7 +46,7 @@ TimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets import TimePicker
+   from fluentkit import TimePicker
 
    # 创建时间选择器
    time_picker = TimePicker()
@@ -66,7 +66,7 @@ DateTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets import DateTimePicker
+   from fluentkit import DateTimePicker
 
    # 创建日期时间选择器
    datetime_picker = DateTimePicker()
@@ -84,7 +84,7 @@ CalendarPicker
 
 .. code-block:: python
 
-   from qfluentwidgets import CalendarPicker
+   from fluentkit import CalendarPicker
 
    # 创建日历选择器
    calendar_picker = CalendarPicker()
@@ -104,7 +104,7 @@ CalendarPicker
    from PySide6.QtWidgets import (QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, 
                                 QWidget, QLabel, QPushButton, QGroupBox)
    from PySide6.QtCore import Qt, QDate, QTime, QDateTime
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class DateTimeDemoWindow(QMainWindow):
        def __init__(self):

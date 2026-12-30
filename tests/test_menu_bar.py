@@ -4,7 +4,7 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
 
-from qfluentwidgets import (MenuBar, RoundMenu, CheckableMenu, MenuIndicatorType, 
+from fluentkit import (MenuBar, RoundMenu, CheckableMenu, MenuIndicatorType, 
                             FluentIcon, FluentWindow, setTheme, Theme, Action)
 
 
@@ -165,13 +165,13 @@ class MenuBarDemo(QWidget):
         helpMenu = self.menuBar.addMenu('帮助', FluentIcon.HELP)
         
         helpMenu.addAction(Action(FluentIcon.DOCUMENT, '文档', 
-                          triggered=lambda: QDesktopServices.openUrl(QUrl('https://qfluentwidgets.com'))))
+                          triggered=lambda: QDesktopServices.openUrl(QUrl('https://liberalchang.github.io/PySide6-Fluent-Kit/'))))
         helpMenu.addAction(Action(FluentIcon.GITHUB, 'GitHub', 
-                          triggered=lambda: QDesktopServices.openUrl(QUrl('https://github.com/zhiyiYo/PyQt-Fluent-Widgets'))))
+                          triggered=lambda: QDesktopServices.openUrl(QUrl('https://github.com/liberalchang/PySide6-Fluent-Kit'))))
         
         helpMenu.addSeparator()
         
-        helpMenu.addAction(Action(FluentIcon.INFO, '关于', triggered=lambda: self._showMessage('QFluentWidgets MenuBar Demo')))
+        helpMenu.addAction(Action(FluentIcon.INFO, '关于', triggered=lambda: self._showMessage('PySide6-Fluent-Kit MenuBar Demo')))
     
     def _showMessage(self, text):
         """显示消息"""

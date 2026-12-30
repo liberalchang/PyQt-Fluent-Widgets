@@ -65,7 +65,7 @@ P0 表示容易产生错误修改、误导宿主或导致模型与画面不同�
 | D02 | P1 · 界面 | 移动工具选矩形，Ctrl 点击另一点 | 仍只有 1 个。命中分支执行替换，修饰键还存在小写与首字母大写不匹配，框选结束固定传 append=False |
 | D03 | P0 · 界面 | 选中矩形，向右拖 85 px、向下 15 px，按 Esc 后松开 | 左下角由 (8, −15) 变为 (12.25, −15.75)，取消后仍是新位置。每次移动直接写模型，取消只清理临时标志 |
 | D04 | P1 · 界面 | 框选两个矩形，记录 selectionChanged，按 Esc | 一次框选收到 4 次信号，选择数量依次为 0、0、1、2。Esc 后仍选中 2 个，见图 2 |
-| D05 | P0 · 界面 | 用默认填充画矩形，打开填充色原样确定，再画一个 | Alpha 丢失，见图 1。[颜色按钮](../../qfluentwidgets/components/vispy/drawing_view.py#L79) 未启用 [颜色对话框的透明度选项](../../qfluentwidgets/components/dialog_box/color_dialog.py#L408) |
+| D05 | P0 · 界面 | 用默认填充画矩形，打开填充色原样确定，再画一个 | Alpha 丢失，见图 1。[颜色按钮](../../fluentkit/components/vispy/drawing_view.py#L79) 未启用 [颜色对话框的透明度选项](../../fluentkit/components/dialog_box/color_dialog.py#L408) |
 | D06 | P0 · API | 对蓝色矩形调用 updatePrimitive(id, style=红色样式) | 返回 True，模型 fillColor 为红，Visual 的 fill_color 仍为蓝。通用 kwargs 未转换为渲染参数。面板改色也只修改新建默认值 |
 | D07 | P0 · 界面与 API | 勾选「添加端点」，再直接调用 setCreateHandles(True) 分别测试 | 界面已勾选但后台仍为 False。API 开启后画矩形共得 5 个对象，删除矩形余 4 个点。画圆报标量转换异常，仍留下圆与一个点 |
 | D08 | P0 · 管理器 | 锁定矩形所在图层，对同一对象执行点选与框选 | 点选跳过，框选仍选中。框选只检查图元锁，程序化选择和移动也缺统一的图层检查 |
@@ -74,7 +74,7 @@ P0 表示容易产生错误修改、误导宿主或导致模型与画面不同�
 | D11 | P0 · 信号 | 监听 primitiveAdded、primitiveRemoved，交互画矩形和点，Delete 删除矩形 | 两次创建、一次删除均未收到对应通知。直接 API 添加有通知。绘制和删除快捷键绕过了 Widget 发送路径 |
 | D12 | P1 · 合成事件 | 在 (160,130) 按下，在 (365,300) 释放，中间不发 Move | 未创建矩形。结束逻辑使用最后移动点。该用例模拟事件被合并，未断言普通拖动必现 |
 
-**源码补充，待专项验证。** [图层管理器](../../qfluentwidgets/components/vispy/drawing/layer_manager.py) 按类型分组枚举，跨类型叠放顺序需要核对。删除图层时 Widget 直接委托管理器，需检查 Visual、选择和索引是否全部释放。清空流程从可见图元枚举开始，需覆盖隐藏层。当前导出的 data 含 Python 对象，不能直接当作可跨版本保存的 JSON。以上风险与实测缺陷分开追踪。
+**源码补充，待专项验证。** [图层管理器](../../fluentkit/components/vispy/drawing/layer_manager.py) 按类型分组枚举，跨类型叠放顺序需要核对。删除图层时 Widget 直接委托管理器，需检查 Visual、选择和索引是否全部释放。清空流程从可见图元枚举开始，需覆盖隐藏层。当前导出的 data 含 Python 对象，不能直接当作可跨版本保存的 JSON。以上风险与实测缺陷分开追踪。
 
 ### 2.4 拾取性能基线
 
@@ -221,17 +221,17 @@ P0 表示容易产生错误修改、误导宿主或导致模型与画面不同�
 
 | 现有实现 | 保留的职责 | 需要拆出或调整的职责 |
 |---|---|---|
-| [drawing_view.py](../../qfluentwidgets/components/vispy/drawing_view.py) | 工具面板、上下文属性、主题 | 去掉通过点击第一个按钮模拟取消的逻辑。只发工具意图，工具与选区决定编辑目标 |
-| [drawing_widget.py](../../qfluentwidgets/components/vispy/drawing/drawing_widget.py) | 宿主公开 API、信号和嵌入 | 统一命令入口，程序调用与鼠标使用相同提交服务。对外转发一次结果 |
-| [drawing_canvas.py](../../qfluentwidgets/components/vispy/drawing/drawing_canvas.py) | Vispy 画布、相机、刷新 | 抽出输入适配、图元渲染和临时覆盖层。移除按类型原地改模型、递归创建端点的逻辑 |
-| [interaction_manager.py](../../qfluentwidgets/components/vispy/drawing/interaction_manager.py) | 模式兼容和输入分发 | 将布尔组合拆为有生命周期的工具与手势。统一 start、update、commit、cancel |
-| [selection_manager.py](../../qfluentwidgets/components/vispy/drawing/selection_manager.py) | 查询与选择 API | 拆为命中检测、选择集、选中反馈。只允许一个地方写选择，批量操作只通知一次 |
-| [data_models.py](../../qfluentwidgets/components/vispy/drawing/data_models.py) | 图元几何、样式及兼容构造 | 统一几何校验、稳定 ID、精度与快照。区分世界边界和屏幕视觉范围 |
-| [layer_manager.py](../../qfluentwidgets/components/vispy/drawing/layer_manager.py) | 图层与对象索引 | 建立明确的层内叠放次序。图层可见、锁定、所属关系集中处理。旧 Primitive.visual 仅作兼容视图 |
-| [coordinate_system.py](../../qfluentwidgets/components/vispy/drawing/coordinate_system.py) | 屏幕与世界坐标互转 | 相机变换与底图标定分开，提供距离换算、逆变换失败和数值精度检查 |
-| [drawing_visuals.py](../../qfluentwidgets/components/vispy/drawing/drawing_visuals.py) 和 [vispy_visuals.py](../../qfluentwidgets/components/vispy/vispy_visuals.py) | Vispy 图元创建、更新、销毁 | 为每类图元提供同一份创建与更新参数映射。缓存几何、复用预览和高亮对象 |
+| [drawing_view.py](../../fluentkit/components/vispy/drawing_view.py) | 工具面板、上下文属性、主题 | 去掉通过点击第一个按钮模拟取消的逻辑。只发工具意图，工具与选区决定编辑目标 |
+| [drawing_widget.py](../../fluentkit/components/vispy/drawing/drawing_widget.py) | 宿主公开 API、信号和嵌入 | 统一命令入口，程序调用与鼠标使用相同提交服务。对外转发一次结果 |
+| [drawing_canvas.py](../../fluentkit/components/vispy/drawing/drawing_canvas.py) | Vispy 画布、相机、刷新 | 抽出输入适配、图元渲染和临时覆盖层。移除按类型原地改模型、递归创建端点的逻辑 |
+| [interaction_manager.py](../../fluentkit/components/vispy/drawing/interaction_manager.py) | 模式兼容和输入分发 | 将布尔组合拆为有生命周期的工具与手势。统一 start、update、commit、cancel |
+| [selection_manager.py](../../fluentkit/components/vispy/drawing/selection_manager.py) | 查询与选择 API | 拆为命中检测、选择集、选中反馈。只允许一个地方写选择，批量操作只通知一次 |
+| [data_models.py](../../fluentkit/components/vispy/drawing/data_models.py) | 图元几何、样式及兼容构造 | 统一几何校验、稳定 ID、精度与快照。区分世界边界和屏幕视觉范围 |
+| [layer_manager.py](../../fluentkit/components/vispy/drawing/layer_manager.py) | 图层与对象索引 | 建立明确的层内叠放次序。图层可见、锁定、所属关系集中处理。旧 Primitive.visual 仅作兼容视图 |
+| [coordinate_system.py](../../fluentkit/components/vispy/drawing/coordinate_system.py) | 屏幕与世界坐标互转 | 相机变换与底图标定分开，提供距离换算、逆变换失败和数值精度检查 |
+| [drawing_visuals.py](../../fluentkit/components/vispy/drawing/drawing_visuals.py) 和 [vispy_visuals.py](../../fluentkit/components/vispy/vispy_visuals.py) | Vispy 图元创建、更新、销毁 | 为每类图元提供同一份创建与更新参数映射。缓存几何、复用预览和高亮对象 |
 
-**复用库内基础设施。** 宿主命令与快捷键可接 [CommandManager](../../qfluentwidgets/components/widgets/command_manager.py)，属性区复用 [PropertyGrid](../../qfluentwidgets/components/widgets/property_grid.py)，历史接 [UndoRedoManager](../../qfluentwidgets/components/workspace/undo_redo.py) 的文档隔离、合并和宏能力。当前 [LayerPanel](../../qfluentwidgets/components/vispy/layer_panel.py) 直接绑定 VispySceneView，可提取通用行组件或通过适配器复用视觉，二维文档不依赖三维场景生命周期。
+**复用库内基础设施。** 宿主命令与快捷键可接 [CommandManager](../../fluentkit/components/widgets/command_manager.py)，属性区复用 [PropertyGrid](../../fluentkit/components/widgets/property_grid.py)，历史接 [UndoRedoManager](../../fluentkit/components/workspace/undo_redo.py) 的文档隔离、合并和宏能力。当前 [LayerPanel](../../fluentkit/components/vispy/layer_panel.py) 直接绑定 VispySceneView，可提取通用行组件或通过适配器复用视觉，二维文档不依赖三维场景生命周期。
 
 ### 6.3 数据契约
 
@@ -310,7 +310,7 @@ P0 表示容易产生错误修改、误导宿主或导致模型与画面不同�
 
 | 当前调用 | 迁移建议 | 兼容风险与验证 |
 |---|---|---|
-| `from qfluentwidgets import DrawingView, InteractiveDrawingWidget` | 保留构造参数、drawingWidget、现有图元添加方法和 ID 返回方式 | 运行 [公开 API 清单](../../tests/fixtures/m12_public_api_manifest.json) 对应回归，验证无 Vispy 环境的导入与 Gallery 降级 |
+| `from fluentkit import DrawingView, InteractiveDrawingWidget` | 保留构造参数、drawingWidget、现有图元添加方法和 ID 返回方式 | 运行 [公开 API 清单](../../tests/fixtures/m12_public_api_manifest.json) 对应回归，验证无 Vispy 环境的导入与 Gallery 降级 |
 | InteractionMode.DEFAULT / MOVE 与字符串模式 | 保留 DEFAULT 平移、MOVE 选择移动的显式调用语义。新版工具栏默认激活选择，提供旧版启动行为兼容选项 | 区分「组件初始工具」和「枚举含义」。交互改动先在 Gallery 试用，发布说明列出默认行为变化 |
 | getPrimitiveData / updatePrimitive | 增加只读快照与按字段编辑接口。旧更新入口转为受校验的操作，未知字段或值非法时明确失败 | 盘点直接修改返回对象的调用方。兼容期保留读取路径并提示改用更新入口，避免无通知写入 |
 | setDefaultStyle / setCreateHandles | 默认样式仅影响新对象。新增面向选择的样式更新。手柄开关控制编辑辅助层 | 历史调用若依赖独立端点数据，提供显式「生成独立点」命令。既有点缺少所属关系时不得自动删除 |
@@ -318,7 +318,7 @@ P0 表示容易产生错误修改、误导宿主或导致模型与画面不同�
 | primitiveMoved | 新接口区分预览与已提交总位移；保留旧实时增量订阅的兼容通道 | 旧订阅需要取消补偿或迁移。兼容模式按累计预览量反向补偿，禁止再发一次重复总量。新宿主只消费提交结果 |
 | removeLayer / clearAll / exportLayerData | 统一清理关联、选择和资源，保留原导出入口 | 新的版本化导入导出独立命名，避免旧字典格式隐式改变 |
 
-[现有组件说明](../source/components/drawing_view.rst) 的部分示例从 drawing 子包直接导入 DrawingView、ConfigPanel 等，[当前子包导出](../../qfluentwidgets/components/vispy/drawing/__init__.py) 与其不符。交付时统一示例与真实公开路径，并将示例导入加入测试。
+[现有组件说明](../source/components/drawing_view.rst) 的部分示例从 drawing 子包直接导入 DrawingView、ConfigPanel 等，[当前子包导出](../../fluentkit/components/vispy/drawing/__init__.py) 与其不符。交付时统一示例与真实公开路径，并将示例导入加入测试。
 
 ### 8.2 迁移时如何降低风险
 

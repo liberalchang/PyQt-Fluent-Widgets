@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>日期与时间 | PySide6-Fluent-Widgets-Liber 文档</title>
+  <title>日期与时间 | PySide6-Fluent-Kit 文档</title>
   <meta name="description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。">
-  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Widgets-Liber, qfluentwidgets, 日期与时间, 日期与弹窗, CalendarPicker / FastCalendarPicker, DatePicker / ZhDatePicker / TimePicker / AMTimePicker, DatePickerBase, TimePickerBase, ProCalendarPicker, RangeCalendarPicker, CalendarTimePicker">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 日期与时间, 日期与弹窗, CalendarPicker / FastCalendarPicker, DatePicker / ZhDatePicker / TimePicker / AMTimePicker, DatePickerBase, TimePickerBase, ProCalendarPicker, RangeCalendarPicker, CalendarTimePicker">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="PySide6-Fluent-Widgets-Liber">
-  <meta property="og:title" content="日期与时间 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="日期与时间 | PySide6-Fluent-Kit 文档">
   <meta property="og:description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。">
-  <meta property="og:url" content="https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="日期与时间 | PySide6-Fluent-Widgets-Liber 文档">
+  <meta name="twitter:title" content="日期与时间 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"日期与时间 | PySide6-Fluent-Widgets-Liber 文档","description":"提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/pages/date-time.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Widgets-Liber","url":"https://liberalchang.github.io/PyQt-Fluent-Widgets/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"日期与时间 | PySide6-Fluent-Kit 文档","description":"提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -50,13 +50,14 @@
 <body>
   <header class="seo-top">
     <div class="seo-top-inner">
-      <a class="seo-brand" href="../#/date-time">PySide6-Fluent-Widgets-Liber</a>
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
       <nav class="seo-actions" aria-label="快捷导航">
-        <a href="../#/date-time">打开交互式文档（含搜索与目录）</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/download/v1.11.3.post6/PySide6-Fluent-Widgets-Liber-Gallery_Setup_1.11.3.post6_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/releases/tag/v1.11.3.post6" target="_blank" rel="noopener noreferrer">Release v1.11.3.post6</a>
-        <a href="https://pypi.org/project/PySide6-Fluent-Widgets-Liber/" target="_blank" rel="noopener noreferrer">PyPI</a>
-        <a href="https://github.com/liberalchang/PyQt-Fluent-Widgets/tree/PySide6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./about.html">简介</a>
+        <a href="../#/date-time">交互式文档</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe" target="_blank" rel="noopener noreferrer">下载 Gallery</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">Release v2.0.0</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -126,7 +127,7 @@
       <p class="seo-muted">日期与弹窗</p>
       <h1>日期与时间</h1>
       <p>提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 <code>DatePickerBase</code> 与 <code>TimePickerBase</code> 基类速查。</p>
-      <p class="seo-muted">模块：<code>qfluentwidgets.components.date_time</code></p>
+      <p class="seo-muted">模块：<code>fluentkit.components.date_time</code></p>
       <h2>日期与时间控件</h2>
       <section id="CalendarPicker" class="seo-widget">
 <h3>CalendarPicker / FastCalendarPicker</h3>
@@ -136,9 +137,9 @@
 <figcaption>上：CalendarPicker / TimePicker；下：DatePicker / ZhDatePicker</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CalendarPicker, FastCalendarPicker</code></td></tr><tr><th>常用信号</th><td><code>dateChanged(QDate)</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CalendarPicker, FastCalendarPicker</code></td></tr><tr><th>常用信号</th><td><code>dateChanged(QDate)</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import QDate
-from qfluentwidgets import CalendarPicker
+from fluentkit import CalendarPicker
 
 cp = CalendarPicker()
 cp.setDate(QDate(2026, 12, 23))</code></pre>
@@ -151,9 +152,9 @@ cp.setDate(QDate(2026, 12, 23))</code></pre>
 <figcaption>共用日期时间图</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DatePicker, ZhDatePicker, TimePicker, AMTimePicker</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DatePicker, ZhDatePicker, TimePicker, AMTimePicker</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import QDate, QTime
-from qfluentwidgets import ZhDatePicker, TimePicker
+from fluentkit import ZhDatePicker, TimePicker
 
 dp = ZhDatePicker()
 dp.setDate(QDate(2026, 12, 23))
@@ -164,8 +165,8 @@ tp.setTime(QTime(14, 30))</code></pre>
       <section id="DatePickerBase" class="seo-widget">
 <h3>DatePickerBase</h3>
 <p><code>DatePicker</code> 与 <code>ZhDatePicker</code> 的公共基类（继承 <code>PickerBase</code>），封装日期读写与年/月/日列格式化器（<code>PickerColumnFormatter</code>）接口。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import DatePickerBase</code></td></tr><tr><th>构造签名</th><td><code>DatePickerBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>getDate()</code>、<code>setDate(date: QDate)</code>、<code>setYearFormatter(formatter)</code>、<code>setMonthFormatter(formatter)</code>、<code>setDayFormatter(formatter)</code>、<code>yearFormatter()</code>、<code>monthFormatter()</code>、<code>dayFormatter()</code></td></tr><tr><th>常用信号</th><td><code>dateChanged(QDate)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import DatePickerBase
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DatePickerBase</code></td></tr><tr><th>构造签名</th><td><code>DatePickerBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>getDate()</code>、<code>setDate(date: QDate)</code>、<code>setYearFormatter(formatter)</code>、<code>setMonthFormatter(formatter)</code>、<code>setDayFormatter(formatter)</code>、<code>yearFormatter()</code>、<code>monthFormatter()</code>、<code>dayFormatter()</code></td></tr><tr><th>常用信号</th><td><code>dateChanged(QDate)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import DatePickerBase
 
 class CustomDatePicker(DatePickerBase):
     def __init__(self, parent=None):
@@ -174,8 +175,8 @@ class CustomDatePicker(DatePickerBase):
       <section id="TimePickerBase" class="seo-widget">
 <h3>TimePickerBase</h3>
 <p><code>TimePicker</code> 与 <code>AMTimePicker</code> 的公共基类（继承 <code>PickerBase</code>），管理 <code>QTime</code> 读写及秒列显示开关。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets.components.date_time.time_picker import TimePickerBase</code></td></tr><tr><th>构造签名</th><td><code>TimePickerBase(parent=None, showSeconds=False)</code></td></tr><tr><th>常用方法</th><td><code>getTime()</code>、<code>setTime(time: QTime)</code>、<code>isSecondVisible()</code>、<code>setSecondVisible(isVisible)</code></td></tr><tr><th>常用信号</th><td><code>timeChanged(QTime)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets.components.date_time.time_picker import TimePickerBase
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.date_time.time_picker import TimePickerBase</code></td></tr><tr><th>构造签名</th><td><code>TimePickerBase(parent=None, showSeconds=False)</code></td></tr><tr><th>常用方法</th><td><code>getTime()</code>、<code>setTime(time: QTime)</code>、<code>isSecondVisible()</code>、<code>setSecondVisible(isVisible)</code></td></tr><tr><th>常用信号</th><td><code>timeChanged(QTime)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.date_time.time_picker import TimePickerBase
 
 class CustomTimePicker(TimePickerBase):
     def __init__(self, parent=None):
@@ -184,31 +185,31 @@ class CustomTimePicker(TimePickerBase):
       <h2>扩展控件（PRO 对标）</h2>
       <section id="ProCalendarPicker" class="seo-widget">
 <h3>ProCalendarPicker</h3>
-<p>高级日历选择器。可通过 <code>from qfluentwidgets import ProCalendarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<p>高级日历选择器。可通过 <code>from fluentkit import ProCalendarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
 <figure><img src="../assets/ext/ext-date-time.png" alt="高级日历与范围选择器总览（3 个真实 Qt 渲染）" loading="lazy">
 <figcaption>高级日历与范围选择器总览（3 个真实 Qt 渲染）</figcaption>
 </figure>
 </div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import ProCalendarPicker</code></td></tr><tr><th>构造签名</th><td><code>ProCalendarPicker(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setDate</code>, <code>reset</code>, <code>setDateFormat</code>, <code>setResetEnabled</code></td></tr><tr><th>常用信号</th><td><code>dateChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import ProCalendarPicker
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProCalendarPicker</code></td></tr><tr><th>构造签名</th><td><code>ProCalendarPicker(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setDate</code>, <code>reset</code>, <code>setDateFormat</code>, <code>setResetEnabled</code></td></tr><tr><th>常用信号</th><td><code>dateChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProCalendarPicker
 
 widget = ProCalendarPicker()
 widget.setDisabledWeekdays([6, 7])</code></pre>
 </section>
       <section id="RangeCalendarPicker" class="seo-widget">
 <h3>RangeCalendarPicker</h3>
-<p>日历范围选择器。可通过 <code>from qfluentwidgets import RangeCalendarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import RangeCalendarPicker</code></td></tr><tr><th>构造签名</th><td><code>RangeCalendarPicker(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>startDate</code>, <code>setDateRangeValues</code>, <code>reset</code>, <code>setDateFormat</code></td></tr><tr><th>常用信号</th><td><code>rangeChanged</code>, <code>startDateChanged</code>, <code>endDateChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import RangeCalendarPicker
+<p>日历范围选择器。可通过 <code>from fluentkit import RangeCalendarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RangeCalendarPicker</code></td></tr><tr><th>构造签名</th><td><code>RangeCalendarPicker(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>startDate</code>, <code>setDateRangeValues</code>, <code>reset</code>, <code>setDateFormat</code></td></tr><tr><th>常用信号</th><td><code>rangeChanged</code>, <code>startDateChanged</code>, <code>endDateChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RangeCalendarPicker
 
 widget = RangeCalendarPicker()</code></pre>
 </section>
       <section id="CalendarTimePicker" class="seo-widget">
 <h3>CalendarTimePicker</h3>
-<p>日期时间选择器。可通过 <code>from qfluentwidgets import CalendarTimePicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from qfluentwidgets import CalendarTimePicker</code></td></tr><tr><th>构造签名</th><td><code>CalendarTimePicker(parent=None, *, show_seconds=False)</code></td></tr><tr><th>常用方法</th><td><code>setDateTime</code>, <code>setDate</code>, <code>setTime</code>, <code>setSecondVisible</code></td></tr><tr><th>常用信号</th><td><code>dateTimeChanged</code>, <code>dateChanged</code>, <code>timeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from qfluentwidgets import CalendarTimePicker
+<p>日期时间选择器。可通过 <code>from fluentkit import CalendarTimePicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CalendarTimePicker</code></td></tr><tr><th>构造签名</th><td><code>CalendarTimePicker(parent=None, *, show_seconds=False)</code></td></tr><tr><th>常用方法</th><td><code>setDateTime</code>, <code>setDate</code>, <code>setTime</code>, <code>setSecondVisible</code></td></tr><tr><th>常用信号</th><td><code>dateTimeChanged</code>, <code>dateChanged</code>, <code>timeChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CalendarTimePicker
 
 widget = CalendarTimePicker()</code></pre>
 </section>

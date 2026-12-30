@@ -29,10 +29,10 @@
 位于顶部。根据当前选择的工具切换显示内容。
 
 #### 通用控件
-- **标签**: `CaptionLabel` (来自 `qfluentwidgets`)。
-- **数值**: `DoubleSpinBox` (来自 `qfluentwidgets`)。
+- **标签**: `CaptionLabel` (来自 `fluentkit`)。
+- **数值**: `DoubleSpinBox` (来自 `fluentkit`)。
 - **颜色**: 自定义按钮，点击弹出 `ColorDialog`。
-- **选项**: `CheckBox` (来自 `qfluentwidgets`)。
+- **选项**: `CheckBox` (来自 `fluentkit`)。
 
 #### 页面
 1.  **光标/移动页**:

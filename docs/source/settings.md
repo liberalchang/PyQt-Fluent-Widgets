@@ -1,12 +1,12 @@
 ## Settings
-PyQt-Fluent-Widgets presents each configuration item as a `SettingCard` on the interface. The behavior of user on the `SettingCard` will change the value of the configuration item, and PyQt-Fluent-Widgets will update the configuration item to the json configuration file automatically.
+PySide6-Fluent-Kit presents each configuration item as a `SettingCard` on the interface. The behavior of user on the `SettingCard` will change the value of the configuration item, and PySide6-Fluent-Kit will update the configuration item to the json configuration file automatically.
 
 ### Config
-PyQt-Fluent-Widgets uses the `ConfigItem` class to represent a configuration item and uses the `QConfig` class to read and write the value of `ConfigItem`. The `QConfig` class will automatically update the configuration file when the value of the `ConfigItem` changes.
+PySide6-Fluent-Kit uses the `ConfigItem` class to represent a configuration item and uses the `QConfig` class to read and write the value of `ConfigItem`. The `QConfig` class will automatically update the configuration file when the value of the `ConfigItem` changes.
 
-Since the value in config file may be manually modified by the user to an invalid value, PyQt-Fluent-Widgets use `ConfigValidator` and its subclass to verify and correct the config value.
+Since the value in config file may be manually modified by the user to an invalid value, PySide6-Fluent-Kit use `ConfigValidator` and its subclass to verify and correct the config value.
 
-Json files only support string, boolean value, list and dict, for enumeration classes or `QColor`, we can't use `json.dump()` to write them directly into a json file, so PyQt-Fluent-Widgets provides `ConfigSerializer` and its subclass to serialize and deserialize config item from config file. For example, you can use `ColorSerializer` to serialize config items with `QColor` value type.
+Json files only support string, boolean value, list and dict, for enumeration classes or `QColor`, we can't use `json.dump()` to write them directly into a json file, so PySide6-Fluent-Kit provides `ConfigSerializer` and its subclass to serialize and deserialize config item from config file. For example, you can use `ColorSerializer` to serialize config items with `QColor` value type.
 
 `ConfigItem` has the following attributes:
 
@@ -55,7 +55,7 @@ qconfig.load('config/config.json', cfg)
 
 ### Setting card
 
-PyQt-Fluent-Widgets provides many kinds of setting card:
+PySide6-Fluent-Kit provides many kinds of setting card:
 
 |          Class           | Description                                                  |
 | :----------------------: | ------------------------------------------------------------ |

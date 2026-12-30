@@ -21,7 +21,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 from tests._drawing_helpers import ensure_qapp
 
 HAS_VISPY = importlib.util.find_spec("vispy") is not None

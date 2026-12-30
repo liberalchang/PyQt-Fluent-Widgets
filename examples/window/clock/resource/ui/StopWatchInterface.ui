@@ -308,27 +308,27 @@
   <customwidget>
    <class>ToolButton</class>
    <extends>QToolButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>PillToolButton</class>
    <extends>ToggleToolButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>ToggleToolButton</class>
    <extends>ToolButton</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>BodyLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
   <customwidget>
    <class>TitleLabel</class>
    <extends>QLabel</extends>
-   <header>qfluentwidgets</header>
+   <header>fluentkit</header>
   </customwidget>
  </customwidgets>
  <resources/>

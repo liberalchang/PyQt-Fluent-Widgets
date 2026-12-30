@@ -23,8 +23,8 @@ VBoxLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.v_box_layout import VBoxLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.v_box_layout import VBoxLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QWidget
    from PySide6.QtCore import Qt
    
@@ -58,8 +58,8 @@ VBoxLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.v_box_layout import VBoxLayout
-   from qfluentwidgets import CardWidget, Label, PushButton, LineEdit
+   from fluentkit.components.layout.v_box_layout import VBoxLayout
+   from fluentkit import CardWidget, Label, PushButton, LineEdit
    from PySide6.QtWidgets import QWidget
    from PySide6.QtCore import Qt
    
@@ -106,8 +106,8 @@ VBoxLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.v_box_layout import VBoxLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.v_box_layout import VBoxLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QWidget, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -219,8 +219,8 @@ VBoxLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.v_box_layout import VBoxLayout
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.layout.v_box_layout import VBoxLayout
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt, QTimer
    
@@ -348,8 +348,8 @@ VBoxLayout
 
 .. code-block:: python
 
-   from qfluentwidgets.components.layout.v_box_layout import VBoxLayout
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.layout.v_box_layout import VBoxLayout
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QWidget, QVBoxLayout
    from PySide6.QtCore import Qt
    

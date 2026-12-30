@@ -23,8 +23,8 @@ AcrylicToolTip
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTip
-   from qfluentwidgets import PushButton
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTip
+   from fluentkit import PushButton
    
    # 创建按钮
    button = PushButton("悬停查看提示")
@@ -42,7 +42,7 @@ AcrylicToolTipContainer
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTipContainer
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTipContainer
    from PySide6.QtWidgets import QVBoxLayout, QLabel
    
    # 创建自定义容器
@@ -60,7 +60,7 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTipFilter
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTipFilter
    
    # 创建过滤器
    tooltip_filter = AcrylicToolTipFilter(parent_widget)
@@ -74,8 +74,8 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTip
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTip
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class BasicAcrylicToolTipWidget(CardWidget):
@@ -87,7 +87,7 @@ AcrylicToolTipFilter
            layout = QVBoxLayout()
            
            # 创建标题
-           from qfluentwidgets import Label
+           from fluentkit import Label
            title_label = Label("亚克力工具提示示例")
            title_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
            
@@ -116,8 +116,8 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTip, AcrylicToolTipContainer
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTip, AcrylicToolTipContainer
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout, QLabel
    from PySide6.QtCore import Qt
    
@@ -131,7 +131,7 @@ AcrylicToolTipFilter
            layout = QVBoxLayout()
            
            # 创建标题
-           from qfluentwidgets import Label
+           from fluentkit import Label
            title_label = Label("自定义工具提示示例")
            title_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
            
@@ -203,8 +203,8 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTip
-   from qfluentwidgets import PushButton, CardWidget, Label
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTip
+   from fluentkit import PushButton, CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QTimer
    
@@ -262,8 +262,8 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTip, AcrylicToolTipContainer
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTip, AcrylicToolTipContainer
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout, QLabel
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QTextDocument
@@ -280,7 +280,7 @@ AcrylicToolTipFilter
            layout = QVBoxLayout()
            
            # 创建标题
-           from qfluentwidgets import Label
+           from fluentkit import Label
            title_label = Label("富文本工具提示")
            title_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
            
@@ -388,8 +388,8 @@ AcrylicToolTipFilter
 
 .. code-block:: python
 
-   from qfluentwidgets.components.material.acrylic_tool_tip import AcrylicToolTipFilter
-   from qfluentwidgets import PushButton, CardWidget
+   from fluentkit.components.material.acrylic_tool_tip import AcrylicToolTipFilter
+   from fluentkit import PushButton, CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    
    class ToolTipFilterWidget(CardWidget):
@@ -404,7 +404,7 @@ AcrylicToolTipFilter
            layout = QVBoxLayout()
            
            # 创建标题
-           from qfluentwidgets import Label
+           from fluentkit import Label
            title_label = Label("工具提示过滤器")
            title_label.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
            

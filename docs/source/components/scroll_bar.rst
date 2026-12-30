@@ -35,7 +35,7 @@ SmoothScrollDelegate
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.scroll_bar import ScrollBar
+   from fluentkit.components.widgets.scroll_bar import ScrollBar
    
    # 创建滚动条
    scroll_bar = ScrollBar(Qt.Horizontal)

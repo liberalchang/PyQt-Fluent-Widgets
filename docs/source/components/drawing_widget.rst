@@ -28,8 +28,8 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractiveDrawingWidget
-   from qfluentwidgets.components.vispy.drawing import StyleData
+   from fluentkit.components.vispy.drawing import InteractiveDrawingWidget
+   from fluentkit.components.vispy.drawing import StyleData
    from PySide6.QtWidgets import QVBoxLayout
    import numpy as np
    
@@ -75,9 +75,9 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractiveDrawingWidget
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import InteractiveDrawingWidget
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -209,9 +209,9 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractiveDrawingWidget
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import InteractiveDrawingWidget
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    import numpy as np
@@ -391,10 +391,10 @@ InteractiveDrawingWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import InteractiveDrawingWidget
-   from qfluentwidgets.components.vispy.drawing import StyleData
-   from qfluentwidgets import CardWidget, Label, PushButton
-   from qfluentwidgets.components import ToolPanel
+   from fluentkit.components.vispy.drawing import InteractiveDrawingWidget
+   from fluentkit.components.vispy.drawing import StyleData
+   from fluentkit import CardWidget, Label, PushButton
+   from fluentkit.components import ToolPanel
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    

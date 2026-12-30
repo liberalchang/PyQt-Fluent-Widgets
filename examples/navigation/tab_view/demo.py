@@ -5,10 +5,10 @@ from PySide6.QtCore import Qt, QSize, QUrl, QPoint
 from PySide6.QtGui import QIcon, QDesktopServices, QColor
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QApplication, QWidget, QStackedWidget
 
-from qfluentwidgets import (NavigationItemPosition, MessageBox, MSFluentTitleBar, MSFluentWindow,
+from fluentkit import (NavigationItemPosition, MessageBox, MSFluentTitleBar, MSFluentWindow,
                             TabBar, SubtitleLabel, setFont, TabCloseButtonDisplayMode, IconWidget,
                             TransparentDropDownToolButton, TransparentToolButton, setTheme, Theme, isDarkTheme)
-from qfluentwidgets import FluentIcon as FIF
+from fluentkit import FluentIcon as FIF
 
 
 class Widget(QWidget):
@@ -145,8 +145,8 @@ class Window(MSFluentWindow):
 
     def initWindow(self):
         self.resize(1100, 750)
-        self.setWindowIcon(QIcon(':/qfluentwidgets/images/logo.png'))
-        self.setWindowTitle('PyQt-Fluent-Widgets')
+        self.setWindowIcon(QIcon(':/icon/images/logo.png'))
+        self.setWindowTitle('PySide6-Fluent-Kit')
 
         desktop = QApplication.screens()[0].availableGeometry()
         w, h = desktop.width(), desktop.height()

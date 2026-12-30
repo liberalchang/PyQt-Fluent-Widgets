@@ -3,7 +3,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QGridLayout
 
-from qfluentwidgets import (SpinBox, CompactSpinBox, DoubleSpinBox, CompactDoubleSpinBox,
+from fluentkit import (SpinBox, CompactSpinBox, DoubleSpinBox, CompactDoubleSpinBox,
                             DateTimeEdit, CompactDateTimeEdit, DateEdit, CompactDateEdit,
                             TimeEdit, CompactTimeEdit, setTheme, Theme)
 

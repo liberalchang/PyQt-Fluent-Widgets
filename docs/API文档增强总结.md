@@ -97,7 +97,7 @@
 | common | ✅ 完成 | 基础设施说明 + 功能描述 |
 | window | ✅ 完成 | 窗口框架介绍 + 导航示例 |
 | multimedia | ✅ 完成 | 媒体播放说明 + 完整示例 |
-| qfluentwidgets | ✅ 完成 | 自动生成 |
+| fluentkit | ✅ 完成 | 自动生成 |
 | hybrid | ✅ 完成 | 自动生成 |
 
 **总计**: 6个主要模块的API文档全部增强完成
@@ -118,7 +118,7 @@ api/
 ├── common.html         # 基础设施API
 ├── window.html         # 窗口模块API
 ├── multimedia.html     # 多媒体模块API
-└── qfluentwidgets.html # 主包API
+└── fluentkit.html # 主包API
 ```
 
 ## 🎉 增强效果
@@ -172,7 +172,7 @@ API参考文档的增强工作已经圆满完成！现在用户可以：
 - ✅ **理解设计理念** - 通过功能说明理解组件设计思路
 - ✅ **查找具体API** - 通过结构化文档快速查找接口
 
-PySide6-Fluent-Widgets 的API文档现在具有：
+PySide6-Fluent-Kit 的API文档现在具有：
 - 🎯 **清晰的结构** - 模块化的文档组织
 - 📚 **丰富的内容** - 详细的功能说明和示例
 - 🌏 **完全本地化** - 100%中文文档

@@ -32,25 +32,25 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets.common.design_tokens import (
+from fluentkit.common.design_tokens import (
     SemanticColor,
     colorToQss,
     semanticColor,
 )
-from qfluentwidgets.common.material_surface import (
+from fluentkit.common.material_surface import (
     control_state_spec,
     is_high_contrast,
     subscribe_material_surface,
     unsubscribe_material_surface,
 )
-from qfluentwidgets.components.data_workspace.remote_selector import (
+from fluentkit.components.data_workspace.remote_selector import (
     Deterministic100kRemoteOptionSource,
     RemoteMultiSelector,
     RemoteSingleSelector,
 )
-from qfluentwidgets.components.layout.flow_layout import FlowLayout
-from qfluentwidgets.components.widgets.button import PushButton, TogglePushButton
-from qfluentwidgets.components.widgets.label import (
+from fluentkit.components.layout.flow_layout import FlowLayout
+from fluentkit.components.widgets.button import PushButton, TogglePushButton
+from fluentkit.components.widgets.label import (
     BodyLabel,
     CaptionLabel,
     StrongBodyLabel,

@@ -18,7 +18,7 @@ if str(REPO_ROOT) not in sys.path:
 from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets import (
+from fluentkit import (
     DataColumn,
     DataColumnType,
     FluentDataGrid,
@@ -26,7 +26,7 @@ from qfluentwidgets import (
     resetDesignTokens,
     setTheme,
 )
-from qfluentwidgets.components.data_workspace import (
+from fluentkit.components.data_workspace import (
     DataEditEntry,
     DataEditHistory,
     MockPagedDataSource,

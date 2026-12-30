@@ -27,7 +27,7 @@ TableView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.table_view import TableView
+   from fluentkit.components.widgets.table_view import TableView
    from PySide6.QtCore import QStandardItemModel
    
    # 创建表格视图

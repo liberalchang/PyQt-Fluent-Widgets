@@ -23,8 +23,8 @@ TopNavigationBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.top_navigation_bar import TopNavigationBar
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.top_navigation_bar import TopNavigationBar
+   from fluentkit import FluentIcon as FIF
    
    # 创建顶部导航栏
    top_nav = TopNavigationBar(showReturnButton=True)
@@ -51,8 +51,8 @@ TopNavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.top_navigation_bar import TopNavigationBarPushButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.navigation.top_navigation_bar import TopNavigationBarPushButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建顶部导航栏按钮
    nav_button = TopNavigationBarPushButton(
@@ -69,11 +69,11 @@ TopNavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.top_navigation_bar import TopNavigationBar
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.top_navigation_bar import TopNavigationBar
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicTopNavigationWidget(CardWidget):
        def __init__(self):
@@ -138,11 +138,11 @@ TopNavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.top_navigation_bar import TopNavigationBar
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.top_navigation_bar import TopNavigationBar
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class ResponsiveTopNavigationWidget(CardWidget):
        def __init__(self):
@@ -248,12 +248,12 @@ TopNavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.top_navigation_bar import TopNavigationBar
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.navigation.top_navigation_bar import TopNavigationBar
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QColor
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class CustomStyleTopNavigationWidget(CardWidget):
        def __init__(self):
@@ -331,11 +331,11 @@ TopNavigationBarPushButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.navigation.top_navigation_bar import TopNavigationBar
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.navigation.top_navigation_bar import TopNavigationBar
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicTopNavigationWidget(CardWidget):
        def __init__(self):

@@ -23,8 +23,8 @@ ColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import ColorButton
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.color_picker_button import ColorButton
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -53,8 +53,8 @@ ColorDialogButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import ColorDialogButton
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.color_picker_button import ColorDialogButton
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -74,8 +74,8 @@ CircleColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import CircleColorButton
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.color_picker_button import CircleColorButton
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -95,8 +95,8 @@ ScreenColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import ScreenColorButton
-   from qfluentwidgets import CardWidget
+   from fluentkit.components.dialog_box.color_picker_button import ScreenColorButton
+   from fluentkit import CardWidget
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -117,8 +117,8 @@ ScreenColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import ColorButton
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.dialog_box.color_picker_button import ColorButton
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -173,10 +173,10 @@ ScreenColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import (
+   from fluentkit.components.dialog_box.color_picker_button import (
        ColorButton, ColorDialogButton, CircleColorButton, ScreenColorButton
    )
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    
@@ -265,9 +265,9 @@ ScreenColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import ColorButton
-   from qfluentwidgets import CardWidget, Label
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.components.dialog_box.color_picker_button import ColorButton
+   from fluentkit import CardWidget, Label
+   from fluentkit.common.icon import FluentIcon as FIF
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtGui import QColor
    
@@ -348,8 +348,8 @@ ScreenColorButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.dialog_box.color_picker_button import ColorButton
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit.components.dialog_box.color_picker_button import ColorButton
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtGui import QColor
    

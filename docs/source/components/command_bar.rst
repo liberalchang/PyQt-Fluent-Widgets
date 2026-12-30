@@ -24,8 +24,8 @@ CommandBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import CommandBar
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.command_bar import CommandBar
+   from fluentkit import FluentIcon as FIF
    
    # 创建命令栏
    command_bar = CommandBar(parent=parent)
@@ -66,8 +66,8 @@ CommandButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import CommandButton
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.command_bar import CommandButton
+   from fluentkit import FluentIcon as FIF
    
    # 创建命令按钮
    button = CommandButton(FIF.EDIT, "编辑", parent=parent)
@@ -107,7 +107,7 @@ MoreActionsButton
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import MoreActionsButton
+   from fluentkit.components.widgets.command_bar import MoreActionsButton
    
    # 创建更多操作按钮
    more_button = MoreActionsButton(parent=parent)
@@ -127,7 +127,7 @@ CommandSeparator
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import CommandSeparator
+   from fluentkit.components.widgets.command_bar import CommandSeparator
    from PySide6.QtCore import Qt
    
    # 创建分隔符
@@ -156,7 +156,7 @@ CommandMenu
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import CommandMenu
+   from fluentkit.components.widgets.command_bar import CommandMenu
    
    # 创建命令菜单
    menu = CommandMenu(parent=parent)
@@ -177,7 +177,7 @@ VerticalCommandBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import VerticalCommandBar
+   from fluentkit.components.widgets.command_bar import VerticalCommandBar
    
    # 创建垂直命令栏
    vertical_bar = VerticalCommandBar(parent=parent)
@@ -201,7 +201,7 @@ ResponsiveCommandBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import ResponsiveCommandBar
+   from fluentkit.components.widgets.command_bar import ResponsiveCommandBar
    
    # 创建响应式命令栏
    responsive_bar = ResponsiveCommandBar(parent=parent)
@@ -226,8 +226,8 @@ MovableCommandBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import MovableCommandBar
-   from qfluentwidgets.components.widgets.command_bar import DockPosition
+   from fluentkit.components.widgets.command_bar import MovableCommandBar
+   from fluentkit.components.widgets.command_bar import DockPosition
    
    # 创建可移动命令栏
    movable_bar = MovableCommandBar(parent=parent)
@@ -255,7 +255,7 @@ CommandViewBar
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import CommandViewBar
+   from fluentkit.components.widgets.command_bar import CommandViewBar
    
    # 创建命令视图栏
    view_bar = CommandViewBar(parent=parent)
@@ -279,7 +279,7 @@ CommandBarView
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import CommandBarView
+   from fluentkit.components.widgets.command_bar import CommandBarView
    
    # 创建命令栏视图
    bar_view = CommandBarView(parent=parent)
@@ -303,7 +303,7 @@ DockPosition
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import DockPosition
+   from fluentkit.components.widgets.command_bar import DockPosition
    
    # 停靠位置常量
    DockPosition.TOP    # 顶部停靠
@@ -322,8 +322,8 @@ DockPosition
    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QTextEdit
    from PySide6.QtCore import Qt
    from PySide6.QtGui import QAction
-   from qfluentwidgets.components.widgets.command_bar import CommandBar, CommandSeparator
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.widgets.command_bar import CommandBar, CommandSeparator
+   from fluentkit import FluentIcon as FIF
    
    class TextEditor(QWidget):
        def __init__(self):
@@ -391,7 +391,7 @@ DockPosition
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import VerticalCommandBar
+   from fluentkit.components.widgets.command_bar import VerticalCommandBar
    
    class SideBarWidget(QWidget):
        def __init__(self):
@@ -442,7 +442,7 @@ DockPosition
 
 .. code-block:: python
 
-   from qfluentwidgets.components.widgets.command_bar import MovableCommandBar, DockPosition
+   from fluentkit.components.widgets.command_bar import MovableCommandBar, DockPosition
    
    class MovableBarDemo(QWidget):
        def __init__(self):
@@ -471,7 +471,7 @@ DockPosition
            self.movable_bar.setDockPosition(DockPosition.TOP)
            
            # 添加停靠位置切换按钮
-           from qfluentwidgets.components.widgets.button import PushButton
+           from fluentkit.components.widgets.button import PushButton
            
            dock_buttons = QVBoxLayout()
            

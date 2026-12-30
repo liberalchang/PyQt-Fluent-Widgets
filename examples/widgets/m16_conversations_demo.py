@@ -3,7 +3,7 @@
 M16 AI 交互组件 2.0 离线组合示例（无需模型服务、无需网络、不加载 QWebEngine）。
 
 运行方式（从仓库根目录执行）:
-    D:/libercode/PyQt-Fluent-Widgets/.venv/Scripts/python.exe -B examples/widgets/m16_conversations_demo.py
+    D:/libercode/PySide6-Fluent-Kit/.venv/Scripts/python.exe -B examples/widgets/m16_conversations_demo.py
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from PySide6.QtGui import QColor, QImage
 from PySide6.QtCore import QBuffer, QIODevice
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
 
-from qfluentwidgets import (
+from fluentkit import (
     PushButton,
     SemanticColor,
     Theme,
@@ -31,7 +31,7 @@ from qfluentwidgets import (
     semanticColor,
     setTheme,
 )
-from qfluentwidgets.components.conversations import (
+from fluentkit.components.conversations import (
     AttachmentRef,
     ConversationCoordinator,
     ConversationWorkspace,

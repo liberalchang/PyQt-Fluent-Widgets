@@ -23,8 +23,8 @@ TimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import TimePicker
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.time_picker import TimePicker
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QTime
    
@@ -54,8 +54,8 @@ AMTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import AMTimePicker
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.time_picker import AMTimePicker
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QTime
    
@@ -84,8 +84,8 @@ AMTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import TimePicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.time_picker import TimePicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QTime
    
@@ -154,8 +154,8 @@ AMTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import AMTimePicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.time_picker import AMTimePicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QTime
    
@@ -225,8 +225,8 @@ AMTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import TimePicker, AMTimePicker
-   from qfluentwidgets import CardWidget, Label, ComboBox, PushButton
+   from fluentkit.components.date_time.time_picker import TimePicker, AMTimePicker
+   from fluentkit import CardWidget, Label, ComboBox, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QStackedWidget
    from PySide6.QtCore import QTime
    
@@ -337,8 +337,8 @@ AMTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import TimePickerBase, PickerColumnFormatter
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.date_time.time_picker import TimePickerBase, PickerColumnFormatter
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import QTime, Qt
    
@@ -435,8 +435,8 @@ AMTimePicker
 
 .. code-block:: python
 
-   from qfluentwidgets.components.date_time.time_picker import TimePicker
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.date_time.time_picker import TimePicker
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import QTime
    

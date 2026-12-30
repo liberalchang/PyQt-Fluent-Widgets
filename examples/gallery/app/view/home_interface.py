@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt, Signal, QRectF
 from PySide6.QtGui import QPixmap, QPainter, QColor, QBrush, QPainterPath, QLinearGradient
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
 
-from qfluentwidgets import ScrollArea, isDarkTheme, FluentIcon
+from fluentkit import ScrollArea, isDarkTheme, FluentIcon
 from ..common.config import cfg, HELP_URL, REPO_URL, EXAMPLE_URL, FEEDBACK_URL
 from ..common.icon import Icon, FluentIconBase
 from ..components.link_card import LinkCardView
@@ -59,7 +59,7 @@ class BannerWidget(QWidget):
         self.linkCardView.addCard(
             FluentIcon.FEEDBACK,
             self.tr('Send feedback'),
-            self.tr('Help us improve PyQt-Fluent-Widgets by providing feedback.'),
+            self.tr('Help us improve PySide6-Fluent-Kit by providing feedback.'),
             FEEDBACK_URL
         )
 

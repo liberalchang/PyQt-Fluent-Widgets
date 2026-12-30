@@ -1,5 +1,23 @@
 # 更新日志
 
+## v2.0.0 (2026-12-30)
+
+> 全面独立命名与版本化迁移版本（GitHub: `liberalchang/PySide6-Fluent-Kit`，PyPI: `PySide6-Fluent-Kit`，导入名: `fluentkit`）。
+>
+> - GitHub Release：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/tag/v2.0.0
+> - PyPI：https://pypi.org/project/PySide6-Fluent-Kit/2.0.0/
+> - 配套窗口库：`PySide6-Frameless-Kit==1.0.0`（导入名 `framelesskit`，仓库 https://github.com/liberalchang/PySide6-Frameless-Kit）
+> - 在线文档站：https://liberalchang.github.io/PySide6-Fluent-Kit/
+> - Gallery Windows x64 安装包：https://github.com/liberalchang/PySide6-Fluent-Kit/releases/download/v2.0.0/PySide6-Fluent-Kit-Gallery_Setup_2.0.0_x64.exe
+
+* **破坏性变更（独立命名与共存）**：
+  * PyPI 分发包名迁移为 `PySide6-Fluent-Kit`，Python 顶层包与导入名迁移为 `fluentkit`，不再保留旧包名转发壳，可与其他 Qt Fluent 库在同一环境中无冲突共存。
+  * 依赖窗口库切换为 `PySide6-Frameless-Kit==1.0.0`（导入名 `framelesskit`）。
+  * 版本体系启用独立语义化版本 `2.0.0`，不再沿用 `1.11.3.post*`。
+  * Qt 翻译资源文件统一重命名为 `fluentkit.<locale>.ts/.qm` 并重编 `fluentkit/_rc/resource.py`；`.ui` 提升控件头更新为 `<header>fluentkit</header>`。
+* **配置键变更**：`QConfig` 默认配置组键由 `QFluentWidgets` 调整为 `FluentKit`。
+* **文档与 SEO 更新**：在线文档站全面切换至 `PySide6-Fluent-Kit` 品牌与规范 URL，新增页脚可见静态页面目录，优化 `meta description` 语义截断，并更新静态页顶栏品牌链接。
+
 ## v1.11.3.post6 (2026-12-30)
 
 > 本版 `1.11.3.post6`（基于 `v1.11.3.post5`，集成 M18–M29）。

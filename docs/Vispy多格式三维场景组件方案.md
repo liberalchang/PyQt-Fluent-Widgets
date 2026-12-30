@@ -12,9 +12,9 @@
 
 | 层次 | 现有实现 | 复用建议 |
 |---|---|---|
-| 控件 | [VispyWidget3D](../qfluentwidgets/components/vispy/vispy_widget.py#L294) 已有 add_points、add_mesh、线、文字、曲面、体数据、显隐、移除与视角；add_image 在 2D 控件中 | 保留原签名与 visual_id。三维图片另建有位姿的平面，不改变 2D 图片行为 |
-| 画布 | [VispyCanvas3D](../qfluentwidgets/components/vispy/vispy_canvas.py#L332) 与基类已有相机、网格、视角与范围适配 | 复用现有画布和事件处理，扩展可见图层包围盒及选中定位 |
-| 绘制对象 | [VisualEntry、MeshEntry](../qfluentwidgets/components/vispy/vispy_visuals.py#L565) 已有对象与边界抽象，公开 add_mesh 主要接收单色和着色方式 | 增加可选顶点色、材质子网格、纹理与图片平面适配，避免重复维护第二套画布 |
+| 控件 | [VispyWidget3D](../fluentkit/components/vispy/vispy_widget.py#L294) 已有 add_points、add_mesh、线、文字、曲面、体数据、显隐、移除与视角；add_image 在 2D 控件中 | 保留原签名与 visual_id。三维图片另建有位姿的平面，不改变 2D 图片行为 |
+| 画布 | [VispyCanvas3D](../fluentkit/components/vispy/vispy_canvas.py#L332) 与基类已有相机、网格、视角与范围适配 | 复用现有画布和事件处理，扩展可见图层包围盒及选中定位 |
+| 绘制对象 | [VisualEntry、MeshEntry](../fluentkit/components/vispy/vispy_visuals.py#L565) 已有对象与边界抽象，公开 add_mesh 主要接收单色和着色方式 | 增加可选顶点色、材质子网格、纹理与图片平面适配，避免重复维护第二套画布 |
 | 下游加载器 | MooeTool 的 `app/core/utils/{pcd,stl,glb,image}_loader.py` 和 `open3d_io.py` | 按文件类型拆分，统一数据契约与错误。移除应用日志、全局信号和打包假设 |
 | 下游渲染 | `app/widgets/pcd/vispy_pcd_renderer.py` 中的点云、网格、多子网格、图片实体与场景管理 | 提取显隐、颜色映射、原始材质恢复、场景范围、视角、降采样和资源清理 |
 | 下游窗口 | `app/views/dialogs/pcd_window.py` 中的本地文件选择、场景入口等 | 通用文件操作可做示例。设备下载、标定场景按钮、业务路径、车辆语义及 ROS 坐标约定留在应用 |

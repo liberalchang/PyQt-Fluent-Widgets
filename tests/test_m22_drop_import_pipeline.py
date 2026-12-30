@@ -21,8 +21,8 @@ from examples.app_workflows.drop_import_pipeline_app import (
     PipelinePhase,
     RejectReason,
 )
-from qfluentwidgets.components.widgets.feedback_progress import StepStatus
-from qfluentwidgets.components.widgets.state_view import ViewState
+from fluentkit.components.widgets.feedback_progress import StepStatus
+from fluentkit.components.widgets.state_view import ViewState
 
 
 def _get_app():

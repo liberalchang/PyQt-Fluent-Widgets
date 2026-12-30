@@ -23,7 +23,7 @@ singledispatchmethod
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    
    class DataProcessor:
        @singledispatchmethod
@@ -62,7 +62,7 @@ register()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    
    class Calculator:
        @singledispatchmethod
@@ -99,7 +99,7 @@ register()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    from PySide6.QtGui import QColor, QPixmap
    from PySide6.QtCore import QSize
    
@@ -136,8 +136,8 @@ UI组件工厂
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
-   from qfluentwidgets import PushButton, Label, CardWidget
+   from fluentkit.common.overload import singledispatchmethod
+   from fluentkit import PushButton, Label, CardWidget
    from PySide6.QtWidgets import QWidget
    
    class WidgetFactory:
@@ -189,7 +189,7 @@ UI组件工厂
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    
    class Validator:
        @singledispatchmethod
@@ -235,7 +235,7 @@ UI组件工厂
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    from typing import Union, List, Dict
    
    class AdvancedProcessor:
@@ -278,7 +278,7 @@ UI组件工厂
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    
    class BaseProcessor:
        @singledispatchmethod
@@ -315,7 +315,7 @@ UI组件工厂
 
 .. code-block:: python
 
-   from qfluentwidgets.common.overload import singledispatchmethod
+   from fluentkit.common.overload import singledispatchmethod
    
    class DynamicProcessor:
        def __init__(self):

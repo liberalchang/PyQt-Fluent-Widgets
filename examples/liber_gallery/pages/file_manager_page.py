@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from qfluentwidgets import (
+from fluentkit import (
     Action,
     BodyLabel,
     CaptionLabel,
@@ -42,7 +42,7 @@ from qfluentwidgets import (
     designTokens,
     semanticColor,
 )
-from qfluentwidgets.common.font import getFont
+from fluentkit.common.font import getFont
 from examples.widgets.data_form_demo import (
     FileCategory,
     FileStatus,
@@ -549,7 +549,7 @@ class FileManagerPage(QWidget):
         maxCachedPages: int = 3,
     ):
         """Attach an M14 PagedDataSource via FluentDataGrid.setSourceModel."""
-        from qfluentwidgets.components.data_workspace import (
+        from fluentkit.components.data_workspace import (
             FilterBuilder,
             PagedDataSourceController,
         )
@@ -603,7 +603,7 @@ class FileManagerPage(QWidget):
         self.refresh()
 
     def _compose_remote_filter(self):
-        from qfluentwidgets.components.data_workspace import (
+        from fluentkit.components.data_workspace import (
             FilterCondition,
             FilterGroup,
             FilterOperator,

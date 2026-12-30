@@ -136,7 +136,7 @@ class TestM11LazyImageImports(unittest.TestCase):
     def test_base_import_skips_heavy_image_and_optional_stacks(self):
         code = (
             "import json, sys\n"
-            "from qfluentwidgets import PushButton\n"
+            "from fluentkit import PushButton\n"
             "assert PushButton is not None\n"
             "heavy = {m: (m in sys.modules) for m in ("
             "'numpy', 'PIL', 'scipy', 'colorthief', 'vispy', 'PySide6.QtWebEngineWidgets'"
@@ -152,7 +152,7 @@ class TestM11LazyImageImports(unittest.TestCase):
     def test_acrylic_availability_probe_does_not_load_heavy_deps(self):
         code = (
             "import json, sys\n"
-            "from qfluentwidgets.components.widgets.acrylic_label import (\n"
+            "from fluentkit.components.widgets.acrylic_label import (\n"
             "    isAcrylicAvailable, checkAcrylicAvailability\n"
             ")\n"
             "avail = checkAcrylicAvailability()\n"
@@ -179,7 +179,7 @@ class TestM11LazyImageImports(unittest.TestCase):
             "sys.modules['PIL'] = None\n"
             "sys.modules['scipy'] = None\n"
             "app = QApplication([])\n"
-            "from qfluentwidgets.components.widgets import acrylic_label as al\n"
+            "from fluentkit.components.widgets import acrylic_label as al\n"
             "with warnings.catch_warnings(record=True) as w:\n"
             "    warnings.simplefilter('always')\n"
             "    pm = QPixmap(32, 32)\n"
@@ -196,11 +196,11 @@ class TestM11LazyImageImports(unittest.TestCase):
         self.assertFalse(info["avail"])
         self.assertFalse(info["flag"])
         self.assertTrue(info["same_size"])
-        self.assertTrue(any("PySide6-Fluent-Widgets-Liber[full]" in m for m in info["msgs"]), info["msgs"])
+        self.assertTrue(any("PySide6-Fluent-Kit[full]" in m for m in info["msgs"]), info["msgs"])
 
     def test_init_error_not_misreported_as_not_installed(self):
-        from qfluentwidgets.components.widgets import acrylic_label as al
-        from qfluentwidgets.common import image_utils
+        from fluentkit.components.widgets import acrylic_label as al
+        from fluentkit.common import image_utils
 
         al._reset_acrylic_lazy_state_for_tests()
         try:
@@ -224,7 +224,7 @@ class TestM11LazyImageImports(unittest.TestCase):
 
     def test_first_blur_grayscale_rgba_and_dominant_color(self):
         _app()
-        from qfluentwidgets.common.image_utils import DominantColor, gaussianBlur
+        from fluentkit.common.image_utils import DominantColor, gaussianBlur
 
         tmpdir = Path(tempfile.mkdtemp(prefix="m11_img_test_"))
         try:
@@ -260,8 +260,8 @@ class TestM11LazyImageImports(unittest.TestCase):
             shutil.rmtree(tmpdir, ignore_errors=True)
 
     def test_concurrent_lazy_resolution_shares_single_init(self):
-        from qfluentwidgets.components.widgets import acrylic_label as al
-        from qfluentwidgets.common import image_utils
+        from fluentkit.components.widgets import acrylic_label as al
+        from fluentkit.common import image_utils
 
         al._reset_acrylic_lazy_state_for_tests()
         calls = 0
@@ -297,7 +297,7 @@ class TestM11LazyImageImports(unittest.TestCase):
     def test_stale_blur_does_not_overwrite_newer_image(self):
         _app()
         import time
-        from qfluentwidgets.components.widgets import acrylic_label as al
+        from fluentkit.components.widgets import acrylic_label as al
 
         tmpdir = Path(tempfile.mkdtemp(prefix="m11_blur_race_"))
         try:
@@ -347,10 +347,10 @@ class TestM11LazyImageImports(unittest.TestCase):
 class TestM11QssAndSvgCaches(unittest.TestCase):
     def setUp(self):
         _app()
-        from qfluentwidgets.common import style_sheet as ss
-        from qfluentwidgets.common import icon as ic
-        from qfluentwidgets.common import config as cfg
-        from qfluentwidgets.common import design_tokens as dt
+        from fluentkit.common import style_sheet as ss
+        from fluentkit.common import icon as ic
+        from fluentkit.common import config as cfg
+        from fluentkit.common import design_tokens as dt
 
         self.ss = ss
         self.ic = ic
@@ -596,9 +596,9 @@ class TestM11GalleryLifecycle(unittest.TestCase):
         _app()
         from examples.liber_gallery.catalog import ALL_ENTRIES
         from examples.liber_gallery.gallery_window import LiberGalleryWindow
-        from qfluentwidgets.common import style_sheet as ss
-        from qfluentwidgets.common import config as cfg
-        from qfluentwidgets.common import design_tokens as dt
+        from fluentkit.common import style_sheet as ss
+        from fluentkit.common import config as cfg
+        from fluentkit.common import design_tokens as dt
 
         self.ALL_ENTRIES = ALL_ENTRIES
         self.LiberGalleryWindow = LiberGalleryWindow
@@ -774,8 +774,8 @@ class TestM11GalleryLifecycle(unittest.TestCase):
 class TestM11PrewarmAndRegressionGuards(unittest.TestCase):
     def test_prewarm_sync_and_idempotent(self):
         _app()
-        from qfluentwidgets.components.widgets import acrylic_label as al
-        from qfluentwidgets.common import image_utils
+        from fluentkit.components.widgets import acrylic_label as al
+        from fluentkit.common import image_utils
 
         al._reset_acrylic_lazy_state_for_tests()
         calls = 0
@@ -806,8 +806,8 @@ class TestM11PrewarmAndRegressionGuards(unittest.TestCase):
             al._reset_acrylic_lazy_state_for_tests()
 
     def test_prewarm_background_coalesces_single_init_and_all_callbacks(self):
-        from qfluentwidgets.components.widgets import acrylic_label as al
-        from qfluentwidgets.common import image_utils
+        from fluentkit.components.widgets import acrylic_label as al
+        from fluentkit.common import image_utils
 
         al._reset_acrylic_lazy_state_for_tests()
         calls = 0
@@ -855,7 +855,7 @@ class TestM11PrewarmAndRegressionGuards(unittest.TestCase):
             "sys.modules['numpy'] = None\n"
             "sys.modules['PIL'] = None\n"
             "sys.modules['scipy'] = None\n"
-            "from qfluentwidgets.components.widgets import acrylic_label as al\n"
+            "from fluentkit.components.widgets import acrylic_label as al\n"
             "cb = []\n"
             "ok = al.prewarmAcrylicBlur(background=False, onFinished=cb.append)\n"
             "with warnings.catch_warnings(record=True) as w:\n"
@@ -872,11 +872,11 @@ class TestM11PrewarmAndRegressionGuards(unittest.TestCase):
         self.assertFalse(info["loaded"])
         self.assertFalse(info["avail"])
         self.assertEqual(info["cb"], [False])
-        self.assertTrue(any("PySide6-Fluent-Widgets-Liber[full]" in m for m in info["msgs"]), info["msgs"])
+        self.assertTrue(any("PySide6-Fluent-Kit[full]" in m for m in info["msgs"]), info["msgs"])
 
     def test_prewarm_init_error_preserves_exception(self):
-        from qfluentwidgets.components.widgets import acrylic_label as al
-        from qfluentwidgets.common import image_utils
+        from fluentkit.components.widgets import acrylic_label as al
+        from fluentkit.common import image_utils
 
         al._reset_acrylic_lazy_state_for_tests()
         try:
@@ -925,7 +925,7 @@ class TestM11PrewarmAndRegressionGuards(unittest.TestCase):
 
     def test_design_tokens_fast_path_and_local_override_parity(self):
         _app()
-        from qfluentwidgets.common import design_tokens as dt
+        from fluentkit.common import design_tokens as dt
 
         parent = QWidget()
         child = QWidget(parent)

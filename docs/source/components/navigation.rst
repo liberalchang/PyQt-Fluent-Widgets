@@ -1,7 +1,7 @@
 导航组件 (Navigation)
 ====================
 
-本节介绍 PySide6-Fluent-Widgets 中的导航相关组件。
+本节介绍 PySide6-Fluent-Kit 中的导航相关组件。
 
 Pivot
 -----
@@ -10,7 +10,7 @@ Pivot
 
 .. code-block:: python
 
-   from qfluentwidgets import Pivot, PivotItem
+   from fluentkit import Pivot, PivotItem
 
    # 创建透视导航
    pivot = Pivot()
@@ -30,7 +30,7 @@ Segmented
 
 .. code-block:: python
 
-   from qfluentwidgets import SegmentedWidget
+   from fluentkit import SegmentedWidget
 
    segmented = SegmentedWidget()
    segmented.addItem('选项1')
@@ -47,7 +47,7 @@ Breadcrumb
 
 .. code-block:: python
 
-   from qfluentwidgets import BreadcrumbBar, BreadcrumbItem
+   from fluentkit import BreadcrumbBar, BreadcrumbItem
 
    breadcrumb = BreadcrumbBar()
    
@@ -66,7 +66,7 @@ TabBar
 
 .. code-block:: python
 
-   from qfluentwidgets import TabBar, TabItem
+   from fluentkit import TabBar, TabItem
 
    tab_bar = TabBar()
    
@@ -89,7 +89,7 @@ NavigationInterface
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationInterface, NavigationItemPosition
+   from fluentkit import NavigationInterface, NavigationItemPosition
    from PySide6.QtWidgets import QStackedWidget
 
    # 创建导航界面
@@ -133,7 +133,7 @@ NavigationWidget
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationWidget, NavigationItemPosition
+   from fluentkit import NavigationWidget, NavigationItemPosition
 
    nav_widget = NavigationWidget(
        icon=FluentIcon.DOCUMENT,
@@ -154,7 +154,7 @@ NavigationMenu
 
 .. code-block:: python
 
-   from qfluentwidgets import NavigationMenu, NavigationMenuPushButton
+   from fluentkit import NavigationMenu, NavigationMenuPushButton
 
    # 创建菜单
    menu = NavigationMenu('工具', FluentIcon.TOOLS)
@@ -175,7 +175,7 @@ NavigationMenu
 
    import sys
    from PySide6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QLabel
-   from qfluentwidgets import *
+   from fluentkit import *
 
    class MainWindow(QMainWindow):
        def __init__(self):

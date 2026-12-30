@@ -11,11 +11,11 @@ from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from qfluentwidgets import FluentWindow, SubtitleLabel
-from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets.components.charts import EChartsWidget
+from fluentkit import FluentWindow, SubtitleLabel
+from fluentkit import FluentIcon as FIF
+from fluentkit.components.charts import EChartsWidget
 
-# import qfluentwidgets.components.charts.echarts_widget as _ew
+# import fluentkit.components.charts.echarts_widget as _ew
 # print("[echarts_test] echarts_widget path:", _ew.__file__)
 # print("[echarts_test] QFW_ECHARTS_DEBUG_CTX:", os.getenv("QFW_ECHARTS_DEBUG_CTX"))
 

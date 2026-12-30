@@ -23,7 +23,7 @@ AnimationBase
 
 .. code-block:: python
 
-   from qfluentwidgets.common.animation import AnimationBase
+   from fluentkit.common.animation import AnimationBase
    
    class CustomAnimation(AnimationBase):
        def __init__(self, parent):
@@ -53,8 +53,8 @@ Y轴平移动画，常用于按钮的按压反馈效果。
 
 .. code-block:: python
 
-   from qfluentwidgets.common.animation import TranslateYAnimation
-   from qfluentwidgets import PushButton
+   from fluentkit.common.animation import TranslateYAnimation
+   from fluentkit import PushButton
    
    button = PushButton('点击我')
    animation = TranslateYAnimation(button, offset=2)
@@ -77,8 +77,8 @@ BackgroundAnimationWidget
 
 .. code-block:: python
 
-   from qfluentwidgets.common.animation import BackgroundAnimationWidget
-   from qfluentwidgets import PushButton
+   from fluentkit.common.animation import BackgroundAnimationWidget
+   from fluentkit import PushButton
    
    class AnimatedButton(PushButton, BackgroundAnimationWidget):
        def __init__(self, text):
@@ -105,7 +105,7 @@ FluentAnimationSpeed
 
 .. code-block:: python
 
-   from qfluentwidgets.common.animation import FluentAnimationSpeed
+   from fluentkit.common.animation import FluentAnimationSpeed
    
    # 快速动画 (150ms)
    speed = FluentAnimationSpeed.FAST
@@ -123,7 +123,7 @@ FluentAnimationType
 
 .. code-block:: python
 
-   from qfluentwidgets.common.animation import FluentAnimationType
+   from fluentkit.common.animation import FluentAnimationType
    
    # 线性动画
    anim_type = FluentAnimationType.LINEAR
@@ -144,7 +144,7 @@ FluentAnimationType
 
 .. code-block:: python
 
-   from qfluentwidgets.common.animation import AnimationBase
+   from fluentkit.common.animation import AnimationBase
    from PySide6.QtCore import QPropertyAnimation, QEasingCurve
    
    class ScaleAnimation(AnimationBase):

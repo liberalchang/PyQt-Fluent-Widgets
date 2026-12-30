@@ -5,7 +5,7 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QHBoxLayout, QFrame, QGridLayout, QStackedWidget, QButtonGroup
-from qfluentwidgets import (DrillInTransitionStackedWidget, EntranceTransitionStackedWidget, RadioButton, PushButton,
+from fluentkit import (DrillInTransitionStackedWidget, EntranceTransitionStackedWidget, RadioButton, PushButton,
                             BodyLabel, SubtitleLabel, TitleLabel, isDarkTheme, themeColor)
 
 LOREM = ('Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et '

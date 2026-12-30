@@ -33,15 +33,15 @@
 
 ### 核心实现
 ```
-qfluentwidgets/components/widgets/table_view.py
+fluentkit/components/widgets/table_view.py
 ```
 - 添加了完整的排序功能实现
 - 包含所有排序相关的类和函数
 
 ### 样式文件
 ```
-qfluentwidgets/_rc/qss/light/table_view.qss
-qfluentwidgets/_rc/qss/dark/table_view.qss
+fluentkit/_rc/qss/light/table_view.qss
+fluentkit/_rc/qss/dark/table_view.qss
 ```
 - 为可排序表头添加了专门的样式
 - 支持 light/dark 主题
@@ -49,7 +49,7 @@ qfluentwidgets/_rc/qss/dark/table_view.qss
 
 ### 导出配置
 ```
-qfluentwidgets/components/widgets/__init__.py
+fluentkit/components/widgets/__init__.py
 ```
 - 导出了所有新的排序组件
 
@@ -73,7 +73,7 @@ qfluentwidgets/components/widgets/__init__.py
 
 ### 方式一：直接使用可排序表格
 ```python
-from qfluentwidgets import SortableTableWidget
+from fluentkit import SortableTableWidget
 
 table = SortableTableWidget()
 table.setColumnCount(4)
@@ -83,7 +83,7 @@ table.setHorizontalHeaderLabels(["名称", "大小", "修改时间", "类型"])
 
 ### 方式二：转换现有表格
 ```python
-from qfluentwidgets import make_table_sortable, create_file_sort_adapter
+from fluentkit import make_table_sortable, create_file_sort_adapter
 
 sortable_table = make_table_sortable(existing_table, create_file_sort_adapter(0))
 ```
@@ -160,7 +160,7 @@ table.setSortKeyFunction(0, custom_sort_key)
 
 ## 📝 总结
 
-排序表格功能已完全实现并集成到 `qfluentwidgets` 源码中，具备：
+排序表格功能已完全实现并集成到 `fluentkit` 源码中，具备：
 
 1. **完整的排序功能** - 支持多种排序规则
 2. **优秀的用户体验** - 直观的图标和交互

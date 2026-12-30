@@ -32,7 +32,7 @@ GraphicsVideoItem
 
 .. code-block:: python
 
-   from qfluentwidgets.multimedia.video_widget import VideoWidget
+   from fluentkit.multimedia.video_widget import VideoWidget
    
    # 创建视频控件
    video_widget = VideoWidget()

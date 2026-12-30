@@ -6,10 +6,10 @@ import json
 import math
 import unittest
 
-from qfluentwidgets.components.vispy.drawing.document import DrawingDocument
-from qfluentwidgets.components.vispy.drawing.extensions import ExtensionRegistry
-from qfluentwidgets.components.vispy.drawing.engineering import EngineeringSnapProvider
-from qfluentwidgets.components.vispy.drawing.map_extension import (
+from fluentkit.components.vispy.drawing.document import DrawingDocument
+from fluentkit.components.vispy.drawing.extensions import ExtensionRegistry
+from fluentkit.components.vispy.drawing.engineering import EngineeringSnapProvider
+from fluentkit.components.vispy.drawing.map_extension import (
     BasemapCalibration,
     MapConstraintProvider,
     MapDocumentAdapter,

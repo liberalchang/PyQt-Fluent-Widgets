@@ -14,13 +14,13 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from qfluentwidgets import DrawingView
-from qfluentwidgets.common.config import Theme
-from qfluentwidgets.common.style_sheet import setTheme
-from qfluentwidgets.components.vispy.drawing.data_models import StyleData
-from qfluentwidgets.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
-from qfluentwidgets.components.vispy.drawing.interaction_manager import InteractionMode
-from qfluentwidgets.components.vispy.drawing.workbench import DrawingViewWorkbench
+from fluentkit import DrawingView
+from fluentkit.common.config import Theme
+from fluentkit.common.style_sheet import setTheme
+from fluentkit.components.vispy.drawing.data_models import StyleData
+from fluentkit.components.vispy.drawing.drawing_widget import InteractiveDrawingWidget
+from fluentkit.components.vispy.drawing.interaction_manager import InteractionMode
+from fluentkit.components.vispy.drawing.workbench import DrawingViewWorkbench
 
 
 def _unique_rgb_count(img: np.ndarray) -> int:

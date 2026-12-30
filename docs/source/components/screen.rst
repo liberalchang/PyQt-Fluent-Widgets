@@ -23,7 +23,7 @@ getCurrentScreen()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreen
+   from fluentkit.common.screen import getCurrentScreen
    from PySide6.QtGui import QScreen
    
    # 获取当前屏幕
@@ -48,7 +48,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreenGeometry
    from PySide6.QtCore import QRect
    
    # 获取可用几何区域（排除任务栏）
@@ -74,7 +74,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreenGeometry
    from PySide6.QtWidgets import QWidget, QMainWindow
    from PySide6.QtCore import QRect
    
@@ -104,7 +104,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreen, getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreen, getCurrentScreenGeometry
    from PySide6.QtWidgets import QWidget, QPushButton, QVBoxLayout, QLabel
    from PySide6.QtGui import QScreen
    
@@ -154,7 +154,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreenGeometry
    from PySide6.QtWidgets import QWidget, QVBoxLayout
    from PySide6.QtCore import QSize
    
@@ -203,7 +203,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreenGeometry
    from PySide6.QtWidgets import QDialog, QPushButton
    from PySide6.QtCore import QPoint, QRect
    
@@ -261,7 +261,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreenGeometry
    from PySide6.QtWidgets import QApplication, QWidget
    from PySide6.QtCore import QObject, Signal
    
@@ -317,7 +317,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreen, getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreen, getCurrentScreenGeometry
    from PySide6.QtWidgets import QApplication
    
    class ScreenInfo:
@@ -393,7 +393,7 @@ getCurrentScreenGeometry()
 
 .. code-block:: python
 
-   from qfluentwidgets.common.screen import getCurrentScreenGeometry
+   from fluentkit.common.screen import getCurrentScreenGeometry
    from PySide6.QtWidgets import QWidget
    from PySide6.QtCore import QSize
    

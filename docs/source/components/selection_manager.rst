@@ -24,8 +24,8 @@ SelectionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import SelectionManager
-   from qfluentwidgets.components.vispy.drawing import LayerManager, CoordinateSystem
+   from fluentkit.components.vispy.drawing import SelectionManager
+   from fluentkit.components.vispy.drawing import LayerManager, CoordinateSystem
    
    # 创建选择管理器
    layer_manager = LayerManager()
@@ -70,9 +70,9 @@ SelectionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import SelectionManager
-   from qfluentwidgets.components.vispy.drawing import LayerManager, CoordinateSystem
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import SelectionManager
+   from fluentkit.components.vispy.drawing import LayerManager, CoordinateSystem
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -202,8 +202,8 @@ SelectionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import SelectionManager
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import SelectionManager
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -347,8 +347,8 @@ SelectionManager
 
 .. code-block:: python
 
-   from qfluentwidgets.components.vispy.drawing import SelectionManager
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.vispy.drawing import SelectionManager
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
    
@@ -471,7 +471,7 @@ SelectionManager
            """测试距离计算"""
            if hasattr(self, 'selection_manager'):
                # 使用静态方法计算点到线段的距离
-               from qfluentwidgets.components.vispy.drawing.selection_manager import SelectionManager
+               from fluentkit.components.vispy.drawing.selection_manager import SelectionManager
                
                # 测试点到线段的距离
                px, py = 100, 100

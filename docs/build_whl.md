@@ -17,10 +17,10 @@ pip install -r requirements.txt
 
 | 文件 | 字段 |
 | --- | --- |
-| `setup.py` | `name=`（固定为 `PySide6-Fluent-Widgets-Liber`） |
-| `qfluentwidgets/_version.py` | `__version__`（单一版本源，`setup.py` 与包入口共用） |
+| `setup.py` | `name=`（固定为 `PySide6-Fluent-Kit`） |
+| `fluentkit/_version.py` | `__version__`（单一版本源，`setup.py` 与包入口共用） |
 
-当前约定示例：`1.11.3.post6`（符合 PEP 440 且可发布至 PyPI；表示基于官方 `1.11.3` 的二次开发修订）。本包要求 `python_requires=">=3.9"`、`PySide6>=6.5.0` 与配套窗口包 `PySide6-Frameless-Window-Liber>=0.8.2.post1,<0.9.0`（本机验证 `0.8.2.post1`），发布或离线安装时请一并准备两个发行包。
+当前约定示例：`2.0.0`（独立语义化版本，符合 PEP 440 且可发布至 PyPI）。本包要求 `python_requires=">=3.9"`、`PySide6>=6.5.0` 与配套窗口包 `PySide6-Frameless-Kit==1.0.0`（导入名 `framelesskit`），发布或离线安装时请一并准备两个发行包。
 
 > 注意：PyPI 不接受 `1.11.3-liber.1`（非标准）或 `1.11.3+liber.1`（local version）。
 
@@ -41,8 +41,8 @@ python setup.py sdist bdist_wheel
 
 成功后 `dist/` 下会有：
 
-- `pyside6_fluent_widgets_liber-<version>.tar.gz`（源码包 sdist）
-- `pyside6_fluent_widgets_liber-<version>-py3-none-any.whl`（wheel）
+- `pyside6_fluent_kit-<version>.tar.gz`（源码包 sdist）
+- `pyside6_fluent_kit-<version>-py3-none-any.whl`（wheel）
 
 ## 4. 干净构建与本地安装验证
 
@@ -58,8 +58,8 @@ python -B scripts/verify_m29_release_candidate.py --help
 从刚打好的包本地安装（不要用已安装的 editable 混测时，可先卸载；Windows PowerShell 不展开 `pip` 参数中的 `*`，请先解析唯一 wheel 文件名）：
 
 ```powershell
-pip uninstall -y PySide6-Fluent-Widgets PySide6-Fluent-Widgets-Liber
-$wheels = @(Get-ChildItem dist\pyside6_fluent_widgets_liber-*-py3-none-any.whl)
+pip uninstall -y PySide6-Fluent-Kit
+$wheels = @(Get-ChildItem dist\pyside6_fluent_kit-*-py3-none-any.whl)
 if ($wheels.Count -ne 1) { throw "期望唯一 wheel，实际找到 $($wheels.Count) 个，请清理 dist\ 后重试" }
 pip install $wheels[0].FullName
 # 完整版 extras：
@@ -77,7 +77,7 @@ pip install -e ".[full]"
 验证：
 
 ```shell
-python -c "import qfluentwidgets as q; print(q.__version__)"
+python -c "import fluentkit as q; print(q.__version__)"
 cd examples\gallery
 python demo.py
 ```
@@ -99,7 +99,7 @@ twine upload --repository testpypi dist\*
 
 ```shell
 rmdir /s /q build dist
-rmdir /s /q PySide6_Fluent_Widgets_Liber.egg-info
+rmdir /s /q PySide6_Fluent_Kit.egg-info
 ```
 
 PowerShell：

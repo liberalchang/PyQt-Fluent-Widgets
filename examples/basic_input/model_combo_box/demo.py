@@ -2,7 +2,7 @@
 import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QCompleter, QHBoxLayout
-from qfluentwidgets import ModelComboBox, setTheme, Theme, setThemeColor, EditableModelComboBox, setFont, FluentThemeColor
+from fluentkit import ModelComboBox, setTheme, Theme, setThemeColor, EditableModelComboBox, setFont, FluentThemeColor
 
 class Demo(QWidget):
 

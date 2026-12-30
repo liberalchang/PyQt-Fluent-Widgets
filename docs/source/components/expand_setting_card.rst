@@ -23,8 +23,8 @@ ExpandSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import ExpandSettingCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import ExpandSettingCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建展开设置卡片
    expand_card = ExpandSettingCard(
@@ -43,8 +43,8 @@ ExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import ExpandGroupSettingCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import ExpandGroupSettingCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建分组展开设置卡片
    group_card = ExpandGroupSettingCard(
@@ -68,8 +68,8 @@ SimpleExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SimpleExpandGroupSettingCard
-   from qfluentwidgets import FluentIcon as FIF
+   from fluentkit.components.settings import SimpleExpandGroupSettingCard
+   from fluentkit import FluentIcon as FIF
    
    # 创建简单分组展开设置卡片
    simple_card = SimpleExpandGroupSettingCard(
@@ -86,12 +86,12 @@ SimpleExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import ExpandSettingCard
-   from qfluentwidgets.components.settings import SwitchSettingCard
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import ExpandSettingCard
+   from fluentkit.components.settings import SwitchSettingCard
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class BasicExpandWidget(CardWidget):
        def __init__(self):
@@ -165,12 +165,12 @@ SimpleExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import ExpandGroupSettingCard
-   from qfluentwidgets.components.settings import SwitchSettingCard, RangeSettingCard
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import ExpandGroupSettingCard
+   from fluentkit.components.settings import SwitchSettingCard, RangeSettingCard
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class GroupExpandWidget(CardWidget):
        def __init__(self):
@@ -264,12 +264,12 @@ SimpleExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import ExpandGroupSettingCard
-   from qfluentwidgets.components.settings import SwitchSettingCard, RangeSettingCard
-   from qfluentwidgets import CardWidget, Label, PushButton
+   from fluentkit.components.settings import ExpandGroupSettingCard
+   from fluentkit.components.settings import SwitchSettingCard, RangeSettingCard
+   from fluentkit import CardWidget, Label, PushButton
    from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class DynamicGroupExpandWidget(CardWidget):
        def __init__(self):
@@ -405,12 +405,12 @@ SimpleExpandGroupSettingCard
 
 .. code-block:: python
 
-   from qfluentwidgets.components.settings import SimpleExpandGroupSettingCard
-   from qfluentwidgets.components.settings import SwitchSettingCard, RangeSettingCard
-   from qfluentwidgets import CardWidget, Label
+   from fluentkit.components.settings import SimpleExpandGroupSettingCard
+   from fluentkit.components.settings import SwitchSettingCard, RangeSettingCard
+   from fluentkit import CardWidget, Label
    from PySide6.QtWidgets import QVBoxLayout
    from PySide6.QtCore import Qt
-   from qfluentwidgets.common.icon import FluentIcon as FIF
+   from fluentkit.common.icon import FluentIcon as FIF
    
    class SimpleExpandWidget(CardWidget):
        def __init__(self):

@@ -23,7 +23,7 @@ Theme
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import Theme
+   from fluentkit.common.config import Theme
    
    # 主题类型
    theme = Theme.LIGHT     # 亮色主题
@@ -34,7 +34,7 @@ Theme
 
 .. code-block:: python
 
-   from qfluentwidgets import setTheme, Theme
+   from fluentkit import setTheme, Theme
    
    # 设置主题
    setTheme(Theme.DARK)
@@ -48,7 +48,7 @@ WindowEffect
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import WindowEffect
+   from fluentkit.common.config import WindowEffect
    
    # 窗口效果
    effect = WindowEffect.MICA       # 云母效果
@@ -62,7 +62,7 @@ ConfigValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import ConfigValidator
+   from fluentkit.common.config import ConfigValidator
    
    class CustomValidator(ConfigValidator):
        def validate(self, value):
@@ -83,7 +83,7 @@ RangeValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import RangeValidator
+   from fluentkit.common.config import RangeValidator
    
    # 创建范围验证器
    validator = RangeValidator(0, 100)  # 0-100的范围
@@ -103,7 +103,7 @@ OptionsValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import OptionsValidator
+   from fluentkit.common.config import OptionsValidator
    
    # 创建选项验证器
    validator = OptionsValidator(["small", "medium", "large"])
@@ -122,7 +122,7 @@ BoolValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import BoolValidator
+   from fluentkit.common.config import BoolValidator
    
    validator = BoolValidator()
    
@@ -138,7 +138,7 @@ FolderValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import FolderValidator
+   from fluentkit.common.config import FolderValidator
    
    validator = FolderValidator()
    
@@ -155,7 +155,7 @@ FolderListValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import FolderListValidator
+   from fluentkit.common.config import FolderListValidator
    
    validator = FolderListValidator()
    
@@ -172,7 +172,7 @@ ColorValidator
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import ColorValidator
+   from fluentkit.common.config import ColorValidator
    from PySide6.QtGui import QColor
    
    validator = ColorValidator("#FF0000")  # 默认红色
@@ -189,7 +189,7 @@ ConfigSerializer
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import ConfigSerializer
+   from fluentkit.common.config import ConfigSerializer
    
    class CustomSerializer(ConfigSerializer):
        def serialize(self, value):
@@ -210,7 +210,7 @@ EnumSerializer
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import EnumSerializer, Theme
+   from fluentkit.common.config import EnumSerializer, Theme
    
    serializer = EnumSerializer(Theme)
    
@@ -227,7 +227,7 @@ ColorSerializer
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import ColorSerializer
+   from fluentkit.common.config import ColorSerializer
    from PySide6.QtGui import QColor
    
    serializer = ColorSerializer()
@@ -247,7 +247,7 @@ ConfigItem
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import ConfigItem, RangeValidator
+   from fluentkit.common.config import ConfigItem, RangeValidator
    
    # 创建配置项
    max_connections = ConfigItem(
@@ -277,7 +277,7 @@ RangeConfigItem
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import RangeConfigItem
+   from fluentkit.common.config import RangeConfigItem
    
    # 创建范围配置项
    volume = RangeConfigItem(
@@ -297,7 +297,7 @@ OptionsConfigItem
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import OptionsConfigItem
+   from fluentkit.common.config import OptionsConfigItem
    
    # 创建选项配置项
    quality = OptionsConfigItem(
@@ -317,7 +317,7 @@ ColorConfigItem
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import ColorConfigItem
+   from fluentkit.common.config import ColorConfigItem
    
    # 创建颜色配置项
    theme_color = ColorConfigItem(
@@ -335,7 +335,7 @@ QConfig
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import qconfig, ConfigItem
+   from fluentkit.common.config import qconfig, ConfigItem
    
    # 创建配置项
    app_name = ConfigItem("App", "name", "MyApp")
@@ -362,7 +362,7 @@ QConfig
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import (
+   from fluentkit.common.config import (
        qconfig, ConfigItem, RangeConfigItem, 
        ColorConfigItem, OptionsConfigItem,
        Theme, WindowEffect
@@ -399,7 +399,7 @@ QConfig
 
 .. code-block:: python
 
-   from qfluentwidgets import (
+   from fluentkit import (
        SwitchSettingCard, RangeSettingCard, 
        ComboBoxSettingCard, ColorSettingCard
    )
@@ -411,21 +411,21 @@ QConfig
        auto_save_card = SwitchSettingCard(
            "自动保存",
            "编辑时自动保存文件",
-           "qfluentwidgets.common.config.AppConfig.auto_save"
+           "fluentkit.common.config.AppConfig.auto_save"
        )
        
        # 字体大小滑块
        font_size_card = RangeSettingCard(
            "字体大小",
            "调整界面字体大小",
-           "qfluentwidgets.common.config.AppConfig.font_size"
+           "fluentkit.common.config.AppConfig.font_size"
        )
        
        # 主题颜色选择
        color_card = ColorSettingCard(
            "主题颜色",
            "选择应用的主题颜色",
-           "qfluentwidgets.common.config.AppConfig.primary_color"
+           "fluentkit.common.config.AppConfig.primary_color"
        )
        
        return [auto_save_card, font_size_card, color_card]
@@ -435,7 +435,7 @@ QConfig
 
 .. code-block:: python
 
-   from qfluentwidgets.common.config import qconfig
+   from fluentkit.common.config import qconfig
    import json
    
    def export_config():
