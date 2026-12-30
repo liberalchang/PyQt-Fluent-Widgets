@@ -330,6 +330,18 @@ class NavigationInterface(QWidget):
         """ set the maximum width """
         self.panel.setExpandWidth(width)
 
+    def setAutoExpandWidthEnabled(self, enabled: bool = True):
+        """ set whether expand width is computed automatically from navigation items """
+        self.panel.setAutoExpandWidthEnabled(enabled)
+
+    def isAutoExpandWidthEnabled(self) -> bool:
+        """ whether auto expand width is enabled """
+        return self.panel.isAutoExpandWidthEnabled()
+
+    def effectiveExpandWidth(self) -> int:
+        """ return the currently effective expand width """
+        return self.panel.effectiveExpandWidth()
+
     def setMinimumExpandWidth(self, width: int):
         """ Set the minimum window width that allows panel to be expanded """
         self.panel.setMinimumExpandWidth(width)
