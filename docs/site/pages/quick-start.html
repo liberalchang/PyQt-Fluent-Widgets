@@ -129,15 +129,15 @@
       <p>两步接入 <code>PySide6-Fluent-Kit</code>：安装对应依赖，然后从 <code>fluentkit</code> 或对应子包导入控件。</p>
       <section id="pypi-install" class="seo-section">
 <h2>通过 PyPI 安装</h2>
-<p>当前推荐安装的干净已发布基线为 <code>2.0.1</code>（配套 <code>PySide6-Frameless-Kit==1.0.1</code>，导入名分别为 <code>fluentkit</code> 与 <code>framelesskit</code>）。请直接从 PyPI 安装该版本；请勿安装存在旧缓存污染的首版 <code>2.0.0</code> / <code>1.0.0</code>。如需离线安装，请按 <a href="./source-install.html">源码安装</a> 本地构建 wheel。</p>
+<p>当前推荐安装版本为 <code>2.0.2</code>（配套 <code>PySide6-Frameless-Kit==1.0.2</code>，导入名分别为 <code>fluentkit</code> 与 <code>framelesskit</code>）。请直接从 PyPI 安装该版本；请勿安装存在旧缓存污染的首版 <code>2.0.0</code> / <code>1.0.0</code>。如需离线安装，请按 <a href="./source-install.html">源码安装</a> 本地构建 wheel。</p>
 <p>基础控件无须 <code>numpy</code> 即可直接导入（M1 已完成 <code>numpy</code> / <code>vispy</code> 懒加载隔离，M11 延迟加载图像处理依赖，M19 进一步启用 PEP 562 顶层按需导出，基础导入约 79–95 ms）。三维场景数据组件与部分数据能力按需依赖 <code>numpy</code>，真实 3D 渲染与 <code>AcrylicLabel</code> 需要安装 <code>[full]</code>，压缩 PCD 读取另需可选 <code>open3d</code>。</p>
-<blockquote class="seo-callout">若环境中此前误装了首版 <code>2.0.0</code> / <code>1.0.0</code>（其中曾误含 <code>qfluentwidgets</code> / <code>qframelesswindow_liber</code> 文件），请先执行 <code>pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit</code>，再安装 <code>PySide6-Fluent-Kit==2.0.1</code> 与 <code>PySide6-Frameless-Kit==1.0.1</code>。若同一环境同时装有上游 <code>PySide6-Fluent-Widgets</code>，请再执行 <code>pip install --force-reinstall PySide6-Fluent-Widgets</code> 核对并恢复上游文件。版本变更见 <a href="./changelog.html">更新说明</a>。</blockquote>
+<blockquote class="seo-callout">若环境中此前误装了首版 <code>2.0.0</code> / <code>1.0.0</code>（其中曾误含 <code>qfluentwidgets</code> / <code>qframelesswindow_liber</code> 文件），请先执行 <code>pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit</code>，再安装 <code>PySide6-Fluent-Kit==2.0.2</code> 与 <code>PySide6-Frameless-Kit==1.0.2</code>。若同一环境同时装有上游 <code>PySide6-Fluent-Widgets</code>，请再执行 <code>pip install --force-reinstall PySide6-Fluent-Widgets</code> 核对并恢复上游文件。版本变更见 <a href="./changelog.html">更新说明</a>。</blockquote>
 <h3>精简版（基础控件）</h3>
-<p>基础依赖：<code>PySide6&gt;=6.5.0</code>、<code>PySide6-Frameless-Kit==1.0.1</code>、<code>darkdetect</code>（基础控件无须 <code>numpy</code>；三维数据组件按需补充 <code>numpy</code>）。</p>
-<pre class="seo-code"><code>pip install PySide6-Fluent-Kit==2.0.1</code></pre>
+<p>基础依赖：<code>PySide6&gt;=6.5.0</code>、<code>PySide6-Frameless-Kit==1.0.2</code>、<code>darkdetect</code>（基础控件无须 <code>numpy</code>；三维数据组件按需补充 <code>numpy</code>）。</p>
+<pre class="seo-code"><code>pip install PySide6-Fluent-Kit==2.0.2</code></pre>
 <h3>完整版 [full]</h3>
 <p>额外依赖：<code>scipy</code>、<code>pillow</code>、<code>colorthief</code>、<code>PySide6-Addons</code>、<code>vispy&gt;=0.9.0</code>、<code>numpy&gt;=1.20.0</code>、<code>PyOpenGL&gt;=3.1.0</code>（压缩 PCD 另需可选 <code>open3d</code>）。</p>
-<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Kit[full]==2.0.1&quot;</code></pre>
+<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Kit[full]==2.0.2&quot;</code></pre>
 </section>
       <section id="download-gallery" class="seo-section">
 <h2>运行或获取 Gallery 桌面演示</h2>

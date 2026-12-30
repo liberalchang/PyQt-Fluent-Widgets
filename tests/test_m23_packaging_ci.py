@@ -110,7 +110,7 @@ class TestM23SetupMetadata(unittest.TestCase):
         self.assertIsInstance(install_requires, list)
         for dep in (
             "PySide6>=6.5.0",
-            "PySide6-Frameless-Kit==1.0.1",
+            "PySide6-Frameless-Kit==1.0.2",
             "darkdetect",
         ):
             self.assertIn(dep, install_requires)
@@ -392,7 +392,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                     f"Version: {version}",
                     "Requires-Python: >=3.9",
                     "Requires-Dist: PySide6>=6.5.0",
-                    "Requires-Dist: PySide6-Frameless-Kit==1.0.1",
+                    "Requires-Dist: PySide6-Frameless-Kit==1.0.2",
                     "Requires-Dist: darkdetect",
                     "",
                     "Long description body",
@@ -420,7 +420,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
                     insp["requires_dist"],
                     [
                         "PySide6>=6.5.0",
-                        "PySide6-Frameless-Kit==1.0.1",
+                        "PySide6-Frameless-Kit==1.0.2",
                         "darkdetect",
                     ],
                 )
@@ -464,7 +464,7 @@ class TestM23WheelInspectionAndUninstall(unittest.TestCase):
             self.assertIn(
                 frameless_entry,
                 {
-                    "PySide6-Frameless-Kit==1.0.1",
+                    "PySide6-Frameless-Kit==1.0.2",
                 },
             )
             self.assertIn("darkdetect", normalized_dists)

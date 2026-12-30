@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更新说明 | PySide6-Fluent-Kit 文档</title>
-  <meta name="description" content="按版本倒序记录 PySide6-Fluent-Kit（当前已发布基线 2.0.1，2026-12-30）及历史版本的主要变更。">
+  <meta name="description" content="按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.0.2，2026-12-30）及历史版本的主要变更。">
   <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 更新说明, 快速入门">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow">
@@ -12,13 +12,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="更新说明 | PySide6-Fluent-Kit 文档">
-  <meta property="og:description" content="按版本倒序记录 PySide6-Fluent-Kit（当前已发布基线 2.0.1，2026-12-30）及历史版本的主要变更。">
+  <meta property="og:description" content="按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.0.2，2026-12-30）及历史版本的主要变更。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="更新说明 | PySide6-Fluent-Kit 文档">
-  <meta name="twitter:description" content="按版本倒序记录 PySide6-Fluent-Kit（当前已发布基线 2.0.1，2026-12-30）及历史版本的主要变更。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"更新说明 | PySide6-Fluent-Kit 文档","description":"按版本倒序记录 PySide6-Fluent-Kit（当前已发布基线 2.0.1，2026-12-30）及历史版本的主要变更。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
+  <meta name="twitter:description" content="按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.0.2，2026-12-30）及历史版本的主要变更。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"更新说明 | PySide6-Fluent-Kit 文档","description":"按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.0.2，2026-12-30）及历史版本的主要变更。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -126,7 +126,12 @@
     <main class="seo-article">
       <p class="seo-muted">快速入门</p>
       <h1>更新说明</h1>
-      <p>按版本倒序记录 <code>PySide6-Fluent-Kit</code>（当前已发布基线 <code>2.0.1</code>，<code>2026-12-30</code>）及历史版本的主要变更。</p>
+      <p>按版本倒序记录 <code>PySide6-Fluent-Kit</code>（当前版本 <code>2.0.2</code>，<code>2026-12-30</code>）及历史版本的主要变更。</p>
+      <section id="v2-0-2" class="seo-section">
+<h2>2.0.2（2026-12-30，打包隔离、配置迁移保护与国际化修复）</h2>
+<p>PyPI：<code>https://pypi.org/project/PySide6-Fluent-Kit/2.0.2/</code>；配套窗口依赖：<code>PySide6-Frameless-Kit==1.0.2</code>（导入名 <code>framelesskit</code>）；GitHub Releases：<a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> 。</p>
+<ul><li>打包防回归与严格审计：<code>setup.py</code> 新增隔离暂存目录 <code>_CleanStageBdistWheel</code> 与原子落盘校验，收紧 <code>build_and_verify_wheel.py</code> / <code>verify_m29_release_candidate.py</code> / <code>check_resources.py</code> 全归档白名单与 <code>dist-info</code> 身份审计。</li><li>配置迁移与国际化修复：<code>QConfig</code> 自动迁移旧组 <code>QFluentWidgets</code> 至 <code>FluentKit</code> 并在首次 <code>save()</code> 前生成 <code>.legacy-backup</code> 备份；<code>FluentTranslator</code> 新增语言级回退（修复 <code>ar_EG</code> / <code>ar_SA</code> 等阿拉伯语区域）并清理失败实例。</li><li>文档、链接与测试清理：修正文档版本、下载入口与共存指引，修复 SEO 残句，<code>tests/test_m15_project.py</code> 改为自包含联测，清理 11 个无引用旧手工脚本并新增清理回归测试。</li></ul>
+</section>
       <section id="v2-0-1" class="seo-section">
 <h2>2.0.1（2026-12-30，干净重打包修订版）</h2>
 <p>PyPI：<code>https://pypi.org/project/PySide6-Fluent-Kit/2.0.1/</code>；配套窗口依赖：<code>PySide6-Frameless-Kit==1.0.1</code>（导入名 <code>framelesskit</code>）；GitHub Releases：<a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> 。</p>

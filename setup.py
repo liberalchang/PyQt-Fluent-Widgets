@@ -481,7 +481,7 @@ setuptools.setup(
     include_package_data=True,
     install_requires=[
         "PySide6>=6.5.0",
-        "PySide6-Frameless-Kit==1.0.1",
+        "PySide6-Frameless-Kit==1.0.2",
         "darkdetect",
     ],
     extras_require = {

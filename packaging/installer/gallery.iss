@@ -5,10 +5,10 @@
   #define MyAppName "PySide6-Fluent-Kit Gallery"
 #endif
 #ifndef MyAppDisplayVersion
-  #define MyAppDisplayVersion "2.0.1"
+  #define MyAppDisplayVersion "2.0.2"
 #endif
 #ifndef MyAppNumericVersion
-  #define MyAppNumericVersion "2.0.1.0"
+  #define MyAppNumericVersion "2.0.2.0"
 #endif
 #ifndef MyAppPublisher
   #define MyAppPublisher "PySide6-Fluent-Kit"
@@ -26,7 +26,7 @@
   #error "MyOutputDir must be passed via /DMyOutputDir=..."
 #endif
 #ifndef MyOutputBaseFilename
-  #define MyOutputBaseFilename "PySide6-Fluent-Kit-Gallery_Setup_2.0.1_x64"
+  #define MyOutputBaseFilename "PySide6-Fluent-Kit-Gallery_Setup_2.0.2_x64"
 #endif
 #ifndef MyIconFile
   #define MyIconFile "..\assets\gallery.ico"

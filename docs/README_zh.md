@@ -28,11 +28,11 @@
 ### 方式一：PyPI 安装
 安装轻量版 (亚克力组件不可用)：
 ```shell
-pip install PySide6-Fluent-Kit==2.0.1 -i https://pypi.org/simple/
+pip install PySide6-Fluent-Kit==2.0.2 -i https://pypi.org/simple/
 ```
 安装完整版：
 ```shell
-pip install "PySide6-Fluent-Kit[full]==2.0.1" -i https://pypi.org/simple/
+pip install "PySide6-Fluent-Kit[full]==2.0.2" -i https://pypi.org/simple/
 ```
 
 ### 方式二：本地源码安装
@@ -52,7 +52,7 @@ pip install -e .
 
 > [!TIP]
 > 自干净修订版 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1` 起，导入包名分别为 `fluentkit` 与 `framelesskit`，无旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）安全共存。
-> 若此前误装了首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.0.1` + `1.0.1`；若同环境安装了上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对恢复上游文件。
+> 若此前误装了首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.0.2` + `1.0.2`；若同环境安装了上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对恢复上游文件。
 
 
 ## 运行示例▶️

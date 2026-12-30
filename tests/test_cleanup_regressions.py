@@ -75,7 +75,7 @@ def _create_wheel(
         f"Version: {version}",
         "Requires-Python: >=3.9",
         "Requires-Dist: PySide6>=6.5.0",
-        "Requires-Dist: PySide6-Frameless-Kit==1.0.1",
+        "Requires-Dist: PySide6-Frameless-Kit==1.0.2",
         "Requires-Dist: darkdetect",
     ]) + "\n"
     with zipfile.ZipFile(dest, "w") as zf:

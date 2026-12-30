@@ -129,7 +129,7 @@
       <p>汇总安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频排查问题。</p>
       <section id="faq-install" class="seo-section">
 <h2>1. 误装首版 2.0.0 / 1.0.0 或与上游包共存异常</h2>
-<p>自干净修订版 <code>PySide6-Fluent-Kit==2.0.1</code> 与 <code>PySide6-Frameless-Kit==1.0.1</code> 起，导入名分别为 <code>fluentkit</code> 与 <code>framelesskit</code>，无旧包名兼容垫片，可与上游 <code>PySide6-Fluent-Widgets</code>（导入名 <code>qfluentwidgets</code>）安全共存。若此前误装了首版 <code>2.0.0</code> / <code>1.0.0</code>，请执行 <code>pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit</code> 后重装 <code>2.0.1</code> + <code>1.0.1</code>；若同环境安装了上游 <code>PySide6-Fluent-Widgets</code>，请再执行 <code>pip install --force-reinstall PySide6-Fluent-Widgets</code> 核对恢复上游文件。</p>
+<p>自干净修订版 <code>PySide6-Fluent-Kit==2.0.1</code> 与 <code>PySide6-Frameless-Kit==1.0.1</code> 起，导入名分别为 <code>fluentkit</code> 与 <code>framelesskit</code>，无旧包名兼容垫片，可与上游 <code>PySide6-Fluent-Widgets</code>（导入名 <code>qfluentwidgets</code>）安全共存。若此前误装了首版 <code>2.0.0</code> / <code>1.0.0</code>，请执行 <code>pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit</code> 后重装 <code>2.0.2</code> + <code>1.0.2</code>；若同环境安装了上游 <code>PySide6-Fluent-Widgets</code>，请再执行 <code>pip install --force-reinstall PySide6-Fluent-Widgets</code> 核对恢复上游文件。</p>
 </section>
       <section id="faq-numpy" class="seo-section">
 <h2>2. 导入基础控件需要 numpy / vispy 吗？</h2>

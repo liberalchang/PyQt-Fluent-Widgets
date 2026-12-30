@@ -50,7 +50,7 @@ Fluent Design 是 Microsoft 推出的现代化设计语言，具有以下特点�
 
 * Python 3.9+（主力实测 3.11+）
 * PySide6 6.5.0+
-* PySide6-Frameless-Kit==1.0.1
+* PySide6-Frameless-Kit==1.0.2
 * 支持 Windows、Linux、macOS
 
 快速开始

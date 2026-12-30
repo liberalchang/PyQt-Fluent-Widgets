@@ -10,7 +10,7 @@ const BASE_URL = 'https://liberalchang.github.io/PySide6-Fluent-Kit';
 const REPO_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit';
 const PYPI_URL = 'https://pypi.org/project/PySide6-Fluent-Kit/';
 const RELEASES_URL = 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases';
-const CURRENT_VERSION = '2.0.1';
+const CURRENT_VERSION = '2.0.2';
 const LASTMOD = '2026-12-30';
 
 function loadDocsData() {
