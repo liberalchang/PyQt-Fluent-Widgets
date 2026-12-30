@@ -12,7 +12,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QSize, Qt
+from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QSize, Qt, qVersion
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QImage, QPainter, QRegion, QResizeEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QVBoxLayout, QWidget
@@ -46,6 +46,16 @@ from fluentkit.window.fluent_window import (
 )
 
 app = QApplication.instance() or QApplication(sys.argv)
+
+
+def _qt_uses_no_titlebar_background_hint() -> bool:
+    if not hasattr(Qt, "NoTitleBarBackgroundHint"):
+        return False
+    try:
+        parts = tuple(int(x) for x in qVersion().split(".")[:2])
+    except ValueError:
+        return False
+    return parts >= (6, 10)
 
 
 def _flush(ms: int = 0):
@@ -102,7 +112,7 @@ def _make_pages(win, items, prefix="pg"):
 
 class TestBug1FramelessFlags(unittest.TestCase):
     @unittest.skipUnless(sys.platform == "win32", "Windows-only frameless flag regression")
-    def test_all_fluent_windows_use_frameless_hint_without_no_titlebar_bg_hint(self):
+    def test_all_fluent_windows_keep_no_titlebar_bg_hint_without_frameless_hint(self):
         classes = (
             FluentWindow,
             FilledFluentWindow,
@@ -115,65 +125,75 @@ class TestBug1FramelessFlags(unittest.TestCase):
             FluentMainWindow,
         )
         is_win11 = sys.getwindowsversion().build >= 22000
-        has_hint_attr = hasattr(Qt, "NoTitleBarBackgroundHint")
+        use_no_titlebar_hint = is_win11 and _qt_uses_no_titlebar_background_hint()
         for cls in classes:
             with self.subTest(window=cls.__name__):
                 win = cls()
                 flags = win.windowFlags()
                 self.assertTrue(win.isWindow(), f"{cls.__name__} is not a top-level window")
                 self.assertTrue(
-                    bool(flags & Qt.FramelessWindowHint),
-                    f"{cls.__name__} missing Qt.FramelessWindowHint: {flags!r}",
+                    bool(flags & Qt.Window),
+                    f"{cls.__name__} missing Qt.Window: {flags!r}",
                 )
-                if is_win11:
-                    self.assertTrue(
-                        bool(flags & Qt.Window),
-                        f"{cls.__name__} missing Qt.Window: {flags!r}",
+                if use_no_titlebar_hint:
+                    self.assertFalse(
+                        bool(flags & Qt.FramelessWindowHint),
+                        f"{cls.__name__} must not combine NoTitleBarBackgroundHint with FramelessWindowHint: {flags!r}",
                     )
-                    if has_hint_attr:
+                    self.assertTrue(
+                        bool(flags & Qt.NoTitleBarBackgroundHint),
+                        f"{cls.__name__} missing Qt.NoTitleBarBackgroundHint: {flags!r}",
+                    )
+                else:
+                    self.assertTrue(
+                        bool(flags & Qt.FramelessWindowHint),
+                        f"{cls.__name__} missing Qt.FramelessWindowHint: {flags!r}",
+                    )
+                    if hasattr(Qt, "NoTitleBarBackgroundHint"):
                         self.assertFalse(
                             bool(flags & Qt.NoTitleBarBackgroundHint),
                             f"{cls.__name__} unexpectedly has Qt.NoTitleBarBackgroundHint: {flags!r}",
                         )
-                    self.assertFalse(
-                        bool(flags & Qt.WindowSystemMenuHint),
-                        f"{cls.__name__} unexpectedly has Qt.WindowSystemMenuHint: {flags!r}",
-                    )
                 win.deleteLater()
         _flush()
 
     @unittest.skipUnless(sys.platform == "win32", "Windows-only frameless flag regression")
     def test_stay_on_top_preserved_and_material_switch_keeps_flags(self):
         is_win11 = sys.getwindowsversion().build >= 22000
+        use_no_titlebar_hint = is_win11 and _qt_uses_no_titlebar_background_hint()
+
+        def _assert_flags(flags):
+            self.assertTrue(bool(flags & Qt.Window))
+            if use_no_titlebar_hint:
+                self.assertFalse(bool(flags & Qt.FramelessWindowHint))
+                self.assertTrue(bool(flags & Qt.NoTitleBarBackgroundHint))
+            else:
+                self.assertTrue(bool(flags & Qt.FramelessWindowHint))
+
         win = FilledFluentWindow()
         win.setWindowFlags(win.windowFlags() | Qt.WindowStaysOnTopHint)
         win.updateFrameless()
         flags = win.windowFlags()
-        self.assertTrue(bool(flags & Qt.FramelessWindowHint))
+        _assert_flags(flags)
         self.assertTrue(bool(flags & Qt.WindowStaysOnTopHint))
-        if is_win11 and hasattr(Qt, "NoTitleBarBackgroundHint"):
-            self.assertFalse(bool(flags & Qt.NoTitleBarBackgroundHint))
 
         for mode in (MaterialMode.MICA, MaterialMode.SOLID):
             win.setMaterialMode(mode)
             _flush()
-            self.assertTrue(bool(win.windowFlags() & Qt.FramelessWindowHint))
-            if is_win11 and hasattr(Qt, "NoTitleBarBackgroundHint"):
-                self.assertFalse(bool(win.windowFlags() & Qt.NoTitleBarBackgroundHint))
+            _assert_flags(win.windowFlags())
+            self.assertTrue(bool(win.windowFlags() & Qt.WindowStaysOnTopHint))
 
         if is_win11:
             owned = FluentWindow(parent=win)
             self.assertTrue(owned.isWindow())
             self.assertIs(owned.parent(), win)
-            self.assertTrue(bool(owned.windowFlags() & Qt.Window))
-            self.assertTrue(bool(owned.windowFlags() & Qt.FramelessWindowHint))
-            self.assertFalse(bool(owned.windowFlags() & Qt.WindowSystemMenuHint))
+            _assert_flags(owned.windowFlags())
             owned.setWindowFlags(owned.windowFlags() | Qt.WindowStaysOnTopHint)
             owned.updateFrameless()
             self.assertTrue(owned.isWindow())
             self.assertIs(owned.parent(), win)
             self.assertTrue(bool(owned.windowFlags() & Qt.WindowStaysOnTopHint))
-            self.assertFalse(bool(owned.windowFlags() & Qt.WindowSystemMenuHint))
+            _assert_flags(owned.windowFlags())
             owned.deleteLater()
 
         win.deleteLater()
@@ -184,7 +204,7 @@ class TestBug1FramelessFlags(unittest.TestCase):
         script = r"""
 import ctypes
 import sys
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, qVersion
 from PySide6.QtWidgets import QApplication
 
 app = QApplication([])
@@ -212,6 +232,9 @@ WS_CHILD = 0x40000000
 WS_SYSMENU = 0x00080000
 WS_EX_TOPMOST = 0x00000008
 is_win11 = sys.getwindowsversion().build >= 22000
+use_no_titlebar_hint = is_win11 and hasattr(Qt, "NoTitleBarBackgroundHint") and tuple(
+    int(x) for x in qVersion().split(".")[:2]
+) >= (6, 10)
 
 classes = (
     FluentWindow,
@@ -238,6 +261,24 @@ for cls in classes:
     assert (style & WS_CHILD) == 0, (cls.__name__, hex(style))
     if is_win11:
         assert (style & WS_SYSMENU) == 0, (cls.__name__, hex(style))
+    flags = w.windowFlags()
+    assert bool(flags & Qt.Window), cls.__name__
+    if use_no_titlebar_hint:
+        assert not bool(flags & Qt.FramelessWindowHint), cls.__name__
+        assert bool(flags & Qt.NoTitleBarBackgroundHint), cls.__name__
+    else:
+        assert bool(flags & Qt.FramelessWindowHint), cls.__name__
+
+    # Repeated hide/show must keep the effective HWND free of WS_SYSMENU.
+    w.hide()
+    app.processEvents()
+    w.show()
+    app.processEvents()
+    hwnd2 = int(w.winId())
+    style2 = user32.GetWindowLongW(ctypes.c_void_p(hwnd2), GWL_STYLE) & 0xFFFFFFFF
+    assert style2 != 0, (cls.__name__, hex(style2))
+    if is_win11:
+        assert (style2 & WS_SYSMENU) == 0, (cls.__name__, hex(style2))
     w.close()
     w.deleteLater()
     app.processEvents()
@@ -258,8 +299,11 @@ if is_win11:
         assert child.isWindow(), cls.__name__
         assert child.parent() is owner, cls.__name__
         assert bool(child.windowFlags() & Qt.Window), cls.__name__
-        assert bool(child.windowFlags() & Qt.FramelessWindowHint), cls.__name__
-        assert not bool(child.windowFlags() & Qt.WindowSystemMenuHint), cls.__name__
+        if use_no_titlebar_hint:
+            assert not bool(child.windowFlags() & Qt.FramelessWindowHint), cls.__name__
+            assert bool(child.windowFlags() & Qt.NoTitleBarBackgroundHint), cls.__name__
+        else:
+            assert bool(child.windowFlags() & Qt.FramelessWindowHint), cls.__name__
 
         child_hwnd = int(child.winId())
         assert child_hwnd != 0 and child_hwnd != owner_hwnd
@@ -315,6 +359,115 @@ print("REAL_WIN_HWND_OK", "win11=" + str(is_win11))
         self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
         self.assertIn("REAL_WIN_HWND_OK", proc.stdout, proc.stdout + proc.stderr)
 
+    @unittest.skipUnless(
+        sys.platform == "win32" and sys.getwindowsversion().build >= 22000,
+        "Windows 11-only Hybrid HWND style regression",
+    )
+    def test_real_windows_qpa_hybrid_final_hwnd_and_hwnd_rebuild(self):
+        script = r"""
+import ctypes
+from PySide6.QtCore import Qt, qVersion
+from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
+
+app = QApplication([])
+assert app.platformName().lower() == "windows", app.platformName()
+
+from fluentkit import FluentIcon
+from fluentkit.hybrid import FluentHybridWindow
+
+user32 = ctypes.windll.user32
+GWL_STYLE = -16
+WS_CHILD = 0x40000000
+WS_SYSMENU = 0x00080000
+WS_CAPTION = 0x00C00000
+WS_MINIMIZEBOX = 0x00020000
+WS_MAXIMIZEBOX = 0x00010000
+ANIMATION_BITS = WS_CAPTION | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
+use_no_titlebar_hint = hasattr(Qt, "NoTitleBarBackgroundHint") and tuple(
+    int(x) for x in qVersion().split(".")[:2]
+) >= (6, 10)
+
+
+def effective_hwnd(win):
+    hwnd = int(win.winId())
+    assert hwnd != 0, hwnd
+    assert bool(user32.IsWindow(ctypes.c_void_p(hwnd))), ("invalid hwnd", hwnd)
+    style = user32.GetWindowLongW(ctypes.c_void_p(hwnd), GWL_STYLE) & 0xFFFFFFFF
+    assert style != 0, hex(style)
+    assert (style & WS_CHILD) == 0, hex(style)
+    assert (style & WS_SYSMENU) == 0, hex(style)
+    assert (style & ANIMATION_BITS) == ANIMATION_BITS, hex(style)
+    return hwnd, style
+
+
+hw = FluentHybridWindow()
+hw.setAttribute(Qt.WA_DontShowOnScreen, True)
+page = QWidget()
+QVBoxLayout(page).addWidget(QWidget(page))
+hw.addSubInterface(page, FluentIcon.HOME, "Home")
+hw.resize(900, 580)
+hw.show()
+app.processEvents()
+h1, s1 = effective_hwnd(hw)
+flags = hw.windowFlags()
+assert bool(flags & Qt.Window), flags
+if use_no_titlebar_hint:
+    assert not bool(flags & Qt.FramelessWindowHint), flags
+    assert bool(flags & Qt.NoTitleBarBackgroundHint), flags
+else:
+    assert bool(flags & Qt.FramelessWindowHint), flags
+
+# Force an HWND rebuild after construction (QQuickWidget path equivalent) and verify
+# the new effective HWND is re-styled.
+hw.destroy()
+app.processEvents()
+hw.show()
+app.processEvents()
+h2, s2 = effective_hwnd(hw)
+assert h2 != h1, ("expected rebuilt hwnd", h1, h2)
+
+# Simulate a post-hide style reset restoring WS_SYSMENU; Show must clear it again.
+hw.hide()
+app.processEvents()
+cur = user32.GetWindowLongW(ctypes.c_void_p(h2), GWL_STYLE) & 0xFFFFFFFF
+user32.SetWindowLongW(ctypes.c_void_p(h2), GWL_STYLE, cur | WS_SYSMENU)
+assert (user32.GetWindowLongW(ctypes.c_void_p(h2), GWL_STYLE) & WS_SYSMENU) != 0
+hw.show()
+app.processEvents()
+h3, s3 = effective_hwnd(hw)
+
+# Repeated updateFrameless/show cycles stay idempotent and retain flags/animation.
+for _ in range(2):
+    hw.updateFrameless()
+    hw.show()
+    app.processEvents()
+    effective_hwnd(hw)
+assert hw.isWindow()
+assert bool(hw.windowFlags() & Qt.Window)
+if use_no_titlebar_hint:
+    assert bool(hw.windowFlags() & Qt.NoTitleBarBackgroundHint)
+    assert not bool(hw.windowFlags() & Qt.FramelessWindowHint)
+
+hw.close()
+app.processEvents()
+print("REAL_WIN_HYBRID_HWND_OK")
+"""
+        env = os.environ.copy()
+        env["QT_QPA_PLATFORM"] = "windows"
+        existing_py_path = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            f"{REPO_ROOT}{os.pathsep}{existing_py_path}" if existing_py_path else str(REPO_ROOT)
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", script],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+        self.assertIn("REAL_WIN_HYBRID_HWND_OK", proc.stdout, proc.stdout + proc.stderr)
+
 
 class TestBug2FilledSidebarOverlay(unittest.TestCase):
     def tearDown(self):
@@ -335,7 +488,7 @@ class TestBug2FilledSidebarOverlay(unittest.TestCase):
                 win.deleteLater()
         _flush()
 
-    def test_filled_menu_overlay_opaque_rounded_and_matches_standard(self):
+    def test_filled_menu_overlay_fallback_opaque_rounded_and_matches_standard(self):
         for theme in (Theme.LIGHT, Theme.DARK):
             for material in (MaterialMode.SOLID, MaterialMode.MICA):
                 with self.subTest(theme=theme.value, material=material.value):
@@ -345,6 +498,9 @@ class TestBug2FilledSidebarOverlay(unittest.TestCase):
                     try:
                         for w in (std, filled):
                             w.setMaterialMode(material)
+                            if material == MaterialMode.MICA:
+                                # Exercise the opaque fallback on every QPA platform.
+                                w.setProperty("fluentEffectsAllowed", False)
                             _make_pages(w, ["概览", "设置"])
                             w.resize(840, 530)
                             w.show()
@@ -510,6 +666,7 @@ class TestF1AutoExpandWidth(unittest.TestCase):
         self.assertGreaterEqual(header_w, child_w)
 
         # Adding a longer item while expanded immediately updates panel width
+        _flush()  # Let Windows QPA settle initial native geometry before resizing while hidden
         win.resize(1300, 700)
         win.navigationInterface.expand(useAni=False)
         _flush()
@@ -536,6 +693,7 @@ class TestF1AutoExpandWidth(unittest.TestCase):
         self.assertNotEqual(w1_auto, w2_auto)
 
         # Expand both and verify per-instance widths do not pollute each other
+        _flush()  # Let Windows QPA settle initial native geometry before resizing while hidden
         w1.resize(1300, 700)
         w2.resize(1300, 700)
         w1.navigationInterface.expand(useAni=False)

@@ -5,6 +5,7 @@ from ...window.platform.frameless import (
     FramelessWindowBase,
     TitleBarButtonState,
     is_offscreen_platform,
+    qt_version,
 )
 
 if sys.platform != "win32" or sys.getwindowsversion().build < 22000:
@@ -13,9 +14,14 @@ else:
     from ctypes.wintypes import MSG
 
     import win32con
+    import win32gui
     from PySide6.QtCore import QEvent, QPoint, Qt
     from PySide6.QtGui import QCloseEvent, QCursor, QMouseEvent
     from PySide6.QtWidgets import QApplication
+
+    _USE_NO_TITLEBAR_BACKGROUND_HINT = (
+        hasattr(Qt, "NoTitleBarBackgroundHint") and qt_version() >= (6, 10, 0)
+    )
 
     class FramelessWindow(FramelessWindowBase):
         """Effect-free Windows 11 frameless window preserving snap-layout hit-test,
@@ -27,7 +33,77 @@ else:
 
         def __init__(self, parent=None):
             self.__closedByKey = False
+            self._nativeFramelessDepth = 0
+            self._nativeAnimatedHwnd = 0
+            self._nativeShadowHwnd = 0
             super().__init__(parent)
+
+        def _clearSystemMenuStyle(self, hwnd):
+            """Remove WS_SYSMENU from the effective HWND so DWM draws no caption buttons.
+
+            Only flips the single style bit and asks DWM to refresh the frame; all other
+            styles (animation, thick frame, clip bits) are preserved. Idempotent.
+            """
+            if not hwnd:
+                return False
+            try:
+                style = win32gui.GetWindowLong(hwnd, win32con.GWL_STYLE)
+                new_style = style & ~win32con.WS_SYSMENU
+                if new_style == style:
+                    return False
+                win32gui.SetWindowLong(hwnd, win32con.GWL_STYLE, new_style)
+                win32gui.SetWindowPos(
+                    hwnd,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    win32con.SWP_NOMOVE
+                    | win32con.SWP_NOSIZE
+                    | win32con.SWP_NOZORDER
+                    | win32con.SWP_NOACTIVATE
+                    | win32con.SWP_FRAMECHANGED,
+                )
+            except (win32gui.error, RuntimeError, OSError):
+                return False
+            return True
+
+        def _applyNativeFramelessStyle(self, hwnd=None):
+            """Apply window animation, DWM shadow, and WS_SYSMENU removal to the live HWND.
+
+            Never calls winId(); when hwnd is omitted it reads the already-created internal
+            handle so WinIdChange/Show handling cannot recurse or force handle creation.
+            Animation and shadow are applied once per HWND generation.
+            """
+            if self._nativeFramelessDepth > 0 or is_offscreen_platform():
+                return
+            window_effect = getattr(self, "windowEffect", None)
+            if window_effect is None:
+                return
+            if hwnd is None:
+                try:
+                    if not self.testAttribute(Qt.WA_WState_Created):
+                        return
+                    hwnd = int(self.internalWinId())
+                except RuntimeError:
+                    return
+            hwnd = int(hwnd or 0)
+            if hwnd <= 0:
+                return
+            self._nativeFramelessDepth += 1
+            try:
+                if hwnd != self._nativeAnimatedHwnd:
+                    window_effect.addWindowAnimation(hwnd)
+                    self._nativeAnimatedHwnd = hwnd
+                if hwnd != self._nativeShadowHwnd:
+                    window_effect.addShadowEffect(hwnd)
+                    self._nativeShadowHwnd = hwnd
+                self._clearSystemMenuStyle(hwnd)
+            except (win32gui.error, RuntimeError, OSError):
+                pass
+            finally:
+                self._nativeFramelessDepth -= 1
 
         def updateFrameless(self):
             """Configure frameless flags, DWM shadow, and window animation without backdrop writes."""
@@ -36,30 +112,52 @@ else:
                 if self.windowFlags() & Qt.WindowStaysOnTopHint
                 else Qt.WindowType(0)
             )
-            # Strip caption/system-menu hints (especially WindowSystemMenuHint -> WS_SYSMENU)
-            # so addWindowAnimation's WS_CAPTION/MIN/MAX styles do not cause DWM to draw
-            # native caption buttons over sheet-of-glass backdrops (Mica/Mica Alt/Acrylic).
+            # Strip caption/system-menu Qt hints where possible. Qt 6.10+ may re-populate
+            # some hints for Window|NoTitleBarBackgroundHint, so WS_SYSMENU is also cleared
+            # on the effective HWND; this keeps addWindowAnimation's WS_CAPTION/MIN/MAX
+            # styles from making DWM draw native caption buttons over sheet-of-glass.
             clear_mask = (
                 Qt.WindowSystemMenuHint
                 | Qt.WindowTitleHint
                 | Qt.WindowMinMaxButtonsHint
                 | Qt.WindowCloseButtonHint
             )
-            if hasattr(Qt, "NoTitleBarBackgroundHint"):
-                clear_mask |= Qt.NoTitleBarBackgroundHint
-            self.setWindowFlags(
-                (self.windowFlags() & ~clear_mask)
-                | Qt.Window
-                | Qt.FramelessWindowHint
-                | stay_on_top
-            )
+            if _USE_NO_TITLEBAR_BACKGROUND_HINT:
+                # Qt 6.10+ Windows: use the baseline flag set
+                # (Qt.Window | Qt.NoTitleBarBackgroundHint | stay_on_top). Never add
+                # FramelessWindowHint here: combining it with NoTitleBarBackgroundHint
+                # selects an opaque surface path and disables Mica/Acrylic compositing.
+                # Caption-button ghosting is prevented at the Win32 style layer instead.
+                clear_mask |= Qt.FramelessWindowHint
+                fixed_flags = Qt.Window | Qt.NoTitleBarBackgroundHint | stay_on_top
+            else:
+                if hasattr(Qt, "NoTitleBarBackgroundHint"):
+                    clear_mask |= Qt.NoTitleBarBackgroundHint
+                fixed_flags = Qt.Window | Qt.FramelessWindowHint | stay_on_top
 
-            # Ensure Qt creates the underlying QWindow before _initFrameless()
-            # connects self.windowHandle().screenChanged (including offscreen tests).
-            hwnd = self.winId()
+            self._nativeFramelessDepth += 1
+            try:
+                self.setWindowFlags((self.windowFlags() & ~clear_mask) | fixed_flags)
+
+                # Ensure Qt creates the underlying QWindow before _initFrameless()
+                # connects self.windowHandle().screenChanged (including offscreen tests).
+                hwnd = self.winId()
+            finally:
+                self._nativeFramelessDepth -= 1
+
             if not is_offscreen_platform():
-                self.windowEffect.addWindowAnimation(hwnd)
-                self.windowEffect.addShadowEffect(hwnd)
+                self._applyNativeFramelessStyle(int(hwnd))
+
+        def event(self, e):
+            result = super().event(e)
+            etype = e.type()
+            if (
+                etype in (QEvent.Type.WinIdChange, QEvent.Type.Show)
+                and self._nativeFramelessDepth <= 0
+                and not is_offscreen_platform()
+            ):
+                self._applyNativeFramelessStyle()
+            return result
 
         def nativeEvent(self, eventType, message):
             """Handle Windows messages for snap layout, Alt+F4, and context menus."""

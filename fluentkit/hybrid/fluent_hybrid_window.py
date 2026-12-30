@@ -491,9 +491,21 @@ class FluentHybridWindow(FluentWindowBase):
                 pass
 
     def _onWindowEffectChanged(self):
+        """Refresh unified material policy without promoting legacy config to a per-window request.
+
+        ``setWindowEffect`` remains the explicit per-window override API; legacy
+        ``qconfig.windowEffect`` is only one input of MaterialPolicy and must not
+        shadow global designTokens or override requests.
+        """
         try:
-            effect = qconfig.get(qconfig.windowEffect)
-            self.setWindowEffect(effect)
+            ctrl = self._hybridMaterialController()
+            if ctrl is not None:
+                ctrl.refresh()
+                self._syncBridgeMaterial(getattr(ctrl, "result", None))
+            else:
+                self._syncBridgeMaterial()
+            self._updateStyleMap()
+            QTimer.singleShot(0, self._refreshQmlSurfaces)
         except Exception:
             pass
 

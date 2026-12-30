@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtWidgets import QApplication
 from fluentkit import (
@@ -118,7 +119,12 @@ class TestDrawerHybridAndDarkFixes(unittest.TestCase):
         _flush()
         self.assertIsInstance(dw, DrawerWindow)
         self.assertGreater(dw.layout.count(), 0)
-        self.assertIn("#202020", dw.styleSheet().lower())
+        qss = dw.styleSheet().lower()
+        self.assertIn("color: #ffffff", qss)
+        if dw.testAttribute(Qt.WA_TranslucentBackground):
+            self.assertIn("background-color: transparent", qss)
+        else:
+            self.assertIn("#202020", qss)
 
         dw._open_left_btn.click()
         _flush()

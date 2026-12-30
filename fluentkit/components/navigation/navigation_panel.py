@@ -2012,10 +2012,13 @@ class NavigationPanel(QFrame):
         if has_user_custom_qss(self):
             return super().paintEvent(e)
 
-        # Solid / high-contrast / fallback overlay panel with crisp border and opaque fill
+        # Solid / high-contrast / fallback overlay panel with crisp border and opaque fill;
+        # under an active native Mica/Acrylic backdrop keep the popup alpha so the material
+        # shows through while still erasing page content/text underneath.
         spec = surface_spec(self, SurfaceRole.POPUP, SurfaceState.NORMAL)
         bg = QColor(spec.background)
-        if bg.alpha() < 255:
+        native_translucent = bool(spec.effectsAllowed and bg.alpha() < 255)
+        if not native_translucent:
             bg.setAlpha(255)
         painter = QPainter(self)
         painter.setRenderHints(QPainter.Antialiasing)
@@ -2028,9 +2031,21 @@ class NavigationPanel(QFrame):
         )
         path.addRect(QRectF(0.0, inset, 8.0, self.height() - bw))
         simplified = path.simplified()
-        painter.setPen(QPen(spec.border, bw))
-        painter.setBrush(bg)
-        painter.drawPath(simplified)
+        if native_translucent:
+            # Source (not SourceOver) replaces the backing-store pixels painted by content
+            # behind the raised overlay, preserving the popup alpha for DWM.
+            painter.setCompositionMode(QPainter.CompositionMode_Source)
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(bg)
+            painter.drawPath(simplified)
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
+            painter.setPen(QPen(spec.border, bw))
+            painter.setBrush(Qt.NoBrush)
+            painter.drawPath(simplified)
+        else:
+            painter.setPen(QPen(spec.border, bw))
+            painter.setBrush(bg)
+            painter.drawPath(simplified)
 
 
 
