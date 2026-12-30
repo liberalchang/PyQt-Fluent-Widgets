@@ -2,6 +2,7 @@
 """Regression tests for window frameless flags, filled sidebar MENU overlay,
 navigation auto expand width (F1), and navigation auto resize (F2)."""
 import os
+import subprocess
 import sys
 import unittest
 
@@ -11,10 +12,10 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from PySide6.QtCore import QCoreApplication, QEvent, QPoint, Qt
-from PySide6.QtGui import QColor, QFontMetrics, QImage, QPainter
+from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QSize, Qt
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QImage, QPainter, QRegion, QResizeEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QLabel
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from fluentkit.common.config import Theme
 from fluentkit.common.design_tokens import MaterialMode
@@ -27,6 +28,8 @@ from fluentkit.components.navigation import (
     NavigationPanel,
     NavigationWidget,
 )
+from fluentkit.components.widgets.card_widget import CardWidget
+from fluentkit.components.widgets.label import CaptionLabel
 from fluentkit.components.widgets.views_navigation import FilledMSNavigationBar
 from fluentkit.components.widgets.views_windows import (
     FilledFluentWindow,
@@ -62,13 +65,29 @@ def _wait_ani(panel: NavigationPanel, timeout_ms: int = 800):
 
 def _render_widget(widget, bg=QColor(0, 0, 0, 0)) -> QImage:
     dpr = widget.devicePixelRatioF() or 1.0
-    img = QImage(int(round(widget.width() * dpr)), int(round(widget.height() * dpr)), QImage.Format_ARGB32)
+    img = QImage(
+        max(1, int(round(widget.width() * dpr))),
+        max(1, int(round(widget.height() * dpr))),
+        QImage.Format_ARGB32,
+    )
     img.setDevicePixelRatio(dpr)
     img.fill(bg)
     painter = QPainter(img)
-    widget.render(painter, QPoint())
+    widget.render(painter, QPoint(), QRegion(), QWidget.RenderFlag.DrawChildren)
     painter.end()
     return img
+
+
+def _logical_to_physical(img: QImage, x: float, y: float):
+    dpr = img.devicePixelRatio() or 1.0
+    px = max(0, min(img.width() - 1, int(round(x * dpr))))
+    py = max(0, min(img.height() - 1, int(round(y * dpr))))
+    return px, py
+
+
+def _sample_logical(img: QImage, x: float, y: float) -> QColor:
+    px, py = _logical_to_physical(img, x, y)
+    return img.pixelColor(px, py)
 
 
 def _make_pages(win, items, prefix="pg"):
@@ -95,54 +114,206 @@ class TestBug1FramelessFlags(unittest.TestCase):
             GuideWindow,
             FluentMainWindow,
         )
+        is_win11 = sys.getwindowsversion().build >= 22000
         has_hint_attr = hasattr(Qt, "NoTitleBarBackgroundHint")
         for cls in classes:
             with self.subTest(window=cls.__name__):
                 win = cls()
                 flags = win.windowFlags()
+                self.assertTrue(win.isWindow(), f"{cls.__name__} is not a top-level window")
                 self.assertTrue(
                     bool(flags & Qt.FramelessWindowHint),
                     f"{cls.__name__} missing Qt.FramelessWindowHint: {flags!r}",
                 )
-                if has_hint_attr:
-                    self.assertFalse(
-                        bool(flags & Qt.NoTitleBarBackgroundHint),
-                        f"{cls.__name__} unexpectedly has Qt.NoTitleBarBackgroundHint: {flags!r}",
+                if is_win11:
+                    self.assertTrue(
+                        bool(flags & Qt.Window),
+                        f"{cls.__name__} missing Qt.Window: {flags!r}",
                     )
-                self.assertFalse(
-                    bool(flags & Qt.WindowSystemMenuHint),
-                    f"{cls.__name__} unexpectedly has Qt.WindowSystemMenuHint: {flags!r}",
-                )
-                import ctypes
-                gwl_style = ctypes.windll.user32.GetWindowLongW(int(win.winId()), -16) & 0xFFFFFFFF
-                self.assertEqual(
-                    gwl_style & 0x00080000,  # WS_SYSMENU
-                    0,
-                    f"{cls.__name__} HWND unexpectedly has WS_SYSMENU (GWL_STYLE=0x{gwl_style:08x})",
-                )
+                    if has_hint_attr:
+                        self.assertFalse(
+                            bool(flags & Qt.NoTitleBarBackgroundHint),
+                            f"{cls.__name__} unexpectedly has Qt.NoTitleBarBackgroundHint: {flags!r}",
+                        )
+                    self.assertFalse(
+                        bool(flags & Qt.WindowSystemMenuHint),
+                        f"{cls.__name__} unexpectedly has Qt.WindowSystemMenuHint: {flags!r}",
+                    )
                 win.deleteLater()
         _flush()
 
     @unittest.skipUnless(sys.platform == "win32", "Windows-only frameless flag regression")
     def test_stay_on_top_preserved_and_material_switch_keeps_flags(self):
+        is_win11 = sys.getwindowsversion().build >= 22000
         win = FilledFluentWindow()
         win.setWindowFlags(win.windowFlags() | Qt.WindowStaysOnTopHint)
         win.updateFrameless()
         flags = win.windowFlags()
         self.assertTrue(bool(flags & Qt.FramelessWindowHint))
         self.assertTrue(bool(flags & Qt.WindowStaysOnTopHint))
-        if hasattr(Qt, "NoTitleBarBackgroundHint"):
+        if is_win11 and hasattr(Qt, "NoTitleBarBackgroundHint"):
             self.assertFalse(bool(flags & Qt.NoTitleBarBackgroundHint))
 
         for mode in (MaterialMode.MICA, MaterialMode.SOLID):
             win.setMaterialMode(mode)
             _flush()
             self.assertTrue(bool(win.windowFlags() & Qt.FramelessWindowHint))
-            if hasattr(Qt, "NoTitleBarBackgroundHint"):
+            if is_win11 and hasattr(Qt, "NoTitleBarBackgroundHint"):
                 self.assertFalse(bool(win.windowFlags() & Qt.NoTitleBarBackgroundHint))
+
+        if is_win11:
+            owned = FluentWindow(parent=win)
+            self.assertTrue(owned.isWindow())
+            self.assertIs(owned.parent(), win)
+            self.assertTrue(bool(owned.windowFlags() & Qt.Window))
+            self.assertTrue(bool(owned.windowFlags() & Qt.FramelessWindowHint))
+            self.assertFalse(bool(owned.windowFlags() & Qt.WindowSystemMenuHint))
+            owned.setWindowFlags(owned.windowFlags() | Qt.WindowStaysOnTopHint)
+            owned.updateFrameless()
+            self.assertTrue(owned.isWindow())
+            self.assertIs(owned.parent(), win)
+            self.assertTrue(bool(owned.windowFlags() & Qt.WindowStaysOnTopHint))
+            self.assertFalse(bool(owned.windowFlags() & Qt.WindowSystemMenuHint))
+            owned.deleteLater()
 
         win.deleteLater()
         _flush()
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows-only real HWND regression")
+    def test_real_windows_qpa_hwnd_styles_and_owned_parent(self):
+        script = r"""
+import ctypes
+import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication
+
+app = QApplication([])
+assert app.platformName().lower() == "windows", app.platformName()
+
+from fluentkit.components.widgets.views_windows import (
+    FilledFluentWindow,
+    FilledMSFluentWindow,
+    FilledSplitFluentWindow,
+    FluentMainWindow,
+    GuideWindow,
+)
+from fluentkit.window.fluent_window import (
+    FluentWindow,
+    MSFluentWindow,
+    SplitFluentWindow,
+    TopNavigationFluentWindow,
+)
+
+user32 = ctypes.windll.user32
+GWL_STYLE = -16
+GWL_EXSTYLE = -20
+GW_OWNER = 4
+WS_CHILD = 0x40000000
+WS_SYSMENU = 0x00080000
+WS_EX_TOPMOST = 0x00000008
+is_win11 = sys.getwindowsversion().build >= 22000
+
+classes = (
+    FluentWindow,
+    FilledFluentWindow,
+    FilledMSFluentWindow,
+    FilledSplitFluentWindow,
+    SplitFluentWindow,
+    MSFluentWindow,
+    TopNavigationFluentWindow,
+    GuideWindow,
+    FluentMainWindow,
+)
+
+for cls in classes:
+    w = cls()
+    w.setAttribute(Qt.WA_DontShowOnScreen, True)
+    w.show()
+    app.processEvents()
+    hwnd = int(w.winId())
+    assert hwnd != 0, (cls.__name__, hwnd)
+    assert bool(user32.IsWindow(ctypes.c_void_p(hwnd))), (cls.__name__, hwnd)
+    style = user32.GetWindowLongW(ctypes.c_void_p(hwnd), GWL_STYLE) & 0xFFFFFFFF
+    assert style != 0, (cls.__name__, hex(style))
+    assert (style & WS_CHILD) == 0, (cls.__name__, hex(style))
+    if is_win11:
+        assert (style & WS_SYSMENU) == 0, (cls.__name__, hex(style))
+    w.close()
+    w.deleteLater()
+    app.processEvents()
+
+if is_win11:
+    owner = FluentWindow()
+    owner.setAttribute(Qt.WA_DontShowOnScreen, True)
+    owner.show()
+    app.processEvents()
+    owner_hwnd = int(owner.winId())
+    assert owner_hwnd != 0 and bool(user32.IsWindow(ctypes.c_void_p(owner_hwnd)))
+
+    for cls in (FluentWindow, FilledFluentWindow):
+        child = cls(parent=owner)
+        child.setAttribute(Qt.WA_DontShowOnScreen, True)
+        child.show()
+        app.processEvents()
+        assert child.isWindow(), cls.__name__
+        assert child.parent() is owner, cls.__name__
+        assert bool(child.windowFlags() & Qt.Window), cls.__name__
+        assert bool(child.windowFlags() & Qt.FramelessWindowHint), cls.__name__
+        assert not bool(child.windowFlags() & Qt.WindowSystemMenuHint), cls.__name__
+
+        child_hwnd = int(child.winId())
+        assert child_hwnd != 0 and child_hwnd != owner_hwnd
+        assert bool(user32.IsWindow(ctypes.c_void_p(child_hwnd)))
+        style = user32.GetWindowLongW(ctypes.c_void_p(child_hwnd), GWL_STYLE) & 0xFFFFFFFF
+        assert style != 0, (cls.__name__, hex(style))
+        assert (style & WS_CHILD) == 0, (cls.__name__, hex(style))
+        assert (style & WS_SYSMENU) == 0, (cls.__name__, hex(style))
+        gw_owner = int(user32.GetWindow(ctypes.c_void_p(child_hwnd), GW_OWNER))
+        assert gw_owner == owner_hwnd, (cls.__name__, gw_owner, owner_hwnd)
+
+        # Preserve owner, Qt.Window, stay-on-top, and no WS_SYSMENU across updateFrameless
+        child.setWindowFlags(child.windowFlags() | Qt.WindowStaysOnTopHint)
+        child.updateFrameless()
+        child.show()
+        app.processEvents()
+        child_hwnd2 = int(child.winId())
+        assert child.isWindow() and child.parent() is owner
+        assert bool(child.windowFlags() & Qt.WindowStaysOnTopHint)
+        assert bool(user32.IsWindow(ctypes.c_void_p(child_hwnd2)))
+        style2 = user32.GetWindowLongW(ctypes.c_void_p(child_hwnd2), GWL_STYLE) & 0xFFFFFFFF
+        ex_style2 = user32.GetWindowLongW(ctypes.c_void_p(child_hwnd2), GWL_EXSTYLE) & 0xFFFFFFFF
+        assert style2 != 0
+        assert (style2 & WS_CHILD) == 0, (cls.__name__, hex(style2))
+        assert (style2 & WS_SYSMENU) == 0, (cls.__name__, hex(style2))
+        assert (ex_style2 & WS_EX_TOPMOST) != 0, (cls.__name__, hex(ex_style2))
+        gw_owner2 = int(user32.GetWindow(ctypes.c_void_p(child_hwnd2), GW_OWNER))
+        assert gw_owner2 == owner_hwnd, (cls.__name__, gw_owner2, owner_hwnd)
+
+        child.close()
+        child.deleteLater()
+        app.processEvents()
+
+    owner.close()
+    owner.deleteLater()
+    app.processEvents()
+
+print("REAL_WIN_HWND_OK", "win11=" + str(is_win11))
+"""
+        env = os.environ.copy()
+        env["QT_QPA_PLATFORM"] = "windows"
+        existing_py_path = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            f"{REPO_ROOT}{os.pathsep}{existing_py_path}" if existing_py_path else str(REPO_ROOT)
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", script],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+        self.assertIn("REAL_WIN_HWND_OK", proc.stdout, proc.stdout + proc.stderr)
 
 
 class TestBug2FilledSidebarOverlay(unittest.TestCase):
@@ -193,18 +364,26 @@ class TestBug2FilledSidebarOverlay(unittest.TestCase):
                         std_img = _render_widget(std_panel, QColor(0, 0, 0, 0))
                         filled_img = _render_widget(filled_panel, QColor(0, 0, 0, 0))
 
-                        # Interior and x=48 seam area must be strictly opaque and uniform
-                        c_seam = filled_img.pixelColor(48, 200)
-                        c_inner = filled_img.pixelColor(180, 200)
-                        c_std = std_img.pixelColor(180, 200)
+                        # Interior and x=48 seam area must be strictly opaque and uniform (DPR-aware)
+                        c_seam = _sample_logical(filled_img, 48, 200)
+                        c_inner = _sample_logical(filled_img, 180, 200)
+                        c_std = _sample_logical(std_img, 180, 200)
+                        c_top_border = _sample_logical(filled_img, 180, 0)
+                        c_right_edge = _sample_logical(filled_img, filled_panel.width() - 1, 20)
                         self.assertEqual(c_seam.alpha(), 255)
                         self.assertEqual(c_inner.alpha(), 255)
                         self.assertEqual(c_seam, c_inner)
                         self.assertEqual(c_inner, c_std)
+                        self.assertGreater(c_top_border.alpha(), 0)
+                        self.assertGreater(c_right_edge.alpha(), 0)
 
-                        # Top-right outer corner must be rounded (not filled with opaque panel bg)
-                        corner_px = filled_img.pixelColor(filled_panel.width() - 1, 0)
-                        self.assertNotEqual(corner_px, c_inner)
+                        # Top-right outer corner must be a genuine transparent rounded cutout, not border
+                        corner_phys = filled_img.pixelColor(filled_img.width() - 1, 0)
+                        corner_cutout = _sample_logical(filled_img, filled_panel.width() - 1, 1)
+                        self.assertEqual(corner_phys.alpha(), 0)
+                        self.assertEqual(corner_cutout.alpha(), 0)
+                        self.assertNotEqual(corner_phys, c_top_border)
+                        self.assertNotEqual(corner_phys, c_inner)
                     finally:
                         std.deleteLater()
                         filled.deleteLater()
@@ -560,6 +739,465 @@ class TestF2AutoResizeNavigation(unittest.TestCase):
         self.assertEqual(win.navigationInterface.panel.displayMode, NavigationDisplayMode.EXPAND)
         win.deleteLater()
         _flush()
+
+    def test_standalone_navigation_panel_in_card_widget_layout_and_menu_restore(self):
+        """Regression #2: NavigationPanel in CardWidget+QHBoxLayout+sibling must not fix parent size."""
+        win = QWidget()
+        win.resize(1300, 600)
+        outer = QHBoxLayout(win)
+        box = CardWidget(win)
+        box.setMinimumHeight(240)
+        bl = QHBoxLayout(box)
+        bl.setContentsMargins(8, 8, 8, 8)
+        panel = NavigationPanel(box)
+        panel.setExpandWidth(200)
+        panel.setMenuButtonVisible(True)
+        status = CaptionLabel("当前面板项：面板项 A", box)
+        panel.addItem("np_home", FIF.HOME, "面板项 A")
+        panel.addItem("np_data", FIF.VIEW, "面板项 B")
+        panel.setCurrentItem("np_home")
+        bl.addWidget(panel)
+        bl.addWidget(status, 1, Qt.AlignCenter)
+        outer.addWidget(box)
+        win.show()
+        _flush()
+
+        orig_min_w = box.minimumWidth()
+        orig_max_w = box.maximumWidth()
+        self.assertGreater(box.width(), 600)
+
+        # Expand in wide window -> side-by-side EXPAND without locking box width or invading status
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(panel.width(), 200)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreater(box.width(), 600)
+        self.assertGreaterEqual(status.geometry().left(), panel.geometry().right())
+
+        # Manual setExpandWidth while expanded updates panel only, never box
+        panel.setExpandWidth(260)
+        _flush()
+        self.assertEqual(panel.width(), 260)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreater(box.width(), 600)
+        self.assertGreaterEqual(status.geometry().left(), panel.geometry().right())
+
+        # Auto expand width + adding a wider item never locks box width or overlaps sibling
+        panel.setAutoExpandWidthEnabled(True)
+        panel.addItem("np_wide", FIF.SETTING, "Standalone Panel Long Navigation Entry")
+        _flush()
+        self.assertEqual(panel.width(), panel.effectiveExpandWidth())
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreaterEqual(status.geometry().left(), panel.geometry().right())
+
+        # Collapse -> panel returns to 48, box remains unconstrained
+        panel.collapse()
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(panel.width(), 48)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreater(box.width(), 600)
+        self.assertGreaterEqual(status.geometry().left(), panel.geometry().right())
+
+        # Narrow window -> MENU overlay -> collapse restores panel into original layout slot
+        panel.setExpandWidth(200)
+        win.resize(700, 500)
+        _flush()
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertIs(panel.parent(), win)
+
+        panel.collapse()
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertIs(panel.parent(), box)
+        self.assertEqual(bl.indexOf(panel), 0)
+        self.assertEqual(bl.indexOf(status), 1)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreaterEqual(status.geometry().left(), panel.geometry().right())
+
+        # Narrow window -> MENU overlay -> widen -> EXPAND restores panel into original layout slot
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertIs(panel.parent(), win)
+
+        win.resize(1300, 600)
+        _flush()
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertIs(panel.parent(), box)
+        self.assertEqual(bl.indexOf(panel), 0)
+        self.assertEqual(bl.indexOf(status), 1)
+        self.assertEqual(panel.width(), 200)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreaterEqual(status.geometry().left(), panel.geometry().right())
+
+        win.deleteLater()
+        _flush()
+
+    def test_standalone_navigation_panel_nested_layout_menu_restore(self):
+        """Regression #2 (nested layout): QVBoxLayout(box) -> QHBoxLayout row restores panel to row index 0 after MENU."""
+        win = QWidget()
+        win.resize(700, 500)
+        outer = QVBoxLayout(win)
+        box = CardWidget(win)
+        box.setMinimumHeight(240)
+        vbox = QVBoxLayout(box)
+        row = QHBoxLayout()
+        vbox.addLayout(row)
+
+        panel = NavigationPanel(box)
+        panel.setExpandWidth(200)
+        panel.addItem("np_n_home", FIF.HOME, "首页")
+        panel.addItem("np_n_set", FIF.SETTING, "设置")
+        label = CaptionLabel("兄弟内容区", box)
+        row.addWidget(panel)
+        row.addWidget(label, 1)
+        outer.addWidget(box)
+        win.show()
+        _flush()
+
+        orig_min_w = box.minimumWidth()
+        orig_max_w = box.maximumWidth()
+        self.assertEqual(row.indexOf(panel), 0)
+        self.assertEqual(row.indexOf(label), 1)
+
+        # Narrow window -> MENU overlay -> collapse must restore panel into nested row at index 0
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertIs(panel.parent(), win)
+
+        panel.collapse()
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertIs(panel.parent(), box)
+        self.assertEqual(row.indexOf(panel), 0)
+        self.assertEqual(row.indexOf(label), 1)
+        self.assertEqual(panel.width(), 48)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreaterEqual(label.geometry().left(), panel.geometry().right())
+
+        # Narrow window -> MENU overlay -> widen -> EXPAND must also restore panel into nested row at index 0
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertIs(panel.parent(), win)
+
+        win.resize(1300, 600)
+        _flush()
+        panel.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertIs(panel.parent(), box)
+        self.assertEqual(row.indexOf(panel), 0)
+        self.assertEqual(row.indexOf(label), 1)
+        self.assertEqual(panel.width(), 200)
+        self.assertEqual(box.minimumWidth(), orig_min_w)
+        self.assertEqual(box.maximumWidth(), orig_max_w)
+        self.assertGreaterEqual(label.geometry().left(), panel.geometry().right())
+
+        win.deleteLater()
+        _flush()
+
+    def test_auto_resize_respects_non_collapsible_and_minimal_mode(self):
+        """Regression #3: _checkAutoResize must respect setCollapsible(False) and never auto-open MENU in minimal mode."""
+        win = FluentWindow(autoResizeNavigation=True)
+        _make_pages(win, ["概览", "设置"])
+        win.navigationInterface.setCollapsible(False)
+        win.resize(1300, 700)
+        win.show()
+        _wait_ani(win.navigationInterface.panel)
+        self.assertEqual(win.navigationInterface.panel.displayMode, NavigationDisplayMode.EXPAND)
+
+        # 1300 -> 700 with autoResizeNavigation=True and collapsible=False must stay EXPAND
+        win.resize(700, 700)
+        _wait_ani(win.navigationInterface.panel)
+        _flush(30)
+        self.assertEqual(win.navigationInterface.panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.navigationInterface.width(), win.navigationInterface.effectiveExpandWidth())
+        win.deleteLater()
+
+        # Minimal mode with autoResizeEnabled must NOT auto-open MENU overlay on widening
+        host = QWidget()
+        host.resize(700, 600)
+        minimal_panel = NavigationPanel(host, isMinimalEnabled=True)
+        minimal_panel.addItem("m_home", FIF.HOME, "首页")
+        minimal_panel.setAutoResizeEnabled(True)
+        host.show()
+        _flush(30)
+        self.assertEqual(minimal_panel.displayMode, NavigationDisplayMode.MINIMAL)
+
+        host.resize(1300, 700)
+        _wait_ani(minimal_panel)
+        _flush(30)
+        self.assertEqual(minimal_panel.displayMode, NavigationDisplayMode.MINIMAL)
+        self.assertIsNot(minimal_panel.displayMode, NavigationDisplayMode.MENU)
+
+        host.resize(1500, 700)
+        _wait_ani(minimal_panel)
+        _flush(30)
+        self.assertEqual(minimal_panel.displayMode, NavigationDisplayMode.MINIMAL)
+
+        host.deleteLater()
+        _flush()
+
+    def test_mid_animation_width_change_syncs_expand_menu_and_reverse_interrupt(self):
+        """Regression #4: width changes during 150ms expand animation stay synced across EXPAND, MENU, and reverse interrupts."""
+        win = FluentWindow(autoExpandWidth=True)
+        _make_pages(win, ["概览", "设置"])
+        win.resize(1300, 700)
+        win.show()
+        _flush()
+        panel = win.navigationInterface.panel
+        short_w = win.navigationInterface.effectiveExpandWidth()
+
+        # 4a: Add a long item mid-expand animation in EXPAND mode
+        panel.expand(useAni=True)
+        QTest.qWait(30)
+        self.assertEqual(panel.expandAni.state(), panel.expandAni.State.Running)
+        long_pg = QLabel("LongMidAni")
+        long_pg.setObjectName("long_mid_ani")
+        win.addSubInterface(long_pg, FIF.SETTING, "Extraordinarily Wide Mid-Animation Item")
+        target_w = win.navigationInterface.effectiveExpandWidth()
+        self.assertGreater(target_w, short_w)
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(panel.width(), target_w)
+        self.assertEqual(win.navigationInterface.width(), target_w)
+        for item_obj in panel.items.values():
+            self.assertEqual(item_obj.widget.width(), target_w - 10)
+
+        # 4b: Manual setExpandWidth mid-expand animation in EXPAND mode
+        panel.collapse()
+        _wait_ani(panel)
+        panel.expand(useAni=True)
+        QTest.qWait(30)
+        self.assertEqual(panel.expandAni.state(), panel.expandAni.State.Running)
+        win.navigationInterface.setExpandWidth(290)
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.navigationInterface.effectiveExpandWidth(), 290)
+        self.assertEqual(panel.width(), 290)
+        self.assertEqual(win.navigationInterface.width(), 290)
+        for item_obj in panel.items.values():
+            self.assertEqual(item_obj.widget.width(), 280)
+
+        # 4c: Mid-expand animation width update in MENU mode
+        panel.collapse()
+        _wait_ani(panel)
+        win.navigationInterface.setAutoExpandWidthEnabled(True)
+        win.resize(840, 530)
+        _flush()
+        panel.expand(useAni=True)
+        QTest.qWait(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertEqual(panel.expandAni.state(), panel.expandAni.State.Running)
+        win.navigationInterface.setExpandWidth(280)
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.MENU)
+        self.assertEqual(win.navigationInterface.effectiveExpandWidth(), 280)
+        self.assertEqual(panel.width(), 280)
+        self.assertEqual(win.navigationInterface.width(), 48)
+        for item_obj in panel.items.values():
+            self.assertEqual(item_obj.widget.width(), 270)
+
+        # 4d: Reverse interrupt after mid-animation width update
+        panel.collapse()
+        _wait_ani(panel)
+        win.resize(1300, 700)
+        _flush()
+        panel.expand(useAni=True)
+        QTest.qWait(25)
+        win.navigationInterface.setExpandWidth(310)
+        QTest.qWait(25)
+        panel.collapse()
+        _wait_ani(panel)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+        self.assertEqual(panel.width(), 48)
+        self.assertEqual(win.navigationInterface.width(), 48)
+        for item_obj in panel.items.values():
+            self.assertEqual(item_obj.widget.width(), 40)
+
+        win.deleteLater()
+        _flush()
+
+    def test_remove_two_longest_items_consistent_before_and_after_delete_later(self):
+        """Regression #5: deleting two longest items consecutively must exclude both before deleteLater runs."""
+        win = FluentWindow(autoExpandWidth=True)
+        _make_pages(win, ["概览", "Medium Label"], prefix="rem")
+        base_w = win.navigationInterface.effectiveExpandWidth()
+
+        long1 = QLabel("L1")
+        long1.setObjectName("rem_long_1")
+        win.addSubInterface(long1, FIF.SETTING, "Extraordinarily Long Navigation Entry One")
+        w_with_l1 = win.navigationInterface.effectiveExpandWidth()
+        self.assertGreater(w_with_l1, base_w)
+
+        long2 = QLabel("L2")
+        long2.setObjectName("rem_long_2")
+        win.addSubInterface(long2, FIF.INFO, "Extraordinarily Long Navigation Entry Two Longer")
+        w_with_l2 = win.navigationInterface.effectiveExpandWidth()
+        self.assertGreaterEqual(w_with_l2, w_with_l1)
+
+        # Consecutively delete the two longest items WITHOUT flushing DeferredDelete
+        win.navigationInterface.removeWidget("rem_long_2")
+        w_after_first = win.navigationInterface.effectiveExpandWidth()
+        self.assertEqual(w_after_first, w_with_l1)
+
+        win.navigationInterface.removeWidget("rem_long_1")
+        w_before_delete_later = win.navigationInterface.effectiveExpandWidth()
+        self.assertEqual(w_before_delete_later, base_w)
+
+        # Flush DeferredDelete and confirm identical result
+        _flush()
+        w_after_delete_later = win.navigationInterface.effectiveExpandWidth()
+        self.assertEqual(w_before_delete_later, w_after_delete_later)
+
+        # Verify header and user card remain supported across removals
+        win.navigationInterface.addItemHeader("Very Long Navigation Section Group Header Label For Width Verification")
+        header_w = win.navigationInterface.effectiveExpandWidth()
+        self.assertGreater(header_w, base_w)
+
+        win.navigationInterface.addUserCard(
+            "rem_card",
+            avatar=FIF.PEOPLE,
+            title="VeryLongUserCardDisplayNameExceedingHeader",
+            subtitle="verylongusercardemailaddress@example.com",
+        )
+        card_w = win.navigationInterface.effectiveExpandWidth()
+        self.assertGreaterEqual(card_w, header_w)
+
+        win.navigationInterface.removeWidget("rem_card")
+        w_card_removed_before = win.navigationInterface.effectiveExpandWidth()
+        self.assertEqual(w_card_removed_before, header_w)
+        _flush()
+        self.assertEqual(win.navigationInterface.effectiveExpandWidth(), w_card_removed_before)
+
+        win.deleteLater()
+        _flush()
+
+    def test_auto_expand_width_only_height_resize_keeps_side_by_side_expand(self):
+        """Regression #6: autoExpandWidth=True only -> manual EXPAND at 840x530 must not collapse at 840x560."""
+        win = FluentWindow(autoExpandWidth=True)
+        self.assertFalse(win.navigationInterface.isAutoResizeEnabled())
+        _make_pages(win, ["概览", "设置"])
+        panel = win.navigationInterface.panel
+        threshold = panel._expandModeThreshold()
+        self.assertLess(threshold, 840)
+
+        win.resize(840, 530)
+        win.show()
+        _flush(30)
+
+        win.navigationInterface.expand(useAni=False)
+        _flush()
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.navigationInterface.width(), panel.effectiveExpandWidth())
+
+        # Height-only resize 840x530 -> 840x560 must stay EXPAND
+        win.resize(840, 560)
+        _wait_ani(panel)
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.EXPAND)
+        self.assertEqual(win.navigationInterface.width(), panel.effectiveExpandWidth())
+
+        # Shrinking width below actual threshold collapses cleanly
+        win.resize(threshold - 20, 560)
+        _wait_ani(panel)
+        _flush(30)
+        self.assertEqual(panel.displayMode, NavigationDisplayMode.COMPACT)
+
+        # Default and custom hysteresis preserved when autoResizeNavigation is enabled
+        c_def, e_def = win.navigationInterface.getAutoResizeRange()
+        self.assertEqual(e_def, threshold)
+        self.assertEqual(e_def - c_def, NavigationPanel.AUTO_RESIZE_DEFAULT_HYSTERESIS)
+
+        win.navigationInterface.setAutoResizeRange(500, 950)
+        self.assertEqual(win.navigationInterface.getAutoResizeRange(), (500, 950))
+
+        win.deleteLater()
+        _flush()
+
+    def test_dynamic_set_text_font_updates_cached_width_and_drag_reuses_cache(self):
+        """Cached auto expand width updates on setText/font changes (both FluentWindow and FilledFluentWindow) and avoids re-measuring during resize drag."""
+        for cls in (FluentWindow, FilledFluentWindow):
+            with self.subTest(window=cls.__name__):
+                win = cls(autoExpandWidth=True, autoResizeNavigation=True)
+                pages = _make_pages(win, ["概览", "设置"], prefix=f"dyn_{cls.__name__}")
+                win.resize(1300, 700)
+                win.show()
+                _wait_ani(win.navigationInterface.panel)
+                panel = win.navigationInterface.panel
+
+                key = pages[0].objectName()
+                first_item = panel.widget(key)
+                short_w = win.navigationInterface.effectiveExpandWidth()
+
+                # Dynamic setText updates effectiveExpandWidth immediately and syncs expanded panel after coalesced tick
+                first_item.setText("M" * 30)
+                grown_w = win.navigationInterface.effectiveExpandWidth()
+                self.assertGreater(grown_w, short_w)
+                _flush(20)
+                self.assertEqual(panel.width(), grown_w)
+                self.assertEqual(win.navigationInterface.width(), grown_w)
+
+                # Shrinking text back updates cache and panel width
+                first_item.setText("概览")
+                shrunk_w = win.navigationInterface.effectiveExpandWidth()
+                self.assertEqual(shrunk_w, short_w)
+                _flush(20)
+                self.assertEqual(panel.width(), short_w)
+                self.assertEqual(win.navigationInterface.width(), short_w)
+
+                # Font change on inner itemWidget invalidates cache and updates width
+                big_font = QFont(first_item.itemWidget.font())
+                big_font.setPointSize(max(24, big_font.pointSize() + 12))
+                first_item.itemWidget.setFont(big_font)
+                font_w = win.navigationInterface.effectiveExpandWidth()
+                self.assertGreater(font_w, short_w)
+                _flush(20)
+                self.assertEqual(panel.width(), font_w)
+
+                # Steady dragging must reuse cached width without measuring widgets
+                measure_calls = 0
+                orig_measure = panel._measureWidgetWidth
+
+                def _spy_measure(w):
+                    nonlocal measure_calls
+                    measure_calls += 1
+                    return orig_measure(w)
+
+                panel._measureWidgetWidth = _spy_measure
+                try:
+                    for k in range(50):
+                        w = 1200 + (k % 60)
+                        ev = QResizeEvent(QSize(w, 700), QSize(w - 1, 700))
+                        panel.eventFilter(win, ev)
+                    self.assertEqual(measure_calls, 0, "Steady resize drag unexpectedly re-measured widgets")
+                finally:
+                    panel._measureWidgetWidth = orig_measure
+
+                win.deleteLater()
+                _flush()
 
 
 if __name__ == "__main__":

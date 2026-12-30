@@ -33,6 +33,7 @@ class NavigationWidget(QWidget):
 
     clicked = Signal(bool)  # whether triggered by the user
     selectedChanged = Signal(bool)
+    _contentWidthChanged = Signal()
     EXPAND_WIDTH = 312
 
     def __init__(self, isSelectable: bool, parent: Optional[QWidget] = None) -> None:
@@ -172,6 +173,11 @@ class NavigationWidget(QWidget):
         self.darkIndicatorColor = QColor(dark)
         self.update()
 
+    def changeEvent(self, e: QEvent):
+        if e.type() in (QEvent.FontChange, QEvent.ApplicationFontChange):
+            self._contentWidthChanged.emit()
+        super().changeEvent(e)
+
 
 
 class NavigationPushButton(NavigationWidget):
@@ -198,15 +204,21 @@ class NavigationPushButton(NavigationWidget):
         return self._text
 
     def setText(self, text: str):
+        changed = text != self._text
         self._text = text
         self.update()
+        if changed:
+            self._contentWidthChanged.emit()
 
     def icon(self):
         return toQIcon(self._icon)
 
     def setIcon(self, icon: Union[str, QIcon, FIF]):
+        had_icon = not self.icon().isNull()
         self._icon = icon
         self.update()
+        if (not self.icon().isNull()) != had_icon:
+            self._contentWidthChanged.emit()
 
     def _canDrawIndicator(self):
         return self.isSelected
@@ -355,8 +367,11 @@ class NavigationItemHeader(NavigationWidget):
         return self._text
 
     def setText(self, text: str):
+        changed = text != self._text
         self._text = text
         self.update()
+        if changed:
+            self._contentWidthChanged.emit()
 
     def setCompacted(self, isCompacted: bool):
         """ set whether the widget is compacted """
@@ -591,6 +606,7 @@ class NavigationTreeWidget(NavigationTreeWidgetBase):
         self.vBoxLayout.addWidget(self.itemWidget, 0, Qt.AlignTop)
 
         self.itemWidget.itemClicked.connect(self._onClicked)
+        self.itemWidget._contentWidthChanged.connect(self._contentWidthChanged)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.expandAni.valueChanged.connect(lambda g: self.setFixedSize(g.size()))
         self.expandAni.valueChanged.connect(self.expanded)
@@ -683,6 +699,7 @@ class NavigationTreeWidget(NavigationTreeWidgetBase):
             index = len(self.treeChildren)
 
         index += 1  # item widget should always be the first
+        was_leaf = len(self.treeChildren) == 0
         self.treeChildren.insert(index, child)
         self.vBoxLayout.insertWidget(index, child, 0, Qt.AlignTop)
 
@@ -696,11 +713,15 @@ class NavigationTreeWidget(NavigationTreeWidgetBase):
                 p = p.treeParent
 
         self.update()
+        if was_leaf:
+            self._contentWidthChanged.emit()
 
     def removeChild(self, child):
         self.treeChildren.remove(child)
         self.vBoxLayout.removeWidget(child)
         self.setFixedHeight(self.sizeHint().height())
+        if len(self.treeChildren) == 0:
+            self._contentWidthChanged.emit()
 
     def childItems(self) -> list:
         return self.treeChildren
@@ -792,9 +813,12 @@ class NavigationAvatarWidget(NavigationWidget):
             self.setAvatar(avatar)
 
     def setName(self, name: str):
+        changed = name != self.name
         self.name = name
         self.avatar.setText(name)
         self.update()
+        if changed:
+            self._contentWidthChanged.emit()
 
     def setAvatar(self, avatar: Union[str, QPixmap, QImage]):
         self.avatar.setImage(avatar)
@@ -1003,18 +1027,27 @@ class NavigationUserCard(NavigationAvatarWidget):
 
     def setSubtitle(self, subtitle: str):
         """ set user card subtitle """
+        changed = subtitle != self._subtitle
         self._subtitle = subtitle
         self.update()
+        if changed:
+            self._contentWidthChanged.emit()
 
     def setTitleFontSize(self, size: int):
         """ set title font size """
+        changed = size != self._titleSize
         self._titleSize = size
         self.update()
+        if changed:
+            self._contentWidthChanged.emit()
 
     def setSubtitleFontSize(self, size: int):
         """ set subtitle font size """
+        changed = size != self._subtitleSize
         self._subtitleSize = size
         self.update()
+        if changed:
+            self._contentWidthChanged.emit()
 
     def setAnimationDuration(self, duration: int):
         """ set animation duration in milliseconds """

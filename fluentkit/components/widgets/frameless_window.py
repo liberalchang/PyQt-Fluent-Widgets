@@ -48,7 +48,10 @@ else:
             if hasattr(Qt, "NoTitleBarBackgroundHint"):
                 clear_mask |= Qt.NoTitleBarBackgroundHint
             self.setWindowFlags(
-                (self.windowFlags() & ~clear_mask) | Qt.FramelessWindowHint | stay_on_top
+                (self.windowFlags() & ~clear_mask)
+                | Qt.Window
+                | Qt.FramelessWindowHint
+                | stay_on_top
             )
 
             # Ensure Qt creates the underlying QWindow before _initFrameless()
