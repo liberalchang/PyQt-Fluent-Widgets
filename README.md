@@ -90,7 +90,7 @@ pip install -e .
 > [!TIP]
 > 本包自 `2.0.1`（配套 `PySide6-Frameless-Kit==1.0.1`）起使用独立导入包名 `fluentkit` / `framelesskit` 且无旧包名兼容垫片，可与官方 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）在同一虚拟环境中安全共存。
 > 若此前误装了包含旧包文件的首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.0.1` + `1.0.1`；若同环境装有上游 `PySide6-Fluent-Widgets`，升级后请执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。
-> 从旧版升级 `QConfig` 配置时，读取 `QFluentWidgets` 旧组后会在首次 `save()` 前自动生成 `<配置文件>.legacy-backup` 备份并迁移至 `FluentKit` 新组（新组键值优先）。
+> **旧配置保护说明**：**当前源码树**已提供 `QFluentWidgets` → `FluentKit` 自动迁移并在首次 `save()` 前生成 `<配置文件>.legacy-backup` 备份（新组键值优先）；但**已发布的 PyPI `2.0.1` 尚不包含此自动备份/迁移能力**。使用 PyPI `2.0.1` 升级旧配置时，请务必在首次运行前**手工备份**原配置文件并将顶层键 `QFluentWidgets` 迁移为 `FluentKit`（若已存在 `FluentKit` 组，以新组值为准）。详见 [升级指南](docs/设计文档/升级指南.md)。
 
 ## 运行示例
 

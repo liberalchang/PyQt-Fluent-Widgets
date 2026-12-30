@@ -90,7 +90,7 @@ pip install -e .
 > [!TIP]
 > Starting from the clean baseline `2.0.1` (paired with `PySide6-Frameless-Kit==1.0.1`), this package uses the independent import namespace `fluentkit` (`framelesskit` for the window package) with no legacy compatibility shim, so it can coexist safely with upstream `PySide6-Fluent-Widgets` (`qfluentwidgets`) in the same virtual environment.
 > If you previously installed the polluted first releases `2.0.0` / `1.0.0`, run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` and install `2.0.1` + `1.0.1`; if upstream `PySide6-Fluent-Widgets` shares the same environment, reinstall it afterwards (`pip install --force-reinstall PySide6-Fluent-Widgets`) to restore any overwritten files.
-> When upgrading `QConfig`, legacy `QFluentWidgets` group values are loaded automatically (new `FluentKit` keys take priority) and backed up to `<config>.legacy-backup` before the first `save()`.
+> **Legacy config notice**: The **current source tree** automatically migrates legacy `QFluentWidgets` keys to `FluentKit` (new group keys take priority) and writes `<config>.legacy-backup` before the first `save()`, but the **published PyPI `2.0.1` release does not include this automatic migration/backup**. If you install `2.0.1` from PyPI, manually back up your config file before running and migrate the top-level `QFluentWidgets` group to `FluentKit` (keeping existing `FluentKit` values if both groups are present). See the [Upgrade Guide](docs/设计文档/升级指南.md).
 
 ## Run Examples
 
