@@ -5,7 +5,7 @@ window.DOCS_GUIDES = [
     category: '快速入门',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Kit`（Python 导入包名 `fluentkit`）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 `2.1.2`（2026-12-31）。覆盖全套基础与扩展控件、Fluent 窗口材质与主题设计器、数据工作区（分页表格、远程选择器、异步向导）、Vispy 2D/3D 与 `DrawingView` 工作台、ECharts 图表、多会话 AI 对话工作台与 QML Hybrid 混合窗口；统一桌面 Gallery 提供 13 个功能类别与 294 个控件级入口。',
+    lead: '`PySide6-Fluent-Kit`（Python 导入包名 `fluentkit`）是面向 PySide6 桌面应用的现代 Fluent Widgets / Fluent UI 控件库，可作为 `PySide6-Fluent-Widgets`（`qfluentwidgets`）的独立替代方案并与上游安全共存，当前版本 `2.1.2`（2026-12-31）。覆盖全套基础与扩展控件、Fluent 窗口材质与主题设计器、数据工作区（分页表格、远程选择器、异步向导）、Vispy 2D/3D 与 `DrawingView` 工作台、ECharts 图表、多会话 AI 对话工作台与 QML Hybrid 混合窗口；统一桌面 Gallery 提供 13 个功能类别与 294 个控件级入口。',
     stats: [
       { num: '2.1.2', label: '当前语义化版本' },
       { num: '13 / 294', label: 'Gallery 类别 / 控件入口' },
@@ -1385,7 +1385,7 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
     category: '快速入门',
     topGroup: 'guide',
     origin: 'official',
-    lead: '汇总安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频排查问题。',
+    lead: '汇总与 PySide6-Fluent-Widgets / qfluentwidgets 的关系与替代选择、安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频问题。',
     sections: [
       {
         id: 'faq-install',
@@ -1452,6 +1452,14 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
         heading: '9. StreamingChatView.setTheme 传字符串不生效',
         paragraphs: [
           '`StreamingChatView.setTheme(dark: bool, accent: str = None)` 的第一个参数是布尔值（`True` 为暗色，`False` 为亮色），不是 `"dark"` / `"light"` 字符串。详见 [流式对话 (WebEngine)](#/chat-streaming)。'
+        ]
+      },
+      {
+        id: 'faq-alternative',
+        heading: '10. PySide6-Fluent-Kit 与 PySide6-Fluent-Widgets 是什么关系？可以作为 PySide6 Fluent UI 替代吗？',
+        paragraphs: [
+          '`PySide6-Fluent-Kit`（`fluentkit`）是面向 PySide6 / Qt 6 的现代 Fluent Widgets / Fluent UI 控件库，源自 zhiyiYo/PyQt-Fluent-Widgets（GPLv3）并经过独立重构与扩展，提供 131+ 控件、Windows 11 Mica / Acrylic 窗口材质、主题设计器、数据工作区、Vispy 2D/3D、ECharts、AI 对话与 Liber Gallery 桌面演示。',
+          '它使用独立分发包名 `PySide6-Fluent-Kit` 与导入命名空间 `fluentkit` / `framelesskit`，没有旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（`qfluentwidgets`）在同一环境安全共存；需要从上游迁移或寻找 PySide6 Fluent Widgets / Fluent UI 现代替代方案时，可参考 [快速使用](#/quick-start) 与 [项目简介](#/about)。'
         ]
       }
     ]

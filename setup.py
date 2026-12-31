@@ -454,15 +454,16 @@ setuptools.setup(
     version=_read_version(),
     cmdclass=_make_cmdclass(),
     keywords=(
-        "pyside6, fluent design, fluent widgets, qt, qt6, python gui, desktop ui, "
-        "winui 3, mica, acrylic, frameless window, theme designer, echarts, vispy, "
-        "drawing, data grid, qml, ai chat"
+        "pyside6, pyside6 fluent widgets, pyside6 fluent ui, pyside6-fluent-widgets, "
+        "qfluentwidgets, fluent design, fluent widgets, fluentkit, qt, qt6, python gui, "
+        "desktop ui, winui 3, mica, acrylic, frameless window, theme designer, echarts, "
+        "vispy, drawing, data grid, qml, ai chat"
     ),
     author="liber",
     author_email="changxianglong@outlook.com",
     description=(
-        "Fluent Design / WinUI 3 widget library for PySide6 (Qt 6): 131+ widgets, "
-        "Mica/Acrylic windows, Theme Designer, ECharts, Vispy and AI chat"
+        "PySide6 Fluent Widgets / Fluent UI library for PySide6 (Qt 6): 131+ Fluent Design "
+        "widgets, Mica/Acrylic windows, Theme Designer, ECharts, Vispy and AI chat"
     ),
     long_description=long_description,
     long_description_content_type='text/markdown',

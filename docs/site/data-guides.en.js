@@ -5,7 +5,7 @@ window.DOCS_GUIDES_EN = [
     category: 'Getting Started',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Kit` (Python import package `fluentkit`) is a modern Fluent Design widget library for PySide6 desktop applications, currently at version `2.1.2` (2026-12-31). It covers the full set of base and extended widgets, Fluent window materials and Theme Designer, data workspaces (paged tables, remote selectors, async wizards), Vispy 2D/3D and the `DrawingView` workbench, ECharts charts, multi-session AI conversation workspaces and the QML Hybrid window; the unified desktop Gallery provides 13 functional categories and 294 control-level entries.',
+    lead: '`PySide6-Fluent-Kit` (Python import package `fluentkit`) is a modern PySide6 Fluent Widgets / Fluent UI library for PySide6 desktop applications, serving as an independent alternative to `PySide6-Fluent-Widgets` (`qfluentwidgets`) that can safely coexist with upstream; it is currently at version `2.1.2` (2026-12-31). It covers the full set of base and extended widgets, Fluent window materials and Theme Designer, data workspaces (paged tables, remote selectors, async wizards), Vispy 2D/3D and the `DrawingView` workbench, ECharts charts, multi-session AI conversation workspaces and the QML Hybrid window; the unified desktop Gallery provides 13 functional categories and 294 control-level entries.',
     stats: [
       { num: '2.1.2', label: 'Current semantic version' },
       { num: '13 / 294', label: 'Gallery categories / widget entries' },
@@ -1385,7 +1385,7 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
     category: 'Getting Started',
     topGroup: 'guide',
     origin: 'official',
-    lead: 'Answers to common troubleshooting questions: install conflicts, frameless/material backgrounds, high-DPI scaling, missing optional dependencies, PyInstaller/packaging and widget construction caveats.',
+    lead: 'Answers to common questions about the relationship to PySide6-Fluent-Widgets / qfluentwidgets and PySide6 Fluent UI alternatives, plus install conflicts, frameless/material backgrounds, high-DPI scaling, missing optional dependencies, PyInstaller/packaging and widget construction caveats.',
     sections: [
       {
         id: 'faq-install',
@@ -1452,6 +1452,14 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
         heading: '9. StreamingChatView.setTheme does not accept strings',
         paragraphs: [
           'The first parameter of `StreamingChatView.setTheme(dark: bool, accent: str = None)` is a boolean (`True` for dark, `False` for light), not the strings `"dark"` / `"light"`. See [Streaming Chat (WebEngine)](#/chat-streaming).'
+        ]
+      },
+      {
+        id: 'faq-alternative',
+        heading: '10. How does PySide6-Fluent-Kit relate to PySide6-Fluent-Widgets, and is it a PySide6 Fluent UI alternative?',
+        paragraphs: [
+          '`PySide6-Fluent-Kit` (`fluentkit`) is a modern PySide6 Fluent Widgets / Fluent UI library for PySide6 and Qt 6, derived from zhiyiYo/PyQt-Fluent-Widgets (GPLv3) and independently refactored and extended with 131+ widgets, Windows 11 Mica / Acrylic window materials, Theme Designer, data workspaces, Vispy 2D/3D, ECharts, AI chat and the Liber Gallery desktop demo.',
+          'It uses an independent distribution name `PySide6-Fluent-Kit` and import namespace `fluentkit` / `framelesskit`, with no legacy package compatibility shim, so it can safely coexist with upstream `PySide6-Fluent-Widgets` (`qfluentwidgets`) in the same environment. If you are migrating from upstream or looking for a modern PySide6 Fluent Widgets / Fluent UI alternative, start with [Quick Start](#/quick-start) and [Project Overview](#/about).'
         ]
       }
     ]

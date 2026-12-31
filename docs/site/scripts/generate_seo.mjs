@@ -270,7 +270,7 @@ function renderStaticPage(page, allPages, idx, enPageIds = new Set()) {
   }
   const firstAssetImage = pageImages.find(src => typeof src === 'string' && src.startsWith('assets/'));
   const pageImage = firstAssetImage ? `${BASE_URL}/${firstAssetImage}` : DEFAULT_OG_IMAGE;
-  const keywords = ['PySide6', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 20).join(', ');
+  const keywords = ['PySide6', 'PySide6 Fluent Widgets', 'PySide6 Fluent UI', 'PySide6-Fluent-Widgets', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 24).join(', ');
 
   const bodyParts = [];
   if (page.module) bodyParts.push(`<p class="seo-muted">模块：<code>${esc(page.module)}</code></p>`);
@@ -470,7 +470,7 @@ function renderEnglishStaticPage(page, allEnPages, idx, zhPageIds) {
   }
   const firstAssetImage = pageImages.find(src => typeof src === 'string' && src.startsWith('assets/'));
   const pageImage = firstAssetImage ? `${BASE_URL}/${enAssetRel(firstAssetImage)}` : EN_DEFAULT_OG_IMAGE;
-  const keywords = ['PySide6', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 20).join(', ');
+  const keywords = ['PySide6', 'PySide6 Fluent Widgets', 'PySide6 Fluent UI', 'PySide6-Fluent-Widgets', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 24).join(', ');
 
   const bodyParts = [];
   if (page.module) bodyParts.push(`<p class="seo-muted">Module: <code>${esc(page.module)}</code></p>`);

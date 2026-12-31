@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PySide6-Fluent-Kit — PySide6 Fluent Design 控件库文档</title>
-  <meta name="description" content="PySide6-Fluent-Kit（fluentkit）v2.1.1 官方文档：面向 PySide6 / Qt 6 的现代 Fluent Design / WinUI 3 风格控件库，支持 Windows 11 Mica / Mica Alt / Acrylic 窗口材质、无边框窗口、主题设计器、ECharts、Vispy 2D/3D、DrawingView、AI 对话与数据工作区，内置 13 类 294 项入口的 Liber Gallery。">
-  <meta name="keywords" content="PySide6, PySide6-Fluent-Kit, fluentkit, Fluent Design, WinUI 3, Qt 6, 控件库, 桌面应用, Mica, 云母, Acrylic, 亚克力, 无边框窗口, framelesskit, Vispy, ECharts, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, Theme Designer, 主题设计器, Liber Gallery, QML Hybrid, DrawingView, Python GUI">
+  <title>PySide6-Fluent-Kit — PySide6 Fluent Widgets / Fluent UI 控件库文档</title>
+  <meta name="description" content="PySide6-Fluent-Kit（fluentkit）v2.1.2 官方文档：面向 PySide6 / Qt 6 的现代 Fluent Widgets / Fluent UI 控件库，可作为 PySide6-Fluent-Widgets（qfluentwidgets）的独立替代并与上游安全共存；支持 Windows 11 Mica / Mica Alt / Acrylic 窗口材质、无边框窗口、主题设计器、ECharts、Vispy 2D/3D、DrawingView、AI 对话与数据工作区，内置 13 类 294 项入口的 Liber Gallery。">
+  <meta name="keywords" content="PySide6, PySide6-Fluent-Kit, fluentkit, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, qfluentwidgets, Fluent UI for PySide6, Fluent Design, WinUI 3, Qt 6, 控件库, 桌面应用, Mica, 云母, Acrylic, 亚克力, 无边框窗口, framelesskit, Vispy, ECharts, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, Theme Designer, 主题设计器, Liber Gallery, QML Hybrid, DrawingView, Python GUI">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="msvalidate.01" content="E99442BC562B691E4052B05C2F0A8BDB">
@@ -17,16 +17,16 @@
   <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
-  <meta property="og:title" content="PySide6-Fluent-Kit — PySide6 Fluent Design 控件库文档">
-  <meta property="og:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.1：PySide6 / Qt 6 的 Fluent Design / WinUI 3 控件库，覆盖窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
+  <meta property="og:title" content="PySide6-Fluent-Kit — PySide6 Fluent Widgets / Fluent UI 控件库文档">
+  <meta property="og:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.2：面向 PySide6 / Qt 6 的 Fluent Widgets / Fluent UI 控件库与 PySide6-Fluent-Widgets 独立替代，覆盖窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/">
   <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
-  <meta property="og:image:alt" content="PySide6-Fluent-Kit — Fluent Design 控件库文档">
+  <meta property="og:image:alt" content="PySide6-Fluent-Kit — PySide6 Fluent Widgets / Fluent UI 控件库文档">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PySide6-Fluent-Kit — PySide6 Fluent Design 控件库文档">
-  <meta name="twitter:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.1：PySide6 / Qt 6 的 Fluent Design / WinUI 3 控件库，覆盖窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
+  <meta name="twitter:title" content="PySide6-Fluent-Kit — PySide6 Fluent Widgets / Fluent UI 控件库文档">
+  <meta name="twitter:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.2：面向 PySide6 / Qt 6 的 Fluent Widgets / Fluent UI 控件库与 PySide6-Fluent-Widgets 独立替代，覆盖窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
   <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
   <script type="application/ld+json">
   {
@@ -42,7 +42,7 @@
       {
         "@type": ["SoftwareApplication", "SoftwareSourceCode"],
         "name": "PySide6-Fluent-Kit",
-        "alternateName": ["fluentkit", "PySide6 Fluent Design Widgets"],
+        "alternateName": ["fluentkit", "PySide6 Fluent Widgets", "PySide6 Fluent UI", "PySide6 Fluent Design Widgets", "PySide6-Fluent-Widgets alternative"],
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, Linux, macOS",
         "programmingLanguage": "Python",
@@ -55,8 +55,8 @@
         "image": "https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png",
         "softwareVersion": "2.1.1",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "description": "PySide6-Fluent-Kit (fluentkit) 2.1.1: a modern Fluent Design / WinUI 3 widget library for PySide6 (Qt 6) with Mica/Acrylic window materials, 131+ extended widgets, Theme Designer, ECharts, Vispy 2D/3D, DrawingView, AI chat workspaces and data workspaces.",
-        "keywords": "PySide6, Fluent Design, WinUI 3, Qt 6, Python GUI, Mica, Acrylic, frameless window, Theme Designer, ECharts, Vispy, DrawingView, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, QML Hybrid, Liber Gallery",
+        "description": "PySide6-Fluent-Kit (fluentkit) 2.1.2: a modern PySide6 Fluent Widgets / Fluent UI widget library for PySide6 (Qt 6), an independent alternative to PySide6-Fluent-Widgets (qfluentwidgets) that can coexist with upstream, with Mica/Acrylic window materials, 131+ extended widgets, Theme Designer, ECharts, Vispy 2D/3D, DrawingView, AI chat workspaces and data workspaces.",
+        "keywords": "PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, qfluentwidgets, Fluent Design, WinUI 3, Qt 6, Python GUI, Mica, Acrylic, frameless window, Theme Designer, ECharts, Vispy, DrawingView, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, QML Hybrid, Liber Gallery",
         "featureList": [
           "Fluent Design / WinUI 3 widgets for PySide6 and Qt 6",
           "Windows 11 Mica, Mica Alt and Acrylic window materials",

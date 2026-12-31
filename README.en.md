@@ -6,7 +6,7 @@
 [![Docs](https://img.shields.io/badge/docs-online-1bc7d4)](https://liberalchang.github.io/PySide6-Fluent-Kit/)
 [![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-A modern **Fluent Design / WinUI 3 style** widget library for **PySide6 (Qt 6)** desktop applications with native Windows 11 Mica, Mica Alt and Acrylic window materials and frameless windows. Published on PyPI as `PySide6-Fluent-Kit` with the Python import package `fluentkit`, paired with [PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit) (import name `framelesskit`).
+A modern **Fluent Design / WinUI 3 style** widget library for **PySide6 (Qt 6)** desktop applications and a complete **PySide6 Fluent Widgets / Fluent UI** library, serving as an independent alternative to `PySide6-Fluent-Widgets` (`qfluentwidgets`) that can safely coexist with upstream; it includes native Windows 11 Mica, Mica Alt and Acrylic window materials and frameless windows. Published on PyPI as `PySide6-Fluent-Kit` with the Python import package `fluentkit`, paired with [PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit) (import name `framelesskit`).
 
 [简体中文](README.md) | [English](README.en.md) | [Docs (English)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/) | [Docs (中文)](https://liberalchang.github.io/PySide6-Fluent-Kit/) | [llms.txt](https://liberalchang.github.io/PySide6-Fluent-Kit/llms.txt) | [Changelog](CHANGELOG.md)
 

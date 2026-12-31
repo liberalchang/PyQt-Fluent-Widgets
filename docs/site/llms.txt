@@ -16,7 +16,7 @@ Version: 2.1.2 (2026-12-31)
 
 ## Documentation pages
 
-- [项目简介](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/about.html): PySide6-Fluent-Kit（Python 导入包名 fluentkit）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 2.1.2（2026-12-31）。
+- [项目简介](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/about.html): PySide6-Fluent-Kit（Python 导入包名 fluentkit）是面向 PySide6 桌面应用的现代 Fluent Widgets / Fluent UI 控件库，可作为 PySide6-Fluent-Widgets（qfluentwidgets）的独立替代方案并与上游安全共存。
 - [快速使用](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/quick-start.html): 两步接入 PySide6-Fluent-Kit：安装对应依赖，然后从 fluentkit 或对应子包导入控件。
 - [源码安装](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html): 需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。
 - [更新说明](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html): 按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.1.2，2026-12-31）及历史版本的主要变更。
@@ -26,7 +26,7 @@ Version: 2.1.2 (2026-12-31)
 - [QConfig 配置](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/config.html): 基于 QConfig、ConfigItem、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 设置卡片。
 - [Qt Designer 提升控件](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/designer.html): 面向使用 Qt Designer（.ui 文件）可视化排版的开发者，介绍如何将原生 Qt 控件提升（Promote）为 fluentkit 控件并配合 pyside6-uic 编译使用。
 - [国际化与翻译](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/i18n.html): 介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。
-- [常见问题 FAQ](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/faq.html): 汇总安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频排查问题。
+- [常见问题 FAQ](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/faq.html): 汇总与 PySide6-Fluent-Widgets / qfluentwidgets 的关系与替代选择、安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频问题。
 - [按钮](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html): 提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。
 - [复选框与开关](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html): 涵盖三态复选框 CheckBox 与带滑动指示动画的 SwitchButton。
 - [下拉框](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html): 提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。
@@ -76,7 +76,7 @@ Version: 2.1.2 (2026-12-31)
 
 ## English documentation pages
 
-- [Project Overview](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html): PySide6-Fluent-Kit (Python import package fluentkit) is a modern Fluent Design widget library for PySide6 desktop applications.
+- [Project Overview](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html): PySide6-Fluent-Kit (Python import package fluentkit) is a modern PySide6 Fluent Widgets / Fluent UI library for PySide6 desktop applications.
 - [Quick Start](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html): Two steps to adopt PySide6-Fluent-Kit: install the right dependency set, then import widgets from fluentkit or the relevant subpackage.
 - [Install from Source](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html): When debugging widget source, validating the latest commit or building an offline wheel for another desktop project.
 - [Changelog](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html): Release notes for PySide6-Fluent-Kit (current version 2.1.2, 2026-12-31) and historical versions, in reverse chronological order.
@@ -86,7 +86,7 @@ Version: 2.1.2 (2026-12-31)
 - [QConfig Configuration](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/config.html): Build type-safe application configuration models with QConfig, ConfigItem, validators and serializers.
 - [Qt Designer Promoted Widgets](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html): For developers laying out UIs visually with Qt Designer (.ui files): how to promote native Qt widgets to fluentkit widgets and compile them with.
 - [Internationalization & Translation](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/i18n.html): How to use FluentTranslator to load the library built-in multilingual translations, and how to combine it with your own .qm files for full.
-- [Frequently Asked Questions (FAQ)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/faq.html): Answers to common troubleshooting questions: install conflicts, frameless/material backgrounds, high-DPI scaling, missing optional dependencies.
+- [Frequently Asked Questions (FAQ)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/faq.html): Answers to common questions about the relationship to PySide6-Fluent-Widgets / qfluentwidgets and PySide6 Fluent UI alternatives, plus install conflicts.
 - [Buttons](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html): Provides all user-facing button variants (corresponding to the 26 exports of button.py, where ToggleButton and SplitWidgetBase are internal base classes).
 - [Checkboxes and Switches](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html): Covers the tri-state CheckBox and the SwitchButton with an animated sliding indicator.
 - [Combo Boxes](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html): Provides the standard combo box, the editable combo box, and ModelComboBox, which binds directly to a Qt model.
