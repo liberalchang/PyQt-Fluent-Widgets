@@ -25,10 +25,57 @@ NON_VISUAL_REPRESENTATIVE_IDS = {
     "DrawingWorkbenchAPI", "FluentTranslator", "InfoBadgeManager", "InfoBadgePosition",
     "InfoBarManager", "InfoLevel", "PresetStore", "QConfig", "RequestEpochGuard",
     "RequestToken", "StreamingMarkdownParser", "SubmissionLock", "UndoCommand",
-    "UndoRedoManager", "UndoStack", "VispyCoreModels", "WindowMaterial",
-    "WindowMaterialAPIs", "WindowMaterialController", "WorkspaceSnapshot",
+    "UndoRedoManager", "UndoStack", "VispyCoreModels",
+    "WindowMaterialAPIs", "WorkspaceSnapshot",
     "WorkspaceUtils", "diff-parsing-models", "io_ext", "layout-helper-enums",
     "qconfig-singleton", "setTheme", "setThemeColor",
+}
+
+TRIGGER_CARD_PATTERNS = [
+    r"打开预览", r"打开窗口", r"点击下方按钮", r"点击按钮", r"点击任意", r"点击菜单项",
+    r"点击「", r"打开左侧 Drawer", r"打开右侧 Drawer", r"启动 FluentWindow",
+    r"启动 MSFluentWindow", r"启动 SplitFluentWindow", r"启动独立", r"弹出 RoundMenu",
+    r"弹出 CheckableMenu", r"弹出 SystemTrayMenu", r"弹出 AcrylicMenu", r"打开 Dialog",
+    r"打开 MessageBox", r"打开 FolderListDialog", r"打开 ColorDialog", r"打开命令面板",
+    r"显示 StateToolTip", r"悬停查看 ToolTip", r"悬停此标签", r"尚未启动",
+    r"尚未打开对话框", r"请选择工具按钮", r"点击缺省页",
+    r"Open preview", r"Open window", r"Open dialog", r"Open Dialog", r"Open MessageBox",
+    r"Open FolderListDialog", r"Open ColorDialog", r"Open Command Palette",
+    r"Start FluentWindow", r"Start MSFluentWindow", r"Start SplitFluentWindow",
+    r"Click the button", r"Click below", r"Click any", r"Show StateToolTip",
+    r"Pop up RoundMenu", r"Open Left Drawer", r"Open Right Drawer",
+]
+
+DEDICATED_PREVIEW_IDS = {
+    "FluentWindow", "MSFluentWindow", "SplitFluentWindow", "FilledFluentWindow",
+    "FilledMSFluentWindow", "FilledSplitFluentWindow", "FluentMainWindow",
+    "TopNavigationFluentWindow", "GuideWindow", "DrawerWindow", "Drawer", "SplashScreen",
+    "FluentHybridWindow", "HybridSplashScreen", "FluentWidget",
+    "MessageBox", "Dialog", "MessageDialog", "MessageBoxBase", "MaskDialogBase",
+    "FolderListDialog", "ColorDialog", "FlyoutDialog", "TopNavigationDialog",
+    "IndeterminateProgressRingDialog", "ShortcutDialog",
+    "ToolTip", "ToolTipFilter", "AcrylicToolTipFilter", "StateToolTip", "Flyout", "TeachingTip",
+    "RoundMenu", "CheckableMenu", "SystemTrayMenu", "CompleterMenu", "TextEditMenu",
+    "MenuBar", "MenuBarItem", "AcrylicMenu", "AcrylicCompleterMenu", "AcrylicLineEditMenu",
+    "AcrylicLineEditBase",
+    "Toast", "ProgressToast", "IndeterminateProgressToast", "ProgressInfoBar",
+    "RoundProgressInfoBar",
+    "CommandPalette", "CommandManager", "CommandBarView",
+    "VerticalCommandBar", "ResponsiveCommandBar", "MovableCommandBar",
+    "VerticalCommandBarView", "ResponsiveCommandBarView", "MovableCommandBarView",
+    "VerticalToolPanel", "VerticalToolPanelView", "HorizontalToolPanelView",
+    "ScrollableToolPanelView", "ResponsiveToolPanelView", "RoundTabBar", "RoundTabWidget",
+    "NavigationPushButton", "NavigationToolButton", "NavigationBarPushButton",
+    "NavigationItemHeader", "NavigationUserCard", "NavigationAvatarWidget",
+    "PivotItem", "SegmentedItem", "SegmentedToolItem", "SegmentedToggleToolItem",
+    "TopNavigationBar", "TabWidget", "FlipImageDelegate", "VerticalFlipView",
+    "FilledNavigationBar", "FilledMSNavigationBar",
+    "FrozenColumnTableView", "FilterBuilder", "PropertyInspector", "DocumentTabView",
+    "WorkspaceManager", "AutoHideDockManager", "TaskCenter", "LogConsole",
+    "NotificationCenter", "StreamingSceneView", "SurfacePicker", "SceneProject",
+    "ConversationWorkspace", "ConversationCoordinator", "MockEventReplayer",
+    "WindowMaterialController", "WindowMaterial", "InteractiveDrawingWidget",
+    "theme-designer", "theme-style-guide", "icon-guide",
 }
 
 VISUAL_DEDICATED_IDS = {
@@ -164,6 +211,55 @@ class TestPagesShots(unittest.TestCase):
             for lang in ("zh", "en"):
                 rec = self.by_key[(wid, lang)]
                 self.assertEqual(rec["source"], f"preview:{wid}", f"{wid} ({lang}) dedicated preview expected")
+
+    def test_no_trigger_cards_or_preview_errors_remain(self):
+        trigger_re = re.compile("|".join(f"(?:{p})" for p in TRIGGER_CARD_PATTERNS))
+        for entry in self.widgets:
+            for lang in ("zh", "en"):
+                rec = self.by_key[(entry["id"], lang)]
+                with self.subTest(id=entry["id"], lang=lang):
+                    for key in ("previewError", "curatedError", "classError"):
+                        self.assertNotIn(key, rec, f"{entry['id']} ({lang}) had {key}: {rec.get(key)}")
+                    hits = [t for t in (rec.get("visibleTexts") or []) if trigger_re.search(str(t))]
+                    self.assertEqual(hits, [], f"{entry['id']} ({lang}) still shows trigger-card copy: {hits}")
+                    self.assertTrue(rec.get("visibleTexts"), f"{entry['id']} ({lang}) missing visibleTexts audit")
+
+    def test_english_visible_texts_have_no_cjk(self):
+        cjk = re.compile(r"[\u4e00-\u9fff]")
+        for entry in self.widgets:
+            rec = self.by_key[(entry["id"], "en")]
+            bad = [t for t in (rec.get("visibleTexts") or []) if cjk.search(str(t))]
+            self.assertEqual(bad, [], f"English visible text retains CJK for {entry['id']}: {bad[:3]}")
+
+    def test_dedicated_visual_ids_render_real_previews(self):
+        curated_expected = {
+            "theme-designer", "icon-browser", "window-material-acceptance",
+        }
+        for wid in sorted(DEDICATED_PREVIEW_IDS - curated_expected):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                with self.subTest(id=wid, lang=lang):
+                    self.assertEqual(rec["source"], f"preview:{wid}", f"{wid} ({lang}) must use its real FluentKit preview")
+        for wid in ("theme-designer", "icon-browser", "window-material-acceptance"):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                self.assertEqual(rec["source"], f"preview:{wid}")
+
+    def test_audit_report_records_all_controls_without_open_problems(self):
+        audit_path = SITE_DIR / "widget-screenshot-audit.json"
+        self.assertTrue(audit_path.is_file(), "widget-screenshot-audit.json must be generated")
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+        self.assertEqual(audit["summary"]["widgetCount"], 467)
+        self.assertEqual(len(audit["widgets"]), 467)
+        self.assertEqual(audit["summary"]["triggerCardRemaining"], 0)
+        self.assertEqual(audit["summary"]["unexpectedRepresentative"], 0)
+        self.assertEqual(audit["summary"]["previewErrors"], 0)
+        self.assertEqual(audit["summary"]["cjkErrors"], 0)
+        self.assertEqual(audit["summary"]["widthErrors"], 0)
+        self.assertEqual(audit["summary"]["duplicateHashes"], 0)
+        self.assertEqual(audit["summary"]["missingRecords"], 0)
+        self.assertEqual(audit["problems"], [])
+        self.assertTrue((SITE_DIR / "widget-screenshot-audit.md").is_file())
 
     def test_workbench_canvas_audit_is_english_and_recorded(self):
         expectations = {

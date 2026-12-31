@@ -402,7 +402,7 @@ def _preview_command_bar(parent=None) -> QWidget:
         parent,
     )
     bar = CommandBar(outer)
-    log = CaptionLabel("点击任意命令查看触发记录…", outer)
+    log = CaptionLabel("最近执行：保存 (Ctrl+S)", outer)
     for icon, text in (
         (FluentIcon.ADD, "新建"),
         (FluentIcon.SAVE, "保存"),
@@ -967,9 +967,9 @@ def _preview_echarts_chart(parent=None) -> QWidget:
     # In offscreen mode avoid spawning Chromium process automatically; offer manual mount button
     is_offscreen = os.environ.get("QT_QPA_PLATFORM", "").lower() == "offscreen"
     info = CaptionLabel(
-        "当前运行于离屏环境，已跳过 Chromium 子进程挂载以保证稳定与秒开；桌面环境下点击下方按钮可挂载真实 EChartsWidget。"
+        "当前运行于离屏环境，已跳过 Chromium 子进程自动挂载。"
         if is_offscreen
-        else "WebEngine 环境就绪，点击按钮可挂载真实 ECharts 交互图表。",
+        else "WebEngine 环境就绪，可渲染 ECharts 交互图表。",
         outer,
     )
     info.setWordWrap(True)

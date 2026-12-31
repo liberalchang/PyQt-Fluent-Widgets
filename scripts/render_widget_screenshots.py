@@ -70,6 +70,12 @@ WIDE_ITEM_IDS = {
     "assistant-panel",
     "vispy-2d-3d-drawing",
 }
+DEDICATED_WIDE_IDS = {
+    "ConversationWorkspace",
+    "ConversationCoordinator",
+    "MockEventReplayer",
+    "SceneProject",
+}
 WIDE_FACTORIES = {
     "top_navigation_window",
     "file_manager_page",
@@ -260,6 +266,129 @@ EN_SUPPLEMENT: Dict[str, str] = {
     "水平圆形拾色器": "Horizontal circle color picker",
     "垂直圆形拾色器": "Vertical circle color picker",
     "流式圆形拾色器": "Flow circle color picker",
+    # ---- embedded data/workspace/conversation component copy ----
+    "组合逻辑：": "Combine logic:",
+    "满足全部 (AND)": "Match all (AND)",
+    "满足任一 (OR)": "Match any (OR)",
+    "添加条件": "Add condition",
+    "清空": "Clear",
+    "输入值…": "Enter value…",
+    "删除条件": "Remove condition",
+    "等于": "Equals",
+    "不等于": "Not equals",
+    "包含": "Contains",
+    "开头为": "Starts with",
+    "结尾为": "Ends with",
+    "大于": "Greater than",
+    "大于等于": "Greater than or equal",
+    "小于": "Less than",
+    "小于等于": "Less than or equal",
+    "属于": "In",
+    "为空": "Is empty",
+    "不为空": "Is not empty",
+    "是": "Yes",
+    "否": "No",
+    "未选择对象": "No object selected",
+    "（多个值）": "(multiple values)",
+    "任务中心": "Task Center",
+    "全部": "All",
+    "等待中": "Pending",
+    "进行中": "Running",
+    "已完成": "Completed",
+    "失败": "Failed",
+    "已取消": "Cancelled",
+    "取消": "Cancel",
+    "重试": "Retry",
+    "清空已完成": "Clear finished",
+    "暂无任务": "No tasks",
+    "筛选日志关键词...": "Filter log keywords...",
+    "复制": "Copy",
+    "已读": "Read",
+    "全部已读": "Mark all read",
+    "暂无通知": "No notifications",
+    "信息": "Info",
+    "成功": "Success",
+    "警告": "Warning",
+    "错误": "Error",
+    "固定": "Pin",
+    "收起": "Collapse",
+    "暂无打开的文档": "No open documents",
+    "会话": "Conversations",
+    "新建": "New",
+    "筛选会话…": "Filter conversations…",
+    "重命名": "Rename",
+    "删除": "Delete",
+    "未选择会话": "No conversation selected",
+    "详情": "Details",
+    "解除绑定": "Detach",
+    "详情与审批": "Details & Approvals",
+    "多会话 AI 工作区": "Multi-session AI Workspace",
+    "空闲": "Idle",
+    "生成中": "Streaming",
+    "正在停止": "Stopping",
+    "出错": "Error",
+    "输入消息…": "Type a message…",
+    "发送": "Send",
+    "停止": "Stop",
+    "工具调用": "Tool Calls",
+    "审批": "Approvals",
+    "场景引用": "Scene Citations",
+    "附件": "Attachments",
+    "暂无工具调用": "No tool calls",
+    "暂无审批": "No approvals",
+    "暂无场景引用": "No scene citations",
+    "暂无附件": "No attachments",
+    "当前为空状态：可配置标题、描述与操作回调。": "Empty state: configurable title, description and action callback.",
+    "当前筛选条件下没有记录。": "No records match the current filter.",
+    "可在内容、加载、空态、错误与离线状态间切换。": "Switch between content, loading, empty, error and offline states.",
+    "StreamingChatView 离屏预览模式（WebEngine Markdown / KaTeX 流式渲染）。": "StreamingChatView offscreen preview (WebEngine Markdown / KaTeX streaming).",
+    "StreamingChatView 使用 WebEngine 渲染 Markdown / KaTeX 流式消息。": "StreamingChatView renders Markdown / KaTeX streaming messages with WebEngine.",
+    "StreamingChatView 预览区": "StreamingChatView preview area",
+    "最近执行：保存 (Ctrl+S)": "Last executed: Save (Ctrl+S)",
+    "当前运行于离屏环境，已跳过 Chromium 子进程自动挂载。": "Running offscreen: Chromium auto-mount skipped.",
+    "WebEngine 环境就绪，可渲染 ECharts 交互图表。": "WebEngine ready: interactive ECharts chart available.",
+    "按图标名搜索（如 HOME / EDIT / PLUS / ARROW）…": "Search icon names (e.g. HOME / EDIT / PLUS / ARROW)…",
+    "上一页": "Previous",
+    "下一页": "Next",
+    "图标总数": "Total icons",
+    "按钮状态：已就绪": "Button state: ready",
+    "工具按钮状态：已就绪": "Tool button state: ready",
+    "当前选中：Star Platinum": "Selected: Star Platinum",
+    "当前引用条目：#1": "Active citation: #1",
+    "安装 ToolTipFilter 的按钮": "Button with ToolTipFilter",
+    "安装 ToolTipFilter 的标签（500ms）": "Label with ToolTipFilter (500ms)",
+    "自动滚动": "Auto scroll",
+    "工具/任务": "Tools / Tasks",
+    "引用": "Citations",
+    "用户": "User",
+    "助手": "Assistant",
+    "工具": "Tool",
+    "生成中…": "Generating…",
+    "回到底部": "Back to bottom",
+    "已停止": "Stopped",
+    "待审批": "Pending approval",
+    "已批准": "Approved",
+    "已拒绝": "Rejected",
+    "已过期": "Expired",
+    "已失效": "Superseded",
+    "拒绝": "Reject",
+    "确认应用": "Apply",
+    "差异预览": "Diff preview",
+    "编辑草稿": "Edit draft",
+    "查看原文": "View original",
+    "复制原文": "Copy original",
+    "复制引用": "Copy citation",
+    "定位": "Locate",
+    "已定位": "Located",
+    "已删除": "Deleted",
+    "不确定": "Unknown",
+    "运行中": "Running",
+    "开": "On",
+    "关": "Off",
+    "复制原始消息": "Copy raw message",
+    "重试消息": "Retry message",
+    "已停止生成，保留已接收内容。": "Generation stopped; received content is kept.",
+    "尝试": "attempts",
 }
 
 
@@ -806,7 +935,7 @@ def _is_large_control(widget) -> bool:
 
 def _build_class_body(cls, cls_name: str, lang: str):
     from PySide6.QtCore import Qt
-    from PySide6.QtWidgets import QVBoxLayout
+    from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout
 
     from fluentkit import CardWidget, CaptionLabel
 
@@ -821,18 +950,24 @@ def _build_class_body(cls, cls_name: str, lang: str):
     body = CardWidget()
     body.setObjectName("WidgetShotBody")
     lay = QVBoxLayout(body)
-    lay.setContentsMargins(22, 20, 22, 20)
+    lay.setContentsMargins(22, 18, 22, 18)
     lay.setSpacing(10)
+    caption = CaptionLabel(f"{cls_name} · {_S(lang, '交互预览', 'interactive preview')}", body)
     if _is_large_control(widget):
-        widget.setMinimumHeight(280)
+        widget.setMinimumHeight(260)
+        widget.setMinimumWidth(760)
+        widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         lay.addWidget(widget, 1)
-        lay.addWidget(CaptionLabel(f"{cls_name} · {_S(lang, '交互预览', 'interactive preview')}", body))
+        lay.addWidget(caption, 0, Qt.AlignmentFlag.AlignLeft)
     else:
-        lay.addStretch(1)
-        lay.addWidget(widget, 0, Qt.AlignmentFlag.AlignCenter)
-        lay.addWidget(CaptionLabel(f"{cls_name} · {_S(lang, '交互预览', 'interactive preview')}", body), 0, Qt.AlignmentFlag.AlignHCenter)
-        lay.addStretch(1)
-        body.setMinimumHeight(200)
+        row = QHBoxLayout()
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(18)
+        row.addWidget(widget, 0, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
+        row.addWidget(caption, 0, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
+        row.addStretch(1)
+        lay.addLayout(row)
+        lay.addStretch(0)
     return body
 
 
@@ -1233,7 +1368,7 @@ def _save_png(root, out_path: Path) -> Tuple[int, int, int, str]:
         raise RuntimeError(f"Null pixmap for {out_path}")
     dpr = float(pm.width()) / max(1.0, float(root.width()))
     if abs(dpr - 1.0) > 0.01:
-        pm = pm.scaled(root.width(), root.height(), Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+        pm = pm.scaled(root.width(), root.height(), Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation)
     tmp = out_path.with_suffix(".tmp.png")
     if not pm.save(str(tmp), "PNG"):
         raise RuntimeError(f"Failed to save temporary PNG for {out_path}")
@@ -1276,6 +1411,108 @@ def _collect_shot_audit_texts(*objects) -> List[str]:
     return texts
 
 
+def _collect_visible_texts(root) -> List[str]:
+    """Collect user-visible text from a rendered preview widget tree (for audits/tests)."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import (
+        QAbstractButton,
+        QAbstractItemView,
+        QComboBox,
+        QGroupBox,
+        QLabel,
+        QLineEdit,
+        QListWidget,
+        QPlainTextEdit,
+        QTabBar,
+        QTableWidget,
+        QTextEdit,
+        QTreeWidget,
+        QTreeWidgetItem,
+        QWidget,
+    )
+
+    texts: List[str] = []
+    seen = set()
+
+    def add(value) -> None:
+        text = str(value or "").strip()
+        if text and text not in seen:
+            seen.add(text)
+            texts.append(text)
+
+    for obj in (root,):
+        fn = getattr(obj, "shot_text_inventory", None)
+        if callable(fn):
+            try:
+                for value in fn():
+                    add(value)
+            except Exception:
+                pass
+
+    widgets = [root] + list(root.findChildren(QWidget))
+    for widget in widgets:
+        try:
+            if widget is not root and not widget.isVisibleTo(root):
+                continue
+        except Exception:
+            pass
+        try:
+            if isinstance(widget, QTabBar):
+                for idx in range(widget.count()):
+                    add(widget.tabText(idx))
+            elif isinstance(widget, QLabel):
+                add(widget.text())
+            elif isinstance(widget, QAbstractButton):
+                add(widget.text())
+            elif isinstance(widget, QGroupBox):
+                add(widget.title())
+            elif isinstance(widget, QComboBox):
+                add(widget.currentText())
+                add(widget.placeholderText() if hasattr(widget, "placeholderText") else "")
+            elif isinstance(widget, QLineEdit):
+                add(widget.text())
+                add(widget.placeholderText())
+            elif isinstance(widget, (QTextEdit, QPlainTextEdit)):
+                add(widget.toPlainText())
+            elif isinstance(widget, QListWidget):
+                for idx in range(min(widget.count(), 24)):
+                    item = widget.item(idx)
+                    if item is not None:
+                        add(item.text())
+            elif isinstance(widget, QTreeWidget):
+                def walk(item: QTreeWidgetItem) -> None:
+                    add(item.text(0))
+                    for col in range(1, min(4, item.columnCount())):
+                        add(item.text(col))
+                    for child_idx in range(min(item.childCount(), 8)):
+                        walk(item.child(child_idx))
+
+                for idx in range(min(widget.topLevelItemCount(), 12)):
+                    walk(widget.topLevelItem(idx))
+            elif isinstance(widget, QTableWidget):
+                for col in range(min(widget.columnCount(), 8)):
+                    header = widget.horizontalHeaderItem(col)
+                    if header is not None:
+                        add(header.text())
+                for row in range(min(widget.rowCount(), 12)):
+                    for col in range(min(widget.columnCount(), 8)):
+                        item = widget.item(row, col)
+                        if item is not None:
+                            add(item.text())
+            elif isinstance(widget, QAbstractItemView):
+                model = widget.model()
+                if model is not None:
+                    for row in range(min(model.rowCount(), 12)):
+                        for col in range(min(model.columnCount(), 6)):
+                            idx = model.index(row, col)
+                            value = idx.data(Qt.ItemDataRole.DisplayRole)
+                            if isinstance(value, str):
+                                add(value)
+        except Exception:
+            continue
+    return texts
+
+
 def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, Dict[str, Any]]],
                nav_index: Dict[str, Dict[str, Any]], *, write: bool = True,
                site_dir: Path = SITE_DIR) -> Dict[str, Any]:
@@ -1302,10 +1539,19 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
         # family demo) render the exact fluentkit class instead of reusing the
         # parent family preview.
         item = None
+    item_target_key = str((item or {}).get("targetKey") or "")
+    item_unsplit = bool(item) and not item_target_key
     wide = bool(
-        (item and (str(item.get("kind") or "") == "composite" or str(item.get("itemId") or "") in WIDE_ITEM_IDS))
+        (item and str(item.get("itemId") or "") in WIDE_ITEM_IDS)
+        or (
+            item_unsplit
+            and (
+                str(item.get("kind") or "") == "composite"
+                or str(item.get("previewFactory") or "") in WIDE_FACTORIES
+            )
+        )
         or (str(widget_rec.get("category")) in ("windows",) and wid not in COMPACT_DEDICATED_IDS)
-        or (item and str(item.get("previewFactory") or "") in WIDE_FACTORIES)
+        or (wid in DEDICATED_WIDE_IDS)
     )
 
     category = str((meta_lang or {}).get("page", {}).get("title") or (widget_rec.get("categoryTitle") if lang == "zh" else widget_rec.get("category") or ""))
@@ -1318,6 +1564,7 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
     root = None
     audit_remaining: List[str] = []
     shot_audit_texts: List[str] = []
+    visible_texts: List[str] = []
     width = height = nbytes = 0
     digest = ""
     try:
@@ -1416,6 +1663,8 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
                     shot_audit_texts = _collect_shot_audit_texts(body, root)
                     audit_remaining = collect_cjk_texts(root, visible_only=True) + [s for s in shot_audit_texts if _has_cjk(s)]
 
+            visible_texts = _collect_visible_texts(root)
+
             if write:
                 width, height, nbytes, digest = _save_png(root, out_path)
             else:
@@ -1441,6 +1690,8 @@ def render_one(widget_rec: Dict[str, Any], lang: str, meta: Dict[str, Dict[str, 
     if shot_audit_texts:
         rec["shotAuditCount"] = len(shot_audit_texts)
         rec["shotAuditTexts"] = shot_audit_texts[:160]
+    if visible_texts:
+        rec["visibleTexts"] = visible_texts[:200]
     rec.update(evidence)
     return rec
 

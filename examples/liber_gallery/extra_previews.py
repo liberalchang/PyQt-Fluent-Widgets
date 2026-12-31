@@ -158,7 +158,7 @@ def _preview_extra_icons(parent=None) -> QWidget:
     prev_btn = PushButton("上一页", outer)
     page_label = CaptionLabel("", outer)
     next_btn = PushButton("下一页", outer)
-    copied_label = CaptionLabel("点击任意图标可复制枚举名", outer)
+    copied_label = CaptionLabel(f"{len(ant_items) + len(draw_items) + len(fluent_items)} icons", outer)
     bar.addWidget(lib_combo)
     bar.addWidget(search, 1)
     bar.addWidget(prev_btn)
@@ -1071,9 +1071,9 @@ def _preview_chat_streaming_web(parent=None) -> QWidget:
 
     is_offscreen = os.environ.get("QT_QPA_PLATFORM", "").lower() == "offscreen"
     info = BodyLabel(
-        "检测到离屏环境，点击下方按钮可手动挂载 StreamingChatView。"
+        "StreamingChatView 离屏预览模式（WebEngine Markdown / KaTeX 流式渲染）。"
         if is_offscreen
-        else "点击按钮挂载 StreamingChatView（WebEngine Markdown / KaTeX 流式渲染）。",
+        else "StreamingChatView 使用 WebEngine 渲染 Markdown / KaTeX 流式消息。",
         outer,
     )
     info.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
@@ -1084,7 +1084,7 @@ def _preview_chat_streaming_web(parent=None) -> QWidget:
     stage.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
     holder = QVBoxLayout(stage)
     holder.setContentsMargins(6, 6, 6, 6)
-    placeholder_tip = CaptionLabel("StreamingChatView 占位区（点击下方按钮后挂载 WebEngine 视图）", stage)
+    placeholder_tip = CaptionLabel("StreamingChatView 预览区", stage)
     placeholder_tip.setAlignment(Qt.AlignCenter)
     holder.addWidget(placeholder_tip, 1)
     lay.addWidget(stage, 1)
