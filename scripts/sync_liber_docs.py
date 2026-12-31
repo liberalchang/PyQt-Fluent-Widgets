@@ -25,6 +25,7 @@ import os
 from pathlib import Path
 import re
 import struct
+import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -32,7 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from examples.liber_gallery.catalog import CATALOG, CATEGORIES
+from examples.liber_gallery.catalog import CATALOG, CATEGORIES, CATEGORY_MAP
 from examples.liber_gallery.dev_metadata import (
     METADATA_SCHEMA_VERSION,
     build_versioned_metadata,
@@ -230,11 +231,16 @@ def sync_asset_dims(
 ) -> Dict[str, List[int]]:
     dims = _load_existing_asset_dims(asset_dims_path)
     assets_root = asset_dims_path.parent / "assets"
+    scan_site_dir = asset_dims_path.parent
+    if not assets_root.is_dir() and liber_assets_dir.parent.is_dir():
+        # Partial/temp-dir sync calls (e.g. tests) may point asset_dims_path outside the site tree.
+        assets_root = liber_assets_dir.parent
+        scan_site_dir = assets_root.parent
 
-    # Remove stale liber entries that no longer exist on disk
+    # Remove stale liber/widgets/en entries that no longer exist on disk
     for key in list(dims.keys()):
-        if key.startswith("assets/liber/"):
-            target = asset_dims_path.parent / key
+        if key.startswith(("assets/liber/", "assets/widgets/", "assets/en/")):
+            target = scan_site_dir / key
             if not target.exists():
                 dims.pop(key, None)
 
@@ -243,6 +249,17 @@ def sync_asset_dims(
             rel = f"assets/liber/{png.name}"
             w, h = _read_png_dimensions(png)
             dims[rel] = [w, h]
+
+    # Recursive scan for per-widget zh/en screenshots: assets/widgets/**/*.png and assets/en/**/*.png
+    if assets_root.is_dir():
+        for sub in ("widgets", "en"):
+            sub_dir = assets_root / sub
+            if not sub_dir.is_dir():
+                continue
+            for png in sorted(sub_dir.rglob("*.png")):
+                rel = png.relative_to(scan_site_dir).as_posix()
+                w, h = _read_png_dimensions(png)
+                dims[rel] = [w, h]
 
     # Also update existing root-level assets/*.png dimensions when a local assets/ directory exists;
     # keep GIF entries and do not delete root keys absent in partial/temp-dir sync calls.
@@ -260,72 +277,47 @@ def sync_asset_dims(
 
 
 def generate_screenshots(
-    output_dir: Path = LIBER_ASSETS_DIR,
+    output_dir: Optional[Path] = None,
     *,
-    width: int = 920,
-    height: int = 560,
+    width: int = 0,
+    height: int = 0,
 ) -> List[Path]:
-    """Render deterministic offscreen PNG screenshots from live Gallery preview widgets."""
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    if os.name == "nt" and not os.environ.get("QT_QPA_FONTDIR"):
-        win_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
-        if win_fonts.exists():
-            os.environ["QT_QPA_FONTDIR"] = str(win_fonts)
+    """Render native Qt (Windows) zh/en screenshots for all 36 catalog widgets.
 
-    from PySide6.QtCore import QSize
-    from PySide6.QtGui import QFont, QFontDatabase
-    from PySide6.QtWidgets import QApplication
-    from fluentkit import Theme, resetDesignTokens, setTheme, setThemeColor
-    from examples.liber_gallery.previews import create_preview_widget
-
-    app = QApplication.instance() or QApplication([])
-    if os.name == "nt":
-        win_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
-        loaded_families = []
-        for fname in ("msyh.ttc", "msyhbd.ttc", "segoeui.ttf", "consola.ttf"):
-            fpath = win_fonts / fname
-            if fpath.exists():
-                fid = QFontDatabase.addApplicationFont(str(fpath))
-                if fid >= 0:
-                    loaded_families.extend(QFontDatabase.applicationFontFamilies(fid))
-        if loaded_families:
-            preferred = next((f for f in loaded_families if "YaHei" in f), loaded_families[0])
-            app.setFont(QFont(preferred, 10))
-    resetDesignTokens()
-    setTheme(Theme.LIGHT)
-    setThemeColor("#009faa")
-
-    output_dir.mkdir(parents=True, exist_ok=True)
+    Delegates to ``scripts/shots_liber.py`` in a child process with
+    ``QT_QPA_PLATFORM=windows`` so Vispy/OpenGL and QtWebEngine render natively
+    and never fall back to offscreen placeholders.
+    """
+    script = REPO_ROOT / "scripts" / "shots_liber.py"
+    env = os.environ.copy()
+    env["QT_QPA_PLATFORM"] = "windows"
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONPATH"] = str(REPO_ROOT)
+    cmd = [sys.executable, "-B", str(script)]
+    if output_dir is not None:
+        # Optional override for the docs/site root (used by tests/tools); default is repo docs/site.
+        cmd.extend(["--site-dir", str(output_dir)])
+    res = subprocess.run(
+        cmd,
+        cwd=str(REPO_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if res.stdout:
+        print(res.stdout, end="")
+    if res.returncode != 0:
+        raise RuntimeError(f"shots_liber.py failed ({res.returncode}): {res.stderr.strip()}")
+    site_dir = output_dir if output_dir is not None else DOCS_SITE_DIR
     saved: List[Path] = []
-
     for item in CATALOG:
-        eid = str(item["id"])
-        fkey = str(item["previewFactory"])
-        is_composite = bool(item.get("isComposite"))
-        target_size = QSize(1120, 660) if is_composite else QSize(width, height)
-
-        widget = create_preview_widget(fkey)
-        try:
-            widget.resize(target_size)
-            widget.show()
-            app.processEvents()
-            app.processEvents()
-            pixmap = widget.grab()
-            out_path = output_dir / f"{eid}.png"
-            pixmap.save(str(out_path), "PNG")
-            saved.append(out_path)
-        finally:
-            cleanup = getattr(widget, "cleanup", None)
-            if callable(cleanup):
-                cleanup()
-            else:
-                shutdown = getattr(widget, "shutdown", None)
-                if callable(shutdown):
-                    shutdown()
-            widget.close()
-            widget.deleteLater()
-            app.processEvents()
-
+        page_id = CATEGORY_MAP[str(item["categoryId"])]["pageId"]
+        for root in (site_dir / "assets" / "widgets", site_dir / "assets" / "en" / "widgets"):
+            p = root / page_id / f"{item['id']}.png"
+            if p.exists():
+                saved.append(p)
     return saved
 
 
@@ -370,13 +362,13 @@ def collect_gallery_summary(metadata: Optional[Dict[str, Any]] = None) -> Dict[s
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Sync Liber Gallery metadata & screenshots to docs/site/")
-    parser.add_argument("--screenshots", action="store_true", help="Render offscreen PNG screenshots to docs/site/assets/liber/")
+    parser.add_argument("--screenshots", action="store_true", help="Render native Windows zh/en PNG screenshots for all catalog widgets")
     parser.add_argument("--metadata-report", type=Path, default=None, help="Optionally write dev_metadata crossref JSON")
     args = parser.parse_args(argv)
 
     if args.screenshots:
         shots = generate_screenshots()
-        print(f"Generated {len(shots)} screenshots in {LIBER_ASSETS_DIR}")
+        print(f"Generated {len(shots)} screenshot files under {DOCS_SITE_DIR / 'assets'}")
 
     meta = build_versioned_metadata(repo_root=REPO_ROOT)
     write_data_liber_js(metadata=meta)

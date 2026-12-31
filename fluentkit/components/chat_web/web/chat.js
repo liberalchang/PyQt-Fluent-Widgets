@@ -5,6 +5,15 @@
   const messagesEl = document.getElementById("messages");
   const jumpBtn = document.getElementById("jumpBottom");
 
+  const UI_TEXT = {
+    zh: { copy: "复制", expand: "展开", collapse: "收起", regenerate: "重新生成", delete: "删除", newMessage: "↓ 新消息" },
+    en: { copy: "Copy", expand: "Expand", collapse: "Collapse", regenerate: "Regenerate", delete: "Delete", newMessage: "↓ New message" },
+  };
+  let uiLang = "zh";
+  function uiText(key) {
+    return (UI_TEXT[uiLang] || UI_TEXT.zh)[key] || UI_TEXT.zh[key];
+  }
+
   /** @type {Map<string, object>} */
   const store = new Map();
   /** @type {string[]} */
@@ -130,9 +139,9 @@
         `<span>${escapeHtml(lang || "code")}</span>` +
         `<span class="code-header-actions">` +
         (lineCount > CODE_COLLAPSE_LINES
-          ? `<button type="button" data-toggle-code="1">展开</button>`
+          ? `<button type="button" data-toggle-code="1">${uiText("expand")}</button>`
           : "") +
-        `<button type="button" data-copy-code="1">复制</button>` +
+        `<button type="button" data-copy-code="1">${uiText("copy")}</button>` +
         `</span>`;
       pre.replaceWith(wrap);
       wrap.appendChild(header);
@@ -143,7 +152,7 @@
         const toggle = header.querySelector("[data-toggle-code]");
         toggle.addEventListener("click", () => {
           wrap.classList.toggle("collapsed");
-          toggle.textContent = wrap.classList.contains("collapsed") ? "展开" : "收起";
+          toggle.textContent = wrap.classList.contains("collapsed") ? uiText("expand") : uiText("collapse");
         });
       }
 
@@ -197,9 +206,9 @@
     actions.className = "actions";
     actions.hidden = !msg.showActions && !msg.streaming;
     actions.innerHTML =
-      `<button type="button" title="复制" data-act="copy">⧉</button>` +
-      `<button type="button" title="重新生成" data-act="regenerate">↻</button>` +
-      `<button type="button" class="danger" title="删除" data-act="delete">✕</button>`;
+      `<button type="button" title="${uiText("copy")}" data-act="copy">⧉</button>` +
+      `<button type="button" title="${uiText("regenerate")}" data-act="regenerate">↻</button>` +
+      `<button type="button" class="danger" title="${uiText("delete")}" data-act="delete">✕</button>`;
     actions.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-act]");
       if (!btn) return;
@@ -351,6 +360,12 @@
       if (accent) document.documentElement.style.setProperty("--accent", accent);
       document.getElementById("hljs-light").disabled = !!dark;
       document.getElementById("hljs-dark").disabled = !dark;
+    },
+
+    setLanguage(language) {
+      uiLang = String(language || "").toLowerCase().startsWith("en") ? "en" : "zh";
+      document.documentElement.lang = uiLang === "en" ? "en" : "zh-CN";
+      if (jumpBtn) jumpBtn.textContent = uiText("newMessage");
     },
 
     appendMessage(msg) {

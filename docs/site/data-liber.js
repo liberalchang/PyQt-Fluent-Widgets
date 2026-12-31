@@ -32,7 +32,7 @@ window.DOCS_LIBER = [
         "codeTitle": "NumberBox 示例",
         "images": [
           {
-            "src": "assets/liber/number-box.png",
+            "src": "assets/widgets/liber-input/number-box.png",
             "alt": "NumberBox 统一桌面 Gallery 预览",
             "caption": "NumberBox（统一桌面 Gallery 渲染）"
           }
@@ -55,7 +55,7 @@ window.DOCS_LIBER = [
         "codeTitle": "UnitSpinBox 示例",
         "images": [
           {
-            "src": "assets/liber/unit-spin-box.png",
+            "src": "assets/widgets/liber-input/unit-spin-box.png",
             "alt": "UnitSpinBox 统一桌面 Gallery 预览",
             "caption": "UnitSpinBox（统一桌面 Gallery 渲染）"
           }
@@ -78,7 +78,7 @@ window.DOCS_LIBER = [
         "codeTitle": "PathPicker 示例",
         "images": [
           {
-            "src": "assets/liber/path-picker.png",
+            "src": "assets/widgets/liber-input/path-picker.png",
             "alt": "PathPicker 统一桌面 Gallery 预览",
             "caption": "PathPicker（统一桌面 Gallery 渲染）"
           }
@@ -101,7 +101,7 @@ window.DOCS_LIBER = [
         "codeTitle": "ChatInput 示例",
         "images": [
           {
-            "src": "assets/liber/chat-input.png",
+            "src": "assets/widgets/liber-input/chat-input.png",
             "alt": "ChatInput 统一桌面 Gallery 预览",
             "caption": "ChatInput（统一桌面 Gallery 渲染）"
           }
@@ -121,7 +121,14 @@ window.DOCS_LIBER = [
         "keywords": "input enhanced labellineedit clickableslider tooltipslider 前缀 后缀 滑动条 提示",
         "code": "from PySide6.QtCore import Qt\nfrom fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider\n\nedit = LabelLineEdit(prefix=\"https://\", suffix=\".com\")\nedit.setText(\"github\")\ns1 = ClickableSlider(Qt.Horizontal)\ns2 = ToolTipSlider(Qt.Horizontal)",
         "codeKind": "snippet",
-        "codeTitle": "LabelLineEdit / ClickableSlider / ToolTipSlider 示例"
+        "codeTitle": "LabelLineEdit / ClickableSlider / ToolTipSlider 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-input/enhanced-inputs.png",
+            "alt": "LabelLineEdit / ClickableSlider / ToolTipSlider 统一桌面 Gallery 预览",
+            "caption": "LabelLineEdit / ClickableSlider / ToolTipSlider（统一桌面 Gallery 渲染）"
+          }
+        ]
       },
       {
         "id": "color-pickers",
@@ -137,7 +144,14 @@ window.DOCS_LIBER = [
         "keywords": "color picker circle screen palette button dropdown 颜色 选择器 吸管 调色板",
         "code": "from fluentkit import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon\n\nbtn = ColorButton(\"#009faa\", \"选择颜色\", icon=FluentIcon.PALETTE)\ncircle = CircleColorPicker([\"#009faa\", \"#0078d4\", \"#107c10\", \"#d83b01\"])\ncircle.colorChanged.connect(lambda c: print(\"color:\", c.name()))",
         "codeKind": "snippet",
-        "codeTitle": "扩展颜色选择器 (Circle / Screen / Palette) 示例"
+        "codeTitle": "扩展颜色选择器 (Circle / Screen / Palette) 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-input/color-pickers.png",
+            "alt": "扩展颜色选择器 (Circle / Screen / Palette) 统一桌面 Gallery 预览",
+            "caption": "扩展颜色选择器 (Circle / Screen / Palette)（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -172,7 +186,7 @@ window.DOCS_LIBER = [
         "codeTitle": "数据管理页（文件管理组合） 示例",
         "images": [
           {
-            "src": "assets/liber/file-manager-page.png",
+            "src": "assets/widgets/liber-data/file-manager-page.png",
             "alt": "数据管理页（文件管理组合） 统一桌面 Gallery 预览",
             "caption": "数据管理页（文件管理组合）（统一桌面 Gallery 渲染）"
           }
@@ -195,7 +209,7 @@ window.DOCS_LIBER = [
         "codeTitle": "SortableTableWidget 示例",
         "images": [
           {
-            "src": "assets/liber/sortable-table.png",
+            "src": "assets/widgets/liber-data/sortable-table.png",
             "alt": "SortableTableWidget 统一桌面 Gallery 预览",
             "caption": "SortableTableWidget（统一桌面 Gallery 渲染）"
           }
@@ -218,7 +232,7 @@ window.DOCS_LIBER = [
         "codeTitle": "FluentDataGrid 示例",
         "images": [
           {
-            "src": "assets/liber/fluent-data-grid.png",
+            "src": "assets/widgets/liber-data/fluent-data-grid.png",
             "alt": "FluentDataGrid 统一桌面 Gallery 预览",
             "caption": "FluentDataGrid（统一桌面 Gallery 渲染）"
           }
@@ -241,7 +255,7 @@ window.DOCS_LIBER = [
         "codeTitle": "PropertyGrid 示例",
         "images": [
           {
-            "src": "assets/liber/property-grid.png",
+            "src": "assets/widgets/liber-data/property-grid.png",
             "alt": "PropertyGrid 统一桌面 Gallery 预览",
             "caption": "PropertyGrid（统一桌面 Gallery 渲染）"
           }
@@ -264,7 +278,7 @@ window.DOCS_LIBER = [
         "codeTitle": "FluentForm 示例",
         "images": [
           {
-            "src": "assets/liber/fluent-form.png",
+            "src": "assets/widgets/liber-data/fluent-form.png",
             "alt": "FluentForm 统一桌面 Gallery 预览",
             "caption": "FluentForm（统一桌面 Gallery 渲染）"
           }
@@ -303,7 +317,7 @@ window.DOCS_LIBER = [
         "codeTitle": "TopNavigationBar 轻量模式 示例",
         "images": [
           {
-            "src": "assets/liber/top-navigation-bar.png",
+            "src": "assets/widgets/liber-navigation/top-navigation-bar.png",
             "alt": "TopNavigationBar 轻量模式 统一桌面 Gallery 预览",
             "caption": "TopNavigationBar 轻量模式（统一桌面 Gallery 渲染）"
           }
@@ -323,7 +337,14 @@ window.DOCS_LIBER = [
         "keywords": "window top navigation fluent 顶部 导航 窗口",
         "code": "from PySide6.QtWidgets import QWidget\nfrom fluentkit import TopNavigationFluentWindow, FluentIcon\n\nwin = TopNavigationFluentWindow()\npage = QWidget()\npage.setObjectName(\"homePage\")\nwin.addSubInterface(page, FluentIcon.HOME, \"首页\")",
         "codeKind": "snippet",
-        "codeTitle": "TopNavigationFluentWindow 示例"
+        "codeTitle": "TopNavigationFluentWindow 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-navigation/top-navigation-window.png",
+            "alt": "TopNavigationFluentWindow 统一桌面 Gallery 预览",
+            "caption": "TopNavigationFluentWindow（统一桌面 Gallery 渲染）"
+          }
+        ]
       },
       {
         "id": "menu-bar",
@@ -339,7 +360,14 @@ window.DOCS_LIBER = [
         "keywords": "menu menubar roundmenu 菜单栏 下拉菜单",
         "code": "from fluentkit import MenuBar, Action, FluentIcon\n\nbar = MenuBar()\nfile_menu = bar.addMenu(\"文件(&F)\", FluentIcon.FOLDER)\nfile_menu.addAction(Action(FluentIcon.SAVE, \"保存\"))",
         "codeKind": "snippet",
-        "codeTitle": "MenuBar / MenuBarItem 示例"
+        "codeTitle": "MenuBar / MenuBarItem 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-navigation/menu-bar.png",
+            "alt": "MenuBar / MenuBarItem 统一桌面 Gallery 预览",
+            "caption": "MenuBar / MenuBarItem（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -374,7 +402,7 @@ window.DOCS_LIBER = [
         "codeTitle": "CommandBar 示例",
         "images": [
           {
-            "src": "assets/liber/command-bar.png",
+            "src": "assets/widgets/liber-command/command-bar.png",
             "alt": "CommandBar 统一桌面 Gallery 预览",
             "caption": "CommandBar（统一桌面 Gallery 渲染）"
           }
@@ -397,7 +425,7 @@ window.DOCS_LIBER = [
         "codeTitle": "CommandManager / CommandPalette 示例",
         "images": [
           {
-            "src": "assets/liber/command-palette.png",
+            "src": "assets/widgets/liber-command/command-palette.png",
             "alt": "CommandManager / CommandPalette 统一桌面 Gallery 预览",
             "caption": "CommandManager / CommandPalette（统一桌面 Gallery 渲染）"
           }
@@ -417,7 +445,14 @@ window.DOCS_LIBER = [
         "keywords": "commandbar commandbarview vertical responsive movable 命令栏 垂直 响应式 可拖拽",
         "code": "from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon\n\nbar = ResponsiveCommandBar()\nbar.addAction(Action(FluentIcon.ADD, \"新建\"))\nbar.addAction(Action(FluentIcon.SAVE, \"保存\"))",
         "codeKind": "snippet",
-        "codeTitle": "Vertical / Responsive / MovableCommandBar & Views 示例"
+        "codeTitle": "Vertical / Responsive / MovableCommandBar & Views 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-command/command-bar-variants.png",
+            "alt": "Vertical / Responsive / MovableCommandBar & Views 统一桌面 Gallery 预览",
+            "caption": "Vertical / Responsive / MovableCommandBar & Views（统一桌面 Gallery 渲染）"
+          }
+        ]
       },
       {
         "id": "tool-panel",
@@ -433,7 +468,14 @@ window.DOCS_LIBER = [
         "keywords": "tool panel vertical horizontal scrollable responsive 工具面板",
         "code": "from fluentkit import VerticalToolPanel, FluentIcon\n\npanel = VerticalToolPanel()\npanel.addTool({\"icon\": FluentIcon.EDIT, \"tooltip\": \"绘制\"})\npanel.addTool({\"icon\": FluentIcon.ZOOM_IN, \"tooltip\": \"放大\"})",
         "codeKind": "snippet",
-        "codeTitle": "VerticalToolPanel / ToolPanelViews 示例"
+        "codeTitle": "VerticalToolPanel / ToolPanelViews 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-command/tool-panel.png",
+            "alt": "VerticalToolPanel / ToolPanelViews 统一桌面 Gallery 预览",
+            "caption": "VerticalToolPanel / ToolPanelViews（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -465,7 +507,14 @@ window.DOCS_LIBER = [
         "keywords": "drawer window 抽屉 侧边 窗口",
         "code": "from PySide6.QtWidgets import QWidget\nfrom fluentkit import Drawer\n\ncontainer = QWidget()\ndrawer = Drawer(container, \"left\")\ndrawer.show_drawer()",
         "codeKind": "snippet",
-        "codeTitle": "DrawerWindow / Drawer 示例"
+        "codeTitle": "DrawerWindow / Drawer 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-windows/drawer-window.png",
+            "alt": "DrawerWindow / Drawer 统一桌面 Gallery 预览",
+            "caption": "DrawerWindow / Drawer（统一桌面 Gallery 渲染）"
+          }
+        ]
       },
       {
         "id": "hybrid-window",
@@ -482,7 +531,14 @@ window.DOCS_LIBER = [
         "code": "from fluentkit.hybrid import FluentHybridWindow\n\nwin = FluentHybridWindow()\nwin.resize(900, 600)\nwin.show()",
         "codeKind": "snippet",
         "codeTitle": "FluentHybridWindow / HybridSplashScreen 示例",
-        "extraDep": "需 QtQuick / QtQml（PySide6）"
+        "extraDep": "需 QtQuick / QtQml（PySide6）",
+        "images": [
+          {
+            "src": "assets/widgets/liber-windows/hybrid-window.png",
+            "alt": "FluentHybridWindow / HybridSplashScreen 统一桌面 Gallery 预览",
+            "caption": "FluentHybridWindow / HybridSplashScreen（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -517,7 +573,7 @@ window.DOCS_LIBER = [
         "codeTitle": "AdaptiveLayout / AdaptiveGridLayout 示例",
         "images": [
           {
-            "src": "assets/liber/adaptive-layout.png",
+            "src": "assets/widgets/liber-layout/adaptive-layout.png",
             "alt": "AdaptiveLayout / AdaptiveGridLayout 统一桌面 Gallery 预览",
             "caption": "AdaptiveLayout / AdaptiveGridLayout（统一桌面 Gallery 渲染）"
           }
@@ -540,7 +596,7 @@ window.DOCS_LIBER = [
         "codeTitle": "ListDetailsView 示例",
         "images": [
           {
-            "src": "assets/liber/list-details-view.png",
+            "src": "assets/widgets/liber-layout/list-details-view.png",
             "alt": "ListDetailsView 统一桌面 Gallery 预览",
             "caption": "ListDetailsView（统一桌面 Gallery 渲染）"
           }
@@ -563,7 +619,7 @@ window.DOCS_LIBER = [
         "codeTitle": "FluentDockWidget 示例",
         "images": [
           {
-            "src": "assets/liber/fluent-dock-widget.png",
+            "src": "assets/widgets/liber-layout/fluent-dock-widget.png",
             "alt": "FluentDockWidget 统一桌面 Gallery 预览",
             "caption": "FluentDockWidget（统一桌面 Gallery 渲染）"
           }
@@ -583,7 +639,14 @@ window.DOCS_LIBER = [
         "keywords": "splitter fluent dragonly layout 分割器 布局 折叠",
         "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QWidget\nfrom fluentkit import FluentSplitter, DragOnlySplitter\n\nsp = FluentSplitter(Qt.Horizontal)\nsp.addWidget(QWidget())\nsp.addWidget(QWidget())",
         "codeKind": "snippet",
-        "codeTitle": "FluentSplitter / DragOnlySplitter 示例"
+        "codeTitle": "FluentSplitter / DragOnlySplitter 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-layout/fluent-splitter.png",
+            "alt": "FluentSplitter / DragOnlySplitter 统一桌面 Gallery 预览",
+            "caption": "FluentSplitter / DragOnlySplitter（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -618,7 +681,7 @@ window.DOCS_LIBER = [
         "codeTitle": "StateView / EmptyState / Skeleton 示例",
         "images": [
           {
-            "src": "assets/liber/state-feedback.png",
+            "src": "assets/widgets/liber-feedback/state-feedback.png",
             "alt": "StateView / EmptyState / Skeleton 统一桌面 Gallery 预览",
             "caption": "StateView / EmptyState / Skeleton（统一桌面 Gallery 渲染）"
           }
@@ -641,7 +704,7 @@ window.DOCS_LIBER = [
         "codeTitle": "StatusBadge / Tag / StatusBar 示例",
         "images": [
           {
-            "src": "assets/liber/status-indicators.png",
+            "src": "assets/widgets/liber-feedback/status-indicators.png",
             "alt": "StatusBadge / Tag / StatusBar 统一桌面 Gallery 预览",
             "caption": "StatusBadge / Tag / StatusBar（统一桌面 Gallery 渲染）"
           }
@@ -677,7 +740,14 @@ window.DOCS_LIBER = [
         "keywords": "icon antdesign drawicon fluenticon 图标 浏览器 搜索 600",
         "code": "from fluentkit import AntDesignIcon, DrawIcon, FluentIcon, ToolButton\n\nb1 = ToolButton(AntDesignIcon.HOME)\nb2 = ToolButton(DrawIcon.LINE)\nb3 = ToolButton(FluentIcon.ADD)",
         "codeKind": "snippet",
-        "codeTitle": "AntDesignIcon / DrawIcon / FluentIcon 示例"
+        "codeTitle": "AntDesignIcon / DrawIcon / FluentIcon 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-icons/extra-icons.png",
+            "alt": "AntDesignIcon / DrawIcon / FluentIcon 统一桌面 Gallery 预览",
+            "caption": "AntDesignIcon / DrawIcon / FluentIcon（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -713,7 +783,7 @@ window.DOCS_LIBER = [
         "extraDep": "可选 numpy / vispy / Pillow",
         "images": [
           {
-            "src": "assets/liber/scene-viewer-page.png",
+            "src": "assets/widgets/liber-drawing/scene-viewer-page.png",
             "alt": "三维文件查看器（组合页） 统一桌面 Gallery 预览",
             "caption": "三维文件查看器（组合页）（统一桌面 Gallery 渲染）"
           }
@@ -737,7 +807,7 @@ window.DOCS_LIBER = [
         "extraDep": "可选 numpy / vispy",
         "images": [
           {
-            "src": "assets/liber/scene-property-panel.png",
+            "src": "assets/widgets/liber-drawing/scene-property-panel.png",
             "alt": "ScenePropertyPanel / ScenePropertyBinder 统一桌面 Gallery 预览",
             "caption": "ScenePropertyPanel / ScenePropertyBinder（统一桌面 Gallery 渲染）"
           }
@@ -761,7 +831,7 @@ window.DOCS_LIBER = [
         "extraDep": "可选 numpy / vispy",
         "images": [
           {
-            "src": "assets/liber/scene-overlays-measure.png",
+            "src": "assets/widgets/liber-drawing/scene-overlays-measure.png",
             "alt": "LayerPanel / 视角辅助 / 测量工具 统一桌面 Gallery 预览",
             "caption": "LayerPanel / 视角辅助 / 测量工具（统一桌面 Gallery 渲染）"
           }
@@ -782,7 +852,14 @@ window.DOCS_LIBER = [
         "code": "import numpy as np\nfrom fluentkit import VispyWidget2D\n\nw2d = VispyWidget2D()\nxs = np.linspace(0, 10, 100)\nw2d.add_line(np.column_stack([xs, np.sin(xs)]), color=\"#009faa\", width=2.0)",
         "codeKind": "snippet",
         "codeTitle": "VispyWidget2D / 3D / DrawingView / DrawingViewWorkbench / InteractiveDrawingWidget 示例",
-        "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）"
+        "extraDep": "需 numpy + vispy（pip install -e \".[full]\"）",
+        "images": [
+          {
+            "src": "assets/widgets/liber-drawing/vispy-2d-3d-drawing.png",
+            "alt": "VispyWidget2D / 3D / DrawingView / DrawingViewWorkbench / InteractiveDrawingWidget 统一桌面 Gallery 预览",
+            "caption": "VispyWidget2D / 3D / DrawingView / DrawingViewWorkbench / InteractiveDrawingWidget（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   },
@@ -818,7 +895,7 @@ window.DOCS_LIBER = [
         "extraDep": "可选 PySide6-Addons (QtWebEngine) / numpy",
         "images": [
           {
-            "src": "assets/liber/echarts-chart.png",
+            "src": "assets/widgets/liber-charts/echarts-chart.png",
             "alt": "EChartsWidget / ChartManager 统一桌面 Gallery 预览",
             "caption": "EChartsWidget / ChartManager（统一桌面 Gallery 渲染）"
           }
@@ -857,7 +934,7 @@ window.DOCS_LIBER = [
         "codeTitle": "AssistantPanel（模拟流式） 示例",
         "images": [
           {
-            "src": "assets/liber/assistant-panel.png",
+            "src": "assets/widgets/liber-ai/assistant-panel.png",
             "alt": "AssistantPanel（模拟流式） 统一桌面 Gallery 预览",
             "caption": "AssistantPanel（模拟流式）（统一桌面 Gallery 渲染）"
           }
@@ -880,7 +957,7 @@ window.DOCS_LIBER = [
         "codeTitle": "ToolCallCard / DiffView / ApprovalCard / CitationView 示例",
         "images": [
           {
-            "src": "assets/liber/ai-cards-diff.png",
+            "src": "assets/widgets/liber-ai/ai-cards-diff.png",
             "alt": "ToolCallCard / DiffView / ApprovalCard / CitationView 统一桌面 Gallery 预览",
             "caption": "ToolCallCard / DiffView / ApprovalCard / CitationView（统一桌面 Gallery 渲染）"
           }
@@ -901,7 +978,14 @@ window.DOCS_LIBER = [
         "code": "from PySide6.QtWidgets import QWidget, QVBoxLayout\nfrom fluentkit.components.chat_web import StreamingChatView\n\nhost = QWidget()\nview = StreamingChatView(host)\nQVBoxLayout(host).addWidget(view)\nview.appendMessage(\"user\", \"你好\")",
         "codeKind": "snippet",
         "codeTitle": "StreamingChatView (WebEngine) 示例",
-        "extraDep": "需 QtWebEngine（来自 PySide6-Addons）"
+        "extraDep": "需 QtWebEngine（来自 PySide6-Addons）",
+        "images": [
+          {
+            "src": "assets/widgets/liber-ai/chat-streaming-web.png",
+            "alt": "StreamingChatView (WebEngine) 统一桌面 Gallery 预览",
+            "caption": "StreamingChatView (WebEngine)（统一桌面 Gallery 渲染）"
+          }
+        ]
       },
       {
         "id": "chat-native",
@@ -917,7 +1001,14 @@ window.DOCS_LIBER = [
         "keywords": "chat native conversation bubble codeblock 原生 对话 气泡 代码块",
         "code": "from fluentkit import ChatConversationView, ChatRole\n\nconv = ChatConversationView()\nconv.addMessage(ChatRole.USER, \"你好，演示原生对话\")\nconv.addMessage(ChatRole.ASSISTANT, \"已渲染纯 Qt 对话消息。\")",
         "codeKind": "snippet",
-        "codeTitle": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble 示例"
+        "codeTitle": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble 示例",
+        "images": [
+          {
+            "src": "assets/widgets/liber-ai/chat-native.png",
+            "alt": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble 统一桌面 Gallery 预览",
+            "caption": "ChatConversationView / ChatMessageWidget / CodeBlockWidget / ChatBubble（统一桌面 Gallery 渲染）"
+          }
+        ]
       }
     ]
   }

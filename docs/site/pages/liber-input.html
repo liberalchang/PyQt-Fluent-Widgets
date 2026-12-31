@@ -19,13 +19,13 @@
   <meta property="og:description" content="数值、单位、路径、增强输入、颜色选择器与对话输入控件。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/liber/number-box.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/liber-input/number-box.png">
   <meta property="og:image:alt" content="输入（M3–M9 扩展） — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="输入（M3–M9 扩展） | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="数值、单位、路径、增强输入、颜色选择器与对话输入控件。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/liber/number-box.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"输入（M3–M9 扩展） | PySide6-Fluent-Kit 文档","description":"数值、单位、路径、增强输入、颜色选择器与对话输入控件。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/liber/number-box.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 输入（M3–M9 扩展）, 基本输入, NumberBox, UnitSpinBox, PathPicker, ChatInput, LabelLineEdit / ClickableSlider / ToolTipSlider, 扩展颜色选择器 (Circle / Screen / Palette)","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"输入（M3–M9 扩展）","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/liber-input/number-box.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"输入（M3–M9 扩展） | PySide6-Fluent-Kit 文档","description":"数值、单位、路径、增强输入、颜色选择器与对话输入控件。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/liber-input/number-box.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 输入（M3–M9 扩展）, 基本输入, NumberBox, UnitSpinBox, PathPicker, ChatInput, LabelLineEdit / ClickableSlider / ToolTipSlider, 扩展颜色选择器 (Circle / Screen / Palette)","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"输入（M3–M9 扩展）","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -143,7 +143,7 @@
 <h3>NumberBox</h3>
 <p>遵循 Fluent 设计的通用数值输入框，支持上下限、步进、小数位、越界夹取与键盘步进。</p>
 <div class="seo-images">
-<figure><img src="../assets/liber/number-box.png" alt="NumberBox 统一桌面 Gallery 预览" loading="lazy">
+<figure><img src="../assets/widgets/liber-input/number-box.png" alt="NumberBox 统一桌面 Gallery 预览" loading="lazy">
 <figcaption>NumberBox（统一桌面 Gallery 渲染）</figcaption>
 </figure>
 </div>
@@ -157,7 +157,7 @@ box.valueChanged.connect(lambda v: print(&quot;value:&quot;, v))</code></pre>
 <h3>UnitSpinBox</h3>
 <p>带单位切换与系数换算的数值输入控件，自动维护基准值 baseValue()，适合工程参数录入。</p>
 <div class="seo-images">
-<figure><img src="../assets/liber/unit-spin-box.png" alt="UnitSpinBox 统一桌面 Gallery 预览" loading="lazy">
+<figure><img src="../assets/widgets/liber-input/unit-spin-box.png" alt="UnitSpinBox 统一桌面 Gallery 预览" loading="lazy">
 <figcaption>UnitSpinBox（统一桌面 Gallery 渲染）</figcaption>
 </figure>
 </div>
@@ -177,7 +177,7 @@ spin.unitChanged.connect(lambda u: print(&quot;unit:&quot;, u, &quot;base:&quot;
 <h3>PathPicker</h3>
 <p>统一的文件/目录路径选择控件，支持文件过滤、存在性校验、清空按钮与可注入对话框处理器。</p>
 <div class="seo-images">
-<figure><img src="../assets/liber/path-picker.png" alt="PathPicker 统一桌面 Gallery 预览" loading="lazy">
+<figure><img src="../assets/widgets/liber-input/path-picker.png" alt="PathPicker 统一桌面 Gallery 预览" loading="lazy">
 <figcaption>PathPicker（统一桌面 Gallery 渲染）</figcaption>
 </figure>
 </div>
@@ -195,7 +195,7 @@ picker.pathChanged.connect(lambda p: print(&quot;path:&quot;, p))</code></pre>
 <h3>ChatInput</h3>
 <p>AI 对话多行输入控件，支持 Enter/Ctrl+Enter 发送模式切换、字符上限、流式停止按钮与自动增高。</p>
 <div class="seo-images">
-<figure><img src="../assets/liber/chat-input.png" alt="ChatInput 统一桌面 Gallery 预览" loading="lazy">
+<figure><img src="../assets/widgets/liber-input/chat-input.png" alt="ChatInput 统一桌面 Gallery 预览" loading="lazy">
 <figcaption>ChatInput（统一桌面 Gallery 渲染）</figcaption>
 </figure>
 </div>
@@ -212,6 +212,11 @@ inp.sendRequested.connect(lambda text: print(&quot;send:&quot;, text))</code></p
       <section id="enhanced-inputs" class="seo-widget">
 <h3>LabelLineEdit / ClickableSlider / ToolTipSlider</h3>
 <p>增强输入与滑动条：前后缀标签输入框 LabelLineEdit、支持点击跳转的 ClickableSlider 与带数值浮标提示的 ToolTipSlider。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-input/enhanced-inputs.png" alt="LabelLineEdit / ClickableSlider / ToolTipSlider 统一桌面 Gallery 预览" loading="lazy">
+<figcaption>LabelLineEdit / ClickableSlider / ToolTipSlider（统一桌面 Gallery 渲染）</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider</code></td></tr><tr><th>构造签名</th><td><code>LabelLineEdit(parent=None, prefix=None, suffix=None) / ClickableSlider(orientation, parent=None) / ToolTipSlider(orientation=Qt.Horizontal, parent=None)</code></td></tr><tr><th>常用方法</th><td>setText(s), setRange(lo, hi), setValue(v), value()</td></tr><tr><th>常用信号</th><td>textChanged(str), valueChanged(int)</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
 from fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider
@@ -224,6 +229,11 @@ s2 = ToolTipSlider(Qt.Horizontal)</code></pre>
       <section id="color-pickers" class="seo-widget">
 <h3>扩展颜色选择器 (Circle / Screen / Palette)</h3>
 <p>扩展颜色选择控件套件：CircleColorPicker 预设色环、ScreenColorPicker 屏幕吸管、ColorButton 颜色按钮、ColorPalette 调色板与 DropDownColorPalette。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-input/color-pickers.png" alt="扩展颜色选择器 (Circle / Screen / Palette) 统一桌面 Gallery 预览" loading="lazy">
+<figcaption>扩展颜色选择器 (Circle / Screen / Palette)（统一桌面 Gallery 渲染）</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CircleColorPicker, ScreenColorPicker, ColorButton, ColorPalette, DropDownColorPalette</code></td></tr><tr><th>构造签名</th><td><code>CircleColorPicker(colors=None, parent=None) / ScreenColorPicker(color=Qt.white, parent=None) / ColorButton(color, title, parent=None)</code></td></tr><tr><th>常用方法</th><td>setColor(c), color()</td></tr><tr><th>常用信号</th><td>colorChanged(QColor)</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon
 

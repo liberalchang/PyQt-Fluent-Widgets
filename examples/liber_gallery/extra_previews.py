@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
+    QSplitter,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -90,6 +91,7 @@ from fluentkit import (
     VerticalToolPanel,
     BoolValidator,
 )
+from .preview_i18n import is_english, t
 
 
 def _fallback(title: str, description: str, hint: str = "", parent: Optional[QWidget] = None) -> QWidget:
@@ -824,15 +826,28 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
     outer = QWidget(parent)
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(10, 10, 10, 10)
-    tabs = QTabWidget(outer)
+    lay.setSpacing(8)
 
-    w2d = VispyWidget2D(tabs)
+    view_split = QSplitter(Qt.Horizontal, outer)
+    view_split.setHandleWidth(6)
+    view_split.setChildrenCollapsible(False)
+
+    w2d = VispyWidget2D(view_split)
     xs = np.linspace(0, 10, 120)
     pts2d = np.column_stack([xs, np.sin(xs)])
     w2d.add_line(pts2d, color="#009faa", width=2.5)
-    tabs.addTab(w2d, "VispyWidget2D")
+    w2d.add_line(np.column_stack([xs, np.cos(xs)]), color="#e11d48", width=2.0)
+    rng2 = np.random.default_rng(11)
+    sx = rng2.uniform(0.4, 9.6, 28)
+    w2d.add_markers(np.column_stack([sx, np.sin(sx)]), colors="#16a34a", sizes=8.0)
+    try:
+        w2d.canvas.view.camera.set_range(x=(-0.6, 10.6), y=(-1.6, 1.6))
+        w2d.canvas.update_grid()
+    except Exception:
+        pass
+    view_split.addWidget(w2d)
 
-    w3d = VispyWidget3D(tabs)
+    w3d = VispyWidget3D(view_split)
     t3 = np.linspace(0, 4 * np.pi, 180)
     helix = np.column_stack([np.cos(t3) * 2.0, np.sin(t3) * 2.0, np.linspace(-2.0, 2.0, 180)])
     w3d.add_axes(2.2)
@@ -847,8 +862,13 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
     ])
     w3d.add_points(pts3, colors=cols3, sizes=7.0)
     w3d.auto_range()
-    tabs.addTab(w3d, "VispyWidget3D")
+    view_split.addWidget(w3d)
+    view_split.setStretchFactor(0, 1)
+    view_split.setStretchFactor(1, 1)
+    view_split.setSizes([520, 520])
+    lay.addWidget(view_split, 3)
 
+    tabs = QTabWidget(outer)
     dv = DrawingView(tabs)
     tabs.addTab(dv, "DrawingView")
 
@@ -863,12 +883,13 @@ def _preview_vispy_2d_3d_drawing(parent=None) -> QWidget:
     tabs.addTab(idw, "InteractiveDrawingWidget")
 
     outer.tabs = tabs
+    outer.viewSplit = view_split
     outer.w2d = w2d
     outer.w3d = w3d
     outer.dv = dv
     outer.idw = idw
 
-    lay.addWidget(tabs, 1)
+    lay.addWidget(tabs, 2)
     outer._cleaned = False
 
     def _cleanup():
@@ -938,7 +959,7 @@ def _preview_chat_streaming_web(parent=None) -> QWidget:
     holder.addWidget(placeholder_tip, 1)
     lay.addWidget(stage, 1)
 
-    state = {"view": None}
+    state = {"view": None, "ready": False}
     btn = PrimaryPushButton("挂载 StreamingChatView", outer, FluentIcon.CHAT)
 
     def _mount():
@@ -947,16 +968,44 @@ def _preview_chat_streaming_web(parent=None) -> QWidget:
         try:
             view = StreamingChatView(stage)
             state["view"] = view
+            state["ready"] = False
+            try:
+                view.pageReady.connect(lambda: state.__setitem__("ready", True))
+            except Exception:
+                pass
             placeholder_tip.hide()
             holder.removeWidget(placeholder_tip)
             holder.addWidget(view, 1)
             btn.setEnabled(False)
-            info.setText("StreamingChatView 已挂载并写入示例消息。")
+            info.setText(t("StreamingChatView 已挂载并写入示例消息。", "StreamingChatView mounted with sample messages."))
+            try:
+                view.setTheme(False, "#009faa")
+            except Exception:
+                pass
+            if is_english() and hasattr(view, "setLanguage"):
+                try:
+                    view.setLanguage("en")
+                except Exception:
+                    pass
             if hasattr(view, "appendMessage"):
-                view.appendMessage("user", "请演示 Markdown 与公式。")
-                view.appendMessage("assistant", "已支持 **Markdown** 与代码块高亮。")
+                if is_english():
+                    view.appendMessage("user", "Please demonstrate Markdown, code highlighting, and KaTeX math.", msg_id="m1")
+                    view.appendMessage(
+                        "assistant",
+                        "**Markdown**, fenced code blocks, and inline math `$E = mc^2$` are rendered natively:\n\n"
+                        "```python\n"
+                        "from fluentkit.components.chat_web import StreamingChatView\n\n"
+                        "chat = StreamingChatView(parent)\n"
+                        "chat.appendMessage('assistant', 'Streaming response ready.')\n"
+                        "```",
+                        msg_id="m2",
+                        show_actions=True,
+                    )
+                else:
+                    view.appendMessage("user", "请演示 Markdown 与公式。")
+                    view.appendMessage("assistant", "已支持 **Markdown** 与代码块高亮。")
         except Exception as exc:
-            info.setText(f"挂载失败：{exc}")
+            info.setText(t(f"挂载失败：{exc}", f"Mount failed: {exc}"))
 
     btn.clicked.connect(_mount)
     lay.addWidget(btn, 0, Qt.AlignLeft)

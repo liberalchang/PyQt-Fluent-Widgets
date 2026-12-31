@@ -134,6 +134,11 @@ class StreamingChatView(QWebEngineView if WEBENGINE_AVAILABLE else QWidget):
             accent = themeColor().name()
         self._call("setTheme", bool(dark), accent)
 
+    def setLanguage(self, language: str = "zh"):
+        """同步界面文案语言（zh / en）到前端。"""
+        lang = "en" if str(language or "").lower().startswith("en") else "zh"
+        self._call("setLanguage", lang)
+
     def appendMessage(
         self,
         role: str,
