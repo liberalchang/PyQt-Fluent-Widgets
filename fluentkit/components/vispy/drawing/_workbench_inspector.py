@@ -424,8 +424,8 @@ class _WorkbenchInspectorMixin:
                     rid = self.drawingWidget.createRectangleWithSize(anchor, self.engEdit1.text(), self.engEdit2.text(), default_unit=unit)
                 if rid:
                     self.drawingWidget.selectPrimitive(rid, append=False)
-                    label = "功能区域" if tool == "zone" else "精确矩形"
-                    self.show_toast(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建{label}")
+                    label = self._t("功能区域", "Functional Zone") if tool == "zone" else self._t("精确矩形", "Exact rectangle")
+                    self.show_toast(self._t(f"已在 ({anchor[0]:.2f}, {anchor[1]:.2f}) 创建{label}", f"Created {label} at ({anchor[0]:.2f}, {anchor[1]:.2f})"))
                     self._record_event("added", f"{label} {rid[:8]} @ ({anchor[0]:.2f},{anchor[1]:.2f})")
             elif tool == "path":
                 length_val = float(self.engEdit1.text())
@@ -433,7 +433,7 @@ class _WorkbenchInspectorMixin:
                 length_mm = convert_length(length_val, unit, "mm")
                 self.drawingWidget.setPathConstraints(length_mm, angle_val)
                 if self._confirm_path():
-                    self.show_toast("已创建定长路径")
+                    self.show_toast(self._t("已创建定长路径", "Fixed-length path created"))
                     self.conflictOpt1Btn.hide()
                     self.conflictOpt2Btn.hide()
         except ValueError as exc:
@@ -475,10 +475,10 @@ class _WorkbenchInspectorMixin:
         if idx == 0 and iss.metadata.get("actual_length_m") is not None and self.drawingWidget.canvas:
             length_m = float(iss.metadata["actual_length_m"])
             if self._confirm_path(length_m):
-                self.show_toast(f"已采用实际距离 {length_m:.2f} m 创建路径")
+                self.show_toast(self._t(f"已采用实际距离 {length_m:.2f} m 创建路径", f"Created path using actual distance {length_m:.2f} m"))
                 self._record_event("conflict_resolved", f"采用实际距离 {length_m:.2f} m")
         elif idx == 1:
-            self.show_toast("已保留约束长度，请重新选择终点")
+            self.show_toast(self._t("已保留约束长度，请重新选择终点", "Constraint length kept; select the end point again"))
             self._record_event("conflict_resolved", "保留约束长度并等待重新选点")
         self.refresh_ui()
 
@@ -530,10 +530,10 @@ class _WorkbenchInspectorMixin:
             return
         lyr = cv.layer_manager.getLayer(ent.layer_id)
         if lyr is None or not lyr.visible or not ent.data.visible:
-            self.show_toast(f"对象 {ent.data.name} 当前已隐藏（仅可在列表定位）")
+            self.show_toast(self._t(f"对象 {ent.data.name} 当前已隐藏（仅可在列表定位）", f"Object {ent.data.name} is hidden (locate via list only)"))
             return
         if lyr.locked or ent.data.locked:
-            self.show_toast(f"对象 {ent.data.name} 位于锁定图层（只读）")
+            self.show_toast(self._t(f"对象 {ent.data.name} 位于锁定图层（只读）", f"Object {ent.data.name} is on a locked layer (read-only)"))
             return
         cv.selection_manager.setSelection([eid])
         self.refresh_ui()

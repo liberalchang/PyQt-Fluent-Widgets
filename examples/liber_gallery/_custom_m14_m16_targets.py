@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .preview_i18n import is_english, t
 from .previews import preview_page
 
 from fluentkit import (
@@ -96,7 +97,7 @@ def _build_launcher_card(
     head_row.addWidget(StrongBodyLabel(title, card), 1)
     missing = [m for m in required_modules if not _module_available(m)]
     badge = StatusBadge(
-        "依赖就绪（按需启动）" if not missing else f"缺少依赖: {', '.join(missing)}",
+        t("依赖就绪（按需启动）", "Dependencies ready (on-demand)") if not missing else t(f"缺少依赖: {', '.join(missing)}", f"Missing dependencies: {', '.join(missing)}"),
         level=StatusLevel.SUCCESS if not missing else StatusLevel.WARNING,
         parent=card,
         showDot=True,
@@ -115,15 +116,15 @@ def _build_launcher_card(
         lay.addWidget(hl)
 
     if missing and install_hint:
-        hint = CaptionLabel(f"安装提示：{install_hint}", card)
+        hint = CaptionLabel(t(f"安装提示：{install_hint}", f"Install hint: {install_hint}"), card)
         hint.setWordWrap(True)
         lay.addWidget(hint)
 
     spawned: List[QWidget] = []
     status = CaptionLabel(
-        "尚未启动独立窗口；默认不初始化 GPU、WebEngine 或后台线程。"
+        t("尚未启动独立窗口；默认不初始化 GPU、WebEngine 或后台线程。", "No standalone window launched yet; GPU, WebEngine and background threads are not initialized by default.")
         if not missing
-        else "当前环境缺少可选依赖，仍可查看 API 与示例代码。",
+        else t("当前环境缺少可选依赖，仍可查看 API 与示例代码。", "Optional dependencies are missing; API and sample code remain available."),
         card,
     )
     status.setWordWrap(True)
@@ -159,7 +160,7 @@ def _build_launcher_card(
                 pass
         close_btn.setEnabled(False)
         launch_btn.setText(button_text)
-        status.setText("已关闭演示窗口并释放资源。")
+        status.setText(t("已关闭演示窗口并释放资源。", "Closed demo windows and released resources."))
 
     def _launch() -> Optional[QWidget]:
         if outer._cleaned:
@@ -170,7 +171,7 @@ def _build_launcher_card(
                 win.show()
                 win.raise_()
                 win.activateWindow()
-                status.setText(f"已置顶正在运行的窗口：{win.windowTitle()}")
+                status.setText(t(f"已置顶正在运行的窗口：{win.windowTitle()}", f"Raised running window: {win.windowTitle()}"))
                 return win
             except RuntimeError:
                 spawned.clear()
@@ -180,12 +181,12 @@ def _build_launcher_card(
             win.show()
             close_btn.setEnabled(True)
             launch_btn.setText(f"置顶：{title}")
-            status.setText(f"已启动真实演示窗口：{win.windowTitle()}（关闭页面或切换时自动清理）。")
+            status.setText(t(f"已启动真实演示窗口：{win.windowTitle()}（关闭页面或切换时自动清理）。", f"Launched real demo window: {win.windowTitle()} (auto-cleaned on page close/switch)."))
             return win
         except ImportError as exc:
-            status.setText(f"缺少可选依赖：{exc}" + (f" · {install_hint}" if install_hint else ""))
+            status.setText(t(f"缺少可选依赖：{exc}", f"Missing optional dependency: {exc}") + (f" · {install_hint}" if install_hint else ""))
         except Exception as exc:
-            status.setText(f"启动失败：{type(exc).__name__}: {exc}")
+            status.setText(t(f"启动失败：{type(exc).__name__}: {exc}", f"Launch failed: {type(exc).__name__}: {exc}"))
         return None
 
     launch_btn.clicked.connect(_launch)
@@ -341,15 +342,15 @@ def _build_m15_pointcloud_streaming(parent: Optional[QWidget] = None) -> QWidget
         return M15StreamDemoWindow(sample_points=50_000)
 
     return _build_launcher_card(
-        title="分块点云流式加载 (M15)",
-        subtitle="复用 examples/vispy/m15_stream_demo.py 的 M15StreamDemoWindow。默认不自动初始化 OpenGL/GPU 或后台加载线程；点击启动后在窗口内手动触发分块加载。",
+        title=t("分块点云流式加载 (M15)", "Chunked Point Cloud Streaming (M15)"),
+        subtitle=t("复用 examples/vispy/m15_stream_demo.py 的 M15StreamDemoWindow。默认不自动初始化 OpenGL/GPU 或后台加载线程；点击启动后在窗口内手动触发分块加载。", "Reuses M15StreamDemoWindow from examples/vispy/m15_stream_demo.py. OpenGL/GPU and background loading threads stay idle by default; launch the window and trigger chunked loading manually."),
         highlights=[
-            "StreamingSceneView 分块读取二进制 PCD 与首块到达提示",
-            "LOD 与视锥裁剪实时开关、有界队列与 GPU 内存预算统计",
-            "支持随时取消加载、清空场景并回收旧代次分块缓冲",
-            "默认以 50,000 合成点启动，兼顾响应速度与真实流式管线",
+            t("StreamingSceneView 分块读取二进制 PCD 与首块到达提示", "StreamingSceneView reads binary PCD chunks and reports first-chunk arrival"),
+            t("LOD 与视锥裁剪实时开关、有界队列与 GPU 内存预算统计", "Live LOD and frustum-culling toggles, bounded queue and GPU memory budget"),
+            t("支持随时取消加载、清空场景并回收旧代次分块缓冲", "Cancel loading anytime, clear the scene and recycle old chunk buffers"),
+            t("默认以 50,000 合成点启动，兼顾响应速度与真实流式管线", "Starts with 50,000 synthetic points for responsiveness and a real streaming pipeline"),
         ],
-        button_text="启动分块点云流式加载演示 (M15)",
+        button_text=t("启动分块点云流式加载演示 (M15)", "Launch Chunked Point Cloud Streaming (M15)"),
         window_factory=_factory,
         required_modules=["numpy", "vispy"],
         install_hint='pip install -e ".[full]"',
@@ -364,15 +365,15 @@ def _build_m15_surface_picking(parent: Optional[QWidget] = None) -> QWidget:
         return M15SurfacePickDemo()
 
     return _build_launcher_card(
-        title="表面拾取与测量 (M15)",
-        subtitle="复用 examples/vispy/m15_surface_pick_demo.py 的 M15SurfacePickDemo。按需启动真实三维视口，避免切换列表时提前初始化 OpenGL。",
+        title=t("表面拾取与测量 (M15)", "Surface Picking & Measurement (M15)"),
+        subtitle=t("复用 examples/vispy/m15_surface_pick_demo.py 的 M15SurfacePickDemo。按需启动真实三维视口，避免切换列表时提前初始化 OpenGL。", "Reuses M15SurfacePickDemo from examples/vispy/m15_surface_pick_demo.py. Launches the real 3D viewport on demand without initializing OpenGL when switching entries."),
         highlights=[
-            "网格 / 点云 / 半透明玻璃层射线拾取与粗层近似提示",
-            "距离 / 夹角 / 面积测量（含共面性与自交警告）",
-            "Z 轴剖切面穿透前层拾取后层、三维标注与 TransformGizmo 撤销",
-            "主从双视口联动（从视图保持顶视朝向，销毁自动解绑）",
+            t("网格 / 点云 / 半透明玻璃层射线拾取与粗层近似提示", "Ray picking across mesh/point-cloud/translucent layers with coarse-layer approximation hints"),
+            t("距离 / 夹角 / 面积测量（含共面性与自交警告）", "Distance, angle and area measurement with coplanarity and self-intersection warnings"),
+            t("Z 轴剖切面穿透前层拾取后层、三维标注与 TransformGizmo 撤销", "Z clipping plane pierces front layers, 3D annotations and TransformGizmo undo"),
+            t("主从双视口联动（从视图保持顶视朝向，销毁自动解绑）", "Linked master/secondary viewports with automatic unbind on destroy"),
         ],
-        button_text="启动表面拾取与测量演示 (M15)",
+        button_text=t("启动表面拾取与测量演示 (M15)", "Launch Surface Picking & Measurement (M15)"),
         window_factory=_factory,
         required_modules=["numpy", "vispy"],
         install_hint='pip install -e ".[full]"',
@@ -391,10 +392,10 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
 
     missing = [m for m in ("numpy", "vispy") if not _module_available(m)]
     head_row = QHBoxLayout()
-    head_row.addWidget(StrongBodyLabel("场景工程与导出 (M15)", card), 1)
+    head_row.addWidget(StrongBodyLabel(t("场景工程与导出 (M15)", "Scene Project & Export (M15)"), card), 1)
     head_row.addWidget(
         StatusBadge(
-            "依赖就绪（按需执行）" if not missing else f"缺少依赖: {', '.join(missing)}",
+            t("依赖就绪（按需执行）", "Dependencies ready (on-demand)") if not missing else t(f"缺少依赖: {', '.join(missing)}", f"Missing dependencies: {', '.join(missing)}"),
             level=StatusLevel.SUCCESS if not missing else StatusLevel.WARNING,
             parent=card,
             showDot=True,
@@ -403,9 +404,8 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
     lay.addLayout(head_row)
 
     desc = BodyLabel(
-        "复用 examples/vispy/m15_project_demo.py 的真实工程流程：默认不创建 GPU 视口，"
-        "点击运行后在独立临时目录生成 8 类样例资产（PCD/STL/PLY/GLB/PNG/OBJ/XYZ/LAS），"
-        "验证工程清单保存、目录移动恢复、缺失资源重连与图层导出，结束后立即释放视口。",
+        t("复用 examples/vispy/m15_project_demo.py 的真实工程流程：默认不创建 GPU 视口，点击运行后在独立临时目录生成 8 类样例资产（PCD/STL/PLY/GLB/PNG/OBJ/XYZ/LAS），验证工程清单保存、目录移动恢复、缺失资源重连与图层导出，结束后立即释放视口。",
+          "Reuses the real project workflow from examples/vispy/m15_project_demo.py. No GPU viewport is created by default; clicking Run creates eight sample asset types in a temporary directory and verifies project manifest save, move recovery, missing-resource relinking and layer export, then releases the viewport."),
         card,
     )
     desc.setWordWrap(True)
@@ -417,9 +417,9 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
         lay.addWidget(hint)
 
     btn_row = QHBoxLayout()
-    run_btn = PrimaryPushButton("运行场景工程闭环演示", card, FluentIcon.PLAY)
+    run_btn = PrimaryPushButton(t("运行场景工程闭环演示", "Run Scene Project Flow"), card, FluentIcon.PLAY)
     run_btn.setEnabled(not missing)
-    clear_btn = PushButton("清空日志", card)
+    clear_btn = PushButton(t("清空日志", "Clear Log"), card)
     btn_row.addWidget(run_btn)
     btn_row.addWidget(clear_btn)
     btn_row.addStretch(1)
@@ -428,10 +428,10 @@ def _build_m15_scene_project(parent: Optional[QWidget] = None) -> QWidget:
     log_box = PlainTextEdit(card)
     log_box.setReadOnly(True)
     log_box.setMinimumHeight(180)
-    log_box.setPlaceholderText("点击「运行场景工程闭环演示」查看真实保存、移动重连与导出结果…")
+    log_box.setPlaceholderText(t("点击「运行场景工程闭环演示」查看真实保存、移动重连与导出结果…", "Click Run Scene Project Flow to see real save, move/relink and export results…"))
     lay.addWidget(log_box, 1)
 
-    status = CaptionLabel("尚未运行（零 GPU 初始化）。", card)
+    status = CaptionLabel(t("尚未运行（零 GPU 初始化）。", "Not run yet (zero GPU initialization)."), card)
     lay.addWidget(status)
 
     outer._cleaned = False

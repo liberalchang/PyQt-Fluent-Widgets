@@ -214,14 +214,25 @@ _CUBE_FACES: List[Tuple[str, str, Tuple[int, int, int, int], Tuple[float, float,
     ("left", "左", (3, 0, 4, 7), (-1, 0, 0)),
 ]
 
+_CUBE_FACES_EN: List[Tuple[str, str, Tuple[int, int, int, int], Tuple[float, float, float]]] = [
+    ("top", "Top", (4, 5, 6, 7), (0, 0, 1)),
+    ("bottom", "Bottom", (0, 3, 2, 1), (0, 0, -1)),
+    ("front", "Front", (0, 1, 5, 4), (0, -1, 0)),
+    ("back", "Back", (2, 3, 7, 6), (0, 1, 0)),
+    ("side", "Right", (1, 2, 6, 5), (1, 0, 0)),
+    ("left", "Left", (3, 0, 4, 7), (-1, 0, 0)),
+]
+
 
 class ViewCube(QWidget):
     """可点击交互切换预设视角并同步相机方向的视角立方体"""
 
     viewSelected = Signal(str)
 
-    def __init__(self, scene_view: Optional[VispySceneView] = None, parent: Optional[QWidget] = None) -> None:
+    def __init__(self, scene_view: Optional[VispySceneView] = None, parent: Optional[QWidget] = None, *, language: str = "zh") -> None:
         super().__init__(parent)
+        self._language = "en" if str(language).lower().startswith("en") else "zh"
+        self._cube_faces = _CUBE_FACES_EN if self._language == "en" else _CUBE_FACES
         self._azimuth = 45.0
         self._elevation = 30.0
         self._current_view = "free"
@@ -229,8 +240,12 @@ class ViewCube(QWidget):
         self._rendered_faces: List[Tuple[str, QPolygonF]] = []
         self._scene_view: Optional[VispySceneView] = None
 
-        self.setAccessibleName("视角立方体")
-        self.setToolTip("点击立方体面切换顶/前/侧/后/左/底视角，按 R 恢复自由视角")
+        if self._language == "en":
+            self.setAccessibleName("View cube")
+            self.setToolTip("Click cube faces to switch Top/Front/Side/Back/Left/Bottom views; press R for free view")
+        else:
+            self.setAccessibleName("视角立方体")
+            self.setToolTip("点击立方体面切换顶/前/侧/后/左/底视角，按 R 恢复自由视角")
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMouseTracking(True)
         designTokens.subscribe(self, lambda *_: self._apply_density())
@@ -338,7 +353,7 @@ class ViewCube(QWidget):
             proj_verts.append(QPointF(cx + sx * scale, cy - sy * scale))
 
         visible_faces: List[Tuple[float, str, str, QPolygonF]] = []
-        for mode, label, idxs, normal in _CUBE_FACES:
+        for mode, label, idxs, normal in getattr(self, "_cube_faces", _CUBE_FACES):
             depth = _dot3(normal, cam_pos)
             if depth <= -0.02:
                 continue

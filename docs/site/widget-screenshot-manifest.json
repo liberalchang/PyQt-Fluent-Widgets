@@ -6683,7 +6683,7 @@
       "needsDedicatedScreenshot": true
     },
     {
-      "id": "qconfig",
+      "id": "qconfig-singleton",
       "name": "qconfig",
       "nameEn": "qconfig",
       "origin": "official",
@@ -6694,7 +6694,7 @@
       "categoryTitle": "材质与主题",
       "subcategory": "material-theme",
       "subcategoryTitle": "主题与样式",
-      "expectedPath": "assets/widgets/material/qconfig.png",
+      "expectedPath": "assets/widgets/material/qconfig-singleton.png",
       "previewFactory": "qconfig",
       "fallbackImage": null,
       "fallbackFrom": "common-utils/ThemeAndConfig",

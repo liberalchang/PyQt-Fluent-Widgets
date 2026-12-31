@@ -53,7 +53,7 @@ class _WorkbenchSceneMixin:
             cv._drag_preview_snapshots.clear()
             self.drawingWidget.clearAll()
             # Drop the auto-created empty unnamed default layer so only the 4 semantic layers exist
-            semantic_ids = {lid for lid, *_ in _LAYER_SPECS}
+            semantic_ids = {lid for lid, *_ in self._layer_specs}
             for extra_lid in list(cv.layer_manager.layers.keys()):
                 if extra_lid not in semantic_ids and len(cv.layer_manager.layers[extra_lid]) == 0:
                     cv.layer_manager.layers.pop(extra_lid, None)
@@ -63,7 +63,7 @@ class _WorkbenchSceneMixin:
                     if extra_lid in cv.document._layer_order:
                         cv.document._layer_order.remove(extra_lid)
                     cv.document._layer_entity_order.pop(extra_lid, None)
-            for lid, lname, z, _col, readonly in _LAYER_SPECS:
+            for lid, lname, z, _col, readonly in self._layer_specs:
                 self._ensure_layer_id(lid, lname, z, locked=readonly)
             cv.default_drawing_layer_id = "zones"
             if getattr(cv, "grid", None) is not None:
@@ -77,7 +77,7 @@ class _WorkbenchSceneMixin:
             return
         if "bm_walls" in cv.document.entities:
             return
-        self._ensure_layer_id("basemap", "仓库底图", 0, locked=True)
+        self._ensure_layer_id("basemap", self._t("仓库底图", "Warehouse Basemap"), 0, locked=True)
         self.drawingWidget.setBasemapCalibration(
             BasemapCalibration(
                 width=880,
@@ -100,7 +100,7 @@ class _WorkbenchSceneMixin:
         with cv.batch_build():
             wall_frame = RectangleData(
                 id="bm_walls",
-                name="仓库外墙",
+                name=self._t("仓库外墙", "Warehouse Walls"),
                 pos=(0.0, 0.0),
                 size=(22.0, 15.05),
                 style=StyleData(
@@ -118,7 +118,7 @@ class _WorkbenchSceneMixin:
                     cv.addPrimitive(
                         RectangleData(
                             id=f"bm_rack_{j}_{k}",
-                            name=f"货架 {j+1}-{k+1}",
+                            name=self._t(f"货架 {j+1}-{k+1}", f"Rack {j+1}-{k+1}"),
                             pos=(rx, ry),
                             size=(5.525, 1.075),
                             style=rack_st.copy(),
@@ -131,7 +131,7 @@ class _WorkbenchSceneMixin:
                 cv.addPrimitive(
                     LineData(
                         id=f"bm_aisle_h{idx}",
-                        name="通道参考线",
+                        name=self._t("通道参考线", "Aisle Guide"),
                         points=np.array([[0.5, y_m], [21.5, y_m]]),
                         style=aisle_st.copy(),
                     ),
@@ -145,7 +145,7 @@ class _WorkbenchSceneMixin:
         if cv is None:
             return False
         if "bm_walls" in cv.document.entities:
-            self.show_toast("当前已存在示例底图")
+            self.show_toast(self._t("当前已存在示例底图", "Demo basemap already loaded"))
             return False
         prev_sup = self._suppress_refresh
         self._suppress_refresh = True
@@ -154,7 +154,7 @@ class _WorkbenchSceneMixin:
         finally:
             self._suppress_refresh = prev_sup
         self.drawingWidget.setLayerVisible("basemap", True)
-        self.show_toast("已载入一号仓库示例底图")
+        self.show_toast(self._t("已载入一号仓库示例底图", "Loaded Warehouse 01 demo basemap"))
         self.refresh_ui()
         self.overlay.update()
         return True
@@ -187,7 +187,7 @@ class _WorkbenchSceneMixin:
             self.drawingWidget.setInteractionMode(InteractionMode.MOVE)
             cv.selection_manager.clearSelection()
             self._is_blank_scene = True
-            self.docTitleLabel.setText("空白画布")
+            self.docTitleLabel.setText(self._t("空白画布", "Blank Canvas"))
             self.flag_eng = True
             self.flag_agv = True
             self.engSwitch.blockSignals(True); self.engSwitch.setChecked(True); self.engSwitch.blockSignals(False)
@@ -217,15 +217,15 @@ class _WorkbenchSceneMixin:
             self.conflictOpt1Btn.hide()
             self.conflictOpt2Btn.hide()
             self._is_blank_scene = False
-            self.docTitleLabel.setText("一号仓库布局")
+            self.docTitleLabel.setText(self._t("一号仓库布局", "Warehouse 01 Layout"))
             self.drawingWidget.setDefaultStyle(self._base_default_style.copy())
 
             with cv.batch_build():
                 self._populate_demo_basemap()
                 # Functional zones
-                cv.addPrimitive(RectangleData(id="zone_a", name="备货区 A", pos=(1.75, 2.50), size=(6.00, 3.60), style=StyleData(borderColor=rgba_from_hex("#2372EA"), borderWidth=2.0, fillColor=rgba_from_hex("#468CFF", 0.18), filled=True), userData={"role": "zone", "zoneType": "staging"}), layer_id="zones", record_history=False)
-                cv.addPrimitive(RectangleData(id="zone_review", name="复核区", pos=(14.25, 4.00), size=(6.00, 2.625), style=StyleData(borderColor=rgba_from_hex("#D58924"), borderWidth=2.0, fillColor=rgba_from_hex("#F6AC38", 0.15), filled=True), userData={"role": "zone", "zoneType": "review"}), layer_id="zones", record_history=False)
-                cv.addPrimitive(RectangleData(id="zone_charge", name="充电区", pos=(14.25, 1.125), size=(6.00, 1.875), style=StyleData(borderColor=rgba_from_hex("#169674"), borderWidth=2.0, fillColor=rgba_from_hex("#45C79B", 0.14), filled=True), userData={"role": "zone", "zoneType": "charge"}), layer_id="zones", record_history=False)
+                cv.addPrimitive(RectangleData(id="zone_a", name=self._t("备货区 A", "Staging Zone A"), pos=(1.75, 2.50), size=(6.00, 3.60), style=StyleData(borderColor=rgba_from_hex("#2372EA"), borderWidth=2.0, fillColor=rgba_from_hex("#468CFF", 0.18), filled=True), userData={"role": "zone", "zoneType": "staging"}), layer_id="zones", record_history=False)
+                cv.addPrimitive(RectangleData(id="zone_review", name=self._t("复核区", "Review Zone"), pos=(14.25, 4.00), size=(6.00, 2.625), style=StyleData(borderColor=rgba_from_hex("#D58924"), borderWidth=2.0, fillColor=rgba_from_hex("#F6AC38", 0.15), filled=True), userData={"role": "zone", "zoneType": "review"}), layer_id="zones", record_history=False)
+                cv.addPrimitive(RectangleData(id="zone_charge", name=self._t("充电区", "Charging Zone"), pos=(14.25, 1.125), size=(6.00, 1.875), style=StyleData(borderColor=rgba_from_hex("#169674"), borderWidth=2.0, fillColor=rgba_from_hex("#45C79B", 0.14), filled=True), userData={"role": "zone", "zoneType": "charge"}), layer_id="zones", record_history=False)
 
                 # Stations (real PointData + map extensions)
                 for sid, name, px, py in (
@@ -262,7 +262,7 @@ class _WorkbenchSceneMixin:
         self._load_demo_scene()
         self.engSwitch.setChecked(True)
         self.agvSwitch.setChecked(True)
-        self.show_toast("已恢复演示场景")
+        self.show_toast(self._t("已恢复演示场景", "Demo scene restored"))
         self.refresh_ui()
 
     def _compute_scene_bounds(self) -> Tuple[float, float, float, float]:

@@ -20,13 +20,13 @@
   <meta property="og:description" content="助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/chat-streaming/StreamingChatView.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/StreamingChatView.png">
   <meta property="og:image:alt" content="AI 协作工作台 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI 协作工作台 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/chat-streaming/StreamingChatView.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI 协作工作台 | PySide6-Fluent-Kit 文档","description":"助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/chat-streaming/StreamingChatView.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI 协作工作台, 工程化组件, StreamingChatView, AssistantPanel（模拟流式）, ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, StreamingMarkdownParser, ExtendedToolCallCard, EditableApprovalCard, SuggestionCardGroup, SuggestionCard, Diff 解析模型, ToolCallCard, DiffView, ApprovalCard","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"AI 协作工作台","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/StreamingChatView.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI 协作工作台 | PySide6-Fluent-Kit 文档","description":"助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/StreamingChatView.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI 协作工作台, 工程化组件, StreamingChatView, AssistantPanel（模拟流式）, ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, StreamingMarkdownParser, ExtendedToolCallCard, EditableApprovalCard, SuggestionCardGroup, SuggestionCard, Diff 解析模型, ToolCallCard, DiffView, ApprovalCard","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"AI 协作工作台","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -113,7 +113,7 @@
 <p>面向 LLM 流式回复的高质量对话视图，导出 <code>WEBENGINE_AVAILABLE</code> 布尔标记供无 WebEngine 环境自动降级至 <code>ChatConversationView</code>。</p>
 <p class="seo-muted">原生支持完整 Markdown、表格、LaTeX/KaTeX 公式与多语言高亮；代价是需要 <code>QtWebEngine</code> 依赖与更高内存占用。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/chat-streaming/StreamingChatView.png" alt="StreamingChatView 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/StreamingChatView.png" alt="StreamingChatView 控件截图" loading="lazy">
 <figcaption>StreamingChatView</figcaption>
 </figure>
 </div>
@@ -128,8 +128,8 @@ else: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, &quot;�
 <h3>AssistantPanel（模拟流式） <span class="seo-tag">二开</span></h3>
 <p>无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-ai/assistant-panel.png" alt="AssistantPanel（模拟流式） 统一桌面 Gallery 预览" loading="lazy">
-<figcaption>AssistantPanel（模拟流式）（统一桌面 Gallery 渲染）</figcaption>
+<figure><img src="../assets/widgets/eng-ai/assistant-panel.png" alt="AssistantPanel（模拟流式） 控件截图" loading="lazy">
+<figcaption>AssistantPanel（模拟流式）</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import AssistantPanel, SuggestionItem, CitationItem</code></td></tr><tr><th>构造签名</th><td><code>AssistantPanel(parent=None, *, title=&#39;AI 助手&#39;, suggestions=, shortcutMode=SendShortcutMode.ENTER)</code></td></tr><tr><th>常用方法</th><td>beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)</td></tr><tr><th>常用信号</th><td>sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)</td></tr></tbody></table></div>
@@ -146,7 +146,7 @@ panel.endStream(msg_id=msg_id)</code></pre>
 <p>继承 <code>SmoothScrollArea</code> 的会话容器，内置时间戳标签、自动滚动到底部与消息列表管理。</p>
 <p class="seo-muted">启动瞬时完成、无需 <code>QtWebEngine</code>；适合日志对话、工单回复或轻量化桌面端。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/chat-native/ChatConversationView.png" alt="ChatConversationView 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ChatConversationView.png" alt="ChatConversationView 控件截图" loading="lazy">
 <figcaption>ChatConversationView</figcaption>
 </figure>
 </div>
@@ -161,7 +161,7 @@ cv.addMessage( ChatRole.ASSISTANT, [ &quot;调用 setTheme 与 setThemeColor 即
 <h3>ChatMessageWidget <span class="seo-tag">二开</span></h3>
 <p>单条消息组件与内置轻量 Python 高亮代码块，配合 <code>ChatMessageActionBar</code> 提供复制、编辑、删除信号。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/chat-native/ChatMessageWidget.png" alt="ChatMessageWidget 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ChatMessageWidget.png" alt="ChatMessageWidget 控件截图" loading="lazy">
 <figcaption>ChatMessageWidget</figcaption>
 </figure>
 </div>
@@ -174,7 +174,7 @@ block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</
 <h3>CodeBlockWidget <span class="seo-tag">二开</span></h3>
 <p>单条消息组件与内置轻量 Python 高亮代码块，配合 <code>ChatMessageActionBar</code> 提供复制、编辑、删除信号。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/chat-native/ChatMessageWidget.png" alt="CodeBlockWidget 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/CodeBlockWidget.png" alt="CodeBlockWidget 控件截图" loading="lazy">
 <figcaption>CodeBlockWidget</figcaption>
 </figure>
 </div>
@@ -187,7 +187,7 @@ block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</
 <h3>ChatBubble <span class="seo-tag">二开</span></h3>
 <p>单条消息组件与内置轻量 Python 高亮代码块，配合 <code>ChatMessageActionBar</code> 提供复制、编辑、删除信号。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/chat-native/ChatMessageWidget.png" alt="ChatBubble 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ChatBubble.png" alt="ChatBubble 控件截图" loading="lazy">
 <figcaption>ChatBubble</figcaption>
 </figure>
 </div>
@@ -200,8 +200,8 @@ block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</
 <h3>StreamingMarkdownParser <span class="seo-tag">二开</span></h3>
 <p>面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/StreamingMarkdownParser.png" alt="StreamingMarkdownParser 与行内渲染 控件截图" loading="lazy">
-<figcaption>StreamingMarkdownParser 与行内渲染</figcaption>
+<figure><img src="../assets/widgets/eng-ai/StreamingMarkdownParser.png" alt="StreamingMarkdownParser 控件截图" loading="lazy">
+<figcaption>StreamingMarkdownParser</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown</code></td></tr><tr><th>构造签名</th><td><code>StreamingMarkdownParser(*, maxCacheEntries=512)</code></td></tr><tr><th>常用方法</th><td><code>parse(text, *, citationIndices=, accentColor=&quot;#0067c0&quot;, dark=False, highlightCode=False)</code>、<code>finalize(...)</code>、<code>renderHtml(...)</code>、<code>rawText</code>、<code>clearCache</code>、<code>cacheStats</code></td></tr></tbody></table></div>
@@ -216,7 +216,7 @@ print(&quot;blocks:&quot;, len(blocks), &quot;html len:&quot;, len(html))</code>
 <h3>ExtendedToolCallCard <span class="seo-tag">二开</span></h3>
 <p>扩展工具调用卡片 <code>ExtendedToolCallCard</code>（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 <code>EditableApprovalCard</code>（支持草稿修订、决裁原因与过期标记）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ExtendedToolCallCard.png" alt="ExtendedToolCallCard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ExtendedToolCallCard.png" alt="ExtendedToolCallCard 控件截图" loading="lazy">
 <figcaption>ExtendedToolCallCard</figcaption>
 </figure>
 </div>
@@ -231,7 +231,7 @@ approval_card = EditableApprovalCard(app_rec)</code></pre>
 <h3>EditableApprovalCard <span class="seo-tag">二开</span></h3>
 <p>扩展工具调用卡片 <code>ExtendedToolCallCard</code>（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 <code>EditableApprovalCard</code>（支持草稿修订、决裁原因与过期标记）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ExtendedToolCallCard.png" alt="EditableApprovalCard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/EditableApprovalCard.png" alt="EditableApprovalCard 控件截图" loading="lazy">
 <figcaption>EditableApprovalCard</figcaption>
 </figure>
 </div>
@@ -246,7 +246,7 @@ approval_card = EditableApprovalCard(app_rec)</code></pre>
 <h3>SuggestionCardGroup <span class="seo-tag">二开</span></h3>
 <p>顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 </a>。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/SuggestionCardGroup.png" alt="SuggestionCardGroup 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/SuggestionCardGroup.png" alt="SuggestionCardGroup 控件截图" loading="lazy">
 <figcaption>SuggestionCardGroup</figcaption>
 </figure>
 </div>
@@ -259,7 +259,7 @@ print(&quot;parsed files:&quot;, len(files))</code></pre>
 <h3>SuggestionCard <span class="seo-tag">二开</span></h3>
 <p>顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 </a>。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/SuggestionCardGroup.png" alt="SuggestionCard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/SuggestionCard.png" alt="SuggestionCard 控件截图" loading="lazy">
 <figcaption>SuggestionCard</figcaption>
 </figure>
 </div>
@@ -272,7 +272,7 @@ print(&quot;parsed files:&quot;, len(files))</code></pre>
 <h3>Diff 解析模型 <span class="seo-tag">二开</span></h3>
 <p>顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 </a>。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/SuggestionCardGroup.png" alt="Diff 解析模型 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/diff-parsing-models.png" alt="Diff 解析模型 控件截图" loading="lazy">
 <figcaption>Diff 解析模型</figcaption>
 </figure>
 </div>
@@ -285,7 +285,7 @@ print(&quot;parsed files:&quot;, len(files))</code></pre>
 <h3>ToolCallCard <span class="seo-tag">二开</span></h3>
 <p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-ai/ai-cards-diff.png" alt="ToolCallCard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ToolCallCard.png" alt="ToolCallCard 控件截图" loading="lazy">
 <figcaption>ToolCallCard</figcaption>
 </figure>
 </div>
@@ -301,7 +301,7 @@ cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项�
 <h3>DiffView <span class="seo-tag">二开</span></h3>
 <p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-ai/ai-cards-diff.png" alt="DiffView 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/DiffView.png" alt="DiffView 控件截图" loading="lazy">
 <figcaption>DiffView</figcaption>
 </figure>
 </div>
@@ -317,7 +317,7 @@ cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项�
 <h3>ApprovalCard <span class="seo-tag">二开</span></h3>
 <p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-ai/ai-cards-diff.png" alt="ApprovalCard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ApprovalCard.png" alt="ApprovalCard 控件截图" loading="lazy">
 <figcaption>ApprovalCard</figcaption>
 </figure>
 </div>
@@ -333,7 +333,7 @@ cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项�
 <h3>CitationView <span class="seo-tag">二开</span></h3>
 <p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/liber-ai/ai-cards-diff.png" alt="CitationView 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/CitationView.png" alt="CitationView 控件截图" loading="lazy">
 <figcaption>CitationView</figcaption>
 </figure>
 </div>
@@ -351,7 +351,7 @@ cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项�
 <h3>ConversationWorkspace <span class="seo-tag">二开</span></h3>
 <p>多会话 AI 协作主工作区，支持侧边会话列表、窄屏抽屉自适应、虚拟化消息流、草稿附件、审批与场景引用定位。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ConversationWorkspace.png" alt="ConversationWorkspace 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ConversationWorkspace.png" alt="ConversationWorkspace 控件截图" loading="lazy">
 <figcaption>ConversationWorkspace</figcaption>
 </figure>
 </div>
@@ -364,7 +364,7 @@ ws.resize(1120, 700)</code></pre>
 <h3>VirtualMessageList <span class="seo-tag">二开</span></h3>
 <p>面向超长 AI 会话的虚拟化消息列表与对象池行控件，支持增量追加、流式更新、自动跟随底部与按宽度测量行高。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/VirtualMessageList.png" alt="VirtualMessageList 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/VirtualMessageList.png" alt="VirtualMessageList 控件截图" loading="lazy">
 <figcaption>VirtualMessageList</figcaption>
 </figure>
 </div>
@@ -375,7 +375,7 @@ ws.resize(1120, 700)</code></pre>
 <h3>VirtualMessageRowWidget <span class="seo-tag">二开</span></h3>
 <p>面向超长 AI 会话的虚拟化消息列表与对象池行控件，支持增量追加、流式更新、自动跟随底部与按宽度测量行高。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/VirtualMessageList.png" alt="VirtualMessageRowWidget 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/VirtualMessageRowWidget.png" alt="VirtualMessageRowWidget 控件截图" loading="lazy">
 <figcaption>VirtualMessageRowWidget</figcaption>
 </figure>
 </div>
@@ -386,7 +386,7 @@ ws.resize(1120, 700)</code></pre>
 <h3>ScrollAnchor <span class="seo-tag">二开</span></h3>
 <p>面向超长 AI 会话的虚拟化消息列表与对象池行控件，支持增量追加、流式更新、自动跟随底部与按宽度测量行高。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/VirtualMessageList.png" alt="ScrollAnchor 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ScrollAnchor.png" alt="ScrollAnchor 控件截图" loading="lazy">
 <figcaption>ScrollAnchor</figcaption>
 </figure>
 </div>
@@ -397,7 +397,7 @@ ws.resize(1120, 700)</code></pre>
 <h3>AttachmentChip <span class="seo-tag">二开</span></h3>
 <p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/AttachmentChip.png" alt="AttachmentChip 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/AttachmentChip.png" alt="AttachmentChip 控件截图" loading="lazy">
 <figcaption>AttachmentChip</figcaption>
 </figure>
 </div>
@@ -409,7 +409,7 @@ cites = SceneCitationList</code></pre>
 <h3>AttachmentStrip <span class="seo-tag">二开</span></h3>
 <p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/AttachmentChip.png" alt="AttachmentStrip 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/AttachmentStrip.png" alt="AttachmentStrip 控件截图" loading="lazy">
 <figcaption>AttachmentStrip</figcaption>
 </figure>
 </div>
@@ -421,7 +421,7 @@ cites = SceneCitationList</code></pre>
 <h3>SceneCitationCard <span class="seo-tag">二开</span></h3>
 <p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/AttachmentChip.png" alt="SceneCitationCard 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/SceneCitationCard.png" alt="SceneCitationCard 控件截图" loading="lazy">
 <figcaption>SceneCitationCard</figcaption>
 </figure>
 </div>
@@ -433,7 +433,7 @@ cites = SceneCitationList</code></pre>
 <h3>SceneCitationList <span class="seo-tag">二开</span></h3>
 <p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/AttachmentChip.png" alt="SceneCitationList 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/SceneCitationList.png" alt="SceneCitationList 控件截图" loading="lazy">
 <figcaption>SceneCitationList</figcaption>
 </figure>
 </div>
@@ -445,7 +445,7 @@ cites = SceneCitationList</code></pre>
 <h3>ConversationCoordinator <span class="seo-tag">二开</span></h3>
 <p>多会话事件流协调器、仓储、核心状态模型与离线回放工具（含交错并发流事件构造与长会话压测生成器）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ConversationCoordinator.png" alt="ConversationCoordinator 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ConversationCoordinator.png" alt="ConversationCoordinator 控件截图" loading="lazy">
 <figcaption>ConversationCoordinator</figcaption>
 </figure>
 </div>
@@ -460,7 +460,7 @@ replayer.replayAll</code></pre>
 <h3>ConversationRepository <span class="seo-tag">二开</span></h3>
 <p>多会话事件流协调器、仓储、核心状态模型与离线回放工具（含交错并发流事件构造与长会话压测生成器）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ConversationCoordinator.png" alt="ConversationRepository 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ConversationRepository.png" alt="ConversationRepository 控件截图" loading="lazy">
 <figcaption>ConversationRepository</figcaption>
 </figure>
 </div>
@@ -475,7 +475,7 @@ replayer.replayAll</code></pre>
 <h3>MockEventReplayer <span class="seo-tag">二开</span></h3>
 <p>多会话事件流协调器、仓储、核心状态模型与离线回放工具（含交错并发流事件构造与长会话压测生成器）。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ConversationCoordinator.png" alt="MockEventReplayer 控件预览" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/MockEventReplayer.png" alt="MockEventReplayer 控件截图" loading="lazy">
 <figcaption>MockEventReplayer</figcaption>
 </figure>
 </div>
@@ -492,7 +492,7 @@ replayer.replayAll</code></pre>
 <h3>视图、持久化、任务中心与宿主适配器 <span class="seo-tag">二开</span></h3>
 <p>解耦多会话核心与具体渲染器（原生 Qt / WebEngine / 单会话回退）、本地持久化（内存 / JSON）、<code>TaskCenter</code> 桥接与宿主动作回调。</p>
 <div class="seo-images">
-<figure><img src="../assets/widgets/ai-conversations/ConversationAdapters.png" alt="视图、持久化、任务中心与宿主适配器 控件截图" loading="lazy">
+<figure><img src="../assets/widgets/eng-ai/ConversationAdapters.png" alt="视图、持久化、任务中心与宿主适配器 控件截图" loading="lazy">
 <figcaption>视图、持久化、任务中心与宿主适配器</figcaption>
 </figure>
 </div>

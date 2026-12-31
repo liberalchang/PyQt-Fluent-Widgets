@@ -149,6 +149,140 @@ _KIND_LABELS = {
 }
 
 
+_LAYER_SPECS_EN = [
+    ("stations", "Stations", 3, "#008b86", False),
+    ("paths", "Paths", 2, "#009d93", False),
+    ("zones", "Functional Zones", 1, "#246ce5", False),
+    ("basemap", "Warehouse Basemap", 0, "#74869a", True),
+]
+
+_ZONE_PRESETS_EN: Dict[str, Tuple[str, str, str, float]] = {
+    "zone": ("Zone", "#2372EA", "#468CFF", 0.18),
+    "staging": ("Staging Zone", "#2372EA", "#468CFF", 0.18),
+    "slot": ("Storage Slot", "#6C56D9", "#A085ED", 0.20),
+    "review": ("Review Zone", "#D58924", "#F6AC38", 0.15),
+    "charge": ("Charging Zone", "#169674", "#45C79B", 0.14),
+}
+
+_TOOL_SPECS_EN = [
+    ("select", "Select", "V", InteractionMode.MOVE, DrawIcon.MOVE),
+    ("pan", "Pan", "H", InteractionMode.DEFAULT, DrawIcon.CURSOR),
+    ("---", "", "", None, None),
+    ("zone", "Zones", "Z", InteractionMode.DRAW_RECTANGLE, _ZoneIcon()),
+    ("station", "Station", "S", InteractionMode.DRAW_STATION, FluentIcon.PIN),
+    ("path", "Path", "A", InteractionMode.DRAW_PATH, FluentIcon.SHARE),
+    ("---", "", "", None, None),
+    ("rect", "Rect", "R", InteractionMode.DRAW_RECTANGLE, DrawIcon.RECTANGLE),
+    ("poly", "Polygon", "G", InteractionMode.DRAW_POLYGON, DrawIcon.POLYGON),
+    ("line", "Polyline", "L", InteractionMode.DRAW_LINE, DrawIcon.LINE),
+    ("ellipse", "Ellipse", "O", InteractionMode.DRAW_ELLIPSE, DrawIcon.ELLIPSE),
+    ("bezier", "Curve", "B", InteractionMode.DRAW_BEZIER, DrawIcon.CURVE),
+    ("point", "Point", "P", InteractionMode.DRAW_POINT, DrawIcon.POINT),
+]
+
+_TOOL_HINTS_EN = {
+    "select": "Drag to move · box-select L→R contain / R→L intersect · Ctrl multi-select · Space pan · Esc cancel",
+    "pan": "Drag to pan the canvas, wheel to zoom",
+    "point": "Click to place a point on the Functional Zones layer",
+    "line": "Click to add polyline vertices; Enter/double-click to finish, Backspace/Ctrl+Z removes last point",
+    "bezier": "Click to add curve control points; Enter/double-click to finish",
+    "rect": "Drag to draw a rectangle on Functional Zones, or type exact width/height above",
+    "ellipse": "Drag to draw an ellipse on Functional Zones; Esc cancels",
+    "poly": "Click to add polygon vertices; Enter/double-click closes the polygon",
+    "zone": "Draw functional zones on the Zones layer (switch rect/polygon and presets above)",
+    "station": "Click to place a station on the Stations layer",
+    "path": "Click start (snaps to stations; auto-creates one on blank), then click or enter length/angle to set end (Paths layer; Esc cancels)",
+}
+
+_KIND_LABELS_EN = {
+    "rectangle": "Rectangle",
+    "circle": "Ellipse/Circle",
+    "ellipse": "Ellipse",
+    "line": "Polyline",
+    "polygon": "Polygon",
+    "bezier": "Bezier Curve",
+    "point": "Point",
+    "markers": "Markers",
+    "arc": "Arc",
+    "station": "Station",
+    "path": "Path",
+    "image": "Basemap",
+}
+
+_PATH_DIRECTION_LABELS_EN = {
+    PATH_DIRECTION_FORWARD: "Forward",
+    PATH_DIRECTION_REVERSE: "Reverse",
+    PATH_DIRECTION_BIDIRECTIONAL: "Bidirectional",
+}
+
+
+def workbench_tables(language: str = "zh") -> Dict[str, object]:
+    """Return localized layer/zone/tool/kind tables for the workbench."""
+    if str(language).lower().startswith("en"):
+        return {
+            "layer": _LAYER_SPECS_EN,
+            "zone": _ZONE_PRESETS_EN,
+            "tool": _TOOL_SPECS_EN,
+            "hint": _TOOL_HINTS_EN,
+            "kind": _KIND_LABELS_EN,
+            "direction": _PATH_DIRECTION_LABELS_EN,
+        }
+    return {
+        "layer": _LAYER_SPECS,
+        "zone": _ZONE_PRESETS,
+        "tool": _TOOL_SPECS,
+        "hint": _TOOL_HINTS,
+        "kind": _KIND_LABELS,
+        "direction": {PATH_DIRECTION_FORWARD: "正向", PATH_DIRECTION_REVERSE: "反向", PATH_DIRECTION_BIDIRECTIONAL: "双向"},
+    }
+
+
+_SNAP_LABELS_EN = {
+    "端点": "Endpoint",
+    "中点": "Midpoint",
+    "中心": "Center",
+    "圆心": "Center",
+    "交点": "Intersection",
+    "网格": "Grid",
+}
+
+
+def _localize_snap_text(text: str, language: str = "zh") -> str:
+    if not str(language).lower().startswith("en"):
+        return text
+    out = str(text)
+    if out in _SNAP_LABELS_EN:
+        return _SNAP_LABELS_EN[out]
+    out = out.replace("点 ", "Point ")
+    return out
+
+
+def overlay_text_inventory(workbench, overlay) -> List[str]:
+    """Return painted canvas labels currently visible in the workbench overlay."""
+    en = str(getattr(workbench, "language", "zh")).lower().startswith("en")
+    texts: List[str] = []
+    try:
+        doc = workbench.document
+        for ent in doc.ordered_entities(include_hidden=False):
+            lyr = doc.layers.get(ent.layer_id)
+            if lyr is None or not lyr.visible:
+                continue
+            if ent.kind in ("station", "path") or _is_zone_entity(ent):
+                if getattr(ent.data, "name", ""):
+                    texts.append(str(ent.data.name))
+        if not doc.entities:
+            texts.append("Blank canvas · pick Zones (Z), Station (S), Path (A) or a shape on the left to start drawing" if en else "空白画布 · 从左侧选择「功能区域(Z)」、「站点(S)」、「路径(A)」或基础图形开始绘制")
+        bm = doc.layers.get("basemap")
+        if bm is not None and bm.visible and "bm_walls" in doc.entities:
+            texts.extend([f"Rack 0{j + 1}" if en else f"货架区 0{j + 1}" for j in range(3)])
+        texts.append("New start" if en else "新起点")
+        # snap label candidates in current language
+        texts.extend(list(_SNAP_LABELS_EN.keys()) if False else [])
+    except Exception:
+        pass
+    return texts
+
+
 def _theme_palette(dark: bool) -> Dict[str, str]:
     if dark:
         return {
@@ -590,16 +724,19 @@ def _is_zone_entity(ent: EntityRecord) -> bool:
     return isinstance(ud, dict) and ud.get("role") == "zone"
 
 
-def _entity_badge_label(ent: EntityRecord) -> str:
+def _entity_badge_label(ent: EntityRecord, language: str = "zh") -> str:
+    en = str(language).lower().startswith("en")
+    presets = _ZONE_PRESETS_EN if en else _ZONE_PRESETS
+    kind_labels = _KIND_LABELS_EN if en else _KIND_LABELS
     ud = getattr(ent.data, "userData", None)
     if isinstance(ud, dict) and ud.get("role") == "zone":
         zt = ud.get("zoneType")
-        if zt in _ZONE_PRESETS:
-            return _ZONE_PRESETS[zt][0]
-        return "功能区域"
+        if zt in presets:
+            return presets[zt][0]
+        return "Functional Zone" if en else "功能区域"
     if ent.id in ("zone_a", "zone_review", "zone_charge"):
-        return "功能区域"
-    return _KIND_LABELS.get(ent.kind, _KIND_LABELS.get(ent.data.type_name, ent.kind))
+        return "Functional Zone" if en else "功能区域"
+    return kind_labels.get(ent.kind, kind_labels.get(ent.data.type_name, ent.kind))
 
 
 def _compute_path_arrow_segments(
@@ -712,7 +849,8 @@ class _WorkbenchOverlayWidget(QWidget):
                 lbl_pt = cs.worldToScreen(rx_m + 2.75, 14.0)
                 f = p.font(); f.setPointSize(9); f.setBold(True); p.setFont(f)
                 p.setPen(QColor(pal["sub"]))
-                p.drawText(QRectF(lbl_pt[0] - 48, lbl_pt[1] - 10, 96, 20), Qt.AlignCenter, f"货架区 0{j + 1}")
+                rack_label = f"Rack 0{j + 1}" if str(getattr(self.wb, "language", "zh")).startswith("en") else f"货架区 0{j + 1}"
+                p.drawText(QRectF(lbl_pt[0] - 48, lbl_pt[1] - 10, 96, 20), Qt.AlignCenter, rack_label)
                 p.setPen(QPen(QColor(pal["aisle"]), 0.9))
                 for k in range(2):
                     ry_m = 12.3 - k * 1.375
@@ -794,7 +932,11 @@ class _WorkbenchOverlayWidget(QWidget):
 
         # Empty-canvas guide (non-blocking; wraps cleanly in narrow embedded Gallery panes)
         if not doc.entities:
-            hint_text = "空白画布 · 从左侧选择「功能区域(Z)」、「站点(S)」、「路径(A)」或基础图形开始绘制"
+            hint_text = (
+                "Blank canvas · pick Zones (Z), Station (S), Path (A) or a shape on the left to start drawing"
+                if str(getattr(self.wb, "language", "zh")).startswith("en")
+                else "空白画布 · 从左侧选择「功能区域(Z)」、「站点(S)」、「路径(A)」或基础图形开始绘制"
+            )
             f = p.font()
             f.setPointSize(10)
             p.setFont(f)
@@ -821,7 +963,8 @@ class _WorkbenchOverlayWidget(QWidget):
             p.drawEllipse(QPointF(sx, sy), 9, 9)
             f = p.font(); f.setPointSize(8); p.setFont(f)
             p.setPen(QColor("#0d9488" if not self.wb.is_dark else "#5eead4"))
-            p.drawText(QRectF(sx - 28, sy - 26, 56, 15), Qt.AlignCenter, "新起点")
+            start_label = "New start" if str(getattr(self.wb, "language", "zh")).startswith("en") else "新起点"
+            p.drawText(QRectF(sx - 28, sy - 26, 56, 15), Qt.AlignCenter, start_label)
 
         # Snap badge & path distance pill
         snap = im.active_snap
@@ -836,7 +979,9 @@ class _WorkbenchOverlayWidget(QWidget):
             p.drawRoundedRect(badge, 6, 6)
             p.setPen(QColor("#1b63d4" if not self.wb.is_dark else "#93c5fd"))
             f = p.font(); f.setPointSize(8); p.setFont(f)
-            p.drawText(badge, Qt.AlignCenter, snap.label or snap.source)
+            snap_text = snap.label or snap.source
+            snap_text = _localize_snap_text(snap_text, getattr(self.wb, "language", "zh"))
+            p.drawText(badge, Qt.AlignCenter, snap_text)
 
         # Selection dimension pill (engineering helper)
         sel = self.wb.drawingWidget.getSelectedPrimitives()
