@@ -8,6 +8,10 @@ activates its own windows to take ImageGrab screenshots). Run manually:
     $env:QT_QPA_PLATFORM = 'windows'
     python -B scripts/verify_material_desktop_pixels.py
 
+Activation diagnostic (initial samples still determine acceptance):
+
+    python -B scripts/verify_material_desktop_pixels.py --probe-activation
+
 Fault-injection control (paint input forced opaque; checks must still fail):
 
     python -B scripts/verify_material_desktop_pixels.py --fault-opaque-panel
@@ -238,9 +242,9 @@ def _activate_foreground(hwnd):
         try:
             if fg_thread and fg_thread != cur_thread:
                 try:
-                    attached = bool(
-                        win32process.AttachThreadInput(cur_thread, fg_thread, True)
-                    )
+                    # pywin32 returns None on success and raises on failure.
+                    win32process.AttachThreadInput(cur_thread, fg_thread, True)
+                    attached = True
                 except Exception:
                     attached = False
             win32gui.ShowWindow(target, win32con.SW_RESTORE)
@@ -267,8 +271,8 @@ def _activate_foreground(hwnd):
             if attached:
                 try:
                     win32process.AttachThreadInput(cur_thread, fg_thread, False)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    raise EnvironmentUnsatisfied(f"cannot detach input queues: {exc}") from exc
         time.sleep(0.12)
         if win32gui.GetForegroundWindow() == target:
             return True
@@ -278,8 +282,8 @@ def _activate_foreground(hwnd):
 def _ensure_foreground(hwnd):
     """Bring our window to foreground, then drop temporary topmost before sampling.
 
-    Topmost windows do not let the DWM Acrylic backdrop sample our normal background
-    window, so topmost is only used to acquire foreground and removed right away.
+    Keep Z order consistent across runs. Topmost alone does not determine
+    whether Windows composites the backdrop.
     """
     import win32con
     import win32gui
@@ -322,7 +326,29 @@ def _read_dwm38(hwnd):
     return int(hr), int(v.value)
 
 
-def run_desktop_checks(fault_opaque_panel: bool = False):
+def _activation_trace(target):
+    """Log native activation before and after foreground acquisition, without changing it."""
+    from ctypes.wintypes import MSG
+
+    import win32con
+    import win32gui
+    from PySide6.QtCore import QAbstractNativeEventFilter
+
+    class ActivationTrace(QAbstractNativeEventFilter):
+        def nativeEventFilter(self, event_type, message):
+            if event_type == b"windows_generic_MSG":
+                msg = MSG.from_address(int(message))
+                if msg.message == win32con.WM_NCACTIVATE and msg.hWnd == target.internalWinId():
+                    print(
+                        f"  {type(target).__name__} WM_NCACTIVATE={int(bool(msg.wParam))} "
+                        f"foreground={win32gui.GetForegroundWindow() == msg.hWnd}"
+                    )
+            return False
+
+    return ActivationTrace()
+
+
+def run_desktop_checks(fault_opaque_panel: bool = False, *, probe_activation: bool = False):
     import win32con
     import win32gui
     from PySide6.QtCore import QPoint
@@ -344,6 +370,9 @@ def run_desktop_checks(fault_opaque_panel: bool = False):
     for cls in (FilledFluentWindow, FluentWindow):
         backdrop = _make_background_window()
         target, page = _make_target_window(cls)
+        trace = _activation_trace(target) if probe_activation else None
+        if trace is not None:
+            app.installNativeEventFilter(trace)
         try:
             backdrop.move(120, 120)
             backdrop.show()
@@ -377,12 +406,27 @@ def run_desktop_checks(fault_opaque_panel: bool = False):
                 f"expected MENU, got {panel.displayMode}",
             )
 
+            if trace is not None:
+                print(
+                    f"  {cls.__name__} before foreground request: "
+                    f"Qt_active={target.isActiveWindow()} "
+                    f"foreground={win32gui.GetForegroundWindow() == target_hwnd}"
+                )
             if not _ensure_foreground(target_hwnd):
                 raise EnvironmentUnsatisfied(
                     "cannot activate test window to foreground "
                     f"(foreground hwnd={win32gui.GetForegroundWindow()}, target={target_hwnd})"
                 )
 
+            background_hwnd = int(backdrop.winId())
+
+            def _place_background():
+                win32gui.SetWindowPos(
+                    background_hwnd, target_hwnd, 0, 0, 0, 0,
+                    win32con.SWP_NOMOVE | win32con.SWP_NOSIZE | win32con.SWP_NOACTIVATE,
+                )
+
+            _place_background()
             sampler = _PixelSampler(target)
             pw, ph = panel.width(), panel.height()
             panel_origin = panel.mapTo(target, QPoint(0, 0))
@@ -408,18 +452,23 @@ def run_desktop_checks(fault_opaque_panel: bool = False):
                 "outside_corner": (ox + pw + 14, oy + 2),
             }
 
-            def _capture_state(bg_mode, page_color):
+            def _require_active(expected):
+                if win32gui.GetForegroundWindow() != expected:
+                    raise EnvironmentUnsatisfied("foreground changed during capture")
+                if target.isActiveWindow() != (expected == target_hwnd):
+                    raise EnvironmentUnsatisfied("Qt and Win32 disagree about window activation")
+                if int(target.winId()) != target_hwnd:
+                    raise EnvironmentUnsatisfied("target HWND changed during capture")
+
+            def _capture_state(bg_mode, page_color, expected=target_hwnd):
                 backdrop.mode = bg_mode
                 backdrop.repaint()
                 page.set_block_color(page_color)
                 _pump(app, 200)
-                if not _ensure_foreground(target_hwnd):
-                    raise EnvironmentUnsatisfied("test window lost foreground during capture")
-                _check(
-                    win32gui.GetForegroundWindow() == target_hwnd,
-                    "foreground window is not the tested HWND",
-                )
+                # Never re-activate between the two samples of a single measurement.
+                _require_active(expected)
                 img = sampler.grab()
+                _require_active(expected)
                 state = {
                     name: sampler.rect_mean(img, *box) for name, box in rects.items()
                 }
@@ -519,6 +568,26 @@ def run_desktop_checks(fault_opaque_panel: bool = False):
                     + f" | bleed={bleed:.2f} right_delta={right_delta:.1f}"
                 )
                 if material == MaterialMode.ACRYLIC:
+                    if probe_activation:
+                        # Controlled observation only. Keep the original bg_delta for
+                        # the pass/fail decision even if reactivation restores Acrylic.
+                        for phase, hwnd in (("inactive", background_hwnd), ("reactivated", target_hwnd)):
+                            win32gui.SetActiveWindow(hwnd)
+                            _place_background()
+                            _pump(app, 350)
+                            _require_active(hwnd)
+                            _check(panel.displayMode == NavigationDisplayMode.MENU, "MENU closed")
+                            _check(_read_dwm38(target_hwnd) == (0, expected_rb), "DWM backdrop changed")
+                            first = _capture_state(0, (0, 255, 0), hwnd)
+                            second = _capture_state(1, (0, 255, 0), hwnd)
+                            print(
+                                f"  {cls.__name__}/{phase} Qt_active={target.isActiveWindow()} "
+                                f"DWM38={expected_rb} title={_fmt(first['title'])} | bg_delta "
+                                + ", ".join(
+                                    f"{key}={_mean_abs_delta(first[key], second[key]):.2f}"
+                                    for key in bg_delta
+                                )
+                            )
                     for name in ("title", "content", "panel"):
                         _check(
                             bg_delta[name] >= 2.0,
@@ -555,6 +624,8 @@ def run_desktop_checks(fault_opaque_panel: bool = False):
                     f"SOLID (max delta={delta:.2f})",
                 )
         finally:
+            if trace is not None:
+                app.removeNativeEventFilter(trace)
             try:
                 target.close()
                 target.deleteLater()
@@ -584,10 +655,14 @@ def main(argv=None):
         action="store_true",
         help="Inject an opaque-paint input only; all assertions remain identical and must fail.",
     )
+    parser.add_argument(
+        "--probe-activation", action="store_true",
+        help="Measure Acrylic while inactive and reactivated without replacing the initial verdict.",
+    )
     args = parser.parse_args(argv)
     try:
         _require_windows_desktop()
-        run_desktop_checks(fault_opaque_panel=args.fault_opaque_panel)
+        run_desktop_checks(fault_opaque_panel=args.fault_opaque_panel, probe_activation=args.probe_activation)
     except EnvironmentUnsatisfied as exc:
         print(f"DESKTOP_ENV_UNSATISFIED: {exc}")
         return ENV_UNSATISFIED_EXIT
