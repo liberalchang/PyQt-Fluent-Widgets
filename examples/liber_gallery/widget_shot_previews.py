@@ -1,10 +1,10 @@
 # coding:utf-8
 """Dedicated FluentKit-only preview factories for per-widget documentation shots.
 
-Covers visual controls whose manifest ids do not map to a curated Gallery entry.
-Each factory returns a real Qt-rendered FluentKit preview widget; no metadata or
-API text panels are used here. Pure data models, enums, managers and functions
-stay on the representative panel path in ``scripts/render_widget_screenshots.py``.
+Covers visual controls whose manifest ids do not map to a curated Gallery entry,
+including data models, enums, managers and helper APIs. Each factory returns a
+real Qt-rendered FluentKit visual widget; no metadata or API code-block panels
+are used anywhere.
 """
 
 from __future__ import annotations
@@ -6125,6 +6125,3384 @@ def _preview_window_material_enum_real(parent=None):
 
 
 # ---------------------------------------------------------------------------
+# Visual demos for data models / enums / managers / helpers
+# ---------------------------------------------------------------------------
+
+def _shot_card(parent, *, margins=(16, 12, 16, 12), spacing=8):
+    from fluentkit import CardWidget
+
+    card = CardWidget(parent)
+    lay = QVBoxLayout(card)
+    lay.setContentsMargins(*margins)
+    lay.setSpacing(spacing)
+    return card, lay
+
+
+def _shot_swatch(parent, color, size=(20, 20), radius=5):
+    from PySide6.QtCore import QRectF
+    from PySide6.QtGui import QPainter, QPen
+
+    from fluentkit import PixmapLabel
+
+    scale = 2
+    pm = QPixmap(size[0] * scale, size[1] * scale)
+    pm.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pm)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.scale(scale, scale)
+    painter.setPen(QPen(QColor(120, 120, 120, 150), 1))
+    painter.setBrush(QColor(color))
+    painter.drawRoundedRect(QRectF(0.5, 0.5, size[0] - 1, size[1] - 1), radius, radius)
+    painter.end()
+    sw = PixmapLabel(parent)
+    sw.setPixmap(pm)
+    sw.setFixedSize(size[0], size[1])
+    return sw
+
+
+def _shot_kv(parent, layout, key_zh, key_en, value, *, strong=False):
+    from fluentkit import BodyLabel, CaptionLabel, StrongBodyLabel
+
+    row = QHBoxLayout()
+    row.setContentsMargins(0, 0, 0, 0)
+    row.setSpacing(8)
+    row.addWidget(CaptionLabel(_L(key_zh, key_en), parent), 1)
+    val = StrongBodyLabel(str(value), parent) if strong else BodyLabel(str(value), parent)
+    row.addWidget(val, 0)
+    layout.addLayout(row)
+    return row
+
+
+def _shot_stat(parent, caption_zh, caption_en, value, *, accent=None):
+    from fluentkit import CaptionLabel, StrongBodyLabel
+
+    card, lay = _shot_card(parent, margins=(12, 8, 12, 8), spacing=2)
+    lay.addWidget(CaptionLabel(_L(caption_zh, caption_en), card))
+    val = StrongBodyLabel(str(value), card)
+    if accent:
+        val.setStyleSheet(f"color: {accent}; background: transparent;")
+    lay.addWidget(val)
+    return card
+
+
+def _shot_tag(parent, zh, en, variant="NEUTRAL"):
+    from fluentkit import Tag, TagVariant
+
+    return Tag(_L(zh, en), variant=getattr(TagVariant, variant), parent=parent)
+
+
+def _shot_grab(holder, size=None, *, wait_ms=180, before_grab=None):
+    try:
+        return _capture_offscreen(holder, size, wait_ms=wait_ms, before_grab=before_grab)
+    finally:
+        try:
+            holder.close()
+        except Exception:
+            pass
+        try:
+            holder.deleteLater()
+        except Exception:
+            pass
+        _wait_ui(20)
+
+
+def _preview_info_level_real(parent=None):
+    from fluentkit import (
+        CaptionLabel,
+        FluentIcon,
+        InfoBar,
+        InfoBarIcon,
+        InfoBarPosition,
+        Tag,
+    )
+
+    outer, lay = _page(
+        "InfoLevel 消息条级别",
+        "InfoLevel Message Levels",
+        "InfoLevel 的五个语义级别对应真实 InfoBar 的信息 / 成功 / 关注 / 警告 / 错误外观。",
+        "Five InfoLevel severities rendered as real InfoBar information, success, attention, warning and error surfaces.",
+        parent,
+    )
+    rows = (
+        (InfoBarIcon.INFORMATION, "信息", "Information",
+         "已同步 128 条记录，全部更改均已保存。", "128 records synced; all changes are saved.", None),
+        (InfoBarIcon.SUCCESS, "成功", "Success",
+         "配置已应用，无需重启应用。", "Configuration applied without restarting.", None),
+        (FluentIcon.INFO, "关注", "Attention",
+         "有 3 条待确认的更改需要处理。", "3 pending changes need your attention.", ("#e3f4f2", "#123c3e")),
+        (InfoBarIcon.WARNING, "警告", "Warning",
+         "本地演示模式：修改仅保存在内存中。", "Local demo mode: edits stay in memory only.", None),
+        (InfoBarIcon.ERROR, "错误", "Error",
+         "导入失败：无法读取 warehouse_scan.pcd。", "Import failed: warehouse_scan.pcd unreadable.", None),
+    )
+    from PySide6.QtWidgets import QSizePolicy
+
+    for icon, t_zh, t_en, c_zh, c_en, custom_bg in rows:
+        bar = InfoBar(
+            icon=icon,
+            title=_L(t_zh, t_en),
+            content=_L(c_zh, c_en),
+            orient=Qt.Orientation.Horizontal,
+            isClosable=True,
+            duration=-1,
+            position=InfoBarPosition.NONE,
+            parent=outer,
+        )
+        if custom_bg is not None:
+            bar.setCustomBackgroundColor(custom_bg[0], custom_bg[1])
+        bar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        bar.closeButton.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        lay.addWidget(bar)
+    tags_row = QHBoxLayout()
+    tags_row.setSpacing(8)
+    for name in ("INFOAMTION", "SUCCESS", "ATTENTION", "WARNING", "ERROR"):
+        tags_row.addWidget(Tag(name, parent=outer))
+    tags_row.addStretch(1)
+    lay.addLayout(tags_row)
+    lay.addWidget(CaptionLabel(_L("InfoLevel 枚举值", "InfoLevel enumerators"), outer))
+    return outer
+
+
+def _preview_info_badge_position_real(parent=None):
+    from PySide6.QtWidgets import QGridLayout
+
+    from fluentkit import (
+        CaptionLabel,
+        CardWidget,
+        DotInfoBadge,
+        FluentIcon,
+        InfoBadge,
+        InfoBadgePosition,
+        InfoLevel,
+        PushButton,
+        Tag,
+    )
+
+    outer, lay = _page(
+        "InfoBadgePosition 徽标定位",
+        "InfoBadgePosition Placement",
+        "在真实目标按钮的四角与边缘演示 TOP_RIGHT / BOTTOM_RIGHT / RIGHT / TOP_LEFT / BOTTOM_LEFT / LEFT 定位。",
+        "Places real InfoBadges at the corners and edges of target buttons: TOP_RIGHT, BOTTOM_RIGHT, RIGHT, TOP_LEFT, BOTTOM_LEFT and LEFT.",
+        parent,
+    )
+    stage = CardWidget(outer)
+    stage.setObjectName(_shot_page_name("BadgePositionStage"))
+    stage.setMinimumHeight(268)
+    grid = QGridLayout(stage)
+    grid.setContentsMargins(46, 52, 46, 52)
+    grid.setHorizontalSpacing(64)
+    grid.setVerticalSpacing(50)
+    entries = (
+        (InfoBadgePosition.TOP_RIGHT, "右上角", "Top right", "3", InfoLevel.ATTENTION, False),
+        (InfoBadgePosition.BOTTOM_RIGHT, "右下角", "Bottom right", "12", InfoLevel.SUCCESS, False),
+        (InfoBadgePosition.RIGHT, "右侧", "Right", "5", InfoLevel.INFOAMTION, False),
+        (InfoBadgePosition.TOP_LEFT, "左上角", "Top left", "!", InfoLevel.WARNING, False),
+        (InfoBadgePosition.BOTTOM_LEFT, "左下角", "Bottom left", "9+", InfoLevel.ERROR, False),
+        (InfoBadgePosition.LEFT, "左侧", "Left", "", InfoLevel.ATTENTION, True),
+    )
+    for idx, (pos, zh, en, text, level, is_dot) in enumerate(entries):
+        btn = PushButton(f"{pos.name} · {_L(zh, en)}", stage, FluentIcon.MESSAGE)
+        btn.setFixedSize(208, 40)
+        grid.addWidget(btn, idx // 3, idx % 3)
+        if is_dot:
+            DotInfoBadge.make(parent=stage, level=level, target=btn, position=pos)
+        else:
+            InfoBadge.make(text, parent=stage, level=level, target=btn, position=pos)
+    lay.addWidget(stage)
+    tags_row = QHBoxLayout()
+    tags_row.setSpacing(8)
+    for pos in InfoBadgePosition:
+        if pos == InfoBadgePosition.NAVIGATION_ITEM:
+            continue
+        tags_row.addWidget(Tag(pos.name, parent=outer))
+    tags_row.addStretch(1)
+    lay.addLayout(tags_row)
+    lay.addWidget(
+        CaptionLabel(
+            _L(
+                "InfoBadgeManager.make(position, target, badge) 会在目标 Resize / Move 时自动重定位。",
+                "InfoBadgeManager.make(position, target, badge) repositions badges whenever the target resizes or moves.",
+            ),
+            outer,
+        )
+    )
+    return outer
+
+
+def _preview_info_badge_manager_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        DotInfoBadge,
+        FluentIcon,
+        IconInfoBadge,
+        InfoBadge,
+        InfoBadgeManager,
+        InfoBadgePosition,
+        InfoLevel,
+        PushButton,
+        StrongBodyLabel,
+        ToolButton,
+    )
+    from fluentkit.components.navigation import navigation_widget as _nav_widget  # noqa: F401  (registers NAVIGATION_ITEM)
+
+    outer, lay = _page(
+        "InfoBadgeManager 徽标管理器",
+        "InfoBadgeManager",
+        "通过 InfoBadgeManager 在工具栏和目标列表上挂载数字、圆点、图标与自定义徽标，并随目标尺寸自动重定位。",
+        "Mounts numeric, dot, icon and custom badges on a toolbar and target list through InfoBadgeManager, auto-positioned as targets resize.",
+        parent,
+    )
+    row = QHBoxLayout()
+    row.setSpacing(12)
+
+    stage, sl = _shot_card(outer, margins=(18, 14, 18, 14), spacing=10)
+    stage.setObjectName(_shot_page_name("BadgeManagerStage"))
+    stage.setMinimumHeight(250)
+    sl.addWidget(StrongBodyLabel(_L("应用工具栏与目标列表", "App Toolbar & Target List"), stage))
+    toolbar = QHBoxLayout()
+    toolbar.setContentsMargins(8, 4, 8, 4)
+    toolbar.setSpacing(16)
+    tool_buttons = []
+    for icon, zh, en in (
+        (FluentIcon.MAIL, "收件箱", "Inbox"),
+        (FluentIcon.CALENDAR, "日程", "Calendar"),
+        (FluentIcon.RINGER, "通知", "Alerts"),
+        (FluentIcon.FOLDER, "文件", "Files"),
+    ):
+        btn = ToolButton(icon, stage)
+        btn.setFixedSize(42, 36)
+        btn.setToolTip(_L(zh, en))
+        toolbar.addWidget(btn)
+        tool_buttons.append(btn)
+    toolbar.addStretch(1)
+    sl.addLayout(toolbar)
+
+    InfoBadge.attension("12", parent=stage, target=tool_buttons[0], position=InfoBadgePosition.TOP_RIGHT)
+    DotInfoBadge.error(parent=stage, target=tool_buttons[1], position=InfoBadgePosition.TOP_RIGHT)
+    IconInfoBadge.info(FluentIcon.INFO, parent=stage, target=tool_buttons[2], position=InfoBadgePosition.TOP_RIGHT)
+    InfoBadge.custom("NEW", "#7c3aed", "#b69cff", parent=stage, target=tool_buttons[3], position=InfoBadgePosition.BOTTOM_RIGHT)
+
+    targets = (
+        (FluentIcon.MESSAGE, "设计评审", "Design review", "2", InfoLevel.SUCCESS, InfoBadgePosition.RIGHT),
+        (FluentIcon.SYNC, "部署流水线", "Deploy pipeline", "3", InfoLevel.ATTENTION, InfoBadgePosition.RIGHT),
+        (FluentIcon.FOLDER, "归档导入", "Archive imports", "!", InfoLevel.WARNING, InfoBadgePosition.LEFT),
+    )
+    target_count = 4
+    for icon, zh, en, text, level, pos in targets:
+        btn = PushButton(_L(zh, en), stage, icon)
+        btn.setFixedHeight(40)
+        sl.addWidget(btn)
+        InfoBadge.make(text, parent=stage, level=level, target=btn, position=pos)
+        target_count += 1
+    sl.addWidget(
+        CaptionLabel(
+            _L("所有徽标由 InfoBadgeManager.make 管理并随目标移动。", "Every badge is managed by InfoBadgeManager.make and follows its target."),
+            stage,
+        )
+    )
+    row.addWidget(stage, 1)
+
+    info_card, il = _shot_card(outer, margins=(16, 14, 16, 14), spacing=6)
+    info_card.setFixedWidth(292)
+    il.addWidget(StrongBodyLabel(_L("管理器状态", "Manager State"), info_card))
+    managers = sorted(str(getattr(k, "name", k)) for k in InfoBadgeManager.managers.keys())
+    il.addWidget(BodyLabel(_L(f"已注册定位管理器：{len(managers)}", f"Registered position managers: {len(managers)}"), info_card))
+    for name in managers:
+        il.addWidget(CaptionLabel(f"· {name}", info_card))
+    il.addSpacing(4)
+    _shot_kv(info_card, il, "挂载目标", "Mounted targets", target_count)
+    _shot_kv(info_card, il, "数字徽标", "Numeric badges", 3)
+    _shot_kv(info_card, il, "圆点徽标", "Dot badges", 1)
+    _shot_kv(info_card, il, "图标徽标", "Icon badges", 1)
+    _shot_kv(info_card, il, "自定义徽标", "Custom badges", 1)
+    il.addStretch(1)
+    row.addWidget(info_card, 0)
+    lay.addLayout(row)
+    return outer
+
+
+def _preview_info_bar_manager_real(parent=None):
+    from PySide6.QtCore import QTimer
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CardWidget,
+        ComboBox,
+        FluentIcon,
+        InfoBar,
+        InfoBarManager,
+        InfoBarPosition,
+        LineEdit,
+        PrimaryPushButton,
+        ProgressBar,
+        StrongBodyLabel,
+        SubtitleLabel,
+        Tag,
+    )
+
+    outer, lay = _page(
+        "InfoBarManager 消息条管理器",
+        "InfoBarManager",
+        "由 InfoBarManager 统一排队与堆叠多条 InfoBar，在真实内容界面上方自动排列、补位与收起。",
+        "InfoBarManager queues and stacks multiple InfoBars above a live content surface with automatic placement and collapse.",
+        parent,
+    )
+    row = QHBoxLayout()
+    row.setSpacing(12)
+
+    class _ShotInfoBarStage(CardWidget):
+        def __init__(self, parent=None):
+            super().__init__(parent)
+            self._shotBarsCreated = False
+            self._shotBarSpecs = []
+
+        def showEvent(self, event):
+            super().showEvent(event)
+            if not self._shotBarsCreated and self._shotBarSpecs:
+                self._shotBarsCreated = True
+                QTimer.singleShot(30, self._createShotBars)
+
+        def _createShotBars(self):
+            for factory, title, content in self._shotBarSpecs:
+                factory(
+                    title,
+                    content,
+                    orient=Qt.Orientation.Horizontal,
+                    isClosable=True,
+                    duration=-1,
+                    position=InfoBarPosition.TOP,
+                    parent=self,
+                )
+
+    stage = _ShotInfoBarStage(outer)
+    sl = QVBoxLayout(stage)
+    sl.setContentsMargins(22, 214, 22, 18)
+    sl.setSpacing(10)
+    stage.setObjectName(_shot_page_name("InfoBarManagerStage"))
+    stage.setMinimumHeight(360)
+    sl.addWidget(SubtitleLabel(_L("项目同步工作区", "Project Sync Workspace"), stage))
+    body = BodyLabel(
+        _L("内容区域位于消息条堆叠区下方，顶部空间由 InfoBarManager 管理。", "Content sits below the stacked message area managed by InfoBarManager."),
+        stage,
+    )
+    body.setWordWrap(True)
+    sl.addWidget(body)
+    form_row = QHBoxLayout()
+    form_row.setSpacing(10)
+    combo = ComboBox(stage)
+    combo.addItems([_L("完整同步", "Full sync"), _L("增量同步", "Incremental sync"), _L("仅元数据", "Metadata only")])
+    form_row.addWidget(combo, 0)
+    edit = LineEdit(stage)
+    edit.setPlaceholderText(_L("工作区名称…", "Workspace name…"))
+    edit.setText(_L("一号仓库", "Warehouse 01"))
+    form_row.addWidget(edit, 1)
+    form_row.addWidget(PrimaryPushButton(_L("开始同步", "Start Sync"), stage, FluentIcon.SYNC))
+    sl.addLayout(form_row)
+    bar = ProgressBar(stage)
+    bar.setValue(64)
+    sl.addWidget(bar)
+    sl.addWidget(CaptionLabel(_L("当前进度 64% · 128 / 200 个文件已校验", "Progress 64% · 128 / 200 files validated"), stage))
+    row.addWidget(stage, 1)
+
+    side, sl2 = _shot_card(outer, margins=(16, 14, 16, 14), spacing=8)
+    side.setFixedWidth(292)
+    sl2.addWidget(StrongBodyLabel(_L("消息条位置", "InfoBar Positions"), side))
+    for pos in InfoBarPosition:
+        sl2.addWidget(
+            Tag(pos.name, variant="ACCENT" if pos.name == "TOP" else "NEUTRAL", parent=side),
+            0,
+            Qt.AlignmentFlag.AlignLeft,
+        )
+    sl2.addSpacing(4)
+    sl2.addWidget(StrongBodyLabel(_L("管理器参数", "Manager Parameters"), side))
+    from fluentkit.components.widgets.info_bar import TopInfoBarManager
+
+    if not isinstance(getattr(TopInfoBarManager, "_instance", None), TopInfoBarManager):
+        TopInfoBarManager._instance = None
+    manager = InfoBarManager.make(InfoBarPosition.TOP)
+    _shot_kv(side, sl2, "堆叠间距", "Stack spacing", f"{getattr(manager, 'spacing', 16)} px")
+    _shot_kv(side, sl2, "屏幕边距", "Screen margin", f"{getattr(manager, 'margin', 24)} px")
+    _shot_kv(side, sl2, "当前活动位置", "Active position", "TOP")
+    _shot_kv(side, sl2, "消息条数量", "Queued bars", 3)
+    sl2.addStretch(1)
+    row.addWidget(side, 0)
+    lay.addLayout(row)
+
+    stage._shotBarSpecs = [
+        (InfoBar.success, _L("同步完成", "Sync complete"), _L("128 个文件已更新到工作区。", "128 files were updated in the workspace.")),
+        (InfoBar.warning, _L("注意", "Heads up"), _L("仍有 2 个文件等待校验。", "2 files are still waiting for validation.")),
+        (InfoBar.error, _L("失败", "Failed"), _L("1 个文件的校验未通过。", "1 file failed validation.")),
+    ]
+    return outer
+
+
+def _shot_theme_panel(is_dark: bool):
+    from fluentkit import (
+        BodyLabel,
+        CheckBox,
+        FluentIcon,
+        LineEdit,
+        PrimaryPushButton,
+        ProgressBar,
+        PushButton,
+        SimpleCardWidget,
+        StrongBodyLabel,
+        SwitchButton,
+        Tag,
+        TagVariant,
+    )
+
+    card = SimpleCardWidget()
+    card.setObjectName(_shot_page_name("ThemePanel"))
+    lay = QVBoxLayout(card)
+    lay.setContentsMargins(18, 14, 18, 14)
+    lay.setSpacing(8)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(_L("工作区面板", "Workspace Panel"), card))
+    head.addStretch(1)
+    head.addWidget(
+        Tag(
+            _L("深色", "Dark") if is_dark else _L("浅色", "Light"),
+            variant=TagVariant.ACCENT if is_dark else TagVariant.INFO,
+            parent=card,
+        )
+    )
+    lay.addLayout(head)
+    note = BodyLabel(
+        _L("相同控件在深色 / 浅色主题下的实际渲染。", "The same controls rendered under the dark / light theme."),
+        card,
+    )
+    note.setWordWrap(True)
+    lay.addWidget(note)
+    btn_row = QHBoxLayout()
+    btn_row.setSpacing(8)
+    btn_row.addWidget(PrimaryPushButton(_L("主要操作", "Primary"), card, FluentIcon.ACCEPT))
+    btn_row.addWidget(PushButton(_L("次要操作", "Secondary"), card))
+    btn_row.addStretch(1)
+    lay.addLayout(btn_row)
+    edit = LineEdit(card)
+    edit.setPlaceholderText(_L("输入文本预览主题外观…", "Type text to preview theme styling…"))
+    edit.setText(_L("Fluent 主题预览", "Fluent Theme Preview"))
+    lay.addWidget(edit)
+    row2 = QHBoxLayout()
+    row2.setSpacing(8)
+    chk = CheckBox(_L("自动保存", "Auto save"), card)
+    chk.setChecked(True)
+    row2.addWidget(chk)
+    sw = SwitchButton(card)
+    sw.setOnText(_L("开", "On"))
+    sw.setOffText(_L("关", "Off"))
+    sw.setChecked(True)
+    row2.addWidget(sw)
+    row2.addWidget(Tag(_L("已启用", "Enabled"), variant=TagVariant.SUCCESS, parent=card))
+    row2.addStretch(1)
+    lay.addLayout(row2)
+    bar = ProgressBar(card)
+    bar.setValue(68)
+    lay.addWidget(bar)
+    return card
+
+
+def _preview_set_theme_real(parent=None):
+    from fluentkit import CaptionLabel, Tag, Theme, qconfig, setTheme, setThemeColor
+
+    setTheme(Theme.LIGHT, save=False)
+    setThemeColor("#009faa", save=False)
+    pm_light = _shot_grab(_shot_theme_panel(False), (430, 250), wait_ms=160)
+    setTheme(Theme.DARK, save=False)
+    pm_dark = _shot_grab(_shot_theme_panel(True), (430, 250), wait_ms=160)
+    setTheme(Theme.LIGHT, save=False)
+    setThemeColor("#009faa", save=False)
+    _wait_ui(40)
+
+    outer, lay = _page(
+        "setTheme 全局主题切换",
+        "setTheme Global Theme Switching",
+        "通过 setTheme(Theme.LIGHT / DARK) 切换全局明暗主题，同一组 FluentKit 控件即时呈现两套外观。",
+        "Switches the global light/dark theme through setTheme(Theme.LIGHT / DARK) and shows the same FluentKit controls in both appearances.",
+        parent,
+    )
+    strip = QHBoxLayout()
+    strip.setSpacing(10)
+    current = getattr(qconfig.theme, "value", str(qconfig.theme))
+    for zh, en, active in (("浅色", "Light", current == "Light"), ("深色", "Dark", current == "Dark"), ("跟随系统", "Auto", current == "Auto")):
+        strip.addWidget(Tag(_L(zh, en), variant="ACCENT" if active else "NEUTRAL", parent=outer))
+    strip.addStretch(1)
+    strip.addWidget(CaptionLabel(f"Theme.{current} · qconfig.themeMode", outer))
+    lay.addLayout(strip)
+
+    row = QHBoxLayout()
+    row.setSpacing(14)
+    for pm, code, zh, en in (
+        (pm_light, "Theme.LIGHT", "浅色主题", "Light theme"),
+        (pm_dark, "Theme.DARK", "深色主题", "Dark theme"),
+    ):
+        col = QVBoxLayout()
+        col.setSpacing(6)
+        if pm is not None and not pm.isNull():
+            col.addWidget(_pm_label(outer, pm, max_width=442), 0, Qt.AlignmentFlag.AlignHCenter)
+        cap_row = QHBoxLayout()
+        cap_row.setSpacing(8)
+        cap_row.addWidget(Tag(code, parent=outer))
+        cap_row.addWidget(CaptionLabel(_L(zh, en), outer))
+        cap_row.addStretch(1)
+        col.addLayout(cap_row)
+        row.addLayout(col, 1)
+    lay.addLayout(row)
+    lay.addWidget(
+        CaptionLabel(
+            _L("setTheme(Theme.AUTO) 可跟随系统主题，切换后由 ThemeManager 统一刷新样式表。", "setTheme(Theme.AUTO) follows the system theme; ThemeManager refreshes every managed stylesheet."),
+            outer,
+        )
+    )
+    return outer
+
+
+def _shot_accent_panel(name_zh: str, name_en: str, hex_color: str):
+    from fluentkit import (
+        BodyLabel,
+        CheckBox,
+        FluentIcon,
+        InfoBadge,
+        PrimaryPushButton,
+        ProgressBar,
+        SimpleCardWidget,
+        Slider,
+        StrongBodyLabel,
+        SwitchButton,
+        Tag,
+        TagVariant,
+    )
+
+    card = SimpleCardWidget()
+    card.setObjectName(_shot_page_name("AccentPanel"))
+    lay = QVBoxLayout(card)
+    lay.setContentsMargins(16, 12, 16, 12)
+    lay.setSpacing(7)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(_shot_swatch(card, hex_color, (18, 18), 5))
+    head.addWidget(StrongBodyLabel(f"{_L(name_zh, name_en)} · {hex_color}", card))
+    head.addStretch(1)
+    head.addWidget(Tag(_L("强调色", "Accent"), variant=TagVariant.ACCENT, parent=card))
+    lay.addLayout(head)
+    row = QHBoxLayout()
+    row.setSpacing(8)
+    row.addWidget(PrimaryPushButton(_L("应用", "Apply"), card, FluentIcon.ACCEPT))
+    chk = CheckBox(_L("记住选择", "Remember"), card)
+    chk.setChecked(True)
+    row.addWidget(chk)
+    sw = SwitchButton(card)
+    sw.setOnText(_L("开", "On"))
+    sw.setOffText(_L("关", "Off"))
+    sw.setChecked(True)
+    row.addWidget(sw)
+    row.addWidget(InfoBadge.attension("3", parent=card))
+    row.addStretch(1)
+    lay.addLayout(row)
+    slider = Slider(Qt.Orientation.Horizontal, card)
+    slider.setRange(0, 100)
+    slider.setValue(64)
+    lay.addWidget(slider)
+    bar = ProgressBar(card)
+    bar.setValue(64)
+    lay.addWidget(bar)
+    note = BodyLabel(_L("按钮、滑块、开关与徽标共享当前主题色。", "Buttons, slider, switch and badge share the active accent color."), card)
+    note.setWordWrap(True)
+    lay.addWidget(note)
+    return card
+
+
+def _preview_set_theme_color_real(parent=None):
+    from PySide6.QtWidgets import QGridLayout
+
+    from fluentkit import CaptionLabel, Tag, setThemeColor
+
+    accents = (
+        ("#009faa", "青蓝", "Teal"),
+        ("#2563eb", "蓝色", "Blue"),
+        ("#d83b01", "橙色", "Orange"),
+        ("#7c3aed", "紫色", "Violet"),
+    )
+    shots = []
+    for hex_color, zh, en in accents:
+        setThemeColor(hex_color, save=False)
+        _wait_ui(30)
+        shot = _shot_grab(_shot_accent_panel(zh, en, hex_color), (430, 190), wait_ms=140)
+        shots.append((shot, hex_color, zh, en))
+    setThemeColor("#009faa", save=False)
+    _wait_ui(40)
+
+    outer, lay = _page(
+        "setThemeColor 主题强调色",
+        "setThemeColor Accent Colors",
+        "通过 setThemeColor 切换主强调色，同一组控件分别呈现青蓝、蓝、橙、紫四套强调色外观。",
+        "Switches the primary accent through setThemeColor and shows the same controls in teal, blue, orange and violet.",
+        parent,
+    )
+    grid = QGridLayout()
+    grid.setHorizontalSpacing(14)
+    grid.setVerticalSpacing(8)
+    for idx, (pm, hex_color, zh, en) in enumerate(shots):
+        cell = QVBoxLayout()
+        cell.setSpacing(4)
+        if pm is not None and not pm.isNull():
+            cell.addWidget(_pm_label(outer, pm, max_width=440), 0, Qt.AlignmentFlag.AlignHCenter)
+        cap = QHBoxLayout()
+        cap.setSpacing(6)
+        cap.addWidget(_shot_swatch(outer, hex_color, (14, 14), 4))
+        cap.addWidget(Tag(hex_color, parent=outer))
+        cap.addWidget(CaptionLabel(_L(zh, en), outer))
+        cap.addStretch(1)
+        cell.addLayout(cap)
+        grid.addLayout(cell, idx // 2, idx % 2)
+    lay.addLayout(grid)
+    lay.addWidget(
+        CaptionLabel(
+            _L("setThemeColor 同步刷新 PrimaryPushButton、Slider、SwitchButton、ProgressBar 与 InfoBadge。", "setThemeColor refreshes PrimaryPushButton, Slider, SwitchButton, ProgressBar and InfoBadge together."),
+            outer,
+        )
+    )
+    return outer
+
+
+def _preview_qconfig_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        ColorSettingCard,
+        ComboBoxSettingCard,
+        FluentIcon,
+        LineEdit,
+        PrimaryPushButton,
+        ProgressBar,
+        SettingCard,
+        SettingCardGroup,
+        StrongBodyLabel,
+        Tag,
+        qconfig,
+    )
+
+    outer, lay = _page(
+        "QConfig 全局配置",
+        "QConfig Global Configuration",
+        "QConfig 单例管理主题模式、主题色、字体族与窗口材质，设置卡片直接绑定对应配置项。",
+        "The QConfig singleton manages theme mode, accent color, font families and window material, with setting cards bound to each config item.",
+        parent,
+    )
+    group = SettingCardGroup(_L("外观配置", "Appearance Configuration"), outer)
+    mode_texts = [_L("浅色", "Light"), _L("深色", "Dark"), _L("跟随系统", "Auto")]
+    group.addSettingCard(
+        ComboBoxSettingCard(
+            qconfig.themeMode,
+            FluentIcon.BRIGHTNESS,
+            _L("主题模式", "Theme mode"),
+            _L("切换全局明暗主题并立即生效。", "Switch the global light/dark theme and apply immediately."),
+            mode_texts,
+            parent=outer,
+        )
+    )
+    group.addSettingCard(
+        ColorSettingCard(
+            qconfig.themeColor,
+            FluentIcon.PALETTE,
+            _L("主题色", "Accent color"),
+            _L("用于主要按钮、开关与进度条的主强调色。", "Primary accent used by primary buttons, switches and progress bars."),
+            parent=outer,
+        )
+    )
+    material_options = list(qconfig.windowMaterial.options)
+    material_labels = {
+        "auto": _L("自动 (auto)", "Auto (auto)"),
+        "solid": _L("实色 (solid)", "Solid (solid)"),
+        "mica": _L("云母 (mica)", "Mica (mica)"),
+        "mica_alt": _L("云母 Alt (mica_alt)", "Mica Alt (mica_alt)"),
+        "acrylic": _L("亚克力 (acrylic)", "Acrylic (acrylic)"),
+        "high_contrast": _L("高对比度 (high_contrast)", "High Contrast (high_contrast)"),
+    }
+    material_texts = [material_labels.get(str(opt), str(opt)) for opt in material_options]
+    group.addSettingCard(
+        ComboBoxSettingCard(
+            qconfig.windowMaterial,
+            FluentIcon.VIEW,
+            _L("窗口材质", "Window material"),
+            _L("顶层窗口使用的原生材质模式。", "Native material mode applied to top-level windows."),
+            material_texts,
+            parent=outer,
+        )
+    )
+    group.addSettingCard(
+        SettingCard(
+            FluentIcon.FONT,
+            _L("字体族", "Font families"),
+            ", ".join(str(x) for x in qconfig.get(qconfig.fontFamilies)),
+            parent=outer,
+        )
+    )
+    group.adjustSize()
+    lay.addWidget(group)
+
+    bottom = QHBoxLayout()
+    bottom.setSpacing(12)
+    summary, sl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    sl.addWidget(StrongBodyLabel(_L("当前配置值", "Current Config Values"), summary))
+    _shot_kv(summary, sl, "主题模式", "Theme mode", str(qconfig.get(qconfig.themeMode).value))
+    _shot_kv(summary, sl, "主题色", "Accent color", qconfig.get(qconfig.themeColor).name())
+    _shot_kv(summary, sl, "窗口材质", "Window material", str(qconfig.get(qconfig.windowMaterial)))
+    _shot_kv(summary, sl, "配置文件", "Config file", qconfig.file.as_posix())
+    bottom.addWidget(summary, 1)
+
+    preview, pl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    pl.addWidget(StrongBodyLabel(_L("实时控件预览", "Live Control Preview"), preview))
+    prow = QHBoxLayout()
+    prow.setSpacing(8)
+    prow.addWidget(PrimaryPushButton(_L("应用", "Apply"), preview, FluentIcon.ACCEPT))
+    edit = LineEdit(preview)
+    edit.setPlaceholderText(_L("输入内容…", "Type here…"))
+    edit.setText(_L("QConfig 预览", "QConfig Preview"))
+    prow.addWidget(edit, 1)
+    pl.addLayout(prow)
+    bar = ProgressBar(preview)
+    bar.setValue(72)
+    pl.addWidget(bar)
+    pl.addWidget(Tag(f"themeMode={qconfig.get(qconfig.themeMode).value}", parent=preview))
+    bottom.addWidget(preview, 1)
+    lay.addLayout(bottom)
+    return outer
+
+
+def _preview_qconfig_singleton_real(parent=None):
+    import json
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        ColorSettingCard,
+        ComboBoxSettingCard,
+        FluentIcon,
+        PlainTextEdit,
+        PrimaryPushButton,
+        RangeSettingCard,
+        SettingCardGroup,
+        StrongBodyLabel,
+        SwitchSettingCard,
+        Tag,
+        TagVariant,
+        qconfig,
+    )
+    from fluentkit.common.config import (
+        BoolValidator,
+        ColorConfigItem,
+        ConfigItem,
+        OptionsConfigItem,
+        OptionsValidator,
+        RangeConfigItem,
+        RangeValidator,
+    )
+
+    outer, lay = _page(
+        "qconfig 单例与校验",
+        "qconfig Singleton & Validators",
+        "qconfig 以单例读写 JSON 配置，并通过 BoolValidator / OptionsValidator / RangeValidator 校正非法输入。",
+        "qconfig reads and writes JSON configuration as a singleton and corrects invalid input with BoolValidator, OptionsValidator and RangeValidator.",
+        parent,
+    )
+    scale_item = RangeConfigItem("Workspace", "UiScalePercent", 100, RangeValidator(80, 150))
+    language_item = OptionsConfigItem("Workspace", "Language", "en_US", OptionsValidator(["zh_CN", "en_US", "ja_JP"]))
+    autosave_item = ConfigItem("Workspace", "AutoSave", True, BoolValidator())
+    accent_item = ColorConfigItem("Workspace", "PreviewAccent", "#009faa")
+
+    group = SettingCardGroup(_L("配置项与校验器", "Config Items & Validators"), outer)
+    group.addSettingCard(SwitchSettingCard(FluentIcon.SAVE, _L("自动保存", "Auto save"), _L("变更后写回 JSON 配置文件。", "Write changed values back to the JSON config file."), autosave_item, parent=outer))
+    group.addSettingCard(RangeSettingCard(scale_item, FluentIcon.ZOOM, _L("界面缩放 (%)", "UI scale (%)"), _L("合法范围 80–150，越界自动夹取。", "Valid range 80-150; out-of-range values are clamped."), parent=outer))
+    lang_texts = (
+        ["简体中文 (zh_CN)", "English (en_US)", "日本語 (ja_JP)"]
+        if not is_english()
+        else ["Simplified Chinese (zh_CN)", "English (en_US)", "Japanese (ja_JP)"]
+    )
+    group.addSettingCard(ComboBoxSettingCard(language_item, FluentIcon.LANGUAGE, _L("界面语言", "Language"), _L("由 OptionsValidator 限制可选值。", "Allowed values are constrained by OptionsValidator."), lang_texts, parent=outer))
+    group.addSettingCard(ColorSettingCard(accent_item, FluentIcon.PALETTE, _L("预览强调色", "Preview accent"), _L("ColorValidator 保证十六进制颜色合法。", "ColorValidator guarantees a valid hex color."), parent=outer))
+    group.adjustSize()
+    lay.addWidget(group)
+
+    bottom = QHBoxLayout()
+    bottom.setSpacing(12)
+    validators, vl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    vl.addWidget(StrongBodyLabel(_L("校验结果", "Validator Results"), validators))
+    range_v = RangeValidator(80, 150)
+    options_v = OptionsValidator(["zh_CN", "en_US", "ja_JP"])
+    bool_v = BoolValidator()
+    rows = (
+        ("范围校验 200", "Range 200", f"{range_v.validate(200)} → {range_v.correct(200)}", TagVariant.WARNING),
+        ("选项校验 fr_FR", "Options fr_FR", f"{options_v.validate('fr_FR')} → {options_v.correct('fr_FR')}", TagVariant.WARNING),
+        ("布尔校验 yes", "Boolean yes", f"{bool_v.validate('yes')} → {bool_v.correct('yes')}", TagVariant.SUCCESS),
+        ("序列化 UiScalePercent", "Serialize UiScalePercent", repr(scale_item.serialize()), TagVariant.INFO),
+    )
+    for zh, en, value, variant in rows:
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(CaptionLabel(_L(zh, en), validators))
+        r.addStretch(1)
+        r.addWidget(Tag(value, variant=variant, parent=validators))
+        vl.addLayout(r)
+    vl.addWidget(BodyLabel(_L("非法输入会被校正为最近的合法值。", "Invalid input is corrected to the nearest valid value."), validators))
+    vl.addStretch(1)
+    bottom.addWidget(validators, 1)
+
+    cfg_card, cl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    cl.addWidget(StrongBodyLabel(_L("配置文件 JSON", "Config File JSON"), cfg_card))
+    cl.addWidget(CaptionLabel(f"qconfig.file = {qconfig.file.as_posix()}", cfg_card))
+    editor = PlainTextEdit(cfg_card)
+    editor.setReadOnly(True)
+    editor.setMinimumHeight(120)
+    editor.setPlainText(json.dumps(qconfig.toDict(), ensure_ascii=False, indent=2))
+    cl.addWidget(editor, 1)
+    prow = QHBoxLayout()
+    prow.addWidget(PrimaryPushButton(_L("读取配置", "Load"), cfg_card, FluentIcon.FOLDER))
+    prow.addWidget(CaptionLabel("qconfig.toDict()", cfg_card))
+    prow.addStretch(1)
+    cl.addLayout(prow)
+    bottom.addWidget(cfg_card, 1)
+    lay.addLayout(bottom)
+    return outer
+
+
+def _preview_design_tokens_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CardWidget,
+        CheckBox,
+        FluentIcon,
+        LineEdit,
+        PrimaryPushButton,
+        ProgressBar,
+        StrongBodyLabel,
+        SubtitleLabel,
+        Tag,
+    )
+    from fluentkit.common.design_tokens import (
+        DensityMode,
+        MotionToken,
+        SemanticColor,
+        colorToQss,
+        designMetric,
+        designMetrics,
+        motionDuration,
+        semanticColor,
+        setWidgetDensity,
+        widgetDensity,
+    )
+
+    outer, lay = _page(
+        "DesignTokens 设计令牌与样式助手",
+        "Design Tokens & Style Helpers",
+        "语义色、尺寸密度、动效时长与排版令牌的可视化面板，全部数值由 designTokens 实时解析。",
+        "A live dashboard of semantic colors, density metrics, motion durations and typography tokens resolved from designTokens.",
+        parent,
+    )
+    color_row = QHBoxLayout()
+    color_row.setSpacing(8)
+    for token in (SemanticColor.ACCENT, SemanticColor.SUCCESS, SemanticColor.WARNING, SemanticColor.ERROR, SemanticColor.FOCUS_RING):
+        color = semanticColor(token)
+        card, cl = _shot_card(outer, margins=(10, 8, 10, 8), spacing=4)
+        cl.addWidget(_shot_swatch(card, color.name(), (44, 22), 5))
+        cl.addWidget(StrongBodyLabel(token.name.replace("_", " ").title(), card))
+        cl.addWidget(CaptionLabel(color.name(), card))
+        color_row.addWidget(card, 1)
+    lay.addLayout(color_row)
+
+    mid = QHBoxLayout()
+    mid.setSpacing(12)
+    density_card, dl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    dl.addWidget(StrongBodyLabel(_L("密度令牌", "Density Tokens"), density_card))
+    drow = QHBoxLayout()
+    drow.setSpacing(10)
+    for mode in (DensityMode.COMPACT, DensityMode.STANDARD, DensityMode.COMFORTABLE):
+        panel = CardWidget(density_card)
+        panel.setObjectName(_shot_page_name("DensityPanel"))
+        setWidgetDensity(panel, mode)
+        pl = QVBoxLayout(panel)
+        pl.setContentsMargins(10, 8, 10, 8)
+        pl.setSpacing(5)
+        pl.addWidget(StrongBodyLabel(mode.name.title(), panel))
+        pl.addWidget(PrimaryPushButton(_L("应用", "Apply"), panel, FluentIcon.ACCEPT))
+        edit = LineEdit(panel)
+        edit.setPlaceholderText(_L("输入…", "Input…"))
+        pl.addWidget(edit)
+        chk = CheckBox(_L("选项", "Option"), panel)
+        chk.setChecked(True)
+        pl.addWidget(chk)
+        m = designMetrics(mode)
+        pl.addWidget(CaptionLabel(f"h={m.get('controlHeight')} · row={m.get('tableRowHeight')} · gap={m.get('spacing')}", panel))
+        drow.addWidget(panel, 1)
+    dl.addLayout(drow)
+    dl.addWidget(CaptionLabel(f"widgetDensity() = {widgetDensity(outer).value} · controlHeight = {designMetric('controlHeight', widget=outer)}", density_card))
+    mid.addWidget(density_card, 3)
+
+    motion_card, ml = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    ml.addWidget(StrongBodyLabel(_L("动效令牌", "Motion Tokens"), motion_card))
+    for token in (MotionToken.PRESS, MotionToken.HOVER, MotionToken.MENU, MotionToken.PAGE, MotionToken.DRAWER):
+        ms = motionDuration(token)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(CaptionLabel(token.name, motion_card), 0)
+        bar = ProgressBar(motion_card)
+        bar.setRange(0, 300)
+        bar.setValue(min(300, int(ms)))
+        bar.setFixedHeight(8)
+        r.addWidget(bar, 1)
+        r.addWidget(CaptionLabel(f"{ms} ms", motion_card), 0)
+        ml.addLayout(r)
+    ml.addWidget(CaptionLabel(f"MotionToken.SKELETON = {motionDuration(MotionToken.SKELETON)} ms", motion_card))
+    ml.addStretch(1)
+    mid.addWidget(motion_card, 2)
+    lay.addLayout(mid)
+
+    helper_card, hl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    hl.addWidget(StrongBodyLabel(_L("样式助手", "Style Helpers"), helper_card))
+    typo = QHBoxLayout()
+    typo.setSpacing(16)
+    typo.addWidget(SubtitleLabel("SubtitleLabel", helper_card))
+    typo.addWidget(BodyLabel(_L("正文令牌示例", "Body token sample"), helper_card))
+    typo.addWidget(CaptionLabel(_L("说明文字令牌", "Caption token sample"), helper_card))
+    typo.addStretch(1)
+    hl.addLayout(typo)
+    qss = colorToQss(semanticColor(SemanticColor.ACCENT))
+    hl.addWidget(BodyLabel(f"colorToQss(ACCENT) → {qss}", helper_card))
+    tag_row = QHBoxLayout()
+    tag_row.setSpacing(8)
+    tag_row.addWidget(Tag("SemanticColor", parent=helper_card))
+    tag_row.addWidget(Tag("MotionToken", parent=helper_card))
+    tag_row.addWidget(Tag("DensityMode", parent=helper_card))
+    tag_row.addStretch(1)
+    hl.addLayout(tag_row)
+    lay.addWidget(helper_card)
+    return outer
+
+
+def _preview_window_material_apis_real(parent=None):
+    from fluentkit import BodyLabel, CaptionLabel, StrongBodyLabel, Tag
+    from fluentkit.common.material_policy import (
+        MaterialMode,
+        probe_environment,
+        probe_system_constraints,
+    )
+    from fluentkit.common.material_surface import (
+        SurfaceRole,
+        SurfaceState,
+        control_state_spec,
+        effective_material,
+        surface_cache_stats,
+        surface_spec,
+    )
+
+    outer, lay = _page(
+        "WindowMaterialAPIs 材质与表面解析",
+        "WindowMaterialAPIs",
+        "展示 MaterialPolicy 环境探测、七类表面角色与七种控件状态的解析结果，全部取色与材质来自真实解析器。",
+        "Shows MaterialPolicy environment probes, seven surface roles and seven control states resolved by the live surface resolver.",
+        parent,
+    )
+    env = probe_environment()
+    constraints = probe_system_constraints()
+    effective = effective_material(outer)
+    top, tl = _shot_card(outer, margins=(16, 10, 16, 10), spacing=5)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(_L("材质策略探测", "Material Policy Probe"), top))
+    head.addWidget(Tag(f"platform={env.platform}", parent=top))
+    head.addWidget(Tag(f"qpa={env.qpaPlatform}", parent=top))
+    head.addWidget(Tag(f"effective={effective}", parent=top))
+    head.addStretch(1)
+    tl.addLayout(head)
+    info_row = QHBoxLayout()
+    info_row.setSpacing(8)
+    for zh, en, value in (
+        ("支持 Mica", "Supports Mica", str(env.supportsMica)),
+        ("支持 Mica Alt", "Supports Mica Alt", str(env.supportsMicaAlt)),
+        ("支持 Acrylic", "Supports Acrylic", str(env.supportsAcrylic)),
+        ("高对比度", "High contrast", str(constraints.highContrast)),
+        ("透明合成", "Transparency", str(constraints.transparencyEnabled)),
+        ("省电模式", "Power saver", str(constraints.powerSaver)),
+    ):
+        info_row.addWidget(CaptionLabel(_L(zh, en), top))
+        info_row.addWidget(BodyLabel(value, top))
+    info_row.addStretch(1)
+    tl.addLayout(info_row)
+    modes = QHBoxLayout()
+    modes.setSpacing(8)
+    for mode in (MaterialMode.SOLID, MaterialMode.MICA, MaterialMode.MICA_ALT, MaterialMode.ACRYLIC, MaterialMode.HIGH_CONTRAST):
+        modes.addWidget(Tag(mode.value, parent=top))
+    modes.addStretch(1)
+    tl.addLayout(modes)
+    lay.addWidget(top)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    roles_card, rl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    rl.addWidget(StrongBodyLabel(_L("表面角色 SurfaceRole", "Surface Roles · SurfaceRole"), roles_card))
+    for role in SurfaceRole:
+        spec = surface_spec(outer, role, SurfaceState.NORMAL)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(_shot_swatch(roles_card, spec.background.name(), (20, 20), 4))
+        r.addWidget(BodyLabel(role.name, roles_card), 1)
+        r.addWidget(CaptionLabel(f"{spec.background.name()} · r={spec.radius} · {getattr(spec, 'material', 'solid')}", roles_card))
+        rl.addLayout(r)
+    row.addWidget(roles_card, 1)
+
+    states_card, sl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    sl.addWidget(StrongBodyLabel(_L("控件状态 SurfaceState", "Control States · SurfaceState"), states_card))
+    state_flags = (
+        (SurfaceState.NORMAL, {}),
+        (SurfaceState.HOVER, {"hovered": True}),
+        (SurfaceState.PRESSED, {"pressed": True}),
+        (SurfaceState.FOCUS, {"focused": True}),
+        (SurfaceState.SELECTED, {"selected": True}),
+        (SurfaceState.DISABLED, {"disabled": True}),
+        (SurfaceState.ERROR, {"error": True}),
+    )
+    for state, flags in state_flags:
+        spec = control_state_spec(outer, SurfaceRole.INPUT, **flags)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(_shot_swatch(states_card, spec.background.name(), (20, 20), 4))
+        r.addWidget(BodyLabel(state.name, states_card), 1)
+        r.addWidget(CaptionLabel(f"{spec.background.name()} · border {spec.border.name()}", states_card))
+        sl.addLayout(r)
+    row.addWidget(states_card, 1)
+    lay.addLayout(row)
+    cache = surface_cache_stats()
+    lay.addWidget(
+        CaptionLabel(
+            f"surface_cache_stats() · hits={cache.get('hits', 0)} · misses={cache.get('misses', 0)} · entries={cache.get('entries', 0)}",
+            outer,
+        )
+    )
+    return outer
+
+
+def _preview_fluent_translator_real(parent=None):
+    from PySide6.QtCore import QLocale
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CheckBox,
+        ComboBox,
+        FluentIcon,
+        FluentTranslator,
+        LineEdit,
+        PrimaryPushButton,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+
+    outer, lay = _page(
+        "FluentTranslator 多语言翻译器",
+        "FluentTranslator",
+        "FluentTranslator 根据 QLocale 加载对应 .qm 资源，界面可在线查看各语言资源加载状态与本地化控件。",
+        "FluentTranslator loads the matching .qm resource for a QLocale and shows load status per language alongside localized controls.",
+        parent,
+    )
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    left, ll = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    left.setFixedWidth(340)
+    ll.addWidget(StrongBodyLabel(_L("应用语言", "Application Language"), left))
+    lang_combo = ComboBox(left)
+    if is_english():
+        lang_combo.addItems(["English (en_US)", "Simplified Chinese (zh_CN)", "Japanese (ja_JP)"])
+    else:
+        lang_combo.addItems(["简体中文 (zh_CN)", "English (en_US)", "日本語 (ja_JP)"])
+    lang_combo.setCurrentIndex(0)
+    ll.addWidget(lang_combo)
+    ll.addWidget(CaptionLabel(_L("翻译资源状态", "Translation Resources"), left))
+    locales = (
+        (QLocale(QLocale.Language.Chinese, QLocale.Country.China), "zh_CN"),
+        (QLocale(QLocale.Language.English, QLocale.Country.UnitedStates), "en_US"),
+        (QLocale(QLocale.Language.Japanese, QLocale.Country.Japan), "ja_JP"),
+    )
+    for loc, tag in locales:
+        translator = FluentTranslator(loc)
+        loaded = not translator.isEmpty()
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(_shot_swatch(left, "#009faa" if loaded else "#8a8a8a", (10, 10), 5))
+        r.addWidget(BodyLabel(f":/qm/i18n/fluentkit.{tag}.qm", left), 1)
+        r.addWidget(Tag(_L("已加载", "Loaded") if loaded else _L("缺失", "Missing"), variant="SUCCESS" if loaded else "WARNING", parent=left))
+        ll.addLayout(r)
+    ll.addWidget(CaptionLabel("FluentTranslator(locale) · app.installTranslator(translator)", left))
+    ll.addStretch(1)
+    row.addWidget(left, 0)
+
+    right, rl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    rl.addWidget(StrongBodyLabel(_L("本地化控件预览", "Localized Controls"), right))
+    note = BodyLabel(
+        _L("切换语言后，按钮、占位文本与提示都会随翻译资源更新。", "Buttons, placeholders and hints update from the translation resource when the language changes."),
+        right,
+    )
+    note.setWordWrap(True)
+    rl.addWidget(note)
+    btns = QHBoxLayout()
+    btns.setSpacing(8)
+    btns.addWidget(PrimaryPushButton(_L("保存更改", "Save changes"), right, FluentIcon.SAVE))
+    btns.addWidget(PushButton(_L("取消", "Cancel"), right))
+    btns.addStretch(1)
+    rl.addLayout(btns)
+    edit = LineEdit(right)
+    edit.setPlaceholderText(_L("搜索文档、命令或设置…", "Search documents, commands or settings…"))
+    edit.setText(_L("语言偏好设置", "Language preferences"))
+    rl.addWidget(edit)
+    opts = QHBoxLayout()
+    opts.setSpacing(12)
+    chk1 = CheckBox(_L("记住语言选择", "Remember choice"), right)
+    chk1.setChecked(True)
+    chk2 = CheckBox(_L("重启后生效", "Apply after restart"), right)
+    opts.addWidget(chk1)
+    opts.addWidget(chk2)
+    opts.addStretch(1)
+    rl.addLayout(opts)
+    tags = QHBoxLayout()
+    tags.setSpacing(8)
+    tags.addWidget(Tag("QTranslator", parent=right))
+    tags.addWidget(Tag("QLocale", parent=right))
+    tags.addWidget(Tag(".qm resource", parent=right))
+    tags.addStretch(1)
+    rl.addLayout(tags)
+    rl.addWidget(CaptionLabel(_L("支持 zh_CN / en_US / ja_JP 及 ar / es / pl / ru 回退。", "Supports zh_CN / en_US / ja_JP with ar / es / pl / ru fallbacks."), right))
+    row.addWidget(right, 1)
+    lay.addLayout(row)
+    return outer
+
+
+def _preview_app_workflows_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CardWidget,
+        CommandBar,
+        Action,
+        FluentDataGrid,
+        FluentIcon,
+        PrimaryPushButton,
+        ProgressBar,
+        PushButton,
+        StrongBodyLabel,
+        SubtitleLabel,
+        Tag,
+        TagVariant,
+    )
+    from fluentkit.components.widgets.data_grid import DataColumn, DataColumnType
+    from examples.app_workflows.drop_import_pipeline_app import ItemImportStatus, PipelinePhase
+
+    outer, lay = _page(
+        "AppWorkflows 端到端业务工作流",
+        "AppWorkflows",
+        "聚合分页批量编辑、拖拽导入流水线、远程选择器与异步表单向导四个真实业务页面的工作流中心。",
+        "A workflow hub combining paged batch editing, a drop-import pipeline, remote selectors and an async form wizard.",
+        parent,
+    )
+    row = QHBoxLayout()
+    row.setSpacing(12)
+
+    side, sl = _shot_card(outer, margins=(14, 12, 14, 12), spacing=8)
+    side.setFixedWidth(232)
+    sl.addWidget(StrongBodyLabel(_L("工作流列表", "Workflows"), side))
+    workflows = (
+        ("分页批量编辑", "Paged batch edit", FluentIcon.FILTER),
+        ("拖拽导入流水线", "Drop import pipeline", FluentIcon.FOLDER),
+        ("远程选择器对照", "Remote selector", FluentIcon.SEARCH),
+        ("异步表单向导", "Async form wizard", FluentIcon.EDIT),
+    )
+    for idx, (zh, en, icon) in enumerate(workflows):
+        btn = (
+            PrimaryPushButton(_L(zh, en), side, icon)
+            if idx == 1
+            else PushButton(_L(zh, en), side, icon)
+        )
+        btn.setFixedHeight(38)
+        sl.addWidget(btn)
+    sl.addSpacing(4)
+    sl.addWidget(CaptionLabel(_L("examples.app_workflows · 10 项导出", "examples.app_workflows · 10 exports"), side))
+    sl.addWidget(CaptionLabel(_L("4 对 Page / Window 组合页面", "4 Page / Window page pairs"), side))
+    sl.addStretch(1)
+    row.addWidget(side, 0)
+
+    main, ml = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(SubtitleLabel(_L("拖拽导入流水线", "Drop Import Pipeline"), main))
+    head.addStretch(1)
+    head.addWidget(Tag(f"phase={PipelinePhase.IMPORT_RUNNING.value}", variant="ACCENT", parent=main))
+    ml.addLayout(head)
+    bar = CommandBar(main)
+    bar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+    for icon, zh, en in (
+        (FluentIcon.ADD, "浏览文件", "Browse Files"),
+        (FluentIcon.FILTER, "预检校验", "Preflight"),
+        (FluentIcon.PLAY, "开始导入", "Start Import"),
+        (FluentIcon.SYNC, "仅重试失败项", "Retry Failed"),
+    ):
+        bar.addAction(Action(icon, _L(zh, en)))
+    ml.addWidget(bar)
+
+    cols = [
+        DataColumn(key="name", title=_L("文件", "File"), columnType=DataColumnType.TEXT, width=230),
+        DataColumn(key="kind", title=_L("类型", "Type"), columnType=DataColumnType.TEXT, width=110),
+        DataColumn(key="size", title=_L("大小", "Size"), columnType=DataColumnType.TEXT, width=90),
+        DataColumn(key="status", title=_L("状态", "Status"), columnType=DataColumnType.TEXT, width=140),
+    ]
+    records = [
+        {"id": 1, "name": "warehouse_scan.pcd", "kind": _L("点云", "Point cloud"), "size": "4.2 MB", "status": _L("已导入", "Imported")},
+        {"id": 2, "name": "calibration.csv", "kind": "CSV", "size": "18 KB", "status": _L("已导入", "Imported")},
+        {"id": 3, "name": "zones.json", "kind": "JSON", "size": "2 KB", "status": _L("已导入", "Imported")},
+        {"id": 4, "name": "ground_truth.las", "kind": "LAS", "size": "36 MB", "status": _L("失败 · 可重试", "Failed · retryable")},
+        {"id": 5, "name": "legacy_notes.docx", "kind": _L("文档", "Document"), "size": "96 KB", "status": _L("预检拒绝", "Rejected by preflight")},
+    ]
+    grid = FluentDataGrid(
+        columns=cols,
+        records=records,
+        checkable=False,
+        editable=False,
+        idField="id",
+        showToolbar=False,
+        showFooter=False,
+        emptyTitle=_L("暂无文件", "No files"),
+        emptyDescription=_L("拖拽文件到此处开始导入。", "Drop files here to start importing."),
+        noResultsTitle=_L("未找到文件", "No matching files"),
+        noResultsDescription=_L("调整筛选条件后重试。", "Adjust the filter and try again."),
+        parent=main,
+    )
+    grid.setMinimumHeight(212)
+    ml.addWidget(grid, 1)
+
+    progress_row = QHBoxLayout()
+    progress_row.setSpacing(10)
+    progress = ProgressBar(main)
+    progress.setValue(62)
+    progress_row.addWidget(progress, 1)
+    progress_row.addWidget(Tag(_L("3 / 5 已导入", "3 / 5 imported"), variant="INFO", parent=main))
+    ml.addLayout(progress_row)
+
+    status_row = QHBoxLayout()
+    status_row.setSpacing(6)
+    for label, variant in (
+        (ItemImportStatus.SUCCEEDED.value, "SUCCESS"),
+        (ItemImportStatus.FAILED.value, "ERROR"),
+        (ItemImportStatus.SKIPPED_INVALID.value, "WARNING"),
+    ):
+        status_row.addWidget(Tag(label, variant=getattr(TagVariant, variant), parent=main))
+    status_row.addStretch(1)
+    status_row.addWidget(CaptionLabel(_L("5 个文件中 1 个失败、1 个被预检拒绝、3 个已导入", "1 failed, 1 rejected by preflight and 3 imported out of 5 files"), main))
+    ml.addLayout(status_row)
+    row.addWidget(main, 1)
+    lay.addLayout(row)
+    return outer
+
+
+def _preview_request_epoch_guard_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CardWidget,
+        FluentIcon,
+        PrimaryPushButton,
+        SearchLineEdit,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.data_workspace import RequestEpochGuard
+
+    outer, lay = _page(
+        "RequestEpochGuard 代次校验守卫",
+        "RequestEpochGuard",
+        "为异步搜索分配递增代次令牌，自动丢弃乱序返回的旧响应，仅接受当前代次的结果。",
+        "Issues monotonic epoch tokens for async searches, drops out-of-order stale responses and accepts only the current epoch.",
+        parent,
+    )
+    guard = RequestEpochGuard()
+    tokens = [(query, guard.begin("search")) for query in ("war", "ware", "warehouse")]
+    stale_tokens = []
+    for query, token in tokens[:-1]:
+        stale_tokens.append((query, token, guard.accept(token)))
+    current_token = guard.activeToken("search")
+    accepted = guard.accept(current_token)
+    stats = guard.stats()
+
+    search_card, scl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    srow = QHBoxLayout()
+    srow.setSpacing(10)
+    edit = SearchLineEdit(search_card)
+    edit.setText("warehouse")
+    edit.setFixedHeight(36)
+    srow.addWidget(edit, 1)
+    srow.addWidget(PrimaryPushButton(_L("搜索", "Search"), search_card, FluentIcon.SEARCH))
+    scl.addLayout(srow)
+    cap = QHBoxLayout()
+    cap.setSpacing(8)
+    cap.addWidget(Tag(f"scope=search", parent=search_card))
+    cap.addWidget(Tag(f"epoch=#{current_token.epoch if current_token else 0}", variant="SUCCESS", parent=search_card))
+    cap.addWidget(CaptionLabel(f"accept(current) = {accepted}", search_card))
+    cap.addStretch(1)
+    scl.addLayout(cap)
+    lay.addWidget(search_card)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    results, rl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    rl.addWidget(StrongBodyLabel(_L("当前结果（epoch #3）", "Current Results (epoch #3)"), results))
+    for name, meta in (
+        ("warehouse_layout.fcs", _L("工程文件 · 4.2 MB", "Project file · 4.2 MB")),
+        ("warehouse_scan.pcd", _L("点云工程 · 12,840 点", "Point cloud · 12,840 points")),
+        ("warehouse_zones.geojson", _L("功能区配置 · 6 个区域", "Zones config · 6 regions")),
+        ("warehouse_manifest.json", _L("清单文件 · 2 KB", "Manifest · 2 KB")),
+    ):
+        item, item_lay = _shot_card(results, margins=(12, 8, 12, 8), spacing=2)
+        ir = QHBoxLayout()
+        ir.setSpacing(8)
+        ir.addWidget(StrongBodyLabel(name, item), 1)
+        ir.addWidget(Tag(f"epoch #{current_token.epoch if current_token else 3}", variant="SUCCESS", parent=item))
+        item_lay.addLayout(ir)
+        item_lay.addWidget(CaptionLabel(meta, item))
+        rl.addWidget(item)
+    rl.addStretch(1)
+    row.addWidget(results, 1)
+
+    stale, stl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    stale.setFixedWidth(300)
+    stl.addWidget(StrongBodyLabel(_L("被丢弃的过期响应", "Discarded Stale Responses"), stale))
+    for query, token, ok in stale_tokens:
+        item, item_lay = _shot_card(stale, margins=(12, 8, 12, 8), spacing=2)
+        ir = QHBoxLayout()
+        ir.setSpacing(8)
+        ir.addWidget(BodyLabel(f"query: {query}", item), 1)
+        ir.addWidget(Tag(f"epoch #{token.epoch}", variant="WARNING", parent=item))
+        item_lay.addLayout(ir)
+        item_lay.addWidget(CaptionLabel(f"accept(token) = {ok} · {_L('已丢弃', 'dropped')}", item))
+        stl.addWidget(item)
+    stale_note = BodyLabel(
+        _L("最新请求会递增代次；旧代次返回时被 accept() 拒绝并计入 staleDroppedCount。", "Newer requests bump the epoch; older completions are rejected by accept() and counted in staleDroppedCount."),
+        stale,
+    )
+    stale_note.setWordWrap(True)
+    stl.addWidget(stale_note)
+    stl.addStretch(1)
+    row.addWidget(stale, 0)
+    lay.addLayout(row)
+
+    stat_row = QHBoxLayout()
+    stat_row.setSpacing(10)
+    for zh, en, key in (
+        ("已发起", "Started", "started"),
+        ("已接受", "Accepted", "accepted"),
+        ("已取消", "Cancelled", "cancelled"),
+        ("过期丢弃", "Stale dropped", "staleDroppedCount"),
+        ("活动作用域", "Active scopes", "activeScopes"),
+    ):
+        stat_row.addWidget(_shot_stat(outer, zh, en, stats.get(key, 0)), 1)
+    lay.addLayout(stat_row)
+    return outer
+
+
+def _preview_request_token_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        PrimaryPushButton,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.data_workspace import RequestEpochGuard
+
+    outer, lay = _page(
+        "RequestToken 请求令牌生命周期",
+        "RequestToken",
+        "RequestToken 是不可变的 scope + epoch 令牌，可被取代、释放或取消，并在各作用域独立追踪。",
+        "RequestToken is an immutable scope + epoch token that can be superseded, released or cancelled and is tracked per scope.",
+        parent,
+    )
+    guard = RequestEpochGuard()
+    t1 = guard.begin("search")
+    t2 = guard.begin("search")
+    guard.accept(t2)
+    p1 = guard.begin("preflight")
+    released = guard.release(p1)
+    e1 = guard.begin("export")
+    cancelled = guard.cancel("export")
+    stats = guard.stats()
+    rows = (
+        (t1, "SUPERSEDED", "由更新代次取代", "Superseded by newer epoch", "NEUTRAL"),
+        (t2, "CURRENT", "当前有效令牌", "Active token", "SUCCESS"),
+        (p1, "RELEASED", "正常完成并释放", "Released after completion", "INFO"),
+        (e1, "CANCELLED", "用户取消", "Cancelled by user", "WARNING"),
+    )
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    table, tl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    tl.addWidget(StrongBodyLabel(_L("令牌列表", "Token List"), table))
+    header = QHBoxLayout()
+    header.setSpacing(10)
+    for zh, en, stretch in (("令牌", "Token", 3), ("作用域", "Scope", 1), ("代次", "Epoch", 1), ("状态", "Status", 2)):
+        lbl = CaptionLabel(_L(zh, en), table)
+        header.addWidget(lbl, stretch)
+    tl.addLayout(header)
+    for token, status, desc_zh, desc_en, variant in rows:
+        item, item_lay = _shot_card(table, margins=(12, 8, 12, 8), spacing=2)
+        r = QHBoxLayout()
+        r.setSpacing(10)
+        r.addWidget(BodyLabel(f"RequestToken(scope={token.scope!r}, epoch={token.epoch})", item), 3)
+        r.addWidget(BodyLabel(token.scope, item), 1)
+        r.addWidget(BodyLabel(str(token.epoch), item), 1)
+        r.addWidget(Tag(status, variant=getattr(__import__("fluentkit").TagVariant, variant), parent=item), 2)
+        item_lay.addLayout(r)
+        item_lay.addWidget(CaptionLabel(f"{_L(desc_zh, desc_en)} · isCurrent={guard.isCurrent(token)}", item))
+        tl.addWidget(item)
+    tl.addWidget(CaptionLabel(f"release(preflight) = {released} · cancel(export) = {cancelled}", table))
+    row.addWidget(table, 1)
+
+    detail, dl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    detail.setFixedWidth(312)
+    dl.addWidget(StrongBodyLabel(_L("当前令牌详情", "Active Token Detail"), detail))
+    active = guard.activeToken("search")
+    _shot_kv(detail, dl, "作用域", "Scope", active.scope if active else "—", strong=True)
+    _shot_kv(detail, dl, "代次", "Epoch", active.epoch if active else 0, strong=True)
+    _shot_kv(detail, dl, "search 当前代次", "search current epoch", guard.currentEpoch("search"))
+    _shot_kv(detail, dl, "preflight 当前代次", "preflight current epoch", guard.currentEpoch("preflight"))
+    _shot_kv(detail, dl, "export 当前代次", "export current epoch", guard.currentEpoch("export"))
+    dl.addSpacing(4)
+    btn_row = QHBoxLayout()
+    btn_row.setSpacing(8)
+    btn_row.addWidget(PrimaryPushButton(_L("新代次", "Begin Epoch"), detail, FluentIcon.SYNC))
+    btn_row.addWidget(PushButton(_L("取消", "Cancel"), detail))
+    dl.addLayout(btn_row)
+    token_note = BodyLabel(_L("RequestToken 为 frozen dataclass，不随代次更新原地变化。", "RequestToken is a frozen dataclass and never mutates in place."), detail)
+    token_note.setWordWrap(True)
+    dl.addWidget(token_note)
+    dl.addStretch(1)
+    row.addWidget(detail, 0)
+    lay.addLayout(row)
+
+    stat_row = QHBoxLayout()
+    stat_row.setSpacing(10)
+    for zh, en, key in (
+        ("已发起", "Started", "started"),
+        ("已接受", "Accepted", "accepted"),
+        ("已取消", "Cancelled", "cancelled"),
+        ("过期丢弃", "Stale dropped", "staleDroppedCount"),
+        ("活动作用域", "Active scopes", "activeScopes"),
+    ):
+        stat_row.addWidget(_shot_stat(outer, zh, en, stats.get(key, 0)), 1)
+    lay.addLayout(stat_row)
+    return outer
+
+
+def _preview_submission_lock_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CheckBox,
+        ComboBox,
+        FluentIcon,
+        LineEdit,
+        PrimaryPushButton,
+        ProgressBar,
+        PushButton,
+        StrongBodyLabel,
+        SubtitleLabel,
+        Tag,
+    )
+    from fluentkit.components.data_workspace import SubmissionLock
+
+    outer, lay = _page(
+        "SubmissionLock 幂等提交锁",
+        "SubmissionLock",
+        "防止重复或并发提交：同一 key 在 in-flight 与 committed 阶段都会拒绝重复获取。",
+        "Prevents duplicate or concurrent submissions: the same key rejects re-acquisition while in-flight or committed.",
+        parent,
+    )
+    lock = SubmissionLock()
+    first = lock.acquire("shipment:2027-01")
+    duplicate = lock.acquire("shipment:2027-01")
+    preview = lock.acquire("shipment:preview")
+    lock.complete("shipment:preview", succeeded=True)
+    stats = lock.stats()
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    form, fl = _shot_card(outer, margins=(18, 14, 18, 14), spacing=10)
+    fl.addWidget(SubtitleLabel(_L("发货单提交", "Shipment Submission"), form))
+    name_row = QHBoxLayout()
+    name_row.setSpacing(8)
+    name_row.addWidget(CaptionLabel(_L("仓库", "Warehouse"), form), 0)
+    name_edit = LineEdit(form)
+    name_edit.setText(_L("一号仓库", "Warehouse 01"))
+    name_row.addWidget(name_edit, 1)
+    fl.addLayout(name_row)
+    prio_row = QHBoxLayout()
+    prio_row.setSpacing(8)
+    prio_row.addWidget(CaptionLabel(_L("优先级", "Priority"), form), 0)
+    prio = ComboBox(form)
+    prio.addItems([_L("普通", "Normal"), _L("高", "High"), _L("加急", "Urgent")])
+    prio.setCurrentIndex(1)
+    prio_row.addWidget(prio, 0)
+    prio_row.addStretch(1)
+    fl.addLayout(prio_row)
+    chk = CheckBox(_L("提交后通知审核人", "Notify reviewers after submit"), form)
+    chk.setChecked(True)
+    fl.addWidget(chk)
+    bar = ProgressBar(form)
+    bar.setValue(62)
+    fl.addWidget(bar)
+    action_row = QHBoxLayout()
+    action_row.setSpacing(8)
+    submit = PrimaryPushButton(_L("提交中…", "Submitting…"), form, FluentIcon.UPDATE)
+    submit.setEnabled(False)
+    action_row.addWidget(submit)
+    action_row.addWidget(Tag(_L("已锁定", "Locked"), variant="WARNING", parent=form))
+    action_row.addStretch(1)
+    fl.addLayout(action_row)
+    fl.addWidget(CaptionLabel(_L("key=shipment:2027-01 · acquire() 返回 True 后进入 in-flight", "key=shipment:2027-01 · acquire() returned True and entered in-flight"), form))
+    row.addWidget(form, 1)
+
+    state, sl = _shot_card(outer, margins=(16, 14, 16, 14), spacing=6)
+    state.setFixedWidth(312)
+    sl.addWidget(StrongBodyLabel(_L("锁状态", "Lock State"), state))
+    _shot_kv(state, sl, "首次获取", "First acquire", str(first), strong=True)
+    _shot_kv(state, sl, "重复获取", "Duplicate acquire", str(duplicate), strong=True)
+    _shot_kv(state, sl, "预览草稿获取", "Draft acquire", str(preview))
+    sl.addSpacing(4)
+    for key, zh, en, variant in (
+        ("shipment:2027-01", "进行中", "In flight", "WARNING"),
+        ("shipment:preview", "已提交", "Committed", "SUCCESS"),
+    ):
+        item, item_lay = _shot_card(state, margins=(10, 6, 10, 6), spacing=2)
+        ir = QHBoxLayout()
+        ir.setSpacing(8)
+        ir.addWidget(BodyLabel(key, item), 1)
+        ir.addWidget(Tag(_L(zh, en), variant=variant, parent=item))
+        item_lay.addLayout(ir)
+        item_lay.addWidget(
+            CaptionLabel(
+                f"inFlight={lock.isInFlight(key)} · committed={lock.isCommitted(key)}",
+                item,
+            )
+        )
+        sl.addWidget(item)
+    sl.addSpacing(4)
+    for zh, en, key in (
+        ("已接受", "Accepted", "accepted"),
+        ("拒绝（进行中）", "Rejected in-flight", "rejectedInFlight"),
+        ("拒绝（重复）", "Rejected duplicate", "rejectedDuplicate"),
+        ("进行中", "In flight", "inFlightCount"),
+        ("已提交", "Committed", "committedCount"),
+    ):
+        _shot_kv(state, sl, zh, en, stats.get(key, 0))
+    sl.addStretch(1)
+    row.addWidget(state, 0)
+    lay.addLayout(row)
+    return outer
+
+
+def _preview_async_paged_window_cache_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentDataGrid,
+        FluentIcon,
+        PrimaryPushButton,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.data_workspace import AsyncPagedWindowCache, RequestEpochGuard
+    from fluentkit.components.widgets.data_grid import DataColumn, DataColumnType
+
+    outer, lay = _page(
+        "AsyncPagedWindowCache 有界分页缓存",
+        "AsyncPagedWindowCache",
+        "带代次令牌的有界 LRU 分页缓存：仅保留最近三页，超出容量的页面自动淘汰并统计命中与缺失。",
+        "Bounded LRU page cache with epoch tokens: keeps the latest three pages, evicts overflow pages and tracks hits and misses.",
+        parent,
+    )
+    guard = RequestEpochGuard()
+    cache = AsyncPagedWindowCache(totalCount=1000, pageSize=20, maxCachedPages=3, guard=guard)
+
+    def provider(offset, limit, done):
+        done(
+            [
+                {
+                    "id": i + 1,
+                    "name": f"asset_{i + 1:04d}.pcd",
+                    "kind": _L("点云", "Point cloud") if i % 3 else _L("网格", "Mesh"),
+                    "owner": "vision" if i % 2 else "qa",
+                }
+                for i in range(offset, offset + limit)
+            ]
+        )
+
+    for page in (0, 1, 2):
+        cache.requestPage(page, provider)
+    cache.requestPage(1, provider)
+    cache.requestPage(3, provider)
+    stats = cache.stats()
+    rows = cache.peekPage(3) or []
+
+    top = QHBoxLayout()
+    top.setSpacing(8)
+    top.addWidget(PushButton(_L("上一页", "Previous"), outer, FluentIcon.LEFT_ARROW))
+    top.addWidget(StrongBodyLabel(_L("第 4 页 / 共 50 页", "Page 4 of 50"), outer))
+    top.addWidget(CaptionLabel(_L("行 61–80 / 1000", "Rows 61-80 of 1000"), outer))
+    top.addWidget(PushButton(_L("下一页", "Next"), outer, FluentIcon.RIGHT_ARROW))
+    top.addStretch(1)
+    top.addWidget(Tag(f"max {stats.get('maxCachedPages')} pages × {stats.get('pageSize')} rows", parent=outer))
+    lay.addLayout(top)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    grid_card, gl = _shot_card(outer, margins=(12, 12, 12, 12), spacing=8)
+    cols = [
+        DataColumn(key="id", title="ID", columnType=DataColumnType.NUMBER, width=60),
+        DataColumn(key="name", title=_L("名称", "Name"), columnType=DataColumnType.TEXT, width=200),
+        DataColumn(key="kind", title=_L("类型", "Kind"), columnType=DataColumnType.TEXT, width=110),
+        DataColumn(key="owner", title=_L("负责人", "Owner"), columnType=DataColumnType.TEXT, width=90),
+    ]
+    grid = FluentDataGrid(
+        columns=cols,
+        records=rows,
+        checkable=False,
+        editable=False,
+        idField="id",
+        showToolbar=False,
+        showFooter=False,
+        emptyTitle=_L("该页尚未缓存", "Page not cached"),
+        emptyDescription=_L("请求页面后会写入有界缓存。", "Requesting a page fills the bounded cache."),
+        noResultsTitle=_L("无匹配记录", "No matching records"),
+        noResultsDescription=_L("调整关键词后重试。", "Try a different keyword."),
+        parent=grid_card,
+    )
+    grid.setMinimumHeight(230)
+    gl.addWidget(grid, 1)
+    gl.addWidget(CaptionLabel(_L("第 4 页数据来自 AsyncPagedWindowCache.peekPage(3)", "Page 4 data comes from AsyncPagedWindowCache.peekPage(3)"), grid_card))
+    row.addWidget(grid_card, 1)
+
+    state, sl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    state.setFixedWidth(300)
+    sl.addWidget(StrongBodyLabel(_L("缓存状态", "Cache State"), state))
+    for page in range(5):
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(CaptionLabel(f"page {page}", state), 1)
+        cached = cache.isPageCached(page)
+        r.addWidget(Tag(_L("已缓存", "Cached") if cached else _L("未缓存", "Evicted"), variant="SUCCESS" if cached else "NEUTRAL", parent=state))
+        sl.addLayout(r)
+    sl.addSpacing(4)
+    for zh, en, key in (
+        ("总行数", "Total rows", "totalCount"),
+        ("每页行数", "Page size", "pageSize"),
+        ("最大缓存页", "Max pages", "maxCachedPages"),
+        ("常驻页", "Resident pages", "residentPages"),
+        ("常驻行", "Resident rows", "residentItems"),
+        ("命中", "Hits", "hits"),
+        ("缺失", "Misses", "misses"),
+        ("淘汰", "Evictions", "evictions"),
+        ("过期丢弃", "Stale dropped", "staleDroppedCount"),
+    ):
+        _shot_kv(state, sl, zh, en, stats.get(key, 0))
+    sl.addStretch(1)
+    row.addWidget(state, 0)
+    lay.addLayout(row)
+    outer.pagedCache = cache
+    return outer
+
+
+def _preview_close_decision_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        CardWidget,
+        FluentIcon,
+        IconWidget,
+        MessageBoxBase,
+        PushButton,
+        StrongBodyLabel,
+        SubtitleLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import CloseDecision
+
+    class _CloseConfirmDialog(MessageBoxBase):
+        def __init__(self, p=None):
+            super().__init__(p)
+            self.widget.setMinimumWidth(480)
+            head = QHBoxLayout()
+            head.setSpacing(8)
+            icon = IconWidget(FluentIcon.SAVE, self)
+            icon.setFixedSize(20, 20)
+            head.addWidget(icon)
+            head.addWidget(SubtitleLabel(_L("未保存的更改", "Unsaved Changes"), self), 1)
+            self.viewLayout.addLayout(head)
+            body = BodyLabel(
+                _L(
+                    "文档 “warehouse_layout.md” 存在未保存的修改。关闭前是否保存？",
+                    "The document \"warehouse_layout.md\" has unsaved changes. Save before closing?",
+                ),
+                self,
+            )
+            body.setWordWrap(True)
+            self.viewLayout.addWidget(body)
+            summary = CardWidget(self)
+            cl = QVBoxLayout(summary)
+            cl.setContentsMargins(12, 8, 12, 8)
+            cl.setSpacing(3)
+            cl.addWidget(CaptionLabel(_L("文档 ID：doc-2 · 草稿已暂存 · 修改时间 10:42", "Document ID: doc-2 · Draft cached · Modified 10:42"), summary))
+            cl.addWidget(CaptionLabel(_L("保存将写入当前文件；放弃将丢弃未保存修改。", "Save writes the current file; Discard drops unsaved changes."), summary))
+            self.viewLayout.addWidget(summary)
+            self.yesButton.setText(_L("保存", "Save"))
+            self.cancelButton.setText(_L("取消", "Cancel"))
+            self.discardButton = PushButton(_L("放弃", "Discard"), self.buttonGroup)
+            self.discardButton.setAttribute(Qt.WidgetAttribute.WA_LayoutUsesWidgetRect, True)
+            self.buttonLayout.insertWidget(1, self.discardButton, 1, Qt.AlignmentFlag.AlignVCenter)
+
+    dlg = _CloseConfirmDialog()
+    pm = _shot_grab(dlg, (600, 360), wait_ms=320)
+
+    outer, lay = _page(
+        "CloseDecision 脏文档关闭确认",
+        "CloseDecision",
+        "关闭存在未保存修改的文档时，promptDirtyDocumentClose 返回 SAVE / DISCARD / CANCEL 三种决策。",
+        "When closing a dirty document, promptDirtyDocumentClose returns the SAVE, DISCARD or CANCEL decision.",
+        parent,
+    )
+    if pm is not None and not pm.isNull():
+        lay.addWidget(_pm_label(outer, pm, max_width=660), 0, Qt.AlignmentFlag.AlignHCenter)
+    row = QHBoxLayout()
+    row.setSpacing(10)
+    for decision, zh, en, desc_zh, desc_en, variant in (
+        (CloseDecision.SAVE, "保存", "Save", "先保存文档，再关闭页签。", "Save the document, then close the tab.", "SUCCESS"),
+        (CloseDecision.DISCARD, "放弃", "Discard", "丢弃修改并直接关闭。", "Drop changes and close immediately.", "WARNING"),
+        (CloseDecision.CANCEL, "取消", "Cancel", "保持文档打开并保留脏标记。", "Keep the document open with its dirty marker.", "NEUTRAL"),
+    ):
+        card, cl = _shot_card(outer, margins=(12, 10, 12, 10), spacing=4)
+        head = QHBoxLayout()
+        head.setSpacing(8)
+        head.addWidget(StrongBodyLabel(_L(zh, en), card))
+        head.addStretch(1)
+        head.addWidget(Tag(f"{decision.name} = {decision.value}", variant=variant, parent=card))
+        cl.addLayout(head)
+        desc = BodyLabel(_L(desc_zh, desc_en), card)
+        desc.setWordWrap(True)
+        cl.addWidget(desc)
+        row.addWidget(card, 1)
+    lay.addLayout(row)
+    lay.addWidget(CaptionLabel(_L("DocumentTabView.setCloseConfirmHandler 可接管此确认流程。", "DocumentTabView.setCloseConfirmHandler can take over this confirmation flow."), outer))
+    return outer
+
+
+def _preview_document_record_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import DocumentTabView
+
+    outer, lay = _page(
+        "DocumentRecord 文档记录",
+        "DocumentRecord",
+        "DocumentTabView 为每个文档页签维护独立的 DocumentRecord：标题、脏状态、可关闭性、草稿与视图状态。",
+        "DocumentTabView keeps an independent DocumentRecord per tab: title, dirty flag, closability, draft and view state.",
+        parent,
+    )
+    tabs = DocumentTabView(interactiveClosePrompt=False)
+    tabs.setMinimumHeight(290)
+    tabs.setMinimumWidth(540)
+    docs = (
+        ("doc-1", "warehouse_layout.md", "仓库布局", "Warehouse Layout", "主工作区文档内容。", "Primary workspace document content.", FluentIcon.DOCUMENT, False, True, {}, {"zoom": 100}),
+        ("doc-2", "calibration.csv", "标定数据", "Calibration Data", "标定结果表格的草稿视图。", "Draft view of calibration rows.", FluentIcon.EDIT, True, True, {"cursor": 12, "range": "A4:C9"}, {"zoom": 125, "panel": "layers"}),
+        ("doc-3", "scene_config.json", "场景配置", "Scene Config", "图层与相机配置。", "Layer and camera configuration.", FluentIcon.FOLDER, False, True, {}, {"panel": "inspector"}),
+        ("doc-4", "release_notes.md", "发布说明", "Release Notes", "固定页签，不可关闭。", "Pinned tab that cannot be closed.", FluentIcon.BOOK_SHELF, False, False, {}, {}),
+    )
+    for doc_id, title, t_zh, t_en, b_zh, b_en, icon, dirty, closable, draft, view_state in docs:
+        page = _doc_page(doc_id, t_zh, t_en, b_zh, b_en)
+        tabs.openDocument(
+            doc_id,
+            page,
+            title,
+            docType="spreadsheet" if title.endswith(".csv") else "document",
+            icon=icon,
+            dirty=dirty,
+            closable=closable,
+            draft=draft or None,
+            viewState=view_state,
+            meta={"source": "workspace"},
+        )
+    tabs.activateDocument("doc-2")
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    row.addWidget(tabs, 1)
+    active = tabs.activeDocument()
+    side, sl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    side.setFixedWidth(322)
+    sl.addWidget(StrongBodyLabel(_L("当前文档记录", "Active Document Record"), side))
+    if active is not None:
+        _shot_kv(side, sl, "documentId", "documentId", active.documentId, strong=True)
+        _shot_kv(side, sl, "title", "title", active.title)
+        _shot_kv(side, sl, "docType", "docType", active.docType)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(CaptionLabel("dirty", side), 1)
+        r.addWidget(Tag(str(active.dirty), variant="WARNING" if active.dirty else "SUCCESS", parent=side))
+        sl.addLayout(r)
+        r2 = QHBoxLayout()
+        r2.setSpacing(8)
+        r2.addWidget(CaptionLabel("closable", side), 1)
+        r2.addWidget(Tag(str(active.closable), variant="INFO" if active.closable else "NEUTRAL", parent=side))
+        sl.addLayout(r2)
+        _shot_kv(side, sl, "draft 键", "draft keys", ", ".join(active.draft.keys()) if active.draft else "—")
+        _shot_kv(side, sl, "viewState 键", "viewState keys", ", ".join(active.viewState.keys()) if active.viewState else "—")
+    sl.addSpacing(4)
+    sl.addWidget(StrongBodyLabel(_L("全部页签", "All Tabs"), side))
+    for rec in tabs.documents():
+        r = QHBoxLayout()
+        r.setSpacing(6)
+        r.addWidget(BodyLabel(rec.title, side), 1)
+        if rec.dirty:
+            r.addWidget(Tag(_L("脏", "Dirty"), variant="WARNING", parent=side))
+        if not rec.closable:
+            r.addWidget(Tag(_L("固定", "Pinned"), variant="INFO", parent=side))
+        sl.addLayout(r)
+    sl.addWidget(CaptionLabel(f"{len(tabs.documents())} records · active={tabs.activeDocumentId()}", side))
+    sl.addStretch(1)
+    row.addWidget(side, 0)
+    lay.addLayout(row)
+    outer.documentTabs = tabs
+    return outer
+
+
+def _preview_preset_store_real(parent=None):
+    import tempfile
+    from pathlib import Path
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        PrimaryPushButton,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import (
+        DocumentSnapshot,
+        PresetStore,
+        ScreenReference,
+        WORKSPACE_SCHEMA_VERSION,
+        WorkspaceSnapshot,
+    )
+
+    outer, lay = _page(
+        "PresetStore 工作区预设库",
+        "PresetStore",
+        "PresetStore 管理带 schema 版本的工作区预设快照，可原子保存到文件并安全重新加载。",
+        "PresetStore manages schema-versioned workspace presets, saves them atomically to disk and reloads them safely.",
+        parent,
+    )
+    tmp = tempfile.TemporaryDirectory(prefix="liber_presets_")
+
+    def _cleanup():
+        try:
+            tmp.cleanup()
+        except Exception:
+            pass
+
+    outer.cleanup = _cleanup
+
+    store = PresetStore()
+    presets = (
+        ("default", "默认工作区", "Default Layout", ["layers", "properties"], [("doc-1", "warehouse_layout.md", False), ("doc-2", "calibration.csv", True)]),
+        ("analysis", "分析工作区", "Analysis Layout", ["layers", "log"], [("doc-3", "scene_config.json", False)]),
+        ("review", "评审工作区", "Review Layout", ["properties", "log"], [("doc-4", "release_notes.md", False), ("doc-5", "review_checklist.md", True)]),
+    )
+    for idx, (pid, name_zh, name_en, docks, docs) in enumerate(presets):
+        snap = WorkspaceSnapshot(
+            presetId=pid,
+            presetName=_L(name_zh, name_en),
+            dockNames=list(docks),
+            documents=[
+                DocumentSnapshot(documentId=did, title=title, dirty=dirty, order=i)
+                for i, (did, title, dirty) in enumerate(docs)
+            ],
+            activeDocumentId=docs[0][0],
+            screens=[ScreenReference(name="DISPLAY1", x=0, y=0, w=1920, h=1080, primary=True)],
+            metadata={"index": idx},
+        )
+        store.savePreset(snap)
+    store_path = store.saveToFile(Path(tmp.name) / "workspace-presets.json")
+    reloaded = PresetStore()
+    reloaded_ok = reloaded.loadFromFile(store_path)
+    file_size = store_path.stat().st_size if store_path.is_file() else 0
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    library, ll = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    ll.addWidget(StrongBodyLabel(_L("预设库", "Preset Library"), library))
+    for snap in store.listPresets():
+        item, item_lay = _shot_card(library, margins=(12, 8, 12, 8), spacing=3)
+        head = QHBoxLayout()
+        head.setSpacing(8)
+        head.addWidget(StrongBodyLabel(str(snap.presetName), item), 1)
+        head.addWidget(Tag(f"schema v{snap.schemaVersion}", variant="INFO", parent=item))
+        item_lay.addLayout(head)
+        item_lay.addWidget(
+            CaptionLabel(
+                _L(
+                    f"{snap.presetId} · {len(snap.dockNames)} 个停靠面板 · {len(snap.documents)} 个文档 · {len(snap.screens)} 个屏幕",
+                    f"{snap.presetId} · {len(snap.dockNames)} docks · {len(snap.documents)} documents · {len(snap.screens)} screens",
+                ),
+                item,
+            )
+        )
+        btn_row = QHBoxLayout()
+        btn_row.setSpacing(6)
+        btn_row.addWidget(PushButton(_L("加载", "Load"), item, FluentIcon.FOLDER))
+        btn_row.addWidget(PushButton(_L("重命名", "Rename"), item, FluentIcon.EDIT))
+        btn_row.addWidget(PushButton(_L("删除", "Delete"), item, FluentIcon.DELETE))
+        btn_row.addStretch(1)
+        item_lay.addLayout(btn_row)
+        ll.addWidget(item)
+    ll.addStretch(1)
+    row.addWidget(library, 1)
+
+    storage, sl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    storage.setFixedWidth(310)
+    sl.addWidget(StrongBodyLabel(_L("持久化状态", "Persistence State"), storage))
+    _shot_kv(storage, sl, "Schema 版本", "Schema version", store.toDict().get("schemaVersion"))
+    _shot_kv(storage, sl, "预设数量", "Preset count", len(store.presetIds()))
+    _shot_kv(storage, sl, "预设文件", "Preset file", store_path.name)
+    _shot_kv(storage, sl, "文件大小", "File size", f"{file_size} B")
+    r = QHBoxLayout()
+    r.setSpacing(8)
+    r.addWidget(CaptionLabel(_L("重新加载", "Reload file"), storage), 1)
+    r.addWidget(Tag(str(reloaded_ok), variant="SUCCESS" if reloaded_ok else "ERROR", parent=storage))
+    sl.addLayout(r)
+    _shot_kv(storage, sl, "重载预设", "Reloaded presets", ", ".join(reloaded.presetIds()))
+    _shot_kv(storage, sl, "保留的未知版本", "Preserved unknown", len(store.preservedRawPresets()))
+    _shot_kv(storage, sl, "警告数量", "Warnings", len(store.warnings()))
+    preset_note = BodyLabel(
+        _L("文件写入使用原子替换，遇到损坏或未知版本时保留内存中的既有预设。", "Writes use atomic replacement and keep in-memory presets intact on corrupt or unknown versions."),
+        storage,
+    )
+    preset_note.setWordWrap(True)
+    sl.addWidget(preset_note)
+    sl.addStretch(1)
+    row.addWidget(storage, 0)
+    lay.addLayout(row)
+    outer.presetStore = store
+    return outer
+
+
+def _preview_workspace_snapshot_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentDockHost,
+        FluentDockWidget,
+        FluentIcon,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import (
+        DocumentTabView,
+        WorkspaceManager,
+        WorkspaceSnapshot,
+    )
+
+    outer, lay = _page(
+        "WorkspaceSnapshot 工作区快照",
+        "WorkspaceSnapshot",
+        "从真实停靠宿主与文档页签捕获版本化工作区快照，记录停靠面板、文档、屏幕参考与布局状态。",
+        "Captures a versioned workspace snapshot from a live dock host and document tabs, recording docks, documents, screens and layout state.",
+        parent,
+    )
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    host = FluentDockHost(outer)
+    host.setMinimumSize(520, 340)
+    left_dock = FluentDockWidget(_L("图层面板", "Layers"), host, objectName="shotSnapLayersDock")
+    left_dock.setWidget(_doc_page("snapLayers", "图层", "Layers", "点云图层与可见性控制。", "Point cloud layers and visibility."))
+    right_dock = FluentDockWidget(_L("属性面板", "Properties"), host, objectName="shotSnapPropsDock")
+    right_dock.setWidget(_doc_page("snapProps", "属性", "Properties", "当前图层属性与坐标。", "Active layer properties and coordinates."))
+    host.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, left_dock)
+    host.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, right_dock)
+    tabs = DocumentTabView(interactiveClosePrompt=False)
+    tabs.openDocument("doc-1", _doc_page("snapDoc1", "仓库布局", "Warehouse Layout", "工作区文档内容。", "Workspace document content."), "warehouse_layout.md", icon=FluentIcon.DOCUMENT)
+    tabs.openDocument("doc-2", _doc_page("snapDoc2", "标定数据", "Calibration Data", "标定数据草稿。", "Calibration draft."), "calibration.csv", dirty=True, icon=FluentIcon.EDIT)
+    host.setCentralWidget(tabs)
+    manager = WorkspaceManager(dockHost=host, documentTabs=tabs)
+    snap = manager.captureSnapshot("review", _L("评审工作区", "Review Workspace"))
+    roundtrip_ok = False
+    try:
+        roundtrip_ok = WorkspaceSnapshot.fromJson(snap.toJson()).schemaVersion == snap.schemaVersion
+    except Exception:
+        roundtrip_ok = False
+    row.addWidget(host, 1)
+
+    side, sl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    side.setFixedWidth(330)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(_L("快照内容", "Snapshot Contents"), side), 1)
+    head.addWidget(Tag(f"v{snap.schemaVersion}", variant="INFO", parent=side))
+    sl.addLayout(head)
+    _shot_kv(side, sl, "presetId", "presetId", snap.presetId)
+    _shot_kv(side, sl, "名称", "name", snap.presetName)
+    _shot_kv(side, sl, "停靠面板", "dockNames", ", ".join(snap.dockNames))
+    _shot_kv(side, sl, "活动文档", "activeDocumentId", snap.activeDocumentId or "—")
+    _shot_kv(side, sl, "布局状态字节", "layout bytes", len(snap.layoutStateBytes()))
+    _shot_kv(side, sl, "悬停自愈", "roundtrip", str(roundtrip_ok))
+    sl.addSpacing(2)
+    sl.addWidget(CaptionLabel(_L("文档快照", "Document Snapshots"), side))
+    for doc in snap.documents:
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(BodyLabel(f"{doc.documentId} · {doc.title}", side), 1)
+        if doc.dirty:
+            r.addWidget(Tag(_L("脏", "Dirty"), variant="WARNING", parent=side))
+        sl.addLayout(r)
+    sl.addWidget(CaptionLabel(_L("屏幕参考", "Screen References"), side))
+    for screen in snap.screens:
+        sl.addWidget(BodyLabel(f"{screen.name or 'DISPLAY'} · {screen.w}x{screen.h}{' · primary' if screen.primary else ''}", side))
+    sl.addWidget(CaptionLabel(_L("captureSnapshot() 捕获以上字段", "captureSnapshot() captured the fields above"), side))
+    sl.addStretch(1)
+    row.addWidget(side, 0)
+    lay.addLayout(row)
+    outer.workspaceSnapshot = snap
+    return outer
+
+
+def _preview_undo_command_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        PrimaryPushButton,
+        PushButton,
+        StrongBodyLabel,
+        TextEdit,
+    )
+    from fluentkit.components.workspace import UndoCommand, UndoStack
+
+    outer, lay = _page(
+        "UndoCommand 撤销命令",
+        "UndoCommand",
+        "UndoCommand 封装可逆操作的标签与 undoFn / redoFn，由 UndoStack 记录并在编辑器内容上真实执行。",
+        "UndoCommand wraps a reversible operation with a label plus undoFn/redoFn, pushed to UndoStack and executed against the editor content.",
+        parent,
+    )
+    texts = [
+        _L("一号仓库布局", "Warehouse 01 Layout"),
+        _L("一号仓库布局\n区域：备货区 A", "Warehouse 01 Layout\nZone: Staging A"),
+        _L("一号仓库布局\n区域：备货区 A\n填充：#24A0ED", "Warehouse 01 Layout\nZone: Staging A\nFill: #24A0ED"),
+    ]
+    stack = UndoStack(maxDepth=20)
+    editor = TextEdit(outer)
+    editor.setReadOnly(True)
+    editor.setPlainText(texts[0])
+    editor.setFixedHeight(150)
+
+    def record(idx: int, label: str):
+        prev, cur = texts[idx - 1], texts[idx]
+        stack.push(
+            UndoCommand(
+                label=label,
+                undoFn=lambda: editor.setPlainText(prev),
+                redoFn=lambda: editor.setPlainText(cur),
+            ),
+            execute=True,
+        )
+
+    record(1, _L("添加备货区 A", "Add zone Staging A"))
+    record(2, _L("设置填充 #24A0ED", "Set fill #24A0ED"))
+    stack.undo()
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    editor_card, el = _shot_card(outer, margins=(16, 12, 16, 12), spacing=8)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(_L("场景文档", "Scene Document"), editor_card), 1)
+    head.addWidget(PrimaryPushButton(_L("撤销", "Undo"), editor_card, FluentIcon.LEFT_ARROW))
+    head.addWidget(PushButton(_L("重做", "Redo"), editor_card, FluentIcon.RIGHT_ARROW))
+    el.addLayout(head)
+    el.addWidget(editor)
+    el.addWidget(CaptionLabel(f"undoCount={stack.undoCount()} · redoCount={stack.redoCount()}", editor_card))
+    row.addWidget(editor_card, 1)
+
+    detail, dl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=5)
+    detail.setFixedWidth(316)
+    dl.addWidget(StrongBodyLabel(_L("栈顶命令", "Top Command"), detail))
+    _shot_kv(detail, dl, "待撤销命令", "Undo label", stack.undoText() or "—", strong=True)
+    _shot_kv(detail, dl, "待重做命令", "Redo label", stack.redoText() or "—", strong=True)
+    _shot_kv(detail, dl, "mergeId", "mergeId", "—")
+    _shot_kv(detail, dl, "可撤销", "canUndo", str(stack.canUndo()))
+    _shot_kv(detail, dl, "可重做", "canRedo", str(stack.canRedo()))
+    _shot_kv(detail, dl, "最大深度", "maxDepth", stack.maxDepth())
+    dl.addWidget(
+        BodyLabel(
+            _L("撤销执行 undoFn 恢复上一状态，重做执行 redoFn 重新应用。", "Undo runs undoFn to restore the previous state; redo runs redoFn to apply it again."),
+            detail,
+        )
+    )
+    dl.addStretch(1)
+    row.addWidget(detail, 0)
+    lay.addLayout(row)
+
+    stat_row = QHBoxLayout()
+    stat_row.setSpacing(10)
+    for zh, en, value in (
+        ("可撤销步数", "Undo depth", stack.undoCount()),
+        ("可重做步数", "Redo depth", stack.redoCount()),
+        ("命令总数", "Total commands", 2),
+        ("栈容量", "Max depth", stack.maxDepth()),
+    ):
+        stat_row.addWidget(_shot_stat(outer, zh, en, value), 1)
+    lay.addLayout(stat_row)
+    outer.undoStack = stack
+    return outer
+
+
+def _preview_undo_redo_manager_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        PrimaryPushButton,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import UndoRedoManager
+
+    outer, lay = _page(
+        "UndoRedoManager 多文档撤销管理",
+        "UndoRedoManager",
+        "UndoRedoManager 按文档 ID 隔离多个 UndoStack，切换活动文档并支持宏命令合并为单步撤销。",
+        "UndoRedoManager isolates an UndoStack per document ID, switches the active document and merges macro commands into one undo step.",
+        parent,
+    )
+    manager = UndoRedoManager(maxDepth=50)
+    texts = {"layout-a": _L("仓库布局 A", "Warehouse Layout A"), "layout-b": _L("评审看板 B", "Review Board B")}
+    widgets = {}
+    for doc_id, zh, en in (("layout-a", "仓库布局", "Warehouse Layout"), ("layout-b", "评审看板", "Review Board")):
+        card, cl = _shot_card(outer, margins=(12, 10, 12, 10), spacing=4)
+        card.setObjectName(_shot_page_name("UndoDoc"))
+        head = QHBoxLayout()
+        head.setSpacing(8)
+        head.addWidget(StrongBodyLabel(_L(zh, en), card), 1)
+        head.addWidget(Tag(doc_id, parent=card))
+        cl.addLayout(head)
+        line = BodyLabel(texts[doc_id], card)
+        line.setWordWrap(True)
+        cl.addWidget(line)
+        widgets[doc_id] = line
+
+    def record(doc_id: str, label: str, new_text: str):
+        label_widget = widgets[doc_id]
+        old_text = label_widget.text()
+
+        def _undo():
+            label_widget.setText(old_text)
+            texts[doc_id] = old_text
+
+        def _redo():
+            label_widget.setText(new_text)
+            texts[doc_id] = new_text
+
+        manager.record(label, _undo, _redo, documentId=doc_id, execute=True)
+
+    manager.setActiveDocument("layout-a")
+    record("layout-a", _L("重命名布局", "Rename layout"), _L("仓库布局 A · 修订 1", "Warehouse Layout A · rev 1"))
+    record("layout-a", _L("添加区域说明", "Add zone caption"), _L("仓库布局 A · 修订 1 · 3 个区域", "Warehouse Layout A · rev 1 · 3 zones"))
+    manager.setActiveDocument("layout-b")
+    record("layout-b", _L("重命名看板", "Rename board"), _L("评审看板 B · 修订 1", "Review Board B · rev 1"))
+    record("layout-b", _L("添加评审备注", "Add review note"), _L("评审看板 B · 修订 1 · 2 条备注", "Review Board B · rev 1 · 2 notes"))
+    manager.setActiveDocument("layout-a")
+    manager.beginMacro(_L("批量对齐 3 个区域", "Batch align 3 zones"), documentId="layout-a")
+    record("layout-a", _L("对齐区域 1", "Align zone 1"), _L("仓库布局 A · 修订 2", "Warehouse Layout A · rev 2"))
+    record("layout-a", _L("对齐区域 2", "Align zone 2"), _L("仓库布局 A · 修订 3", "Warehouse Layout A · rev 3"))
+    record("layout-a", _L("对齐区域 3", "Align zone 3"), _L("仓库布局 A · 修订 4", "Warehouse Layout A · rev 4"))
+    manager.endMacro(documentId="layout-a")
+    manager.undo()
+
+    toolbar, tbl = _shot_card(outer, margins=(16, 10, 16, 10), spacing=8)
+    head = QHBoxLayout()
+    head.setSpacing(10)
+    head.addWidget(StrongBodyLabel(_L("活动文档", "Active Document"), toolbar))
+    head.addWidget(Tag(manager.activeDocumentId() or "—", variant="ACCENT", parent=toolbar))
+    head.addSpacing(12)
+    head.addWidget(PrimaryPushButton(_L("撤销", "Undo"), toolbar, FluentIcon.LEFT_ARROW))
+    head.addWidget(PushButton(_L("重做", "Redo"), toolbar, FluentIcon.RIGHT_ARROW))
+    head.addStretch(1)
+    head.addWidget(CaptionLabel(f"undoText={manager.undoText() or '—'} · redoText={manager.redoText() or '—'}", toolbar))
+    tbl.addLayout(head)
+    lay.addWidget(toolbar)
+
+    docs_row = QHBoxLayout()
+    docs_row.setSpacing(12)
+    for doc_id in ("layout-a", "layout-b"):
+        card = widgets[doc_id].parentWidget()
+        dl = card.layout()
+        st = manager.stack(doc_id, create=False)
+        cap = QHBoxLayout()
+        cap.setSpacing(8)
+        cap.addWidget(CaptionLabel(f"{doc_id} · undo={st.undoCount() if st else 0} · redo={st.redoCount() if st else 0}", card))
+        cap.addStretch(1)
+        cap.addWidget(Tag(_L("可撤销", "Can undo") if manager.canUndo(doc_id) else _L("无撤销", "No undo"), variant="SUCCESS" if manager.canUndo(doc_id) else "NEUTRAL", parent=card))
+        dl.addLayout(cap)
+        docs_row.addWidget(card, 1)
+    lay.addLayout(docs_row)
+
+    macro, ml = _shot_card(outer, margins=(16, 10, 16, 10), spacing=4)
+    ml.addWidget(StrongBodyLabel(_L("宏命令合并", "Macro Grouping"), macro))
+    ml.addWidget(BodyLabel(_L("beginMacro / endMacro 将三次“对齐区域”合并为一个可撤销步骤。", "beginMacro / endMacro merge the three Align Zone commands into a single undo step."), macro))
+    mr = QHBoxLayout()
+    mr.setSpacing(8)
+    mr.addWidget(Tag(_L("批量对齐 3 个区域", "Batch align 3 zones"), variant="INFO", parent=macro))
+    mr.addWidget(CaptionLabel(f"documents={manager.documentIds()} · maxDepth={manager.maxDepth()}", macro))
+    mr.addStretch(1)
+    ml.addLayout(mr)
+    lay.addWidget(macro)
+    outer.undoManager = manager
+    return outer
+
+
+def _preview_undo_stack_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        PrimaryPushButton,
+        ProgressBar,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import UndoCommand, UndoStack
+
+    outer, lay = _page(
+        "UndoStack 撤销栈",
+        "UndoStack",
+        "有界撤销/重做栈：展示当前撤销栈、重做栈、栈顶命令与容量上限。",
+        "Bounded undo/redo stack showing undo entries, redo entries, top command text and capacity limit.",
+        parent,
+    )
+    stack = UndoStack(maxDepth=8)
+    labels = [
+        _L("插入区域", "Insert zone"),
+        _L("调整区域大小", "Resize zone"),
+        _L("移动区域", "Move zone"),
+        _L("设置填充颜色", "Set fill color"),
+        _L("添加站点", "Add station"),
+        _L("重命名图层", "Rename layer"),
+    ]
+    for label in labels:
+        stack.push(UndoCommand(label, lambda: None, lambda: None))
+    undone = []
+    for _ in range(2):
+        cmd = stack.undo()
+        if cmd is not None:
+            undone.append(cmd.label)
+    undo_rows = labels[: len(labels) - len(undone)]
+    redo_rows = list(reversed(undone))
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+
+    undo_card, ul = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    uhead = QHBoxLayout()
+    uhead.setSpacing(8)
+    uhead.addWidget(StrongBodyLabel(_L("撤销栈（栈顶在上）", "Undo Stack (top first)"), undo_card), 1)
+    uhead.addWidget(Tag(f"{stack.undoCount()} / {stack.maxDepth()}", variant="ACCENT", parent=undo_card))
+    ul.addLayout(uhead)
+    for idx, label in enumerate(reversed(undo_rows)):
+        item, item_lay = _shot_card(undo_card, margins=(10, 7, 10, 7), spacing=2)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(Tag(f"#{len(undo_rows) - idx}", parent=item))
+        r.addWidget(BodyLabel(label, item), 1)
+        if idx == 0:
+            r.addWidget(Tag(_L("栈顶", "Top"), variant="SUCCESS", parent=item))
+        item_lay.addLayout(r)
+        ul.addWidget(item)
+    bar = ProgressBar(undo_card)
+    bar.setRange(0, stack.maxDepth())
+    bar.setValue(stack.undoCount())
+    ul.addWidget(bar)
+    ul.addWidget(CaptionLabel(f"canUndo={stack.canUndo()} · undoText={stack.undoText() or '—'}", undo_card))
+    ul.addStretch(1)
+    row.addWidget(undo_card, 1)
+
+    redo_card, rl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    rhead = QHBoxLayout()
+    rhead.setSpacing(8)
+    rhead.addWidget(StrongBodyLabel(_L("重做栈（栈顶在上）", "Redo Stack (top first)"), redo_card), 1)
+    rhead.addWidget(Tag(f"{stack.redoCount()}", variant="INFO", parent=redo_card))
+    rl.addLayout(rhead)
+    if redo_rows:
+        for idx, label in enumerate(redo_rows):
+            item, item_lay = _shot_card(redo_card, margins=(10, 7, 10, 7), spacing=2)
+            r = QHBoxLayout()
+            r.setSpacing(8)
+            r.addWidget(Tag(f"#{idx + 1}", parent=item))
+            r.addWidget(BodyLabel(label, item), 1)
+            if idx == 0:
+                r.addWidget(Tag(_L("栈顶", "Top"), variant="INFO", parent=item))
+            item_lay.addLayout(r)
+            rl.addWidget(item)
+    else:
+        rl.addWidget(BodyLabel(_L("重做栈为空", "Redo stack is empty"), redo_card))
+    rl.addWidget(CaptionLabel(f"canRedo={stack.canRedo()} · redoText={stack.redoText() or '—'}", redo_card))
+    rl.addStretch(1)
+    row.addWidget(redo_card, 1)
+    lay.addLayout(row)
+
+    actions = QHBoxLayout()
+    actions.setSpacing(8)
+    actions.addWidget(PrimaryPushButton(_L("撤销", "Undo"), outer, FluentIcon.LEFT_ARROW))
+    actions.addWidget(PushButton(_L("重做", "Redo"), outer, FluentIcon.RIGHT_ARROW))
+    actions.addWidget(PushButton(_L("清空", "Clear"), outer, FluentIcon.DELETE))
+    actions.addStretch(1)
+    actions.addWidget(CaptionLabel(_L("push 会清空重做栈；超过 maxDepth 时丢弃最旧命令。", "push clears the redo stack and drops the oldest command beyond maxDepth."), outer))
+    lay.addLayout(actions)
+    outer.undoStack = stack
+    return outer
+
+
+def _preview_workspace_utils_real(parent=None):
+    import json
+    import tempfile
+    from pathlib import Path
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        PlainTextEdit,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.workspace import (
+        atomicWriteJson,
+        clampRectToScreens,
+        currentScreenDicts,
+        readJsonFile,
+    )
+
+    outer, lay = _page(
+        "WorkspaceUtils 原子写入与屏幕夹取",
+        "WorkspaceUtils",
+        "atomicWriteJson / readJsonFile 保障配置文件安全落盘；clampRectToScreens 在多屏拔插后把窗口夹回可见区域。",
+        "atomicWriteJson / readJsonFile keep config files safe on disk; clampRectToScreens pulls windows back into visible screen bounds.",
+        parent,
+    )
+    tmp = tempfile.TemporaryDirectory(prefix="liber_wsutils_")
+
+    def _cleanup():
+        try:
+            tmp.cleanup()
+        except Exception:
+            pass
+
+    outer.cleanup = _cleanup
+    payload = {"theme": "light", "accent": "#009faa", "workspace": {"layout": "review", "windows": 3}}
+    target = atomicWriteJson(Path(tmp.name) / "config.json", payload)
+    raw = target.read_text(encoding="utf-8")
+    loaded = readJsonFile(target)
+    screens = currentScreenDicts()
+    requested = {"x": 5000, "y": -1600, "w": 860, "h": 520}
+    clamped, adjusted = clampRectToScreens(requested, screens)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    write_card, wl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(_L("原子写入 JSON", "Atomic JSON Write"), write_card), 1)
+    head.addWidget(Tag(_L("已校验", "Verified") if loaded == payload else _L("不一致", "Mismatch"), variant="SUCCESS" if loaded == payload else "ERROR", parent=write_card))
+    wl.addLayout(head)
+    _shot_kv(write_card, wl, "文件", "File", target.name)
+    _shot_kv(write_card, wl, "大小", "Bytes", f"{len(raw.encode('utf-8'))} B")
+    _shot_kv(write_card, wl, "往返一致", "Roundtrip equal", str(loaded == payload))
+    _shot_kv(write_card, wl, "顶层键", "Top keys", ", ".join(loaded.keys()))
+    editor = PlainTextEdit(write_card)
+    editor.setReadOnly(True)
+    editor.setFixedHeight(150)
+    editor.setPlainText(json.dumps(loaded, ensure_ascii=False, indent=2))
+    wl.addWidget(editor)
+    row.addWidget(write_card, 1)
+
+    screen_card, scl = _shot_card(outer, margins=(16, 12, 16, 12), spacing=6)
+    screen_card.setFixedWidth(360)
+    scl.addWidget(StrongBodyLabel(_L("多屏几何夹取", "Multi-Screen Clamping"), screen_card))
+    _shot_kv(screen_card, scl, "检测到屏幕", "Screens detected", len(screens))
+    for idx, screen in enumerate(screens[:3]):
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(BodyLabel(f"{screen.get('name') or f'DISPLAY{idx + 1}'}", screen_card), 1)
+        r.addWidget(CaptionLabel(f"{screen.get('x')},{screen.get('y')} · {screen.get('w')}×{screen.get('h')}", screen_card))
+        if screen.get("primary"):
+            r.addWidget(Tag(_L("主屏", "Primary"), variant="ACCENT", parent=screen_card))
+        scl.addLayout(r)
+    scl.addSpacing(4)
+    scl.addWidget(StrongBodyLabel(_L("请求窗口矩形", "Requested Rect"), screen_card))
+    _shot_kv(screen_card, scl, "x / y", "x / y", f"{requested['x']} / {requested['y']}")
+    _shot_kv(screen_card, scl, "w × h", "w × h", f"{requested['w']} × {requested['h']}")
+    scl.addWidget(StrongBodyLabel(_L("夹取后矩形", "Clamped Rect"), screen_card))
+    _shot_kv(screen_card, scl, "x / y", "x / y", f"{clamped['x']} / {clamped['y']}")
+    _shot_kv(screen_card, scl, "w × h", "w × h", f"{clamped['w']} × {clamped['h']}")
+    r = QHBoxLayout()
+    r.setSpacing(8)
+    r.addWidget(CaptionLabel(_L("是否调整", "wasAdjusted"), screen_card), 1)
+    r.addWidget(Tag(str(adjusted), variant="WARNING" if adjusted else "SUCCESS", parent=screen_card))
+    scl.addLayout(r)
+    scl.addWidget(BodyLabel(_L("离屏窗口矩形会被移回主屏并限制在可用工作区内。", "Off-screen window rects are moved onto the primary screen and limited to its work area."), screen_card))
+    scl.addStretch(1)
+    row.addWidget(screen_card, 0)
+    lay.addLayout(row)
+    return outer
+
+
+def _preview_layout_helper_enums_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.layout import (
+        AdaptiveLayoutMode,
+        AdaptivePanelMode,
+        Breakpoint,
+        ListDetailItem,
+        ListDetailsMode,
+        ListDetailsView,
+        ResponsiveBreakpoints,
+    )
+    from fluentkit.components.layout._adaptive_layout.types import (
+        AdaptivePanelCompactMode,
+        AdaptivePanelMediumMode,
+    )
+    from fluentkit.components.workspace import AutoHideSide
+
+    outer, lay = _page(
+        "布局辅助枚举",
+        "Layout Helper Enums",
+        "断点、自适应布局/面板模式、主从视图模式与自动隐藏停靠方向的真实枚举与 ListDetailsView 演示。",
+        "Breakpoints, adaptive layout/panel modes, list-details modes and auto-hide sides with real ListDetailsView demos.",
+        parent,
+    )
+    breakpoints = ResponsiveBreakpoints()
+    bp_card, bl = _shot_card(outer, margins=(16, 10, 16, 10), spacing=6)
+    bl.addWidget(StrongBodyLabel("Breakpoint / ResponsiveBreakpoints", bp_card))
+    bp_row = QHBoxLayout()
+    bp_row.setSpacing(14)
+    for width in (520, 820, 1280):
+        bp = breakpoints.classify(width)
+        sample = QHBoxLayout()
+        sample.setSpacing(6)
+        sample.addWidget(Tag(f"{width}px", parent=bp_card))
+        sample.addWidget(CaptionLabel(f"→ {bp.name}", bp_card))
+        bp_row.addLayout(sample)
+    bp_row.addStretch(1)
+    bp_row.addWidget(CaptionLabel(f"compactMax={breakpoints.compactMax} · mediumMax={breakpoints.mediumMax}", bp_card))
+    bl.addLayout(bp_row)
+    lay.addWidget(bp_card)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    views = []
+    for width, title_zh, title_en, items in (
+        (240, "紧凑宽度", "Compact width", [ListDetailItem(1, _L("图层 01", "Layer 01"), _L("点云", "Point cloud")), ListDetailItem(2, _L("图层 02", "Layer 02"), _L("网格", "Mesh"))]),
+        (560, "展开宽度", "Expanded width", [ListDetailItem(1, _L("属性 01", "Property 01"), _L("位置", "Position")), ListDetailItem(2, _L("属性 02", "Property 02"), _L("缩放", "Scale"))]),
+    ):
+        card, cl = _shot_card(outer, margins=(12, 10, 12, 10), spacing=4)
+        head = QHBoxLayout()
+        head.setSpacing(8)
+        head.addWidget(StrongBodyLabel(_L(title_zh, title_en), card), 1)
+        head.addWidget(Tag(f"{width}px", parent=card))
+        cl.addLayout(head)
+        view = ListDetailsView(card, breakpoints=ResponsiveBreakpoints(260, 520), singlePaneMaxWidth=400)
+        view.setItems(items)
+        detail = _doc_page(f"layoutDetail{width}", "详情", "Details", "主从视图详情内容。", "List-details detail content.")
+        view.setDetailWidget(detail)
+        view.selectItem(items[0].id)
+        view.setFixedWidth(width)
+        view.setMinimumHeight(220)
+        cl.addWidget(view)
+        mode_label = CaptionLabel("", card)
+
+        def _refresh_mode(v=view, lbl=mode_label):
+            try:
+                lbl.setText(f"breakpoint={v.breakpoint().name} · mode={v.viewMode().name}")
+            except Exception:
+                pass
+
+        view.breakpointChanged.connect(lambda *_: _refresh_mode())
+        view.viewModeChanged.connect(lambda *_: _refresh_mode())
+        from PySide6.QtCore import QTimer
+
+        QTimer.singleShot(0, _refresh_mode)
+        QTimer.singleShot(120, _refresh_mode)
+        _refresh_mode()
+        cl.addWidget(mode_label)
+        row.addWidget(card, 0)
+        views.append(view)
+    row.addStretch(0)
+    lay.addLayout(row)
+
+    enums_card, el = _shot_card(outer, margins=(16, 10, 16, 10), spacing=5)
+    enum_rows = (
+        ("AdaptiveLayoutMode", [m.value for m in AdaptiveLayoutMode]),
+        ("AdaptivePanelMode", [m.value for m in AdaptivePanelMode]),
+        ("AdaptivePanelCompactMode", [m.value for m in AdaptivePanelCompactMode]),
+        ("AdaptivePanelMediumMode", [m.value for m in AdaptivePanelMediumMode]),
+        ("ListDetailsMode", [m.value for m in ListDetailsMode]),
+        ("AutoHideSide", [m.value for m in AutoHideSide]),
+    )
+    for name, values in enum_rows:
+        r = QHBoxLayout()
+        r.setSpacing(6)
+        lbl = CaptionLabel(name, enums_card)
+        lbl.setFixedWidth(190)
+        r.addWidget(lbl)
+        for value in values:
+            r.addWidget(Tag(value, parent=enums_card))
+        r.addStretch(1)
+        el.addLayout(r)
+    lay.addWidget(enums_card)
+    outer.layoutViews = views
+    return outer
+
+
+def _preview_conversation_repository_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.conversations import (
+        ConversationRepository,
+        MemoryPersistenceAdapter,
+        MessageRole,
+    )
+
+    outer, lay = _page(
+        "ConversationRepository 多会话仓储",
+        "ConversationRepository",
+        "ConversationRepository 作为多会话权威存储，管理会话、消息、草稿与持久化适配器。",
+        "ConversationRepository is the authoritative multi-conversation store for sessions, messages, drafts and the persistence adapter.",
+        parent,
+    )
+    persistence = MemoryPersistenceAdapter()
+    repo = ConversationRepository(persistence)
+    repo.createConversation(_L("点云分析", "Point Cloud Analysis"), conversationId="conv-a")
+    repo.createConversation(_L("导出任务", "Export Task"), conversationId="conv-b")
+    repo.createConversation(_L("评审记录", "Review Notes"), conversationId="conv-c")
+    messages = (
+        (MessageRole.USER, _L("总结一号仓库最新扫描结果。", "Summarize the latest scan results for Warehouse 01.")),
+        (MessageRole.ASSISTANT, _L("已载入仓库点云：128,400 个点、3 个货架与 2 处待复核异常。", "Loaded the warehouse scan: 128,400 points, 3 racks and 2 anomalies flagged for review.")),
+        (MessageRole.USER, _L("为地面图层生成过滤计划。", "Create a filter plan for the ground layer.")),
+        (MessageRole.ASSISTANT, _L("过滤计划已就绪：体素降采样 0.05 m，并跳过禁用步骤。", "Filter plan ready: voxel downsampling at 0.05 m and disabled steps skipped.")),
+    )
+    for idx, (role, content) in enumerate(messages, start=1):
+        repo.addMessage("conv-a", role, content, messageId=f"m-{idx}")
+    repo.addMessage("conv-b", MessageRole.USER, _L("在后台运行导出任务。", "Run the export task in the background."))
+    repo.setDraft("conv-a", _L("继续分析异常点…", "Analyze anomalies further…"))
+    repo.saveToPersistence()
+    snapshot = repo.exportSnapshot()
+    active = repo.getConversation("conv-a")
+    total_messages = sum(len(repo.getMessages(conv.conversationId)) for conv in repo.listConversations())
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    sessions, sl2 = _shot_card(outer, margins=(14, 12, 14, 12), spacing=6)
+    sessions.setFixedWidth(266)
+    sl2.addWidget(StrongBodyLabel(_L("会话列表", "Conversations"), sessions))
+    for record in repo.listConversations():
+        item, item_lay = _shot_card(sessions, margins=(10, 7, 10, 7), spacing=2)
+        r = QHBoxLayout()
+        r.setSpacing(6)
+        r.addWidget(BodyLabel(record.title, item), 1)
+        if record.conversationId == "conv-a":
+            r.addWidget(Tag(_L("活动", "Active"), variant="ACCENT", parent=item))
+        item_lay.addLayout(r)
+        draft = repo.getDraft(record.conversationId)
+        item_lay.addWidget(
+            CaptionLabel(
+                _L(
+                    f"{len(repo.getMessages(record.conversationId))} 条消息 · {record.state.value}" + (" · 有草稿" if draft else ""),
+                    f"{len(repo.getMessages(record.conversationId))} messages · {record.state.value}" + (" · draft" if draft else ""),
+                ),
+                item,
+            )
+        )
+        sl2.addWidget(item)
+    sl2.addStretch(1)
+    row.addWidget(sessions, 0)
+
+    stream, stl = _shot_card(outer, margins=(14, 12, 14, 12), spacing=8)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(active.title if active else "", stream), 1)
+    if active is not None:
+        head.addWidget(Tag(f"generation={active.generation}", parent=stream))
+        head.addWidget(Tag(active.state.value, variant="INFO", parent=stream))
+    stl.addLayout(head)
+    for msg in repo.getMessages("conv-a"):
+        bubble, bl = _shot_card(stream, margins=(12, 8, 12, 8), spacing=2)
+        bubble.setMaximumWidth(540)
+        bhead = QHBoxLayout()
+        bhead.setSpacing(6)
+        bhead.addWidget(Tag(msg.role.name, variant="ACCENT" if msg.role == MessageRole.USER else "INFO", parent=bubble))
+        bhead.addWidget(CaptionLabel(f"{msg.messageId} · {msg.status}", bubble))
+        bhead.addStretch(1)
+        bl.addLayout(bhead)
+        text = BodyLabel(msg.content, bubble)
+        text.setWordWrap(True)
+        bl.addWidget(text)
+        line = QHBoxLayout()
+        line.setContentsMargins(0, 0, 0, 0)
+        if msg.role == MessageRole.USER:
+            line.addStretch(1)
+            line.addWidget(bubble, 0)
+        else:
+            line.addWidget(bubble, 0)
+            line.addStretch(1)
+        stl.addLayout(line)
+    draft_text = repo.getDraft("conv-a")
+    stl.addWidget(CaptionLabel(_L(f"草稿：{draft_text}", f"Draft: {draft_text}"), stream))
+    stl.addStretch(1)
+    row.addWidget(stream, 1)
+    lay.addLayout(row)
+
+    stat_row = QHBoxLayout()
+    stat_row.setSpacing(10)
+    for zh, en, value in (
+        ("会话数量", "Conversations", len(repo.listConversations())),
+        ("消息总数", "Messages", total_messages),
+        ("快照版本", "Snapshot version", snapshot.get("version", 1)),
+        ("持久化保存", "Persistence saves", persistence.saveCount),
+    ):
+        stat_row.addWidget(_shot_stat(outer, zh, en, value), 1)
+    lay.addLayout(stat_row)
+    outer.conversationRepository = repo
+    return outer
+
+
+def _preview_conversation_adapters_real(parent=None):
+    import tempfile
+    from pathlib import Path
+
+    from PySide6.QtWidgets import QGridLayout
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        IconWidget,
+        StrongBodyLabel,
+        Tag,
+        TagVariant,
+    )
+    from fluentkit.components.conversations import (
+        ConversationCoordinator,
+        InMemorySceneCitationBridge,
+        InMemoryTaskCenterBridge,
+        JsonFilePersistenceAdapter,
+        MemoryPersistenceAdapter,
+        RecordingHostAdapter,
+    )
+
+    outer, lay = _page(
+        "视图、持久化、任务中心与宿主适配器",
+        "Conversation Adapters",
+        "多会话核心通过视图、持久化、TaskCenter 与宿主适配器解耦渲染器和外部系统。",
+        "The multi-conversation core decouples renderers and external systems through view, persistence, task-center and host adapters.",
+        parent,
+    )
+    task_bridge = InMemoryTaskCenterBridge()
+    host = RecordingHostAdapter(taskBridge=task_bridge, sceneBridge=InMemorySceneCitationBridge(projectOpen=True))
+    coordinator = ConversationCoordinator(host=host)
+    coordinator.createConversation(_L("路由诊断", "Router Diagnostics"), conversationId="conv-1")
+    coordinator.sendMessage("conv-1", _L("总结最新扫描结果", "Summarize the latest scan results"))
+    for tid in [k for k in list(task_bridge.tasks.keys()) if k not in ("task-export", "task-preflight")]:
+        task_bridge.tasks.pop(tid, None)
+    task_bridge.syncTask("task-export", _L("导出点云", "Export point cloud"), "running", progress=0.62, detail=_L("已写入 40 / 64 MB", "40 / 64 MB written"), conversationId="conv-1")
+    task_bridge.syncTask("task-preflight", _L("文件预检", "File preflight"), "done", progress=1.0, detail=_L("5 个文件通过", "5 files passed"), conversationId="conv-1")
+    repo = coordinator.repository
+    mem_adapter = MemoryPersistenceAdapter()
+    repo.setPersistence(mem_adapter)
+    saved = repo.saveToPersistence()
+    tmp = tempfile.TemporaryDirectory(prefix="liber_adapters_")
+    json_path = Path(tmp.name) / "conversations.json"
+    json_adapter = JsonFilePersistenceAdapter(json_path)
+    json_adapter.saveSnapshot(repo.exportSnapshot())
+    json_size = json_path.stat().st_size if json_path.is_file() else 0
+
+    def _cleanup():
+        try:
+            coordinator.close()
+        except Exception:
+            pass
+        try:
+            tmp.cleanup()
+        except Exception:
+            pass
+
+    outer.cleanup = _cleanup
+
+    def _adapter_item(card, icon, name, desc_zh, desc_en, tag_zh, tag_en, variant="INFO"):
+        item, il = _shot_card(card, margins=(10, 6, 10, 6), spacing=2)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        ic = IconWidget(icon, item)
+        ic.setFixedSize(16, 16)
+        r.addWidget(ic)
+        r.addWidget(BodyLabel(name, item), 1)
+        r.addWidget(Tag(_L(tag_zh, tag_en), variant=getattr(TagVariant, variant), parent=item))
+        il.addLayout(r)
+        desc = CaptionLabel(_L(desc_zh, desc_en), item)
+        desc.setWordWrap(True)
+        il.addWidget(desc)
+        card.layout().addWidget(item)
+
+    grid = QGridLayout()
+    grid.setHorizontalSpacing(12)
+    grid.setVerticalSpacing(12)
+
+    view_card, vl = _shot_card(outer, margins=(14, 10, 14, 10), spacing=6)
+    vl.addWidget(StrongBodyLabel(_L("视图适配器", "View Adapters"), view_card))
+    _adapter_item(view_card, FluentIcon.MESSAGE, "NativeConversationAdapter", "原生 Qt 消息列表渲染器", "Native Qt message-list renderer", "就绪", "Ready", "SUCCESS")
+    _adapter_item(view_card, FluentIcon.GLOBE, "WebConversationAdapter", "按需懒加载 WebEngine 视图", "Lazily creates the WebEngine view", "懒加载", "Lazy", "INFO")
+    _adapter_item(view_card, FluentIcon.DOCUMENT, "SingleSessionFallbackAdapter", "导出到 AssistantPanel 单会话回退", "Exports to the single-session AssistantPanel fallback", "回退", "Fallback", "WARNING")
+    grid.addWidget(view_card, 0, 0)
+
+    persist_card, pl = _shot_card(outer, margins=(14, 10, 14, 10), spacing=6)
+    pl.addWidget(StrongBodyLabel(_L("持久化适配器", "Persistence Adapters"), persist_card))
+    _adapter_item(persist_card, FluentIcon.SAVE, "MemoryPersistenceAdapter", f"saveCount={mem_adapter.saveCount} · saveToPersistence()={saved}", f"saveCount={mem_adapter.saveCount} · saveToPersistence()={saved}", "已保存", "Saved", "SUCCESS")
+    _adapter_item(persist_card, FluentIcon.DOCUMENT, "JsonFilePersistenceAdapter", _L(f"{json_path.name} · {json_size} B JSON 快照", f"{json_path.name} · {json_size} B JSON snapshot"), "已写入", "Written", "INFO")
+    persist_note = CaptionLabel(_L("仓储通过 PersistenceAdapter 协议注入存储后端。", "The repository receives its storage backend through the PersistenceAdapter protocol."), persist_card)
+    persist_note.setWordWrap(True)
+    pl.addWidget(persist_note)
+    grid.addWidget(persist_card, 0, 1)
+
+    task_card, tl = _shot_card(outer, margins=(14, 10, 14, 10), spacing=6)
+    tl.addWidget(StrongBodyLabel(_L("TaskCenterBridge 任务桥接", "TaskCenterBridge"), task_card))
+    for task in task_bridge.tasks.values():
+        item, il = _shot_card(task_card, margins=(10, 6, 10, 6), spacing=2)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(BodyLabel(str(task.get("title", task.get("taskId", ""))), item), 1)
+        status = str(task.get("status", ""))
+        r.addWidget(Tag(status, variant="SUCCESS" if status == "done" else "INFO", parent=item))
+        il.addLayout(r)
+        progress = task.get("progress")
+        progress_text = f"{int(float(progress) * 100)}%" if progress is not None else "—"
+        il.addWidget(CaptionLabel(f"{task.get('taskId')} · {progress_text} · {task.get('detail', '')}", item))
+        tl.addWidget(item)
+    grid.addWidget(task_card, 1, 0)
+
+    host_card, hl = _shot_card(outer, margins=(14, 10, 14, 10), spacing=6)
+    hl.addWidget(StrongBodyLabel(_L("宿主适配器", "Host Adapter"), host_card))
+    last_text = host.sendRequests[-1].text if host.sendRequests else "—"
+    _shot_kv(host_card, hl, "宿主类型", "Host type", type(host).__name__, strong=True)
+    _shot_kv(host_card, hl, "已记录 send 请求", "Recorded send requests", len(host.sendRequests))
+    _shot_kv(host_card, hl, "最近请求文本", "Last request text", last_text)
+    _shot_kv(host_card, hl, "任务桥接", "Task bridge", type(host.taskBridge).__name__)
+    _shot_kv(host_card, hl, "场景引用桥接", "Scene bridge", type(host.sceneBridge).__name__)
+    _shot_kv(host_card, hl, "项目已打开", "Project open", str(getattr(host.sceneBridge, "projectOpen", "—")))
+    grid.addWidget(host_card, 1, 1)
+    lay.addLayout(grid)
+    outer.conversationAdapters = {"host": host, "coordinator": coordinator}
+    return outer
+
+
+def _preview_streaming_markdown_parser_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        StrongBodyLabel,
+        Tag,
+        TextBrowser,
+    )
+    from fluentkit.components.conversations import StreamingMarkdownParser
+
+    outer, lay = _page(
+        "StreamingMarkdownParser 流式 Markdown 解析",
+        "StreamingMarkdownParser",
+        "面向流式增量的 Markdown 分块解析器：缓存已完成块，并在收尾时输出高亮代码、表格与引用。",
+        "Incremental Markdown block parser for streaming output: caches completed blocks and renders highlighted code, tables and quotes on finalize.",
+        parent,
+    )
+    if is_english():
+        full_text = (
+            "## Point Cloud Analysis\n\n"
+            "Loaded the **scene-main** layer summary [1] with 128,400 points.\n\n"
+            "- Voxel downsample: 0.05 m\n- Flagged anomalies: 38\n\n"
+            "> Run preflight before exporting layers.\n\n"
+            "| Step | Status |\n| --- | --- |\n| Read | Done |\n| Analyze | Done |\n\n"
+            "```python\n"
+            "def filter_points(points, voxel=0.05):\n"
+            "    return points[::2]\n"
+            "```\n"
+        )
+    else:
+        full_text = (
+            "## 点云分析结论\n\n"
+            "已读取 **scene-main** 的图层摘要 [1]，共 128,400 个点。\n\n"
+            "- 体素降采样：0.05 m\n- 异常点：38 处\n\n"
+            "> 建议先执行预检再导出图层。\n\n"
+            "| 步骤 | 状态 |\n| --- | --- |\n| 读取 | 完成 |\n| 分析 | 完成 |\n\n"
+            "```python\n"
+            "def filter_points(points, voxel=0.05):\n"
+            "    return points[::2]\n"
+            "```\n"
+        )
+    partial = full_text[: int(len(full_text) * 0.55)]
+    parser = StreamingMarkdownParser(maxCacheEntries=64)
+    parser.clearCache()
+    parser.parse(partial, accentColor="#009faa", highlightCode=False)
+    parser.parse(partial, accentColor="#009faa", highlightCode=False)
+    blocks = parser.finalize(full_text, accentColor="#009faa", highlightCode=True)
+    stats = parser.cacheStats()
+    html = "".join(block.html for block in blocks)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    view_card, vl = _shot_card(outer, margins=(14, 12, 14, 12), spacing=8)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    head.addWidget(StrongBodyLabel(_L("助手消息", "Assistant Message"), view_card), 1)
+    head.addWidget(Tag(_L("已收尾", "Finalized"), variant="SUCCESS", parent=view_card))
+    head.addWidget(CaptionLabel(f"blocks={len(blocks)} · hits={stats.get('hits', 0)} · misses={stats.get('misses', 0)}", view_card))
+    vl.addLayout(head)
+    browser = TextBrowser(view_card)
+    browser.setReadOnly(True)
+    browser.setMinimumHeight(360)
+    browser.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    browser.setHtml(
+        "<div style='font-family: \"Segoe UI\", \"Microsoft YaHei\"; font-size: 13px; line-height: 1.55; color: #1f1f1f;'>"
+        + html
+        + "</div>"
+    )
+    vl.addWidget(browser, 1)
+    vl.addWidget(CaptionLabel(_L("parser.parse(partial) 增量解析 → parser.finalize(full) 收尾并启用代码高亮", "parser.parse(partial) incrementally → parser.finalize(full) with code highlighting"), view_card))
+    row.addWidget(view_card, 1)
+
+    side, sl = _shot_card(outer, margins=(14, 12, 14, 12), spacing=5)
+    side.setFixedWidth(272)
+    sl.addWidget(StrongBodyLabel(_L("解析块", "Parsed Blocks"), side))
+    for idx, block in enumerate(blocks[:10]):
+        r = QHBoxLayout()
+        r.setSpacing(6)
+        r.addWidget(CaptionLabel(f"#{idx + 1}", side))
+        r.addWidget(Tag(block.kind.name, variant="INFO" if block.kind.name != "CODE_FENCE" else "ACCENT", parent=side), 0)
+        detail = block.language or (f"H{block.level}" if block.level else "")
+        if detail:
+            r.addWidget(CaptionLabel(str(detail), side))
+        r.addStretch(1)
+        sl.addLayout(r)
+    sl.addSpacing(4)
+    sl.addWidget(StrongBodyLabel(_L("缓存统计", "Cache Stats"), side))
+    for zh, en, key in (
+        ("命中", "Hits", "hits"),
+        ("缺失", "Misses", "misses"),
+        ("缓存条目", "Entries", "entries"),
+    ):
+        _shot_kv(side, sl, zh, en, stats.get(key, 0))
+    cache_note = BodyLabel(_L("重复调用 parse 时已完成块命中缓存，仅尾部未闭合块重新渲染。", "Completed blocks hit the cache on repeated parse calls; only the trailing unclosed block re-renders."), side)
+    cache_note.setWordWrap(True)
+    sl.addWidget(cache_note)
+    sl.addStretch(1)
+    row.addWidget(side, 0)
+    lay.addLayout(row)
+    outer.markdownParser = parser
+    return outer
+
+
+def _preview_diff_parsing_models_real(parent=None):
+    from fluentkit import (
+        CaptionLabel,
+        DiffView,
+        DiffViewMode,
+        StrongBodyLabel,
+        SuggestionCardGroup,
+        SuggestionItem,
+        SuggestionLayout,
+        Tag,
+    )
+    from fluentkit.components.widgets.diff_view import DiffLineType, parseUnifiedDiff
+
+    outer, lay = _page(
+        "Diff 解析模型",
+        "Diff Parsing Models",
+        "parseUnifiedDiff 将统一差异解析为 DiffFile / DiffHunk / DiffLine 模型，并驱动 DiffView 与建议卡片。",
+        "parseUnifiedDiff parses unified diffs into DiffFile / DiffHunk / DiffLine models and drives DiffView with suggestion cards.",
+        parent,
+    )
+    comment_zh = "跳过禁用步骤"
+    comment_en = "skip disabled steps"
+    diff_text = (
+        "--- a/planner.py\n"
+        "+++ b/planner.py\n"
+        "@@ -1,5 +1,6 @@\n"
+        " def plan(points):\n"
+        "-    step = 2\n"
+        "+    step = 4\n"
+        "+    voxel = 0.05\n"
+        f"+    # {_L(comment_zh, comment_en)}\n"
+        "     return points[::step]\n"
+    )
+    files = parseUnifiedDiff(diff_text)
+    first = files[0] if files else None
+    hunk = first.hunks[0] if first is not None and first.hunks else None
+    kind_counts = {}
+    if hunk is not None:
+        for line in hunk.lines:
+            key = line.kind.name if hasattr(line.kind, "name") else str(line.kind)
+            kind_counts[key] = kind_counts.get(key, 0) + 1
+
+    stat_row = QHBoxLayout()
+    stat_row.setSpacing(10)
+    for zh, en, value in (
+        ("文件数", "Files", len(files)),
+        ("差异块", "Hunks", len(first.hunks) if first is not None else 0),
+        ("新增行", "Added lines", first.added_count if first is not None else 0),
+        ("删除行", "Deleted lines", first.deleted_count if first is not None else 0),
+    ):
+        stat_row.addWidget(_shot_stat(outer, zh, en, value), 1)
+    lay.addLayout(stat_row)
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    diff_card, dl = _shot_card(outer, margins=(14, 12, 14, 12), spacing=8)
+    dl.addWidget(StrongBodyLabel(_L("DiffView（统一模式）", "DiffView (Unified Mode)"), diff_card))
+    view = DiffView(diff_text, diff_card, mode=DiffViewMode.UNIFIED, maxHeight=232)
+    dl.addWidget(view)
+    dl.addWidget(
+        CaptionLabel(
+            _L(
+                f"DiffLineType · {', '.join(f'{k}={v}' for k, v in kind_counts.items())}",
+                f"DiffLineType · {', '.join(f'{k}={v}' for k, v in kind_counts.items())}",
+            ),
+            diff_card,
+        )
+    )
+    row.addWidget(diff_card, 1)
+
+    side, sl = _shot_card(outer, margins=(14, 12, 14, 12), spacing=6)
+    side.setFixedWidth(320)
+    sl.addWidget(StrongBodyLabel(_L("建议卡片组", "Suggestion Cards"), side))
+    group = SuggestionCardGroup(
+        [
+            SuggestionItem(title=_L("总结变更", "Summarize changes"), description=_L("概括本次修改的影响范围", "Outline the impact of these edits")),
+            SuggestionItem(title=_L("检查风险", "Review risks"), description=_L("标记阈值变更的风险点", "Flag risks in the threshold change")),
+        ],
+        side,
+        layoutMode=SuggestionLayout.LIST,
+        columns=1,
+    )
+    sl.addWidget(group)
+    sl.addSpacing(2)
+    sl.addWidget(StrongBodyLabel(_L("解析结果", "Parsed Models"), side))
+    _shot_kv(side, sl, "display_path", "display_path", first.display_path if first is not None else "—")
+    header_text = ""
+    if hunk is not None:
+        try:
+            header_value = getattr(hunk, "displayHeader", hunk.header)
+            header_text = header_value() if callable(header_value) else str(header_value)
+        except Exception:
+            header_text = str(hunk.header)
+    _shot_kv(side, sl, "hunk header", "hunk header", header_text or "—")
+    tag_row = QHBoxLayout()
+    tag_row.setSpacing(6)
+    for line_type in DiffLineType:
+        tag_row.addWidget(Tag(f"{line_type.name} {kind_counts.get(line_type.name, 0)}", parent=side))
+    tag_row.addStretch(1)
+    sl.addLayout(tag_row)
+    sl.addStretch(1)
+    row.addWidget(side, 0)
+    lay.addLayout(row)
+    outer.diffFiles = files
+    return outer
+
+
+def _preview_vispy_core_models_real(parent=None):
+    from PySide6.QtCore import QTimer
+
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.vispy.assets.models import AssetFormat, ColorMode, LayerTransform
+    from fluentkit.components.vispy.assets.options import ReadOptions
+    from fluentkit.components.vispy.measure_tool import MeasurementPoint, MeasurementSegment
+    from fluentkit.components.vispy.scene_view import CameraState, LayerStatus, SceneLayerInfo
+
+    outer, lay = _page(
+        "Vispy 画布、图层数据模型与场景元数据",
+        "Vispy Core Models",
+        "VispySceneView / VispyCanvas3D 共享的读取选项、图层变换、相机状态、图层信息与测量数据模型。",
+        "Read options, layer transforms, camera state, layer info and measurement models shared by VispySceneView / VispyCanvas3D.",
+        parent,
+    )
+    stage, stl = _shot_card(outer, margins=(12, 12, 12, 12), spacing=8)
+    stage.setMinimumHeight(400)
+    row = QHBoxLayout()
+    row.setSpacing(12)
+
+    panel, pl = _shot_card(stage, margins=(14, 12, 14, 12), spacing=5)
+    panel.setFixedWidth(336)
+    pl.addWidget(StrongBodyLabel(_L("核心数据模型", "Core Data Models"), panel))
+    assets_row = QHBoxLayout()
+    assets_row.setSpacing(6)
+    for fmt in AssetFormat:
+        assets_row.addWidget(Tag(fmt.value, parent=panel))
+    assets_row.addStretch(1)
+    pl.addLayout(assets_row)
+    options = ReadOptions(sample_step=4, max_points=200000, target_up="z_up")
+    transform = LayerTransform(position=(0.0, 0.0, 1.2), rotation_deg=(0.0, 0.0, 15.0), scale=(1.0, 1.0, 1.0))
+    camera = CameraState(center=(0.0, 0.0, 0.2), distance=7.8, elevation=28.0, azimuth=45.0)
+    layer = SceneLayerInfo(
+        layer_id="scan-01",
+        name=_L("仓库扫描", "Warehouse Scan"),
+        source="warehouse.pcd",
+        asset_format=AssetFormat.PCD,
+        visual_ids=["points-0"],
+        visible=True,
+        status=LayerStatus.READY,
+        color_mode=ColorMode.HEIGHT,
+        transform=transform,
+        render_backend="vispy",
+    )
+    point = MeasurementPoint(index=0, position=(1.2, 0.4, 0.0), layer_id="scan-01")
+    segment = MeasurementSegment(start=(1.2, 0.4, 0.0), end=(4.4, 0.4, 0.0), distance=3.2, delta=(3.2, 0.0, 0.0), cumulative_distance=3.2)
+    _shot_kv(panel, pl, "ReadOptions", "ReadOptions", f"step={options.sample_step} · max={options.max_points} · up={options.target_up}")
+    _shot_kv(panel, pl, "LayerTransform", "LayerTransform", f"pos={transform.position} · rot={transform.rotation_deg}")
+    _shot_kv(panel, pl, "CameraState", "CameraState", f"d={camera.distance} · el={camera.elevation} · az={camera.azimuth}")
+    _shot_kv(panel, pl, "SceneLayerInfo", "SceneLayerInfo", f"{layer.layer_id} · {layer.status.value}")
+    _shot_kv(panel, pl, "asset_format", "asset_format", str(layer.asset_format.value if layer.asset_format else "—"))
+    _shot_kv(panel, pl, "color_mode", "color_mode", layer.color_mode.value)
+    _shot_kv(panel, pl, "render_backend", "render_backend", layer.render_backend)
+    _shot_kv(panel, pl, "visible", "visible", str(layer.visible))
+    _shot_kv(panel, pl, "MeasurementPoint", "MeasurementPoint", f"#{point.index} {point.position}")
+    _shot_kv(panel, pl, "MeasurementSegment", "MeasurementSegment", f"{segment.distance:.2f} m")
+    modes = list(ColorMode)
+    for start in (0, 3):
+        mode_row = QHBoxLayout()
+        mode_row.setSpacing(6)
+        for mode in modes[start:start + 3]:
+            mode_row.addWidget(Tag(mode.value, parent=panel))
+        mode_row.addStretch(1)
+        pl.addLayout(mode_row)
+    status_note = CaptionLabel(_L("SceneLayerInfo 汇总图层状态、变换与渲染后端。", "SceneLayerInfo aggregates layer status, transforms and render backend."), panel)
+    status_note.setWordWrap(True)
+    pl.addWidget(status_note)
+    pl.addStretch(1)
+    row.addWidget(panel, 0)
+
+    scene = None
+    tmp = None
+    try:
+        scene, tmp, layer_id = _make_scene_view_for_shot(stage)
+        scene.setMinimumHeight(350)
+        row.addWidget(scene, 1)
+        if layer_id:
+            QTimer.singleShot(0, lambda: (scene.fit_layer(layer_id), scene.fit_visible()))
+    except Exception:
+        row.addWidget(_doc_page("vispyCoreFallback", "三维视口", "3D Viewport", "点云与网格场景。", "Point cloud and mesh scene."), 1)
+    stl.addLayout(row)
+    lay.addWidget(stage, 1)
+
+    def _cleanup():
+        if scene is not None:
+            try:
+                scene.shutdown()
+            except Exception:
+                pass
+        if tmp is not None:
+            try:
+                tmp.cleanup()
+            except Exception:
+                pass
+
+    outer.cleanup = _cleanup
+    outer.sceneView = scene
+    outer.vispyModels = {"camera": camera, "layer": layer, "options": options, "transform": transform}
+    return outer
+
+
+def _preview_drawing_workbench_api_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        InteractiveDrawingWidget,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.vispy.drawing import (
+        PATH_DIRECTION_FORWARD,
+        PATH_DIRECTION_REVERSE,
+        convert_length,
+        format_length,
+        validate_path_direction,
+    )
+    from fluentkit.components.vispy.drawing.color_utils import rgba_to_hex
+    from fluentkit.components.vispy.drawing.workbench import ColorPopover
+
+    outer, lay = _page(
+        "DrawingView 数据模型与颜色浮层",
+        "DrawingWorkbenchAPI",
+        "DrawingView 文档模型、路径方向/单位换算扩展 API 与工作台内嵌 ColorPopover 颜色浮层。",
+        "DrawingView document models, path-direction and unit helpers, plus the embedded ColorPopover used by the workbench.",
+        parent,
+    )
+
+    try:
+        import numpy as np
+
+        class _ShotApiCanvas(InteractiveDrawingWidget):
+            def __init__(self, p=None):
+                super().__init__(p, grid_size=1200.0, grid_spacing=60.0)
+                self._shotReady = False
+
+            def showEvent(self, event):
+                super().showEvent(event)
+                from PySide6.QtCore import QTimer
+
+                QTimer.singleShot(60, self._shotPopulate)
+
+            def _shotPopulate(self):
+                if self._shotReady:
+                    return
+                self._shotReady = True
+                try:
+                    cv = self.canvas
+                    cs = cv.coordinate_system
+                    cs._initialized = False
+                    cs.initialize_view()
+                    nw = getattr(cv, "native_widget", None)
+                    w = nw.width() if nw is not None and nw.width() > 10 else 640
+                    h = nw.height() if nw is not None and nw.height() > 10 else 360
+                    self.addRectangle((w * 0.12, -h * 0.16), (w * 0.24, h * 0.24))
+                    self.addCircle((w * 0.56, -h * 0.30), min(w, h) * 0.10)
+                    self.addLine(
+                        np.array(
+                            [[w * 0.68, -h * 0.72], [w * 0.82, -h * 0.48], [w * 0.90, -h * 0.66]],
+                            dtype=float,
+                        )
+                    )
+                    if cv.canvas is not None:
+                        cv.canvas.update()
+                    if nw is not None:
+                        nw.update()
+                except Exception:
+                    pass
+
+        canvas = _ShotApiCanvas(outer)
+        canvas.setMinimumHeight(400)
+        canvas_source = canvas
+    except Exception:
+        canvas = None
+        canvas_source = _doc_page("drawingApiFallback", "交互式绘图", "Interactive Drawing", "二维绘图画布。", "2D drawing canvas.")
+
+    main_row = QHBoxLayout()
+    main_row.setSpacing(12)
+    main_row.addWidget(canvas_source, 1)
+    right_col = QVBoxLayout()
+    right_col.setSpacing(10)
+    pop_card, pl = _shot_card(outer, margins=(12, 10, 12, 10), spacing=4)
+    pop_card.setFixedWidth(336)
+    pl.addWidget(StrongBodyLabel(_L("ColorPopover 颜色浮层", "ColorPopover"), pop_card))
+    try:
+        popover = ColorPopover(pop_card)
+        popover.titleLabel.setText(_L("填充颜色", "Fill color"))
+        for alpha_lbl in popover.alphaRow.findChildren(CaptionLabel):
+            alpha_lbl.setText(_L("不透明度", "Opacity"))
+        popover.hexEdit.setText("#2473EB")
+        popover.previewBox.setRgba((0.14, 0.45, 0.92, 1.0))
+        popover.alphaSlider.setValue(100)
+        popover.alphaLabel.setText("100%")
+        popover.alphaRow.setVisible(True)
+        popover.okBtn.setText(_L("确定", "Apply"))
+        popover.cancelBtn.setText(_L("取消", "Cancel"))
+        popover.applyTheme(False)
+        popover.show()
+        pl.addWidget(popover, 0, Qt.AlignmentFlag.AlignHCenter)
+    except Exception:
+        popover = None
+        pl.addWidget(BodyLabel(_L("ColorPopover 不可用", "ColorPopover unavailable"), pop_card))
+    right_col.addWidget(pop_card, 0)
+
+    facts, fl = _shot_card(outer, margins=(12, 10, 12, 10), spacing=5)
+    facts.setFixedWidth(336)
+    fl.addWidget(StrongBodyLabel(_L("扩展协议与辅助函数", "Extension Helpers"), facts))
+    helper_rows = []
+    try:
+        helper_rows.append(("validate_path_direction(FORWARD)", validate_path_direction(PATH_DIRECTION_FORWARD)))
+    except Exception:
+        helper_rows.append(("validate_path_direction(FORWARD)", "—"))
+    try:
+        helper_rows.append(("validate_path_direction(REVERSE)", validate_path_direction(PATH_DIRECTION_REVERSE)))
+    except Exception:
+        helper_rows.append(("validate_path_direction(REVERSE)", "—"))
+    try:
+        helper_rows.append(("convert_length(120, cm, m)", convert_length(120, "cm", "m")))
+    except Exception:
+        helper_rows.append(("convert_length(120, cm, m)", "—"))
+    try:
+        helper_rows.append(("format_length(1.2, m)", format_length(1.2, "m")))
+    except Exception:
+        helper_rows.append(("format_length(1.2, m)", "—"))
+    try:
+        helper_rows.append(("rgba_to_hex(fill)", rgba_to_hex((0.14, 0.45, 0.92, 1.0))))
+    except Exception:
+        helper_rows.append(("rgba_to_hex(fill)", "#2473EB"))
+    for key, value in helper_rows:
+        _shot_kv(facts, fl, key, key, value)
+    tag_line = CaptionLabel("PATH_DIRECTION_FORWARD · PATH_DIRECTION_REVERSE · ColorPopover · ExtensionRegistry · EngineeringSnapProvider", facts)
+    tag_line.setWordWrap(True)
+    fl.addWidget(tag_line)
+    note = CaptionLabel(_L("validate_path_direction / convert_length / format_length 均由真实模块执行。", "validate_path_direction / convert_length / format_length run against the real modules."), facts)
+    note.setWordWrap(True)
+    fl.addWidget(note)
+    fl.addStretch(1)
+    right_col.addWidget(facts, 0)
+    right_col.addStretch(1)
+    main_row.addLayout(right_col)
+    lay.addLayout(main_row, 1)
+
+    def _cleanup():
+        if canvas is not None:
+            try:
+                canvas.shutdown()
+            except Exception:
+                pass
+
+    outer.cleanup = _cleanup
+    outer.colorPopover = popover
+    outer.drawingWidget = canvas
+    return outer
+
+
+def _preview_io_ext_real(parent=None):
+    from fluentkit import (
+        BodyLabel,
+        CaptionLabel,
+        FluentIcon,
+        LineEdit,
+        PrimaryPushButton,
+        ProgressBar,
+        PushButton,
+        StrongBodyLabel,
+        Tag,
+    )
+    from fluentkit.components.vispy.io_ext import (
+        detect_any_format,
+        format_capabilities,
+        optional_dependency_status,
+        supported_extensions,
+    )
+
+    outer, lay = _page(
+        "io_ext 扩展格式读写",
+        "io_ext Extended Readers",
+        "显式注册 OBJ / XYZ / LAS 扩展读取器并导出图层，展示格式能力矩阵、导入导出流程与可选依赖状态。",
+        "Registers extended OBJ / XYZ / LAS readers and exports layers, showing the capability matrix, import/export flow and optional dependency status.",
+        parent,
+    )
+    caps = format_capabilities()
+    exts = supported_extensions()
+    deps = optional_dependency_status()
+    detected = "—"
+    try:
+        detected = detect_any_format("warehouse_scan.xyz")
+        detected = getattr(detected, "value", str(detected))
+    except Exception:
+        detected = "—"
+
+    row = QHBoxLayout()
+    row.setSpacing(12)
+    readers, rl = _shot_card(outer, margins=(14, 10, 14, 10), spacing=4)
+    rl.addWidget(StrongBodyLabel(_L("已注册格式读取器", "Registered Format Readers"), readers))
+    for cap in caps:
+        item, il = _shot_card(readers, margins=(10, 5, 10, 5), spacing=1)
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(Tag(cap.format_key.upper(), variant="ACCENT" if cap.origin == "ext_m15" else "NEUTRAL", parent=item))
+        r.addWidget(BodyLabel(", ".join(cap.extensions), item), 1)
+        r.addWidget(CaptionLabel(f"{cap.data_kind} · {cap.origin}", item))
+        il.addLayout(r)
+        rl.addWidget(item)
+    rl.addWidget(CaptionLabel(f"supported_extensions() → {' '.join(exts)}", readers))
+    row.addWidget(readers, 1)
+
+    side, sl = _shot_card(outer, margins=(14, 10, 14, 10), spacing=6)
+    side.setFixedWidth(324)
+    sl.addWidget(StrongBodyLabel(_L("导入导出流水线", "Import / Export Pipeline"), side))
+    imp_row = QHBoxLayout()
+    imp_row.setSpacing(6)
+    imp_edit = LineEdit(side)
+    imp_edit.setText("warehouse_scan.xyz")
+    imp_row.addWidget(imp_edit, 1)
+    imp_row.addWidget(PushButton(_L("导入文件", "Import File"), side, FluentIcon.FOLDER))
+    sl.addLayout(imp_row)
+    exp_row = QHBoxLayout()
+    exp_row.setSpacing(6)
+    exp_edit = LineEdit(side)
+    exp_edit.setText("export_layer.obj")
+    exp_row.addWidget(exp_edit, 1)
+    exp_row.addWidget(PrimaryPushButton(_L("导出图层", "Export Layer"), side, FluentIcon.SAVE))
+    sl.addLayout(exp_row)
+    bar = ProgressBar(side)
+    bar.setValue(74)
+    sl.addWidget(bar)
+    sl.addWidget(CaptionLabel(_L("export_layer() · 已写入 74% · 目标格式 OBJ", "export_layer() · 74% written · target format OBJ"), side))
+    _shot_kv(side, sl, "detect_any_format", "detect_any_format", detected)
+    sl.addSpacing(2)
+    sl.addWidget(StrongBodyLabel(_L("可选依赖", "Optional Dependencies"), side))
+    for dep, ok in deps.items():
+        r = QHBoxLayout()
+        r.setSpacing(8)
+        r.addWidget(CaptionLabel(dep, side), 1)
+        r.addWidget(Tag(_L("可用", "Available") if ok else _L("缺失", "Missing"), variant="SUCCESS" if ok else "WARNING", parent=side))
+        sl.addLayout(r)
+    note = BodyLabel(_L("register_extended_readers(registry) 显式挂载 OBJ / XYZ / LAS，重复注册会报错。", "register_extended_readers(registry) mounts OBJ / XYZ / LAS explicitly and rejects duplicate registration."), side)
+    note.setWordWrap(True)
+    sl.addWidget(note)
+    sl.addStretch(1)
+    row.addWidget(side, 0)
+    lay.addLayout(row)
+    outer.ioExtCaps = caps
+    return outer
+
+
+# ---------------------------------------------------------------------------
 # Registry
 # ---------------------------------------------------------------------------
 
@@ -6310,6 +9688,38 @@ WIDGET_SHOT_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
     "MockEventReplayer": _preview_mock_event_replayer_real,
     "WindowMaterialController": _preview_window_material_controller_real,
     "WindowMaterial": _preview_window_material_enum_real,
+    "InfoLevel": _preview_info_level_real,
+    "InfoBadgePosition": _preview_info_badge_position_real,
+    "InfoBadgeManager": _preview_info_badge_manager_real,
+    "InfoBarManager": _preview_info_bar_manager_real,
+    "setTheme": _preview_set_theme_real,
+    "setThemeColor": _preview_set_theme_color_real,
+    "QConfig": _preview_qconfig_real,
+    "qconfig-singleton": _preview_qconfig_singleton_real,
+    "DesignTokensAndStyleHelpers": _preview_design_tokens_real,
+    "WindowMaterialAPIs": _preview_window_material_apis_real,
+    "FluentTranslator": _preview_fluent_translator_real,
+    "AppWorkflows": _preview_app_workflows_real,
+    "RequestEpochGuard": _preview_request_epoch_guard_real,
+    "RequestToken": _preview_request_token_real,
+    "SubmissionLock": _preview_submission_lock_real,
+    "AsyncPagedWindowCache": _preview_async_paged_window_cache_real,
+    "CloseDecision": _preview_close_decision_real,
+    "DocumentRecord": _preview_document_record_real,
+    "PresetStore": _preview_preset_store_real,
+    "WorkspaceSnapshot": _preview_workspace_snapshot_real,
+    "UndoCommand": _preview_undo_command_real,
+    "UndoRedoManager": _preview_undo_redo_manager_real,
+    "UndoStack": _preview_undo_stack_real,
+    "WorkspaceUtils": _preview_workspace_utils_real,
+    "layout-helper-enums": _preview_layout_helper_enums_real,
+    "ConversationRepository": _preview_conversation_repository_real,
+    "ConversationAdapters": _preview_conversation_adapters_real,
+    "StreamingMarkdownParser": _preview_streaming_markdown_parser_real,
+    "diff-parsing-models": _preview_diff_parsing_models_real,
+    "VispyCoreModels": _preview_vispy_core_models_real,
+    "DrawingWorkbenchAPI": _preview_drawing_workbench_api_real,
+    "io_ext": _preview_io_ext_real,
     "window-material-acceptance": _preview_window_material_acceptance,
     "material_surface": _preview_material_surface,
     "theme-designer": _preview_theme_designer,

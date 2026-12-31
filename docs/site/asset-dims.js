@@ -841,7 +841,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-ai/ConversationAdapters.png": [
     1000,
-    472
+    648
   ],
   "assets/en/widgets/eng-ai/ConversationCoordinator.png": [
     1200,
@@ -849,7 +849,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-ai/ConversationRepository.png": [
     1000,
-    680
+    740
   ],
   "assets/en/widgets/eng-ai/ConversationWorkspace.png": [
     1200,
@@ -889,7 +889,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-ai/StreamingMarkdownParser.png": [
     1000,
-    649
+    664
   ],
   "assets/en/widgets/eng-ai/SuggestionCard.png": [
     1000,
@@ -917,7 +917,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-ai/diff-parsing-models.png": [
     1000,
-    619
+    588
   ],
   "assets/en/widgets/eng-charts/ChartManager.png": [
     1200,
@@ -933,7 +933,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-data/AppWorkflows.png": [
     1000,
-    601
+    585
   ],
   "assets/en/widgets/eng-data/AsyncFormWizard.png": [
     1000,
@@ -941,7 +941,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-data/AsyncPagedWindowCache.png": [
     1000,
-    538
+    684
   ],
   "assets/en/widgets/eng-data/DataEditHistory.png": [
     1000,
@@ -989,15 +989,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-data/RequestEpochGuard.png": [
     1000,
-    538
+    700
   ],
   "assets/en/widgets/eng-data/RequestToken.png": [
     1000,
-    538
+    620
   ],
   "assets/en/widgets/eng-data/SubmissionLock.png": [
     1000,
-    538
+    583
   ],
   "assets/en/widgets/eng-data/VirtualListView.png": [
     1000,
@@ -1029,7 +1029,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-drawing/DrawingWorkbenchAPI.png": [
     1000,
-    893
+    804
   ],
   "assets/en/widgets/eng-drawing/InteractiveDrawingWidget.png": [
     1000,
@@ -1073,7 +1073,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-drawing/VispyCoreModels.png": [
     1000,
-    457
+    828
   ],
   "assets/en/widgets/eng-drawing/VispyWidget2D.png": [
     1000,
@@ -1085,7 +1085,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-drawing/io_ext.png": [
     1000,
-    813
+    678
   ],
   "assets/en/widgets/eng-drawing/scene-viewer-page.png": [
     1200,
@@ -1097,7 +1097,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-workspace/CloseDecision.png": [
     1000,
-    741
+    692
   ],
   "assets/en/widgets/eng-workspace/CompactPane.png": [
     1000,
@@ -1105,7 +1105,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-workspace/DocumentRecord.png": [
     1000,
-    688
+    588
   ],
   "assets/en/widgets/eng-workspace/DocumentTabView.png": [
     1000,
@@ -1125,7 +1125,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-workspace/PresetStore.png": [
     1000,
-    591
+    553
   ],
   "assets/en/widgets/eng-workspace/ResponsiveWorkspace.png": [
     1000,
@@ -1137,15 +1137,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-workspace/UndoCommand.png": [
     1000,
-    597
+    525
   ],
   "assets/en/widgets/eng-workspace/UndoRedoManager.png": [
     1000,
-    563
+    489
   ],
   "assets/en/widgets/eng-workspace/UndoStack.png": [
     1000,
-    635
+    514
   ],
   "assets/en/widgets/eng-workspace/WorkspaceManager.png": [
     1000,
@@ -1153,15 +1153,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/eng-workspace/WorkspaceSnapshot.png": [
     1000,
-    591
+    566
   ],
   "assets/en/widgets/eng-workspace/WorkspaceUtils.png": [
     1000,
-    400
+    558
   ],
   "assets/en/widgets/eng-workspace/layout-helper-enums.png": [
     1000,
-    561
+    790
   ],
   "assets/en/widgets/eng-workspace/multi-document-workspace.png": [
     1000,
@@ -1245,11 +1245,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/InfoBadgeManager.png": [
     1000,
-    504
+    577
   ],
   "assets/en/widgets/feedback/InfoBadgePosition.png": [
     1000,
-    504
+    538
   ],
   "assets/en/widgets/feedback/InfoBar.png": [
     1000,
@@ -1257,11 +1257,11 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/feedback/InfoBarManager.png": [
     1000,
-    504
+    628
   ],
   "assets/en/widgets/feedback/InfoLevel.png": [
     1000,
-    504
+    586
   ],
   "assets/en/widgets/feedback/MaskDialogBase.png": [
     1000,
@@ -2145,15 +2145,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/DesignTokensAndStyleHelpers.png": [
     1000,
-    601
+    675
   ],
   "assets/en/widgets/material/FluentTranslator.png": [
     1000,
-    490
+    480
   ],
   "assets/en/widgets/material/QConfig.png": [
     1000,
-    391
+    698
   ],
   "assets/en/widgets/material/WindowMaterial.png": [
     1000,
@@ -2161,7 +2161,7 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/WindowMaterialAPIs.png": [
     1000,
-    692
+    563
   ],
   "assets/en/widgets/material/WindowMaterialController.png": [
     1000,
@@ -2173,15 +2173,15 @@ window.ASSET_DIMS = {
   ],
   "assets/en/widgets/material/qconfig-singleton.png": [
     1000,
-    490
+    860
   ],
   "assets/en/widgets/material/setTheme.png": [
     1000,
-    490
+    552
   ],
   "assets/en/widgets/material/setThemeColor.png": [
     1000,
-    490
+    680
   ],
   "assets/en/widgets/material/theme-designer.png": [
     1000,
@@ -3805,7 +3805,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-ai/ConversationAdapters.png": [
     1000,
-    456
+    634
   ],
   "assets/widgets/eng-ai/ConversationCoordinator.png": [
     1200,
@@ -3813,7 +3813,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-ai/ConversationRepository.png": [
     1000,
-    666
+    706
   ],
   "assets/widgets/eng-ai/ConversationWorkspace.png": [
     1200,
@@ -3853,7 +3853,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-ai/StreamingMarkdownParser.png": [
     1000,
-    726
+    648
   ],
   "assets/widgets/eng-ai/SuggestionCard.png": [
     1000,
@@ -3881,7 +3881,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-ai/diff-parsing-models.png": [
     1000,
-    611
+    572
   ],
   "assets/widgets/eng-charts/ChartManager.png": [
     1200,
@@ -3897,7 +3897,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-data/AppWorkflows.png": [
     1000,
-    552
+    586
   ],
   "assets/widgets/eng-data/AsyncFormWizard.png": [
     1000,
@@ -3905,7 +3905,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-data/AsyncPagedWindowCache.png": [
     1000,
-    606
+    667
   ],
   "assets/widgets/eng-data/DataEditHistory.png": [
     1000,
@@ -3953,15 +3953,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-data/RequestEpochGuard.png": [
     1000,
-    678
+    688
   ],
   "assets/widgets/eng-data/RequestToken.png": [
     1000,
-    678
+    627
   ],
   "assets/widgets/eng-data/SubmissionLock.png": [
     1000,
-    678
+    584
   ],
   "assets/widgets/eng-data/VirtualListView.png": [
     1000,
@@ -3993,7 +3993,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png": [
     1000,
-    879
+    805
   ],
   "assets/widgets/eng-drawing/InteractiveDrawingWidget.png": [
     1000,
@@ -4037,7 +4037,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-drawing/VispyCoreModels.png": [
     1000,
-    460
+    829
   ],
   "assets/widgets/eng-drawing/VispyWidget2D.png": [
     1000,
@@ -4049,7 +4049,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-drawing/io_ext.png": [
     1000,
-    780
+    643
   ],
   "assets/widgets/eng-drawing/scene-viewer-page.png": [
     1200,
@@ -4061,7 +4061,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-workspace/CloseDecision.png": [
     1000,
-    765
+    694
   ],
   "assets/widgets/eng-workspace/CompactPane.png": [
     1000,
@@ -4069,7 +4069,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-workspace/DocumentRecord.png": [
     1000,
-    765
+    589
   ],
   "assets/widgets/eng-workspace/DocumentTabView.png": [
     1000,
@@ -4089,7 +4089,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-workspace/PresetStore.png": [
     1000,
-    576
+    557
   ],
   "assets/widgets/eng-workspace/ResponsiveWorkspace.png": [
     1000,
@@ -4101,15 +4101,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-workspace/UndoCommand.png": [
     1000,
-    602
+    509
   ],
   "assets/widgets/eng-workspace/UndoRedoManager.png": [
     1000,
-    602
+    472
   ],
   "assets/widgets/eng-workspace/UndoStack.png": [
     1000,
-    602
+    516
   ],
   "assets/widgets/eng-workspace/WorkspaceManager.png": [
     1000,
@@ -4117,15 +4117,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/eng-workspace/WorkspaceSnapshot.png": [
     1000,
-    576
+    570
   ],
   "assets/widgets/eng-workspace/WorkspaceUtils.png": [
     1000,
-    437
+    541
   ],
   "assets/widgets/eng-workspace/layout-helper-enums.png": [
     1000,
-    584
+    791
   ],
   "assets/widgets/eng-workspace/multi-document-workspace.png": [
     1000,
@@ -4209,11 +4209,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/InfoBadgeManager.png": [
     1000,
-    490
+    578
   ],
   "assets/widgets/feedback/InfoBadgePosition.png": [
     1000,
-    490
+    540
   ],
   "assets/widgets/feedback/InfoBar.png": [
     1000,
@@ -4221,11 +4221,11 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/feedback/InfoBarManager.png": [
     1000,
-    490
+    629
   ],
   "assets/widgets/feedback/InfoLevel.png": [
     1000,
-    490
+    588
   ],
   "assets/widgets/feedback/MaskDialogBase.png": [
     1000,
@@ -5109,15 +5109,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/DesignTokensAndStyleHelpers.png": [
     1000,
-    585
+    676
   ],
   "assets/widgets/material/FluentTranslator.png": [
     1000,
-    513
+    464
   ],
   "assets/widgets/material/QConfig.png": [
     1000,
-    392
+    699
   ],
   "assets/widgets/material/WindowMaterial.png": [
     1000,
@@ -5125,7 +5125,7 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/WindowMaterialAPIs.png": [
     1000,
-    676
+    564
   ],
   "assets/widgets/material/WindowMaterialController.png": [
     1000,
@@ -5137,15 +5137,15 @@ window.ASSET_DIMS = {
   ],
   "assets/widgets/material/qconfig-singleton.png": [
     1000,
-    513
+    861
   ],
   "assets/widgets/material/setTheme.png": [
     1000,
-    513
+    554
   ],
   "assets/widgets/material/setThemeColor.png": [
     1000,
-    513
+    682
   ],
   "assets/widgets/material/theme-designer.png": [
     1000,

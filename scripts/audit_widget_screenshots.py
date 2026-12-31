@@ -30,7 +30,9 @@ REPORT_PATH = SITE_DIR / "widget-screenshots-report.json"
 AUDIT_JSON_PATH = SITE_DIR / "widget-screenshot-audit.json"
 AUDIT_MD_PATH = SITE_DIR / "widget-screenshot-audit.md"
 
-NON_VISUAL_REPRESENTATIVE_IDS = {
+RETAINED_NON_VISUAL_IDS: set = set()
+
+FORMER_REPRESENTATIVE_IDS = (
     "AppWorkflows",
     "AsyncPagedWindowCache",
     "CloseDecision",
@@ -63,6 +65,19 @@ NON_VISUAL_REPRESENTATIVE_IDS = {
     "qconfig-singleton",
     "setTheme",
     "setThemeColor",
+)
+
+CODEBLOCK_MARKERS = {
+    "示例代码",
+    "导入",
+    "常用方法",
+    "构造签名",
+    "适用场景",
+    "Example",
+    "Import",
+    "Methods",
+    "Scenarios",
+    "Signature",
 }
 
 TRIGGER_PATTERNS = [
@@ -249,8 +264,13 @@ def _issue_groups() -> List[Dict[str, Any]]:
         },
         {
             "issue": "元数据面板",
-            "fix": "改为真实材质控制器窗口 / 材质模式卡片界面；纯非视觉 API 保留紧凑信息面板。",
+            "fix": "改为真实材质控制器窗口 / 材质模式卡片界面。",
             "ids": ids("WindowMaterialController", "WindowMaterial"),
+        },
+        {
+            "issue": "元数据面板",
+            "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+            "ids": ids(*FORMER_REPRESENTATIVE_IDS),
         },
         {
             "issue": "过空/过小/其他",
@@ -398,7 +418,9 @@ def main() -> int:
         "issueTypeCounts": {},
         "missingRecords": 0,
         "triggerCardRemaining": 0,
+        "representativeCount": 0,
         "unexpectedRepresentative": 0,
+        "codeBlockPanelRemaining": 0,
         "previewErrors": 0,
         "widthErrors": 0,
         "cjkErrors": 0,
@@ -461,6 +483,12 @@ def main() -> int:
             if trigger_hits:
                 summary["triggerCardRemaining"] += 1
                 problems.append(f"trigger card text for {wid} ({lang}): {trigger_hits[:2]}")
+            codeblock_hits = [str(t) for t in (rec.get("visibleTexts") or []) if str(t).strip() in CODEBLOCK_MARKERS]
+            if codeblock_hits:
+                summary["codeBlockPanelRemaining"] += 1
+                problems.append(f"code-block metadata panel text for {wid} ({lang}): {codeblock_hits[:3]}")
+            if str(rec.get("source") or "") == "representative" or str(rec.get("source") or "").startswith("representative"):
+                summary["representativeCount"] += 1
             density = _image_density(path) if path.is_file() else {"contentRatio": -1}
             per_lang[lang] = {
                 "source": rec.get("source"),
@@ -478,22 +506,21 @@ def main() -> int:
         source = str(zh_rec.get("source") or "")
         issues = list(issue_type_by_id.get(wid, []))
         if source.startswith("representative"):
-            if wid not in NON_VISUAL_REPRESENTATIVE_IDS:
-                summary["unexpectedRepresentative"] += 1
+            summary["unexpectedRepresentative"] += 1
+            if "元数据面板" not in issues:
                 issues.append("元数据面板")
-                problems.append(f"visual widget rendered as representative panel: {wid}")
-                status = "needs-fix"
-            else:
-                status = "retained-non-visual"
+            problems.append(f"widget rendered as representative panel: {wid}")
+            status = "needs-fix"
         elif issues:
             status = "fixed"
         else:
             status = "passed"
 
+        if wid in FORMER_REPRESENTATIVE_IDS and source != f"preview:{wid}":
+            problems.append(f"expected dedicated visual preview for {wid}, got source={source!r}")
+
         if status == "fixed":
             summary["fixedWidgets"] += 1
-        elif status == "retained-non-visual":
-            summary["retainedNonVisual"] += 1
         elif status == "passed":
             summary["passedWidgets"] += 1
         if issues:
@@ -502,9 +529,7 @@ def main() -> int:
                 summary["issueTypeCounts"][issue] = summary["issueTypeCounts"].get(issue, 0) + 1
 
         fix_text = "；".join(dict.fromkeys(issue_fix_by_id.get(wid, [])))
-        if status == "retained-non-visual":
-            fix_text = "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。"
-        elif status == "passed":
+        if status == "passed":
             fix_text = "原预览已是真实 FluentKit 渲染，复核通过。"
 
         rows.append(
@@ -527,7 +552,7 @@ def main() -> int:
         "generatedBy": "scripts/audit_widget_screenshots.py",
         "summary": summary,
         "problems": problems,
-        "retainedNonVisualIds": sorted(NON_VISUAL_REPRESENTATIVE_IDS),
+        "retainedNonVisualIds": sorted(RETAINED_NON_VISUAL_IDS),
         "widgets": rows,
     }
     AUDIT_JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -541,10 +566,10 @@ def main() -> int:
     lines.append("")
     lines.append(f"- 控件数：{summary['widgetCount']}，截图数：{summary['imageCount']}")
     lines.append(f"- 存在基线问题的控件：{summary['issueWidgets']}（已修复 {summary['fixedWidgets']}）")
-    lines.append(f"- 保留的非视觉 API 信息面板：{summary['retainedNonVisual']}")
+    lines.append(f"- 保留的非视觉 API 信息面板：{summary['retainedNonVisual']}；representative 残留：{summary['representativeCount']}")
     lines.append(f"- 复核通过（无基线问题）：{summary['passedWidgets']}")
     lines.append(f"- 问题类型分布：{json.dumps(summary['issueTypeCounts'], ensure_ascii=False)}")
-    lines.append(f"- 启动前卡片残留：{summary['triggerCardRemaining']}；可视化控件误用元数据面板：{summary['unexpectedRepresentative']}")
+    lines.append(f"- 启动前卡片残留：{summary['triggerCardRemaining']}；可视化控件误用元数据面板：{summary['unexpectedRepresentative']}；代码块面板残留：{summary['codeBlockPanelRemaining']}")
     lines.append(
         f"- 预览异常：{summary['previewErrors']}；宽度/高度异常：{summary['widthErrors']}；英文 CJK 残留：{summary['cjkErrors']}；重复哈希：{summary['duplicateHashes']}"
     )
@@ -556,9 +581,11 @@ def main() -> int:
         for item in problems[:200]:
             lines.append(f"- {item}")
         lines.append("")
-    lines.append("## 保留的非视觉 API 控件")
+    lines.append("## 已转为可视化演示的控件")
     lines.append("")
-    lines.append(", ".join(f"`{wid}`" for wid in sorted(NON_VISUAL_REPRESENTATIVE_IDS)))
+    lines.append("原 32 个 representative（代码块/元数据面板）控件已全部改为真实 FluentKit 可视化界面演示：")
+    lines.append("")
+    lines.append(", ".join(f"`{wid}`" for wid in FORMER_REPRESENTATIVE_IDS))
     lines.append("")
     lines.append("## 控件明细")
     lines.append("")
@@ -568,7 +595,6 @@ def main() -> int:
         issue = "、".join(row["issueTypes"]) if row["issueTypes"] else "—"
         status_text = {
             "fixed": "已修复",
-            "retained-non-visual": "保留（非视觉 API）",
             "passed": "通过",
             "needs-fix": "待修复",
         }.get(row["status"], row["status"])

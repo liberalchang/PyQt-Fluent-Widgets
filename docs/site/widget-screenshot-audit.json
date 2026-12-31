@@ -4,58 +4,27 @@
   "summary": {
     "widgetCount": 467,
     "imageCount": 934,
-    "issueWidgets": 329,
-    "fixedWidgets": 329,
-    "retainedNonVisual": 32,
+    "issueWidgets": 361,
+    "fixedWidgets": 361,
+    "retainedNonVisual": 0,
     "passedWidgets": 106,
     "issueTypeCounts": {
       "过空/过小/其他": 251,
       "启动前卡片": 76,
-      "元数据面板": 2
+      "元数据面板": 34
     },
     "missingRecords": 0,
     "triggerCardRemaining": 0,
+    "representativeCount": 0,
     "unexpectedRepresentative": 0,
+    "codeBlockPanelRemaining": 0,
     "previewErrors": 0,
     "widthErrors": 0,
     "cjkErrors": 0,
     "duplicateHashes": 0
   },
   "problems": [],
-  "retainedNonVisualIds": [
-    "AppWorkflows",
-    "AsyncPagedWindowCache",
-    "CloseDecision",
-    "ConversationAdapters",
-    "ConversationRepository",
-    "DesignTokensAndStyleHelpers",
-    "DocumentRecord",
-    "DrawingWorkbenchAPI",
-    "FluentTranslator",
-    "InfoBadgeManager",
-    "InfoBadgePosition",
-    "InfoBarManager",
-    "InfoLevel",
-    "PresetStore",
-    "QConfig",
-    "RequestEpochGuard",
-    "RequestToken",
-    "StreamingMarkdownParser",
-    "SubmissionLock",
-    "UndoCommand",
-    "UndoRedoManager",
-    "UndoStack",
-    "VispyCoreModels",
-    "WindowMaterialAPIs",
-    "WorkspaceSnapshot",
-    "WorkspaceUtils",
-    "diff-parsing-models",
-    "io_ext",
-    "layout-helper-enums",
-    "qconfig-singleton",
-    "setTheme",
-    "setThemeColor"
-  ],
+  "retainedNonVisualIds": [],
   "widgets": [
     {
       "id": "PushButton",
@@ -11716,39 +11685,41 @@
       "category": "feedback",
       "categoryTitle": "反馈与弹窗",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:InfoLevel",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:InfoLevel",
           "width": 1000,
-          "height": 490,
-          "bytes": 69446,
-          "sha256": "cc4c2a12153f5574eede97b8bb1101815b001855dff4c6ba5aa97115746434fa",
+          "height": 588,
+          "bytes": 59733,
+          "sha256": "a880c409bda9d62846501c9833a6677109873ed56b463e7b597bd1316720caf0",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1131,
-            "bboxWidth": 0.876,
-            "bboxHeight": 0.66
+            "contentRatio": 0.1851,
+            "bboxWidth": 0.472,
+            "bboxHeight": 0.85
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:InfoLevel",
           "width": 1000,
-          "height": 504,
-          "bytes": 72874,
-          "sha256": "19fd04d3dfaa7645b9d3253cb94b77ce3d4cf154467b79e7f15dcd60ba63c1c6",
+          "height": 586,
+          "bytes": 58728,
+          "sha256": "a63301864bc8da36a419a526f27de942a24f9ea16670e16571ae2d16dacf503c",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1169,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.679
+            "contentRatio": 0.2154,
+            "bboxWidth": 0.616,
+            "bboxHeight": 0.85
           }
         }
       }
@@ -11759,39 +11730,41 @@
       "category": "feedback",
       "categoryTitle": "反馈与弹窗",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:InfoBadgePosition",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:InfoBadgePosition",
           "width": 1000,
-          "height": 490,
-          "bytes": 71773,
-          "sha256": "04945ffb67fbfb963faa0d542b97023558ab796d0dcb8140de81cfa335b4f912",
+          "height": 540,
+          "bytes": 52847,
+          "sha256": "1672906f1f05348863e1a4712ec3230b461223cb5e6f6fdcef21df053ea15252",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1131,
-            "bboxWidth": 0.876,
-            "bboxHeight": 0.66
+            "contentRatio": 0.0893,
+            "bboxWidth": 0.868,
+            "bboxHeight": 0.861
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:InfoBadgePosition",
           "width": 1000,
-          "height": 504,
-          "bytes": 74673,
-          "sha256": "bf632b7af102e0c6485425fe66f14c28b9f35de765584f9e8d98c0ed829c0bfa",
+          "height": 538,
+          "bytes": 52917,
+          "sha256": "fb88e90ee95c7d56c263269216a2658e887c5777b1cac80f7a6bd56f53e9b944",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1169,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.679
+            "contentRatio": 0.09,
+            "bboxWidth": 0.868,
+            "bboxHeight": 0.852
           }
         }
       }
@@ -11802,39 +11775,41 @@
       "category": "feedback",
       "categoryTitle": "反馈与弹窗",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:InfoBadgeManager",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:InfoBadgeManager",
           "width": 1000,
-          "height": 490,
-          "bytes": 72487,
-          "sha256": "6c6892dccef05bf99c3d24a89f64ce3a2600a3f78c33ace0bf17bb9cda44d9aa",
+          "height": 578,
+          "bytes": 68268,
+          "sha256": "f0229edac18eb8d3856030543f383dec458d0597760429d9fdee4dce8e240daa",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1131,
-            "bboxWidth": 0.876,
-            "bboxHeight": 0.66
+            "contentRatio": 0.073,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.792
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:InfoBadgeManager",
           "width": 1000,
-          "height": 504,
-          "bytes": 75456,
-          "sha256": "9c847b7933bfde8a6f0c3e93132affc375412f3392baf14b69ee6f4fc6b9e7e7",
+          "height": 577,
+          "bytes": 76882,
+          "sha256": "86b095a51b96afa0c31ea18fd439207ea9496238d29031f6502b8b28840b73cb",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1169,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.679
+            "contentRatio": 0.0724,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.792
           }
         }
       }
@@ -11845,39 +11820,41 @@
       "category": "feedback",
       "categoryTitle": "反馈与弹窗",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:InfoBarManager",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:InfoBarManager",
           "width": 1000,
-          "height": 490,
-          "bytes": 71405,
-          "sha256": "2112bd840ab8a36d25e27f983a9453cac9c6db9c1e1b97bee20c7f95983a4da1",
+          "height": 629,
+          "bytes": 94138,
+          "sha256": "2475d0a974e8ba5f26981c7b8abf2d195302775156291c2c27b060180f024f8b",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1131,
-            "bboxWidth": 0.876,
-            "bboxHeight": 0.66
+            "contentRatio": 0.1801,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.848
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:InfoBarManager",
           "width": 1000,
-          "height": 504,
-          "bytes": 74493,
-          "sha256": "3d603ba2d23898d7bd02bf2f35d71cfec69ad1a9b97eff99c11854bbe311304d",
+          "height": 628,
+          "bytes": 81429,
+          "sha256": "79a66730e4ef0e7bc466f5f88fe6d09109fdc4f51973fe1a4292ea1ca64e8b91",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1169,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.679
+            "contentRatio": 0.1987,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.847
           }
         }
       }
@@ -15597,39 +15574,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:WindowMaterialAPIs",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:WindowMaterialAPIs",
           "width": 1000,
-          "height": 676,
-          "bytes": 137833,
-          "sha256": "7ff7a237f966c4bf7a7f7ca7065f2ce442c7a1e229dd73c835bd8b5786c5220e",
+          "height": 564,
+          "bytes": 94533,
+          "sha256": "313a3ff0f691361c61f58ddd2adcee269da1ea68ef517591b1576d1aba2443c8",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1658,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.725
+            "contentRatio": 0.1362,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.868
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:WindowMaterialAPIs",
           "width": 1000,
-          "height": 692,
-          "bytes": 142778,
-          "sha256": "9ba71545d836c5aae7d5cbb8d495a11e83751f4199bd60abe9eed91954ebf06a",
+          "height": 563,
+          "bytes": 106055,
+          "sha256": "44b2d8b964a46ce374769135cb4bb420dcd3c8a7a6710da3b3b4de2ae03337a1",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1668,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.712
+            "contentRatio": 0.1357,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.86
           }
         }
       }
@@ -15643,7 +15622,7 @@
       "issueTypes": [
         "元数据面板"
       ],
-      "fix": "改为真实材质控制器窗口 / 材质模式卡片界面；纯非视觉 API 保留紧凑信息面板。",
+      "fix": "改为真实材质控制器窗口 / 材质模式卡片界面。",
       "status": "fixed",
       "source": "preview:WindowMaterialController",
       "languages": {
@@ -15731,7 +15710,7 @@
       "issueTypes": [
         "元数据面板"
       ],
-      "fix": "改为真实材质控制器窗口 / 材质模式卡片界面；纯非视觉 API 保留紧凑信息面板。",
+      "fix": "改为真实材质控制器窗口 / 材质模式卡片界面。",
       "status": "fixed",
       "source": "preview:WindowMaterial",
       "languages": {
@@ -16518,39 +16497,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:setTheme",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:setTheme",
           "width": 1000,
-          "height": 513,
-          "bytes": 75954,
-          "sha256": "45bdb2a4b82b178d178aed69a7c9613b86b6bbaa18df5694cb1ecd3d6d7dec6b",
+          "height": 554,
+          "bytes": 97331,
+          "sha256": "2b9fc3b321e1b83cd0421c1d52f7a667e4d583dfaa3a1b48407294e4a226c9d3",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0925,
-            "bboxWidth": 0.848,
-            "bboxHeight": 0.67
+            "contentRatio": 0.3258,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.857
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:setTheme",
           "width": 1000,
-          "height": 490,
-          "bytes": 65559,
-          "sha256": "da9e908dda189378c8ed2701514a648abd7a29352047a17fee0c1fabeef0329b",
+          "height": 552,
+          "bytes": 93985,
+          "sha256": "58461859c00189670a20141173b4af6af93612ad9762c2258e0c78ac8d3c76bd",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1061,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.67
+            "contentRatio": 0.3311,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.864
           }
         }
       }
@@ -16561,39 +16542,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:setThemeColor",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:setThemeColor",
           "width": 1000,
-          "height": 513,
-          "bytes": 77072,
-          "sha256": "c75fe8742b38be82212dc445169106dfe7a0f390759975b0a160dbbb304b0b34",
+          "height": 682,
+          "bytes": 128718,
+          "sha256": "a379f8f67b35ea82c4e9b1010dfe33ece002b5af0a955e66aeb71e82de1db021",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0925,
-            "bboxWidth": 0.848,
-            "bboxHeight": 0.67
+            "contentRatio": 0.1583,
+            "bboxWidth": 0.9,
+            "bboxHeight": 0.887
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:setThemeColor",
           "width": 1000,
-          "height": 490,
-          "bytes": 66625,
-          "sha256": "50ff6461cc3ba29b9703bfe953c56ffd736e3c5d731da7d97150c3915d7435c0",
+          "height": 680,
+          "bytes": 132078,
+          "sha256": "fb36c507fb1d73800b7f4cf62390dd15067caba35e20a261a0ee7ad46238ca4e",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1061,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.67
+            "contentRatio": 0.1638,
+            "bboxWidth": 0.9,
+            "bboxHeight": 0.893
           }
         }
       }
@@ -16604,39 +16587,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:qconfig-singleton",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:qconfig-singleton",
           "width": 1000,
-          "height": 513,
-          "bytes": 76859,
-          "sha256": "7133951e473eda8584355a6da747f3aea82abf000064708a878e49678d1c0f1e",
+          "height": 861,
+          "bytes": 115038,
+          "sha256": "468b6eb76902eb7faa8a6599b93cdf7925f44b20bed9772571e903be3b726943",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0925,
-            "bboxWidth": 0.848,
-            "bboxHeight": 0.67
+            "contentRatio": 0.0887,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.898
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:qconfig-singleton",
           "width": 1000,
-          "height": 490,
-          "bytes": 66202,
-          "sha256": "4c1de03ec47c6df35ddc6f5f45af735bb608cb93098426ae851e5f939eb6f16f",
+          "height": 860,
+          "bytes": 99405,
+          "sha256": "a9fe40814188d7f49a986ccbb39d2b032fe48d88be62d93e4fae815c14271011",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1061,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.67
+            "contentRatio": 0.0912,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.903
           }
         }
       }
@@ -16647,39 +16632,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:FluentTranslator",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:FluentTranslator",
           "width": 1000,
-          "height": 513,
-          "bytes": 77338,
-          "sha256": "44d51c1417c70ec223ad5c2ec7f5745ed18e22ae19633bd4fa2afa156bb3fb56",
+          "height": 464,
+          "bytes": 75564,
+          "sha256": "544b6e9fe4a053e7041a59354a1939d98a17b723b11bfd49a0593c8f95b354a7",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0925,
-            "bboxWidth": 0.848,
-            "bboxHeight": 0.67
+            "contentRatio": 0.1525,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.792
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:FluentTranslator",
           "width": 1000,
-          "height": 490,
-          "bytes": 66812,
-          "sha256": "daf7f55344f889f6ea0a4f280fbcaedbfcc3f06e3c399e9cb8fccc42abb41e27",
+          "height": 480,
+          "bytes": 72809,
+          "sha256": "e9ff0fbc1380f8de86a5424c4e9d773efeacad76aafd639c4a7b50a2411a0409",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1061,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.67
+            "contentRatio": 0.1474,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.8
           }
         }
       }
@@ -16690,39 +16677,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "enhanced",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:DesignTokensAndStyleHelpers",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:DesignTokensAndStyleHelpers",
           "width": 1000,
-          "height": 585,
-          "bytes": 147601,
-          "sha256": "c6da86dbd6c47bc8e686fe6ba11ac06a9d8490182a4c235adc97653e435bdf70",
+          "height": 676,
+          "bytes": 90138,
+          "sha256": "c4f69a9019675fb0ef158910860fd10adc6c800283a34ba294e59ac5100eecba",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1709,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.74
+            "contentRatio": 0.1422,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.866
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:DesignTokensAndStyleHelpers",
           "width": 1000,
-          "height": 601,
-          "bytes": 148476,
-          "sha256": "07985a2d664096289d2cbbf9c8490f44951ed249ba73e0a0fe918635003e6248",
+          "height": 675,
+          "bytes": 101499,
+          "sha256": "da7d0005cf626ddb9e6f65e5004832f56a933462e792920964d7817b0f95ecca",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.173,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.725
+            "contentRatio": 0.1425,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.859
           }
         }
       }
@@ -16778,39 +16767,41 @@
       "category": "material",
       "categoryTitle": "材质与主题",
       "origin": "official",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:QConfig",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:QConfig",
           "width": 1000,
-          "height": 392,
-          "bytes": 18942,
-          "sha256": "d7c0b253cc999bdd11e6fa65fead36848001e274eedd11b3dfa3692c24c86bbd",
+          "height": 699,
+          "bytes": 77611,
+          "sha256": "393796403721ced6f279a785b37cf2333e2fefbf079ab84ff9a47e1eea4d910e",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0244,
-            "bboxWidth": 0.4,
-            "bboxHeight": 0.538
+            "contentRatio": 0.0739,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.871
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:QConfig",
           "width": 1000,
-          "height": 391,
-          "bytes": 24013,
-          "sha256": "e06f3ff1676930b14ea267d7d5d41edeb8c21248de94bef195862ef2f6824d85",
+          "height": 698,
+          "bytes": 75763,
+          "sha256": "17c734a93e4db8c3a231df3273b02110a47df82b87aa15bfe6b97c268b4ebc61",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0308,
-            "bboxWidth": 0.628,
-            "bboxHeight": 0.526
+            "contentRatio": 0.0883,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.871
           }
         }
       }
@@ -17431,39 +17422,41 @@
       "category": "eng-data",
       "categoryTitle": "数据工作区与业务组合",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:RequestEpochGuard",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:RequestEpochGuard",
           "width": 1000,
-          "height": 678,
-          "bytes": 82347,
-          "sha256": "17253bf48a78751f68f00571aad753b8b07279a46962675314e856b8a7c8e580",
+          "height": 688,
+          "bytes": 93919,
+          "sha256": "6a0d48f61d0853ff6bca4809f461853ab11b1159d1dbe1dc64edc279752c94fd",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.083,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.673
+            "contentRatio": 0.1042,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.875
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:RequestEpochGuard",
           "width": 1000,
-          "height": 538,
-          "bytes": 86677,
-          "sha256": "30c13e5dfc83cc43f9f01b461b81d3ab21075501eedfc68e19d41ade676bd416",
+          "height": 700,
+          "bytes": 90374,
+          "sha256": "d9e0f975af101de8b65ae88f938c5e3269c0dd5d2dec158e27cbfa7d7aad6f4c",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1177,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.696
+            "contentRatio": 0.1055,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.877
           }
         }
       }
@@ -17474,39 +17467,41 @@
       "category": "eng-data",
       "categoryTitle": "数据工作区与业务组合",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:RequestToken",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:RequestToken",
           "width": 1000,
-          "height": 678,
-          "bytes": 80889,
-          "sha256": "2c3c4fae2edc72484bcc72acfcfbbe177222c95420ed43d1cdebe75726616f69",
+          "height": 627,
+          "bytes": 112572,
+          "sha256": "b78f68dff252bd5b267dc051a1d8535ca95705d07d9a9914e628cf52134b39fa",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.083,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.673
+            "contentRatio": 0.1142,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.854
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:RequestToken",
           "width": 1000,
-          "height": 538,
-          "bytes": 85447,
-          "sha256": "221f15437498dcedaf8cb3fd2df12df0939ad983261e2681e0e0db137ce7d35d",
+          "height": 620,
+          "bytes": 92373,
+          "sha256": "1332cabab073a852daced24eb0f5798de7dbaecdd9dede4a78ad79f5c9b8b668",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1177,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.696
+            "contentRatio": 0.1127,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.859
           }
         }
       }
@@ -17517,39 +17512,41 @@
       "category": "eng-data",
       "categoryTitle": "数据工作区与业务组合",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:SubmissionLock",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:SubmissionLock",
           "width": 1000,
-          "height": 678,
-          "bytes": 81207,
-          "sha256": "462f591bea906884150ac35db59106ce3f6f070fea03b06513fffe75bf9f5937",
+          "height": 584,
+          "bytes": 67913,
+          "sha256": "6b306e46e5427b42dd04d8632d8b94a2f29ff377f8a4f18267d805a22416e5ee",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.083,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.673
+            "contentRatio": 0.0969,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.841
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:SubmissionLock",
           "width": 1000,
-          "height": 538,
-          "bytes": 85193,
-          "sha256": "a7f5642de20fba1cf2562d14f68c00d05dc8f2e4741c05b42d23e2c8748a25b4",
+          "height": 583,
+          "bytes": 78362,
+          "sha256": "511db5bc5274c10a271e18186b6e0881161bf7dbab58ec31e0ef4726d04841c9",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1177,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.696
+            "contentRatio": 0.1006,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.825
           }
         }
       }
@@ -17560,39 +17557,41 @@
       "category": "eng-data",
       "categoryTitle": "数据工作区与业务组合",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:AsyncPagedWindowCache",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:AsyncPagedWindowCache",
           "width": 1000,
-          "height": 606,
-          "bytes": 84701,
-          "sha256": "512ff108a2f2e0cccdd26fba83b8ce1bcbe62e1c883e3729fc7724380b3ed87d",
+          "height": 667,
+          "bytes": 114425,
+          "sha256": "268d45058c7305b91341e0301a476c41ebb8a9ce85bb13dbf93154ed02f7bfe8",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0946,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.659
+            "contentRatio": 0.2247,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.864
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:AsyncPagedWindowCache",
           "width": 1000,
-          "height": 538,
-          "bytes": 88498,
-          "sha256": "4284ac1da49d70f8f1fc8accc98513096f18066c4e00da343e3a79dc154489a3",
+          "height": 684,
+          "bytes": 104188,
+          "sha256": "f9e364842c073e22c6995cda2d8babdad67e2c819e255d3167c851da8cde41d5",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1177,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.696
+            "contentRatio": 0.2442,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.874
           }
         }
       }
@@ -17603,39 +17602,41 @@
       "category": "eng-data",
       "categoryTitle": "数据工作区与业务组合",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:AppWorkflows",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:AppWorkflows",
           "width": 1000,
-          "height": 552,
-          "bytes": 109827,
-          "sha256": "2562baf93a4dd2151545f0cc2a34326738fd1d6055877c0bbf085e535159b91b",
+          "height": 586,
+          "bytes": 96729,
+          "sha256": "a332f8385455371b749909e2ea4e7828990742fa63a943a37201510d47380ab8",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1408,
-            "bboxWidth": 0.86,
-            "bboxHeight": 0.695
+            "contentRatio": 0.2507,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.843
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:AppWorkflows",
           "width": 1000,
-          "height": 601,
-          "bytes": 130066,
-          "sha256": "857ac178909bf8c6375c3650f3c5202df46586e6c9d2babb22056210478f4be5",
+          "height": 585,
+          "bytes": 102505,
+          "sha256": "cf0fe330978098d97936a97646bfba3e3d6042e8f735d16cae32d83e3542ec90",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1428,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.718
+            "contentRatio": 0.2494,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.843
           }
         }
       }
@@ -17777,39 +17778,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:DocumentRecord",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:DocumentRecord",
           "width": 1000,
-          "height": 765,
-          "bytes": 94006,
-          "sha256": "8617b8339a388fef5e4226fe2c964158e418ccb0fcb03f6ac997f3a637fdb2bb",
+          "height": 589,
+          "bytes": 76314,
+          "sha256": "579074ad533be3726ba7ea31e87984e3bd4e259cf15f3a76e893ae07d973ea3a",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0759,
-            "bboxWidth": 0.844,
-            "bboxHeight": 0.669
+            "contentRatio": 0.0715,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.836
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:DocumentRecord",
           "width": 1000,
-          "height": 688,
-          "bytes": 78854,
-          "sha256": "837a64af80fa0f97dc615986c38576bb7ecc7457724db3c6c1255253b3ff8bb1",
+          "height": 588,
+          "bytes": 62217,
+          "sha256": "dc12885d8335439870c3942622ca4c74c3da0f5fff1347c481b0aa2ba1b42dc3",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0833,
+            "contentRatio": 0.07,
             "bboxWidth": 0.912,
-            "bboxHeight": 0.684
+            "bboxHeight": 0.843
           }
         }
       }
@@ -17820,39 +17823,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:CloseDecision",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:CloseDecision",
           "width": 1000,
-          "height": 765,
-          "bytes": 93437,
-          "sha256": "2ee2db922e49ab203f164fd96d0f17e2f42992810bcfee272c8a24bce3c88c9f",
+          "height": 694,
+          "bytes": 91319,
+          "sha256": "b108bfd255e9d702dbdc8958eee2df82058d5338c4c36d0c9909815f05b7097b",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0759,
-            "bboxWidth": 0.844,
-            "bboxHeight": 0.669
+            "contentRatio": 0.2466,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.87
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:CloseDecision",
           "width": 1000,
-          "height": 741,
-          "bytes": 89587,
-          "sha256": "5bad063267e4bc3343e303c1ada977ac05d51f438bbd8493a14c91b632fe0b17",
+          "height": 692,
+          "bytes": 89444,
+          "sha256": "864089d0afac2905036ba5b275ef8c480c79c61cc1496d9ce817d51e5f085af5",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0807,
+            "contentRatio": 0.2371,
             "bboxWidth": 0.912,
-            "bboxHeight": 0.681
+            "bboxHeight": 0.889
           }
         }
       }
@@ -17908,39 +17913,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:WorkspaceSnapshot",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:WorkspaceSnapshot",
           "width": 1000,
-          "height": 576,
-          "bytes": 97959,
-          "sha256": "23887fc1b04bfdc7ccf32ba7e823261440d23e0052d414a79583972d68ac5ac6",
+          "height": 570,
+          "bytes": 73660,
+          "sha256": "a6676c880750fe0ee82dd0b35478ddaba1ea48ca784970913af75fdb7e1f52f5",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1211,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.702
+            "contentRatio": 0.1026,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.854
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:WorkspaceSnapshot",
           "width": 1000,
-          "height": 591,
-          "bytes": 113890,
-          "sha256": "c21b28f8a114e9dbdb85d9220fd04b547dc64cc39c6a2028f6281d0f33fec8b3",
+          "height": 566,
+          "bytes": 79701,
+          "sha256": "ea6a3858810ed75662adf1b613bd8fced93409e9da83be1b314eee6b372eb3bf",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.125,
-            "bboxWidth": 0.904,
-            "bboxHeight": 0.703
+            "contentRatio": 0.1092,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.852
           }
         }
       }
@@ -17951,39 +17958,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:PresetStore",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:PresetStore",
           "width": 1000,
-          "height": 576,
-          "bytes": 95822,
-          "sha256": "27fdf8416f2567b997e2c8eb93295cbd61dd3b59e97f1cf57f6523d88148b702",
+          "height": 557,
+          "bytes": 101462,
+          "sha256": "5bbc74a95bd54aa5666d24d11f5f5e74c848979ce4b24d98eff4b6d48b0fe0b3",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1211,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.702
+            "contentRatio": 0.1093,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.8
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:PresetStore",
           "width": 1000,
-          "height": 591,
-          "bytes": 111066,
-          "sha256": "e91331d4afd3d4acfcdb82665175fc970db939f2b24a4a6447cf4cfd1066d79b",
+          "height": 553,
+          "bytes": 92779,
+          "sha256": "41c8b15b2139b79988e84b0a198cc097421ea78d96a89c4d5df0c9a05dae1e93",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.125,
-            "bboxWidth": 0.904,
-            "bboxHeight": 0.703
+            "contentRatio": 0.1062,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.798
           }
         }
       }
@@ -18168,39 +18177,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:layout-helper-enums",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:layout-helper-enums",
           "width": 1000,
-          "height": 584,
-          "bytes": 97154,
-          "sha256": "ece0e1f1bbf41f548555778c8c4a8efcb791d9909bf8991f1d18ec4d6d5bcb46",
+          "height": 791,
+          "bytes": 99514,
+          "sha256": "acf3dd21a1fb7642d64dd421b885d698473c1a1e4dfa973536639f52863b4c8e",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1234,
-            "bboxWidth": 0.92,
-            "bboxHeight": 0.698
+            "contentRatio": 0.117,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.888
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:layout-helper-enums",
           "width": 1000,
-          "height": 561,
-          "bytes": 107054,
-          "sha256": "3b26e60a7845dce955b53b95ff7a915f0da5292b730cb7fea4b16daf3bcb984e",
+          "height": 790,
+          "bytes": 87439,
+          "sha256": "75773f78b767674518f250c00e5d80fa28b55906ade90af7baabf4c364a9448b",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1284,
-            "bboxWidth": 0.896,
-            "bboxHeight": 0.694
+            "contentRatio": 0.118,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.888
           }
         }
       }
@@ -18254,39 +18265,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:UndoRedoManager",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:UndoRedoManager",
           "width": 1000,
-          "height": 602,
-          "bytes": 61446,
-          "sha256": "2d80a6fc308499a84b9c96e57559fe93f65232b64b6c2a164055e99e9e0a2397",
+          "height": 472,
+          "bytes": 71271,
+          "sha256": "7c8e3edd763a4da7b442e432c1ffb103d1061549f97101d5a2ff2640249aec11",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0607,
-            "bboxWidth": 0.844,
-            "bboxHeight": 0.664
+            "contentRatio": 0.1179,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.806
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:UndoRedoManager",
           "width": 1000,
-          "height": 563,
-          "bytes": 69940,
-          "sha256": "04c00c08c3ae889ea27c17580bc2fa2aeb8a7af9d1517c1a7467b2d7ce081b0e",
+          "height": 489,
+          "bytes": 76772,
+          "sha256": "6f36162d516d27c66d4af61f24603f879ecb31243c84079026095778b6860bd7",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.074,
-            "bboxWidth": 0.836,
-            "bboxHeight": 0.669
+            "contentRatio": 0.1163,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.796
           }
         }
       }
@@ -18297,39 +18310,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:UndoCommand",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:UndoCommand",
           "width": 1000,
-          "height": 602,
-          "bytes": 59868,
-          "sha256": "474d2279070438206930b74fa04c4abf3d4e38347a578dee00ac129137ccc7b8",
+          "height": 509,
+          "bytes": 69690,
+          "sha256": "41f62ca875f0b6745e61ec8895aba3198b61ffbd072005e5cb0acf9c77f199fe",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0607,
-            "bboxWidth": 0.844,
-            "bboxHeight": 0.664
+            "contentRatio": 0.0876,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.815
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:UndoCommand",
           "width": 1000,
-          "height": 597,
-          "bytes": 69873,
-          "sha256": "d411353f07ff1cc5f60880847a12523dcf4b95aa34df242701090440491f841e",
+          "height": 525,
+          "bytes": 66165,
+          "sha256": "86b79ec3b09c0fbf2d4ce38a788eb657b7fd9641ef47c37ee08ae943b5426e64",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0691,
-            "bboxWidth": 0.836,
-            "bboxHeight": 0.654
+            "contentRatio": 0.0783,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.821
           }
         }
       }
@@ -18340,39 +18355,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:UndoStack",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:UndoStack",
           "width": 1000,
-          "height": 602,
-          "bytes": 59401,
-          "sha256": "e305408e2b21671a713a2d63a05245d99e7e5be1af44b9c9a219c533cbf1a719",
+          "height": 516,
+          "bytes": 57304,
+          "sha256": "163b2ed6fc2278f84c4c915880f1ffbba17247c90f26553f16aea94dccfc6b1d",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0607,
-            "bboxWidth": 0.844,
-            "bboxHeight": 0.664
+            "contentRatio": 0.091,
+            "bboxWidth": 0.92,
+            "bboxHeight": 0.853
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:UndoStack",
           "width": 1000,
-          "height": 635,
-          "bytes": 68330,
-          "sha256": "e1e6cae2acf28b853b066c311090e0500ecffa47ed528a2b825c505f633dd334",
+          "height": 514,
+          "bytes": 54364,
+          "sha256": "fc84b9376f3cdef5e0515a2cce3deca60bb2b3f1474d19ec7fd66adf43b7776f",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.064,
-            "bboxWidth": 0.836,
-            "bboxHeight": 0.64
+            "contentRatio": 0.088,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.844
           }
         }
       }
@@ -18518,39 +18535,41 @@
       "category": "eng-workspace",
       "categoryTitle": "工作区与停靠外壳",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:WorkspaceUtils",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:WorkspaceUtils",
           "width": 1000,
-          "height": 437,
-          "bytes": 54086,
-          "sha256": "40c4a40e25b4b336452507fa3f56176c2bfdbd54149a20d80ae2f602bb52e0f1",
+          "height": 541,
+          "bytes": 94690,
+          "sha256": "0c73b99ef05951695178fb287100a71b3d72ecd6c75e1fc8fc4571afa50399e8",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0652,
-            "bboxWidth": 0.848,
-            "bboxHeight": 0.567
+            "contentRatio": 0.1063,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.828
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:WorkspaceUtils",
           "width": 1000,
-          "height": 400,
-          "bytes": 49455,
-          "sha256": "e81cede5ba476969c4c499d8569e3a429322bf44defc9c409b1480457a958840",
+          "height": 558,
+          "bytes": 78232,
+          "sha256": "15ac811fae9a2c7d0076cd52a3132014446a23159cbbc4b64d7cc61bbce5a966",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0844,
-            "bboxWidth": 0.86,
-            "bboxHeight": 0.562
+            "contentRatio": 0.0994,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.833
           }
         }
       }
@@ -19181,39 +19200,41 @@
       "category": "eng-drawing",
       "categoryTitle": "绘图与三维工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:VispyCoreModels",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:VispyCoreModels",
           "width": 1000,
-          "height": 460,
-          "bytes": 82147,
-          "sha256": "5f52137f62afef16e20ad59a82a9325604453feab3d6aa476e9d6388b3455c61",
+          "height": 829,
+          "bytes": 103302,
+          "sha256": "5259f976cb4082a784e177265732fee399aecb9177959bfbb15d97256d54a80d",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1206,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.663
+            "contentRatio": 0.0625,
+            "bboxWidth": 0.88,
+            "bboxHeight": 0.691
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:VispyCoreModels",
           "width": 1000,
-          "height": 457,
-          "bytes": 94061,
-          "sha256": "ce7113f1b83154ba2873df10b32a2457d29a79a34ee89df30bd422a5bf482d28",
+          "height": 828,
+          "bytes": 86196,
+          "sha256": "8e1ba48abb101754ac59a7dfbe184a4f3728c53c5bed944cdbd2003d434288e0",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1319,
-            "bboxWidth": 0.844,
-            "bboxHeight": 0.653
+            "contentRatio": 0.0606,
+            "bboxWidth": 0.88,
+            "bboxHeight": 0.69
           }
         }
       }
@@ -19224,39 +19245,41 @@
       "category": "eng-drawing",
       "categoryTitle": "绘图与三维工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:DrawingWorkbenchAPI",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:DrawingWorkbenchAPI",
           "width": 1000,
-          "height": 879,
-          "bytes": 210975,
-          "sha256": "4fa546e723b35e8cd722c07c8c51ad9fb32b77d8b1952805d47aa89e85e5302c",
+          "height": 805,
+          "bytes": 106188,
+          "sha256": "4c1510119740fe1469e316a88360ef7db8f05d4114059766fa7e4a2fa986340b",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1566,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.75
+            "contentRatio": 0.12,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.879
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:DrawingWorkbenchAPI",
           "width": 1000,
-          "height": 893,
-          "bytes": 208019,
-          "sha256": "50a82ab92bef615d3dc689cc24ed2f7b3e92c53c8d24a5b6f9541f126bbae7e2",
+          "height": 804,
+          "bytes": 87444,
+          "sha256": "6cef3e653c0f88a0ceb0be7e24ec7b8c8e950042360aabf72291c9fd8e89c5a5",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1622,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.745
+            "contentRatio": 0.1174,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.884
           }
         }
       }
@@ -19402,39 +19425,41 @@
       "category": "eng-drawing",
       "categoryTitle": "绘图与三维工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:io_ext",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:io_ext",
           "width": 1000,
-          "height": 780,
-          "bytes": 142927,
-          "sha256": "baea9889c18684229af2e370231a31a1fbb113c2ef4eba8537e3f598e460d8a5",
+          "height": 643,
+          "bytes": 107198,
+          "sha256": "1640f14648b161235d2225c4daae0f3cd836ea0d4446ebed5c7aafd5ecbd915d",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1459,
+            "contentRatio": 0.1187,
             "bboxWidth": 0.916,
-            "bboxHeight": 0.737
+            "bboxHeight": 0.858
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:io_ext",
           "width": 1000,
-          "height": 813,
-          "bytes": 165447,
-          "sha256": "8c4a45ce748175c495dc54bb8c6ce3ef6a35c2dd5c5e8742847f2dc3528c69b6",
+          "height": 678,
+          "bytes": 99546,
+          "sha256": "0631f8ace004cdab5cc1065a30cfb347f95ada20b5d805303dc11359c6a42831",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1449,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.734
+            "contentRatio": 0.1265,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.847
           }
         }
       }
@@ -19711,39 +19736,41 @@
       "category": "eng-ai",
       "categoryTitle": "AI 协作工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:StreamingMarkdownParser",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:StreamingMarkdownParser",
           "width": 1000,
-          "height": 726,
-          "bytes": 83706,
-          "sha256": "291d40d5f1a7f18cfcad38d90557066f4424075633a054540f6060bb066c6c26",
+          "height": 648,
+          "bytes": 93051,
+          "sha256": "d19e0b8898f8802162b3f352946e7837cef68ad20d5a0860833b6a93463bca73",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0789,
-            "bboxWidth": 0.868,
-            "bboxHeight": 0.673
+            "contentRatio": 0.1291,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.866
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:StreamingMarkdownParser",
           "width": 1000,
-          "height": 649,
-          "bytes": 98964,
-          "sha256": "4097e59305a439df7639f7e1a1bd98b06eceb7ced8270351fa23feb61c3ac650",
+          "height": 664,
+          "bytes": 93930,
+          "sha256": "b6aa6c1b438bd71367ef60ee7859e7c1dd1b689b7a60af232a06e2dbde29bb93",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.0953,
-            "bboxWidth": 0.892,
-            "bboxHeight": 0.692
+            "contentRatio": 0.1275,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.87
           }
         }
       }
@@ -19926,39 +19953,41 @@
       "category": "eng-ai",
       "categoryTitle": "AI 协作工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:diff-parsing-models",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:diff-parsing-models",
           "width": 1000,
-          "height": 611,
-          "bytes": 109571,
-          "sha256": "704d78f76cb0f2a4e1c4550472ca2ed428e619cf7c532c2ee5b795e38896afb0",
+          "height": 572,
+          "bytes": 75735,
+          "sha256": "2f0758dfb00aafcad79ef21534cb43543e5b0e080fb43bfbb726dc96c802602d",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1113,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.722
+            "contentRatio": 0.2703,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.846
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:diff-parsing-models",
           "width": 1000,
-          "height": 619,
-          "bytes": 110673,
-          "sha256": "be303746c4079bb9e0b67a4c8e8696937d26b83f2748ee81a3ffc2e7e029fde0",
+          "height": 588,
+          "bytes": 75466,
+          "sha256": "336c2595f941147116b5e5609c9639c304202dc5e16a78cf779183365489a261",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1244,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.711
+            "contentRatio": 0.2599,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.835
           }
         }
       }
@@ -20542,39 +20571,41 @@
       "category": "eng-ai",
       "categoryTitle": "AI 协作工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:ConversationRepository",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:ConversationRepository",
           "width": 1000,
-          "height": 666,
-          "bytes": 115732,
-          "sha256": "a2a30a64ec9a60043736846055835639af968ddd50fd79d485e2479eddfb7e46",
+          "height": 706,
+          "bytes": 84058,
+          "sha256": "da1634d4094cdcc4163d25766445fa7ca831455d2d69fc8407e165369d3175d8",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1312,
-            "bboxWidth": 0.876,
-            "bboxHeight": 0.735
+            "contentRatio": 0.0759,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.873
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:ConversationRepository",
           "width": 1000,
-          "height": 680,
-          "bytes": 120422,
-          "sha256": "00fe204d883b1e1962555a42d6e02ee425721f6e37f8cdc27dd9acfdf8f4dfb7",
+          "height": 740,
+          "bytes": 88128,
+          "sha256": "eb4fcde142e07e8b70094a013bd5eaa040d53e79e97da1312fe2eccdbc1aa1e4",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1323,
-            "bboxWidth": 0.904,
-            "bboxHeight": 0.747
+            "contentRatio": 0.0787,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.885
           }
         }
       }
@@ -20630,39 +20661,41 @@
       "category": "eng-ai",
       "categoryTitle": "AI 协作工作台",
       "origin": "custom",
-      "issueTypes": [],
-      "fix": "纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。",
-      "status": "retained-non-visual",
-      "source": "representative",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:ConversationAdapters",
       "languages": {
         "zh": {
-          "source": "representative",
+          "source": "preview:ConversationAdapters",
           "width": 1000,
-          "height": 456,
-          "bytes": 76051,
-          "sha256": "7a6ff6cf6f0136495d6aee60d3ace2e95359dbb083c3c28a852f544515ac7a1d",
+          "height": 634,
+          "bytes": 117313,
+          "sha256": "fb5bd0cb91a9f9fe8df81fb0c37a0807212f1926d99029b37a092fe353f0b5fa",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1133,
-            "bboxWidth": 0.876,
-            "bboxHeight": 0.638
+            "contentRatio": 0.1226,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.856
           }
         },
         "en": {
-          "source": "representative",
+          "source": "preview:ConversationAdapters",
           "width": 1000,
-          "height": 472,
-          "bytes": 77620,
-          "sha256": "7fd5043159d0a3e1d644e06a559d6810f2d928e23cfb9067989bc67af31342b4",
+          "height": 648,
+          "bytes": 114524,
+          "sha256": "3990a5a8d706cd5687235df5ba06fe792ec05d7458c8f70fd98857122f6b0583",
           "cjkRemaining": [],
           "triggerHits": [],
           "errors": [],
           "density": {
-            "contentRatio": 0.1213,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.653
+            "contentRatio": 0.1214,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.859
           }
         }
       }

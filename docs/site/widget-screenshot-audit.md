@@ -5,15 +5,17 @@
 ## 统计摘要
 
 - 控件数：467，截图数：934
-- 存在基线问题的控件：329（已修复 329）
-- 保留的非视觉 API 信息面板：32
+- 存在基线问题的控件：361（已修复 361）
+- 保留的非视觉 API 信息面板：0；representative 残留：0
 - 复核通过（无基线问题）：106
-- 问题类型分布：{"过空/过小/其他": 251, "启动前卡片": 76, "元数据面板": 2}
-- 启动前卡片残留：0；可视化控件误用元数据面板：0
+- 问题类型分布：{"过空/过小/其他": 251, "启动前卡片": 76, "元数据面板": 34}
+- 启动前卡片残留：0；可视化控件误用元数据面板：0；代码块面板残留：0
 - 预览异常：0；宽度/高度异常：0；英文 CJK 残留：0；重复哈希：0
 - 遗留问题总数：0
 
-## 保留的非视觉 API 控件
+## 已转为可视化演示的控件
+
+原 32 个 representative（代码块/元数据面板）控件已全部改为真实 FluentKit 可视化界面演示：
 
 `AppWorkflows`, `AsyncPagedWindowCache`, `CloseDecision`, `ConversationAdapters`, `ConversationRepository`, `DesignTokensAndStyleHelpers`, `DocumentRecord`, `DrawingWorkbenchAPI`, `FluentTranslator`, `InfoBadgeManager`, `InfoBadgePosition`, `InfoBarManager`, `InfoLevel`, `PresetStore`, `QConfig`, `RequestEpochGuard`, `RequestToken`, `StreamingMarkdownParser`, `SubmissionLock`, `UndoCommand`, `UndoRedoManager`, `UndoStack`, `VispyCoreModels`, `WindowMaterialAPIs`, `WorkspaceSnapshot`, `WorkspaceUtils`, `diff-parsing-models`, `io_ext`, `layout-helper-enums`, `qconfig-singleton`, `setTheme`, `setThemeColor`
 
@@ -282,10 +284,10 @@
 | `SimpleToastView` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ProgressInfoBar` | feedback | 启动前卡片 | 改为嵌入真实 Toast / 进度通知控件界面。 | 已修复 |
 | `RoundProgressInfoBar` | feedback | 启动前卡片 | 改为嵌入真实 Toast / 进度通知控件界面。 | 已修复 |
-| `InfoLevel` | feedback | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `InfoBadgePosition` | feedback | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `InfoBadgeManager` | feedback | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `InfoBarManager` | feedback | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `InfoLevel` | feedback | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `InfoBadgePosition` | feedback | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `InfoBadgeManager` | feedback | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `InfoBarManager` | feedback | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `NoInternetStatusWidget` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ArticleSkeleton` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `CirclePersonaSkeleton` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
@@ -369,10 +371,10 @@
 | `TimeLineWidget` | multimedia | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `TimeLineCard` | multimedia | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ToolBox` | multimedia | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `WindowMaterialAPIs` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `WindowMaterialController` | material | 元数据面板 | 改为真实材质控制器窗口 / 材质模式卡片界面；纯非视觉 API 保留紧凑信息面板。 | 已修复 |
+| `WindowMaterialAPIs` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `WindowMaterialController` | material | 元数据面板 | 改为真实材质控制器窗口 / 材质模式卡片界面。 | 已修复 |
 | `material_surface` | material | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `WindowMaterial` | material | 元数据面板 | 改为真实材质控制器窗口 / 材质模式卡片界面；纯非视觉 API 保留紧凑信息面板。 | 已修复 |
+| `WindowMaterial` | material | 元数据面板 | 改为真实材质控制器窗口 / 材质模式卡片界面。 | 已修复 |
 | `window-material-acceptance` | material | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `AcrylicComboBoxSettingCard` | material | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `AcrylicMenu` | material | 启动前卡片 | 改为渲染真实已弹出的菜单 / 上下文菜单内容（图标、文本、快捷键、分隔线）。 | 已修复 |
@@ -390,13 +392,13 @@
 | `AcrylicFlyoutViewBase` | material | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `AcrylicLineEditBase` | material | 启动前卡片 | 改为渲染真实已弹出的菜单 / 上下文菜单内容（图标、文本、快捷键、分隔线）。 | 已修复 |
 | `AcrylicToolTipFilter` | material | 启动前卡片 | 改为渲染真实已弹出的提示气泡 / 浮出面板界面。 | 已修复 |
-| `setTheme` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `setThemeColor` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `qconfig-singleton` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `FluentTranslator` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `DesignTokensAndStyleHelpers` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `setTheme` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `setThemeColor` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `qconfig-singleton` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `FluentTranslator` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `DesignTokensAndStyleHelpers` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `theme-designer` | material | 过空/过小/其他 | 补全真实控件界面与示例内容（主题设置+组件预览、语义色块、图标尺寸阶梯与用法）。 | 已修复 |
-| `QConfig` | material | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `QConfig` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `theme-style-guide` | material | 过空/过小/其他 | 补全真实控件界面与示例内容（主题设置+组件预览、语义色块、图标尺寸阶梯与用法）。 | 已修复 |
 | `RemoteSearchSelector` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `RemoteSingleSelector` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
@@ -411,32 +413,32 @@
 | `PropertyInspector` | eng-data | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `DataFormBinder` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `DataEditHistory` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `RequestEpochGuard` | eng-data | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `RequestToken` | eng-data | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `SubmissionLock` | eng-data | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `AsyncPagedWindowCache` | eng-data | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `AppWorkflows` | eng-data | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `RequestEpochGuard` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `RequestToken` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `SubmissionLock` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `AsyncPagedWindowCache` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `AppWorkflows` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `file-manager-page` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `paged-data-workspace` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `DocumentTabView` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `DocumentRecord` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `CloseDecision` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `DocumentRecord` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `CloseDecision` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `WorkspaceManager` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `WorkspaceSnapshot` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `PresetStore` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `WorkspaceSnapshot` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `PresetStore` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `ResponsiveWorkspace` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `CompactPane` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `AutoHideDockManager` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `FluentDockHost` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `layout-helper-enums` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `layout-helper-enums` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `multi-document-workspace` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `UndoRedoManager` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `UndoCommand` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `UndoStack` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `UndoRedoManager` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `UndoCommand` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `UndoStack` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `TaskCenter` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `LogConsole` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `NotificationCenter` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `WorkspaceUtils` | eng-workspace | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `WorkspaceUtils` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `VispyWidget2D` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `VispyWidget3D` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `DrawingView` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
@@ -451,24 +453,24 @@
 | `ViewCube` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ScaleBar` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `MeasureTool` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `VispyCoreModels` | eng-drawing | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
-| `DrawingWorkbenchAPI` | eng-drawing | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `VispyCoreModels` | eng-drawing | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `DrawingWorkbenchAPI` | eng-drawing | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `StreamingSceneView` | eng-drawing | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `SurfacePicker` | eng-drawing | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `SceneProject` | eng-drawing | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `io_ext` | eng-drawing | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `io_ext` | eng-drawing | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `StreamingChatView` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `assistant-panel` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ChatConversationView` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ChatMessageWidget` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `CodeBlockWidget` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ChatBubble` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `StreamingMarkdownParser` | eng-ai | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `StreamingMarkdownParser` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `ExtendedToolCallCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `EditableApprovalCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `SuggestionCardGroup` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `SuggestionCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `diff-parsing-models` | eng-ai | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `diff-parsing-models` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `ToolCallCard` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `DiffView` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ApprovalCard` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
@@ -482,9 +484,9 @@
 | `SceneCitationCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `SceneCitationList` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ConversationCoordinator` | eng-ai | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `ConversationRepository` | eng-ai | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `ConversationRepository` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `MockEventReplayer` | eng-ai | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `ConversationAdapters` | eng-ai | — | 纯非视觉 API/数据模型/枚举/管理器，保留紧凑 FluentKit 信息面板。 | 保留（非视觉 API） |
+| `ConversationAdapters` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `EChartsWidget` | eng-charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `EChartsWidgetStrict` | eng-charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ChartManager` | eng-charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
