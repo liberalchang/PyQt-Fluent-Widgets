@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Release notes for PySide6-Fluent-Kit (current version 2.1.1, 2026-12-31) and historical versions, in reverse chronological order.">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Changelog, Getting Started">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Changelog | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Release notes for PySide6-Fluent-Kit (current version 2.1.1, 2026-12-31) and historical versions, in reverse chronological order.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <meta property="og:image:alt" content="Changelog — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Changelog | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Release notes for PySide6-Fluent-Kit (current version 2.1.1, 2026-12-31) and historical versions, in reverse chronological order.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog | PySide6-Fluent-Kit Docs","description":"Release notes for PySide6-Fluent-Kit (current version 2.1.1, 2026-12-31) and historical versions, in reverse chronological order.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Changelog, Getting Started","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/changelog.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/changelog">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/changelog.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html" aria-current="page" class="is-active">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Getting Started</p>
+      <h1>Changelog</h1>
+      <p>Release notes for <code>PySide6-Fluent-Kit</code> (current version <code>2.1.1</code>, <code>2026-12-31</code>) and historical versions, in reverse chronological order.</p>
+      <section id="v2-1-1" class="seo-section">
+<h2>2.1.1 (2026-12-31, PyPI metadata and search discovery patch)</h2>
+<p>PyPI: <code>https://pypi.org/project/PySide6-Fluent-Kit/2.1.1/</code>; paired window dependency: <code>PySide6-Frameless-Kit==1.0.2</code> (import name <code>framelesskit</code>); GitHub Releases: <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> .</p>
+<ul><li>PyPI and package metadata: expanded <code>setup.py</code> keywords, description, classifiers and project_urls; README adds badges, Qt 6 / WinUI 3 / Windows 11 Mica/Acrylic keywords and links to the English docs site and llms.txt.</li><li>Docs site search discovery: added the English landing page <code>/en/</code>, <code>llms.txt</code>, Atom release feed <code>feed.xml</code>, IndexNow verification and post-deploy submission on Pages; homepage and static pages add SoftwareApplication / BreadcrumbList / FAQPage structured data, og:image and hreflang; homepage adds Bing <code>msvalidate.01</code> verification.</li><li>Test stability: fixed a false failure in the auto-expand-width font regression test on Linux CI environments without Chinese fonts.</li><li>Gallery packaging icon fix: packaging scripts, Inno Setup and the frozen entry point now all use the new multi-size Liber Gallery icon (including 256px), removing the old packaging/assets/gallery.ico.</li></ul>
+</section>
+      <section id="v2-1-0" class="seo-section">
+<h2>2.1.0 (2026-12-31, window material compositing, title bar and adaptive navigation)</h2>
+<p>PyPI: <code>https://pypi.org/project/PySide6-Fluent-Kit/2.1.0/</code>; paired window dependency: <code>PySide6-Frameless-Kit==1.0.2</code> (import name <code>framelesskit</code>); GitHub Releases: <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> .</p>
+<ul><li>Window material and title bar fixes: restored <code>Qt.NoTitleBarBackgroundHint</code> on Qt 6.10+ and cleared <code>WS_SYSMENU</code> on the native HWND, removing ghosting on minimize/maximize/close buttons and restoring native transparent Mica / Mica Alt / Acrylic compositing; fixed Filled sidebar and narrow-window MENU layer backgrounds, <code>DrawerWindow</code> material wiring and the Hybrid material refresh path; sidebars and narrow-window MENU layers now sit below the full title bar.</li><li>Adaptive navigation (opt-in): <code>FluentWindow</code> / <code>SplitFluentWindow</code> / <code>FilledFluentWindow</code> / <code>FilledSplitFluentWindow</code> add <code>autoResizeNavigation</code> / <code>autoExpandWidth</code> / <code>autoDetectContentMinimumWidth</code>; <code>NavigationPanel</code> / <code>NavigationInterface</code> support auto-expanded width, content minimum-width awareness and hysteresis-based auto expand/collapse; <code>NavigationWidget</code> adds per-instance <code>setExpandWidth()</code>.</li><li>Liber Gallery and docs: added adaptive sidebar and content minimum-width demos, updated the Gallery icon and set the Windows taskbar icon; added window title bar / navigation regression tests and Mica/Acrylic narrow-window material tests; documented troubleshooting notes and desktop pixel acceptance scripts.</li></ul>
+</section>
+      <section id="v2-0-2" class="seo-section">
+<h2>2.0.2 (2026-12-30, packaging isolation, config migration protection and i18n fixes)</h2>
+<p>PyPI: <code>https://pypi.org/project/PySide6-Fluent-Kit/2.0.2/</code>; paired window dependency: <code>PySide6-Frameless-Kit==1.0.2</code> (import name <code>framelesskit</code>); GitHub Releases: <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> .</p>
+<ul><li>Packaging regression guards and strict audit: <code>setup.py</code> adds an isolated staging directory <code>_CleanStageBdistWheel</code> and atomic write verification; tightened full-archive allowlists and <code>dist-info</code> identity audits in <code>build_and_verify_wheel.py</code> / <code>verify_m29_release_candidate.py</code> / <code>check_resources.py</code>.</li><li>Config migration and i18n fixes: <code>QConfig</code> automatically migrates the legacy <code>QFluentWidgets</code> group to <code>FluentKit</code> and writes a <code>.legacy-backup</code> before the first <code>save()</code>; <code>FluentTranslator</code> adds language-level fallback (fixing Arabic locales such as <code>ar_EG</code> / <code>ar_SA</code>) and cleans up failed instances.</li><li>Docs, links and test cleanup: corrected documentation versions, download entries and coexistence guidance, fixed SEO sentence fragments, made <code>tests/test_m15_project.py</code> self-contained, removed 11 unreferenced legacy manual scripts and added a cleanup regression test.</li></ul>
+</section>
+      <section id="v2-0-1" class="seo-section">
+<h2>2.0.1 (2026-12-30, clean repack revision)</h2>
+<p>PyPI: <code>https://pypi.org/project/PySide6-Fluent-Kit/2.0.1/</code>; paired window dependency: <code>PySide6-Frameless-Kit==1.0.1</code> (import name <code>framelesskit</code>); GitHub Releases: <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> .</p>
+<ul><li>Packaging fix: tightened <code>setup.py</code> package discovery to <code>find_packages(include=[&quot;fluentkit&quot;, &quot;fluentkit.*&quot;])</code> and rebuilt in a clean directory, fixing the first <code>2.0.0</code> wheel accidentally bundling legacy <code>qfluentwidgets</code> files.</li><li>Dependency update: switched to the cleanly repacked <code>PySide6-Frameless-Kit==1.0.1</code>.</li></ul>
+</section>
+      <section id="v2-0-0" class="seo-section">
+<h2>2.0.0 (2026-12-30, full independent naming and versioned migration; superseded by 2.0.1)</h2>
+<p>Note: the first <code>2.0.0</code> and window library <code>1.0.0</code> PyPI builds accidentally included stale cached files; use <code>PySide6-Fluent-Kit==2.0.1</code> and <code>PySide6-Frameless-Kit==1.0.1</code> instead. GitHub Releases: <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> .</p>
+<ul><li>Independent package and import names: PyPI distribution renamed to <code>PySide6-Fluent-Kit</code>, top-level Python package renamed to <code>fluentkit</code>, and legacy forwarding shims removed from the source tree.</li><li>Independent versioning and dependencies: semantic version <code>2.0.0</code>, paired window library <code>PySide6-Frameless-Kit==1.0.0</code>.</li><li>Resources and docs site sync: Qt translation resources renamed to <code>fluentkit.&lt;locale&gt;.ts/.qm</code> and <code>resource.py</code> regenerated; <code>.ui</code> promoted widget headers switched to <code>&lt;header&gt;fluentkit&lt;/header&gt;</code>; docs site branding, canonical URLs, SEO descriptions and static page footer directories fully updated.</li></ul>
+</section>
+      <section id="v1-11-3-post6" class="seo-section">
+<h2>1.11.3.post6 (2026-12-30, M18-M29 stability, performance, accessibility, API governance and app workflows)</h2>
+<p>Historical version (distribution name before the rename: <code>PySide6-Fluent-Widgets-Liber</code>). Git tag: <code>v1.11.3.post6</code>; paired window dependency: <code>PySide6-Frameless-Window-Liber&gt;=0.8.2.post1,&lt;0.9.0</code>; see <code>CHANGELOG.md</code> in the repository for full history.</p>
+<ul><li>Stability and data correctness (M18 / M24): eliminated the Windows <code>0xC0000374</code> crash caused by PySide6 6.12.1 <code>destroyed(QObject*)</code> wrapper recreation during destruction (migrated to zero-argument <code>destroyed[()]</code> callbacks); fixed <code>ComboBoxBase</code> wrong selection with duplicate items, leading whitespace and out-of-range deletion while open (<a href="./combos.html">Combo Boxes</a>); fixed <code>ModelComboBoxBase</code> argument order, falsy values, reversed batch insertion and external model change sync; fixed optimistic-lock undo overwrites in <code>DataEditHistory</code> / <code>PagedDataSourceController</code> / <code>FilterBatchEditPage</code> (added <code>peekUndo</code> / <code>commitUndo</code>) and <code>DropImportPipeline</code> write callback error recovery (<a href="./data-workspace.html">Data Workspace</a>).</li><li>Performance and cache governance (M19 / M25): enabled PEP 562 top-level lazy exports, reducing base import from ~514 ms to ~79-95 ms (no heavy optional dependencies preloaded); shared <code>RoundMenu</code> O(N) batch layout cut 1000-item single selection from ~3.50 s to ~84 ms (1000-item multi-select ~18 ms, <a href="./flyout-menu.html">Tooltips &amp; Menus</a>); 100k-row filtering now uses async cancellable chunked scanning (~6 ms launch on the main thread, ~25 ms end to end); <code>AsyncPagedWindowCache</code> supports token-scoped eviction and bounded shrink trimming (<a href="./data-workspace.html#RequestEpochGuard">Data Workspace</a>).</li><li>Page adaptation, accessibility and i18n (M20 / M26): 25 P1 widgets aligned for accessibility, design tokens, three densities and contrast; <code>RoundTabBar</code> supports 320px active-tab-first width, bilingual overflow menus and 125%-200% font scaling (<a href="./tabs-scroll.html">Tabs &amp; Scrolling</a>); <code>DropImportPipeline</code> (640x520) and <code>FilterBatchEdit</code> (960x680) gained responsive layouts and live bilingual switching without resetting edit state, plus <code>scripts/verify_m26_a11y_layout.py</code> and a manual screen-reader acceptance script.</li><li>Architecture boundaries, API governance and CI (M21 / M27): <code>fluentkit.components.data_workspace</code> enabled lazy exports (importing only <code>workflow_guard</code> pulls zero <code>QtWidgets</code>/<code>QtGui</code>); split 6 large files (<code>workbench.py</code>, <code>designer_window.py</code>, <code>scene_view.py</code>, <code>feedback_progress.py</code>, <code>inputs_combos.py</code>, <code>feedback_notification.py</code>); public API stays at <strong>731 entries</strong> (505 of 531 callable candidates fully annotated, 21 partially annotated, only 5 external/Qt ones unannotated); added strict test-category gates and the <code>scripts/benchmark_m27_trends.py</code> performance trend benchmark.</li><li>Common app workflows (M22 / M28): added <a href="./data-workspace.html#RemoteSearchSelector">RemoteSearchSelector</a> (<code>RemoteSingleSelector</code> / <code>RemoteMultiSelector</code> with 100k-row paged loading, business ID fidelity, cross-page selection retention, stale-item explanation and one-click cleanup) and <a href="./data-workspace.html#AsyncFormWizard">AsyncFormWizard</a> (sync + async two-phase validation, re-validation before submit with stale approval rollback, draft retention and snapshot restore, cancel re-entry guard, idempotent retry on failure), with standalone examples (<a href="./data-workspace.html#AppWorkflows">AppWorkflows</a>) and an on-demand Gallery launch entry (<code>file-manager-page/paged-data-workspace</code>).</li><li>Release, docs site completion and LTS (M23 / M29): added the <code>scripts/check_clean_checkout_links.py</code> clean-checkout link gate and <code>scripts/verify_m29_release_candidate.py</code> traceable candidate hash/resource/platform matrix checks; GitHub Pages added 3 dedicated pages: <a href="./data-workspace.html">Data Workspace (M14/M22/M28)</a>, <a href="./workspace-tools.html">Workspace &amp; Docking Shell (M5/M14)</a> and <a href="./ai-conversations.html">Multi-session AI Workspace (M8/M16)</a>, plus material APIs, design tokens, DrawingView extension protocol and 12 missing top-level widgets/aliases (57 static pages in total).</li></ul>
+</section>
+      <section id="v1-11-3-post5" class="seo-section">
+<h2>1.11.3.post5 (2026-12-29, 112 extended Fluent widgets and GitHub Pages sync)</h2>
+<p>Historical version (distribution name before the rename: <code>PySide6-Fluent-Widgets-Liber</code>, PyPI: <code>https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post5/</code>, Git tag: <code>v1.11.3.post5</code>). See <code>CHANGELOG.md</code> in the repository for full historical links.</p>
+<ul><li>Completed <strong>112 extended Fluent widgets</strong> (full coverage of the original site 131-item PRO parity list), 11 unit test files and Liber Gallery interactive previews merged (expanded to 13 functional categories, 294 control-level entries, 731 top-level exports).</li><li>Fixed hidden carousel not pausing, <code>QWidget</code> style retention, and <code>RoundProgressInfoBar</code> ring/title spacing issues.</li><li>Added 17 real Windows Qt-rendered overview screenshots (<code>docs/site/assets/ext/*.png</code>) synced to 16 official widget pages and the <a href="./color-pickers.html">Extended Color Pickers</a> page; full comparison table in <a href="./differences.html#ext-pro-parity-112">Differences &amp; Coverage</a>.</li><li>Covers <a href="./buttons.html">Buttons</a>, <a href="./selection.html">Check Boxes &amp; Toggles</a>, <a href="./combos.html">Combo Boxes</a>, <a href="./sliders.html">Sliders &amp; Numeric Inputs</a>, <a href="./text-inputs.html">Text &amp; Label Inputs</a>, <a href="./cards-layout.html">Cards &amp; Layout</a>, <a href="./windows.html">Fluent Windows</a>, <a href="./navigation-widgets.html">Navigation Widgets</a>, <a href="./feedback.html">Info Bars &amp; Badges</a>, <a href="./progress.html">Progress Indicators</a>, <a href="./data-views.html">Lists, Trees &amp; Tables</a>, <a href="./tabs-scroll.html">Tabs, Paging &amp; Scrolling</a>, <a href="./date-time.html">Date &amp; Time</a>, <a href="./dialogs.html">Dialogs &amp; MessageBoxes</a>, <a href="./settings.html">Setting Cards</a> and <a href="./material-media.html">Acrylic &amp; Multimedia</a>.</li></ul>
+</section>
+      <section id="v1-11-3-post4" class="seo-section">
+<h2>1.11.3.post4 (2026-12-28, fix QtQml import crash in Hybrid window on Linux)</h2>
+<p>Historical version (distribution name before the rename: <code>PySide6-Fluent-Widgets-Liber</code>, PyPI: <code>https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post4/</code>, Git tag: <code>v1.11.3.post4</code>). See <code>CHANGELOG.md</code> in the repository for full historical links.</p>
+<ul><li>Fixed a segfault on Linux/offscreen when first switching to the Hybrid window entry after several UI tests: importing <code>PySide6.QtQml</code> after <code>PySide6.QtQuickWidgets</code> for the first time triggered the crash. Reordered imports in <code>fluentkit/hybrid/fluent_hybrid_window.py</code> to import <code>QtQml.QQmlPropertyMap</code> before <code>QtQuickWidgets.QQuickWidget</code>.</li><li>Behavior and public API are unchanged; this release replaces 1.11.3.post3 with identical content otherwise.</li></ul>
+</section>
+      <section id="v1-11-3-post3" class="seo-section">
+<h2>1.11.3.post3 (2026-12-28, Fluent materials, DrawingView workbench and docs site expansion)</h2>
+<p>Historical version (distribution name before the rename: <code>PySide6-Fluent-Widgets-Liber</code>, PyPI: <code>https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post3/</code>; legacy paired window package on PyPI: <code>https://pypi.org/project/PySide6-Frameless-Window-Liber/0.8.2.post1/</code>, Git tag: <code>v1.11.3.post3</code>). See <code>CHANGELOG.md</code> in the repository for full historical links.</p>
+<ul><li>Fluent window materials and widget surfaces: added the unified <code>WindowMaterialController</code> and <code>material_policy</code> / <code>material_surface</code> (<code>surface_spec</code>, <code>surface_color</code>, <code>effects_allowed</code>, <code>subscribe_material_surface</code>), supporting <code>solid</code> / <code>mica</code> / <code>mica_alt</code> / <code>acrylic</code> / <code>high_contrast</code> with <code>base</code> / <code>nav</code> / <code>content</code> / <code>card</code> / <code>input</code> / <code>popup</code> / <code>data</code> roles and interaction states; the window repository adds DWM SystemBackdrop (attribute 38) with legacy WCA fallback, readback diagnostics and cleanup APIs; added <code>windowMaterial</code> config with migration from legacy <code>windowEffect</code>.</li><li>Material adaptation covers containers, navigation, base widgets, safe sampling for menus/tooltips/drawers/popups and data/professional modules (table paint caching); Gallery adds a window material acceptance page and the Theme Designer bridges materials; fixed Mica hover tooltip dark borders, non-fullscreen scrollbars overlapping widgets, dark scrollbar/popup/high-contrast styles, and dynamic refresh of the left navigation and bottom status bar via <code>fluentMaterial</code>.</li><li>DrawingView 2D drawing workbench: feature zone <code>Z</code>, blank canvas drawing from scratch with on-demand base map, automatic station creation on paths (constraint validation, two-option conflict resolution and atomic undo), forward/reverse/bidirectional path direction (property panel, object list, overlay arrows and SVG markers), object renaming and real-time camera sync; batch delete/recolor/layer visibility and overlay cache optimizations.</li><li>Other enhancements and fixes: Vispy wireframe/solid modes, normal lighting, ColorBar and PCD chunked reader registration; added <code>ResponsiveWorkspace</code>; fixed M14/M15/M16 demo dark theme and native title bar sync skipping hidden child dialogs.</li><li>Docs site and release: GitHub Pages docs site completed 43 official open-source widgets (including <code>ComboBoxMenu</code> vs original <code>ComboMenu</code> difference notes), added 6 standalone guide pages (Icons, Theme &amp; Styling, QConfig, Qt Designer Promoted Widgets, Internationalization, FAQ) and the PRO coverage comparison table, 54 static pages in total; widget library dependency switched to historical <code>PySide6-Frameless-Window-Liber==0.8.2.post1</code>.</li></ul>
+</section>
+      <section id="drawing-workbench-2026-12-28" class="seo-section">
+<h2>2026-12-28 - DrawingView workbench and interaction enhancement details</h2>
+<ul><li>Native Fluent 2D drawing workbench <code>DrawingViewWorkbench</code>: the left tool rail integrates Select (<code>V</code>) / Pan (<code>H</code>) / Feature Zone (<code>Z</code>) / Station (<code>S</code>) / Path (<code>A</code>) / Rectangle (<code>R</code>) / Polygon (<code>G</code>) / Polyline (<code>L</code>) / Ellipse (<code>O</code>) / Curve (<code>B</code>) / Point (<code>P</code>), with a <code>More tools</code> scroll hint on short viewports (<a href="./vispy.html#DrawingViewWorkbench">Vispy Drawing</a>).</li><li>Feature zone tool (<code>Z</code>): the context bar above the canvas switches between rectangle/polygon (<code>set_zone_shape</code>) and 5 presets (<code>zone</code> feature area / <code>staging</code> / <code>slot</code> / <code>review</code> / <code>charge</code>, <code>set_zone_preset</code>), committing in a single undoable transaction to the <code>zones</code> layer with semantic names, colors and <code>userData={&quot;role&quot;:&quot;zone&quot;,&quot;zoneType&quot;:...}</code>.</li><li>Blank canvas and drawing from scratch: <code>DrawingViewWorkbench(blank=True)</code> / <code>new_blank_scene()</code> / the top-bar &quot;Blank&quot; action clears sample objects, relationships, base map registration and history while keeping 4 semantic empty layers and ensuring no sample base map remains in SVG/overlays; <code>load_demo_basemap_only()</code> / the layer bar &quot;Sample base map&quot; loads the base map on demand, and <code>reset_demo_scene()</code> restores the full sample (<a href="./vispy.html#DrawingViewWorkbenchBlank">Blank Canvas</a>).</li><li>Path auto-station creation, constraint validation and direction: the path tool (<code>A</code>) supports snapping to existing stations and automatic station creation on empty canvas (single atomic undo, <code>Esc</code> cancels mid-draw with zero residue, protected by <code>stations</code>/<code>paths</code> locks or visibility); a fixed-length + fixed-angle conflict with an existing station triggers the two-option <code>STATION_LENGTH_CONFLICT</code> with zero commit; fixed-length only truncates along the click direction, fixed-angle only projects onto the ray. Adds forward <code>forward</code> / reverse <code>reverse</code> / bidirectional <code>bidirectional</code> path direction (property panel dropdown, object list suffix, overlay arrows and SVG <code>marker-start</code>/<code>marker-end</code>, single-step undo and disabled when locked).</li><li>Object renaming and real-time camera sync: the property panel &quot;Name&quot; field supports renaming; listening to Vispy <code>camera.transform.changed</code> -&gt; <code>cameraChanged</code> immediately syncs overlays, point cache, zoom percentage and bottom X/Y readouts (idle hovering skips full overlay repaint); <code>InteractiveDrawingWidget</code> adds <code>show_coord_label</code>, <code>setCoordLabelVisible()</code> / <code>isCoordLabelVisible()</code>, <code>setPathDirection()</code> / <code>getPathDirection()</code>, and the workbench hides the legacy floating coordinate label by default to avoid overlapping the bottom-right zoom bar.</li></ul>
+</section>
+      <section id="v1-11-3-post2" class="seo-section">
+<h2>1.11.3.post2 (2026-12-26, M10-M17, Gallery G1-G5 and M13 refactor)</h2>
+<p>Historical version (distribution name before the rename: <code>PySide6-Fluent-Widgets-Liber</code>, PyPI: <code>https://pypi.org/project/PySide6-Fluent-Widgets-Liber/1.11.3.post2/</code>, Git tag: <code>v1.11.3.post2</code>). See <code>CHANGELOG.md</code> in the repository for full historical links.</p>
+<ul><li>M10 stability and engineering governance: Vispy load task handles, per-path file release waiting and full task drain notifications; unified static version source at <code>fluentkit/_version.py</code> plus resource consistency checks, clean build / dual-environment wheel verification and CI workflows.</li><li>M11 startup performance and resource optimization: defer image-processing dependencies (base imports no longer preload NumPy/PIL/SciPy/colorthief), add QSS and SVG caches, Gallery page reuse strategy and performance benchmarks.</li><li>M12 core architecture and compatibility migration: split asset reader, data grid, command bar, layout and menus, keep original import paths and add public API snapshot verification.</li><li>M13 design system and dual-pane Theme Designer refactor: left-side settings + right-side live preview + fixed bottom bar with three responsive breakpoints, Chinese catalog (29 colors + 99 sizes + 7 motions + 6 common), inline editing, 7 motion previews, draft partial evaluation, slot clearing, merge and three-way conflict detection, Fluent <code>SpinBox</code>/<code>ScrollArea</code>/<code>ComboBox</code>/<code>RoundMenu</code> replacements and real Windows DWM Mica/Acrylic materials with safe degraded restore; the right-side &quot;Preview Sample - Project Management&quot; is explicitly marked as a mock sample page.</li><li>M14 data and workspaces: added async paged data source, safe filter AST, form binding, document tabs, docking layout restore and task/log/notification centers (fixed the <code>density()</code> import error in <code>examples/workspace/m14_workspace_demo.py</code> and completed dark theme adaptation).</li><li>M15 engineering visualization: added chunked point-cloud streaming, surface picking, measurement and scene project, with OBJ/XYZ/LAS extension readers registered explicitly (<a href="./liber-drawing.html">Drawing Extensions</a>).</li><li>M16 AI interaction components 2.0: added multi-session workspace with offline replay, virtualized long message list, tool approvals and attachment cards (<a href="./liber-ai.html">AI Extensions</a>).</li><li>M17 developer ecosystem and delivery: added lazy-loaded property editor pages for <code>NumberBox</code>, <code>FluentDataGrid</code> and <code>EChartsWidget</code> in Liber Gallery, plus project templates, example validation and offline release rehearsal tools.</li><li>Liber Gallery G1-G5 refactor and dark adaptation: desktop navigation upgraded to 13 functional categories and 179 control-level entries (compatible with 53 original demos: 17 official + 5 enhanced + 31 custom), with persistent search, source filter and reset; migrated native widgets to <code>fluentkit</code> with dark theme adaptation; prebuilt installers distributed via GitHub Releases.</li><li>Windows native title bar dark sync: plain <code>QWidget</code>/<code>QDialog</code> native-frame windows automatically switch the DWM dark title bar with the theme; top-level exports <code>applyNativeWindowFrameTheme</code>, <code>syncNativeWindowFrames</code>, <code>installNativeWindowFrameSync</code> (<a href="./common-utils.html">Common &amp; Theme</a>).</li><li>Fixes: <code>fluentkit.hybrid</code> auto-imports <code>resource_qml</code> and fixes the Qt 6.12+ Windows QRhi/OpenGL conflict (<a href="./hybrid-window.html">Hybrid Window</a>); fixed the <code>Drawer</code> close button boolean slot and <code>DrawerWindow</code> themed background (<a href="./drawer-window.html">Drawer Window</a>); fixed <code>FluentIcon.STOP_WATCH</code> light/dark path casing.</li></ul>
+</section>
+      <section id="v1-11-3-post1" class="seo-section">
+<h2>1.11.3.post1 (historical baseline: Liber extensions and M1-M9 enhancements)</h2>
+<p>Maintained on top of upstream <code>v1.11.3</code> (<code>d6f5a01</code>), retaining all shared modules and extending the custom component library with M1-M9 roadmap capabilities; the unified desktop Gallery provides 13 functional categories and control-level navigation, compatible with 53 original demos (17 official + 5 enhanced + 31 custom) and M14-M16 extension entries (the online docs site keeps its original 11 groups and routes).</p>
+<ul><li>Data visualization and engineering 3D: <code>VispyWidget2D</code> / <code>VispyWidget3D</code> / <code>DrawingView</code> / <code>InteractiveDrawingWidget</code> (<a href="./vispy.html">Vispy Drawing</a>), multi-format 3D scenes <code>read_asset</code> / <code>VispySceneView</code> / <code>ScenePropertyPanel</code> / <code>LayerPanel</code> / <code>AxisIndicator</code> / <code>ViewCube</code> / <code>ScaleBar</code> / <code>MeasureTool</code> (<a href="./liber-drawing.html">Drawing Extensions</a>), plus <code>EChartsWidget</code> / <code>EChartsWidgetStrict</code> / <code>ChartManager</code> (<a href="./echarts.html">ECharts Charts</a>, <a href="./liber-charts.html">Chart Extensions</a>).</li><li>Chat and AI assistance: WebEngine streaming chat <code>StreamingChatView</code> (<a href="./chat-streaming.html">Streaming Chat</a>), pure Qt native conversation <code>ChatConversationView</code> / <code>ChatMessageWidget</code> / <code>CodeBlockWidget</code> / <code>ChatBubble</code> (<a href="./chat-native.html">Native Chat</a>), and native streaming <code>AssistantPanel</code> / <code>ToolCallCard</code> / <code>DiffView</code> / <code>ApprovalCard</code> / <code>CitationView</code> (<a href="./liber-ai.html">AI Extensions</a>).</li><li>Windows and navigation: <code>TopNavigationFluentWindow</code> / <code>TopNavigationBar</code> and lite mode (<a href="./top-navigation.html">Top Navigation</a>, <a href="./liber-navigation.html">Navigation Extensions</a>), <code>DrawerWindow</code> / <code>Drawer</code> (<a href="./drawer-window.html">Drawer Window</a>), <code>FluentHybridWindow</code> / <code>HybridSplashScreen</code> (<a href="./hybrid-window.html">Hybrid Window</a>), <code>MenuBar</code> / <code>MenuBarItem</code> (<a href="./menu-bar.html">Menu Bar</a>), <a href="./liber-windows.html">Window Extensions</a>.</li><li>Command system and tool panels: <code>VerticalCommandBar</code> / <code>ResponsiveCommandBar</code> / <code>MovableCommandBar</code> and <code>*CommandBarView</code> (<a href="./command-bar.html">Command Bar</a>), <code>CommandManager</code> / <code>CommandPalette</code> (<a href="./liber-command.html">Command Extensions</a>), <code>VerticalToolPanel</code> and multiple <code>ToolPanelView</code> (<a href="./tool-panel.html">Tool Panel</a>).</li><li>Data, forms and layout: <code>SortableTableWidget</code> / <code>SortableTableView</code> (<a href="./data-views.html">Data Views</a>), <code>FluentDataGrid</code> / <code>PropertyGrid</code> / <code>FluentForm</code> with the file-manager composite page (<a href="./liber-data.html">Data Extensions</a>), <code>FluentSplitter</code> / <code>DragOnlySplitter</code> (<a href="./splitter.html">Splitters</a>), <code>AdaptiveLayout</code> / <code>AdaptiveGridLayout</code> / <code>ListDetailsView</code> / <code>FluentDockWidget</code> (<a href="./liber-layout.html">Layout Extensions</a>).</li><li>Inputs, feedback, colors and icons: <code>LabelLineEdit</code> (<a href="./text-inputs.html">Text Inputs</a>), <code>ClickableSlider</code> / <code>ToolTipSlider</code> (<a href="./sliders.html">Sliders</a>), <code>NumberBox</code> / <code>UnitSpinBox</code> / <code>PathPicker</code> / <code>ChatInput</code> (<a href="./liber-input.html">Input Extensions</a>), <code>CircleColorPicker</code> / <code>ScreenColorPicker</code> / <code>ColorButton</code> / <code>ColorPalette</code> / <code>DropDownColorPalette</code> (<a href="./color-pickers.html">Color Pickers</a>), <code>StateView</code> / <code>EmptyState</code> / <code>Skeleton</code> / <code>StatusBadge</code> / <code>Tag</code> / <code>StatusBar</code> (<a href="./liber-feedback.html">Feedback Extensions</a>), <code>AntDesignIcon</code> (600) and <code>DrawIcon</code> (9) (<a href="./extra-icons.html">Extended Icons</a>, <a href="./liber-icons.html">Icon Extensions</a>).</li><li>Design tokens and stability: added semantic colors/sizes/three densities/reduced motion (<code>designTokens</code>, see <a href="./common-utils.html">Common &amp; Theme</a>), optional lazy loading for <code>numpy</code>/<code>vispy</code>, Vispy <code>depth_mask</code> fixes, <code>BreadcrumbBar</code> pixel font-size fix and the unified desktop Gallery.</li></ul>
+</section>
+      <section id="v1-11-3" class="seo-section">
+<h2>v1.11.3 (upstream baseline)</h2>
+<ul><li>Fixed native shadow rendering issues of <code>ToolTip</code> on macOS (<a href="./flyout-menu.html">Tooltips &amp; Flyouts</a>).</li><li>Fixed disabled styles for dropdown menu buttons and <code>Pivot</code> navigation item positioning (<a href="./navigation-widgets.html">Navigation Widgets</a>).</li></ul>
+</section>
+      <section id="v1-11-2" class="seo-section">
+<h2>v1.11.2 (upstream baseline)</h2>
+<ul><li>New component: adaptive flow layout <code>AdaptiveFlowLayout</code> (<a href="./cards-layout.html">Cards &amp; Layout</a>).</li><li>New feature: support setting the maximum image resolution of <code>AcrylicBrush</code> (<a href="./material-media.html">Acrylic &amp; Multimedia</a>).</li><li>Fix: some dates could not be selected in <code>FastCalendarPicker</code> (<a href="./date-time.html">Date &amp; Time</a>).</li></ul>
+</section>
+      <section id="v1-11-0" class="seo-section">
+<h2>v1.11.0 (upstream baseline)</h2>
+<ul><li>New component: added <code>FluentTitleBarButton</code> (<a href="./windows.html">Fluent Windows</a>).</li><li>New features: added Polish translation (<a href="./common-utils.html">Theme &amp; Config</a>); improved smooth scrolling performance on high-DPI screens (<a href="./tabs-scroll.html">Tabs &amp; Scrolling</a>).</li></ul>
+</section>
+      <section id="v1-10-5" class="seo-section">
+<h2>v1.10.5 (upstream baseline)</h2>
+<ul><li>New component: added the <code>FluentWidget</code> component (<a href="./windows.html">Fluent Windows</a>).</li></ul>
+</section>
+      <section id="v1-10-3" class="seo-section">
+<h2>v1.10.3 (upstream baseline)</h2>
+<ul><li>New feature: remember collapsed state of sidebar navigation menus and improved <code>NavigationBar</code> indicator animation (<a href="./navigation-widgets.html">Navigation Widgets</a>).</li></ul>
+</section>
+      <section id="v1-10-0" class="seo-section">
+<h2>v1.10.0 (upstream baseline)</h2>
+<ul><li>New component: added <code>NavigationUserCard</code> (<a href="./navigation-widgets.html">Navigation Widgets</a>).</li><li>New features: sidebar navigation group headers, continuous date-time scrolling (<a href="./date-time.html">Date &amp; Time</a>), overloaded <code>FluentWindow</code> method for adding sub-interfaces (<a href="./windows.html">Fluent Windows</a>), improved indicator sliding animation and fixed tooltip stealing focus.</li></ul>
+</section>
+      <section id="v1-9-2" class="seo-section">
+<h2>v1.9.2 (upstream baseline)</h2>
+<ul><li>New feature: added quick group insertion to <code>ExpandGroupSettingCard</code> (<a href="./settings.html">Setting Cards</a>).</li><li>Fix: fixed multi-column tree background painting and <code>FluentWindow</code> background when using WebEngine (<a href="./windows.html">Fluent Windows</a>).</li></ul>
+</section>
+      <section id="v1-9-1" class="seo-section">
+<h2>v1.9.1 (upstream baseline)</h2>
+<ul><li>Fixes: rounded menu styling, tooltip window staying on top (<a href="./flyout-menu.html">Tooltips &amp; Menus</a>), style sheet manager iteration, color dialog cursor position (<a href="./dialogs.html">Dialogs &amp; MessageBoxes</a>) and folder setting card font color (<a href="./settings.html">Setting Cards</a>).</li></ul>
+</section>
+      <section id="v1-9-0" class="seo-section">
+<h2>v1.9.0 (upstream baseline)</h2>
+<ul><li>New feature: added custom widget library font support (<a href="./common-utils.html">Theme &amp; Config</a>).</li><li>Fixes: empty icon layout on buttons, truncated menu shortcut text, macOS theme listener and <code>InfoBar</code> packaging RuntimeError (<a href="./feedback.html">Info Bars &amp; Badges</a>).</li></ul>
+</section>
+      <section id="v1-8-7" class="seo-section">
+<h2>v1.8.7 (upstream baseline)</h2>
+<ul><li>Fix: multi-column tree background overlap (<a href="./data-views.html">Lists, Trees &amp; Tables</a>).</li></ul>
+</section>
+      <section id="v1-8-6" class="seo-section">
+<h2>v1.8.6 (upstream baseline)</h2>
+<ul><li>New components: model-backed <code>ModelComboBox</code> and editable <code>EditableModelComboBox</code> (<a href="./combos.html">Combo Boxes</a>).</li><li>Fixes: accordion collapse and table setting text color error (<a href="./data-views.html">Lists, Trees &amp; Tables</a>).</li></ul>
+</section>
+      <section id="v1-8-4" class="seo-section">
+<h2>v1.8.4 (upstream baseline)</h2>
+<ul><li>New feature: dynamically show sidebar scrollbars (<a href="./navigation-widgets.html">Navigation Widgets</a>).</li><li>Fixes: avatar size after updating the image (<a href="./labels-icons.html">Labels &amp; Icons</a>) and layout when dynamically adding sidebar submenus.</li></ul>
+</section>
+      <section id="v1-8-3" class="seo-section">
+<h2>v1.8.3 (upstream baseline)</h2>
+<ul><li>Fixes: media player time formatting (<a href="./material-media.html">Acrylic &amp; Multimedia</a>) and submenus overlapping the parent menu at screen edges (<a href="./flyout-menu.html">Tooltips &amp; Menus</a>).</li></ul>
+</section>
+      <section id="v1-8-2" class="seo-section">
+<h2>v1.8.2 (upstream baseline)</h2>
+<ul><li>New features: disable <code>FluentWindow</code> popup animation (<a href="./windows.html">Fluent Windows</a>), customize scrollbar color and display mode (<a href="./tabs-scroll.html">Tabs &amp; Scrolling</a>).</li><li>Fixes: <code>Flyout</code> Chinese input method issue on macOS and <code>TreeWidget</code> / <code>TreeView</code> hover and collapse issues (<a href="./data-views.html">Lists, Trees &amp; Tables</a>).</li></ul>
+</section>
+      <section id="v1-8-1" class="seo-section">
+<h2>v1.8.1 (upstream baseline)</h2>
+<ul><li>Fix: blurry icon fonts (<a href="./labels-icons.html">Labels &amp; Icons</a>).</li></ul>
+</section>
+      <section id="v1-8-0" class="seo-section">
+<h2>v1.8.0 (upstream baseline)</h2>
+<ul><li>New features: icon fonts (<a href="./labels-icons.html">Labels &amp; Icons</a>), custom colors for view/navigation/line edit/checkbox/radio/slider/switch/spin box/date picker (<a href="./common-utils.html">Theme &amp; Config</a>), <code>ScrollArea</code> smooth scrolling mode (<a href="./tabs-scroll.html">Tabs &amp; Scrolling</a>) and drag-mask dialogs (<a href="./dialogs.html">Dialogs &amp; MessageBoxes</a>).</li><li>Fixes: clicking the arrow on <code>TreeWidget</code> did not collapse it, and <code>FastCalendarPicker</code> did not respond after closing.</li></ul>
+</section>
+      <section id="v1-7-7" class="seo-section">
+<h2>v1.7.7 (upstream baseline)</h2>
+<ul><li>New feature: added Spanish translation (<a href="./common-utils.html">Theme &amp; Config</a>).</li><li>Fix: line edit completion issues (<a href="./text-inputs.html">Text &amp; Label Inputs</a>).</li></ul>
+</section>
+      <section id="v1-7-6" class="seo-section">
+<h2>v1.7.6 (upstream baseline)</h2>
+<ul><li>New features: support removing <code>FluentWindow</code> sub-interfaces (<a href="./windows.html">Fluent Windows</a>) and resetting calendar/time pickers (<a href="./date-time.html">Date &amp; Time</a>).</li></ul>
+</section>
+      <section id="v1-7-5" class="seo-section">
+<h2>v1.7.5 (upstream baseline)</h2>
+<ul><li>New features: added <code>InfoBar</code> desktop notifications (<a href="./feedback.html">Info Bars &amp; Badges</a>) and updated tooltip styling (<a href="./flyout-menu.html">Tooltips &amp; Menus</a>).</li><li>Fixes: menu tooltips, duplicate media play button triggers and disabled icon color on <code>HyperlinkButton</code>.</li></ul>
+</section>
+      <section id="v1-7-4" class="seo-section">
+<h2>v1.7.4 (upstream baseline)</h2>
+<ul><li>New component: added <code>SimpleExpandGroupSettingCard</code> (<a href="./settings.html">Setting Cards</a>).</li><li>New feature: support disabling combo box options (<a href="./combos.html">Combo Boxes</a>); fixed navigation bar scrolling and auto expansion, and <code>FastCalendarPicker</code> first-day selection.</li></ul>
+</section>
+      <section id="v1-7-3" class="seo-section">
+<h2>v1.7.3 (upstream baseline)</h2>
+<ul><li>Fix: table item tooltips not hiding promptly (<a href="./data-views.html">Lists, Trees &amp; Tables</a>).</li></ul>
+</section>
+      <section id="v1-7-2" class="seo-section">
+<h2>v1.7.2 (upstream baseline)</h2>
+<ul><li>New features: repainted radio buttons (<a href="./selection.html">Check Boxes &amp; Toggles</a>), table item tooltips (<a href="./data-views.html">Lists, Trees &amp; Tables</a>) and line edit Error state (<a href="./text-inputs.html">Text &amp; Label Inputs</a>).</li><li>Fixes: <code>InfoBar</code> exiting the main process and macOS dark dialog focus frame.</li></ul>
+</section>
+      <section id="v1-7-1" class="seo-section">
+<h2>v1.7.1 (upstream baseline)</h2>
+<ul><li>New feature: avatar component supports display names (<a href="./labels-icons.html">Labels &amp; Icons</a>).</li><li>Fixes: <code>FlipView</code> rounded corner clipping (<a href="./tabs-scroll.html">Tabs &amp; Scrolling</a>), <code>Pivot</code> layout, list/table non-selectable mode and setting card styling and height calculation.</li></ul>
+</section>
+      <section id="v1-7-0" class="seo-section">
+<h2>v1.7.0 (upstream baseline)</h2>
+<ul><li>New components: quick calendar picker <code>FastCalendarPicker</code> (<a href="./date-time.html">Date &amp; Time</a>) and rich text browser <code>TextBrowser</code> (<a href="./text-inputs.html">Text &amp; Label Inputs</a>).</li><li>New features: system theme listener (<a href="./common-utils.html">Theme &amp; Config</a>), combo box <code>activated</code> signal (<a href="./combos.html">Combo Boxes</a>), custom line edit actions, click-outside mask close and form validation for dialogs (<a href="./dialogs.html">Dialogs &amp; MessageBoxes</a>), any-resolution <code>ImageLabel</code> and item text setters for <code>Pivot</code>/<code>BreadcrumbBar</code>.</li></ul>
+</section>
+      <section id="v1-6-0" class="seo-section">
+<h2>v1.6.0 (upstream baseline)</h2>
+<ul><li>New component: group card widget <code>GroupHeaderCardWidget</code> (<a href="./cards-layout.html">Cards &amp; Layout</a>).</li><li>New features: Russian translation (<a href="./common-utils.html">Theme &amp; Config</a>), transparent scroll area background, <code>FlowLayout</code> insertion, lazy loading for <code>FlipView</code> (<a href="./tabs-scroll.html">Tabs &amp; Scrolling</a>), default light background for <code>FluentWindow</code> and light/dark colors for <code>FluentIconBase</code>.</li><li>Fixes: scroll event interception, <code>Pivot</code>/<code>SegmentedWidget</code> position offset, <code>VideoWidget</code> stop playback, dialog <code>QPainter::begin</code> and duplicate signals in <code>MessageBoxBase</code>.</li></ul>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./source-install.html">Previous: Install from Source</a></div>
+        <div><a href="./differences.html">Next: Differences &amp; Coverage</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

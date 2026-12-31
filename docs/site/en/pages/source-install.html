@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install from Source | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="When debugging widget source, validating the latest commit or building an offline wheel for another desktop project.">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Install from Source, Getting Started">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Install from Source | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="When debugging widget source, validating the latest commit or building an offline wheel for another desktop project.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <meta property="og:image:alt" content="Install from Source — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install from Source | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="When debugging widget source, validating the latest commit or building an offline wheel for another desktop project.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install from Source | PySide6-Fluent-Kit Docs","description":"When debugging widget source, validating the latest commit or building an offline wheel for another desktop project.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Install from Source, Getting Started","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Install from Source","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/source-install.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/source-install">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/source-install.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html" aria-current="page" class="is-active">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Getting Started</p>
+      <h1>Install from Source</h1>
+      <p>When debugging widget source, validating the latest commit or building an offline wheel for another desktop project, always use the <code>.venv</code> at the project root.</p>
+      <section id="clone-venv" class="seo-section">
+<h2>Clone the Repository and Create .venv</h2>
+<p>The maintained branch is <code>PySide6</code>; Python 3.11+ is recommended. This project no longer uses conda; use <code>.venv</code> consistently.</p>
+<p class="seo-muted">Prepare the development virtual environment</p>
+<pre class="seo-code"><code>git clone -b PySide6 --single-branch https://github.com/liberalchang/PySide6-Frameless-Kit.git
+git clone -b PySide6 --single-branch https://github.com/liberalchang/PySide6-Fluent-Kit.git
+cd PySide6-Fluent-Kit
+
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip setuptools wheel
+pip install -e ../PySide6-Frameless-Kit
+pip install -r requirements.txt</code></pre>
+</section>
+      <section id="editable" class="seo-section">
+<h2>Editable Install</h2>
+<h3>Lite editable</h3>
+<p>Base widgets on the source branch do not require <code>numpy</code> (M1 isolated lazy loading); 3D scene data components need <code>numpy</code>, real 3D rendering needs <code>vispy</code>, and compressed PCD needs <code>open3d</code>.</p>
+<pre class="seo-code"><code>pip install -e .</code></pre>
+<h3>Full editable [full]</h3>
+<p>Also installs <code>vispy</code>, <code>numpy</code>, <code>scipy</code>, <code>pillow</code>, <code>colorthief</code> and <code>PyOpenGL</code>.</p>
+<pre class="seo-code"><code>pip install -e &quot;.[full]&quot;</code></pre>
+<p class="seo-muted">Verify install source and version</p>
+<pre class="seo-code"><code>python -c &quot;import fluentkit as q; print(q.__version__, q.__file__)&quot;</code></pre>
+<p>After installation, run one import check from a directory outside the repository to confirm the active package path and version:</p>
+</section>
+      <section id="wheel" class="seo-section">
+<h2>Build a Local Wheel</h2>
+<p>Windows PowerShell does not expand the literal wildcard <code>*</code> for <code>pip</code>. The script below first verifies that exactly one wheel file exists, then uninstalls the old package and installs the new one so a failed install cannot leave the package uninstalled:</p>
+<blockquote class="seo-callout">Windows long-path note: <code>fluentkit/components/chat_web/web/vendor/katex/fonts/</code> contains long file names. Running <code>python -m build</code> directly can hit WinError 206 while extracting the sdist to a temporary directory; always pass <code>--sdist --wheel</code> explicitly.</blockquote>
+<p class="seo-muted">PEP 517 build and safe install (PowerShell)</p>
+<pre class="seo-code"><code>pip install -U build wheel twine
+python -m build --sdist --wheel
+
+$wheels = @(Get-ChildItem dist\pyside6_fluent_kit-*-py3-none-any.whl)
+if ($wheels.Count -ne 1) { throw &quot;Expected exactly one wheel, found $($wheels.Count)&quot; }
+$whl = $wheels[0].FullName
+
+pip uninstall -y PySide6-Fluent-Kit
+# Base widgets on the source branch do not require numpy; 3D data components need numpy, real 3D rendering needs vispy, compressed PCD needs open3d:
+pip install $whl
+# For full dependencies:
+# pip install &quot;${whl}[full]&quot;</code></pre>
+</section>
+      <section id="examples" class="seo-section">
+<h2>Run Examples and Verification Scripts</h2>
+<p class="seo-muted">Run the unified desktop Gallery and custom examples</p>
+<pre class="seo-code"><code>.venv\Scripts\activate
+# Unified desktop Gallery (merges all official / enhanced / custom demos; run from repository root)
+python examples\liber_gallery\main.py
+# or
+python -m examples.liber_gallery
+
+# Legacy entry forwards to the unified Gallery by default
+python examples\gallery\demo.py
+# Legacy upstream Gallery (kept for compatibility only)
+python examples\gallery\demo.py --legacy
+
+# Custom test examples (see tests/TESTS_SUMMARY.md)
+python tests\test_sortable_table.py
+python tests\test_color_pickers.py
+python tests\test_command_bar_advanced.py</code></pre>
+<p>The unified desktop Gallery shows an &quot;All categories&quot; entry and a grid of 13 functional categories at the top left (inputs, layout, cards and settings, data and forms, navigation, menus and commands, windows, feedback and dialogs, icons, appearance and media, charts, drawing and 3D, AI chat), a list of widgets in the active category at the bottom left (294 control-level entries, compatible with 53 original demos), a persistent search bar with source filtering (All sources / Official / Enhanced / Custom) and reset, and live demo, sample code, API and notes, plus a property editor page on the right. It supports <code>Ctrl+K</code> to focus search, <code>Esc</code> to clear, <code>Tab</code> sequential focus and arrow keys / <code>Enter</code> to switch. Compatibility APIs keep <code>selectEntry()</code> / <code>entrySelected</code> (fired only when the parent demo changes) and <code>currentPreview()</code> for original page adaptation, and add <code>selectItem()</code> / <code>itemSelected</code> / <code>visibleItemIds()</code> / <code>activeItemId()</code>.</p>
+<p>M14-M16 and M22/M28 extension entries keep their own subpackages and offline examples: <code>python -m examples.workspace.m14_workspace_demo</code>, <code>python examples/data_workspace/m14_data_workspace_demo.py</code>, <code>python -B examples/app_workflows/filter_batch_edit_app.py</code>, <code>python -B examples/app_workflows/drop_import_pipeline_app.py</code>, <code>python -B examples/app_workflows/remote_selector_app.py</code>, <code>python -B examples/app_workflows/async_form_wizard_app.py</code>, <code>python examples/vispy/m15_stream_demo.py</code>, <code>python examples/vispy/m15_project_demo.py</code>, <code>python examples/vispy/m15_surface_pick_demo.py</code> and <code>python examples/widgets/m16_conversations_demo.py</code>.</p>
+<p>Prebuilt Gallery Windows x64 installers are distributed through the GitHub Releases page (<a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a> ); if no prebuilt asset is available for the target version, run <code>python -B examples/liber_gallery/main.py</code> directly. For local packaging, build with <code>packaging/build_gallery_installer.py</code> (Nuitka standalone + Inno Setup 6) and verify the 53 original demos, 12 original <code>GalleryInterface</code> pages and all control-level targets with <code>packaging/gallery_entry.py --smoke-report</code> (optional <code>--smoke-items</code>, <code>--smoke-items-only</code>). In the desktop Gallery the drawing workbench provides two entries: <code>vispy-2d-3d-drawing/drawing-view-workbench</code> (sample scene) and <code>vispy-2d-3d-drawing/drawing-view-workbench-blank</code> (blank canvas drawing from scratch); the two app workflow examples expose on-demand launch entries under <code>file-manager-page/paged-data-workspace</code>.</p>
+</section>
+      <section id="publish" class="seo-section">
+<h2>Release Validation and PyPI Upload</h2>
+<p>Before a release, update the semantic version in <code>fluentkit/_version.py</code> (current version <code>2.1.1</code>); <code>setup.py</code> and the package entry share this single version source. Push the matching Git tag <code>v&lt;version&gt;</code> first and pass <code>twine check --strict</code>:</p>
+<p class="seo-muted">Check and upload</p>
+<pre class="seo-code"><code>.\.venv\Scripts\twine.exe check --strict dist\*
+
+$env:TWINE_USERNAME = &quot;__token__&quot;
+$env:TWINE_PASSWORD = &quot;&lt;your-PyPI-token&gt;&quot;
+.\.venv\Scripts\twine.exe upload dist\*</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./quick-start.html">Previous: Quick Start</a></div>
+        <div><a href="./changelog.html">Next: Changelog</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

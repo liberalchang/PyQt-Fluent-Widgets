@@ -878,6 +878,14 @@
     return { ok: true, pageId: pageId, anchorId: anchorId, raw: raw };
   }
 
+  function updateLangSwitch(pageId) {
+    var hasRoute = typeof window.location.hash === 'string' && window.location.hash.indexOf('#/') === 0;
+    var href = (hasRoute && pageId) ? 'en/#/' + encodeURIComponent(pageId) : 'en/';
+    document.querySelectorAll('[data-lang-switch="en"]').forEach(function (a) {
+      a.setAttribute('href', href);
+    });
+  }
+
   function applyRoute(hashStr) {
     var route = parseRoute(hashStr);
     closeDrawer();
@@ -887,6 +895,7 @@
       currentPageId = '';
       renderSidebar();
       renderNotFound(route.raw, route.reason);
+      updateLangSwitch('');
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -896,6 +905,7 @@
       currentPageId = '';
       renderSidebar();
       renderNotFound(route.raw, '未找到对应文档页面。');
+      updateLangSwitch('');
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -907,6 +917,7 @@
 
     var pageChanged = page.id !== currentPageId || !docArticle.querySelector('h1');
     currentPageId = page.id;
+    updateLangSwitch(page.id);
     document.title = page.title + ' | ' + META.title;
 
     // Reset lock immediately on route switch so stale loads from prior pages can never fire

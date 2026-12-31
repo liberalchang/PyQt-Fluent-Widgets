@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qt Designer Promoted Widgets | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="For developers laying out UIs visually with Qt Designer (.ui files): how to promote native Qt widgets to fluentkit widgets and compile them with.">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Qt Designer Promoted Widgets, Getting Started">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/designer.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Qt Designer Promoted Widgets | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="For developers laying out UIs visually with Qt Designer (.ui files): how to promote native Qt widgets to fluentkit widgets and compile them with.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <meta property="og:image:alt" content="Qt Designer Promoted Widgets — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qt Designer Promoted Widgets | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="For developers laying out UIs visually with Qt Designer (.ui files): how to promote native Qt widgets to fluentkit widgets and compile them with.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Qt Designer Promoted Widgets | PySide6-Fluent-Kit Docs","description":"For developers laying out UIs visually with Qt Designer (.ui files): how to promote native Qt widgets to fluentkit widgets and compile them with.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Qt Designer Promoted Widgets, Getting Started","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Qt Designer Promoted Widgets","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/designer">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/designer.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html" aria-current="page" class="is-active">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Getting Started</p>
+      <h1>Qt Designer Promoted Widgets</h1>
+      <p>For developers laying out UIs visually with Qt Designer (<code>.ui</code> files): how to promote native Qt widgets to <code>fluentkit</code> widgets and compile them with <code>pyside6-uic</code>.</p>
+      <section id="designer-promote" class="seo-section">
+<h2>Basic Widget Promotion Steps</h2>
+<ul><li>1. Drag a semantically matching native base widget into Qt Designer (see the table below).</li><li>2. Right-click the widget and choose &quot;Promote to...&quot;.</li><li>3. Enter the target Fluent class name (such as <code>PushButton</code>, <code>LineEdit</code>, <code>CardWidget</code>) as the &quot;Promoted class name&quot;, and enter <code>fluentkit</code> as the &quot;Header file&quot; (for subpackage widgets enter the actual submodule path, such as <code>fluentkit.components.material</code>).</li><li>4. Check &quot;Global include&quot;, then click &quot;Add&quot; and &quot;Promote&quot;.</li><li>5. Generate Python code with <code>pyside6-uic main_window.ui -o ui_main_window.py</code> and import it directly.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Qt Designer Base Class</th><th>Promote to Fluent Widget</th><th>Header</th></tr></thead><tbody><tr><td><code>QPushButton</code></td><td><code>PushButton</code>, <code>PrimaryPushButton</code>, <code>TransparentPushButton</code>, <code>HyperlinkButton</code>, <code>ToggleButton</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QToolButton</code></td><td><code>ToolButton</code>, <code>PrimaryToolButton</code>, <code>TransparentToolButton</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QLineEdit</code></td><td><code>LineEdit</code>, <code>SearchLineEdit</code>, <code>PasswordLineEdit</code>, <code>LabelLineEdit</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QComboBox</code></td><td><code>ComboBox</code>, <code>EditableComboBox</code>, <code>ModelComboBox</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QCheckBox</code> / <code>QRadioButton</code></td><td><code>CheckBox</code> / <code>RadioButton</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QSlider</code> / <code>QSpinBox</code></td><td><code>Slider</code>, <code>ToolTipSlider</code> / <code>SpinBox</code>, <code>CompactSpinBox</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QLabel</code></td><td><code>BodyLabel</code>, <code>TitleLabel</code>, <code>SubtitleLabel</code>, <code>CaptionLabel</code>, <code>StrongBodyLabel</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QFrame</code> / <code>QWidget</code></td><td><code>CardWidget</code>, <code>ElevatedCardWidget</code>, <code>SimpleCardWidget</code>, <code>HeaderCardWidget</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QScrollArea</code></td><td><code>ScrollArea</code>, <code>SmoothScrollArea</code>, <code>SingleDirectionScrollArea</code></td><td><code>fluentkit</code></td></tr><tr><td><code>QListWidget</code> / <code>QTableWidget</code> / <code>QTreeWidget</code></td><td><code>ListWidget</code> / <code>TableWidget</code>, <code>SortableTableWidget</code> / <code>TreeWidget</code></td><td><code>fluentkit</code></td></tr></tbody></table></div>
+</section>
+      <section id="designer-example" class="seo-section">
+<h2>Loading the Compiled UI</h2>
+<p>When a <code>.ui</code> file contains Fluent widget promotion records, the generated <code>Ui_*.py</code> automatically emits <code>from fluentkit import ...</code> at the bottom. When using a <code>.ui</code> inside a <code>FluentWindow</code> subpage, set the subpage root widget to a plain <code>QWidget</code> and give it a unique <code>objectName</code>.</p>
+<p class="seo-muted">Compile and mount a UI file example</p>
+<pre class="seo-code"><code>pyside6-uic pages/home.ui -o pages/ui_home.py</code></pre>
+<p class="seo-muted">Mount a subpage in FluentWindow</p>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QWidget
+from fluentkit import FluentWindow, FluentIcon
+# from pages.ui_home import Ui_HomePage
+
+class HomePage(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName(&quot;homePage&quot;)
+        # self.ui = Ui_HomePage()
+        # self.ui.setupUi(self)
+
+class MainWindow(FluentWindow):
+    def __init__(self):
+        super().__init__()
+        self.addSubInterface(HomePage(self), FluentIcon.HOME, &quot;Home&quot;)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./config.html">Previous: QConfig Configuration</a></div>
+        <div><a href="./i18n.html">Next: Internationalization &amp; Translation</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
