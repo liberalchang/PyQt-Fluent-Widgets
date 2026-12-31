@@ -5,9 +5,9 @@ window.DOCS_GUIDES = [
     category: '快速入门',
     topGroup: 'guide',
     isHome: true,
-    lead: '`PySide6-Fluent-Kit`（Python 导入包名 `fluentkit`）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 `2.0.2`（2026-12-30）。覆盖全套基础与扩展控件、Fluent 窗口材质与主题设计器、数据工作区（分页表格、远程选择器、异步向导）、Vispy 2D/3D 与 `DrawingView` 工作台、ECharts 图表、多会话 AI 对话工作台与 QML Hybrid 混合窗口；统一桌面 Gallery 提供 13 个功能类别与 294 个控件级入口。',
+    lead: '`PySide6-Fluent-Kit`（Python 导入包名 `fluentkit`）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 `2.1.0`（2026-12-31）。覆盖全套基础与扩展控件、Fluent 窗口材质与主题设计器、数据工作区（分页表格、远程选择器、异步向导）、Vispy 2D/3D 与 `DrawingView` 工作台、ECharts 图表、多会话 AI 对话工作台与 QML Hybrid 混合窗口；统一桌面 Gallery 提供 13 个功能类别与 294 个控件级入口。',
     stats: [
-      { num: '2.0.2', label: '当前语义化版本' },
+      { num: '2.1.0', label: '当前语义化版本' },
       { num: '13 / 294', label: 'Gallery 类别 / 控件入口' },
       { num: '131 / 131', label: 'PRO 对标覆盖' },
       { num: '731', label: '顶层公开导出' }
@@ -19,7 +19,7 @@ window.DOCS_GUIDES = [
     overviewItems: [
       {
         title: '快速使用',
-        desc: '安装 `PySide6-Fluent-Kit==2.0.2`，运行最小 `FluentWindow` 示例并核对子包导入路径。',
+        desc: '安装 `PySide6-Fluent-Kit==2.1.0`，运行最小 `FluentWindow` 示例并核对子包导入路径。',
         href: '#/quick-start',
         linkText: '进入快速使用'
       },
@@ -37,7 +37,7 @@ window.DOCS_GUIDES = [
       },
       {
         title: '更新说明',
-        desc: '按版本倒序查阅 `2.0.2`、`2.0.1`（干净重打包修订版）、`2.0.0`、`1.11.3.post6` 及历史版本变更。',
+        desc: '按版本倒序查阅 `2.1.0`、`2.0.2`、`2.0.1`（干净重打包修订版）、`2.0.0`、`1.11.3.post6` 及历史版本变更。',
         href: '#/changelog',
         linkText: '查看更新说明'
       },
@@ -67,6 +67,7 @@ window.DOCS_GUIDES = [
         bullets: [
           '统一 Fluent Design 视觉与主题体系：内置 `Theme.LIGHT`、`Theme.DARK` 与 `Theme.AUTO`，一行 `setTheme()` 与 `setThemeColor()` 切换。',
           'Fluent 窗口材质与控件表面：统一 `WindowMaterialController` 支持 `solid` / `mica` / `mica_alt` / `acrylic` / `high_contrast`，材质表面解析（`material_surface`）按角色与交互状态统一控件背景、边框与浮层采样，并新增 `windowMaterial` 配置（兼容旧 `windowEffect` 迁移）。',
+          '窗口修复与自适应导航（2.1.0）：恢复 Qt 6.10+ 的 Mica / Mica Alt / Acrylic 原生透明合成并消除标题栏按钮重影，侧栏与窄窗 MENU 统一位于完整标题栏下方；`FluentWindow` 等窗口可选开启 `autoExpandWidth`、`autoResizeNavigation` 与 `autoDetectContentMinimumWidth`，按条目文本计算展开宽度并结合内容区最小宽度自动展开/折叠（迟滞防抖）。',
           '工程可视化扩展：`VispyWidget2D`、`VispyWidget3D`、`InteractiveDrawingWidget`、原生 Fluent 二维绘图工作台 `DrawingViewWorkbench`（含功能区域 `Z`、空白画布从零绘制、路径自动建站/约束校验与正/反/双向方向、实时相机同步与 SVG 导出）以及 `EChartsWidget`（含 `ChartManager` 及 10+ 类预设图表）。',
           '双栈聊天组件：WebEngine 驱动的 `StreamingChatView`（Markdown / 高亮 / KaTeX 流式渲染）与纯 Qt 原生 `ChatConversationView`。',
           '窗口与布局增强：`TopNavigationFluentWindow`、`DrawerWindow`、`FluentHybridWindow`、`FluentSplitter`、`DragOnlySplitter`、`MenuBar`。',
@@ -84,7 +85,7 @@ window.DOCS_GUIDES = [
             ['维护仓库（PySide6）', 'https://github.com/liberalchang/PySide6-Fluent-Kit'],
             ['GitHub Releases 列表', 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases'],
             ['在线文档站（GitHub Pages）', 'https://liberalchang.github.io/PySide6-Fluent-Kit/'],
-            ['PyPI 项目页（`2.0.2`）', 'https://pypi.org/project/PySide6-Fluent-Kit/'],
+            ['PyPI 项目页（`2.1.0`）', 'https://pypi.org/project/PySide6-Fluent-Kit/'],
             ['配套窗口包 PyPI（`1.0.2`）', 'https://pypi.org/project/PySide6-Frameless-Kit/'],
             ['官方上游仓库', 'https://github.com/zhiyiYo/PyQt-Fluent-Widgets/tree/PySide6'],
             ['Gitee 旧存档', '已停止维护，仅作历史存档']
@@ -96,7 +97,7 @@ window.DOCS_GUIDES = [
         heading: '许可证与问题反馈',
         paragraphs: [
           '非商业用途遵循 GPLv3 许可证；维护者：liber。Originally derived from zhiyiYo/PyQt-Fluent-Widgets (GPLv3)。',
-          '反馈问题时，请附上操作系统、包版本（如 `2.0.2`）、最小复现代码与步骤，联系 `changxianglong@outlook.com` 或提交 GitHub Issue。'
+          '反馈问题时，请附上操作系统、包版本（如 `2.1.0`）、最小复现代码与步骤，联系 `changxianglong@outlook.com` 或提交 GitHub Issue。'
         ]
       }
     ]
@@ -113,7 +114,7 @@ window.DOCS_GUIDES = [
         id: 'pypi-install',
         heading: '通过 PyPI 安装',
         paragraphs: [
-          '当前推荐安装版本为 `2.0.2`（配套 `PySide6-Frameless-Kit==1.0.2`，导入名分别为 `fluentkit` 与 `framelesskit`）。请直接从 PyPI 安装该版本；请勿安装存在旧缓存污染的首版 `2.0.0` / `1.0.0`。如需离线安装，请按 [源码安装](#/source-install) 本地构建 wheel。',
+          '当前推荐安装版本为 `2.1.0`（配套 `PySide6-Frameless-Kit==1.0.2`，导入名分别为 `fluentkit` 与 `framelesskit`）。请直接从 PyPI 安装该版本；请勿安装存在旧缓存污染的首版 `2.0.0` / `1.0.0`。如需离线安装，请按 [源码安装](#/source-install) 本地构建 wheel。',
           '基础控件无须 `numpy` 即可直接导入（M1 已完成 `numpy` / `vispy` 懒加载隔离，M11 延迟加载图像处理依赖，M19 进一步启用 PEP 562 顶层按需导出，基础导入约 79–95 ms）。三维场景数据组件与部分数据能力按需依赖 `numpy`，真实 3D 渲染与 `AcrylicLabel` 需要安装 `[full]`，压缩 PCD 读取另需可选 `open3d`。'
         ],
         switcher: {
@@ -125,20 +126,20 @@ window.DOCS_GUIDES = [
               label: '精简版（基础控件）',
               lang: 'shell',
               note: '基础依赖：`PySide6>=6.5.0`、`PySide6-Frameless-Kit==1.0.2`、`darkdetect`（基础控件无须 `numpy`；三维数据组件按需补充 `numpy`）。',
-              code: 'pip install PySide6-Fluent-Kit==2.0.2'
+              code: 'pip install PySide6-Fluent-Kit==2.1.0'
             },
             {
               key: 'full',
               label: '完整版 [full]',
               lang: 'shell',
               note: '额外依赖：`scipy`、`pillow`、`colorthief`、`PySide6-Addons`、`vispy>=0.9.0`、`numpy>=1.20.0`、`PyOpenGL>=3.1.0`（压缩 PCD 另需可选 `open3d`）。',
-              code: 'pip install "PySide6-Fluent-Kit[full]==2.0.2"'
+              code: 'pip install "PySide6-Fluent-Kit[full]==2.1.0"'
             }
           ]
         },
         callout: {
           type: 'warn',
-          text: '若环境中此前误装了首版 `2.0.0` / `1.0.0`（其中曾误含 `qfluentwidgets` / `qframelesswindow_liber` 文件），请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit`，再安装 `PySide6-Fluent-Kit==2.0.2` 与 `PySide6-Frameless-Kit==1.0.2`。若同一环境同时装有上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。版本变更见 [更新说明](#/changelog)。'
+          text: '若环境中此前误装了首版 `2.0.0` / `1.0.0`（其中曾误含 `qfluentwidgets` / `qframelesswindow_liber` 文件），请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit`，再安装 `PySide6-Fluent-Kit==2.1.0` 与 `PySide6-Frameless-Kit==1.0.2`。若同一环境同时装有上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。版本变更见 [更新说明](#/changelog)。'
         }
       },
       {
@@ -382,7 +383,7 @@ python tests\\test_command_bar_advanced.py`
         id: 'publish',
         heading: '发版校验与上传 PyPI',
         paragraphs: [
-          '发版前统一更新 `fluentkit/_version.py` 中的语义化版本号（当前版本 `2.0.2`），`setup.py` 与包入口共用该单一版本源，先推送对应 Git 标签 `v<version>`，并通过 `twine check --strict`：'
+          '发版前统一更新 `fluentkit/_version.py` 中的语义化版本号（当前版本 `2.1.0`），`setup.py` 与包入口共用该单一版本源，先推送对应 Git 标签 `v<version>`，并通过 `twine check --strict`：'
         ],
         codeBlocks: [
           {
@@ -404,8 +405,20 @@ $env:TWINE_PASSWORD = "<你的-PyPI-Token>"
     title: '更新说明',
     category: '快速入门',
     topGroup: 'guide',
-    lead: '按版本倒序记录 `PySide6-Fluent-Kit`（当前版本 `2.0.2`，`2026-12-30`）及历史版本的主要变更。',
+    lead: '按版本倒序记录 `PySide6-Fluent-Kit`（当前版本 `2.1.0`，`2026-12-31`）及历史版本的主要变更。',
     sections: [
+      {
+        id: 'v2-1-0',
+        heading: '2.1.0（2026-12-31，窗口材质合成、标题栏与自适应导航增强）',
+        paragraphs: [
+          'PyPI：`https://pypi.org/project/PySide6-Fluent-Kit/2.1.0/`；配套窗口依赖：`PySide6-Frameless-Kit==1.0.2`（导入名 `framelesskit`）；GitHub Releases：https://github.com/liberalchang/PySide6-Fluent-Kit/releases 。'
+        ],
+        bullets: [
+          '窗口材质与标题栏修复：Qt 6.10+ 恢复 `Qt.NoTitleBarBackgroundHint` 并在原生 HWND 清除 `WS_SYSMENU`，同时消除最小化/最大化/关闭按钮重影与 Mica / Mica Alt / Acrylic 原生透明合成回归；修复 Filled 侧栏与窄窗 MENU 浮层背景、`DrawerWindow` 材质接线与 Hybrid 材质刷新路径；侧栏与窄窗 MENU 统一位于完整标题栏下方。',
+          '导航自适应（可选开启）：`FluentWindow` / `SplitFluentWindow` / `FilledFluentWindow` / `FilledSplitFluentWindow` 新增 `autoResizeNavigation` / `autoExpandWidth` / `autoDetectContentMinimumWidth`；`NavigationPanel` / `NavigationInterface` 支持自动展开宽度、内容最小宽度感知与迟滞区间自动展开/折叠，`NavigationWidget` 支持逐实例 `setExpandWidth()`。',
+          'Liber Gallery 与文档：新增自适应侧栏与内容最小宽度约束演示，更新 Gallery 图标并设置 Windows 任务栏图标；新增窗口标题栏/导航回归与云母/亚克力窄窗材质测试；补充问题排查记录与桌面像素验收脚本。'
+        ]
+      },
       {
         id: 'v2-0-2',
         heading: '2.0.2（2026-12-30，打包隔离、配置迁移保护与国际化修复）',
@@ -1354,7 +1367,7 @@ pyside6-lrelease i18n/myapp.zh_CN.ts -qm i18n/myapp.zh_CN.qm`
         id: 'faq-install',
         heading: '1. 误装首版 2.0.0 / 1.0.0 或与上游包共存异常',
         paragraphs: [
-          '自干净修订版 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1` 起，导入名分别为 `fluentkit` 与 `framelesskit`，无旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）安全共存。若此前误装了首版 `2.0.0` / `1.0.0`，请执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 后重装 `2.0.2` + `1.0.2`；若同环境安装了上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对恢复上游文件。'
+          '自干净修订版 `PySide6-Fluent-Kit==2.0.1` 与 `PySide6-Frameless-Kit==1.0.1` 起，导入名分别为 `fluentkit` 与 `framelesskit`，无旧包名兼容垫片，可与上游 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）安全共存。若此前误装了首版 `2.0.0` / `1.0.0`，请执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 后重装 `2.1.0` + `1.0.2`；若同环境安装了上游 `PySide6-Fluent-Widgets`，请再执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对恢复上游文件。'
         ]
       },
       {

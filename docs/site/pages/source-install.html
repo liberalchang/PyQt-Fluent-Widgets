@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="源码安装 | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"源码安装 | PySide6-Fluent-Kit 文档","description":"需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html","inLanguage":"zh-CN","dateModified":"2026-12-30","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"源码安装 | PySide6-Fluent-Kit 文档","description":"需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html","inLanguage":"zh-CN","dateModified":"2026-12-31","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/"}}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -195,7 +195,7 @@ python tests\test_command_bar_advanced.py</code></pre>
 </section>
       <section id="publish" class="seo-section">
 <h2>发版校验与上传 PyPI</h2>
-<p>发版前统一更新 <code>fluentkit/_version.py</code> 中的语义化版本号（当前版本 <code>2.0.2</code>），<code>setup.py</code> 与包入口共用该单一版本源，先推送对应 Git 标签 <code>v&lt;version&gt;</code>，并通过 <code>twine check --strict</code>：</p>
+<p>发版前统一更新 <code>fluentkit/_version.py</code> 中的语义化版本号（当前版本 <code>2.1.0</code>），<code>setup.py</code> 与包入口共用该单一版本源，先推送对应 Git 标签 <code>v&lt;version&gt;</code>，并通过 <code>twine check --strict</code>：</p>
 <p class="seo-muted">校验并上传</p>
 <pre class="seo-code"><code>.\.venv\Scripts\twine.exe check --strict dist\*
 

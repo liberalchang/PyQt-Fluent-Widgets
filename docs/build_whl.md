@@ -20,7 +20,7 @@ pip install -r requirements.txt
 | `setup.py` | `name=`（固定为 `PySide6-Fluent-Kit`） |
 | `fluentkit/_version.py` | `__version__`（单一版本源，`setup.py` 与包入口共用） |
 
-当前版本基线：`2.0.2`（独立语义化版本，符合 PEP 440）。本包要求 `python_requires=">=3.9"`、`PySide6>=6.5.0` 与配套窗口包 `PySide6-Frameless-Kit==1.0.2`（导入名 `framelesskit`），发布或离线安装时请一并准备两个发行包。
+当前版本基线：`2.1.0`（独立语义化版本，符合 PEP 440）。本包要求 `python_requires=">=3.9"`、`PySide6>=6.5.0` 与配套窗口包 `PySide6-Frameless-Kit==1.0.2`（导入名 `framelesskit`），发布或离线安装时请一并准备两个发行包。
 
 > 注意：PyPI 不接受 `1.11.3-liber.1`（非标准）或 `1.11.3+liber.1`（local version）。上传新版本到 PyPI 前请先创建并推送对应 Git 标签 `v<version>`，确保 `setup.py` 生成的 `long_description` 仓库链接与预览图均可正常访问。
 

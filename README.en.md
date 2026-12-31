@@ -20,7 +20,8 @@ Live **Liber Gallery** screenshots on Windows 11 across window materials and the
 
 - **Comprehensive Fluent Widget Set**: Covers buttons, inputs, navigation, feedback, tables, layouts, date/time, and media controls; top-level exports use lazy loading so basic imports avoid preloading optional heavy dependencies (`numpy`, `vispy`, `PIL`, `QtWebEngine`, etc.)
 - **Unified Window Materials & Theming**: Supports `Solid`, `Mica`, `Mica Alt`, `Acrylic`, and high-contrast modes, with light/dark & accent switching, three UI densities, a built-in Theme Designer, and native Windows dark title bar sync
-- **Unified Liber Gallery**: **13 functional categories** and **294 control-level entries** with live search, origin filtering, interactive property editing, code snippets, and live theme/material preview
+- **Adaptive Window Navigation (opt-in)**: `FluentWindow` / `SplitFluentWindow` / `FilledFluentWindow` / `FilledSplitFluentWindow` accept `autoExpandWidth`, `autoResizeNavigation`, and `autoDetectContentMinimumWidth` constructor options to compute the expanded navigation width from item labels and expand or collapse automatically during window resize with content minimum-width awareness and hysteresis
+- **Unified Liber Gallery**: **13 functional categories** and **294 control-level entries** with live search, origin filtering, interactive property editing, code snippets, and live theme/material preview, plus adaptive sidebar width and content minimum-width demos
 - **Domain & Professional Components**: Explicit subpackages for data workspaces (paged tables, remote searchable selectors, async form wizard), multi-document docking workspaces, Vispy 2D/3D engineering visualization & `DrawingView`, ECharts, multi-session AI chat workspaces, and QML Hybrid windows
 
 See the [online documentation](https://liberalchang.github.io/PySide6-Fluent-Kit/) (source in [`docs/site/`](docs/site/)) for full widget guides and import rules.
@@ -47,7 +48,7 @@ Check GitHub Releases for any published prebuilt installer assets, or launch **L
 | Channel | Link / Command |
 | --- | --- |
 | GitHub Releases | https://github.com/liberalchang/PySide6-Fluent-Kit/releases |
-| PyPI Project (current version `2.0.2`) | https://pypi.org/project/PySide6-Fluent-Kit/ |
+| PyPI Project (current version `2.1.0`) | https://pypi.org/project/PySide6-Fluent-Kit/ |
 | Run locally from source | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` |
 | Build installer locally | `.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --mode prod --installer full` |
 
@@ -60,13 +61,13 @@ Requirements: `Python >= 3.9`, `PySide6 >= 6.5.0`, `PySide6-Frameless-Kit==1.0.2
 Lite (basic widgets do not require `numpy`):
 
 ```shell
-pip install PySide6-Fluent-Kit==2.0.2
+pip install PySide6-Fluent-Kit==2.1.0
 ```
 
 Full (includes optional `vispy`, `numpy`, `PyOpenGL`, `scipy`, `pillow`, `colorthief`, `PySide6-Addons`, etc.):
 
 ```shell
-pip install "PySide6-Fluent-Kit[full]==2.0.2"
+pip install "PySide6-Fluent-Kit[full]==2.1.0"
 ```
 
 ### Option 2: Install from Local Source
@@ -89,7 +90,7 @@ pip install -e .
 
 > [!TIP]
 > Starting from the clean baseline `2.0.1` (paired with `PySide6-Frameless-Kit==1.0.1`), this package uses the independent import namespace `fluentkit` (`framelesskit` for the window package) with no legacy compatibility shim, so it can coexist safely with upstream `PySide6-Fluent-Widgets` (`qfluentwidgets`) in the same virtual environment.
-> If you previously installed the polluted first releases `2.0.0` / `1.0.0`, run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` and install `2.0.2` + `1.0.2`; if upstream `PySide6-Fluent-Widgets` shares the same environment, reinstall it afterwards (`pip install --force-reinstall PySide6-Fluent-Widgets`) to restore any overwritten files.
+> If you previously installed the polluted first releases `2.0.0` / `1.0.0`, run `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` and install `2.1.0` + `1.0.2`; if upstream `PySide6-Fluent-Widgets` shares the same environment, reinstall it afterwards (`pip install --force-reinstall PySide6-Fluent-Widgets`) to restore any overwritten files.
 > **Legacy config notice**: Starting from `2.0.2`, `QConfig` automatically migrates legacy `QFluentWidgets` keys to `FluentKit` (new group keys take priority) and writes `<config>.legacy-backup` before the first `save()`. If you are still on `2.0.1`, manually back up your config file before running and migrate the top-level `QFluentWidgets` group to `FluentKit`. See the [Upgrade Guide](docs/设计文档/升级指南.md).
 
 ## Run Examples

@@ -1,5 +1,14 @@
 # 更新日志
 
+## v2.1.0 (2026-12-31)
+
+> 窗口材质合成、标题栏与自适应导航增强版本（PyPI: `PySide6-Fluent-Kit==2.1.0`，配套 `PySide6-Frameless-Kit==1.0.2`）。
+
+* **窗口材质与标题栏修复**：Qt 6.10+ 恢复 `Qt.NoTitleBarBackgroundHint` 基线标志并在原生 HWND 上清除 `WS_SYSMENU`，同时消除右上角最小化/最大化/关闭按钮重影与 `Mica` / `Mica Alt` / `Acrylic` 原生透明合成回归；修复 Filled 侧栏填充样式与窄窗 MENU 浮层背景（保持不透明圆角抽屉）；`DrawerWindow` 接入统一材质控制器，Hybrid 窗口材质刷新改走统一策略；侧栏与窄窗 MENU 统一从完整标题栏下方开始布局（覆盖 `FluentWindow`、`SplitFluentWindow`、`FilledFluentWindow`、`FilledSplitFluentWindow`）。
+* **导航自适应（可选开启）**：`FluentWindow`、`SplitFluentWindow`、`FilledFluentWindow`、`FilledSplitFluentWindow` 新增 `autoResizeNavigation=False`、`autoExpandWidth=False`、`autoDetectContentMinimumWidth=False` 构造参数；`NavigationPanel` / `NavigationInterface` 支持按条目内容自动计算展开宽度（`effectiveExpandWidth`）、按内容最小宽度自动计算展开/折叠阈值（`setAutoDetectContentMinimumWidthEnabled`、`getAutoResizeRange`）并在窗口缩放时自动展开或折叠（迟滞区间防抖）；`NavigationWidget` / `NavigationTreeWidget` 支持逐实例 `setExpandWidth()`。
+* **Liber Gallery**：新增自适应侧栏宽度、窗口缩放与内容最小宽度约束演示（支持 `autoResizeNavigation` / `autoExpandWidth` / `autoDetectContentMinimumWidth` 开关）；更新 Liber Gallery 图标，启动时居中窗口并设置 Windows 任务栏 AppUserModelID 与窗口图标；补充窗口标题栏/导航回归与云母/亚克力窄窗材质测试。
+* **文档与验收**：新增《窗口标题栏重影与窄窗口导航展开问题排查记录》《云母与亚克力材质问题排查记录》以及 `scripts/verify_material_desktop_pixels.py` 桌面像素验收脚本（含激活态诊断与故障注入对照）；同步更新 README、升级指南、M17 兼容矩阵与在线文档站。
+
 ## v2.0.2 (2026-12-30)
 
 > 打包隔离、配置迁移保护、国际化回退与文档清理修订版（PyPI: `PySide6-Fluent-Kit==2.0.2`，配套 `PySide6-Frameless-Kit==1.0.2`）。

@@ -1444,11 +1444,11 @@ window.DOCS_OFFICIAL = [
             "caption": "侧边导航 FluentWindow 亚克力效果参考（非顶部水平导航）"
           }
         ],
-        "summary": "`FluentWindow` 为标准可展开侧栏主窗口；`MSFluentWindow` 采用 Store 风格紧凑常驻导航栏；`SplitFluentWindow` 将侧栏延伸至标题栏顶部。二开版增加 `showReturnButton=True` 与 `setMenuBar()`。",
+        "summary": "`FluentWindow` 为标准可展开侧栏主窗口；`MSFluentWindow` 采用 Store 风格紧凑常驻导航栏；`SplitFluentWindow` 为左右分栏主窗口（侧栏与菜单均位于完整标题栏下方）。二开版增加 `showReturnButton=True` 与 `setMenuBar()`，并支持可选自适应侧栏导航。",
         "api": {
           "importPath": "from fluentkit import FluentWindow, MSFluentWindow, SplitFluentWindow, FluentIcon, NavigationItemPosition",
-          "signature": "FluentWindow(parent=None, showReturnButton=True)",
-          "methods": "`addSubInterface(widget, icon, text, position=...)`、`removeInterface(widget)`、`switchTo(widget)`、`setMenuBar(menuBar)`"
+          "signature": "FluentWindow(parent=None, showReturnButton=True, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False)",
+          "methods": "`addSubInterface(widget, icon, text, position=...)`、`removeInterface(widget)`、`switchTo(widget)`、`setMenuBar(menuBar)`；自适应导航：`navigationInterface.setAutoExpandWidthEnabled(bool)`、`setAutoResizeEnabled(bool)`、`setAutoDetectContentMinimumWidthEnabled(bool)`、`getAutoResizeRange()`、`effectiveExpandWidth()`"
         },
         "codeKind": "standalone",
         "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget\nfrom fluentkit import FluentWindow, FluentIcon, NavigationItemPosition\n\nclass MainWin(FluentWindow):\n    def __init__(self):\n        super().__init__(showReturnButton=True)\n        self.resize(900, 600)\n        home_page = QWidget(self)\n        home_page.setObjectName(\"homePage\")\n        settings_page = QWidget(self)\n        settings_page.setObjectName(\"settingsPage\")\n        self.addSubInterface(home_page, FluentIcon.HOME, \"首页\")\n        self.addSubInterface(\n            settings_page, FluentIcon.SETTING, \"设置\",\n            position=NavigationItemPosition.BOTTOM\n        )\n\nif __name__ == \"__main__\":\n    app = QApplication(sys.argv)\n    win = MainWin()\n    win.show()\n    sys.exit(app.exec())"

@@ -20,7 +20,8 @@
 
 - **完整的 Fluent 控件体系**：覆盖按钮、输入、导航、反馈、表格、布局、日期与媒体等全套桌面控件；顶层采用按需懒加载，基础导入不预加载 `numpy`、`vispy`、`PIL`、`QtWebEngine` 等可选重型依赖
 - **统一窗口材质与主题系统**：支持 `Solid`、`Mica`、`Mica Alt`、`Acrylic` 与高对比度模式，提供深浅色与强调色切换、三档界面密度、内置主题设计器及 Windows 原生暗色标题栏同步
-- **统一 Liber Gallery**：集成 **13 个功能类别**、**294 个控件级入口**，支持实时检索、来源筛选、交互式属性编辑、示例代码复制与材质/主题实时预览
+- **自适应窗口导航（可选开启）**：`FluentWindow` / `SplitFluentWindow` / `FilledFluentWindow` / `FilledSplitFluentWindow` 支持 `autoExpandWidth`、`autoResizeNavigation` 与 `autoDetectContentMinimumWidth` 构造参数，按导航文本自动计算展开宽度，并在窗口缩放时结合内容区最小宽度自动展开/折叠（迟滞区间防抖）
+- **统一 Liber Gallery**：集成 **13 个功能类别**、**294 个控件级入口**，支持实时检索、来源筛选、交互式属性编辑、示例代码复制与材质/主题实时预览，并包含自适应侧栏宽度与内容最小宽度约束演示
 - **业务与专业组件**：按需提供数据工作区（分页表格、远程可搜索选择器、异步表单向导）、多文档停靠工作区、Vispy 2D/3D 工程可视化与 `DrawingView` 二维绘图、ECharts 图表、AI 对话工作台及 QML Hybrid 混合窗口
 
 完整控件说明、导入路径约定与使用指南请查阅 [在线文档](https://liberalchang.github.io/PySide6-Fluent-Kit/)（源码位于 [`docs/site/`](docs/site/)）。
@@ -47,7 +48,7 @@ sys.exit(app.exec())
 | 渠道 | 链接 / 说明 |
 | --- | --- |
 | GitHub Releases | https://github.com/liberalchang/PySide6-Fluent-Kit/releases |
-| PyPI 项目页（当前版本 `2.0.2`） | https://pypi.org/project/PySide6-Fluent-Kit/ |
+| PyPI 项目页（当前版本 `2.1.0`） | https://pypi.org/project/PySide6-Fluent-Kit/ |
 | 本地直接启动 | `.\.venv\Scripts\python.exe -B examples\liber_gallery\main.py` |
 | 本地打包安装包 | `.\.venv\Scripts\python.exe -B packaging\build_gallery_installer.py --mode prod --installer full` |
 
@@ -60,13 +61,13 @@ sys.exit(app.exec())
 精简版（基础控件无需 `numpy`）：
 
 ```shell
-pip install PySide6-Fluent-Kit==2.0.2
+pip install PySide6-Fluent-Kit==2.1.0
 ```
 
 完整版（含 `vispy`、`numpy`、`PyOpenGL`、`scipy`、`pillow`、`colorthief`、`PySide6-Addons` 等可选依赖）：
 
 ```shell
-pip install "PySide6-Fluent-Kit[full]==2.0.2"
+pip install "PySide6-Fluent-Kit[full]==2.1.0"
 ```
 
 ### 方式二：本地源码安装
@@ -89,7 +90,7 @@ pip install -e .
 
 > [!TIP]
 > 本包自 `2.0.1`（配套 `PySide6-Frameless-Kit==1.0.1`）起使用独立导入包名 `fluentkit` / `framelesskit` 且无旧包名兼容垫片，可与官方 `PySide6-Fluent-Widgets`（导入名 `qfluentwidgets`）在同一虚拟环境中安全共存。
-> 若此前误装了包含旧包文件的首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.0.2` + `1.0.2`；若同环境装有上游 `PySide6-Fluent-Widgets`，升级后请执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。
+> 若此前误装了包含旧包文件的首版 `2.0.0` / `1.0.0`，请先执行 `pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit` 再安装 `2.1.0` + `1.0.2`；若同环境装有上游 `PySide6-Fluent-Widgets`，升级后请执行 `pip install --force-reinstall PySide6-Fluent-Widgets` 核对并恢复上游文件。
 > **旧配置保护说明**：自 `2.0.2` 起，`QConfig` 提供 `QFluentWidgets` → `FluentKit` 自动迁移并在首次 `save()` 前生成 `<配置文件>.legacy-backup` 备份（新组键值优先）。若仍使用旧版 `2.0.1`，请务必在首次运行前手工备份原配置文件并将顶层键迁移为 `FluentKit`。详见 [升级指南](docs/设计文档/升级指南.md)。
 
 ## 运行示例
