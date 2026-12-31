@@ -193,6 +193,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
   </url>
   <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-charts.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-drawing.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-ai.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-ai.html"/>
+  </url>
+  <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
@@ -415,6 +439,30 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-multimedia.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-charts.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-charts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-charts.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-drawing.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-drawing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-drawing.html"/>
+  </url>
+  <url>
+    <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-ai.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-ai.html"/>
   </url>
   <url>
     <loc>https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html</loc>

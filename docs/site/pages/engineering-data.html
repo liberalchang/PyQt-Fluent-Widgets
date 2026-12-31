@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>数据工作区与业务组合 | PySide6-Fluent-Kit 文档</title>
-  <meta name="description" content="远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 数据工作区与业务组合, 工程化组件, RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, AsyncFormWizard, LazyTreeGridModel, GroupedDataModel, VirtualListView, PagedDataGridModel, PagedDataSourceController, FilterBuilder, PropertyInspector, DataFormBinder, DataEditHistory, RequestEpochGuard, RequestToken">
+  <meta name="description" content="异步请求治理与业务组合页。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 数据工作区与业务组合, 工程化组件, RequestEpochGuard, RequestToken, SubmissionLock, AsyncPagedWindowCache, 完整业务工作流示例, 数据管理页（文件管理组合）, 分页数据工作区">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,16 +17,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="数据工作区与业务组合 | PySide6-Fluent-Kit 文档">
-  <meta property="og:description" content="远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。">
+  <meta property="og:description" content="异步请求治理与业务组合页。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RemoteSearchSelector.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RequestEpochGuard.png">
   <meta property="og:image:alt" content="数据工作区与业务组合 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="数据工作区与业务组合 | PySide6-Fluent-Kit 文档">
-  <meta name="twitter:description" content="远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RemoteSearchSelector.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"数据工作区与业务组合 | PySide6-Fluent-Kit 文档","description":"远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RemoteSearchSelector.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 数据工作区与业务组合, 工程化组件, RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, AsyncFormWizard, LazyTreeGridModel, GroupedDataModel, VirtualListView, PagedDataGridModel, PagedDataSourceController, FilterBuilder, PropertyInspector, DataFormBinder, DataEditHistory, RequestEpochGuard, RequestToken","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"数据工作区与业务组合","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html"}]}]}</script>
+  <meta name="twitter:description" content="异步请求治理与业务组合页。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RequestEpochGuard.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"数据工作区与业务组合 | PySide6-Fluent-Kit 文档","description":"异步请求治理与业务组合页。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-data/RequestEpochGuard.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 数据工作区与业务组合, 工程化组件, RequestEpochGuard, RequestToken, SubmissionLock, AsyncPagedWindowCache, 完整业务工作流示例, 数据管理页（文件管理组合）, 分页数据工作区","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"数据工作区与业务组合","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -95,6 +95,9 @@
 <li><a href="./basic-icons.html">图标</a></li>
 <li><a href="./basic-appearance.html">外观与标签</a></li>
 <li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html">图表</a></li>
+<li><a href="./basic-drawing.html">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
 <li><a href="./materials.html">材质与主题</a></li>
 <li><a href="./engineering-data.html" aria-current="page" class="is-active">数据工作区与业务组合</a></li>
 <li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
@@ -106,205 +109,8 @@
     <main class="seo-article">
       <p class="seo-muted">工程化组件</p>
       <h1>数据工作区与业务组合</h1>
-      <p>远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。</p>
-      <section class="seo-subcategory" id="eng-data-a1-remote"><h2>A1 远程选择</h2>
-      <section id="RemoteSearchSelector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a1-remote">
-<h3>RemoteSearchSelector <span class="seo-tag">二开</span></h3>
-<p>十万级远程可搜索单/多选选择器。内部以 <code>OrderedDict[str, RemoteOption]</code> 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、<code>RequestEpochGuard</code> 乱序防护、失效项解释与一键清理、双语切换（<code>zh_CN</code> / <code>en_US</code>）及完整键盘操作。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/RemoteSearchSelector.png" alt="RemoteSearchSelector 控件截图" loading="lazy">
-<figcaption>RemoteSearchSelector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource</code></td></tr><tr><th>构造签名</th><td><code>RemoteSearchSelector(source=None, *, mode=&quot;multi&quot;, pageSize=50, maxCachedPages=3, debounceMs=0, language=&quot;zh_CN&quot;, autoFetch=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>selectedIds</code>、<code>validSelectedIds</code>、<code>invalidSelectedIds</code>、<code>selectedOptions</code>、<code>setSelectedOptions</code>、<code>selectOption</code>、<code>toggleOption</code>、<code>deselectById</code>、<code>removeInvalidSelections</code>、<code>clearSelection</code>、<code>revalidateSelection</code>、<code>setSearchText</code>、<code>goToPage</code>、<code>refresh</code>、<code>openSelectedList</code>、<code>setLanguage(&quot;zh_CN&quot;|&quot;en_US&quot;)</code>、<code>cacheStats</code>、<code>epochGuard</code>、<code>cache</code>、<code>dispose</code></td></tr><tr><th>常用信号</th><td><code>selectionChanged(list)</code>、<code>selectedIdsChanged(list)</code>、<code>invalidSelectionChanged(list)</code>、<code>queryStateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>键盘操作：搜索框 <code>Down</code>/<code>Up</code> 移高亮、<code>Enter</code> 提交或切换选中、<code>PageDown</code>/<code>PageUp</code> 翻页、<code>Esc</code> 清空搜索、<code>Backspace</code>（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（<code>Delete</code>/<code>Backspace</code>/<code>Enter</code>/<code>Space</code> 移除、<code>Esc</code> 关闭）。</li><li>独立示例：<code>python -B examples/app_workflows/remote_selector_app.py</code>；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,
-) app = QApplication(sys.argv)
-source = Deterministic100kRemoteOptionSource(totalCount=100_000)
-selector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=&quot;zh_CN&quot;)
-selector.selectedIdsChanged.connect(lambda ids: print(&quot;Selected IDs:&quot;, ids))
-selector.resize(520, 480)
-selector.show
-sys.exit(app.exec)</code></pre>
-</section>
-      <section id="RemoteSingleSelector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a1-remote">
-<h3>RemoteSingleSelector <span class="seo-tag">二开</span></h3>
-<p>十万级远程可搜索单/多选选择器。内部以 <code>OrderedDict[str, RemoteOption]</code> 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、<code>RequestEpochGuard</code> 乱序防护、失效项解释与一键清理、双语切换（<code>zh_CN</code> / <code>en_US</code>）及完整键盘操作。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/RemoteSingleSelector.png" alt="RemoteSingleSelector 控件截图" loading="lazy">
-<figcaption>RemoteSingleSelector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource</code></td></tr><tr><th>构造签名</th><td><code>RemoteSearchSelector(source=None, *, mode=&quot;multi&quot;, pageSize=50, maxCachedPages=3, debounceMs=0, language=&quot;zh_CN&quot;, autoFetch=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>selectedIds</code>、<code>validSelectedIds</code>、<code>invalidSelectedIds</code>、<code>selectedOptions</code>、<code>setSelectedOptions</code>、<code>selectOption</code>、<code>toggleOption</code>、<code>deselectById</code>、<code>removeInvalidSelections</code>、<code>clearSelection</code>、<code>revalidateSelection</code>、<code>setSearchText</code>、<code>goToPage</code>、<code>refresh</code>、<code>openSelectedList</code>、<code>setLanguage(&quot;zh_CN&quot;|&quot;en_US&quot;)</code>、<code>cacheStats</code>、<code>epochGuard</code>、<code>cache</code>、<code>dispose</code></td></tr><tr><th>常用信号</th><td><code>selectionChanged(list)</code>、<code>selectedIdsChanged(list)</code>、<code>invalidSelectionChanged(list)</code>、<code>queryStateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>键盘操作：搜索框 <code>Down</code>/<code>Up</code> 移高亮、<code>Enter</code> 提交或切换选中、<code>PageDown</code>/<code>PageUp</code> 翻页、<code>Esc</code> 清空搜索、<code>Backspace</code>（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（<code>Delete</code>/<code>Backspace</code>/<code>Enter</code>/<code>Space</code> 移除、<code>Esc</code> 关闭）。</li><li>独立示例：<code>python -B examples/app_workflows/remote_selector_app.py</code>；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,
-) app = QApplication(sys.argv)
-source = Deterministic100kRemoteOptionSource(totalCount=100_000)
-selector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=&quot;zh_CN&quot;)
-selector.selectedIdsChanged.connect(lambda ids: print(&quot;Selected IDs:&quot;, ids))
-selector.resize(520, 480)
-selector.show
-sys.exit(app.exec)</code></pre>
-</section>
-      <section id="RemoteMultiSelector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a1-remote">
-<h3>RemoteMultiSelector <span class="seo-tag">二开</span></h3>
-<p>十万级远程可搜索单/多选选择器。内部以 <code>OrderedDict[str, RemoteOption]</code> 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、<code>RequestEpochGuard</code> 乱序防护、失效项解释与一键清理、双语切换（<code>zh_CN</code> / <code>en_US</code>）及完整键盘操作。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/RemoteMultiSelector.png" alt="RemoteMultiSelector 控件截图" loading="lazy">
-<figcaption>RemoteMultiSelector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource</code></td></tr><tr><th>构造签名</th><td><code>RemoteSearchSelector(source=None, *, mode=&quot;multi&quot;, pageSize=50, maxCachedPages=3, debounceMs=0, language=&quot;zh_CN&quot;, autoFetch=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>selectedIds</code>、<code>validSelectedIds</code>、<code>invalidSelectedIds</code>、<code>selectedOptions</code>、<code>setSelectedOptions</code>、<code>selectOption</code>、<code>toggleOption</code>、<code>deselectById</code>、<code>removeInvalidSelections</code>、<code>clearSelection</code>、<code>revalidateSelection</code>、<code>setSearchText</code>、<code>goToPage</code>、<code>refresh</code>、<code>openSelectedList</code>、<code>setLanguage(&quot;zh_CN&quot;|&quot;en_US&quot;)</code>、<code>cacheStats</code>、<code>epochGuard</code>、<code>cache</code>、<code>dispose</code></td></tr><tr><th>常用信号</th><td><code>selectionChanged(list)</code>、<code>selectedIdsChanged(list)</code>、<code>invalidSelectionChanged(list)</code>、<code>queryStateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>键盘操作：搜索框 <code>Down</code>/<code>Up</code> 移高亮、<code>Enter</code> 提交或切换选中、<code>PageDown</code>/<code>PageUp</code> 翻页、<code>Esc</code> 清空搜索、<code>Backspace</code>（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（<code>Delete</code>/<code>Backspace</code>/<code>Enter</code>/<code>Space</code> 移除、<code>Esc</code> 关闭）。</li><li>独立示例：<code>python -B examples/app_workflows/remote_selector_app.py</code>；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,
-) app = QApplication(sys.argv)
-source = Deterministic100kRemoteOptionSource(totalCount=100_000)
-selector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=&quot;zh_CN&quot;)
-selector.selectedIdsChanged.connect(lambda ids: print(&quot;Selected IDs:&quot;, ids))
-selector.resize(520, 480)
-selector.show
-sys.exit(app.exec)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a2-wizard"><h2>A2 异步表单向导</h2>
-      <section id="AsyncFormWizard" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a2-wizard">
-<h3>AsyncFormWizard <span class="seo-tag">二开</span></h3>
-<p>异步表单步骤向导，集成 <code>StepProgressBar</code>、<code>FluentForm</code>、<code>StateView</code>、<code>ProgressPushButton</code> 与 <code>FlowLayout</code> 自适应操作栏。支持同步+异步双阶段校验、提交前按顺序复验未通过步骤（修改字段或恢复草稿后旧审批自动失效）、<code>RequestEpochGuard</code> 乱序丢弃、草稿快照导出恢复、取消重入以及 <code>SubmissionLock</code> 幂等提交与失败重试。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/AsyncFormWizard.png" alt="AsyncFormWizard 控件截图" loading="lazy">
-<figcaption>AsyncFormWizard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot</code></td></tr><tr><th>构造签名</th><td><code>AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setSteps</code>、<code>setSubmitHandler</code>、<code>goNext</code>、<code>goBack</code>、<code>submit</code>、<code>cancelActiveOperation</code>、<code>focusCurrentStep</code>、<code>draftData</code>、<code>setStepFieldValues</code>、<code>exportDraftSnapshot</code>、<code>restoreDraftSnapshot</code>、<code>clearDraft</code>、<code>idempotencyKey</code>、<code>setIdempotencyKey</code>、<code>state</code>、<code>currentStepIndex</code>、<code>stepCount</code>、<code>isLastStep</code>、<code>isOperationActive</code>、<code>activeOperation</code>、<code>completedSteps</code>、<code>ignoredStaleCount</code>、<code>blockedDuplicateCount</code>、<code>submitAttemptCount</code>、<code>epochGuard</code>、<code>submissionLock</code>、<code>setLanguage</code>、<code>dispose</code></td></tr><tr><th>常用信号</th><td><code>currentStepChanged(int)</code>、<code>stepValidationFailed(int, object)</code>、<code>operationCancelled(str)</code>、<code>submissionSucceeded(object)</code>、<code>submissionFailed(str)</code>、<code>draftRestored(object)</code>、<code>stateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>键盘操作：<code>Alt+Right</code> / <code>Ctrl+Enter</code> / <code>Ctrl+Return</code> 校验并前进或末步提交；<code>Alt+Left</code> 返回并保留草稿；<code>Esc</code> 取消进行中的异步校验/提交或聚焦当前步首个可交互控件；<code>Tab</code>/<code>Shift+Tab</code> 顺序遍历。</li><li>独立示例：<code>python -B examples/app_workflows/async_form_wizard_app.py</code>；Gallery 入口：分页数据工作区 内的「启动异步表单步骤向导示例 」。</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( AsyncFormWizard, WizardStepSpec, WizardValidationResult,
-)
-from fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType def check_name(values, token, on_done, on_error): if str(values.get(&quot;serviceCode&quot;) or &quot;&quot;).strip == &quot;taken-svc&quot;: on_done(WizardValidationResult(ok=False, fieldErrors={&quot;serviceCode&quot;: &quot;已被占用&quot;})) else: on_done(WizardValidationResult(ok=True)) steps = [ WizardStepSpec( key=&quot;basic&quot;, title=&quot;基础信息&quot;, fields=(FormFieldSpec(&quot;serviceCode&quot;, &quot;服务编码&quot;, FormFieldType.TEXT, required=True),), asyncValidator=check_name, ), WizardStepSpec(key=&quot;review&quot;, title=&quot;确认提交&quot;),
-] app = QApplication(sys.argv)
-wizard = AsyncFormWizard(steps=steps, language=&quot;zh_CN&quot;)
-wizard.resize(760, 520)
-wizard.show
-sys.exit(app.exec)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a3-grid"><h2>A3 数据网格与虚拟化</h2>
-      <section id="LazyTreeGridModel" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>LazyTreeGridModel <span class="seo-tag">二开</span></h3>
-<p>树形网格与冻结列视图（及 <code>FluentDataGrid</code> 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/LazyTreeGridModel.png" alt="LazyTreeGridModel 控件截图" loading="lazy">
-<figcaption>LazyTreeGridModel</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel from fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate</code></td></tr><tr><th>构造签名</th><td><code>TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>FluentTreeGrid.expandNodeById(id)</code>、<code>collapseNodeById(id)</code>、<code>selectNodeById(id)</code>、<code>currentNodeId</code>、<code>dispose</code>；<code>FrozenColumnTableView.setFrozenColumnCount(n)</code>、<code>setModel(m)</code></td></tr><tr><th>常用信号</th><td><code>FluentTreeGrid</code>: <code>nodeExpanded</code>、<code>nodeCollapsed</code>、<code>nodeDoubleClicked</code>、<code>selectionChanged</code>；<code>FrozenColumnTableView</code>: <code>selectionChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=&quot;root&quot;, data={&quot;name&quot;: &quot;工作区&quot;, &quot;size&quot;: &quot;—&quot;}, children=[])]
-tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;, &quot;大小&quot;)], roots=roots)</code></pre>
-</section>
-      <section id="GroupedDataModel" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>GroupedDataModel <span class="seo-tag">二开</span></h3>
-<p>树形网格与冻结列视图（及 <code>FluentDataGrid</code> 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/GroupedDataModel.png" alt="GroupedDataModel 控件截图" loading="lazy">
-<figcaption>GroupedDataModel</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel from fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate</code></td></tr><tr><th>构造签名</th><td><code>TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>FluentTreeGrid.expandNodeById(id)</code>、<code>collapseNodeById(id)</code>、<code>selectNodeById(id)</code>、<code>currentNodeId</code>、<code>dispose</code>；<code>FrozenColumnTableView.setFrozenColumnCount(n)</code>、<code>setModel(m)</code></td></tr><tr><th>常用信号</th><td><code>FluentTreeGrid</code>: <code>nodeExpanded</code>、<code>nodeCollapsed</code>、<code>nodeDoubleClicked</code>、<code>selectionChanged</code>；<code>FrozenColumnTableView</code>: <code>selectionChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=&quot;root&quot;, data={&quot;name&quot;: &quot;工作区&quot;, &quot;size&quot;: &quot;—&quot;}, children=[])]
-tree = FluentTreeGrid([(&quot;name&quot;, &quot;名称&quot;), (&quot;size&quot;, &quot;大小&quot;)], roots=roots)</code></pre>
-</section>
-      <section id="VirtualListView" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>VirtualListView <span class="seo-tag">二开</span></h3>
-<p>虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/VirtualListView.png" alt="VirtualListView 控件截图" loading="lazy">
-<figcaption>VirtualListView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection</code></td></tr><tr><th>构造签名</th><td><code>VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=&quot;name&quot;, idField=&quot;id&quot;, formatter=None, showFooter=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>VirtualListView.scrollToRow(row)</code>、<code>selectRow(row)</code>、<code>currentItemId</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{&quot;id&quot;: i, &quot;label&quot;: f&quot;Row {i}&quot;} for i in range(offset, offset + limit)])</code></pre>
-</section>
-      <section id="PagedDataGridModel" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>PagedDataGridModel <span class="seo-tag">二开</span></h3>
-<p>虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/PagedDataGridModel.png" alt="PagedDataGridModel 控件截图" loading="lazy">
-<figcaption>PagedDataGridModel</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection</code></td></tr><tr><th>构造签名</th><td><code>VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=&quot;name&quot;, idField=&quot;id&quot;, formatter=None, showFooter=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>VirtualListView.scrollToRow(row)</code>、<code>selectRow(row)</code>、<code>currentItemId</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{&quot;id&quot;: i, &quot;label&quot;: f&quot;Row {i}&quot;} for i in range(offset, offset + limit)])</code></pre>
-</section>
-      <section id="PagedDataSourceController" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>PagedDataSourceController <span class="seo-tag">二开</span></h3>
-<p>虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/PagedDataSourceController.png" alt="PagedDataSourceController 控件截图" loading="lazy">
-<figcaption>PagedDataSourceController</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection</code></td></tr><tr><th>构造签名</th><td><code>VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=&quot;name&quot;, idField=&quot;id&quot;, formatter=None, showFooter=True, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>VirtualListView.scrollToRow(row)</code>、<code>selectRow(row)</code>、<code>currentItemId</code></td></tr><tr><th>常用信号</th><td><code>currentItemChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{&quot;id&quot;: i, &quot;label&quot;: f&quot;Row {i}&quot;} for i in range(offset, offset + limit)])</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a4-filter-bind"><h2>A4 过滤与属性绑定</h2>
-      <section id="FilterBuilder" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>FilterBuilder <span class="seo-tag">二开</span></h3>
-<p>可视化组合筛选构建器与可序列化安全过滤 AST，支持字段类型校验、嵌套条件组、JSON/dict 双向转换与本地求值。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/FilterBuilder.png" alt="FilterBuilder 控件截图" loading="lazy">
-<figcaption>FilterBuilder</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter</code></td></tr><tr><th>构造签名</th><td><code>FilterBuilder(schema, ...)</code></td></tr><tr><th>常用方法</th><td><code>addRow</code>、<code>clearConditions</code>、<code>setFilterGroup(group)</code>、<code>filterGroup</code>、<code>toJson</code>、<code>loadJson(text)</code></td></tr><tr><th>常用信号</th><td><code>filterChanged</code>、<code>validationError</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema fb = FilterBuilder(default_file_filter_schema)
-fb.filterChanged.connect(lambda g: print(fb.toJson))</code></pre>
-</section>
-      <section id="PropertyInspector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>PropertyInspector <span class="seo-tag">二开</span></h3>
-<p>面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 <code>MIXED_PLACEHOLDER</code>、 乐观锁安全撤销（<code>peekUndo</code> / <code>commitUndo</code>）、异步校验与未保存关闭策略。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/PropertyInspector.png" alt="PropertyInspector 控件截图" loading="lazy">
-<figcaption>PropertyInspector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER</code></td></tr><tr><th>构造签名</th><td><code>PropertyInspector(specs=None, ...)</code></td></tr><tr><th>常用方法</th><td><code>setSpecs(specs)</code>、<code>inspectObjects(objs)</code>、<code>setPropertyValue(k, v)</code>、<code>pendingChanges</code>、<code>mixedKeys</code>、<code>dirtyKeys</code>、<code>resetEdits</code></td></tr><tr><th>常用信号</th><td><code>propertiesCommitted</code>、<code>valueChanged</code>、<code>selectionModeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector
-history = DataEditHistory</code></pre>
-</section>
-      <section id="DataFormBinder" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>DataFormBinder <span class="seo-tag">二开</span></h3>
-<p>面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 <code>MIXED_PLACEHOLDER</code>、 乐观锁安全撤销（<code>peekUndo</code> / <code>commitUndo</code>）、异步校验与未保存关闭策略。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/DataFormBinder.png" alt="DataFormBinder 控件截图" loading="lazy">
-<figcaption>DataFormBinder</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER</code></td></tr><tr><th>构造签名</th><td><code>PropertyInspector(specs=None, ...)</code></td></tr><tr><th>常用方法</th><td><code>setSpecs(specs)</code>、<code>inspectObjects(objs)</code>、<code>setPropertyValue(k, v)</code>、<code>pendingChanges</code>、<code>mixedKeys</code>、<code>dirtyKeys</code>、<code>resetEdits</code></td></tr><tr><th>常用信号</th><td><code>propertiesCommitted</code>、<code>valueChanged</code>、<code>selectionModeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector
-history = DataEditHistory</code></pre>
-</section>
-      <section id="DataEditHistory" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>DataEditHistory <span class="seo-tag">二开</span></h3>
-<p>面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 <code>MIXED_PLACEHOLDER</code>、 乐观锁安全撤销（<code>peekUndo</code> / <code>commitUndo</code>）、异步校验与未保存关闭策略。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-data/DataEditHistory.png" alt="DataEditHistory 控件截图" loading="lazy">
-<figcaption>DataEditHistory</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER</code></td></tr><tr><th>构造签名</th><td><code>PropertyInspector(specs=None, ...)</code></td></tr><tr><th>常用方法</th><td><code>setSpecs(specs)</code>、<code>inspectObjects(objs)</code>、<code>setPropertyValue(k, v)</code>、<code>pendingChanges</code>、<code>mixedKeys</code>、<code>dirtyKeys</code>、<code>resetEdits</code></td></tr><tr><th>常用信号</th><td><code>propertiesCommitted</code>、<code>valueChanged</code>、<code>selectionModeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector
-history = DataEditHistory</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a5-request"><h2>A5 异步请求治理</h2>
+      <p>异步请求治理与业务组合页。</p>
+      <section class="seo-subcategory" id="eng-data-a5-request"><h2>异步请求治理</h2>
       <section id="RequestEpochGuard" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a5-request">
 <h3>RequestEpochGuard <span class="seo-tag">二开</span></h3>
 <p>统一并发与缓存守卫（纯逻辑层，零 <code>QtWidgets</code> 依赖）：为异步查询/校验分配代次令牌并丢弃乱序响应、防止重复并发提交，并提供带令牌作用域回收与缩容越界裁切的有界分页 LRU 缓存。</p>
@@ -358,7 +164,7 @@ lock = SubmissionLock
 cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, guard=guard)</code></pre>
 </section>
       </section>
-      <section class="seo-subcategory" id="eng-data-a6-workflow"><h2>A6 业务组合页</h2>
+      <section class="seo-subcategory" id="eng-data-a6-workflow"><h2>业务组合页</h2>
       <section id="AppWorkflows" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a6-workflow">
 <h3>完整业务工作流示例 <span class="seo-tag">二开</span></h3>
 <p>聚合 <strong>4 个</strong>独立可运行的端到端业务工作流示例（<code>examples.app_workflows</code> 共 10 项导出：4 对 Page/Window、<code>Deterministic100kPagedDataSource</code> 模拟源与 <code>measure_100k_performance</code> 性能函数）：10 万行筛选分页批量编辑与冲突恢复（<code>filter_batch_edit_app.py</code>）、拖拽预检导入与失败重试流水线（<code>drop_import_pipeline_app.py</code>）、远程搜索选择器对照（<code>remote_selector_app.py</code>）与异步表单步骤向导（<code>async_form_wizard_app.py</code>）。</p>

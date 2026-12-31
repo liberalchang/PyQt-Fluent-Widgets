@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>布局 | PySide6-Fluent-Kit 文档</title>
-  <meta name="description" content="布局容器、分栏与主从、停靠面板与滚动容器。">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 布局, 基础控件, FlowLayout, AdaptiveFlowLayout, ExpandLayout, CardSeparator, VBoxLayout, WaterfallLayout, AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, FluentSplitter, DragOnlySplitter, ListDetailsView, FluentDockWidget, ScrollArea, SingleDirectionScrollArea">
+  <meta name="description" content="布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 布局, 基础控件, FlowLayout, AdaptiveFlowLayout, ExpandLayout, CardSeparator, VBoxLayout, WaterfallLayout, AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, FluentSplitter, DragOnlySplitter, ListDetailsView, FluentDockWidget, ResponsiveWorkspace, CompactPane">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,16 +17,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="布局 | PySide6-Fluent-Kit 文档">
-  <meta property="og:description" content="布局容器、分栏与主从、停靠面板与滚动容器。">
+  <meta property="og:description" content="布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/layout/FlowLayout.png">
   <meta property="og:image:alt" content="布局 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="布局 | PySide6-Fluent-Kit 文档">
-  <meta name="twitter:description" content="布局容器、分栏与主从、停靠面板与滚动容器。">
+  <meta name="twitter:description" content="布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。">
   <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/layout/FlowLayout.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"布局 | PySide6-Fluent-Kit 文档","description":"布局容器、分栏与主从、停靠面板与滚动容器。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/layout/FlowLayout.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 布局, 基础控件, FlowLayout, AdaptiveFlowLayout, ExpandLayout, CardSeparator, VBoxLayout, WaterfallLayout, AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, FluentSplitter, DragOnlySplitter, ListDetailsView, FluentDockWidget, ScrollArea, SingleDirectionScrollArea","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"布局","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"布局 | PySide6-Fluent-Kit 文档","description":"布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/layout/FlowLayout.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 布局, 基础控件, FlowLayout, AdaptiveFlowLayout, ExpandLayout, CardSeparator, VBoxLayout, WaterfallLayout, AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, FluentSplitter, DragOnlySplitter, ListDetailsView, FluentDockWidget, ResponsiveWorkspace, CompactPane","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"布局","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -95,6 +95,9 @@
 <li><a href="./basic-icons.html">图标</a></li>
 <li><a href="./basic-appearance.html">外观与标签</a></li>
 <li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html">图表</a></li>
+<li><a href="./basic-drawing.html">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
 <li><a href="./materials.html">材质与主题</a></li>
 <li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
 <li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
@@ -106,7 +109,7 @@
     <main class="seo-article">
       <p class="seo-muted">基础控件</p>
       <h1>布局</h1>
-      <p>布局容器、分栏与主从、停靠面板与滚动容器。</p>
+      <p>布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。</p>
       <section class="seo-subcategory" id="layout-containers"><h2>布局容器</h2>
       <section id="FlowLayout" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
 <h3>FlowLayout <span class="seo-tag">官方</span></h3>
@@ -283,6 +286,43 @@ from PySide6.QtWidgets import QMainWindow
 from fluentkit import BodyLabel, FluentDockWidget win = QMainWindow
 dock = FluentDockWidget(&quot;属性&quot;, win, objectName=&quot;propDock&quot;, widget=BodyLabel(&quot;停靠内容&quot;))
 win.addDockWidget(Qt.RightDockWidgetArea, dock)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="layout-responsive"><h2>响应式与工作区布局</h2>
+      <section id="ResponsiveWorkspace" class="seo-widget" data-origin="custom" data-subcategory="layout-responsive">
+<h3>ResponsiveWorkspace <span class="seo-tag">二开</span></h3>
+<p>三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/layout/ResponsiveWorkspace.png" alt="ResponsiveWorkspace 控件截图" loading="lazy">
+<figcaption>ResponsiveWorkspace</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane</code></td></tr><tr><th>构造签名</th><td><code>ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=&quot;目录与筛选&quot;, inspectorTitle=&quot;属性与详情&quot;, ...)</code></td></tr><tr><th>常用方法</th><td><code>setNavigationWidget(w)</code>、<code>setDocumentWidget(w)</code>、<code>setInspectorWidget(w)</code>、<code>setDocumentTabs(tabs)</code>、<code>setBreakpoints(...)</code></td></tr><tr><th>常用信号</th><td><code>breakpointChanged</code>、<code>compactPaneChanged</code>、<code>inspectorModeChanged</code>、<code>expandedPresetChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace</code></pre>
+</section>
+      <section id="CompactPane" class="seo-widget" data-origin="custom" data-subcategory="layout-responsive">
+<h3>CompactPane <span class="seo-tag">二开</span></h3>
+<p>三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/layout/CompactPane.png" alt="CompactPane 控件截图" loading="lazy">
+<figcaption>CompactPane</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane</code></td></tr><tr><th>构造签名</th><td><code>ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=&quot;目录与筛选&quot;, inspectorTitle=&quot;属性与详情&quot;, ...)</code></td></tr><tr><th>常用方法</th><td><code>setNavigationWidget(w)</code>、<code>setDocumentWidget(w)</code>、<code>setInspectorWidget(w)</code>、<code>setDocumentTabs(tabs)</code>、<code>setBreakpoints(...)</code></td></tr><tr><th>常用信号</th><td><code>breakpointChanged</code>、<code>compactPaneChanged</code>、<code>inspectorModeChanged</code>、<code>expandedPresetChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace</code></pre>
+</section>
+      <section id="FluentDockHost" class="seo-widget" data-origin="custom" data-subcategory="layout-responsive">
+<h3>FluentDockHost <span class="seo-tag">二开</span></h3>
+<p>自动隐藏停靠面板管理器，以及 停靠宿主 <code>FluentDockHost</code>（含布局保存/恢复与 <code>tabifyDocks</code>）和自适应布局/主从视图枚举。参见 <a href="./liber-layout.html">自适应与停靠布局 </a>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/layout/FluentDockHost.png" alt="FluentDockHost 控件截图" loading="lazy">
+<figcaption>FluentDockHost</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.workspace import AutoHideDockManager, AutoHideSide, AutoHideEntry from fluentkit import FluentDockHost, isSupportedDockHost, Breakpoint, ResponsiveBreakpoints, AdaptiveLayoutMode, AdaptivePanelMode, AdaptivePanelCompactMode, AdaptivePanelMediumMode, ListDetailsMode, ListDetailItem</code></td></tr><tr><th>常用方法</th><td><code>AutoHideDockManager.registerDock(...)</code>、<code>attachFluentDock(...)</code>、<code>expandDock(...)</code>、<code>collapseActive</code>、<code>toggleDock(...)</code>、<code>setPinned(...)</code>；<code>FluentDockHost.addDock(...)</code>、<code>tabifyDocks(...)</code>、<code>showDock(...)</code>、<code>hideDock(...)</code></td></tr><tr><th>常用信号</th><td><code>AutoHideDockManager</code>: <code>dockExpanded</code>、<code>dockCollapsed</code>、<code>dockPinnedChanged</code>；<code>FluentDockHost</code>: <code>layoutRestored</code>、<code>defaultLayoutRestored</code>、<code>dockRegistered</code>、<code>dockUnregistered</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentDockHost, isSupportedDockHost
+from fluentkit.components.workspace import AutoHideDockManager host = FluentDockHost
+assert isSupportedDockHost(host)</code></pre>
 </section>
       </section>
       <section class="seo-subcategory" id="layout-scroll"><h2>滚动</h2>

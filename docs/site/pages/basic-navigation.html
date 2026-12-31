@@ -95,6 +95,9 @@
 <li><a href="./basic-icons.html">图标</a></li>
 <li><a href="./basic-appearance.html">外观与标签</a></li>
 <li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html">图表</a></li>
+<li><a href="./basic-drawing.html">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
 <li><a href="./materials.html">材质与主题</a></li>
 <li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
 <li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
@@ -571,6 +574,19 @@ pager.setPreviousButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)</code><
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundTabWidget</code></td></tr><tr><th>构造签名</th><td><code>RoundTabWidget(parent=None, autoClose=False)</code></td></tr><tr><th>常用方法</th><td><code>setAutoCloseEnabled</code>, <code>insertTab</code>, <code>removeTab</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code>, <code>tabCloseRequested</code>, <code>tabMoved</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RoundTabWidget widget = RoundTabWidget</code></pre>
+</section>
+      <section id="DocumentTabView" class="seo-widget" data-origin="custom" data-subcategory="nav-tabs-pager">
+<h3>DocumentTabView <span class="seo-tag">二开</span></h3>
+<p>多文档标签容器，支持脏状态标记、关闭前保存/放弃/取消确认、草稿恢复与视图状态保存钩子。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/navigation/DocumentTabView.png" alt="DocumentTabView 控件截图" loading="lazy">
+<figcaption>DocumentTabView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose</code></td></tr><tr><th>构造签名</th><td><code>DocumentTabView(parent=None, *, emptyText=&quot;暂无打开的文档&quot;, movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)</code></td></tr><tr><th>常用方法</th><td><code>openDocument(...)</code>、<code>activateDocument(id)</code>、<code>saveDocument(id)</code>、<code>closeDocument(id)</code>、<code>closeAllDocuments</code>、<code>setSaveHandler(fn)</code>、<code>setCloseConfirmHandler(fn)</code>、<code>setDraftHandlers(...)</code></td></tr><tr><th>常用信号</th><td><code>documentOpened</code>、<code>documentClosed</code>、<code>documentActivated</code>、<code>documentDirtyChanged</code>、<code>documentTitleChanged</code>、<code>documentOrderChanged</code>、<code>documentCloseRejected</code>、<code>documentAddRequested</code>、<code>draftSaved</code></td></tr></tbody></table></div>
+<ul><li>多文档工作区独立示例：<code>examples/workspace/m14_workspace_demo.py</code>（<code>WorkspaceDemoWindow(parent=None)</code>），对应 Gallery <code>fluent-dock-widget/multi-doc-workspace</code>。</li></ul>
+<pre class="seo-code"><code>from fluentkit.components.workspace import DocumentTabView tabs = DocumentTabView
+tabs.documentActivated.connect(lambda doc_id: print(&quot;active:&quot;, doc_id))</code></pre>
 </section>
       <section id="HorizontalPipsPager" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
 <h3>HorizontalPipsPager <span class="seo-tag">官方</span></h3>

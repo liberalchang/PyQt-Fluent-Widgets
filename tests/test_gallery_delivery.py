@@ -237,6 +237,29 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
         self.assertIn("https://liberalchang.github.io/PySide6-Fluent-Kit/sitemap.xml", llms)
         self.assertGreaterEqual(llms.count("/pages/"), 57)
 
+        ia_zh_src = (site / "data-ia.js").read_text(encoding="utf-8")
+        ia_en_src = (site / "data-ia.en.js").read_text(encoding="utf-8")
+        for pid in ("basic-charts", "basic-drawing", "basic-ai"):
+            self.assertIn(f'"pageId": "{pid}"', ia_zh_src)
+            self.assertIn(f'"pageId": "{pid}"', ia_en_src)
+            self.assertIn(f"pages/{pid}.html", sitemap)
+            self.assertIn(f"en/pages/{pid}.html", sitemap)
+            self.assertIn(f"/pages/{pid}.html", llms)
+            self.assertIn(f"/en/pages/{pid}.html", llms)
+            for rel, asset_prefix in ((f"pages/{pid}.html", "assets/widgets/"), (f"en/pages/{pid}.html", "assets/en/widgets/")):
+                html = (site / rel).read_text(encoding="utf-8")
+                self.assertIn(asset_prefix, html)
+                self.assertIn('<section class="seo-subcategory"', html)
+        charts_html = (site / "pages" / "basic-charts.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/charts/LineChart.png", charts_html)
+        self.assertIn("../assets/widgets/charts/EChartsWidget.png", charts_html)
+        drawing_html = (site / "pages" / "basic-drawing.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/drawing/ImageAsset.png", drawing_html)
+        self.assertIn("../assets/widgets/drawing/ColorBar.png", drawing_html)
+        ai_html = (site / "pages" / "basic-ai.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/ai/StreamingChatView.png", ai_html)
+        self.assertIn("../assets/widgets/ai/ToolCallCard.png", ai_html)
+
         spec = importlib.util.spec_from_file_location(
             "submit_indexnow_tool", REPO_ROOT / "scripts" / "submit_indexnow.py"
         )

@@ -9,9 +9,9 @@ Reads ``docs/site/widget-screenshot-manifest.json``,
 
 The audit classifies each control by baseline issue type (trigger card /
 metadata panel / sparse preview / other), records the applied fix and the
-post-fix verification status, and re-checks all 934 images for width/height
-bounds, per-language hash uniqueness, English CJK leakage, preview errors and
-leftover trigger-card copy.
+post-fix verification status, and re-checks every zh/en image pair for
+width/height bounds, per-language hash uniqueness, English CJK leakage, preview
+errors and leftover trigger-card copy.
 """
 
 from __future__ import annotations
@@ -560,7 +560,9 @@ def main() -> int:
     lines: List[str] = []
     lines.append("# 逐控件截图审查报告")
     lines.append("")
-    lines.append("本报告覆盖 `docs/site/widget-screenshot-manifest.json` 中全部 467 个控件 × 中英文共 934 张截图。")
+    lines.append(
+        f"本报告覆盖 `docs/site/widget-screenshot-manifest.json` 中全部 {summary['widgetCount']} 个控件 × 中英文共 {summary['imageCount']} 张截图。"
+    )
     lines.append("")
     lines.append("## 统计摘要")
     lines.append("")

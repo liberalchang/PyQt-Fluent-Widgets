@@ -96,6 +96,9 @@
 <li><a href="./basic-icons.html">Icons</a></li>
 <li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
 <li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./basic-charts.html">Charts</a></li>
+<li><a href="./basic-drawing.html">Drawing &amp; 3D</a></li>
+<li><a href="./basic-ai.html">Conversation &amp; AI</a></li>
 <li><a href="./materials.html">Materials &amp; Theme</a></li>
 <li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
 <li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
@@ -572,6 +575,19 @@ pager.setPreviousButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)</code><
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundTabWidget</code></td></tr><tr><th>Signature</th><td><code>RoundTabWidget(parent=None, autoClose=False)</code></td></tr><tr><th>Common methods</th><td><code>setAutoCloseEnabled</code>, <code>insertTab</code>, <code>removeTab</code>, <code>clear</code></td></tr><tr><th>Common signals</th><td><code>currentChanged</code>, <code>tabCloseRequested</code>, <code>tabMoved</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RoundTabWidget widget = RoundTabWidget</code></pre>
+</section>
+      <section id="DocumentTabView" class="seo-widget" data-origin="custom" data-subcategory="nav-tabs-pager">
+<h3>DocumentTabView <span class="seo-tag">Custom</span></h3>
+<p>Multi-document tab container supporting dirty-state indicators, save/discard/cancel confirmation before closing, draft recovery, and view state save hooks.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/navigation/DocumentTabView.png" alt="DocumentTabView widget screenshot" loading="lazy">
+<figcaption>DocumentTabView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose</code></td></tr><tr><th>Signature</th><td><code>DocumentTabView(parent=None, *, emptyText=&quot;No open documents&quot;, movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)</code></td></tr><tr><th>Common methods</th><td><code>openDocument(...)</code>, <code>activateDocument(id)</code>, <code>saveDocument(id)</code>, <code>closeDocument(id)</code>, <code>closeAllDocuments</code>, <code>setSaveHandler(fn)</code>, <code>setCloseConfirmHandler(fn)</code>, <code>setDraftHandlers(...)</code></td></tr><tr><th>Common signals</th><td><code>documentOpened</code>, <code>documentClosed</code>, <code>documentActivated</code>, <code>documentDirtyChanged</code>, <code>documentTitleChanged</code>, <code>documentOrderChanged</code>, <code>documentCloseRejected</code>, <code>documentAddRequested</code>, <code>draftSaved</code></td></tr></tbody></table></div>
+<ul><li>Standalone multi-document workspace example: <code>examples/workspace/m14_workspace_demo.py</code> (<code>WorkspaceDemoWindow(parent=None)</code>), corresponding to Gallery <code>fluent-dock-widget/multi-doc-workspace</code>.</li></ul>
+<pre class="seo-code"><code>from fluentkit.components.workspace import DocumentTabView tabs = DocumentTabView
+tabs.documentActivated.connect(lambda doc_id: print(&quot;active:&quot;, doc_id))</code></pre>
 </section>
       <section id="HorizontalPipsPager" class="seo-widget" data-origin="official" data-subcategory="nav-tabs-pager">
 <h3>HorizontalPipsPager <span class="seo-tag">Official</span></h3>

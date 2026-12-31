@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chart Management | PySide6-Fluent-Kit Docs</title>
-  <meta name="description" content="ECharts chart widgets and chart management with fallback.">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Chart Management, Engineering Components, EChartsWidget, EChartsWidgetStrict, ChartManager">
+  <meta name="description" content="Unified lifecycle management for ECharts chart instances.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Chart Management, Engineering Components, ChartManager">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,17 +17,17 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="Chart Management | PySide6-Fluent-Kit Docs">
-  <meta property="og:description" content="ECharts chart widgets and chart management with fallback.">
+  <meta property="og:description" content="Unified lifecycle management for ECharts chart instances.">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-charts/EChartsWidget.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-charts/ChartManager.png">
   <meta property="og:image:alt" content="Chart Management — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chart Management | PySide6-Fluent-Kit Docs">
-  <meta name="twitter:description" content="ECharts chart widgets and chart management with fallback.">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-charts/EChartsWidget.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chart Management | PySide6-Fluent-Kit Docs","description":"ECharts chart widgets and chart management with fallback.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-charts/EChartsWidget.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Chart Management, Engineering Components, EChartsWidget, EChartsWidgetStrict, ChartManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Chart Management","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"}]}]}</script>
+  <meta name="twitter:description" content="Unified lifecycle management for ECharts chart instances.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-charts/ChartManager.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chart Management | PySide6-Fluent-Kit Docs","description":"Unified lifecycle management for ECharts chart instances.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-charts/ChartManager.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Chart Management, Engineering Components, ChartManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Chart Management","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../styles.css">
   <style>
@@ -96,6 +96,9 @@
 <li><a href="./basic-icons.html">Icons</a></li>
 <li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
 <li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./basic-charts.html">Charts</a></li>
+<li><a href="./basic-drawing.html">Drawing &amp; 3D</a></li>
+<li><a href="./basic-ai.html">Conversation &amp; AI</a></li>
 <li><a href="./materials.html">Materials &amp; Theme</a></li>
 <li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
 <li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
@@ -107,57 +110,9 @@
     <main class="seo-article">
       <p class="seo-muted">Engineering Components</p>
       <h1>Chart Management</h1>
-      <p>ECharts chart widgets and chart management with fallback.</p>
-      <section class="seo-subcategory" id="eng-charts-e1-widget"><h2>E1 Chart Widgets</h2>
-      <section id="EChartsWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e1-widget">
-<h3>EChartsWidget <span class="seo-tag">Custom</span></h3>
-<p><code>EChartsWidget</code> includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use <code>echarts_widget_strict.EChartsWidgetStrict</code>.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-charts/EChartsWidget.png" alt="EChartsWidget widget screenshot" loading="lazy">
-<figcaption>EChartsWidget</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>Signature</th><td><code>EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required</code></td></tr><tr><th>Common methods</th><td><code>setOption(option)</code>, <code>pushData(data)</code>, <code>contextMenuEvent(event)</code></td></tr><tr><th>Common signals</th><td><code>chartClicked(dict)</code>, <code>pageReloaded</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from fluentkit.components.charts import EChartsWidget
-from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
-host = QWidget
-host.resize(860, 520)
-layout = QVBoxLayout(host) chart = EChartsWidget(host)
-option = basic_line_chart( x_data=[&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;Traffic Trend&quot;
-)
-chart.setOption(option)
-chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
-layout.addWidget(chart) host.show
-sys.exit(app.exec)</code></pre>
-</section>
-      <section id="EChartsWidgetStrict" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e1-widget">
-<h3>EChartsWidgetStrict <span class="seo-tag">Custom</span></h3>
-<p><code>EChartsWidget</code> includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use <code>echarts_widget_strict.EChartsWidgetStrict</code>.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-charts/EChartsWidgetStrict.png" alt="EChartsWidgetStrict widget screenshot" loading="lazy">
-<figcaption>EChartsWidgetStrict</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>Signature</th><td><code>EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required</code></td></tr><tr><th>Common methods</th><td><code>setOption(option)</code>, <code>pushData(data)</code>, <code>contextMenuEvent(event)</code></td></tr><tr><th>Common signals</th><td><code>chartClicked(dict)</code>, <code>pageReloaded</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from fluentkit.components.charts import EChartsWidget
-from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
-host = QWidget
-host.resize(860, 520)
-layout = QVBoxLayout(host) chart = EChartsWidget(host)
-option = basic_line_chart( x_data=[&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;Traffic Trend&quot;
-)
-chart.setOption(option)
-chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
-layout.addWidget(chart) host.show
-sys.exit(app.exec)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-charts-e2-manager"><h2>E2 Chart Management &amp; Fallback</h2>
-      <section id="ChartManager" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e2-manager">
+      <p>Unified lifecycle management for ECharts chart instances.</p>
+      <section class="seo-subcategory" id="eng-charts-manager"><h2>Chart Management</h2>
+      <section id="ChartManager" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-manager">
 <h3>ChartManager <span class="seo-tag">Custom</span></h3>
 <p>Centrally manages configuration registration, hot updates, reloading, and unregistration for multiple <code>EChartsWidget</code> instances; the <code>presets</code> submodule provides line, bar, donut/pie, scatter, map, candlestick, radar, treemap, gauge, 3D, and <code>managed_*</code> presets.</p>
 <div class="seo-images">

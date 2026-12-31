@@ -1242,6 +1242,31 @@ print('OK_NO_NUMPY_VISPY')
             self.assertIn(f"pages/{pid}.html", sitemap)
         self.assertTrue(any(w["id"] == "VispyM15Extensions" for w in custom_by_id["vispy"]["widgets"]))
 
+        # New basic categories (charts / drawing / AI) exist in IA, static pages, sitemap and index.
+        top_categories = {s["id"]: [c["id"] for c in s["categories"]] for s in ia_payload["sections"]}
+        self.assertEqual(top_categories["basic"][-3:], ["charts", "drawing", "ai"])
+        self.assertEqual(
+            top_categories["engineering"],
+            ["eng-data", "eng-workspace", "eng-drawing", "eng-ai", "eng-charts"],
+        )
+        for pid in ("basic-charts", "basic-drawing", "basic-ai"):
+            self.assertIn(f'"id": "{pid}"', ia_raw)
+            self.assertTrue((site_dir / "pages" / f"{pid}.html").exists())
+            self.assertTrue((site_dir / "en" / "pages" / f"{pid}.html").exists())
+            self.assertIn(f"pages/{pid}.html", sitemap)
+            self.assertIn(f'href="pages/{pid}.html"', index_html)
+            en_html = (site_dir / "en" / "pages" / f"{pid}.html").read_text(encoding="utf-8")
+            self.assertIn(
+                f'rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/{pid}.html"',
+                en_html,
+            )
+        charts_html = (site_dir / "pages" / "basic-charts.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/charts/LineChart.png", charts_html)
+        drawing_html = (site_dir / "pages" / "basic-drawing.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/drawing/ImageAsset.png", drawing_html)
+        ai_html = (site_dir / "pages" / "basic-ai.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/ai/StreamingChatView.png", ai_html)
+
         # 2. Search indexes aliases; ToggleButton is mapped as public alias of TogglePushButton
         self.assertIn("(w.aliases || []).join(' ')", app_js)
         self.assertIs(q.ToggleButton, q.TogglePushButton)
