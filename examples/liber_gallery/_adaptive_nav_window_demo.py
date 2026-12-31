@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import Optional, Type
 
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
-from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from shiboken6 import isValid as _is_valid_qobject
 
@@ -68,7 +68,6 @@ def _make_scroll_page(object_name: str, top_margin: int) -> tuple[ScrollArea, QW
     scroll = ScrollArea()
     scroll.setObjectName(object_name)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
     scroll.enableTransparentBackground()
     scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
     host = QWidget(scroll)

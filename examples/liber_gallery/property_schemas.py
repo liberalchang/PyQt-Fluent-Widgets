@@ -388,7 +388,8 @@ def _echarts_full(values: Mapping[str, Any]) -> str:
     return (
         "# 可选依赖：pip install PySide6-Addons numpy\n"
         "import sys\n"
-        "from PySide6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget\n"
+        "from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget\n"
+        "from fluentkit import BodyLabel\n"
         "from fluentkit.components.charts import ChartManager, EChartsWidget\n"
         "from fluentkit.components.charts import echarts_widget as _ec_mod\n\n"
         "def main():\n"
@@ -397,7 +398,7 @@ def _echarts_full(values: Mapping[str, Any]) -> str:
         "    win.setWindowTitle('EChartsWidget 父窗口示例')\n"
         "    layout = QVBoxLayout(win)\n"
         "    if not getattr(_ec_mod, 'WEBENGINE_AVAILABLE', False):\n"
-        "        layout.addWidget(QLabel('缺少 QtWebEngine 依赖，请安装 PySide6-Addons 与 numpy。'))\n"
+        "        layout.addWidget(BodyLabel('缺少 QtWebEngine 依赖，请安装 PySide6-Addons 与 numpy。'))\n"
         "        win.resize(520, 180)\n"
         "        win.show()\n"
         "        return app.exec()\n"

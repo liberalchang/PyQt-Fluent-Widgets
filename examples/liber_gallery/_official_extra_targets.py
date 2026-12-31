@@ -165,7 +165,9 @@ def _build_window_launcher(cls_name: str, label: str, desc: str, parent: Optiona
             w = cls()
             w.setWindowTitle(label)
             w.resize(820, 520)
-            page = QWidget()
+            from fluentkit import SimpleCardWidget
+
+            page = SimpleCardWidget()
             page.setObjectName(f"page_{cls_name}")
             QVBoxLayout(page).addWidget(SubtitleLabel(f"{label} 内容页", page))
             w.addSubInterface(page, FluentIcon.HOME, "首页")
@@ -192,7 +194,9 @@ def _build_splash_screen(item, parent):
         w = FluentWindow()
         w.setWindowTitle("SplashScreen 演示窗口")
         w.resize(760, 480)
-        pg = QWidget()
+        from fluentkit import SimpleCardWidget
+
+        pg = SimpleCardWidget()
         pg.setObjectName("splashHome")
         QVBoxLayout(pg).addWidget(SubtitleLabel("启动完成，已进入主窗口", pg))
         w.addSubInterface(pg, FluentIcon.HOME, "首页")

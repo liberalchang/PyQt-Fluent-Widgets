@@ -20,7 +20,6 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QApplication,
-    QFrame,
     QGridLayout,
     QHBoxLayout,
     QVBoxLayout,
@@ -38,12 +37,13 @@ from fluentkit import (
     PushButton,
     ScrollArea,
     SearchLineEdit,
+    SimpleCardWidget,
     StrongBodyLabel,
     SubtitleLabel,
     ToolButton,
 )
 
-from .previews import _wrap_card, build_dependency_fallback, create_preview_widget
+from .previews import _wrap_card, build_dependency_fallback, create_preview_widget, preview_page
 from .extended_items import extensions
 
 _EXTENSIONS = {
@@ -195,9 +195,7 @@ def _target_drop_down_color_palette(parent=None) -> QWidget:
 def _target_adaptive_layout(parent=None) -> QWidget:
     from fluentkit import AdaptiveLayout
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=6)
     tip = CaptionLabel("AdaptiveLayout：根据容器宽度在宽/中/窄断点间自动重排。", outer)
     lay.addWidget(tip)
 
@@ -217,16 +215,12 @@ def _target_adaptive_layout(parent=None) -> QWidget:
 def _target_adaptive_grid_layout(parent=None) -> QWidget:
     from fluentkit import AdaptiveGridLayout
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=6)
     lay.addWidget(CaptionLabel("AdaptiveGridLayout：随容器宽度自动切换列数（等高卡片）。", outer))
 
     scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
-    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
-    scroll.viewport().setStyleSheet("background: transparent;")
+    scroll.enableTransparentBackground()
     content = QWidget(scroll)
     content.setObjectName("adaptiveGridScrollHost")
     content.setStyleSheet("#adaptiveGridScrollHost { background: transparent; }")
@@ -246,9 +240,7 @@ def _target_adaptive_grid_layout(parent=None) -> QWidget:
 def _target_adaptive_panel(parent=None) -> QWidget:
     from fluentkit import AdaptivePanel
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=0)
     panel = AdaptivePanel(outer, panelTitle="属性面板", panelSide="right")
     main_card = CardWidget(panel)
     ml = QVBoxLayout(main_card)
@@ -274,9 +266,7 @@ def _target_adaptive_panel(parent=None) -> QWidget:
 def _target_fluent_splitter(parent=None) -> QWidget:
     from fluentkit import FluentSplitter
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(14, 14, 14, 14)
+    outer, lay = preview_page(parent, margins=(14, 14, 14, 14), spacing=6)
     lay.addWidget(StrongBodyLabel("FluentSplitter（带折叠按钮与主题化手柄）", outer))
     sp = FluentSplitter(Qt.Horizontal, outer)
     for title in ("左侧导航", "主工作区", "属性检查"):
@@ -295,9 +285,7 @@ def _target_fluent_splitter(parent=None) -> QWidget:
 def _target_drag_only_splitter(parent=None) -> QWidget:
     from fluentkit import DragOnlySplitter
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(14, 14, 14, 14)
+    outer, lay = preview_page(parent, margins=(14, 14, 14, 14), spacing=6)
     lay.addWidget(StrongBodyLabel("DragOnlySplitter（极简拖拽手柄）", outer))
     sp = DragOnlySplitter(Qt.Horizontal, outer)
     for title in ("日志输出", "控制台"):
@@ -316,19 +304,10 @@ def _target_drag_only_splitter(parent=None) -> QWidget:
 # ---------------- command-bar-variants ----------------
 def _make_command_bar_card(title: str, cls_getter: Callable[[], type], *, vertical: bool = False, parent=None) -> QWidget:
     bar_cls = cls_getter()
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(10)
+    outer, cl = _wrap_card(title, "", parent)
 
-    card = CardWidget(outer)
-    cl = QVBoxLayout(card)
-    cl.setContentsMargins(18, 16, 18, 16)
-    cl.setSpacing(10)
-    cl.addWidget(StrongBodyLabel(title, card))
-
-    status = CaptionLabel("点击任意命令按钮测试响应", card)
-    bar = bar_cls(card)
+    status = CaptionLabel("点击任意命令按钮测试响应", outer)
+    bar = bar_cls(outer)
     for ic, text in (
         (FluentIcon.ADD, "新建"),
         (FluentIcon.EDIT, "编辑"),
@@ -345,8 +324,7 @@ def _make_command_bar_card(title: str, cls_getter: Callable[[], type], *, vertic
     else:
         cl.addWidget(bar)
     cl.addWidget(status)
-    lay.addWidget(card)
-    lay.addStretch(1)
+    cl.addStretch(1)
     outer.commandBar = bar
     outer.statusLabel = status
     return outer
@@ -398,19 +376,10 @@ def _make_tool_panel_card(
 ) -> QWidget:
     from fluentkit import DrawIcon
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(10)
+    outer, cl = _wrap_card(title, "", parent)
 
-    card = CardWidget(outer)
-    cl = QVBoxLayout(card)
-    cl.setContentsMargins(18, 16, 18, 16)
-    cl.setSpacing(10)
-    cl.addWidget(StrongBodyLabel(title, card))
-
-    status = BodyLabel("请选择工具按钮", card)
-    panel = panel_factory(card)
+    status = BodyLabel("请选择工具按钮", outer)
+    panel = panel_factory(outer)
     tool_defs = [
         {"icon": DrawIcon.CURSOR, "tooltip": "选择", "text": "选择"},
         {"icon": DrawIcon.LINE, "tooltip": "直线", "text": "直线"},
@@ -439,8 +408,7 @@ def _make_tool_panel_card(
         cl.addWidget(panel)
 
     cl.addWidget(status)
-    lay.addWidget(card)
-    lay.addStretch(1)
+    cl.addStretch(1)
     outer.toolPanel = panel
     outer.statusLabel = status
     return outer
@@ -490,10 +458,7 @@ def _target_responsive_tool_panel_view(parent=None) -> QWidget:
 def _target_drawer(parent=None) -> QWidget:
     from fluentkit import Drawer
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 16, 16, 16)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(16, 16, 16, 16), spacing=10)
 
     stage = CardWidget(outer)
     stage.setMinimumHeight(260)
@@ -561,7 +526,7 @@ def _build_drawer_window_demo() -> QWidget:
     dw.setWindowTitle("DrawerWindow 示例")
     dw.resize(820, 520)
 
-    central = QWidget(dw)
+    central = SimpleCardWidget(dw)
     cl = QVBoxLayout(central)
     cl.setContentsMargins(24, 24, 24, 24)
     cl.setSpacing(14)
@@ -635,10 +600,7 @@ def _target_drawer_window(parent=None) -> QWidget:
 def _target_state_view(parent=None) -> QWidget:
     from fluentkit import StateView, ViewState
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=10)
 
     btns = QHBoxLayout()
     content = CardWidget(outer)
@@ -670,9 +632,7 @@ def _target_state_view(parent=None) -> QWidget:
 
 
 def _target_empty_state(parent=None) -> QWidget:
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=6)
     status = CaptionLabel("点击缺省页操作按钮测试重试回调。", outer)
     empty = EmptyState(
         title="暂无匹配数据",
@@ -764,10 +724,7 @@ def _build_single_icon_browser(cls_name: str, enum_cls, parent=None) -> QWidget:
     all_items = list(enum_cls)
     page_size = 60
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
-    lay.setSpacing(8)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=8)
 
     bar = QHBoxLayout()
     title_lbl = StrongBodyLabel(f"{cls_name} ({len(all_items)})", outer)
@@ -787,9 +744,7 @@ def _build_single_icon_browser(cls_name: str, enum_cls, parent=None) -> QWidget:
 
     scroll = ScrollArea(outer)
     scroll.setWidgetResizable(True)
-    scroll.setFrameShape(QFrame.NoFrame)
-    scroll.setStyleSheet("ScrollArea, QScrollArea { border: none; background: transparent; }")
-    scroll.viewport().setStyleSheet("background: transparent;")
+    scroll.enableTransparentBackground()
     grid_host = QWidget(scroll)
     grid_host.setObjectName("singleIconGridHost")
     grid_host.setStyleSheet("#singleIconGridHost { background: transparent; }")
@@ -902,10 +857,7 @@ def _target_tool_call_card(parent=None) -> QWidget:
 def _target_diff_view(parent=None) -> QWidget:
     from fluentkit import DiffView, DiffViewMode
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(16, 14, 16, 14)
-    lay.setSpacing(10)
+    outer, lay = preview_page(parent, margins=(16, 14, 16, 14), spacing=10)
 
     diff_text = (
         "--- a/top_nav.py\n"
@@ -972,9 +924,7 @@ def _target_citation_view(parent=None) -> QWidget:
 def _target_chat_conversation_view(parent=None) -> QWidget:
     from fluentkit import ChatConversationView, ChatRole
 
-    outer = QWidget(parent)
-    lay = QVBoxLayout(outer)
-    lay.setContentsMargins(12, 12, 12, 12)
+    outer, lay = preview_page(parent, margins=(12, 12, 12, 12), spacing=0)
     conv = ChatConversationView(outer)
     conv.addMessage(ChatRole.USER, "请展示原生纯 Qt 对话控件。")
     conv.addMessage(

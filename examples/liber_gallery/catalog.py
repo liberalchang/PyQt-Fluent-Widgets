@@ -434,12 +434,11 @@ for i in range(6):
         "previewFactory": "list_details_view",
         "screenshot": "assets/widgets/liber-layout/list-details-view.png",
         "keywords": "layout list details master detail 列表 详情 主从",
-        "code": """from PySide6.QtWidgets import QListWidget, QLabel
-from fluentkit import ListDetailsView
+        "code": """from fluentkit import BodyLabel, ListDetailsView, ListWidget
 
 view = ListDetailsView()
-view.setListWidget(QListWidget())
-view.setDetailWidget(QLabel("详情内容"))
+view.setListWidget(ListWidget())
+view.setDetailWidget(BodyLabel("详情内容"))
 """,
     },
     {
@@ -461,11 +460,11 @@ view.setDetailWidget(QLabel("详情内容"))
         "screenshot": "assets/widgets/liber-layout/fluent-dock-widget.png",
         "keywords": "layout dock panel float 停靠 浮动 工作区",
         "code": """from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMainWindow, QLabel
-from fluentkit import FluentDockWidget
+from PySide6.QtWidgets import QMainWindow
+from fluentkit import BodyLabel, FluentDockWidget
 
 win = QMainWindow()
-dock = FluentDockWidget("属性", win, objectName="propDock", widget=QLabel("停靠内容"))
+dock = FluentDockWidget("属性", win, objectName="propDock", widget=BodyLabel("停靠内容"))
 win.addDockWidget(Qt.RightDockWidgetArea, dock)
 """,
     },
@@ -488,10 +487,9 @@ win.addDockWidget(Qt.RightDockWidgetArea, dock)
         "previewFactory": "state_feedback",
         "screenshot": "assets/widgets/liber-feedback/state-feedback.png",
         "keywords": "feedback state empty skeleton loading error 状态 空态 骨架屏 重试",
-        "code": """from PySide6.QtWidgets import QLabel
-from fluentkit import StateView, ViewState
+        "code": """from fluentkit import BodyLabel, StateView, ViewState
 
-sv = StateView(content=QLabel("数据内容"), state=ViewState.CONTENT)
+sv = StateView(content=BodyLabel("数据内容"), state=ViewState.CONTENT)
 sv.setState(ViewState.LOADING)
 sv.setState(ViewState.EMPTY)
 sv.setState(ViewState.ERROR)
