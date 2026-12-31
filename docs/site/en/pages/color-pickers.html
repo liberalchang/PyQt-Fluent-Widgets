@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extended Color Pickers | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Adds circular preset swatches, a global screen color picker, dropdown palettes, and four integrated color buttons on top of the official ColorDialog.">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Extended Color Pickers, Date &amp; Dialogs, CircleColorPicker, ScreenColorPicker, ColorButton / ColorPalette / DropDownColorPalette, CustomDropDownColorPalette, CustomDropDownColorPicker, HorizontalCircleColorPicker, VerticalCircleColorPicker, FlowCircleColorPicker">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Extended Color Pickers | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Adds circular preset swatches, a global screen color picker, dropdown palettes, and four integrated color buttons on top of the official ColorDialog.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/color-pickers/CircleColorPicker.png">
+  <meta property="og:image:alt" content="Extended Color Pickers — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Extended Color Pickers | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Adds circular preset swatches, a global screen color picker, dropdown palettes, and four integrated color buttons on top of the official ColorDialog.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/color-pickers/CircleColorPicker.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Extended Color Pickers | PySide6-Fluent-Kit Docs","description":"Adds circular preset swatches, a global screen color picker, dropdown palettes, and four integrated color buttons on top of the official ColorDialog.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/color-pickers/CircleColorPicker.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Extended Color Pickers, Date & Dialogs, CircleColorPicker, ScreenColorPicker, ColorButton / ColorPalette / DropDownColorPalette, CustomDropDownColorPalette, CustomDropDownColorPicker, HorizontalCircleColorPicker, VerticalCircleColorPicker, FlowCircleColorPicker","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Extended Color Pickers","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/color-pickers">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/color-pickers.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./buttons.html">Buttons</a></li>
+<li><a href="./selection.html">Checkboxes and Switches</a></li>
+<li><a href="./combos.html">Combo Boxes</a></li>
+<li><a href="./sliders.html">Sliders and Numeric Input</a></li>
+<li><a href="./text-inputs.html">Text and Label Input</a></li>
+<li><a href="./labels-icons.html">Labels and Icons</a></li>
+<li><a href="./cards-layout.html">Cards and Layouts</a></li>
+<li><a href="./windows.html">Fluent Windows</a></li>
+<li><a href="./navigation-widgets.html">Navigation Widgets</a></li>
+<li><a href="./feedback.html">Info Bars and Badges</a></li>
+<li><a href="./flyout-menu.html">Tooltips, Flyouts, and Menus</a></li>
+<li><a href="./progress.html">Progress Indicators</a></li>
+<li><a href="./data-views.html">Lists, Trees, and Tables</a></li>
+<li><a href="./tabs-scroll.html">Tabs, Paging, and Scrolling</a></li>
+<li><a href="./date-time.html">Date and Time</a></li>
+<li><a href="./dialogs.html">Pop-ups and Dialogs</a></li>
+<li><a href="./settings.html">Settings Cards</a></li>
+<li><a href="./material-media.html">Acrylic and Multimedia</a></li>
+<li><a href="./common-utils.html">Theme, Config, and Routing</a></li>
+<li><a href="./top-navigation.html">Top Navigation Window and Navigation Bar</a></li>
+<li><a href="./drawer-window.html">Drawer Window</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid Window</a></li>
+<li><a href="./splitter.html">Splitters</a></li>
+<li><a href="./menu-bar.html">Menu Bar</a></li>
+<li><a href="./command-bar.html">Command Bars (Official &amp; Enhanced)</a></li>
+<li><a href="./tool-panel.html">Tool Panels</a></li>
+<li><a href="./color-pickers.html" aria-current="page" class="is-active">Extended Color Pickers</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D and Interactive Drawing</a></li>
+<li><a href="./echarts.html">ECharts Charts</a></li>
+<li><a href="./chat-streaming.html">Streaming Chat (WebEngine)</a></li>
+<li><a href="./chat-native.html">Native Chat (Pure Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon and DrawIcon</a></li>
+<li><a href="./data-workspace.html">Data Workspace and Business Workflows (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">Workspace and Dock Shell (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">Multi-Conversation AI Workspace (M8 / M16)</a></li>
+<li><a href="./liber-input.html">Input (M3–M9 Extensions)</a></li>
+<li><a href="./liber-data.html">Data (M3–M9 Extensions)</a></li>
+<li><a href="./liber-navigation.html">Navigation (M3–M9 Extensions)</a></li>
+<li><a href="./liber-command.html">Command (M3–M9 Extensions)</a></li>
+<li><a href="./liber-windows.html">Windows (M3–M9 Extensions)</a></li>
+<li><a href="./liber-layout.html">Layout (M3–M9 Extensions)</a></li>
+<li><a href="./liber-feedback.html">Feedback (M3–M9 Extensions)</a></li>
+<li><a href="./liber-icons.html">Icons (M3–M9 Extensions)</a></li>
+<li><a href="./liber-drawing.html">Drawing (M3–M9 Extensions)</a></li>
+<li><a href="./liber-charts.html">Charts (M3–M9 Extensions)</a></li>
+<li><a href="./liber-ai.html">AI (M3–M9 Extensions)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Date &amp; Dialogs</p>
+      <h1>Extended Color Pickers</h1>
+      <p>Adds circular preset swatches, a global screen color picker, dropdown palettes, and four integrated color buttons on top of the official <code>ColorDialog</code>.</p>
+      <p class="seo-muted">Module: <code>fluentkit.components.dialog_box.{circle_color_picker, color_palette, color_picker_button, screen_color_picker}</code></p>
+      <pre class="seo-code"><code>from fluentkit import CircleColorPicker, ScreenColorPicker, ColorPalette, DropDownColorPalette, ColorButton</code></pre>
+      <h2>Widgets &amp; Examples</h2>
+      <section id="CircleColorPicker" class="seo-widget">
+<h3>CircleColorPicker</h3>
+<p>A horizontal row of circular preset color swatches with right-click removal, adding custom colors, and live selection feedback.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/CircleColorPicker.png" alt="CircleColorPicker screenshot" loading="lazy">
+<figcaption>CircleColorPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CircleColorPicker</code></td></tr><tr><th>Signature</th><td><code>CircleColorPicker(colors=None, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setColors(list)</code>, <code>setColor(color)</code>, <code>color()</code>, <code>addColor(color)</code>, <code>removeColor(color)</code></td></tr><tr><th>Common signals</th><td><code>colorChanged(QColor)</code>, <code>addColorClicked()</code>, <code>colorRemoved(QColor)</code>, <code>colorAdded(QColor)</code>, <code>colorsChanged(list)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CircleColorPicker
+
+picker = CircleColorPicker(colors=[&quot;#009faa&quot;, &quot;#0f6cbd&quot;, &quot;#107c10&quot;, &quot;#d83b01&quot;])
+picker.colorChanged.connect(lambda c: print(&quot;selected:&quot;, c.name()))</code></pre>
+</section>
+      <section id="ScreenColorPicker" class="seo-widget">
+<h3>ScreenColorPicker</h3>
+<p>Includes a color preview, HEX input, and an eyedropper trigger button; call <code>startPicking()</code> or click the button to start fullscreen pixel sampling (supports wheel zoom and <code>Esc</code> to cancel).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/ScreenColorPicker.png" alt="ScreenColorPicker screenshot" loading="lazy">
+<figcaption>ScreenColorPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ScreenColorPicker</code></td></tr><tr><th>Signature</th><td><code>ScreenColorPicker(color=Qt.white, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>startPicking()</code>, <code>setColor(color)</code></td></tr><tr><th>Common signals</th><td><code>colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ScreenColorPicker
+
+eyedropper = ScreenColorPicker()
+eyedropper.colorChanged.connect(lambda c: print(&quot;picked:&quot;, c.name()))
+# Call eyedropper.startPicking() to enter fullscreen color-picking mode</code></pre>
+</section>
+      <section id="ColorButton" class="seo-widget">
+<h3>ColorButton / ColorPalette / DropDownColorPalette</h3>
+<p><code>ColorPalette</code> is a floating grid of theme and standard colors; <code>DropDownColorPalette</code> wraps it as a dropdown button; <code>ColorButton</code> integrates every entry point, with single-mode variants <code>ColorDialogButton</code>, <code>CircleColorButton</code>, and <code>ScreenColorButton</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/ColorButton.png" alt="ColorButton / ColorPalette / DropDownColorPalette screenshot" loading="lazy">
+<figcaption>ColorButton / ColorPalette / DropDownColorPalette</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ColorPalette, DropDownColorPalette, ColorButton, ColorDialogButton, CircleColorButton, ScreenColorButton</code></td></tr><tr><th>Signature</th><td><code>ColorButton(color, title, parent=None, icon=None, showPreview=True, customColors=None)</code></td></tr><tr><th>Common signals</th><td><code>colorChanged(QColor)</code> / <code>colorSelected(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from fluentkit import ColorButton, DropDownColorPalette, FluentIcon
+
+btn = ColorButton(QColor(&quot;#009faa&quot;), &quot;Stroke color&quot;)
+btn.colorChanged.connect(lambda c: print(c.name()))
+dd_palette = DropDownColorPalette(FluentIcon.PALETTE)</code></pre>
+</section>
+      <section id="CustomDropDownColorPalette" class="seo-widget">
+<h3>CustomDropDownColorPalette</h3>
+<p>Custom dropdown color palette. Can be imported directly via <code>from fluentkit import CustomDropDownColorPalette</code> (included in the Liber Gallery interactive preview and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/CustomDropDownColorPalette.png" alt="CustomDropDownColorPalette screenshot" loading="lazy">
+<figcaption>CustomDropDownColorPalette</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CustomDropDownColorPalette</code></td></tr><tr><th>Signature</th><td><code>CustomDropDownColorPalette(icon=FIF.PALETTE, parent=None, color=&#39;#009faa&#39;, paletteColors=None, customColors=None, enableAlpha=False)</code></td></tr><tr><th>Common methods</th><td><code>setColor</code>, <code>setPaletteColors</code>, <code>setCustomColors</code>, <code>addCustomColor</code></td></tr><tr><th>Common signals</th><td><code>colorChanged</code>, <code>customColorsUpdated</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CustomDropDownColorPalette
+
+widget = CustomDropDownColorPalette()</code></pre>
+</section>
+      <section id="CustomDropDownColorPicker" class="seo-widget">
+<h3>CustomDropDownColorPicker</h3>
+<p>Custom dropdown color picker. Can be imported directly via <code>from fluentkit import CustomDropDownColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/CustomDropDownColorPicker.png" alt="CustomDropDownColorPicker screenshot" loading="lazy">
+<figcaption>CustomDropDownColorPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CustomDropDownColorPicker</code></td></tr><tr><th>Signature</th><td><code>CustomDropDownColorPicker(color=&#39;#009faa&#39;, title=&#39;&#39;, parent=None, icon=None, showPreview=True, customColors=None, enableAlpha=True)</code></td></tr><tr><th>Common methods</th><td><code>setColor</code>, <code>setEnableAlpha</code>, <code>setCustomColors</code>, <code>addCustomColor</code></td></tr><tr><th>Common signals</th><td><code>customColorsUpdated</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CustomDropDownColorPicker
+
+widget = CustomDropDownColorPicker()</code></pre>
+</section>
+      <section id="HorizontalCircleColorPicker" class="seo-widget">
+<h3>HorizontalCircleColorPicker</h3>
+<p>Horizontal circular color picker. Can be imported directly via <code>from fluentkit import HorizontalCircleColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/HorizontalCircleColorPicker.png" alt="HorizontalCircleColorPicker screenshot" loading="lazy">
+<figcaption>HorizontalCircleColorPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import HorizontalCircleColorPicker</code></td></tr><tr><th>Signature</th><td><code>HorizontalCircleColorPicker(colors=None, parent=None, spacing=10, showAddButton=True)</code></td></tr><tr><th>Common methods</th><td><code>setSpacing</code>, <code>setColors</code>, <code>addColor</code>, <code>removeColor</code></td></tr><tr><th>Common signals</th><td><code>colorChanged</code>, <code>addColorClicked</code>, <code>colorRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import HorizontalCircleColorPicker
+
+widget = HorizontalCircleColorPicker()</code></pre>
+</section>
+      <section id="VerticalCircleColorPicker" class="seo-widget">
+<h3>VerticalCircleColorPicker</h3>
+<p>Vertical circular color picker. Can be imported directly via <code>from fluentkit import VerticalCircleColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/VerticalCircleColorPicker.png" alt="VerticalCircleColorPicker screenshot" loading="lazy">
+<figcaption>VerticalCircleColorPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import VerticalCircleColorPicker</code></td></tr><tr><th>Signature</th><td><code>VerticalCircleColorPicker(colors=None, parent=None, spacing=10, showAddButton=True)</code></td></tr><tr><th>Common methods</th><td><code>setSpacing</code>, <code>setColors</code>, <code>addColor</code>, <code>removeColor</code></td></tr><tr><th>Common signals</th><td><code>colorChanged</code>, <code>addColorClicked</code>, <code>colorRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VerticalCircleColorPicker
+
+widget = VerticalCircleColorPicker()</code></pre>
+</section>
+      <section id="FlowCircleColorPicker" class="seo-widget">
+<h3>FlowCircleColorPicker</h3>
+<p>Flow-layout circular color picker. Can be imported directly via <code>from fluentkit import FlowCircleColorPicker</code> (included in the Liber Gallery interactive preview and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/color-pickers/FlowCircleColorPicker.png" alt="FlowCircleColorPicker screenshot" loading="lazy">
+<figcaption>FlowCircleColorPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FlowCircleColorPicker</code></td></tr><tr><th>Signature</th><td><code>FlowCircleColorPicker(colors=None, parent=None, horizontalSpacing=10, verticalSpacing=10, showAddButton=True)</code></td></tr><tr><th>Common methods</th><td><code>setHorizontalSpacing</code>, <code>setVerticalSpacing</code>, <code>setColors</code>, <code>addColor</code></td></tr><tr><th>Common signals</th><td><code>colorChanged</code>, <code>addColorClicked</code>, <code>colorRemoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FlowCircleColorPicker
+
+widget = FlowCircleColorPicker()</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./tool-panel.html">Previous: Tool Panels</a></div>
+        <div><a href="./vispy.html">Next: Vispy 2D/3D and Interactive Drawing</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

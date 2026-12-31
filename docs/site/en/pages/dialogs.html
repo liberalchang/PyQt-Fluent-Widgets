@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pop-ups and Dialogs | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="A Fluent modal dialog system built on an overlay mask. For extended color picker widgets (CircleColorPicker, ScreenColorPicker, etc.).">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Pop-ups and Dialogs, Date and Dialogs, MessageBox / Dialog / MessageDialog / MessageBoxBase, FolderListDialog / ColorDialog, MaskDialogBase, FlyoutDialog, TopNavigationDialog, IndeterminateProgressRingDialog, ShortcutPicker, ShortcutDialog">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Pop-ups and Dialogs | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="A Fluent modal dialog system built on an overlay mask. For extended color picker widgets (CircleColorPicker, ScreenColorPicker, etc.).">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/dialogs-preview.png">
+  <meta property="og:image:alt" content="Pop-ups and Dialogs — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pop-ups and Dialogs | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="A Fluent modal dialog system built on an overlay mask. For extended color picker widgets (CircleColorPicker, ScreenColorPicker, etc.).">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/dialogs-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Pop-ups and Dialogs | PySide6-Fluent-Kit Docs","description":"A Fluent modal dialog system built on an overlay mask. For extended color picker widgets (CircleColorPicker, ScreenColorPicker, etc.).","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/dialogs-preview.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Pop-ups and Dialogs, Date and Dialogs, MessageBox / Dialog / MessageDialog / MessageBoxBase, FolderListDialog / ColorDialog, MaskDialogBase, FlyoutDialog, TopNavigationDialog, IndeterminateProgressRingDialog, ShortcutPicker, ShortcutDialog","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Pop-ups and Dialogs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/dialogs">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/dialogs.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./buttons.html">Buttons</a></li>
+<li><a href="./selection.html">Checkboxes and Switches</a></li>
+<li><a href="./combos.html">Combo Boxes</a></li>
+<li><a href="./sliders.html">Sliders and Numeric Input</a></li>
+<li><a href="./text-inputs.html">Text and Label Input</a></li>
+<li><a href="./labels-icons.html">Labels and Icons</a></li>
+<li><a href="./cards-layout.html">Cards and Layouts</a></li>
+<li><a href="./windows.html">Fluent Windows</a></li>
+<li><a href="./navigation-widgets.html">Navigation Widgets</a></li>
+<li><a href="./feedback.html">Info Bars and Badges</a></li>
+<li><a href="./flyout-menu.html">Tooltips, Flyouts, and Menus</a></li>
+<li><a href="./progress.html">Progress Indicators</a></li>
+<li><a href="./data-views.html">Lists, Trees, and Tables</a></li>
+<li><a href="./tabs-scroll.html">Tabs, Paging, and Scrolling</a></li>
+<li><a href="./date-time.html">Date and Time</a></li>
+<li><a href="./dialogs.html" aria-current="page" class="is-active">Pop-ups and Dialogs</a></li>
+<li><a href="./settings.html">Settings Cards</a></li>
+<li><a href="./material-media.html">Acrylic and Multimedia</a></li>
+<li><a href="./common-utils.html">Theme, Config, and Routing</a></li>
+<li><a href="./top-navigation.html">Top Navigation Window and Navigation Bar</a></li>
+<li><a href="./drawer-window.html">Drawer Window</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid Window</a></li>
+<li><a href="./splitter.html">Splitters</a></li>
+<li><a href="./menu-bar.html">Menu Bar</a></li>
+<li><a href="./command-bar.html">Command Bars (Official &amp; Enhanced)</a></li>
+<li><a href="./tool-panel.html">Tool Panels</a></li>
+<li><a href="./color-pickers.html">Extended Color Pickers</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D and Interactive Drawing</a></li>
+<li><a href="./echarts.html">ECharts Charts</a></li>
+<li><a href="./chat-streaming.html">Streaming Chat (WebEngine)</a></li>
+<li><a href="./chat-native.html">Native Chat (Pure Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon and DrawIcon</a></li>
+<li><a href="./data-workspace.html">Data Workspace and Business Workflows (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">Workspace and Dock Shell (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">Multi-Conversation AI Workspace (M8 / M16)</a></li>
+<li><a href="./liber-input.html">Input (M3–M9 Extensions)</a></li>
+<li><a href="./liber-data.html">Data (M3–M9 Extensions)</a></li>
+<li><a href="./liber-navigation.html">Navigation (M3–M9 Extensions)</a></li>
+<li><a href="./liber-command.html">Command (M3–M9 Extensions)</a></li>
+<li><a href="./liber-windows.html">Windows (M3–M9 Extensions)</a></li>
+<li><a href="./liber-layout.html">Layout (M3–M9 Extensions)</a></li>
+<li><a href="./liber-feedback.html">Feedback (M3–M9 Extensions)</a></li>
+<li><a href="./liber-icons.html">Icons (M3–M9 Extensions)</a></li>
+<li><a href="./liber-drawing.html">Drawing (M3–M9 Extensions)</a></li>
+<li><a href="./liber-charts.html">Charts (M3–M9 Extensions)</a></li>
+<li><a href="./liber-ai.html">AI (M3–M9 Extensions)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Date and Dialogs</p>
+      <h1>Pop-ups and Dialogs</h1>
+      <p>A Fluent modal dialog system built on an overlay mask. For extended color picker widgets (<code>CircleColorPicker</code>, <code>ScreenColorPicker</code>, etc.), see &quot;Extended Color Pickers&quot; in the sidebar.</p>
+      <p class="seo-muted">Module: <code>fluentkit.components.dialog_box</code></p>
+      <h2>Dialog widgets</h2>
+      <section id="MessageBox" class="seo-widget">
+<h3>MessageBox / Dialog / MessageDialog / MessageBoxBase</h3>
+<p><code>MessageBox</code> shows a masked prompt inside the parent window; <code>Dialog</code> is a standalone frameless dialog; <code>MessageDialog</code> is a simplified message box; for custom forms, inherit <code>MessageBoxBase</code>. Note that <code>MessageBoxBase</code> requires a valid <code>parent</code> in its constructor (it calls <code>parent.width()</code> internally).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/dialogs-preview.png" alt="Preview of the MessageBoxBase form dialog" loading="lazy">
+<figcaption>RenameDialog (inherits MessageBoxBase) form appearance preview</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>Common methods</th><td><code>validate()</code>, <code>exec()</code>, <code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit
+
+class RenameDialog(MessageBoxBase):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.titleLabel = SubtitleLabel(&quot;Rename project&quot;, self)
+        self.nameEdit = LineEdit(self)
+        self.nameEdit.setPlaceholderText(&quot;Enter a new name&quot;)
+        self.viewLayout.addWidget(self.titleLabel)
+        self.viewLayout.addWidget(self.nameEdit)
+        self.widget.setMinimumWidth(360)
+
+    def validate(self):
+        return bool(self.nameEdit.text().strip())
+
+if __name__ == &quot;__main__&quot;:
+    app = QApplication(sys.argv)
+    window = QWidget()
+    window.resize(640, 480)
+    window.show()
+    dlg = RenameDialog(window)
+    print(&quot;accepted:&quot;, dlg.exec())</code></pre>
+</section>
+      <section id="FolderListDialog" class="seo-widget">
+<h3>FolderListDialog / ColorDialog</h3>
+<p><code>FolderListDialog</code> manages a directory list; <code>ColorDialog</code> provides an HSV color wheel, RGB/HEX input, and an alpha channel slider (likewise requires a valid parent window).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/folder-list-dialog-preview.png" alt="Preview of the FolderListDialog directory management dialog" loading="lazy">
+<figcaption>FolderListDialog: directory whitelist list management popup</figcaption>
+</figure>
+<figure><img src="../../assets/en/folder-color-dialog-preview.png" alt="Preview of the ColorDialog color picker" loading="lazy">
+<figcaption>ColorDialog: HSV color wheel and RGB/HEX color picker dialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FolderListDialog, ColorDialog</code></td></tr><tr><th>Common signals</th><td><code>ColorDialog.colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from fluentkit import ColorDialog
+
+# window is a valid parent QWidget
+dlg = ColorDialog(QColor(&quot;#009faa&quot;), &quot;Choose theme color&quot;, window, enableAlpha=False)
+dlg.colorChanged.connect(lambda c: print(c.name()))</code></pre>
+</section>
+      <h2>Subclasses and base class reference</h2>
+      <section id="MaskDialogBase" class="seo-widget">
+<h3>MaskDialogBase</h3>
+<p>The base class for dialogs with a translucent mask and soft shadow (inherits <code>QDialog</code>); <code>MessageBoxBase</code>, <code>ColorDialog</code>, and <code>FolderListDialog</code> are all built on it. Supports dragging to move and clicking the mask to close.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MaskDialogBase</code></td></tr><tr><th>Signature</th><td><code>MaskDialogBase(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setShadowEffect(blurRadius=60, offset=(0, 10), color=...)</code>, <code>setMaskColor(color)</code>, <code>setClosableOnMaskClicked(isClosable)</code>, <code>isClosableOnMaskClicked()</code>, <code>setDraggable(draggable)</code>, <code>isDraggable()</code>, <code>done(code)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
+from fluentkit import MaskDialogBase, BodyLabel, PrimaryPushButton
+
+class CustomMaskDialog(MaskDialogBase):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setClosableOnMaskClicked(True)
+        self.setDraggable(True)
+        lay = QVBoxLayout(self.widget)
+        lay.addWidget(BodyLabel(&quot;Custom masked dialog content&quot;, self.widget))
+        ok = PrimaryPushButton(&quot;Close&quot;, self.widget)
+        ok.clicked.connect(self.accept)
+        lay.addWidget(ok)</code></pre>
+</section>
+      <h2>Extended widgets (PRO parity)</h2>
+      <section id="FlyoutDialog" class="seo-widget">
+<h3>FlyoutDialog</h3>
+<p>A flyout dialog. Can be imported directly via <code>from fluentkit import FlyoutDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/FlyoutDialog.png" alt="FlyoutDialog screenshot" loading="lazy">
+<figcaption>FlyoutDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FlyoutDialog</code></td></tr><tr><th>Signature</th><td><code>FlyoutDialog(title=&#39;&#39;, content=&#39;&#39;, icon=None, image=None, isClosable=True, parent=None, *, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;, showButtons=True, target=None)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setImage</code></td></tr><tr><th>Common signals</th><td><code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FlyoutDialog
+
+widget = FlyoutDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <section id="TopNavigationDialog" class="seo-widget">
+<h3>TopNavigationDialog</h3>
+<p>A top-navigation dialog. Can be imported directly via <code>from fluentkit import TopNavigationDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/TopNavigationDialog.png" alt="TopNavigationDialog screenshot" loading="lazy">
+<figcaption>TopNavigationDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import TopNavigationDialog</code></td></tr><tr><th>Signature</th><td><code>TopNavigationDialog(title=&#39;&#39;, parent=None, *, showButtons=True, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>addSubInterface</code>, <code>removeInterface</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>currentChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TopNavigationDialog
+
+widget = TopNavigationDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <section id="IndeterminateProgressRingDialog" class="seo-widget">
+<h3>IndeterminateProgressRingDialog</h3>
+<p>A waiting dialog. Can be imported directly via <code>from fluentkit import IndeterminateProgressRingDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/IndeterminateProgressRingDialog.png" alt="IndeterminateProgressRingDialog screenshot" loading="lazy">
+<figcaption>IndeterminateProgressRingDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import IndeterminateProgressRingDialog</code></td></tr><tr><th>Signature</th><td><code>IndeterminateProgressRingDialog(title=&#39;Please wait&#39;, content=&#39;&#39;, parent=None, cancelable=True, ringSize=48)</code></td></tr><tr><th>Common methods</th><td><code>setTitle</code>, <code>setContent</code>, <code>setCancelButtonVisible</code>, <code>setCancelButtonText</code></td></tr><tr><th>Common signals</th><td><code>canceled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressRingDialog
+
+widget = IndeterminateProgressRingDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <section id="ShortcutPicker" class="seo-widget">
+<h3>ShortcutPicker</h3>
+<p>A shortcut key picker. Can be imported directly via <code>from fluentkit import ShortcutPicker</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/ShortcutPicker.png" alt="ShortcutPicker screenshot" loading="lazy">
+<figcaption>ShortcutPicker</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ShortcutPicker</code></td></tr><tr><th>Signature</th><td><code>ShortcutPicker(shortcut=&#39;&#39;, parent=None, *, clearButtonVisible=True, requireModifier=False, validator=None)</code></td></tr><tr><th>Common methods</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code>, <code>startRecording</code></td></tr><tr><th>Common signals</th><td><code>shortcutChanged</code>, <code>keySequenceChanged</code>, <code>recordingChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ShortcutPicker
+
+widget = ShortcutPicker(&quot;Ctrl+K&quot;)</code></pre>
+</section>
+      <section id="ShortcutDialog" class="seo-widget">
+<h3>ShortcutDialog</h3>
+<p>A shortcut key dialog. Can be imported directly via <code>from fluentkit import ShortcutDialog</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/dialogs/ShortcutDialog.png" alt="ShortcutDialog screenshot" loading="lazy">
+<figcaption>ShortcutDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ShortcutDialog</code></td></tr><tr><th>Signature</th><td><code>ShortcutDialog(title=&#39;Set Shortcut&#39;, content=&#39;Press the key combination you want to assign.&#39;, shortcut=&#39;&#39;, parent=None, *, requireModifier=False, validator=None)</code></td></tr><tr><th>Common methods</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code></td></tr><tr><th>Common signals</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ShortcutDialog
+
+widget = ShortcutDialog(parent=parent)
+widget.show()</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./date-time.html">Previous: Date and Time</a></div>
+        <div><a href="./settings.html">Next: Settings Cards</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

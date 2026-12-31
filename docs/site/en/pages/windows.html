@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluent Windows | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Provides WinUI 3-style main windows with side navigation and a splash screen. For the extended horizontal top navigation, see &quot;Top Navigation&quot;.">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Fluent Windows, Windows and Navigation, FluentWindow / MSFluentWindow / SplitFluentWindow, SplashScreen, FluentWidget, FluentTitleBar, MSFluentTitleBar, SplitTitleBar, FilledFluentWindow, FilledMSFluentWindow, FilledSplitFluentWindow, FluentMainWindow, GuideWindow, FluentWidgetTitleBar / FluentTitleBarButton">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Fluent Windows | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Provides WinUI 3-style main windows with side navigation and a splash screen. For the extended horizontal top navigation, see &quot;Top Navigation&quot;.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/acrylic-nav.png">
+  <meta property="og:image:alt" content="Fluent Windows — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluent Windows | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Provides WinUI 3-style main windows with side navigation and a splash screen. For the extended horizontal top navigation, see &quot;Top Navigation&quot;.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/acrylic-nav.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Fluent Windows | PySide6-Fluent-Kit Docs","description":"Provides WinUI 3-style main windows with side navigation and a splash screen. For the extended horizontal top navigation, see \"Top Navigation\".","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/acrylic-nav.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Fluent Windows, Windows and Navigation, FluentWindow / MSFluentWindow / SplitFluentWindow, SplashScreen, FluentWidget, FluentTitleBar, MSFluentTitleBar, SplitTitleBar, FilledFluentWindow, FilledMSFluentWindow, FilledSplitFluentWindow, FluentMainWindow, GuideWindow, FluentWidgetTitleBar / FluentTitleBarButton","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Fluent Windows","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/windows">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/windows.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./buttons.html">Buttons</a></li>
+<li><a href="./selection.html">Checkboxes and Switches</a></li>
+<li><a href="./combos.html">Combo Boxes</a></li>
+<li><a href="./sliders.html">Sliders and Numeric Input</a></li>
+<li><a href="./text-inputs.html">Text and Label Input</a></li>
+<li><a href="./labels-icons.html">Labels and Icons</a></li>
+<li><a href="./cards-layout.html">Cards and Layouts</a></li>
+<li><a href="./windows.html" aria-current="page" class="is-active">Fluent Windows</a></li>
+<li><a href="./navigation-widgets.html">Navigation Widgets</a></li>
+<li><a href="./feedback.html">Info Bars and Badges</a></li>
+<li><a href="./flyout-menu.html">Tooltips, Flyouts, and Menus</a></li>
+<li><a href="./progress.html">Progress Indicators</a></li>
+<li><a href="./data-views.html">Lists, Trees, and Tables</a></li>
+<li><a href="./tabs-scroll.html">Tabs, Paging, and Scrolling</a></li>
+<li><a href="./date-time.html">Date and Time</a></li>
+<li><a href="./dialogs.html">Pop-ups and Dialogs</a></li>
+<li><a href="./settings.html">Settings Cards</a></li>
+<li><a href="./material-media.html">Acrylic and Multimedia</a></li>
+<li><a href="./common-utils.html">Theme, Config, and Routing</a></li>
+<li><a href="./top-navigation.html">Top Navigation Window and Navigation Bar</a></li>
+<li><a href="./drawer-window.html">Drawer Window</a></li>
+<li><a href="./hybrid-window.html">QML Hybrid Window</a></li>
+<li><a href="./splitter.html">Splitters</a></li>
+<li><a href="./menu-bar.html">Menu Bar</a></li>
+<li><a href="./command-bar.html">Command Bars (Official &amp; Enhanced)</a></li>
+<li><a href="./tool-panel.html">Tool Panels</a></li>
+<li><a href="./color-pickers.html">Extended Color Pickers</a></li>
+<li><a href="./vispy.html">Vispy 2D/3D and Interactive Drawing</a></li>
+<li><a href="./echarts.html">ECharts Charts</a></li>
+<li><a href="./chat-streaming.html">Streaming Chat (WebEngine)</a></li>
+<li><a href="./chat-native.html">Native Chat (Pure Qt)</a></li>
+<li><a href="./extra-icons.html">AntDesignIcon and DrawIcon</a></li>
+<li><a href="./data-workspace.html">Data Workspace and Business Workflows (M14 / M22 / M28)</a></li>
+<li><a href="./workspace-tools.html">Workspace and Dock Shell (M5 / M14)</a></li>
+<li><a href="./ai-conversations.html">Multi-Conversation AI Workspace (M8 / M16)</a></li>
+<li><a href="./liber-input.html">Input (M3–M9 Extensions)</a></li>
+<li><a href="./liber-data.html">Data (M3–M9 Extensions)</a></li>
+<li><a href="./liber-navigation.html">Navigation (M3–M9 Extensions)</a></li>
+<li><a href="./liber-command.html">Command (M3–M9 Extensions)</a></li>
+<li><a href="./liber-windows.html">Windows (M3–M9 Extensions)</a></li>
+<li><a href="./liber-layout.html">Layout (M3–M9 Extensions)</a></li>
+<li><a href="./liber-feedback.html">Feedback (M3–M9 Extensions)</a></li>
+<li><a href="./liber-icons.html">Icons (M3–M9 Extensions)</a></li>
+<li><a href="./liber-drawing.html">Drawing (M3–M9 Extensions)</a></li>
+<li><a href="./liber-charts.html">Charts (M3–M9 Extensions)</a></li>
+<li><a href="./liber-ai.html">AI (M3–M9 Extensions)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Windows and Navigation</p>
+      <h1>Fluent Windows</h1>
+      <p>Provides WinUI 3-style main windows with side navigation and a splash screen. For the extended horizontal top navigation, see &quot;Top Navigation&quot;; for the four-way drawer, see &quot;Drawer Window&quot;.</p>
+      <p class="seo-muted">Module: <code>fluentkit.window.{fluent_window, splash_screen}</code></p>
+      <h2>Widgets &amp; Examples</h2>
+      <section id="FluentWindow" class="seo-widget">
+<h3>FluentWindow / MSFluentWindow / SplitFluentWindow</h3>
+<p><code>FluentWindow</code> is the standard main window with an expandable sidebar; <code>MSFluentWindow</code> uses a Store-style compact persistent navigation bar; <code>SplitFluentWindow</code> is a split main window (both sidebar and menu sit below the full title bar). The extended edition adds <code>showReturnButton=True</code> and <code>setMenuBar()</code>, plus an optional adaptive sidebar navigation.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/acrylic-nav.png" alt="Live capture of a window with acrylic side navigation" loading="lazy">
+<figcaption>Acrylic effect reference for the side-navigation FluentWindow (not the horizontal top navigation)</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentWindow, MSFluentWindow, SplitFluentWindow, FluentIcon, NavigationItemPosition</code></td></tr><tr><th>Signature</th><td><code>FluentWindow(parent=None, showReturnButton=True, autoResizeNavigation=False, autoExpandWidth=False, autoDetectContentMinimumWidth=False)</code></td></tr><tr><th>Common methods</th><td><code>addSubInterface(widget, icon, text, position=...)</code>, <code>removeInterface(widget)</code>, <code>switchTo(widget)</code>, <code>setMenuBar(menuBar)</code>; adaptive navigation: <code>navigationInterface.setAutoExpandWidthEnabled(bool)</code>, <code>setAutoResizeEnabled(bool)</code>, <code>setAutoDetectContentMinimumWidthEnabled(bool)</code>, <code>getAutoResizeRange()</code>, <code>effectiveExpandWidth()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import FluentWindow, FluentIcon, NavigationItemPosition
+
+class MainWin(FluentWindow):
+    def __init__(self):
+        super().__init__(showReturnButton=True)
+        self.resize(900, 600)
+        home_page = QWidget(self)
+        home_page.setObjectName(&quot;homePage&quot;)
+        settings_page = QWidget(self)
+        settings_page.setObjectName(&quot;settingsPage&quot;)
+        self.addSubInterface(home_page, FluentIcon.HOME, &quot;Home&quot;)
+        self.addSubInterface(
+            settings_page, FluentIcon.SETTING, &quot;Settings&quot;,
+            position=NavigationItemPosition.BOTTOM
+        )
+
+if __name__ == &quot;__main__&quot;:
+    app = QApplication(sys.argv)
+    win = MainWin()
+    win.show()
+    sys.exit(app.exec())</code></pre>
+</section>
+      <section id="SplashScreen" class="seo-widget">
+<h3>SplashScreen</h3>
+<p>A cold-start transition page that fades out when initialization finishes by calling <code>finish()</code>. For a QML-animated splash screen, see <code>HybridSplashScreen</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/splash-screen-preview.png" alt="Real render preview of the SplashScreen startup page" loading="lazy">
+<figcaption>SplashScreen as the host window&#39;s startup transition page</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SplashScreen, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>SplashScreen(icon, parent=None, enableShadow=True)</code></td></tr><tr><th>Common methods</th><td><code>setIconSize(QSize)</code>, <code>finish()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import QSize
+from fluentkit import SplashScreen, FluentIcon
+
+# window is an already created FluentWindow instance
+splash = SplashScreen(FluentIcon.APPLICATION, window)
+splash.setIconSize(QSize(96, 96))
+splash.finish()</code></pre>
+</section>
+      <section id="FluentWidget" class="seo-widget">
+<h3>FluentWidget</h3>
+<p>A frameless Fluent window base class without a built-in navigation bar (inherits <code>BackgroundAnimationWidget</code> and <code>FramelessWindow</code>), supporting Mica/Acrylic background materials, rounded-corner preference, and custom title bar colors. Suitable for login pages, wizards, standalone tool windows, or main windows with a custom layout.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentWidget</code></td></tr><tr><th>Signature</th><td><code>FluentWidget(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setMaterialMode(mode)</code>, <code>setMicaEffectEnabled(isEnabled, isAlt=False)</code>, <code>setAcrylicEffectEnabled(isEnabled)</code>, <code>setCustomBackgroundColor(light, dark)</code>, <code>setTitleBar(titleBar)</code>, <code>setWindowEffect(effect)</code>, <code>setWindowTitleBarColor(color)</code>, <code>setRoundedCornersEnabled(isEnabled=True)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
+from fluentkit import FluentWidget, TitleLabel
+
+class ToolWindow(FluentWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(&quot;Standalone tool window&quot;)
+        self.resize(640, 420)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(24, 56, 24, 24)
+        layout.addWidget(TitleLabel(&quot;FluentWidget without navigation bar&quot;, self))</code></pre>
+</section>
+      <section id="FluentTitleBar" class="seo-widget">
+<h3>FluentTitleBar</h3>
+<p>The standard Fluent title bar used by <code>FluentWindow</code> by default (inherits <code>TitleBar</code>), containing the app icon and title text, with optional return button and embedded <code>MenuBar</code> support added in the extended edition.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentTitleBar</code></td></tr><tr><th>Signature</th><td><code>FluentTitleBar(parent)</code></td></tr><tr><th>Common methods</th><td><code>setTitle(title)</code>, <code>setIcon(icon)</code>, <code>setMenuBar(menuBar)</code>, <code>setReturnButtonVisible(isVisible)</code>, <code>menuBar()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentWidget, FluentTitleBar
+
+win = FluentWidget()
+bar = FluentTitleBar(win)
+bar.setTitle(&quot;Custom title bar example&quot;)
+win.setTitleBar(bar)</code></pre>
+</section>
+      <section id="MSFluentTitleBar" class="seo-widget">
+<h3>MSFluentTitleBar</h3>
+<p>A Microsoft Store-style title bar inheriting <code>FluentTitleBar</code>; works with the <code>MSFluentWindow</code> layout to adjust icon and title spacing.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MSFluentTitleBar</code></td></tr><tr><th>Signature</th><td><code>MSFluentTitleBar(parent)</code></td></tr><tr><th>Common methods</th><td>Inherits <code>FluentTitleBar</code> (<code>setTitle</code>, <code>setIcon</code>, <code>setMenuBar</code>, <code>setReturnButtonVisible</code>)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MSFluentWindow, MSFluentTitleBar
+
+win = MSFluentWindow()
+win.setTitleBar(MSFluentTitleBar(win))
+win.setWindowTitle(&quot;Store-style window&quot;)</code></pre>
+</section>
+      <section id="SplitTitleBar" class="seo-widget">
+<h3>SplitTitleBar</h3>
+<p>A split-style title bar used with <code>SplitFluentWindow</code> (inherits <code>TitleBar</code>), leaving room for the navigation bar on the left that extends to the top.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SplitTitleBar</code></td></tr><tr><th>Signature</th><td><code>SplitTitleBar(parent)</code></td></tr><tr><th>Common methods</th><td><code>setTitle(title)</code>, <code>setIcon(icon)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SplitFluentWindow, SplitTitleBar
+
+win = SplitFluentWindow()
+win.setTitleBar(SplitTitleBar(win))
+win.setWindowTitle(&quot;Split title bar window&quot;)</code></pre>
+</section>
+      <section id="FilledFluentWindow" class="seo-widget">
+<h3>FilledFluentWindow</h3>
+<p>A filled Fluent window. Can be imported directly via <code>from fluentkit import FilledFluentWindow</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/windows/FilledFluentWindow.png" alt="FilledFluentWindow screenshot" loading="lazy">
+<figcaption>FilledFluentWindow</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FilledFluentWindow</code></td></tr><tr><th>Signature</th><td><code>FilledFluentWindow(parent=None, showReturnButton=True)</code></td></tr><tr><th>Common methods</th><td><code>addSubInterface</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledFluentWindow
+
+widget = FilledFluentWindow()
+widget.show()</code></pre>
+</section>
+      <section id="FilledMSFluentWindow" class="seo-widget">
+<h3>FilledMSFluentWindow</h3>
+<p>A filled Microsoft Store-style Fluent window. Can be imported directly via <code>from fluentkit import FilledMSFluentWindow</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/windows/FilledMSFluentWindow.png" alt="FilledMSFluentWindow screenshot" loading="lazy">
+<figcaption>FilledMSFluentWindow</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FilledMSFluentWindow</code></td></tr><tr><th>Signature</th><td><code>FilledMSFluentWindow(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addSubInterface</code>, <code>switchTo</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledMSFluentWindow
+
+widget = FilledMSFluentWindow()
+widget.show()</code></pre>
+</section>
+      <section id="FilledSplitFluentWindow" class="seo-widget">
+<h3>FilledSplitFluentWindow</h3>
+<p>A filled split Fluent window. Can be imported directly via <code>from fluentkit import FilledSplitFluentWindow</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/windows/FilledSplitFluentWindow.png" alt="FilledSplitFluentWindow screenshot" loading="lazy">
+<figcaption>FilledSplitFluentWindow</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FilledSplitFluentWindow</code></td></tr><tr><th>Signature</th><td><code>FilledSplitFluentWindow(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addSubInterface</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledSplitFluentWindow
+
+widget = FilledSplitFluentWindow()
+widget.show()</code></pre>
+</section>
+      <section id="FluentMainWindow" class="seo-widget">
+<h3>FluentMainWindow</h3>
+<p>A Fluent main window. Can be imported directly via <code>from fluentkit import FluentMainWindow</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/windows/FluentMainWindow.png" alt="FluentMainWindow screenshot" loading="lazy">
+<figcaption>FluentMainWindow</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentMainWindow</code></td></tr><tr><th>Signature</th><td><code>FluentMainWindow(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setMenuBar</code>, <code>addMenu</code>, <code>setMenuBarVisible</code>, <code>addToolBar</code></td></tr><tr><th>Common signals</th><td><code>statusMessageChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentMainWindow
+
+widget = FluentMainWindow()
+widget.show()</code></pre>
+</section>
+      <section id="GuideWindow" class="seo-widget">
+<h3>GuideWindow</h3>
+<p>A step-by-step guide window. Can be imported directly via <code>from fluentkit import GuideWindow</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/windows/GuideWindow.png" alt="GuideWindow screenshot" loading="lazy">
+<figcaption>GuideWindow</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import GuideWindow</code></td></tr><tr><th>Signature</th><td><code>GuideWindow(parent=None, showReturnButton=False, *, prevText=&#39;上一步&#39;, nextText=&#39;下一步&#39;, finishText=&#39;完成&#39;)</code></td></tr><tr><th>Common methods</th><td><code>addStep</code>, <code>addSubInterface</code>, <code>removeInterface</code>, <code>setCurrentIndex</code></td></tr><tr><th>Common signals</th><td><code>stepChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import GuideWindow
+
+widget = GuideWindow()
+widget.show()</code></pre>
+</section>
+      <section id="FluentWidgetTitleBar" class="seo-widget">
+<h3>FluentWidgetTitleBar / FluentTitleBarButton</h3>
+<p>The title bar <code>FluentWidgetTitleBar</code> paired with the standalone frameless <code>FluentWidget</code> window, the title bar icon button <code>FluentTitleBarButton</code> (new in v1.11.0), and the background theme color table <code>FluentBackgroundTheme</code>.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentWidgetTitleBar, FluentTitleBarButton, FluentBackgroundTheme</code></td></tr><tr><th>Signature</th><td><code>FluentWidgetTitleBar(parent) / FluentTitleBarButton(icon, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>FluentTitleBarButton.setIcon(icon)</code>, <code>icon()</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FluentIcon, FluentTitleBarButton, FluentBackgroundTheme
+
+btn = FluentTitleBarButton(FluentIcon.SETTING)
+print(FluentBackgroundTheme.DEFAULT_BLUE)</code></pre>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./cards-layout.html">Previous: Cards and Layouts</a></div>
+        <div><a href="./navigation-widgets.html">Next: Navigation Widgets</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
