@@ -125,6 +125,7 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
                     Path("feed.xml"),
                 ]
                 rels.extend(p.relative_to(tmp_site) for p in sorted((tmp_site / "pages").glob("*.html")))
+                rels.extend(p.relative_to(tmp_site) for p in sorted((tmp_site / "en" / "pages").glob("*.html")))
                 rels.extend(
                     p.relative_to(tmp_site)
                     for p in sorted(tmp_site.glob("*.txt"))
@@ -246,6 +247,230 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
         self.assertEqual(payload["key"], key)
         self.assertTrue(payload["keyLocation"].endswith(f"/{key_file.name}"))
         self.assertGreaterEqual(len(payload["urlList"]), 59)
+
+    @staticmethod
+    def _load_js_window_array(js_path: Path, var_name: str):
+        node = shutil.which("node")
+        if not node:
+            return None
+        code = (
+            "const fs=require('fs'),vm=require('vm');"
+            "const s={window:{}};vm.createContext(s);"
+            "vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),s,{filename:process.argv[1]});"
+            "process.stdout.write(JSON.stringify(s.window[process.argv[2]]||[]));"
+        )
+        res = subprocess.run(
+            [node, "-e", code, str(js_path), var_name],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=False,
+        )
+        assert res.returncode == 0, res.stderr + res.stdout
+        return json.loads(res.stdout)
+
+    @staticmethod
+    def _normalize_widget_shape(w):
+        api = w.get("api") or {}
+        return {
+            "id": w.get("id"),
+            "aliases": sorted(w.get("aliases") or []),
+            "origin": w.get("origin") or "",
+            "extraDep": bool(w.get("extraDep")),
+            "images": len(w.get("images") or []),
+            "hasSummary": bool(w.get("summary")),
+            "hasDifference": bool(w.get("difference")),
+            "apiKeys": sorted(k for k in ("importPath", "signature", "methods", "signals", "scenes") if api.get(k)),
+            "notes": len(w.get("notes") or []),
+            "examples": [(e.get("lang") or "python", e.get("kind") or "") for e in (w.get("examples") or [])],
+            "hasCode": bool(w.get("code")),
+            "codeKind": w.get("codeKind") or "",
+        }
+
+    @classmethod
+    def _normalize_page_shape(cls, p):
+        def section_shape(s):
+            t = s.get("table")
+            sw = s.get("switcher")
+            return {
+                "id": s.get("id"),
+                "aliases": sorted(s.get("aliases") or []),
+                "keys": sorted(s.keys()),
+                "hasHeading": bool(s.get("heading")),
+                "paragraphs": len(s.get("paragraphs") or []),
+                "paragraphsAfter": len(s.get("paragraphsAfter") or []),
+                "bullets": len(s.get("bullets") or []),
+                "codeBlocks": [(c.get("lang") or "", c.get("kind") or "", bool(c.get("title"))) for c in (s.get("codeBlocks") or [])],
+                "images": len(s.get("images") or []),
+                "table": ([len(t.get("headers") or []), len(t.get("rows") or []), [len(r) for r in (t.get("rows") or [])]] if t else None),
+                "switcher": ({"id": sw.get("id"), "options": [(o.get("key"), o.get("lang") or "") for o in (sw.get("options") or [])]} if sw else None),
+                "callout": bool(s.get("callout")),
+            }
+        return {
+            "id": p.get("id"),
+            "topGroup": p.get("topGroup") or "",
+            "origin": p.get("origin") or "",
+            "isHome": bool(p.get("isHome")),
+            "hasModule": bool(p.get("module")),
+            "hasImportHint": bool(p.get("importHint")),
+            "hasLead": bool(p.get("lead")),
+            "stats": len(p.get("stats") or []),
+            "overviewItems": len(p.get("overviewItems") or []),
+            "callout": bool(p.get("callout")),
+            "sections": [section_shape(s) for s in (p.get("sections") or [])],
+            "widgetGroups": [
+                {"hasTitle": bool(g.get("title")), "widgets": [cls._normalize_widget_shape(w) for w in (g.get("widgets") or [])]}
+                for g in (p.get("widgetGroups") or [])
+            ],
+            "widgets": [cls._normalize_widget_shape(w) for w in (p.get("widgets") or [])],
+        }
+
+    def test_english_docs_structure_and_static_site(self):
+        site = DOCS_SITE_DIR
+        node = shutil.which("node")
+        cjk_re = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]")
+
+        en_guides_path = site / "data-guides.en.js"
+        app_en_path = site / "app.en.js"
+        en_index_path = site / "en" / "index.html"
+        self.assertTrue(en_guides_path.is_file(), "Missing docs/site/data-guides.en.js")
+        self.assertTrue(app_en_path.is_file(), "Missing docs/site/app.en.js")
+        self.assertTrue(en_index_path.is_file(), "Missing docs/site/en/index.html")
+
+        # English SPA shell mirrors Chinese site structure and English-only UI copy
+        en_index = en_index_path.read_text(encoding="utf-8")
+        zh_index = (site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en">', en_index)
+        self.assertIn('href="../styles.css"', en_index)
+        self.assertIn('src="../data-guides.en.js"', en_index)
+        self.assertIn('src="../app.en.js"', en_index)
+        self.assertIn('data-lang-switch="zh"', en_index)
+        self.assertIn('data-lang-switch="en"', zh_index)
+        for dom_id in (
+            "site-header", "mobile-menu-btn", "search-trigger", "theme-toggle",
+            "sidebar", "sidebar-content", "doc-main", "doc-article", "doc-footer",
+            "outline-nav", "search-modal", "search-input", "search-results",
+            "mobile-outline-toggle", "lightbox", "toast",
+        ):
+            self.assertIn(f'id="{dom_id}"', en_index, f"English SPA missing #{dom_id}")
+            self.assertIn(f'id="{dom_id}"', zh_index, f"Chinese SPA missing #{dom_id}")
+        self.assertIsNone(cjk_re.search(en_index), "English SPA shell contains CJK text")
+        app_en = app_en_path.read_text(encoding="utf-8")
+        self.assertIsNone(cjk_re.search(app_en), "app.en.js contains CJK UI text")
+        for token in (
+            "DOCS_GUIDES_EN", "DOCS_OFFICIAL_EN", "DOCS_CUSTOM_EN", "DOCS_LIBER_EN",
+            "Getting Started", "Basic Inputs", "Data Views, Tables & Forms",
+            "Windows & Navigation", "Layout & Cards", "Feedback & Overlays",
+            "Charts & Drawing", "Chat & AI", "Common & Extended Icons",
+            "updateLangSwitch", "data-lang-switch", "resolveAssetSrc",
+        ):
+            self.assertIn(token, app_en)
+
+        en_guides_src = en_guides_path.read_text(encoding="utf-8")
+        self.assertIsNone(cjk_re.search(en_guides_src), "data-guides.en.js contains CJK text")
+        if node:
+            zh_guides = self._load_js_window_array(site / "data-guides.js", "DOCS_GUIDES")
+            en_guides = self._load_js_window_array(en_guides_path, "DOCS_GUIDES_EN")
+            self.assertEqual(len(zh_guides), 11)
+            self.assertEqual(len(en_guides), len(zh_guides))
+            self.assertEqual([p["id"] for p in en_guides], [p["id"] for p in zh_guides])
+            for zh_p, en_p in zip(zh_guides, en_guides):
+                self.assertEqual(
+                    self._normalize_page_shape(en_p),
+                    self._normalize_page_shape(zh_p),
+                    f"English guide structure differs for {zh_p['id']}",
+                )
+                self.assertEqual(sorted(en_p.keys()), sorted(zh_p.keys()), f"Top-level keys differ for {zh_p['id']}")
+
+            # Optional EN data files from parallel workers: verify full parity when present in this branch.
+            en_data_pairs = [
+                ("data-official.js", "data-official.en.js", "DOCS_OFFICIAL", "DOCS_OFFICIAL_EN", 19),
+                ("data-custom.js", "data-custom.en.js", "DOCS_CUSTOM", "DOCS_CUSTOM_EN", 16),
+                ("data-liber.js", "data-liber.en.js", "DOCS_LIBER", "DOCS_LIBER_EN", 11),
+            ]
+            en_all_pages = list(en_guides)
+            for zh_file, en_file, zh_var, en_var, expected_count in en_data_pairs:
+                en_path = site / en_file
+                if not en_path.is_file():
+                    continue
+                zh_pages = self._load_js_window_array(site / zh_file, zh_var)
+                en_pages = self._load_js_window_array(en_path, en_var)
+                self.assertEqual(len(zh_pages), expected_count)
+                self.assertEqual(len(en_pages), len(zh_pages), f"Page count differs in {en_file}")
+                self.assertEqual([p["id"] for p in en_pages], [p["id"] for p in zh_pages])
+                for zh_p, en_p in zip(zh_pages, en_pages):
+                    self.assertEqual(
+                        self._normalize_page_shape(en_p),
+                        self._normalize_page_shape(zh_p),
+                        f"English structure differs for {zh_p['id']} in {en_file}",
+                    )
+                en_all_pages.extend(en_pages)
+
+            # Generated EN static pages exist for every EN page available in this branch
+            en_pages_dir = site / "en" / "pages"
+            self.assertTrue(en_pages_dir.is_dir(), "Missing docs/site/en/pages")
+            en_page_ids = [p["id"] for p in en_all_pages]
+            self.assertGreaterEqual(len(en_page_ids), 11)
+            all_en_data = all((site / f).is_file() for f in ("data-official.en.js", "data-custom.en.js", "data-liber.en.js"))
+            assets_en_present = (site / "assets" / "en").is_dir()
+            ui_forbidden = ("上一页", "下一页", "交互式文档", "全部文档页面", "快捷导航", "文档静态页面目录")
+            link_re = re.compile(r'(?:href|src)="([^"#?:]+)(?:#[^"]*)?"')
+            for page_id in en_page_ids:
+                en_page = en_pages_dir / f"{page_id}.html"
+                self.assertTrue(en_page.is_file(), f"Missing English static page {en_page.name}")
+                html = en_page.read_text(encoding="utf-8")
+                self.assertIn('<html lang="en"', html)
+                self.assertIn(f'rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/{page_id}.html"', html)
+                self.assertIn(f'hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/{page_id}.html"', html)
+                for bad in ui_forbidden:
+                    self.assertNotIn(bad, html, f"Chinese UI copy '{bad}' in {en_page.name}")
+                blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                self.assertTrue(blocks, f"missing JSON-LD in {en_page.name}")
+                for block in blocks:
+                    json.loads(block)
+                for target in link_re.findall(html):
+                    if target.startswith(("http://", "https://", "mailto:", "data:")):
+                        continue
+                    resolved = (en_page.parent / target).resolve()
+                    if site.resolve() not in resolved.parents and resolved != site.resolve():
+                        self.fail(f"{en_page.name}: link escapes site root -> {target}")
+                    if target.startswith("../../assets/en/"):
+                        if not assets_en_present and all_en_data:
+                            # Assets are delivered by the parallel screenshot worker.
+                            continue
+                    if target.endswith(".html") and not all_en_data:
+                        # Cross-page links resolve once the parallel EN widget data lands; only guide targets exist now.
+                        if resolved.name.replace(".html", "") not in en_page_ids:
+                            continue
+                    self.assertTrue(resolved.exists(), f"{en_page.name}: missing link target -> {target}")
+
+            # Chinese static pages point to the English counterpart when it exists
+            zh_about = (site / "pages" / "about.html").read_text(encoding="utf-8")
+            self.assertIn(
+                'hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html"',
+                zh_about,
+            )
+
+        # EN index injects crawlable directory and valid JSON-LD / hreflang
+        self.assertIn("<!-- EN-SEO-FOOTER-START -->", en_index)
+        self.assertIn("EN-SEO-NOSCRIPT-END", en_index)
+        self.assertIn("pages/about.html", en_index)
+        en_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', en_index, re.S)
+        self.assertTrue(en_blocks)
+        for block in en_blocks:
+            json.loads(block)
+        self.assertIn('rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/"', en_index)
+        self.assertIn('hreflang="zh-CN"', en_index)
+
+        # Sitemap carries hreflang alternates and English static URLs; llms.txt links English entry
+        sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+        llms = (site / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html", sitemap)
+        self.assertIn('hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html"', sitemap)
+        self.assertIn('hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/about.html"', sitemap)
+        self.assertIn("## English documentation pages", llms)
+        self.assertIn("https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/about.html", llms)
 
     def test_legacy_routes_groups_and_screenshots_preserved(self):
         index_html = (DOCS_SITE_DIR / "index.html").read_text(encoding="utf-8")

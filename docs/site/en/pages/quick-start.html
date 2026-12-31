@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Start | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Two steps to adopt PySide6-Fluent-Kit: install the right dependency set, then import widgets from fluentkit or the relevant subpackage.">
+  <meta name="keywords" content="PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Quick Start, Getting Started">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/quick-start.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Quick Start | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Two steps to adopt PySide6-Fluent-Kit: install the right dependency set, then import widgets from fluentkit or the relevant subpackage.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <meta property="og:image:alt" content="Quick Start — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quick Start | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Two steps to adopt PySide6-Fluent-Kit: install the right dependency set, then import widgets from fluentkit or the relevant subpackage.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Quick Start | PySide6-Fluent-Kit Docs","description":"Two steps to adopt PySide6-Fluent-Kit: install the right dependency set, then import widgets from fluentkit or the relevant subpackage.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/top-navigation.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, Quick Start, Getting Started","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Quick Start","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/quick-start.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/quick-start">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/quick-start.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html" aria-current="page" class="is-active">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Getting Started</p>
+      <h1>Quick Start</h1>
+      <p>Two steps to adopt <code>PySide6-Fluent-Kit</code>: install the right dependency set, then import widgets from <code>fluentkit</code> or the relevant subpackage.</p>
+      <section id="pypi-install" class="seo-section">
+<h2>Install from PyPI</h2>
+<p>The currently recommended version is <code>2.1.1</code> (paired with <code>PySide6-Frameless-Kit==1.0.2</code>; import names <code>fluentkit</code> and <code>framelesskit</code>). Install directly from PyPI; do not install the first <code>2.0.0</code> / <code>1.0.0</code> builds that suffered from stale cache contamination. For offline installs, build a local wheel as described in <a href="./source-install.html">Install from Source</a>.</p>
+<p>Base widgets import directly without <code>numpy</code> (M1 isolated <code>numpy</code> / <code>vispy</code> behind lazy loading, M11 deferred image-processing dependencies, M19 enabled PEP 562 top-level on-demand exports, base import ~79-95 ms). 3D scene data components and some data features depend on <code>numpy</code> on demand; real 3D rendering and <code>AcrylicLabel</code> require <code>[full]</code>, and compressed PCD reading additionally needs optional <code>open3d</code>.</p>
+<blockquote class="seo-callout">If the first <code>2.0.0</code> / <code>1.0.0</code> builds were previously installed in this environment (they wrongly bundled <code>qfluentwidgets</code> / <code>qframelesswindow_liber</code> files), run <code>pip uninstall -y PySide6-Fluent-Kit PySide6-Frameless-Kit</code> first, then install <code>PySide6-Fluent-Kit==2.1.1</code> and <code>PySide6-Frameless-Kit==1.0.2</code>. If upstream <code>PySide6-Fluent-Widgets</code> is also installed in the same environment, run <code>pip install --force-reinstall PySide6-Fluent-Widgets</code> to verify and restore upstream files. See <a href="./changelog.html">Changelog</a> for version changes.</blockquote>
+<h3>Lite (base widgets)</h3>
+<p>Base dependencies: <code>PySide6&gt;=6.5.0</code>, <code>PySide6-Frameless-Kit==1.0.2</code>, <code>darkdetect</code> (base widgets do not require <code>numpy</code>; add <code>numpy</code> on demand for 3D data components).</p>
+<pre class="seo-code"><code>pip install PySide6-Fluent-Kit==2.1.1</code></pre>
+<h3>Full [full]</h3>
+<p>Extra dependencies: <code>scipy</code>, <code>pillow</code>, <code>colorthief</code>, <code>PySide6-Addons</code>, <code>vispy&gt;=0.9.0</code>, <code>numpy&gt;=1.20.0</code>, <code>PyOpenGL&gt;=3.1.0</code> (compressed PCD additionally needs optional <code>open3d</code>).</p>
+<pre class="seo-code"><code>pip install &quot;PySide6-Fluent-Kit[full]==2.1.1&quot;</code></pre>
+</section>
+      <section id="download-gallery" class="seo-section">
+<h2>Run or Get the Gallery Desktop Demo</h2>
+<p>The unified desktop <strong>Liber Gallery</strong> integrates 13 functional categories, 294 control-level entries, a dual-pane Theme Designer and live window material switching. You can launch it directly from source or check GitHub Releases for available installers:</p>
+<blockquote class="seo-callout">For local packaging script parameters and self-check commands, see <a href="./source-install.html">Install from Source</a>; to inspect the build plan without a full compile check, run <code>python -B packaging/build_gallery_installer.py --dry-run</code>.</blockquote>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Notes or Address</th></tr></thead><tbody><tr><td>Launch directly from local source (recommended)</td><td><code>python -B examples/liber_gallery/main.py</code> (or <code>python -B -m examples.liber_gallery</code>)</td></tr><tr><td>Build the Windows x64 installer locally</td><td><code>python -B packaging/build_gallery_installer.py --mode prod --installer full</code></td></tr><tr><td>GitHub Releases</td><td><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">https://github.com/liberalchang/PySide6-Fluent-Kit/releases</a></td></tr><tr><td>PyPI project page</td><td><a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">https://pypi.org/project/PySide6-Fluent-Kit/</a></td></tr></tbody></table></div>
+</section>
+      <section id="import-rules" class="seo-section">
+<h2>Import Path Conventions</h2>
+<p>The following custom or optional-dependency subpackages are not re-exported automatically by top-level <code>fluentkit/__init__.py</code>; import them explicitly as shown:</p>
+<div class="table-wrap"><table><thead><tr><th>Module or Capability</th><th>Top-level Export</th><th>Recommended Import</th></tr></thead><tbody><tr><td>Official common widgets, windows, <code>Vispy</code>, <code>ChatConversationView</code></td><td>Yes</td><td><code>from fluentkit import ...</code></td></tr><tr><td>Streaming chat (WebEngine)</td><td>No</td><td><code>from fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE</code></td></tr><tr><td>ECharts charts and management</td><td>No</td><td><code>from fluentkit.components.charts import EChartsWidget, register_chart</code></td></tr><tr><td>ECharts strict lifecycle container</td><td>No</td><td><code>from fluentkit.components.charts.echarts_widget_strict import EChartsWidgetStrict</code></td></tr><tr><td>QML Hybrid window</td><td>No</td><td><code>from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen</code></td></tr><tr><td>Command bar / tool panel View wrappers</td><td>No</td><td><code>fluentkit.components.widgets.command_bar_views</code> / <code>tool_panel_views</code></td></tr><tr><td>Acrylic label <code>AcrylicLabel</code></td><td>No</td><td><code>from fluentkit.components.widgets.acrylic_label import AcrylicLabel</code></td></tr><tr><td>Acrylic materials / multimedia</td><td>No</td><td><code>fluentkit.components.material</code> / <code>fluentkit.multimedia</code></td></tr><tr><td>Data workspace / remote selector / async wizard (M14/M22/M28)</td><td>No</td><td><code>from fluentkit.components.data_workspace import RemoteMultiSelector, AsyncFormWizard, FluentTreeGrid</code></td></tr><tr><td>Workspace and docking shell (M14)</td><td>No</td><td><code>from fluentkit.components.workspace import DocumentTabView, WorkspaceManager, ResponsiveWorkspace</code></td></tr><tr><td>Multi-session AI workspace (M16)</td><td>No</td><td><code>from fluentkit.components.conversations import ConversationWorkspace, VirtualMessageList</code></td></tr><tr><td>Theme Designer (M13)</td><td>No</td><td><code>from fluentkit.components.theme_designer import ThemeDesignerWidget, ThemeDesignerDialog</code></td></tr><tr><td>Window material controller and surface resolution</td><td>No</td><td><code>fluentkit.window.material_controller</code> / <code>fluentkit.common.material_surface</code></td></tr></tbody></table></div>
+</section>
+      <section id="minimal-app" class="seo-section">
+<h2>Minimal Window Example</h2>
+<p>A complete standalone example: a <code>FluentWindow</code> with sidebar navigation, theme toggling and <code>InfoBar</code> feedback.</p>
+<p class="seo-muted">app.py</p>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import (
+    FluentWindow, FluentIcon, PrimaryPushButton,
+    SubtitleLabel, Theme, setTheme, setThemeColor, toggleTheme, InfoBar
+)
+
+
+class HomePage(QWidget):
+    def __init__(self, parent=None):
+        super().__init__(parent=parent)
+        self.setObjectName(&quot;homePage&quot;)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(36, 36, 36, 36)
+        layout.setSpacing(14)
+        layout.addWidget(SubtitleLabel(&quot;Welcome to PySide6-Fluent-Kit&quot;, self))
+
+        btn = PrimaryPushButton(FluentIcon.CONSTRACT, &quot;Toggle light/dark theme&quot;, self)
+        btn.clicked.connect(lambda: (
+            toggleTheme(),
+            InfoBar.success(&quot;Theme switched&quot;, &quot;Theme style updated&quot;, parent=self)
+        ))
+        layout.addWidget(btn)
+        layout.addStretch(1)
+
+
+class MainWindow(FluentWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(&quot;Quick Start&quot;)
+        self.resize(900, 600)
+        self.addSubInterface(HomePage(self), FluentIcon.HOME, &quot;Home&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    app = QApplication(sys.argv)
+    setTheme(Theme.DARK)
+    setThemeColor(&quot;#009faa&quot;)
+    w = MainWindow()
+    w.show()
+    sys.exit(app.exec())</code></pre>
+</section>
+      <section id="faq" class="seo-section">
+<h2>Troubleshooting</h2>
+<ul><li>3D scene data components raise <code>ModuleNotFoundError: No module named numpy</code>: base widgets do not require <code>numpy</code>; run <code>pip install numpy</code> or switch to <code>[full]</code>.</li><li>Custom widgets cannot be found: confirm the loaded package is <code>PySide6-Fluent-Kit</code> (<code>python -c &quot;import fluentkit as q; print(q.__version__, q.__file__)&quot;</code>).</li><li>Built-in labels are still in English: install <code>FluentTranslator()</code> on the <code>QApplication</code>.</li><li><code>StreamingChatView</code> or <code>EChartsWidget</code> reports WebEngine missing: ensure <code>PySide6-Addons</code> (which provides <code>QtWebEngine</code>) is installed.</li><li><code>VispyWidget2D</code> / <code>VispyWidget3D</code> or <code>VispySceneView</code> reports unavailable: run <code>pip install &quot;PySide6-Fluent-Kit[full]&quot;</code> to add <code>vispy</code> and <code>PyOpenGL</code> (compressed PCD reading also needs <code>open3d</code>).</li></ul>
+</section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./about.html">Previous: Project Overview</a></div>
+        <div><a href="./source-install.html">Next: Install from Source</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
