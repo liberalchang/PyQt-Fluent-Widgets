@@ -413,6 +413,38 @@ def _request_dwm_dark_titlebar(hwnd: int, is_dark: bool) -> bool:
     return False
 
 
+def _resolve_native_frame_hwnd(window: QWidget, *, allow_create: bool) -> int:
+    """Return a live HWND without re-creating one during WinIdChange/closing.
+
+    ``internalWinId()`` reads the existing native handle. During close/destruction
+    Qt can still expose ``windowHandle()`` while ``internalWinId()`` is already 0;
+    calling ``winId()`` in that state forces a new native window and re-enters
+    WinIdChange, promoting sibling widgets to native QWidgetWindows (ghost HWNDs).
+    Hidden child dialogs (e.g. CommandPalette) and popups must not force creation
+    either. Only explicit calls on an uncreated parentless top-level window may
+    create the handle for backward compatibility.
+    """
+    try:
+        hwnd = int(window.internalWinId())
+    except Exception:
+        return 0
+    if hwnd > 0:
+        return hwnd
+    try:
+        if window.windowHandle() is not None:
+            return 0
+        if window.parentWidget() is not None:
+            return 0
+    except Exception:
+        return 0
+    if not allow_create:
+        return 0
+    try:
+        return int(window.winId())
+    except Exception:
+        return 0
+
+
 def apply_native_window_frame_theme(target, is_dark: Optional[bool] = None) -> bool:
     """Request a dark/light native Windows title bar for a top-level widget or HWND.
 
@@ -434,12 +466,9 @@ def apply_native_window_frame_theme(target, is_dark: Optional[bool] = None) -> b
             window = target.window()
             if window is None or not _has_native_frame(window):
                 return False
-            # Hidden child dialogs (e.g. CommandPalette) must not force winId():
-            # on Windows Qt promotes sibling child widgets to native QWidgetWindows,
-            # producing "External WM_DESTROY" warnings on teardown.
-            if window.parentWidget() is not None and window.windowHandle() is None:
+            hwnd = _resolve_native_frame_hwnd(window, allow_create=True)
+            if hwnd <= 0:
                 return False
-            hwnd = int(window.winId())
         except Exception:
             return False
     else:
@@ -472,7 +501,8 @@ class _NativeWindowFrameThemeFilter(QObject):
         try:
             if event.type() in (QEvent.Show, QEvent.WinIdChange):
                 if isinstance(obj, QWidget) and _has_native_frame(obj):
-                    apply_native_window_frame_theme(obj)
+                    if _resolve_native_frame_hwnd(obj, allow_create=False) > 0:
+                        apply_native_window_frame_theme(obj)
         except Exception:
             pass
         return False
@@ -515,7 +545,11 @@ def sync_native_window_frames(
     count = 0
     for widget in app.topLevelWidgets():
         try:
-            if _has_native_frame(widget) and apply_native_window_frame_theme(widget, is_dark):
+            if (
+                _has_native_frame(widget)
+                and _resolve_native_frame_hwnd(widget, allow_create=False) > 0
+                and apply_native_window_frame_theme(widget, is_dark)
+            ):
                 count += 1
         except Exception:
             continue
