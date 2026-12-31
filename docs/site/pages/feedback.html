@@ -191,8 +191,8 @@ tip.show()</code></pre>
 <h3>Toast</h3>
 <p>吐司通知。可通过 <code>from fluentkit import Toast</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-feedback.png" alt="吐司、进度消息条、骨架与评分总览（13 个真实 Qt 渲染）" loading="lazy">
-<figcaption>吐司、进度消息条、骨架与评分总览（13 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/feedback/Toast.png" alt="Toast 控件截图" loading="lazy">
+<figcaption>Toast</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import Toast</code></td></tr><tr><th>构造签名</th><td><code>Toast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, duration=3000, isClosable=True, pauseOnHover=True, position=InfoBarPosition.TOP_RIGHT, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setDuration</code></td></tr><tr><th>常用信号</th><td><code>closed</code>, <code>clicked</code>, <code>timedOut</code></td></tr></tbody></table></div>
@@ -204,6 +204,11 @@ widget.show()</code></pre>
       <section id="ProgressToast" class="seo-widget">
 <h3>ProgressToast</h3>
 <p>进度吐司通知。可通过 <code>from fluentkit import ProgressToast</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ProgressToast.png" alt="ProgressToast 控件截图" loading="lazy">
+<figcaption>ProgressToast</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressToast</code></td></tr><tr><th>构造签名</th><td><code>ProgressToast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, minimum=0, maximum=100, duration=-1, isClosable=True, autoCloseOnFinish=False, position=InfoBarPosition.TOP_RIGHT, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setPercentVisible</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>finished</code>, <code>closed</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ProgressToast
 
@@ -213,6 +218,11 @@ widget.show()</code></pre>
       <section id="IndeterminateProgressToast" class="seo-widget">
 <h3>IndeterminateProgressToast</h3>
 <p>不确定进度吐司通知。可通过 <code>from fluentkit import IndeterminateProgressToast</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/IndeterminateProgressToast.png" alt="IndeterminateProgressToast 控件截图" loading="lazy">
+<figcaption>IndeterminateProgressToast</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import IndeterminateProgressToast</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressToast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, duration=-1, isClosable=True, position=InfoBarPosition.TOP_RIGHT, parent=None, start=True)</code></td></tr><tr><th>常用方法</th><td><code>start</code>, <code>setTitle</code>, <code>setContent</code>, <code>setIcon</code></td></tr><tr><th>常用信号</th><td><code>closed</code>, <code>clicked</code>, <code>timedOut</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import IndeterminateProgressToast
 
@@ -222,6 +232,11 @@ widget.show()</code></pre>
       <section id="SimpleToastView" class="seo-widget">
 <h3>SimpleToastView</h3>
 <p>简易吐司通知视图。可通过 <code>from fluentkit import SimpleToastView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/SimpleToastView.png" alt="SimpleToastView 控件截图" loading="lazy">
+<figcaption>SimpleToastView</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SimpleToastView</code></td></tr><tr><th>构造签名</th><td><code>SimpleToastView(text=&#39;&#39;, icon=None, title=&#39;&#39;, isClosable=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setTitle</code>, <code>setClosable</code>, <code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>closed</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import SimpleToastView
 
@@ -230,6 +245,11 @@ widget = SimpleToastView(&quot;保存完成&quot;)</code></pre>
       <section id="ProgressInfoBar" class="seo-widget">
 <h3>ProgressInfoBar</h3>
 <p>进度消息条。可通过 <code>from fluentkit import ProgressInfoBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ProgressInfoBar.png" alt="ProgressInfoBar 控件截图" loading="lazy">
+<figcaption>ProgressInfoBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressInfoBar</code></td></tr><tr><th>构造签名</th><td><code>ProgressInfoBar(icon, title, content=&#39;&#39;, orient=Qt.Vertical, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setProgressTextVisible</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>finished</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ProgressInfoBar, InfoBarIcon
 
@@ -239,6 +259,11 @@ widget.show()</code></pre>
       <section id="RoundProgressInfoBar" class="seo-widget">
 <h3>RoundProgressInfoBar</h3>
 <p>圆角进度消息条。可通过 <code>from fluentkit import RoundProgressInfoBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/RoundProgressInfoBar.png" alt="RoundProgressInfoBar 控件截图" loading="lazy">
+<figcaption>RoundProgressInfoBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundProgressInfoBar</code></td></tr><tr><th>构造签名</th><td><code>RoundProgressInfoBar(icon, title, content=&#39;&#39;, orient=Qt.Horizontal, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>pause</code>, <code>setProgress</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>finished</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RoundProgressInfoBar, InfoBarIcon
 
@@ -248,6 +273,11 @@ widget.show()</code></pre>
       <section id="NoInternetStatusWidget" class="seo-widget">
 <h3>NoInternetStatusWidget</h3>
 <p>无网络连接状态组件。可通过 <code>from fluentkit import NoInternetStatusWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/NoInternetStatusWidget.png" alt="NoInternetStatusWidget 控件截图" loading="lazy">
+<figcaption>NoInternetStatusWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NoInternetStatusWidget</code></td></tr><tr><th>构造签名</th><td><code>NoInternetStatusWidget(title=&#39;无网络连接&#39;, description=&#39;无法连接到网络，请检查您的网络设置后重试。&#39;, retryText=&#39;重试&#39;, parent=None, *, showRetryButton=True, icon=None)</code></td></tr><tr><th>常用方法</th><td><code>setRetryText</code>, <code>setShowRetryButton</code></td></tr><tr><th>常用信号</th><td><code>retryRequested</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import NoInternetStatusWidget
 
@@ -256,6 +286,11 @@ widget = NoInternetStatusWidget()</code></pre>
       <section id="ArticleSkeleton" class="seo-widget">
 <h3>ArticleSkeleton</h3>
 <p>文章信息骨架。可通过 <code>from fluentkit import ArticleSkeleton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ArticleSkeleton.png" alt="ArticleSkeleton 控件截图" loading="lazy">
+<figcaption>ArticleSkeleton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ArticleSkeleton</code></td></tr><tr><th>构造签名</th><td><code>ArticleSkeleton(parent=None, showImage=True, showMeta=True, lineCount=3, animated=True)</code></td></tr><tr><th>常用方法</th><td><code>setShowImage</code>, <code>setShowMeta</code>, <code>setLineCount</code>, <code>setAnimated</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ArticleSkeleton
 
@@ -264,6 +299,11 @@ widget = ArticleSkeleton()</code></pre>
       <section id="CirclePersonaSkeleton" class="seo-widget">
 <h3>CirclePersonaSkeleton</h3>
 <p>圆形用户信息骨架。可通过 <code>from fluentkit import CirclePersonaSkeleton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/CirclePersonaSkeleton.png" alt="CirclePersonaSkeleton 控件截图" loading="lazy">
+<figcaption>CirclePersonaSkeleton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CirclePersonaSkeleton</code></td></tr><tr><th>构造签名</th><td><code>CirclePersonaSkeleton(parent=None, avatarSize=44, lineCount=2, showAction=False, animated=True)</code></td></tr><tr><th>常用方法</th><td><code>setAvatarSize</code>, <code>setLineCount</code>, <code>setShowAction</code>, <code>setAnimated</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CirclePersonaSkeleton
 
@@ -272,6 +312,11 @@ widget = CirclePersonaSkeleton()</code></pre>
       <section id="SquarePersonaSkeleton" class="seo-widget">
 <h3>SquarePersonaSkeleton</h3>
 <p>方形用户信息骨架。可通过 <code>from fluentkit import SquarePersonaSkeleton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/SquarePersonaSkeleton.png" alt="SquarePersonaSkeleton 控件截图" loading="lazy">
+<figcaption>SquarePersonaSkeleton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SquarePersonaSkeleton</code></td></tr><tr><th>构造签名</th><td><code>SquarePersonaSkeleton(parent=None, avatarSize=44, avatarRadius=8, lineCount=2, showAction=False, animated=True)</code></td></tr><tr><th>常用方法</th><td><code>setAvatarSize</code>, <code>setAvatarRadius</code>, <code>setLineCount</code>, <code>setShowAction</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import SquarePersonaSkeleton
 
@@ -280,6 +325,11 @@ widget = SquarePersonaSkeleton()</code></pre>
       <section id="StarWidget" class="seo-widget">
 <h3>StarWidget</h3>
 <p>星型组件。可通过 <code>from fluentkit import StarWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/StarWidget.png" alt="StarWidget 控件截图" loading="lazy">
+<figcaption>StarWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StarWidget</code></td></tr><tr><th>构造签名</th><td><code>StarWidget(fillRatio=1.0, size=24, parent=None, interactive=False)</code></td></tr><tr><th>常用方法</th><td><code>setFillRatio</code>, <code>setStarSize</code>, <code>setActiveColor</code>, <code>setInactiveColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import StarWidget
 
@@ -288,6 +338,11 @@ widget = StarWidget()</code></pre>
       <section id="SingleScoreWidget" class="seo-widget">
 <h3>SingleScoreWidget</h3>
 <p>评分组件。可通过 <code>from fluentkit import SingleScoreWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/SingleScoreWidget.png" alt="SingleScoreWidget 控件截图" loading="lazy">
+<figcaption>SingleScoreWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SingleScoreWidget</code></td></tr><tr><th>构造签名</th><td><code>SingleScoreWidget(maxScore=5, score=0.0, allowHalf=True, readOnly=False, starSize=24, spacing=4, showValueText=False, allowClear=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setScore</code>, <code>setMaxScore</code>, <code>setReadOnly</code>, <code>setAllowHalf</code></td></tr><tr><th>常用信号</th><td><code>scoreChanged</code>, <code>hoverScoreChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import SingleScoreWidget
 
@@ -296,6 +351,11 @@ widget = SingleScoreWidget()</code></pre>
       <section id="MultiScoreWidget" class="seo-widget">
 <h3>MultiScoreWidget</h3>
 <p>可交互评分组件。可通过 <code>from fluentkit import MultiScoreWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/MultiScoreWidget.png" alt="MultiScoreWidget 控件截图" loading="lazy">
+<figcaption>MultiScoreWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MultiScoreWidget</code></td></tr><tr><th>构造签名</th><td><code>MultiScoreWidget(items=None, maxScore=5, allowHalf=True, readOnly=False, showAverage=True, starSize=20, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItems</code>, <code>addItem</code>, <code>removeItem</code>, <code>setScore</code></td></tr><tr><th>常用信号</th><td><code>scoreChanged</code>, <code>scoresChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import MultiScoreWidget
 

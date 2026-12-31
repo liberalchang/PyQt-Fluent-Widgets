@@ -103,6 +103,370 @@ window.ASSET_DIMS = {
     1860,
     1080
   ],
+  "assets/en/acrylic-nav.png": [
+    1200,
+    760
+  ],
+  "assets/en/breadcrumb-preview.png": [
+    870,
+    162
+  ],
+  "assets/en/btn-dropdown.png": [
+    680,
+    74
+  ],
+  "assets/en/btn-hyperlink.png": [
+    480,
+    74
+  ],
+  "assets/en/btn-pill.png": [
+    480,
+    74
+  ],
+  "assets/en/btn-primary-push.png": [
+    520,
+    74
+  ],
+  "assets/en/btn-primary-tool.png": [
+    360,
+    74
+  ],
+  "assets/en/btn-push.png": [
+    520,
+    74
+  ],
+  "assets/en/btn-radio.png": [
+    480,
+    74
+  ],
+  "assets/en/btn-split.png": [
+    620,
+    74
+  ],
+  "assets/en/btn-toggle.png": [
+    580,
+    74
+  ],
+  "assets/en/btn-tool.png": [
+    360,
+    74
+  ],
+  "assets/en/btn-transparent-push.png": [
+    560,
+    74
+  ],
+  "assets/en/btn-transparent-tool.png": [
+    360,
+    74
+  ],
+  "assets/en/combos-preview.png": [
+    620,
+    82
+  ],
+  "assets/en/flow-layout-preview.png": [
+    520,
+    178
+  ],
+  "assets/en/flyout-menu-preview.png": [
+    680,
+    180
+  ],
+  "assets/en/official-cards.png": [
+    760,
+    159
+  ],
+  "assets/en/official-feedback.png": [
+    760,
+    216
+  ],
+  "assets/en/official-inputs-basic.png": [
+    760,
+    126
+  ],
+  "assets/en/official-inputs-text.png": [
+    760,
+    88
+  ],
+  "assets/en/official-navigation.png": [
+    1140,
+    354
+  ],
+  "assets/en/progress-preview.png": [
+    620,
+    134
+  ],
+  "assets/en/sliders-preview.png": [
+    1110,
+    195
+  ],
+  "assets/en/splash-screen-preview.png": [
+    520,
+    290
+  ],
+  "assets/en/text-edit-preview.png": [
+    720,
+    152
+  ],
+  "assets/en/widgets/buttons/Chip.png": [
+    328,
+    88
+  ],
+  "assets/en/widgets/buttons/FilledPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/FilledToolButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/GlassPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/HyperlinkToolButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/LuminaPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/OutlinedPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/OutlinedToolButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/RoundPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/RoundToolButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/TextPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/TextToolButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/buttons/TransparentCircleToolButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/cards-layout/AccentCardWidget.png": [
+    368,
+    168
+  ],
+  "assets/en/widgets/cards-layout/ContentDashboardCardWidget.png": [
+    368,
+    238
+  ],
+  "assets/en/widgets/cards-layout/DashboardCardWidget.png": [
+    348,
+    178
+  ],
+  "assets/en/widgets/cards-layout/WaterfallLayout.png": [
+    488,
+    268
+  ],
+  "assets/en/widgets/combos/FontComboBox.png": [
+    388,
+    96
+  ],
+  "assets/en/widgets/combos/MultiSelectionComboBox.png": [
+    408,
+    96
+  ],
+  "assets/en/widgets/combos/MultiSelectionTreeComboBox.png": [
+    408,
+    96
+  ],
+  "assets/en/widgets/combos/TransparentComboBox.png": [
+    388,
+    96
+  ],
+  "assets/en/widgets/combos/TreeComboBox.png": [
+    408,
+    96
+  ],
+  "assets/en/widgets/feedback/ArticleSkeleton.png": [
+    408,
+    288
+  ],
+  "assets/en/widgets/feedback/CirclePersonaSkeleton.png": [
+    428,
+    112
+  ],
+  "assets/en/widgets/feedback/IndeterminateProgressToast.png": [
+    528,
+    164
+  ],
+  "assets/en/widgets/feedback/MultiScoreWidget.png": [
+    408,
+    178
+  ],
+  "assets/en/widgets/feedback/NoInternetStatusWidget.png": [
+    608,
+    348
+  ],
+  "assets/en/widgets/feedback/ProgressInfoBar.png": [
+    548,
+    188
+  ],
+  "assets/en/widgets/feedback/ProgressToast.png": [
+    528,
+    168
+  ],
+  "assets/en/widgets/feedback/RoundProgressInfoBar.png": [
+    548,
+    140
+  ],
+  "assets/en/widgets/feedback/SimpleToastView.png": [
+    528,
+    124
+  ],
+  "assets/en/widgets/feedback/SingleScoreWidget.png": [
+    348,
+    88
+  ],
+  "assets/en/widgets/feedback/SquarePersonaSkeleton.png": [
+    428,
+    112
+  ],
+  "assets/en/widgets/feedback/StarWidget.png": [
+    268,
+    104
+  ],
+  "assets/en/widgets/feedback/Toast.png": [
+    528,
+    144
+  ],
+  "assets/en/widgets/navigation-widgets/ExclusiveLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/en/widgets/navigation-widgets/FilledMSNavigationBar.png": [
+    136,
+    288
+  ],
+  "assets/en/widgets/navigation-widgets/FilledNavigationBar.png": [
+    136,
+    288
+  ],
+  "assets/en/widgets/navigation-widgets/MultiSelectionLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/en/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/en/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/en/widgets/progress/FilledProgressBar.png": [
+    428,
+    96
+  ],
+  "assets/en/widgets/progress/IndeterminateProgressPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/progress/MultiSegmentProgressRing.png": [
+    248,
+    208
+  ],
+  "assets/en/widgets/progress/ProgressPushButton.png": [
+    328,
+    96
+  ],
+  "assets/en/widgets/progress/RadialGauge.png": [
+    228,
+    228
+  ],
+  "assets/en/widgets/progress/StepProgressBar.png": [
+    528,
+    128
+  ],
+  "assets/en/widgets/selection/SubtitleCheckBox.png": [
+    428,
+    116
+  ],
+  "assets/en/widgets/selection/SubtitleRadioButton.png": [
+    428,
+    116
+  ],
+  "assets/en/widgets/sliders/ClickableSlider.png": [
+    468,
+    96
+  ],
+  "assets/en/widgets/sliders/RangeSlider.png": [
+    468,
+    104
+  ],
+  "assets/en/widgets/sliders/ToolTipSlider.png": [
+    468,
+    96
+  ],
+  "assets/en/widgets/text-inputs/CodeEdit.png": [
+    488,
+    188
+  ],
+  "assets/en/widgets/text-inputs/LabelLineEdit.png": [
+    468,
+    96
+  ],
+  "assets/en/widgets/text-inputs/OutlinedPlainTextEdit.png": [
+    468,
+    158
+  ],
+  "assets/en/widgets/text-inputs/OutlinedTextBrowser.png": [
+    468,
+    158
+  ],
+  "assets/en/widgets/text-inputs/OutlinedTextEdit.png": [
+    468,
+    158
+  ],
+  "assets/en/widgets/text-inputs/PinBox.png": [
+    368,
+    104
+  ],
+  "assets/en/widgets/text-inputs/TokenLineEdit.png": [
+    488,
+    96
+  ],
+  "assets/en/widgets/windows/FilledFluentWindow.png": [
+    760,
+    460
+  ],
+  "assets/en/widgets/windows/FilledMSFluentWindow.png": [
+    760,
+    460
+  ],
+  "assets/en/widgets/windows/FilledSplitFluentWindow.png": [
+    760,
+    460
+  ],
+  "assets/en/widgets/windows/FluentMainWindow.png": [
+    680,
+    400
+  ],
+  "assets/en/widgets/windows/GuideWindow.png": [
+    680,
+    420
+  ],
+  "assets/en/windows-nav-preview.png": [
+    600,
+    438
+  ],
   "assets/ext/ext-buttons.png": [
     1680,
     1008
@@ -442,6 +806,262 @@ window.ASSET_DIMS = {
   "assets/vispy-drawing.png": [
     1680,
     990
+  ],
+  "assets/widgets/buttons/Chip.png": [
+    328,
+    88
+  ],
+  "assets/widgets/buttons/FilledPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/FilledToolButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/GlassPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/HyperlinkToolButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/LuminaPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/OutlinedPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/OutlinedToolButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/RoundPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/RoundToolButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/TextPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/TextToolButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/buttons/TransparentCircleToolButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/cards-layout/AccentCardWidget.png": [
+    368,
+    168
+  ],
+  "assets/widgets/cards-layout/ContentDashboardCardWidget.png": [
+    368,
+    238
+  ],
+  "assets/widgets/cards-layout/DashboardCardWidget.png": [
+    348,
+    178
+  ],
+  "assets/widgets/cards-layout/WaterfallLayout.png": [
+    488,
+    268
+  ],
+  "assets/widgets/combos/FontComboBox.png": [
+    388,
+    96
+  ],
+  "assets/widgets/combos/MultiSelectionComboBox.png": [
+    408,
+    96
+  ],
+  "assets/widgets/combos/MultiSelectionTreeComboBox.png": [
+    408,
+    96
+  ],
+  "assets/widgets/combos/TransparentComboBox.png": [
+    388,
+    96
+  ],
+  "assets/widgets/combos/TreeComboBox.png": [
+    408,
+    96
+  ],
+  "assets/widgets/feedback/ArticleSkeleton.png": [
+    408,
+    288
+  ],
+  "assets/widgets/feedback/CirclePersonaSkeleton.png": [
+    428,
+    112
+  ],
+  "assets/widgets/feedback/IndeterminateProgressToast.png": [
+    528,
+    164
+  ],
+  "assets/widgets/feedback/MultiScoreWidget.png": [
+    408,
+    178
+  ],
+  "assets/widgets/feedback/NoInternetStatusWidget.png": [
+    608,
+    348
+  ],
+  "assets/widgets/feedback/ProgressInfoBar.png": [
+    548,
+    188
+  ],
+  "assets/widgets/feedback/ProgressToast.png": [
+    528,
+    168
+  ],
+  "assets/widgets/feedback/RoundProgressInfoBar.png": [
+    548,
+    140
+  ],
+  "assets/widgets/feedback/SimpleToastView.png": [
+    528,
+    124
+  ],
+  "assets/widgets/feedback/SingleScoreWidget.png": [
+    348,
+    88
+  ],
+  "assets/widgets/feedback/SquarePersonaSkeleton.png": [
+    428,
+    112
+  ],
+  "assets/widgets/feedback/StarWidget.png": [
+    268,
+    104
+  ],
+  "assets/widgets/feedback/Toast.png": [
+    528,
+    144
+  ],
+  "assets/widgets/navigation-widgets/ExclusiveLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/widgets/navigation-widgets/FilledMSNavigationBar.png": [
+    136,
+    288
+  ],
+  "assets/widgets/navigation-widgets/FilledNavigationBar.png": [
+    136,
+    288
+  ],
+  "assets/widgets/navigation-widgets/MultiSelectionLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/widgets/navigation-widgets/OutlinedExclusiveLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/widgets/navigation-widgets/OutlinedMultiSelectionLiteFilter.png": [
+    428,
+    92
+  ],
+  "assets/widgets/progress/FilledProgressBar.png": [
+    428,
+    96
+  ],
+  "assets/widgets/progress/IndeterminateProgressPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/progress/MultiSegmentProgressRing.png": [
+    248,
+    208
+  ],
+  "assets/widgets/progress/ProgressPushButton.png": [
+    328,
+    96
+  ],
+  "assets/widgets/progress/RadialGauge.png": [
+    228,
+    228
+  ],
+  "assets/widgets/progress/StepProgressBar.png": [
+    528,
+    128
+  ],
+  "assets/widgets/selection/SubtitleCheckBox.png": [
+    428,
+    116
+  ],
+  "assets/widgets/selection/SubtitleRadioButton.png": [
+    428,
+    116
+  ],
+  "assets/widgets/sliders/ClickableSlider.png": [
+    468,
+    96
+  ],
+  "assets/widgets/sliders/RangeSlider.png": [
+    468,
+    104
+  ],
+  "assets/widgets/sliders/ToolTipSlider.png": [
+    468,
+    96
+  ],
+  "assets/widgets/text-inputs/CodeEdit.png": [
+    488,
+    188
+  ],
+  "assets/widgets/text-inputs/LabelLineEdit.png": [
+    468,
+    96
+  ],
+  "assets/widgets/text-inputs/OutlinedPlainTextEdit.png": [
+    468,
+    158
+  ],
+  "assets/widgets/text-inputs/OutlinedTextBrowser.png": [
+    468,
+    158
+  ],
+  "assets/widgets/text-inputs/OutlinedTextEdit.png": [
+    468,
+    158
+  ],
+  "assets/widgets/text-inputs/PinBox.png": [
+    368,
+    104
+  ],
+  "assets/widgets/text-inputs/TokenLineEdit.png": [
+    488,
+    96
+  ],
+  "assets/widgets/windows/FilledFluentWindow.png": [
+    760,
+    460
+  ],
+  "assets/widgets/windows/FilledMSFluentWindow.png": [
+    760,
+    460
+  ],
+  "assets/widgets/windows/FilledSplitFluentWindow.png": [
+    760,
+    460
+  ],
+  "assets/widgets/windows/FluentMainWindow.png": [
+    680,
+    400
+  ],
+  "assets/widgets/windows/GuideWindow.png": [
+    680,
+    420
   ],
   "assets/windows-nav-preview.png": [
     600,
