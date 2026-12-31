@@ -1317,7 +1317,8 @@ class TestF2AutoResizeNavigation(unittest.TestCase):
         for cls in (FluentWindow, FilledFluentWindow):
             with self.subTest(window=cls.__name__):
                 win = cls(autoExpandWidth=True, autoResizeNavigation=True)
-                pages = _make_pages(win, ["概览", "设置"], prefix=f"dyn_{cls.__name__}")
+                # ASCII labels keep font-metric growth measurable on CI hosts without CJK fonts.
+                pages = _make_pages(win, ["Home", "Settings"], prefix=f"dyn_{cls.__name__}")
                 win.resize(1300, 700)
                 win.show()
                 _wait_ani(win.navigationInterface.panel)
@@ -1336,7 +1337,7 @@ class TestF2AutoResizeNavigation(unittest.TestCase):
                 self.assertEqual(win.navigationInterface.width(), grown_w)
 
                 # Shrinking text back updates cache and panel width
-                first_item.setText("概览")
+                first_item.setText("Home")
                 shrunk_w = win.navigationInterface.effectiveExpandWidth()
                 self.assertEqual(shrunk_w, short_w)
                 _flush(20)
