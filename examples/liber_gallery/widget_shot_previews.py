@@ -9503,6 +9503,716 @@ def _preview_io_ext_real(parent=None):
 
 
 # ---------------------------------------------------------------------------
+# Charts (real EChartsWidget + presets)
+# ---------------------------------------------------------------------------
+
+_CHART_PREVIEW_META = {
+    "LineChart": (
+        "LineChart 折线图",
+        "LineChart",
+        "基于 basic_line_chart 预设渲染的真实 EChartsWidget 折线图。",
+        "Real EChartsWidget line chart rendered from the basic_line_chart preset.",
+        "basic_line_chart",
+    ),
+    "AreaChart": (
+        "AreaChart 面积图",
+        "AreaChart",
+        "基于 area_chart 预设渲染的真实 EChartsWidget 面积图。",
+        "Real EChartsWidget area chart rendered from the area_chart preset.",
+        "area_chart",
+    ),
+    "BarChart": (
+        "BarChart 柱状图",
+        "BarChart",
+        "基于 basic_bar_chart 预设渲染的真实 EChartsWidget 柱状图。",
+        "Real EChartsWidget bar chart rendered from the basic_bar_chart preset.",
+        "basic_bar_chart",
+    ),
+    "PieChart": (
+        "PieChart 饼图",
+        "PieChart",
+        "基于 rounded_pie_chart 预设渲染的真实 EChartsWidget 圆角饼图。",
+        "Real EChartsWidget rounded pie chart rendered from the rounded_pie_chart preset.",
+        "rounded_pie_chart",
+    ),
+    "DonutChart": (
+        "DonutChart 环形图",
+        "DonutChart",
+        "基于 donut_chart 预设渲染的真实 EChartsWidget 环形图。",
+        "Real EChartsWidget donut chart rendered from the donut_chart preset.",
+        "donut_chart",
+    ),
+    "ScatterChart": (
+        "ScatterChart 散点图",
+        "ScatterChart",
+        "基于 basic_scatter_chart 预设渲染的真实 EChartsWidget 散点图。",
+        "Real EChartsWidget scatter chart rendered from the basic_scatter_chart preset.",
+        "basic_scatter_chart",
+    ),
+    "RadarChart": (
+        "RadarChart 雷达图",
+        "RadarChart",
+        "基于 basic_radar_chart 预设渲染的真实 EChartsWidget 雷达图。",
+        "Real EChartsWidget radar chart rendered from the basic_radar_chart preset.",
+        "basic_radar_chart",
+    ),
+    "GaugeChart": (
+        "GaugeChart 仪表盘",
+        "GaugeChart",
+        "基于 basic_gauge_chart 预设渲染的真实 EChartsWidget 仪表盘。",
+        "Real EChartsWidget gauge chart rendered from the basic_gauge_chart preset.",
+        "basic_gauge_chart",
+    ),
+    "CandlestickChart": (
+        "CandlestickChart K 线图",
+        "CandlestickChart",
+        "基于 basic_candlestick_chart 预设渲染的真实 EChartsWidget K 线图。",
+        "Real EChartsWidget candlestick chart rendered from the basic_candlestick_chart preset.",
+        "basic_candlestick_chart",
+    ),
+    "TreemapChart": (
+        "TreemapChart 矩形树图",
+        "TreemapChart",
+        "基于 treemap_chart 预设渲染的真实 EChartsWidget 矩形树图。",
+        "Real EChartsWidget treemap chart rendered from the treemap_chart preset.",
+        "treemap_chart",
+    ),
+    "MapChart": (
+        "MapChart 地图",
+        "MapChart",
+        "基于 geo_scatter_chart 预设渲染的真实 EChartsWidget 地理散点图。",
+        "Real EChartsWidget geographic scatter map rendered from the geo_scatter_chart preset.",
+        "geo_scatter_chart",
+    ),
+    "Chart3D": (
+        "Chart3D 三维图表",
+        "Chart3D",
+        "基于 bar_3d_chart 预设渲染的真实 EChartsWidget 三维柱状图。",
+        "Real EChartsWidget 3D bar chart rendered from the bar_3d_chart preset.",
+        "bar_3d_chart",
+    ),
+}
+
+_CHART3D_RENDER_ITEM_JS = """
+function(params, api) {
+  var xi = api.value(0), yi = api.value(1);
+  var z = Math.max(0, api.value(2));
+  var base = api.coord([xi, yi]);
+  var size = api.size([1, 1]);
+  var w = Math.max(7, Math.min(18, size[0] * 0.22));
+  var d = Math.max(4, Math.min(11, size[1] * 0.18));
+  var maxZ = 10;
+  var t = Math.max(0, Math.min(1, z / maxZ));
+  var h = 12 + t * Math.min(170, size[1] * 1.45);
+  var x0 = base[0] - w, x1 = base[0] + w;
+  var yb = base[1] + d * 0.3, yt = yb - h;
+  var r = Math.round(52 + 150 * t), g = Math.round(128 + 88 * t), b = Math.round(196 - 54 * t);
+  var topFill = 'rgb(' + r + ',' + g + ',' + b + ')';
+  var frontFill = 'rgb(' + Math.round(r * 0.82) + ',' + Math.round(g * 0.82) + ',' + Math.round(b * 0.86) + ')';
+  var sideFill = 'rgb(' + Math.round(r * 0.60) + ',' + Math.round(g * 0.62) + ',' + Math.round(b * 0.72) + ')';
+  return {
+    type: 'group',
+    children: [
+      { type: 'polygon', shape: { points: [[x0, yb], [x1, yb], [x1, yt], [x0, yt]] }, style: { fill: frontFill, stroke: 'rgba(255,255,255,0.35)', lineWidth: 0.6 } },
+      { type: 'polygon', shape: { points: [[x1, yb], [x1 + d, yb - d], [x1 + d, yt - d], [x1, yt]] }, style: { fill: sideFill, stroke: 'rgba(255,255,255,0.3)', lineWidth: 0.6 } },
+      { type: 'polygon', shape: { points: [[x0, yt], [x0 + d, yt - d], [x1 + d, yt - d], [x1, yt]] }, style: { fill: topFill, stroke: 'rgba(255,255,255,0.55)', lineWidth: 0.6 } }
+    ]
+  };
+}
+"""
+
+
+def _chart_js_literal(value) -> str:
+    """Serialize a chart option to JS, keeping preset ``function ...`` strings executable."""
+    import json
+
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped.startswith("function ") or stripped.startswith("function("):
+            return stripped
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, dict):
+        items = []
+        for key, val in value.items():
+            items.append(f"{json.dumps(str(key), ensure_ascii=False)}: {_chart_js_literal(val)}")
+        return "{" + ", ".join(items) + "}"
+    if isinstance(value, (list, tuple)):
+        return "[" + ", ".join(_chart_js_literal(v) for v in value) + "]"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _chart_months() -> list:
+    return [_L(f"{m}月", f"M{m}") for m in range(1, 7)]
+
+
+def _build_chart_option(chart_id: str):
+    """Return ``(option, pre_js)`` built from the real fluentkit chart presets."""
+    import json
+    import math
+
+    from fluentkit.components.charts import presets as P
+
+    title = _L(
+        {
+            "LineChart": "月度访问趋势",
+            "AreaChart": "市场份额变化",
+            "BarChart": "产品销量对比",
+            "PieChart": "流量来源占比",
+            "DonutChart": "渠道构成分析",
+            "ScatterChart": "身高体重关系",
+            "RadarChart": "部门预算分析",
+            "GaugeChart": "CPU 使用率",
+            "CandlestickChart": "每日行情走势",
+            "TreemapChart": "团队资源分布",
+            "MapChart": "区域点位分布",
+            "Chart3D": "三维数据柱体",
+        }[chart_id],
+        {
+            "LineChart": "Monthly Visits Trend",
+            "AreaChart": "Market Share Change",
+            "BarChart": "Product Sales Comparison",
+            "PieChart": "Traffic Source Share",
+            "DonutChart": "Channel Composition",
+            "ScatterChart": "Height vs Weight",
+            "RadarChart": "Department Budget Analysis",
+            "GaugeChart": "CPU Usage",
+            "CandlestickChart": "Daily Market Trend",
+            "TreemapChart": "Team Resource Distribution",
+            "MapChart": "Regional Site Distribution",
+            "Chart3D": "3D Data Columns",
+        }[chart_id],
+    )
+
+    if chart_id == "LineChart":
+        return P.basic_line_chart(x_data=_chart_months(), y_data=[120, 200, 150, 80, 70, 110], title=title), []
+    if chart_id == "AreaChart":
+        return P.area_chart(x_data=["2010", "2011", "2012", "2013", "2014", "2015"], y_data=[56, 58, 62, 69, 73, 78], title=title, color="#009faa"), []
+    if chart_id == "BarChart":
+        x_data = [_L(f"产品 {c}", f"Product {c}") for c in "ABCDE"]
+        return P.basic_bar_chart(x_data=x_data, y_data=[120, 200, 150, 80, 70], title=title), []
+    if chart_id == "PieChart":
+        data = [
+            {"name": _L("直接访问", "Direct"), "value": 335},
+            {"name": _L("搜索引擎", "Search"), "value": 1548},
+            {"name": _L("邮件营销", "Email"), "value": 310},
+            {"name": _L("联盟广告", "Affiliate"), "value": 234},
+            {"name": _L("视频广告", "Video"), "value": 135},
+        ]
+        return P.rounded_pie_chart(data=data, title=title), []
+    if chart_id == "DonutChart":
+        data = [
+            {"name": _L("桌面端", "Desktop"), "value": 48},
+            {"name": _L("移动端", "Mobile"), "value": 32},
+            {"name": _L("平板端", "Tablet"), "value": 12},
+            {"name": _L("其他设备", "Other"), "value": 8},
+        ]
+        return P.donut_chart(data=data, title=title), []
+    if chart_id == "ScatterChart":
+        data = [
+            [10.0, 8.04], [8.0, 6.95], [13.0, 7.58], [9.0, 8.81], [11.0, 8.33],
+            [14.0, 9.96], [6.0, 7.24], [4.0, 4.26], [12.0, 10.84], [7.0, 4.82], [5.0, 5.68],
+        ]
+        return P.basic_scatter_chart(data=data, title=title), []
+    if chart_id == "RadarChart":
+        indicators = [
+            {"name": _L("销售", "Sales"), "max": 6500},
+            {"name": _L("管理", "Admin"), "max": 16000},
+            {"name": _L("信息技术", "IT"), "max": 30000},
+            {"name": _L("客服", "Support"), "max": 38000},
+            {"name": _L("研发", "R&D"), "max": 52000},
+            {"name": _L("市场", "Marketing"), "max": 25000},
+        ]
+        data = [
+            {"value": [4200, 3000, 20000, 35000, 50000, 18000], "name": _L("预算分配", "Budget")},
+            {"value": [5000, 14000, 28000, 26000, 42000, 21000], "name": _L("实际开销", "Actual")},
+        ]
+        return P.basic_radar_chart(data=data, indicators=indicators, title=title), []
+    if chart_id == "GaugeChart":
+        option = P.basic_gauge_chart(value=75.5, title=title, min_value=0, max_value=100)
+        option["series"][0]["data"][0]["name"] = _L("当前值", "Current")
+        return option, []
+    if chart_id == "CandlestickChart":
+        closes = [
+            2320.26, 2302.6, 2287.3, 2362.94, 2300.0, 2291.3, 2288.26, 2308.38,
+            2295.35, 2346.5, 2345.92, 2343.30, 2300.5, 2288.0, 2310.2, 2320.5,
+            2330.4, 2318.8, 2305.6, 2316.2, 2325.9, 2338.4, 2348.1, 2356.7,
+        ]
+        data = []
+        prev = 2317.0
+        for i, close in enumerate(closes):
+            open_ = prev
+            low = min(open_, close) - 4.0 - (i % 3) * 2.5
+            high = max(open_, close) + 5.0 + (i % 4) * 2.0
+            data.append([round(open_, 2), round(close, 2), round(low, 2), round(high, 2)])
+            prev = close
+        option = P.basic_candlestick_chart(data=data, title=title)
+        if is_english():
+            option["legend"]["data"] = ["Candlestick"]
+            option["series"][0]["name"] = "Candlestick"
+        return option, []
+    if chart_id == "TreemapChart":
+        data = [
+            {
+                "name": _L("工程", "Engineering"),
+                "value": 42,
+                "children": [
+                    {"name": _L("前端", "Frontend"), "value": 22},
+                    {"name": _L("后端", "Backend"), "value": 20},
+                ],
+            },
+            {
+                "name": _L("设计", "Design"),
+                "value": 28,
+                "children": [
+                    {"name": _L("视觉", "Visual"), "value": 16},
+                    {"name": _L("交互", "Interaction"), "value": 12},
+                ],
+            },
+            {"name": _L("测试", "QA"), "value": 18},
+            {"name": _L("运维", "Ops"), "value": 12},
+        ]
+        return P.treemap_chart(data=data, title=title), []
+    if chart_id == "MapChart":
+        regions = {
+            "type": "FeatureCollection",
+            "features": [
+                {"type": "Feature", "properties": {"name": "NorthWest"}, "geometry": {"type": "Polygon", "coordinates": [[[0, 40], [18, 40], [18, 52], [0, 52], [0, 40]]]}},
+                {"type": "Feature", "properties": {"name": "NorthEast"}, "geometry": {"type": "Polygon", "coordinates": [[[18, 40], [36, 40], [36, 52], [18, 52], [18, 40]]]}},
+                {"type": "Feature", "properties": {"name": "Central"}, "geometry": {"type": "Polygon", "coordinates": [[[10, 28], [26, 28], [26, 40], [10, 40], [10, 28]]]}},
+                {"type": "Feature", "properties": {"name": "East"}, "geometry": {"type": "Polygon", "coordinates": [[[26, 26], [38, 26], [38, 40], [26, 40], [26, 26]]]}},
+                {"type": "Feature", "properties": {"name": "SouthWest"}, "geometry": {"type": "Polygon", "coordinates": [[[2, 16], [16, 16], [16, 28], [2, 28], [2, 16]]]}},
+                {"type": "Feature", "properties": {"name": "SouthEast"}, "geometry": {"type": "Polygon", "coordinates": [[[16, 14], [30, 14], [30, 28], [16, 28], [16, 14]]]}},
+            ],
+        }
+        geo_data = [
+            {"name": _L("西北站点", "Northwest Site"), "value": [9, 46, 110], "coords": [9, 46]},
+            {"name": _L("东北站点", "Northeast Site"), "value": [27, 46, 150], "coords": [27, 46]},
+            {"name": _L("中部站点", "Central Site"), "value": [18, 34, 170], "coords": [18, 34]},
+            {"name": _L("东部站点", "East Site"), "value": [32, 33, 104], "coords": [32, 33]},
+            {"name": _L("西南站点", "Southwest Site"), "value": [9, 22, 84], "coords": [9, 22]},
+            {"name": _L("东南站点", "Southeast Site"), "value": [23, 21, 128], "coords": [23, 21]},
+        ]
+        option = P.geo_scatter_chart(geo_data=geo_data, title=title)
+        if is_english():
+            option["series"][0]["name"] = "Geo Data"
+        option["geo"]["map"] = "regions"
+        option["geo"]["label"] = {"show": False}
+        option["geo"]["itemStyle"] = {"color": "#edf3f7", "borderColor": "#aebcc8", "borderWidth": 1.2}
+        option["geo"]["emphasis"] = {"itemStyle": {"color": "#cfe8ec"}}
+        option["geo"]["layoutCenter"] = ["50%", "58%"]
+        option["geo"]["layoutSize"] = "80%"
+        option["geo"]["aspectScale"] = 1.0
+        pre_js = ["echarts.registerMap('regions', " + json.dumps(regions, ensure_ascii=False) + ");"]
+        return option, pre_js
+    if chart_id == "Chart3D":
+        data = []
+        for xi in range(5):
+            for yi in range(5):
+                z = 2.0 + 4.5 * abs(math.sin((xi + 1) * 0.9) * math.cos((yi + 1) * 0.7)) + ((xi * 3 + yi * 2) % 4) * 0.7
+                data.append([xi, yi, round(max(0.8, z), 2)])
+        preset_cfg = P.bar_3d_chart(data=data, title=title)
+        x_cats = list((preset_cfg.get("xAxis3D") or {}).get("data") or ["A", "B", "C", "D", "E"])
+        y_cats = list((preset_cfg.get("yAxis3D") or {}).get("data") or ["1", "2", "3", "4", "5"])
+        option = {
+            "title": preset_cfg.get("title", {"text": title, "left": "center"}),
+            "tooltip": {"trigger": "item"},
+            "grid": {"left": 70, "right": 72, "top": 76, "bottom": 58},
+            "xAxis": {
+                "type": "category",
+                "name": _L("X 轴", "X axis"),
+                "data": x_cats,
+                "axisTick": {"show": False},
+                "splitLine": {"show": False},
+            },
+            "yAxis": {
+                "type": "category",
+                "name": _L("Y 轴", "Y axis"),
+                "data": y_cats,
+                "axisTick": {"show": False},
+                "splitLine": {"show": False},
+            },
+            "series": [
+                {
+                    "type": "custom",
+                    "coordinateSystem": "cartesian2d",
+                    "encode": {"x": 0, "y": 1},
+                    "renderItem": _CHART3D_RENDER_ITEM_JS,
+                    "data": [{"value": [x, y, z]} for x, y, z in data],
+                }
+            ],
+        }
+        return option, []
+    raise KeyError(f"Unknown chart preview id: {chart_id}")
+
+
+class _ShotChartConfig:
+    """Minimal config holder consumed by ``_prepare_echarts_preset``."""
+
+    def __init__(self, config):
+        self._config = config
+
+    def get_chart_config(self, chart_id):
+        return self._config
+
+    def unregister_chart(self, chart_id):
+        return None
+
+    def clear_all(self):
+        return None
+
+    def update_chart(self, chart_id, config):
+        self._config = config
+
+
+def _preview_chart_preset(chart_id: str, parent=None):
+    from fluentkit import CaptionLabel
+    from fluentkit.components.charts import EChartsWidget
+
+    title_zh, title_en, desc_zh, desc_en, preset_name = _CHART_PREVIEW_META[chart_id]
+    outer, lay = _page(title_zh, title_en, desc_zh, desc_en, parent)
+    option, pre_js = _build_chart_option(chart_id)
+    mgr = _ShotChartConfig(option)
+    outer._cleaned = False
+    outer._chart_manager = mgr
+    holder = QVBoxLayout()
+    holder.setContentsMargins(0, 0, 0, 0)
+    lay.addLayout(holder)
+    info = CaptionLabel(
+        _L(f"真实 EChartsWidget 渲染 · 预设：{preset_name}", f"Real EChartsWidget rendering · preset: {preset_name}"),
+        outer,
+    )
+    info.setWordWrap(True)
+    lay.addWidget(info)
+    mounted = {"chart": None}
+
+    def _mount_real():
+        if outer._cleaned or mounted["chart"] is not None:
+            return
+        chart = None
+        try:
+            chart = EChartsWidget(outer)
+            chart.setMinimumHeight(380)
+            chart.setMinimumWidth(820)
+            holder.addWidget(chart, 1)
+            mounted["chart"] = chart
+
+            def _apply(_ok=True):
+                if outer._cleaned or mounted["chart"] is not chart:
+                    return
+                try:
+                    script = (
+                        "window.__shotChartError = ''; window.__shotChartApplied = false; window.__shotConsoleErrors = [];\n"
+                        "(function(){var log=function(level){return function(){try{window.__shotConsoleErrors.push(level+': '+Array.prototype.map.call(arguments,String).join(' '));}catch(e){}return console['__orig_'+level]?console['__orig_'+level].apply(console,arguments):undefined;};};"
+                        "['error','warn'].forEach(function(level){console['__orig_'+level]=console[level];console[level]=log(level);});})();\n"
+                        "try {\n"
+                        + "\n".join(pre_js)
+                        + "\nsetOption("
+                        + _chart_js_literal(option)
+                        + ");\nwindow.__shotChartApplied = true;\n} catch (e) { window.__shotChartError = String((e && e.stack) || e); }"
+                    )
+                    chart.page().runJavaScript(script)
+                except Exception as exc:
+                    info.setText(_L(f"应用图表配置失败：{exc}", f"Failed to apply chart option: {exc}"))
+
+            chart.loadFinished.connect(_apply)
+            if getattr(chart, "isLoaded", False):
+                _apply(True)
+        except Exception as exc:
+            if chart is not None:
+                try:
+                    mgr.unregister_chart("gallery_demo")
+                except Exception:
+                    pass
+                try:
+                    chart.close()
+                    chart.deleteLater()
+                except Exception:
+                    pass
+            info.setText(_L(f"挂载 EChartsWidget 失败：{exc}", f"Failed to mount EChartsWidget: {exc}"))
+
+    outer._mount_real = _mount_real
+    outer._mounted_state = mounted
+    outer._info_label = info
+    outer._shot_prepare_key = "echarts_preset"
+
+    def _cleanup():
+        if outer._cleaned:
+            return
+        outer._cleaned = True
+        chart = mounted["chart"]
+        mounted["chart"] = None
+        try:
+            mgr.unregister_chart("gallery_demo")
+            mgr.clear_all()
+        except Exception:
+            pass
+        if chart is not None:
+            try:
+                holder.removeWidget(chart)
+            except Exception:
+                pass
+            try:
+                chart.close()
+                chart.deleteLater()
+            except Exception:
+                pass
+
+    outer.cleanup = _cleanup
+    return outer
+
+
+# ---------------------------------------------------------------------------
+# Vispy scene / 3D asset readers / scene helpers
+# ---------------------------------------------------------------------------
+
+def _asset_scene_cleanup(outer, scenes, tempdirs, overlays=()):
+    outer._cleaned = False
+
+    def _cleanup():
+        if outer._cleaned:
+            return
+        outer._cleaned = True
+        for overlay in overlays:
+            for fn_name in ("unbind_scene", "destroy"):
+                fn = getattr(overlay, fn_name, None)
+                if callable(fn):
+                    try:
+                        fn()
+                    except Exception:
+                        pass
+                    break
+        for scene in scenes:
+            if scene is not None:
+                try:
+                    scene.shutdown()
+                except Exception:
+                    pass
+        for tmp in tempdirs:
+            if tmp is not None:
+                try:
+                    tmp.cleanup()
+                except Exception:
+                    pass
+
+    outer.cleanup = _cleanup
+
+
+def _preview_vispy_scene_view(parent=None):
+    import tempfile
+    from pathlib import Path
+
+    from fluentkit import CaptionLabel, LayerTransform, ReadOptions, Tag, VispySceneView, read_asset
+    from examples.vispy.m7_scene_viewer_demo import (
+        _write_synthetic_glb,
+        _write_synthetic_pcd,
+        _write_synthetic_ply,
+        _write_synthetic_png,
+        _write_synthetic_stl,
+    )
+
+    outer, lay = _page(
+        "VispySceneView 多格式三维场景",
+        "VispySceneView",
+        "多格式三维场景视图：同时加载 PCD、STL、PLY、GLB 与图片平面图层并自动适配视角。",
+        "Multi-format 3D scene view loading PCD, STL, PLY, GLB and image-plane layers with automatic camera fitting.",
+        parent,
+    )
+    tmp = tempfile.TemporaryDirectory(prefix="shot_vispy_scene_")
+    scene = VispySceneView(outer)
+    scene.setMinimumHeight(360)
+    p = Path(tmp.name)
+    layer_ids = []
+    try:
+        pcd = read_asset(_write_synthetic_pcd(p / "scan_cloud.pcd"), ReadOptions(sample_step=2))
+        layer_ids.append(scene.add_asset(pcd, LayerTransform(position=(-3.2, 0.0, 0.0))))
+        stl = read_asset(_write_synthetic_stl(p / "reference_cube.stl"))
+        layer_ids.append(scene.add_asset(stl, LayerTransform(position=(0.0, 0.0, 0.0))))
+        ply = read_asset(_write_synthetic_ply(p / "colored_pyramid.ply"))
+        layer_ids.append(scene.add_asset(ply, LayerTransform(position=(2.4, 0.0, 0.0))))
+        glb = read_asset(_write_synthetic_glb(p / "assembled_model.glb"))
+        layer_ids.append(scene.add_asset(glb, LayerTransform(position=(0.0, 2.4, 0.0))))
+        img = read_asset(_write_synthetic_png(p / "reference_image.png"), ReadOptions(image_plane_scale=0.05))
+        layer_ids.append(scene.add_asset(img, LayerTransform(position=(4.0, 0.0, 0.0))))
+    except Exception as exc:
+        lay.addWidget(CaptionLabel(_L(f"场景样例加载失败：{exc}", f"Failed to load scene samples: {exc}"), outer))
+    lay.addWidget(scene, 1)
+    tags = QHBoxLayout()
+    tags.setSpacing(6)
+    for label in ("PCD", "STL", "PLY", "GLB", "PNG"):
+        tags.addWidget(Tag(label, parent=outer))
+    tags.addStretch(1)
+    tags.addWidget(CaptionLabel(_L(f"{len(layer_ids)} 个图层 · 多格式混合显示", f"{len(layer_ids)} layers · mixed formats"), outer))
+    lay.addLayout(tags)
+    _asset_scene_cleanup(outer, [scene], [tmp])
+    outer.sceneView = scene
+    outer.assetLayerIds = layer_ids
+    outer._shot_prepare_key = "vispy_scene"
+    return outer
+
+
+_ASSET_PREVIEW_SPECS = {
+    "ImageAsset": {
+        "title": ("ImageAsset 图片读取", "ImageAsset"),
+        "desc": (
+            "通过 read_asset 读取 PNG 图片样本，并作为三维图像平面图层渲染。",
+            "Reads a PNG image sample via read_asset and renders it as a 3D image-plane layer.",
+        ),
+        "ext": "png",
+        "options": {"image_plane_scale": 0.05},
+        "camera": (68.0, 28.0),
+    },
+    "PcdAsset": {
+        "title": ("PcdAsset 点云读取", "PcdAsset"),
+        "desc": (
+            "通过 read_asset 读取 PCD 点云样本并渲染为带强度着色的点云图层。",
+            "Reads a PCD point-cloud sample via read_asset and renders an intensity-colored point-cloud layer.",
+        ),
+        "ext": "pcd",
+        "options": {"sample_step": 1},
+        "camera": (30.0, 32.0),
+    },
+    "PlyAsset": {
+        "title": ("PlyAsset 网格读取", "PlyAsset"),
+        "desc": (
+            "通过 read_asset 读取带顶点色的 PLY 三角网格样本并渲染为场景网格。",
+            "Reads a vertex-colored PLY triangle mesh sample via read_asset and renders a scene mesh.",
+        ),
+        "ext": "ply",
+        "options": {},
+        "camera": (26.0, 38.0),
+    },
+    "StlAsset": {
+        "title": ("StlAsset 网格读取", "StlAsset"),
+        "desc": (
+            "通过 read_asset 读取 STL 三角网格样本并渲染为场景网格。",
+            "Reads an STL triangle mesh sample via read_asset and renders a scene mesh.",
+        ),
+        "ext": "stl",
+        "options": {},
+        "camera": (28.0, 42.0),
+    },
+    "GlbAsset": {
+        "title": ("GlbAsset 模型读取", "GlbAsset"),
+        "desc": (
+            "通过 read_asset 读取 GLB 层级节点、子网格与内嵌纹理样本并渲染为场景模型。",
+            "Reads a GLB sample with hierarchy nodes, sub-meshes and embedded texture via read_asset and renders it as a scene model.",
+        ),
+        "ext": "glb",
+        "options": {},
+        "camera": (24.0, 36.0),
+    },
+}
+
+
+def _preview_vispy_asset(asset_id: str, parent=None):
+    import tempfile
+    from pathlib import Path
+
+    from fluentkit import CaptionLabel, ReadOptions, Tag, VispySceneView, read_asset
+    from examples.vispy.m7_scene_viewer_demo import (
+        _write_synthetic_glb,
+        _write_synthetic_pcd,
+        _write_synthetic_ply,
+        _write_synthetic_png,
+        _write_synthetic_stl,
+    )
+
+    spec = _ASSET_PREVIEW_SPECS[asset_id]
+    title_zh, title_en = spec["title"]
+    desc_zh, desc_en = spec["desc"]
+    outer, lay = _page(title_zh, title_en, desc_zh, desc_en, parent)
+    writers = {
+        "png": _write_synthetic_png,
+        "pcd": _write_synthetic_pcd,
+        "ply": _write_synthetic_ply,
+        "stl": _write_synthetic_stl,
+        "glb": _write_synthetic_glb,
+    }
+    ext = spec["ext"]
+    tmp = tempfile.TemporaryDirectory(prefix=f"shot_{asset_id.lower()}_")
+    sample_path = writers[ext](Path(tmp.name) / f"sample.{ext}")
+    options = ReadOptions(**spec["options"]) if spec["options"] else None
+    asset = read_asset(sample_path, options) if options is not None else read_asset(sample_path)
+    scene = VispySceneView(outer)
+    scene.setMinimumHeight(360)
+    layer_id = scene.add_asset(asset)
+    lay.addWidget(scene, 1)
+    payload = asset.payload
+    if hasattr(payload, "point_count"):
+        stats_zh = f"{payload.point_count} 个点"
+        stats_en = f"{payload.point_count} points"
+    elif hasattr(payload, "submeshes"):
+        verts = sum(len(sm.vertices) for sm in payload.submeshes)
+        faces = sum(len(sm.faces) for sm in payload.submeshes)
+        stats_zh = f"{len(payload.submeshes)} 个子网格 · {verts} 顶点 · {faces} 面"
+        stats_en = f"{len(payload.submeshes)} sub-meshes · {verts} vertices · {faces} faces"
+    else:
+        w = getattr(payload, "width", 0)
+        h = getattr(payload, "height", 0)
+        stats_zh = f"{w}x{h} 像素"
+        stats_en = f"{w}x{h} px"
+    row = QHBoxLayout()
+    row.setSpacing(8)
+    row.addWidget(Tag(ext.upper(), variant="ACCENT", parent=outer))
+    row.addWidget(CaptionLabel(_L(f"read_asset(\"sample.{ext}\") · {stats_zh}", f"read_asset(\"sample.{ext}\") · {stats_en}"), outer), 1)
+    lay.addLayout(row)
+    _asset_scene_cleanup(outer, [scene], [tmp])
+    outer.sceneView = scene
+    outer.assetLayerId = layer_id
+    outer.asset = asset
+    outer._preferred_camera = spec["camera"]
+    outer._shot_prepare_key = "vispy_asset"
+    return outer
+
+
+def _preview_color_bar(parent=None):
+    import tempfile
+    from pathlib import Path
+
+    from fluentkit import CaptionLabel, ReadOptions, Tag, VispySceneView, read_asset
+    from fluentkit.components.vispy import ColorBar
+    from examples.vispy.m7_scene_viewer_demo import _write_synthetic_pcd
+
+    outer, lay = _page(
+        "ColorBar 标量场色阶条",
+        "ColorBar",
+        "随选中图层标量场同步更新的伪彩梯度色阶条，显示数值范围与刻度。",
+        "Pseudo-color gradient color bar synced with the selected layer scalar field, showing value range and ticks.",
+        parent,
+    )
+    tmp = tempfile.TemporaryDirectory(prefix="shot_colorbar_")
+    sample = _write_synthetic_pcd(Path(tmp.name) / "scalar_cloud.pcd")
+    asset = read_asset(sample, ReadOptions(sample_step=1))
+    scene = VispySceneView(outer)
+    scene.setMinimumHeight(340)
+    layer_id = scene.add_asset(asset)
+    bar = ColorBar(scene, orientation="vertical", tick_count=5, unit="", parent=outer)
+    bar.setMinimumHeight(220)
+    bar.set_range(0.0, 1.0, label=_L("强度", "Intensity"), unit="")
+    row = QHBoxLayout()
+    row.setSpacing(14)
+    row.addWidget(scene, 1)
+    bar_col = QVBoxLayout()
+    bar_col.setSpacing(6)
+    bar_col.addWidget(bar, 0, Qt.AlignmentFlag.AlignHCenter)
+    bar_col.addWidget(CaptionLabel(_L("0.0 – 1.0", "0.0 – 1.0"), outer), 0, Qt.AlignmentFlag.AlignHCenter)
+    row.addLayout(bar_col)
+    lay.addLayout(row, 1)
+    foot = QHBoxLayout()
+    foot.setSpacing(8)
+    foot.addWidget(Tag("INTENSITY", variant="ACCENT", parent=outer))
+    foot.addWidget(CaptionLabel(_L("伪彩梯度 · 随选中图层标量场同步", "Pseudo-color gradient · synced to the selected layer scalar field"), outer), 1)
+    lay.addLayout(foot)
+    _asset_scene_cleanup(outer, [scene], [tmp], overlays=(bar,))
+    outer.sceneView = scene
+    outer.colorBar = bar
+    outer.assetLayerId = layer_id
+    outer._preferred_camera = (32.0, 30.0)
+    outer._shot_prepare_key = "vispy_colorbar"
+    return outer
+
+
+# ---------------------------------------------------------------------------
 # Registry
 # ---------------------------------------------------------------------------
 
@@ -9726,6 +10436,25 @@ WIDGET_SHOT_FACTORIES: Dict[str, Callable[[Optional[QWidget]], QWidget]] = {
     "theme-style-guide": _preview_theme_style_guide,
     "icon-browser": _preview_icon_browser,
     "icon-guide": _preview_icon_guide,
+    "LineChart": lambda p=None: _preview_chart_preset("LineChart", p),
+    "AreaChart": lambda p=None: _preview_chart_preset("AreaChart", p),
+    "BarChart": lambda p=None: _preview_chart_preset("BarChart", p),
+    "PieChart": lambda p=None: _preview_chart_preset("PieChart", p),
+    "DonutChart": lambda p=None: _preview_chart_preset("DonutChart", p),
+    "ScatterChart": lambda p=None: _preview_chart_preset("ScatterChart", p),
+    "RadarChart": lambda p=None: _preview_chart_preset("RadarChart", p),
+    "GaugeChart": lambda p=None: _preview_chart_preset("GaugeChart", p),
+    "CandlestickChart": lambda p=None: _preview_chart_preset("CandlestickChart", p),
+    "TreemapChart": lambda p=None: _preview_chart_preset("TreemapChart", p),
+    "MapChart": lambda p=None: _preview_chart_preset("MapChart", p),
+    "Chart3D": lambda p=None: _preview_chart_preset("Chart3D", p),
+    "VispySceneView": _preview_vispy_scene_view,
+    "ImageAsset": lambda p=None: _preview_vispy_asset("ImageAsset", p),
+    "PcdAsset": lambda p=None: _preview_vispy_asset("PcdAsset", p),
+    "PlyAsset": lambda p=None: _preview_vispy_asset("PlyAsset", p),
+    "StlAsset": lambda p=None: _preview_vispy_asset("StlAsset", p),
+    "GlbAsset": lambda p=None: _preview_vispy_asset("GlbAsset", p),
+    "ColorBar": _preview_color_bar,
 }
 
 

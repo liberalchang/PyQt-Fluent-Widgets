@@ -32,7 +32,10 @@ class TestPagesIAData(unittest.TestCase):
 
     def test_three_top_level_sections_and_categories(self):
         expected_sections = {
-            "basic": ["input", "layout", "cards", "data", "navigation", "menu", "windows", "feedback", "icons", "appearance", "multimedia"],
+            "basic": [
+                "input", "layout", "cards", "data", "navigation", "menu", "windows",
+                "feedback", "icons", "appearance", "multimedia", "charts", "drawing", "ai",
+            ],
             "material": ["material"],
             "engineering": ["eng-data", "eng-workspace", "eng-drawing", "eng-ai", "eng-charts"],
         }
@@ -82,6 +85,238 @@ class TestPagesIAData(unittest.TestCase):
             {"StatusBadge", "Tag", "StatusBar"} & names(feedback_groups["feedback-status"]),
             {"StatusBadge", "Tag", "StatusBar"},
         )
+
+    def test_basic_categories_charts_drawing_ai_and_moved_ownership(self):
+        new_chart_ids = {
+            "LineChart", "AreaChart", "BarChart", "PieChart", "DonutChart", "ScatterChart",
+            "RadarChart", "GaugeChart", "CandlestickChart", "TreemapChart", "MapChart", "Chart3D",
+        }
+        new_drawing_ids = {"VispySceneView", "ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset", "ColorBar"}
+        for lang, ia in (("zh", self.zh), ("en", self.en)):
+            by_id = {p["id"]: p for p in ia["pages"]}
+
+            def group_page(page_id):
+                return {g["id"]: g for g in by_id[page_id]["widgetGroups"]}
+
+            def ids(group):
+                return [w["id"] for w in group["widgets"]]
+
+            charts = group_page("basic-charts")
+            self.assertEqual(
+                list(charts),
+                ["charts-widgets", "charts-line-area", "charts-bar", "charts-part", "charts-stat", "charts-advanced"],
+            )
+            self.assertEqual(set(ids(charts["charts-widgets"])), {"EChartsWidget", "EChartsWidgetStrict"})
+            self.assertEqual(set(ids(charts["charts-line-area"])), {"LineChart", "AreaChart"})
+            self.assertEqual(set(ids(charts["charts-bar"])), {"BarChart"})
+            self.assertEqual(set(ids(charts["charts-part"])), {"PieChart", "DonutChart"})
+            self.assertEqual(set(ids(charts["charts-stat"])), {"ScatterChart", "RadarChart", "GaugeChart"})
+            self.assertEqual(set(ids(charts["charts-advanced"])), {"CandlestickChart", "TreemapChart", "MapChart", "Chart3D"})
+            all_chart_ids = set().union(*(set(ids(g)) for g in charts.values()))
+            self.assertEqual(all_chart_ids, {"EChartsWidget", "EChartsWidgetStrict"} | new_chart_ids)
+
+            drawing = group_page("basic-drawing")
+            self.assertEqual(list(drawing), ["drawing-canvas", "drawing-assets", "drawing-scene-panel"])
+            self.assertEqual(
+                set(ids(drawing["drawing-canvas"])),
+                {"VispyWidget2D", "VispyWidget3D", "DrawingView", "InteractiveDrawingWidget", "VispySceneView"},
+            )
+            self.assertEqual(set(ids(drawing["drawing-assets"])), {"ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset"})
+            self.assertEqual(
+                set(ids(drawing["drawing-scene-panel"])),
+                {"ScenePropertyPanel", "ScenePropertyBinder", "LayerPanel", "AxisIndicator", "ViewCube", "ScaleBar", "MeasureTool", "ColorBar"},
+            )
+            all_drawing_ids = set().union(*(set(ids(g)) for g in drawing.values()))
+            self.assertEqual(
+                all_drawing_ids,
+                {
+                    "VispyWidget2D", "VispyWidget3D", "DrawingView", "InteractiveDrawingWidget",
+                    "ScenePropertyPanel", "ScenePropertyBinder", "LayerPanel", "AxisIndicator",
+                    "ViewCube", "ScaleBar", "MeasureTool",
+                } | new_drawing_ids,
+            )
+
+            ai = group_page("basic-ai")
+            self.assertEqual(
+                list(ai),
+                ["ai-native-chat", "ai-web-chat", "ai-assistant", "ai-cards", "ai-attachments", "ai-parsing"],
+            )
+            self.assertEqual(
+                set(ids(ai["ai-native-chat"])),
+                {"ChatConversationView", "ChatMessageWidget", "CodeBlockWidget", "ChatBubble"},
+            )
+            self.assertEqual(set(ids(ai["ai-web-chat"])), {"StreamingChatView"})
+            self.assertEqual(set(ids(ai["ai-assistant"])), {"assistant-panel"})
+            self.assertTrue(any("AssistantPanel" in w["name"] for w in ai["ai-assistant"]["widgets"]))
+            self.assertEqual(
+                set(ids(ai["ai-cards"])),
+                {
+                    "ToolCallCard", "DiffView", "ApprovalCard", "CitationView",
+                    "ExtendedToolCallCard", "EditableApprovalCard", "SuggestionCard", "SuggestionCardGroup",
+                },
+            )
+            self.assertEqual(
+                set(ids(ai["ai-attachments"])),
+                {"AttachmentChip", "AttachmentStrip", "SceneCitationCard", "SceneCitationList"},
+            )
+            self.assertEqual(set(ids(ai["ai-parsing"])), {"StreamingMarkdownParser", "diff-parsing-models"})
+
+            data = group_page("basic-data")
+            self.assertEqual(
+                list(data),
+                [
+                    "data-list-tree", "data-table", "data-grid-virtual", "data-models",
+                    "data-property-form", "data-filter-binding", "data-remote-select",
+                    "data-async-wizard", "data-pager",
+                ],
+            )
+            self.assertEqual(set(ids(data["data-grid-virtual"])), {"FluentTreeGrid", "VirtualListView"})
+            self.assertEqual(
+                set(ids(data["data-models"])),
+                {"LazyTreeGridModel", "GroupedDataModel", "PagedDataGridModel", "PagedDataSourceController"},
+            )
+            self.assertEqual(
+                set(ids(data["data-filter-binding"])),
+                {"FilterBuilder", "PropertyInspector", "DataFormBinder", "DataEditHistory"},
+            )
+            self.assertEqual(
+                set(ids(data["data-remote-select"])),
+                {"RemoteSearchSelector", "RemoteSingleSelector", "RemoteMultiSelector"},
+            )
+            self.assertEqual(set(ids(data["data-async-wizard"])), {"AsyncFormWizard"})
+
+            layout = group_page("basic-layout")
+            self.assertEqual(
+                list(layout),
+                ["layout-containers", "layout-split-master", "layout-dock", "layout-responsive", "layout-scroll"],
+            )
+            self.assertEqual(
+                set(ids(layout["layout-responsive"])),
+                {"ResponsiveWorkspace", "CompactPane", "FluentDockHost"},
+            )
+
+            nav = group_page("basic-navigation")
+            self.assertIn("DocumentTabView", ids(nav["nav-tabs-pager"]))
+
+            feedback = group_page("basic-feedback")
+            self.assertIn("feedback-tasks", feedback)
+            self.assertEqual(set(ids(feedback["feedback-tasks"])), {"TaskCenter", "LogConsole", "NotificationCenter"})
+
+            eng_data = group_page("engineering-data")
+            self.assertEqual(list(eng_data), ["eng-data-a5-request", "eng-data-a6-workflow"])
+            self.assertEqual(
+                set(ids(eng_data["eng-data-a5-request"])),
+                {"RequestEpochGuard", "RequestToken", "SubmissionLock", "AsyncPagedWindowCache"},
+            )
+            self.assertEqual(
+                set(ids(eng_data["eng-data-a6-workflow"])),
+                {"AppWorkflows", "file-manager-page", "paged-data-workspace"},
+            )
+
+            eng_ws = group_page("engineering-workspace")
+            self.assertEqual(
+                list(eng_ws),
+                [
+                    "eng-workspace-b1-doc-tabs", "eng-workspace-b2-workspace",
+                    "eng-workspace-b3-dock", "eng-workspace-b4-undo", "eng-workspace-b5-task",
+                ],
+            )
+            self.assertEqual(
+                set().union(*(set(ids(g)) for g in eng_ws.values())),
+                {
+                    "WorkspaceManager", "WorkspaceSnapshot", "PresetStore", "AutoHideDockManager",
+                    "UndoRedoManager", "UndoCommand", "UndoStack", "WorkspaceUtils",
+                    "DocumentRecord", "CloseDecision", "layout-helper-enums", "multi-document-workspace",
+                },
+            )
+
+            eng_drawing = group_page("engineering-drawing")
+            self.assertEqual(list(eng_drawing), ["eng-drawing-c2-workbench", "eng-drawing-c3-scene", "eng-drawing-c5-model-protocol"])
+            self.assertEqual(
+                set().union(*(set(ids(g)) for g in eng_drawing.values())),
+                {
+                    "DrawingViewWorkbench", "DrawingViewWorkbenchBlank", "scene-viewer-page",
+                    "StreamingSceneView", "SurfacePicker", "SceneProject",
+                    "VispyCoreModels", "DrawingWorkbenchAPI", "io_ext",
+                },
+            )
+
+            eng_ai = group_page("engineering-ai")
+            self.assertEqual(list(eng_ai), ["eng-ai-d4-multi-session", "eng-ai-d5-adapters"])
+            self.assertEqual(
+                set().union(*(set(ids(g)) for g in eng_ai.values())),
+                {
+                    "ConversationWorkspace", "VirtualMessageList", "VirtualMessageRowWidget",
+                    "ScrollAnchor", "ConversationCoordinator", "ConversationRepository",
+                    "MockEventReplayer", "ConversationAdapters",
+                },
+            )
+
+            eng_charts = group_page("engineering-charts")
+            self.assertEqual(list(eng_charts), ["eng-charts-manager"])
+            self.assertEqual(ids(eng_charts["eng-charts-manager"]), ["ChartManager"])
+
+    def test_new_chart_drawing_ai_manifest_entries(self):
+        new_ids = {
+            "LineChart", "AreaChart", "BarChart", "PieChart", "DonutChart", "ScatterChart",
+            "RadarChart", "GaugeChart", "CandlestickChart", "TreemapChart", "MapChart", "Chart3D",
+            "VispySceneView", "ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset", "ColorBar",
+        }
+        manifest_by_id = {w["id"]: w for w in self.manifest["widgets"]}
+        for wid in sorted(new_ids):
+            entry = manifest_by_id[wid]
+            self.assertEqual(entry["origin"], "custom")
+            self.assertEqual(entry["expectedPath"], f"assets/widgets/{entry['category']}/{wid}.png")
+            self.assertTrue((SITE_DIR / entry["expectedPath"]).is_file(), entry["expectedPath"])
+            en_rel = "assets/en/" + entry["expectedPath"][len("assets/"):]
+            self.assertTrue((SITE_DIR / en_rel).is_file(), en_rel)
+        expected_presets = {
+            "LineChart": "basic_line_chart",
+            "AreaChart": "area_chart",
+            "BarChart": "basic_bar_chart",
+            "PieChart": "rounded_pie_chart",
+            "DonutChart": "donut_chart",
+            "ScatterChart": "basic_scatter_chart",
+            "RadarChart": "basic_radar_chart",
+            "GaugeChart": "basic_gauge_chart",
+            "CandlestickChart": "basic_candlestick_chart",
+            "TreemapChart": "treemap_chart",
+            "MapChart": "geo_scatter_chart",
+            "Chart3D": "bar_3d_chart",
+        }
+        for wid, factory in expected_presets.items():
+            self.assertEqual(manifest_by_id[wid]["previewFactory"], factory)
+            self.assertEqual(manifest_by_id[wid]["category"], "charts")
+        for wid in ("VispySceneView", "ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset", "ColorBar"):
+            self.assertEqual(manifest_by_id[wid]["category"], "drawing")
+        moved_expected = {
+            "EChartsWidget": ("charts", "charts-widgets"),
+            "EChartsWidgetStrict": ("charts", "charts-widgets"),
+            "VispyWidget2D": ("drawing", "drawing-canvas"),
+            "DrawingView": ("drawing", "drawing-canvas"),
+            "LayerPanel": ("drawing", "drawing-scene-panel"),
+            "ScenePropertyPanel": ("drawing", "drawing-scene-panel"),
+            "ChatConversationView": ("ai", "ai-native-chat"),
+            "StreamingChatView": ("ai", "ai-web-chat"),
+            "ToolCallCard": ("ai", "ai-cards"),
+            "AttachmentChip": ("ai", "ai-attachments"),
+            "StreamingMarkdownParser": ("ai", "ai-parsing"),
+            "RemoteSearchSelector": ("data", "data-remote-select"),
+            "AsyncFormWizard": ("data", "data-async-wizard"),
+            "VirtualListView": ("data", "data-grid-virtual"),
+            "LazyTreeGridModel": ("data", "data-models"),
+            "FilterBuilder": ("data", "data-filter-binding"),
+            "ResponsiveWorkspace": ("layout", "layout-responsive"),
+            "CompactPane": ("layout", "layout-responsive"),
+            "FluentDockHost": ("layout", "layout-responsive"),
+            "DocumentTabView": ("navigation", "nav-tabs-pager"),
+            "TaskCenter": ("feedback", "feedback-tasks"),
+            "LogConsole": ("feedback", "feedback-tasks"),
+            "NotificationCenter": ("feedback", "feedback-tasks"),
+            "FluentTreeGrid": ("data", "data-grid-virtual"),
+        }
+        for wid, (cat, sub) in moved_expected.items():
+            self.assertEqual((manifest_by_id[wid]["category"], manifest_by_id[wid]["subcategory"]), (cat, sub), wid)
 
     def test_four_origin_tags_and_fields(self):
         allowed = {"official", "pro", "enhanced", "custom"}

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data Workspace &amp; Business Composition | PySide6-Fluent-Kit Docs</title>
-  <meta name="description" content="Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance.">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Data Workspace &amp; Business Composition, Engineering Components, RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, AsyncFormWizard, LazyTreeGridModel, GroupedDataModel, VirtualListView, PagedDataGridModel, PagedDataSourceController, FilterBuilder, PropertyInspector, DataFormBinder, DataEditHistory, RequestEpochGuard, RequestToken">
+  <meta name="description" content="Async request governance and business composition pages.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Data Workspace &amp; Business Composition, Engineering Components, RequestEpochGuard, RequestToken, SubmissionLock, AsyncPagedWindowCache, End-to-End Business Workflow Examples, Data Management Page (File Manager Composite), Paged Data Workspace">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,17 +17,17 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="Data Workspace &amp; Business Composition | PySide6-Fluent-Kit Docs">
-  <meta property="og:description" content="Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance.">
+  <meta property="og:description" content="Async request governance and business composition pages.">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-data/RemoteSearchSelector.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-data/RequestEpochGuard.png">
   <meta property="og:image:alt" content="Data Workspace &amp; Business Composition — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Data Workspace &amp; Business Composition | PySide6-Fluent-Kit Docs">
-  <meta name="twitter:description" content="Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance.">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-data/RemoteSearchSelector.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Data Workspace & Business Composition | PySide6-Fluent-Kit Docs","description":"Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-data/RemoteSearchSelector.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Data Workspace & Business Composition, Engineering Components, RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, AsyncFormWizard, LazyTreeGridModel, GroupedDataModel, VirtualListView, PagedDataGridModel, PagedDataSourceController, FilterBuilder, PropertyInspector, DataFormBinder, DataEditHistory, RequestEpochGuard, RequestToken","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Data Workspace & Business Composition","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html"}]}]}</script>
+  <meta name="twitter:description" content="Async request governance and business composition pages.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-data/RequestEpochGuard.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Data Workspace & Business Composition | PySide6-Fluent-Kit Docs","description":"Async request governance and business composition pages.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-data/RequestEpochGuard.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Data Workspace & Business Composition, Engineering Components, RequestEpochGuard, RequestToken, SubmissionLock, AsyncPagedWindowCache, End-to-End Business Workflow Examples, Data Management Page (File Manager Composite), Paged Data Workspace","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Data Workspace & Business Composition","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../styles.css">
   <style>
@@ -96,6 +96,9 @@
 <li><a href="./basic-icons.html">Icons</a></li>
 <li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
 <li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./basic-charts.html">Charts</a></li>
+<li><a href="./basic-drawing.html">Drawing &amp; 3D</a></li>
+<li><a href="./basic-ai.html">Conversation &amp; AI</a></li>
 <li><a href="./materials.html">Materials &amp; Theme</a></li>
 <li><a href="./engineering-data.html" aria-current="page" class="is-active">Data Workspace &amp; Business Composition</a></li>
 <li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
@@ -107,205 +110,8 @@
     <main class="seo-article">
       <p class="seo-muted">Engineering Components</p>
       <h1>Data Workspace &amp; Business Composition</h1>
-      <p>Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance, and business composition pages.</p>
-      <section class="seo-subcategory" id="eng-data-a1-remote"><h2>A1 Remote Selectors</h2>
-      <section id="RemoteSearchSelector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a1-remote">
-<h3>RemoteSearchSelector <span class="seo-tag">Custom</span></h3>
-<p>100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with <code>OrderedDict[str, RemoteOption]</code> (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), <code>RequestEpochGuard</code> out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (<code>zh_CN</code> / <code>en_US</code>), and full keyboard operation.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/RemoteSearchSelector.png" alt="RemoteSearchSelector widget screenshot" loading="lazy">
-<figcaption>RemoteSearchSelector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource</code></td></tr><tr><th>Signature</th><td><code>RemoteSearchSelector(source=None, *, mode=&quot;multi&quot;, pageSize=50, maxCachedPages=3, debounceMs=0, language=&quot;zh_CN&quot;, autoFetch=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>selectedIds</code>, <code>validSelectedIds</code>, <code>invalidSelectedIds</code>, <code>selectedOptions</code>, <code>setSelectedOptions</code>, <code>selectOption</code>, <code>toggleOption</code>, <code>deselectById</code>, <code>removeInvalidSelections</code>, <code>clearSelection</code>, <code>revalidateSelection</code>, <code>setSearchText</code>, <code>goToPage</code>, <code>refresh</code>, <code>openSelectedList</code>, <code>setLanguage(&quot;zh_CN&quot;|&quot;en_US&quot;)</code>, <code>cacheStats</code>, <code>epochGuard</code>, <code>cache</code>, <code>dispose</code></td></tr><tr><th>Common signals</th><td><code>selectionChanged(list)</code>, <code>selectedIdsChanged(list)</code>, <code>invalidSelectionChanged(list)</code>, <code>queryStateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>Keyboard controls: in the search box, <code>Down</code>/<code>Up</code> move the highlight, <code>Enter</code> submits or toggles selection, <code>PageDown</code>/<code>PageUp</code> turn pages, <code>Esc</code> clears the search, and <code>Backspace</code> (with an empty search in multi-select mode) removes the last item; the &quot;N more&quot; button opens the full selection popup (<code>Delete</code>/<code>Backspace</code>/<code>Enter</code>/<code>Space</code> to remove, <code>Esc</code> to close).</li><li>Standalone example: <code>python -B examples/app_workflows/remote_selector_app.py</code>; Gallery entry: &quot;Launch Remote Search Selector Demo &quot; inside the Paged Data Workspace .</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,
-) app = QApplication(sys.argv)
-source = Deterministic100kRemoteOptionSource(totalCount=100_000)
-selector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=&quot;zh_CN&quot;)
-selector.selectedIdsChanged.connect(lambda ids: print(&quot;Selected IDs:&quot;, ids))
-selector.resize(520, 480)
-selector.show
-sys.exit(app.exec)</code></pre>
-</section>
-      <section id="RemoteSingleSelector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a1-remote">
-<h3>RemoteSingleSelector <span class="seo-tag">Custom</span></h3>
-<p>100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with <code>OrderedDict[str, RemoteOption]</code> (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), <code>RequestEpochGuard</code> out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (<code>zh_CN</code> / <code>en_US</code>), and full keyboard operation.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/RemoteSingleSelector.png" alt="RemoteSingleSelector widget screenshot" loading="lazy">
-<figcaption>RemoteSingleSelector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource</code></td></tr><tr><th>Signature</th><td><code>RemoteSearchSelector(source=None, *, mode=&quot;multi&quot;, pageSize=50, maxCachedPages=3, debounceMs=0, language=&quot;zh_CN&quot;, autoFetch=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>selectedIds</code>, <code>validSelectedIds</code>, <code>invalidSelectedIds</code>, <code>selectedOptions</code>, <code>setSelectedOptions</code>, <code>selectOption</code>, <code>toggleOption</code>, <code>deselectById</code>, <code>removeInvalidSelections</code>, <code>clearSelection</code>, <code>revalidateSelection</code>, <code>setSearchText</code>, <code>goToPage</code>, <code>refresh</code>, <code>openSelectedList</code>, <code>setLanguage(&quot;zh_CN&quot;|&quot;en_US&quot;)</code>, <code>cacheStats</code>, <code>epochGuard</code>, <code>cache</code>, <code>dispose</code></td></tr><tr><th>Common signals</th><td><code>selectionChanged(list)</code>, <code>selectedIdsChanged(list)</code>, <code>invalidSelectionChanged(list)</code>, <code>queryStateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>Keyboard controls: in the search box, <code>Down</code>/<code>Up</code> move the highlight, <code>Enter</code> submits or toggles selection, <code>PageDown</code>/<code>PageUp</code> turn pages, <code>Esc</code> clears the search, and <code>Backspace</code> (with an empty search in multi-select mode) removes the last item; the &quot;N more&quot; button opens the full selection popup (<code>Delete</code>/<code>Backspace</code>/<code>Enter</code>/<code>Space</code> to remove, <code>Esc</code> to close).</li><li>Standalone example: <code>python -B examples/app_workflows/remote_selector_app.py</code>; Gallery entry: &quot;Launch Remote Search Selector Demo &quot; inside the Paged Data Workspace .</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,
-) app = QApplication(sys.argv)
-source = Deterministic100kRemoteOptionSource(totalCount=100_000)
-selector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=&quot;zh_CN&quot;)
-selector.selectedIdsChanged.connect(lambda ids: print(&quot;Selected IDs:&quot;, ids))
-selector.resize(520, 480)
-selector.show
-sys.exit(app.exec)</code></pre>
-</section>
-      <section id="RemoteMultiSelector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a1-remote">
-<h3>RemoteMultiSelector <span class="seo-tag">Custom</span></h3>
-<p>100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with <code>OrderedDict[str, RemoteOption]</code> (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), <code>RequestEpochGuard</code> out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (<code>zh_CN</code> / <code>en_US</code>), and full keyboard operation.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/RemoteMultiSelector.png" alt="RemoteMultiSelector widget screenshot" loading="lazy">
-<figcaption>RemoteMultiSelector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource</code></td></tr><tr><th>Signature</th><td><code>RemoteSearchSelector(source=None, *, mode=&quot;multi&quot;, pageSize=50, maxCachedPages=3, debounceMs=0, language=&quot;zh_CN&quot;, autoFetch=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>selectedIds</code>, <code>validSelectedIds</code>, <code>invalidSelectedIds</code>, <code>selectedOptions</code>, <code>setSelectedOptions</code>, <code>selectOption</code>, <code>toggleOption</code>, <code>deselectById</code>, <code>removeInvalidSelections</code>, <code>clearSelection</code>, <code>revalidateSelection</code>, <code>setSearchText</code>, <code>goToPage</code>, <code>refresh</code>, <code>openSelectedList</code>, <code>setLanguage(&quot;zh_CN&quot;|&quot;en_US&quot;)</code>, <code>cacheStats</code>, <code>epochGuard</code>, <code>cache</code>, <code>dispose</code></td></tr><tr><th>Common signals</th><td><code>selectionChanged(list)</code>, <code>selectedIdsChanged(list)</code>, <code>invalidSelectionChanged(list)</code>, <code>queryStateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>Keyboard controls: in the search box, <code>Down</code>/<code>Up</code> move the highlight, <code>Enter</code> submits or toggles selection, <code>PageDown</code>/<code>PageUp</code> turn pages, <code>Esc</code> clears the search, and <code>Backspace</code> (with an empty search in multi-select mode) removes the last item; the &quot;N more&quot; button opens the full selection popup (<code>Delete</code>/<code>Backspace</code>/<code>Enter</code>/<code>Space</code> to remove, <code>Esc</code> to close).</li><li>Standalone example: <code>python -B examples/app_workflows/remote_selector_app.py</code>; Gallery entry: &quot;Launch Remote Search Selector Demo &quot; inside the Paged Data Workspace .</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,
-) app = QApplication(sys.argv)
-source = Deterministic100kRemoteOptionSource(totalCount=100_000)
-selector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=&quot;zh_CN&quot;)
-selector.selectedIdsChanged.connect(lambda ids: print(&quot;Selected IDs:&quot;, ids))
-selector.resize(520, 480)
-selector.show
-sys.exit(app.exec)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a2-wizard"><h2>A2 Async Form Wizard</h2>
-      <section id="AsyncFormWizard" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a2-wizard">
-<h3>AsyncFormWizard <span class="seo-tag">Custom</span></h3>
-<p>async form step wizard integrating <code>StepProgressBar</code>, <code>FluentForm</code>, <code>StateView</code>, <code>ProgressPushButton</code>, and an adaptive <code>FlowLayout</code> action bar. Supports two-stage sync + async validation, sequential re-validation of incomplete steps before submit (previous approvals are invalidated after editing fields or restoring a draft), <code>RequestEpochGuard</code> stale-response dropping, draft snapshot export/restore, cancel and re-entry, and idempotent submission with failure retry via <code>SubmissionLock</code>.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/AsyncFormWizard.png" alt="AsyncFormWizard widget screenshot" loading="lazy">
-<figcaption>AsyncFormWizard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot</code></td></tr><tr><th>Signature</th><td><code>AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setSteps</code>, <code>setSubmitHandler</code>, <code>goNext</code>, <code>goBack</code>, <code>submit</code>, <code>cancelActiveOperation</code>, <code>focusCurrentStep</code>, <code>draftData</code>, <code>setStepFieldValues</code>, <code>exportDraftSnapshot</code>, <code>restoreDraftSnapshot</code>, <code>clearDraft</code>, <code>idempotencyKey</code>, <code>setIdempotencyKey</code>, <code>state</code>, <code>currentStepIndex</code>, <code>stepCount</code>, <code>isLastStep</code>, <code>isOperationActive</code>, <code>activeOperation</code>, <code>completedSteps</code>, <code>ignoredStaleCount</code>, <code>blockedDuplicateCount</code>, <code>submitAttemptCount</code>, <code>epochGuard</code>, <code>submissionLock</code>, <code>setLanguage</code>, <code>dispose</code></td></tr><tr><th>Common signals</th><td><code>currentStepChanged(int)</code>, <code>stepValidationFailed(int, object)</code>, <code>operationCancelled(str)</code>, <code>submissionSucceeded(object)</code>, <code>submissionFailed(str)</code>, <code>draftRestored(object)</code>, <code>stateChanged(str)</code></td></tr></tbody></table></div>
-<ul><li>Keyboard controls: <code>Alt+Right</code> / <code>Ctrl+Enter</code> / <code>Ctrl+Return</code> validates and advances, or submits on the last step; <code>Alt+Left</code> goes back and preserves the draft; <code>Esc</code> cancels an ongoing async validation/submission or focuses the first interactive control in the current step; <code>Tab</code>/<code>Shift+Tab</code> traverses controls in order.</li><li>Standalone example: <code>python -B examples/app_workflows/async_form_wizard_app.py</code>; Gallery entry: &quot;Launch Async Form Wizard Demo &quot; inside the Paged Data Workspace .</li></ul>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit.components.data_workspace import ( AsyncFormWizard, WizardStepSpec, WizardValidationResult,
-)
-from fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType def check_name(values, token, on_done, on_error): if str(values.get(&quot;serviceCode&quot;) or &quot;&quot;).strip == &quot;taken-svc&quot;: on_done(WizardValidationResult(ok=False, fieldErrors={&quot;serviceCode&quot;: &quot;Already taken&quot;})) else: on_done(WizardValidationResult(ok=True)) steps = [ WizardStepSpec( key=&quot;basic&quot;, title=&quot;Basic Information&quot;, fields=(FormFieldSpec(&quot;serviceCode&quot;, &quot;Service code&quot;, FormFieldType.TEXT, required=True),), asyncValidator=check_name, ), WizardStepSpec(key=&quot;review&quot;, title=&quot;Review &amp; Submit&quot;),
-] app = QApplication(sys.argv)
-wizard = AsyncFormWizard(steps=steps, language=&quot;zh_CN&quot;)
-wizard.resize(760, 520)
-wizard.show
-sys.exit(app.exec)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a3-grid"><h2>A3 Data Grid &amp; Virtualization</h2>
-      <section id="LazyTreeGridModel" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>LazyTreeGridModel <span class="seo-tag">Custom</span></h3>
-<p>tree grid and frozen-column view (plus the <code>FluentDataGrid</code> underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/LazyTreeGridModel.png" alt="LazyTreeGridModel widget screenshot" loading="lazy">
-<figcaption>LazyTreeGridModel</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel from fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate</code></td></tr><tr><th>Signature</th><td><code>TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>FluentTreeGrid.expandNodeById(id)</code>, <code>collapseNodeById(id)</code>, <code>selectNodeById(id)</code>, <code>currentNodeId</code>, <code>dispose</code>; <code>FrozenColumnTableView.setFrozenColumnCount(n)</code>, <code>setModel(m)</code></td></tr><tr><th>Common signals</th><td><code>FluentTreeGrid</code>: <code>nodeExpanded</code>, <code>nodeCollapsed</code>, <code>nodeDoubleClicked</code>, <code>selectionChanged</code>; <code>FrozenColumnTableView</code>: <code>selectionChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=&quot;root&quot;, data={&quot;name&quot;: &quot;Workspace&quot;, &quot;size&quot;: &quot;—&quot;}, children=[])]
-tree = FluentTreeGrid([(&quot;name&quot;, &quot;Name&quot;), (&quot;size&quot;, &quot;Size&quot;)], roots=roots)</code></pre>
-</section>
-      <section id="GroupedDataModel" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>GroupedDataModel <span class="seo-tag">Custom</span></h3>
-<p>tree grid and frozen-column view (plus the <code>FluentDataGrid</code> underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/GroupedDataModel.png" alt="GroupedDataModel widget screenshot" loading="lazy">
-<figcaption>GroupedDataModel</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel from fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate</code></td></tr><tr><th>Signature</th><td><code>TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>FluentTreeGrid.expandNodeById(id)</code>, <code>collapseNodeById(id)</code>, <code>selectNodeById(id)</code>, <code>currentNodeId</code>, <code>dispose</code>; <code>FrozenColumnTableView.setFrozenColumnCount(n)</code>, <code>setModel(m)</code></td></tr><tr><th>Common signals</th><td><code>FluentTreeGrid</code>: <code>nodeExpanded</code>, <code>nodeCollapsed</code>, <code>nodeDoubleClicked</code>, <code>selectionChanged</code>; <code>FrozenColumnTableView</code>: <code>selectionChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=&quot;root&quot;, data={&quot;name&quot;: &quot;Workspace&quot;, &quot;size&quot;: &quot;—&quot;}, children=[])]
-tree = FluentTreeGrid([(&quot;name&quot;, &quot;Name&quot;), (&quot;size&quot;, &quot;Size&quot;)], roots=roots)</code></pre>
-</section>
-      <section id="VirtualListView" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>VirtualListView <span class="seo-tag">Custom</span></h3>
-<p>virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/VirtualListView.png" alt="VirtualListView widget screenshot" loading="lazy">
-<figcaption>VirtualListView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection</code></td></tr><tr><th>Signature</th><td><code>VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=&quot;name&quot;, idField=&quot;id&quot;, formatter=None, showFooter=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>VirtualListView.scrollToRow(row)</code>, <code>selectRow(row)</code>, <code>currentItemId</code></td></tr><tr><th>Common signals</th><td><code>currentItemChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{&quot;id&quot;: i, &quot;label&quot;: f&quot;Row {i}&quot;} for i in range(offset, offset + limit)])</code></pre>
-</section>
-      <section id="PagedDataGridModel" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>PagedDataGridModel <span class="seo-tag">Custom</span></h3>
-<p>virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/PagedDataGridModel.png" alt="PagedDataGridModel widget screenshot" loading="lazy">
-<figcaption>PagedDataGridModel</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection</code></td></tr><tr><th>Signature</th><td><code>VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=&quot;name&quot;, idField=&quot;id&quot;, formatter=None, showFooter=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>VirtualListView.scrollToRow(row)</code>, <code>selectRow(row)</code>, <code>currentItemId</code></td></tr><tr><th>Common signals</th><td><code>currentItemChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{&quot;id&quot;: i, &quot;label&quot;: f&quot;Row {i}&quot;} for i in range(offset, offset + limit)])</code></pre>
-</section>
-      <section id="PagedDataSourceController" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a3-grid">
-<h3>PagedDataSourceController <span class="seo-tag">Custom</span></h3>
-<p>virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/PagedDataSourceController.png" alt="PagedDataSourceController widget screenshot" loading="lazy">
-<figcaption>PagedDataSourceController</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection</code></td></tr><tr><th>Signature</th><td><code>VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=&quot;name&quot;, idField=&quot;id&quot;, formatter=None, showFooter=True, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>VirtualListView.scrollToRow(row)</code>, <code>selectRow(row)</code>, <code>currentItemId</code></td></tr><tr><th>Common signals</th><td><code>currentItemChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{&quot;id&quot;: i, &quot;label&quot;: f&quot;Row {i}&quot;} for i in range(offset, offset + limit)])</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a4-filter-bind"><h2>A4 Filtering &amp; Property Binding</h2>
-      <section id="FilterBuilder" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>FilterBuilder <span class="seo-tag">Custom</span></h3>
-<p>Visual composite filter builder and serializable safe filter AST, supporting field type validation, nested condition groups, two-way JSON/dict conversion, and local evaluation.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/FilterBuilder.png" alt="FilterBuilder widget screenshot" loading="lazy">
-<figcaption>FilterBuilder</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter</code></td></tr><tr><th>Signature</th><td><code>FilterBuilder(schema, ...)</code></td></tr><tr><th>Common methods</th><td><code>addRow</code>, <code>clearConditions</code>, <code>setFilterGroup(group)</code>, <code>filterGroup</code>, <code>toJson</code>, <code>loadJson(text)</code></td></tr><tr><th>Common signals</th><td><code>filterChanged</code>, <code>validationError</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema fb = FilterBuilder(default_file_filter_schema)
-fb.filterChanged.connect(lambda g: print(fb.toJson))</code></pre>
-</section>
-      <section id="PropertyInspector" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>PropertyInspector <span class="seo-tag">Custom</span></h3>
-<p>Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder <code>MIXED_PLACEHOLDER</code>, optimistic-lock safe undo (<code>peekUndo</code> / <code>commitUndo</code>), async validation, and unsaved-close policies.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/PropertyInspector.png" alt="PropertyInspector widget screenshot" loading="lazy">
-<figcaption>PropertyInspector</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER</code></td></tr><tr><th>Signature</th><td><code>PropertyInspector(specs=None, ...)</code></td></tr><tr><th>Common methods</th><td><code>setSpecs(specs)</code>, <code>inspectObjects(objs)</code>, <code>setPropertyValue(k, v)</code>, <code>pendingChanges</code>, <code>mixedKeys</code>, <code>dirtyKeys</code>, <code>resetEdits</code></td></tr><tr><th>Common signals</th><td><code>propertiesCommitted</code>, <code>valueChanged</code>, <code>selectionModeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector
-history = DataEditHistory</code></pre>
-</section>
-      <section id="DataFormBinder" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>DataFormBinder <span class="seo-tag">Custom</span></h3>
-<p>Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder <code>MIXED_PLACEHOLDER</code>, optimistic-lock safe undo (<code>peekUndo</code> / <code>commitUndo</code>), async validation, and unsaved-close policies.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/DataFormBinder.png" alt="DataFormBinder widget screenshot" loading="lazy">
-<figcaption>DataFormBinder</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER</code></td></tr><tr><th>Signature</th><td><code>PropertyInspector(specs=None, ...)</code></td></tr><tr><th>Common methods</th><td><code>setSpecs(specs)</code>, <code>inspectObjects(objs)</code>, <code>setPropertyValue(k, v)</code>, <code>pendingChanges</code>, <code>mixedKeys</code>, <code>dirtyKeys</code>, <code>resetEdits</code></td></tr><tr><th>Common signals</th><td><code>propertiesCommitted</code>, <code>valueChanged</code>, <code>selectionModeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector
-history = DataEditHistory</code></pre>
-</section>
-      <section id="DataEditHistory" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a4-filter-bind">
-<h3>DataEditHistory <span class="seo-tag">Custom</span></h3>
-<p>Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder <code>MIXED_PLACEHOLDER</code>, optimistic-lock safe undo (<code>peekUndo</code> / <code>commitUndo</code>), async validation, and unsaved-close policies.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-data/DataEditHistory.png" alt="DataEditHistory widget screenshot" loading="lazy">
-<figcaption>DataEditHistory</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER</code></td></tr><tr><th>Signature</th><td><code>PropertyInspector(specs=None, ...)</code></td></tr><tr><th>Common methods</th><td><code>setSpecs(specs)</code>, <code>inspectObjects(objs)</code>, <code>setPropertyValue(k, v)</code>, <code>pendingChanges</code>, <code>mixedKeys</code>, <code>dirtyKeys</code>, <code>resetEdits</code></td></tr><tr><th>Common signals</th><td><code>propertiesCommitted</code>, <code>valueChanged</code>, <code>selectionModeChanged</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector
-history = DataEditHistory</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-data-a5-request"><h2>A5 Async Request Governance</h2>
+      <p>Async request governance and business composition pages.</p>
+      <section class="seo-subcategory" id="eng-data-a5-request"><h2>Async Request Governance</h2>
       <section id="RequestEpochGuard" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a5-request">
 <h3>RequestEpochGuard <span class="seo-tag">Custom</span></h3>
 <p>unified concurrency and cache guards (pure logic layer, zero <code>QtWidgets</code> dependency): assign epoch tokens to async queries/validations and drop out-of-order responses, prevent duplicate concurrent submissions, and provide a bounded paged LRU cache with token-scoped eviction and out-of-bounds trimming on shrink.</p>
@@ -359,7 +165,7 @@ lock = SubmissionLock
 cache = AsyncPagedWindowCache(totalCount=1000, pageSize=100, maxCachedPages=3, guard=guard)</code></pre>
 </section>
       </section>
-      <section class="seo-subcategory" id="eng-data-a6-workflow"><h2>A6 Business Composition Pages</h2>
+      <section class="seo-subcategory" id="eng-data-a6-workflow"><h2>Business Composition Pages</h2>
       <section id="AppWorkflows" class="seo-widget" data-origin="custom" data-subcategory="eng-data-a6-workflow">
 <h3>End-to-End Business Workflow Examples <span class="seo-tag">Custom</span></h3>
 <p>Aggregates <strong>4</strong> independently runnable end-to-end business workflow examples (<code>examples.app_workflows</code> has 10 exports: 4 Page/Window pairs, the <code>Deterministic100kPagedDataSource</code> mock source, and the <code>measure_100k_performance</code> benchmark function): 100k-row filtered paginated batch editing with conflict recovery (<code>filter_batch_edit_app.py</code>), drag-and-drop precheck import with failure retry pipeline (<code>drop_import_pipeline_app.py</code>), remote search selector comparison (<code>remote_selector_app.py</code>), and the async form step wizard (<code>async_form_wizard_app.py</code>).</p>

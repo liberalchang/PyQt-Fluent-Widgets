@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图表 | PySide6-Fluent-Kit 文档</title>
+  <meta name="description" content="ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图表, 基础控件, EChartsWidget, EChartsWidgetStrict, LineChart, AreaChart, BarChart, PieChart, DonutChart, ScatterChart, RadarChart, GaugeChart, CandlestickChart, TreemapChart, MapChart, Chart3D">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-charts.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="图表 | PySide6-Fluent-Kit 文档">
+  <meta property="og:description" content="ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/charts/EChartsWidget.png">
+  <meta property="og:image:alt" content="图表 — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="图表 | PySide6-Fluent-Kit 文档">
+  <meta name="twitter:description" content="ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/charts/EChartsWidget.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"图表 | PySide6-Fluent-Kit 文档","description":"ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/charts/EChartsWidget.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图表, 基础控件, EChartsWidget, EChartsWidgetStrict, LineChart, AreaChart, BarChart, PieChart, DonutChart, ScatterChart, RadarChart, GaugeChart, CandlestickChart, TreemapChart, MapChart, Chart3D","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"图表","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-charts.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="./about.html">简介</a>
+        <a href="../#/basic-charts">交互式文档</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./basic-input.html">输入</a></li>
+<li><a href="./basic-layout.html">布局</a></li>
+<li><a href="./basic-cards.html">卡片与设置</a></li>
+<li><a href="./basic-data.html">数据与表单</a></li>
+<li><a href="./basic-navigation.html">导航</a></li>
+<li><a href="./basic-menu.html">菜单与命令</a></li>
+<li><a href="./basic-windows.html">窗口</a></li>
+<li><a href="./basic-feedback.html">反馈与弹窗</a></li>
+<li><a href="./basic-icons.html">图标</a></li>
+<li><a href="./basic-appearance.html">外观与标签</a></li>
+<li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html" aria-current="page" class="is-active">图表</a></li>
+<li><a href="./basic-drawing.html">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
+<li><a href="./materials.html">材质与主题</a></li>
+<li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
+<li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
+<li><a href="./engineering-drawing.html">绘图与三维工作台</a></li>
+<li><a href="./engineering-ai.html">AI 协作工作台</a></li>
+<li><a href="./engineering-charts.html">图表管理</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">基础控件</p>
+      <h1>图表</h1>
+      <p>ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。</p>
+      <section class="seo-subcategory" id="charts-widgets"><h2>图表控件</h2>
+      <section id="EChartsWidget" class="seo-widget" data-origin="custom" data-subcategory="charts-widgets">
+<h3>EChartsWidget <span class="seo-tag">二开</span></h3>
+<p><code>EChartsWidget</code> 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 <code>echarts_widget_strict.EChartsWidgetStrict</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/EChartsWidget.png" alt="EChartsWidget 控件截图" loading="lazy">
+<figcaption>EChartsWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>构造签名</th><td><code>EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象</code></td></tr><tr><th>常用方法</th><td><code>setOption(option)</code>、<code>pushData(data)</code>、<code>contextMenuEvent(event)</code></td></tr><tr><th>常用信号</th><td><code>chartClicked(dict)</code>、<code>pageReloaded</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit.components.charts import EChartsWidget
+from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
+host = QWidget
+host.resize(860, 520)
+layout = QVBoxLayout(host) chart = EChartsWidget(host)
+option = basic_line_chart( x_data=[&quot;周一&quot;, &quot;周二&quot;, &quot;周三&quot;, &quot;周四&quot;, &quot;周五&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;访问趋势&quot;
+)
+chart.setOption(option)
+chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
+layout.addWidget(chart) host.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="EChartsWidgetStrict" class="seo-widget" data-origin="custom" data-subcategory="charts-widgets">
+<h3>EChartsWidgetStrict <span class="seo-tag">二开</span></h3>
+<p><code>EChartsWidget</code> 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 <code>echarts_widget_strict.EChartsWidgetStrict</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/EChartsWidgetStrict.png" alt="EChartsWidgetStrict 控件截图" loading="lazy">
+<figcaption>EChartsWidgetStrict</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>构造签名</th><td><code>EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象</code></td></tr><tr><th>常用方法</th><td><code>setOption(option)</code>、<code>pushData(data)</code>、<code>contextMenuEvent(event)</code></td></tr><tr><th>常用信号</th><td><code>chartClicked(dict)</code>、<code>pageReloaded</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit.components.charts import EChartsWidget
+from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
+host = QWidget
+host.resize(860, 520)
+layout = QVBoxLayout(host) chart = EChartsWidget(host)
+option = basic_line_chart( x_data=[&quot;周一&quot;, &quot;周二&quot;, &quot;周三&quot;, &quot;周四&quot;, &quot;周五&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;访问趋势&quot;
+)
+chart.setOption(option)
+chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
+layout.addWidget(chart) host.show
+sys.exit(app.exec)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="charts-line-area"><h2>折线图与面积图</h2>
+      <section id="LineChart" class="seo-widget" data-origin="custom" data-subcategory="charts-line-area">
+<h3>LineChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>basic_line_chart</code> 预设的折线图，展示序列趋势与坐标轴。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/LineChart.png" alt="LineChart 控件截图" loading="lazy">
+<figcaption>LineChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import basic_line_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="AreaChart" class="seo-widget" data-origin="custom" data-subcategory="charts-line-area">
+<h3>AreaChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>area_chart</code> 预设的面积图，展示填充区域与平滑趋势。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/AreaChart.png" alt="AreaChart 控件截图" loading="lazy">
+<figcaption>AreaChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import area_chart</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="charts-bar"><h2>柱状图</h2>
+      <section id="BarChart" class="seo-widget" data-origin="custom" data-subcategory="charts-bar">
+<h3>BarChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>basic_bar_chart</code> 预设的柱状图，对比各类别数值。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/BarChart.png" alt="BarChart 控件截图" loading="lazy">
+<figcaption>BarChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import basic_bar_chart</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="charts-part"><h2>饼图与环形图</h2>
+      <section id="PieChart" class="seo-widget" data-origin="custom" data-subcategory="charts-part">
+<h3>PieChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>rounded_pie_chart</code> 预设的圆角饼图，展示占比分布。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/PieChart.png" alt="PieChart 控件截图" loading="lazy">
+<figcaption>PieChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import rounded_pie_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="DonutChart" class="seo-widget" data-origin="custom" data-subcategory="charts-part">
+<h3>DonutChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>donut_chart</code> 预设的环形图，带图例展示各类占比。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/DonutChart.png" alt="DonutChart 控件截图" loading="lazy">
+<figcaption>DonutChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import donut_chart</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="charts-stat"><h2>散点、雷达与仪表</h2>
+      <section id="ScatterChart" class="seo-widget" data-origin="custom" data-subcategory="charts-stat">
+<h3>ScatterChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>basic_scatter_chart</code> 预设的散点图，展示二维数值分布。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/ScatterChart.png" alt="ScatterChart 控件截图" loading="lazy">
+<figcaption>ScatterChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import basic_scatter_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="RadarChart" class="seo-widget" data-origin="custom" data-subcategory="charts-stat">
+<h3>RadarChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>basic_radar_chart</code> 预设的雷达图，多维指标对比。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/RadarChart.png" alt="RadarChart 控件截图" loading="lazy">
+<figcaption>RadarChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import basic_radar_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="GaugeChart" class="seo-widget" data-origin="custom" data-subcategory="charts-stat">
+<h3>GaugeChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>basic_gauge_chart</code> 预设的仪表盘，展示当前数值进度。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/GaugeChart.png" alt="GaugeChart 控件截图" loading="lazy">
+<figcaption>GaugeChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import basic_gauge_chart</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="charts-advanced"><h2>K 线、树图、地图与三维</h2>
+      <section id="CandlestickChart" class="seo-widget" data-origin="custom" data-subcategory="charts-advanced">
+<h3>CandlestickChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>basic_candlestick_chart</code> 预设的 K 线图，带缩放区间与十字光标。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/CandlestickChart.png" alt="CandlestickChart 控件截图" loading="lazy">
+<figcaption>CandlestickChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import basic_candlestick_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="TreemapChart" class="seo-widget" data-origin="custom" data-subcategory="charts-advanced">
+<h3>TreemapChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>treemap_chart</code> 预设的矩形树图，按面积展示层级占比。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/TreemapChart.png" alt="TreemapChart 控件截图" loading="lazy">
+<figcaption>TreemapChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import treemap_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="MapChart" class="seo-widget" data-origin="custom" data-subcategory="charts-advanced">
+<h3>MapChart <span class="seo-tag">二开</span></h3>
+<p>基于 <code>geo_scatter_chart</code> 预设的地理散点图，叠加区域地图展示点位权重。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/MapChart.png" alt="MapChart 控件截图" loading="lazy">
+<figcaption>MapChart</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import geo_scatter_chart</code></td></tr></tbody></table></div>
+</section>
+      <section id="Chart3D" class="seo-widget" data-origin="custom" data-subcategory="charts-advanced">
+<h3>Chart3D <span class="seo-tag">二开</span></h3>
+<p>基于 <code>bar_3d_chart</code> 预设的三维柱状图，展示三维数据柱体。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/charts/Chart3D.png" alt="Chart3D 控件截图" loading="lazy">
+<figcaption>Chart3D</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts.presets import bar_3d_chart</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./basic-multimedia.html">上一页：多媒体</a></div>
+        <div><a href="./basic-drawing.html">下一页：绘图与三维</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

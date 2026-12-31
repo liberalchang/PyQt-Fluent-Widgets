@@ -1,6 +1,6 @@
 // Build the canonical information-architecture dataset for the docs site.
 // Reads the legacy data-*.js sources, normalizes them into
-// "Basic Controls (11) + Materials & Theme (3) + Engineering Components (5)"
+// "Basic Controls (14) + Materials & Theme (1) + Engineering Components (5)"
 // with three levels (section -> category -> subcategory -> widget), splits
 // merged "A / B / C" entries into independent widget cards and writes
 // data-ia.js, data-ia.en.js and widget-screenshot-manifest.json.
@@ -120,12 +120,13 @@ const IA_TREE = [
         pageId: 'basic-layout',
         title: '布局',
         titleEn: 'Layout',
-        lead: '布局容器、分栏与主从、停靠面板与滚动容器。',
-        leadEn: 'Layout containers, splitters and master-detail views, dock panels, and scrolling containers.',
+        lead: '布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。',
+        leadEn: 'Layout containers, splitters and master-detail views, dock panels, responsive and workspace layouts, and scrolling containers.',
         subs: [
           { id: 'layout-containers', title: '布局容器', titleEn: 'Layout Containers' },
           { id: 'layout-split-master', title: '分栏与主从', titleEn: 'Split & Master-Detail' },
           { id: 'layout-dock', title: '停靠面板', titleEn: 'Dock Panels' },
+          { id: 'layout-responsive', title: '响应式与工作区布局', titleEn: 'Responsive & Workspace Layout' },
           { id: 'layout-scroll', title: '滚动', titleEn: 'Scrolling' }
         ]
       },
@@ -147,12 +148,17 @@ const IA_TREE = [
         pageId: 'basic-data',
         title: '数据与表单',
         titleEn: 'Data & Forms',
-        lead: '列表与树、表格、属性与表单、分页与翻页。',
-        leadEn: 'Lists and trees, tables, properties and forms, and pagination.',
+        lead: '列表与树、表格、数据网格与虚拟化、属性与表单、过滤与属性绑定、远程选择、异步表单向导、分页与翻页。',
+        leadEn: 'Lists and trees, tables, data grids and virtualization, properties and forms, filtering and property binding, remote selectors, the async form wizard, and pagination.',
         subs: [
           { id: 'data-list-tree', title: '列表与树', titleEn: 'Lists & Trees' },
           { id: 'data-table', title: '表格', titleEn: 'Tables' },
+          { id: 'data-grid-virtual', title: '数据网格与虚拟化', titleEn: 'Data Grid & Virtualization' },
+          { id: 'data-models', title: '数据模型与虚拟化', titleEn: 'Data Models & Virtualization' },
           { id: 'data-property-form', title: '属性与表单', titleEn: 'Properties & Forms' },
+          { id: 'data-filter-binding', title: '过滤与属性绑定', titleEn: 'Filtering & Property Binding' },
+          { id: 'data-remote-select', title: '远程选择', titleEn: 'Remote Selectors' },
+          { id: 'data-async-wizard', title: '异步表单向导', titleEn: 'Async Form Wizard' },
           { id: 'data-pager', title: '分页与翻页', titleEn: 'Pagination' }
         ]
       },
@@ -203,13 +209,14 @@ const IA_TREE = [
         pageId: 'basic-feedback',
         title: '反馈与弹窗',
         titleEn: 'Feedback & Dialogs',
-        lead: '提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。',
-        leadEn: 'Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.',
+        lead: '提示与通知、状态与骨架屏、状态标签、进度与仪表、任务与日志、对话框、浮出与提示。',
+        leadEn: 'Info bars and notifications, states and skeletons, status badges, progress and gauges, tasks and logs, dialogs, and flyouts and tooltips.',
         subs: [
           { id: 'feedback-info', title: '提示与通知', titleEn: 'Info & Notifications' },
           { id: 'feedback-state', title: '状态与骨架屏', titleEn: 'States & Skeletons' },
           { id: 'feedback-status', title: '状态标签', titleEn: 'Status Badges' },
           { id: 'feedback-progress', title: '进度与仪表', titleEn: 'Progress & Gauges' },
+          { id: 'feedback-tasks', title: '任务与日志', titleEn: 'Tasks & Logs' },
           { id: 'feedback-dialog', title: '对话框', titleEn: 'Dialogs' },
           { id: 'feedback-flyout', title: '浮出与提示', titleEn: 'Flyouts & Tooltips' }
         ]
@@ -252,6 +259,51 @@ const IA_TREE = [
           { id: 'multimedia-carousel-timeline', title: '轮播与时间线', titleEn: 'Carousels & Timelines' },
           { id: 'multimedia-other', title: '其他', titleEn: 'Other' }
         ]
+      },
+      {
+        id: 'charts',
+        pageId: 'basic-charts',
+        title: '图表',
+        titleEn: 'Charts',
+        lead: 'ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。',
+        leadEn: 'ECharts chart widgets and line, area, bar, pie, donut, scatter, radar, gauge, candlestick, treemap, map, and 3D chart presets.',
+        subs: [
+          { id: 'charts-widgets', title: '图表控件', titleEn: 'Chart Widgets' },
+          { id: 'charts-line-area', title: '折线图与面积图', titleEn: 'Line & Area Charts' },
+          { id: 'charts-bar', title: '柱状图', titleEn: 'Bar Charts' },
+          { id: 'charts-part', title: '饼图与环形图', titleEn: 'Pie & Donut Charts' },
+          { id: 'charts-stat', title: '散点、雷达与仪表', titleEn: 'Scatter, Radar & Gauge Charts' },
+          { id: 'charts-advanced', title: 'K 线、树图、地图与三维', titleEn: 'Candlestick, Treemap, Map & 3D Charts' }
+        ]
+      },
+      {
+        id: 'drawing',
+        pageId: 'basic-drawing',
+        title: '绘图与三维',
+        titleEn: 'Drawing & 3D',
+        lead: '2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。',
+        leadEn: '2D/3D canvases, 3D asset readers (image, PCD, PLY, STL, GLB), scene panels, and view helpers.',
+        subs: [
+          { id: 'drawing-canvas', title: '2D/3D 画布', titleEn: '2D/3D Canvases' },
+          { id: 'drawing-assets', title: '三维格式读取', titleEn: '3D Asset Readers' },
+          { id: 'drawing-scene-panel', title: '场景面板与辅助', titleEn: 'Scene Panels & Helpers' }
+        ]
+      },
+      {
+        id: 'ai',
+        pageId: 'basic-ai',
+        title: '对话与 AI',
+        titleEn: 'Conversation & AI',
+        lead: '原生对话与 Web 流式对话、助手面板、AI 卡片、附件引用与内容解析。',
+        leadEn: 'Native and Web streaming conversations, the assistant panel, AI cards, attachments and citations, and content parsing.',
+        subs: [
+          { id: 'ai-native-chat', title: '原生对话', titleEn: 'Native Conversation' },
+          { id: 'ai-web-chat', title: 'Web 对话', titleEn: 'Web Conversation' },
+          { id: 'ai-assistant', title: '助手面板', titleEn: 'Assistant Panel' },
+          { id: 'ai-cards', title: 'AI 卡片', titleEn: 'AI Cards' },
+          { id: 'ai-attachments', title: '附件与引用', titleEn: 'Attachments & Citations' },
+          { id: 'ai-parsing', title: '内容解析', titleEn: 'Content Parsing' }
+        ]
       }
     ]
   },
@@ -285,15 +337,11 @@ const IA_TREE = [
         pageId: 'engineering-data',
         title: '数据工作区与业务组合',
         titleEn: 'Data Workspace & Business Composition',
-        lead: '远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。',
-        leadEn: 'Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance, and business composition pages.',
+        lead: '异步请求治理与业务组合页。',
+        leadEn: 'Async request governance and business composition pages.',
         subs: [
-          { id: 'eng-data-a1-remote', title: 'A1 远程选择', titleEn: 'A1 Remote Selectors' },
-          { id: 'eng-data-a2-wizard', title: 'A2 异步表单向导', titleEn: 'A2 Async Form Wizard' },
-          { id: 'eng-data-a3-grid', title: 'A3 数据网格与虚拟化', titleEn: 'A3 Data Grid & Virtualization' },
-          { id: 'eng-data-a4-filter-bind', title: 'A4 过滤与属性绑定', titleEn: 'A4 Filtering & Property Binding' },
-          { id: 'eng-data-a5-request', title: 'A5 异步请求治理', titleEn: 'A5 Async Request Governance' },
-          { id: 'eng-data-a6-workflow', title: 'A6 业务组合页', titleEn: 'A6 Business Composition Pages' }
+          { id: 'eng-data-a5-request', title: '异步请求治理', titleEn: 'Async Request Governance' },
+          { id: 'eng-data-a6-workflow', title: '业务组合页', titleEn: 'Business Composition Pages' }
         ]
       },
       {
@@ -301,14 +349,14 @@ const IA_TREE = [
         pageId: 'engineering-workspace',
         title: '工作区与停靠外壳',
         titleEn: 'Workspace & Docking Shell',
-        lead: '文档标签、工作区管理、停靠与自动隐藏、撤销重做、任务与通知。',
-        leadEn: 'Document tabs, workspace management, docking and auto-hide, undo and redo, and tasks and notifications.',
+        lead: '工作区管理、停靠与自动隐藏、撤销重做与工作区辅助。',
+        leadEn: 'Workspace management, docking and auto-hide, undo and redo, and workspace helpers.',
         subs: [
-          { id: 'eng-workspace-b1-doc-tabs', title: 'B1 文档标签', titleEn: 'B1 Document Tabs' },
-          { id: 'eng-workspace-b2-workspace', title: 'B2 工作区管理', titleEn: 'B2 Workspace Management' },
-          { id: 'eng-workspace-b3-dock', title: 'B3 停靠与自动隐藏', titleEn: 'B3 Docking & Auto-Hide' },
-          { id: 'eng-workspace-b4-undo', title: 'B4 撤销重做', titleEn: 'B4 Undo & Redo' },
-          { id: 'eng-workspace-b5-task', title: 'B5 任务与通知', titleEn: 'B5 Tasks & Notifications' }
+          { id: 'eng-workspace-b1-doc-tabs', title: '文档记录与关闭决策', titleEn: 'Document Records & Close Decisions' },
+          { id: 'eng-workspace-b2-workspace', title: '工作区管理', titleEn: 'Workspace Management' },
+          { id: 'eng-workspace-b3-dock', title: '停靠与自动隐藏', titleEn: 'Docking & Auto-Hide' },
+          { id: 'eng-workspace-b4-undo', title: '撤销重做', titleEn: 'Undo & Redo' },
+          { id: 'eng-workspace-b5-task', title: '工作区辅助', titleEn: 'Workspace Helpers' }
         ]
       },
       {
@@ -316,14 +364,12 @@ const IA_TREE = [
         pageId: 'engineering-drawing',
         title: '绘图与三维工作台',
         titleEn: 'Drawing & 3D Workbench',
-        lead: '画布、工作台、三维场景、场景面板与辅助、数据模型与扩展协议。',
-        leadEn: 'Canvas, workbench, 3D scenes, scene panels and helpers, and data models and extension protocols.',
+        lead: 'DrawingView 工作台、三维文件查看器、场景流式视图、数据模型与扩展协议。',
+        leadEn: 'DrawingView workbench, 3D file viewer, streaming scene view, and data models and extension protocols.',
         subs: [
-          { id: 'eng-drawing-c1-canvas', title: 'C1 画布', titleEn: 'C1 Canvas' },
-          { id: 'eng-drawing-c2-workbench', title: 'C2 工作台', titleEn: 'C2 Workbench' },
-          { id: 'eng-drawing-c3-scene', title: 'C3 三维场景', titleEn: 'C3 3D Scenes' },
-          { id: 'eng-drawing-c4-scene-panel', title: 'C4 场景面板与辅助', titleEn: 'C4 Scene Panels & Helpers' },
-          { id: 'eng-drawing-c5-model-protocol', title: 'C5 数据模型与扩展协议', titleEn: 'C5 Data Models & Extension Protocols' }
+          { id: 'eng-drawing-c2-workbench', title: '工作台', titleEn: 'Workbench' },
+          { id: 'eng-drawing-c3-scene', title: '三维场景', titleEn: '3D Scenes' },
+          { id: 'eng-drawing-c5-model-protocol', title: '数据模型与扩展协议', titleEn: 'Data Models & Extension Protocols' }
         ]
       },
       {
@@ -331,14 +377,11 @@ const IA_TREE = [
         pageId: 'engineering-ai',
         title: 'AI 协作工作台',
         titleEn: 'AI Collaboration Workbench',
-        lead: '助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。',
-        leadEn: 'Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.',
+        lead: '多会话工作区与宿主适配。',
+        leadEn: 'Multi-session workspace and host adapters.',
         subs: [
-          { id: 'eng-ai-d1-assistant', title: 'D1 助手与流式对话', titleEn: 'D1 Assistants & Streaming Chat' },
-          { id: 'eng-ai-d2-conversation', title: 'D2 对话视图', titleEn: 'D2 Conversation Views' },
-          { id: 'eng-ai-d3-cards', title: 'D3 AI 卡片', titleEn: 'D3 AI Cards' },
-          { id: 'eng-ai-d4-multi-session', title: 'D4 多会话工作区', titleEn: 'D4 Multi-Session Workspace' },
-          { id: 'eng-ai-d5-adapters', title: 'D5 宿主适配', titleEn: 'D5 Host Adapters' }
+          { id: 'eng-ai-d4-multi-session', title: '多会话工作区', titleEn: 'Multi-Session Workspace' },
+          { id: 'eng-ai-d5-adapters', title: '宿主适配', titleEn: 'Host Adapters' }
         ]
       },
       {
@@ -346,11 +389,10 @@ const IA_TREE = [
         pageId: 'engineering-charts',
         title: '图表管理',
         titleEn: 'Chart Management',
-        lead: 'ECharts 图表控件、图表管理与降级。',
-        leadEn: 'ECharts chart widgets and chart management with fallback.',
+        lead: 'ECharts 图表实例的统一生命周期管理。',
+        leadEn: 'Unified lifecycle management for ECharts chart instances.',
         subs: [
-          { id: 'eng-charts-e1-widget', title: 'E1 图表控件', titleEn: 'E1 Chart Widgets' },
-          { id: 'eng-charts-e2-manager', title: 'E2 图表管理与降级', titleEn: 'E2 Chart Management & Fallback' }
+          { id: 'eng-charts-manager', title: '图表管理', titleEn: 'Chart Management' }
         ]
       }
     ]
@@ -390,12 +432,12 @@ const PAGE_DEFAULTS = {
   'command-bar': 'menu-command-bar',
   'tool-panel': 'menu-tool-panel',
   'color-pickers': 'input-color',
-  vispy: 'eng-drawing-c1-canvas',
-  echarts: 'eng-charts-e1-widget',
-  'chat-streaming': 'eng-ai-d1-assistant',
-  'chat-native': 'eng-ai-d2-conversation',
+  vispy: 'drawing-canvas',
+  echarts: 'charts-widgets',
+  'chat-streaming': 'ai-web-chat',
+  'chat-native': 'ai-native-chat',
   'extra-icons': 'icons-library',
-  'data-workspace': 'eng-data-a1-remote',
+  'data-workspace': 'data-remote-select',
   'workspace-tools': 'eng-workspace-b1-doc-tabs',
   'ai-conversations': 'eng-ai-d4-multi-session',
   'liber-input': 'input-numeric',
@@ -406,9 +448,9 @@ const PAGE_DEFAULTS = {
   'liber-layout': 'layout-containers',
   'liber-feedback': 'feedback-state',
   'liber-icons': 'icons-library',
-  'liber-drawing': 'eng-drawing-c1-canvas',
+  'liber-drawing': 'drawing-canvas',
   'liber-charts': 'skip',
-  'liber-ai': 'eng-ai-d1-assistant'
+  'liber-ai': 'ai-assistant'
 };
 
 const OVERRIDES = {
@@ -535,47 +577,47 @@ const OVERRIDES = {
   'top-navigation/TopNavigationFluentWindow': 'windows-top-nav',
   'top-navigation/TopNavigationBar': 'nav-top-segment',
   // vispy / drawing
-  'vispy/VispyWidget2D': 'eng-drawing-c1-canvas',
-  'vispy/VispyWidget3D': 'eng-drawing-c1-canvas',
-  'vispy/InteractiveDrawingWidget': 'eng-drawing-c1-canvas',
+  'vispy/VispyWidget2D': 'drawing-canvas',
+  'vispy/VispyWidget3D': 'drawing-canvas',
+  'vispy/InteractiveDrawingWidget': 'drawing-canvas',
   'vispy/DrawingViewWorkbench': 'eng-drawing-c2-workbench',
   'vispy/DrawingViewWorkbenchBlank': 'eng-drawing-c2-workbench',
   'vispy/VispyCoreModels': 'eng-drawing-c5-model-protocol',
   'vispy/DrawingWorkbenchAPI': 'eng-drawing-c5-model-protocol',
   'vispy/VispyM15Extensions': 'eng-drawing-c5-model-protocol',
   // echarts / chat
-  'echarts/EChartsWidget': 'eng-charts-e1-widget',
-  'echarts/ChartManager': 'eng-charts-e2-manager',
-  'chat-streaming/StreamingChatView': 'eng-ai-d1-assistant',
-  'chat-native/ChatConversationView': 'eng-ai-d2-conversation',
-  'chat-native/ChatMessageWidget': 'eng-ai-d2-conversation',
+  'echarts/EChartsWidget': 'charts-widgets',
+  'echarts/ChartManager': 'eng-charts-manager',
+  'chat-streaming/StreamingChatView': 'ai-web-chat',
+  'chat-native/ChatConversationView': 'ai-native-chat',
+  'chat-native/ChatMessageWidget': 'ai-native-chat',
   'extra-icons/AntDesignIcon': 'skip',
   // data workspace
-  'data-workspace/RemoteSearchSelector': 'eng-data-a1-remote',
-  'data-workspace/AsyncFormWizard': 'eng-data-a2-wizard',
-  'data-workspace/FluentTreeGrid': { sub: 'data-table', componentSub: { LazyTreeGridModel: 'eng-data-a3-grid', GroupedDataModel: 'eng-data-a3-grid' } },
-  'data-workspace/VirtualListView': 'eng-data-a3-grid',
-  'data-workspace/FilterBuilder': 'eng-data-a4-filter-bind',
-  'data-workspace/PropertyInspector': 'eng-data-a4-filter-bind',
+  'data-workspace/RemoteSearchSelector': 'data-remote-select',
+  'data-workspace/AsyncFormWizard': 'data-async-wizard',
+  'data-workspace/FluentTreeGrid': { sub: 'data-table', componentSub: { FluentTreeGrid: 'data-grid-virtual', LazyTreeGridModel: 'data-models', GroupedDataModel: 'data-models' } },
+  'data-workspace/VirtualListView': { sub: 'data-grid-virtual', componentSub: { PagedDataGridModel: 'data-models', PagedDataSourceController: 'data-models' } },
+  'data-workspace/FilterBuilder': 'data-filter-binding',
+  'data-workspace/PropertyInspector': 'data-filter-binding',
   'data-workspace/RequestEpochGuard': 'eng-data-a5-request',
   'data-workspace/AppWorkflows': 'eng-data-a6-workflow',
   // workspace tools
-  'workspace-tools/DocumentTabView': 'eng-workspace-b1-doc-tabs',
+  'workspace-tools/DocumentTabView': { sub: 'eng-workspace-b1-doc-tabs', componentSub: { DocumentTabView: 'nav-tabs-pager' } },
   'workspace-tools/WorkspaceManager': 'eng-workspace-b2-workspace',
-  'workspace-tools/ResponsiveWorkspace': 'eng-workspace-b2-workspace',
-  'workspace-tools/AutoHideDockManager': 'eng-workspace-b3-dock',
+  'workspace-tools/ResponsiveWorkspace': 'layout-responsive',
+  'workspace-tools/AutoHideDockManager': { sub: 'eng-workspace-b3-dock', componentSub: { FluentDockHost: 'layout-responsive' } },
   'workspace-tools/UndoRedoManager': 'eng-workspace-b4-undo',
-  'workspace-tools/TaskCenter': 'eng-workspace-b5-task',
+  'workspace-tools/TaskCenter': 'feedback-tasks',
   'workspace-tools/WorkspaceUtils': 'eng-workspace-b5-task',
   // ai conversations
   'ai-conversations/ConversationWorkspace': 'eng-ai-d4-multi-session',
   'ai-conversations/VirtualMessageList': 'eng-ai-d4-multi-session',
-  'ai-conversations/ExtendedToolCallCard': 'eng-ai-d3-cards',
-  'ai-conversations/SuggestionCardGroup': 'eng-ai-d3-cards',
-  'ai-conversations/AttachmentChip': 'eng-ai-d4-multi-session',
+  'ai-conversations/ExtendedToolCallCard': 'ai-cards',
+  'ai-conversations/SuggestionCardGroup': { sub: 'ai-cards', componentSub: { 'Diff 解析模型': 'ai-parsing', 'Diff Parsing Models': 'ai-parsing' } },
+  'ai-conversations/AttachmentChip': 'ai-attachments',
   'ai-conversations/ConversationCoordinator': 'eng-ai-d4-multi-session',
   'ai-conversations/ConversationAdapters': 'eng-ai-d5-adapters',
-  'ai-conversations/StreamingMarkdownParser': 'eng-ai-d2-conversation',
+  'ai-conversations/StreamingMarkdownParser': 'ai-parsing',
   // liber input
   'liber-input/number-box': 'input-numeric',
   'liber-input/unit-spin-box': 'input-numeric',
@@ -606,14 +648,14 @@ const OVERRIDES = {
   'liber-icons/extra-icons': 'icons-library',
   // liber drawing
   'liber-drawing/scene-viewer-page': 'eng-drawing-c3-scene',
-  'liber-drawing/scene-property-panel': 'eng-drawing-c4-scene-panel',
-  'liber-drawing/scene-overlays-measure': 'eng-drawing-c4-scene-panel',
+  'liber-drawing/scene-property-panel': 'drawing-scene-panel',
+  'liber-drawing/scene-overlays-measure': 'drawing-scene-panel',
   'liber-drawing/vispy-2d-3d-drawing': 'skip',
   // liber charts
   'liber-charts/echarts-chart': 'skip',
   // liber ai
-  'liber-ai/assistant-panel': 'eng-ai-d1-assistant',
-  'liber-ai/ai-cards-diff': 'eng-ai-d3-cards',
+  'liber-ai/assistant-panel': 'ai-assistant',
+  'liber-ai/ai-cards-diff': 'ai-cards',
   'liber-ai/chat-streaming-web': 'skip',
   'liber-ai/chat-native': 'skip'
 };
@@ -727,6 +769,41 @@ const EXTRA_WIDGETS = {
   ],
   'eng-workspace-b3-dock': [
     { name: '多文档工作区', en: 'Multi-Document Workspace', id: 'multi-document-workspace', origin: 'custom', summary: '结合文档标签、工作区管理与停靠外壳的多文档工作区组合。', summaryEn: 'Multi-document workspace combining document tabs, workspace management, and a dock shell.' }
+  ],
+  'charts-line-area': [
+    { name: 'LineChart', en: 'LineChart', id: 'LineChart', origin: 'custom', previewFactory: 'basic_line_chart', api: { importPath: 'from fluentkit.components.charts.presets import basic_line_chart' }, summary: '基于 `basic_line_chart` 预设的折线图，展示序列趋势与坐标轴。', summaryEn: 'Line chart built on the `basic_line_chart` preset showing series trend and axes.' },
+    { name: 'AreaChart', en: 'AreaChart', id: 'AreaChart', origin: 'custom', previewFactory: 'area_chart', api: { importPath: 'from fluentkit.components.charts.presets import area_chart' }, summary: '基于 `area_chart` 预设的面积图，展示填充区域与平滑趋势。', summaryEn: 'Area chart built on the `area_chart` preset showing filled area and trend.' }
+  ],
+  'charts-bar': [
+    { name: 'BarChart', en: 'BarChart', id: 'BarChart', origin: 'custom', previewFactory: 'basic_bar_chart', api: { importPath: 'from fluentkit.components.charts.presets import basic_bar_chart' }, summary: '基于 `basic_bar_chart` 预设的柱状图，对比各类别数值。', summaryEn: 'Bar chart built on the `basic_bar_chart` preset comparing category values.' }
+  ],
+  'charts-part': [
+    { name: 'PieChart', en: 'PieChart', id: 'PieChart', origin: 'custom', previewFactory: 'rounded_pie_chart', api: { importPath: 'from fluentkit.components.charts.presets import rounded_pie_chart' }, summary: '基于 `rounded_pie_chart` 预设的圆角饼图，展示占比分布。', summaryEn: 'Rounded pie chart built on the `rounded_pie_chart` preset showing proportions.' },
+    { name: 'DonutChart', en: 'DonutChart', id: 'DonutChart', origin: 'custom', previewFactory: 'donut_chart', api: { importPath: 'from fluentkit.components.charts.presets import donut_chart' }, summary: '基于 `donut_chart` 预设的环形图，带图例展示各类占比。', summaryEn: 'Donut chart built on the `donut_chart` preset with legend proportions.' }
+  ],
+  'charts-stat': [
+    { name: 'ScatterChart', en: 'ScatterChart', id: 'ScatterChart', origin: 'custom', previewFactory: 'basic_scatter_chart', api: { importPath: 'from fluentkit.components.charts.presets import basic_scatter_chart' }, summary: '基于 `basic_scatter_chart` 预设的散点图，展示二维数值分布。', summaryEn: 'Scatter chart built on the `basic_scatter_chart` preset showing 2D point distribution.' },
+    { name: 'RadarChart', en: 'RadarChart', id: 'RadarChart', origin: 'custom', previewFactory: 'basic_radar_chart', api: { importPath: 'from fluentkit.components.charts.presets import basic_radar_chart' }, summary: '基于 `basic_radar_chart` 预设的雷达图，多维指标对比。', summaryEn: 'Radar chart built on the `basic_radar_chart` preset comparing multi-dimensional indicators.' },
+    { name: 'GaugeChart', en: 'GaugeChart', id: 'GaugeChart', origin: 'custom', previewFactory: 'basic_gauge_chart', api: { importPath: 'from fluentkit.components.charts.presets import basic_gauge_chart' }, summary: '基于 `basic_gauge_chart` 预设的仪表盘，展示当前数值进度。', summaryEn: 'Gauge chart built on the `basic_gauge_chart` preset showing the current value.' }
+  ],
+  'charts-advanced': [
+    { name: 'CandlestickChart', en: 'CandlestickChart', id: 'CandlestickChart', origin: 'custom', previewFactory: 'basic_candlestick_chart', api: { importPath: 'from fluentkit.components.charts.presets import basic_candlestick_chart' }, summary: '基于 `basic_candlestick_chart` 预设的 K 线图，带缩放区间与十字光标。', summaryEn: 'Candlestick chart built on the `basic_candlestick_chart` preset with zoom and crosshair.' },
+    { name: 'TreemapChart', en: 'TreemapChart', id: 'TreemapChart', origin: 'custom', previewFactory: 'treemap_chart', api: { importPath: 'from fluentkit.components.charts.presets import treemap_chart' }, summary: '基于 `treemap_chart` 预设的矩形树图，按面积展示层级占比。', summaryEn: 'Treemap chart built on the `treemap_chart` preset showing hierarchical area proportions.' },
+    { name: 'MapChart', en: 'MapChart', id: 'MapChart', origin: 'custom', previewFactory: 'geo_scatter_chart', api: { importPath: 'from fluentkit.components.charts.presets import geo_scatter_chart' }, summary: '基于 `geo_scatter_chart` 预设的地理散点图，叠加区域地图展示点位权重。', summaryEn: 'Geographic scatter chart built on the `geo_scatter_chart` preset overlaying regions and weighted points.' },
+    { name: 'Chart3D', en: 'Chart3D', id: 'Chart3D', origin: 'custom', previewFactory: 'bar_3d_chart', api: { importPath: 'from fluentkit.components.charts.presets import bar_3d_chart' }, summary: '基于 `bar_3d_chart` 预设的三维柱状图，展示三维数据柱体。', summaryEn: '3D bar chart built on the `bar_3d_chart` preset rendering 3D data columns.' }
+  ],
+  'drawing-canvas': [
+    { name: 'VispySceneView', en: 'VispySceneView', id: 'VispySceneView', origin: 'custom', previewFactory: 'vispy_scene_view', summary: '多格式三维场景视图，支持加载 PCD/STL/PLY/GLB/图片、图层管理与相机适配。', summaryEn: 'Multi-format 3D scene view supporting PCD/STL/PLY/GLB/image loading, layer management, and camera fitting.' }
+  ],
+  'drawing-assets': [
+    { name: 'ImageAsset', en: 'ImageAsset', id: 'ImageAsset', origin: 'custom', previewFactory: 'image_asset', api: { importPath: 'from fluentkit import read_asset' }, summary: '通过 `read_asset` 读取 PNG/JPG/BMP 图像资源并渲染为图像平面。', summaryEn: 'Reads PNG/JPG/BMP image assets via `read_asset` and renders an image plane.' },
+    { name: 'PcdAsset', en: 'PcdAsset', id: 'PcdAsset', origin: 'custom', previewFactory: 'pcd_asset', api: { importPath: 'from fluentkit import read_asset' }, summary: '通过 `read_asset` 读取 PCD 点云并渲染为场景点云图层。', summaryEn: 'Reads PCD point clouds via `read_asset` and renders a point-cloud layer.' },
+    { name: 'PlyAsset', en: 'PlyAsset', id: 'PlyAsset', origin: 'custom', previewFactory: 'ply_asset', api: { importPath: 'from fluentkit import read_asset' }, summary: '通过 `read_asset` 读取 PLY 网格与顶点色并渲染场景网格。', summaryEn: 'Reads PLY meshes and vertex colors via `read_asset` and renders a mesh layer.' },
+    { name: 'StlAsset', en: 'StlAsset', id: 'StlAsset', origin: 'custom', previewFactory: 'stl_asset', api: { importPath: 'from fluentkit import read_asset' }, summary: '通过 `read_asset` 读取 STL 三角网格并渲染场景网格。', summaryEn: 'Reads STL triangle meshes via `read_asset` and renders a mesh layer.' },
+    { name: 'GlbAsset', en: 'GlbAsset', id: 'GlbAsset', origin: 'custom', previewFactory: 'glb_asset', api: { importPath: 'from fluentkit import read_asset' }, summary: '通过 `read_asset` 读取 GLB 层级节点、子网格与内嵌纹理并渲染场景。', summaryEn: 'Reads GLB nodes, sub-meshes, and embedded textures via `read_asset` and renders the scene.' }
+  ],
+  'drawing-scene-panel': [
+    { name: 'ColorBar', en: 'ColorBar', id: 'ColorBar', origin: 'custom', previewFactory: 'color_bar', api: { importPath: 'from fluentkit.components.vispy import ColorBar' }, summary: '随选中图层标量场同步更新的伪彩梯度色阶条。', summaryEn: 'Pseudo-color gradient color bar synced with the selected layer scalar field.' }
   ]
 };
 
@@ -1032,7 +1109,7 @@ function buildLanguage(lang) {
         subcategoryTitle: txt(lang, INDEX.subIndex.get(subId).title, INDEX.subIndex.get(subId).titleEn),
         image: extraDedicated ? expectedImage : null,
         expectedImage,
-        previewFactory: toFactory(extra.en || name),
+        previewFactory: extra.previewFactory || toFactory(extra.en || name),
         summary: lang === 'en' ? extra.summaryEn : extra.summary
       };
       if (extraDedicated) {
@@ -1042,7 +1119,9 @@ function buildLanguage(lang) {
           caption: name
         }];
       }
-      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(extra.name)) {
+      if (extra.api) {
+        record.api = extra.api;
+      } else if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(extra.name)) {
         record.api = { importPath: `from fluentkit import ${extra.name}` };
       }
       register(subId, record);
@@ -1059,13 +1138,13 @@ function buildLanguage(lang) {
     'data-workspace': 'engineering-data',
     'workspace-tools': 'engineering-workspace',
     'ai-conversations': 'engineering-ai',
-    vispy: 'engineering-drawing',
+    vispy: 'basic-drawing',
     'liber-drawing': 'engineering-drawing',
-    echarts: 'engineering-charts',
-    'liber-charts': 'engineering-charts',
-    'chat-streaming': 'engineering-ai',
-    'chat-native': 'engineering-ai',
-    'liber-ai': 'engineering-ai'
+    echarts: 'basic-charts',
+    'liber-charts': 'basic-charts',
+    'chat-streaming': 'basic-ai',
+    'chat-native': 'basic-ai',
+    'liber-ai': 'basic-ai'
   };
   function catHasWidget(cat) {
     return cat.subs.some(s => (widgetsBySub.get(s.id) || []).length > 0);

@@ -1,5 +1,5 @@
 # coding:utf-8
-"""Render zh/en per-widget screenshots for all 467 docs-site manifest controls.
+"""Render zh/en per-widget screenshots for every docs-site manifest control.
 
 Reads ``docs/site/widget-screenshot-manifest.json`` and writes one independent
 PNG per control and language:
@@ -1238,15 +1238,114 @@ def _build_host(widget_rec: Dict[str, Any], body, lang: str, *,
     return root
 
 
+def _prepare_echarts_preset(body, lang: str) -> Dict[str, Any]:
+    """Mount and verify a dedicated EChartsWidget + preset preview."""
+    from scripts import shots_liber
+
+    evidence: Dict[str, Any] = {}
+    mount = getattr(body, "_mount_real", None)
+    if not callable(mount):
+        raise RuntimeError("chart preset preview has no _mount_real")
+    mount()
+    state = getattr(body, "_mounted_state", {}) or {}
+    chart = state.get("chart")
+    if chart is None:
+        info = getattr(body, "_info_label", None)
+        raise RuntimeError(f"EChartsWidget failed to mount: {info.text() if info is not None else 'chart is None'}")
+    ok = shots_liber._wait_until(lambda: bool(getattr(chart, "isLoaded", False)), timeout_ms=15000)
+    if not ok:
+        raise RuntimeError("EChartsWidget did not finish loading within 15s")
+    shots_liber._flush(300)
+    applied = shots_liber._wait_until(
+        lambda: bool(shots_liber._wait_js(chart, "window.__shotChartApplied === true || !!window.__shotChartError", timeout_ms=800)),
+        timeout_ms=10000,
+    )
+    if not applied:
+        raise RuntimeError("EChartsWidget did not apply its preset option")
+    chart_error = shots_liber._wait_js(chart, "window.__shotChartError || ''", timeout_ms=3000)
+    if chart_error:
+        raise RuntimeError(f"ECharts option failed: {str(chart_error)[:300]}")
+    console_errors = shots_liber._wait_js(chart, "JSON.stringify(window.__shotConsoleErrors || [])", timeout_ms=3000)
+    if console_errors and console_errors not in ("[]", ""):
+        raise RuntimeError(f"ECharts console errors: {str(console_errors)[:300]}")
+    shots_liber._flush(1100)
+    canvas_js = "!!(document.querySelector('canvas') && document.querySelector('canvas').width > 100)"
+    has_canvas = shots_liber._wait_js(chart, canvas_js, timeout_ms=12000)
+    if not has_canvas:
+        shots_liber._flush(900)
+        has_canvas = shots_liber._wait_js(chart, canvas_js, timeout_ms=8000)
+    if not has_canvas:
+        raise RuntimeError("EChartsWidget canvas did not initialize")
+    cfg = None
+    try:
+        cfg = body._chart_manager.get_chart_config("gallery_demo")
+    except Exception:
+        pass
+    if isinstance(cfg, dict):
+        blob = json.dumps(cfg, ensure_ascii=False)
+        if lang == "en" and re.search(r"[\u4e00-\u9fff]", blob):
+            raise RuntimeError(f"ECharts option still contains Chinese: {blob[:200]}")
+        evidence["chartTitle"] = str((cfg.get("title") or {}).get("text", ""))
+    evidence["backend"] = "windows QtWebEngine Chromium"
+    evidence["webCanvasReady"] = True
+    shots_liber._flush(600)
+    return evidence
+
+
+def _prepare_vispy_preview(body, lang: str, wid: str) -> Dict[str, Any]:
+    """Fit and verify a dedicated VispySceneView / read_asset preview."""
+    from scripts import shots_liber
+
+    evidence: Dict[str, Any] = {}
+    scene = getattr(body, "sceneView", None)
+    if scene is None:
+        raise RuntimeError(f"{wid}: preview has no sceneView")
+    shots_liber._flush(320)
+    if getattr(scene, "is_degraded", False):
+        raise RuntimeError(f"{wid}: VispySceneView is in degraded mode")
+    shots_liber._sanitize_scene_sources(scene)
+    layer_ids = list(getattr(body, "assetLayerIds", []) or [])
+    if not layer_ids:
+        single = getattr(body, "assetLayerId", "")
+        if single:
+            layer_ids = [single]
+    if len(layer_ids) == 1:
+        scene.fit_layer(layer_ids[0])
+    elif hasattr(scene, "fit_visible"):
+        scene.fit_visible()
+    elif layer_ids:
+        scene.fit_layer(layer_ids[0])
+    cam = getattr(body, "_preferred_camera", None)
+    if cam:
+        scene.set_camera_state(elevation=float(cam[0]), azimuth=float(cam[1]))
+    shots_liber._flush(420)
+    canvas = shots_liber._get_gl_canvas(scene)
+    gl_colors = -1
+    if canvas is not None:
+        gl_colors = shots_liber._gl_canvas_nonblank(canvas, wid, min_colors=4)
+    evidence.update(
+        backend=f"windows native OpenGL (vispy {__import__('vispy').__version__})",
+        layers=len(scene.layers()) if hasattr(scene, "layers") else len(layer_ids),
+        glUniqueColors=gl_colors,
+        renderBackend=str(getattr(scene, "render_backend", "")),
+    )
+    return evidence
+
+
 def _prepare_special_body(widget_rec: Dict[str, Any], item: Optional[Dict[str, Any]], body, lang: str) -> Dict[str, Any]:
     """Run native-GL/QtWebEngine preparation used by existing Liber shots."""
     evidence: Dict[str, Any] = {}
     wid = str(widget_rec["id"])
     fkey = str((item or {}).get("previewFactory") or "")
+    prepare_key = str(getattr(body, "_shot_prepare_key", "") or "")
     try:
         from scripts import shots_liber
 
-        if wid == "scene-viewer-page":
+        if prepare_key == "echarts_preset":
+            evidence = _prepare_echarts_preset(body, lang)
+        elif prepare_key in ("vispy_scene", "vispy_asset", "vispy_colorbar"):
+            evidence = _prepare_vispy_preview(body, lang, wid)
+        elif wid == "scene-viewer-page":
             with shots_liber._viewcube_patch_cm()(lang == "en"):
                 evidence = shots_liber._prepare_and_verify("scene_viewer_page", body, lang)
         elif fkey in ("echarts_chart", "chat_streaming_web"):

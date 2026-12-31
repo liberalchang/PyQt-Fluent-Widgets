@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>绘图与三维 | PySide6-Fluent-Kit 文档</title>
+  <meta name="description" content="2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 绘图与三维, 基础控件, VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget, VispySceneView, ImageAsset, PcdAsset, PlyAsset, StlAsset, GlbAsset, ScenePropertyPanel, ScenePropertyBinder, LayerPanel, AxisIndicator, ViewCube">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-drawing.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="绘图与三维 | PySide6-Fluent-Kit 文档">
+  <meta property="og:description" content="2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/drawing/VispyWidget2D.png">
+  <meta property="og:image:alt" content="绘图与三维 — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="绘图与三维 | PySide6-Fluent-Kit 文档">
+  <meta name="twitter:description" content="2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/drawing/VispyWidget2D.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"绘图与三维 | PySide6-Fluent-Kit 文档","description":"2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/drawing/VispyWidget2D.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 绘图与三维, 基础控件, VispyWidget2D, VispyWidget3D, DrawingView, InteractiveDrawingWidget, VispySceneView, ImageAsset, PcdAsset, PlyAsset, StlAsset, GlbAsset, ScenePropertyPanel, ScenePropertyBinder, LayerPanel, AxisIndicator, ViewCube","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"绘图与三维","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-drawing.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="./about.html">简介</a>
+        <a href="../#/basic-drawing">交互式文档</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./basic-input.html">输入</a></li>
+<li><a href="./basic-layout.html">布局</a></li>
+<li><a href="./basic-cards.html">卡片与设置</a></li>
+<li><a href="./basic-data.html">数据与表单</a></li>
+<li><a href="./basic-navigation.html">导航</a></li>
+<li><a href="./basic-menu.html">菜单与命令</a></li>
+<li><a href="./basic-windows.html">窗口</a></li>
+<li><a href="./basic-feedback.html">反馈与弹窗</a></li>
+<li><a href="./basic-icons.html">图标</a></li>
+<li><a href="./basic-appearance.html">外观与标签</a></li>
+<li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html">图表</a></li>
+<li><a href="./basic-drawing.html" aria-current="page" class="is-active">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
+<li><a href="./materials.html">材质与主题</a></li>
+<li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
+<li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
+<li><a href="./engineering-drawing.html">绘图与三维工作台</a></li>
+<li><a href="./engineering-ai.html">AI 协作工作台</a></li>
+<li><a href="./engineering-charts.html">图表管理</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">基础控件</p>
+      <h1>绘图与三维</h1>
+      <p>2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。</p>
+      <section class="seo-subcategory" id="drawing-canvas"><h2>2D/3D 画布</h2>
+      <section id="VispyWidget2D" class="seo-widget" data-origin="custom" data-subcategory="drawing-canvas">
+<h3>VispyWidget2D <span class="seo-tag">二开</span></h3>
+<p>封装 2D 网格、缩放平移相机与常见图元管理接口。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/VispyWidget2D.png" alt="VispyWidget2D 控件截图" loading="lazy">
+<figcaption>VispyWidget2D</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VispyWidget2D, VISPY_AVAILABLE</code></td></tr><tr><th>构造签名</th><td><code>VispyWidget2D(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>set_theme(is_dark: bool)</code>、<code>add_line(pos, color=&quot;white&quot;, width=1.0) -&gt; str</code>、<code>add_markers(pos, colors=&quot;white&quot;, sizes=5.0, symbol=&quot;o&quot;) -&gt; str</code>、<code>add_rectangle</code>、<code>add_ellipse</code>、<code>add_polygon</code>、<code>add_image</code>、<code>add_text</code>、<code>remove_visual(id)</code>、<code>update_visual(id, ...)</code>、<code>clear_all</code>、<code>auto_range</code></td></tr><tr><th>常用信号</th><td><code>visualAdded(str)</code>、<code>visualRemoved(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import numpy as np
+from fluentkit import VispyWidget2D, VISPY_AVAILABLE if VISPY_AVAILABLE: w2d = VispyWidget2D x = np.linspace(0, 10, 200) line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0)) w2d.auto_range</code></pre>
+</section>
+      <section id="VispyWidget3D" class="seo-widget" data-origin="custom" data-subcategory="drawing-canvas">
+<h3>VispyWidget3D <span class="seo-tag">二开</span></h3>
+<p>封装 3D 相机（默认 <code>turntable</code>）与点云、网格、曲面、体渲染能力。注意参数名为 <code>sizes</code>（复数）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/VispyWidget3D.png" alt="VispyWidget3D 控件截图" loading="lazy">
+<figcaption>VispyWidget3D</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VispyWidget3D</code></td></tr><tr><th>构造签名</th><td><code>VispyWidget3D(parent=None, camera_mode: str=&quot;turntable&quot;)</code></td></tr><tr><th>常用方法</th><td><code>add_points(xyz, colors=&quot;white&quot;, sizes=5.0, symbol=&quot;disc&quot;) -&gt; str</code>、<code>add_line3d</code>、<code>add_mesh</code>、<code>add_surface</code>、<code>add_volume</code>、<code>add_axes</code>、<code>add_gridlines</code>、<code>add_text3d</code>、<code>set_view</code>、<code>auto_range</code></td></tr><tr><th>常用信号</th><td><code>visualAdded(str)</code>、<code>visualRemoved(str)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import numpy as np
+from fluentkit import VispyWidget3D, VISPY_AVAILABLE if VISPY_AVAILABLE: w3d = VispyWidget3D(camera_mode=&quot;turntable&quot;) pts = np.random.normal(size=(800, 3)) pts_id = w3d.add_points(pts, sizes=4) w3d.add_axes w3d.auto_range</code></pre>
+</section>
+      <section id="DrawingView" class="seo-widget" data-origin="custom" data-subcategory="drawing-canvas">
+<h3>DrawingView <span class="seo-tag">二开</span></h3>
+<p><code>InteractiveDrawingWidget</code> 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；<code>DrawingView</code> 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 <code>legacy_defaults=True</code> 可恢复旧版默认平移）。底层 <code>canvas</code> 监听 <code>camera.transform.changed</code> 并发射 <code>cameraChanged</code> 以驱动叠加层即时同步。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/DrawingView.png" alt="DrawingView 控件截图" loading="lazy">
+<figcaption>DrawingView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager from fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction</code></td></tr><tr><th>构造签名</th><td><code>DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)</code></td></tr><tr><th>常用方法</th><td><code>addLine(points, style=None)</code>、<code>addBezierCurve(control_points, degree=2, style=None)</code>、<code>addArc(center, radius, start_angle, end_angle, style=None)</code>、<code>addCircle(center, radius, style=None)</code>、<code>addRectangle(pos, size, style=None)</code>、<code>addPolygon(vertices, style=None)</code>、<code>addMarkers(positions, sizes=None, symbol=&quot;o&quot;, style=None)</code>、<code>addImage(data, ...)</code>、<code>addStation(x, y, name=&quot;&quot;, ...)</code>、<code>addPath(start_station_id, end_station_id, direction=&quot;forward&quot;, ...)</code>、<code>setPathDirection(path_id, direction)</code>、<code>getPathDirection(path_id)</code>、<code>setCoordLabelVisible(visible)</code>、<code>isCoordLabelVisible</code>、<code>createRectangleWithSize(pos, width_text, height_text, ...)</code>、<code>saveDocumentSnapshot</code>、<code>loadDocumentSnapshot(snapshot)</code>、<code>setBasemapCalibration(calibration)</code>、<code>setSnapEnabled(enabled)</code>、<code>setOrthoEnabled(enabled)</code>、<code>removePrimitive(primitive_id)</code>、<code>updatePrimitive(primitive_id, **kwargs)</code>、<code>clearAll</code>、<code>shutdown</code></td></tr><tr><th>常用信号</th><td><code>primitiveAdded(str)</code>、<code>primitiveRemoved(str)</code>、<code>selectionChanged(list)</code>、<code>interactionModeChanged(InteractionMode)</code>、<code>primitiveMoved(list, float, float)</code>、<code>changeSetCommitted(object)</code>、<code>constraintConflict(object)</code>、<code>deleteBlocked(object)</code>（底层 <code>canvas</code> 另发射 <code>mouseMoved</code> 与 <code>cameraChanged</code>）</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE
+from fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,
+) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=&quot;S1&quot;) s2 = canvas.addStation(8.0, 4.0, name=&quot;S2&quot;) p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(&quot;path direction:&quot;, PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(&quot;conflict:&quot;, info))</code></pre>
+</section>
+      <section id="InteractiveDrawingWidget" class="seo-widget" data-origin="custom" data-subcategory="drawing-canvas">
+<h3>InteractiveDrawingWidget <span class="seo-tag">二开</span></h3>
+<p><code>InteractiveDrawingWidget</code> 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；<code>DrawingView</code> 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 <code>legacy_defaults=True</code> 可恢复旧版默认平移）。底层 <code>canvas</code> 监听 <code>camera.transform.changed</code> 并发射 <code>cameraChanged</code> 以驱动叠加层即时同步。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/InteractiveDrawingWidget.png" alt="InteractiveDrawingWidget 控件截图" loading="lazy">
+<figcaption>InteractiveDrawingWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager from fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction</code></td></tr><tr><th>构造签名</th><td><code>DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)</code></td></tr><tr><th>常用方法</th><td><code>addLine(points, style=None)</code>、<code>addBezierCurve(control_points, degree=2, style=None)</code>、<code>addArc(center, radius, start_angle, end_angle, style=None)</code>、<code>addCircle(center, radius, style=None)</code>、<code>addRectangle(pos, size, style=None)</code>、<code>addPolygon(vertices, style=None)</code>、<code>addMarkers(positions, sizes=None, symbol=&quot;o&quot;, style=None)</code>、<code>addImage(data, ...)</code>、<code>addStation(x, y, name=&quot;&quot;, ...)</code>、<code>addPath(start_station_id, end_station_id, direction=&quot;forward&quot;, ...)</code>、<code>setPathDirection(path_id, direction)</code>、<code>getPathDirection(path_id)</code>、<code>setCoordLabelVisible(visible)</code>、<code>isCoordLabelVisible</code>、<code>createRectangleWithSize(pos, width_text, height_text, ...)</code>、<code>saveDocumentSnapshot</code>、<code>loadDocumentSnapshot(snapshot)</code>、<code>setBasemapCalibration(calibration)</code>、<code>setSnapEnabled(enabled)</code>、<code>setOrthoEnabled(enabled)</code>、<code>removePrimitive(primitive_id)</code>、<code>updatePrimitive(primitive_id, **kwargs)</code>、<code>clearAll</code>、<code>shutdown</code></td></tr><tr><th>常用信号</th><td><code>primitiveAdded(str)</code>、<code>primitiveRemoved(str)</code>、<code>selectionChanged(list)</code>、<code>interactionModeChanged(InteractionMode)</code>、<code>primitiveMoved(list, float, float)</code>、<code>changeSetCommitted(object)</code>、<code>constraintConflict(object)</code>、<code>deleteBlocked(object)</code>（底层 <code>canvas</code> 另发射 <code>mouseMoved</code> 与 <code>cameraChanged</code>）</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE
+from fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,
+) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=&quot;S1&quot;) s2 = canvas.addStation(8.0, 4.0, name=&quot;S2&quot;) p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(&quot;path direction:&quot;, PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(&quot;conflict:&quot;, info))</code></pre>
+</section>
+      <section id="VispySceneView" class="seo-widget" data-origin="custom" data-subcategory="drawing-canvas">
+<h3>VispySceneView <span class="seo-tag">二开</span></h3>
+<p>多格式三维场景视图，支持加载 PCD/STL/PLY/GLB/图片、图层管理与相机适配。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/VispySceneView.png" alt="VispySceneView 控件截图" loading="lazy">
+<figcaption>VispySceneView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VispySceneView</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="drawing-assets"><h2>三维格式读取</h2>
+      <section id="ImageAsset" class="seo-widget" data-origin="custom" data-subcategory="drawing-assets">
+<h3>ImageAsset <span class="seo-tag">二开</span></h3>
+<p>通过 <code>read_asset</code> 读取 PNG/JPG/BMP 图像资源并渲染为图像平面。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/ImageAsset.png" alt="ImageAsset 控件截图" loading="lazy">
+<figcaption>ImageAsset</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import read_asset</code></td></tr></tbody></table></div>
+</section>
+      <section id="PcdAsset" class="seo-widget" data-origin="custom" data-subcategory="drawing-assets">
+<h3>PcdAsset <span class="seo-tag">二开</span></h3>
+<p>通过 <code>read_asset</code> 读取 PCD 点云并渲染为场景点云图层。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/PcdAsset.png" alt="PcdAsset 控件截图" loading="lazy">
+<figcaption>PcdAsset</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import read_asset</code></td></tr></tbody></table></div>
+</section>
+      <section id="PlyAsset" class="seo-widget" data-origin="custom" data-subcategory="drawing-assets">
+<h3>PlyAsset <span class="seo-tag">二开</span></h3>
+<p>通过 <code>read_asset</code> 读取 PLY 网格与顶点色并渲染场景网格。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/PlyAsset.png" alt="PlyAsset 控件截图" loading="lazy">
+<figcaption>PlyAsset</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import read_asset</code></td></tr></tbody></table></div>
+</section>
+      <section id="StlAsset" class="seo-widget" data-origin="custom" data-subcategory="drawing-assets">
+<h3>StlAsset <span class="seo-tag">二开</span></h3>
+<p>通过 <code>read_asset</code> 读取 STL 三角网格并渲染场景网格。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/StlAsset.png" alt="StlAsset 控件截图" loading="lazy">
+<figcaption>StlAsset</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import read_asset</code></td></tr></tbody></table></div>
+</section>
+      <section id="GlbAsset" class="seo-widget" data-origin="custom" data-subcategory="drawing-assets">
+<h3>GlbAsset <span class="seo-tag">二开</span></h3>
+<p>通过 <code>read_asset</code> 读取 GLB 层级节点、子网格与内嵌纹理并渲染场景。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/GlbAsset.png" alt="GlbAsset 控件截图" loading="lazy">
+<figcaption>GlbAsset</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import read_asset</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="drawing-scene-panel"><h2>场景面板与辅助</h2>
+      <section id="ScenePropertyPanel" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>ScenePropertyPanel <span class="seo-tag">二开</span></h3>
+<p>基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/ScenePropertyPanel.png" alt="ScenePropertyPanel 控件截图" loading="lazy">
+<figcaption>ScenePropertyPanel</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ScenePropertyPanel, ScenePropertyBinder</code></td></tr><tr><th>构造签名</th><td><code>ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)</code></td></tr><tr><th>常用方法</th><td>bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown</td></tr><tr><th>常用信号</th><td>boundLayerChanged(str), propertyApplied(str, str, object)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView
+panel = ScenePropertyPanel(scene)
+panel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))</code></pre>
+</section>
+      <section id="ScenePropertyBinder" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>ScenePropertyBinder <span class="seo-tag">二开</span></h3>
+<p>基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/ScenePropertyBinder.png" alt="ScenePropertyBinder 控件截图" loading="lazy">
+<figcaption>ScenePropertyBinder</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ScenePropertyPanel, ScenePropertyBinder</code></td></tr><tr><th>构造签名</th><td><code>ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)</code></td></tr><tr><th>常用方法</th><td>bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown</td></tr><tr><th>常用信号</th><td>boundLayerChanged(str), propertyApplied(str, str, object)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView
+panel = ScenePropertyPanel(scene)
+panel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))</code></pre>
+</section>
+      <section id="LayerPanel" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>LayerPanel <span class="seo-tag">二开</span></h3>
+<p>与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/LayerPanel.png" alt="LayerPanel 控件截图" loading="lazy">
+<figcaption>LayerPanel</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool</code></td></tr><tr><th>构造签名</th><td><code>LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit=&#39;m&#39;) / MeasureTool(scene, unit=&#39;m&#39;)</code></td></tr><tr><th>常用方法</th><td>measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene</td></tr><tr><th>常用信号</th><td>measureTool.measurementChanged(dict)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView
+axis = AxisIndicator(scene)
+cube = ViewCube(scene)
+scale = ScaleBar(scene, unit=&quot;m&quot;)
+measure = MeasureTool(scene, unit=&quot;m&quot;)
+measure.add_point((0, 0, 0))
+measure.add_point((3, 4, 0))</code></pre>
+</section>
+      <section id="AxisIndicator" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>AxisIndicator <span class="seo-tag">二开</span></h3>
+<p>与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/AxisIndicator.png" alt="AxisIndicator 控件截图" loading="lazy">
+<figcaption>AxisIndicator</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool</code></td></tr><tr><th>构造签名</th><td><code>LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit=&#39;m&#39;) / MeasureTool(scene, unit=&#39;m&#39;)</code></td></tr><tr><th>常用方法</th><td>measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene</td></tr><tr><th>常用信号</th><td>measureTool.measurementChanged(dict)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView
+axis = AxisIndicator(scene)
+cube = ViewCube(scene)
+scale = ScaleBar(scene, unit=&quot;m&quot;)
+measure = MeasureTool(scene, unit=&quot;m&quot;)
+measure.add_point((0, 0, 0))
+measure.add_point((3, 4, 0))</code></pre>
+</section>
+      <section id="ViewCube" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>ViewCube <span class="seo-tag">二开</span></h3>
+<p>与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/ViewCube.png" alt="ViewCube 控件截图" loading="lazy">
+<figcaption>ViewCube</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool</code></td></tr><tr><th>构造签名</th><td><code>LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit=&#39;m&#39;) / MeasureTool(scene, unit=&#39;m&#39;)</code></td></tr><tr><th>常用方法</th><td>measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene</td></tr><tr><th>常用信号</th><td>measureTool.measurementChanged(dict)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView
+axis = AxisIndicator(scene)
+cube = ViewCube(scene)
+scale = ScaleBar(scene, unit=&quot;m&quot;)
+measure = MeasureTool(scene, unit=&quot;m&quot;)
+measure.add_point((0, 0, 0))
+measure.add_point((3, 4, 0))</code></pre>
+</section>
+      <section id="ScaleBar" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>ScaleBar <span class="seo-tag">二开</span></h3>
+<p>与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/ScaleBar.png" alt="ScaleBar 控件截图" loading="lazy">
+<figcaption>ScaleBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool</code></td></tr><tr><th>构造签名</th><td><code>LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit=&#39;m&#39;) / MeasureTool(scene, unit=&#39;m&#39;)</code></td></tr><tr><th>常用方法</th><td>measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene</td></tr><tr><th>常用信号</th><td>measureTool.measurementChanged(dict)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView
+axis = AxisIndicator(scene)
+cube = ViewCube(scene)
+scale = ScaleBar(scene, unit=&quot;m&quot;)
+measure = MeasureTool(scene, unit=&quot;m&quot;)
+measure.add_point((0, 0, 0))
+measure.add_point((3, 4, 0))</code></pre>
+</section>
+      <section id="MeasureTool" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>MeasureTool <span class="seo-tag">二开</span></h3>
+<p>与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/MeasureTool.png" alt="MeasureTool 控件截图" loading="lazy">
+<figcaption>MeasureTool</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool</code></td></tr><tr><th>构造签名</th><td><code>LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit=&#39;m&#39;) / MeasureTool(scene, unit=&#39;m&#39;)</code></td></tr><tr><th>常用方法</th><td>measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene</td></tr><tr><th>常用信号</th><td>measureTool.measurementChanged(dict)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView
+axis = AxisIndicator(scene)
+cube = ViewCube(scene)
+scale = ScaleBar(scene, unit=&quot;m&quot;)
+measure = MeasureTool(scene, unit=&quot;m&quot;)
+measure.add_point((0, 0, 0))
+measure.add_point((3, 4, 0))</code></pre>
+</section>
+      <section id="ColorBar" class="seo-widget" data-origin="custom" data-subcategory="drawing-scene-panel">
+<h3>ColorBar <span class="seo-tag">二开</span></h3>
+<p>随选中图层标量场同步更新的伪彩梯度色阶条。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/drawing/ColorBar.png" alt="ColorBar 控件截图" loading="lazy">
+<figcaption>ColorBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.vispy import ColorBar</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./basic-charts.html">上一页：图表</a></div>
+        <div><a href="./basic-ai.html">下一页：对话与 AI</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

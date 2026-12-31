@@ -1,5 +1,5 @@
 # coding:utf-8
-"""Acceptance tests for the 467×2 per-widget docs-site screenshot set."""
+"""Acceptance tests for the 486×2 per-widget docs-site screenshot set."""
 
 from __future__ import annotations
 
@@ -112,6 +112,12 @@ VISUAL_DEDICATED_IDS = {
     "multi-document-workspace", "paged-data-workspace", "theme-style-guide",
 }
 
+NEW_BASIC_WIDGET_IDS = {
+    "LineChart", "AreaChart", "BarChart", "PieChart", "DonutChart", "ScatterChart",
+    "RadarChart", "GaugeChart", "CandlestickChart", "TreemapChart", "MapChart", "Chart3D",
+    "VispySceneView", "ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset", "ColorBar",
+}
+
 STANDARD_WIDTH = 1000
 WIDE_WIDTH = 1200
 MIN_HEIGHT = 260
@@ -149,9 +155,9 @@ class TestPagesShots(unittest.TestCase):
         cls.en = _load_js_object(SITE_DIR / "data-ia.en.js", "DOCS_IA_EN")
         cls.dims = _load_js_object(DIMS_PATH, "ASSET_DIMS")
 
-    def test_manifest_has_467_widgets_with_expected_paths(self):
-        self.assertEqual(self.manifest["widgetCount"], 467)
-        self.assertEqual(len(self.widgets), 467)
+    def test_manifest_has_486_widgets_with_expected_paths(self):
+        self.assertEqual(self.manifest["widgetCount"], 486)
+        self.assertEqual(len(self.widgets), 486)
         ids = [w["id"] for w in self.widgets]
         self.assertEqual(len(ids), len(set(ids)))
         for entry in self.widgets:
@@ -189,7 +195,7 @@ class TestPagesShots(unittest.TestCase):
             self.assertEqual(len(seen), len(self.widgets))
 
     def test_report_covers_all_widgets_and_english_has_no_cjk_audit_failures(self):
-        self.assertEqual(len(self.report["records"]), 467 * 2)
+        self.assertEqual(len(self.report["records"]), 486 * 2)
         for entry in self.widgets:
             for lang in ("zh", "en"):
                 rec = self.by_key[(entry["id"], lang)]
@@ -271,8 +277,8 @@ class TestPagesShots(unittest.TestCase):
         audit_path = SITE_DIR / "widget-screenshot-audit.json"
         self.assertTrue(audit_path.is_file(), "widget-screenshot-audit.json must be generated")
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
-        self.assertEqual(audit["summary"]["widgetCount"], 467)
-        self.assertEqual(len(audit["widgets"]), 467)
+        self.assertEqual(audit["summary"]["widgetCount"], 486)
+        self.assertEqual(len(audit["widgets"]), 486)
         self.assertEqual(audit["summary"]["triggerCardRemaining"], 0)
         self.assertEqual(audit["summary"].get("representativeCount", 0), 0)
         self.assertEqual(audit["summary"]["unexpectedRepresentative"], 0)
@@ -289,6 +295,131 @@ class TestPagesShots(unittest.TestCase):
         self.assertEqual(audit["summary"]["missingRecords"], 0)
         self.assertEqual(audit["problems"], [])
         self.assertTrue((SITE_DIR / "widget-screenshot-audit.md").is_file())
+
+    def test_new_basic_chart_drawing_ai_widgets_have_real_unique_screenshots(self):
+        by_id = {w["id"]: w for w in self.widgets}
+        chart_ids = {
+            "LineChart", "AreaChart", "BarChart", "PieChart", "DonutChart", "ScatterChart",
+            "RadarChart", "GaugeChart", "CandlestickChart", "TreemapChart", "MapChart", "Chart3D",
+        }
+        vispy_ids = {"VispySceneView", "ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset", "ColorBar"}
+        self.assertEqual(NEW_BASIC_WIDGET_IDS, chart_ids | vispy_ids)
+
+        for wid in sorted(NEW_BASIC_WIDGET_IDS):
+            self.assertIn(wid, by_id)
+            self.assertEqual(by_id[wid]["origin"], "custom")
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                with self.subTest(id=wid, lang=lang):
+                    self.assertEqual(rec["source"], f"preview:{wid}")
+                    for key in ("previewError", "curatedError", "classError", "prepareError"):
+                        self.assertNotIn(key, rec, f"{wid} ({lang}) had {key}: {rec.get(key)}")
+                    self.assertTrue(rec.get("visibleTexts"), f"{wid} ({lang}) missing visibleTexts")
+                    self.assertFalse(str(rec["source"]).startswith("representative"))
+
+        for wid in sorted(chart_ids):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                with self.subTest(id=wid, lang=lang):
+                    self.assertEqual(rec.get("backend"), "windows QtWebEngine Chromium")
+                    self.assertTrue(rec.get("webCanvasReady"))
+                    self.assertTrue(rec.get("chartTitle"), f"{wid} ({lang}) missing chart title evidence")
+        for wid in sorted(vispy_ids):
+            for lang in ("zh", "en"):
+                rec = self.by_key[(wid, lang)]
+                with self.subTest(id=wid, lang=lang):
+                    self.assertIn("OpenGL", str(rec.get("backend", "")))
+                    self.assertGreaterEqual(int(rec.get("layers") or 0), 1)
+                    self.assertGreaterEqual(int(rec.get("glUniqueColors") or 0), 4)
+
+        seen_zh = set()
+        seen_en = set()
+        for wid in sorted(NEW_BASIC_WIDGET_IDS):
+            entry = by_id[wid]
+            zh_digest = hashlib.sha256((SITE_DIR / entry["expectedPath"]).read_bytes()).hexdigest()
+            en_digest = hashlib.sha256((SITE_DIR / _en_path(entry["expectedPath"])).read_bytes()).hexdigest()
+            self.assertNotEqual(zh_digest, en_digest, f"{wid} reuses one screenshot for zh and en")
+            self.assertNotIn(zh_digest, seen_zh, f"duplicate zh screenshot hash for {wid}")
+            self.assertNotIn(en_digest, seen_en, f"duplicate en screenshot hash for {wid}")
+            seen_zh.add(zh_digest)
+            seen_en.add(en_digest)
+
+        moved_expected = {
+            "EChartsWidget": "charts",
+            "EChartsWidgetStrict": "charts",
+            "VispyWidget2D": "drawing",
+            "VispyWidget3D": "drawing",
+            "DrawingView": "drawing",
+            "InteractiveDrawingWidget": "drawing",
+            "ScenePropertyPanel": "drawing",
+            "ScenePropertyBinder": "drawing",
+            "LayerPanel": "drawing",
+            "AxisIndicator": "drawing",
+            "ViewCube": "drawing",
+            "ScaleBar": "drawing",
+            "MeasureTool": "drawing",
+            "ChatConversationView": "ai",
+            "ChatMessageWidget": "ai",
+            "CodeBlockWidget": "ai",
+            "ChatBubble": "ai",
+            "StreamingChatView": "ai",
+            "assistant-panel": "ai",
+            "ToolCallCard": "ai",
+            "DiffView": "ai",
+            "ApprovalCard": "ai",
+            "CitationView": "ai",
+            "ExtendedToolCallCard": "ai",
+            "EditableApprovalCard": "ai",
+            "SuggestionCard": "ai",
+            "SuggestionCardGroup": "ai",
+            "AttachmentChip": "ai",
+            "AttachmentStrip": "ai",
+            "SceneCitationCard": "ai",
+            "SceneCitationList": "ai",
+            "StreamingMarkdownParser": "ai",
+            "diff-parsing-models": "ai",
+            "RemoteSearchSelector": "data",
+            "RemoteSingleSelector": "data",
+            "RemoteMultiSelector": "data",
+            "AsyncFormWizard": "data",
+            "VirtualListView": "data",
+            "LazyTreeGridModel": "data",
+            "GroupedDataModel": "data",
+            "PagedDataGridModel": "data",
+            "PagedDataSourceController": "data",
+            "FilterBuilder": "data",
+            "PropertyInspector": "data",
+            "DataFormBinder": "data",
+            "DataEditHistory": "data",
+            "ResponsiveWorkspace": "layout",
+            "CompactPane": "layout",
+            "FluentDockHost": "layout",
+            "DocumentTabView": "navigation",
+            "TaskCenter": "feedback",
+            "LogConsole": "feedback",
+            "NotificationCenter": "feedback",
+        }
+        for wid, category in moved_expected.items():
+            entry = by_id[wid]
+            with self.subTest(moved=wid):
+                self.assertEqual(entry["category"], category)
+                self.assertEqual(entry["expectedPath"], f"assets/widgets/{category}/{wid}.png")
+                self.assertTrue((SITE_DIR / entry["expectedPath"]).is_file())
+                self.assertTrue((SITE_DIR / _en_path(entry["expectedPath"])).is_file())
+                for lang in ("zh", "en"):
+                    rec = self.by_key[(wid, lang)]
+                    self.assertFalse(str(rec["source"]).startswith("representative"))
+                    self.assertEqual(rec["path"], entry["expectedPath"] if lang == "zh" else _en_path(entry["expectedPath"]))
+
+        charts_page = (SITE_DIR / "pages" / "basic-charts.html").read_text(encoding="utf-8")
+        drawing_page = (SITE_DIR / "pages" / "basic-drawing.html").read_text(encoding="utf-8")
+        ai_page = (SITE_DIR / "pages" / "basic-ai.html").read_text(encoding="utf-8")
+        self.assertIn("../assets/widgets/charts/LineChart.png", charts_page)
+        self.assertIn("../assets/widgets/charts/Chart3D.png", charts_page)
+        self.assertIn("../assets/widgets/drawing/ImageAsset.png", drawing_page)
+        self.assertIn("../assets/widgets/drawing/GlbAsset.png", drawing_page)
+        self.assertIn("../assets/widgets/ai/StreamingChatView.png", ai_page)
+        self.assertIn("../assets/widgets/ai/ChatConversationView.png", ai_page)
 
     def test_workbench_canvas_audit_is_english_and_recorded(self):
         expectations = {

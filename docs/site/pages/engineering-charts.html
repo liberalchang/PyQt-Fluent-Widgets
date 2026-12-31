@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>图表管理 | PySide6-Fluent-Kit 文档</title>
-  <meta name="description" content="ECharts 图表控件、图表管理与降级。">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图表管理, 工程化组件, EChartsWidget, EChartsWidgetStrict, ChartManager">
+  <meta name="description" content="ECharts 图表实例的统一生命周期管理。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图表管理, 工程化组件, ChartManager">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,16 +17,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="图表管理 | PySide6-Fluent-Kit 文档">
-  <meta property="og:description" content="ECharts 图表控件、图表管理与降级。">
+  <meta property="og:description" content="ECharts 图表实例的统一生命周期管理。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-charts/EChartsWidget.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-charts/ChartManager.png">
   <meta property="og:image:alt" content="图表管理 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="图表管理 | PySide6-Fluent-Kit 文档">
-  <meta name="twitter:description" content="ECharts 图表控件、图表管理与降级。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-charts/EChartsWidget.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"图表管理 | PySide6-Fluent-Kit 文档","description":"ECharts 图表控件、图表管理与降级。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-charts/EChartsWidget.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图表管理, 工程化组件, EChartsWidget, EChartsWidgetStrict, ChartManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"图表管理","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html"}]}]}</script>
+  <meta name="twitter:description" content="ECharts 图表实例的统一生命周期管理。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-charts/ChartManager.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"图表管理 | PySide6-Fluent-Kit 文档","description":"ECharts 图表实例的统一生命周期管理。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-charts/ChartManager.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 图表管理, 工程化组件, ChartManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"图表管理","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -95,6 +95,9 @@
 <li><a href="./basic-icons.html">图标</a></li>
 <li><a href="./basic-appearance.html">外观与标签</a></li>
 <li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html">图表</a></li>
+<li><a href="./basic-drawing.html">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
 <li><a href="./materials.html">材质与主题</a></li>
 <li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
 <li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
@@ -106,57 +109,9 @@
     <main class="seo-article">
       <p class="seo-muted">工程化组件</p>
       <h1>图表管理</h1>
-      <p>ECharts 图表控件、图表管理与降级。</p>
-      <section class="seo-subcategory" id="eng-charts-e1-widget"><h2>E1 图表控件</h2>
-      <section id="EChartsWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e1-widget">
-<h3>EChartsWidget <span class="seo-tag">二开</span></h3>
-<p><code>EChartsWidget</code> 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 <code>echarts_widget_strict.EChartsWidgetStrict</code>。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-charts/EChartsWidget.png" alt="EChartsWidget 控件截图" loading="lazy">
-<figcaption>EChartsWidget</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>构造签名</th><td><code>EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象</code></td></tr><tr><th>常用方法</th><td><code>setOption(option)</code>、<code>pushData(data)</code>、<code>contextMenuEvent(event)</code></td></tr><tr><th>常用信号</th><td><code>chartClicked(dict)</code>、<code>pageReloaded</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from fluentkit.components.charts import EChartsWidget
-from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
-host = QWidget
-host.resize(860, 520)
-layout = QVBoxLayout(host) chart = EChartsWidget(host)
-option = basic_line_chart( x_data=[&quot;周一&quot;, &quot;周二&quot;, &quot;周三&quot;, &quot;周四&quot;, &quot;周五&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;访问趋势&quot;
-)
-chart.setOption(option)
-chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
-layout.addWidget(chart) host.show
-sys.exit(app.exec)</code></pre>
-</section>
-      <section id="EChartsWidgetStrict" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e1-widget">
-<h3>EChartsWidgetStrict <span class="seo-tag">二开</span></h3>
-<p><code>EChartsWidget</code> 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 <code>echarts_widget_strict.EChartsWidgetStrict</code>。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-charts/EChartsWidgetStrict.png" alt="EChartsWidgetStrict 控件截图" loading="lazy">
-<figcaption>EChartsWidgetStrict</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.charts import EChartsWidget</code></td></tr><tr><th>构造签名</th><td><code>EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象</code></td></tr><tr><th>常用方法</th><td><code>setOption(option)</code>、<code>pushData(data)</code>、<code>contextMenuEvent(event)</code></td></tr><tr><th>常用信号</th><td><code>chartClicked(dict)</code>、<code>pageReloaded</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from fluentkit.components.charts import EChartsWidget
-from fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)
-host = QWidget
-host.resize(860, 520)
-layout = QVBoxLayout(host) chart = EChartsWidget(host)
-option = basic_line_chart( x_data=[&quot;周一&quot;, &quot;周二&quot;, &quot;周三&quot;, &quot;周四&quot;, &quot;周五&quot;], y_data=[120, 200, 150, 260, 190], title=&quot;访问趋势&quot;
-)
-chart.setOption(option)
-chart.chartClicked.connect(lambda info: print(&quot;clicked:&quot;, info))
-layout.addWidget(chart) host.show
-sys.exit(app.exec)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-charts-e2-manager"><h2>E2 图表管理与降级</h2>
-      <section id="ChartManager" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-e2-manager">
+      <p>ECharts 图表实例的统一生命周期管理。</p>
+      <section class="seo-subcategory" id="eng-charts-manager"><h2>图表管理</h2>
+      <section id="ChartManager" class="seo-widget" data-origin="custom" data-subcategory="eng-charts-manager">
 <h3>ChartManager <span class="seo-tag">二开</span></h3>
 <p>集中管理多个 <code>EChartsWidget</code> 的配置注册、热更新、重载与注销；<code>presets</code> 子模块内置折线、柱状、环形/饼图、散点、地图、K 线、雷达、树状、仪表盘、3D 与 <code>managed_*</code> 预设。</p>
 <div class="seo-images">

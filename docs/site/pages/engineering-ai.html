@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 协作工作台 | PySide6-Fluent-Kit 文档</title>
-  <meta name="description" content="助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI 协作工作台, 工程化组件, StreamingChatView, AssistantPanel（模拟流式）, ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, StreamingMarkdownParser, ExtendedToolCallCard, EditableApprovalCard, SuggestionCardGroup, SuggestionCard, Diff 解析模型, ToolCallCard, DiffView, ApprovalCard">
+  <meta name="description" content="多会话工作区与宿主适配。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI 协作工作台, 工程化组件, ConversationWorkspace, VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor, ConversationCoordinator, ConversationRepository, MockEventReplayer, 视图、持久化、任务中心与宿主适配器">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,16 +17,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="AI 协作工作台 | PySide6-Fluent-Kit 文档">
-  <meta property="og:description" content="助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。">
+  <meta property="og:description" content="多会话工作区与宿主适配。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/StreamingChatView.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/ConversationWorkspace.png">
   <meta property="og:image:alt" content="AI 协作工作台 — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI 协作工作台 | PySide6-Fluent-Kit 文档">
-  <meta name="twitter:description" content="助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/StreamingChatView.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI 协作工作台 | PySide6-Fluent-Kit 文档","description":"助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/StreamingChatView.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI 协作工作台, 工程化组件, StreamingChatView, AssistantPanel（模拟流式）, ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, StreamingMarkdownParser, ExtendedToolCallCard, EditableApprovalCard, SuggestionCardGroup, SuggestionCard, Diff 解析模型, ToolCallCard, DiffView, ApprovalCard","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"AI 协作工作台","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html"}]}]}</script>
+  <meta name="twitter:description" content="多会话工作区与宿主适配。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/ConversationWorkspace.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI 协作工作台 | PySide6-Fluent-Kit 文档","description":"多会话工作区与宿主适配。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/eng-ai/ConversationWorkspace.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI 协作工作台, 工程化组件, ConversationWorkspace, VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor, ConversationCoordinator, ConversationRepository, MockEventReplayer, 视图、持久化、任务中心与宿主适配器","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"AI 协作工作台","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -95,6 +95,9 @@
 <li><a href="./basic-icons.html">图标</a></li>
 <li><a href="./basic-appearance.html">外观与标签</a></li>
 <li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./basic-charts.html">图表</a></li>
+<li><a href="./basic-drawing.html">绘图与三维</a></li>
+<li><a href="./basic-ai.html">对话与 AI</a></li>
 <li><a href="./materials.html">材质与主题</a></li>
 <li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
 <li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
@@ -106,247 +109,8 @@
     <main class="seo-article">
       <p class="seo-muted">工程化组件</p>
       <h1>AI 协作工作台</h1>
-      <p>助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。</p>
-      <section class="seo-subcategory" id="eng-ai-d1-assistant"><h2>D1 助手与流式对话</h2>
-      <section id="StreamingChatView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d1-assistant">
-<h3>StreamingChatView <span class="seo-tag">二开</span></h3>
-<p>面向 LLM 流式回复的高质量对话视图，导出 <code>WEBENGINE_AVAILABLE</code> 布尔标记供无 WebEngine 环境自动降级至 <code>ChatConversationView</code>。</p>
-<p class="seo-muted">原生支持完整 Markdown、表格、LaTeX/KaTeX 公式与多语言高亮；代价是需要 <code>QtWebEngine</code> 依赖与更高内存占用。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/StreamingChatView.png" alt="StreamingChatView 控件截图" loading="lazy">
-<figcaption>StreamingChatView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE</code></td></tr><tr><th>构造签名</th><td><code>StreamingChatView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTheme(dark: bool, accent: str=None)</code>、<code>appendMessage(role, content_md, msg_id=None, show_actions=False) -&gt; str</code>、<code>beginStream(role=&quot;assistant&quot;, msg_id=None, show_actions=False) -&gt; str</code>、<code>appendStream(msg_id, chunk)</code>、<code>endStream(msg_id)</code>、<code>removeMessage(msg_id)</code>、<code>clear</code>、<code>scrollToBottom</code></td></tr><tr><th>常用信号</th><td><code>copyRequested(str, str)</code>、<code>actionRequested(str, str)</code>、<code>pageReady</code>、<code>scrollStateChanged(bool)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit import ChatConversationView, ChatRole
-from fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE app = QApplication(sys.argv) if WEBENGINE_AVAILABLE: chat = StreamingChatView chat.resize(760, 420) def start_demo: chat.setTheme(True, &quot;#1bc7d4&quot;) # dark: bool，切勿传 &quot;light&quot; 字符串 chat.appendMessage(&quot;user&quot;, &quot;解释一下 PySide6 的信号槽&quot;) msg_id = chat.beginStream(&quot;assistant&quot;) chat.appendStream(msg_id, &quot;**信号槽**用于对象间解耦通信：\n\n&quot;) chat.appendStream(msg_id, &quot;```python\nbtn.clicked.connect(handler)\n```&quot;) chat.endStream(msg_id) chat.pageReady.connect(start_demo) chat.copyRequested.connect(lambda mid, text: print(&quot;copied:&quot;, len(text))) chat.show
-else: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, &quot;已自动降级为纯 Qt 原生对话&quot;) fallback.show sys.exit(app.exec)</code></pre>
-</section>
-      <section id="assistant-panel" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d1-assistant">
-<h3>AssistantPanel（模拟流式） <span class="seo-tag">二开</span></h3>
-<p>无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/assistant-panel.png" alt="AssistantPanel（模拟流式） 控件截图" loading="lazy">
-<figcaption>AssistantPanel（模拟流式）</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import AssistantPanel, SuggestionItem, CitationItem</code></td></tr><tr><th>构造签名</th><td><code>AssistantPanel(parent=None, *, title=&#39;AI 助手&#39;, suggestions=, shortcutMode=SendShortcutMode.ENTER)</code></td></tr><tr><th>常用方法</th><td>beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)</td></tr><tr><th>常用信号</th><td>sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import AssistantPanel, SuggestionItem panel = AssistantPanel( title=&quot;AI 助手（模拟）&quot;, suggestions=[SuggestionItem(&quot;解释代码&quot;, &quot;分析当前选中模块&quot;, &quot;请解释 ScenePropertyPanel&quot;)],
-)
-msg_id = panel.beginStream(prompt=&quot;请解释 ScenePropertyPanel&quot;)
-panel.appendStream(&quot;它基于 PropertyGrid 与 VispySceneView 双向联动。&quot;, msg_id=msg_id)
-panel.endStream(msg_id=msg_id)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-ai-d2-conversation"><h2>D2 对话视图</h2>
-      <section id="ChatConversationView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>ChatConversationView <span class="seo-tag">二开</span></h3>
-<p>继承 <code>SmoothScrollArea</code> 的会话容器，内置时间戳标签、自动滚动到底部与消息列表管理。</p>
-<p class="seo-muted">启动瞬时完成、无需 <code>QtWebEngine</code>；适合日志对话、工单回复或轻量化桌面端。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/ChatConversationView.png" alt="ChatConversationView 控件截图" loading="lazy">
-<figcaption>ChatConversationView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ChatConversationView, ChatRole</code></td></tr><tr><th>构造签名</th><td><code>ChatConversationView(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addTimestamp(text)</code>、<code>addMessage(role, text_or_segments=&quot;&quot;, avatar=None, show_actions=False)</code>、<code>messages</code>、<code>clear</code></td></tr><tr><th>常用信号</th><td><code>messageAdded(ChatMessageWidget)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ChatConversationView, ChatRole cv = ChatConversationView
-cv.addTimestamp(&quot;今天 14:30&quot;)
-cv.addMessage(ChatRole.USER, &quot;如何切换暗色主题并设置主色？&quot;) # 注意：text_or_segments 中代码块必须是 (language, code) 二元组，而非 dict
-cv.addMessage( ChatRole.ASSISTANT, [ &quot;调用 setTheme 与 setThemeColor 即可：&quot;, (&quot;python&quot;, &quot;setTheme(Theme.DARK)\nsetThemeColor(&#39;#009faa&#39;)&quot;), ], show_actions=True
-)</code></pre>
-</section>
-      <section id="ChatMessageWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>ChatMessageWidget <span class="seo-tag">二开</span></h3>
-<p>单条消息组件与内置轻量 Python 高亮代码块，配合 <code>ChatMessageActionBar</code> 提供复制、编辑、删除信号。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/ChatMessageWidget.png" alt="ChatMessageWidget 控件截图" loading="lazy">
-<figcaption>ChatMessageWidget</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel</code></td></tr><tr><th>构造签名</th><td><code>ChatMessageWidget(role=ChatRole.USER, text_or_segments=&quot;&quot;, avatar=None, show_actions=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>role</code>、<code>segments</code>、<code>plainText</code>、<code>setSegments(list)</code>；<code>CodeBlockWidget.setCode(code)</code>、<code>copyCode</code></td></tr><tr><th>常用信号</th><td><code>copyClicked</code>、<code>editClicked</code>、<code>deleteClicked</code>；<code>CodeBlockWidget.copied(str)</code></td></tr></tbody></table></div>
-<ul><li><code>CodeBlock</code> 为 <code>CodeBlockWidget</code> 的兼容别名（同一类对象）。</li></ul>
-<pre class="seo-code"><code>from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=&quot;python&quot;, code=&quot;print(&#39;hello fluent&#39;)&quot;)
-block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</code></pre>
-</section>
-      <section id="CodeBlockWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>CodeBlockWidget <span class="seo-tag">二开</span></h3>
-<p>单条消息组件与内置轻量 Python 高亮代码块，配合 <code>ChatMessageActionBar</code> 提供复制、编辑、删除信号。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/CodeBlockWidget.png" alt="CodeBlockWidget 控件截图" loading="lazy">
-<figcaption>CodeBlockWidget</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel</code></td></tr><tr><th>构造签名</th><td><code>ChatMessageWidget(role=ChatRole.USER, text_or_segments=&quot;&quot;, avatar=None, show_actions=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>role</code>、<code>segments</code>、<code>plainText</code>、<code>setSegments(list)</code>；<code>CodeBlockWidget.setCode(code)</code>、<code>copyCode</code></td></tr><tr><th>常用信号</th><td><code>copyClicked</code>、<code>editClicked</code>、<code>deleteClicked</code>；<code>CodeBlockWidget.copied(str)</code></td></tr></tbody></table></div>
-<ul><li><code>CodeBlock</code> 为 <code>CodeBlockWidget</code> 的兼容别名（同一类对象）。</li></ul>
-<pre class="seo-code"><code>from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=&quot;python&quot;, code=&quot;print(&#39;hello fluent&#39;)&quot;)
-block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</code></pre>
-</section>
-      <section id="ChatBubble" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>ChatBubble <span class="seo-tag">二开</span></h3>
-<p>单条消息组件与内置轻量 Python 高亮代码块，配合 <code>ChatMessageActionBar</code> 提供复制、编辑、删除信号。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/ChatBubble.png" alt="ChatBubble 控件截图" loading="lazy">
-<figcaption>ChatBubble</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel</code></td></tr><tr><th>构造签名</th><td><code>ChatMessageWidget(role=ChatRole.USER, text_or_segments=&quot;&quot;, avatar=None, show_actions=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>role</code>、<code>segments</code>、<code>plainText</code>、<code>setSegments(list)</code>；<code>CodeBlockWidget.setCode(code)</code>、<code>copyCode</code></td></tr><tr><th>常用信号</th><td><code>copyClicked</code>、<code>editClicked</code>、<code>deleteClicked</code>；<code>CodeBlockWidget.copied(str)</code></td></tr></tbody></table></div>
-<ul><li><code>CodeBlock</code> 为 <code>CodeBlockWidget</code> 的兼容别名（同一类对象）。</li></ul>
-<pre class="seo-code"><code>from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=&quot;python&quot;, code=&quot;print(&#39;hello fluent&#39;)&quot;)
-block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</code></pre>
-</section>
-      <section id="StreamingMarkdownParser" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>StreamingMarkdownParser <span class="seo-tag">二开</span></h3>
-<p>面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/StreamingMarkdownParser.png" alt="StreamingMarkdownParser 控件截图" loading="lazy">
-<figcaption>StreamingMarkdownParser</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown</code></td></tr><tr><th>构造签名</th><td><code>StreamingMarkdownParser(*, maxCacheEntries=512)</code></td></tr><tr><th>常用方法</th><td><code>parse(text, *, citationIndices=, accentColor=&quot;#0067c0&quot;, dark=False, highlightCode=False)</code>、<code>finalize(...)</code>、<code>renderHtml(...)</code>、<code>rawText</code>、<code>clearCache</code>、<code>cacheStats</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import StreamingMarkdownParser parser = StreamingMarkdownParser
-blocks = parser.parse(&quot;Hello **Fluent**\n\n```python\nprint(1)\n```&quot;, highlightCode=True)
-html = parser.renderHtml(&quot;Hello **Fluent**&quot;, final=True)
-print(&quot;blocks:&quot;, len(blocks), &quot;html len:&quot;, len(html))</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-ai-d3-cards"><h2>D3 AI 卡片</h2>
-      <section id="ExtendedToolCallCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>ExtendedToolCallCard <span class="seo-tag">二开</span></h3>
-<p>扩展工具调用卡片 <code>ExtendedToolCallCard</code>（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 <code>EditableApprovalCard</code>（支持草稿修订、决裁原因与过期标记）。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/ExtendedToolCallCard.png" alt="ExtendedToolCallCard 控件截图" loading="lazy">
-<figcaption>ExtendedToolCallCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest</code></td></tr><tr><th>构造签名</th><td><code>ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>ExtendedToolCallCard.record</code>、<code>updateRecord(rec)</code>；<code>EditableApprovalCard.draftDiff</code>、<code>setViewIndex(idx)</code>、<code>copyOriginal</code>、<code>markSuperseded(...)</code>、<code>submitDecision(...)</code>、<code>updateRecord(rec)</code></td></tr><tr><th>常用信号</th><td><code>ExtendedToolCallCard</code>: <code>copied</code>；<code>EditableApprovalCard</code>: <code>decisionSubmitted</code>、<code>draftChanged</code>、<code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord
-) tool_rec = ToolCallRecord(callId=&quot;call-1&quot;, toolName=&quot;read_file&quot;, status=&quot;succeeded&quot;, durationMs=24)
-tool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=&quot;apr-1&quot;, title=&quot;应用配置补丁&quot;, diffText=&quot;--- a/app.cfg\n+++ b/app.cfg\n@@ -1 +1 @@\n-debug=false\n+debug=true&quot;,
-)
-approval_card = EditableApprovalCard(app_rec)</code></pre>
-</section>
-      <section id="EditableApprovalCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>EditableApprovalCard <span class="seo-tag">二开</span></h3>
-<p>扩展工具调用卡片 <code>ExtendedToolCallCard</code>（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 <code>EditableApprovalCard</code>（支持草稿修订、决裁原因与过期标记）。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/EditableApprovalCard.png" alt="EditableApprovalCard 控件截图" loading="lazy">
-<figcaption>EditableApprovalCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest</code></td></tr><tr><th>构造签名</th><td><code>ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>ExtendedToolCallCard.record</code>、<code>updateRecord(rec)</code>；<code>EditableApprovalCard.draftDiff</code>、<code>setViewIndex(idx)</code>、<code>copyOriginal</code>、<code>markSuperseded(...)</code>、<code>submitDecision(...)</code>、<code>updateRecord(rec)</code></td></tr><tr><th>常用信号</th><td><code>ExtendedToolCallCard</code>: <code>copied</code>；<code>EditableApprovalCard</code>: <code>decisionSubmitted</code>、<code>draftChanged</code>、<code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord
-) tool_rec = ToolCallRecord(callId=&quot;call-1&quot;, toolName=&quot;read_file&quot;, status=&quot;succeeded&quot;, durationMs=24)
-tool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=&quot;apr-1&quot;, title=&quot;应用配置补丁&quot;, diffText=&quot;--- a/app.cfg\n+++ b/app.cfg\n@@ -1 +1 @@\n-debug=false\n+debug=true&quot;,
-)
-approval_card = EditableApprovalCard(app_rec)</code></pre>
-</section>
-      <section id="SuggestionCardGroup" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>SuggestionCardGroup <span class="seo-tag">二开</span></h3>
-<p>顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 </a>。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/SuggestionCardGroup.png" alt="SuggestionCardGroup 控件截图" loading="lazy">
-<figcaption>SuggestionCardGroup</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>构造签名</th><td><code>SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>常用方法</th><td><code>SuggestionCardGroup.layoutMode</code>、<code>setLayoutMode(...)</code>、<code>columns</code>、<code>setColumns(n)</code>、<code>cards</code>、<code>setItems(items)</code>、<code>addSuggestion(item)</code></td></tr><tr><th>常用信号</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>；<code>SuggestionCard</code>: <code>clicked</code>、<code>promptSelected</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(&quot;总结&quot;, &quot;提炼关键变更&quot;, &quot;请总结当前版本改动&quot;)])
-files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
-print(&quot;parsed files:&quot;, len(files))</code></pre>
-</section>
-      <section id="SuggestionCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>SuggestionCard <span class="seo-tag">二开</span></h3>
-<p>顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 </a>。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/SuggestionCard.png" alt="SuggestionCard 控件截图" loading="lazy">
-<figcaption>SuggestionCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>构造签名</th><td><code>SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>常用方法</th><td><code>SuggestionCardGroup.layoutMode</code>、<code>setLayoutMode(...)</code>、<code>columns</code>、<code>setColumns(n)</code>、<code>cards</code>、<code>setItems(items)</code>、<code>addSuggestion(item)</code></td></tr><tr><th>常用信号</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>；<code>SuggestionCard</code>: <code>clicked</code>、<code>promptSelected</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(&quot;总结&quot;, &quot;提炼关键变更&quot;, &quot;请总结当前版本改动&quot;)])
-files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
-print(&quot;parsed files:&quot;, len(files))</code></pre>
-</section>
-      <section id="diff-parsing-models" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>Diff 解析模型 <span class="seo-tag">二开</span></h3>
-<p>顶层导出的建议卡片组 <code>SuggestionCardGroup</code>、可点击建议卡片 <code>SuggestionCard</code>，以及助手状态与统一 Diff 解析模型（<code>parseUnifiedDiff</code>）。参见 <a href="./liber-ai.html">AI 助手与卡片 </a>。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/diff-parsing-models.png" alt="Diff 解析模型 控件截图" loading="lazy">
-<figcaption>Diff 解析模型</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>构造签名</th><td><code>SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>常用方法</th><td><code>SuggestionCardGroup.layoutMode</code>、<code>setLayoutMode(...)</code>、<code>columns</code>、<code>setColumns(n)</code>、<code>cards</code>、<code>setItems(items)</code>、<code>addSuggestion(item)</code></td></tr><tr><th>常用信号</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>；<code>SuggestionCard</code>: <code>clicked</code>、<code>promptSelected</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(&quot;总结&quot;, &quot;提炼关键变更&quot;, &quot;请总结当前版本改动&quot;)])
-files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
-print(&quot;parsed files:&quot;, len(files))</code></pre>
-</section>
-      <section id="ToolCallCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>ToolCallCard <span class="seo-tag">二开</span></h3>
-<p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/ToolCallCard.png" alt="ToolCallCard 控件截图" loading="lazy">
-<figcaption>ToolCallCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>构造签名</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>常用方法</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>常用信号</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;应用补丁&quot;, &quot;将修改 1 个文件&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      <section id="DiffView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>DiffView <span class="seo-tag">二开</span></h3>
-<p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/DiffView.png" alt="DiffView 控件截图" loading="lazy">
-<figcaption>DiffView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>构造签名</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>常用方法</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>常用信号</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;应用补丁&quot;, &quot;将修改 1 个文件&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      <section id="ApprovalCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>ApprovalCard <span class="seo-tag">二开</span></h3>
-<p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/ApprovalCard.png" alt="ApprovalCard 控件截图" loading="lazy">
-<figcaption>ApprovalCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>构造签名</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>常用方法</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>常用信号</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;应用补丁&quot;, &quot;将修改 1 个文件&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      <section id="CitationView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>CitationView <span class="seo-tag">二开</span></h3>
-<p>完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/CitationView.png" alt="CitationView 控件截图" loading="lazy">
-<figcaption>CitationView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>构造签名</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>常用方法</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>常用信号</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;应用补丁&quot;, &quot;将修改 1 个文件&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;规划文档&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-ai-d4-multi-session"><h2>D4 多会话工作区</h2>
+      <p>多会话工作区与宿主适配。</p>
+      <section class="seo-subcategory" id="eng-ai-d4-multi-session"><h2>多会话工作区</h2>
       <section id="ConversationWorkspace" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
 <h3>ConversationWorkspace <span class="seo-tag">二开</span></h3>
 <p>多会话 AI 协作主工作区，支持侧边会话列表、窄屏抽屉自适应、虚拟化消息流、草稿附件、审批与场景引用定位。</p>
@@ -392,54 +156,6 @@ ws.resize(1120, 700)</code></pre>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor</code></td></tr><tr><th>构造签名</th><td><code>VirtualMessageList(parent=None, *, overscan=3, defaultRowHeight=96, ...)</code></td></tr><tr><th>常用方法</th><td><code>setMessages(msgs)</code>、<code>appendMessage(msg)</code>、<code>updateMessage(msg)</code>、<code>setVirtualizationEnabled(bool)</code>、<code>totalCount</code>、<code>activeRowCount</code>、<code>poolSize</code>、<code>visibleRange</code>、<code>clear</code></td></tr><tr><th>常用信号</th><td><code>retryRequested</code>、<code>copyRequested</code>、<code>citationClicked</code>、<code>attachmentClicked</code>、<code>messageSelected</code>、<code>followBottomChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit.components.conversations import VirtualMessageList msg_list = VirtualMessageList(overscan=3)</code></pre>
-</section>
-      <section id="AttachmentChip" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>AttachmentChip <span class="seo-tag">二开</span></h3>
-<p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/AttachmentChip.png" alt="AttachmentChip 控件截图" loading="lazy">
-<figcaption>AttachmentChip</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>常用信号</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>、<code>attachmentRemoved</code>；<code>SceneCitationList</code>: <code>locateRequested</code>、<code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
-</section>
-      <section id="AttachmentStrip" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>AttachmentStrip <span class="seo-tag">二开</span></h3>
-<p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/AttachmentStrip.png" alt="AttachmentStrip 控件截图" loading="lazy">
-<figcaption>AttachmentStrip</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>常用信号</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>、<code>attachmentRemoved</code>；<code>SceneCitationList</code>: <code>locateRequested</code>、<code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
-</section>
-      <section id="SceneCitationCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>SceneCitationCard <span class="seo-tag">二开</span></h3>
-<p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/SceneCitationCard.png" alt="SceneCitationCard 控件截图" loading="lazy">
-<figcaption>SceneCitationCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>常用信号</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>、<code>attachmentRemoved</code>；<code>SceneCitationList</code>: <code>locateRequested</code>、<code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
-</section>
-      <section id="SceneCitationList" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>SceneCitationList <span class="seo-tag">二开</span></h3>
-<p>消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。</p>
-<div class="seo-images">
-<figure><img src="../assets/widgets/eng-ai/SceneCitationList.png" alt="SceneCitationList 控件截图" loading="lazy">
-<figcaption>SceneCitationList</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>常用信号</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>、<code>attachmentRemoved</code>；<code>SceneCitationList</code>: <code>locateRequested</code>、<code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
 </section>
       <section id="ConversationCoordinator" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
 <h3>ConversationCoordinator <span class="seo-tag">二开</span></h3>
@@ -487,7 +203,7 @@ replayer = MockEventReplayer(coordinator, events)
 replayer.replayAll</code></pre>
 </section>
       </section>
-      <section class="seo-subcategory" id="eng-ai-d5-adapters"><h2>D5 宿主适配</h2>
+      <section class="seo-subcategory" id="eng-ai-d5-adapters"><h2>宿主适配</h2>
       <section id="ConversationAdapters" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d5-adapters">
 <h3>视图、持久化、任务中心与宿主适配器 <span class="seo-tag">二开</span></h3>
 <p>解耦多会话核心与具体渲染器（原生 Qt / WebEngine / 单会话回退）、本地持久化（内存 / JSON）、<code>TaskCenter</code> 桥接与宿主动作回调。</p>

@@ -1,13 +1,13 @@
 # 逐控件截图审查报告
 
-本报告覆盖 `docs/site/widget-screenshot-manifest.json` 中全部 467 个控件 × 中英文共 934 张截图。
+本报告覆盖 `docs/site/widget-screenshot-manifest.json` 中全部 486 个控件 × 中英文共 972 张截图。
 
 ## 统计摘要
 
-- 控件数：467，截图数：934
+- 控件数：486，截图数：972
 - 存在基线问题的控件：361（已修复 361）
 - 保留的非视觉 API 信息面板：0；representative 残留：0
-- 复核通过（无基线问题）：106
+- 复核通过（无基线问题）：125
 - 问题类型分布：{"过空/过小/其他": 251, "启动前卡片": 76, "元数据面板": 34}
 - 启动前卡片残留：0；可视化控件误用元数据面板：0；代码块面板残留：0
 - 预览异常：0；宽度/高度异常：0；英文 CJK 残留：0；重复哈希：0
@@ -132,6 +132,9 @@
 | `DragOnlySplitter` | layout | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `list-details-view` | layout | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `fluent-dock-widget` | layout | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ResponsiveWorkspace` | layout | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `CompactPane` | layout | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `FluentDockHost` | layout | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ScrollArea` | layout | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `SingleDirectionScrollArea` | layout | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `SmoothScrollArea` | layout | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
@@ -183,11 +186,24 @@
 | `GridTableWidget` | data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `GridTableView` | data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `TableItemDelegate` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `FluentTreeGrid` | data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `FrozenColumnTableView` | data | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `fluent-data-grid` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `FluentTreeGrid` | data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `VirtualListView` | data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `LazyTreeGridModel` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `GroupedDataModel` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `PagedDataGridModel` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `PagedDataSourceController` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `property-grid` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `fluent-form` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `FilterBuilder` | data | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
+| `PropertyInspector` | data | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
+| `DataFormBinder` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `DataEditHistory` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `RemoteSearchSelector` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `RemoteSingleSelector` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `RemoteMultiSelector` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `AsyncFormWizard` | data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `Pager` | data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `NavigationInterface` | navigation | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `NavigationBar` | navigation | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
@@ -224,6 +240,7 @@
 | `PipsScrollButtonDisplayMode` | navigation | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `RoundTabBar` | navigation | 启动前卡片 | 改为嵌入真实命令栏/工具面板/标签栏控件，移除“启动/打开预览”启动卡片。 | 已修复 |
 | `RoundTabWidget` | navigation | 启动前卡片 | 改为嵌入真实命令栏/工具面板/标签栏控件，移除“启动/打开预览”启动卡片。 | 已修复 |
+| `DocumentTabView` | navigation | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `HorizontalPipsPager` | navigation | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `HorizontalFlipView` | navigation | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `VerticalFlipView` | navigation | 过空/过小/其他 | 改为真实控件上下文预览（侧栏导航/枢轴/分段/顶栏/标签页/轮播图）并填充示例项。 | 已修复 |
@@ -311,6 +328,9 @@
 | `StepProgressBar` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `MultiSegmentProgressRing` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `RadialGauge` | feedback | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `TaskCenter` | feedback | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
+| `LogConsole` | feedback | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
+| `NotificationCenter` | feedback | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `MessageBox` | feedback | 启动前卡片 | 改为离屏渲染真实已打开的对话框界面（遮罩、标题、正文与操作按钮）。 | 已修复 |
 | `Dialog` | feedback | 启动前卡片 | 改为离屏渲染真实已打开的对话框界面（遮罩、标题、正文与操作按钮）。 | 已修复 |
 | `MessageDialog` | feedback | 启动前卡片 | 改为离屏渲染真实已打开的对话框界面（遮罩、标题、正文与操作按钮）。 | 已修复 |
@@ -371,6 +391,58 @@
 | `TimeLineWidget` | multimedia | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `TimeLineCard` | multimedia | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ToolBox` | multimedia | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `EChartsWidget` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `EChartsWidgetStrict` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `LineChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `AreaChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `BarChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `PieChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `DonutChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ScatterChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `RadarChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `GaugeChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `CandlestickChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `TreemapChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `MapChart` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `Chart3D` | charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `VispyWidget2D` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `VispyWidget3D` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `DrawingView` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `InteractiveDrawingWidget` | drawing | 过空/过小/其他 | 修复绘图画布初始视图矩形与示例图元，使网格与矩形/圆/折线/多边形清晰可见。 | 已修复 |
+| `VispySceneView` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ImageAsset` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `PcdAsset` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `PlyAsset` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `StlAsset` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `GlbAsset` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ScenePropertyPanel` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ScenePropertyBinder` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `LayerPanel` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `AxisIndicator` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `ViewCube` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `ScaleBar` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `MeasureTool` | drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `ColorBar` | drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ChatConversationView` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `ChatMessageWidget` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `CodeBlockWidget` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `ChatBubble` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `StreamingChatView` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `assistant-panel` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ExtendedToolCallCard` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `EditableApprovalCard` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `SuggestionCardGroup` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `SuggestionCard` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `ToolCallCard` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `DiffView` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `ApprovalCard` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `CitationView` | ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
+| `AttachmentChip` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `AttachmentStrip` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `SceneCitationCard` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `SceneCitationList` | ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
+| `diff-parsing-models` | ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
+| `StreamingMarkdownParser` | ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `WindowMaterialAPIs` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `WindowMaterialController` | material | 元数据面板 | 改为真实材质控制器窗口 / 材质模式卡片界面。 | 已修复 |
 | `material_surface` | material | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
@@ -400,19 +472,6 @@
 | `theme-designer` | material | 过空/过小/其他 | 补全真实控件界面与示例内容（主题设置+组件预览、语义色块、图标尺寸阶梯与用法）。 | 已修复 |
 | `QConfig` | material | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `theme-style-guide` | material | 过空/过小/其他 | 补全真实控件界面与示例内容（主题设置+组件预览、语义色块、图标尺寸阶梯与用法）。 | 已修复 |
-| `RemoteSearchSelector` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `RemoteSingleSelector` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `RemoteMultiSelector` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `AsyncFormWizard` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `LazyTreeGridModel` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `GroupedDataModel` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `VirtualListView` | eng-data | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `PagedDataGridModel` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `PagedDataSourceController` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `FilterBuilder` | eng-data | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `PropertyInspector` | eng-data | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `DataFormBinder` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `DataEditHistory` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `RequestEpochGuard` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `RequestToken` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `SubmissionLock` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
@@ -420,73 +479,33 @@
 | `AppWorkflows` | eng-data | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `file-manager-page` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `paged-data-workspace` | eng-data | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `DocumentTabView` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `DocumentRecord` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `CloseDecision` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `WorkspaceManager` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `WorkspaceSnapshot` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `PresetStore` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `ResponsiveWorkspace` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `CompactPane` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `AutoHideDockManager` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `FluentDockHost` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `layout-helper-enums` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `multi-document-workspace` | eng-workspace | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `UndoRedoManager` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `UndoCommand` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `UndoStack` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `TaskCenter` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `LogConsole` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
-| `NotificationCenter` | eng-workspace | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `WorkspaceUtils` | eng-workspace | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `VispyWidget2D` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `VispyWidget3D` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `DrawingView` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `InteractiveDrawingWidget` | eng-drawing | 过空/过小/其他 | 修复绘图画布初始视图矩形与示例图元，使网格与矩形/圆/折线/多边形清晰可见。 | 已修复 |
 | `DrawingViewWorkbench` | eng-drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `DrawingViewWorkbenchBlank` | eng-drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `scene-viewer-page` | eng-drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `ScenePropertyPanel` | eng-drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `ScenePropertyBinder` | eng-drawing | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `LayerPanel` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `AxisIndicator` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `ViewCube` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `ScaleBar` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `MeasureTool` | eng-drawing | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `VispyCoreModels` | eng-drawing | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `DrawingWorkbenchAPI` | eng-drawing | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `StreamingSceneView` | eng-drawing | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `SurfacePicker` | eng-drawing | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `SceneProject` | eng-drawing | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `io_ext` | eng-drawing | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `StreamingChatView` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `assistant-panel` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `ChatConversationView` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `ChatMessageWidget` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `CodeBlockWidget` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `ChatBubble` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `StreamingMarkdownParser` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `ExtendedToolCallCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `EditableApprovalCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `SuggestionCardGroup` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `SuggestionCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `diff-parsing-models` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `ToolCallCard` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `DiffView` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `ApprovalCard` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
-| `CitationView` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `ConversationWorkspace` | eng-ai | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `VirtualMessageList` | eng-ai | 过空/过小/其他 | 拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。 | 已修复 |
 | `VirtualMessageRowWidget` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ScrollAnchor` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `AttachmentChip` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `AttachmentStrip` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `SceneCitationCard` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `SceneCitationList` | eng-ai | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ConversationCoordinator` | eng-ai | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `ConversationRepository` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
 | `MockEventReplayer` | eng-ai | 启动前卡片 | 改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。 | 已修复 |
 | `ConversationAdapters` | eng-ai | 元数据面板 | 改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。 | 已修复 |
-| `EChartsWidget` | eng-charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
-| `EChartsWidgetStrict` | eng-charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |
 | `ChartManager` | eng-charts | — | 原预览已是真实 FluentKit 渲染，复核通过。 | 通过 |

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Collaboration Workbench | PySide6-Fluent-Kit Docs</title>
-  <meta name="description" content="Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.">
-  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI Collaboration Workbench, Engineering Components, StreamingChatView, AssistantPanel (Simulated Streaming), ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, StreamingMarkdownParser, ExtendedToolCallCard, EditableApprovalCard, SuggestionCardGroup, SuggestionCard, Diff Parsing Models, ToolCallCard, DiffView, ApprovalCard">
+  <meta name="description" content="Multi-session workspace and host adapters.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI Collaboration Workbench, Engineering Components, ConversationWorkspace, VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor, ConversationCoordinator, ConversationRepository, MockEventReplayer, View, Persistence, Task Center, and Host Adapters">
   <meta name="author" content="liber">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0b1114">
@@ -17,17 +17,17 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="AI Collaboration Workbench | PySide6-Fluent-Kit Docs">
-  <meta property="og:description" content="Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.">
+  <meta property="og:description" content="Multi-session workspace and host adapters.">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-ai/StreamingChatView.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-ai/ConversationWorkspace.png">
   <meta property="og:image:alt" content="AI Collaboration Workbench — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Collaboration Workbench | PySide6-Fluent-Kit Docs">
-  <meta name="twitter:description" content="Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-ai/StreamingChatView.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI Collaboration Workbench | PySide6-Fluent-Kit Docs","description":"Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-ai/StreamingChatView.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI Collaboration Workbench, Engineering Components, StreamingChatView, AssistantPanel (Simulated Streaming), ChatConversationView, ChatMessageWidget, CodeBlockWidget, ChatBubble, StreamingMarkdownParser, ExtendedToolCallCard, EditableApprovalCard, SuggestionCardGroup, SuggestionCard, Diff Parsing Models, ToolCallCard, DiffView, ApprovalCard","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"AI Collaboration Workbench","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html"}]}]}</script>
+  <meta name="twitter:description" content="Multi-session workspace and host adapters.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-ai/ConversationWorkspace.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI Collaboration Workbench | PySide6-Fluent-Kit Docs","description":"Multi-session workspace and host adapters.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/widgets/eng-ai/ConversationWorkspace.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, AI Collaboration Workbench, Engineering Components, ConversationWorkspace, VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor, ConversationCoordinator, ConversationRepository, MockEventReplayer, View, Persistence, Task Center, and Host Adapters","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"AI Collaboration Workbench","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../styles.css">
   <style>
@@ -96,6 +96,9 @@
 <li><a href="./basic-icons.html">Icons</a></li>
 <li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
 <li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./basic-charts.html">Charts</a></li>
+<li><a href="./basic-drawing.html">Drawing &amp; 3D</a></li>
+<li><a href="./basic-ai.html">Conversation &amp; AI</a></li>
 <li><a href="./materials.html">Materials &amp; Theme</a></li>
 <li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
 <li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
@@ -107,247 +110,8 @@
     <main class="seo-article">
       <p class="seo-muted">Engineering Components</p>
       <h1>AI Collaboration Workbench</h1>
-      <p>Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.</p>
-      <section class="seo-subcategory" id="eng-ai-d1-assistant"><h2>D1 Assistants &amp; Streaming Chat</h2>
-      <section id="StreamingChatView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d1-assistant">
-<h3>StreamingChatView <span class="seo-tag">Custom</span></h3>
-<p>A high-quality chat view for streaming LLM responses that exports the <code>WEBENGINE_AVAILABLE</code> boolean flag so environments without WebEngine can gracefully fall back to <code>ChatConversationView</code>.</p>
-<p class="seo-muted">Natively supports full Markdown, tables, LaTeX/KaTeX formulas, and multi-language syntax highlighting at the cost of a <code>QtWebEngine</code> dependency and higher memory usage.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/StreamingChatView.png" alt="StreamingChatView widget screenshot" loading="lazy">
-<figcaption>StreamingChatView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE</code></td></tr><tr><th>Signature</th><td><code>StreamingChatView(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>setTheme(dark: bool, accent: str=None)</code>, <code>appendMessage(role, content_md, msg_id=None, show_actions=False) -&gt; str</code>, <code>beginStream(role=&quot;assistant&quot;, msg_id=None, show_actions=False) -&gt; str</code>, <code>appendStream(msg_id, chunk)</code>, <code>endStream(msg_id)</code>, <code>removeMessage(msg_id)</code>, <code>clear</code>, <code>scrollToBottom</code></td></tr><tr><th>Common signals</th><td><code>copyRequested(str, str)</code>, <code>actionRequested(str, str)</code>, <code>pageReady</code>, <code>scrollStateChanged(bool)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>import sys
-from PySide6.QtWidgets import QApplication
-from fluentkit import ChatConversationView, ChatRole
-from fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE app = QApplication(sys.argv) if WEBENGINE_AVAILABLE: chat = StreamingChatView chat.resize(760, 420) def start_demo: chat.setTheme(True, &quot;#1bc7d4&quot;) # dark: bool; never pass the string &quot;light&quot; chat.appendMessage(&quot;user&quot;, &quot;Explain PySide6 signals and slots&quot;) msg_id = chat.beginStream(&quot;assistant&quot;) chat.appendStream(msg_id, &quot;**Signals and slots** provide decoupled communication between objects:\n\n&quot;) chat.appendStream(msg_id, &quot;```python\nbtn.clicked.connect(handler)\n```&quot;) chat.endStream(msg_id) chat.pageReady.connect(start_demo) chat.copyRequested.connect(lambda mid, text: print(&quot;copied:&quot;, len(text))) chat.show
-else: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, &quot;Automatically fell back to the native Qt conversation view&quot;) fallback.show sys.exit(app.exec)</code></pre>
-</section>
-      <section id="assistant-panel" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d1-assistant">
-<h3>AssistantPanel (Simulated Streaming) <span class="seo-tag">Custom</span></h3>
-<p>Native desktop AI assistant panel with no WebEngine dependency: built-in suggestion cards, message stream, streaming output/stop/failure retry, code block copy, and citation clicks.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/assistant-panel.png" alt="AssistantPanel (Simulated Streaming) widget screenshot" loading="lazy">
-<figcaption>AssistantPanel (Simulated Streaming)</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import AssistantPanel, SuggestionItem, CitationItem</code></td></tr><tr><th>Signature</th><td><code>AssistantPanel(parent=None, *, title=&#39;AI Assistant&#39;, suggestions=, shortcutMode=SendShortcutMode.ENTER)</code></td></tr><tr><th>Common methods</th><td>beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)</td></tr><tr><th>Common signals</th><td>sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import AssistantPanel, SuggestionItem panel = AssistantPanel( title=&quot;AI Assistant (Simulated)&quot;, suggestions=[SuggestionItem(&quot;Explain Code&quot;, &quot;Analyze the currently selected module&quot;, &quot;Please explain ScenePropertyPanel&quot;)],
-)
-msg_id = panel.beginStream(prompt=&quot;Please explain ScenePropertyPanel&quot;)
-panel.appendStream(&quot;It links PropertyGrid and VispySceneView bidirectionally.&quot;, msg_id=msg_id)
-panel.endStream(msg_id=msg_id)</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-ai-d2-conversation"><h2>D2 Conversation Views</h2>
-      <section id="ChatConversationView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>ChatConversationView <span class="seo-tag">Custom</span></h3>
-<p>A conversation container derived from <code>SmoothScrollArea</code> with built-in timestamp labels, auto-scroll to bottom, and message list management.</p>
-<p class="seo-muted">Starts instantly with no <code>QtWebEngine</code>; suitable for log chats, ticket replies, or lightweight desktop clients.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/ChatConversationView.png" alt="ChatConversationView widget screenshot" loading="lazy">
-<figcaption>ChatConversationView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ChatConversationView, ChatRole</code></td></tr><tr><th>Signature</th><td><code>ChatConversationView(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addTimestamp(text)</code>, <code>addMessage(role, text_or_segments=&quot;&quot;, avatar=None, show_actions=False)</code>, <code>messages</code>, <code>clear</code></td></tr><tr><th>Common signals</th><td><code>messageAdded(ChatMessageWidget)</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ChatConversationView, ChatRole cv = ChatConversationView
-cv.addTimestamp(&quot;Today 14:30&quot;)
-cv.addMessage(ChatRole.USER, &quot;How do I switch to the dark theme and set the accent color?&quot;) # Note: code blocks in text_or_segments must be (language, code) tuples, not dicts
-cv.addMessage( ChatRole.ASSISTANT, [ &quot;Just call setTheme and setThemeColor:&quot;, (&quot;python&quot;, &quot;setTheme(Theme.DARK)\nsetThemeColor(&#39;#009faa&#39;)&quot;), ], show_actions=True
-)</code></pre>
-</section>
-      <section id="ChatMessageWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>ChatMessageWidget <span class="seo-tag">Custom</span></h3>
-<p>Single-message widget and built-in lightweight Python highlighting code block, paired with <code>ChatMessageActionBar</code> for copy, edit, and delete signals.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/ChatMessageWidget.png" alt="ChatMessageWidget widget screenshot" loading="lazy">
-<figcaption>ChatMessageWidget</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel</code></td></tr><tr><th>Signature</th><td><code>ChatMessageWidget(role=ChatRole.USER, text_or_segments=&quot;&quot;, avatar=None, show_actions=False, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>role</code>, <code>segments</code>, <code>plainText</code>, <code>setSegments(list)</code>; <code>CodeBlockWidget.setCode(code)</code>, <code>copyCode</code></td></tr><tr><th>Common signals</th><td><code>copyClicked</code>, <code>editClicked</code>, <code>deleteClicked</code>; <code>CodeBlockWidget.copied(str)</code></td></tr></tbody></table></div>
-<ul><li><code>CodeBlock</code> is a compatibility alias for <code>CodeBlockWidget</code> (the same class object).</li></ul>
-<pre class="seo-code"><code>from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=&quot;python&quot;, code=&quot;print(&#39;hello fluent&#39;)&quot;)
-block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</code></pre>
-</section>
-      <section id="CodeBlockWidget" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>CodeBlockWidget <span class="seo-tag">Custom</span></h3>
-<p>Single-message widget and built-in lightweight Python highlighting code block, paired with <code>ChatMessageActionBar</code> for copy, edit, and delete signals.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/CodeBlockWidget.png" alt="CodeBlockWidget widget screenshot" loading="lazy">
-<figcaption>CodeBlockWidget</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel</code></td></tr><tr><th>Signature</th><td><code>ChatMessageWidget(role=ChatRole.USER, text_or_segments=&quot;&quot;, avatar=None, show_actions=False, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>role</code>, <code>segments</code>, <code>plainText</code>, <code>setSegments(list)</code>; <code>CodeBlockWidget.setCode(code)</code>, <code>copyCode</code></td></tr><tr><th>Common signals</th><td><code>copyClicked</code>, <code>editClicked</code>, <code>deleteClicked</code>; <code>CodeBlockWidget.copied(str)</code></td></tr></tbody></table></div>
-<ul><li><code>CodeBlock</code> is a compatibility alias for <code>CodeBlockWidget</code> (the same class object).</li></ul>
-<pre class="seo-code"><code>from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=&quot;python&quot;, code=&quot;print(&#39;hello fluent&#39;)&quot;)
-block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</code></pre>
-</section>
-      <section id="ChatBubble" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>ChatBubble <span class="seo-tag">Custom</span></h3>
-<p>Single-message widget and built-in lightweight Python highlighting code block, paired with <code>ChatMessageActionBar</code> for copy, edit, and delete signals.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/ChatBubble.png" alt="ChatBubble widget screenshot" loading="lazy">
-<figcaption>ChatBubble</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel</code></td></tr><tr><th>Signature</th><td><code>ChatMessageWidget(role=ChatRole.USER, text_or_segments=&quot;&quot;, avatar=None, show_actions=False, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>role</code>, <code>segments</code>, <code>plainText</code>, <code>setSegments(list)</code>; <code>CodeBlockWidget.setCode(code)</code>, <code>copyCode</code></td></tr><tr><th>Common signals</th><td><code>copyClicked</code>, <code>editClicked</code>, <code>deleteClicked</code>; <code>CodeBlockWidget.copied(str)</code></td></tr></tbody></table></div>
-<ul><li><code>CodeBlock</code> is a compatibility alias for <code>CodeBlockWidget</code> (the same class object).</li></ul>
-<pre class="seo-code"><code>from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=&quot;python&quot;, code=&quot;print(&#39;hello fluent&#39;)&quot;)
-block.copied.connect(lambda code: print(&quot;copied chars:&quot;, len(code)))</code></pre>
-</section>
-      <section id="StreamingMarkdownParser" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d2-conversation">
-<h3>StreamingMarkdownParser <span class="seo-tag">Custom</span></h3>
-<p>Lightweight block-based Markdown parser for streaming output increments, plus code highlighting and inline HTML rendering utilities.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/StreamingMarkdownParser.png" alt="StreamingMarkdownParser widget screenshot" loading="lazy">
-<figcaption>StreamingMarkdownParser</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown</code></td></tr><tr><th>Signature</th><td><code>StreamingMarkdownParser(*, maxCacheEntries=512)</code></td></tr><tr><th>Common methods</th><td><code>parse(text, *, citationIndices=, accentColor=&quot;#0067c0&quot;, dark=False, highlightCode=False)</code>, <code>finalize(...)</code>, <code>renderHtml(...)</code>, <code>rawText</code>, <code>clearCache</code>, <code>cacheStats</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import StreamingMarkdownParser parser = StreamingMarkdownParser
-blocks = parser.parse(&quot;Hello **Fluent**\n\n```python\nprint(1)\n```&quot;, highlightCode=True)
-html = parser.renderHtml(&quot;Hello **Fluent**&quot;, final=True)
-print(&quot;blocks:&quot;, len(blocks), &quot;html len:&quot;, len(html))</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-ai-d3-cards"><h2>D3 AI Cards</h2>
-      <section id="ExtendedToolCallCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>ExtendedToolCallCard <span class="seo-tag">Custom</span></h3>
-<p>extended tool call card <code>ExtendedToolCallCard</code> (showing progress, arguments, results, duration, and errors) and editable diff approval card <code>EditableApprovalCard</code> (supporting draft revisions, decision reasons, and superseded marks).</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/ExtendedToolCallCard.png" alt="ExtendedToolCallCard widget screenshot" loading="lazy">
-<figcaption>ExtendedToolCallCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest</code></td></tr><tr><th>Signature</th><td><code>ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>ExtendedToolCallCard.record</code>, <code>updateRecord(rec)</code>; <code>EditableApprovalCard.draftDiff</code>, <code>setViewIndex(idx)</code>, <code>copyOriginal</code>, <code>markSuperseded(...)</code>, <code>submitDecision(...)</code>, <code>updateRecord(rec)</code></td></tr><tr><th>Common signals</th><td><code>ExtendedToolCallCard</code>: <code>copied</code>; <code>EditableApprovalCard</code>: <code>decisionSubmitted</code>, <code>draftChanged</code>, <code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord
-) tool_rec = ToolCallRecord(callId=&quot;call-1&quot;, toolName=&quot;read_file&quot;, status=&quot;succeeded&quot;, durationMs=24)
-tool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=&quot;apr-1&quot;, title=&quot;Apply config patch&quot;, diffText=&quot;--- a/app.cfg\n+++ b/app.cfg\n@@ -1 +1 @@\n-debug=false\n+debug=true&quot;,
-)
-approval_card = EditableApprovalCard(app_rec)</code></pre>
-</section>
-      <section id="EditableApprovalCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>EditableApprovalCard <span class="seo-tag">Custom</span></h3>
-<p>extended tool call card <code>ExtendedToolCallCard</code> (showing progress, arguments, results, duration, and errors) and editable diff approval card <code>EditableApprovalCard</code> (supporting draft revisions, decision reasons, and superseded marks).</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/EditableApprovalCard.png" alt="EditableApprovalCard widget screenshot" loading="lazy">
-<figcaption>EditableApprovalCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest</code></td></tr><tr><th>Signature</th><td><code>ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)</code></td></tr><tr><th>Common methods</th><td><code>ExtendedToolCallCard.record</code>, <code>updateRecord(rec)</code>; <code>EditableApprovalCard.draftDiff</code>, <code>setViewIndex(idx)</code>, <code>copyOriginal</code>, <code>markSuperseded(...)</code>, <code>submitDecision(...)</code>, <code>updateRecord(rec)</code></td></tr><tr><th>Common signals</th><td><code>ExtendedToolCallCard</code>: <code>copied</code>; <code>EditableApprovalCard</code>: <code>decisionSubmitted</code>, <code>draftChanged</code>, <code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord
-) tool_rec = ToolCallRecord(callId=&quot;call-1&quot;, toolName=&quot;read_file&quot;, status=&quot;succeeded&quot;, durationMs=24)
-tool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=&quot;apr-1&quot;, title=&quot;Apply config patch&quot;, diffText=&quot;--- a/app.cfg\n+++ b/app.cfg\n@@ -1 +1 @@\n-debug=false\n+debug=true&quot;,
-)
-approval_card = EditableApprovalCard(app_rec)</code></pre>
-</section>
-      <section id="SuggestionCardGroup" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>SuggestionCardGroup <span class="seo-tag">Custom</span></h3>
-<p>top-level exported suggestion card group <code>SuggestionCardGroup</code>, clickable suggestion card <code>SuggestionCard</code>, plus assistant state and unified diff parsing models (<code>parseUnifiedDiff</code>). See <a href="./liber-ai.html">AI Assistant and Cards </a>.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/SuggestionCardGroup.png" alt="SuggestionCardGroup widget screenshot" loading="lazy">
-<figcaption>SuggestionCardGroup</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>Signature</th><td><code>SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>Common methods</th><td><code>SuggestionCardGroup.layoutMode</code>, <code>setLayoutMode(...)</code>, <code>columns</code>, <code>setColumns(n)</code>, <code>cards</code>, <code>setItems(items)</code>, <code>addSuggestion(item)</code></td></tr><tr><th>Common signals</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>; <code>SuggestionCard</code>: <code>clicked</code>, <code>promptSelected</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(&quot;Summarize&quot;, &quot;Highlight key changes&quot;, &quot;Summarize the changes in the current version&quot;)])
-files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
-print(&quot;parsed files:&quot;, len(files))</code></pre>
-</section>
-      <section id="SuggestionCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>SuggestionCard <span class="seo-tag">Custom</span></h3>
-<p>top-level exported suggestion card group <code>SuggestionCardGroup</code>, clickable suggestion card <code>SuggestionCard</code>, plus assistant state and unified diff parsing models (<code>parseUnifiedDiff</code>). See <a href="./liber-ai.html">AI Assistant and Cards </a>.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/SuggestionCard.png" alt="SuggestionCard widget screenshot" loading="lazy">
-<figcaption>SuggestionCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>Signature</th><td><code>SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>Common methods</th><td><code>SuggestionCardGroup.layoutMode</code>, <code>setLayoutMode(...)</code>, <code>columns</code>, <code>setColumns(n)</code>, <code>cards</code>, <code>setItems(items)</code>, <code>addSuggestion(item)</code></td></tr><tr><th>Common signals</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>; <code>SuggestionCard</code>: <code>clicked</code>, <code>promptSelected</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(&quot;Summarize&quot;, &quot;Highlight key changes&quot;, &quot;Summarize the changes in the current version&quot;)])
-files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
-print(&quot;parsed files:&quot;, len(files))</code></pre>
-</section>
-      <section id="diff-parsing-models" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>Diff Parsing Models <span class="seo-tag">Custom</span></h3>
-<p>top-level exported suggestion card group <code>SuggestionCardGroup</code>, clickable suggestion card <code>SuggestionCard</code>, plus assistant state and unified diff parsing models (<code>parseUnifiedDiff</code>). See <a href="./liber-ai.html">AI Assistant and Cards </a>.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/diff-parsing-models.png" alt="Diff Parsing Models widget screenshot" loading="lazy">
-<figcaption>Diff Parsing Models</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff</code></td></tr><tr><th>Signature</th><td><code>SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)</code></td></tr><tr><th>Common methods</th><td><code>SuggestionCardGroup.layoutMode</code>, <code>setLayoutMode(...)</code>, <code>columns</code>, <code>setColumns(n)</code>, <code>cards</code>, <code>setItems(items)</code>, <code>addSuggestion(item)</code></td></tr><tr><th>Common signals</th><td><code>SuggestionCardGroup</code>: <code>suggestionSelected</code>; <code>SuggestionCard</code>: <code>clicked</code>, <code>promptSelected</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(&quot;Summarize&quot;, &quot;Highlight key changes&quot;, &quot;Summarize the changes in the current version&quot;)])
-files = parseUnifiedDiff(&quot;--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2&quot;)
-print(&quot;parsed files:&quot;, len(files))</code></pre>
-</section>
-      <section id="ToolCallCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>ToolCallCard <span class="seo-tag">Custom</span></h3>
-<p>Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/ToolCallCard.png" alt="ToolCallCard widget screenshot" loading="lazy">
-<figcaption>ToolCallCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>Signature</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>Common methods</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>Common signals</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;Apply patch&quot;, &quot;Will modify 1 file&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;Planning Document&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      <section id="DiffView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>DiffView <span class="seo-tag">Custom</span></h3>
-<p>Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/DiffView.png" alt="DiffView widget screenshot" loading="lazy">
-<figcaption>DiffView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>Signature</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>Common methods</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>Common signals</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;Apply patch&quot;, &quot;Will modify 1 file&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;Planning Document&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      <section id="ApprovalCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>ApprovalCard <span class="seo-tag">Custom</span></h3>
-<p>Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/ApprovalCard.png" alt="ApprovalCard widget screenshot" loading="lazy">
-<figcaption>ApprovalCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>Signature</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>Common methods</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>Common signals</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;Apply patch&quot;, &quot;Will modify 1 file&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;Planning Document&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      <section id="CitationView" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d3-cards">
-<h3>CitationView <span class="seo-tag">Custom</span></h3>
-<p>Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/CitationView.png" alt="CitationView widget screenshot" loading="lazy">
-<figcaption>CitationView</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem</code></td></tr><tr><th>Signature</th><td><code>ToolCallCard(toolName, status=...) / DiffView(diff_text=&#39;&#39;, mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description=&#39;&#39;) / CitationView(citations=)</code></td></tr><tr><th>Common methods</th><td>toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject</td></tr><tr><th>Common signals</th><td>approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(&quot;read_asset&quot;, status=ToolCallStatus.SUCCEEDED, durationMs=18)
-diff_text = ( &quot;--- a/config.py\n&quot; &quot;+++ b/config.py\n&quot; &quot;@@ -1,2 +1,2 @@\n&quot; &quot;-old_value = 1\n&quot; &quot;+new_value = 2\n&quot;
-)
-diff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)
-approval = ApprovalCard(&quot;Apply patch&quot;, &quot;Will modify 1 file&quot;, diff=diff_text)
-cites = CitationView([CitationItem(1, &quot;Planning Document&quot;, &quot;docs/项目分析与开发规划.md&quot;)])</code></pre>
-</section>
-      </section>
-      <section class="seo-subcategory" id="eng-ai-d4-multi-session"><h2>D4 Multi-Session Workspace</h2>
+      <p>Multi-session workspace and host adapters.</p>
+      <section class="seo-subcategory" id="eng-ai-d4-multi-session"><h2>Multi-Session Workspace</h2>
       <section id="ConversationWorkspace" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
 <h3>ConversationWorkspace <span class="seo-tag">Custom</span></h3>
 <p>Main multi-conversation AI workspace supporting a sidebar conversation list, narrow-screen drawer adaptation, virtualized message stream, draft attachments, approvals, and scene citation locating.</p>
@@ -393,54 +157,6 @@ ws.resize(1120, 700)</code></pre>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import VirtualMessageList, VirtualMessageRowWidget, ScrollAnchor</code></td></tr><tr><th>Signature</th><td><code>VirtualMessageList(parent=None, *, overscan=3, defaultRowHeight=96, ...)</code></td></tr><tr><th>Common methods</th><td><code>setMessages(msgs)</code>, <code>appendMessage(msg)</code>, <code>updateMessage(msg)</code>, <code>setVirtualizationEnabled(bool)</code>, <code>totalCount</code>, <code>activeRowCount</code>, <code>poolSize</code>, <code>visibleRange</code>, <code>clear</code></td></tr><tr><th>Common signals</th><td><code>retryRequested</code>, <code>copyRequested</code>, <code>citationClicked</code>, <code>attachmentClicked</code>, <code>messageSelected</code>, <code>followBottomChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit.components.conversations import VirtualMessageList msg_list = VirtualMessageList(overscan=3)</code></pre>
-</section>
-      <section id="AttachmentChip" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>AttachmentChip <span class="seo-tag">Custom</span></h3>
-<p>Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/AttachmentChip.png" alt="AttachmentChip widget screenshot" loading="lazy">
-<figcaption>AttachmentChip</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>Common signals</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>, <code>attachmentRemoved</code>; <code>SceneCitationList</code>: <code>locateRequested</code>, <code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
-</section>
-      <section id="AttachmentStrip" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>AttachmentStrip <span class="seo-tag">Custom</span></h3>
-<p>Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/AttachmentStrip.png" alt="AttachmentStrip widget screenshot" loading="lazy">
-<figcaption>AttachmentStrip</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>Common signals</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>, <code>attachmentRemoved</code>; <code>SceneCitationList</code>: <code>locateRequested</code>, <code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
-</section>
-      <section id="SceneCitationCard" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>SceneCitationCard <span class="seo-tag">Custom</span></h3>
-<p>Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/SceneCitationCard.png" alt="SceneCitationCard widget screenshot" loading="lazy">
-<figcaption>SceneCitationCard</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>Common signals</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>, <code>attachmentRemoved</code>; <code>SceneCitationList</code>: <code>locateRequested</code>, <code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
-</section>
-      <section id="SceneCitationList" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
-<h3>SceneCitationList <span class="seo-tag">Custom</span></h3>
-<p>Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.</p>
-<div class="seo-images">
-<figure><img src="../../assets/en/widgets/eng-ai/SceneCitationList.png" alt="SceneCitationList widget screenshot" loading="lazy">
-<figcaption>SceneCitationList</figcaption>
-</figure>
-</div>
-<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult</code></td></tr><tr><th>Common signals</th><td><code>AttachmentStrip</code>: <code>attachmentClicked</code>, <code>attachmentRemoved</code>; <code>SceneCitationList</code>: <code>locateRequested</code>, <code>copied</code></td></tr></tbody></table></div>
-<pre class="seo-code"><code>from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)
-cites = SceneCitationList</code></pre>
 </section>
       <section id="ConversationCoordinator" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d4-multi-session">
 <h3>ConversationCoordinator <span class="seo-tag">Custom</span></h3>
@@ -488,7 +204,7 @@ replayer = MockEventReplayer(coordinator, events)
 replayer.replayAll</code></pre>
 </section>
       </section>
-      <section class="seo-subcategory" id="eng-ai-d5-adapters"><h2>D5 Host Adapters</h2>
+      <section class="seo-subcategory" id="eng-ai-d5-adapters"><h2>Host Adapters</h2>
       <section id="ConversationAdapters" class="seo-widget" data-origin="custom" data-subcategory="eng-ai-d5-adapters">
 <h3>View, Persistence, Task Center, and Host Adapters <span class="seo-tag">Custom</span></h3>
 <p>Decouples the multi-conversation core from concrete renderers (native Qt / WebEngine / single-session fallback), local persistence (memory / JSON), <code>TaskCenter</code> bridging, and host action callbacks.</p>

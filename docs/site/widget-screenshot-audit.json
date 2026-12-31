@@ -2,12 +2,12 @@
   "schema": 1,
   "generatedBy": "scripts/audit_widget_screenshots.py",
   "summary": {
-    "widgetCount": 467,
-    "imageCount": 934,
+    "widgetCount": 486,
+    "imageCount": 972,
     "issueWidgets": 361,
     "fixedWidgets": 361,
     "retainedNonVisual": 0,
-    "passedWidgets": 106,
+    "passedWidgets": 125,
     "issueTypeCounts": {
       "过空/过小/其他": 251,
       "启动前卡片": 76,
@@ -4898,6 +4898,135 @@
       }
     },
     {
+      "id": "ResponsiveWorkspace",
+      "name": "ResponsiveWorkspace",
+      "category": "layout",
+      "categoryTitle": "布局",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:ResponsiveWorkspace",
+      "languages": {
+        "zh": {
+          "source": "preview:ResponsiveWorkspace",
+          "width": 1000,
+          "height": 553,
+          "bytes": 42042,
+          "sha256": "540f62c83dcf159963bbdfdf62affcb14f4a46588f889134a4a43f3e9e0ef7a8",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0412,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.857
+          }
+        },
+        "en": {
+          "source": "preview:ResponsiveWorkspace",
+          "width": 1000,
+          "height": 570,
+          "bytes": 38937,
+          "sha256": "48cb6bf03585113d66785dddaac3d6272c683429c16b322b32a2534a87224829",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0374,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.862
+          }
+        }
+      }
+    },
+    {
+      "id": "CompactPane",
+      "name": "CompactPane",
+      "category": "layout",
+      "categoryTitle": "布局",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:CompactPane",
+      "languages": {
+        "zh": {
+          "source": "preview:CompactPane",
+          "width": 1000,
+          "height": 533,
+          "bytes": 32499,
+          "sha256": "ff24f544fff8dd180fbbd058772b3dc914db1e3305d718a24374b1e469d3ff4d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0617,
+            "bboxWidth": 0.52,
+            "bboxHeight": 0.851
+          }
+        },
+        "en": {
+          "source": "preview:CompactPane",
+          "width": 1000,
+          "height": 532,
+          "bytes": 29342,
+          "sha256": "8ea3f96467c3c176f164e6d3cd066ab124a8694ecebaf80923740372a2cd9234",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0635,
+            "bboxWidth": 0.52,
+            "bboxHeight": 0.858
+          }
+        }
+      }
+    },
+    {
+      "id": "FluentDockHost",
+      "name": "FluentDockHost",
+      "category": "layout",
+      "categoryTitle": "布局",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:FluentDockHost",
+      "languages": {
+        "zh": {
+          "source": "preview:FluentDockHost",
+          "width": 1000,
+          "height": 571,
+          "bytes": 37601,
+          "sha256": "878140bc8d5f42a78a9180515ad718fc144890b606e1d0e3fe356ced2751d02a",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0327,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.854
+          }
+        },
+        "en": {
+          "source": "preview:FluentDockHost",
+          "width": 1000,
+          "height": 570,
+          "bytes": 31427,
+          "sha256": "175f4f2a04d6529a9589dec3caf5bea532f094c33e879f5a0dae703f18f0947a",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0323,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.854
+          }
+        }
+      }
+    },
+    {
       "id": "ScrollArea",
       "name": "ScrollArea",
       "category": "layout",
@@ -7167,51 +7296,6 @@
       }
     },
     {
-      "id": "FluentTreeGrid",
-      "name": "FluentTreeGrid",
-      "category": "data",
-      "categoryTitle": "数据与表单",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "preview:FluentTreeGrid",
-      "languages": {
-        "zh": {
-          "source": "preview:FluentTreeGrid",
-          "width": 1000,
-          "height": 505,
-          "bytes": 43897,
-          "sha256": "e4c7ff00a3bca359ff94078ccc8a0c1393e58a35e59543f2af60402df8e17a74",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0582,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.813
-          }
-        },
-        "en": {
-          "source": "preview:FluentTreeGrid",
-          "width": 1000,
-          "height": 504,
-          "bytes": 37176,
-          "sha256": "7c61af72adaffd8f26171e734a612ac7892c26b592576459cf27c9d3dd06165c",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0493,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.83
-          }
-        }
-      }
-    },
-    {
       "id": "FrozenColumnTableView",
       "name": "FrozenColumnTableView",
       "category": "data",
@@ -7300,6 +7384,268 @@
       }
     },
     {
+      "id": "FluentTreeGrid",
+      "name": "FluentTreeGrid",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "preview:FluentTreeGrid",
+      "languages": {
+        "zh": {
+          "source": "preview:FluentTreeGrid",
+          "width": 1000,
+          "height": 505,
+          "bytes": 43897,
+          "sha256": "e4c7ff00a3bca359ff94078ccc8a0c1393e58a35e59543f2af60402df8e17a74",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0582,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.813
+          }
+        },
+        "en": {
+          "source": "preview:FluentTreeGrid",
+          "width": 1000,
+          "height": 504,
+          "bytes": 37176,
+          "sha256": "7c61af72adaffd8f26171e734a612ac7892c26b592576459cf27c9d3dd06165c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0493,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.83
+          }
+        }
+      }
+    },
+    {
+      "id": "VirtualListView",
+      "name": "VirtualListView",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "preview:VirtualListView",
+      "languages": {
+        "zh": {
+          "source": "preview:VirtualListView",
+          "width": 1000,
+          "height": 533,
+          "bytes": 41016,
+          "sha256": "a6d0fcaad8b400222b8d2c07c3aac923060019478f5de72f4461ebea7f030539",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0336,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.842
+          }
+        },
+        "en": {
+          "source": "preview:VirtualListView",
+          "width": 1000,
+          "height": 532,
+          "bytes": 33719,
+          "sha256": "ef675eb6eb7e00ac09c6d74772b19d4e67bb9b1c518827afdf34395dc65db590",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0287,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.85
+          }
+        }
+      }
+    },
+    {
+      "id": "LazyTreeGridModel",
+      "name": "LazyTreeGridModel",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:LazyTreeGridModel",
+      "languages": {
+        "zh": {
+          "source": "preview:LazyTreeGridModel",
+          "width": 1000,
+          "height": 513,
+          "bytes": 34747,
+          "sha256": "ddbdc38773168967d4e5d66de41e735aa79918b47959eaa89dcf3f772db294b4",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0236,
+            "bboxWidth": 0.3,
+            "bboxHeight": 0.844
+          }
+        },
+        "en": {
+          "source": "preview:LazyTreeGridModel",
+          "width": 1000,
+          "height": 512,
+          "bytes": 30115,
+          "sha256": "2235a79cdcdffa8290c5055e0c898860864b9edf71aa9c1de9bf330bab2e4644",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0223,
+            "bboxWidth": 0.396,
+            "bboxHeight": 0.852
+          }
+        }
+      }
+    },
+    {
+      "id": "GroupedDataModel",
+      "name": "GroupedDataModel",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:GroupedDataModel",
+      "languages": {
+        "zh": {
+          "source": "preview:GroupedDataModel",
+          "width": 1000,
+          "height": 513,
+          "bytes": 45745,
+          "sha256": "74a6e1e2513488145a08ac5124131991de9f3b1b9b05c1d99660a72fafdf69a8",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0361,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.844
+          }
+        },
+        "en": {
+          "source": "preview:GroupedDataModel",
+          "width": 1000,
+          "height": 512,
+          "bytes": 38544,
+          "sha256": "55ae23f5713642b430eede0014137aae43cbfc6a9a2c6e15573b0d8a4b8823d4",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0342,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.852
+          }
+        }
+      }
+    },
+    {
+      "id": "PagedDataGridModel",
+      "name": "PagedDataGridModel",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:PagedDataGridModel",
+      "languages": {
+        "zh": {
+          "source": "preview:PagedDataGridModel",
+          "width": 1000,
+          "height": 513,
+          "bytes": 50454,
+          "sha256": "8f1dab24cf40f11445dc9426e0fcb5d542a66d008234d5f29b643047d772de0b",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0542,
+            "bboxWidth": 0.92,
+            "bboxHeight": 0.844
+          }
+        },
+        "en": {
+          "source": "preview:PagedDataGridModel",
+          "width": 1000,
+          "height": 512,
+          "bytes": 37856,
+          "sha256": "e95d2de4da60d8ede3668a67b47662022d87729d45d4d7455188b332b12b0c30",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0385,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.852
+          }
+        }
+      }
+    },
+    {
+      "id": "PagedDataSourceController",
+      "name": "PagedDataSourceController",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:PagedDataSourceController",
+      "languages": {
+        "zh": {
+          "source": "preview:PagedDataSourceController",
+          "width": 1000,
+          "height": 514,
+          "bytes": 59702,
+          "sha256": "81a85f1af3e7f03110699ed50803617b7a021c9b206dce810a965164b6bddc40",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1848,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.844
+          }
+        },
+        "en": {
+          "source": "preview:PagedDataSourceController",
+          "width": 1000,
+          "height": 512,
+          "bytes": 54069,
+          "sha256": "115ef90d5791214b5ff1bae5b290e3483a299e534008cafecf83c58f63062fe7",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1794,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.852
+          }
+        }
+      }
+    },
+    {
       "id": "property-grid",
       "name": "PropertyGrid",
       "category": "data",
@@ -7381,6 +7727,354 @@
             "contentRatio": 0.0599,
             "bboxWidth": 0.932,
             "bboxHeight": 0.789
+          }
+        }
+      }
+    },
+    {
+      "id": "FilterBuilder",
+      "name": "FilterBuilder",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [
+        "启动前卡片"
+      ],
+      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
+      "status": "fixed",
+      "source": "preview:FilterBuilder",
+      "languages": {
+        "zh": {
+          "source": "preview:FilterBuilder",
+          "width": 1000,
+          "height": 434,
+          "bytes": 42197,
+          "sha256": "5c88a846bee99b4c1f7b31c0cd74ce150757c96665906ea694cb1ef6bdb6ef9f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0627,
+            "bboxWidth": 0.752,
+            "bboxHeight": 0.809
+          }
+        },
+        "en": {
+          "source": "preview:FilterBuilder",
+          "width": 1000,
+          "height": 432,
+          "bytes": 38966,
+          "sha256": "98cc549c2b308bfafab018f8f03065a51c48531e45044577fe68b894419a2b2d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0554,
+            "bboxWidth": 0.752,
+            "bboxHeight": 0.818
+          }
+        }
+      }
+    },
+    {
+      "id": "PropertyInspector",
+      "name": "PropertyInspector",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [
+        "启动前卡片"
+      ],
+      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
+      "status": "fixed",
+      "source": "preview:PropertyInspector",
+      "languages": {
+        "zh": {
+          "source": "preview:PropertyInspector",
+          "width": 1000,
+          "height": 592,
+          "bytes": 54336,
+          "sha256": "f439d74386530308d6ae3a563d64e6cfb0de01fbaf96bb30284f0cc251669917",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1688,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.875
+          }
+        },
+        "en": {
+          "source": "preview:PropertyInspector",
+          "width": 1000,
+          "height": 608,
+          "bytes": 51870,
+          "sha256": "22b929103d047a36563205e95abb7b0d8086b73a8c8a50b42af388340dbdf063",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1758,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.879
+          }
+        }
+      }
+    },
+    {
+      "id": "DataFormBinder",
+      "name": "DataFormBinder",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:DataFormBinder",
+      "languages": {
+        "zh": {
+          "source": "preview:DataFormBinder",
+          "width": 1000,
+          "height": 502,
+          "bytes": 33601,
+          "sha256": "6874659fc12e50bafa9ce4aecfce7586e4e6057edacf95db04336b8eddb23a41",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0617,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.83
+          }
+        },
+        "en": {
+          "source": "preview:DataFormBinder",
+          "width": 1000,
+          "height": 500,
+          "bytes": 31161,
+          "sha256": "a893cb1e1a7bf1d8049356333fc66b063c13e9dde061965ec076e5f2564725aa",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.059,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.838
+          }
+        }
+      }
+    },
+    {
+      "id": "DataEditHistory",
+      "name": "DataEditHistory",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:DataEditHistory",
+      "languages": {
+        "zh": {
+          "source": "preview:DataEditHistory",
+          "width": 1000,
+          "height": 369,
+          "bytes": 40780,
+          "sha256": "e540b0278165186ad62a7d37763682e2ad0d2ba8da07acf7750d06266ca94199",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.051,
+            "bboxWidth": 0.26,
+            "bboxHeight": 0.726
+          }
+        },
+        "en": {
+          "source": "preview:DataEditHistory",
+          "width": 1000,
+          "height": 366,
+          "bytes": 30621,
+          "sha256": "e0b33c66e2d941f26abf34524cad0b77a9d30a351a0a1fc38497dc031ff46981",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0419,
+            "bboxWidth": 0.356,
+            "bboxHeight": 0.722
+          }
+        }
+      }
+    },
+    {
+      "id": "RemoteSearchSelector",
+      "name": "RemoteSearchSelector",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:RemoteSearchSelector",
+      "languages": {
+        "zh": {
+          "source": "preview:RemoteSearchSelector",
+          "width": 1000,
+          "height": 556,
+          "bytes": 63600,
+          "sha256": "a34c2e60819da690f07e9d0e8ff854218013a793e9aab84d4c4bb7fcd4965553",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1329,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.857
+          }
+        },
+        "en": {
+          "source": "preview:RemoteSearchSelector",
+          "width": 1000,
+          "height": 553,
+          "bytes": 65442,
+          "sha256": "b67ab686ccb1a08b22caed81d306a738271b8a13f947b5fcc1c7dff19fbde2c4",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1238,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.849
+          }
+        }
+      }
+    },
+    {
+      "id": "RemoteSingleSelector",
+      "name": "RemoteSingleSelector",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:RemoteSingleSelector",
+      "languages": {
+        "zh": {
+          "source": "preview:RemoteSingleSelector",
+          "width": 1000,
+          "height": 556,
+          "bytes": 62204,
+          "sha256": "33676926c86b76cd5e90a33d47a54cb31a87dc6ec9de660bde8a569457b77a18",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1308,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.866
+          }
+        },
+        "en": {
+          "source": "preview:RemoteSingleSelector",
+          "width": 1000,
+          "height": 553,
+          "bytes": 65339,
+          "sha256": "8f70ff16d2ca5c9aeff3ddea183de8d362ac153884bb71aee55037797950cac9",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1245,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.857
+          }
+        }
+      }
+    },
+    {
+      "id": "RemoteMultiSelector",
+      "name": "RemoteMultiSelector",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:RemoteMultiSelector",
+      "languages": {
+        "zh": {
+          "source": "preview:RemoteMultiSelector",
+          "width": 1000,
+          "height": 556,
+          "bytes": 62055,
+          "sha256": "32a30e63bc3e6c20ab0f32e86ec4ddff9606859e2c6ca270fc122bff494cff2a",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1327,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.857
+          }
+        },
+        "en": {
+          "source": "preview:RemoteMultiSelector",
+          "width": 1000,
+          "height": 553,
+          "bytes": 64140,
+          "sha256": "055422dbab405db3d7942ce52e4ba8fc1539982e7bcf1cc0c7ab7cffc996e4b2",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.126,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.849
+          }
+        }
+      }
+    },
+    {
+      "id": "AsyncFormWizard",
+      "name": "AsyncFormWizard",
+      "category": "data",
+      "categoryTitle": "数据与表单",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:AsyncFormWizard",
+      "languages": {
+        "zh": {
+          "source": "preview:AsyncFormWizard",
+          "width": 1000,
+          "height": 561,
+          "bytes": 45693,
+          "sha256": "711b029db8d1bb70461ea0d218eb63b76a0863a6bf49dbd639eafd9954771721",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0489,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.86
+          }
+        },
+        "en": {
+          "source": "preview:AsyncFormWizard",
+          "width": 1000,
+          "height": 576,
+          "bytes": 39210,
+          "sha256": "422fd7f4f6b2a46bae3391d4ba19b36b519cb15ae129f9d14a0426126a91d02a",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0557,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.871
           }
         }
       }
@@ -8985,6 +9679,51 @@
             "contentRatio": 0.0251,
             "bboxWidth": 0.416,
             "bboxHeight": 0.858
+          }
+        }
+      }
+    },
+    {
+      "id": "DocumentTabView",
+      "name": "DocumentTabView",
+      "category": "navigation",
+      "categoryTitle": "导航",
+      "origin": "custom",
+      "issueTypes": [
+        "启动前卡片"
+      ],
+      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
+      "status": "fixed",
+      "source": "preview:DocumentTabView",
+      "languages": {
+        "zh": {
+          "source": "preview:DocumentTabView",
+          "width": 1000,
+          "height": 554,
+          "bytes": 40953,
+          "sha256": "efe72783bf2ef0bdb62bb137b6b8d70f8f51f60ec4d7b32a6323f9539f7e3a13",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0367,
+            "bboxWidth": 0.756,
+            "bboxHeight": 0.857
+          }
+        },
+        "en": {
+          "source": "preview:DocumentTabView",
+          "width": 1000,
+          "height": 552,
+          "bytes": 39885,
+          "sha256": "e54ad8fb755ae83bec8b31aa917f7c4b1bb1f7c187de3358231641383fbb318c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0385,
+            "bboxWidth": 0.756,
+            "bboxHeight": 0.864
           }
         }
       }
@@ -12895,6 +13634,141 @@
       }
     },
     {
+      "id": "TaskCenter",
+      "name": "TaskCenter",
+      "category": "feedback",
+      "categoryTitle": "反馈与弹窗",
+      "origin": "custom",
+      "issueTypes": [
+        "启动前卡片"
+      ],
+      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
+      "status": "fixed",
+      "source": "preview:TaskCenter",
+      "languages": {
+        "zh": {
+          "source": "preview:TaskCenter",
+          "width": 1000,
+          "height": 597,
+          "bytes": 56789,
+          "sha256": "a4377905afb64cad1943fd4989534c8baedd19a8450cb253ec1a3a6d034edea3",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.109,
+            "bboxWidth": 0.756,
+            "bboxHeight": 0.862
+          }
+        },
+        "en": {
+          "source": "preview:TaskCenter",
+          "width": 1000,
+          "height": 595,
+          "bytes": 60993,
+          "sha256": "029572f8d0109266d5d485ad938fbd9a8fac6a4977794f270bda87d18b0c4127",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1267,
+            "bboxWidth": 0.756,
+            "bboxHeight": 0.868
+          }
+        }
+      }
+    },
+    {
+      "id": "LogConsole",
+      "name": "LogConsole",
+      "category": "feedback",
+      "categoryTitle": "反馈与弹窗",
+      "origin": "custom",
+      "issueTypes": [
+        "启动前卡片"
+      ],
+      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
+      "status": "fixed",
+      "source": "preview:LogConsole",
+      "languages": {
+        "zh": {
+          "source": "preview:LogConsole",
+          "width": 1000,
+          "height": 554,
+          "bytes": 60768,
+          "sha256": "8a5e41f3bca885768000500a40c1f759e55281bcdc1c66fbd70c043ef15ff359",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0758,
+            "bboxWidth": 0.776,
+            "bboxHeight": 0.849
+          }
+        },
+        "en": {
+          "source": "preview:LogConsole",
+          "width": 1000,
+          "height": 552,
+          "bytes": 63896,
+          "sha256": "1e789e02e2d6e0308e46a6fd8d0fe74fb2e3ba88571094746785ee6073128ccf",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0772,
+            "bboxWidth": 0.776,
+            "bboxHeight": 0.864
+          }
+        }
+      }
+    },
+    {
+      "id": "NotificationCenter",
+      "name": "NotificationCenter",
+      "category": "feedback",
+      "categoryTitle": "反馈与弹窗",
+      "origin": "custom",
+      "issueTypes": [
+        "启动前卡片"
+      ],
+      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
+      "status": "fixed",
+      "source": "preview:NotificationCenter",
+      "languages": {
+        "zh": {
+          "source": "preview:NotificationCenter",
+          "width": 1000,
+          "height": 619,
+          "bytes": 80266,
+          "sha256": "830c4dad3d4dce98ee01915f48f4aa9c80957bae10a499c3c14cbfce8227ecfb",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0733,
+            "bboxWidth": 0.696,
+            "bboxHeight": 0.867
+          }
+        },
+        "en": {
+          "source": "preview:NotificationCenter",
+          "width": 1000,
+          "height": 617,
+          "bytes": 85208,
+          "sha256": "fe8796a9defaee04be9155c97ffd18b725fb23c2b80b135f24232d15a561f1d3",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0834,
+            "bboxWidth": 0.696,
+            "bboxHeight": 0.874
+          }
+        }
+      }
+    },
+    {
       "id": "MessageBox",
       "name": "MessageBox",
       "category": "feedback",
@@ -15569,6 +16443,2280 @@
       }
     },
     {
+      "id": "EChartsWidget",
+      "name": "EChartsWidget",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "curated:echarts-chart",
+      "languages": {
+        "zh": {
+          "source": "curated:echarts-chart",
+          "width": 1200,
+          "height": 760,
+          "bytes": 46272,
+          "sha256": "d66be7b001673a964997d9983f091680be4dcdc918692deac66d0c0a7c29b5ab",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1626,
+            "bboxWidth": 0.9,
+            "bboxHeight": 0.852
+          }
+        },
+        "en": {
+          "source": "curated:echarts-chart",
+          "width": 1200,
+          "height": 760,
+          "bytes": 48063,
+          "sha256": "46dd9e7dc743975d7914121cf4cb9fa198565e9f8e1d61a661af8a10b9e00ac3",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.164,
+            "bboxWidth": 0.9,
+            "bboxHeight": 0.852
+          }
+        }
+      }
+    },
+    {
+      "id": "EChartsWidgetStrict",
+      "name": "EChartsWidgetStrict",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "curated:echarts-chart",
+      "languages": {
+        "zh": {
+          "source": "curated:echarts-chart",
+          "width": 1200,
+          "height": 760,
+          "bytes": 47260,
+          "sha256": "9c013b890ab4732326e01b4159163d7f3b677eeaca9bbba573f1dd0be228621c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1626,
+            "bboxWidth": 0.9,
+            "bboxHeight": 0.852
+          }
+        },
+        "en": {
+          "source": "curated:echarts-chart",
+          "width": 1200,
+          "height": 760,
+          "bytes": 48948,
+          "sha256": "48db2f68f79a99d9c7b509bd0dee59a6342cb55d93bc906f2009c687da312e7c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.164,
+            "bboxWidth": 0.9,
+            "bboxHeight": 0.852
+          }
+        }
+      }
+    },
+    {
+      "id": "LineChart",
+      "name": "LineChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:LineChart",
+      "languages": {
+        "zh": {
+          "source": "preview:LineChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 41379,
+          "sha256": "ee110ae55b17ade88af2266f3a6692b211c2050e80ffbd0c485a23df5ae1272c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0427,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:LineChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 39606,
+          "sha256": "63985f6b27d5e79d9848f29868058c59d621fb354d3ed8a952a58fe00ca09ce3",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0378,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "AreaChart",
+      "name": "AreaChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:AreaChart",
+      "languages": {
+        "zh": {
+          "source": "preview:AreaChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 37466,
+          "sha256": "4026949dcdaf45f55dcd0653cfc9d46d410934c03c386ca1c9849aa33dcf30aa",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2686,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:AreaChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 36932,
+          "sha256": "c6d71605f1c4b3af7535d402321debaebda29d7d3464d7444403b79c5fcb6895",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2709,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "BarChart",
+      "name": "BarChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:BarChart",
+      "languages": {
+        "zh": {
+          "source": "preview:BarChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 31593,
+          "sha256": "b1bf16d744d0196f3d14bda487bc2470e13d0b471f2584af2d227952eb3fa11c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1823,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:BarChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 33467,
+          "sha256": "76a39ae6bbd18a0b5e6114aca2ef3074ca82b2bc363300226ce409ab6400f9ef",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1849,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "PieChart",
+      "name": "PieChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:PieChart",
+      "languages": {
+        "zh": {
+          "source": "preview:PieChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 42640,
+          "sha256": "4082c72b313ad944d84a7221f205235fa9502d4a64d48b7a7058418259312dd2",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0792,
+            "bboxWidth": 0.576,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:PieChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 40240,
+          "sha256": "6cdf728155a93ff224dcda10d45fcbe80ff7b5f91f7a6a6de8568b472587f25d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0789,
+            "bboxWidth": 0.568,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "DonutChart",
+      "name": "DonutChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:DonutChart",
+      "languages": {
+        "zh": {
+          "source": "preview:DonutChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 48475,
+          "sha256": "d16a897795128b869d70e82516a40a0e65decb49b2f851afcc97927219fa1d45",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1053,
+            "bboxWidth": 0.668,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:DonutChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 45591,
+          "sha256": "608624a9f7f5f247ca4f2f2a201526f8ca34efbaaf96f535af36d98fbf130e48",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1055,
+            "bboxWidth": 0.68,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "ScatterChart",
+      "name": "ScatterChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:ScatterChart",
+      "languages": {
+        "zh": {
+          "source": "preview:ScatterChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 35935,
+          "sha256": "d802b0e23504334003458d38cac2d5f62775acee7ed007689ff2d84c76f35797",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.037,
+            "bboxWidth": 0.84,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:ScatterChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 36060,
+          "sha256": "71d3a16310e2ac6a8c2f8da1dc19d037838fd598553e8c8d2a806e3429fb384c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0315,
+            "bboxWidth": 0.84,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "RadarChart",
+      "name": "RadarChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:RadarChart",
+      "languages": {
+        "zh": {
+          "source": "preview:RadarChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 70629,
+          "sha256": "cad6da4a5e45cc1f99f1053d56a84a62a22816d3e74c3cda15e0d1734f72cb7e",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0489,
+            "bboxWidth": 0.624,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:RadarChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 71409,
+          "sha256": "61df3790aadc301f41158b44e6228ac5599f409a3065861693fc326f125e68cc",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0506,
+            "bboxWidth": 0.66,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "GaugeChart",
+      "name": "GaugeChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:GaugeChart",
+      "languages": {
+        "zh": {
+          "source": "preview:GaugeChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 50772,
+          "sha256": "3e06393cf321372a4aa0f1bdce832cf45131880120a34879ce3ecec43b86de23",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0443,
+            "bboxWidth": 0.608,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:GaugeChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 49084,
+          "sha256": "f3211dd2c1c9f812ebcd21b5d30dc747daec8bda3275372e553a83754967b895",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.044,
+            "bboxWidth": 0.608,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "CandlestickChart",
+      "name": "CandlestickChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:CandlestickChart",
+      "languages": {
+        "zh": {
+          "source": "preview:CandlestickChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 46697,
+          "sha256": "fcd045d05670f84cba3a2605a76fd797d3ee03042caa02ebd031ce26a7e4bc4f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.095,
+            "bboxWidth": 0.852,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:CandlestickChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 46848,
+          "sha256": "c5a39b20fc7d445c1a1dcc20a9b0a40498c488394bed349f9bce95de893fe86f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.097,
+            "bboxWidth": 0.852,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "TreemapChart",
+      "name": "TreemapChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:TreemapChart",
+      "languages": {
+        "zh": {
+          "source": "preview:TreemapChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 34383,
+          "sha256": "7ed9257c26d1c6f279c074ec430da8feafd34fa8da20ec3e9151f235d5b9c163",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.443,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:TreemapChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 35299,
+          "sha256": "62772c14d72ffd101604f98af8bca19d9e236a5e806fa6d867f0876c30e5badf",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.4467,
+            "bboxWidth": 0.836,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "MapChart",
+      "name": "MapChart",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:MapChart",
+      "languages": {
+        "zh": {
+          "source": "preview:MapChart",
+          "width": 1000,
+          "height": 614,
+          "bytes": 30800,
+          "sha256": "54a70d8287ef086aeab51dc89b865eb14284bc7983ec528257bb05d569752a07",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1595,
+            "bboxWidth": 0.62,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:MapChart",
+          "width": 1000,
+          "height": 612,
+          "bytes": 32568,
+          "sha256": "694ccc71651b5b0fea66144bbcee78346a777363b4be407d498229ce317f3115",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1635,
+            "bboxWidth": 0.62,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "Chart3D",
+      "name": "Chart3D",
+      "category": "charts",
+      "categoryTitle": "图表",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:Chart3D",
+      "languages": {
+        "zh": {
+          "source": "preview:Chart3D",
+          "width": 1000,
+          "height": 614,
+          "bytes": 37903,
+          "sha256": "69696c7ccf5489efb122cde9ce865b46f1d14954a8e80019a22393c258689646",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1496,
+            "bboxWidth": 0.892,
+            "bboxHeight": 0.873
+          }
+        },
+        "en": {
+          "source": "preview:Chart3D",
+          "width": 1000,
+          "height": 612,
+          "bytes": 36472,
+          "sha256": "4b450da995ded5a4dfb2572a8adc17929c97d2e56af069e43ef6f02a3d253bf5",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.144,
+            "bboxWidth": 0.904,
+            "bboxHeight": 0.88
+          }
+        }
+      }
+    },
+    {
+      "id": "VispyWidget2D",
+      "name": "VispyWidget2D",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:vispy-2d-3d-drawing/vispy-widget-2d",
+      "languages": {
+        "zh": {
+          "source": "curated:vispy-2d-3d-drawing/vispy-widget-2d",
+          "width": 1000,
+          "height": 732,
+          "bytes": 16350,
+          "sha256": "dee9347be045c66c1c66ec4eed328aac95415e26fe46118070e3f0789135d62c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0114,
+            "bboxWidth": 0.944,
+            "bboxHeight": 0.779
+          }
+        },
+        "en": {
+          "source": "curated:vispy-2d-3d-drawing/vispy-widget-2d",
+          "width": 1000,
+          "height": 731,
+          "bytes": 24905,
+          "sha256": "0f77b1aa09a0717696037e40efe87f198493d7073abacd154bb5c86ab78f7b46",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0113,
+            "bboxWidth": 0.944,
+            "bboxHeight": 0.773
+          }
+        }
+      }
+    },
+    {
+      "id": "VispyWidget3D",
+      "name": "VispyWidget3D",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:vispy-2d-3d-drawing/vispy-widget-3d",
+      "languages": {
+        "zh": {
+          "source": "curated:vispy-2d-3d-drawing/vispy-widget-3d",
+          "width": 1000,
+          "height": 732,
+          "bytes": 35503,
+          "sha256": "cac6cb0b2197e9b9815f2e85fdbcc5938f349377addaffb4dd68080f4fee9764",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.027,
+            "bboxWidth": 0.356,
+            "bboxHeight": 0.442
+          }
+        },
+        "en": {
+          "source": "curated:vispy-2d-3d-drawing/vispy-widget-3d",
+          "width": 1000,
+          "height": 731,
+          "bytes": 45277,
+          "sha256": "a2c56c1475f7066acd60f80a6a3114a2401b1105483e3fff5745daae0548f3f1",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0269,
+            "bboxWidth": 0.352,
+            "bboxHeight": 0.442
+          }
+        }
+      }
+    },
+    {
+      "id": "DrawingView",
+      "name": "DrawingView",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:vispy-2d-3d-drawing/drawing-view",
+      "languages": {
+        "zh": {
+          "source": "curated:vispy-2d-3d-drawing/drawing-view",
+          "width": 1000,
+          "height": 782,
+          "bytes": 16966,
+          "sha256": "33f39dc1a15745fe81205e8dd3b7f8f4c184ac67926783e8348ad9c75712f4b9",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0393,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.881
+          }
+        },
+        "en": {
+          "source": "curated:vispy-2d-3d-drawing/drawing-view",
+          "width": 1000,
+          "height": 781,
+          "bytes": 19686,
+          "sha256": "b98a1e5eac5049d9be93cebe6ced85b094563cc1ab74836f7e3e3a51dbca5d8c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0381,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.881
+          }
+        }
+      }
+    },
+    {
+      "id": "InteractiveDrawingWidget",
+      "name": "InteractiveDrawingWidget",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "修复绘图画布初始视图矩形与示例图元，使网格与矩形/圆/折线/多边形清晰可见。",
+      "status": "fixed",
+      "source": "preview:InteractiveDrawingWidget",
+      "languages": {
+        "zh": {
+          "source": "preview:InteractiveDrawingWidget",
+          "width": 1000,
+          "height": 805,
+          "bytes": 37044,
+          "sha256": "52919e77dd3de6ae43be6cebbe089386f9c0ecbbc8b3d663d0c46193f3dfc605",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0793,
+            "bboxWidth": 0.904,
+            "bboxHeight": 0.868
+          }
+        },
+        "en": {
+          "source": "preview:InteractiveDrawingWidget",
+          "width": 1000,
+          "height": 804,
+          "bytes": 32257,
+          "sha256": "96689f2a10d77d61c81e0f92b91766e6fc1cb19607b9d876fc102e1077694a93",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0776,
+            "bboxWidth": 0.904,
+            "bboxHeight": 0.873
+          }
+        }
+      }
+    },
+    {
+      "id": "VispySceneView",
+      "name": "VispySceneView",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:VispySceneView",
+      "languages": {
+        "zh": {
+          "source": "preview:VispySceneView",
+          "width": 1000,
+          "height": 843,
+          "bytes": 81373,
+          "sha256": "3a2b4f62c19e93f2c48bfa8b46325eec8de9f46ce6f0b98359f206b7a5eeb50c",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0558,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.901
+          }
+        },
+        "en": {
+          "source": "preview:VispySceneView",
+          "width": 1000,
+          "height": 842,
+          "bytes": 64482,
+          "sha256": "e8cd488c69e75bbe2427eb41bd4bb601618b656358f517a53ba999f93dbe8f15",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0527,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.901
+          }
+        }
+      }
+    },
+    {
+      "id": "ImageAsset",
+      "name": "ImageAsset",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:ImageAsset",
+      "languages": {
+        "zh": {
+          "source": "preview:ImageAsset",
+          "width": 1000,
+          "height": 843,
+          "bytes": 49333,
+          "sha256": "2003851305de863054b0664ca527c3e7077eb81e7112a515c372c00b9ccde509",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0636,
+            "bboxWidth": 0.856,
+            "bboxHeight": 0.911
+          }
+        },
+        "en": {
+          "source": "preview:ImageAsset",
+          "width": 1000,
+          "height": 842,
+          "bytes": 39571,
+          "sha256": "0cf49836c75f1c2e1a3691ca7d77f7901170b0a6ab90811856a9b2722de239b6",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0622,
+            "bboxWidth": 0.856,
+            "bboxHeight": 0.911
+          }
+        }
+      }
+    },
+    {
+      "id": "PcdAsset",
+      "name": "PcdAsset",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:PcdAsset",
+      "languages": {
+        "zh": {
+          "source": "preview:PcdAsset",
+          "width": 1000,
+          "height": 843,
+          "bytes": 54968,
+          "sha256": "80cfbc423f41b18b01e93520c2a79fa8ff6e05624786354417046fdccca39c85",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0177,
+            "bboxWidth": 0.84,
+            "bboxHeight": 0.911
+          }
+        },
+        "en": {
+          "source": "preview:PcdAsset",
+          "width": 1000,
+          "height": 842,
+          "bytes": 45441,
+          "sha256": "0500e7386f593e41b7edf8db0fa66976bfd53bd7ce6dccc7327c48d2fdb7c8b4",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0173,
+            "bboxWidth": 0.84,
+            "bboxHeight": 0.911
+          }
+        }
+      }
+    },
+    {
+      "id": "PlyAsset",
+      "name": "PlyAsset",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:PlyAsset",
+      "languages": {
+        "zh": {
+          "source": "preview:PlyAsset",
+          "width": 1000,
+          "height": 843,
+          "bytes": 72467,
+          "sha256": "d870b8e500cf13a13a11047d7d51d2a39e54a75c8248159bf64ea2fd0a789e30",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0786,
+            "bboxWidth": 0.828,
+            "bboxHeight": 0.911
+          }
+        },
+        "en": {
+          "source": "preview:PlyAsset",
+          "width": 1000,
+          "height": 842,
+          "bytes": 62171,
+          "sha256": "56a8cf3e5b47e114547c589b9544fd3447e1705eb421af4aad87e45e2e5a8a09",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0778,
+            "bboxWidth": 0.824,
+            "bboxHeight": 0.911
+          }
+        }
+      }
+    },
+    {
+      "id": "StlAsset",
+      "name": "StlAsset",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:StlAsset",
+      "languages": {
+        "zh": {
+          "source": "preview:StlAsset",
+          "width": 1000,
+          "height": 843,
+          "bytes": 46433,
+          "sha256": "e8dba8ea39b18fae01a163d28c6c7e0e56ee3f53a066714471018d4fb251eb84",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.191,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.911
+          }
+        },
+        "en": {
+          "source": "preview:StlAsset",
+          "width": 1000,
+          "height": 842,
+          "bytes": 36747,
+          "sha256": "50988eec8bc726187817e6bd7c9174de1d70fd5a339c5043b92ab4f77f7451cc",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1902,
+            "bboxWidth": 0.68,
+            "bboxHeight": 0.911
+          }
+        }
+      }
+    },
+    {
+      "id": "GlbAsset",
+      "name": "GlbAsset",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:GlbAsset",
+      "languages": {
+        "zh": {
+          "source": "preview:GlbAsset",
+          "width": 1000,
+          "height": 843,
+          "bytes": 62610,
+          "sha256": "8f4b735ceafdda4e633a932058cd7be89d80c9b021661b1b752b29e8822d32bf",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0861,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.911
+          }
+        },
+        "en": {
+          "source": "preview:GlbAsset",
+          "width": 1000,
+          "height": 842,
+          "bytes": 49598,
+          "sha256": "73d24d9ab9b71812fc75c6f5828fddd4ce95ab568485f6bac0d412f93898006e",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0855,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.911
+          }
+        }
+      }
+    },
+    {
+      "id": "ScenePropertyPanel",
+      "name": "ScenePropertyPanel",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "curated:scene-property-panel",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-property-panel",
+          "width": 1000,
+          "height": 736,
+          "bytes": 59524,
+          "sha256": "9d5c1b60ee9e1b640e31e7d6df804342f684cc9cf781b84bafea3c6c2b94f4da",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0349,
+            "bboxWidth": 0.76,
+            "bboxHeight": 0.86
+          }
+        },
+        "en": {
+          "source": "curated:scene-property-panel",
+          "width": 1000,
+          "height": 735,
+          "bytes": 68398,
+          "sha256": "e8a2af5f8a347e6265d8f2938e25f70877eab99770de04283c91c8d03fc0511e",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0376,
+            "bboxWidth": 0.76,
+            "bboxHeight": 0.854
+          }
+        }
+      }
+    },
+    {
+      "id": "ScenePropertyBinder",
+      "name": "ScenePropertyBinder",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "curated:scene-property-panel",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-property-panel",
+          "width": 1000,
+          "height": 736,
+          "bytes": 59956,
+          "sha256": "87099757b50de508b76dc8e0bbc33fa0b38943190677166931edbfe7a981134d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0349,
+            "bboxWidth": 0.76,
+            "bboxHeight": 0.86
+          }
+        },
+        "en": {
+          "source": "curated:scene-property-panel",
+          "width": 1000,
+          "height": 735,
+          "bytes": 69107,
+          "sha256": "a41de7b5721ad3a757a9a0758c347668503ed4b324b93351b03dcca7573d5380",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0376,
+            "bboxWidth": 0.76,
+            "bboxHeight": 0.854
+          }
+        }
+      }
+    },
+    {
+      "id": "LayerPanel",
+      "name": "LayerPanel",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:scene-overlays-measure/layer-panel",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-overlays-measure/layer-panel",
+          "width": 1000,
+          "height": 736,
+          "bytes": 47066,
+          "sha256": "402da36cc68e3777b62a177f3e3717095fb8e70aa5a573dacc80849c99fb3cef",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0508,
+            "bboxWidth": 0.856,
+            "bboxHeight": 0.665
+          }
+        },
+        "en": {
+          "source": "curated:scene-overlays-measure/layer-panel",
+          "width": 1000,
+          "height": 735,
+          "bytes": 52528,
+          "sha256": "b209df6db4097a165724b4ee66fab65556a1b73346c8ee1a238456ea0124417e",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0489,
+            "bboxWidth": 0.816,
+            "bboxHeight": 0.665
+          }
+        }
+      }
+    },
+    {
+      "id": "AxisIndicator",
+      "name": "AxisIndicator",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:scene-overlays-measure/axis-indicator",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-overlays-measure/axis-indicator",
+          "width": 1000,
+          "height": 820,
+          "bytes": 64122,
+          "sha256": "c50ca06cd1e7e6095628975cc0793811e38a5ee59e70c85495d29233a1163333",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0143,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.795
+          }
+        },
+        "en": {
+          "source": "curated:scene-overlays-measure/axis-indicator",
+          "width": 1000,
+          "height": 819,
+          "bytes": 78269,
+          "sha256": "ae33e1375e7282e0e2c2cff90620d3a9414b15664004a10fd56f52d1b08ba536",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0137,
+            "bboxWidth": 0.888,
+            "bboxHeight": 0.789
+          }
+        }
+      }
+    },
+    {
+      "id": "ViewCube",
+      "name": "ViewCube",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:scene-overlays-measure/view-cube",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-overlays-measure/view-cube",
+          "width": 1000,
+          "height": 834,
+          "bytes": 63176,
+          "sha256": "af78adfadd17d8ac6f6b784cfc300593dd973712b2866c464cf05eecefe571dd",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0139,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.815
+          }
+        },
+        "en": {
+          "source": "curated:scene-overlays-measure/view-cube",
+          "width": 1000,
+          "height": 833,
+          "bytes": 77665,
+          "sha256": "8bd20214b51b72d0203537ece2add71bb8b0b1c6b83e0349b0a0f7a459d424b2",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0139,
+            "bboxWidth": 0.904,
+            "bboxHeight": 0.815
+          }
+        }
+      }
+    },
+    {
+      "id": "ScaleBar",
+      "name": "ScaleBar",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:scene-overlays-measure/scale-bar",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-overlays-measure/scale-bar",
+          "width": 1000,
+          "height": 774,
+          "bytes": 59552,
+          "sha256": "ada949ae241854ae6dd0a23f8bede0ae2775e05a1e8907db567b669d41b7582d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0142,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.805
+          }
+        },
+        "en": {
+          "source": "curated:scene-overlays-measure/scale-bar",
+          "width": 1000,
+          "height": 773,
+          "bytes": 72609,
+          "sha256": "bff2e8fd80b0bf9fa0b24b7cd549f869233e63f6203e8019e14f969b7c8ee5ac",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0135,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.805
+          }
+        }
+      }
+    },
+    {
+      "id": "MeasureTool",
+      "name": "MeasureTool",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:scene-overlays-measure/measure-tool",
+      "languages": {
+        "zh": {
+          "source": "curated:scene-overlays-measure/measure-tool",
+          "width": 1000,
+          "height": 776,
+          "bytes": 72574,
+          "sha256": "cd35ba9039409450f62cafd7fe37206033aef647e19afdb093c409758f6fdbc7",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0214,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.805
+          }
+        },
+        "en": {
+          "source": "curated:scene-overlays-measure/measure-tool",
+          "width": 1000,
+          "height": 775,
+          "bytes": 88591,
+          "sha256": "99fa0d2194eb27b55e3fbce3694cb20714dd7153577221cdb793f6c654294d42",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0225,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.793
+          }
+        }
+      }
+    },
+    {
+      "id": "ColorBar",
+      "name": "ColorBar",
+      "category": "drawing",
+      "categoryTitle": "绘图与三维",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:ColorBar",
+      "languages": {
+        "zh": {
+          "source": "preview:ColorBar",
+          "width": 1000,
+          "height": 843,
+          "bytes": 57478,
+          "sha256": "b20dc9a7391dcbf47a637218dd2bb417d518d99a1c8de8f2ce001af64e3a81f7",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0284,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.911
+          }
+        },
+        "en": {
+          "source": "preview:ColorBar",
+          "width": 1000,
+          "height": 842,
+          "bytes": 46800,
+          "sha256": "4431f362d60c248273ce6e15c87210befc6cd8d75bab979d2408ca9041129351",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0285,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.911
+          }
+        }
+      }
+    },
+    {
+      "id": "ChatConversationView",
+      "name": "ChatConversationView",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:chat-native/chat-conversation-view",
+      "languages": {
+        "zh": {
+          "source": "curated:chat-native/chat-conversation-view",
+          "width": 1000,
+          "height": 491,
+          "bytes": 38692,
+          "sha256": "2bbf3006d5cf0c5fb34b8e3d7a312503e25fe35c62681c31e320bd2729d77d52",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.052,
+            "bboxWidth": 0.888,
+            "bboxHeight": 0.709
+          }
+        },
+        "en": {
+          "source": "curated:chat-native/chat-conversation-view",
+          "width": 1000,
+          "height": 490,
+          "bytes": 36476,
+          "sha256": "c1c3a28e67230b140fa1a6173bfa82d227375a4602e8c00c28587dba2b0483cf",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0553,
+            "bboxWidth": 0.908,
+            "bboxHeight": 0.777
+          }
+        }
+      }
+    },
+    {
+      "id": "ChatMessageWidget",
+      "name": "ChatMessageWidget",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:chat-native/chat-message-widget",
+      "languages": {
+        "zh": {
+          "source": "curated:chat-native/chat-message-widget",
+          "width": 1000,
+          "height": 447,
+          "bytes": 43334,
+          "sha256": "4d71cbbc330664a80537f79539bf6737beb44d3d5ffb6b7a6915e782b0987c0f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0651,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.793
+          }
+        },
+        "en": {
+          "source": "curated:chat-native/chat-message-widget",
+          "width": 1000,
+          "height": 370,
+          "bytes": 25200,
+          "sha256": "3114d431cecbba281870643a2031a4de86e1eaf57a669f0f187f572d41730645",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0311,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.74
+          }
+        }
+      }
+    },
+    {
+      "id": "CodeBlockWidget",
+      "name": "CodeBlockWidget",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:chat-native/code-block-widget",
+      "languages": {
+        "zh": {
+          "source": "curated:chat-native/code-block-widget",
+          "width": 1000,
+          "height": 349,
+          "bytes": 35547,
+          "sha256": "f49d9e50750c34ca037fcb9a5e30c05e94190b1179b094c9c5af922decf4c2ac",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2327,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.647
+          }
+        },
+        "en": {
+          "source": "curated:chat-native/code-block-widget",
+          "width": 1000,
+          "height": 330,
+          "bytes": 27892,
+          "sha256": "74b4a2d36c7615b4910b0399394044fc8050c4517c7338f9bd5ce336ad8d26cb",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1819,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.619
+          }
+        }
+      }
+    },
+    {
+      "id": "ChatBubble",
+      "name": "ChatBubble",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:chat-native/chat-bubble",
+      "languages": {
+        "zh": {
+          "source": "curated:chat-native/chat-bubble",
+          "width": 1000,
+          "height": 260,
+          "bytes": 21813,
+          "sha256": "d758e32b26414f90fcc5717765fbdcc90a8e1e0c55878dac5cdc745b331eeda0",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0839,
+            "bboxWidth": 0.34,
+            "bboxHeight": 0.622
+          }
+        },
+        "en": {
+          "source": "curated:chat-native/chat-bubble",
+          "width": 1000,
+          "height": 260,
+          "bytes": 16916,
+          "sha256": "123af311b58ae386cf0e012c09dab4f367a15c48038715b988600f2cda479616",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0621,
+            "bboxWidth": 0.3,
+            "bboxHeight": 0.622
+          }
+        }
+      }
+    },
+    {
+      "id": "StreamingChatView",
+      "name": "StreamingChatView",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "curated:chat-streaming-web",
+      "languages": {
+        "zh": {
+          "source": "curated:chat-streaming-web",
+          "width": 1200,
+          "height": 760,
+          "bytes": 35214,
+          "sha256": "0f037cc2566a08d7cc5c41b8f8006850ede9b1584e51ab59f768553335c33894",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0286,
+            "bboxWidth": 0.856,
+            "bboxHeight": 0.901
+          }
+        },
+        "en": {
+          "source": "curated:chat-streaming-web",
+          "width": 1200,
+          "height": 760,
+          "bytes": 65436,
+          "sha256": "e1df537a272ac49723abaddc358c60475ec1423d33cfaad69824ad423ac74534",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0564,
+            "bboxWidth": 0.856,
+            "bboxHeight": 0.901
+          }
+        }
+      }
+    },
+    {
+      "id": "assistant-panel",
+      "name": "AssistantPanel（模拟流式）",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "curated:assistant-panel",
+      "languages": {
+        "zh": {
+          "source": "curated:assistant-panel",
+          "width": 1200,
+          "height": 760,
+          "bytes": 48519,
+          "sha256": "40a23b3126177ce91d116752f0b96c3a90286be0c5f26b25a54ff06b11849e39",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0218,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.887
+          }
+        },
+        "en": {
+          "source": "curated:assistant-panel",
+          "width": 1200,
+          "height": 760,
+          "bytes": 55021,
+          "sha256": "8caa8b6056d08116cf2f54d7e024053040cf02b1d08b557a6b553265271f584d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0281,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.887
+          }
+        }
+      }
+    },
+    {
+      "id": "ExtendedToolCallCard",
+      "name": "ExtendedToolCallCard",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:ExtendedToolCallCard",
+      "languages": {
+        "zh": {
+          "source": "preview:ExtendedToolCallCard",
+          "width": 1000,
+          "height": 280,
+          "bytes": 25681,
+          "sha256": "28a53d71685f175fe8eb9648f24e508dc3eb331e3512337910527e45e12c6d68",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1409,
+            "bboxWidth": 0.432,
+            "bboxHeight": 0.66
+          }
+        },
+        "en": {
+          "source": "preview:ExtendedToolCallCard",
+          "width": 1000,
+          "height": 278,
+          "bytes": 23953,
+          "sha256": "c23d165d4513538faedb20d30392edebd1a8e430d4d18c2a833a38ead2cd9861",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1309,
+            "bboxWidth": 0.432,
+            "bboxHeight": 0.64
+          }
+        }
+      }
+    },
+    {
+      "id": "EditableApprovalCard",
+      "name": "EditableApprovalCard",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:EditableApprovalCard",
+      "languages": {
+        "zh": {
+          "source": "preview:EditableApprovalCard",
+          "width": 1000,
+          "height": 575,
+          "bytes": 70488,
+          "sha256": "e69abd1955a11c54125709fe8a183ad5ab920adec25c0092f6ebcd8e8394e37a",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2057,
+            "bboxWidth": 0.452,
+            "bboxHeight": 0.839
+          }
+        },
+        "en": {
+          "source": "preview:EditableApprovalCard",
+          "width": 1000,
+          "height": 574,
+          "bytes": 61969,
+          "sha256": "a5fd036191a6680476ec14393a4f1a4a35d5f187be3fa954a7b68d121b301dfa",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2065,
+            "bboxWidth": 0.452,
+            "bboxHeight": 0.839
+          }
+        }
+      }
+    },
+    {
+      "id": "SuggestionCardGroup",
+      "name": "SuggestionCardGroup",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:SuggestionCardGroup",
+      "languages": {
+        "zh": {
+          "source": "preview:SuggestionCardGroup",
+          "width": 1000,
+          "height": 335,
+          "bytes": 42578,
+          "sha256": "f1c25340bbd1d822b307c4769a042e842cc828cbdd7a6fe6f4d3c5be41d87af1",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0651,
+            "bboxWidth": 0.28,
+            "bboxHeight": 0.672
+          }
+        },
+        "en": {
+          "source": "preview:SuggestionCardGroup",
+          "width": 1000,
+          "height": 352,
+          "bytes": 36435,
+          "sha256": "9b4e538317a9d498640c50e2991a719394671ae9f99001c38f23b1b51f42b155",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0622,
+            "bboxWidth": 0.32,
+            "bboxHeight": 0.706
+          }
+        }
+      }
+    },
+    {
+      "id": "SuggestionCard",
+      "name": "SuggestionCard",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:SuggestionCard",
+      "languages": {
+        "zh": {
+          "source": "preview:SuggestionCard",
+          "width": 1000,
+          "height": 260,
+          "bytes": 22557,
+          "sha256": "018c88c752da4225e0d880dbc9281093fe6b6d9e1a17f8bea7d230e2d4a2f6e4",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0802,
+            "bboxWidth": 0.384,
+            "bboxHeight": 0.644
+          }
+        },
+        "en": {
+          "source": "preview:SuggestionCard",
+          "width": 1000,
+          "height": 260,
+          "bytes": 22925,
+          "sha256": "dbc17f0fcb9e510aa4ec82d3be89d434eeeb12ddd47519608b787dbc3debb3f7",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0803,
+            "bboxWidth": 0.384,
+            "bboxHeight": 0.644
+          }
+        }
+      }
+    },
+    {
+      "id": "ToolCallCard",
+      "name": "ToolCallCard",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:ai-cards-diff/tool-call-card",
+      "languages": {
+        "zh": {
+          "source": "curated:ai-cards-diff/tool-call-card",
+          "width": 1000,
+          "height": 425,
+          "bytes": 31015,
+          "sha256": "8bb884f15587c1ca381a5acbe0f1a342c9539cb8f8aabc2a096b272ea6e67d0e",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.3517,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.759
+          }
+        },
+        "en": {
+          "source": "curated:ai-cards-diff/tool-call-card",
+          "width": 1000,
+          "height": 422,
+          "bytes": 24977,
+          "sha256": "bb386aece744e6af06f438d7502d9c49aa99c20098b0ae419940a348dd90be24",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.3743,
+            "bboxWidth": 0.924,
+            "bboxHeight": 0.767
+          }
+        }
+      }
+    },
+    {
+      "id": "DiffView",
+      "name": "DiffView",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:ai-cards-diff/diff-view",
+      "languages": {
+        "zh": {
+          "source": "curated:ai-cards-diff/diff-view",
+          "width": 1000,
+          "height": 354,
+          "bytes": 30281,
+          "sha256": "b966c42a063c4d8804f3abe5710a3f760788e4699eb83c6fc4626a9e4976304d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.385,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.739
+          }
+        },
+        "en": {
+          "source": "curated:ai-cards-diff/diff-view",
+          "width": 1000,
+          "height": 353,
+          "bytes": 35945,
+          "sha256": "128b23690c7baa3eca1436d570b9d53652973a9d4804f93830628b6e30fd5cc9",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2203,
+            "bboxWidth": 0.928,
+            "bboxHeight": 0.739
+          }
+        }
+      }
+    },
+    {
+      "id": "ApprovalCard",
+      "name": "ApprovalCard",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:ai-cards-diff/approval-card",
+      "languages": {
+        "zh": {
+          "source": "curated:ai-cards-diff/approval-card",
+          "width": 1000,
+          "height": 362,
+          "bytes": 30971,
+          "sha256": "17d64a676689ecce26f379c71255e273579e3c2b288ee09b2da107889bf173bd",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0552,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.732
+          }
+        },
+        "en": {
+          "source": "curated:ai-cards-diff/approval-card",
+          "width": 1000,
+          "height": 354,
+          "bytes": 26444,
+          "sha256": "6d205fda1a2f58c90c7b7ce11b36f3bf675adc6f4c80a946bfe015aabcdf0307",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0449,
+            "bboxWidth": 0.916,
+            "bboxHeight": 0.739
+          }
+        }
+      }
+    },
+    {
+      "id": "CitationView",
+      "name": "CitationView",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "过空/过小/其他"
+      ],
+      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
+      "status": "fixed",
+      "source": "curated:ai-cards-diff/citation-view",
+      "languages": {
+        "zh": {
+          "source": "curated:ai-cards-diff/citation-view",
+          "width": 1000,
+          "height": 401,
+          "bytes": 43363,
+          "sha256": "09b726f82fe47468bd1fb47e87457c6ecd407c693fbe61a3708c0079b146c77f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.3651,
+            "bboxWidth": 0.92,
+            "bboxHeight": 0.778
+          }
+        },
+        "en": {
+          "source": "curated:ai-cards-diff/citation-view",
+          "width": 1000,
+          "height": 412,
+          "bytes": 36081,
+          "sha256": "dcf55e9fe90dd521ce51d8e6a59487c1c9d835feafe7dc3872a006c21284bdfd",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.3598,
+            "bboxWidth": 0.92,
+            "bboxHeight": 0.783
+          }
+        }
+      }
+    },
+    {
+      "id": "AttachmentChip",
+      "name": "AttachmentChip",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:AttachmentChip",
+      "languages": {
+        "zh": {
+          "source": "preview:AttachmentChip",
+          "width": 1000,
+          "height": 261,
+          "bytes": 31247,
+          "sha256": "e1894a683c20b83de365f3f5251788c78f60634d23c1a27d594169068b5c332d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0791,
+            "bboxWidth": 0.32,
+            "bboxHeight": 0.609
+          }
+        },
+        "en": {
+          "source": "preview:AttachmentChip",
+          "width": 1000,
+          "height": 276,
+          "bytes": 26129,
+          "sha256": "2ed25afd464378d9625acda745298d3811db249c99f7c215298916381a62af01",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0766,
+            "bboxWidth": 0.4,
+            "bboxHeight": 0.633
+          }
+        }
+      }
+    },
+    {
+      "id": "AttachmentStrip",
+      "name": "AttachmentStrip",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:AttachmentStrip",
+      "languages": {
+        "zh": {
+          "source": "preview:AttachmentStrip",
+          "width": 1000,
+          "height": 260,
+          "bytes": 27292,
+          "sha256": "12f8ed0e2652527a0552aa0913f0bc6a24790822f045fa3b510a4e3ac450851f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.11,
+            "bboxWidth": 0.512,
+            "bboxHeight": 0.6
+          }
+        },
+        "en": {
+          "source": "preview:AttachmentStrip",
+          "width": 1000,
+          "height": 260,
+          "bytes": 24925,
+          "sha256": "63fb335c28088af109c5c51e91ac50ad888bf427f4d446ced4e34072543d8e32",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0994,
+            "bboxWidth": 0.484,
+            "bboxHeight": 0.6
+          }
+        }
+      }
+    },
+    {
+      "id": "SceneCitationCard",
+      "name": "SceneCitationCard",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:SceneCitationCard",
+      "languages": {
+        "zh": {
+          "source": "preview:SceneCitationCard",
+          "width": 1000,
+          "height": 304,
+          "bytes": 30590,
+          "sha256": "9ec7c38871b1be5bceab8b687e2440737403bac522caa3b6bf37476db8eb6895",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0741,
+            "bboxWidth": 0.424,
+            "bboxHeight": 0.679
+          }
+        },
+        "en": {
+          "source": "preview:SceneCitationCard",
+          "width": 1000,
+          "height": 302,
+          "bytes": 30956,
+          "sha256": "6efc0527cd2395930bd7ab2949aa4b69f737db9dc90bbd5b3d7a40fe6f64041e",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0752,
+            "bboxWidth": 0.424,
+            "bboxHeight": 0.661
+          }
+        }
+      }
+    },
+    {
+      "id": "SceneCitationList",
+      "name": "SceneCitationList",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [],
+      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
+      "status": "passed",
+      "source": "preview:SceneCitationList",
+      "languages": {
+        "zh": {
+          "source": "preview:SceneCitationList",
+          "width": 1000,
+          "height": 548,
+          "bytes": 49616,
+          "sha256": "7ee04a982a754c65beef252cab596d7f364e3fd59a8ecd3dddc68d7fde8fe40d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.065,
+            "bboxWidth": 0.3,
+            "bboxHeight": 0.838
+          }
+        },
+        "en": {
+          "source": "preview:SceneCitationList",
+          "width": 1000,
+          "height": 510,
+          "bytes": 44942,
+          "sha256": "5b263a1c3eb118b931497d9754153120e0ad936c94623aab3c575c390c22333f",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.0702,
+            "bboxWidth": 0.34,
+            "bboxHeight": 0.824
+          }
+        }
+      }
+    },
+    {
+      "id": "diff-parsing-models",
+      "name": "Diff 解析模型",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:diff-parsing-models",
+      "languages": {
+        "zh": {
+          "source": "preview:diff-parsing-models",
+          "width": 1000,
+          "height": 572,
+          "bytes": 75735,
+          "sha256": "2f0758dfb00aafcad79ef21534cb43543e5b0e080fb43bfbb726dc96c802602d",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2703,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.846
+          }
+        },
+        "en": {
+          "source": "preview:diff-parsing-models",
+          "width": 1000,
+          "height": 588,
+          "bytes": 75466,
+          "sha256": "336c2595f941147116b5e5609c9639c304202dc5e16a78cf779183365489a261",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.2599,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.835
+          }
+        }
+      }
+    },
+    {
+      "id": "StreamingMarkdownParser",
+      "name": "StreamingMarkdownParser",
+      "category": "ai",
+      "categoryTitle": "对话与 AI",
+      "origin": "custom",
+      "issueTypes": [
+        "元数据面板"
+      ],
+      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
+      "status": "fixed",
+      "source": "preview:StreamingMarkdownParser",
+      "languages": {
+        "zh": {
+          "source": "preview:StreamingMarkdownParser",
+          "width": 1000,
+          "height": 648,
+          "bytes": 93051,
+          "sha256": "d19e0b8898f8802162b3f352946e7837cef68ad20d5a0860833b6a93463bca73",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1291,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.866
+          }
+        },
+        "en": {
+          "source": "preview:StreamingMarkdownParser",
+          "width": 1000,
+          "height": 664,
+          "bytes": 93930,
+          "sha256": "b6aa6c1b438bd71367ef60ee7859e7c1dd1b689b7a60af232a06e2dbde29bb93",
+          "cjkRemaining": [],
+          "triggerHits": [],
+          "errors": [],
+          "density": {
+            "contentRatio": 0.1275,
+            "bboxWidth": 0.912,
+            "bboxHeight": 0.87
+          }
+        }
+      }
+    },
+    {
       "id": "WindowMaterialAPIs",
       "name": "Fluent 窗口材质与表面解析 API",
       "category": "material",
@@ -16852,571 +20000,6 @@
       }
     },
     {
-      "id": "RemoteSearchSelector",
-      "name": "RemoteSearchSelector",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:RemoteSearchSelector",
-      "languages": {
-        "zh": {
-          "source": "preview:RemoteSearchSelector",
-          "width": 1000,
-          "height": 556,
-          "bytes": 63600,
-          "sha256": "a34c2e60819da690f07e9d0e8ff854218013a793e9aab84d4c4bb7fcd4965553",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1329,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.857
-          }
-        },
-        "en": {
-          "source": "preview:RemoteSearchSelector",
-          "width": 1000,
-          "height": 553,
-          "bytes": 65442,
-          "sha256": "b67ab686ccb1a08b22caed81d306a738271b8a13f947b5fcc1c7dff19fbde2c4",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1238,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.849
-          }
-        }
-      }
-    },
-    {
-      "id": "RemoteSingleSelector",
-      "name": "RemoteSingleSelector",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:RemoteSingleSelector",
-      "languages": {
-        "zh": {
-          "source": "preview:RemoteSingleSelector",
-          "width": 1000,
-          "height": 556,
-          "bytes": 62204,
-          "sha256": "33676926c86b76cd5e90a33d47a54cb31a87dc6ec9de660bde8a569457b77a18",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1308,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.866
-          }
-        },
-        "en": {
-          "source": "preview:RemoteSingleSelector",
-          "width": 1000,
-          "height": 553,
-          "bytes": 65339,
-          "sha256": "8f70ff16d2ca5c9aeff3ddea183de8d362ac153884bb71aee55037797950cac9",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1245,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.857
-          }
-        }
-      }
-    },
-    {
-      "id": "RemoteMultiSelector",
-      "name": "RemoteMultiSelector",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:RemoteMultiSelector",
-      "languages": {
-        "zh": {
-          "source": "preview:RemoteMultiSelector",
-          "width": 1000,
-          "height": 556,
-          "bytes": 62055,
-          "sha256": "32a30e63bc3e6c20ab0f32e86ec4ddff9606859e2c6ca270fc122bff494cff2a",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1327,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.857
-          }
-        },
-        "en": {
-          "source": "preview:RemoteMultiSelector",
-          "width": 1000,
-          "height": 553,
-          "bytes": 64140,
-          "sha256": "055422dbab405db3d7942ce52e4ba8fc1539982e7bcf1cc0c7ab7cffc996e4b2",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.126,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.849
-          }
-        }
-      }
-    },
-    {
-      "id": "AsyncFormWizard",
-      "name": "AsyncFormWizard",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:AsyncFormWizard",
-      "languages": {
-        "zh": {
-          "source": "preview:AsyncFormWizard",
-          "width": 1000,
-          "height": 561,
-          "bytes": 45693,
-          "sha256": "711b029db8d1bb70461ea0d218eb63b76a0863a6bf49dbd639eafd9954771721",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0489,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.86
-          }
-        },
-        "en": {
-          "source": "preview:AsyncFormWizard",
-          "width": 1000,
-          "height": 576,
-          "bytes": 39210,
-          "sha256": "422fd7f4f6b2a46bae3391d4ba19b36b519cb15ae129f9d14a0426126a91d02a",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0557,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.871
-          }
-        }
-      }
-    },
-    {
-      "id": "LazyTreeGridModel",
-      "name": "LazyTreeGridModel",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:LazyTreeGridModel",
-      "languages": {
-        "zh": {
-          "source": "preview:LazyTreeGridModel",
-          "width": 1000,
-          "height": 513,
-          "bytes": 34747,
-          "sha256": "ddbdc38773168967d4e5d66de41e735aa79918b47959eaa89dcf3f772db294b4",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0236,
-            "bboxWidth": 0.3,
-            "bboxHeight": 0.844
-          }
-        },
-        "en": {
-          "source": "preview:LazyTreeGridModel",
-          "width": 1000,
-          "height": 512,
-          "bytes": 30115,
-          "sha256": "2235a79cdcdffa8290c5055e0c898860864b9edf71aa9c1de9bf330bab2e4644",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0223,
-            "bboxWidth": 0.396,
-            "bboxHeight": 0.852
-          }
-        }
-      }
-    },
-    {
-      "id": "GroupedDataModel",
-      "name": "GroupedDataModel",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:GroupedDataModel",
-      "languages": {
-        "zh": {
-          "source": "preview:GroupedDataModel",
-          "width": 1000,
-          "height": 513,
-          "bytes": 45745,
-          "sha256": "74a6e1e2513488145a08ac5124131991de9f3b1b9b05c1d99660a72fafdf69a8",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0361,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.844
-          }
-        },
-        "en": {
-          "source": "preview:GroupedDataModel",
-          "width": 1000,
-          "height": 512,
-          "bytes": 38544,
-          "sha256": "55ae23f5713642b430eede0014137aae43cbfc6a9a2c6e15573b0d8a4b8823d4",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0342,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.852
-          }
-        }
-      }
-    },
-    {
-      "id": "VirtualListView",
-      "name": "VirtualListView",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "preview:VirtualListView",
-      "languages": {
-        "zh": {
-          "source": "preview:VirtualListView",
-          "width": 1000,
-          "height": 533,
-          "bytes": 41016,
-          "sha256": "a6d0fcaad8b400222b8d2c07c3aac923060019478f5de72f4461ebea7f030539",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0336,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.842
-          }
-        },
-        "en": {
-          "source": "preview:VirtualListView",
-          "width": 1000,
-          "height": 532,
-          "bytes": 33719,
-          "sha256": "ef675eb6eb7e00ac09c6d74772b19d4e67bb9b1c518827afdf34395dc65db590",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0287,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.85
-          }
-        }
-      }
-    },
-    {
-      "id": "PagedDataGridModel",
-      "name": "PagedDataGridModel",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:PagedDataGridModel",
-      "languages": {
-        "zh": {
-          "source": "preview:PagedDataGridModel",
-          "width": 1000,
-          "height": 513,
-          "bytes": 50454,
-          "sha256": "8f1dab24cf40f11445dc9426e0fcb5d542a66d008234d5f29b643047d772de0b",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0542,
-            "bboxWidth": 0.92,
-            "bboxHeight": 0.844
-          }
-        },
-        "en": {
-          "source": "preview:PagedDataGridModel",
-          "width": 1000,
-          "height": 512,
-          "bytes": 37856,
-          "sha256": "e95d2de4da60d8ede3668a67b47662022d87729d45d4d7455188b332b12b0c30",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0385,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.852
-          }
-        }
-      }
-    },
-    {
-      "id": "PagedDataSourceController",
-      "name": "PagedDataSourceController",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:PagedDataSourceController",
-      "languages": {
-        "zh": {
-          "source": "preview:PagedDataSourceController",
-          "width": 1000,
-          "height": 514,
-          "bytes": 59702,
-          "sha256": "81a85f1af3e7f03110699ed50803617b7a021c9b206dce810a965164b6bddc40",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1848,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.844
-          }
-        },
-        "en": {
-          "source": "preview:PagedDataSourceController",
-          "width": 1000,
-          "height": 512,
-          "bytes": 54069,
-          "sha256": "115ef90d5791214b5ff1bae5b290e3483a299e534008cafecf83c58f63062fe7",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1794,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.852
-          }
-        }
-      }
-    },
-    {
-      "id": "FilterBuilder",
-      "name": "FilterBuilder",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [
-        "启动前卡片"
-      ],
-      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
-      "status": "fixed",
-      "source": "preview:FilterBuilder",
-      "languages": {
-        "zh": {
-          "source": "preview:FilterBuilder",
-          "width": 1000,
-          "height": 434,
-          "bytes": 42197,
-          "sha256": "5c88a846bee99b4c1f7b31c0cd74ce150757c96665906ea694cb1ef6bdb6ef9f",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0627,
-            "bboxWidth": 0.752,
-            "bboxHeight": 0.809
-          }
-        },
-        "en": {
-          "source": "preview:FilterBuilder",
-          "width": 1000,
-          "height": 432,
-          "bytes": 38966,
-          "sha256": "98cc549c2b308bfafab018f8f03065a51c48531e45044577fe68b894419a2b2d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0554,
-            "bboxWidth": 0.752,
-            "bboxHeight": 0.818
-          }
-        }
-      }
-    },
-    {
-      "id": "PropertyInspector",
-      "name": "PropertyInspector",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [
-        "启动前卡片"
-      ],
-      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
-      "status": "fixed",
-      "source": "preview:PropertyInspector",
-      "languages": {
-        "zh": {
-          "source": "preview:PropertyInspector",
-          "width": 1000,
-          "height": 592,
-          "bytes": 54336,
-          "sha256": "f439d74386530308d6ae3a563d64e6cfb0de01fbaf96bb30284f0cc251669917",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1688,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.875
-          }
-        },
-        "en": {
-          "source": "preview:PropertyInspector",
-          "width": 1000,
-          "height": 608,
-          "bytes": 51870,
-          "sha256": "22b929103d047a36563205e95abb7b0d8086b73a8c8a50b42af388340dbdf063",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1758,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.879
-          }
-        }
-      }
-    },
-    {
-      "id": "DataFormBinder",
-      "name": "DataFormBinder",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:DataFormBinder",
-      "languages": {
-        "zh": {
-          "source": "preview:DataFormBinder",
-          "width": 1000,
-          "height": 502,
-          "bytes": 33601,
-          "sha256": "6874659fc12e50bafa9ce4aecfce7586e4e6057edacf95db04336b8eddb23a41",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0617,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.83
-          }
-        },
-        "en": {
-          "source": "preview:DataFormBinder",
-          "width": 1000,
-          "height": 500,
-          "bytes": 31161,
-          "sha256": "a893cb1e1a7bf1d8049356333fc66b063c13e9dde061965ec076e5f2564725aa",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.059,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.838
-          }
-        }
-      }
-    },
-    {
-      "id": "DataEditHistory",
-      "name": "DataEditHistory",
-      "category": "eng-data",
-      "categoryTitle": "数据工作区与业务组合",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:DataEditHistory",
-      "languages": {
-        "zh": {
-          "source": "preview:DataEditHistory",
-          "width": 1000,
-          "height": 369,
-          "bytes": 40780,
-          "sha256": "e540b0278165186ad62a7d37763682e2ad0d2ba8da07acf7750d06266ca94199",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.051,
-            "bboxWidth": 0.26,
-            "bboxHeight": 0.726
-          }
-        },
-        "en": {
-          "source": "preview:DataEditHistory",
-          "width": 1000,
-          "height": 366,
-          "bytes": 30621,
-          "sha256": "e0b33c66e2d941f26abf34524cad0b77a9d30a351a0a1fc38497dc031ff46981",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0419,
-            "bboxWidth": 0.356,
-            "bboxHeight": 0.722
-          }
-        }
-      }
-    },
-    {
       "id": "RequestEpochGuard",
       "name": "RequestEpochGuard",
       "category": "eng-data",
@@ -17728,51 +20311,6 @@
       }
     },
     {
-      "id": "DocumentTabView",
-      "name": "DocumentTabView",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [
-        "启动前卡片"
-      ],
-      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
-      "status": "fixed",
-      "source": "preview:DocumentTabView",
-      "languages": {
-        "zh": {
-          "source": "preview:DocumentTabView",
-          "width": 1000,
-          "height": 554,
-          "bytes": 40953,
-          "sha256": "efe72783bf2ef0bdb62bb137b6b8d70f8f51f60ec4d7b32a6323f9539f7e3a13",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0367,
-            "bboxWidth": 0.756,
-            "bboxHeight": 0.857
-          }
-        },
-        "en": {
-          "source": "preview:DocumentTabView",
-          "width": 1000,
-          "height": 552,
-          "bytes": 39885,
-          "sha256": "e54ad8fb755ae83bec8b31aa917f7c4b1bb1f7c187de3358231641383fbb318c",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0385,
-            "bboxWidth": 0.756,
-            "bboxHeight": 0.864
-          }
-        }
-      }
-    },
-    {
       "id": "DocumentRecord",
       "name": "DocumentRecord",
       "category": "eng-workspace",
@@ -17998,92 +20536,6 @@
       }
     },
     {
-      "id": "ResponsiveWorkspace",
-      "name": "ResponsiveWorkspace",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:ResponsiveWorkspace",
-      "languages": {
-        "zh": {
-          "source": "preview:ResponsiveWorkspace",
-          "width": 1000,
-          "height": 553,
-          "bytes": 42042,
-          "sha256": "540f62c83dcf159963bbdfdf62affcb14f4a46588f889134a4a43f3e9e0ef7a8",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0412,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.857
-          }
-        },
-        "en": {
-          "source": "preview:ResponsiveWorkspace",
-          "width": 1000,
-          "height": 570,
-          "bytes": 38937,
-          "sha256": "48cb6bf03585113d66785dddaac3d6272c683429c16b322b32a2534a87224829",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0374,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.862
-          }
-        }
-      }
-    },
-    {
-      "id": "CompactPane",
-      "name": "CompactPane",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:CompactPane",
-      "languages": {
-        "zh": {
-          "source": "preview:CompactPane",
-          "width": 1000,
-          "height": 533,
-          "bytes": 32499,
-          "sha256": "ff24f544fff8dd180fbbd058772b3dc914db1e3305d718a24374b1e469d3ff4d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0617,
-            "bboxWidth": 0.52,
-            "bboxHeight": 0.851
-          }
-        },
-        "en": {
-          "source": "preview:CompactPane",
-          "width": 1000,
-          "height": 532,
-          "bytes": 29342,
-          "sha256": "8ea3f96467c3c176f164e6d3cd066ab124a8694ecebaf80923740372a2cd9234",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0635,
-            "bboxWidth": 0.52,
-            "bboxHeight": 0.858
-          }
-        }
-      }
-    },
-    {
       "id": "AutoHideDockManager",
       "name": "AutoHideDockManager",
       "category": "eng-workspace",
@@ -18124,49 +20576,6 @@
             "contentRatio": 0.1797,
             "bboxWidth": 0.928,
             "bboxHeight": 0.858
-          }
-        }
-      }
-    },
-    {
-      "id": "FluentDockHost",
-      "name": "FluentDockHost",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:FluentDockHost",
-      "languages": {
-        "zh": {
-          "source": "preview:FluentDockHost",
-          "width": 1000,
-          "height": 571,
-          "bytes": 37601,
-          "sha256": "878140bc8d5f42a78a9180515ad718fc144890b606e1d0e3fe356ced2751d02a",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0327,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.854
-          }
-        },
-        "en": {
-          "source": "preview:FluentDockHost",
-          "width": 1000,
-          "height": 570,
-          "bytes": 31427,
-          "sha256": "175f4f2a04d6529a9589dec3caf5bea532f094c33e879f5a0dae703f18f0947a",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0323,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.854
           }
         }
       }
@@ -18395,141 +20804,6 @@
       }
     },
     {
-      "id": "TaskCenter",
-      "name": "TaskCenter",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [
-        "启动前卡片"
-      ],
-      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
-      "status": "fixed",
-      "source": "preview:TaskCenter",
-      "languages": {
-        "zh": {
-          "source": "preview:TaskCenter",
-          "width": 1000,
-          "height": 597,
-          "bytes": 56789,
-          "sha256": "a4377905afb64cad1943fd4989534c8baedd19a8450cb253ec1a3a6d034edea3",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.109,
-            "bboxWidth": 0.756,
-            "bboxHeight": 0.862
-          }
-        },
-        "en": {
-          "source": "preview:TaskCenter",
-          "width": 1000,
-          "height": 595,
-          "bytes": 60993,
-          "sha256": "029572f8d0109266d5d485ad938fbd9a8fac6a4977794f270bda87d18b0c4127",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1267,
-            "bboxWidth": 0.756,
-            "bboxHeight": 0.868
-          }
-        }
-      }
-    },
-    {
-      "id": "LogConsole",
-      "name": "LogConsole",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [
-        "启动前卡片"
-      ],
-      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
-      "status": "fixed",
-      "source": "preview:LogConsole",
-      "languages": {
-        "zh": {
-          "source": "preview:LogConsole",
-          "width": 1000,
-          "height": 554,
-          "bytes": 60768,
-          "sha256": "8a5e41f3bca885768000500a40c1f759e55281bcdc1c66fbd70c043ef15ff359",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0758,
-            "bboxWidth": 0.776,
-            "bboxHeight": 0.849
-          }
-        },
-        "en": {
-          "source": "preview:LogConsole",
-          "width": 1000,
-          "height": 552,
-          "bytes": 63896,
-          "sha256": "1e789e02e2d6e0308e46a6fd8d0fe74fb2e3ba88571094746785ee6073128ccf",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0772,
-            "bboxWidth": 0.776,
-            "bboxHeight": 0.864
-          }
-        }
-      }
-    },
-    {
-      "id": "NotificationCenter",
-      "name": "NotificationCenter",
-      "category": "eng-workspace",
-      "categoryTitle": "工作区与停靠外壳",
-      "origin": "custom",
-      "issueTypes": [
-        "启动前卡片"
-      ],
-      "fix": "改为渲染真实工作区/数据/三维组件界面并填充示例数据，移除按需启动卡片。",
-      "status": "fixed",
-      "source": "preview:NotificationCenter",
-      "languages": {
-        "zh": {
-          "source": "preview:NotificationCenter",
-          "width": 1000,
-          "height": 619,
-          "bytes": 80266,
-          "sha256": "830c4dad3d4dce98ee01915f48f4aa9c80957bae10a499c3c14cbfce8227ecfb",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0733,
-            "bboxWidth": 0.696,
-            "bboxHeight": 0.867
-          }
-        },
-        "en": {
-          "source": "preview:NotificationCenter",
-          "width": 1000,
-          "height": 617,
-          "bytes": 85208,
-          "sha256": "fe8796a9defaee04be9155c97ffd18b725fb23c2b80b135f24232d15a561f1d3",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0834,
-            "bboxWidth": 0.696,
-            "bboxHeight": 0.874
-          }
-        }
-      }
-    },
-    {
       "id": "WorkspaceUtils",
       "name": "原子文件写入与多屏几何辅助函数",
       "category": "eng-workspace",
@@ -18570,186 +20844,6 @@
             "contentRatio": 0.0994,
             "bboxWidth": 0.912,
             "bboxHeight": 0.833
-          }
-        }
-      }
-    },
-    {
-      "id": "VispyWidget2D",
-      "name": "VispyWidget2D",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:vispy-2d-3d-drawing/vispy-widget-2d",
-      "languages": {
-        "zh": {
-          "source": "curated:vispy-2d-3d-drawing/vispy-widget-2d",
-          "width": 1000,
-          "height": 732,
-          "bytes": 16350,
-          "sha256": "dee9347be045c66c1c66ec4eed328aac95415e26fe46118070e3f0789135d62c",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0114,
-            "bboxWidth": 0.944,
-            "bboxHeight": 0.779
-          }
-        },
-        "en": {
-          "source": "curated:vispy-2d-3d-drawing/vispy-widget-2d",
-          "width": 1000,
-          "height": 731,
-          "bytes": 24905,
-          "sha256": "0f77b1aa09a0717696037e40efe87f198493d7073abacd154bb5c86ab78f7b46",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0113,
-            "bboxWidth": 0.944,
-            "bboxHeight": 0.773
-          }
-        }
-      }
-    },
-    {
-      "id": "VispyWidget3D",
-      "name": "VispyWidget3D",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:vispy-2d-3d-drawing/vispy-widget-3d",
-      "languages": {
-        "zh": {
-          "source": "curated:vispy-2d-3d-drawing/vispy-widget-3d",
-          "width": 1000,
-          "height": 732,
-          "bytes": 35503,
-          "sha256": "cac6cb0b2197e9b9815f2e85fdbcc5938f349377addaffb4dd68080f4fee9764",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.027,
-            "bboxWidth": 0.356,
-            "bboxHeight": 0.442
-          }
-        },
-        "en": {
-          "source": "curated:vispy-2d-3d-drawing/vispy-widget-3d",
-          "width": 1000,
-          "height": 731,
-          "bytes": 45277,
-          "sha256": "a2c56c1475f7066acd60f80a6a3114a2401b1105483e3fff5745daae0548f3f1",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0269,
-            "bboxWidth": 0.352,
-            "bboxHeight": 0.442
-          }
-        }
-      }
-    },
-    {
-      "id": "DrawingView",
-      "name": "DrawingView",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:vispy-2d-3d-drawing/drawing-view",
-      "languages": {
-        "zh": {
-          "source": "curated:vispy-2d-3d-drawing/drawing-view",
-          "width": 1000,
-          "height": 782,
-          "bytes": 16966,
-          "sha256": "33f39dc1a15745fe81205e8dd3b7f8f4c184ac67926783e8348ad9c75712f4b9",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0393,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.881
-          }
-        },
-        "en": {
-          "source": "curated:vispy-2d-3d-drawing/drawing-view",
-          "width": 1000,
-          "height": 781,
-          "bytes": 19686,
-          "sha256": "b98a1e5eac5049d9be93cebe6ced85b094563cc1ab74836f7e3e3a51dbca5d8c",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0381,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.881
-          }
-        }
-      }
-    },
-    {
-      "id": "InteractiveDrawingWidget",
-      "name": "InteractiveDrawingWidget",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "修复绘图画布初始视图矩形与示例图元，使网格与矩形/圆/折线/多边形清晰可见。",
-      "status": "fixed",
-      "source": "preview:InteractiveDrawingWidget",
-      "languages": {
-        "zh": {
-          "source": "preview:InteractiveDrawingWidget",
-          "width": 1000,
-          "height": 805,
-          "bytes": 37044,
-          "sha256": "52919e77dd3de6ae43be6cebbe089386f9c0ecbbc8b3d663d0c46193f3dfc605",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0793,
-            "bboxWidth": 0.904,
-            "bboxHeight": 0.868
-          }
-        },
-        "en": {
-          "source": "preview:InteractiveDrawingWidget",
-          "width": 1000,
-          "height": 804,
-          "bytes": 32257,
-          "sha256": "96689f2a10d77d61c81e0f92b91766e6fc1cb19607b9d876fc102e1077694a93",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0776,
-            "bboxWidth": 0.904,
-            "bboxHeight": 0.873
           }
         }
       }
@@ -18879,317 +20973,6 @@
             "contentRatio": 0.1175,
             "bboxWidth": 0.944,
             "bboxHeight": 0.936
-          }
-        }
-      }
-    },
-    {
-      "id": "ScenePropertyPanel",
-      "name": "ScenePropertyPanel",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "curated:scene-property-panel",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-property-panel",
-          "width": 1000,
-          "height": 736,
-          "bytes": 59524,
-          "sha256": "9d5c1b60ee9e1b640e31e7d6df804342f684cc9cf781b84bafea3c6c2b94f4da",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0349,
-            "bboxWidth": 0.76,
-            "bboxHeight": 0.86
-          }
-        },
-        "en": {
-          "source": "curated:scene-property-panel",
-          "width": 1000,
-          "height": 735,
-          "bytes": 68398,
-          "sha256": "e8a2af5f8a347e6265d8f2938e25f70877eab99770de04283c91c8d03fc0511e",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0376,
-            "bboxWidth": 0.76,
-            "bboxHeight": 0.854
-          }
-        }
-      }
-    },
-    {
-      "id": "ScenePropertyBinder",
-      "name": "ScenePropertyBinder",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "curated:scene-property-panel",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-property-panel",
-          "width": 1000,
-          "height": 736,
-          "bytes": 59956,
-          "sha256": "87099757b50de508b76dc8e0bbc33fa0b38943190677166931edbfe7a981134d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0349,
-            "bboxWidth": 0.76,
-            "bboxHeight": 0.86
-          }
-        },
-        "en": {
-          "source": "curated:scene-property-panel",
-          "width": 1000,
-          "height": 735,
-          "bytes": 69107,
-          "sha256": "a41de7b5721ad3a757a9a0758c347668503ed4b324b93351b03dcca7573d5380",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0376,
-            "bboxWidth": 0.76,
-            "bboxHeight": 0.854
-          }
-        }
-      }
-    },
-    {
-      "id": "LayerPanel",
-      "name": "LayerPanel",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:scene-overlays-measure/layer-panel",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-overlays-measure/layer-panel",
-          "width": 1000,
-          "height": 736,
-          "bytes": 47066,
-          "sha256": "402da36cc68e3777b62a177f3e3717095fb8e70aa5a573dacc80849c99fb3cef",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0508,
-            "bboxWidth": 0.856,
-            "bboxHeight": 0.665
-          }
-        },
-        "en": {
-          "source": "curated:scene-overlays-measure/layer-panel",
-          "width": 1000,
-          "height": 735,
-          "bytes": 52528,
-          "sha256": "b209df6db4097a165724b4ee66fab65556a1b73346c8ee1a238456ea0124417e",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0489,
-            "bboxWidth": 0.816,
-            "bboxHeight": 0.665
-          }
-        }
-      }
-    },
-    {
-      "id": "AxisIndicator",
-      "name": "AxisIndicator",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:scene-overlays-measure/axis-indicator",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-overlays-measure/axis-indicator",
-          "width": 1000,
-          "height": 820,
-          "bytes": 64122,
-          "sha256": "c50ca06cd1e7e6095628975cc0793811e38a5ee59e70c85495d29233a1163333",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0143,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.795
-          }
-        },
-        "en": {
-          "source": "curated:scene-overlays-measure/axis-indicator",
-          "width": 1000,
-          "height": 819,
-          "bytes": 78269,
-          "sha256": "ae33e1375e7282e0e2c2cff90620d3a9414b15664004a10fd56f52d1b08ba536",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0137,
-            "bboxWidth": 0.888,
-            "bboxHeight": 0.789
-          }
-        }
-      }
-    },
-    {
-      "id": "ViewCube",
-      "name": "ViewCube",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:scene-overlays-measure/view-cube",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-overlays-measure/view-cube",
-          "width": 1000,
-          "height": 834,
-          "bytes": 63176,
-          "sha256": "af78adfadd17d8ac6f6b784cfc300593dd973712b2866c464cf05eecefe571dd",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0139,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.815
-          }
-        },
-        "en": {
-          "source": "curated:scene-overlays-measure/view-cube",
-          "width": 1000,
-          "height": 833,
-          "bytes": 77665,
-          "sha256": "8bd20214b51b72d0203537ece2add71bb8b0b1c6b83e0349b0a0f7a459d424b2",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0139,
-            "bboxWidth": 0.904,
-            "bboxHeight": 0.815
-          }
-        }
-      }
-    },
-    {
-      "id": "ScaleBar",
-      "name": "ScaleBar",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:scene-overlays-measure/scale-bar",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-overlays-measure/scale-bar",
-          "width": 1000,
-          "height": 774,
-          "bytes": 59552,
-          "sha256": "ada949ae241854ae6dd0a23f8bede0ae2775e05a1e8907db567b669d41b7582d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0142,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.805
-          }
-        },
-        "en": {
-          "source": "curated:scene-overlays-measure/scale-bar",
-          "width": 1000,
-          "height": 773,
-          "bytes": 72609,
-          "sha256": "bff2e8fd80b0bf9fa0b24b7cd549f869233e63f6203e8019e14f969b7c8ee5ac",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0135,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.805
-          }
-        }
-      }
-    },
-    {
-      "id": "MeasureTool",
-      "name": "MeasureTool",
-      "category": "eng-drawing",
-      "categoryTitle": "绘图与三维工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:scene-overlays-measure/measure-tool",
-      "languages": {
-        "zh": {
-          "source": "curated:scene-overlays-measure/measure-tool",
-          "width": 1000,
-          "height": 776,
-          "bytes": 72574,
-          "sha256": "cd35ba9039409450f62cafd7fe37206033aef647e19afdb093c409758f6fdbc7",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0214,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.805
-          }
-        },
-        "en": {
-          "source": "curated:scene-overlays-measure/measure-tool",
-          "width": 1000,
-          "height": 775,
-          "bytes": 88591,
-          "sha256": "99fa0d2194eb27b55e3fbce3694cb20714dd7153577221cdb793f6c654294d42",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0225,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.793
           }
         }
       }
@@ -19465,714 +21248,6 @@
       }
     },
     {
-      "id": "StreamingChatView",
-      "name": "StreamingChatView",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "curated:chat-streaming-web",
-      "languages": {
-        "zh": {
-          "source": "curated:chat-streaming-web",
-          "width": 1200,
-          "height": 760,
-          "bytes": 35214,
-          "sha256": "0f037cc2566a08d7cc5c41b8f8006850ede9b1584e51ab59f768553335c33894",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0286,
-            "bboxWidth": 0.856,
-            "bboxHeight": 0.901
-          }
-        },
-        "en": {
-          "source": "curated:chat-streaming-web",
-          "width": 1200,
-          "height": 760,
-          "bytes": 65436,
-          "sha256": "e1df537a272ac49723abaddc358c60475ec1423d33cfaad69824ad423ac74534",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0564,
-            "bboxWidth": 0.856,
-            "bboxHeight": 0.901
-          }
-        }
-      }
-    },
-    {
-      "id": "assistant-panel",
-      "name": "AssistantPanel（模拟流式）",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "curated:assistant-panel",
-      "languages": {
-        "zh": {
-          "source": "curated:assistant-panel",
-          "width": 1200,
-          "height": 760,
-          "bytes": 48519,
-          "sha256": "40a23b3126177ce91d116752f0b96c3a90286be0c5f26b25a54ff06b11849e39",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0218,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.887
-          }
-        },
-        "en": {
-          "source": "curated:assistant-panel",
-          "width": 1200,
-          "height": 760,
-          "bytes": 55021,
-          "sha256": "8caa8b6056d08116cf2f54d7e024053040cf02b1d08b557a6b553265271f584d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0281,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.887
-          }
-        }
-      }
-    },
-    {
-      "id": "ChatConversationView",
-      "name": "ChatConversationView",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:chat-native/chat-conversation-view",
-      "languages": {
-        "zh": {
-          "source": "curated:chat-native/chat-conversation-view",
-          "width": 1000,
-          "height": 491,
-          "bytes": 38692,
-          "sha256": "2bbf3006d5cf0c5fb34b8e3d7a312503e25fe35c62681c31e320bd2729d77d52",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.052,
-            "bboxWidth": 0.888,
-            "bboxHeight": 0.709
-          }
-        },
-        "en": {
-          "source": "curated:chat-native/chat-conversation-view",
-          "width": 1000,
-          "height": 490,
-          "bytes": 36476,
-          "sha256": "c1c3a28e67230b140fa1a6173bfa82d227375a4602e8c00c28587dba2b0483cf",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0553,
-            "bboxWidth": 0.908,
-            "bboxHeight": 0.777
-          }
-        }
-      }
-    },
-    {
-      "id": "ChatMessageWidget",
-      "name": "ChatMessageWidget",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:chat-native/chat-message-widget",
-      "languages": {
-        "zh": {
-          "source": "curated:chat-native/chat-message-widget",
-          "width": 1000,
-          "height": 447,
-          "bytes": 43334,
-          "sha256": "4d71cbbc330664a80537f79539bf6737beb44d3d5ffb6b7a6915e782b0987c0f",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0651,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.793
-          }
-        },
-        "en": {
-          "source": "curated:chat-native/chat-message-widget",
-          "width": 1000,
-          "height": 370,
-          "bytes": 25200,
-          "sha256": "3114d431cecbba281870643a2031a4de86e1eaf57a669f0f187f572d41730645",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0311,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.74
-          }
-        }
-      }
-    },
-    {
-      "id": "CodeBlockWidget",
-      "name": "CodeBlockWidget",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:chat-native/code-block-widget",
-      "languages": {
-        "zh": {
-          "source": "curated:chat-native/code-block-widget",
-          "width": 1000,
-          "height": 349,
-          "bytes": 35547,
-          "sha256": "f49d9e50750c34ca037fcb9a5e30c05e94190b1179b094c9c5af922decf4c2ac",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.2327,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.647
-          }
-        },
-        "en": {
-          "source": "curated:chat-native/code-block-widget",
-          "width": 1000,
-          "height": 330,
-          "bytes": 27892,
-          "sha256": "74b4a2d36c7615b4910b0399394044fc8050c4517c7338f9bd5ce336ad8d26cb",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1819,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.619
-          }
-        }
-      }
-    },
-    {
-      "id": "ChatBubble",
-      "name": "ChatBubble",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:chat-native/chat-bubble",
-      "languages": {
-        "zh": {
-          "source": "curated:chat-native/chat-bubble",
-          "width": 1000,
-          "height": 260,
-          "bytes": 21813,
-          "sha256": "d758e32b26414f90fcc5717765fbdcc90a8e1e0c55878dac5cdc745b331eeda0",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0839,
-            "bboxWidth": 0.34,
-            "bboxHeight": 0.622
-          }
-        },
-        "en": {
-          "source": "curated:chat-native/chat-bubble",
-          "width": 1000,
-          "height": 260,
-          "bytes": 16916,
-          "sha256": "123af311b58ae386cf0e012c09dab4f367a15c48038715b988600f2cda479616",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0621,
-            "bboxWidth": 0.3,
-            "bboxHeight": 0.622
-          }
-        }
-      }
-    },
-    {
-      "id": "StreamingMarkdownParser",
-      "name": "StreamingMarkdownParser",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "元数据面板"
-      ],
-      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
-      "status": "fixed",
-      "source": "preview:StreamingMarkdownParser",
-      "languages": {
-        "zh": {
-          "source": "preview:StreamingMarkdownParser",
-          "width": 1000,
-          "height": 648,
-          "bytes": 93051,
-          "sha256": "d19e0b8898f8802162b3f352946e7837cef68ad20d5a0860833b6a93463bca73",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1291,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.866
-          }
-        },
-        "en": {
-          "source": "preview:StreamingMarkdownParser",
-          "width": 1000,
-          "height": 664,
-          "bytes": 93930,
-          "sha256": "b6aa6c1b438bd71367ef60ee7859e7c1dd1b689b7a60af232a06e2dbde29bb93",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1275,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.87
-          }
-        }
-      }
-    },
-    {
-      "id": "ExtendedToolCallCard",
-      "name": "ExtendedToolCallCard",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:ExtendedToolCallCard",
-      "languages": {
-        "zh": {
-          "source": "preview:ExtendedToolCallCard",
-          "width": 1000,
-          "height": 280,
-          "bytes": 25681,
-          "sha256": "28a53d71685f175fe8eb9648f24e508dc3eb331e3512337910527e45e12c6d68",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1409,
-            "bboxWidth": 0.432,
-            "bboxHeight": 0.66
-          }
-        },
-        "en": {
-          "source": "preview:ExtendedToolCallCard",
-          "width": 1000,
-          "height": 278,
-          "bytes": 23953,
-          "sha256": "c23d165d4513538faedb20d30392edebd1a8e430d4d18c2a833a38ead2cd9861",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1309,
-            "bboxWidth": 0.432,
-            "bboxHeight": 0.64
-          }
-        }
-      }
-    },
-    {
-      "id": "EditableApprovalCard",
-      "name": "EditableApprovalCard",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:EditableApprovalCard",
-      "languages": {
-        "zh": {
-          "source": "preview:EditableApprovalCard",
-          "width": 1000,
-          "height": 575,
-          "bytes": 70488,
-          "sha256": "e69abd1955a11c54125709fe8a183ad5ab920adec25c0092f6ebcd8e8394e37a",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.2057,
-            "bboxWidth": 0.452,
-            "bboxHeight": 0.839
-          }
-        },
-        "en": {
-          "source": "preview:EditableApprovalCard",
-          "width": 1000,
-          "height": 574,
-          "bytes": 61969,
-          "sha256": "a5fd036191a6680476ec14393a4f1a4a35d5f187be3fa954a7b68d121b301dfa",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.2065,
-            "bboxWidth": 0.452,
-            "bboxHeight": 0.839
-          }
-        }
-      }
-    },
-    {
-      "id": "SuggestionCardGroup",
-      "name": "SuggestionCardGroup",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:SuggestionCardGroup",
-      "languages": {
-        "zh": {
-          "source": "preview:SuggestionCardGroup",
-          "width": 1000,
-          "height": 335,
-          "bytes": 42578,
-          "sha256": "f1c25340bbd1d822b307c4769a042e842cc828cbdd7a6fe6f4d3c5be41d87af1",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0651,
-            "bboxWidth": 0.28,
-            "bboxHeight": 0.672
-          }
-        },
-        "en": {
-          "source": "preview:SuggestionCardGroup",
-          "width": 1000,
-          "height": 352,
-          "bytes": 36435,
-          "sha256": "9b4e538317a9d498640c50e2991a719394671ae9f99001c38f23b1b51f42b155",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0622,
-            "bboxWidth": 0.32,
-            "bboxHeight": 0.706
-          }
-        }
-      }
-    },
-    {
-      "id": "SuggestionCard",
-      "name": "SuggestionCard",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:SuggestionCard",
-      "languages": {
-        "zh": {
-          "source": "preview:SuggestionCard",
-          "width": 1000,
-          "height": 260,
-          "bytes": 22557,
-          "sha256": "018c88c752da4225e0d880dbc9281093fe6b6d9e1a17f8bea7d230e2d4a2f6e4",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0802,
-            "bboxWidth": 0.384,
-            "bboxHeight": 0.644
-          }
-        },
-        "en": {
-          "source": "preview:SuggestionCard",
-          "width": 1000,
-          "height": 260,
-          "bytes": 22925,
-          "sha256": "dbc17f0fcb9e510aa4ec82d3be89d434eeeb12ddd47519608b787dbc3debb3f7",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0803,
-            "bboxWidth": 0.384,
-            "bboxHeight": 0.644
-          }
-        }
-      }
-    },
-    {
-      "id": "diff-parsing-models",
-      "name": "Diff 解析模型",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "元数据面板"
-      ],
-      "fix": "改为真实 FluentKit 可视化界面演示（主题/强调色对比、消息条级别、徽标定位与管理、数据工作流/守卫状态、文档/预设/快照/撤销重做、对话与流式 Markdown、Diff、Vispy 与绘图模型、io_ext 格式读写）。",
-      "status": "fixed",
-      "source": "preview:diff-parsing-models",
-      "languages": {
-        "zh": {
-          "source": "preview:diff-parsing-models",
-          "width": 1000,
-          "height": 572,
-          "bytes": 75735,
-          "sha256": "2f0758dfb00aafcad79ef21534cb43543e5b0e080fb43bfbb726dc96c802602d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.2703,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.846
-          }
-        },
-        "en": {
-          "source": "preview:diff-parsing-models",
-          "width": 1000,
-          "height": 588,
-          "bytes": 75466,
-          "sha256": "336c2595f941147116b5e5609c9639c304202dc5e16a78cf779183365489a261",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.2599,
-            "bboxWidth": 0.912,
-            "bboxHeight": 0.835
-          }
-        }
-      }
-    },
-    {
-      "id": "ToolCallCard",
-      "name": "ToolCallCard",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:ai-cards-diff/tool-call-card",
-      "languages": {
-        "zh": {
-          "source": "curated:ai-cards-diff/tool-call-card",
-          "width": 1000,
-          "height": 425,
-          "bytes": 31015,
-          "sha256": "8bb884f15587c1ca381a5acbe0f1a342c9539cb8f8aabc2a096b272ea6e67d0e",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.3517,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.759
-          }
-        },
-        "en": {
-          "source": "curated:ai-cards-diff/tool-call-card",
-          "width": 1000,
-          "height": 422,
-          "bytes": 24977,
-          "sha256": "bb386aece744e6af06f438d7502d9c49aa99c20098b0ae419940a348dd90be24",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.3743,
-            "bboxWidth": 0.924,
-            "bboxHeight": 0.767
-          }
-        }
-      }
-    },
-    {
-      "id": "DiffView",
-      "name": "DiffView",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:ai-cards-diff/diff-view",
-      "languages": {
-        "zh": {
-          "source": "curated:ai-cards-diff/diff-view",
-          "width": 1000,
-          "height": 354,
-          "bytes": 30281,
-          "sha256": "b966c42a063c4d8804f3abe5710a3f760788e4699eb83c6fc4626a9e4976304d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.385,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.739
-          }
-        },
-        "en": {
-          "source": "curated:ai-cards-diff/diff-view",
-          "width": 1000,
-          "height": 353,
-          "bytes": 35945,
-          "sha256": "128b23690c7baa3eca1436d570b9d53652973a9d4804f93830628b6e30fd5cc9",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.2203,
-            "bboxWidth": 0.928,
-            "bboxHeight": 0.739
-          }
-        }
-      }
-    },
-    {
-      "id": "ApprovalCard",
-      "name": "ApprovalCard",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:ai-cards-diff/approval-card",
-      "languages": {
-        "zh": {
-          "source": "curated:ai-cards-diff/approval-card",
-          "width": 1000,
-          "height": 362,
-          "bytes": 30971,
-          "sha256": "17d64a676689ecce26f379c71255e273579e3c2b288ee09b2da107889bf173bd",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0552,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.732
-          }
-        },
-        "en": {
-          "source": "curated:ai-cards-diff/approval-card",
-          "width": 1000,
-          "height": 354,
-          "bytes": 26444,
-          "sha256": "6d205fda1a2f58c90c7b7ce11b36f3bf675adc6f4c80a946bfe015aabcdf0307",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0449,
-            "bboxWidth": 0.916,
-            "bboxHeight": 0.739
-          }
-        }
-      }
-    },
-    {
-      "id": "CitationView",
-      "name": "CitationView",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [
-        "过空/过小/其他"
-      ],
-      "fix": "拆分目标取消宽页强制 1200×760，恢复标准 1000 宽与自适应高度。",
-      "status": "fixed",
-      "source": "curated:ai-cards-diff/citation-view",
-      "languages": {
-        "zh": {
-          "source": "curated:ai-cards-diff/citation-view",
-          "width": 1000,
-          "height": 401,
-          "bytes": 43363,
-          "sha256": "09b726f82fe47468bd1fb47e87457c6ecd407c693fbe61a3708c0079b146c77f",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.3651,
-            "bboxWidth": 0.92,
-            "bboxHeight": 0.778
-          }
-        },
-        "en": {
-          "source": "curated:ai-cards-diff/citation-view",
-          "width": 1000,
-          "height": 412,
-          "bytes": 36081,
-          "sha256": "dcf55e9fe90dd521ce51d8e6a59487c1c9d835feafe7dc3872a006c21284bdfd",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.3598,
-            "bboxWidth": 0.92,
-            "bboxHeight": 0.783
-          }
-        }
-      }
-    },
-    {
       "id": "ConversationWorkspace",
       "name": "ConversationWorkspace",
       "category": "eng-ai",
@@ -20344,178 +21419,6 @@
             "contentRatio": 0.093,
             "bboxWidth": 0.928,
             "bboxHeight": 0.864
-          }
-        }
-      }
-    },
-    {
-      "id": "AttachmentChip",
-      "name": "AttachmentChip",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:AttachmentChip",
-      "languages": {
-        "zh": {
-          "source": "preview:AttachmentChip",
-          "width": 1000,
-          "height": 261,
-          "bytes": 31247,
-          "sha256": "e1894a683c20b83de365f3f5251788c78f60634d23c1a27d594169068b5c332d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0791,
-            "bboxWidth": 0.32,
-            "bboxHeight": 0.609
-          }
-        },
-        "en": {
-          "source": "preview:AttachmentChip",
-          "width": 1000,
-          "height": 276,
-          "bytes": 26129,
-          "sha256": "2ed25afd464378d9625acda745298d3811db249c99f7c215298916381a62af01",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0766,
-            "bboxWidth": 0.4,
-            "bboxHeight": 0.633
-          }
-        }
-      }
-    },
-    {
-      "id": "AttachmentStrip",
-      "name": "AttachmentStrip",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:AttachmentStrip",
-      "languages": {
-        "zh": {
-          "source": "preview:AttachmentStrip",
-          "width": 1000,
-          "height": 260,
-          "bytes": 27292,
-          "sha256": "12f8ed0e2652527a0552aa0913f0bc6a24790822f045fa3b510a4e3ac450851f",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.11,
-            "bboxWidth": 0.512,
-            "bboxHeight": 0.6
-          }
-        },
-        "en": {
-          "source": "preview:AttachmentStrip",
-          "width": 1000,
-          "height": 260,
-          "bytes": 24925,
-          "sha256": "63fb335c28088af109c5c51e91ac50ad888bf427f4d446ced4e34072543d8e32",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0994,
-            "bboxWidth": 0.484,
-            "bboxHeight": 0.6
-          }
-        }
-      }
-    },
-    {
-      "id": "SceneCitationCard",
-      "name": "SceneCitationCard",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:SceneCitationCard",
-      "languages": {
-        "zh": {
-          "source": "preview:SceneCitationCard",
-          "width": 1000,
-          "height": 304,
-          "bytes": 30590,
-          "sha256": "9ec7c38871b1be5bceab8b687e2440737403bac522caa3b6bf37476db8eb6895",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0741,
-            "bboxWidth": 0.424,
-            "bboxHeight": 0.679
-          }
-        },
-        "en": {
-          "source": "preview:SceneCitationCard",
-          "width": 1000,
-          "height": 302,
-          "bytes": 30956,
-          "sha256": "6efc0527cd2395930bd7ab2949aa4b69f737db9dc90bbd5b3d7a40fe6f64041e",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0752,
-            "bboxWidth": 0.424,
-            "bboxHeight": 0.661
-          }
-        }
-      }
-    },
-    {
-      "id": "SceneCitationList",
-      "name": "SceneCitationList",
-      "category": "eng-ai",
-      "categoryTitle": "AI 协作工作台",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "preview:SceneCitationList",
-      "languages": {
-        "zh": {
-          "source": "preview:SceneCitationList",
-          "width": 1000,
-          "height": 548,
-          "bytes": 49616,
-          "sha256": "7ee04a982a754c65beef252cab596d7f364e3fd59a8ecd3dddc68d7fde8fe40d",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.065,
-            "bboxWidth": 0.3,
-            "bboxHeight": 0.838
-          }
-        },
-        "en": {
-          "source": "preview:SceneCitationList",
-          "width": 1000,
-          "height": 510,
-          "bytes": 44942,
-          "sha256": "5b263a1c3eb118b931497d9754153120e0ad936c94623aab3c575c390c22333f",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.0702,
-            "bboxWidth": 0.34,
-            "bboxHeight": 0.824
           }
         }
       }
@@ -20696,92 +21599,6 @@
             "contentRatio": 0.1214,
             "bboxWidth": 0.912,
             "bboxHeight": 0.859
-          }
-        }
-      }
-    },
-    {
-      "id": "EChartsWidget",
-      "name": "EChartsWidget",
-      "category": "eng-charts",
-      "categoryTitle": "图表管理",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "curated:echarts-chart",
-      "languages": {
-        "zh": {
-          "source": "curated:echarts-chart",
-          "width": 1200,
-          "height": 760,
-          "bytes": 46272,
-          "sha256": "d66be7b001673a964997d9983f091680be4dcdc918692deac66d0c0a7c29b5ab",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1626,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.852
-          }
-        },
-        "en": {
-          "source": "curated:echarts-chart",
-          "width": 1200,
-          "height": 760,
-          "bytes": 48063,
-          "sha256": "46dd9e7dc743975d7914121cf4cb9fa198565e9f8e1d61a661af8a10b9e00ac3",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.164,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.852
-          }
-        }
-      }
-    },
-    {
-      "id": "EChartsWidgetStrict",
-      "name": "EChartsWidgetStrict",
-      "category": "eng-charts",
-      "categoryTitle": "图表管理",
-      "origin": "custom",
-      "issueTypes": [],
-      "fix": "原预览已是真实 FluentKit 渲染，复核通过。",
-      "status": "passed",
-      "source": "curated:echarts-chart",
-      "languages": {
-        "zh": {
-          "source": "curated:echarts-chart",
-          "width": 1200,
-          "height": 760,
-          "bytes": 47260,
-          "sha256": "9c013b890ab4732326e01b4159163d7f3b677eeaca9bbba573f1dd0be228621c",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.1626,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.852
-          }
-        },
-        "en": {
-          "source": "curated:echarts-chart",
-          "width": 1200,
-          "height": 760,
-          "bytes": 48948,
-          "sha256": "48db2f68f79a99d9c7b509bd0dee59a6342cb55d93bc906f2009c687da312e7c",
-          "cjkRemaining": [],
-          "triggerHits": [],
-          "errors": [],
-          "density": {
-            "contentRatio": 0.164,
-            "bboxWidth": 0.9,
-            "bboxHeight": 0.852
           }
         }
       }

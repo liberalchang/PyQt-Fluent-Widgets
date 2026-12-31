@@ -66,6 +66,10 @@ window.DOCS_IA = {
               "title": "停靠面板"
             },
             {
+              "id": "layout-responsive",
+              "title": "响应式与工作区布局"
+            },
+            {
               "id": "layout-scroll",
               "title": "滚动"
             }
@@ -104,8 +108,28 @@ window.DOCS_IA = {
               "title": "表格"
             },
             {
+              "id": "data-grid-virtual",
+              "title": "数据网格与虚拟化"
+            },
+            {
+              "id": "data-models",
+              "title": "数据模型与虚拟化"
+            },
+            {
               "id": "data-property-form",
               "title": "属性与表单"
+            },
+            {
+              "id": "data-filter-binding",
+              "title": "过滤与属性绑定"
+            },
+            {
+              "id": "data-remote-select",
+              "title": "远程选择"
+            },
+            {
+              "id": "data-async-wizard",
+              "title": "异步表单向导"
             },
             {
               "id": "data-pager",
@@ -204,6 +228,10 @@ window.DOCS_IA = {
               "title": "进度与仪表"
             },
             {
+              "id": "feedback-tasks",
+              "title": "任务与日志"
+            },
+            {
               "id": "feedback-dialog",
               "title": "对话框"
             },
@@ -269,6 +297,87 @@ window.DOCS_IA = {
               "title": "其他"
             }
           ]
+        },
+        {
+          "id": "charts",
+          "title": "图表",
+          "pageId": "basic-charts",
+          "subcategories": [
+            {
+              "id": "charts-widgets",
+              "title": "图表控件"
+            },
+            {
+              "id": "charts-line-area",
+              "title": "折线图与面积图"
+            },
+            {
+              "id": "charts-bar",
+              "title": "柱状图"
+            },
+            {
+              "id": "charts-part",
+              "title": "饼图与环形图"
+            },
+            {
+              "id": "charts-stat",
+              "title": "散点、雷达与仪表"
+            },
+            {
+              "id": "charts-advanced",
+              "title": "K 线、树图、地图与三维"
+            }
+          ]
+        },
+        {
+          "id": "drawing",
+          "title": "绘图与三维",
+          "pageId": "basic-drawing",
+          "subcategories": [
+            {
+              "id": "drawing-canvas",
+              "title": "2D/3D 画布"
+            },
+            {
+              "id": "drawing-assets",
+              "title": "三维格式读取"
+            },
+            {
+              "id": "drawing-scene-panel",
+              "title": "场景面板与辅助"
+            }
+          ]
+        },
+        {
+          "id": "ai",
+          "title": "对话与 AI",
+          "pageId": "basic-ai",
+          "subcategories": [
+            {
+              "id": "ai-native-chat",
+              "title": "原生对话"
+            },
+            {
+              "id": "ai-web-chat",
+              "title": "Web 对话"
+            },
+            {
+              "id": "ai-assistant",
+              "title": "助手面板"
+            },
+            {
+              "id": "ai-cards",
+              "title": "AI 卡片"
+            },
+            {
+              "id": "ai-attachments",
+              "title": "附件与引用"
+            },
+            {
+              "id": "ai-parsing",
+              "title": "内容解析"
+            }
+          ]
         }
       ]
     },
@@ -307,28 +416,12 @@ window.DOCS_IA = {
           "pageId": "engineering-data",
           "subcategories": [
             {
-              "id": "eng-data-a1-remote",
-              "title": "A1 远程选择"
-            },
-            {
-              "id": "eng-data-a2-wizard",
-              "title": "A2 异步表单向导"
-            },
-            {
-              "id": "eng-data-a3-grid",
-              "title": "A3 数据网格与虚拟化"
-            },
-            {
-              "id": "eng-data-a4-filter-bind",
-              "title": "A4 过滤与属性绑定"
-            },
-            {
               "id": "eng-data-a5-request",
-              "title": "A5 异步请求治理"
+              "title": "异步请求治理"
             },
             {
               "id": "eng-data-a6-workflow",
-              "title": "A6 业务组合页"
+              "title": "业务组合页"
             }
           ]
         },
@@ -339,23 +432,23 @@ window.DOCS_IA = {
           "subcategories": [
             {
               "id": "eng-workspace-b1-doc-tabs",
-              "title": "B1 文档标签"
+              "title": "文档记录与关闭决策"
             },
             {
               "id": "eng-workspace-b2-workspace",
-              "title": "B2 工作区管理"
+              "title": "工作区管理"
             },
             {
               "id": "eng-workspace-b3-dock",
-              "title": "B3 停靠与自动隐藏"
+              "title": "停靠与自动隐藏"
             },
             {
               "id": "eng-workspace-b4-undo",
-              "title": "B4 撤销重做"
+              "title": "撤销重做"
             },
             {
               "id": "eng-workspace-b5-task",
-              "title": "B5 任务与通知"
+              "title": "工作区辅助"
             }
           ]
         },
@@ -365,24 +458,16 @@ window.DOCS_IA = {
           "pageId": "engineering-drawing",
           "subcategories": [
             {
-              "id": "eng-drawing-c1-canvas",
-              "title": "C1 画布"
-            },
-            {
               "id": "eng-drawing-c2-workbench",
-              "title": "C2 工作台"
+              "title": "工作台"
             },
             {
               "id": "eng-drawing-c3-scene",
-              "title": "C3 三维场景"
-            },
-            {
-              "id": "eng-drawing-c4-scene-panel",
-              "title": "C4 场景面板与辅助"
+              "title": "三维场景"
             },
             {
               "id": "eng-drawing-c5-model-protocol",
-              "title": "C5 数据模型与扩展协议"
+              "title": "数据模型与扩展协议"
             }
           ]
         },
@@ -392,24 +477,12 @@ window.DOCS_IA = {
           "pageId": "engineering-ai",
           "subcategories": [
             {
-              "id": "eng-ai-d1-assistant",
-              "title": "D1 助手与流式对话"
-            },
-            {
-              "id": "eng-ai-d2-conversation",
-              "title": "D2 对话视图"
-            },
-            {
-              "id": "eng-ai-d3-cards",
-              "title": "D3 AI 卡片"
-            },
-            {
               "id": "eng-ai-d4-multi-session",
-              "title": "D4 多会话工作区"
+              "title": "多会话工作区"
             },
             {
               "id": "eng-ai-d5-adapters",
-              "title": "D5 宿主适配"
+              "title": "宿主适配"
             }
           ]
         },
@@ -419,12 +492,8 @@ window.DOCS_IA = {
           "pageId": "engineering-charts",
           "subcategories": [
             {
-              "id": "eng-charts-e1-widget",
-              "title": "E1 图表控件"
-            },
-            {
-              "id": "eng-charts-e2-manager",
-              "title": "E2 图表管理与降级"
+              "id": "eng-charts-manager",
+              "title": "图表管理"
             }
           ]
         }
@@ -548,6 +617,10 @@ window.DOCS_IA = {
                 "label": "停靠面板"
               },
               {
+                "id": "layout-responsive",
+                "label": "响应式与工作区布局"
+              },
+              {
                 "id": "layout-scroll",
                 "label": "滚动"
               }
@@ -586,8 +659,28 @@ window.DOCS_IA = {
                 "label": "表格"
               },
               {
+                "id": "data-grid-virtual",
+                "label": "数据网格与虚拟化"
+              },
+              {
+                "id": "data-models",
+                "label": "数据模型与虚拟化"
+              },
+              {
                 "id": "data-property-form",
                 "label": "属性与表单"
+              },
+              {
+                "id": "data-filter-binding",
+                "label": "过滤与属性绑定"
+              },
+              {
+                "id": "data-remote-select",
+                "label": "远程选择"
+              },
+              {
+                "id": "data-async-wizard",
+                "label": "异步表单向导"
               },
               {
                 "id": "data-pager",
@@ -686,6 +779,10 @@ window.DOCS_IA = {
                 "label": "进度与仪表"
               },
               {
+                "id": "feedback-tasks",
+                "label": "任务与日志"
+              },
+              {
                 "id": "feedback-dialog",
                 "label": "对话框"
               },
@@ -751,6 +848,87 @@ window.DOCS_IA = {
                 "label": "其他"
               }
             ]
+          },
+          {
+            "id": "charts",
+            "pageId": "basic-charts",
+            "label": "图表",
+            "subcategories": [
+              {
+                "id": "charts-widgets",
+                "label": "图表控件"
+              },
+              {
+                "id": "charts-line-area",
+                "label": "折线图与面积图"
+              },
+              {
+                "id": "charts-bar",
+                "label": "柱状图"
+              },
+              {
+                "id": "charts-part",
+                "label": "饼图与环形图"
+              },
+              {
+                "id": "charts-stat",
+                "label": "散点、雷达与仪表"
+              },
+              {
+                "id": "charts-advanced",
+                "label": "K 线、树图、地图与三维"
+              }
+            ]
+          },
+          {
+            "id": "drawing",
+            "pageId": "basic-drawing",
+            "label": "绘图与三维",
+            "subcategories": [
+              {
+                "id": "drawing-canvas",
+                "label": "2D/3D 画布"
+              },
+              {
+                "id": "drawing-assets",
+                "label": "三维格式读取"
+              },
+              {
+                "id": "drawing-scene-panel",
+                "label": "场景面板与辅助"
+              }
+            ]
+          },
+          {
+            "id": "ai",
+            "pageId": "basic-ai",
+            "label": "对话与 AI",
+            "subcategories": [
+              {
+                "id": "ai-native-chat",
+                "label": "原生对话"
+              },
+              {
+                "id": "ai-web-chat",
+                "label": "Web 对话"
+              },
+              {
+                "id": "ai-assistant",
+                "label": "助手面板"
+              },
+              {
+                "id": "ai-cards",
+                "label": "AI 卡片"
+              },
+              {
+                "id": "ai-attachments",
+                "label": "附件与引用"
+              },
+              {
+                "id": "ai-parsing",
+                "label": "内容解析"
+              }
+            ]
           }
         ]
       },
@@ -793,28 +971,12 @@ window.DOCS_IA = {
             "label": "数据工作区与业务组合",
             "subcategories": [
               {
-                "id": "eng-data-a1-remote",
-                "label": "A1 远程选择"
-              },
-              {
-                "id": "eng-data-a2-wizard",
-                "label": "A2 异步表单向导"
-              },
-              {
-                "id": "eng-data-a3-grid",
-                "label": "A3 数据网格与虚拟化"
-              },
-              {
-                "id": "eng-data-a4-filter-bind",
-                "label": "A4 过滤与属性绑定"
-              },
-              {
                 "id": "eng-data-a5-request",
-                "label": "A5 异步请求治理"
+                "label": "异步请求治理"
               },
               {
                 "id": "eng-data-a6-workflow",
-                "label": "A6 业务组合页"
+                "label": "业务组合页"
               }
             ]
           },
@@ -825,23 +987,23 @@ window.DOCS_IA = {
             "subcategories": [
               {
                 "id": "eng-workspace-b1-doc-tabs",
-                "label": "B1 文档标签"
+                "label": "文档记录与关闭决策"
               },
               {
                 "id": "eng-workspace-b2-workspace",
-                "label": "B2 工作区管理"
+                "label": "工作区管理"
               },
               {
                 "id": "eng-workspace-b3-dock",
-                "label": "B3 停靠与自动隐藏"
+                "label": "停靠与自动隐藏"
               },
               {
                 "id": "eng-workspace-b4-undo",
-                "label": "B4 撤销重做"
+                "label": "撤销重做"
               },
               {
                 "id": "eng-workspace-b5-task",
-                "label": "B5 任务与通知"
+                "label": "工作区辅助"
               }
             ]
           },
@@ -851,24 +1013,16 @@ window.DOCS_IA = {
             "label": "绘图与三维工作台",
             "subcategories": [
               {
-                "id": "eng-drawing-c1-canvas",
-                "label": "C1 画布"
-              },
-              {
                 "id": "eng-drawing-c2-workbench",
-                "label": "C2 工作台"
+                "label": "工作台"
               },
               {
                 "id": "eng-drawing-c3-scene",
-                "label": "C3 三维场景"
-              },
-              {
-                "id": "eng-drawing-c4-scene-panel",
-                "label": "C4 场景面板与辅助"
+                "label": "三维场景"
               },
               {
                 "id": "eng-drawing-c5-model-protocol",
-                "label": "C5 数据模型与扩展协议"
+                "label": "数据模型与扩展协议"
               }
             ]
           },
@@ -878,24 +1032,12 @@ window.DOCS_IA = {
             "label": "AI 协作工作台",
             "subcategories": [
               {
-                "id": "eng-ai-d1-assistant",
-                "label": "D1 助手与流式对话"
-              },
-              {
-                "id": "eng-ai-d2-conversation",
-                "label": "D2 对话视图"
-              },
-              {
-                "id": "eng-ai-d3-cards",
-                "label": "D3 AI 卡片"
-              },
-              {
                 "id": "eng-ai-d4-multi-session",
-                "label": "D4 多会话工作区"
+                "label": "多会话工作区"
               },
               {
                 "id": "eng-ai-d5-adapters",
-                "label": "D5 宿主适配"
+                "label": "宿主适配"
               }
             ]
           },
@@ -905,12 +1047,8 @@ window.DOCS_IA = {
             "label": "图表管理",
             "subcategories": [
               {
-                "id": "eng-charts-e1-widget",
-                "label": "E1 图表控件"
-              },
-              {
-                "id": "eng-charts-e2-manager",
-                "label": "E2 图表管理与降级"
+                "id": "eng-charts-manager",
+                "label": "图表管理"
               }
             ]
           }
@@ -3979,7 +4117,7 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "布局容器、分栏与主从、停靠面板与滚动容器。",
+      "lead": "布局容器、分栏与主从、停靠面板、响应式与工作区布局与滚动容器。",
       "widgetGroups": [
         {
           "id": "layout-containers",
@@ -4397,6 +4535,122 @@ window.DOCS_IA = {
               "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QMainWindow\nfrom fluentkit import BodyLabel, FluentDockWidget win = QMainWindow\ndock = FluentDockWidget(\"属性\", win, objectName=\"propDock\", widget=BodyLabel(\"停靠内容\"))\nwin.addDockWidget(Qt.RightDockWidgetArea, dock)",
               "codeKind": "snippet",
               "codeTitle": "FluentDockWidget 示例"
+            }
+          ]
+        },
+        {
+          "id": "layout-responsive",
+          "title": "响应式与工作区布局",
+          "subcategory": "layout-responsive",
+          "widgets": [
+            {
+              "id": "ResponsiveWorkspace",
+              "name": "ResponsiveWorkspace",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "layout",
+              "categoryTitle": "布局",
+              "subcategory": "layout-responsive",
+              "subcategoryTitle": "响应式与工作区布局",
+              "image": "assets/widgets/layout/ResponsiveWorkspace.png",
+              "expectedImage": "assets/widgets/layout/ResponsiveWorkspace.png",
+              "previewFactory": "responsive_workspace",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/ResponsiveWorkspace.png",
+                  "alt": "ResponsiveWorkspace 控件截图",
+                  "caption": "ResponsiveWorkspace"
+                }
+              ],
+              "summary": "三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
+                "methods": "`setNavigationWidget(w)`、`setDocumentWidget(w)`、`setInspectorWidget(w)`、`setDocumentTabs(tabs)`、`setBreakpoints(...)`",
+                "signals": "`breakpointChanged`、`compactPaneChanged`、`inspectorModeChanged`、`expandedPresetChanged`",
+                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"目录与筛选\", inspectorTitle=\"属性与详情\", ...)"
+              },
+              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
+              "codeKind": "snippet",
+              "aliases": [
+                "CompactPane"
+              ]
+            },
+            {
+              "id": "CompactPane",
+              "name": "CompactPane",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "layout",
+              "categoryTitle": "布局",
+              "subcategory": "layout-responsive",
+              "subcategoryTitle": "响应式与工作区布局",
+              "image": "assets/widgets/layout/CompactPane.png",
+              "expectedImage": "assets/widgets/layout/CompactPane.png",
+              "previewFactory": "compact_pane",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/CompactPane.png",
+                  "alt": "CompactPane 控件截图",
+                  "caption": "CompactPane"
+                }
+              ],
+              "summary": "三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
+                "methods": "`setNavigationWidget(w)`、`setDocumentWidget(w)`、`setInspectorWidget(w)`、`setDocumentTabs(tabs)`、`setBreakpoints(...)`",
+                "signals": "`breakpointChanged`、`compactPaneChanged`、`inspectorModeChanged`、`expandedPresetChanged`",
+                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"目录与筛选\", inspectorTitle=\"属性与详情\", ...)"
+              },
+              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
+              "codeKind": "snippet",
+              "aliases": [
+                "CompactPane"
+              ]
+            },
+            {
+              "id": "FluentDockHost",
+              "name": "FluentDockHost",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "layout",
+              "categoryTitle": "布局",
+              "subcategory": "layout-responsive",
+              "subcategoryTitle": "响应式与工作区布局",
+              "image": "assets/widgets/layout/FluentDockHost.png",
+              "expectedImage": "assets/widgets/layout/FluentDockHost.png",
+              "previewFactory": "fluent_dock_host",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/FluentDockHost.png",
+                  "alt": "FluentDockHost 控件截图",
+                  "caption": "FluentDockHost"
+                }
+              ],
+              "summary": "自动隐藏停靠面板管理器，以及 停靠宿主 `FluentDockHost`（含布局保存/恢复与 `tabifyDocks`）和自适应布局/主从视图枚举。参见 [自适应与停靠布局 ](#/liber-layout)。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import AutoHideDockManager, AutoHideSide, AutoHideEntry\nfrom fluentkit import FluentDockHost, isSupportedDockHost, Breakpoint, ResponsiveBreakpoints, AdaptiveLayoutMode, AdaptivePanelMode, AdaptivePanelCompactMode, AdaptivePanelMediumMode, ListDetailsMode, ListDetailItem",
+                "methods": "`AutoHideDockManager.registerDock(...)`、`attachFluentDock(...)`、`expandDock(...)`、`collapseActive`、`toggleDock(...)`、`setPinned(...)`；`FluentDockHost.addDock(...)`、`tabifyDocks(...)`、`showDock(...)`、`hideDock(...)`",
+                "signals": "`AutoHideDockManager`: `dockExpanded`、`dockCollapsed`、`dockPinnedChanged`；`FluentDockHost`: `layoutRestored`、`defaultLayoutRestored`、`dockRegistered`、`dockUnregistered`"
+              },
+              "code": "from fluentkit import FluentDockHost, isSupportedDockHost\nfrom fluentkit.components.workspace import AutoHideDockManager host = FluentDockHost\nassert isSupportedDockHost(host)",
+              "codeKind": "snippet",
+              "aliases": [
+                "AutoHideSide",
+                "AutoHideEntry",
+                "FluentDockHost",
+                "isSupportedDockHost",
+                "Breakpoint",
+                "ResponsiveBreakpoints",
+                "AdaptiveLayoutMode",
+                "AdaptivePanelMode",
+                "AdaptivePanelCompactMode",
+                "AdaptivePanelMediumMode",
+                "ListDetailsMode",
+                "ListDetailItem"
+              ]
             }
           ]
         },
@@ -5440,7 +5694,7 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "列表与树、表格、属性与表单、分页与翻页。",
+      "lead": "列表与树、表格、数据网格与虚拟化、属性与表单、过滤与属性绑定、远程选择、异步表单向导、分页与翻页。",
       "widgetGroups": [
         {
           "id": "data-list-tree",
@@ -6185,49 +6439,6 @@ window.DOCS_IA = {
               ]
             },
             {
-              "id": "FluentTreeGrid",
-              "name": "FluentTreeGrid",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "basic",
-              "category": "data",
-              "categoryTitle": "数据与表单",
-              "subcategory": "data-table",
-              "subcategoryTitle": "表格",
-              "image": "assets/widgets/data/FluentTreeGrid.png",
-              "expectedImage": "assets/widgets/data/FluentTreeGrid.png",
-              "previewFactory": "fluent_tree_grid",
-              "images": [
-                {
-                  "src": "assets/widgets/data/FluentTreeGrid.png",
-                  "alt": "FluentTreeGrid 控件截图",
-                  "caption": "FluentTreeGrid"
-                }
-              ],
-              "summary": "树形网格与冻结列视图（及 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
-                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
-                "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId`、`dispose`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
-                "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
-              "codeKind": "snippet",
-              "aliases": [
-                "FrozenColumnTableView",
-                "LazyTreeGridModel",
-                "TreeGridNode",
-                "GroupedDataModel",
-                "FluentDataGridModel",
-                "FluentDataGridProxyModel",
-                "DataGridDelegateBase",
-                "DataGridTextDelegate",
-                "DataGridNumberDelegate",
-                "DataGridDateDelegate",
-                "DataGridStatusDelegate"
-              ]
-            },
-            {
               "id": "FrozenColumnTableView",
               "name": "FrozenColumnTableView",
               "origin": "custom",
@@ -6305,6 +6516,269 @@ window.DOCS_IA = {
           ]
         },
         {
+          "id": "data-grid-virtual",
+          "title": "数据网格与虚拟化",
+          "subcategory": "data-grid-virtual",
+          "widgets": [
+            {
+              "id": "FluentTreeGrid",
+              "name": "FluentTreeGrid",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-grid-virtual",
+              "subcategoryTitle": "数据网格与虚拟化",
+              "image": "assets/widgets/data/FluentTreeGrid.png",
+              "expectedImage": "assets/widgets/data/FluentTreeGrid.png",
+              "previewFactory": "fluent_tree_grid",
+              "images": [
+                {
+                  "src": "assets/widgets/data/FluentTreeGrid.png",
+                  "alt": "FluentTreeGrid 控件截图",
+                  "caption": "FluentTreeGrid"
+                }
+              ],
+              "summary": "树形网格与冻结列视图（及 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+                "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId`、`dispose`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
+                "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
+              "codeKind": "snippet",
+              "aliases": [
+                "FrozenColumnTableView",
+                "LazyTreeGridModel",
+                "TreeGridNode",
+                "GroupedDataModel",
+                "FluentDataGridModel",
+                "FluentDataGridProxyModel",
+                "DataGridDelegateBase",
+                "DataGridTextDelegate",
+                "DataGridNumberDelegate",
+                "DataGridDateDelegate",
+                "DataGridStatusDelegate"
+              ]
+            },
+            {
+              "id": "VirtualListView",
+              "name": "VirtualListView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-grid-virtual",
+              "subcategoryTitle": "数据网格与虚拟化",
+              "image": "assets/widgets/data/VirtualListView.png",
+              "expectedImage": "assets/widgets/data/VirtualListView.png",
+              "previewFactory": "virtual_list_view",
+              "images": [
+                {
+                  "src": "assets/widgets/data/VirtualListView.png",
+                  "alt": "VirtualListView 控件截图",
+                  "caption": "VirtualListView"
+                }
+              ],
+              "summary": "虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+                "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId`",
+                "signals": "`currentItemChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+              "codeKind": "snippet",
+              "aliases": [
+                "VirtualListModel",
+                "PagedDataGridModel",
+                "PagedDataSource",
+                "PagedDataSourceController",
+                "MockPagedDataSource",
+                "DataSourceQuery",
+                "DataSourceResponse",
+                "SortDirection"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-models",
+          "title": "数据模型与虚拟化",
+          "subcategory": "data-models",
+          "widgets": [
+            {
+              "id": "LazyTreeGridModel",
+              "name": "LazyTreeGridModel",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-models",
+              "subcategoryTitle": "数据模型与虚拟化",
+              "image": "assets/widgets/data/LazyTreeGridModel.png",
+              "expectedImage": "assets/widgets/data/LazyTreeGridModel.png",
+              "previewFactory": "lazy_tree_grid_model",
+              "images": [
+                {
+                  "src": "assets/widgets/data/LazyTreeGridModel.png",
+                  "alt": "LazyTreeGridModel 控件截图",
+                  "caption": "LazyTreeGridModel"
+                }
+              ],
+              "summary": "树形网格与冻结列视图（及 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+                "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId`、`dispose`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
+                "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
+              "codeKind": "snippet",
+              "aliases": [
+                "FrozenColumnTableView",
+                "LazyTreeGridModel",
+                "TreeGridNode",
+                "GroupedDataModel",
+                "FluentDataGridModel",
+                "FluentDataGridProxyModel",
+                "DataGridDelegateBase",
+                "DataGridTextDelegate",
+                "DataGridNumberDelegate",
+                "DataGridDateDelegate",
+                "DataGridStatusDelegate"
+              ]
+            },
+            {
+              "id": "GroupedDataModel",
+              "name": "GroupedDataModel",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-models",
+              "subcategoryTitle": "数据模型与虚拟化",
+              "image": "assets/widgets/data/GroupedDataModel.png",
+              "expectedImage": "assets/widgets/data/GroupedDataModel.png",
+              "previewFactory": "grouped_data_model",
+              "images": [
+                {
+                  "src": "assets/widgets/data/GroupedDataModel.png",
+                  "alt": "GroupedDataModel 控件截图",
+                  "caption": "GroupedDataModel"
+                }
+              ],
+              "summary": "树形网格与冻结列视图（及 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+                "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId`、`dispose`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
+                "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
+              "codeKind": "snippet",
+              "aliases": [
+                "FrozenColumnTableView",
+                "LazyTreeGridModel",
+                "TreeGridNode",
+                "GroupedDataModel",
+                "FluentDataGridModel",
+                "FluentDataGridProxyModel",
+                "DataGridDelegateBase",
+                "DataGridTextDelegate",
+                "DataGridNumberDelegate",
+                "DataGridDateDelegate",
+                "DataGridStatusDelegate"
+              ]
+            },
+            {
+              "id": "PagedDataGridModel",
+              "name": "PagedDataGridModel",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-models",
+              "subcategoryTitle": "数据模型与虚拟化",
+              "image": "assets/widgets/data/PagedDataGridModel.png",
+              "expectedImage": "assets/widgets/data/PagedDataGridModel.png",
+              "previewFactory": "paged_data_grid_model",
+              "images": [
+                {
+                  "src": "assets/widgets/data/PagedDataGridModel.png",
+                  "alt": "PagedDataGridModel 控件截图",
+                  "caption": "PagedDataGridModel"
+                }
+              ],
+              "summary": "虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+                "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId`",
+                "signals": "`currentItemChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+              "codeKind": "snippet",
+              "aliases": [
+                "VirtualListModel",
+                "PagedDataGridModel",
+                "PagedDataSource",
+                "PagedDataSourceController",
+                "MockPagedDataSource",
+                "DataSourceQuery",
+                "DataSourceResponse",
+                "SortDirection"
+              ]
+            },
+            {
+              "id": "PagedDataSourceController",
+              "name": "PagedDataSourceController",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-models",
+              "subcategoryTitle": "数据模型与虚拟化",
+              "image": "assets/widgets/data/PagedDataSourceController.png",
+              "expectedImage": "assets/widgets/data/PagedDataSourceController.png",
+              "previewFactory": "paged_data_source_controller",
+              "images": [
+                {
+                  "src": "assets/widgets/data/PagedDataSourceController.png",
+                  "alt": "PagedDataSourceController 控件截图",
+                  "caption": "PagedDataSourceController"
+                }
+              ],
+              "summary": "虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+                "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId`",
+                "signals": "`currentItemChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+              "codeKind": "snippet",
+              "aliases": [
+                "VirtualListModel",
+                "PagedDataGridModel",
+                "PagedDataSource",
+                "PagedDataSourceController",
+                "MockPagedDataSource",
+                "DataSourceQuery",
+                "DataSourceResponse",
+                "SortDirection"
+              ]
+            }
+          ]
+        },
+        {
           "id": "data-property-form",
           "title": "属性与表单",
           "subcategory": "data-property-form",
@@ -6372,6 +6846,369 @@ window.DOCS_IA = {
               "code": "from fluentkit import FluentForm, FormFieldSpec, FormFieldType form = FluentForm(fields=[ FormFieldSpec(\"name\", \"名称\", FormFieldType.TEXT, required=True, placeholder=\"请输入名称\"), FormFieldSpec(\"readonly\", \"只读\", FormFieldType.BOOL, default=False), FormFieldSpec(\"reason\", \"原因\", FormFieldType.TEXT, visibleWhen=lambda v: v.get(\"readonly\"), requiredWhen=lambda v: v.get(\"readonly\")),\n])\nok = form.validate(focusFirstError=True)",
               "codeKind": "snippet",
               "codeTitle": "FluentForm 示例"
+            }
+          ]
+        },
+        {
+          "id": "data-filter-binding",
+          "title": "过滤与属性绑定",
+          "subcategory": "data-filter-binding",
+          "widgets": [
+            {
+              "id": "FilterBuilder",
+              "name": "FilterBuilder",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "过滤与属性绑定",
+              "image": "assets/widgets/data/FilterBuilder.png",
+              "expectedImage": "assets/widgets/data/FilterBuilder.png",
+              "previewFactory": "filter_builder",
+              "images": [
+                {
+                  "src": "assets/widgets/data/FilterBuilder.png",
+                  "alt": "FilterBuilder 控件截图",
+                  "caption": "FilterBuilder"
+                }
+              ],
+              "summary": "可视化组合筛选构建器与可序列化安全过滤 AST，支持字段类型校验、嵌套条件组、JSON/dict 双向转换与本地求值。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter",
+                "signature": "FilterBuilder(schema, ...)",
+                "methods": "`addRow`、`clearConditions`、`setFilterGroup(group)`、`filterGroup`、`toJson`、`loadJson(text)`",
+                "signals": "`filterChanged`、`validationError`"
+              },
+              "code": "from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema fb = FilterBuilder(default_file_filter_schema)\nfb.filterChanged.connect(lambda g: print(fb.toJson))",
+              "codeKind": "snippet",
+              "aliases": [
+                "FilterCondition",
+                "FilterFieldSpec",
+                "FilterFieldType",
+                "FilterGroup",
+                "FilterOperator",
+                "default_file_filter_schema",
+                "evaluate_filter",
+                "filter_from_dict",
+                "filter_from_json",
+                "filter_to_dict",
+                "filter_to_json",
+                "validate_filter"
+              ]
+            },
+            {
+              "id": "PropertyInspector",
+              "name": "PropertyInspector",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "过滤与属性绑定",
+              "image": "assets/widgets/data/PropertyInspector.png",
+              "expectedImage": "assets/widgets/data/PropertyInspector.png",
+              "previewFactory": "property_inspector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/PropertyInspector.png",
+                  "alt": "PropertyInspector 控件截图",
+                  "caption": "PropertyInspector"
+                }
+              ],
+              "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+                "signature": "PropertyInspector(specs=None, ...)",
+                "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges`、`mixedKeys`、`dirtyKeys`、`resetEdits`",
+                "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
+              "codeKind": "snippet",
+              "aliases": [
+                "DataFormBinder",
+                "DataEditHistory",
+                "DataEditEntry",
+                "HiddenFieldPolicy",
+                "SelectionSnapshot",
+                "DirtyCloseChoice",
+                "MutationRequest",
+                "MutationResult",
+                "AsyncValidationRequest",
+                "AsyncValidationResult",
+                "MIXED_PLACEHOLDER"
+              ]
+            },
+            {
+              "id": "DataFormBinder",
+              "name": "DataFormBinder",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "过滤与属性绑定",
+              "image": "assets/widgets/data/DataFormBinder.png",
+              "expectedImage": "assets/widgets/data/DataFormBinder.png",
+              "previewFactory": "data_form_binder",
+              "images": [
+                {
+                  "src": "assets/widgets/data/DataFormBinder.png",
+                  "alt": "DataFormBinder 控件截图",
+                  "caption": "DataFormBinder"
+                }
+              ],
+              "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+                "signature": "PropertyInspector(specs=None, ...)",
+                "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges`、`mixedKeys`、`dirtyKeys`、`resetEdits`",
+                "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
+              "codeKind": "snippet",
+              "aliases": [
+                "DataFormBinder",
+                "DataEditHistory",
+                "DataEditEntry",
+                "HiddenFieldPolicy",
+                "SelectionSnapshot",
+                "DirtyCloseChoice",
+                "MutationRequest",
+                "MutationResult",
+                "AsyncValidationRequest",
+                "AsyncValidationResult",
+                "MIXED_PLACEHOLDER"
+              ]
+            },
+            {
+              "id": "DataEditHistory",
+              "name": "DataEditHistory",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "过滤与属性绑定",
+              "image": "assets/widgets/data/DataEditHistory.png",
+              "expectedImage": "assets/widgets/data/DataEditHistory.png",
+              "previewFactory": "data_edit_history",
+              "images": [
+                {
+                  "src": "assets/widgets/data/DataEditHistory.png",
+                  "alt": "DataEditHistory 控件截图",
+                  "caption": "DataEditHistory"
+                }
+              ],
+              "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+                "signature": "PropertyInspector(specs=None, ...)",
+                "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges`、`mixedKeys`、`dirtyKeys`、`resetEdits`",
+                "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
+              "codeKind": "snippet",
+              "aliases": [
+                "DataFormBinder",
+                "DataEditHistory",
+                "DataEditEntry",
+                "HiddenFieldPolicy",
+                "SelectionSnapshot",
+                "DirtyCloseChoice",
+                "MutationRequest",
+                "MutationResult",
+                "AsyncValidationRequest",
+                "AsyncValidationResult",
+                "MIXED_PLACEHOLDER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-remote-select",
+          "title": "远程选择",
+          "subcategory": "data-remote-select",
+          "widgets": [
+            {
+              "id": "RemoteSearchSelector",
+              "name": "RemoteSearchSelector",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-remote-select",
+              "subcategoryTitle": "远程选择",
+              "image": "assets/widgets/data/RemoteSearchSelector.png",
+              "expectedImage": "assets/widgets/data/RemoteSearchSelector.png",
+              "previewFactory": "remote_search_selector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/RemoteSearchSelector.png",
+                  "alt": "RemoteSearchSelector 控件截图",
+                  "caption": "RemoteSearchSelector"
+                }
+              ],
+              "summary": "十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+                "methods": "`selectedIds`、`validSelectedIds`、`invalidSelectedIds`、`selectedOptions`、`setSelectedOptions`、`selectOption`、`toggleOption`、`deselectById`、`removeInvalidSelections`、`clearSelection`、`revalidateSelection`、`setSearchText`、`goToPage`、`refresh`、`openSelectedList`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats`、`epochGuard`、`cache`、`dispose`",
+                "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
+              },
+              "notes": [
+                "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
+                "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。"
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "RemoteSingleSelector",
+                "RemoteMultiSelector",
+                "RemoteOption",
+                "RemoteOptionPage",
+                "RemoteOptionSource",
+                "Deterministic100kRemoteOptionSource",
+                "remote-selector"
+              ]
+            },
+            {
+              "id": "RemoteSingleSelector",
+              "name": "RemoteSingleSelector",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-remote-select",
+              "subcategoryTitle": "远程选择",
+              "image": "assets/widgets/data/RemoteSingleSelector.png",
+              "expectedImage": "assets/widgets/data/RemoteSingleSelector.png",
+              "previewFactory": "remote_single_selector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/RemoteSingleSelector.png",
+                  "alt": "RemoteSingleSelector 控件截图",
+                  "caption": "RemoteSingleSelector"
+                }
+              ],
+              "summary": "十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+                "methods": "`selectedIds`、`validSelectedIds`、`invalidSelectedIds`、`selectedOptions`、`setSelectedOptions`、`selectOption`、`toggleOption`、`deselectById`、`removeInvalidSelections`、`clearSelection`、`revalidateSelection`、`setSearchText`、`goToPage`、`refresh`、`openSelectedList`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats`、`epochGuard`、`cache`、`dispose`",
+                "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
+              },
+              "notes": [
+                "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
+                "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。"
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "RemoteSingleSelector",
+                "RemoteMultiSelector",
+                "RemoteOption",
+                "RemoteOptionPage",
+                "RemoteOptionSource",
+                "Deterministic100kRemoteOptionSource",
+                "remote-selector"
+              ]
+            },
+            {
+              "id": "RemoteMultiSelector",
+              "name": "RemoteMultiSelector",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-remote-select",
+              "subcategoryTitle": "远程选择",
+              "image": "assets/widgets/data/RemoteMultiSelector.png",
+              "expectedImage": "assets/widgets/data/RemoteMultiSelector.png",
+              "previewFactory": "remote_multi_selector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/RemoteMultiSelector.png",
+                  "alt": "RemoteMultiSelector 控件截图",
+                  "caption": "RemoteMultiSelector"
+                }
+              ],
+              "summary": "十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+                "methods": "`selectedIds`、`validSelectedIds`、`invalidSelectedIds`、`selectedOptions`、`setSelectedOptions`、`selectOption`、`toggleOption`、`deselectById`、`removeInvalidSelections`、`clearSelection`、`revalidateSelection`、`setSearchText`、`goToPage`、`refresh`、`openSelectedList`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats`、`epochGuard`、`cache`、`dispose`",
+                "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
+              },
+              "notes": [
+                "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
+                "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。"
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "RemoteSingleSelector",
+                "RemoteMultiSelector",
+                "RemoteOption",
+                "RemoteOptionPage",
+                "RemoteOptionSource",
+                "Deterministic100kRemoteOptionSource",
+                "remote-selector"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-async-wizard",
+          "title": "异步表单向导",
+          "subcategory": "data-async-wizard",
+          "widgets": [
+            {
+              "id": "AsyncFormWizard",
+              "name": "AsyncFormWizard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "数据与表单",
+              "subcategory": "data-async-wizard",
+              "subcategoryTitle": "异步表单向导",
+              "image": "assets/widgets/data/AsyncFormWizard.png",
+              "expectedImage": "assets/widgets/data/AsyncFormWizard.png",
+              "previewFactory": "async_form_wizard",
+              "images": [
+                {
+                  "src": "assets/widgets/data/AsyncFormWizard.png",
+                  "alt": "AsyncFormWizard 控件截图",
+                  "caption": "AsyncFormWizard"
+                }
+              ],
+              "summary": "异步表单步骤向导，集成 `StepProgressBar`、`FluentForm`、`StateView`、`ProgressPushButton` 与 `FlowLayout` 自适应操作栏。支持同步+异步双阶段校验、提交前按顺序复验未通过步骤（修改字段或恢复草稿后旧审批自动失效）、`RequestEpochGuard` 乱序丢弃、草稿快照导出恢复、取消重入以及 `SubmissionLock` 幂等提交与失败重试。",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot",
+                "signature": "AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)",
+                "methods": "`setSteps`、`setSubmitHandler`、`goNext`、`goBack`、`submit`、`cancelActiveOperation`、`focusCurrentStep`、`draftData`、`setStepFieldValues`、`exportDraftSnapshot`、`restoreDraftSnapshot`、`clearDraft`、`idempotencyKey`、`setIdempotencyKey`、`state`、`currentStepIndex`、`stepCount`、`isLastStep`、`isOperationActive`、`activeOperation`、`completedSteps`、`ignoredStaleCount`、`blockedDuplicateCount`、`submitAttemptCount`、`epochGuard`、`submissionLock`、`setLanguage`、`dispose`",
+                "signals": "`currentStepChanged(int)`、`stepValidationFailed(int, object)`、`operationCancelled(str)`、`submissionSucceeded(object)`、`submissionFailed(str)`、`draftRestored(object)`、`stateChanged(str)`"
+              },
+              "notes": [
+                "键盘操作：`Alt+Right` / `Ctrl+Enter` / `Ctrl+Return` 校验并前进或末步提交；`Alt+Left` 返回并保留草稿；`Esc` 取消进行中的异步校验/提交或聚焦当前步首个可交互控件；`Tab`/`Shift+Tab` 顺序遍历。",
+                "独立示例：`python -B examples/app_workflows/async_form_wizard_app.py`；Gallery 入口：分页数据工作区 内的「启动异步表单步骤向导示例 」。"
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( AsyncFormWizard, WizardStepSpec, WizardValidationResult,\n)\nfrom fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType def check_name(values, token, on_done, on_error): if str(values.get(\"serviceCode\") or \"\").strip == \"taken-svc\": on_done(WizardValidationResult(ok=False, fieldErrors={\"serviceCode\": \"已被占用\"})) else: on_done(WizardValidationResult(ok=True)) steps = [ WizardStepSpec( key=\"basic\", title=\"基础信息\", fields=(FormFieldSpec(\"serviceCode\", \"服务编码\", FormFieldType.TEXT, required=True),), asyncValidator=check_name, ), WizardStepSpec(key=\"review\", title=\"确认提交\"),\n] app = QApplication(sys.argv)\nwizard = AsyncFormWizard(steps=steps, language=\"zh_CN\")\nwizard.resize(760, 520)\nwizard.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "WizardStepSpec",
+                "WizardValidationResult",
+                "WizardDraftSnapshot",
+                "async-form-wizard"
+              ]
             }
           ]
         },
@@ -7551,6 +8388,45 @@ window.DOCS_IA = {
               "code": "from fluentkit import RoundTabWidget widget = RoundTabWidget",
               "codeKind": "snippet",
               "codeTitle": "RoundTabWidget 示例"
+            },
+            {
+              "id": "DocumentTabView",
+              "name": "DocumentTabView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "navigation",
+              "categoryTitle": "导航",
+              "subcategory": "nav-tabs-pager",
+              "subcategoryTitle": "标签页与翻页",
+              "image": "assets/widgets/navigation/DocumentTabView.png",
+              "expectedImage": "assets/widgets/navigation/DocumentTabView.png",
+              "previewFactory": "document_tab_view",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/DocumentTabView.png",
+                  "alt": "DocumentTabView 控件截图",
+                  "caption": "DocumentTabView"
+                }
+              ],
+              "summary": "多文档标签容器，支持脏状态标记、关闭前保存/放弃/取消确认、草稿恢复与视图状态保存钩子。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose",
+                "signature": "DocumentTabView(parent=None, *, emptyText=\"暂无打开的文档\", movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)",
+                "methods": "`openDocument(...)`、`activateDocument(id)`、`saveDocument(id)`、`closeDocument(id)`、`closeAllDocuments`、`setSaveHandler(fn)`、`setCloseConfirmHandler(fn)`、`setDraftHandlers(...)`",
+                "signals": "`documentOpened`、`documentClosed`、`documentActivated`、`documentDirtyChanged`、`documentTitleChanged`、`documentOrderChanged`、`documentCloseRejected`、`documentAddRequested`、`draftSaved`"
+              },
+              "notes": [
+                "多文档工作区独立示例：`examples/workspace/m14_workspace_demo.py`（`WorkspaceDemoWindow(parent=None)`），对应 Gallery `fluent-dock-widget/multi-doc-workspace`。"
+              ],
+              "code": "from fluentkit.components.workspace import DocumentTabView tabs = DocumentTabView\ntabs.documentActivated.connect(lambda doc_id: print(\"active:\", doc_id))",
+              "codeKind": "snippet",
+              "aliases": [
+                "DocumentRecord",
+                "CloseDecision",
+                "promptDirtyDocumentClose",
+                "WorkspaceDemoWindow"
+              ]
             },
             {
               "id": "HorizontalPipsPager",
@@ -9224,7 +10100,7 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。",
+      "lead": "提示与通知、状态与骨架屏、状态标签、进度与仪表、任务与日志、对话框、浮出与提示。",
       "widgetGroups": [
         {
           "id": "feedback-info",
@@ -10437,6 +11313,133 @@ window.DOCS_IA = {
               "code": "from fluentkit import RadialGauge widget = RadialGauge",
               "codeKind": "snippet",
               "codeTitle": "RadialGauge 示例"
+            }
+          ]
+        },
+        {
+          "id": "feedback-tasks",
+          "title": "任务与日志",
+          "subcategory": "feedback-tasks",
+          "widgets": [
+            {
+              "id": "TaskCenter",
+              "name": "TaskCenter",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "feedback",
+              "categoryTitle": "反馈与弹窗",
+              "subcategory": "feedback-tasks",
+              "subcategoryTitle": "任务与日志",
+              "image": "assets/widgets/feedback/TaskCenter.png",
+              "expectedImage": "assets/widgets/feedback/TaskCenter.png",
+              "previewFactory": "task_center",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/TaskCenter.png",
+                  "alt": "TaskCenter 控件截图",
+                  "caption": "TaskCenter"
+                }
+              ],
+              "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+                "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
+                "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
+              },
+              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"工作区已初始化\")",
+              "codeKind": "snippet",
+              "aliases": [
+                "TaskStatus",
+                "TaskCancelToken",
+                "TaskEntry",
+                "LogLevel",
+                "LogEntry",
+                "LogConsole",
+                "NotificationLevel",
+                "NotificationItem",
+                "NotificationCenter"
+              ]
+            },
+            {
+              "id": "LogConsole",
+              "name": "LogConsole",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "feedback",
+              "categoryTitle": "反馈与弹窗",
+              "subcategory": "feedback-tasks",
+              "subcategoryTitle": "任务与日志",
+              "image": "assets/widgets/feedback/LogConsole.png",
+              "expectedImage": "assets/widgets/feedback/LogConsole.png",
+              "previewFactory": "log_console",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/LogConsole.png",
+                  "alt": "LogConsole 控件截图",
+                  "caption": "LogConsole"
+                }
+              ],
+              "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+                "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
+                "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
+              },
+              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"工作区已初始化\")",
+              "codeKind": "snippet",
+              "aliases": [
+                "TaskStatus",
+                "TaskCancelToken",
+                "TaskEntry",
+                "LogLevel",
+                "LogEntry",
+                "LogConsole",
+                "NotificationLevel",
+                "NotificationItem",
+                "NotificationCenter"
+              ]
+            },
+            {
+              "id": "NotificationCenter",
+              "name": "NotificationCenter",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "feedback",
+              "categoryTitle": "反馈与弹窗",
+              "subcategory": "feedback-tasks",
+              "subcategoryTitle": "任务与日志",
+              "image": "assets/widgets/feedback/NotificationCenter.png",
+              "expectedImage": "assets/widgets/feedback/NotificationCenter.png",
+              "previewFactory": "notification_center",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/NotificationCenter.png",
+                  "alt": "NotificationCenter 控件截图",
+                  "caption": "NotificationCenter"
+                }
+              ],
+              "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+                "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
+                "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
+              },
+              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"工作区已初始化\")",
+              "codeKind": "snippet",
+              "aliases": [
+                "TaskStatus",
+                "TaskCancelToken",
+                "TaskEntry",
+                "LogLevel",
+                "LogEntry",
+                "LogConsole",
+                "NotificationLevel",
+                "NotificationItem",
+                "NotificationCenter"
+              ]
             }
           ]
         },
@@ -12458,6 +13461,1804 @@ window.DOCS_IA = {
       ]
     },
     {
+      "id": "basic-charts",
+      "title": "图表",
+      "category": "基础控件",
+      "section": "basic",
+      "sectionTitle": "基础控件",
+      "pageType": "category",
+      "filters": [
+        "all",
+        "official",
+        "pro",
+        "enhanced",
+        "custom"
+      ],
+      "lead": "ECharts 图表控件与折线、面积、柱状、饼图、环形、散点、雷达、仪表、K 线、树图、地图与三维图表预设。",
+      "widgetGroups": [
+        {
+          "id": "charts-widgets",
+          "title": "图表控件",
+          "subcategory": "charts-widgets",
+          "widgets": [
+            {
+              "id": "EChartsWidget",
+              "name": "EChartsWidget",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-widgets",
+              "subcategoryTitle": "图表控件",
+              "image": "assets/widgets/charts/EChartsWidget.png",
+              "expectedImage": "assets/widgets/charts/EChartsWidget.png",
+              "previewFactory": "echarts_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/EChartsWidget.png",
+                  "alt": "EChartsWidget 控件截图",
+                  "caption": "EChartsWidget"
+                }
+              ],
+              "summary": "`EChartsWidget` 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 `echarts_widget_strict.EChartsWidgetStrict`。",
+              "api": {
+                "importPath": "from fluentkit.components.charts import EChartsWidget",
+                "signature": "EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象",
+                "methods": "`setOption(option)`、`pushData(data)`、`contextMenuEvent(event)`",
+                "signals": "`chartClicked(dict)`、`pageReloaded`"
+              },
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"周一\", \"周二\", \"周三\", \"周四\", \"周五\"], y_data=[120, 200, 150, 260, 190], title=\"访问趋势\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "extraDep": "需 QtWebEngine",
+              "aliases": [
+                "EChartsWidgetStrict"
+              ]
+            },
+            {
+              "id": "EChartsWidgetStrict",
+              "name": "EChartsWidgetStrict",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-widgets",
+              "subcategoryTitle": "图表控件",
+              "image": "assets/widgets/charts/EChartsWidgetStrict.png",
+              "expectedImage": "assets/widgets/charts/EChartsWidgetStrict.png",
+              "previewFactory": "echarts_widget_strict",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/EChartsWidgetStrict.png",
+                  "alt": "EChartsWidgetStrict 控件截图",
+                  "caption": "EChartsWidgetStrict"
+                }
+              ],
+              "summary": "`EChartsWidget` 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 `echarts_widget_strict.EChartsWidgetStrict`。",
+              "api": {
+                "importPath": "from fluentkit.components.charts import EChartsWidget",
+                "signature": "EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象",
+                "methods": "`setOption(option)`、`pushData(data)`、`contextMenuEvent(event)`",
+                "signals": "`chartClicked(dict)`、`pageReloaded`"
+              },
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"周一\", \"周二\", \"周三\", \"周四\", \"周五\"], y_data=[120, 200, 150, 260, 190], title=\"访问趋势\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "extraDep": "需 QtWebEngine",
+              "aliases": [
+                "EChartsWidgetStrict"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "charts-line-area",
+          "title": "折线图与面积图",
+          "subcategory": "charts-line-area",
+          "widgets": [
+            {
+              "id": "LineChart",
+              "name": "LineChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-line-area",
+              "subcategoryTitle": "折线图与面积图",
+              "image": "assets/widgets/charts/LineChart.png",
+              "expectedImage": "assets/widgets/charts/LineChart.png",
+              "previewFactory": "basic_line_chart",
+              "summary": "基于 `basic_line_chart` 预设的折线图，展示序列趋势与坐标轴。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/LineChart.png",
+                  "alt": "LineChart 控件截图",
+                  "caption": "LineChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_line_chart"
+              }
+            },
+            {
+              "id": "AreaChart",
+              "name": "AreaChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-line-area",
+              "subcategoryTitle": "折线图与面积图",
+              "image": "assets/widgets/charts/AreaChart.png",
+              "expectedImage": "assets/widgets/charts/AreaChart.png",
+              "previewFactory": "area_chart",
+              "summary": "基于 `area_chart` 预设的面积图，展示填充区域与平滑趋势。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/AreaChart.png",
+                  "alt": "AreaChart 控件截图",
+                  "caption": "AreaChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import area_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-bar",
+          "title": "柱状图",
+          "subcategory": "charts-bar",
+          "widgets": [
+            {
+              "id": "BarChart",
+              "name": "BarChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-bar",
+              "subcategoryTitle": "柱状图",
+              "image": "assets/widgets/charts/BarChart.png",
+              "expectedImage": "assets/widgets/charts/BarChart.png",
+              "previewFactory": "basic_bar_chart",
+              "summary": "基于 `basic_bar_chart` 预设的柱状图，对比各类别数值。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/BarChart.png",
+                  "alt": "BarChart 控件截图",
+                  "caption": "BarChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_bar_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-part",
+          "title": "饼图与环形图",
+          "subcategory": "charts-part",
+          "widgets": [
+            {
+              "id": "PieChart",
+              "name": "PieChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-part",
+              "subcategoryTitle": "饼图与环形图",
+              "image": "assets/widgets/charts/PieChart.png",
+              "expectedImage": "assets/widgets/charts/PieChart.png",
+              "previewFactory": "rounded_pie_chart",
+              "summary": "基于 `rounded_pie_chart` 预设的圆角饼图，展示占比分布。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/PieChart.png",
+                  "alt": "PieChart 控件截图",
+                  "caption": "PieChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import rounded_pie_chart"
+              }
+            },
+            {
+              "id": "DonutChart",
+              "name": "DonutChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-part",
+              "subcategoryTitle": "饼图与环形图",
+              "image": "assets/widgets/charts/DonutChart.png",
+              "expectedImage": "assets/widgets/charts/DonutChart.png",
+              "previewFactory": "donut_chart",
+              "summary": "基于 `donut_chart` 预设的环形图，带图例展示各类占比。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/DonutChart.png",
+                  "alt": "DonutChart 控件截图",
+                  "caption": "DonutChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import donut_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-stat",
+          "title": "散点、雷达与仪表",
+          "subcategory": "charts-stat",
+          "widgets": [
+            {
+              "id": "ScatterChart",
+              "name": "ScatterChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-stat",
+              "subcategoryTitle": "散点、雷达与仪表",
+              "image": "assets/widgets/charts/ScatterChart.png",
+              "expectedImage": "assets/widgets/charts/ScatterChart.png",
+              "previewFactory": "basic_scatter_chart",
+              "summary": "基于 `basic_scatter_chart` 预设的散点图，展示二维数值分布。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/ScatterChart.png",
+                  "alt": "ScatterChart 控件截图",
+                  "caption": "ScatterChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_scatter_chart"
+              }
+            },
+            {
+              "id": "RadarChart",
+              "name": "RadarChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-stat",
+              "subcategoryTitle": "散点、雷达与仪表",
+              "image": "assets/widgets/charts/RadarChart.png",
+              "expectedImage": "assets/widgets/charts/RadarChart.png",
+              "previewFactory": "basic_radar_chart",
+              "summary": "基于 `basic_radar_chart` 预设的雷达图，多维指标对比。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/RadarChart.png",
+                  "alt": "RadarChart 控件截图",
+                  "caption": "RadarChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_radar_chart"
+              }
+            },
+            {
+              "id": "GaugeChart",
+              "name": "GaugeChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-stat",
+              "subcategoryTitle": "散点、雷达与仪表",
+              "image": "assets/widgets/charts/GaugeChart.png",
+              "expectedImage": "assets/widgets/charts/GaugeChart.png",
+              "previewFactory": "basic_gauge_chart",
+              "summary": "基于 `basic_gauge_chart` 预设的仪表盘，展示当前数值进度。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/GaugeChart.png",
+                  "alt": "GaugeChart 控件截图",
+                  "caption": "GaugeChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_gauge_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-advanced",
+          "title": "K 线、树图、地图与三维",
+          "subcategory": "charts-advanced",
+          "widgets": [
+            {
+              "id": "CandlestickChart",
+              "name": "CandlestickChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "K 线、树图、地图与三维",
+              "image": "assets/widgets/charts/CandlestickChart.png",
+              "expectedImage": "assets/widgets/charts/CandlestickChart.png",
+              "previewFactory": "basic_candlestick_chart",
+              "summary": "基于 `basic_candlestick_chart` 预设的 K 线图，带缩放区间与十字光标。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/CandlestickChart.png",
+                  "alt": "CandlestickChart 控件截图",
+                  "caption": "CandlestickChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_candlestick_chart"
+              }
+            },
+            {
+              "id": "TreemapChart",
+              "name": "TreemapChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "K 线、树图、地图与三维",
+              "image": "assets/widgets/charts/TreemapChart.png",
+              "expectedImage": "assets/widgets/charts/TreemapChart.png",
+              "previewFactory": "treemap_chart",
+              "summary": "基于 `treemap_chart` 预设的矩形树图，按面积展示层级占比。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/TreemapChart.png",
+                  "alt": "TreemapChart 控件截图",
+                  "caption": "TreemapChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import treemap_chart"
+              }
+            },
+            {
+              "id": "MapChart",
+              "name": "MapChart",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "K 线、树图、地图与三维",
+              "image": "assets/widgets/charts/MapChart.png",
+              "expectedImage": "assets/widgets/charts/MapChart.png",
+              "previewFactory": "geo_scatter_chart",
+              "summary": "基于 `geo_scatter_chart` 预设的地理散点图，叠加区域地图展示点位权重。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/MapChart.png",
+                  "alt": "MapChart 控件截图",
+                  "caption": "MapChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import geo_scatter_chart"
+              }
+            },
+            {
+              "id": "Chart3D",
+              "name": "Chart3D",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "图表",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "K 线、树图、地图与三维",
+              "image": "assets/widgets/charts/Chart3D.png",
+              "expectedImage": "assets/widgets/charts/Chart3D.png",
+              "previewFactory": "bar_3d_chart",
+              "summary": "基于 `bar_3d_chart` 预设的三维柱状图，展示三维数据柱体。",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/Chart3D.png",
+                  "alt": "Chart3D 控件截图",
+                  "caption": "Chart3D"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import bar_3d_chart"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-drawing",
+      "title": "绘图与三维",
+      "category": "基础控件",
+      "section": "basic",
+      "sectionTitle": "基础控件",
+      "pageType": "category",
+      "filters": [
+        "all",
+        "official",
+        "pro",
+        "enhanced",
+        "custom"
+      ],
+      "lead": "2D/3D 画布、三维格式读取（图片、PCD、PLY、STL、GLB）与场景面板和辅助工具。",
+      "widgetGroups": [
+        {
+          "id": "drawing-canvas",
+          "title": "2D/3D 画布",
+          "subcategory": "drawing-canvas",
+          "widgets": [
+            {
+              "id": "VispyWidget2D",
+              "name": "VispyWidget2D",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D 画布",
+              "image": "assets/widgets/drawing/VispyWidget2D.png",
+              "expectedImage": "assets/widgets/drawing/VispyWidget2D.png",
+              "previewFactory": "vispy_widget2_d",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/VispyWidget2D.png",
+                  "alt": "VispyWidget2D 控件截图",
+                  "caption": "VispyWidget2D"
+                }
+              ],
+              "summary": "封装 2D 网格、缩放平移相机与常见图元管理接口。",
+              "api": {
+                "importPath": "from fluentkit import VispyWidget2D, VISPY_AVAILABLE",
+                "signature": "VispyWidget2D(parent=None)",
+                "methods": "`set_theme(is_dark: bool)`、`add_line(pos, color=\"white\", width=1.0) -> str`、`add_markers(pos, colors=\"white\", sizes=5.0, symbol=\"o\") -> str`、`add_rectangle`、`add_ellipse`、`add_polygon`、`add_image`、`add_text`、`remove_visual(id)`、`update_visual(id, ...)`、`clear_all`、`auto_range`",
+                "signals": "`visualAdded(str)`、`visualRemoved(str)`"
+              },
+              "code": "import numpy as np\nfrom fluentkit import VispyWidget2D, VISPY_AVAILABLE if VISPY_AVAILABLE: w2d = VispyWidget2D x = np.linspace(0, 10, 200) line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0)) w2d.auto_range",
+              "codeKind": "snippet",
+              "extraDep": "需 [full]"
+            },
+            {
+              "id": "VispyWidget3D",
+              "name": "VispyWidget3D",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D 画布",
+              "image": "assets/widgets/drawing/VispyWidget3D.png",
+              "expectedImage": "assets/widgets/drawing/VispyWidget3D.png",
+              "previewFactory": "vispy_widget3_d",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/VispyWidget3D.png",
+                  "alt": "VispyWidget3D 控件截图",
+                  "caption": "VispyWidget3D"
+                }
+              ],
+              "summary": "封装 3D 相机（默认 `turntable`）与点云、网格、曲面、体渲染能力。注意参数名为 `sizes`（复数）。",
+              "api": {
+                "importPath": "from fluentkit import VispyWidget3D",
+                "signature": "VispyWidget3D(parent=None, camera_mode: str=\"turntable\")",
+                "methods": "`add_points(xyz, colors=\"white\", sizes=5.0, symbol=\"disc\") -> str`、`add_line3d`、`add_mesh`、`add_surface`、`add_volume`、`add_axes`、`add_gridlines`、`add_text3d`、`set_view`、`auto_range`",
+                "signals": "`visualAdded(str)`、`visualRemoved(str)`"
+              },
+              "code": "import numpy as np\nfrom fluentkit import VispyWidget3D, VISPY_AVAILABLE if VISPY_AVAILABLE: w3d = VispyWidget3D(camera_mode=\"turntable\") pts = np.random.normal(size=(800, 3)) pts_id = w3d.add_points(pts, sizes=4) w3d.add_axes w3d.auto_range",
+              "codeKind": "snippet",
+              "extraDep": "需 [full]"
+            },
+            {
+              "id": "DrawingView",
+              "name": "DrawingView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D 画布",
+              "image": "assets/widgets/drawing/DrawingView.png",
+              "expectedImage": "assets/widgets/drawing/DrawingView.png",
+              "previewFactory": "drawing_view",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/DrawingView.png",
+                  "alt": "DrawingView 控件截图",
+                  "caption": "DrawingView"
+                }
+              ],
+              "summary": "`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；`DrawingView` 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 `legacy_defaults=True` 可恢复旧版默认平移）。底层 `canvas` 监听 `camera.transform.changed` 并发射 `cameraChanged` 以驱动叠加层即时同步。",
+              "api": {
+                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
+                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
+                "methods": "`addLine(points, style=None)`、`addBezierCurve(control_points, degree=2, style=None)`、`addArc(center, radius, start_angle, end_angle, style=None)`、`addCircle(center, radius, style=None)`、`addRectangle(pos, size, style=None)`、`addPolygon(vertices, style=None)`、`addMarkers(positions, sizes=None, symbol=\"o\", style=None)`、`addImage(data, ...)`、`addStation(x, y, name=\"\", ...)`、`addPath(start_station_id, end_station_id, direction=\"forward\", ...)`、`setPathDirection(path_id, direction)`、`getPathDirection(path_id)`、`setCoordLabelVisible(visible)`、`isCoordLabelVisible`、`createRectangleWithSize(pos, width_text, height_text, ...)`、`saveDocumentSnapshot`、`loadDocumentSnapshot(snapshot)`、`setBasemapCalibration(calibration)`、`setSnapEnabled(enabled)`、`setOrthoEnabled(enabled)`、`removePrimitive(primitive_id)`、`updatePrimitive(primitive_id, **kwargs)`、`clearAll`、`shutdown`",
+                "signals": "`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`、`changeSetCommitted(object)`、`constraintConflict(object)`、`deleteBlocked(object)`（底层 `canvas` 另发射 `mouseMoved` 与 `cameraChanged`）"
+              },
+              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
+              "codeKind": "snippet",
+              "extraDep": "需 [full]",
+              "aliases": [
+                "DrawingView"
+              ]
+            },
+            {
+              "id": "InteractiveDrawingWidget",
+              "name": "InteractiveDrawingWidget",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D 画布",
+              "image": "assets/widgets/drawing/InteractiveDrawingWidget.png",
+              "expectedImage": "assets/widgets/drawing/InteractiveDrawingWidget.png",
+              "previewFactory": "interactive_drawing_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/InteractiveDrawingWidget.png",
+                  "alt": "InteractiveDrawingWidget 控件截图",
+                  "caption": "InteractiveDrawingWidget"
+                }
+              ],
+              "summary": "`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；`DrawingView` 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 `legacy_defaults=True` 可恢复旧版默认平移）。底层 `canvas` 监听 `camera.transform.changed` 并发射 `cameraChanged` 以驱动叠加层即时同步。",
+              "api": {
+                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
+                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
+                "methods": "`addLine(points, style=None)`、`addBezierCurve(control_points, degree=2, style=None)`、`addArc(center, radius, start_angle, end_angle, style=None)`、`addCircle(center, radius, style=None)`、`addRectangle(pos, size, style=None)`、`addPolygon(vertices, style=None)`、`addMarkers(positions, sizes=None, symbol=\"o\", style=None)`、`addImage(data, ...)`、`addStation(x, y, name=\"\", ...)`、`addPath(start_station_id, end_station_id, direction=\"forward\", ...)`、`setPathDirection(path_id, direction)`、`getPathDirection(path_id)`、`setCoordLabelVisible(visible)`、`isCoordLabelVisible`、`createRectangleWithSize(pos, width_text, height_text, ...)`、`saveDocumentSnapshot`、`loadDocumentSnapshot(snapshot)`、`setBasemapCalibration(calibration)`、`setSnapEnabled(enabled)`、`setOrthoEnabled(enabled)`、`removePrimitive(primitive_id)`、`updatePrimitive(primitive_id, **kwargs)`、`clearAll`、`shutdown`",
+                "signals": "`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`、`changeSetCommitted(object)`、`constraintConflict(object)`、`deleteBlocked(object)`（底层 `canvas` 另发射 `mouseMoved` 与 `cameraChanged`）"
+              },
+              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
+              "codeKind": "snippet",
+              "extraDep": "需 [full]",
+              "aliases": [
+                "DrawingView"
+              ]
+            },
+            {
+              "id": "VispySceneView",
+              "name": "VispySceneView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D 画布",
+              "image": "assets/widgets/drawing/VispySceneView.png",
+              "expectedImage": "assets/widgets/drawing/VispySceneView.png",
+              "previewFactory": "vispy_scene_view",
+              "summary": "多格式三维场景视图，支持加载 PCD/STL/PLY/GLB/图片、图层管理与相机适配。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/VispySceneView.png",
+                  "alt": "VispySceneView 控件截图",
+                  "caption": "VispySceneView"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import VispySceneView"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drawing-assets",
+          "title": "三维格式读取",
+          "subcategory": "drawing-assets",
+          "widgets": [
+            {
+              "id": "ImageAsset",
+              "name": "ImageAsset",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "三维格式读取",
+              "image": "assets/widgets/drawing/ImageAsset.png",
+              "expectedImage": "assets/widgets/drawing/ImageAsset.png",
+              "previewFactory": "image_asset",
+              "summary": "通过 `read_asset` 读取 PNG/JPG/BMP 图像资源并渲染为图像平面。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ImageAsset.png",
+                  "alt": "ImageAsset 控件截图",
+                  "caption": "ImageAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "PcdAsset",
+              "name": "PcdAsset",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "三维格式读取",
+              "image": "assets/widgets/drawing/PcdAsset.png",
+              "expectedImage": "assets/widgets/drawing/PcdAsset.png",
+              "previewFactory": "pcd_asset",
+              "summary": "通过 `read_asset` 读取 PCD 点云并渲染为场景点云图层。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/PcdAsset.png",
+                  "alt": "PcdAsset 控件截图",
+                  "caption": "PcdAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "PlyAsset",
+              "name": "PlyAsset",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "三维格式读取",
+              "image": "assets/widgets/drawing/PlyAsset.png",
+              "expectedImage": "assets/widgets/drawing/PlyAsset.png",
+              "previewFactory": "ply_asset",
+              "summary": "通过 `read_asset` 读取 PLY 网格与顶点色并渲染场景网格。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/PlyAsset.png",
+                  "alt": "PlyAsset 控件截图",
+                  "caption": "PlyAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "StlAsset",
+              "name": "StlAsset",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "三维格式读取",
+              "image": "assets/widgets/drawing/StlAsset.png",
+              "expectedImage": "assets/widgets/drawing/StlAsset.png",
+              "previewFactory": "stl_asset",
+              "summary": "通过 `read_asset` 读取 STL 三角网格并渲染场景网格。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/StlAsset.png",
+                  "alt": "StlAsset 控件截图",
+                  "caption": "StlAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "GlbAsset",
+              "name": "GlbAsset",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "三维格式读取",
+              "image": "assets/widgets/drawing/GlbAsset.png",
+              "expectedImage": "assets/widgets/drawing/GlbAsset.png",
+              "previewFactory": "glb_asset",
+              "summary": "通过 `read_asset` 读取 GLB 层级节点、子网格与内嵌纹理并渲染场景。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/GlbAsset.png",
+                  "alt": "GlbAsset 控件截图",
+                  "caption": "GlbAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drawing-scene-panel",
+          "title": "场景面板与辅助",
+          "subcategory": "drawing-scene-panel",
+          "widgets": [
+            {
+              "id": "ScenePropertyPanel",
+              "name": "ScenePropertyPanel",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/ScenePropertyPanel.png",
+              "expectedImage": "assets/widgets/drawing/ScenePropertyPanel.png",
+              "previewFactory": "scene_property_panel",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ScenePropertyPanel.png",
+                  "alt": "ScenePropertyPanel 控件截图",
+                  "caption": "ScenePropertyPanel"
+                }
+              ],
+              "summary": "基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。",
+              "api": {
+                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
+                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
+                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
+                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
+              },
+              "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
+              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
+              "codeKind": "snippet",
+              "codeTitle": "ScenePropertyPanel 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "ScenePropertyBinder",
+              "name": "ScenePropertyBinder",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/ScenePropertyBinder.png",
+              "expectedImage": "assets/widgets/drawing/ScenePropertyBinder.png",
+              "previewFactory": "scene_property_binder",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ScenePropertyBinder.png",
+                  "alt": "ScenePropertyBinder 控件截图",
+                  "caption": "ScenePropertyBinder"
+                }
+              ],
+              "summary": "基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。",
+              "api": {
+                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
+                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
+                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
+                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
+              },
+              "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
+              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
+              "codeKind": "snippet",
+              "codeTitle": "ScenePropertyBinder 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "LayerPanel",
+              "name": "LayerPanel",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/LayerPanel.png",
+              "expectedImage": "assets/widgets/drawing/LayerPanel.png",
+              "previewFactory": "layer_panel",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/LayerPanel.png",
+                  "alt": "LayerPanel 控件截图",
+                  "caption": "LayerPanel"
+                }
+              ],
+              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "LayerPanel 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "AxisIndicator",
+              "name": "AxisIndicator",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/AxisIndicator.png",
+              "expectedImage": "assets/widgets/drawing/AxisIndicator.png",
+              "previewFactory": "axis_indicator",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/AxisIndicator.png",
+                  "alt": "AxisIndicator 控件截图",
+                  "caption": "AxisIndicator"
+                }
+              ],
+              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "AxisIndicator 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "ViewCube",
+              "name": "ViewCube",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/ViewCube.png",
+              "expectedImage": "assets/widgets/drawing/ViewCube.png",
+              "previewFactory": "view_cube",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ViewCube.png",
+                  "alt": "ViewCube 控件截图",
+                  "caption": "ViewCube"
+                }
+              ],
+              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "ViewCube 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "ScaleBar",
+              "name": "ScaleBar",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/ScaleBar.png",
+              "expectedImage": "assets/widgets/drawing/ScaleBar.png",
+              "previewFactory": "scale_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ScaleBar.png",
+                  "alt": "ScaleBar 控件截图",
+                  "caption": "ScaleBar"
+                }
+              ],
+              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "ScaleBar 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "MeasureTool",
+              "name": "MeasureTool",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/MeasureTool.png",
+              "expectedImage": "assets/widgets/drawing/MeasureTool.png",
+              "previewFactory": "measure_tool",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/MeasureTool.png",
+                  "alt": "MeasureTool 控件截图",
+                  "caption": "MeasureTool"
+                }
+              ],
+              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "MeasureTool 示例",
+              "extraDep": "可选 numpy / vispy"
+            },
+            {
+              "id": "ColorBar",
+              "name": "ColorBar",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "绘图与三维",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "场景面板与辅助",
+              "image": "assets/widgets/drawing/ColorBar.png",
+              "expectedImage": "assets/widgets/drawing/ColorBar.png",
+              "previewFactory": "color_bar",
+              "summary": "随选中图层标量场同步更新的伪彩梯度色阶条。",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ColorBar.png",
+                  "alt": "ColorBar 控件截图",
+                  "caption": "ColorBar"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.vispy import ColorBar"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-ai",
+      "title": "对话与 AI",
+      "category": "基础控件",
+      "section": "basic",
+      "sectionTitle": "基础控件",
+      "pageType": "category",
+      "filters": [
+        "all",
+        "official",
+        "pro",
+        "enhanced",
+        "custom"
+      ],
+      "lead": "原生对话与 Web 流式对话、助手面板、AI 卡片、附件引用与内容解析。",
+      "widgetGroups": [
+        {
+          "id": "ai-native-chat",
+          "title": "原生对话",
+          "subcategory": "ai-native-chat",
+          "widgets": [
+            {
+              "id": "ChatConversationView",
+              "name": "ChatConversationView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "原生对话",
+              "image": "assets/widgets/ai/ChatConversationView.png",
+              "expectedImage": "assets/widgets/ai/ChatConversationView.png",
+              "previewFactory": "chat_conversation_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ChatConversationView.png",
+                  "alt": "ChatConversationView 控件截图",
+                  "caption": "ChatConversationView"
+                }
+              ],
+              "summary": "继承 `SmoothScrollArea` 的会话容器，内置时间戳标签、自动滚动到底部与消息列表管理。",
+              "difference": "启动瞬时完成、无需 `QtWebEngine`；适合日志对话、工单回复或轻量化桌面端。",
+              "api": {
+                "importPath": "from fluentkit import ChatConversationView, ChatRole",
+                "signature": "ChatConversationView(parent=None)",
+                "methods": "`addTimestamp(text)`、`addMessage(role, text_or_segments=\"\", avatar=None, show_actions=False)`、`messages`、`clear`",
+                "signals": "`messageAdded(ChatMessageWidget)`"
+              },
+              "code": "from fluentkit import ChatConversationView, ChatRole cv = ChatConversationView\ncv.addTimestamp(\"今天 14:30\")\ncv.addMessage(ChatRole.USER, \"如何切换暗色主题并设置主色？\") # 注意：text_or_segments 中代码块必须是 (language, code) 二元组，而非 dict\ncv.addMessage( ChatRole.ASSISTANT, [ \"调用 setTheme 与 setThemeColor 即可：\", (\"python\", \"setTheme(Theme.DARK)\\nsetThemeColor('#009faa')\"), ], show_actions=True\n)",
+              "codeKind": "snippet"
+            },
+            {
+              "id": "ChatMessageWidget",
+              "name": "ChatMessageWidget",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "原生对话",
+              "image": "assets/widgets/ai/ChatMessageWidget.png",
+              "expectedImage": "assets/widgets/ai/ChatMessageWidget.png",
+              "previewFactory": "chat_message_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ChatMessageWidget.png",
+                  "alt": "ChatMessageWidget 控件截图",
+                  "caption": "ChatMessageWidget"
+                }
+              ],
+              "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
+              "api": {
+                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
+                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
+                "methods": "`role`、`segments`、`plainText`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode`",
+                "signals": "`copyClicked`、`editClicked`、`deleteClicked`；`CodeBlockWidget.copied(str)`"
+              },
+              "notes": [
+                "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
+              ],
+              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+              "codeKind": "snippet",
+              "aliases": [
+                "CodeBlockWidget",
+                "ChatBubble",
+                "ChatMessageActionBar",
+                "ChatTimestampLabel",
+                "CodeBlock"
+              ]
+            },
+            {
+              "id": "CodeBlockWidget",
+              "name": "CodeBlockWidget",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "原生对话",
+              "image": "assets/widgets/ai/CodeBlockWidget.png",
+              "expectedImage": "assets/widgets/ai/CodeBlockWidget.png",
+              "previewFactory": "code_block_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/CodeBlockWidget.png",
+                  "alt": "CodeBlockWidget 控件截图",
+                  "caption": "CodeBlockWidget"
+                }
+              ],
+              "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
+              "api": {
+                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
+                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
+                "methods": "`role`、`segments`、`plainText`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode`",
+                "signals": "`copyClicked`、`editClicked`、`deleteClicked`；`CodeBlockWidget.copied(str)`"
+              },
+              "notes": [
+                "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
+              ],
+              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+              "codeKind": "snippet",
+              "aliases": [
+                "CodeBlockWidget",
+                "ChatBubble",
+                "ChatMessageActionBar",
+                "ChatTimestampLabel",
+                "CodeBlock"
+              ]
+            },
+            {
+              "id": "ChatBubble",
+              "name": "ChatBubble",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "原生对话",
+              "image": "assets/widgets/ai/ChatBubble.png",
+              "expectedImage": "assets/widgets/ai/ChatBubble.png",
+              "previewFactory": "chat_bubble",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ChatBubble.png",
+                  "alt": "ChatBubble 控件截图",
+                  "caption": "ChatBubble"
+                }
+              ],
+              "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
+              "api": {
+                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
+                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
+                "methods": "`role`、`segments`、`plainText`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode`",
+                "signals": "`copyClicked`、`editClicked`、`deleteClicked`；`CodeBlockWidget.copied(str)`"
+              },
+              "notes": [
+                "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
+              ],
+              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+              "codeKind": "snippet",
+              "aliases": [
+                "CodeBlockWidget",
+                "ChatBubble",
+                "ChatMessageActionBar",
+                "ChatTimestampLabel",
+                "CodeBlock"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-web-chat",
+          "title": "Web 对话",
+          "subcategory": "ai-web-chat",
+          "widgets": [
+            {
+              "id": "StreamingChatView",
+              "name": "StreamingChatView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-web-chat",
+              "subcategoryTitle": "Web 对话",
+              "image": "assets/widgets/ai/StreamingChatView.png",
+              "expectedImage": "assets/widgets/ai/StreamingChatView.png",
+              "previewFactory": "streaming_chat_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/StreamingChatView.png",
+                  "alt": "StreamingChatView 控件截图",
+                  "caption": "StreamingChatView"
+                }
+              ],
+              "summary": "面向 LLM 流式回复的高质量对话视图，导出 `WEBENGINE_AVAILABLE` 布尔标记供无 WebEngine 环境自动降级至 `ChatConversationView`。",
+              "difference": "原生支持完整 Markdown、表格、LaTeX/KaTeX 公式与多语言高亮；代价是需要 `QtWebEngine` 依赖与更高内存占用。",
+              "api": {
+                "importPath": "from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE",
+                "signature": "StreamingChatView(parent=None)",
+                "methods": "`setTheme(dark: bool, accent: str=None)`、`appendMessage(role, content_md, msg_id=None, show_actions=False) -> str`、`beginStream(role=\"assistant\", msg_id=None, show_actions=False) -> str`、`appendStream(msg_id, chunk)`、`endStream(msg_id)`、`removeMessage(msg_id)`、`clear`、`scrollToBottom`",
+                "signals": "`copyRequested(str, str)`、`actionRequested(str, str)`、`pageReady`、`scrollStateChanged(bool)`"
+              },
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit import ChatConversationView, ChatRole\nfrom fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE app = QApplication(sys.argv) if WEBENGINE_AVAILABLE: chat = StreamingChatView chat.resize(760, 420) def start_demo: chat.setTheme(True, \"#1bc7d4\") # dark: bool，切勿传 \"light\" 字符串 chat.appendMessage(\"user\", \"解释一下 PySide6 的信号槽\") msg_id = chat.beginStream(\"assistant\") chat.appendStream(msg_id, \"**信号槽**用于对象间解耦通信：\\n\\n\") chat.appendStream(msg_id, \"```python\\nbtn.clicked.connect(handler)\\n```\") chat.endStream(msg_id) chat.pageReady.connect(start_demo) chat.copyRequested.connect(lambda mid, text: print(\"copied:\", len(text))) chat.show\nelse: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, \"已自动降级为纯 Qt 原生对话\") fallback.show sys.exit(app.exec)",
+              "codeKind": "standalone",
+              "extraDep": "需 QtWebEngine"
+            }
+          ]
+        },
+        {
+          "id": "ai-assistant",
+          "title": "助手面板",
+          "subcategory": "ai-assistant",
+          "widgets": [
+            {
+              "id": "assistant-panel",
+              "name": "AssistantPanel（模拟流式）",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-assistant",
+              "subcategoryTitle": "助手面板",
+              "image": "assets/widgets/ai/assistant-panel.png",
+              "expectedImage": "assets/widgets/ai/assistant-panel.png",
+              "previewFactory": "assistant_panel",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/assistant-panel.png",
+                  "alt": "AssistantPanel（模拟流式） 控件截图",
+                  "caption": "AssistantPanel（模拟流式）"
+                }
+              ],
+              "summary": "无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。",
+              "api": {
+                "importPath": "from fluentkit import AssistantPanel, SuggestionItem, CitationItem",
+                "signature": "AssistantPanel(parent=None, *, title='AI 助手', suggestions=, shortcutMode=SendShortcutMode.ENTER)",
+                "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
+                "signals": "sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)"
+              },
+              "keywords": "ai assistant streaming chat 助手 流式 对话",
+              "code": "from fluentkit import AssistantPanel, SuggestionItem panel = AssistantPanel( title=\"AI 助手（模拟）\", suggestions=[SuggestionItem(\"解释代码\", \"分析当前选中模块\", \"请解释 ScenePropertyPanel\")],\n)\nmsg_id = panel.beginStream(prompt=\"请解释 ScenePropertyPanel\")\npanel.appendStream(\"它基于 PropertyGrid 与 VispySceneView 双向联动。\", msg_id=msg_id)\npanel.endStream(msg_id=msg_id)",
+              "codeKind": "snippet",
+              "codeTitle": "AssistantPanel（模拟流式） 示例"
+            }
+          ]
+        },
+        {
+          "id": "ai-cards",
+          "title": "AI 卡片",
+          "subcategory": "ai-cards",
+          "widgets": [
+            {
+              "id": "ExtendedToolCallCard",
+              "name": "ExtendedToolCallCard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/ExtendedToolCallCard.png",
+              "expectedImage": "assets/widgets/ai/ExtendedToolCallCard.png",
+              "previewFactory": "extended_tool_call_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ExtendedToolCallCard.png",
+                  "alt": "ExtendedToolCallCard 控件截图",
+                  "caption": "ExtendedToolCallCard"
+                }
+              ],
+              "summary": "扩展工具调用卡片 `ExtendedToolCallCard`（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 `EditableApprovalCard`（支持草稿修订、决裁原因与过期标记）。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
+                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
+                "methods": "`ExtendedToolCallCard.record`、`updateRecord(rec)`；`EditableApprovalCard.draftDiff`、`setViewIndex(idx)`、`copyOriginal`、`markSuperseded(...)`、`submitDecision(...)`、`updateRecord(rec)`",
+                "signals": "`ExtendedToolCallCard`: `copied`；`EditableApprovalCard`: `decisionSubmitted`、`draftChanged`、`copied`"
+              },
+              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"应用配置补丁\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
+              "codeKind": "snippet",
+              "aliases": [
+                "EditableApprovalCard",
+                "ToolCallRecord",
+                "ApprovalRecord",
+                "ApprovalDecisionRequest"
+              ]
+            },
+            {
+              "id": "EditableApprovalCard",
+              "name": "EditableApprovalCard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/EditableApprovalCard.png",
+              "expectedImage": "assets/widgets/ai/EditableApprovalCard.png",
+              "previewFactory": "editable_approval_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/EditableApprovalCard.png",
+                  "alt": "EditableApprovalCard 控件截图",
+                  "caption": "EditableApprovalCard"
+                }
+              ],
+              "summary": "扩展工具调用卡片 `ExtendedToolCallCard`（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 `EditableApprovalCard`（支持草稿修订、决裁原因与过期标记）。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
+                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
+                "methods": "`ExtendedToolCallCard.record`、`updateRecord(rec)`；`EditableApprovalCard.draftDiff`、`setViewIndex(idx)`、`copyOriginal`、`markSuperseded(...)`、`submitDecision(...)`、`updateRecord(rec)`",
+                "signals": "`ExtendedToolCallCard`: `copied`；`EditableApprovalCard`: `decisionSubmitted`、`draftChanged`、`copied`"
+              },
+              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"应用配置补丁\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
+              "codeKind": "snippet",
+              "aliases": [
+                "EditableApprovalCard",
+                "ToolCallRecord",
+                "ApprovalRecord",
+                "ApprovalDecisionRequest"
+              ]
+            },
+            {
+              "id": "SuggestionCardGroup",
+              "name": "SuggestionCardGroup",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/SuggestionCardGroup.png",
+              "expectedImage": "assets/widgets/ai/SuggestionCardGroup.png",
+              "previewFactory": "suggestion_card_group",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SuggestionCardGroup.png",
+                  "alt": "SuggestionCardGroup 控件截图",
+                  "caption": "SuggestionCardGroup"
+                }
+              ],
+              "summary": "顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 ](#/liber-ai)。",
+              "api": {
+                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
+                "methods": "`SuggestionCardGroup.layoutMode`、`setLayoutMode(...)`、`columns`、`setColumns(n)`、`cards`、`setItems(items)`、`addSuggestion(item)`",
+                "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
+              },
+              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+              "codeKind": "snippet",
+              "aliases": [
+                "SuggestionCard",
+                "SuggestionLayout",
+                "ApprovalStatus",
+                "AssistantState",
+                "AssistantMessageRole",
+                "AssistantMessage",
+                "DiffLineType",
+                "DiffLine",
+                "DiffHunk",
+                "DiffFile",
+                "parseUnifiedDiff"
+              ]
+            },
+            {
+              "id": "SuggestionCard",
+              "name": "SuggestionCard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/SuggestionCard.png",
+              "expectedImage": "assets/widgets/ai/SuggestionCard.png",
+              "previewFactory": "suggestion_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SuggestionCard.png",
+                  "alt": "SuggestionCard 控件截图",
+                  "caption": "SuggestionCard"
+                }
+              ],
+              "summary": "顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 ](#/liber-ai)。",
+              "api": {
+                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
+                "methods": "`SuggestionCardGroup.layoutMode`、`setLayoutMode(...)`、`columns`、`setColumns(n)`、`cards`、`setItems(items)`、`addSuggestion(item)`",
+                "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
+              },
+              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+              "codeKind": "snippet",
+              "aliases": [
+                "SuggestionCard",
+                "SuggestionLayout",
+                "ApprovalStatus",
+                "AssistantState",
+                "AssistantMessageRole",
+                "AssistantMessage",
+                "DiffLineType",
+                "DiffLine",
+                "DiffHunk",
+                "DiffFile",
+                "parseUnifiedDiff"
+              ]
+            },
+            {
+              "id": "ToolCallCard",
+              "name": "ToolCallCard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/ToolCallCard.png",
+              "expectedImage": "assets/widgets/ai/ToolCallCard.png",
+              "previewFactory": "tool_call_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ToolCallCard.png",
+                  "alt": "ToolCallCard 控件截图",
+                  "caption": "ToolCallCard"
+                }
+              ],
+              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "ToolCallCard 示例"
+            },
+            {
+              "id": "DiffView",
+              "name": "DiffView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/DiffView.png",
+              "expectedImage": "assets/widgets/ai/DiffView.png",
+              "previewFactory": "diff_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/DiffView.png",
+                  "alt": "DiffView 控件截图",
+                  "caption": "DiffView"
+                }
+              ],
+              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "DiffView 示例"
+            },
+            {
+              "id": "ApprovalCard",
+              "name": "ApprovalCard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/ApprovalCard.png",
+              "expectedImage": "assets/widgets/ai/ApprovalCard.png",
+              "previewFactory": "approval_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ApprovalCard.png",
+                  "alt": "ApprovalCard 控件截图",
+                  "caption": "ApprovalCard"
+                }
+              ],
+              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "ApprovalCard 示例"
+            },
+            {
+              "id": "CitationView",
+              "name": "CitationView",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI 卡片",
+              "image": "assets/widgets/ai/CitationView.png",
+              "expectedImage": "assets/widgets/ai/CitationView.png",
+              "previewFactory": "citation_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/CitationView.png",
+                  "alt": "CitationView 控件截图",
+                  "caption": "CitationView"
+                }
+              ],
+              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "CitationView 示例"
+            }
+          ]
+        },
+        {
+          "id": "ai-attachments",
+          "title": "附件与引用",
+          "subcategory": "ai-attachments",
+          "widgets": [
+            {
+              "id": "AttachmentChip",
+              "name": "AttachmentChip",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "附件与引用",
+              "image": "assets/widgets/ai/AttachmentChip.png",
+              "expectedImage": "assets/widgets/ai/AttachmentChip.png",
+              "previewFactory": "attachment_chip",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/AttachmentChip.png",
+                  "alt": "AttachmentChip 控件截图",
+                  "caption": "AttachmentChip"
+                }
+              ],
+              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            },
+            {
+              "id": "AttachmentStrip",
+              "name": "AttachmentStrip",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "附件与引用",
+              "image": "assets/widgets/ai/AttachmentStrip.png",
+              "expectedImage": "assets/widgets/ai/AttachmentStrip.png",
+              "previewFactory": "attachment_strip",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/AttachmentStrip.png",
+                  "alt": "AttachmentStrip 控件截图",
+                  "caption": "AttachmentStrip"
+                }
+              ],
+              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            },
+            {
+              "id": "SceneCitationCard",
+              "name": "SceneCitationCard",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "附件与引用",
+              "image": "assets/widgets/ai/SceneCitationCard.png",
+              "expectedImage": "assets/widgets/ai/SceneCitationCard.png",
+              "previewFactory": "scene_citation_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SceneCitationCard.png",
+                  "alt": "SceneCitationCard 控件截图",
+                  "caption": "SceneCitationCard"
+                }
+              ],
+              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            },
+            {
+              "id": "SceneCitationList",
+              "name": "SceneCitationList",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "附件与引用",
+              "image": "assets/widgets/ai/SceneCitationList.png",
+              "expectedImage": "assets/widgets/ai/SceneCitationList.png",
+              "previewFactory": "scene_citation_list",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SceneCitationList.png",
+                  "alt": "SceneCitationList 控件截图",
+                  "caption": "SceneCitationList"
+                }
+              ],
+              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-parsing",
+          "title": "内容解析",
+          "subcategory": "ai-parsing",
+          "widgets": [
+            {
+              "id": "diff-parsing-models",
+              "name": "Diff 解析模型",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-parsing",
+              "subcategoryTitle": "内容解析",
+              "image": "assets/widgets/ai/diff-parsing-models.png",
+              "expectedImage": "assets/widgets/ai/diff-parsing-models.png",
+              "previewFactory": "diff",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/diff-parsing-models.png",
+                  "alt": "Diff 解析模型 控件截图",
+                  "caption": "Diff 解析模型"
+                }
+              ],
+              "summary": "顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 ](#/liber-ai)。",
+              "api": {
+                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
+                "methods": "`SuggestionCardGroup.layoutMode`、`setLayoutMode(...)`、`columns`、`setColumns(n)`、`cards`、`setItems(items)`、`addSuggestion(item)`",
+                "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
+              },
+              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+              "codeKind": "snippet",
+              "aliases": [
+                "SuggestionCard",
+                "SuggestionLayout",
+                "ApprovalStatus",
+                "AssistantState",
+                "AssistantMessageRole",
+                "AssistantMessage",
+                "DiffLineType",
+                "DiffLine",
+                "DiffHunk",
+                "DiffFile",
+                "parseUnifiedDiff"
+              ]
+            },
+            {
+              "id": "StreamingMarkdownParser",
+              "name": "StreamingMarkdownParser",
+              "origin": "custom",
+              "tag": "二开",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "对话与 AI",
+              "subcategory": "ai-parsing",
+              "subcategoryTitle": "内容解析",
+              "image": "assets/widgets/ai/StreamingMarkdownParser.png",
+              "expectedImage": "assets/widgets/ai/StreamingMarkdownParser.png",
+              "previewFactory": "streaming_markdown_parser",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/StreamingMarkdownParser.png",
+                  "alt": "StreamingMarkdownParser 控件截图",
+                  "caption": "StreamingMarkdownParser"
+                }
+              ],
+              "summary": "面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown",
+                "signature": "StreamingMarkdownParser(*, maxCacheEntries=512)",
+                "methods": "`parse(text, *, citationIndices=, accentColor=\"#0067c0\", dark=False, highlightCode=False)`、`finalize(...)`、`renderHtml(...)`、`rawText`、`clearCache`、`cacheStats`"
+              },
+              "code": "from fluentkit.components.conversations import StreamingMarkdownParser parser = StreamingMarkdownParser\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))",
+              "codeKind": "snippet",
+              "aliases": [
+                "MarkdownBlock",
+                "MarkdownBlockKind",
+                "highlightCodeToHtml",
+                "renderInlineMarkdown"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "materials",
       "title": "材质与主题",
       "category": "材质与主题",
@@ -13462,587 +16263,11 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。",
+      "lead": "异步请求治理与业务组合页。",
       "widgetGroups": [
         {
-          "id": "eng-data-a1-remote",
-          "title": "A1 远程选择",
-          "subcategory": "eng-data-a1-remote",
-          "widgets": [
-            {
-              "id": "RemoteSearchSelector",
-              "name": "RemoteSearchSelector",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a1-remote",
-              "subcategoryTitle": "A1 远程选择",
-              "image": "assets/widgets/eng-data/RemoteSearchSelector.png",
-              "expectedImage": "assets/widgets/eng-data/RemoteSearchSelector.png",
-              "previewFactory": "remote_search_selector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/RemoteSearchSelector.png",
-                  "alt": "RemoteSearchSelector 控件截图",
-                  "caption": "RemoteSearchSelector"
-                }
-              ],
-              "summary": "十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
-                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
-                "methods": "`selectedIds`、`validSelectedIds`、`invalidSelectedIds`、`selectedOptions`、`setSelectedOptions`、`selectOption`、`toggleOption`、`deselectById`、`removeInvalidSelections`、`clearSelection`、`revalidateSelection`、`setSearchText`、`goToPage`、`refresh`、`openSelectedList`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats`、`epochGuard`、`cache`、`dispose`",
-                "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
-              },
-              "notes": [
-                "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
-                "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。"
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "RemoteSingleSelector",
-                "RemoteMultiSelector",
-                "RemoteOption",
-                "RemoteOptionPage",
-                "RemoteOptionSource",
-                "Deterministic100kRemoteOptionSource",
-                "remote-selector"
-              ]
-            },
-            {
-              "id": "RemoteSingleSelector",
-              "name": "RemoteSingleSelector",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a1-remote",
-              "subcategoryTitle": "A1 远程选择",
-              "image": "assets/widgets/eng-data/RemoteSingleSelector.png",
-              "expectedImage": "assets/widgets/eng-data/RemoteSingleSelector.png",
-              "previewFactory": "remote_single_selector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/RemoteSingleSelector.png",
-                  "alt": "RemoteSingleSelector 控件截图",
-                  "caption": "RemoteSingleSelector"
-                }
-              ],
-              "summary": "十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
-                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
-                "methods": "`selectedIds`、`validSelectedIds`、`invalidSelectedIds`、`selectedOptions`、`setSelectedOptions`、`selectOption`、`toggleOption`、`deselectById`、`removeInvalidSelections`、`clearSelection`、`revalidateSelection`、`setSearchText`、`goToPage`、`refresh`、`openSelectedList`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats`、`epochGuard`、`cache`、`dispose`",
-                "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
-              },
-              "notes": [
-                "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
-                "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。"
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "RemoteSingleSelector",
-                "RemoteMultiSelector",
-                "RemoteOption",
-                "RemoteOptionPage",
-                "RemoteOptionSource",
-                "Deterministic100kRemoteOptionSource",
-                "remote-selector"
-              ]
-            },
-            {
-              "id": "RemoteMultiSelector",
-              "name": "RemoteMultiSelector",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a1-remote",
-              "subcategoryTitle": "A1 远程选择",
-              "image": "assets/widgets/eng-data/RemoteMultiSelector.png",
-              "expectedImage": "assets/widgets/eng-data/RemoteMultiSelector.png",
-              "previewFactory": "remote_multi_selector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/RemoteMultiSelector.png",
-                  "alt": "RemoteMultiSelector 控件截图",
-                  "caption": "RemoteMultiSelector"
-                }
-              ],
-              "summary": "十万级远程可搜索单/多选选择器。内部以 `OrderedDict[str, RemoteOption]` 严格按业务 ID 索引已选项（同名不串选），支持跨页与跨搜索保留已选、有界 LRU 分页缓存（默认 3 页）、`RequestEpochGuard` 乱序防护、失效项解释与一键清理、双语切换（`zh_CN` / `en_US`）及完整键盘操作。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
-                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
-                "methods": "`selectedIds`、`validSelectedIds`、`invalidSelectedIds`、`selectedOptions`、`setSelectedOptions`、`selectOption`、`toggleOption`、`deselectById`、`removeInvalidSelections`、`clearSelection`、`revalidateSelection`、`setSearchText`、`goToPage`、`refresh`、`openSelectedList`、`setLanguage(\"zh_CN\"|\"en_US\")`、`cacheStats`、`epochGuard`、`cache`、`dispose`",
-                "signals": "`selectionChanged(list)`、`selectedIdsChanged(list)`、`invalidSelectionChanged(list)`、`queryStateChanged(str)`"
-              },
-              "notes": [
-                "键盘操作：搜索框 `Down`/`Up` 移高亮、`Enter` 提交或切换选中、`PageDown`/`PageUp` 翻页、`Esc` 清空搜索、`Backspace`（空搜索且多选）移除最后一项；「另外 N 项」按钮打开完整已选弹窗（`Delete`/`Backspace`/`Enter`/`Space` 移除、`Esc` 关闭）。",
-                "独立示例：`python -B examples/app_workflows/remote_selector_app.py`；Gallery 入口：分页数据工作区 内的「启动远程搜索选择器示例 」。"
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "RemoteSingleSelector",
-                "RemoteMultiSelector",
-                "RemoteOption",
-                "RemoteOptionPage",
-                "RemoteOptionSource",
-                "Deterministic100kRemoteOptionSource",
-                "remote-selector"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-data-a2-wizard",
-          "title": "A2 异步表单向导",
-          "subcategory": "eng-data-a2-wizard",
-          "widgets": [
-            {
-              "id": "AsyncFormWizard",
-              "name": "AsyncFormWizard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a2-wizard",
-              "subcategoryTitle": "A2 异步表单向导",
-              "image": "assets/widgets/eng-data/AsyncFormWizard.png",
-              "expectedImage": "assets/widgets/eng-data/AsyncFormWizard.png",
-              "previewFactory": "async_form_wizard",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/AsyncFormWizard.png",
-                  "alt": "AsyncFormWizard 控件截图",
-                  "caption": "AsyncFormWizard"
-                }
-              ],
-              "summary": "异步表单步骤向导，集成 `StepProgressBar`、`FluentForm`、`StateView`、`ProgressPushButton` 与 `FlowLayout` 自适应操作栏。支持同步+异步双阶段校验、提交前按顺序复验未通过步骤（修改字段或恢复草稿后旧审批自动失效）、`RequestEpochGuard` 乱序丢弃、草稿快照导出恢复、取消重入以及 `SubmissionLock` 幂等提交与失败重试。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot",
-                "signature": "AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)",
-                "methods": "`setSteps`、`setSubmitHandler`、`goNext`、`goBack`、`submit`、`cancelActiveOperation`、`focusCurrentStep`、`draftData`、`setStepFieldValues`、`exportDraftSnapshot`、`restoreDraftSnapshot`、`clearDraft`、`idempotencyKey`、`setIdempotencyKey`、`state`、`currentStepIndex`、`stepCount`、`isLastStep`、`isOperationActive`、`activeOperation`、`completedSteps`、`ignoredStaleCount`、`blockedDuplicateCount`、`submitAttemptCount`、`epochGuard`、`submissionLock`、`setLanguage`、`dispose`",
-                "signals": "`currentStepChanged(int)`、`stepValidationFailed(int, object)`、`operationCancelled(str)`、`submissionSucceeded(object)`、`submissionFailed(str)`、`draftRestored(object)`、`stateChanged(str)`"
-              },
-              "notes": [
-                "键盘操作：`Alt+Right` / `Ctrl+Enter` / `Ctrl+Return` 校验并前进或末步提交；`Alt+Left` 返回并保留草稿；`Esc` 取消进行中的异步校验/提交或聚焦当前步首个可交互控件；`Tab`/`Shift+Tab` 顺序遍历。",
-                "独立示例：`python -B examples/app_workflows/async_form_wizard_app.py`；Gallery 入口：分页数据工作区 内的「启动异步表单步骤向导示例 」。"
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( AsyncFormWizard, WizardStepSpec, WizardValidationResult,\n)\nfrom fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType def check_name(values, token, on_done, on_error): if str(values.get(\"serviceCode\") or \"\").strip == \"taken-svc\": on_done(WizardValidationResult(ok=False, fieldErrors={\"serviceCode\": \"已被占用\"})) else: on_done(WizardValidationResult(ok=True)) steps = [ WizardStepSpec( key=\"basic\", title=\"基础信息\", fields=(FormFieldSpec(\"serviceCode\", \"服务编码\", FormFieldType.TEXT, required=True),), asyncValidator=check_name, ), WizardStepSpec(key=\"review\", title=\"确认提交\"),\n] app = QApplication(sys.argv)\nwizard = AsyncFormWizard(steps=steps, language=\"zh_CN\")\nwizard.resize(760, 520)\nwizard.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "WizardStepSpec",
-                "WizardValidationResult",
-                "WizardDraftSnapshot",
-                "async-form-wizard"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-data-a3-grid",
-          "title": "A3 数据网格与虚拟化",
-          "subcategory": "eng-data-a3-grid",
-          "widgets": [
-            {
-              "id": "LazyTreeGridModel",
-              "name": "LazyTreeGridModel",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/eng-data/LazyTreeGridModel.png",
-              "expectedImage": "assets/widgets/eng-data/LazyTreeGridModel.png",
-              "previewFactory": "lazy_tree_grid_model",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/LazyTreeGridModel.png",
-                  "alt": "LazyTreeGridModel 控件截图",
-                  "caption": "LazyTreeGridModel"
-                }
-              ],
-              "summary": "树形网格与冻结列视图（及 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
-                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
-                "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId`、`dispose`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
-                "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
-              "codeKind": "snippet",
-              "aliases": [
-                "FrozenColumnTableView",
-                "LazyTreeGridModel",
-                "TreeGridNode",
-                "GroupedDataModel",
-                "FluentDataGridModel",
-                "FluentDataGridProxyModel",
-                "DataGridDelegateBase",
-                "DataGridTextDelegate",
-                "DataGridNumberDelegate",
-                "DataGridDateDelegate",
-                "DataGridStatusDelegate"
-              ]
-            },
-            {
-              "id": "GroupedDataModel",
-              "name": "GroupedDataModel",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/eng-data/GroupedDataModel.png",
-              "expectedImage": "assets/widgets/eng-data/GroupedDataModel.png",
-              "previewFactory": "grouped_data_model",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/GroupedDataModel.png",
-                  "alt": "GroupedDataModel 控件截图",
-                  "caption": "GroupedDataModel"
-                }
-              ],
-              "summary": "树形网格与冻结列视图（及 `FluentDataGrid` 底层模型与类型化委托），支持延迟加载子节点、分组聚合、固定左列同步滚动与大规模表格渲染。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
-                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
-                "methods": "`FluentTreeGrid.expandNodeById(id)`、`collapseNodeById(id)`、`selectNodeById(id)`、`currentNodeId`、`dispose`；`FrozenColumnTableView.setFrozenColumnCount(n)`、`setModel(m)`",
-                "signals": "`FluentTreeGrid`: `nodeExpanded`、`nodeCollapsed`、`nodeDoubleClicked`、`selectionChanged`；`FrozenColumnTableView`: `selectionChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"工作区\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"名称\"), (\"size\", \"大小\")], roots=roots)",
-              "codeKind": "snippet",
-              "aliases": [
-                "FrozenColumnTableView",
-                "LazyTreeGridModel",
-                "TreeGridNode",
-                "GroupedDataModel",
-                "FluentDataGridModel",
-                "FluentDataGridProxyModel",
-                "DataGridDelegateBase",
-                "DataGridTextDelegate",
-                "DataGridNumberDelegate",
-                "DataGridDateDelegate",
-                "DataGridStatusDelegate"
-              ]
-            },
-            {
-              "id": "VirtualListView",
-              "name": "VirtualListView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/eng-data/VirtualListView.png",
-              "expectedImage": "assets/widgets/eng-data/VirtualListView.png",
-              "previewFactory": "virtual_list_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/VirtualListView.png",
-                  "alt": "VirtualListView 控件截图",
-                  "caption": "VirtualListView"
-                }
-              ],
-              "summary": "虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
-                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
-                "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId`",
-                "signals": "`currentItemChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
-              "codeKind": "snippet",
-              "aliases": [
-                "VirtualListModel",
-                "PagedDataGridModel",
-                "PagedDataSource",
-                "PagedDataSourceController",
-                "MockPagedDataSource",
-                "DataSourceQuery",
-                "DataSourceResponse",
-                "SortDirection"
-              ]
-            },
-            {
-              "id": "PagedDataGridModel",
-              "name": "PagedDataGridModel",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/eng-data/PagedDataGridModel.png",
-              "expectedImage": "assets/widgets/eng-data/PagedDataGridModel.png",
-              "previewFactory": "paged_data_grid_model",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/PagedDataGridModel.png",
-                  "alt": "PagedDataGridModel 控件截图",
-                  "caption": "PagedDataGridModel"
-                }
-              ],
-              "summary": "虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
-                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
-                "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId`",
-                "signals": "`currentItemChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
-              "codeKind": "snippet",
-              "aliases": [
-                "VirtualListModel",
-                "PagedDataGridModel",
-                "PagedDataSource",
-                "PagedDataSourceController",
-                "MockPagedDataSource",
-                "DataSourceQuery",
-                "DataSourceResponse",
-                "SortDirection"
-              ]
-            },
-            {
-              "id": "PagedDataSourceController",
-              "name": "PagedDataSourceController",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 数据网格与虚拟化",
-              "image": "assets/widgets/eng-data/PagedDataSourceController.png",
-              "expectedImage": "assets/widgets/eng-data/PagedDataSourceController.png",
-              "previewFactory": "paged_data_source_controller",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/PagedDataSourceController.png",
-                  "alt": "PagedDataSourceController 控件截图",
-                  "caption": "PagedDataSourceController"
-                }
-              ],
-              "summary": "虚拟化分页列表与异步分页数据源控制器，支持按页请求、查询参数对象化、排序方向枚举与模拟数据源测试。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
-                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
-                "methods": "`VirtualListView.scrollToRow(row)`、`selectRow(row)`、`currentItemId`",
-                "signals": "`currentItemChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
-              "codeKind": "snippet",
-              "aliases": [
-                "VirtualListModel",
-                "PagedDataGridModel",
-                "PagedDataSource",
-                "PagedDataSourceController",
-                "MockPagedDataSource",
-                "DataSourceQuery",
-                "DataSourceResponse",
-                "SortDirection"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-data-a4-filter-bind",
-          "title": "A4 过滤与属性绑定",
-          "subcategory": "eng-data-a4-filter-bind",
-          "widgets": [
-            {
-              "id": "FilterBuilder",
-              "name": "FilterBuilder",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/eng-data/FilterBuilder.png",
-              "expectedImage": "assets/widgets/eng-data/FilterBuilder.png",
-              "previewFactory": "filter_builder",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/FilterBuilder.png",
-                  "alt": "FilterBuilder 控件截图",
-                  "caption": "FilterBuilder"
-                }
-              ],
-              "summary": "可视化组合筛选构建器与可序列化安全过滤 AST，支持字段类型校验、嵌套条件组、JSON/dict 双向转换与本地求值。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter",
-                "signature": "FilterBuilder(schema, ...)",
-                "methods": "`addRow`、`clearConditions`、`setFilterGroup(group)`、`filterGroup`、`toJson`、`loadJson(text)`",
-                "signals": "`filterChanged`、`validationError`"
-              },
-              "code": "from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema fb = FilterBuilder(default_file_filter_schema)\nfb.filterChanged.connect(lambda g: print(fb.toJson))",
-              "codeKind": "snippet",
-              "aliases": [
-                "FilterCondition",
-                "FilterFieldSpec",
-                "FilterFieldType",
-                "FilterGroup",
-                "FilterOperator",
-                "default_file_filter_schema",
-                "evaluate_filter",
-                "filter_from_dict",
-                "filter_from_json",
-                "filter_to_dict",
-                "filter_to_json",
-                "validate_filter"
-              ]
-            },
-            {
-              "id": "PropertyInspector",
-              "name": "PropertyInspector",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/eng-data/PropertyInspector.png",
-              "expectedImage": "assets/widgets/eng-data/PropertyInspector.png",
-              "previewFactory": "property_inspector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/PropertyInspector.png",
-                  "alt": "PropertyInspector 控件截图",
-                  "caption": "PropertyInspector"
-                }
-              ],
-              "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
-                "signature": "PropertyInspector(specs=None, ...)",
-                "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges`、`mixedKeys`、`dirtyKeys`、`resetEdits`",
-                "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
-              "codeKind": "snippet",
-              "aliases": [
-                "DataFormBinder",
-                "DataEditHistory",
-                "DataEditEntry",
-                "HiddenFieldPolicy",
-                "SelectionSnapshot",
-                "DirtyCloseChoice",
-                "MutationRequest",
-                "MutationResult",
-                "AsyncValidationRequest",
-                "AsyncValidationResult",
-                "MIXED_PLACEHOLDER"
-              ]
-            },
-            {
-              "id": "DataFormBinder",
-              "name": "DataFormBinder",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/eng-data/DataFormBinder.png",
-              "expectedImage": "assets/widgets/eng-data/DataFormBinder.png",
-              "previewFactory": "data_form_binder",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/DataFormBinder.png",
-                  "alt": "DataFormBinder 控件截图",
-                  "caption": "DataFormBinder"
-                }
-              ],
-              "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
-                "signature": "PropertyInspector(specs=None, ...)",
-                "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges`、`mixedKeys`、`dirtyKeys`、`resetEdits`",
-                "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
-              "codeKind": "snippet",
-              "aliases": [
-                "DataFormBinder",
-                "DataEditHistory",
-                "DataEditEntry",
-                "HiddenFieldPolicy",
-                "SelectionSnapshot",
-                "DirtyCloseChoice",
-                "MutationRequest",
-                "MutationResult",
-                "AsyncValidationRequest",
-                "AsyncValidationResult",
-                "MIXED_PLACEHOLDER"
-              ]
-            },
-            {
-              "id": "DataEditHistory",
-              "name": "DataEditHistory",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "数据工作区与业务组合",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 过滤与属性绑定",
-              "image": "assets/widgets/eng-data/DataEditHistory.png",
-              "expectedImage": "assets/widgets/eng-data/DataEditHistory.png",
-              "previewFactory": "data_edit_history",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/DataEditHistory.png",
-                  "alt": "DataEditHistory 控件截图",
-                  "caption": "DataEditHistory"
-                }
-              ],
-              "summary": "面向单/多选对象的属性检查器与表单数据绑定层，支持混合值占位 `MIXED_PLACEHOLDER`、 乐观锁安全撤销（`peekUndo` / `commitUndo`）、异步校验与未保存关闭策略。",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
-                "signature": "PropertyInspector(specs=None, ...)",
-                "methods": "`setSpecs(specs)`、`inspectObjects(objs)`、`setPropertyValue(k, v)`、`pendingChanges`、`mixedKeys`、`dirtyKeys`、`resetEdits`",
-                "signals": "`propertiesCommitted`、`valueChanged`、`selectionModeChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
-              "codeKind": "snippet",
-              "aliases": [
-                "DataFormBinder",
-                "DataEditHistory",
-                "DataEditEntry",
-                "HiddenFieldPolicy",
-                "SelectionSnapshot",
-                "DirtyCloseChoice",
-                "MutationRequest",
-                "MutationResult",
-                "AsyncValidationRequest",
-                "AsyncValidationResult",
-                "MIXED_PLACEHOLDER"
-              ]
-            }
-          ]
-        },
-        {
           "id": "eng-data-a5-request",
-          "title": "A5 异步请求治理",
+          "title": "异步请求治理",
           "subcategory": "eng-data-a5-request",
           "widgets": [
             {
@@ -14054,7 +16279,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 异步请求治理",
+              "subcategoryTitle": "异步请求治理",
               "image": "assets/widgets/eng-data/RequestEpochGuard.png",
               "expectedImage": "assets/widgets/eng-data/RequestEpochGuard.png",
               "previewFactory": "request_epoch_guard",
@@ -14088,7 +16313,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 异步请求治理",
+              "subcategoryTitle": "异步请求治理",
               "image": "assets/widgets/eng-data/RequestToken.png",
               "expectedImage": "assets/widgets/eng-data/RequestToken.png",
               "previewFactory": "request_token",
@@ -14122,7 +16347,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 异步请求治理",
+              "subcategoryTitle": "异步请求治理",
               "image": "assets/widgets/eng-data/SubmissionLock.png",
               "expectedImage": "assets/widgets/eng-data/SubmissionLock.png",
               "previewFactory": "submission_lock",
@@ -14156,7 +16381,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 异步请求治理",
+              "subcategoryTitle": "异步请求治理",
               "image": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "expectedImage": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "previewFactory": "async_paged_window_cache",
@@ -14185,7 +16410,7 @@ window.DOCS_IA = {
         },
         {
           "id": "eng-data-a6-workflow",
-          "title": "A6 业务组合页",
+          "title": "业务组合页",
           "subcategory": "eng-data-a6-workflow",
           "widgets": [
             {
@@ -14197,7 +16422,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a6-workflow",
-              "subcategoryTitle": "A6 业务组合页",
+              "subcategoryTitle": "业务组合页",
               "image": "assets/widgets/eng-data/AppWorkflows.png",
               "expectedImage": "assets/widgets/eng-data/AppWorkflows.png",
               "previewFactory": "widget",
@@ -14242,7 +16467,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a6-workflow",
-              "subcategoryTitle": "A6 业务组合页",
+              "subcategoryTitle": "业务组合页",
               "image": "assets/widgets/eng-data/file-manager-page.png",
               "expectedImage": "assets/widgets/eng-data/file-manager-page.png",
               "previewFactory": "file_manager_page",
@@ -14274,7 +16499,7 @@ window.DOCS_IA = {
               "category": "eng-data",
               "categoryTitle": "数据工作区与业务组合",
               "subcategory": "eng-data-a6-workflow",
-              "subcategoryTitle": "A6 业务组合页",
+              "subcategoryTitle": "业务组合页",
               "image": "assets/widgets/eng-data/paged-data-workspace.png",
               "expectedImage": "assets/widgets/eng-data/paged-data-workspace.png",
               "previewFactory": "paged_data_workspace",
@@ -14305,52 +16530,13 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "文档标签、工作区管理、停靠与自动隐藏、撤销重做、任务与通知。",
+      "lead": "工作区管理、停靠与自动隐藏、撤销重做与工作区辅助。",
       "widgetGroups": [
         {
           "id": "eng-workspace-b1-doc-tabs",
-          "title": "B1 文档标签",
+          "title": "文档记录与关闭决策",
           "subcategory": "eng-workspace-b1-doc-tabs",
           "widgets": [
-            {
-              "id": "DocumentTabView",
-              "name": "DocumentTabView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b1-doc-tabs",
-              "subcategoryTitle": "B1 文档标签",
-              "image": "assets/widgets/eng-workspace/DocumentTabView.png",
-              "expectedImage": "assets/widgets/eng-workspace/DocumentTabView.png",
-              "previewFactory": "document_tab_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/DocumentTabView.png",
-                  "alt": "DocumentTabView 控件截图",
-                  "caption": "DocumentTabView"
-                }
-              ],
-              "summary": "多文档标签容器，支持脏状态标记、关闭前保存/放弃/取消确认、草稿恢复与视图状态保存钩子。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose",
-                "signature": "DocumentTabView(parent=None, *, emptyText=\"暂无打开的文档\", movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)",
-                "methods": "`openDocument(...)`、`activateDocument(id)`、`saveDocument(id)`、`closeDocument(id)`、`closeAllDocuments`、`setSaveHandler(fn)`、`setCloseConfirmHandler(fn)`、`setDraftHandlers(...)`",
-                "signals": "`documentOpened`、`documentClosed`、`documentActivated`、`documentDirtyChanged`、`documentTitleChanged`、`documentOrderChanged`、`documentCloseRejected`、`documentAddRequested`、`draftSaved`"
-              },
-              "notes": [
-                "多文档工作区独立示例：`examples/workspace/m14_workspace_demo.py`（`WorkspaceDemoWindow(parent=None)`），对应 Gallery `fluent-dock-widget/multi-doc-workspace`。"
-              ],
-              "code": "from fluentkit.components.workspace import DocumentTabView tabs = DocumentTabView\ntabs.documentActivated.connect(lambda doc_id: print(\"active:\", doc_id))",
-              "codeKind": "snippet",
-              "aliases": [
-                "DocumentRecord",
-                "CloseDecision",
-                "promptDirtyDocumentClose",
-                "WorkspaceDemoWindow"
-              ]
-            },
             {
               "id": "DocumentRecord",
               "name": "DocumentRecord",
@@ -14360,7 +16546,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b1-doc-tabs",
-              "subcategoryTitle": "B1 文档标签",
+              "subcategoryTitle": "文档记录与关闭决策",
               "image": "assets/widgets/eng-workspace/DocumentRecord.png",
               "expectedImage": "assets/widgets/eng-workspace/DocumentRecord.png",
               "previewFactory": "document_record",
@@ -14399,7 +16585,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b1-doc-tabs",
-              "subcategoryTitle": "B1 文档标签",
+              "subcategoryTitle": "文档记录与关闭决策",
               "image": "assets/widgets/eng-workspace/CloseDecision.png",
               "expectedImage": "assets/widgets/eng-workspace/CloseDecision.png",
               "previewFactory": "close_decision",
@@ -14433,7 +16619,7 @@ window.DOCS_IA = {
         },
         {
           "id": "eng-workspace-b2-workspace",
-          "title": "B2 工作区管理",
+          "title": "工作区管理",
           "subcategory": "eng-workspace-b2-workspace",
           "widgets": [
             {
@@ -14445,7 +16631,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 工作区管理",
+              "subcategoryTitle": "工作区管理",
               "image": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "previewFactory": "workspace_manager",
@@ -14485,7 +16671,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 工作区管理",
+              "subcategoryTitle": "工作区管理",
               "image": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "previewFactory": "workspace_snapshot",
@@ -14525,7 +16711,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 工作区管理",
+              "subcategoryTitle": "工作区管理",
               "image": "assets/widgets/eng-workspace/PresetStore.png",
               "expectedImage": "assets/widgets/eng-workspace/PresetStore.png",
               "previewFactory": "preset_store",
@@ -14555,78 +16741,12 @@ window.DOCS_IA = {
                 "RestoreReport",
                 "resolveDataViewAnchor"
               ]
-            },
-            {
-              "id": "ResponsiveWorkspace",
-              "name": "ResponsiveWorkspace",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
-              "expectedImage": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
-              "previewFactory": "responsive_workspace",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
-                  "alt": "ResponsiveWorkspace 控件截图",
-                  "caption": "ResponsiveWorkspace"
-                }
-              ],
-              "summary": "三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
-                "methods": "`setNavigationWidget(w)`、`setDocumentWidget(w)`、`setInspectorWidget(w)`、`setDocumentTabs(tabs)`、`setBreakpoints(...)`",
-                "signals": "`breakpointChanged`、`compactPaneChanged`、`inspectorModeChanged`、`expandedPresetChanged`",
-                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"目录与筛选\", inspectorTitle=\"属性与详情\", ...)"
-              },
-              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
-              "codeKind": "snippet",
-              "aliases": [
-                "CompactPane"
-              ]
-            },
-            {
-              "id": "CompactPane",
-              "name": "CompactPane",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 工作区管理",
-              "image": "assets/widgets/eng-workspace/CompactPane.png",
-              "expectedImage": "assets/widgets/eng-workspace/CompactPane.png",
-              "previewFactory": "compact_pane",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/CompactPane.png",
-                  "alt": "CompactPane 控件截图",
-                  "caption": "CompactPane"
-                }
-              ],
-              "summary": "三栏响应式工作区壳层（导航 / 文档主区 / 属性检查器），在窄屏下自动切换为单区抽屉/标签模式。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
-                "methods": "`setNavigationWidget(w)`、`setDocumentWidget(w)`、`setInspectorWidget(w)`、`setDocumentTabs(tabs)`、`setBreakpoints(...)`",
-                "signals": "`breakpointChanged`、`compactPaneChanged`、`inspectorModeChanged`、`expandedPresetChanged`",
-                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"目录与筛选\", inspectorTitle=\"属性与详情\", ...)"
-              },
-              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
-              "codeKind": "snippet",
-              "aliases": [
-                "CompactPane"
-              ]
             }
           ]
         },
         {
           "id": "eng-workspace-b3-dock",
-          "title": "B3 停靠与自动隐藏",
+          "title": "停靠与自动隐藏",
           "subcategory": "eng-workspace-b3-dock",
           "widgets": [
             {
@@ -14638,7 +16758,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 停靠与自动隐藏",
+              "subcategoryTitle": "停靠与自动隐藏",
               "image": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "expectedImage": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "previewFactory": "auto_hide_dock_manager",
@@ -14673,49 +16793,6 @@ window.DOCS_IA = {
               ]
             },
             {
-              "id": "FluentDockHost",
-              "name": "FluentDockHost",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 停靠与自动隐藏",
-              "image": "assets/widgets/eng-workspace/FluentDockHost.png",
-              "expectedImage": "assets/widgets/eng-workspace/FluentDockHost.png",
-              "previewFactory": "fluent_dock_host",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/FluentDockHost.png",
-                  "alt": "FluentDockHost 控件截图",
-                  "caption": "FluentDockHost"
-                }
-              ],
-              "summary": "自动隐藏停靠面板管理器，以及 停靠宿主 `FluentDockHost`（含布局保存/恢复与 `tabifyDocks`）和自适应布局/主从视图枚举。参见 [自适应与停靠布局 ](#/liber-layout)。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import AutoHideDockManager, AutoHideSide, AutoHideEntry\nfrom fluentkit import FluentDockHost, isSupportedDockHost, Breakpoint, ResponsiveBreakpoints, AdaptiveLayoutMode, AdaptivePanelMode, AdaptivePanelCompactMode, AdaptivePanelMediumMode, ListDetailsMode, ListDetailItem",
-                "methods": "`AutoHideDockManager.registerDock(...)`、`attachFluentDock(...)`、`expandDock(...)`、`collapseActive`、`toggleDock(...)`、`setPinned(...)`；`FluentDockHost.addDock(...)`、`tabifyDocks(...)`、`showDock(...)`、`hideDock(...)`",
-                "signals": "`AutoHideDockManager`: `dockExpanded`、`dockCollapsed`、`dockPinnedChanged`；`FluentDockHost`: `layoutRestored`、`defaultLayoutRestored`、`dockRegistered`、`dockUnregistered`"
-              },
-              "code": "from fluentkit import FluentDockHost, isSupportedDockHost\nfrom fluentkit.components.workspace import AutoHideDockManager host = FluentDockHost\nassert isSupportedDockHost(host)",
-              "codeKind": "snippet",
-              "aliases": [
-                "AutoHideSide",
-                "AutoHideEntry",
-                "FluentDockHost",
-                "isSupportedDockHost",
-                "Breakpoint",
-                "ResponsiveBreakpoints",
-                "AdaptiveLayoutMode",
-                "AdaptivePanelMode",
-                "AdaptivePanelCompactMode",
-                "AdaptivePanelMediumMode",
-                "ListDetailsMode",
-                "ListDetailItem"
-              ]
-            },
-            {
               "id": "layout-helper-enums",
               "name": "布局辅助枚举",
               "origin": "custom",
@@ -14724,7 +16801,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 停靠与自动隐藏",
+              "subcategoryTitle": "停靠与自动隐藏",
               "image": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "expectedImage": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "previewFactory": "widget",
@@ -14767,7 +16844,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 停靠与自动隐藏",
+              "subcategoryTitle": "停靠与自动隐藏",
               "image": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "expectedImage": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "previewFactory": "multi_document_workspace",
@@ -14784,7 +16861,7 @@ window.DOCS_IA = {
         },
         {
           "id": "eng-workspace-b4-undo",
-          "title": "B4 撤销重做",
+          "title": "撤销重做",
           "subcategory": "eng-workspace-b4-undo",
           "widgets": [
             {
@@ -14796,7 +16873,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b4-undo",
-              "subcategoryTitle": "B4 撤销重做",
+              "subcategoryTitle": "撤销重做",
               "image": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "previewFactory": "undo_redo_manager",
@@ -14830,7 +16907,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b4-undo",
-              "subcategoryTitle": "B4 撤销重做",
+              "subcategoryTitle": "撤销重做",
               "image": "assets/widgets/eng-workspace/UndoCommand.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoCommand.png",
               "previewFactory": "undo_command",
@@ -14864,7 +16941,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b4-undo",
-              "subcategoryTitle": "B4 撤销重做",
+              "subcategoryTitle": "撤销重做",
               "image": "assets/widgets/eng-workspace/UndoStack.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoStack.png",
               "previewFactory": "undo_stack",
@@ -14893,129 +16970,9 @@ window.DOCS_IA = {
         },
         {
           "id": "eng-workspace-b5-task",
-          "title": "B5 任务与通知",
+          "title": "工作区辅助",
           "subcategory": "eng-workspace-b5-task",
           "widgets": [
-            {
-              "id": "TaskCenter",
-              "name": "TaskCenter",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/eng-workspace/TaskCenter.png",
-              "expectedImage": "assets/widgets/eng-workspace/TaskCenter.png",
-              "previewFactory": "task_center",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/TaskCenter.png",
-                  "alt": "TaskCenter 控件截图",
-                  "caption": "TaskCenter"
-                }
-              ],
-              "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
-                "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
-                "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
-              },
-              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"工作区已初始化\")",
-              "codeKind": "snippet",
-              "aliases": [
-                "TaskStatus",
-                "TaskCancelToken",
-                "TaskEntry",
-                "LogLevel",
-                "LogEntry",
-                "LogConsole",
-                "NotificationLevel",
-                "NotificationItem",
-                "NotificationCenter"
-              ]
-            },
-            {
-              "id": "LogConsole",
-              "name": "LogConsole",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/eng-workspace/LogConsole.png",
-              "expectedImage": "assets/widgets/eng-workspace/LogConsole.png",
-              "previewFactory": "log_console",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/LogConsole.png",
-                  "alt": "LogConsole 控件截图",
-                  "caption": "LogConsole"
-                }
-              ],
-              "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
-                "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
-                "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
-              },
-              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"工作区已初始化\")",
-              "codeKind": "snippet",
-              "aliases": [
-                "TaskStatus",
-                "TaskCancelToken",
-                "TaskEntry",
-                "LogLevel",
-                "LogEntry",
-                "LogConsole",
-                "NotificationLevel",
-                "NotificationItem",
-                "NotificationCenter"
-              ]
-            },
-            {
-              "id": "NotificationCenter",
-              "name": "NotificationCenter",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "工作区与停靠外壳",
-              "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 任务与通知",
-              "image": "assets/widgets/eng-workspace/NotificationCenter.png",
-              "expectedImage": "assets/widgets/eng-workspace/NotificationCenter.png",
-              "previewFactory": "notification_center",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/NotificationCenter.png",
-                  "alt": "NotificationCenter 控件截图",
-                  "caption": "NotificationCenter"
-                }
-              ],
-              "summary": "工作区运行状态三件套：后台任务进度与取消/重试中心 `TaskCenter`、分级检索日志控制台 `LogConsole` 以及去重未读计数通知中心 `NotificationCenter`。",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
-                "methods": "`TaskCenter`: `startTask`、`updateTask`、`completeTask`、`failTask`、`cancelTask`、`retryTask`、`clearFinished`；`LogConsole`: `debug`/`info`/`warning`/`error`/`critical`、`setMinLevel`、`setSearchText`；`NotificationCenter`: `notify`、`markRead`、`markAllRead`、`dismiss`、`clear`",
-                "signals": "`TaskCenter`: `taskAdded`、`taskUpdated`、`taskCancelRequested`、`taskRetryRequested`、`taskCompleted`；`LogConsole`: `logAppended`、`logsTruncated`、`logsCleared`；`NotificationCenter`: `notificationAdded`、`notificationDeduplicated`、`unreadCountChanged`、`notificationRead`、`notificationsCleared`"
-              },
-              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"工作区已初始化\")",
-              "codeKind": "snippet",
-              "aliases": [
-                "TaskStatus",
-                "TaskCancelToken",
-                "TaskEntry",
-                "LogLevel",
-                "LogEntry",
-                "LogConsole",
-                "NotificationLevel",
-                "NotificationItem",
-                "NotificationCenter"
-              ]
-            },
             {
               "id": "WorkspaceUtils",
               "name": "原子文件写入与多屏几何辅助函数",
@@ -15025,7 +16982,7 @@ window.DOCS_IA = {
               "category": "eng-workspace",
               "categoryTitle": "工作区与停靠外壳",
               "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 任务与通知",
+              "subcategoryTitle": "工作区辅助",
               "image": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "previewFactory": "widget",
@@ -15068,148 +17025,11 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "画布、工作台、三维场景、场景面板与辅助、数据模型与扩展协议。",
+      "lead": "DrawingView 工作台、三维文件查看器、场景流式视图、数据模型与扩展协议。",
       "widgetGroups": [
         {
-          "id": "eng-drawing-c1-canvas",
-          "title": "C1 画布",
-          "subcategory": "eng-drawing-c1-canvas",
-          "widgets": [
-            {
-              "id": "VispyWidget2D",
-              "name": "VispyWidget2D",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/eng-drawing/VispyWidget2D.png",
-              "expectedImage": "assets/widgets/eng-drawing/VispyWidget2D.png",
-              "previewFactory": "vispy_widget2_d",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/VispyWidget2D.png",
-                  "alt": "VispyWidget2D 控件截图",
-                  "caption": "VispyWidget2D"
-                }
-              ],
-              "summary": "封装 2D 网格、缩放平移相机与常见图元管理接口。",
-              "api": {
-                "importPath": "from fluentkit import VispyWidget2D, VISPY_AVAILABLE",
-                "signature": "VispyWidget2D(parent=None)",
-                "methods": "`set_theme(is_dark: bool)`、`add_line(pos, color=\"white\", width=1.0) -> str`、`add_markers(pos, colors=\"white\", sizes=5.0, symbol=\"o\") -> str`、`add_rectangle`、`add_ellipse`、`add_polygon`、`add_image`、`add_text`、`remove_visual(id)`、`update_visual(id, ...)`、`clear_all`、`auto_range`",
-                "signals": "`visualAdded(str)`、`visualRemoved(str)`"
-              },
-              "code": "import numpy as np\nfrom fluentkit import VispyWidget2D, VISPY_AVAILABLE if VISPY_AVAILABLE: w2d = VispyWidget2D x = np.linspace(0, 10, 200) line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0)) w2d.auto_range",
-              "codeKind": "snippet",
-              "extraDep": "需 [full]"
-            },
-            {
-              "id": "VispyWidget3D",
-              "name": "VispyWidget3D",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/eng-drawing/VispyWidget3D.png",
-              "expectedImage": "assets/widgets/eng-drawing/VispyWidget3D.png",
-              "previewFactory": "vispy_widget3_d",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/VispyWidget3D.png",
-                  "alt": "VispyWidget3D 控件截图",
-                  "caption": "VispyWidget3D"
-                }
-              ],
-              "summary": "封装 3D 相机（默认 `turntable`）与点云、网格、曲面、体渲染能力。注意参数名为 `sizes`（复数）。",
-              "api": {
-                "importPath": "from fluentkit import VispyWidget3D",
-                "signature": "VispyWidget3D(parent=None, camera_mode: str=\"turntable\")",
-                "methods": "`add_points(xyz, colors=\"white\", sizes=5.0, symbol=\"disc\") -> str`、`add_line3d`、`add_mesh`、`add_surface`、`add_volume`、`add_axes`、`add_gridlines`、`add_text3d`、`set_view`、`auto_range`",
-                "signals": "`visualAdded(str)`、`visualRemoved(str)`"
-              },
-              "code": "import numpy as np\nfrom fluentkit import VispyWidget3D, VISPY_AVAILABLE if VISPY_AVAILABLE: w3d = VispyWidget3D(camera_mode=\"turntable\") pts = np.random.normal(size=(800, 3)) pts_id = w3d.add_points(pts, sizes=4) w3d.add_axes w3d.auto_range",
-              "codeKind": "snippet",
-              "extraDep": "需 [full]"
-            },
-            {
-              "id": "DrawingView",
-              "name": "DrawingView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/eng-drawing/DrawingView.png",
-              "expectedImage": "assets/widgets/eng-drawing/DrawingView.png",
-              "previewFactory": "drawing_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/DrawingView.png",
-                  "alt": "DrawingView 控件截图",
-                  "caption": "DrawingView"
-                }
-              ],
-              "summary": "`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；`DrawingView` 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 `legacy_defaults=True` 可恢复旧版默认平移）。底层 `canvas` 监听 `camera.transform.changed` 并发射 `cameraChanged` 以驱动叠加层即时同步。",
-              "api": {
-                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
-                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
-                "methods": "`addLine(points, style=None)`、`addBezierCurve(control_points, degree=2, style=None)`、`addArc(center, radius, start_angle, end_angle, style=None)`、`addCircle(center, radius, style=None)`、`addRectangle(pos, size, style=None)`、`addPolygon(vertices, style=None)`、`addMarkers(positions, sizes=None, symbol=\"o\", style=None)`、`addImage(data, ...)`、`addStation(x, y, name=\"\", ...)`、`addPath(start_station_id, end_station_id, direction=\"forward\", ...)`、`setPathDirection(path_id, direction)`、`getPathDirection(path_id)`、`setCoordLabelVisible(visible)`、`isCoordLabelVisible`、`createRectangleWithSize(pos, width_text, height_text, ...)`、`saveDocumentSnapshot`、`loadDocumentSnapshot(snapshot)`、`setBasemapCalibration(calibration)`、`setSnapEnabled(enabled)`、`setOrthoEnabled(enabled)`、`removePrimitive(primitive_id)`、`updatePrimitive(primitive_id, **kwargs)`、`clearAll`、`shutdown`",
-                "signals": "`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`、`changeSetCommitted(object)`、`constraintConflict(object)`、`deleteBlocked(object)`（底层 `canvas` 另发射 `mouseMoved` 与 `cameraChanged`）"
-              },
-              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
-              "codeKind": "snippet",
-              "extraDep": "需 [full]",
-              "aliases": [
-                "DrawingView"
-              ]
-            },
-            {
-              "id": "InteractiveDrawingWidget",
-              "name": "InteractiveDrawingWidget",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 画布",
-              "image": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
-              "expectedImage": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
-              "previewFactory": "interactive_drawing_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
-                  "alt": "InteractiveDrawingWidget 控件截图",
-                  "caption": "InteractiveDrawingWidget"
-                }
-              ],
-              "summary": "`InteractiveDrawingWidget` 是完整交互画布（含图层、选择、坐标换算、几何图元编辑、站点/路径与方向管理、快照存取与浮动坐标标签开关）；`DrawingView` 在其外层封装了工具面板与属性配置面板（默认激活选择模式，传 `legacy_defaults=True` 可恢复旧版默认平移）。底层 `canvas` 监听 `camera.transform.changed` 并发射 `cameraChanged` 以驱动叠加层即时同步。",
-              "api": {
-                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
-                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
-                "methods": "`addLine(points, style=None)`、`addBezierCurve(control_points, degree=2, style=None)`、`addArc(center, radius, start_angle, end_angle, style=None)`、`addCircle(center, radius, style=None)`、`addRectangle(pos, size, style=None)`、`addPolygon(vertices, style=None)`、`addMarkers(positions, sizes=None, symbol=\"o\", style=None)`、`addImage(data, ...)`、`addStation(x, y, name=\"\", ...)`、`addPath(start_station_id, end_station_id, direction=\"forward\", ...)`、`setPathDirection(path_id, direction)`、`getPathDirection(path_id)`、`setCoordLabelVisible(visible)`、`isCoordLabelVisible`、`createRectangleWithSize(pos, width_text, height_text, ...)`、`saveDocumentSnapshot`、`loadDocumentSnapshot(snapshot)`、`setBasemapCalibration(calibration)`、`setSnapEnabled(enabled)`、`setOrthoEnabled(enabled)`、`removePrimitive(primitive_id)`、`updatePrimitive(primitive_id, **kwargs)`、`clearAll`、`shutdown`",
-                "signals": "`primitiveAdded(str)`、`primitiveRemoved(str)`、`selectionChanged(list)`、`interactionModeChanged(InteractionMode)`、`primitiveMoved(list, float, float)`、`changeSetCommitted(object)`、`constraintConflict(object)`、`deleteBlocked(object)`（底层 `canvas` 另发射 `mouseMoved` 与 `cameraChanged`）"
-              },
-              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
-              "codeKind": "snippet",
-              "extraDep": "需 [full]",
-              "aliases": [
-                "DrawingView"
-              ]
-            }
-          ]
-        },
-        {
           "id": "eng-drawing-c2-workbench",
-          "title": "C2 工作台",
+          "title": "工作台",
           "subcategory": "eng-drawing-c2-workbench",
           "widgets": [
             {
@@ -15221,7 +17041,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c2-workbench",
-              "subcategoryTitle": "C2 工作台",
+              "subcategoryTitle": "工作台",
               "image": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "previewFactory": "drawing_view_workbench",
@@ -15262,7 +17082,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c2-workbench",
-              "subcategoryTitle": "C2 工作台",
+              "subcategoryTitle": "工作台",
               "image": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "previewFactory": "drawing_view_workbench",
@@ -15297,7 +17117,7 @@ window.DOCS_IA = {
         },
         {
           "id": "eng-drawing-c3-scene",
-          "title": "C3 三维场景",
+          "title": "三维场景",
           "subcategory": "eng-drawing-c3-scene",
           "widgets": [
             {
@@ -15309,7 +17129,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c3-scene",
-              "subcategoryTitle": "C3 三维场景",
+              "subcategoryTitle": "三维场景",
               "image": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "expectedImage": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "previewFactory": "scene_viewer_page",
@@ -15336,246 +17156,8 @@ window.DOCS_IA = {
           ]
         },
         {
-          "id": "eng-drawing-c4-scene-panel",
-          "title": "C4 场景面板与辅助",
-          "subcategory": "eng-drawing-c4-scene-panel",
-          "widgets": [
-            {
-              "id": "ScenePropertyPanel",
-              "name": "ScenePropertyPanel",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
-              "expectedImage": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
-              "previewFactory": "scene_property_panel",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
-                  "alt": "ScenePropertyPanel 控件截图",
-                  "caption": "ScenePropertyPanel"
-                }
-              ],
-              "summary": "基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。",
-              "api": {
-                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
-                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
-                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
-                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
-              },
-              "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
-              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
-              "codeKind": "snippet",
-              "codeTitle": "ScenePropertyPanel 示例",
-              "extraDep": "可选 numpy / vispy"
-            },
-            {
-              "id": "ScenePropertyBinder",
-              "name": "ScenePropertyBinder",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
-              "expectedImage": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
-              "previewFactory": "scene_property_binder",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
-                  "alt": "ScenePropertyBinder 控件截图",
-                  "caption": "ScenePropertyBinder"
-                }
-              ],
-              "summary": "基于 PropertyGrid 的三维图层属性检查器：只读展示来源、格式、坐标轴转换、状态警告、世界包围盒与尺寸；可编辑可见性、着色模式、单色、点大小及位置/旋转/缩放并即时写回更新包围盒。",
-              "api": {
-                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
-                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
-                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
-                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
-              },
-              "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
-              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
-              "codeKind": "snippet",
-              "codeTitle": "ScenePropertyBinder 示例",
-              "extraDep": "可选 numpy / vispy"
-            },
-            {
-              "id": "LayerPanel",
-              "name": "LayerPanel",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/LayerPanel.png",
-              "expectedImage": "assets/widgets/eng-drawing/LayerPanel.png",
-              "previewFactory": "layer_panel",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/LayerPanel.png",
-                  "alt": "LayerPanel 控件截图",
-                  "caption": "LayerPanel"
-                }
-              ],
-              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "LayerPanel 示例",
-              "extraDep": "可选 numpy / vispy"
-            },
-            {
-              "id": "AxisIndicator",
-              "name": "AxisIndicator",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/AxisIndicator.png",
-              "expectedImage": "assets/widgets/eng-drawing/AxisIndicator.png",
-              "previewFactory": "axis_indicator",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/AxisIndicator.png",
-                  "alt": "AxisIndicator 控件截图",
-                  "caption": "AxisIndicator"
-                }
-              ],
-              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "AxisIndicator 示例",
-              "extraDep": "可选 numpy / vispy"
-            },
-            {
-              "id": "ViewCube",
-              "name": "ViewCube",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/ViewCube.png",
-              "expectedImage": "assets/widgets/eng-drawing/ViewCube.png",
-              "previewFactory": "view_cube",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ViewCube.png",
-                  "alt": "ViewCube 控件截图",
-                  "caption": "ViewCube"
-                }
-              ],
-              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "ViewCube 示例",
-              "extraDep": "可选 numpy / vispy"
-            },
-            {
-              "id": "ScaleBar",
-              "name": "ScaleBar",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/ScaleBar.png",
-              "expectedImage": "assets/widgets/eng-drawing/ScaleBar.png",
-              "previewFactory": "scale_bar",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ScaleBar.png",
-                  "alt": "ScaleBar 控件截图",
-                  "caption": "ScaleBar"
-                }
-              ],
-              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "ScaleBar 示例",
-              "extraDep": "可选 numpy / vispy"
-            },
-            {
-              "id": "MeasureTool",
-              "name": "MeasureTool",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "绘图与三维工作台",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 场景面板与辅助",
-              "image": "assets/widgets/eng-drawing/MeasureTool.png",
-              "expectedImage": "assets/widgets/eng-drawing/MeasureTool.png",
-              "previewFactory": "measure_tool",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/MeasureTool.png",
-                  "alt": "MeasureTool 控件截图",
-                  "caption": "MeasureTool"
-                }
-              ],
-              "summary": "与 VispySceneView 双向同步的图层列表、坐标轴指示器 AxisIndicator、视角立方体 ViewCube、比例尺 ScaleBar 与测距工具 MeasureTool。",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "MeasureTool 示例",
-              "extraDep": "可选 numpy / vispy"
-            }
-          ]
-        },
-        {
           "id": "eng-drawing-c5-model-protocol",
-          "title": "C5 数据模型与扩展协议",
+          "title": "数据模型与扩展协议",
           "subcategory": "eng-drawing-c5-model-protocol",
           "widgets": [
             {
@@ -15587,7 +17169,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 数据模型与扩展协议",
+              "subcategoryTitle": "数据模型与扩展协议",
               "image": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "previewFactory": "vispy",
@@ -15641,7 +17223,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 数据模型与扩展协议",
+              "subcategoryTitle": "数据模型与扩展协议",
               "image": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "previewFactory": "drawing_view",
@@ -15744,7 +17326,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 数据模型与扩展协议",
+              "subcategoryTitle": "数据模型与扩展协议",
               "image": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "expectedImage": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "previewFactory": "streaming_scene_view",
@@ -15804,7 +17386,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 数据模型与扩展协议",
+              "subcategoryTitle": "数据模型与扩展协议",
               "image": "assets/widgets/eng-drawing/SurfacePicker.png",
               "expectedImage": "assets/widgets/eng-drawing/SurfacePicker.png",
               "previewFactory": "surface_picker",
@@ -15864,7 +17446,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 数据模型与扩展协议",
+              "subcategoryTitle": "数据模型与扩展协议",
               "image": "assets/widgets/eng-drawing/SceneProject.png",
               "expectedImage": "assets/widgets/eng-drawing/SceneProject.png",
               "previewFactory": "scene_project",
@@ -15924,7 +17506,7 @@ window.DOCS_IA = {
               "category": "eng-drawing",
               "categoryTitle": "绘图与三维工作台",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 数据模型与扩展协议",
+              "subcategoryTitle": "数据模型与扩展协议",
               "image": "assets/widgets/eng-drawing/io_ext.png",
               "expectedImage": "assets/widgets/eng-drawing/io_ext.png",
               "previewFactory": "io_ext",
@@ -15993,611 +17575,11 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。",
+      "lead": "多会话工作区与宿主适配。",
       "widgetGroups": [
         {
-          "id": "eng-ai-d1-assistant",
-          "title": "D1 助手与流式对话",
-          "subcategory": "eng-ai-d1-assistant",
-          "widgets": [
-            {
-              "id": "StreamingChatView",
-              "name": "StreamingChatView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d1-assistant",
-              "subcategoryTitle": "D1 助手与流式对话",
-              "image": "assets/widgets/eng-ai/StreamingChatView.png",
-              "expectedImage": "assets/widgets/eng-ai/StreamingChatView.png",
-              "previewFactory": "streaming_chat_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/StreamingChatView.png",
-                  "alt": "StreamingChatView 控件截图",
-                  "caption": "StreamingChatView"
-                }
-              ],
-              "summary": "面向 LLM 流式回复的高质量对话视图，导出 `WEBENGINE_AVAILABLE` 布尔标记供无 WebEngine 环境自动降级至 `ChatConversationView`。",
-              "difference": "原生支持完整 Markdown、表格、LaTeX/KaTeX 公式与多语言高亮；代价是需要 `QtWebEngine` 依赖与更高内存占用。",
-              "api": {
-                "importPath": "from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE",
-                "signature": "StreamingChatView(parent=None)",
-                "methods": "`setTheme(dark: bool, accent: str=None)`、`appendMessage(role, content_md, msg_id=None, show_actions=False) -> str`、`beginStream(role=\"assistant\", msg_id=None, show_actions=False) -> str`、`appendStream(msg_id, chunk)`、`endStream(msg_id)`、`removeMessage(msg_id)`、`clear`、`scrollToBottom`",
-                "signals": "`copyRequested(str, str)`、`actionRequested(str, str)`、`pageReady`、`scrollStateChanged(bool)`"
-              },
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit import ChatConversationView, ChatRole\nfrom fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE app = QApplication(sys.argv) if WEBENGINE_AVAILABLE: chat = StreamingChatView chat.resize(760, 420) def start_demo: chat.setTheme(True, \"#1bc7d4\") # dark: bool，切勿传 \"light\" 字符串 chat.appendMessage(\"user\", \"解释一下 PySide6 的信号槽\") msg_id = chat.beginStream(\"assistant\") chat.appendStream(msg_id, \"**信号槽**用于对象间解耦通信：\\n\\n\") chat.appendStream(msg_id, \"```python\\nbtn.clicked.connect(handler)\\n```\") chat.endStream(msg_id) chat.pageReady.connect(start_demo) chat.copyRequested.connect(lambda mid, text: print(\"copied:\", len(text))) chat.show\nelse: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, \"已自动降级为纯 Qt 原生对话\") fallback.show sys.exit(app.exec)",
-              "codeKind": "standalone",
-              "extraDep": "需 QtWebEngine"
-            },
-            {
-              "id": "assistant-panel",
-              "name": "AssistantPanel（模拟流式）",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d1-assistant",
-              "subcategoryTitle": "D1 助手与流式对话",
-              "image": "assets/widgets/eng-ai/assistant-panel.png",
-              "expectedImage": "assets/widgets/eng-ai/assistant-panel.png",
-              "previewFactory": "assistant_panel",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/assistant-panel.png",
-                  "alt": "AssistantPanel（模拟流式） 控件截图",
-                  "caption": "AssistantPanel（模拟流式）"
-                }
-              ],
-              "summary": "无 WebEngine 依赖的原生桌面 AI 助手面板：内置建议卡片、消息流、流式输出/停止/失败重试、代码块复制与引用点击。",
-              "api": {
-                "importPath": "from fluentkit import AssistantPanel, SuggestionItem, CitationItem",
-                "signature": "AssistantPanel(parent=None, *, title='AI 助手', suggestions=, shortcutMode=SendShortcutMode.ENTER)",
-                "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
-                "signals": "sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)"
-              },
-              "keywords": "ai assistant streaming chat 助手 流式 对话",
-              "code": "from fluentkit import AssistantPanel, SuggestionItem panel = AssistantPanel( title=\"AI 助手（模拟）\", suggestions=[SuggestionItem(\"解释代码\", \"分析当前选中模块\", \"请解释 ScenePropertyPanel\")],\n)\nmsg_id = panel.beginStream(prompt=\"请解释 ScenePropertyPanel\")\npanel.appendStream(\"它基于 PropertyGrid 与 VispySceneView 双向联动。\", msg_id=msg_id)\npanel.endStream(msg_id=msg_id)",
-              "codeKind": "snippet",
-              "codeTitle": "AssistantPanel（模拟流式） 示例"
-            }
-          ]
-        },
-        {
-          "id": "eng-ai-d2-conversation",
-          "title": "D2 对话视图",
-          "subcategory": "eng-ai-d2-conversation",
-          "widgets": [
-            {
-              "id": "ChatConversationView",
-              "name": "ChatConversationView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/eng-ai/ChatConversationView.png",
-              "expectedImage": "assets/widgets/eng-ai/ChatConversationView.png",
-              "previewFactory": "chat_conversation_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ChatConversationView.png",
-                  "alt": "ChatConversationView 控件截图",
-                  "caption": "ChatConversationView"
-                }
-              ],
-              "summary": "继承 `SmoothScrollArea` 的会话容器，内置时间戳标签、自动滚动到底部与消息列表管理。",
-              "difference": "启动瞬时完成、无需 `QtWebEngine`；适合日志对话、工单回复或轻量化桌面端。",
-              "api": {
-                "importPath": "from fluentkit import ChatConversationView, ChatRole",
-                "signature": "ChatConversationView(parent=None)",
-                "methods": "`addTimestamp(text)`、`addMessage(role, text_or_segments=\"\", avatar=None, show_actions=False)`、`messages`、`clear`",
-                "signals": "`messageAdded(ChatMessageWidget)`"
-              },
-              "code": "from fluentkit import ChatConversationView, ChatRole cv = ChatConversationView\ncv.addTimestamp(\"今天 14:30\")\ncv.addMessage(ChatRole.USER, \"如何切换暗色主题并设置主色？\") # 注意：text_or_segments 中代码块必须是 (language, code) 二元组，而非 dict\ncv.addMessage( ChatRole.ASSISTANT, [ \"调用 setTheme 与 setThemeColor 即可：\", (\"python\", \"setTheme(Theme.DARK)\\nsetThemeColor('#009faa')\"), ], show_actions=True\n)",
-              "codeKind": "snippet"
-            },
-            {
-              "id": "ChatMessageWidget",
-              "name": "ChatMessageWidget",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/eng-ai/ChatMessageWidget.png",
-              "expectedImage": "assets/widgets/eng-ai/ChatMessageWidget.png",
-              "previewFactory": "chat_message_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ChatMessageWidget.png",
-                  "alt": "ChatMessageWidget 控件截图",
-                  "caption": "ChatMessageWidget"
-                }
-              ],
-              "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
-              "api": {
-                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
-                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
-                "methods": "`role`、`segments`、`plainText`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode`",
-                "signals": "`copyClicked`、`editClicked`、`deleteClicked`；`CodeBlockWidget.copied(str)`"
-              },
-              "notes": [
-                "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
-              ],
-              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
-              "codeKind": "snippet",
-              "aliases": [
-                "CodeBlockWidget",
-                "ChatBubble",
-                "ChatMessageActionBar",
-                "ChatTimestampLabel",
-                "CodeBlock"
-              ]
-            },
-            {
-              "id": "CodeBlockWidget",
-              "name": "CodeBlockWidget",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/eng-ai/CodeBlockWidget.png",
-              "expectedImage": "assets/widgets/eng-ai/CodeBlockWidget.png",
-              "previewFactory": "code_block_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/CodeBlockWidget.png",
-                  "alt": "CodeBlockWidget 控件截图",
-                  "caption": "CodeBlockWidget"
-                }
-              ],
-              "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
-              "api": {
-                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
-                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
-                "methods": "`role`、`segments`、`plainText`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode`",
-                "signals": "`copyClicked`、`editClicked`、`deleteClicked`；`CodeBlockWidget.copied(str)`"
-              },
-              "notes": [
-                "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
-              ],
-              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
-              "codeKind": "snippet",
-              "aliases": [
-                "CodeBlockWidget",
-                "ChatBubble",
-                "ChatMessageActionBar",
-                "ChatTimestampLabel",
-                "CodeBlock"
-              ]
-            },
-            {
-              "id": "ChatBubble",
-              "name": "ChatBubble",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/eng-ai/ChatBubble.png",
-              "expectedImage": "assets/widgets/eng-ai/ChatBubble.png",
-              "previewFactory": "chat_bubble",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ChatBubble.png",
-                  "alt": "ChatBubble 控件截图",
-                  "caption": "ChatBubble"
-                }
-              ],
-              "summary": "单条消息组件与内置轻量 Python 高亮代码块，配合 `ChatMessageActionBar` 提供复制、编辑、删除信号。",
-              "api": {
-                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
-                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
-                "methods": "`role`、`segments`、`plainText`、`setSegments(list)`；`CodeBlockWidget.setCode(code)`、`copyCode`",
-                "signals": "`copyClicked`、`editClicked`、`deleteClicked`；`CodeBlockWidget.copied(str)`"
-              },
-              "notes": [
-                "`CodeBlock` 为 `CodeBlockWidget` 的兼容别名（同一类对象）。"
-              ],
-              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
-              "codeKind": "snippet",
-              "aliases": [
-                "CodeBlockWidget",
-                "ChatBubble",
-                "ChatMessageActionBar",
-                "ChatTimestampLabel",
-                "CodeBlock"
-              ]
-            },
-            {
-              "id": "StreamingMarkdownParser",
-              "name": "StreamingMarkdownParser",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 对话视图",
-              "image": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
-              "expectedImage": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
-              "previewFactory": "streaming_markdown_parser",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
-                  "alt": "StreamingMarkdownParser 控件截图",
-                  "caption": "StreamingMarkdownParser"
-                }
-              ],
-              "summary": "面向流式输出增量的轻量 Markdown 分块解析器与代码高亮/行内 HTML 渲染工具。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown",
-                "signature": "StreamingMarkdownParser(*, maxCacheEntries=512)",
-                "methods": "`parse(text, *, citationIndices=, accentColor=\"#0067c0\", dark=False, highlightCode=False)`、`finalize(...)`、`renderHtml(...)`、`rawText`、`clearCache`、`cacheStats`"
-              },
-              "code": "from fluentkit.components.conversations import StreamingMarkdownParser parser = StreamingMarkdownParser\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))",
-              "codeKind": "snippet",
-              "aliases": [
-                "MarkdownBlock",
-                "MarkdownBlockKind",
-                "highlightCodeToHtml",
-                "renderInlineMarkdown"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-ai-d3-cards",
-          "title": "D3 AI 卡片",
-          "subcategory": "eng-ai-d3-cards",
-          "widgets": [
-            {
-              "id": "ExtendedToolCallCard",
-              "name": "ExtendedToolCallCard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
-              "expectedImage": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
-              "previewFactory": "extended_tool_call_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
-                  "alt": "ExtendedToolCallCard 控件截图",
-                  "caption": "ExtendedToolCallCard"
-                }
-              ],
-              "summary": "扩展工具调用卡片 `ExtendedToolCallCard`（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 `EditableApprovalCard`（支持草稿修订、决裁原因与过期标记）。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
-                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
-                "methods": "`ExtendedToolCallCard.record`、`updateRecord(rec)`；`EditableApprovalCard.draftDiff`、`setViewIndex(idx)`、`copyOriginal`、`markSuperseded(...)`、`submitDecision(...)`、`updateRecord(rec)`",
-                "signals": "`ExtendedToolCallCard`: `copied`；`EditableApprovalCard`: `decisionSubmitted`、`draftChanged`、`copied`"
-              },
-              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"应用配置补丁\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
-              "codeKind": "snippet",
-              "aliases": [
-                "EditableApprovalCard",
-                "ToolCallRecord",
-                "ApprovalRecord",
-                "ApprovalDecisionRequest"
-              ]
-            },
-            {
-              "id": "EditableApprovalCard",
-              "name": "EditableApprovalCard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/EditableApprovalCard.png",
-              "expectedImage": "assets/widgets/eng-ai/EditableApprovalCard.png",
-              "previewFactory": "editable_approval_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/EditableApprovalCard.png",
-                  "alt": "EditableApprovalCard 控件截图",
-                  "caption": "EditableApprovalCard"
-                }
-              ],
-              "summary": "扩展工具调用卡片 `ExtendedToolCallCard`（支持进度、参数、结果、耗时与错误展示）与可编辑 Diff 审批卡片 `EditableApprovalCard`（支持草稿修订、决裁原因与过期标记）。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
-                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
-                "methods": "`ExtendedToolCallCard.record`、`updateRecord(rec)`；`EditableApprovalCard.draftDiff`、`setViewIndex(idx)`、`copyOriginal`、`markSuperseded(...)`、`submitDecision(...)`、`updateRecord(rec)`",
-                "signals": "`ExtendedToolCallCard`: `copied`；`EditableApprovalCard`: `decisionSubmitted`、`draftChanged`、`copied`"
-              },
-              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"应用配置补丁\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
-              "codeKind": "snippet",
-              "aliases": [
-                "EditableApprovalCard",
-                "ToolCallRecord",
-                "ApprovalRecord",
-                "ApprovalDecisionRequest"
-              ]
-            },
-            {
-              "id": "SuggestionCardGroup",
-              "name": "SuggestionCardGroup",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/SuggestionCardGroup.png",
-              "expectedImage": "assets/widgets/eng-ai/SuggestionCardGroup.png",
-              "previewFactory": "suggestion_card_group",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SuggestionCardGroup.png",
-                  "alt": "SuggestionCardGroup 控件截图",
-                  "caption": "SuggestionCardGroup"
-                }
-              ],
-              "summary": "顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 ](#/liber-ai)。",
-              "api": {
-                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
-                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
-                "methods": "`SuggestionCardGroup.layoutMode`、`setLayoutMode(...)`、`columns`、`setColumns(n)`、`cards`、`setItems(items)`、`addSuggestion(item)`",
-                "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
-              },
-              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
-              "codeKind": "snippet",
-              "aliases": [
-                "SuggestionCard",
-                "SuggestionLayout",
-                "ApprovalStatus",
-                "AssistantState",
-                "AssistantMessageRole",
-                "AssistantMessage",
-                "DiffLineType",
-                "DiffLine",
-                "DiffHunk",
-                "DiffFile",
-                "parseUnifiedDiff"
-              ]
-            },
-            {
-              "id": "SuggestionCard",
-              "name": "SuggestionCard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/SuggestionCard.png",
-              "expectedImage": "assets/widgets/eng-ai/SuggestionCard.png",
-              "previewFactory": "suggestion_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SuggestionCard.png",
-                  "alt": "SuggestionCard 控件截图",
-                  "caption": "SuggestionCard"
-                }
-              ],
-              "summary": "顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 ](#/liber-ai)。",
-              "api": {
-                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
-                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
-                "methods": "`SuggestionCardGroup.layoutMode`、`setLayoutMode(...)`、`columns`、`setColumns(n)`、`cards`、`setItems(items)`、`addSuggestion(item)`",
-                "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
-              },
-              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
-              "codeKind": "snippet",
-              "aliases": [
-                "SuggestionCard",
-                "SuggestionLayout",
-                "ApprovalStatus",
-                "AssistantState",
-                "AssistantMessageRole",
-                "AssistantMessage",
-                "DiffLineType",
-                "DiffLine",
-                "DiffHunk",
-                "DiffFile",
-                "parseUnifiedDiff"
-              ]
-            },
-            {
-              "id": "diff-parsing-models",
-              "name": "Diff 解析模型",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/diff-parsing-models.png",
-              "expectedImage": "assets/widgets/eng-ai/diff-parsing-models.png",
-              "previewFactory": "diff",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/diff-parsing-models.png",
-                  "alt": "Diff 解析模型 控件截图",
-                  "caption": "Diff 解析模型"
-                }
-              ],
-              "summary": "顶层导出的建议卡片组 `SuggestionCardGroup`、可点击建议卡片 `SuggestionCard`，以及助手状态与统一 Diff 解析模型（`parseUnifiedDiff`）。参见 [AI 助手与卡片 ](#/liber-ai)。",
-              "api": {
-                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
-                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
-                "methods": "`SuggestionCardGroup.layoutMode`、`setLayoutMode(...)`、`columns`、`setColumns(n)`、`cards`、`setItems(items)`、`addSuggestion(item)`",
-                "signals": "`SuggestionCardGroup`: `suggestionSelected`；`SuggestionCard`: `clicked`、`promptSelected`"
-              },
-              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"总结\", \"提炼关键变更\", \"请总结当前版本改动\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
-              "codeKind": "snippet",
-              "aliases": [
-                "SuggestionCard",
-                "SuggestionLayout",
-                "ApprovalStatus",
-                "AssistantState",
-                "AssistantMessageRole",
-                "AssistantMessage",
-                "DiffLineType",
-                "DiffLine",
-                "DiffHunk",
-                "DiffFile",
-                "parseUnifiedDiff"
-              ]
-            },
-            {
-              "id": "ToolCallCard",
-              "name": "ToolCallCard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/ToolCallCard.png",
-              "expectedImage": "assets/widgets/eng-ai/ToolCallCard.png",
-              "previewFactory": "tool_call_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ToolCallCard.png",
-                  "alt": "ToolCallCard 控件截图",
-                  "caption": "ToolCallCard"
-                }
-              ],
-              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "ToolCallCard 示例"
-            },
-            {
-              "id": "DiffView",
-              "name": "DiffView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/DiffView.png",
-              "expectedImage": "assets/widgets/eng-ai/DiffView.png",
-              "previewFactory": "diff_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/DiffView.png",
-                  "alt": "DiffView 控件截图",
-                  "caption": "DiffView"
-                }
-              ],
-              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "DiffView 示例"
-            },
-            {
-              "id": "ApprovalCard",
-              "name": "ApprovalCard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/ApprovalCard.png",
-              "expectedImage": "assets/widgets/eng-ai/ApprovalCard.png",
-              "previewFactory": "approval_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ApprovalCard.png",
-                  "alt": "ApprovalCard 控件截图",
-                  "caption": "ApprovalCard"
-                }
-              ],
-              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "ApprovalCard 示例"
-            },
-            {
-              "id": "CitationView",
-              "name": "CitationView",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI 卡片",
-              "image": "assets/widgets/eng-ai/CitationView.png",
-              "expectedImage": "assets/widgets/eng-ai/CitationView.png",
-              "previewFactory": "citation_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/CitationView.png",
-                  "alt": "CitationView 控件截图",
-                  "caption": "CitationView"
-                }
-              ],
-              "summary": "完整的 AI 协作卡片家族：工具调用状态卡片、统一/并排代码差异视图、人工审批确认卡片与引用来源列表。",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"应用补丁\", \"将修改 1 个文件\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"规划文档\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "CitationView 示例"
-            }
-          ]
-        },
-        {
           "id": "eng-ai-d4-multi-session",
-          "title": "D4 多会话工作区",
+          "title": "多会话工作区",
           "subcategory": "eng-ai-d4-multi-session",
           "widgets": [
             {
@@ -16609,7 +17591,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "previewFactory": "conversation_workspace",
@@ -16646,7 +17628,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/VirtualMessageList.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageList.png",
               "previewFactory": "virtual_message_list",
@@ -16680,7 +17662,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "previewFactory": "virtual_message_row_widget",
@@ -16714,7 +17696,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/ScrollAnchor.png",
               "expectedImage": "assets/widgets/eng-ai/ScrollAnchor.png",
               "previewFactory": "scroll_anchor",
@@ -16740,162 +17722,6 @@ window.DOCS_IA = {
               ]
             },
             {
-              "id": "AttachmentChip",
-              "name": "AttachmentChip",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/eng-ai/AttachmentChip.png",
-              "expectedImage": "assets/widgets/eng-ai/AttachmentChip.png",
-              "previewFactory": "attachment_chip",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/AttachmentChip.png",
-                  "alt": "AttachmentChip 控件截图",
-                  "caption": "AttachmentChip"
-                }
-              ],
-              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
-              "id": "AttachmentStrip",
-              "name": "AttachmentStrip",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/eng-ai/AttachmentStrip.png",
-              "expectedImage": "assets/widgets/eng-ai/AttachmentStrip.png",
-              "previewFactory": "attachment_strip",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/AttachmentStrip.png",
-                  "alt": "AttachmentStrip 控件截图",
-                  "caption": "AttachmentStrip"
-                }
-              ],
-              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
-              "id": "SceneCitationCard",
-              "name": "SceneCitationCard",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/eng-ai/SceneCitationCard.png",
-              "expectedImage": "assets/widgets/eng-ai/SceneCitationCard.png",
-              "previewFactory": "scene_citation_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SceneCitationCard.png",
-                  "alt": "SceneCitationCard 控件截图",
-                  "caption": "SceneCitationCard"
-                }
-              ],
-              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
-              "id": "SceneCitationList",
-              "name": "SceneCitationList",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI 协作工作台",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
-              "image": "assets/widgets/eng-ai/SceneCitationList.png",
-              "expectedImage": "assets/widgets/eng-ai/SceneCitationList.png",
-              "previewFactory": "scene_citation_list",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SceneCitationList.png",
-                  "alt": "SceneCitationList 控件截图",
-                  "caption": "SceneCitationList"
-                }
-              ],
-              "summary": "消息附件条与三维场景引用定位卡片，支持异步预览解析、移除附件与跳转到场景对象/坐标。",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`、`attachmentRemoved`；`SceneCitationList`: `locateRequested`、`copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
               "id": "ConversationCoordinator",
               "name": "ConversationCoordinator",
               "origin": "custom",
@@ -16904,7 +17730,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "previewFactory": "conversation_coordinator",
@@ -16959,7 +17785,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/ConversationRepository.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationRepository.png",
               "previewFactory": "conversation_repository",
@@ -17014,7 +17840,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 多会话工作区",
+              "subcategoryTitle": "多会话工作区",
               "image": "assets/widgets/eng-ai/MockEventReplayer.png",
               "expectedImage": "assets/widgets/eng-ai/MockEventReplayer.png",
               "previewFactory": "mock_event_replayer",
@@ -17064,7 +17890,7 @@ window.DOCS_IA = {
         },
         {
           "id": "eng-ai-d5-adapters",
-          "title": "D5 宿主适配",
+          "title": "宿主适配",
           "subcategory": "eng-ai-d5-adapters",
           "widgets": [
             {
@@ -17076,7 +17902,7 @@ window.DOCS_IA = {
               "category": "eng-ai",
               "categoryTitle": "AI 协作工作台",
               "subcategory": "eng-ai-d5-adapters",
-              "subcategoryTitle": "D5 宿主适配",
+              "subcategoryTitle": "宿主适配",
               "image": "assets/widgets/eng-ai/ConversationAdapters.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationAdapters.png",
               "previewFactory": "widget",
@@ -17125,87 +17951,12 @@ window.DOCS_IA = {
         "enhanced",
         "custom"
       ],
-      "lead": "ECharts 图表控件、图表管理与降级。",
+      "lead": "ECharts 图表实例的统一生命周期管理。",
       "widgetGroups": [
         {
-          "id": "eng-charts-e1-widget",
-          "title": "E1 图表控件",
-          "subcategory": "eng-charts-e1-widget",
-          "widgets": [
-            {
-              "id": "EChartsWidget",
-              "name": "EChartsWidget",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-charts",
-              "categoryTitle": "图表管理",
-              "subcategory": "eng-charts-e1-widget",
-              "subcategoryTitle": "E1 图表控件",
-              "image": "assets/widgets/eng-charts/EChartsWidget.png",
-              "expectedImage": "assets/widgets/eng-charts/EChartsWidget.png",
-              "previewFactory": "echarts_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-charts/EChartsWidget.png",
-                  "alt": "EChartsWidget 控件截图",
-                  "caption": "EChartsWidget"
-                }
-              ],
-              "summary": "`EChartsWidget` 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 `echarts_widget_strict.EChartsWidgetStrict`。",
-              "api": {
-                "importPath": "from fluentkit.components.charts import EChartsWidget",
-                "signature": "EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象",
-                "methods": "`setOption(option)`、`pushData(data)`、`contextMenuEvent(event)`",
-                "signals": "`chartClicked(dict)`、`pageReloaded`"
-              },
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"周一\", \"周二\", \"周三\", \"周四\", \"周五\"], y_data=[120, 200, 150, 260, 190], title=\"访问趋势\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "extraDep": "需 QtWebEngine",
-              "aliases": [
-                "EChartsWidgetStrict"
-              ]
-            },
-            {
-              "id": "EChartsWidgetStrict",
-              "name": "EChartsWidgetStrict",
-              "origin": "custom",
-              "tag": "二开",
-              "section": "engineering",
-              "category": "eng-charts",
-              "categoryTitle": "图表管理",
-              "subcategory": "eng-charts-e1-widget",
-              "subcategoryTitle": "E1 图表控件",
-              "image": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
-              "expectedImage": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
-              "previewFactory": "echarts_widget_strict",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
-                  "alt": "EChartsWidgetStrict 控件截图",
-                  "caption": "EChartsWidgetStrict"
-                }
-              ],
-              "summary": "`EChartsWidget` 内置右键菜单、点击桥接与增量推送；需要更严格生命周期控制时可用 `echarts_widget_strict.EChartsWidgetStrict`。",
-              "api": {
-                "importPath": "from fluentkit.components.charts import EChartsWidget",
-                "signature": "EChartsWidget(parent=None) # Windows 下须传有效 QWidget 父对象",
-                "methods": "`setOption(option)`、`pushData(data)`、`contextMenuEvent(event)`",
-                "signals": "`chartClicked(dict)`、`pageReloaded`"
-              },
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"周一\", \"周二\", \"周三\", \"周四\", \"周五\"], y_data=[120, 200, 150, 260, 190], title=\"访问趋势\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "extraDep": "需 QtWebEngine",
-              "aliases": [
-                "EChartsWidgetStrict"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-charts-e2-manager",
-          "title": "E2 图表管理与降级",
-          "subcategory": "eng-charts-e2-manager",
+          "id": "eng-charts-manager",
+          "title": "图表管理",
+          "subcategory": "eng-charts-manager",
           "widgets": [
             {
               "id": "ChartManager",
@@ -17215,8 +17966,8 @@ window.DOCS_IA = {
               "section": "engineering",
               "category": "eng-charts",
               "categoryTitle": "图表管理",
-              "subcategory": "eng-charts-e2-manager",
-              "subcategoryTitle": "E2 图表管理与降级",
+              "subcategory": "eng-charts-manager",
+              "subcategoryTitle": "图表管理",
               "image": "assets/widgets/eng-charts/ChartManager.png",
               "expectedImage": "assets/widgets/eng-charts/ChartManager.png",
               "previewFactory": "chart_manager",
@@ -17350,20 +18101,20 @@ window.DOCS_IA = {
       "anchor": "input-color"
     },
     "vispy": {
-      "pageId": "engineering-drawing",
-      "anchor": "eng-drawing-c1-canvas"
+      "pageId": "basic-drawing",
+      "anchor": "drawing-canvas"
     },
     "echarts": {
-      "pageId": "engineering-charts",
-      "anchor": "eng-charts-e1-widget"
+      "pageId": "basic-charts",
+      "anchor": "charts-widgets"
     },
     "chat-streaming": {
-      "pageId": "engineering-ai",
-      "anchor": "eng-ai-d1-assistant"
+      "pageId": "basic-ai",
+      "anchor": "ai-web-chat"
     },
     "chat-native": {
-      "pageId": "engineering-ai",
-      "anchor": "eng-ai-d2-conversation"
+      "pageId": "basic-ai",
+      "anchor": "ai-native-chat"
     },
     "extra-icons": {
       "pageId": "basic-input",
@@ -17371,11 +18122,11 @@ window.DOCS_IA = {
     },
     "data-workspace": {
       "pageId": "engineering-data",
-      "anchor": "eng-data-a1-remote"
+      "anchor": "data-remote-select"
     },
     "workspace-tools": {
       "pageId": "engineering-workspace",
-      "anchor": "eng-workspace-b1-doc-tabs"
+      "anchor": "nav-tabs-pager"
     },
     "ai-conversations": {
       "pageId": "engineering-ai",
@@ -17418,12 +18169,12 @@ window.DOCS_IA = {
       "anchor": "eng-drawing-c3-scene"
     },
     "liber-charts": {
-      "pageId": "engineering-charts",
+      "pageId": "basic-charts",
       "anchor": ""
     },
     "liber-ai": {
-      "pageId": "engineering-ai",
-      "anchor": "eng-ai-d1-assistant"
+      "pageId": "basic-ai",
+      "anchor": "ai-assistant"
     }
   },
   "legacyWidgetRoutes": {
@@ -18400,15 +19151,15 @@ window.DOCS_IA = {
       "anchor": "FlowCircleColorPicker"
     },
     "vispy/VispyWidget2D": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "VispyWidget2D"
     },
     "vispy/VispyWidget3D": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "VispyWidget3D"
     },
     "vispy/InteractiveDrawingWidget": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "DrawingView"
     },
     "vispy/DrawingViewWorkbench": {
@@ -18432,7 +19183,7 @@ window.DOCS_IA = {
       "anchor": "StreamingSceneView"
     },
     "echarts/EChartsWidget": {
-      "pageId": "engineering-charts",
+      "pageId": "basic-charts",
       "anchor": "EChartsWidget"
     },
     "echarts/ChartManager": {
@@ -18440,23 +19191,23 @@ window.DOCS_IA = {
       "anchor": "ChartManager"
     },
     "chat-streaming/StreamingChatView": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "StreamingChatView"
     },
     "chat-native/ChatConversationView": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ChatConversationView"
     },
     "chat-native/ChatMessageWidget": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ChatMessageWidget"
     },
     "data-workspace/RemoteSearchSelector": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "RemoteSearchSelector"
     },
     "data-workspace/AsyncFormWizard": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "AsyncFormWizard"
     },
     "data-workspace/FluentTreeGrid": {
@@ -18464,15 +19215,15 @@ window.DOCS_IA = {
       "anchor": "FluentTreeGrid"
     },
     "data-workspace/VirtualListView": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "VirtualListView"
     },
     "data-workspace/FilterBuilder": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "FilterBuilder"
     },
     "data-workspace/PropertyInspector": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "PropertyInspector"
     },
     "data-workspace/RequestEpochGuard": {
@@ -18484,7 +19235,7 @@ window.DOCS_IA = {
       "anchor": "AppWorkflows"
     },
     "workspace-tools/DocumentTabView": {
-      "pageId": "engineering-workspace",
+      "pageId": "basic-navigation",
       "anchor": "DocumentTabView"
     },
     "workspace-tools/WorkspaceManager": {
@@ -18492,7 +19243,7 @@ window.DOCS_IA = {
       "anchor": "WorkspaceManager"
     },
     "workspace-tools/ResponsiveWorkspace": {
-      "pageId": "engineering-workspace",
+      "pageId": "basic-layout",
       "anchor": "ResponsiveWorkspace"
     },
     "workspace-tools/AutoHideDockManager": {
@@ -18504,7 +19255,7 @@ window.DOCS_IA = {
       "anchor": "UndoRedoManager"
     },
     "workspace-tools/TaskCenter": {
-      "pageId": "engineering-workspace",
+      "pageId": "basic-feedback",
       "anchor": "TaskCenter"
     },
     "workspace-tools/WorkspaceUtils": {
@@ -18520,15 +19271,15 @@ window.DOCS_IA = {
       "anchor": "VirtualMessageList"
     },
     "ai-conversations/ExtendedToolCallCard": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ExtendedToolCallCard"
     },
     "ai-conversations/SuggestionCardGroup": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "SuggestionCardGroup"
     },
     "ai-conversations/AttachmentChip": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "AttachmentChip"
     },
     "ai-conversations/ConversationCoordinator": {
@@ -18540,7 +19291,7 @@ window.DOCS_IA = {
       "anchor": "ConversationAdapters"
     },
     "ai-conversations/StreamingMarkdownParser": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "StreamingMarkdownParser"
     },
     "liber-input/number-box": {
@@ -18608,19 +19359,19 @@ window.DOCS_IA = {
       "anchor": "scene-viewer-page"
     },
     "liber-drawing/scene-property-panel": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "ScenePropertyPanel"
     },
     "liber-drawing/scene-overlays-measure": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "LayerPanel"
     },
     "liber-ai/assistant-panel": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "assistant-panel"
     },
     "liber-ai/ai-cards-diff": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ToolCallCard"
     }
   }

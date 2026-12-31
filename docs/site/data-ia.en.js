@@ -66,6 +66,10 @@ window.DOCS_IA_EN = {
               "title": "Dock Panels"
             },
             {
+              "id": "layout-responsive",
+              "title": "Responsive & Workspace Layout"
+            },
+            {
               "id": "layout-scroll",
               "title": "Scrolling"
             }
@@ -104,8 +108,28 @@ window.DOCS_IA_EN = {
               "title": "Tables"
             },
             {
+              "id": "data-grid-virtual",
+              "title": "Data Grid & Virtualization"
+            },
+            {
+              "id": "data-models",
+              "title": "Data Models & Virtualization"
+            },
+            {
               "id": "data-property-form",
               "title": "Properties & Forms"
+            },
+            {
+              "id": "data-filter-binding",
+              "title": "Filtering & Property Binding"
+            },
+            {
+              "id": "data-remote-select",
+              "title": "Remote Selectors"
+            },
+            {
+              "id": "data-async-wizard",
+              "title": "Async Form Wizard"
             },
             {
               "id": "data-pager",
@@ -204,6 +228,10 @@ window.DOCS_IA_EN = {
               "title": "Progress & Gauges"
             },
             {
+              "id": "feedback-tasks",
+              "title": "Tasks & Logs"
+            },
+            {
               "id": "feedback-dialog",
               "title": "Dialogs"
             },
@@ -269,6 +297,87 @@ window.DOCS_IA_EN = {
               "title": "Other"
             }
           ]
+        },
+        {
+          "id": "charts",
+          "title": "Charts",
+          "pageId": "basic-charts",
+          "subcategories": [
+            {
+              "id": "charts-widgets",
+              "title": "Chart Widgets"
+            },
+            {
+              "id": "charts-line-area",
+              "title": "Line & Area Charts"
+            },
+            {
+              "id": "charts-bar",
+              "title": "Bar Charts"
+            },
+            {
+              "id": "charts-part",
+              "title": "Pie & Donut Charts"
+            },
+            {
+              "id": "charts-stat",
+              "title": "Scatter, Radar & Gauge Charts"
+            },
+            {
+              "id": "charts-advanced",
+              "title": "Candlestick, Treemap, Map & 3D Charts"
+            }
+          ]
+        },
+        {
+          "id": "drawing",
+          "title": "Drawing & 3D",
+          "pageId": "basic-drawing",
+          "subcategories": [
+            {
+              "id": "drawing-canvas",
+              "title": "2D/3D Canvases"
+            },
+            {
+              "id": "drawing-assets",
+              "title": "3D Asset Readers"
+            },
+            {
+              "id": "drawing-scene-panel",
+              "title": "Scene Panels & Helpers"
+            }
+          ]
+        },
+        {
+          "id": "ai",
+          "title": "Conversation & AI",
+          "pageId": "basic-ai",
+          "subcategories": [
+            {
+              "id": "ai-native-chat",
+              "title": "Native Conversation"
+            },
+            {
+              "id": "ai-web-chat",
+              "title": "Web Conversation"
+            },
+            {
+              "id": "ai-assistant",
+              "title": "Assistant Panel"
+            },
+            {
+              "id": "ai-cards",
+              "title": "AI Cards"
+            },
+            {
+              "id": "ai-attachments",
+              "title": "Attachments & Citations"
+            },
+            {
+              "id": "ai-parsing",
+              "title": "Content Parsing"
+            }
+          ]
         }
       ]
     },
@@ -307,28 +416,12 @@ window.DOCS_IA_EN = {
           "pageId": "engineering-data",
           "subcategories": [
             {
-              "id": "eng-data-a1-remote",
-              "title": "A1 Remote Selectors"
-            },
-            {
-              "id": "eng-data-a2-wizard",
-              "title": "A2 Async Form Wizard"
-            },
-            {
-              "id": "eng-data-a3-grid",
-              "title": "A3 Data Grid & Virtualization"
-            },
-            {
-              "id": "eng-data-a4-filter-bind",
-              "title": "A4 Filtering & Property Binding"
-            },
-            {
               "id": "eng-data-a5-request",
-              "title": "A5 Async Request Governance"
+              "title": "Async Request Governance"
             },
             {
               "id": "eng-data-a6-workflow",
-              "title": "A6 Business Composition Pages"
+              "title": "Business Composition Pages"
             }
           ]
         },
@@ -339,23 +432,23 @@ window.DOCS_IA_EN = {
           "subcategories": [
             {
               "id": "eng-workspace-b1-doc-tabs",
-              "title": "B1 Document Tabs"
+              "title": "Document Records & Close Decisions"
             },
             {
               "id": "eng-workspace-b2-workspace",
-              "title": "B2 Workspace Management"
+              "title": "Workspace Management"
             },
             {
               "id": "eng-workspace-b3-dock",
-              "title": "B3 Docking & Auto-Hide"
+              "title": "Docking & Auto-Hide"
             },
             {
               "id": "eng-workspace-b4-undo",
-              "title": "B4 Undo & Redo"
+              "title": "Undo & Redo"
             },
             {
               "id": "eng-workspace-b5-task",
-              "title": "B5 Tasks & Notifications"
+              "title": "Workspace Helpers"
             }
           ]
         },
@@ -365,24 +458,16 @@ window.DOCS_IA_EN = {
           "pageId": "engineering-drawing",
           "subcategories": [
             {
-              "id": "eng-drawing-c1-canvas",
-              "title": "C1 Canvas"
-            },
-            {
               "id": "eng-drawing-c2-workbench",
-              "title": "C2 Workbench"
+              "title": "Workbench"
             },
             {
               "id": "eng-drawing-c3-scene",
-              "title": "C3 3D Scenes"
-            },
-            {
-              "id": "eng-drawing-c4-scene-panel",
-              "title": "C4 Scene Panels & Helpers"
+              "title": "3D Scenes"
             },
             {
               "id": "eng-drawing-c5-model-protocol",
-              "title": "C5 Data Models & Extension Protocols"
+              "title": "Data Models & Extension Protocols"
             }
           ]
         },
@@ -392,24 +477,12 @@ window.DOCS_IA_EN = {
           "pageId": "engineering-ai",
           "subcategories": [
             {
-              "id": "eng-ai-d1-assistant",
-              "title": "D1 Assistants & Streaming Chat"
-            },
-            {
-              "id": "eng-ai-d2-conversation",
-              "title": "D2 Conversation Views"
-            },
-            {
-              "id": "eng-ai-d3-cards",
-              "title": "D3 AI Cards"
-            },
-            {
               "id": "eng-ai-d4-multi-session",
-              "title": "D4 Multi-Session Workspace"
+              "title": "Multi-Session Workspace"
             },
             {
               "id": "eng-ai-d5-adapters",
-              "title": "D5 Host Adapters"
+              "title": "Host Adapters"
             }
           ]
         },
@@ -419,12 +492,8 @@ window.DOCS_IA_EN = {
           "pageId": "engineering-charts",
           "subcategories": [
             {
-              "id": "eng-charts-e1-widget",
-              "title": "E1 Chart Widgets"
-            },
-            {
-              "id": "eng-charts-e2-manager",
-              "title": "E2 Chart Management & Fallback"
+              "id": "eng-charts-manager",
+              "title": "Chart Management"
             }
           ]
         }
@@ -548,6 +617,10 @@ window.DOCS_IA_EN = {
                 "label": "Dock Panels"
               },
               {
+                "id": "layout-responsive",
+                "label": "Responsive & Workspace Layout"
+              },
+              {
                 "id": "layout-scroll",
                 "label": "Scrolling"
               }
@@ -586,8 +659,28 @@ window.DOCS_IA_EN = {
                 "label": "Tables"
               },
               {
+                "id": "data-grid-virtual",
+                "label": "Data Grid & Virtualization"
+              },
+              {
+                "id": "data-models",
+                "label": "Data Models & Virtualization"
+              },
+              {
                 "id": "data-property-form",
                 "label": "Properties & Forms"
+              },
+              {
+                "id": "data-filter-binding",
+                "label": "Filtering & Property Binding"
+              },
+              {
+                "id": "data-remote-select",
+                "label": "Remote Selectors"
+              },
+              {
+                "id": "data-async-wizard",
+                "label": "Async Form Wizard"
               },
               {
                 "id": "data-pager",
@@ -686,6 +779,10 @@ window.DOCS_IA_EN = {
                 "label": "Progress & Gauges"
               },
               {
+                "id": "feedback-tasks",
+                "label": "Tasks & Logs"
+              },
+              {
                 "id": "feedback-dialog",
                 "label": "Dialogs"
               },
@@ -751,6 +848,87 @@ window.DOCS_IA_EN = {
                 "label": "Other"
               }
             ]
+          },
+          {
+            "id": "charts",
+            "pageId": "basic-charts",
+            "label": "Charts",
+            "subcategories": [
+              {
+                "id": "charts-widgets",
+                "label": "Chart Widgets"
+              },
+              {
+                "id": "charts-line-area",
+                "label": "Line & Area Charts"
+              },
+              {
+                "id": "charts-bar",
+                "label": "Bar Charts"
+              },
+              {
+                "id": "charts-part",
+                "label": "Pie & Donut Charts"
+              },
+              {
+                "id": "charts-stat",
+                "label": "Scatter, Radar & Gauge Charts"
+              },
+              {
+                "id": "charts-advanced",
+                "label": "Candlestick, Treemap, Map & 3D Charts"
+              }
+            ]
+          },
+          {
+            "id": "drawing",
+            "pageId": "basic-drawing",
+            "label": "Drawing & 3D",
+            "subcategories": [
+              {
+                "id": "drawing-canvas",
+                "label": "2D/3D Canvases"
+              },
+              {
+                "id": "drawing-assets",
+                "label": "3D Asset Readers"
+              },
+              {
+                "id": "drawing-scene-panel",
+                "label": "Scene Panels & Helpers"
+              }
+            ]
+          },
+          {
+            "id": "ai",
+            "pageId": "basic-ai",
+            "label": "Conversation & AI",
+            "subcategories": [
+              {
+                "id": "ai-native-chat",
+                "label": "Native Conversation"
+              },
+              {
+                "id": "ai-web-chat",
+                "label": "Web Conversation"
+              },
+              {
+                "id": "ai-assistant",
+                "label": "Assistant Panel"
+              },
+              {
+                "id": "ai-cards",
+                "label": "AI Cards"
+              },
+              {
+                "id": "ai-attachments",
+                "label": "Attachments & Citations"
+              },
+              {
+                "id": "ai-parsing",
+                "label": "Content Parsing"
+              }
+            ]
           }
         ]
       },
@@ -793,28 +971,12 @@ window.DOCS_IA_EN = {
             "label": "Data Workspace & Business Composition",
             "subcategories": [
               {
-                "id": "eng-data-a1-remote",
-                "label": "A1 Remote Selectors"
-              },
-              {
-                "id": "eng-data-a2-wizard",
-                "label": "A2 Async Form Wizard"
-              },
-              {
-                "id": "eng-data-a3-grid",
-                "label": "A3 Data Grid & Virtualization"
-              },
-              {
-                "id": "eng-data-a4-filter-bind",
-                "label": "A4 Filtering & Property Binding"
-              },
-              {
                 "id": "eng-data-a5-request",
-                "label": "A5 Async Request Governance"
+                "label": "Async Request Governance"
               },
               {
                 "id": "eng-data-a6-workflow",
-                "label": "A6 Business Composition Pages"
+                "label": "Business Composition Pages"
               }
             ]
           },
@@ -825,23 +987,23 @@ window.DOCS_IA_EN = {
             "subcategories": [
               {
                 "id": "eng-workspace-b1-doc-tabs",
-                "label": "B1 Document Tabs"
+                "label": "Document Records & Close Decisions"
               },
               {
                 "id": "eng-workspace-b2-workspace",
-                "label": "B2 Workspace Management"
+                "label": "Workspace Management"
               },
               {
                 "id": "eng-workspace-b3-dock",
-                "label": "B3 Docking & Auto-Hide"
+                "label": "Docking & Auto-Hide"
               },
               {
                 "id": "eng-workspace-b4-undo",
-                "label": "B4 Undo & Redo"
+                "label": "Undo & Redo"
               },
               {
                 "id": "eng-workspace-b5-task",
-                "label": "B5 Tasks & Notifications"
+                "label": "Workspace Helpers"
               }
             ]
           },
@@ -851,24 +1013,16 @@ window.DOCS_IA_EN = {
             "label": "Drawing & 3D Workbench",
             "subcategories": [
               {
-                "id": "eng-drawing-c1-canvas",
-                "label": "C1 Canvas"
-              },
-              {
                 "id": "eng-drawing-c2-workbench",
-                "label": "C2 Workbench"
+                "label": "Workbench"
               },
               {
                 "id": "eng-drawing-c3-scene",
-                "label": "C3 3D Scenes"
-              },
-              {
-                "id": "eng-drawing-c4-scene-panel",
-                "label": "C4 Scene Panels & Helpers"
+                "label": "3D Scenes"
               },
               {
                 "id": "eng-drawing-c5-model-protocol",
-                "label": "C5 Data Models & Extension Protocols"
+                "label": "Data Models & Extension Protocols"
               }
             ]
           },
@@ -878,24 +1032,12 @@ window.DOCS_IA_EN = {
             "label": "AI Collaboration Workbench",
             "subcategories": [
               {
-                "id": "eng-ai-d1-assistant",
-                "label": "D1 Assistants & Streaming Chat"
-              },
-              {
-                "id": "eng-ai-d2-conversation",
-                "label": "D2 Conversation Views"
-              },
-              {
-                "id": "eng-ai-d3-cards",
-                "label": "D3 AI Cards"
-              },
-              {
                 "id": "eng-ai-d4-multi-session",
-                "label": "D4 Multi-Session Workspace"
+                "label": "Multi-Session Workspace"
               },
               {
                 "id": "eng-ai-d5-adapters",
-                "label": "D5 Host Adapters"
+                "label": "Host Adapters"
               }
             ]
           },
@@ -905,12 +1047,8 @@ window.DOCS_IA_EN = {
             "label": "Chart Management",
             "subcategories": [
               {
-                "id": "eng-charts-e1-widget",
-                "label": "E1 Chart Widgets"
-              },
-              {
-                "id": "eng-charts-e2-manager",
-                "label": "E2 Chart Management & Fallback"
+                "id": "eng-charts-manager",
+                "label": "Chart Management"
               }
             ]
           }
@@ -3979,7 +4117,7 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Layout containers, splitters and master-detail views, dock panels, and scrolling containers.",
+      "lead": "Layout containers, splitters and master-detail views, dock panels, responsive and workspace layouts, and scrolling containers.",
       "widgetGroups": [
         {
           "id": "layout-containers",
@@ -4397,6 +4535,122 @@ window.DOCS_IA_EN = {
               "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QMainWindow, QLabel\nfrom fluentkit import FluentDockWidget win = QMainWindow\ndock = FluentDockWidget(\"Properties\", win, objectName=\"propDock\", widget=QLabel(\"Dock content\"))\nwin.addDockWidget(Qt.RightDockWidgetArea, dock)",
               "codeKind": "snippet",
               "codeTitle": "FluentDockWidget example"
+            }
+          ]
+        },
+        {
+          "id": "layout-responsive",
+          "title": "Responsive & Workspace Layout",
+          "subcategory": "layout-responsive",
+          "widgets": [
+            {
+              "id": "ResponsiveWorkspace",
+              "name": "ResponsiveWorkspace",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "layout",
+              "categoryTitle": "Layout",
+              "subcategory": "layout-responsive",
+              "subcategoryTitle": "Responsive & Workspace Layout",
+              "image": "assets/widgets/layout/ResponsiveWorkspace.png",
+              "expectedImage": "assets/widgets/layout/ResponsiveWorkspace.png",
+              "previewFactory": "responsive_workspace",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/ResponsiveWorkspace.png",
+                  "alt": "ResponsiveWorkspace widget screenshot",
+                  "caption": "ResponsiveWorkspace"
+                }
+              ],
+              "summary": "Three-pane responsive workspace shell (navigation / main document area / property inspector) that automatically switches to a single-pane drawer/tab mode on narrow screens.",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
+                "methods": "`setNavigationWidget(w)`, `setDocumentWidget(w)`, `setInspectorWidget(w)`, `setDocumentTabs(tabs)`, `setBreakpoints(...)`",
+                "signals": "`breakpointChanged`, `compactPaneChanged`, `inspectorModeChanged`, `expandedPresetChanged`",
+                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"Contents & Filters\", inspectorTitle=\"Properties & Details\", ...)"
+              },
+              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
+              "codeKind": "snippet",
+              "aliases": [
+                "CompactPane"
+              ]
+            },
+            {
+              "id": "CompactPane",
+              "name": "CompactPane",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "layout",
+              "categoryTitle": "Layout",
+              "subcategory": "layout-responsive",
+              "subcategoryTitle": "Responsive & Workspace Layout",
+              "image": "assets/widgets/layout/CompactPane.png",
+              "expectedImage": "assets/widgets/layout/CompactPane.png",
+              "previewFactory": "compact_pane",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/CompactPane.png",
+                  "alt": "CompactPane widget screenshot",
+                  "caption": "CompactPane"
+                }
+              ],
+              "summary": "Three-pane responsive workspace shell (navigation / main document area / property inspector) that automatically switches to a single-pane drawer/tab mode on narrow screens.",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
+                "methods": "`setNavigationWidget(w)`, `setDocumentWidget(w)`, `setInspectorWidget(w)`, `setDocumentTabs(tabs)`, `setBreakpoints(...)`",
+                "signals": "`breakpointChanged`, `compactPaneChanged`, `inspectorModeChanged`, `expandedPresetChanged`",
+                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"Contents & Filters\", inspectorTitle=\"Properties & Details\", ...)"
+              },
+              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
+              "codeKind": "snippet",
+              "aliases": [
+                "CompactPane"
+              ]
+            },
+            {
+              "id": "FluentDockHost",
+              "name": "FluentDockHost",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "layout",
+              "categoryTitle": "Layout",
+              "subcategory": "layout-responsive",
+              "subcategoryTitle": "Responsive & Workspace Layout",
+              "image": "assets/widgets/layout/FluentDockHost.png",
+              "expectedImage": "assets/widgets/layout/FluentDockHost.png",
+              "previewFactory": "fluent_dock_host",
+              "images": [
+                {
+                  "src": "assets/widgets/layout/FluentDockHost.png",
+                  "alt": "FluentDockHost widget screenshot",
+                  "caption": "FluentDockHost"
+                }
+              ],
+              "summary": "Auto-hide dock panel manager, plus the dock host `FluentDockHost` (with layout save/restore and `tabifyDocks`) and adaptive layout / list-details view enums. See [Adaptive and Dock Layout ](#/liber-layout).",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import AutoHideDockManager, AutoHideSide, AutoHideEntry\nfrom fluentkit import FluentDockHost, isSupportedDockHost, Breakpoint, ResponsiveBreakpoints, AdaptiveLayoutMode, AdaptivePanelMode, AdaptivePanelCompactMode, AdaptivePanelMediumMode, ListDetailsMode, ListDetailItem",
+                "methods": "`AutoHideDockManager.registerDock(...)`, `attachFluentDock(...)`, `expandDock(...)`, `collapseActive`, `toggleDock(...)`, `setPinned(...)`; `FluentDockHost.addDock(...)`, `tabifyDocks(...)`, `showDock(...)`, `hideDock(...)`",
+                "signals": "`AutoHideDockManager`: `dockExpanded`, `dockCollapsed`, `dockPinnedChanged`; `FluentDockHost`: `layoutRestored`, `defaultLayoutRestored`, `dockRegistered`, `dockUnregistered`"
+              },
+              "code": "from fluentkit import FluentDockHost, isSupportedDockHost\nfrom fluentkit.components.workspace import AutoHideDockManager host = FluentDockHost\nassert isSupportedDockHost(host)",
+              "codeKind": "snippet",
+              "aliases": [
+                "AutoHideSide",
+                "AutoHideEntry",
+                "FluentDockHost",
+                "isSupportedDockHost",
+                "Breakpoint",
+                "ResponsiveBreakpoints",
+                "AdaptiveLayoutMode",
+                "AdaptivePanelMode",
+                "AdaptivePanelCompactMode",
+                "AdaptivePanelMediumMode",
+                "ListDetailsMode",
+                "ListDetailItem"
+              ]
             }
           ]
         },
@@ -5440,7 +5694,7 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Lists and trees, tables, properties and forms, and pagination.",
+      "lead": "Lists and trees, tables, data grids and virtualization, properties and forms, filtering and property binding, remote selectors, the async form wizard, and pagination.",
       "widgetGroups": [
         {
           "id": "data-list-tree",
@@ -6185,49 +6439,6 @@ window.DOCS_IA_EN = {
               ]
             },
             {
-              "id": "FluentTreeGrid",
-              "name": "FluentTreeGrid",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "basic",
-              "category": "data",
-              "categoryTitle": "Data & Forms",
-              "subcategory": "data-table",
-              "subcategoryTitle": "Tables",
-              "image": "assets/widgets/data/FluentTreeGrid.png",
-              "expectedImage": "assets/widgets/data/FluentTreeGrid.png",
-              "previewFactory": "fluent_tree_grid",
-              "images": [
-                {
-                  "src": "assets/widgets/data/FluentTreeGrid.png",
-                  "alt": "FluentTreeGrid widget screenshot",
-                  "caption": "FluentTreeGrid"
-                }
-              ],
-              "summary": "tree grid and frozen-column view (plus the `FluentDataGrid` underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
-                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
-                "methods": "`FluentTreeGrid.expandNodeById(id)`, `collapseNodeById(id)`, `selectNodeById(id)`, `currentNodeId`, `dispose`; `FrozenColumnTableView.setFrozenColumnCount(n)`, `setModel(m)`",
-                "signals": "`FluentTreeGrid`: `nodeExpanded`, `nodeCollapsed`, `nodeDoubleClicked`, `selectionChanged`; `FrozenColumnTableView`: `selectionChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"Workspace\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"Name\"), (\"size\", \"Size\")], roots=roots)",
-              "codeKind": "snippet",
-              "aliases": [
-                "FrozenColumnTableView",
-                "LazyTreeGridModel",
-                "TreeGridNode",
-                "GroupedDataModel",
-                "FluentDataGridModel",
-                "FluentDataGridProxyModel",
-                "DataGridDelegateBase",
-                "DataGridTextDelegate",
-                "DataGridNumberDelegate",
-                "DataGridDateDelegate",
-                "DataGridStatusDelegate"
-              ]
-            },
-            {
               "id": "FrozenColumnTableView",
               "name": "FrozenColumnTableView",
               "origin": "custom",
@@ -6305,6 +6516,269 @@ window.DOCS_IA_EN = {
           ]
         },
         {
+          "id": "data-grid-virtual",
+          "title": "Data Grid & Virtualization",
+          "subcategory": "data-grid-virtual",
+          "widgets": [
+            {
+              "id": "FluentTreeGrid",
+              "name": "FluentTreeGrid",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-grid-virtual",
+              "subcategoryTitle": "Data Grid & Virtualization",
+              "image": "assets/widgets/data/FluentTreeGrid.png",
+              "expectedImage": "assets/widgets/data/FluentTreeGrid.png",
+              "previewFactory": "fluent_tree_grid",
+              "images": [
+                {
+                  "src": "assets/widgets/data/FluentTreeGrid.png",
+                  "alt": "FluentTreeGrid widget screenshot",
+                  "caption": "FluentTreeGrid"
+                }
+              ],
+              "summary": "tree grid and frozen-column view (plus the `FluentDataGrid` underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+                "methods": "`FluentTreeGrid.expandNodeById(id)`, `collapseNodeById(id)`, `selectNodeById(id)`, `currentNodeId`, `dispose`; `FrozenColumnTableView.setFrozenColumnCount(n)`, `setModel(m)`",
+                "signals": "`FluentTreeGrid`: `nodeExpanded`, `nodeCollapsed`, `nodeDoubleClicked`, `selectionChanged`; `FrozenColumnTableView`: `selectionChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"Workspace\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"Name\"), (\"size\", \"Size\")], roots=roots)",
+              "codeKind": "snippet",
+              "aliases": [
+                "FrozenColumnTableView",
+                "LazyTreeGridModel",
+                "TreeGridNode",
+                "GroupedDataModel",
+                "FluentDataGridModel",
+                "FluentDataGridProxyModel",
+                "DataGridDelegateBase",
+                "DataGridTextDelegate",
+                "DataGridNumberDelegate",
+                "DataGridDateDelegate",
+                "DataGridStatusDelegate"
+              ]
+            },
+            {
+              "id": "VirtualListView",
+              "name": "VirtualListView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-grid-virtual",
+              "subcategoryTitle": "Data Grid & Virtualization",
+              "image": "assets/widgets/data/VirtualListView.png",
+              "expectedImage": "assets/widgets/data/VirtualListView.png",
+              "previewFactory": "virtual_list_view",
+              "images": [
+                {
+                  "src": "assets/widgets/data/VirtualListView.png",
+                  "alt": "VirtualListView widget screenshot",
+                  "caption": "VirtualListView"
+                }
+              ],
+              "summary": "virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+                "methods": "`VirtualListView.scrollToRow(row)`, `selectRow(row)`, `currentItemId`",
+                "signals": "`currentItemChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+              "codeKind": "snippet",
+              "aliases": [
+                "VirtualListModel",
+                "PagedDataGridModel",
+                "PagedDataSource",
+                "PagedDataSourceController",
+                "MockPagedDataSource",
+                "DataSourceQuery",
+                "DataSourceResponse",
+                "SortDirection"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-models",
+          "title": "Data Models & Virtualization",
+          "subcategory": "data-models",
+          "widgets": [
+            {
+              "id": "LazyTreeGridModel",
+              "name": "LazyTreeGridModel",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-models",
+              "subcategoryTitle": "Data Models & Virtualization",
+              "image": "assets/widgets/data/LazyTreeGridModel.png",
+              "expectedImage": "assets/widgets/data/LazyTreeGridModel.png",
+              "previewFactory": "lazy_tree_grid_model",
+              "images": [
+                {
+                  "src": "assets/widgets/data/LazyTreeGridModel.png",
+                  "alt": "LazyTreeGridModel widget screenshot",
+                  "caption": "LazyTreeGridModel"
+                }
+              ],
+              "summary": "tree grid and frozen-column view (plus the `FluentDataGrid` underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+                "methods": "`FluentTreeGrid.expandNodeById(id)`, `collapseNodeById(id)`, `selectNodeById(id)`, `currentNodeId`, `dispose`; `FrozenColumnTableView.setFrozenColumnCount(n)`, `setModel(m)`",
+                "signals": "`FluentTreeGrid`: `nodeExpanded`, `nodeCollapsed`, `nodeDoubleClicked`, `selectionChanged`; `FrozenColumnTableView`: `selectionChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"Workspace\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"Name\"), (\"size\", \"Size\")], roots=roots)",
+              "codeKind": "snippet",
+              "aliases": [
+                "FrozenColumnTableView",
+                "LazyTreeGridModel",
+                "TreeGridNode",
+                "GroupedDataModel",
+                "FluentDataGridModel",
+                "FluentDataGridProxyModel",
+                "DataGridDelegateBase",
+                "DataGridTextDelegate",
+                "DataGridNumberDelegate",
+                "DataGridDateDelegate",
+                "DataGridStatusDelegate"
+              ]
+            },
+            {
+              "id": "GroupedDataModel",
+              "name": "GroupedDataModel",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-models",
+              "subcategoryTitle": "Data Models & Virtualization",
+              "image": "assets/widgets/data/GroupedDataModel.png",
+              "expectedImage": "assets/widgets/data/GroupedDataModel.png",
+              "previewFactory": "grouped_data_model",
+              "images": [
+                {
+                  "src": "assets/widgets/data/GroupedDataModel.png",
+                  "alt": "GroupedDataModel widget screenshot",
+                  "caption": "GroupedDataModel"
+                }
+              ],
+              "summary": "tree grid and frozen-column view (plus the `FluentDataGrid` underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
+                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
+                "methods": "`FluentTreeGrid.expandNodeById(id)`, `collapseNodeById(id)`, `selectNodeById(id)`, `currentNodeId`, `dispose`; `FrozenColumnTableView.setFrozenColumnCount(n)`, `setModel(m)`",
+                "signals": "`FluentTreeGrid`: `nodeExpanded`, `nodeCollapsed`, `nodeDoubleClicked`, `selectionChanged`; `FrozenColumnTableView`: `selectionChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"Workspace\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"Name\"), (\"size\", \"Size\")], roots=roots)",
+              "codeKind": "snippet",
+              "aliases": [
+                "FrozenColumnTableView",
+                "LazyTreeGridModel",
+                "TreeGridNode",
+                "GroupedDataModel",
+                "FluentDataGridModel",
+                "FluentDataGridProxyModel",
+                "DataGridDelegateBase",
+                "DataGridTextDelegate",
+                "DataGridNumberDelegate",
+                "DataGridDateDelegate",
+                "DataGridStatusDelegate"
+              ]
+            },
+            {
+              "id": "PagedDataGridModel",
+              "name": "PagedDataGridModel",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-models",
+              "subcategoryTitle": "Data Models & Virtualization",
+              "image": "assets/widgets/data/PagedDataGridModel.png",
+              "expectedImage": "assets/widgets/data/PagedDataGridModel.png",
+              "previewFactory": "paged_data_grid_model",
+              "images": [
+                {
+                  "src": "assets/widgets/data/PagedDataGridModel.png",
+                  "alt": "PagedDataGridModel widget screenshot",
+                  "caption": "PagedDataGridModel"
+                }
+              ],
+              "summary": "virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+                "methods": "`VirtualListView.scrollToRow(row)`, `selectRow(row)`, `currentItemId`",
+                "signals": "`currentItemChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+              "codeKind": "snippet",
+              "aliases": [
+                "VirtualListModel",
+                "PagedDataGridModel",
+                "PagedDataSource",
+                "PagedDataSourceController",
+                "MockPagedDataSource",
+                "DataSourceQuery",
+                "DataSourceResponse",
+                "SortDirection"
+              ]
+            },
+            {
+              "id": "PagedDataSourceController",
+              "name": "PagedDataSourceController",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-models",
+              "subcategoryTitle": "Data Models & Virtualization",
+              "image": "assets/widgets/data/PagedDataSourceController.png",
+              "expectedImage": "assets/widgets/data/PagedDataSourceController.png",
+              "previewFactory": "paged_data_source_controller",
+              "images": [
+                {
+                  "src": "assets/widgets/data/PagedDataSourceController.png",
+                  "alt": "PagedDataSourceController widget screenshot",
+                  "caption": "PagedDataSourceController"
+                }
+              ],
+              "summary": "virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
+                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
+                "methods": "`VirtualListView.scrollToRow(row)`, `selectRow(row)`, `currentItemId`",
+                "signals": "`currentItemChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
+              "codeKind": "snippet",
+              "aliases": [
+                "VirtualListModel",
+                "PagedDataGridModel",
+                "PagedDataSource",
+                "PagedDataSourceController",
+                "MockPagedDataSource",
+                "DataSourceQuery",
+                "DataSourceResponse",
+                "SortDirection"
+              ]
+            }
+          ]
+        },
+        {
           "id": "data-property-form",
           "title": "Properties & Forms",
           "subcategory": "data-property-form",
@@ -6372,6 +6846,369 @@ window.DOCS_IA_EN = {
               "code": "from fluentkit import FluentForm, FormFieldSpec, FormFieldType form = FluentForm(fields=[ FormFieldSpec(\"name\", \"Name\", FormFieldType.TEXT, required=True, placeholder=\"Enter a name\"), FormFieldSpec(\"readonly\", \"Read only\", FormFieldType.BOOL, default=False), FormFieldSpec(\"reason\", \"Reason\", FormFieldType.TEXT, visibleWhen=lambda v: v.get(\"readonly\"), requiredWhen=lambda v: v.get(\"readonly\")),\n])\nok = form.validate(focusFirstError=True)",
               "codeKind": "snippet",
               "codeTitle": "FluentForm example"
+            }
+          ]
+        },
+        {
+          "id": "data-filter-binding",
+          "title": "Filtering & Property Binding",
+          "subcategory": "data-filter-binding",
+          "widgets": [
+            {
+              "id": "FilterBuilder",
+              "name": "FilterBuilder",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "Filtering & Property Binding",
+              "image": "assets/widgets/data/FilterBuilder.png",
+              "expectedImage": "assets/widgets/data/FilterBuilder.png",
+              "previewFactory": "filter_builder",
+              "images": [
+                {
+                  "src": "assets/widgets/data/FilterBuilder.png",
+                  "alt": "FilterBuilder widget screenshot",
+                  "caption": "FilterBuilder"
+                }
+              ],
+              "summary": "Visual composite filter builder and serializable safe filter AST, supporting field type validation, nested condition groups, two-way JSON/dict conversion, and local evaluation.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter",
+                "signature": "FilterBuilder(schema, ...)",
+                "methods": "`addRow`, `clearConditions`, `setFilterGroup(group)`, `filterGroup`, `toJson`, `loadJson(text)`",
+                "signals": "`filterChanged`, `validationError`"
+              },
+              "code": "from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema fb = FilterBuilder(default_file_filter_schema)\nfb.filterChanged.connect(lambda g: print(fb.toJson))",
+              "codeKind": "snippet",
+              "aliases": [
+                "FilterCondition",
+                "FilterFieldSpec",
+                "FilterFieldType",
+                "FilterGroup",
+                "FilterOperator",
+                "default_file_filter_schema",
+                "evaluate_filter",
+                "filter_from_dict",
+                "filter_from_json",
+                "filter_to_dict",
+                "filter_to_json",
+                "validate_filter"
+              ]
+            },
+            {
+              "id": "PropertyInspector",
+              "name": "PropertyInspector",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "Filtering & Property Binding",
+              "image": "assets/widgets/data/PropertyInspector.png",
+              "expectedImage": "assets/widgets/data/PropertyInspector.png",
+              "previewFactory": "property_inspector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/PropertyInspector.png",
+                  "alt": "PropertyInspector widget screenshot",
+                  "caption": "PropertyInspector"
+                }
+              ],
+              "summary": "Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder `MIXED_PLACEHOLDER`, optimistic-lock safe undo (`peekUndo` / `commitUndo`), async validation, and unsaved-close policies.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+                "signature": "PropertyInspector(specs=None, ...)",
+                "methods": "`setSpecs(specs)`, `inspectObjects(objs)`, `setPropertyValue(k, v)`, `pendingChanges`, `mixedKeys`, `dirtyKeys`, `resetEdits`",
+                "signals": "`propertiesCommitted`, `valueChanged`, `selectionModeChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
+              "codeKind": "snippet",
+              "aliases": [
+                "DataFormBinder",
+                "DataEditHistory",
+                "DataEditEntry",
+                "HiddenFieldPolicy",
+                "SelectionSnapshot",
+                "DirtyCloseChoice",
+                "MutationRequest",
+                "MutationResult",
+                "AsyncValidationRequest",
+                "AsyncValidationResult",
+                "MIXED_PLACEHOLDER"
+              ]
+            },
+            {
+              "id": "DataFormBinder",
+              "name": "DataFormBinder",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "Filtering & Property Binding",
+              "image": "assets/widgets/data/DataFormBinder.png",
+              "expectedImage": "assets/widgets/data/DataFormBinder.png",
+              "previewFactory": "data_form_binder",
+              "images": [
+                {
+                  "src": "assets/widgets/data/DataFormBinder.png",
+                  "alt": "DataFormBinder widget screenshot",
+                  "caption": "DataFormBinder"
+                }
+              ],
+              "summary": "Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder `MIXED_PLACEHOLDER`, optimistic-lock safe undo (`peekUndo` / `commitUndo`), async validation, and unsaved-close policies.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+                "signature": "PropertyInspector(specs=None, ...)",
+                "methods": "`setSpecs(specs)`, `inspectObjects(objs)`, `setPropertyValue(k, v)`, `pendingChanges`, `mixedKeys`, `dirtyKeys`, `resetEdits`",
+                "signals": "`propertiesCommitted`, `valueChanged`, `selectionModeChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
+              "codeKind": "snippet",
+              "aliases": [
+                "DataFormBinder",
+                "DataEditHistory",
+                "DataEditEntry",
+                "HiddenFieldPolicy",
+                "SelectionSnapshot",
+                "DirtyCloseChoice",
+                "MutationRequest",
+                "MutationResult",
+                "AsyncValidationRequest",
+                "AsyncValidationResult",
+                "MIXED_PLACEHOLDER"
+              ]
+            },
+            {
+              "id": "DataEditHistory",
+              "name": "DataEditHistory",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-filter-binding",
+              "subcategoryTitle": "Filtering & Property Binding",
+              "image": "assets/widgets/data/DataEditHistory.png",
+              "expectedImage": "assets/widgets/data/DataEditHistory.png",
+              "previewFactory": "data_edit_history",
+              "images": [
+                {
+                  "src": "assets/widgets/data/DataEditHistory.png",
+                  "alt": "DataEditHistory widget screenshot",
+                  "caption": "DataEditHistory"
+                }
+              ],
+              "summary": "Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder `MIXED_PLACEHOLDER`, optimistic-lock safe undo (`peekUndo` / `commitUndo`), async validation, and unsaved-close policies.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
+                "signature": "PropertyInspector(specs=None, ...)",
+                "methods": "`setSpecs(specs)`, `inspectObjects(objs)`, `setPropertyValue(k, v)`, `pendingChanges`, `mixedKeys`, `dirtyKeys`, `resetEdits`",
+                "signals": "`propertiesCommitted`, `valueChanged`, `selectionModeChanged`"
+              },
+              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
+              "codeKind": "snippet",
+              "aliases": [
+                "DataFormBinder",
+                "DataEditHistory",
+                "DataEditEntry",
+                "HiddenFieldPolicy",
+                "SelectionSnapshot",
+                "DirtyCloseChoice",
+                "MutationRequest",
+                "MutationResult",
+                "AsyncValidationRequest",
+                "AsyncValidationResult",
+                "MIXED_PLACEHOLDER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-remote-select",
+          "title": "Remote Selectors",
+          "subcategory": "data-remote-select",
+          "widgets": [
+            {
+              "id": "RemoteSearchSelector",
+              "name": "RemoteSearchSelector",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-remote-select",
+              "subcategoryTitle": "Remote Selectors",
+              "image": "assets/widgets/data/RemoteSearchSelector.png",
+              "expectedImage": "assets/widgets/data/RemoteSearchSelector.png",
+              "previewFactory": "remote_search_selector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/RemoteSearchSelector.png",
+                  "alt": "RemoteSearchSelector widget screenshot",
+                  "caption": "RemoteSearchSelector"
+                }
+              ],
+              "summary": "100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with `OrderedDict[str, RemoteOption]` (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), `RequestEpochGuard` out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (`zh_CN` / `en_US`), and full keyboard operation.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+                "methods": "`selectedIds`, `validSelectedIds`, `invalidSelectedIds`, `selectedOptions`, `setSelectedOptions`, `selectOption`, `toggleOption`, `deselectById`, `removeInvalidSelections`, `clearSelection`, `revalidateSelection`, `setSearchText`, `goToPage`, `refresh`, `openSelectedList`, `setLanguage(\"zh_CN\"|\"en_US\")`, `cacheStats`, `epochGuard`, `cache`, `dispose`",
+                "signals": "`selectionChanged(list)`, `selectedIdsChanged(list)`, `invalidSelectionChanged(list)`, `queryStateChanged(str)`"
+              },
+              "notes": [
+                "Keyboard controls: in the search box, `Down`/`Up` move the highlight, `Enter` submits or toggles selection, `PageDown`/`PageUp` turn pages, `Esc` clears the search, and `Backspace` (with an empty search in multi-select mode) removes the last item; the \"N more\" button opens the full selection popup (`Delete`/`Backspace`/`Enter`/`Space` to remove, `Esc` to close).",
+                "Standalone example: `python -B examples/app_workflows/remote_selector_app.py`; Gallery entry: \"Launch Remote Search Selector Demo \" inside the Paged Data Workspace ."
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "RemoteSingleSelector",
+                "RemoteMultiSelector",
+                "RemoteOption",
+                "RemoteOptionPage",
+                "RemoteOptionSource",
+                "Deterministic100kRemoteOptionSource",
+                "remote-selector"
+              ]
+            },
+            {
+              "id": "RemoteSingleSelector",
+              "name": "RemoteSingleSelector",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-remote-select",
+              "subcategoryTitle": "Remote Selectors",
+              "image": "assets/widgets/data/RemoteSingleSelector.png",
+              "expectedImage": "assets/widgets/data/RemoteSingleSelector.png",
+              "previewFactory": "remote_single_selector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/RemoteSingleSelector.png",
+                  "alt": "RemoteSingleSelector widget screenshot",
+                  "caption": "RemoteSingleSelector"
+                }
+              ],
+              "summary": "100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with `OrderedDict[str, RemoteOption]` (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), `RequestEpochGuard` out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (`zh_CN` / `en_US`), and full keyboard operation.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+                "methods": "`selectedIds`, `validSelectedIds`, `invalidSelectedIds`, `selectedOptions`, `setSelectedOptions`, `selectOption`, `toggleOption`, `deselectById`, `removeInvalidSelections`, `clearSelection`, `revalidateSelection`, `setSearchText`, `goToPage`, `refresh`, `openSelectedList`, `setLanguage(\"zh_CN\"|\"en_US\")`, `cacheStats`, `epochGuard`, `cache`, `dispose`",
+                "signals": "`selectionChanged(list)`, `selectedIdsChanged(list)`, `invalidSelectionChanged(list)`, `queryStateChanged(str)`"
+              },
+              "notes": [
+                "Keyboard controls: in the search box, `Down`/`Up` move the highlight, `Enter` submits or toggles selection, `PageDown`/`PageUp` turn pages, `Esc` clears the search, and `Backspace` (with an empty search in multi-select mode) removes the last item; the \"N more\" button opens the full selection popup (`Delete`/`Backspace`/`Enter`/`Space` to remove, `Esc` to close).",
+                "Standalone example: `python -B examples/app_workflows/remote_selector_app.py`; Gallery entry: \"Launch Remote Search Selector Demo \" inside the Paged Data Workspace ."
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "RemoteSingleSelector",
+                "RemoteMultiSelector",
+                "RemoteOption",
+                "RemoteOptionPage",
+                "RemoteOptionSource",
+                "Deterministic100kRemoteOptionSource",
+                "remote-selector"
+              ]
+            },
+            {
+              "id": "RemoteMultiSelector",
+              "name": "RemoteMultiSelector",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-remote-select",
+              "subcategoryTitle": "Remote Selectors",
+              "image": "assets/widgets/data/RemoteMultiSelector.png",
+              "expectedImage": "assets/widgets/data/RemoteMultiSelector.png",
+              "previewFactory": "remote_multi_selector",
+              "images": [
+                {
+                  "src": "assets/widgets/data/RemoteMultiSelector.png",
+                  "alt": "RemoteMultiSelector widget screenshot",
+                  "caption": "RemoteMultiSelector"
+                }
+              ],
+              "summary": "100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with `OrderedDict[str, RemoteOption]` (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), `RequestEpochGuard` out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (`zh_CN` / `en_US`), and full keyboard operation.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
+                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
+                "methods": "`selectedIds`, `validSelectedIds`, `invalidSelectedIds`, `selectedOptions`, `setSelectedOptions`, `selectOption`, `toggleOption`, `deselectById`, `removeInvalidSelections`, `clearSelection`, `revalidateSelection`, `setSearchText`, `goToPage`, `refresh`, `openSelectedList`, `setLanguage(\"zh_CN\"|\"en_US\")`, `cacheStats`, `epochGuard`, `cache`, `dispose`",
+                "signals": "`selectionChanged(list)`, `selectedIdsChanged(list)`, `invalidSelectionChanged(list)`, `queryStateChanged(str)`"
+              },
+              "notes": [
+                "Keyboard controls: in the search box, `Down`/`Up` move the highlight, `Enter` submits or toggles selection, `PageDown`/`PageUp` turn pages, `Esc` clears the search, and `Backspace` (with an empty search in multi-select mode) removes the last item; the \"N more\" button opens the full selection popup (`Delete`/`Backspace`/`Enter`/`Space` to remove, `Esc` to close).",
+                "Standalone example: `python -B examples/app_workflows/remote_selector_app.py`; Gallery entry: \"Launch Remote Search Selector Demo \" inside the Paged Data Workspace ."
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "RemoteSingleSelector",
+                "RemoteMultiSelector",
+                "RemoteOption",
+                "RemoteOptionPage",
+                "RemoteOptionSource",
+                "Deterministic100kRemoteOptionSource",
+                "remote-selector"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "data-async-wizard",
+          "title": "Async Form Wizard",
+          "subcategory": "data-async-wizard",
+          "widgets": [
+            {
+              "id": "AsyncFormWizard",
+              "name": "AsyncFormWizard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "data",
+              "categoryTitle": "Data & Forms",
+              "subcategory": "data-async-wizard",
+              "subcategoryTitle": "Async Form Wizard",
+              "image": "assets/widgets/data/AsyncFormWizard.png",
+              "expectedImage": "assets/widgets/data/AsyncFormWizard.png",
+              "previewFactory": "async_form_wizard",
+              "images": [
+                {
+                  "src": "assets/widgets/data/AsyncFormWizard.png",
+                  "alt": "AsyncFormWizard widget screenshot",
+                  "caption": "AsyncFormWizard"
+                }
+              ],
+              "summary": "async form step wizard integrating `StepProgressBar`, `FluentForm`, `StateView`, `ProgressPushButton`, and an adaptive `FlowLayout` action bar. Supports two-stage sync + async validation, sequential re-validation of incomplete steps before submit (previous approvals are invalidated after editing fields or restoring a draft), `RequestEpochGuard` stale-response dropping, draft snapshot export/restore, cancel and re-entry, and idempotent submission with failure retry via `SubmissionLock`.",
+              "api": {
+                "importPath": "from fluentkit.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot",
+                "signature": "AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)",
+                "methods": "`setSteps`, `setSubmitHandler`, `goNext`, `goBack`, `submit`, `cancelActiveOperation`, `focusCurrentStep`, `draftData`, `setStepFieldValues`, `exportDraftSnapshot`, `restoreDraftSnapshot`, `clearDraft`, `idempotencyKey`, `setIdempotencyKey`, `state`, `currentStepIndex`, `stepCount`, `isLastStep`, `isOperationActive`, `activeOperation`, `completedSteps`, `ignoredStaleCount`, `blockedDuplicateCount`, `submitAttemptCount`, `epochGuard`, `submissionLock`, `setLanguage`, `dispose`",
+                "signals": "`currentStepChanged(int)`, `stepValidationFailed(int, object)`, `operationCancelled(str)`, `submissionSucceeded(object)`, `submissionFailed(str)`, `draftRestored(object)`, `stateChanged(str)`"
+              },
+              "notes": [
+                "Keyboard controls: `Alt+Right` / `Ctrl+Enter` / `Ctrl+Return` validates and advances, or submits on the last step; `Alt+Left` goes back and preserves the draft; `Esc` cancels an ongoing async validation/submission or focuses the first interactive control in the current step; `Tab`/`Shift+Tab` traverses controls in order.",
+                "Standalone example: `python -B examples/app_workflows/async_form_wizard_app.py`; Gallery entry: \"Launch Async Form Wizard Demo \" inside the Paged Data Workspace ."
+              ],
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( AsyncFormWizard, WizardStepSpec, WizardValidationResult,\n)\nfrom fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType def check_name(values, token, on_done, on_error): if str(values.get(\"serviceCode\") or \"\").strip == \"taken-svc\": on_done(WizardValidationResult(ok=False, fieldErrors={\"serviceCode\": \"Already taken\"})) else: on_done(WizardValidationResult(ok=True)) steps = [ WizardStepSpec( key=\"basic\", title=\"Basic Information\", fields=(FormFieldSpec(\"serviceCode\", \"Service code\", FormFieldType.TEXT, required=True),), asyncValidator=check_name, ), WizardStepSpec(key=\"review\", title=\"Review & Submit\"),\n] app = QApplication(sys.argv)\nwizard = AsyncFormWizard(steps=steps, language=\"zh_CN\")\nwizard.resize(760, 520)\nwizard.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "aliases": [
+                "WizardStepSpec",
+                "WizardValidationResult",
+                "WizardDraftSnapshot",
+                "async-form-wizard"
+              ]
             }
           ]
         },
@@ -7551,6 +8388,45 @@ window.DOCS_IA_EN = {
               "code": "from fluentkit import RoundTabWidget widget = RoundTabWidget",
               "codeKind": "snippet",
               "codeTitle": "RoundTabWidget example"
+            },
+            {
+              "id": "DocumentTabView",
+              "name": "DocumentTabView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "navigation",
+              "categoryTitle": "Navigation",
+              "subcategory": "nav-tabs-pager",
+              "subcategoryTitle": "Tabs & Paging",
+              "image": "assets/widgets/navigation/DocumentTabView.png",
+              "expectedImage": "assets/widgets/navigation/DocumentTabView.png",
+              "previewFactory": "document_tab_view",
+              "images": [
+                {
+                  "src": "assets/widgets/navigation/DocumentTabView.png",
+                  "alt": "DocumentTabView widget screenshot",
+                  "caption": "DocumentTabView"
+                }
+              ],
+              "summary": "Multi-document tab container supporting dirty-state indicators, save/discard/cancel confirmation before closing, draft recovery, and view state save hooks.",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose",
+                "signature": "DocumentTabView(parent=None, *, emptyText=\"No open documents\", movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)",
+                "methods": "`openDocument(...)`, `activateDocument(id)`, `saveDocument(id)`, `closeDocument(id)`, `closeAllDocuments`, `setSaveHandler(fn)`, `setCloseConfirmHandler(fn)`, `setDraftHandlers(...)`",
+                "signals": "`documentOpened`, `documentClosed`, `documentActivated`, `documentDirtyChanged`, `documentTitleChanged`, `documentOrderChanged`, `documentCloseRejected`, `documentAddRequested`, `draftSaved`"
+              },
+              "notes": [
+                "Standalone multi-document workspace example: `examples/workspace/m14_workspace_demo.py` (`WorkspaceDemoWindow(parent=None)`), corresponding to Gallery `fluent-dock-widget/multi-doc-workspace`."
+              ],
+              "code": "from fluentkit.components.workspace import DocumentTabView tabs = DocumentTabView\ntabs.documentActivated.connect(lambda doc_id: print(\"active:\", doc_id))",
+              "codeKind": "snippet",
+              "aliases": [
+                "DocumentRecord",
+                "CloseDecision",
+                "promptDirtyDocumentClose",
+                "WorkspaceDemoWindow"
+              ]
             },
             {
               "id": "HorizontalPipsPager",
@@ -9224,7 +10100,7 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.",
+      "lead": "Info bars and notifications, states and skeletons, status badges, progress and gauges, tasks and logs, dialogs, and flyouts and tooltips.",
       "widgetGroups": [
         {
           "id": "feedback-info",
@@ -10437,6 +11313,133 @@ window.DOCS_IA_EN = {
               "code": "from fluentkit import RadialGauge widget = RadialGauge",
               "codeKind": "snippet",
               "codeTitle": "RadialGauge example"
+            }
+          ]
+        },
+        {
+          "id": "feedback-tasks",
+          "title": "Tasks & Logs",
+          "subcategory": "feedback-tasks",
+          "widgets": [
+            {
+              "id": "TaskCenter",
+              "name": "TaskCenter",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "feedback",
+              "categoryTitle": "Feedback & Dialogs",
+              "subcategory": "feedback-tasks",
+              "subcategoryTitle": "Tasks & Logs",
+              "image": "assets/widgets/feedback/TaskCenter.png",
+              "expectedImage": "assets/widgets/feedback/TaskCenter.png",
+              "previewFactory": "task_center",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/TaskCenter.png",
+                  "alt": "TaskCenter widget screenshot",
+                  "caption": "TaskCenter"
+                }
+              ],
+              "summary": "The three workspace runtime-status components: background task progress with cancel/retry in `TaskCenter`, leveled searchable log console `LogConsole`, and deduplicating unread-count notification center `NotificationCenter`.",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+                "methods": "`TaskCenter`: `startTask`, `updateTask`, `completeTask`, `failTask`, `cancelTask`, `retryTask`, `clearFinished`; `LogConsole`: `debug`/`info`/`warning`/`error`/`critical`, `setMinLevel`, `setSearchText`; `NotificationCenter`: `notify`, `markRead`, `markAllRead`, `dismiss`, `clear`",
+                "signals": "`TaskCenter`: `taskAdded`, `taskUpdated`, `taskCancelRequested`, `taskRetryRequested`, `taskCompleted`; `LogConsole`: `logAppended`, `logsTruncated`, `logsCleared`; `NotificationCenter`: `notificationAdded`, `notificationDeduplicated`, `unreadCountChanged`, `notificationRead`, `notificationsCleared`"
+              },
+              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"Workspace initialized\")",
+              "codeKind": "snippet",
+              "aliases": [
+                "TaskStatus",
+                "TaskCancelToken",
+                "TaskEntry",
+                "LogLevel",
+                "LogEntry",
+                "LogConsole",
+                "NotificationLevel",
+                "NotificationItem",
+                "NotificationCenter"
+              ]
+            },
+            {
+              "id": "LogConsole",
+              "name": "LogConsole",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "feedback",
+              "categoryTitle": "Feedback & Dialogs",
+              "subcategory": "feedback-tasks",
+              "subcategoryTitle": "Tasks & Logs",
+              "image": "assets/widgets/feedback/LogConsole.png",
+              "expectedImage": "assets/widgets/feedback/LogConsole.png",
+              "previewFactory": "log_console",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/LogConsole.png",
+                  "alt": "LogConsole widget screenshot",
+                  "caption": "LogConsole"
+                }
+              ],
+              "summary": "The three workspace runtime-status components: background task progress with cancel/retry in `TaskCenter`, leveled searchable log console `LogConsole`, and deduplicating unread-count notification center `NotificationCenter`.",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+                "methods": "`TaskCenter`: `startTask`, `updateTask`, `completeTask`, `failTask`, `cancelTask`, `retryTask`, `clearFinished`; `LogConsole`: `debug`/`info`/`warning`/`error`/`critical`, `setMinLevel`, `setSearchText`; `NotificationCenter`: `notify`, `markRead`, `markAllRead`, `dismiss`, `clear`",
+                "signals": "`TaskCenter`: `taskAdded`, `taskUpdated`, `taskCancelRequested`, `taskRetryRequested`, `taskCompleted`; `LogConsole`: `logAppended`, `logsTruncated`, `logsCleared`; `NotificationCenter`: `notificationAdded`, `notificationDeduplicated`, `unreadCountChanged`, `notificationRead`, `notificationsCleared`"
+              },
+              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"Workspace initialized\")",
+              "codeKind": "snippet",
+              "aliases": [
+                "TaskStatus",
+                "TaskCancelToken",
+                "TaskEntry",
+                "LogLevel",
+                "LogEntry",
+                "LogConsole",
+                "NotificationLevel",
+                "NotificationItem",
+                "NotificationCenter"
+              ]
+            },
+            {
+              "id": "NotificationCenter",
+              "name": "NotificationCenter",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "feedback",
+              "categoryTitle": "Feedback & Dialogs",
+              "subcategory": "feedback-tasks",
+              "subcategoryTitle": "Tasks & Logs",
+              "image": "assets/widgets/feedback/NotificationCenter.png",
+              "expectedImage": "assets/widgets/feedback/NotificationCenter.png",
+              "previewFactory": "notification_center",
+              "images": [
+                {
+                  "src": "assets/widgets/feedback/NotificationCenter.png",
+                  "alt": "NotificationCenter widget screenshot",
+                  "caption": "NotificationCenter"
+                }
+              ],
+              "summary": "The three workspace runtime-status components: background task progress with cancel/retry in `TaskCenter`, leveled searchable log console `LogConsole`, and deduplicating unread-count notification center `NotificationCenter`.",
+              "api": {
+                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
+                "methods": "`TaskCenter`: `startTask`, `updateTask`, `completeTask`, `failTask`, `cancelTask`, `retryTask`, `clearFinished`; `LogConsole`: `debug`/`info`/`warning`/`error`/`critical`, `setMinLevel`, `setSearchText`; `NotificationCenter`: `notify`, `markRead`, `markAllRead`, `dismiss`, `clear`",
+                "signals": "`TaskCenter`: `taskAdded`, `taskUpdated`, `taskCancelRequested`, `taskRetryRequested`, `taskCompleted`; `LogConsole`: `logAppended`, `logsTruncated`, `logsCleared`; `NotificationCenter`: `notificationAdded`, `notificationDeduplicated`, `unreadCountChanged`, `notificationRead`, `notificationsCleared`"
+              },
+              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"Workspace initialized\")",
+              "codeKind": "snippet",
+              "aliases": [
+                "TaskStatus",
+                "TaskCancelToken",
+                "TaskEntry",
+                "LogLevel",
+                "LogEntry",
+                "LogConsole",
+                "NotificationLevel",
+                "NotificationItem",
+                "NotificationCenter"
+              ]
             }
           ]
         },
@@ -12458,6 +13461,1804 @@ window.DOCS_IA_EN = {
       ]
     },
     {
+      "id": "basic-charts",
+      "title": "Charts",
+      "category": "Basic Controls",
+      "section": "basic",
+      "sectionTitle": "Basic Controls",
+      "pageType": "category",
+      "filters": [
+        "all",
+        "official",
+        "pro",
+        "enhanced",
+        "custom"
+      ],
+      "lead": "ECharts chart widgets and line, area, bar, pie, donut, scatter, radar, gauge, candlestick, treemap, map, and 3D chart presets.",
+      "widgetGroups": [
+        {
+          "id": "charts-widgets",
+          "title": "Chart Widgets",
+          "subcategory": "charts-widgets",
+          "widgets": [
+            {
+              "id": "EChartsWidget",
+              "name": "EChartsWidget",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-widgets",
+              "subcategoryTitle": "Chart Widgets",
+              "image": "assets/widgets/charts/EChartsWidget.png",
+              "expectedImage": "assets/widgets/charts/EChartsWidget.png",
+              "previewFactory": "echarts_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/EChartsWidget.png",
+                  "alt": "EChartsWidget widget screenshot",
+                  "caption": "EChartsWidget"
+                }
+              ],
+              "summary": "`EChartsWidget` includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use `echarts_widget_strict.EChartsWidgetStrict`.",
+              "api": {
+                "importPath": "from fluentkit.components.charts import EChartsWidget",
+                "signature": "EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required",
+                "methods": "`setOption(option)`, `pushData(data)`, `contextMenuEvent(event)`",
+                "signals": "`chartClicked(dict)`, `pageReloaded`"
+              },
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], y_data=[120, 200, 150, 260, 190], title=\"Traffic Trend\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "extraDep": "Requires QtWebEngine",
+              "aliases": [
+                "EChartsWidgetStrict"
+              ]
+            },
+            {
+              "id": "EChartsWidgetStrict",
+              "name": "EChartsWidgetStrict",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-widgets",
+              "subcategoryTitle": "Chart Widgets",
+              "image": "assets/widgets/charts/EChartsWidgetStrict.png",
+              "expectedImage": "assets/widgets/charts/EChartsWidgetStrict.png",
+              "previewFactory": "echarts_widget_strict",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/EChartsWidgetStrict.png",
+                  "alt": "EChartsWidgetStrict widget screenshot",
+                  "caption": "EChartsWidgetStrict"
+                }
+              ],
+              "summary": "`EChartsWidget` includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use `echarts_widget_strict.EChartsWidgetStrict`.",
+              "api": {
+                "importPath": "from fluentkit.components.charts import EChartsWidget",
+                "signature": "EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required",
+                "methods": "`setOption(option)`, `pushData(data)`, `contextMenuEvent(event)`",
+                "signals": "`chartClicked(dict)`, `pageReloaded`"
+              },
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], y_data=[120, 200, 150, 260, 190], title=\"Traffic Trend\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
+              "codeKind": "standalone",
+              "extraDep": "Requires QtWebEngine",
+              "aliases": [
+                "EChartsWidgetStrict"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "charts-line-area",
+          "title": "Line & Area Charts",
+          "subcategory": "charts-line-area",
+          "widgets": [
+            {
+              "id": "LineChart",
+              "name": "LineChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-line-area",
+              "subcategoryTitle": "Line & Area Charts",
+              "image": "assets/widgets/charts/LineChart.png",
+              "expectedImage": "assets/widgets/charts/LineChart.png",
+              "previewFactory": "basic_line_chart",
+              "summary": "Line chart built on the `basic_line_chart` preset showing series trend and axes.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/LineChart.png",
+                  "alt": "LineChart widget screenshot",
+                  "caption": "LineChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_line_chart"
+              }
+            },
+            {
+              "id": "AreaChart",
+              "name": "AreaChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-line-area",
+              "subcategoryTitle": "Line & Area Charts",
+              "image": "assets/widgets/charts/AreaChart.png",
+              "expectedImage": "assets/widgets/charts/AreaChart.png",
+              "previewFactory": "area_chart",
+              "summary": "Area chart built on the `area_chart` preset showing filled area and trend.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/AreaChart.png",
+                  "alt": "AreaChart widget screenshot",
+                  "caption": "AreaChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import area_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-bar",
+          "title": "Bar Charts",
+          "subcategory": "charts-bar",
+          "widgets": [
+            {
+              "id": "BarChart",
+              "name": "BarChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-bar",
+              "subcategoryTitle": "Bar Charts",
+              "image": "assets/widgets/charts/BarChart.png",
+              "expectedImage": "assets/widgets/charts/BarChart.png",
+              "previewFactory": "basic_bar_chart",
+              "summary": "Bar chart built on the `basic_bar_chart` preset comparing category values.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/BarChart.png",
+                  "alt": "BarChart widget screenshot",
+                  "caption": "BarChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_bar_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-part",
+          "title": "Pie & Donut Charts",
+          "subcategory": "charts-part",
+          "widgets": [
+            {
+              "id": "PieChart",
+              "name": "PieChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-part",
+              "subcategoryTitle": "Pie & Donut Charts",
+              "image": "assets/widgets/charts/PieChart.png",
+              "expectedImage": "assets/widgets/charts/PieChart.png",
+              "previewFactory": "rounded_pie_chart",
+              "summary": "Rounded pie chart built on the `rounded_pie_chart` preset showing proportions.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/PieChart.png",
+                  "alt": "PieChart widget screenshot",
+                  "caption": "PieChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import rounded_pie_chart"
+              }
+            },
+            {
+              "id": "DonutChart",
+              "name": "DonutChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-part",
+              "subcategoryTitle": "Pie & Donut Charts",
+              "image": "assets/widgets/charts/DonutChart.png",
+              "expectedImage": "assets/widgets/charts/DonutChart.png",
+              "previewFactory": "donut_chart",
+              "summary": "Donut chart built on the `donut_chart` preset with legend proportions.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/DonutChart.png",
+                  "alt": "DonutChart widget screenshot",
+                  "caption": "DonutChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import donut_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-stat",
+          "title": "Scatter, Radar & Gauge Charts",
+          "subcategory": "charts-stat",
+          "widgets": [
+            {
+              "id": "ScatterChart",
+              "name": "ScatterChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-stat",
+              "subcategoryTitle": "Scatter, Radar & Gauge Charts",
+              "image": "assets/widgets/charts/ScatterChart.png",
+              "expectedImage": "assets/widgets/charts/ScatterChart.png",
+              "previewFactory": "basic_scatter_chart",
+              "summary": "Scatter chart built on the `basic_scatter_chart` preset showing 2D point distribution.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/ScatterChart.png",
+                  "alt": "ScatterChart widget screenshot",
+                  "caption": "ScatterChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_scatter_chart"
+              }
+            },
+            {
+              "id": "RadarChart",
+              "name": "RadarChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-stat",
+              "subcategoryTitle": "Scatter, Radar & Gauge Charts",
+              "image": "assets/widgets/charts/RadarChart.png",
+              "expectedImage": "assets/widgets/charts/RadarChart.png",
+              "previewFactory": "basic_radar_chart",
+              "summary": "Radar chart built on the `basic_radar_chart` preset comparing multi-dimensional indicators.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/RadarChart.png",
+                  "alt": "RadarChart widget screenshot",
+                  "caption": "RadarChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_radar_chart"
+              }
+            },
+            {
+              "id": "GaugeChart",
+              "name": "GaugeChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-stat",
+              "subcategoryTitle": "Scatter, Radar & Gauge Charts",
+              "image": "assets/widgets/charts/GaugeChart.png",
+              "expectedImage": "assets/widgets/charts/GaugeChart.png",
+              "previewFactory": "basic_gauge_chart",
+              "summary": "Gauge chart built on the `basic_gauge_chart` preset showing the current value.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/GaugeChart.png",
+                  "alt": "GaugeChart widget screenshot",
+                  "caption": "GaugeChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_gauge_chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "charts-advanced",
+          "title": "Candlestick, Treemap, Map & 3D Charts",
+          "subcategory": "charts-advanced",
+          "widgets": [
+            {
+              "id": "CandlestickChart",
+              "name": "CandlestickChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "Candlestick, Treemap, Map & 3D Charts",
+              "image": "assets/widgets/charts/CandlestickChart.png",
+              "expectedImage": "assets/widgets/charts/CandlestickChart.png",
+              "previewFactory": "basic_candlestick_chart",
+              "summary": "Candlestick chart built on the `basic_candlestick_chart` preset with zoom and crosshair.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/CandlestickChart.png",
+                  "alt": "CandlestickChart widget screenshot",
+                  "caption": "CandlestickChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import basic_candlestick_chart"
+              }
+            },
+            {
+              "id": "TreemapChart",
+              "name": "TreemapChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "Candlestick, Treemap, Map & 3D Charts",
+              "image": "assets/widgets/charts/TreemapChart.png",
+              "expectedImage": "assets/widgets/charts/TreemapChart.png",
+              "previewFactory": "treemap_chart",
+              "summary": "Treemap chart built on the `treemap_chart` preset showing hierarchical area proportions.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/TreemapChart.png",
+                  "alt": "TreemapChart widget screenshot",
+                  "caption": "TreemapChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import treemap_chart"
+              }
+            },
+            {
+              "id": "MapChart",
+              "name": "MapChart",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "Candlestick, Treemap, Map & 3D Charts",
+              "image": "assets/widgets/charts/MapChart.png",
+              "expectedImage": "assets/widgets/charts/MapChart.png",
+              "previewFactory": "geo_scatter_chart",
+              "summary": "Geographic scatter chart built on the `geo_scatter_chart` preset overlaying regions and weighted points.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/MapChart.png",
+                  "alt": "MapChart widget screenshot",
+                  "caption": "MapChart"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import geo_scatter_chart"
+              }
+            },
+            {
+              "id": "Chart3D",
+              "name": "Chart3D",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "charts",
+              "categoryTitle": "Charts",
+              "subcategory": "charts-advanced",
+              "subcategoryTitle": "Candlestick, Treemap, Map & 3D Charts",
+              "image": "assets/widgets/charts/Chart3D.png",
+              "expectedImage": "assets/widgets/charts/Chart3D.png",
+              "previewFactory": "bar_3d_chart",
+              "summary": "3D bar chart built on the `bar_3d_chart` preset rendering 3D data columns.",
+              "images": [
+                {
+                  "src": "assets/widgets/charts/Chart3D.png",
+                  "alt": "Chart3D widget screenshot",
+                  "caption": "Chart3D"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.charts.presets import bar_3d_chart"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-drawing",
+      "title": "Drawing & 3D",
+      "category": "Basic Controls",
+      "section": "basic",
+      "sectionTitle": "Basic Controls",
+      "pageType": "category",
+      "filters": [
+        "all",
+        "official",
+        "pro",
+        "enhanced",
+        "custom"
+      ],
+      "lead": "2D/3D canvases, 3D asset readers (image, PCD, PLY, STL, GLB), scene panels, and view helpers.",
+      "widgetGroups": [
+        {
+          "id": "drawing-canvas",
+          "title": "2D/3D Canvases",
+          "subcategory": "drawing-canvas",
+          "widgets": [
+            {
+              "id": "VispyWidget2D",
+              "name": "VispyWidget2D",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D Canvases",
+              "image": "assets/widgets/drawing/VispyWidget2D.png",
+              "expectedImage": "assets/widgets/drawing/VispyWidget2D.png",
+              "previewFactory": "vispy_widget2_d",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/VispyWidget2D.png",
+                  "alt": "VispyWidget2D widget screenshot",
+                  "caption": "VispyWidget2D"
+                }
+              ],
+              "summary": "Wraps a 2D grid, zoom/pan camera, and common primitive management interfaces.",
+              "api": {
+                "importPath": "from fluentkit import VispyWidget2D, VISPY_AVAILABLE",
+                "signature": "VispyWidget2D(parent=None)",
+                "methods": "`set_theme(is_dark: bool)`, `add_line(pos, color=\"white\", width=1.0) -> str`, `add_markers(pos, colors=\"white\", sizes=5.0, symbol=\"o\") -> str`, `add_rectangle`, `add_ellipse`, `add_polygon`, `add_image`, `add_text`, `remove_visual(id)`, `update_visual(id, ...)`, `clear_all`, `auto_range`",
+                "signals": "`visualAdded(str)`, `visualRemoved(str)`"
+              },
+              "code": "import numpy as np\nfrom fluentkit import VispyWidget2D, VISPY_AVAILABLE if VISPY_AVAILABLE: w2d = VispyWidget2D x = np.linspace(0, 10, 200) line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0)) w2d.auto_range",
+              "codeKind": "snippet",
+              "extraDep": "Requires [full]"
+            },
+            {
+              "id": "VispyWidget3D",
+              "name": "VispyWidget3D",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D Canvases",
+              "image": "assets/widgets/drawing/VispyWidget3D.png",
+              "expectedImage": "assets/widgets/drawing/VispyWidget3D.png",
+              "previewFactory": "vispy_widget3_d",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/VispyWidget3D.png",
+                  "alt": "VispyWidget3D widget screenshot",
+                  "caption": "VispyWidget3D"
+                }
+              ],
+              "summary": "Wraps a 3D camera (default `turntable`) with point cloud, mesh, surface, and volume rendering capabilities. Note the parameter name is `sizes` (plural).",
+              "api": {
+                "importPath": "from fluentkit import VispyWidget3D",
+                "signature": "VispyWidget3D(parent=None, camera_mode: str=\"turntable\")",
+                "methods": "`add_points(xyz, colors=\"white\", sizes=5.0, symbol=\"disc\") -> str`, `add_line3d`, `add_mesh`, `add_surface`, `add_volume`, `add_axes`, `add_gridlines`, `add_text3d`, `set_view`, `auto_range`",
+                "signals": "`visualAdded(str)`, `visualRemoved(str)`"
+              },
+              "code": "import numpy as np\nfrom fluentkit import VispyWidget3D, VISPY_AVAILABLE if VISPY_AVAILABLE: w3d = VispyWidget3D(camera_mode=\"turntable\") pts = np.random.normal(size=(800, 3)) pts_id = w3d.add_points(pts, sizes=4) w3d.add_axes w3d.auto_range",
+              "codeKind": "snippet",
+              "extraDep": "Requires [full]"
+            },
+            {
+              "id": "DrawingView",
+              "name": "DrawingView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D Canvases",
+              "image": "assets/widgets/drawing/DrawingView.png",
+              "expectedImage": "assets/widgets/drawing/DrawingView.png",
+              "previewFactory": "drawing_view",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/DrawingView.png",
+                  "alt": "DrawingView widget screenshot",
+                  "caption": "DrawingView"
+                }
+              ],
+              "summary": "`InteractiveDrawingWidget` is the full interactive canvas (layers, selection, coordinate conversion, geometric primitive editing, station/path and direction management, snapshot save/load, and a floating coordinate label toggle); `DrawingView` wraps it with a tool panel and property panel (selection mode is active by default; pass `legacy_defaults=True` to restore the legacy default pan mode). The underlying `canvas` listens to `camera.transform.changed` and emits `cameraChanged` to drive immediate overlay synchronization.",
+              "api": {
+                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
+                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
+                "methods": "`addLine(points, style=None)`, `addBezierCurve(control_points, degree=2, style=None)`, `addArc(center, radius, start_angle, end_angle, style=None)`, `addCircle(center, radius, style=None)`, `addRectangle(pos, size, style=None)`, `addPolygon(vertices, style=None)`, `addMarkers(positions, sizes=None, symbol=\"o\", style=None)`, `addImage(data, ...)`, `addStation(x, y, name=\"\", ...)`, `addPath(start_station_id, end_station_id, direction=\"forward\", ...)`, `setPathDirection(path_id, direction)`, `getPathDirection(path_id)`, `setCoordLabelVisible(visible)`, `isCoordLabelVisible`, `createRectangleWithSize(pos, width_text, height_text, ...)`, `saveDocumentSnapshot`, `loadDocumentSnapshot(snapshot)`, `setBasemapCalibration(calibration)`, `setSnapEnabled(enabled)`, `setOrthoEnabled(enabled)`, `removePrimitive(primitive_id)`, `updatePrimitive(primitive_id, **kwargs)`, `clearAll`, `shutdown`",
+                "signals": "`primitiveAdded(str)`, `primitiveRemoved(str)`, `selectionChanged(list)`, `interactionModeChanged(InteractionMode)`, `primitiveMoved(list, float, float)`, `changeSetCommitted(object)`, `constraintConflict(object)`, `deleteBlocked(object)` (the underlying `canvas` also emits `mouseMoved` and `cameraChanged`)"
+              },
+              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
+              "codeKind": "snippet",
+              "extraDep": "Requires [full]",
+              "aliases": [
+                "DrawingView"
+              ]
+            },
+            {
+              "id": "InteractiveDrawingWidget",
+              "name": "InteractiveDrawingWidget",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D Canvases",
+              "image": "assets/widgets/drawing/InteractiveDrawingWidget.png",
+              "expectedImage": "assets/widgets/drawing/InteractiveDrawingWidget.png",
+              "previewFactory": "interactive_drawing_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/InteractiveDrawingWidget.png",
+                  "alt": "InteractiveDrawingWidget widget screenshot",
+                  "caption": "InteractiveDrawingWidget"
+                }
+              ],
+              "summary": "`InteractiveDrawingWidget` is the full interactive canvas (layers, selection, coordinate conversion, geometric primitive editing, station/path and direction management, snapshot save/load, and a floating coordinate label toggle); `DrawingView` wraps it with a tool panel and property panel (selection mode is active by default; pass `legacy_defaults=True` to restore the legacy default pan mode). The underlying `canvas` listens to `camera.transform.changed` and emits `cameraChanged` to drive immediate overlay synchronization.",
+              "api": {
+                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
+                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
+                "methods": "`addLine(points, style=None)`, `addBezierCurve(control_points, degree=2, style=None)`, `addArc(center, radius, start_angle, end_angle, style=None)`, `addCircle(center, radius, style=None)`, `addRectangle(pos, size, style=None)`, `addPolygon(vertices, style=None)`, `addMarkers(positions, sizes=None, symbol=\"o\", style=None)`, `addImage(data, ...)`, `addStation(x, y, name=\"\", ...)`, `addPath(start_station_id, end_station_id, direction=\"forward\", ...)`, `setPathDirection(path_id, direction)`, `getPathDirection(path_id)`, `setCoordLabelVisible(visible)`, `isCoordLabelVisible`, `createRectangleWithSize(pos, width_text, height_text, ...)`, `saveDocumentSnapshot`, `loadDocumentSnapshot(snapshot)`, `setBasemapCalibration(calibration)`, `setSnapEnabled(enabled)`, `setOrthoEnabled(enabled)`, `removePrimitive(primitive_id)`, `updatePrimitive(primitive_id, **kwargs)`, `clearAll`, `shutdown`",
+                "signals": "`primitiveAdded(str)`, `primitiveRemoved(str)`, `selectionChanged(list)`, `interactionModeChanged(InteractionMode)`, `primitiveMoved(list, float, float)`, `changeSetCommitted(object)`, `constraintConflict(object)`, `deleteBlocked(object)` (the underlying `canvas` also emits `mouseMoved` and `cameraChanged`)"
+              },
+              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
+              "codeKind": "snippet",
+              "extraDep": "Requires [full]",
+              "aliases": [
+                "DrawingView"
+              ]
+            },
+            {
+              "id": "VispySceneView",
+              "name": "VispySceneView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-canvas",
+              "subcategoryTitle": "2D/3D Canvases",
+              "image": "assets/widgets/drawing/VispySceneView.png",
+              "expectedImage": "assets/widgets/drawing/VispySceneView.png",
+              "previewFactory": "vispy_scene_view",
+              "summary": "Multi-format 3D scene view supporting PCD/STL/PLY/GLB/image loading, layer management, and camera fitting.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/VispySceneView.png",
+                  "alt": "VispySceneView widget screenshot",
+                  "caption": "VispySceneView"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import VispySceneView"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drawing-assets",
+          "title": "3D Asset Readers",
+          "subcategory": "drawing-assets",
+          "widgets": [
+            {
+              "id": "ImageAsset",
+              "name": "ImageAsset",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "3D Asset Readers",
+              "image": "assets/widgets/drawing/ImageAsset.png",
+              "expectedImage": "assets/widgets/drawing/ImageAsset.png",
+              "previewFactory": "image_asset",
+              "summary": "Reads PNG/JPG/BMP image assets via `read_asset` and renders an image plane.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ImageAsset.png",
+                  "alt": "ImageAsset widget screenshot",
+                  "caption": "ImageAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "PcdAsset",
+              "name": "PcdAsset",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "3D Asset Readers",
+              "image": "assets/widgets/drawing/PcdAsset.png",
+              "expectedImage": "assets/widgets/drawing/PcdAsset.png",
+              "previewFactory": "pcd_asset",
+              "summary": "Reads PCD point clouds via `read_asset` and renders a point-cloud layer.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/PcdAsset.png",
+                  "alt": "PcdAsset widget screenshot",
+                  "caption": "PcdAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "PlyAsset",
+              "name": "PlyAsset",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "3D Asset Readers",
+              "image": "assets/widgets/drawing/PlyAsset.png",
+              "expectedImage": "assets/widgets/drawing/PlyAsset.png",
+              "previewFactory": "ply_asset",
+              "summary": "Reads PLY meshes and vertex colors via `read_asset` and renders a mesh layer.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/PlyAsset.png",
+                  "alt": "PlyAsset widget screenshot",
+                  "caption": "PlyAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "StlAsset",
+              "name": "StlAsset",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "3D Asset Readers",
+              "image": "assets/widgets/drawing/StlAsset.png",
+              "expectedImage": "assets/widgets/drawing/StlAsset.png",
+              "previewFactory": "stl_asset",
+              "summary": "Reads STL triangle meshes via `read_asset` and renders a mesh layer.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/StlAsset.png",
+                  "alt": "StlAsset widget screenshot",
+                  "caption": "StlAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            },
+            {
+              "id": "GlbAsset",
+              "name": "GlbAsset",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-assets",
+              "subcategoryTitle": "3D Asset Readers",
+              "image": "assets/widgets/drawing/GlbAsset.png",
+              "expectedImage": "assets/widgets/drawing/GlbAsset.png",
+              "previewFactory": "glb_asset",
+              "summary": "Reads GLB nodes, sub-meshes, and embedded textures via `read_asset` and renders the scene.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/GlbAsset.png",
+                  "alt": "GlbAsset widget screenshot",
+                  "caption": "GlbAsset"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit import read_asset"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drawing-scene-panel",
+          "title": "Scene Panels & Helpers",
+          "subcategory": "drawing-scene-panel",
+          "widgets": [
+            {
+              "id": "ScenePropertyPanel",
+              "name": "ScenePropertyPanel",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/ScenePropertyPanel.png",
+              "expectedImage": "assets/widgets/drawing/ScenePropertyPanel.png",
+              "previewFactory": "scene_property_panel",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ScenePropertyPanel.png",
+                  "alt": "ScenePropertyPanel widget screenshot",
+                  "caption": "ScenePropertyPanel"
+                }
+              ],
+              "summary": "3D layer property inspector based on PropertyGrid: displays source, format, axis transform, status warnings, world bounding box, and dimensions as read-only; editable visibility, coloring mode, solid color, point size, and position/rotation/scale write back immediately and update the bounding box.",
+              "api": {
+                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
+                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
+                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
+                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
+              },
+              "keywords": "drawing vispy property inspector transform bounds property panel linkage transform bounding box",
+              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
+              "codeKind": "snippet",
+              "codeTitle": "ScenePropertyPanel example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "ScenePropertyBinder",
+              "name": "ScenePropertyBinder",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/ScenePropertyBinder.png",
+              "expectedImage": "assets/widgets/drawing/ScenePropertyBinder.png",
+              "previewFactory": "scene_property_binder",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ScenePropertyBinder.png",
+                  "alt": "ScenePropertyBinder widget screenshot",
+                  "caption": "ScenePropertyBinder"
+                }
+              ],
+              "summary": "3D layer property inspector based on PropertyGrid: displays source, format, axis transform, status warnings, world bounding box, and dimensions as read-only; editable visibility, coloring mode, solid color, point size, and position/rotation/scale write back immediately and update the bounding box.",
+              "api": {
+                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
+                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
+                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
+                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
+              },
+              "keywords": "drawing vispy property inspector transform bounds property panel linkage transform bounding box",
+              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
+              "codeKind": "snippet",
+              "codeTitle": "ScenePropertyBinder example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "LayerPanel",
+              "name": "LayerPanel",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/LayerPanel.png",
+              "expectedImage": "assets/widgets/drawing/LayerPanel.png",
+              "previewFactory": "layer_panel",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/LayerPanel.png",
+                  "alt": "LayerPanel widget screenshot",
+                  "caption": "LayerPanel"
+                }
+              ],
+              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "LayerPanel example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "AxisIndicator",
+              "name": "AxisIndicator",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/AxisIndicator.png",
+              "expectedImage": "assets/widgets/drawing/AxisIndicator.png",
+              "previewFactory": "axis_indicator",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/AxisIndicator.png",
+                  "alt": "AxisIndicator widget screenshot",
+                  "caption": "AxisIndicator"
+                }
+              ],
+              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "AxisIndicator example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "ViewCube",
+              "name": "ViewCube",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/ViewCube.png",
+              "expectedImage": "assets/widgets/drawing/ViewCube.png",
+              "previewFactory": "view_cube",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ViewCube.png",
+                  "alt": "ViewCube widget screenshot",
+                  "caption": "ViewCube"
+                }
+              ],
+              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "ViewCube example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "ScaleBar",
+              "name": "ScaleBar",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/ScaleBar.png",
+              "expectedImage": "assets/widgets/drawing/ScaleBar.png",
+              "previewFactory": "scale_bar",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ScaleBar.png",
+                  "alt": "ScaleBar widget screenshot",
+                  "caption": "ScaleBar"
+                }
+              ],
+              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "ScaleBar example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "MeasureTool",
+              "name": "MeasureTool",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/MeasureTool.png",
+              "expectedImage": "assets/widgets/drawing/MeasureTool.png",
+              "previewFactory": "measure_tool",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/MeasureTool.png",
+                  "alt": "MeasureTool widget screenshot",
+                  "caption": "MeasureTool"
+                }
+              ],
+              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
+              "api": {
+                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
+                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
+                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
+                "signals": "measureTool.measurementChanged(dict)"
+              },
+              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
+              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
+              "codeKind": "snippet",
+              "codeTitle": "MeasureTool example",
+              "extraDep": "Optional numpy / vispy"
+            },
+            {
+              "id": "ColorBar",
+              "name": "ColorBar",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "drawing",
+              "categoryTitle": "Drawing & 3D",
+              "subcategory": "drawing-scene-panel",
+              "subcategoryTitle": "Scene Panels & Helpers",
+              "image": "assets/widgets/drawing/ColorBar.png",
+              "expectedImage": "assets/widgets/drawing/ColorBar.png",
+              "previewFactory": "color_bar",
+              "summary": "Pseudo-color gradient color bar synced with the selected layer scalar field.",
+              "images": [
+                {
+                  "src": "assets/widgets/drawing/ColorBar.png",
+                  "alt": "ColorBar widget screenshot",
+                  "caption": "ColorBar"
+                }
+              ],
+              "api": {
+                "importPath": "from fluentkit.components.vispy import ColorBar"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-ai",
+      "title": "Conversation & AI",
+      "category": "Basic Controls",
+      "section": "basic",
+      "sectionTitle": "Basic Controls",
+      "pageType": "category",
+      "filters": [
+        "all",
+        "official",
+        "pro",
+        "enhanced",
+        "custom"
+      ],
+      "lead": "Native and Web streaming conversations, the assistant panel, AI cards, attachments and citations, and content parsing.",
+      "widgetGroups": [
+        {
+          "id": "ai-native-chat",
+          "title": "Native Conversation",
+          "subcategory": "ai-native-chat",
+          "widgets": [
+            {
+              "id": "ChatConversationView",
+              "name": "ChatConversationView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "Native Conversation",
+              "image": "assets/widgets/ai/ChatConversationView.png",
+              "expectedImage": "assets/widgets/ai/ChatConversationView.png",
+              "previewFactory": "chat_conversation_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ChatConversationView.png",
+                  "alt": "ChatConversationView widget screenshot",
+                  "caption": "ChatConversationView"
+                }
+              ],
+              "summary": "A conversation container derived from `SmoothScrollArea` with built-in timestamp labels, auto-scroll to bottom, and message list management.",
+              "difference": "Starts instantly with no `QtWebEngine`; suitable for log chats, ticket replies, or lightweight desktop clients.",
+              "api": {
+                "importPath": "from fluentkit import ChatConversationView, ChatRole",
+                "signature": "ChatConversationView(parent=None)",
+                "methods": "`addTimestamp(text)`, `addMessage(role, text_or_segments=\"\", avatar=None, show_actions=False)`, `messages`, `clear`",
+                "signals": "`messageAdded(ChatMessageWidget)`"
+              },
+              "code": "from fluentkit import ChatConversationView, ChatRole cv = ChatConversationView\ncv.addTimestamp(\"Today 14:30\")\ncv.addMessage(ChatRole.USER, \"How do I switch to the dark theme and set the accent color?\") # Note: code blocks in text_or_segments must be (language, code) tuples, not dicts\ncv.addMessage( ChatRole.ASSISTANT, [ \"Just call setTheme and setThemeColor:\", (\"python\", \"setTheme(Theme.DARK)\\nsetThemeColor('#009faa')\"), ], show_actions=True\n)",
+              "codeKind": "snippet"
+            },
+            {
+              "id": "ChatMessageWidget",
+              "name": "ChatMessageWidget",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "Native Conversation",
+              "image": "assets/widgets/ai/ChatMessageWidget.png",
+              "expectedImage": "assets/widgets/ai/ChatMessageWidget.png",
+              "previewFactory": "chat_message_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ChatMessageWidget.png",
+                  "alt": "ChatMessageWidget widget screenshot",
+                  "caption": "ChatMessageWidget"
+                }
+              ],
+              "summary": "Single-message widget and built-in lightweight Python highlighting code block, paired with `ChatMessageActionBar` for copy, edit, and delete signals.",
+              "api": {
+                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
+                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
+                "methods": "`role`, `segments`, `plainText`, `setSegments(list)`; `CodeBlockWidget.setCode(code)`, `copyCode`",
+                "signals": "`copyClicked`, `editClicked`, `deleteClicked`; `CodeBlockWidget.copied(str)`"
+              },
+              "notes": [
+                "`CodeBlock` is a compatibility alias for `CodeBlockWidget` (the same class object)."
+              ],
+              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+              "codeKind": "snippet",
+              "aliases": [
+                "CodeBlockWidget",
+                "ChatBubble",
+                "ChatMessageActionBar",
+                "ChatTimestampLabel",
+                "CodeBlock"
+              ]
+            },
+            {
+              "id": "CodeBlockWidget",
+              "name": "CodeBlockWidget",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "Native Conversation",
+              "image": "assets/widgets/ai/CodeBlockWidget.png",
+              "expectedImage": "assets/widgets/ai/CodeBlockWidget.png",
+              "previewFactory": "code_block_widget",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/CodeBlockWidget.png",
+                  "alt": "CodeBlockWidget widget screenshot",
+                  "caption": "CodeBlockWidget"
+                }
+              ],
+              "summary": "Single-message widget and built-in lightweight Python highlighting code block, paired with `ChatMessageActionBar` for copy, edit, and delete signals.",
+              "api": {
+                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
+                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
+                "methods": "`role`, `segments`, `plainText`, `setSegments(list)`; `CodeBlockWidget.setCode(code)`, `copyCode`",
+                "signals": "`copyClicked`, `editClicked`, `deleteClicked`; `CodeBlockWidget.copied(str)`"
+              },
+              "notes": [
+                "`CodeBlock` is a compatibility alias for `CodeBlockWidget` (the same class object)."
+              ],
+              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+              "codeKind": "snippet",
+              "aliases": [
+                "CodeBlockWidget",
+                "ChatBubble",
+                "ChatMessageActionBar",
+                "ChatTimestampLabel",
+                "CodeBlock"
+              ]
+            },
+            {
+              "id": "ChatBubble",
+              "name": "ChatBubble",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-native-chat",
+              "subcategoryTitle": "Native Conversation",
+              "image": "assets/widgets/ai/ChatBubble.png",
+              "expectedImage": "assets/widgets/ai/ChatBubble.png",
+              "previewFactory": "chat_bubble",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ChatBubble.png",
+                  "alt": "ChatBubble widget screenshot",
+                  "caption": "ChatBubble"
+                }
+              ],
+              "summary": "Single-message widget and built-in lightweight Python highlighting code block, paired with `ChatMessageActionBar` for copy, edit, and delete signals.",
+              "api": {
+                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
+                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
+                "methods": "`role`, `segments`, `plainText`, `setSegments(list)`; `CodeBlockWidget.setCode(code)`, `copyCode`",
+                "signals": "`copyClicked`, `editClicked`, `deleteClicked`; `CodeBlockWidget.copied(str)`"
+              },
+              "notes": [
+                "`CodeBlock` is a compatibility alias for `CodeBlockWidget` (the same class object)."
+              ],
+              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
+              "codeKind": "snippet",
+              "aliases": [
+                "CodeBlockWidget",
+                "ChatBubble",
+                "ChatMessageActionBar",
+                "ChatTimestampLabel",
+                "CodeBlock"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-web-chat",
+          "title": "Web Conversation",
+          "subcategory": "ai-web-chat",
+          "widgets": [
+            {
+              "id": "StreamingChatView",
+              "name": "StreamingChatView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-web-chat",
+              "subcategoryTitle": "Web Conversation",
+              "image": "assets/widgets/ai/StreamingChatView.png",
+              "expectedImage": "assets/widgets/ai/StreamingChatView.png",
+              "previewFactory": "streaming_chat_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/StreamingChatView.png",
+                  "alt": "StreamingChatView widget screenshot",
+                  "caption": "StreamingChatView"
+                }
+              ],
+              "summary": "A high-quality chat view for streaming LLM responses that exports the `WEBENGINE_AVAILABLE` boolean flag so environments without WebEngine can gracefully fall back to `ChatConversationView`.",
+              "difference": "Natively supports full Markdown, tables, LaTeX/KaTeX formulas, and multi-language syntax highlighting at the cost of a `QtWebEngine` dependency and higher memory usage.",
+              "api": {
+                "importPath": "from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE",
+                "signature": "StreamingChatView(parent=None)",
+                "methods": "`setTheme(dark: bool, accent: str=None)`, `appendMessage(role, content_md, msg_id=None, show_actions=False) -> str`, `beginStream(role=\"assistant\", msg_id=None, show_actions=False) -> str`, `appendStream(msg_id, chunk)`, `endStream(msg_id)`, `removeMessage(msg_id)`, `clear`, `scrollToBottom`",
+                "signals": "`copyRequested(str, str)`, `actionRequested(str, str)`, `pageReady`, `scrollStateChanged(bool)`"
+              },
+              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit import ChatConversationView, ChatRole\nfrom fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE app = QApplication(sys.argv) if WEBENGINE_AVAILABLE: chat = StreamingChatView chat.resize(760, 420) def start_demo: chat.setTheme(True, \"#1bc7d4\") # dark: bool; never pass the string \"light\" chat.appendMessage(\"user\", \"Explain PySide6 signals and slots\") msg_id = chat.beginStream(\"assistant\") chat.appendStream(msg_id, \"**Signals and slots** provide decoupled communication between objects:\\n\\n\") chat.appendStream(msg_id, \"```python\\nbtn.clicked.connect(handler)\\n```\") chat.endStream(msg_id) chat.pageReady.connect(start_demo) chat.copyRequested.connect(lambda mid, text: print(\"copied:\", len(text))) chat.show\nelse: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, \"Automatically fell back to the native Qt conversation view\") fallback.show sys.exit(app.exec)",
+              "codeKind": "standalone",
+              "extraDep": "Requires QtWebEngine"
+            }
+          ]
+        },
+        {
+          "id": "ai-assistant",
+          "title": "Assistant Panel",
+          "subcategory": "ai-assistant",
+          "widgets": [
+            {
+              "id": "assistant-panel",
+              "name": "AssistantPanel (Simulated Streaming)",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-assistant",
+              "subcategoryTitle": "Assistant Panel",
+              "image": "assets/widgets/ai/assistant-panel.png",
+              "expectedImage": "assets/widgets/ai/assistant-panel.png",
+              "previewFactory": "assistant_panel_simulated_streaming",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/assistant-panel.png",
+                  "alt": "AssistantPanel (Simulated Streaming) widget screenshot",
+                  "caption": "AssistantPanel (Simulated Streaming)"
+                }
+              ],
+              "summary": "Native desktop AI assistant panel with no WebEngine dependency: built-in suggestion cards, message stream, streaming output/stop/failure retry, code block copy, and citation clicks.",
+              "api": {
+                "importPath": "from fluentkit import AssistantPanel, SuggestionItem, CitationItem",
+                "signature": "AssistantPanel(parent=None, *, title='AI Assistant', suggestions=, shortcutMode=SendShortcutMode.ENTER)",
+                "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
+                "signals": "sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)"
+              },
+              "keywords": "ai assistant streaming chat assistant streaming chat",
+              "code": "from fluentkit import AssistantPanel, SuggestionItem panel = AssistantPanel( title=\"AI Assistant (Simulated)\", suggestions=[SuggestionItem(\"Explain Code\", \"Analyze the currently selected module\", \"Please explain ScenePropertyPanel\")],\n)\nmsg_id = panel.beginStream(prompt=\"Please explain ScenePropertyPanel\")\npanel.appendStream(\"It links PropertyGrid and VispySceneView bidirectionally.\", msg_id=msg_id)\npanel.endStream(msg_id=msg_id)",
+              "codeKind": "snippet",
+              "codeTitle": "AssistantPanel (Simulated Streaming) example"
+            }
+          ]
+        },
+        {
+          "id": "ai-cards",
+          "title": "AI Cards",
+          "subcategory": "ai-cards",
+          "widgets": [
+            {
+              "id": "ExtendedToolCallCard",
+              "name": "ExtendedToolCallCard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/ExtendedToolCallCard.png",
+              "expectedImage": "assets/widgets/ai/ExtendedToolCallCard.png",
+              "previewFactory": "extended_tool_call_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ExtendedToolCallCard.png",
+                  "alt": "ExtendedToolCallCard widget screenshot",
+                  "caption": "ExtendedToolCallCard"
+                }
+              ],
+              "summary": "extended tool call card `ExtendedToolCallCard` (showing progress, arguments, results, duration, and errors) and editable diff approval card `EditableApprovalCard` (supporting draft revisions, decision reasons, and superseded marks).",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
+                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
+                "methods": "`ExtendedToolCallCard.record`, `updateRecord(rec)`; `EditableApprovalCard.draftDiff`, `setViewIndex(idx)`, `copyOriginal`, `markSuperseded(...)`, `submitDecision(...)`, `updateRecord(rec)`",
+                "signals": "`ExtendedToolCallCard`: `copied`; `EditableApprovalCard`: `decisionSubmitted`, `draftChanged`, `copied`"
+              },
+              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"Apply config patch\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
+              "codeKind": "snippet",
+              "aliases": [
+                "EditableApprovalCard",
+                "ToolCallRecord",
+                "ApprovalRecord",
+                "ApprovalDecisionRequest"
+              ]
+            },
+            {
+              "id": "EditableApprovalCard",
+              "name": "EditableApprovalCard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/EditableApprovalCard.png",
+              "expectedImage": "assets/widgets/ai/EditableApprovalCard.png",
+              "previewFactory": "editable_approval_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/EditableApprovalCard.png",
+                  "alt": "EditableApprovalCard widget screenshot",
+                  "caption": "EditableApprovalCard"
+                }
+              ],
+              "summary": "extended tool call card `ExtendedToolCallCard` (showing progress, arguments, results, duration, and errors) and editable diff approval card `EditableApprovalCard` (supporting draft revisions, decision reasons, and superseded marks).",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
+                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
+                "methods": "`ExtendedToolCallCard.record`, `updateRecord(rec)`; `EditableApprovalCard.draftDiff`, `setViewIndex(idx)`, `copyOriginal`, `markSuperseded(...)`, `submitDecision(...)`, `updateRecord(rec)`",
+                "signals": "`ExtendedToolCallCard`: `copied`; `EditableApprovalCard`: `decisionSubmitted`, `draftChanged`, `copied`"
+              },
+              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"Apply config patch\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
+              "codeKind": "snippet",
+              "aliases": [
+                "EditableApprovalCard",
+                "ToolCallRecord",
+                "ApprovalRecord",
+                "ApprovalDecisionRequest"
+              ]
+            },
+            {
+              "id": "SuggestionCardGroup",
+              "name": "SuggestionCardGroup",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/SuggestionCardGroup.png",
+              "expectedImage": "assets/widgets/ai/SuggestionCardGroup.png",
+              "previewFactory": "suggestion_card_group",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SuggestionCardGroup.png",
+                  "alt": "SuggestionCardGroup widget screenshot",
+                  "caption": "SuggestionCardGroup"
+                }
+              ],
+              "summary": "top-level exported suggestion card group `SuggestionCardGroup`, clickable suggestion card `SuggestionCard`, plus assistant state and unified diff parsing models (`parseUnifiedDiff`). See [AI Assistant and Cards ](#/liber-ai).",
+              "api": {
+                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
+                "methods": "`SuggestionCardGroup.layoutMode`, `setLayoutMode(...)`, `columns`, `setColumns(n)`, `cards`, `setItems(items)`, `addSuggestion(item)`",
+                "signals": "`SuggestionCardGroup`: `suggestionSelected`; `SuggestionCard`: `clicked`, `promptSelected`"
+              },
+              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"Summarize\", \"Highlight key changes\", \"Summarize the changes in the current version\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+              "codeKind": "snippet",
+              "aliases": [
+                "SuggestionCard",
+                "SuggestionLayout",
+                "ApprovalStatus",
+                "AssistantState",
+                "AssistantMessageRole",
+                "AssistantMessage",
+                "DiffLineType",
+                "DiffLine",
+                "DiffHunk",
+                "DiffFile",
+                "parseUnifiedDiff"
+              ]
+            },
+            {
+              "id": "SuggestionCard",
+              "name": "SuggestionCard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/SuggestionCard.png",
+              "expectedImage": "assets/widgets/ai/SuggestionCard.png",
+              "previewFactory": "suggestion_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SuggestionCard.png",
+                  "alt": "SuggestionCard widget screenshot",
+                  "caption": "SuggestionCard"
+                }
+              ],
+              "summary": "top-level exported suggestion card group `SuggestionCardGroup`, clickable suggestion card `SuggestionCard`, plus assistant state and unified diff parsing models (`parseUnifiedDiff`). See [AI Assistant and Cards ](#/liber-ai).",
+              "api": {
+                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
+                "methods": "`SuggestionCardGroup.layoutMode`, `setLayoutMode(...)`, `columns`, `setColumns(n)`, `cards`, `setItems(items)`, `addSuggestion(item)`",
+                "signals": "`SuggestionCardGroup`: `suggestionSelected`; `SuggestionCard`: `clicked`, `promptSelected`"
+              },
+              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"Summarize\", \"Highlight key changes\", \"Summarize the changes in the current version\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+              "codeKind": "snippet",
+              "aliases": [
+                "SuggestionCard",
+                "SuggestionLayout",
+                "ApprovalStatus",
+                "AssistantState",
+                "AssistantMessageRole",
+                "AssistantMessage",
+                "DiffLineType",
+                "DiffLine",
+                "DiffHunk",
+                "DiffFile",
+                "parseUnifiedDiff"
+              ]
+            },
+            {
+              "id": "ToolCallCard",
+              "name": "ToolCallCard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/ToolCallCard.png",
+              "expectedImage": "assets/widgets/ai/ToolCallCard.png",
+              "previewFactory": "tool_call_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ToolCallCard.png",
+                  "alt": "ToolCallCard widget screenshot",
+                  "caption": "ToolCallCard"
+                }
+              ],
+              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "ToolCallCard example"
+            },
+            {
+              "id": "DiffView",
+              "name": "DiffView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/DiffView.png",
+              "expectedImage": "assets/widgets/ai/DiffView.png",
+              "previewFactory": "diff_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/DiffView.png",
+                  "alt": "DiffView widget screenshot",
+                  "caption": "DiffView"
+                }
+              ],
+              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "DiffView example"
+            },
+            {
+              "id": "ApprovalCard",
+              "name": "ApprovalCard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/ApprovalCard.png",
+              "expectedImage": "assets/widgets/ai/ApprovalCard.png",
+              "previewFactory": "approval_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/ApprovalCard.png",
+                  "alt": "ApprovalCard widget screenshot",
+                  "caption": "ApprovalCard"
+                }
+              ],
+              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "ApprovalCard example"
+            },
+            {
+              "id": "CitationView",
+              "name": "CitationView",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-cards",
+              "subcategoryTitle": "AI Cards",
+              "image": "assets/widgets/ai/CitationView.png",
+              "expectedImage": "assets/widgets/ai/CitationView.png",
+              "previewFactory": "citation_view",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/CitationView.png",
+                  "alt": "CitationView widget screenshot",
+                  "caption": "CitationView"
+                }
+              ],
+              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
+              "api": {
+                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
+                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
+                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
+                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
+              },
+              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
+              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
+              "codeKind": "snippet",
+              "codeTitle": "CitationView example"
+            }
+          ]
+        },
+        {
+          "id": "ai-attachments",
+          "title": "Attachments & Citations",
+          "subcategory": "ai-attachments",
+          "widgets": [
+            {
+              "id": "AttachmentChip",
+              "name": "AttachmentChip",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "Attachments & Citations",
+              "image": "assets/widgets/ai/AttachmentChip.png",
+              "expectedImage": "assets/widgets/ai/AttachmentChip.png",
+              "previewFactory": "attachment_chip",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/AttachmentChip.png",
+                  "alt": "AttachmentChip widget screenshot",
+                  "caption": "AttachmentChip"
+                }
+              ],
+              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            },
+            {
+              "id": "AttachmentStrip",
+              "name": "AttachmentStrip",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "Attachments & Citations",
+              "image": "assets/widgets/ai/AttachmentStrip.png",
+              "expectedImage": "assets/widgets/ai/AttachmentStrip.png",
+              "previewFactory": "attachment_strip",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/AttachmentStrip.png",
+                  "alt": "AttachmentStrip widget screenshot",
+                  "caption": "AttachmentStrip"
+                }
+              ],
+              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            },
+            {
+              "id": "SceneCitationCard",
+              "name": "SceneCitationCard",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "Attachments & Citations",
+              "image": "assets/widgets/ai/SceneCitationCard.png",
+              "expectedImage": "assets/widgets/ai/SceneCitationCard.png",
+              "previewFactory": "scene_citation_card",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SceneCitationCard.png",
+                  "alt": "SceneCitationCard widget screenshot",
+                  "caption": "SceneCitationCard"
+                }
+              ],
+              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            },
+            {
+              "id": "SceneCitationList",
+              "name": "SceneCitationList",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-attachments",
+              "subcategoryTitle": "Attachments & Citations",
+              "image": "assets/widgets/ai/SceneCitationList.png",
+              "expectedImage": "assets/widgets/ai/SceneCitationList.png",
+              "previewFactory": "scene_citation_list",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/SceneCitationList.png",
+                  "alt": "SceneCitationList widget screenshot",
+                  "caption": "SceneCitationList"
+                }
+              ],
+              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
+                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
+              },
+              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
+              "codeKind": "snippet",
+              "aliases": [
+                "AttachmentStrip",
+                "AttachmentRef",
+                "AttachmentResolveResult",
+                "SceneCitationCard",
+                "SceneCitationList",
+                "SceneCitationRef",
+                "SceneCitationBridge",
+                "InMemorySceneCitationBridge",
+                "CitationLocateResult"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai-parsing",
+          "title": "Content Parsing",
+          "subcategory": "ai-parsing",
+          "widgets": [
+            {
+              "id": "diff-parsing-models",
+              "name": "Diff Parsing Models",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-parsing",
+              "subcategoryTitle": "Content Parsing",
+              "image": "assets/widgets/ai/diff-parsing-models.png",
+              "expectedImage": "assets/widgets/ai/diff-parsing-models.png",
+              "previewFactory": "diff_parsing_models",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/diff-parsing-models.png",
+                  "alt": "Diff Parsing Models widget screenshot",
+                  "caption": "Diff Parsing Models"
+                }
+              ],
+              "summary": "top-level exported suggestion card group `SuggestionCardGroup`, clickable suggestion card `SuggestionCard`, plus assistant state and unified diff parsing models (`parseUnifiedDiff`). See [AI Assistant and Cards ](#/liber-ai).",
+              "api": {
+                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
+                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
+                "methods": "`SuggestionCardGroup.layoutMode`, `setLayoutMode(...)`, `columns`, `setColumns(n)`, `cards`, `setItems(items)`, `addSuggestion(item)`",
+                "signals": "`SuggestionCardGroup`: `suggestionSelected`; `SuggestionCard`: `clicked`, `promptSelected`"
+              },
+              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"Summarize\", \"Highlight key changes\", \"Summarize the changes in the current version\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
+              "codeKind": "snippet",
+              "aliases": [
+                "SuggestionCard",
+                "SuggestionLayout",
+                "ApprovalStatus",
+                "AssistantState",
+                "AssistantMessageRole",
+                "AssistantMessage",
+                "DiffLineType",
+                "DiffLine",
+                "DiffHunk",
+                "DiffFile",
+                "parseUnifiedDiff"
+              ]
+            },
+            {
+              "id": "StreamingMarkdownParser",
+              "name": "StreamingMarkdownParser",
+              "origin": "custom",
+              "tag": "Custom",
+              "section": "basic",
+              "category": "ai",
+              "categoryTitle": "Conversation & AI",
+              "subcategory": "ai-parsing",
+              "subcategoryTitle": "Content Parsing",
+              "image": "assets/widgets/ai/StreamingMarkdownParser.png",
+              "expectedImage": "assets/widgets/ai/StreamingMarkdownParser.png",
+              "previewFactory": "streaming_markdown_parser",
+              "images": [
+                {
+                  "src": "assets/widgets/ai/StreamingMarkdownParser.png",
+                  "alt": "StreamingMarkdownParser widget screenshot",
+                  "caption": "StreamingMarkdownParser"
+                }
+              ],
+              "summary": "Lightweight block-based Markdown parser for streaming output increments, plus code highlighting and inline HTML rendering utilities.",
+              "api": {
+                "importPath": "from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown",
+                "signature": "StreamingMarkdownParser(*, maxCacheEntries=512)",
+                "methods": "`parse(text, *, citationIndices=, accentColor=\"#0067c0\", dark=False, highlightCode=False)`, `finalize(...)`, `renderHtml(...)`, `rawText`, `clearCache`, `cacheStats`"
+              },
+              "code": "from fluentkit.components.conversations import StreamingMarkdownParser parser = StreamingMarkdownParser\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))",
+              "codeKind": "snippet",
+              "aliases": [
+                "MarkdownBlock",
+                "MarkdownBlockKind",
+                "highlightCodeToHtml",
+                "renderInlineMarkdown"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "materials",
       "title": "Materials & Theme",
       "category": "Materials & Theme",
@@ -13462,587 +16263,11 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance, and business composition pages.",
+      "lead": "Async request governance and business composition pages.",
       "widgetGroups": [
         {
-          "id": "eng-data-a1-remote",
-          "title": "A1 Remote Selectors",
-          "subcategory": "eng-data-a1-remote",
-          "widgets": [
-            {
-              "id": "RemoteSearchSelector",
-              "name": "RemoteSearchSelector",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a1-remote",
-              "subcategoryTitle": "A1 Remote Selectors",
-              "image": "assets/widgets/eng-data/RemoteSearchSelector.png",
-              "expectedImage": "assets/widgets/eng-data/RemoteSearchSelector.png",
-              "previewFactory": "remote_search_selector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/RemoteSearchSelector.png",
-                  "alt": "RemoteSearchSelector widget screenshot",
-                  "caption": "RemoteSearchSelector"
-                }
-              ],
-              "summary": "100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with `OrderedDict[str, RemoteOption]` (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), `RequestEpochGuard` out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (`zh_CN` / `en_US`), and full keyboard operation.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
-                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
-                "methods": "`selectedIds`, `validSelectedIds`, `invalidSelectedIds`, `selectedOptions`, `setSelectedOptions`, `selectOption`, `toggleOption`, `deselectById`, `removeInvalidSelections`, `clearSelection`, `revalidateSelection`, `setSearchText`, `goToPage`, `refresh`, `openSelectedList`, `setLanguage(\"zh_CN\"|\"en_US\")`, `cacheStats`, `epochGuard`, `cache`, `dispose`",
-                "signals": "`selectionChanged(list)`, `selectedIdsChanged(list)`, `invalidSelectionChanged(list)`, `queryStateChanged(str)`"
-              },
-              "notes": [
-                "Keyboard controls: in the search box, `Down`/`Up` move the highlight, `Enter` submits or toggles selection, `PageDown`/`PageUp` turn pages, `Esc` clears the search, and `Backspace` (with an empty search in multi-select mode) removes the last item; the \"N more\" button opens the full selection popup (`Delete`/`Backspace`/`Enter`/`Space` to remove, `Esc` to close).",
-                "Standalone example: `python -B examples/app_workflows/remote_selector_app.py`; Gallery entry: \"Launch Remote Search Selector Demo \" inside the Paged Data Workspace ."
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "RemoteSingleSelector",
-                "RemoteMultiSelector",
-                "RemoteOption",
-                "RemoteOptionPage",
-                "RemoteOptionSource",
-                "Deterministic100kRemoteOptionSource",
-                "remote-selector"
-              ]
-            },
-            {
-              "id": "RemoteSingleSelector",
-              "name": "RemoteSingleSelector",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a1-remote",
-              "subcategoryTitle": "A1 Remote Selectors",
-              "image": "assets/widgets/eng-data/RemoteSingleSelector.png",
-              "expectedImage": "assets/widgets/eng-data/RemoteSingleSelector.png",
-              "previewFactory": "remote_single_selector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/RemoteSingleSelector.png",
-                  "alt": "RemoteSingleSelector widget screenshot",
-                  "caption": "RemoteSingleSelector"
-                }
-              ],
-              "summary": "100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with `OrderedDict[str, RemoteOption]` (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), `RequestEpochGuard` out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (`zh_CN` / `en_US`), and full keyboard operation.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
-                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
-                "methods": "`selectedIds`, `validSelectedIds`, `invalidSelectedIds`, `selectedOptions`, `setSelectedOptions`, `selectOption`, `toggleOption`, `deselectById`, `removeInvalidSelections`, `clearSelection`, `revalidateSelection`, `setSearchText`, `goToPage`, `refresh`, `openSelectedList`, `setLanguage(\"zh_CN\"|\"en_US\")`, `cacheStats`, `epochGuard`, `cache`, `dispose`",
-                "signals": "`selectionChanged(list)`, `selectedIdsChanged(list)`, `invalidSelectionChanged(list)`, `queryStateChanged(str)`"
-              },
-              "notes": [
-                "Keyboard controls: in the search box, `Down`/`Up` move the highlight, `Enter` submits or toggles selection, `PageDown`/`PageUp` turn pages, `Esc` clears the search, and `Backspace` (with an empty search in multi-select mode) removes the last item; the \"N more\" button opens the full selection popup (`Delete`/`Backspace`/`Enter`/`Space` to remove, `Esc` to close).",
-                "Standalone example: `python -B examples/app_workflows/remote_selector_app.py`; Gallery entry: \"Launch Remote Search Selector Demo \" inside the Paged Data Workspace ."
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "RemoteSingleSelector",
-                "RemoteMultiSelector",
-                "RemoteOption",
-                "RemoteOptionPage",
-                "RemoteOptionSource",
-                "Deterministic100kRemoteOptionSource",
-                "remote-selector"
-              ]
-            },
-            {
-              "id": "RemoteMultiSelector",
-              "name": "RemoteMultiSelector",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a1-remote",
-              "subcategoryTitle": "A1 Remote Selectors",
-              "image": "assets/widgets/eng-data/RemoteMultiSelector.png",
-              "expectedImage": "assets/widgets/eng-data/RemoteMultiSelector.png",
-              "previewFactory": "remote_multi_selector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/RemoteMultiSelector.png",
-                  "alt": "RemoteMultiSelector widget screenshot",
-                  "caption": "RemoteMultiSelector"
-                }
-              ],
-              "summary": "100k-scale remote searchable single/multi-select selector. Internally indexes selected options strictly by business ID with `OrderedDict[str, RemoteOption]` (identically named options never cross-select), supports preserving selections across pages and searches, a bounded LRU page cache (3 pages by default), `RequestEpochGuard` out-of-order protection, invalid-item explanations with one-click cleanup, bilingual switching (`zh_CN` / `en_US`), and full keyboard operation.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import RemoteSearchSelector, RemoteSingleSelector, RemoteMultiSelector, RemoteOption, RemoteOptionPage, RemoteOptionSource, Deterministic100kRemoteOptionSource",
-                "signature": "RemoteSearchSelector(source=None, *, mode=\"multi\", pageSize=50, maxCachedPages=3, debounceMs=0, language=\"zh_CN\", autoFetch=True, parent=None)",
-                "methods": "`selectedIds`, `validSelectedIds`, `invalidSelectedIds`, `selectedOptions`, `setSelectedOptions`, `selectOption`, `toggleOption`, `deselectById`, `removeInvalidSelections`, `clearSelection`, `revalidateSelection`, `setSearchText`, `goToPage`, `refresh`, `openSelectedList`, `setLanguage(\"zh_CN\"|\"en_US\")`, `cacheStats`, `epochGuard`, `cache`, `dispose`",
-                "signals": "`selectionChanged(list)`, `selectedIdsChanged(list)`, `invalidSelectionChanged(list)`, `queryStateChanged(str)`"
-              },
-              "notes": [
-                "Keyboard controls: in the search box, `Down`/`Up` move the highlight, `Enter` submits or toggles selection, `PageDown`/`PageUp` turn pages, `Esc` clears the search, and `Backspace` (with an empty search in multi-select mode) removes the last item; the \"N more\" button opens the full selection popup (`Delete`/`Backspace`/`Enter`/`Space` to remove, `Esc` to close).",
-                "Standalone example: `python -B examples/app_workflows/remote_selector_app.py`; Gallery entry: \"Launch Remote Search Selector Demo \" inside the Paged Data Workspace ."
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( Deterministic100kRemoteOptionSource, RemoteMultiSelector,\n) app = QApplication(sys.argv)\nsource = Deterministic100kRemoteOptionSource(totalCount=100_000)\nselector = RemoteMultiSelector(source=source, pageSize=50, maxCachedPages=3, language=\"zh_CN\")\nselector.selectedIdsChanged.connect(lambda ids: print(\"Selected IDs:\", ids))\nselector.resize(520, 480)\nselector.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "RemoteSingleSelector",
-                "RemoteMultiSelector",
-                "RemoteOption",
-                "RemoteOptionPage",
-                "RemoteOptionSource",
-                "Deterministic100kRemoteOptionSource",
-                "remote-selector"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-data-a2-wizard",
-          "title": "A2 Async Form Wizard",
-          "subcategory": "eng-data-a2-wizard",
-          "widgets": [
-            {
-              "id": "AsyncFormWizard",
-              "name": "AsyncFormWizard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a2-wizard",
-              "subcategoryTitle": "A2 Async Form Wizard",
-              "image": "assets/widgets/eng-data/AsyncFormWizard.png",
-              "expectedImage": "assets/widgets/eng-data/AsyncFormWizard.png",
-              "previewFactory": "async_form_wizard",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/AsyncFormWizard.png",
-                  "alt": "AsyncFormWizard widget screenshot",
-                  "caption": "AsyncFormWizard"
-                }
-              ],
-              "summary": "async form step wizard integrating `StepProgressBar`, `FluentForm`, `StateView`, `ProgressPushButton`, and an adaptive `FlowLayout` action bar. Supports two-stage sync + async validation, sequential re-validation of incomplete steps before submit (previous approvals are invalidated after editing fields or restoring a draft), `RequestEpochGuard` stale-response dropping, draft snapshot export/restore, cancel and re-entry, and idempotent submission with failure retry via `SubmissionLock`.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import AsyncFormWizard, WizardStepSpec, WizardValidationResult, WizardDraftSnapshot",
-                "signature": "AsyncFormWizard(steps=None, *, submitHandler=None, epochGuard=None, submissionLock=None, language=None, locale=None, showInfoBars=True, parent=None)",
-                "methods": "`setSteps`, `setSubmitHandler`, `goNext`, `goBack`, `submit`, `cancelActiveOperation`, `focusCurrentStep`, `draftData`, `setStepFieldValues`, `exportDraftSnapshot`, `restoreDraftSnapshot`, `clearDraft`, `idempotencyKey`, `setIdempotencyKey`, `state`, `currentStepIndex`, `stepCount`, `isLastStep`, `isOperationActive`, `activeOperation`, `completedSteps`, `ignoredStaleCount`, `blockedDuplicateCount`, `submitAttemptCount`, `epochGuard`, `submissionLock`, `setLanguage`, `dispose`",
-                "signals": "`currentStepChanged(int)`, `stepValidationFailed(int, object)`, `operationCancelled(str)`, `submissionSucceeded(object)`, `submissionFailed(str)`, `draftRestored(object)`, `stateChanged(str)`"
-              },
-              "notes": [
-                "Keyboard controls: `Alt+Right` / `Ctrl+Enter` / `Ctrl+Return` validates and advances, or submits on the last step; `Alt+Left` goes back and preserves the draft; `Esc` cancels an ongoing async validation/submission or focuses the first interactive control in the current step; `Tab`/`Shift+Tab` traverses controls in order.",
-                "Standalone example: `python -B examples/app_workflows/async_form_wizard_app.py`; Gallery entry: \"Launch Async Form Wizard Demo \" inside the Paged Data Workspace ."
-              ],
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit.components.data_workspace import ( AsyncFormWizard, WizardStepSpec, WizardValidationResult,\n)\nfrom fluentkit.components.widgets.fluent_form import FormFieldSpec, FormFieldType def check_name(values, token, on_done, on_error): if str(values.get(\"serviceCode\") or \"\").strip == \"taken-svc\": on_done(WizardValidationResult(ok=False, fieldErrors={\"serviceCode\": \"Already taken\"})) else: on_done(WizardValidationResult(ok=True)) steps = [ WizardStepSpec( key=\"basic\", title=\"Basic Information\", fields=(FormFieldSpec(\"serviceCode\", \"Service code\", FormFieldType.TEXT, required=True),), asyncValidator=check_name, ), WizardStepSpec(key=\"review\", title=\"Review & Submit\"),\n] app = QApplication(sys.argv)\nwizard = AsyncFormWizard(steps=steps, language=\"zh_CN\")\nwizard.resize(760, 520)\nwizard.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "aliases": [
-                "WizardStepSpec",
-                "WizardValidationResult",
-                "WizardDraftSnapshot",
-                "async-form-wizard"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-data-a3-grid",
-          "title": "A3 Data Grid & Virtualization",
-          "subcategory": "eng-data-a3-grid",
-          "widgets": [
-            {
-              "id": "LazyTreeGridModel",
-              "name": "LazyTreeGridModel",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/widgets/eng-data/LazyTreeGridModel.png",
-              "expectedImage": "assets/widgets/eng-data/LazyTreeGridModel.png",
-              "previewFactory": "lazy_tree_grid_model",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/LazyTreeGridModel.png",
-                  "alt": "LazyTreeGridModel widget screenshot",
-                  "caption": "LazyTreeGridModel"
-                }
-              ],
-              "summary": "tree grid and frozen-column view (plus the `FluentDataGrid` underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
-                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
-                "methods": "`FluentTreeGrid.expandNodeById(id)`, `collapseNodeById(id)`, `selectNodeById(id)`, `currentNodeId`, `dispose`; `FrozenColumnTableView.setFrozenColumnCount(n)`, `setModel(m)`",
-                "signals": "`FluentTreeGrid`: `nodeExpanded`, `nodeCollapsed`, `nodeDoubleClicked`, `selectionChanged`; `FrozenColumnTableView`: `selectionChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"Workspace\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"Name\"), (\"size\", \"Size\")], roots=roots)",
-              "codeKind": "snippet",
-              "aliases": [
-                "FrozenColumnTableView",
-                "LazyTreeGridModel",
-                "TreeGridNode",
-                "GroupedDataModel",
-                "FluentDataGridModel",
-                "FluentDataGridProxyModel",
-                "DataGridDelegateBase",
-                "DataGridTextDelegate",
-                "DataGridNumberDelegate",
-                "DataGridDateDelegate",
-                "DataGridStatusDelegate"
-              ]
-            },
-            {
-              "id": "GroupedDataModel",
-              "name": "GroupedDataModel",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/widgets/eng-data/GroupedDataModel.png",
-              "expectedImage": "assets/widgets/eng-data/GroupedDataModel.png",
-              "previewFactory": "grouped_data_model",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/GroupedDataModel.png",
-                  "alt": "GroupedDataModel widget screenshot",
-                  "caption": "GroupedDataModel"
-                }
-              ],
-              "summary": "tree grid and frozen-column view (plus the `FluentDataGrid` underlying models and typed delegates), supporting lazy loading of child nodes, grouped aggregation, synchronized scrolling for pinned left columns, and large-scale table rendering.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FluentTreeGrid, FrozenColumnTableView, LazyTreeGridModel, TreeGridNode, GroupedDataModel\nfrom fluentkit import FluentDataGridModel, FluentDataGridProxyModel, DataGridDelegateBase, DataGridTextDelegate, DataGridNumberDelegate, DataGridDateDelegate, DataGridStatusDelegate",
-                "signature": "TreeGridNode(nodeId, data=..., hasChildren=False, children=...) / FluentTreeGrid(columns, roots=None, *, loader=None, showToolbar=True, parent=None) / FrozenColumnTableView(model=None, *, frozenColumnCount=1, parent=None)",
-                "methods": "`FluentTreeGrid.expandNodeById(id)`, `collapseNodeById(id)`, `selectNodeById(id)`, `currentNodeId`, `dispose`; `FrozenColumnTableView.setFrozenColumnCount(n)`, `setModel(m)`",
-                "signals": "`FluentTreeGrid`: `nodeExpanded`, `nodeCollapsed`, `nodeDoubleClicked`, `selectionChanged`; `FrozenColumnTableView`: `selectionChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import FluentTreeGrid, TreeGridNode roots = [TreeGridNode(nodeId=\"root\", data={\"name\": \"Workspace\", \"size\": \"—\"}, children=[])]\ntree = FluentTreeGrid([(\"name\", \"Name\"), (\"size\", \"Size\")], roots=roots)",
-              "codeKind": "snippet",
-              "aliases": [
-                "FrozenColumnTableView",
-                "LazyTreeGridModel",
-                "TreeGridNode",
-                "GroupedDataModel",
-                "FluentDataGridModel",
-                "FluentDataGridProxyModel",
-                "DataGridDelegateBase",
-                "DataGridTextDelegate",
-                "DataGridNumberDelegate",
-                "DataGridDateDelegate",
-                "DataGridStatusDelegate"
-              ]
-            },
-            {
-              "id": "VirtualListView",
-              "name": "VirtualListView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/widgets/eng-data/VirtualListView.png",
-              "expectedImage": "assets/widgets/eng-data/VirtualListView.png",
-              "previewFactory": "virtual_list_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/VirtualListView.png",
-                  "alt": "VirtualListView widget screenshot",
-                  "caption": "VirtualListView"
-                }
-              ],
-              "summary": "virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
-                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
-                "methods": "`VirtualListView.scrollToRow(row)`, `selectRow(row)`, `currentItemId`",
-                "signals": "`currentItemChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
-              "codeKind": "snippet",
-              "aliases": [
-                "VirtualListModel",
-                "PagedDataGridModel",
-                "PagedDataSource",
-                "PagedDataSourceController",
-                "MockPagedDataSource",
-                "DataSourceQuery",
-                "DataSourceResponse",
-                "SortDirection"
-              ]
-            },
-            {
-              "id": "PagedDataGridModel",
-              "name": "PagedDataGridModel",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/widgets/eng-data/PagedDataGridModel.png",
-              "expectedImage": "assets/widgets/eng-data/PagedDataGridModel.png",
-              "previewFactory": "paged_data_grid_model",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/PagedDataGridModel.png",
-                  "alt": "PagedDataGridModel widget screenshot",
-                  "caption": "PagedDataGridModel"
-                }
-              ],
-              "summary": "virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
-                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
-                "methods": "`VirtualListView.scrollToRow(row)`, `selectRow(row)`, `currentItemId`",
-                "signals": "`currentItemChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
-              "codeKind": "snippet",
-              "aliases": [
-                "VirtualListModel",
-                "PagedDataGridModel",
-                "PagedDataSource",
-                "PagedDataSourceController",
-                "MockPagedDataSource",
-                "DataSourceQuery",
-                "DataSourceResponse",
-                "SortDirection"
-              ]
-            },
-            {
-              "id": "PagedDataSourceController",
-              "name": "PagedDataSourceController",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a3-grid",
-              "subcategoryTitle": "A3 Data Grid & Virtualization",
-              "image": "assets/widgets/eng-data/PagedDataSourceController.png",
-              "expectedImage": "assets/widgets/eng-data/PagedDataSourceController.png",
-              "previewFactory": "paged_data_source_controller",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/PagedDataSourceController.png",
-                  "alt": "PagedDataSourceController widget screenshot",
-                  "caption": "PagedDataSourceController"
-                }
-              ],
-              "summary": "virtualized paginated list and async paged data source controller, supporting page-wise requests, objectified query parameters, a sort direction enum, and mock data source testing.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import VirtualListView, VirtualListModel, PagedDataGridModel, PagedDataSource, PagedDataSourceController, MockPagedDataSource, DataSourceQuery, DataSourceResponse, SortDirection",
-                "signature": "VirtualListView(totalCount, provider, *, pageSize=200, maxCachedPages=4, labelField=\"name\", idField=\"id\", formatter=None, showFooter=True, parent=None)",
-                "methods": "`VirtualListView.scrollToRow(row)`, `selectRow(row)`, `currentItemId`",
-                "signals": "`currentItemChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import VirtualListView view = VirtualListView(10000, lambda offset, limit: [{\"id\": i, \"label\": f\"Row {i}\"} for i in range(offset, offset + limit)])",
-              "codeKind": "snippet",
-              "aliases": [
-                "VirtualListModel",
-                "PagedDataGridModel",
-                "PagedDataSource",
-                "PagedDataSourceController",
-                "MockPagedDataSource",
-                "DataSourceQuery",
-                "DataSourceResponse",
-                "SortDirection"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-data-a4-filter-bind",
-          "title": "A4 Filtering & Property Binding",
-          "subcategory": "eng-data-a4-filter-bind",
-          "widgets": [
-            {
-              "id": "FilterBuilder",
-              "name": "FilterBuilder",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/widgets/eng-data/FilterBuilder.png",
-              "expectedImage": "assets/widgets/eng-data/FilterBuilder.png",
-              "previewFactory": "filter_builder",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/FilterBuilder.png",
-                  "alt": "FilterBuilder widget screenshot",
-                  "caption": "FilterBuilder"
-                }
-              ],
-              "summary": "Visual composite filter builder and serializable safe filter AST, supporting field type validation, nested condition groups, two-way JSON/dict conversion, and local evaluation.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import FilterBuilder, FilterCondition, FilterFieldSpec, FilterFieldType, FilterGroup, FilterOperator, default_file_filter_schema, evaluate_filter, filter_from_dict, filter_from_json, filter_to_dict, filter_to_json, validate_filter",
-                "signature": "FilterBuilder(schema, ...)",
-                "methods": "`addRow`, `clearConditions`, `setFilterGroup(group)`, `filterGroup`, `toJson`, `loadJson(text)`",
-                "signals": "`filterChanged`, `validationError`"
-              },
-              "code": "from fluentkit.components.data_workspace import FilterBuilder, default_file_filter_schema fb = FilterBuilder(default_file_filter_schema)\nfb.filterChanged.connect(lambda g: print(fb.toJson))",
-              "codeKind": "snippet",
-              "aliases": [
-                "FilterCondition",
-                "FilterFieldSpec",
-                "FilterFieldType",
-                "FilterGroup",
-                "FilterOperator",
-                "default_file_filter_schema",
-                "evaluate_filter",
-                "filter_from_dict",
-                "filter_from_json",
-                "filter_to_dict",
-                "filter_to_json",
-                "validate_filter"
-              ]
-            },
-            {
-              "id": "PropertyInspector",
-              "name": "PropertyInspector",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/widgets/eng-data/PropertyInspector.png",
-              "expectedImage": "assets/widgets/eng-data/PropertyInspector.png",
-              "previewFactory": "property_inspector",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/PropertyInspector.png",
-                  "alt": "PropertyInspector widget screenshot",
-                  "caption": "PropertyInspector"
-                }
-              ],
-              "summary": "Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder `MIXED_PLACEHOLDER`, optimistic-lock safe undo (`peekUndo` / `commitUndo`), async validation, and unsaved-close policies.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
-                "signature": "PropertyInspector(specs=None, ...)",
-                "methods": "`setSpecs(specs)`, `inspectObjects(objs)`, `setPropertyValue(k, v)`, `pendingChanges`, `mixedKeys`, `dirtyKeys`, `resetEdits`",
-                "signals": "`propertiesCommitted`, `valueChanged`, `selectionModeChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
-              "codeKind": "snippet",
-              "aliases": [
-                "DataFormBinder",
-                "DataEditHistory",
-                "DataEditEntry",
-                "HiddenFieldPolicy",
-                "SelectionSnapshot",
-                "DirtyCloseChoice",
-                "MutationRequest",
-                "MutationResult",
-                "AsyncValidationRequest",
-                "AsyncValidationResult",
-                "MIXED_PLACEHOLDER"
-              ]
-            },
-            {
-              "id": "DataFormBinder",
-              "name": "DataFormBinder",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/widgets/eng-data/DataFormBinder.png",
-              "expectedImage": "assets/widgets/eng-data/DataFormBinder.png",
-              "previewFactory": "data_form_binder",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/DataFormBinder.png",
-                  "alt": "DataFormBinder widget screenshot",
-                  "caption": "DataFormBinder"
-                }
-              ],
-              "summary": "Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder `MIXED_PLACEHOLDER`, optimistic-lock safe undo (`peekUndo` / `commitUndo`), async validation, and unsaved-close policies.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
-                "signature": "PropertyInspector(specs=None, ...)",
-                "methods": "`setSpecs(specs)`, `inspectObjects(objs)`, `setPropertyValue(k, v)`, `pendingChanges`, `mixedKeys`, `dirtyKeys`, `resetEdits`",
-                "signals": "`propertiesCommitted`, `valueChanged`, `selectionModeChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
-              "codeKind": "snippet",
-              "aliases": [
-                "DataFormBinder",
-                "DataEditHistory",
-                "DataEditEntry",
-                "HiddenFieldPolicy",
-                "SelectionSnapshot",
-                "DirtyCloseChoice",
-                "MutationRequest",
-                "MutationResult",
-                "AsyncValidationRequest",
-                "AsyncValidationResult",
-                "MIXED_PLACEHOLDER"
-              ]
-            },
-            {
-              "id": "DataEditHistory",
-              "name": "DataEditHistory",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-data",
-              "categoryTitle": "Data Workspace & Business Composition",
-              "subcategory": "eng-data-a4-filter-bind",
-              "subcategoryTitle": "A4 Filtering & Property Binding",
-              "image": "assets/widgets/eng-data/DataEditHistory.png",
-              "expectedImage": "assets/widgets/eng-data/DataEditHistory.png",
-              "previewFactory": "data_edit_history",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-data/DataEditHistory.png",
-                  "alt": "DataEditHistory widget screenshot",
-                  "caption": "DataEditHistory"
-                }
-              ],
-              "summary": "Property inspector and form data binding layer for single/multi-selected objects, supporting the mixed-value placeholder `MIXED_PLACEHOLDER`, optimistic-lock safe undo (`peekUndo` / `commitUndo`), async validation, and unsaved-close policies.",
-              "api": {
-                "importPath": "from fluentkit.components.data_workspace import PropertyInspector, DataFormBinder, DataEditHistory, DataEditEntry, HiddenFieldPolicy, SelectionSnapshot, DirtyCloseChoice, MutationRequest, MutationResult, AsyncValidationRequest, AsyncValidationResult, MIXED_PLACEHOLDER",
-                "signature": "PropertyInspector(specs=None, ...)",
-                "methods": "`setSpecs(specs)`, `inspectObjects(objs)`, `setPropertyValue(k, v)`, `pendingChanges`, `mixedKeys`, `dirtyKeys`, `resetEdits`",
-                "signals": "`propertiesCommitted`, `valueChanged`, `selectionModeChanged`"
-              },
-              "code": "from fluentkit.components.data_workspace import PropertyInspector, DataEditHistory inspector = PropertyInspector\nhistory = DataEditHistory",
-              "codeKind": "snippet",
-              "aliases": [
-                "DataFormBinder",
-                "DataEditHistory",
-                "DataEditEntry",
-                "HiddenFieldPolicy",
-                "SelectionSnapshot",
-                "DirtyCloseChoice",
-                "MutationRequest",
-                "MutationResult",
-                "AsyncValidationRequest",
-                "AsyncValidationResult",
-                "MIXED_PLACEHOLDER"
-              ]
-            }
-          ]
-        },
-        {
           "id": "eng-data-a5-request",
-          "title": "A5 Async Request Governance",
+          "title": "Async Request Governance",
           "subcategory": "eng-data-a5-request",
           "widgets": [
             {
@@ -14054,7 +16279,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 Async Request Governance",
+              "subcategoryTitle": "Async Request Governance",
               "image": "assets/widgets/eng-data/RequestEpochGuard.png",
               "expectedImage": "assets/widgets/eng-data/RequestEpochGuard.png",
               "previewFactory": "request_epoch_guard",
@@ -14088,7 +16313,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 Async Request Governance",
+              "subcategoryTitle": "Async Request Governance",
               "image": "assets/widgets/eng-data/RequestToken.png",
               "expectedImage": "assets/widgets/eng-data/RequestToken.png",
               "previewFactory": "request_token",
@@ -14122,7 +16347,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 Async Request Governance",
+              "subcategoryTitle": "Async Request Governance",
               "image": "assets/widgets/eng-data/SubmissionLock.png",
               "expectedImage": "assets/widgets/eng-data/SubmissionLock.png",
               "previewFactory": "submission_lock",
@@ -14156,7 +16381,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a5-request",
-              "subcategoryTitle": "A5 Async Request Governance",
+              "subcategoryTitle": "Async Request Governance",
               "image": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "expectedImage": "assets/widgets/eng-data/AsyncPagedWindowCache.png",
               "previewFactory": "async_paged_window_cache",
@@ -14185,7 +16410,7 @@ window.DOCS_IA_EN = {
         },
         {
           "id": "eng-data-a6-workflow",
-          "title": "A6 Business Composition Pages",
+          "title": "Business Composition Pages",
           "subcategory": "eng-data-a6-workflow",
           "widgets": [
             {
@@ -14197,7 +16422,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a6-workflow",
-              "subcategoryTitle": "A6 Business Composition Pages",
+              "subcategoryTitle": "Business Composition Pages",
               "image": "assets/widgets/eng-data/AppWorkflows.png",
               "expectedImage": "assets/widgets/eng-data/AppWorkflows.png",
               "previewFactory": "end_to_end_business_workflow_examples",
@@ -14242,7 +16467,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a6-workflow",
-              "subcategoryTitle": "A6 Business Composition Pages",
+              "subcategoryTitle": "Business Composition Pages",
               "image": "assets/widgets/eng-data/file-manager-page.png",
               "expectedImage": "assets/widgets/eng-data/file-manager-page.png",
               "previewFactory": "data_management_page_file_manager_composite",
@@ -14274,7 +16499,7 @@ window.DOCS_IA_EN = {
               "category": "eng-data",
               "categoryTitle": "Data Workspace & Business Composition",
               "subcategory": "eng-data-a6-workflow",
-              "subcategoryTitle": "A6 Business Composition Pages",
+              "subcategoryTitle": "Business Composition Pages",
               "image": "assets/widgets/eng-data/paged-data-workspace.png",
               "expectedImage": "assets/widgets/eng-data/paged-data-workspace.png",
               "previewFactory": "paged_data_workspace",
@@ -14305,52 +16530,13 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Document tabs, workspace management, docking and auto-hide, undo and redo, and tasks and notifications.",
+      "lead": "Workspace management, docking and auto-hide, undo and redo, and workspace helpers.",
       "widgetGroups": [
         {
           "id": "eng-workspace-b1-doc-tabs",
-          "title": "B1 Document Tabs",
+          "title": "Document Records & Close Decisions",
           "subcategory": "eng-workspace-b1-doc-tabs",
           "widgets": [
-            {
-              "id": "DocumentTabView",
-              "name": "DocumentTabView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b1-doc-tabs",
-              "subcategoryTitle": "B1 Document Tabs",
-              "image": "assets/widgets/eng-workspace/DocumentTabView.png",
-              "expectedImage": "assets/widgets/eng-workspace/DocumentTabView.png",
-              "previewFactory": "document_tab_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/DocumentTabView.png",
-                  "alt": "DocumentTabView widget screenshot",
-                  "caption": "DocumentTabView"
-                }
-              ],
-              "summary": "Multi-document tab container supporting dirty-state indicators, save/discard/cancel confirmation before closing, draft recovery, and view state save hooks.",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import DocumentTabView, DocumentRecord, CloseDecision, promptDirtyDocumentClose",
-                "signature": "DocumentTabView(parent=None, *, emptyText=\"No open documents\", movable=True, scrollable=True, showAddButton=True, interactiveClosePrompt=False)",
-                "methods": "`openDocument(...)`, `activateDocument(id)`, `saveDocument(id)`, `closeDocument(id)`, `closeAllDocuments`, `setSaveHandler(fn)`, `setCloseConfirmHandler(fn)`, `setDraftHandlers(...)`",
-                "signals": "`documentOpened`, `documentClosed`, `documentActivated`, `documentDirtyChanged`, `documentTitleChanged`, `documentOrderChanged`, `documentCloseRejected`, `documentAddRequested`, `draftSaved`"
-              },
-              "notes": [
-                "Standalone multi-document workspace example: `examples/workspace/m14_workspace_demo.py` (`WorkspaceDemoWindow(parent=None)`), corresponding to Gallery `fluent-dock-widget/multi-doc-workspace`."
-              ],
-              "code": "from fluentkit.components.workspace import DocumentTabView tabs = DocumentTabView\ntabs.documentActivated.connect(lambda doc_id: print(\"active:\", doc_id))",
-              "codeKind": "snippet",
-              "aliases": [
-                "DocumentRecord",
-                "CloseDecision",
-                "promptDirtyDocumentClose",
-                "WorkspaceDemoWindow"
-              ]
-            },
             {
               "id": "DocumentRecord",
               "name": "DocumentRecord",
@@ -14360,7 +16546,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b1-doc-tabs",
-              "subcategoryTitle": "B1 Document Tabs",
+              "subcategoryTitle": "Document Records & Close Decisions",
               "image": "assets/widgets/eng-workspace/DocumentRecord.png",
               "expectedImage": "assets/widgets/eng-workspace/DocumentRecord.png",
               "previewFactory": "document_record",
@@ -14399,7 +16585,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b1-doc-tabs",
-              "subcategoryTitle": "B1 Document Tabs",
+              "subcategoryTitle": "Document Records & Close Decisions",
               "image": "assets/widgets/eng-workspace/CloseDecision.png",
               "expectedImage": "assets/widgets/eng-workspace/CloseDecision.png",
               "previewFactory": "close_decision",
@@ -14433,7 +16619,7 @@ window.DOCS_IA_EN = {
         },
         {
           "id": "eng-workspace-b2-workspace",
-          "title": "B2 Workspace Management",
+          "title": "Workspace Management",
           "subcategory": "eng-workspace-b2-workspace",
           "widgets": [
             {
@@ -14445,7 +16631,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 Workspace Management",
+              "subcategoryTitle": "Workspace Management",
               "image": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceManager.png",
               "previewFactory": "workspace_manager",
@@ -14485,7 +16671,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 Workspace Management",
+              "subcategoryTitle": "Workspace Management",
               "image": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceSnapshot.png",
               "previewFactory": "workspace_snapshot",
@@ -14525,7 +16711,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 Workspace Management",
+              "subcategoryTitle": "Workspace Management",
               "image": "assets/widgets/eng-workspace/PresetStore.png",
               "expectedImage": "assets/widgets/eng-workspace/PresetStore.png",
               "previewFactory": "preset_store",
@@ -14555,78 +16741,12 @@ window.DOCS_IA_EN = {
                 "RestoreReport",
                 "resolveDataViewAnchor"
               ]
-            },
-            {
-              "id": "ResponsiveWorkspace",
-              "name": "ResponsiveWorkspace",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
-              "expectedImage": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
-              "previewFactory": "responsive_workspace",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/ResponsiveWorkspace.png",
-                  "alt": "ResponsiveWorkspace widget screenshot",
-                  "caption": "ResponsiveWorkspace"
-                }
-              ],
-              "summary": "Three-pane responsive workspace shell (navigation / main document area / property inspector) that automatically switches to a single-pane drawer/tab mode on narrow screens.",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
-                "methods": "`setNavigationWidget(w)`, `setDocumentWidget(w)`, `setInspectorWidget(w)`, `setDocumentTabs(tabs)`, `setBreakpoints(...)`",
-                "signals": "`breakpointChanged`, `compactPaneChanged`, `inspectorModeChanged`, `expandedPresetChanged`",
-                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"Contents & Filters\", inspectorTitle=\"Properties & Details\", ...)"
-              },
-              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
-              "codeKind": "snippet",
-              "aliases": [
-                "CompactPane"
-              ]
-            },
-            {
-              "id": "CompactPane",
-              "name": "CompactPane",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b2-workspace",
-              "subcategoryTitle": "B2 Workspace Management",
-              "image": "assets/widgets/eng-workspace/CompactPane.png",
-              "expectedImage": "assets/widgets/eng-workspace/CompactPane.png",
-              "previewFactory": "compact_pane",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/CompactPane.png",
-                  "alt": "CompactPane widget screenshot",
-                  "caption": "CompactPane"
-                }
-              ],
-              "summary": "Three-pane responsive workspace shell (navigation / main document area / property inspector) that automatically switches to a single-pane drawer/tab mode on narrow screens.",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import ResponsiveWorkspace, CompactPane",
-                "methods": "`setNavigationWidget(w)`, `setDocumentWidget(w)`, `setInspectorWidget(w)`, `setDocumentTabs(tabs)`, `setBreakpoints(...)`",
-                "signals": "`breakpointChanged`, `compactPaneChanged`, `inspectorModeChanged`, `expandedPresetChanged`",
-                "signature": "ResponsiveWorkspace(parent=None, *, navigationWidget=None, documentWidget=None, inspectorWidget=None, documentTabs=None, navigationTitle=\"Contents & Filters\", inspectorTitle=\"Properties & Details\", ...)"
-              },
-              "code": "from fluentkit.components.workspace import ResponsiveWorkspace ws = ResponsiveWorkspace",
-              "codeKind": "snippet",
-              "aliases": [
-                "CompactPane"
-              ]
             }
           ]
         },
         {
           "id": "eng-workspace-b3-dock",
-          "title": "B3 Docking & Auto-Hide",
+          "title": "Docking & Auto-Hide",
           "subcategory": "eng-workspace-b3-dock",
           "widgets": [
             {
@@ -14638,7 +16758,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 Docking & Auto-Hide",
+              "subcategoryTitle": "Docking & Auto-Hide",
               "image": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "expectedImage": "assets/widgets/eng-workspace/AutoHideDockManager.png",
               "previewFactory": "auto_hide_dock_manager",
@@ -14673,49 +16793,6 @@ window.DOCS_IA_EN = {
               ]
             },
             {
-              "id": "FluentDockHost",
-              "name": "FluentDockHost",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 Docking & Auto-Hide",
-              "image": "assets/widgets/eng-workspace/FluentDockHost.png",
-              "expectedImage": "assets/widgets/eng-workspace/FluentDockHost.png",
-              "previewFactory": "fluent_dock_host",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/FluentDockHost.png",
-                  "alt": "FluentDockHost widget screenshot",
-                  "caption": "FluentDockHost"
-                }
-              ],
-              "summary": "Auto-hide dock panel manager, plus the dock host `FluentDockHost` (with layout save/restore and `tabifyDocks`) and adaptive layout / list-details view enums. See [Adaptive and Dock Layout ](#/liber-layout).",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import AutoHideDockManager, AutoHideSide, AutoHideEntry\nfrom fluentkit import FluentDockHost, isSupportedDockHost, Breakpoint, ResponsiveBreakpoints, AdaptiveLayoutMode, AdaptivePanelMode, AdaptivePanelCompactMode, AdaptivePanelMediumMode, ListDetailsMode, ListDetailItem",
-                "methods": "`AutoHideDockManager.registerDock(...)`, `attachFluentDock(...)`, `expandDock(...)`, `collapseActive`, `toggleDock(...)`, `setPinned(...)`; `FluentDockHost.addDock(...)`, `tabifyDocks(...)`, `showDock(...)`, `hideDock(...)`",
-                "signals": "`AutoHideDockManager`: `dockExpanded`, `dockCollapsed`, `dockPinnedChanged`; `FluentDockHost`: `layoutRestored`, `defaultLayoutRestored`, `dockRegistered`, `dockUnregistered`"
-              },
-              "code": "from fluentkit import FluentDockHost, isSupportedDockHost\nfrom fluentkit.components.workspace import AutoHideDockManager host = FluentDockHost\nassert isSupportedDockHost(host)",
-              "codeKind": "snippet",
-              "aliases": [
-                "AutoHideSide",
-                "AutoHideEntry",
-                "FluentDockHost",
-                "isSupportedDockHost",
-                "Breakpoint",
-                "ResponsiveBreakpoints",
-                "AdaptiveLayoutMode",
-                "AdaptivePanelMode",
-                "AdaptivePanelCompactMode",
-                "AdaptivePanelMediumMode",
-                "ListDetailsMode",
-                "ListDetailItem"
-              ]
-            },
-            {
               "id": "layout-helper-enums",
               "name": "Layout Helper Enums",
               "origin": "custom",
@@ -14724,7 +16801,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 Docking & Auto-Hide",
+              "subcategoryTitle": "Docking & Auto-Hide",
               "image": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "expectedImage": "assets/widgets/eng-workspace/layout-helper-enums.png",
               "previewFactory": "layout_helper_enums",
@@ -14767,7 +16844,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b3-dock",
-              "subcategoryTitle": "B3 Docking & Auto-Hide",
+              "subcategoryTitle": "Docking & Auto-Hide",
               "image": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "expectedImage": "assets/widgets/eng-workspace/multi-document-workspace.png",
               "previewFactory": "multi_document_workspace",
@@ -14784,7 +16861,7 @@ window.DOCS_IA_EN = {
         },
         {
           "id": "eng-workspace-b4-undo",
-          "title": "B4 Undo & Redo",
+          "title": "Undo & Redo",
           "subcategory": "eng-workspace-b4-undo",
           "widgets": [
             {
@@ -14796,7 +16873,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b4-undo",
-              "subcategoryTitle": "B4 Undo & Redo",
+              "subcategoryTitle": "Undo & Redo",
               "image": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoRedoManager.png",
               "previewFactory": "undo_redo_manager",
@@ -14830,7 +16907,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b4-undo",
-              "subcategoryTitle": "B4 Undo & Redo",
+              "subcategoryTitle": "Undo & Redo",
               "image": "assets/widgets/eng-workspace/UndoCommand.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoCommand.png",
               "previewFactory": "undo_command",
@@ -14864,7 +16941,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b4-undo",
-              "subcategoryTitle": "B4 Undo & Redo",
+              "subcategoryTitle": "Undo & Redo",
               "image": "assets/widgets/eng-workspace/UndoStack.png",
               "expectedImage": "assets/widgets/eng-workspace/UndoStack.png",
               "previewFactory": "undo_stack",
@@ -14893,129 +16970,9 @@ window.DOCS_IA_EN = {
         },
         {
           "id": "eng-workspace-b5-task",
-          "title": "B5 Tasks & Notifications",
+          "title": "Workspace Helpers",
           "subcategory": "eng-workspace-b5-task",
           "widgets": [
-            {
-              "id": "TaskCenter",
-              "name": "TaskCenter",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/widgets/eng-workspace/TaskCenter.png",
-              "expectedImage": "assets/widgets/eng-workspace/TaskCenter.png",
-              "previewFactory": "task_center",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/TaskCenter.png",
-                  "alt": "TaskCenter widget screenshot",
-                  "caption": "TaskCenter"
-                }
-              ],
-              "summary": "The three workspace runtime-status components: background task progress with cancel/retry in `TaskCenter`, leveled searchable log console `LogConsole`, and deduplicating unread-count notification center `NotificationCenter`.",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
-                "methods": "`TaskCenter`: `startTask`, `updateTask`, `completeTask`, `failTask`, `cancelTask`, `retryTask`, `clearFinished`; `LogConsole`: `debug`/`info`/`warning`/`error`/`critical`, `setMinLevel`, `setSearchText`; `NotificationCenter`: `notify`, `markRead`, `markAllRead`, `dismiss`, `clear`",
-                "signals": "`TaskCenter`: `taskAdded`, `taskUpdated`, `taskCancelRequested`, `taskRetryRequested`, `taskCompleted`; `LogConsole`: `logAppended`, `logsTruncated`, `logsCleared`; `NotificationCenter`: `notificationAdded`, `notificationDeduplicated`, `unreadCountChanged`, `notificationRead`, `notificationsCleared`"
-              },
-              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"Workspace initialized\")",
-              "codeKind": "snippet",
-              "aliases": [
-                "TaskStatus",
-                "TaskCancelToken",
-                "TaskEntry",
-                "LogLevel",
-                "LogEntry",
-                "LogConsole",
-                "NotificationLevel",
-                "NotificationItem",
-                "NotificationCenter"
-              ]
-            },
-            {
-              "id": "LogConsole",
-              "name": "LogConsole",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/widgets/eng-workspace/LogConsole.png",
-              "expectedImage": "assets/widgets/eng-workspace/LogConsole.png",
-              "previewFactory": "log_console",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/LogConsole.png",
-                  "alt": "LogConsole widget screenshot",
-                  "caption": "LogConsole"
-                }
-              ],
-              "summary": "The three workspace runtime-status components: background task progress with cancel/retry in `TaskCenter`, leveled searchable log console `LogConsole`, and deduplicating unread-count notification center `NotificationCenter`.",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
-                "methods": "`TaskCenter`: `startTask`, `updateTask`, `completeTask`, `failTask`, `cancelTask`, `retryTask`, `clearFinished`; `LogConsole`: `debug`/`info`/`warning`/`error`/`critical`, `setMinLevel`, `setSearchText`; `NotificationCenter`: `notify`, `markRead`, `markAllRead`, `dismiss`, `clear`",
-                "signals": "`TaskCenter`: `taskAdded`, `taskUpdated`, `taskCancelRequested`, `taskRetryRequested`, `taskCompleted`; `LogConsole`: `logAppended`, `logsTruncated`, `logsCleared`; `NotificationCenter`: `notificationAdded`, `notificationDeduplicated`, `unreadCountChanged`, `notificationRead`, `notificationsCleared`"
-              },
-              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"Workspace initialized\")",
-              "codeKind": "snippet",
-              "aliases": [
-                "TaskStatus",
-                "TaskCancelToken",
-                "TaskEntry",
-                "LogLevel",
-                "LogEntry",
-                "LogConsole",
-                "NotificationLevel",
-                "NotificationItem",
-                "NotificationCenter"
-              ]
-            },
-            {
-              "id": "NotificationCenter",
-              "name": "NotificationCenter",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-workspace",
-              "categoryTitle": "Workspace & Docking Shell",
-              "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 Tasks & Notifications",
-              "image": "assets/widgets/eng-workspace/NotificationCenter.png",
-              "expectedImage": "assets/widgets/eng-workspace/NotificationCenter.png",
-              "previewFactory": "notification_center",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-workspace/NotificationCenter.png",
-                  "alt": "NotificationCenter widget screenshot",
-                  "caption": "NotificationCenter"
-                }
-              ],
-              "summary": "The three workspace runtime-status components: background task progress with cancel/retry in `TaskCenter`, leveled searchable log console `LogConsole`, and deduplicating unread-count notification center `NotificationCenter`.",
-              "api": {
-                "importPath": "from fluentkit.components.workspace import TaskCenter, TaskStatus, TaskCancelToken, TaskEntry, LogConsole, LogLevel, LogEntry, NotificationCenter, NotificationLevel, NotificationItem",
-                "methods": "`TaskCenter`: `startTask`, `updateTask`, `completeTask`, `failTask`, `cancelTask`, `retryTask`, `clearFinished`; `LogConsole`: `debug`/`info`/`warning`/`error`/`critical`, `setMinLevel`, `setSearchText`; `NotificationCenter`: `notify`, `markRead`, `markAllRead`, `dismiss`, `clear`",
-                "signals": "`TaskCenter`: `taskAdded`, `taskUpdated`, `taskCancelRequested`, `taskRetryRequested`, `taskCompleted`; `LogConsole`: `logAppended`, `logsTruncated`, `logsCleared`; `NotificationCenter`: `notificationAdded`, `notificationDeduplicated`, `unreadCountChanged`, `notificationRead`, `notificationsCleared`"
-              },
-              "code": "from fluentkit.components.workspace import TaskCenter, LogConsole, NotificationCenter tasks = TaskCenter\nlogs = LogConsole(maxEntries=500)\nnotifs = NotificationCenter\nlogs.info(\"Workspace initialized\")",
-              "codeKind": "snippet",
-              "aliases": [
-                "TaskStatus",
-                "TaskCancelToken",
-                "TaskEntry",
-                "LogLevel",
-                "LogEntry",
-                "LogConsole",
-                "NotificationLevel",
-                "NotificationItem",
-                "NotificationCenter"
-              ]
-            },
             {
               "id": "WorkspaceUtils",
               "name": "Atomic File Writing and Multi-Screen Geometry Helpers",
@@ -15025,7 +16982,7 @@ window.DOCS_IA_EN = {
               "category": "eng-workspace",
               "categoryTitle": "Workspace & Docking Shell",
               "subcategory": "eng-workspace-b5-task",
-              "subcategoryTitle": "B5 Tasks & Notifications",
+              "subcategoryTitle": "Workspace Helpers",
               "image": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "expectedImage": "assets/widgets/eng-workspace/WorkspaceUtils.png",
               "previewFactory": "atomic_file_writing_and_multi_screen_geometry_helpers",
@@ -15068,148 +17025,11 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Canvas, workbench, 3D scenes, scene panels and helpers, and data models and extension protocols.",
+      "lead": "DrawingView workbench, 3D file viewer, streaming scene view, and data models and extension protocols.",
       "widgetGroups": [
         {
-          "id": "eng-drawing-c1-canvas",
-          "title": "C1 Canvas",
-          "subcategory": "eng-drawing-c1-canvas",
-          "widgets": [
-            {
-              "id": "VispyWidget2D",
-              "name": "VispyWidget2D",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 Canvas",
-              "image": "assets/widgets/eng-drawing/VispyWidget2D.png",
-              "expectedImage": "assets/widgets/eng-drawing/VispyWidget2D.png",
-              "previewFactory": "vispy_widget2_d",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/VispyWidget2D.png",
-                  "alt": "VispyWidget2D widget screenshot",
-                  "caption": "VispyWidget2D"
-                }
-              ],
-              "summary": "Wraps a 2D grid, zoom/pan camera, and common primitive management interfaces.",
-              "api": {
-                "importPath": "from fluentkit import VispyWidget2D, VISPY_AVAILABLE",
-                "signature": "VispyWidget2D(parent=None)",
-                "methods": "`set_theme(is_dark: bool)`, `add_line(pos, color=\"white\", width=1.0) -> str`, `add_markers(pos, colors=\"white\", sizes=5.0, symbol=\"o\") -> str`, `add_rectangle`, `add_ellipse`, `add_polygon`, `add_image`, `add_text`, `remove_visual(id)`, `update_visual(id, ...)`, `clear_all`, `auto_range`",
-                "signals": "`visualAdded(str)`, `visualRemoved(str)`"
-              },
-              "code": "import numpy as np\nfrom fluentkit import VispyWidget2D, VISPY_AVAILABLE if VISPY_AVAILABLE: w2d = VispyWidget2D x = np.linspace(0, 10, 200) line_id = w2d.add_line(np.column_stack([x, np.sin(x)]), color=(0.0, 0.62, 0.67, 1.0)) w2d.auto_range",
-              "codeKind": "snippet",
-              "extraDep": "Requires [full]"
-            },
-            {
-              "id": "VispyWidget3D",
-              "name": "VispyWidget3D",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 Canvas",
-              "image": "assets/widgets/eng-drawing/VispyWidget3D.png",
-              "expectedImage": "assets/widgets/eng-drawing/VispyWidget3D.png",
-              "previewFactory": "vispy_widget3_d",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/VispyWidget3D.png",
-                  "alt": "VispyWidget3D widget screenshot",
-                  "caption": "VispyWidget3D"
-                }
-              ],
-              "summary": "Wraps a 3D camera (default `turntable`) with point cloud, mesh, surface, and volume rendering capabilities. Note the parameter name is `sizes` (plural).",
-              "api": {
-                "importPath": "from fluentkit import VispyWidget3D",
-                "signature": "VispyWidget3D(parent=None, camera_mode: str=\"turntable\")",
-                "methods": "`add_points(xyz, colors=\"white\", sizes=5.0, symbol=\"disc\") -> str`, `add_line3d`, `add_mesh`, `add_surface`, `add_volume`, `add_axes`, `add_gridlines`, `add_text3d`, `set_view`, `auto_range`",
-                "signals": "`visualAdded(str)`, `visualRemoved(str)`"
-              },
-              "code": "import numpy as np\nfrom fluentkit import VispyWidget3D, VISPY_AVAILABLE if VISPY_AVAILABLE: w3d = VispyWidget3D(camera_mode=\"turntable\") pts = np.random.normal(size=(800, 3)) pts_id = w3d.add_points(pts, sizes=4) w3d.add_axes w3d.auto_range",
-              "codeKind": "snippet",
-              "extraDep": "Requires [full]"
-            },
-            {
-              "id": "DrawingView",
-              "name": "DrawingView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 Canvas",
-              "image": "assets/widgets/eng-drawing/DrawingView.png",
-              "expectedImage": "assets/widgets/eng-drawing/DrawingView.png",
-              "previewFactory": "drawing_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/DrawingView.png",
-                  "alt": "DrawingView widget screenshot",
-                  "caption": "DrawingView"
-                }
-              ],
-              "summary": "`InteractiveDrawingWidget` is the full interactive canvas (layers, selection, coordinate conversion, geometric primitive editing, station/path and direction management, snapshot save/load, and a floating coordinate label toggle); `DrawingView` wraps it with a tool panel and property panel (selection mode is active by default; pass `legacy_defaults=True` to restore the legacy default pan mode). The underlying `canvas` listens to `camera.transform.changed` and emits `cameraChanged` to drive immediate overlay synchronization.",
-              "api": {
-                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
-                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
-                "methods": "`addLine(points, style=None)`, `addBezierCurve(control_points, degree=2, style=None)`, `addArc(center, radius, start_angle, end_angle, style=None)`, `addCircle(center, radius, style=None)`, `addRectangle(pos, size, style=None)`, `addPolygon(vertices, style=None)`, `addMarkers(positions, sizes=None, symbol=\"o\", style=None)`, `addImage(data, ...)`, `addStation(x, y, name=\"\", ...)`, `addPath(start_station_id, end_station_id, direction=\"forward\", ...)`, `setPathDirection(path_id, direction)`, `getPathDirection(path_id)`, `setCoordLabelVisible(visible)`, `isCoordLabelVisible`, `createRectangleWithSize(pos, width_text, height_text, ...)`, `saveDocumentSnapshot`, `loadDocumentSnapshot(snapshot)`, `setBasemapCalibration(calibration)`, `setSnapEnabled(enabled)`, `setOrthoEnabled(enabled)`, `removePrimitive(primitive_id)`, `updatePrimitive(primitive_id, **kwargs)`, `clearAll`, `shutdown`",
-                "signals": "`primitiveAdded(str)`, `primitiveRemoved(str)`, `selectionChanged(list)`, `interactionModeChanged(InteractionMode)`, `primitiveMoved(list, float, float)`, `changeSetCommitted(object)`, `constraintConflict(object)`, `deleteBlocked(object)` (the underlying `canvas` also emits `mouseMoved` and `cameraChanged`)"
-              },
-              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
-              "codeKind": "snippet",
-              "extraDep": "Requires [full]",
-              "aliases": [
-                "DrawingView"
-              ]
-            },
-            {
-              "id": "InteractiveDrawingWidget",
-              "name": "InteractiveDrawingWidget",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c1-canvas",
-              "subcategoryTitle": "C1 Canvas",
-              "image": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
-              "expectedImage": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
-              "previewFactory": "interactive_drawing_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/InteractiveDrawingWidget.png",
-                  "alt": "InteractiveDrawingWidget widget screenshot",
-                  "caption": "InteractiveDrawingWidget"
-                }
-              ],
-              "summary": "`InteractiveDrawingWidget` is the full interactive canvas (layers, selection, coordinate conversion, geometric primitive editing, station/path and direction management, snapshot save/load, and a floating coordinate label toggle); `DrawingView` wraps it with a tool panel and property panel (selection mode is active by default; pass `legacy_defaults=True` to restore the legacy default pan mode). The underlying `canvas` listens to `camera.transform.changed` and emits `cameraChanged` to drive immediate overlay synchronization.",
-              "api": {
-                "importPath": "from fluentkit import DrawingView, InteractiveDrawingWidget, InteractionMode, LayerManager\nfrom fluentkit.components.vispy.drawing import PATH_DIRECTIONS, PATH_DIRECTION_LABELS, add_path_with_auto_stations, get_path_direction, set_path_direction",
-                "signature": "DrawingView(parent=None, scale_factor=0.05, grid_size=5000.0, grid_spacing=1.0, legacy_defaults=False) / InteractiveDrawingWidget(parent=None, scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=True)",
-                "methods": "`addLine(points, style=None)`, `addBezierCurve(control_points, degree=2, style=None)`, `addArc(center, radius, start_angle, end_angle, style=None)`, `addCircle(center, radius, style=None)`, `addRectangle(pos, size, style=None)`, `addPolygon(vertices, style=None)`, `addMarkers(positions, sizes=None, symbol=\"o\", style=None)`, `addImage(data, ...)`, `addStation(x, y, name=\"\", ...)`, `addPath(start_station_id, end_station_id, direction=\"forward\", ...)`, `setPathDirection(path_id, direction)`, `getPathDirection(path_id)`, `setCoordLabelVisible(visible)`, `isCoordLabelVisible`, `createRectangleWithSize(pos, width_text, height_text, ...)`, `saveDocumentSnapshot`, `loadDocumentSnapshot(snapshot)`, `setBasemapCalibration(calibration)`, `setSnapEnabled(enabled)`, `setOrthoEnabled(enabled)`, `removePrimitive(primitive_id)`, `updatePrimitive(primitive_id, **kwargs)`, `clearAll`, `shutdown`",
-                "signals": "`primitiveAdded(str)`, `primitiveRemoved(str)`, `selectionChanged(list)`, `interactionModeChanged(InteractionMode)`, `primitiveMoved(list, float, float)`, `changeSetCommitted(object)`, `constraintConflict(object)`, `deleteBlocked(object)` (the underlying `canvas` also emits `mouseMoved` and `cameraChanged`)"
-              },
-              "code": "from fluentkit import InteractiveDrawingWidget, VISPY_AVAILABLE\nfrom fluentkit.components.vispy.drawing import ( PATH_DIRECTION_BIDIRECTIONAL, PATH_DIRECTION_LABELS,\n) if VISPY_AVAILABLE: canvas = InteractiveDrawingWidget( scale_factor=1.0, origin_offset=(0.0, 0.0), grid_size=100.0, grid_spacing=10.0, show_coord_label=False, ) canvas.addRectangle((0.0, 0.0), (12.0, 8.0)) s1 = canvas.addStation(2.0, 4.0, name=\"S1\") s2 = canvas.addStation(8.0, 4.0, name=\"S2\") p1 = canvas.addPath(s1, s2, direction=PATH_DIRECTION_BIDIRECTIONAL) direction = canvas.getPathDirection(p1) print(\"path direction:\", PATH_DIRECTION_LABELS[direction]) canvas.constraintConflict.connect(lambda info: print(\"conflict:\", info))",
-              "codeKind": "snippet",
-              "extraDep": "Requires [full]",
-              "aliases": [
-                "DrawingView"
-              ]
-            }
-          ]
-        },
-        {
           "id": "eng-drawing-c2-workbench",
-          "title": "C2 Workbench",
+          "title": "Workbench",
           "subcategory": "eng-drawing-c2-workbench",
           "widgets": [
             {
@@ -15221,7 +17041,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c2-workbench",
-              "subcategoryTitle": "C2 Workbench",
+              "subcategoryTitle": "Workbench",
               "image": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbench.png",
               "previewFactory": "drawing_view_workbench",
@@ -15262,7 +17082,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c2-workbench",
-              "subcategoryTitle": "C2 Workbench",
+              "subcategoryTitle": "Workbench",
               "image": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingViewWorkbenchBlank.png",
               "previewFactory": "drawing_view_workbench_blank_canvas",
@@ -15297,7 +17117,7 @@ window.DOCS_IA_EN = {
         },
         {
           "id": "eng-drawing-c3-scene",
-          "title": "C3 3D Scenes",
+          "title": "3D Scenes",
           "subcategory": "eng-drawing-c3-scene",
           "widgets": [
             {
@@ -15309,7 +17129,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c3-scene",
-              "subcategoryTitle": "C3 3D Scenes",
+              "subcategoryTitle": "3D Scenes",
               "image": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "expectedImage": "assets/widgets/eng-drawing/scene-viewer-page.png",
               "previewFactory": "3_d_file_viewer_composite_page",
@@ -15336,246 +17156,8 @@ window.DOCS_IA_EN = {
           ]
         },
         {
-          "id": "eng-drawing-c4-scene-panel",
-          "title": "C4 Scene Panels & Helpers",
-          "subcategory": "eng-drawing-c4-scene-panel",
-          "widgets": [
-            {
-              "id": "ScenePropertyPanel",
-              "name": "ScenePropertyPanel",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
-              "expectedImage": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
-              "previewFactory": "scene_property_panel",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ScenePropertyPanel.png",
-                  "alt": "ScenePropertyPanel widget screenshot",
-                  "caption": "ScenePropertyPanel"
-                }
-              ],
-              "summary": "3D layer property inspector based on PropertyGrid: displays source, format, axis transform, status warnings, world bounding box, and dimensions as read-only; editable visibility, coloring mode, solid color, point size, and position/rotation/scale write back immediately and update the bounding box.",
-              "api": {
-                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
-                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
-                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
-                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
-              },
-              "keywords": "drawing vispy property inspector transform bounds property panel linkage transform bounding box",
-              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
-              "codeKind": "snippet",
-              "codeTitle": "ScenePropertyPanel example",
-              "extraDep": "Optional numpy / vispy"
-            },
-            {
-              "id": "ScenePropertyBinder",
-              "name": "ScenePropertyBinder",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
-              "expectedImage": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
-              "previewFactory": "scene_property_binder",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ScenePropertyBinder.png",
-                  "alt": "ScenePropertyBinder widget screenshot",
-                  "caption": "ScenePropertyBinder"
-                }
-              ],
-              "summary": "3D layer property inspector based on PropertyGrid: displays source, format, axis transform, status warnings, world bounding box, and dimensions as read-only; editable visibility, coloring mode, solid color, point size, and position/rotation/scale write back immediately and update the bounding box.",
-              "api": {
-                "importPath": "from fluentkit import ScenePropertyPanel, ScenePropertyBinder",
-                "signature": "ScenePropertyPanel(scene=None, parent=None, *, showSearch=True)",
-                "methods": "bindScene(scene), unbind_scene, activeLayerId, refresh, resetTransform, resetMaterial, fitActiveLayer, shutdown",
-                "signals": "boundLayerChanged(str), propertyApplied(str, str, object)"
-              },
-              "keywords": "drawing vispy property inspector transform bounds property panel linkage transform bounding box",
-              "code": "from fluentkit import VispySceneView, ScenePropertyPanel scene = VispySceneView\npanel = ScenePropertyPanel(scene)\npanel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))",
-              "codeKind": "snippet",
-              "codeTitle": "ScenePropertyBinder example",
-              "extraDep": "Optional numpy / vispy"
-            },
-            {
-              "id": "LayerPanel",
-              "name": "LayerPanel",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/LayerPanel.png",
-              "expectedImage": "assets/widgets/eng-drawing/LayerPanel.png",
-              "previewFactory": "layer_panel",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/LayerPanel.png",
-                  "alt": "LayerPanel widget screenshot",
-                  "caption": "LayerPanel"
-                }
-              ],
-              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "LayerPanel example",
-              "extraDep": "Optional numpy / vispy"
-            },
-            {
-              "id": "AxisIndicator",
-              "name": "AxisIndicator",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/AxisIndicator.png",
-              "expectedImage": "assets/widgets/eng-drawing/AxisIndicator.png",
-              "previewFactory": "axis_indicator",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/AxisIndicator.png",
-                  "alt": "AxisIndicator widget screenshot",
-                  "caption": "AxisIndicator"
-                }
-              ],
-              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "AxisIndicator example",
-              "extraDep": "Optional numpy / vispy"
-            },
-            {
-              "id": "ViewCube",
-              "name": "ViewCube",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/ViewCube.png",
-              "expectedImage": "assets/widgets/eng-drawing/ViewCube.png",
-              "previewFactory": "view_cube",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ViewCube.png",
-                  "alt": "ViewCube widget screenshot",
-                  "caption": "ViewCube"
-                }
-              ],
-              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "ViewCube example",
-              "extraDep": "Optional numpy / vispy"
-            },
-            {
-              "id": "ScaleBar",
-              "name": "ScaleBar",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/ScaleBar.png",
-              "expectedImage": "assets/widgets/eng-drawing/ScaleBar.png",
-              "previewFactory": "scale_bar",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/ScaleBar.png",
-                  "alt": "ScaleBar widget screenshot",
-                  "caption": "ScaleBar"
-                }
-              ],
-              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "ScaleBar example",
-              "extraDep": "Optional numpy / vispy"
-            },
-            {
-              "id": "MeasureTool",
-              "name": "MeasureTool",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-drawing",
-              "categoryTitle": "Drawing & 3D Workbench",
-              "subcategory": "eng-drawing-c4-scene-panel",
-              "subcategoryTitle": "C4 Scene Panels & Helpers",
-              "image": "assets/widgets/eng-drawing/MeasureTool.png",
-              "expectedImage": "assets/widgets/eng-drawing/MeasureTool.png",
-              "previewFactory": "measure_tool",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-drawing/MeasureTool.png",
-                  "alt": "MeasureTool widget screenshot",
-                  "caption": "MeasureTool"
-                }
-              ],
-              "summary": "Layer list bidirectionally synced with VispySceneView, axis indicator AxisIndicator, view cube ViewCube, scale bar ScaleBar, and measure tool MeasureTool.",
-              "api": {
-                "importPath": "from fluentkit import LayerPanel, AxisIndicator, ViewCube, ScaleBar, MeasureTool",
-                "signature": "LayerPanel(scene, parent=None) / AxisIndicator(scene) / ViewCube(scene) / ScaleBar(scene, unit='m') / MeasureTool(scene, unit='m')",
-                "methods": "measureTool.add_point((x, y, z)), measureTool.clear, layerPanel.unbind_scene",
-                "signals": "measureTool.measurementChanged(dict)"
-              },
-              "keywords": "drawing vispy layer axis viewcube scalebar measure layer view scale bar measure distance",
-              "code": "from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool scene = VispySceneView\naxis = AxisIndicator(scene)\ncube = ViewCube(scene)\nscale = ScaleBar(scene, unit=\"m\")\nmeasure = MeasureTool(scene, unit=\"m\")\nmeasure.add_point((0, 0, 0))\nmeasure.add_point((3, 4, 0))",
-              "codeKind": "snippet",
-              "codeTitle": "MeasureTool example",
-              "extraDep": "Optional numpy / vispy"
-            }
-          ]
-        },
-        {
           "id": "eng-drawing-c5-model-protocol",
-          "title": "C5 Data Models & Extension Protocols",
+          "title": "Data Models & Extension Protocols",
           "subcategory": "eng-drawing-c5-model-protocol",
           "widgets": [
             {
@@ -15587,7 +17169,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 Data Models & Extension Protocols",
+              "subcategoryTitle": "Data Models & Extension Protocols",
               "image": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "expectedImage": "assets/widgets/eng-drawing/VispyCoreModels.png",
               "previewFactory": "vispy_canvas_layer_data_models_and_scene_metadata",
@@ -15641,7 +17223,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 Data Models & Extension Protocols",
+              "subcategoryTitle": "Data Models & Extension Protocols",
               "image": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "expectedImage": "assets/widgets/eng-drawing/DrawingWorkbenchAPI.png",
               "previewFactory": "drawing_view_data_models_color_popover_and_extension_protocols",
@@ -15744,7 +17326,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 Data Models & Extension Protocols",
+              "subcategoryTitle": "Data Models & Extension Protocols",
               "image": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "expectedImage": "assets/widgets/eng-drawing/StreamingSceneView.png",
               "previewFactory": "streaming_scene_view",
@@ -15804,7 +17386,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 Data Models & Extension Protocols",
+              "subcategoryTitle": "Data Models & Extension Protocols",
               "image": "assets/widgets/eng-drawing/SurfacePicker.png",
               "expectedImage": "assets/widgets/eng-drawing/SurfacePicker.png",
               "previewFactory": "surface_picker",
@@ -15864,7 +17446,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 Data Models & Extension Protocols",
+              "subcategoryTitle": "Data Models & Extension Protocols",
               "image": "assets/widgets/eng-drawing/SceneProject.png",
               "expectedImage": "assets/widgets/eng-drawing/SceneProject.png",
               "previewFactory": "scene_project",
@@ -15924,7 +17506,7 @@ window.DOCS_IA_EN = {
               "category": "eng-drawing",
               "categoryTitle": "Drawing & 3D Workbench",
               "subcategory": "eng-drawing-c5-model-protocol",
-              "subcategoryTitle": "C5 Data Models & Extension Protocols",
+              "subcategoryTitle": "Data Models & Extension Protocols",
               "image": "assets/widgets/eng-drawing/io_ext.png",
               "expectedImage": "assets/widgets/eng-drawing/io_ext.png",
               "previewFactory": "io_ext",
@@ -15993,611 +17575,11 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.",
+      "lead": "Multi-session workspace and host adapters.",
       "widgetGroups": [
         {
-          "id": "eng-ai-d1-assistant",
-          "title": "D1 Assistants & Streaming Chat",
-          "subcategory": "eng-ai-d1-assistant",
-          "widgets": [
-            {
-              "id": "StreamingChatView",
-              "name": "StreamingChatView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d1-assistant",
-              "subcategoryTitle": "D1 Assistants & Streaming Chat",
-              "image": "assets/widgets/eng-ai/StreamingChatView.png",
-              "expectedImage": "assets/widgets/eng-ai/StreamingChatView.png",
-              "previewFactory": "streaming_chat_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/StreamingChatView.png",
-                  "alt": "StreamingChatView widget screenshot",
-                  "caption": "StreamingChatView"
-                }
-              ],
-              "summary": "A high-quality chat view for streaming LLM responses that exports the `WEBENGINE_AVAILABLE` boolean flag so environments without WebEngine can gracefully fall back to `ChatConversationView`.",
-              "difference": "Natively supports full Markdown, tables, LaTeX/KaTeX formulas, and multi-language syntax highlighting at the cost of a `QtWebEngine` dependency and higher memory usage.",
-              "api": {
-                "importPath": "from fluentkit.components.chat_web import StreamingChatView, ChatBridge, WEBENGINE_AVAILABLE",
-                "signature": "StreamingChatView(parent=None)",
-                "methods": "`setTheme(dark: bool, accent: str=None)`, `appendMessage(role, content_md, msg_id=None, show_actions=False) -> str`, `beginStream(role=\"assistant\", msg_id=None, show_actions=False) -> str`, `appendStream(msg_id, chunk)`, `endStream(msg_id)`, `removeMessage(msg_id)`, `clear`, `scrollToBottom`",
-                "signals": "`copyRequested(str, str)`, `actionRequested(str, str)`, `pageReady`, `scrollStateChanged(bool)`"
-              },
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication\nfrom fluentkit import ChatConversationView, ChatRole\nfrom fluentkit.components.chat_web import StreamingChatView, WEBENGINE_AVAILABLE app = QApplication(sys.argv) if WEBENGINE_AVAILABLE: chat = StreamingChatView chat.resize(760, 420) def start_demo: chat.setTheme(True, \"#1bc7d4\") # dark: bool; never pass the string \"light\" chat.appendMessage(\"user\", \"Explain PySide6 signals and slots\") msg_id = chat.beginStream(\"assistant\") chat.appendStream(msg_id, \"**Signals and slots** provide decoupled communication between objects:\\n\\n\") chat.appendStream(msg_id, \"```python\\nbtn.clicked.connect(handler)\\n```\") chat.endStream(msg_id) chat.pageReady.connect(start_demo) chat.copyRequested.connect(lambda mid, text: print(\"copied:\", len(text))) chat.show\nelse: fallback = ChatConversationView fallback.addMessage(ChatRole.USER, \"Automatically fell back to the native Qt conversation view\") fallback.show sys.exit(app.exec)",
-              "codeKind": "standalone",
-              "extraDep": "Requires QtWebEngine"
-            },
-            {
-              "id": "assistant-panel",
-              "name": "AssistantPanel (Simulated Streaming)",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d1-assistant",
-              "subcategoryTitle": "D1 Assistants & Streaming Chat",
-              "image": "assets/widgets/eng-ai/assistant-panel.png",
-              "expectedImage": "assets/widgets/eng-ai/assistant-panel.png",
-              "previewFactory": "assistant_panel_simulated_streaming",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/assistant-panel.png",
-                  "alt": "AssistantPanel (Simulated Streaming) widget screenshot",
-                  "caption": "AssistantPanel (Simulated Streaming)"
-                }
-              ],
-              "summary": "Native desktop AI assistant panel with no WebEngine dependency: built-in suggestion cards, message stream, streaming output/stop/failure retry, code block copy, and citation clicks.",
-              "api": {
-                "importPath": "from fluentkit import AssistantPanel, SuggestionItem, CitationItem",
-                "signature": "AssistantPanel(parent=None, *, title='AI Assistant', suggestions=, shortcutMode=SendShortcutMode.ENTER)",
-                "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
-                "signals": "sendRequested(str), stopRequested, retryRequested(str), citationClicked(object)"
-              },
-              "keywords": "ai assistant streaming chat assistant streaming chat",
-              "code": "from fluentkit import AssistantPanel, SuggestionItem panel = AssistantPanel( title=\"AI Assistant (Simulated)\", suggestions=[SuggestionItem(\"Explain Code\", \"Analyze the currently selected module\", \"Please explain ScenePropertyPanel\")],\n)\nmsg_id = panel.beginStream(prompt=\"Please explain ScenePropertyPanel\")\npanel.appendStream(\"It links PropertyGrid and VispySceneView bidirectionally.\", msg_id=msg_id)\npanel.endStream(msg_id=msg_id)",
-              "codeKind": "snippet",
-              "codeTitle": "AssistantPanel (Simulated Streaming) example"
-            }
-          ]
-        },
-        {
-          "id": "eng-ai-d2-conversation",
-          "title": "D2 Conversation Views",
-          "subcategory": "eng-ai-d2-conversation",
-          "widgets": [
-            {
-              "id": "ChatConversationView",
-              "name": "ChatConversationView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/widgets/eng-ai/ChatConversationView.png",
-              "expectedImage": "assets/widgets/eng-ai/ChatConversationView.png",
-              "previewFactory": "chat_conversation_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ChatConversationView.png",
-                  "alt": "ChatConversationView widget screenshot",
-                  "caption": "ChatConversationView"
-                }
-              ],
-              "summary": "A conversation container derived from `SmoothScrollArea` with built-in timestamp labels, auto-scroll to bottom, and message list management.",
-              "difference": "Starts instantly with no `QtWebEngine`; suitable for log chats, ticket replies, or lightweight desktop clients.",
-              "api": {
-                "importPath": "from fluentkit import ChatConversationView, ChatRole",
-                "signature": "ChatConversationView(parent=None)",
-                "methods": "`addTimestamp(text)`, `addMessage(role, text_or_segments=\"\", avatar=None, show_actions=False)`, `messages`, `clear`",
-                "signals": "`messageAdded(ChatMessageWidget)`"
-              },
-              "code": "from fluentkit import ChatConversationView, ChatRole cv = ChatConversationView\ncv.addTimestamp(\"Today 14:30\")\ncv.addMessage(ChatRole.USER, \"How do I switch to the dark theme and set the accent color?\") # Note: code blocks in text_or_segments must be (language, code) tuples, not dicts\ncv.addMessage( ChatRole.ASSISTANT, [ \"Just call setTheme and setThemeColor:\", (\"python\", \"setTheme(Theme.DARK)\\nsetThemeColor('#009faa')\"), ], show_actions=True\n)",
-              "codeKind": "snippet"
-            },
-            {
-              "id": "ChatMessageWidget",
-              "name": "ChatMessageWidget",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/widgets/eng-ai/ChatMessageWidget.png",
-              "expectedImage": "assets/widgets/eng-ai/ChatMessageWidget.png",
-              "previewFactory": "chat_message_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ChatMessageWidget.png",
-                  "alt": "ChatMessageWidget widget screenshot",
-                  "caption": "ChatMessageWidget"
-                }
-              ],
-              "summary": "Single-message widget and built-in lightweight Python highlighting code block, paired with `ChatMessageActionBar` for copy, edit, and delete signals.",
-              "api": {
-                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
-                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
-                "methods": "`role`, `segments`, `plainText`, `setSegments(list)`; `CodeBlockWidget.setCode(code)`, `copyCode`",
-                "signals": "`copyClicked`, `editClicked`, `deleteClicked`; `CodeBlockWidget.copied(str)`"
-              },
-              "notes": [
-                "`CodeBlock` is a compatibility alias for `CodeBlockWidget` (the same class object)."
-              ],
-              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
-              "codeKind": "snippet",
-              "aliases": [
-                "CodeBlockWidget",
-                "ChatBubble",
-                "ChatMessageActionBar",
-                "ChatTimestampLabel",
-                "CodeBlock"
-              ]
-            },
-            {
-              "id": "CodeBlockWidget",
-              "name": "CodeBlockWidget",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/widgets/eng-ai/CodeBlockWidget.png",
-              "expectedImage": "assets/widgets/eng-ai/CodeBlockWidget.png",
-              "previewFactory": "code_block_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/CodeBlockWidget.png",
-                  "alt": "CodeBlockWidget widget screenshot",
-                  "caption": "CodeBlockWidget"
-                }
-              ],
-              "summary": "Single-message widget and built-in lightweight Python highlighting code block, paired with `ChatMessageActionBar` for copy, edit, and delete signals.",
-              "api": {
-                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
-                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
-                "methods": "`role`, `segments`, `plainText`, `setSegments(list)`; `CodeBlockWidget.setCode(code)`, `copyCode`",
-                "signals": "`copyClicked`, `editClicked`, `deleteClicked`; `CodeBlockWidget.copied(str)`"
-              },
-              "notes": [
-                "`CodeBlock` is a compatibility alias for `CodeBlockWidget` (the same class object)."
-              ],
-              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
-              "codeKind": "snippet",
-              "aliases": [
-                "CodeBlockWidget",
-                "ChatBubble",
-                "ChatMessageActionBar",
-                "ChatTimestampLabel",
-                "CodeBlock"
-              ]
-            },
-            {
-              "id": "ChatBubble",
-              "name": "ChatBubble",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/widgets/eng-ai/ChatBubble.png",
-              "expectedImage": "assets/widgets/eng-ai/ChatBubble.png",
-              "previewFactory": "chat_bubble",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ChatBubble.png",
-                  "alt": "ChatBubble widget screenshot",
-                  "caption": "ChatBubble"
-                }
-              ],
-              "summary": "Single-message widget and built-in lightweight Python highlighting code block, paired with `ChatMessageActionBar` for copy, edit, and delete signals.",
-              "api": {
-                "importPath": "from fluentkit import ChatMessageWidget, CodeBlockWidget, ChatBubble, ChatMessageActionBar, ChatTimestampLabel",
-                "signature": "ChatMessageWidget(role=ChatRole.USER, text_or_segments=\"\", avatar=None, show_actions=False, parent=None)",
-                "methods": "`role`, `segments`, `plainText`, `setSegments(list)`; `CodeBlockWidget.setCode(code)`, `copyCode`",
-                "signals": "`copyClicked`, `editClicked`, `deleteClicked`; `CodeBlockWidget.copied(str)`"
-              },
-              "notes": [
-                "`CodeBlock` is a compatibility alias for `CodeBlockWidget` (the same class object)."
-              ],
-              "code": "from fluentkit import CodeBlockWidget block = CodeBlockWidget(language=\"python\", code=\"print('hello fluent')\")\nblock.copied.connect(lambda code: print(\"copied chars:\", len(code)))",
-              "codeKind": "snippet",
-              "aliases": [
-                "CodeBlockWidget",
-                "ChatBubble",
-                "ChatMessageActionBar",
-                "ChatTimestampLabel",
-                "CodeBlock"
-              ]
-            },
-            {
-              "id": "StreamingMarkdownParser",
-              "name": "StreamingMarkdownParser",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d2-conversation",
-              "subcategoryTitle": "D2 Conversation Views",
-              "image": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
-              "expectedImage": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
-              "previewFactory": "streaming_markdown_parser",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/StreamingMarkdownParser.png",
-                  "alt": "StreamingMarkdownParser widget screenshot",
-                  "caption": "StreamingMarkdownParser"
-                }
-              ],
-              "summary": "Lightweight block-based Markdown parser for streaming output increments, plus code highlighting and inline HTML rendering utilities.",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import StreamingMarkdownParser, MarkdownBlock, MarkdownBlockKind, highlightCodeToHtml, renderInlineMarkdown",
-                "signature": "StreamingMarkdownParser(*, maxCacheEntries=512)",
-                "methods": "`parse(text, *, citationIndices=, accentColor=\"#0067c0\", dark=False, highlightCode=False)`, `finalize(...)`, `renderHtml(...)`, `rawText`, `clearCache`, `cacheStats`"
-              },
-              "code": "from fluentkit.components.conversations import StreamingMarkdownParser parser = StreamingMarkdownParser\nblocks = parser.parse(\"Hello **Fluent**\\n\\n```python\\nprint(1)\\n```\", highlightCode=True)\nhtml = parser.renderHtml(\"Hello **Fluent**\", final=True)\nprint(\"blocks:\", len(blocks), \"html len:\", len(html))",
-              "codeKind": "snippet",
-              "aliases": [
-                "MarkdownBlock",
-                "MarkdownBlockKind",
-                "highlightCodeToHtml",
-                "renderInlineMarkdown"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-ai-d3-cards",
-          "title": "D3 AI Cards",
-          "subcategory": "eng-ai-d3-cards",
-          "widgets": [
-            {
-              "id": "ExtendedToolCallCard",
-              "name": "ExtendedToolCallCard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
-              "expectedImage": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
-              "previewFactory": "extended_tool_call_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ExtendedToolCallCard.png",
-                  "alt": "ExtendedToolCallCard widget screenshot",
-                  "caption": "ExtendedToolCallCard"
-                }
-              ],
-              "summary": "extended tool call card `ExtendedToolCallCard` (showing progress, arguments, results, duration, and errors) and editable diff approval card `EditableApprovalCard` (supporting draft revisions, decision reasons, and superseded marks).",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
-                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
-                "methods": "`ExtendedToolCallCard.record`, `updateRecord(rec)`; `EditableApprovalCard.draftDiff`, `setViewIndex(idx)`, `copyOriginal`, `markSuperseded(...)`, `submitDecision(...)`, `updateRecord(rec)`",
-                "signals": "`ExtendedToolCallCard`: `copied`; `EditableApprovalCard`: `decisionSubmitted`, `draftChanged`, `copied`"
-              },
-              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"Apply config patch\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
-              "codeKind": "snippet",
-              "aliases": [
-                "EditableApprovalCard",
-                "ToolCallRecord",
-                "ApprovalRecord",
-                "ApprovalDecisionRequest"
-              ]
-            },
-            {
-              "id": "EditableApprovalCard",
-              "name": "EditableApprovalCard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/EditableApprovalCard.png",
-              "expectedImage": "assets/widgets/eng-ai/EditableApprovalCard.png",
-              "previewFactory": "editable_approval_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/EditableApprovalCard.png",
-                  "alt": "EditableApprovalCard widget screenshot",
-                  "caption": "EditableApprovalCard"
-                }
-              ],
-              "summary": "extended tool call card `ExtendedToolCallCard` (showing progress, arguments, results, duration, and errors) and editable diff approval card `EditableApprovalCard` (supporting draft revisions, decision reasons, and superseded marks).",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord, ApprovalDecisionRequest",
-                "signature": "ExtendedToolCallCard(record, parent=None) / EditableApprovalCard(record, parent=None)",
-                "methods": "`ExtendedToolCallCard.record`, `updateRecord(rec)`; `EditableApprovalCard.draftDiff`, `setViewIndex(idx)`, `copyOriginal`, `markSuperseded(...)`, `submitDecision(...)`, `updateRecord(rec)`",
-                "signals": "`ExtendedToolCallCard`: `copied`; `EditableApprovalCard`: `decisionSubmitted`, `draftChanged`, `copied`"
-              },
-              "code": "from fluentkit.components.conversations import ( ExtendedToolCallCard, EditableApprovalCard, ToolCallRecord, ApprovalRecord\n) tool_rec = ToolCallRecord(callId=\"call-1\", toolName=\"read_file\", status=\"succeeded\", durationMs=24)\ntool_card = ExtendedToolCallCard(tool_rec) app_rec = ApprovalRecord( approvalId=\"apr-1\", title=\"Apply config patch\", diffText=\"--- a/app.cfg\\n+++ b/app.cfg\\n@@ -1 +1 @@\\n-debug=false\\n+debug=true\",\n)\napproval_card = EditableApprovalCard(app_rec)",
-              "codeKind": "snippet",
-              "aliases": [
-                "EditableApprovalCard",
-                "ToolCallRecord",
-                "ApprovalRecord",
-                "ApprovalDecisionRequest"
-              ]
-            },
-            {
-              "id": "SuggestionCardGroup",
-              "name": "SuggestionCardGroup",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/SuggestionCardGroup.png",
-              "expectedImage": "assets/widgets/eng-ai/SuggestionCardGroup.png",
-              "previewFactory": "suggestion_card_group",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SuggestionCardGroup.png",
-                  "alt": "SuggestionCardGroup widget screenshot",
-                  "caption": "SuggestionCardGroup"
-                }
-              ],
-              "summary": "top-level exported suggestion card group `SuggestionCardGroup`, clickable suggestion card `SuggestionCard`, plus assistant state and unified diff parsing models (`parseUnifiedDiff`). See [AI Assistant and Cards ](#/liber-ai).",
-              "api": {
-                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
-                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
-                "methods": "`SuggestionCardGroup.layoutMode`, `setLayoutMode(...)`, `columns`, `setColumns(n)`, `cards`, `setItems(items)`, `addSuggestion(item)`",
-                "signals": "`SuggestionCardGroup`: `suggestionSelected`; `SuggestionCard`: `clicked`, `promptSelected`"
-              },
-              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"Summarize\", \"Highlight key changes\", \"Summarize the changes in the current version\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
-              "codeKind": "snippet",
-              "aliases": [
-                "SuggestionCard",
-                "SuggestionLayout",
-                "ApprovalStatus",
-                "AssistantState",
-                "AssistantMessageRole",
-                "AssistantMessage",
-                "DiffLineType",
-                "DiffLine",
-                "DiffHunk",
-                "DiffFile",
-                "parseUnifiedDiff"
-              ]
-            },
-            {
-              "id": "SuggestionCard",
-              "name": "SuggestionCard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/SuggestionCard.png",
-              "expectedImage": "assets/widgets/eng-ai/SuggestionCard.png",
-              "previewFactory": "suggestion_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SuggestionCard.png",
-                  "alt": "SuggestionCard widget screenshot",
-                  "caption": "SuggestionCard"
-                }
-              ],
-              "summary": "top-level exported suggestion card group `SuggestionCardGroup`, clickable suggestion card `SuggestionCard`, plus assistant state and unified diff parsing models (`parseUnifiedDiff`). See [AI Assistant and Cards ](#/liber-ai).",
-              "api": {
-                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
-                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
-                "methods": "`SuggestionCardGroup.layoutMode`, `setLayoutMode(...)`, `columns`, `setColumns(n)`, `cards`, `setItems(items)`, `addSuggestion(item)`",
-                "signals": "`SuggestionCardGroup`: `suggestionSelected`; `SuggestionCard`: `clicked`, `promptSelected`"
-              },
-              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"Summarize\", \"Highlight key changes\", \"Summarize the changes in the current version\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
-              "codeKind": "snippet",
-              "aliases": [
-                "SuggestionCard",
-                "SuggestionLayout",
-                "ApprovalStatus",
-                "AssistantState",
-                "AssistantMessageRole",
-                "AssistantMessage",
-                "DiffLineType",
-                "DiffLine",
-                "DiffHunk",
-                "DiffFile",
-                "parseUnifiedDiff"
-              ]
-            },
-            {
-              "id": "diff-parsing-models",
-              "name": "Diff Parsing Models",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/diff-parsing-models.png",
-              "expectedImage": "assets/widgets/eng-ai/diff-parsing-models.png",
-              "previewFactory": "diff_parsing_models",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/diff-parsing-models.png",
-                  "alt": "Diff Parsing Models widget screenshot",
-                  "caption": "Diff Parsing Models"
-                }
-              ],
-              "summary": "top-level exported suggestion card group `SuggestionCardGroup`, clickable suggestion card `SuggestionCard`, plus assistant state and unified diff parsing models (`parseUnifiedDiff`). See [AI Assistant and Cards ](#/liber-ai).",
-              "api": {
-                "importPath": "from fluentkit import SuggestionCardGroup, SuggestionCard, SuggestionItem, SuggestionLayout, ApprovalStatus, AssistantState, AssistantMessageRole, AssistantMessage, DiffLineType, DiffLine, DiffHunk, DiffFile, parseUnifiedDiff",
-                "signature": "SuggestionCardGroup(items=, parent=None, ...) / SuggestionCard(item_or_title, ...)",
-                "methods": "`SuggestionCardGroup.layoutMode`, `setLayoutMode(...)`, `columns`, `setColumns(n)`, `cards`, `setItems(items)`, `addSuggestion(item)`",
-                "signals": "`SuggestionCardGroup`: `suggestionSelected`; `SuggestionCard`: `clicked`, `promptSelected`"
-              },
-              "code": "from fluentkit import SuggestionCardGroup, SuggestionItem, parseUnifiedDiff group = SuggestionCardGroup([SuggestionItem(\"Summarize\", \"Highlight key changes\", \"Summarize the changes in the current version\")])\nfiles = parseUnifiedDiff(\"--- a/x.py\\n+++ b/x.py\\n@@ -1 +1 @@\\n-a = 1\\n+a = 2\")\nprint(\"parsed files:\", len(files))",
-              "codeKind": "snippet",
-              "aliases": [
-                "SuggestionCard",
-                "SuggestionLayout",
-                "ApprovalStatus",
-                "AssistantState",
-                "AssistantMessageRole",
-                "AssistantMessage",
-                "DiffLineType",
-                "DiffLine",
-                "DiffHunk",
-                "DiffFile",
-                "parseUnifiedDiff"
-              ]
-            },
-            {
-              "id": "ToolCallCard",
-              "name": "ToolCallCard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/ToolCallCard.png",
-              "expectedImage": "assets/widgets/eng-ai/ToolCallCard.png",
-              "previewFactory": "tool_call_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ToolCallCard.png",
-                  "alt": "ToolCallCard widget screenshot",
-                  "caption": "ToolCallCard"
-                }
-              ],
-              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "ToolCallCard example"
-            },
-            {
-              "id": "DiffView",
-              "name": "DiffView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/DiffView.png",
-              "expectedImage": "assets/widgets/eng-ai/DiffView.png",
-              "previewFactory": "diff_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/DiffView.png",
-                  "alt": "DiffView widget screenshot",
-                  "caption": "DiffView"
-                }
-              ],
-              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "DiffView example"
-            },
-            {
-              "id": "ApprovalCard",
-              "name": "ApprovalCard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/ApprovalCard.png",
-              "expectedImage": "assets/widgets/eng-ai/ApprovalCard.png",
-              "previewFactory": "approval_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/ApprovalCard.png",
-                  "alt": "ApprovalCard widget screenshot",
-                  "caption": "ApprovalCard"
-                }
-              ],
-              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "ApprovalCard example"
-            },
-            {
-              "id": "CitationView",
-              "name": "CitationView",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d3-cards",
-              "subcategoryTitle": "D3 AI Cards",
-              "image": "assets/widgets/eng-ai/CitationView.png",
-              "expectedImage": "assets/widgets/eng-ai/CitationView.png",
-              "previewFactory": "citation_view",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/CitationView.png",
-                  "alt": "CitationView widget screenshot",
-                  "caption": "CitationView"
-                }
-              ],
-              "summary": "Complete AI collaboration card family: tool call status card, unified/side-by-side code diff view, human approval card, and citation source list.",
-              "api": {
-                "importPath": "from fluentkit import ToolCallCard, DiffView, ApprovalCard, CitationView, CitationItem",
-                "signature": "ToolCallCard(toolName, status=...) / DiffView(diff_text='', mode=DiffViewMode.UNIFIED) / ApprovalCard(title, description='') / CitationView(citations=)",
-                "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve, approvalCard.reject",
-                "signals": "approvalCard.decided(object, str), approvalCard.approved, approvalCard.rejected, citationView.citationActivated(int)"
-              },
-              "keywords": "ai toolcall diff approval citation tool call diff approval citation",
-              "code": "from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem tool = ToolCallCard(\"read_asset\", status=ToolCallStatus.SUCCEEDED, durationMs=18)\ndiff_text = ( \"--- a/config.py\\n\" \"+++ b/config.py\\n\" \"@@ -1,2 +1,2 @@\\n\" \"-old_value = 1\\n\" \"+new_value = 2\\n\"\n)\ndiff = DiffView(diff_text, mode=DiffViewMode.UNIFIED)\napproval = ApprovalCard(\"Apply patch\", \"Will modify 1 file\", diff=diff_text)\ncites = CitationView([CitationItem(1, \"Planning Document\", \"docs/项目分析与开发规划.md\")])",
-              "codeKind": "snippet",
-              "codeTitle": "CitationView example"
-            }
-          ]
-        },
-        {
           "id": "eng-ai-d4-multi-session",
-          "title": "D4 Multi-Session Workspace",
+          "title": "Multi-Session Workspace",
           "subcategory": "eng-ai-d4-multi-session",
           "widgets": [
             {
@@ -16609,7 +17591,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationWorkspace.png",
               "previewFactory": "conversation_workspace",
@@ -16646,7 +17628,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/VirtualMessageList.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageList.png",
               "previewFactory": "virtual_message_list",
@@ -16680,7 +17662,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "expectedImage": "assets/widgets/eng-ai/VirtualMessageRowWidget.png",
               "previewFactory": "virtual_message_row_widget",
@@ -16714,7 +17696,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/ScrollAnchor.png",
               "expectedImage": "assets/widgets/eng-ai/ScrollAnchor.png",
               "previewFactory": "scroll_anchor",
@@ -16740,162 +17722,6 @@ window.DOCS_IA_EN = {
               ]
             },
             {
-              "id": "AttachmentChip",
-              "name": "AttachmentChip",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/widgets/eng-ai/AttachmentChip.png",
-              "expectedImage": "assets/widgets/eng-ai/AttachmentChip.png",
-              "previewFactory": "attachment_chip",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/AttachmentChip.png",
-                  "alt": "AttachmentChip widget screenshot",
-                  "caption": "AttachmentChip"
-                }
-              ],
-              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
-              "id": "AttachmentStrip",
-              "name": "AttachmentStrip",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/widgets/eng-ai/AttachmentStrip.png",
-              "expectedImage": "assets/widgets/eng-ai/AttachmentStrip.png",
-              "previewFactory": "attachment_strip",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/AttachmentStrip.png",
-                  "alt": "AttachmentStrip widget screenshot",
-                  "caption": "AttachmentStrip"
-                }
-              ],
-              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
-              "id": "SceneCitationCard",
-              "name": "SceneCitationCard",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/widgets/eng-ai/SceneCitationCard.png",
-              "expectedImage": "assets/widgets/eng-ai/SceneCitationCard.png",
-              "previewFactory": "scene_citation_card",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SceneCitationCard.png",
-                  "alt": "SceneCitationCard widget screenshot",
-                  "caption": "SceneCitationCard"
-                }
-              ],
-              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
-              "id": "SceneCitationList",
-              "name": "SceneCitationList",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-ai",
-              "categoryTitle": "AI Collaboration Workbench",
-              "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
-              "image": "assets/widgets/eng-ai/SceneCitationList.png",
-              "expectedImage": "assets/widgets/eng-ai/SceneCitationList.png",
-              "previewFactory": "scene_citation_list",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-ai/SceneCitationList.png",
-                  "alt": "SceneCitationList widget screenshot",
-                  "caption": "SceneCitationList"
-                }
-              ],
-              "summary": "Message attachment strip and 3D scene citation locating cards, supporting async preview resolution, removing attachments, and jumping to scene objects/coordinates.",
-              "api": {
-                "importPath": "from fluentkit.components.conversations import AttachmentChip, AttachmentStrip, AttachmentRef, AttachmentResolveResult, SceneCitationCard, SceneCitationList, SceneCitationRef, SceneCitationBridge, InMemorySceneCitationBridge, CitationLocateResult",
-                "signals": "`AttachmentStrip`: `attachmentClicked`, `attachmentRemoved`; `SceneCitationList`: `locateRequested`, `copied`"
-              },
-              "code": "from fluentkit.components.conversations import AttachmentStrip, SceneCitationList strip = AttachmentStrip(removable=True)\ncites = SceneCitationList",
-              "codeKind": "snippet",
-              "aliases": [
-                "AttachmentStrip",
-                "AttachmentRef",
-                "AttachmentResolveResult",
-                "SceneCitationCard",
-                "SceneCitationList",
-                "SceneCitationRef",
-                "SceneCitationBridge",
-                "InMemorySceneCitationBridge",
-                "CitationLocateResult"
-              ]
-            },
-            {
               "id": "ConversationCoordinator",
               "name": "ConversationCoordinator",
               "origin": "custom",
@@ -16904,7 +17730,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationCoordinator.png",
               "previewFactory": "conversation_coordinator",
@@ -16959,7 +17785,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/ConversationRepository.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationRepository.png",
               "previewFactory": "conversation_repository",
@@ -17014,7 +17840,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d4-multi-session",
-              "subcategoryTitle": "D4 Multi-Session Workspace",
+              "subcategoryTitle": "Multi-Session Workspace",
               "image": "assets/widgets/eng-ai/MockEventReplayer.png",
               "expectedImage": "assets/widgets/eng-ai/MockEventReplayer.png",
               "previewFactory": "mock_event_replayer",
@@ -17064,7 +17890,7 @@ window.DOCS_IA_EN = {
         },
         {
           "id": "eng-ai-d5-adapters",
-          "title": "D5 Host Adapters",
+          "title": "Host Adapters",
           "subcategory": "eng-ai-d5-adapters",
           "widgets": [
             {
@@ -17076,7 +17902,7 @@ window.DOCS_IA_EN = {
               "category": "eng-ai",
               "categoryTitle": "AI Collaboration Workbench",
               "subcategory": "eng-ai-d5-adapters",
-              "subcategoryTitle": "D5 Host Adapters",
+              "subcategoryTitle": "Host Adapters",
               "image": "assets/widgets/eng-ai/ConversationAdapters.png",
               "expectedImage": "assets/widgets/eng-ai/ConversationAdapters.png",
               "previewFactory": "view_persistence_task_center_and_host_adapters",
@@ -17125,87 +17951,12 @@ window.DOCS_IA_EN = {
         "enhanced",
         "custom"
       ],
-      "lead": "ECharts chart widgets and chart management with fallback.",
+      "lead": "Unified lifecycle management for ECharts chart instances.",
       "widgetGroups": [
         {
-          "id": "eng-charts-e1-widget",
-          "title": "E1 Chart Widgets",
-          "subcategory": "eng-charts-e1-widget",
-          "widgets": [
-            {
-              "id": "EChartsWidget",
-              "name": "EChartsWidget",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-charts",
-              "categoryTitle": "Chart Management",
-              "subcategory": "eng-charts-e1-widget",
-              "subcategoryTitle": "E1 Chart Widgets",
-              "image": "assets/widgets/eng-charts/EChartsWidget.png",
-              "expectedImage": "assets/widgets/eng-charts/EChartsWidget.png",
-              "previewFactory": "echarts_widget",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-charts/EChartsWidget.png",
-                  "alt": "EChartsWidget widget screenshot",
-                  "caption": "EChartsWidget"
-                }
-              ],
-              "summary": "`EChartsWidget` includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use `echarts_widget_strict.EChartsWidgetStrict`.",
-              "api": {
-                "importPath": "from fluentkit.components.charts import EChartsWidget",
-                "signature": "EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required",
-                "methods": "`setOption(option)`, `pushData(data)`, `contextMenuEvent(event)`",
-                "signals": "`chartClicked(dict)`, `pageReloaded`"
-              },
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], y_data=[120, 200, 150, 260, 190], title=\"Traffic Trend\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "extraDep": "Requires QtWebEngine",
-              "aliases": [
-                "EChartsWidgetStrict"
-              ]
-            },
-            {
-              "id": "EChartsWidgetStrict",
-              "name": "EChartsWidgetStrict",
-              "origin": "custom",
-              "tag": "Custom",
-              "section": "engineering",
-              "category": "eng-charts",
-              "categoryTitle": "Chart Management",
-              "subcategory": "eng-charts-e1-widget",
-              "subcategoryTitle": "E1 Chart Widgets",
-              "image": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
-              "expectedImage": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
-              "previewFactory": "echarts_widget_strict",
-              "images": [
-                {
-                  "src": "assets/widgets/eng-charts/EChartsWidgetStrict.png",
-                  "alt": "EChartsWidgetStrict widget screenshot",
-                  "caption": "EChartsWidgetStrict"
-                }
-              ],
-              "summary": "`EChartsWidget` includes a built-in context menu, click bridge, and incremental push; when stricter lifecycle control is needed, use `echarts_widget_strict.EChartsWidgetStrict`.",
-              "api": {
-                "importPath": "from fluentkit.components.charts import EChartsWidget",
-                "signature": "EChartsWidget(parent=None) # On Windows, a valid QWidget parent is required",
-                "methods": "`setOption(option)`, `pushData(data)`, `contextMenuEvent(event)`",
-                "signals": "`chartClicked(dict)`, `pageReloaded`"
-              },
-              "code": "import sys\nfrom PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout\nfrom fluentkit.components.charts import EChartsWidget\nfrom fluentkit.components.charts.presets import basic_line_chart app = QApplication(sys.argv)\nhost = QWidget\nhost.resize(860, 520)\nlayout = QVBoxLayout(host) chart = EChartsWidget(host)\noption = basic_line_chart( x_data=[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], y_data=[120, 200, 150, 260, 190], title=\"Traffic Trend\"\n)\nchart.setOption(option)\nchart.chartClicked.connect(lambda info: print(\"clicked:\", info))\nlayout.addWidget(chart) host.show\nsys.exit(app.exec)",
-              "codeKind": "standalone",
-              "extraDep": "Requires QtWebEngine",
-              "aliases": [
-                "EChartsWidgetStrict"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "eng-charts-e2-manager",
-          "title": "E2 Chart Management & Fallback",
-          "subcategory": "eng-charts-e2-manager",
+          "id": "eng-charts-manager",
+          "title": "Chart Management",
+          "subcategory": "eng-charts-manager",
           "widgets": [
             {
               "id": "ChartManager",
@@ -17215,8 +17966,8 @@ window.DOCS_IA_EN = {
               "section": "engineering",
               "category": "eng-charts",
               "categoryTitle": "Chart Management",
-              "subcategory": "eng-charts-e2-manager",
-              "subcategoryTitle": "E2 Chart Management & Fallback",
+              "subcategory": "eng-charts-manager",
+              "subcategoryTitle": "Chart Management",
               "image": "assets/widgets/eng-charts/ChartManager.png",
               "expectedImage": "assets/widgets/eng-charts/ChartManager.png",
               "previewFactory": "chart_manager",
@@ -17350,20 +18101,20 @@ window.DOCS_IA_EN = {
       "anchor": "input-color"
     },
     "vispy": {
-      "pageId": "engineering-drawing",
-      "anchor": "eng-drawing-c1-canvas"
+      "pageId": "basic-drawing",
+      "anchor": "drawing-canvas"
     },
     "echarts": {
-      "pageId": "engineering-charts",
-      "anchor": "eng-charts-e1-widget"
+      "pageId": "basic-charts",
+      "anchor": "charts-widgets"
     },
     "chat-streaming": {
-      "pageId": "engineering-ai",
-      "anchor": "eng-ai-d1-assistant"
+      "pageId": "basic-ai",
+      "anchor": "ai-web-chat"
     },
     "chat-native": {
-      "pageId": "engineering-ai",
-      "anchor": "eng-ai-d2-conversation"
+      "pageId": "basic-ai",
+      "anchor": "ai-native-chat"
     },
     "extra-icons": {
       "pageId": "basic-input",
@@ -17371,11 +18122,11 @@ window.DOCS_IA_EN = {
     },
     "data-workspace": {
       "pageId": "engineering-data",
-      "anchor": "eng-data-a1-remote"
+      "anchor": "data-remote-select"
     },
     "workspace-tools": {
       "pageId": "engineering-workspace",
-      "anchor": "eng-workspace-b1-doc-tabs"
+      "anchor": "nav-tabs-pager"
     },
     "ai-conversations": {
       "pageId": "engineering-ai",
@@ -17418,12 +18169,12 @@ window.DOCS_IA_EN = {
       "anchor": "eng-drawing-c3-scene"
     },
     "liber-charts": {
-      "pageId": "engineering-charts",
+      "pageId": "basic-charts",
       "anchor": ""
     },
     "liber-ai": {
-      "pageId": "engineering-ai",
-      "anchor": "eng-ai-d1-assistant"
+      "pageId": "basic-ai",
+      "anchor": "ai-assistant"
     }
   },
   "legacyWidgetRoutes": {
@@ -18400,15 +19151,15 @@ window.DOCS_IA_EN = {
       "anchor": "FlowCircleColorPicker"
     },
     "vispy/VispyWidget2D": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "VispyWidget2D"
     },
     "vispy/VispyWidget3D": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "VispyWidget3D"
     },
     "vispy/InteractiveDrawingWidget": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "DrawingView"
     },
     "vispy/DrawingViewWorkbench": {
@@ -18432,7 +19183,7 @@ window.DOCS_IA_EN = {
       "anchor": "StreamingSceneView"
     },
     "echarts/EChartsWidget": {
-      "pageId": "engineering-charts",
+      "pageId": "basic-charts",
       "anchor": "EChartsWidget"
     },
     "echarts/ChartManager": {
@@ -18440,23 +19191,23 @@ window.DOCS_IA_EN = {
       "anchor": "ChartManager"
     },
     "chat-streaming/StreamingChatView": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "StreamingChatView"
     },
     "chat-native/ChatConversationView": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ChatConversationView"
     },
     "chat-native/ChatMessageWidget": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ChatMessageWidget"
     },
     "data-workspace/RemoteSearchSelector": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "RemoteSearchSelector"
     },
     "data-workspace/AsyncFormWizard": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "AsyncFormWizard"
     },
     "data-workspace/FluentTreeGrid": {
@@ -18464,15 +19215,15 @@ window.DOCS_IA_EN = {
       "anchor": "FluentTreeGrid"
     },
     "data-workspace/VirtualListView": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "VirtualListView"
     },
     "data-workspace/FilterBuilder": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "FilterBuilder"
     },
     "data-workspace/PropertyInspector": {
-      "pageId": "engineering-data",
+      "pageId": "basic-data",
       "anchor": "PropertyInspector"
     },
     "data-workspace/RequestEpochGuard": {
@@ -18484,7 +19235,7 @@ window.DOCS_IA_EN = {
       "anchor": "AppWorkflows"
     },
     "workspace-tools/DocumentTabView": {
-      "pageId": "engineering-workspace",
+      "pageId": "basic-navigation",
       "anchor": "DocumentTabView"
     },
     "workspace-tools/WorkspaceManager": {
@@ -18492,7 +19243,7 @@ window.DOCS_IA_EN = {
       "anchor": "WorkspaceManager"
     },
     "workspace-tools/ResponsiveWorkspace": {
-      "pageId": "engineering-workspace",
+      "pageId": "basic-layout",
       "anchor": "ResponsiveWorkspace"
     },
     "workspace-tools/AutoHideDockManager": {
@@ -18504,7 +19255,7 @@ window.DOCS_IA_EN = {
       "anchor": "UndoRedoManager"
     },
     "workspace-tools/TaskCenter": {
-      "pageId": "engineering-workspace",
+      "pageId": "basic-feedback",
       "anchor": "TaskCenter"
     },
     "workspace-tools/WorkspaceUtils": {
@@ -18520,15 +19271,15 @@ window.DOCS_IA_EN = {
       "anchor": "VirtualMessageList"
     },
     "ai-conversations/ExtendedToolCallCard": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ExtendedToolCallCard"
     },
     "ai-conversations/SuggestionCardGroup": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "SuggestionCardGroup"
     },
     "ai-conversations/AttachmentChip": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "AttachmentChip"
     },
     "ai-conversations/ConversationCoordinator": {
@@ -18540,7 +19291,7 @@ window.DOCS_IA_EN = {
       "anchor": "ConversationAdapters"
     },
     "ai-conversations/StreamingMarkdownParser": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "StreamingMarkdownParser"
     },
     "liber-input/number-box": {
@@ -18608,19 +19359,19 @@ window.DOCS_IA_EN = {
       "anchor": "scene-viewer-page"
     },
     "liber-drawing/scene-property-panel": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "ScenePropertyPanel"
     },
     "liber-drawing/scene-overlays-measure": {
-      "pageId": "engineering-drawing",
+      "pageId": "basic-drawing",
       "anchor": "LayerPanel"
     },
     "liber-ai/assistant-panel": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "assistant-panel"
     },
     "liber-ai/ai-cards-diff": {
-      "pageId": "engineering-ai",
+      "pageId": "basic-ai",
       "anchor": "ToolCallCard"
     }
   }

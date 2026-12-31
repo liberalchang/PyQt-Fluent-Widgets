@@ -294,6 +294,40 @@ class TestGalleryPreviewCleanup(unittest.TestCase):
                 binder_widget.cleanup()
                 binder_widget.deleteLater()
 
+    def test_new_chart_and_vispy_preview_factories_registered(self):
+        import json
+        import re
+
+        from examples.liber_gallery import preview_i18n as pi
+        from examples.liber_gallery.widget_shot_previews import WIDGET_SHOT_FACTORIES, _build_chart_option, get_preview_factory
+
+        new_ids = {
+            "LineChart", "AreaChart", "BarChart", "PieChart", "DonutChart", "ScatterChart",
+            "RadarChart", "GaugeChart", "CandlestickChart", "TreemapChart", "MapChart", "Chart3D",
+            "VispySceneView", "ImageAsset", "PcdAsset", "PlyAsset", "StlAsset", "GlbAsset", "ColorBar",
+        }
+        self.assertTrue(new_ids <= set(WIDGET_SHOT_FACTORIES))
+        for wid in sorted(new_ids):
+            self.assertTrue(callable(get_preview_factory(wid)), wid)
+
+        chart_ids = {
+            "LineChart", "AreaChart", "BarChart", "PieChart", "DonutChart", "ScatterChart",
+            "RadarChart", "GaugeChart", "CandlestickChart", "TreemapChart", "MapChart", "Chart3D",
+        }
+        previous = pi.preview_language()
+        try:
+            pi.set_preview_language("en")
+            for wid in sorted(chart_ids):
+                with self.subTest(id=wid):
+                    option, _pre_js = _build_chart_option(wid)
+                    self.assertIn("title", option)
+                    self.assertTrue(option.get("title", {}).get("text"))
+                    self.assertTrue(option.get("series"))
+                    blob = json.dumps(option, ensure_ascii=False)
+                    self.assertIsNone(re.search(r"[\u4e00-\u9fff]", blob), f"{wid} English option contains CJK")
+        finally:
+            pi.set_preview_language(previous)
+
     def test_preview_root_background_follows_dark_theme(self):
         from examples.liber_gallery.widget_previews import create_widget_preview
 
