@@ -103,6 +103,254 @@ window.ASSET_DIMS = {
     1860,
     1080
   ],
+  "assets/en/avatar-image-preview.png": [
+    520,
+    154
+  ],
+  "assets/en/dialogs-preview.png": [
+    762,
+    449
+  ],
+  "assets/en/flip-pager-preview.png": [
+    500,
+    212
+  ],
+  "assets/en/flyout-menu-preview.png": [
+    1029,
+    296
+  ],
+  "assets/en/folder-color-dialog-preview.png": [
+    738,
+    1007
+  ],
+  "assets/en/folder-list-dialog-preview.png": [
+    531,
+    590
+  ],
+  "assets/en/material-media-preview.png": [
+    620,
+    150
+  ],
+  "assets/en/official-data-views.png": [
+    760,
+    210
+  ],
+  "assets/en/official-datetime.png": [
+    1164,
+    236
+  ],
+  "assets/en/official-labels-icons.png": [
+    771,
+    128
+  ],
+  "assets/en/official-settings.png": [
+    760,
+    310
+  ],
+  "assets/en/round-menu-preview.png": [
+    246,
+    284
+  ],
+  "assets/en/tabs-scroll-preview.png": [
+    960,
+    278
+  ],
+  "assets/en/widgets/common-utils/DesignTokensAndStyleHelpers.png": [
+    900,
+    506
+  ],
+  "assets/en/widgets/common-utils/WindowMaterialAPIs.png": [
+    900,
+    536
+  ],
+  "assets/en/widgets/data-views/CategoryCardListView.png": [
+    645,
+    611
+  ],
+  "assets/en/widgets/data-views/CategoryCardListWidget.png": [
+    645,
+    611
+  ],
+  "assets/en/widgets/data-views/GridTableView.png": [
+    750,
+    371
+  ],
+  "assets/en/widgets/data-views/GridTableWidget.png": [
+    750,
+    371
+  ],
+  "assets/en/widgets/data-views/LineTableView.png": [
+    750,
+    371
+  ],
+  "assets/en/widgets/data-views/LineTableWidget.png": [
+    750,
+    371
+  ],
+  "assets/en/widgets/data-views/RoundListView.png": [
+    510,
+    371
+  ],
+  "assets/en/widgets/data-views/RoundListWidget.png": [
+    510,
+    371
+  ],
+  "assets/en/widgets/data-views/RoundTableView.png": [
+    750,
+    389
+  ],
+  "assets/en/widgets/data-views/RoundTableWidget.png": [
+    750,
+    389
+  ],
+  "assets/en/widgets/data-views/SortableTableWidget.png": [
+    1020,
+    467
+  ],
+  "assets/en/widgets/data-views/TransparentRoundListView.png": [
+    510,
+    371
+  ],
+  "assets/en/widgets/data-views/TransparentRoundListWidget.png": [
+    510,
+    371
+  ],
+  "assets/en/widgets/date-time/CalendarTimePicker.png": [
+    564,
+    702
+  ],
+  "assets/en/widgets/date-time/ProCalendarPicker.png": [
+    564,
+    585
+  ],
+  "assets/en/widgets/date-time/RangeCalendarPicker.png": [
+    564,
+    585
+  ],
+  "assets/en/widgets/dialogs/FlyoutDialog.png": [
+    690,
+    329
+  ],
+  "assets/en/widgets/dialogs/IndeterminateProgressRingDialog.png": [
+    720,
+    380
+  ],
+  "assets/en/widgets/dialogs/ShortcutDialog.png": [
+    690,
+    443
+  ],
+  "assets/en/widgets/dialogs/ShortcutPicker.png": [
+    450,
+    137
+  ],
+  "assets/en/widgets/dialogs/TopNavigationDialog.png": [
+    1290,
+    761
+  ],
+  "assets/en/widgets/material-media/AudiowaveformWidget.png": [
+    780,
+    236
+  ],
+  "assets/en/widgets/material-media/AvatarPicker.png": [
+    270,
+    281
+  ],
+  "assets/en/widgets/material-media/DropMultiFilesWidget.png": [
+    600,
+    347
+  ],
+  "assets/en/widgets/material-media/DropMultiFoldersWidget.png": [
+    600,
+    347
+  ],
+  "assets/en/widgets/material-media/DropSingleFileWidget.png": [
+    600,
+    329
+  ],
+  "assets/en/widgets/material-media/DropSingleFolderWidget.png": [
+    600,
+    329
+  ],
+  "assets/en/widgets/material-media/ImageComparisonSlider.png": [
+    690,
+    461
+  ],
+  "assets/en/widgets/material-media/ImageCropper.png": [
+    600,
+    491
+  ],
+  "assets/en/widgets/material-media/ImageMagnifierWidget.png": [
+    660,
+    461
+  ],
+  "assets/en/widgets/material-media/ImageWatermarkWidget.png": [
+    600,
+    431
+  ],
+  "assets/en/widgets/material-media/TextWatermarkWidget.png": [
+    600,
+    431
+  ],
+  "assets/en/widgets/settings/ColorPaletteSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/en/widgets/settings/ColorPickerSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/en/widgets/settings/CustomColorPaletteSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/en/widgets/settings/CustomColorPickerSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/en/widgets/settings/MultiSelectionComboBoxSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/en/widgets/settings/ShortcutSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/en/widgets/tabs-scroll/HorizontalCarousel.png": [
+    780,
+    446
+  ],
+  "assets/en/widgets/tabs-scroll/Pager.png": [
+    870,
+    137
+  ],
+  "assets/en/widgets/tabs-scroll/RoundTabBar.png": [
+    750,
+    146
+  ],
+  "assets/en/widgets/tabs-scroll/RoundTabWidget.png": [
+    780,
+    326
+  ],
+  "assets/en/widgets/tabs-scroll/SqueezeCarousel.png": [
+    840,
+    446
+  ],
+  "assets/en/widgets/tabs-scroll/TimeLineCard.png": [
+    660,
+    194
+  ],
+  "assets/en/widgets/tabs-scroll/TimeLineWidget.png": [
+    705,
+    407
+  ],
+  "assets/en/widgets/tabs-scroll/ToolBox.png": [
+    720,
+    410
+  ],
+  "assets/en/widgets/tabs-scroll/VerticalCarousel.png": [
+    510,
+    566
+  ],
   "assets/ext/ext-buttons.png": [
     1680,
     1008
@@ -442,6 +690,202 @@ window.ASSET_DIMS = {
   "assets/vispy-drawing.png": [
     1680,
     990
+  ],
+  "assets/widgets/common-utils/DesignTokensAndStyleHelpers.png": [
+    900,
+    506
+  ],
+  "assets/widgets/common-utils/WindowMaterialAPIs.png": [
+    900,
+    536
+  ],
+  "assets/widgets/data-views/CategoryCardListView.png": [
+    645,
+    611
+  ],
+  "assets/widgets/data-views/CategoryCardListWidget.png": [
+    645,
+    611
+  ],
+  "assets/widgets/data-views/GridTableView.png": [
+    750,
+    371
+  ],
+  "assets/widgets/data-views/GridTableWidget.png": [
+    750,
+    371
+  ],
+  "assets/widgets/data-views/LineTableView.png": [
+    750,
+    371
+  ],
+  "assets/widgets/data-views/LineTableWidget.png": [
+    750,
+    371
+  ],
+  "assets/widgets/data-views/RoundListView.png": [
+    510,
+    371
+  ],
+  "assets/widgets/data-views/RoundListWidget.png": [
+    510,
+    371
+  ],
+  "assets/widgets/data-views/RoundTableView.png": [
+    750,
+    389
+  ],
+  "assets/widgets/data-views/RoundTableWidget.png": [
+    750,
+    389
+  ],
+  "assets/widgets/data-views/SortableTableWidget.png": [
+    1020,
+    467
+  ],
+  "assets/widgets/data-views/TransparentRoundListView.png": [
+    510,
+    371
+  ],
+  "assets/widgets/data-views/TransparentRoundListWidget.png": [
+    510,
+    371
+  ],
+  "assets/widgets/date-time/CalendarTimePicker.png": [
+    564,
+    702
+  ],
+  "assets/widgets/date-time/ProCalendarPicker.png": [
+    564,
+    585
+  ],
+  "assets/widgets/date-time/RangeCalendarPicker.png": [
+    564,
+    585
+  ],
+  "assets/widgets/dialogs/FlyoutDialog.png": [
+    690,
+    329
+  ],
+  "assets/widgets/dialogs/IndeterminateProgressRingDialog.png": [
+    720,
+    380
+  ],
+  "assets/widgets/dialogs/ShortcutDialog.png": [
+    690,
+    416
+  ],
+  "assets/widgets/dialogs/ShortcutPicker.png": [
+    450,
+    137
+  ],
+  "assets/widgets/dialogs/TopNavigationDialog.png": [
+    1290,
+    761
+  ],
+  "assets/widgets/material-media/AudiowaveformWidget.png": [
+    780,
+    236
+  ],
+  "assets/widgets/material-media/AvatarPicker.png": [
+    270,
+    281
+  ],
+  "assets/widgets/material-media/DropMultiFilesWidget.png": [
+    600,
+    347
+  ],
+  "assets/widgets/material-media/DropMultiFoldersWidget.png": [
+    600,
+    347
+  ],
+  "assets/widgets/material-media/DropSingleFileWidget.png": [
+    600,
+    329
+  ],
+  "assets/widgets/material-media/DropSingleFolderWidget.png": [
+    600,
+    329
+  ],
+  "assets/widgets/material-media/ImageComparisonSlider.png": [
+    690,
+    461
+  ],
+  "assets/widgets/material-media/ImageCropper.png": [
+    600,
+    491
+  ],
+  "assets/widgets/material-media/ImageMagnifierWidget.png": [
+    660,
+    461
+  ],
+  "assets/widgets/material-media/ImageWatermarkWidget.png": [
+    600,
+    431
+  ],
+  "assets/widgets/material-media/TextWatermarkWidget.png": [
+    600,
+    431
+  ],
+  "assets/widgets/settings/ColorPaletteSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/widgets/settings/ColorPickerSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/widgets/settings/CustomColorPaletteSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/widgets/settings/CustomColorPickerSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/widgets/settings/MultiSelectionComboBoxSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/widgets/settings/ShortcutSettingCard.png": [
+    840,
+    176
+  ],
+  "assets/widgets/tabs-scroll/HorizontalCarousel.png": [
+    780,
+    446
+  ],
+  "assets/widgets/tabs-scroll/Pager.png": [
+    870,
+    137
+  ],
+  "assets/widgets/tabs-scroll/RoundTabBar.png": [
+    750,
+    146
+  ],
+  "assets/widgets/tabs-scroll/RoundTabWidget.png": [
+    780,
+    326
+  ],
+  "assets/widgets/tabs-scroll/SqueezeCarousel.png": [
+    840,
+    446
+  ],
+  "assets/widgets/tabs-scroll/TimeLineCard.png": [
+    660,
+    194
+  ],
+  "assets/widgets/tabs-scroll/TimeLineWidget.png": [
+    705,
+    407
+  ],
+  "assets/widgets/tabs-scroll/ToolBox.png": [
+    720,
+    410
+  ],
+  "assets/widgets/tabs-scroll/VerticalCarousel.png": [
+    510,
+    566
   ],
   "assets/windows-nav-preview.png": [
     600,

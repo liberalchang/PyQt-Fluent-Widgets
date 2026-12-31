@@ -2638,9 +2638,9 @@ window.DOCS_OFFICIAL = [
         "origin": "enhanced",
         "images": [
           {
-            "src": "assets/sortable-table.png",
-            "alt": "SortableTableWidget 智能排序表格实拍",
-            "caption": "SortableTableWidget 三态表头排序与文件大小/日期适配"
+            "src": "assets/widgets/data-views/SortableTableWidget.png",
+            "alt": "SortableTableWidget / SortableTableView 控件截图",
+            "caption": "SortableTableWidget / SortableTableView"
           }
         ],
         "summary": "二开新增的可排序表格组件，配合 `SortableHeaderView`、`make_table_sortable()`、`get_file_sort_key()`、`create_file_sort_adapter()` 实现升序 → 降序 → 恢复原序的三态表头排序。",
@@ -2668,9 +2668,9 @@ window.DOCS_OFFICIAL = [
         "code": "from fluentkit import RoundListWidget\n\nwidget = RoundListWidget()",
         "images": [
           {
-            "src": "assets/ext/ext-data-views.png",
-            "alt": "圆角 / 分类卡片列表与表格总览（12 个真实 Qt 渲染）",
-            "caption": "圆角 / 分类卡片列表与表格总览（12 个真实 Qt 渲染）"
+            "src": "assets/widgets/data-views/RoundListWidget.png",
+            "alt": "RoundListWidget 控件截图",
+            "caption": "RoundListWidget"
           }
         ]
       },
@@ -2687,7 +2687,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "RoundListView 示例",
-        "code": "from fluentkit import RoundListView\n\nwidget = RoundListView()"
+        "code": "from fluentkit import RoundListView\n\nwidget = RoundListView()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/RoundListView.png",
+            "alt": "RoundListView 控件截图",
+            "caption": "RoundListView"
+          }
+        ]
       },
       {
         "id": "TransparentRoundListWidget",
@@ -2702,7 +2709,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "TransparentRoundListWidget 示例",
-        "code": "from fluentkit import TransparentRoundListWidget\n\nwidget = TransparentRoundListWidget()"
+        "code": "from fluentkit import TransparentRoundListWidget\n\nwidget = TransparentRoundListWidget()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/TransparentRoundListWidget.png",
+            "alt": "TransparentRoundListWidget 控件截图",
+            "caption": "TransparentRoundListWidget"
+          }
+        ]
       },
       {
         "id": "TransparentRoundListView",
@@ -2717,7 +2731,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "TransparentRoundListView 示例",
-        "code": "from fluentkit import TransparentRoundListView\n\nwidget = TransparentRoundListView()"
+        "code": "from fluentkit import TransparentRoundListView\n\nwidget = TransparentRoundListView()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/TransparentRoundListView.png",
+            "alt": "TransparentRoundListView 控件截图",
+            "caption": "TransparentRoundListView"
+          }
+        ]
       },
       {
         "id": "CategoryCardListWidget",
@@ -2732,7 +2753,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "CategoryCardListWidget 示例",
-        "code": "from fluentkit import CategoryCardListWidget\n\nwidget = CategoryCardListWidget()"
+        "code": "from fluentkit import CategoryCardListWidget\n\nwidget = CategoryCardListWidget()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/CategoryCardListWidget.png",
+            "alt": "CategoryCardListWidget 控件截图",
+            "caption": "CategoryCardListWidget"
+          }
+        ]
       },
       {
         "id": "CategoryCardListView",
@@ -2747,7 +2775,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "CategoryCardListView 示例",
-        "code": "from fluentkit import CategoryCardListView\n\nwidget = CategoryCardListView()"
+        "code": "from fluentkit import CategoryCardListView\n\nwidget = CategoryCardListView()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/CategoryCardListView.png",
+            "alt": "CategoryCardListView 控件截图",
+            "caption": "CategoryCardListView"
+          }
+        ]
       },
       {
         "id": "RoundTableWidget",
@@ -2762,7 +2797,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "RoundTableWidget 示例",
-        "code": "from fluentkit import RoundTableWidget\n\nwidget = RoundTableWidget()"
+        "code": "from fluentkit import RoundTableWidget\n\nwidget = RoundTableWidget()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/RoundTableWidget.png",
+            "alt": "RoundTableWidget 控件截图",
+            "caption": "RoundTableWidget"
+          }
+        ]
       },
       {
         "id": "RoundTableView",
@@ -2777,7 +2819,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "RoundTableView 示例",
-        "code": "from fluentkit import RoundTableView\n\nwidget = RoundTableView()"
+        "code": "from fluentkit import RoundTableView\n\nwidget = RoundTableView()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/RoundTableView.png",
+            "alt": "RoundTableView 控件截图",
+            "caption": "RoundTableView"
+          }
+        ]
       },
       {
         "id": "LineTableWidget",
@@ -2792,7 +2841,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "LineTableWidget 示例",
-        "code": "from fluentkit import LineTableWidget\n\nwidget = LineTableWidget()"
+        "code": "from fluentkit import LineTableWidget\n\nwidget = LineTableWidget()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/LineTableWidget.png",
+            "alt": "LineTableWidget 控件截图",
+            "caption": "LineTableWidget"
+          }
+        ]
       },
       {
         "id": "LineTableView",
@@ -2807,7 +2863,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "LineTableView 示例",
-        "code": "from fluentkit import LineTableView\n\nwidget = LineTableView()"
+        "code": "from fluentkit import LineTableView\n\nwidget = LineTableView()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/LineTableView.png",
+            "alt": "LineTableView 控件截图",
+            "caption": "LineTableView"
+          }
+        ]
       },
       {
         "id": "GridTableWidget",
@@ -2822,7 +2885,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "GridTableWidget 示例",
-        "code": "from fluentkit import GridTableWidget\n\nwidget = GridTableWidget()"
+        "code": "from fluentkit import GridTableWidget\n\nwidget = GridTableWidget()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/GridTableWidget.png",
+            "alt": "GridTableWidget 控件截图",
+            "caption": "GridTableWidget"
+          }
+        ]
       },
       {
         "id": "GridTableView",
@@ -2837,7 +2907,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "GridTableView 示例",
-        "code": "from fluentkit import GridTableView\n\nwidget = GridTableView()"
+        "code": "from fluentkit import GridTableView\n\nwidget = GridTableView()",
+        "images": [
+          {
+            "src": "assets/widgets/data-views/GridTableView.png",
+            "alt": "GridTableView 控件截图",
+            "caption": "GridTableView"
+          }
+        ]
       },
       {
         "id": "ViewDelegates",
@@ -3051,9 +3128,9 @@ window.DOCS_OFFICIAL = [
             "code": "from fluentkit import RoundTabBar\n\nwidget = RoundTabBar()",
             "images": [
               {
-                "src": "assets/ext/ext-tabs-scroll.png",
-                "alt": "圆角标签页、分页、轮播、时间线与工具箱总览（9 个真实 Qt 渲染）",
-                "caption": "圆角标签页、分页、轮播、时间线与工具箱总览（9 个真实 Qt 渲染）"
+                "src": "assets/widgets/tabs-scroll/RoundTabBar.png",
+                "alt": "RoundTabBar 控件截图",
+                "caption": "RoundTabBar"
               }
             ]
           },
@@ -3070,7 +3147,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "RoundTabWidget 示例",
-            "code": "from fluentkit import RoundTabWidget\n\nwidget = RoundTabWidget()"
+            "code": "from fluentkit import RoundTabWidget\n\nwidget = RoundTabWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/RoundTabWidget.png",
+                "alt": "RoundTabWidget 控件截图",
+                "caption": "RoundTabWidget"
+              }
+            ]
           },
           {
             "id": "Pager",
@@ -3085,7 +3169,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "Pager 示例",
-            "code": "from fluentkit import Pager\n\nwidget = Pager(pageCount=18)"
+            "code": "from fluentkit import Pager\n\nwidget = Pager(pageCount=18)",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/Pager.png",
+                "alt": "Pager 控件截图",
+                "caption": "Pager"
+              }
+            ]
           },
           {
             "id": "HorizontalCarousel",
@@ -3100,7 +3191,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "HorizontalCarousel 示例",
-            "code": "from fluentkit import HorizontalCarousel\n\nwidget = HorizontalCarousel()"
+            "code": "from fluentkit import HorizontalCarousel\n\nwidget = HorizontalCarousel()",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/HorizontalCarousel.png",
+                "alt": "HorizontalCarousel 控件截图",
+                "caption": "HorizontalCarousel"
+              }
+            ]
           },
           {
             "id": "VerticalCarousel",
@@ -3115,7 +3213,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "VerticalCarousel 示例",
-            "code": "from fluentkit import VerticalCarousel\n\nwidget = VerticalCarousel()"
+            "code": "from fluentkit import VerticalCarousel\n\nwidget = VerticalCarousel()",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/VerticalCarousel.png",
+                "alt": "VerticalCarousel 控件截图",
+                "caption": "VerticalCarousel"
+              }
+            ]
           },
           {
             "id": "SqueezeCarousel",
@@ -3130,7 +3235,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "SqueezeCarousel 示例",
-            "code": "from fluentkit import SqueezeCarousel\n\nwidget = SqueezeCarousel()"
+            "code": "from fluentkit import SqueezeCarousel\n\nwidget = SqueezeCarousel()",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/SqueezeCarousel.png",
+                "alt": "SqueezeCarousel 控件截图",
+                "caption": "SqueezeCarousel"
+              }
+            ]
           },
           {
             "id": "TimeLineWidget",
@@ -3145,7 +3257,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "TimeLineWidget 示例",
-            "code": "from fluentkit import TimeLineWidget\n\nwidget = TimeLineWidget()"
+            "code": "from fluentkit import TimeLineWidget\n\nwidget = TimeLineWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/TimeLineWidget.png",
+                "alt": "TimeLineWidget 控件截图",
+                "caption": "TimeLineWidget"
+              }
+            ]
           },
           {
             "id": "TimeLineCard",
@@ -3160,7 +3279,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "TimeLineCard 示例",
-            "code": "from fluentkit import TimeLineCard\n\nwidget = TimeLineCard(\"开始测试\")"
+            "code": "from fluentkit import TimeLineCard\n\nwidget = TimeLineCard(\"开始测试\")",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/TimeLineCard.png",
+                "alt": "TimeLineCard 控件截图",
+                "caption": "TimeLineCard"
+              }
+            ]
           },
           {
             "id": "ToolBox",
@@ -3175,7 +3301,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ToolBox 示例",
-            "code": "from fluentkit import ToolBox\n\nwidget = ToolBox()"
+            "code": "from fluentkit import ToolBox\n\nwidget = ToolBox()",
+            "images": [
+              {
+                "src": "assets/widgets/tabs-scroll/ToolBox.png",
+                "alt": "ToolBox 控件截图",
+                "caption": "ToolBox"
+              }
+            ]
           }
         ]
       }
@@ -3293,9 +3426,9 @@ window.DOCS_OFFICIAL = [
             "code": "from fluentkit import ProCalendarPicker\n\nwidget = ProCalendarPicker()\nwidget.setDisabledWeekdays([6, 7])",
             "images": [
               {
-                "src": "assets/ext/ext-date-time.png",
-                "alt": "高级日历与范围选择器总览（3 个真实 Qt 渲染）",
-                "caption": "高级日历与范围选择器总览（3 个真实 Qt 渲染）"
+                "src": "assets/widgets/date-time/ProCalendarPicker.png",
+                "alt": "ProCalendarPicker 控件截图",
+                "caption": "ProCalendarPicker"
               }
             ]
           },
@@ -3312,7 +3445,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "RangeCalendarPicker 示例",
-            "code": "from fluentkit import RangeCalendarPicker\n\nwidget = RangeCalendarPicker()"
+            "code": "from fluentkit import RangeCalendarPicker\n\nwidget = RangeCalendarPicker()",
+            "images": [
+              {
+                "src": "assets/widgets/date-time/RangeCalendarPicker.png",
+                "alt": "RangeCalendarPicker 控件截图",
+                "caption": "RangeCalendarPicker"
+              }
+            ]
           },
           {
             "id": "CalendarTimePicker",
@@ -3327,7 +3467,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "CalendarTimePicker 示例",
-            "code": "from fluentkit import CalendarTimePicker\n\nwidget = CalendarTimePicker()"
+            "code": "from fluentkit import CalendarTimePicker\n\nwidget = CalendarTimePicker()",
+            "images": [
+              {
+                "src": "assets/widgets/date-time/CalendarTimePicker.png",
+                "alt": "CalendarTimePicker 控件截图",
+                "caption": "CalendarTimePicker"
+              }
+            ]
           }
         ]
       }
@@ -3435,9 +3582,9 @@ window.DOCS_OFFICIAL = [
             "code": "from fluentkit import FlyoutDialog\n\nwidget = FlyoutDialog(parent=parent)\nwidget.show()",
             "images": [
               {
-                "src": "assets/ext/ext-dialogs.png",
-                "alt": "扩展弹窗与快捷键选择器总览（5 个真实 Qt 渲染）",
-                "caption": "扩展弹窗与快捷键选择器总览（5 个真实 Qt 渲染）"
+                "src": "assets/widgets/dialogs/FlyoutDialog.png",
+                "alt": "FlyoutDialog 控件截图",
+                "caption": "FlyoutDialog"
               }
             ]
           },
@@ -3454,7 +3601,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "TopNavigationDialog 示例",
-            "code": "from fluentkit import TopNavigationDialog\n\nwidget = TopNavigationDialog(parent=parent)\nwidget.show()"
+            "code": "from fluentkit import TopNavigationDialog\n\nwidget = TopNavigationDialog(parent=parent)\nwidget.show()",
+            "images": [
+              {
+                "src": "assets/widgets/dialogs/TopNavigationDialog.png",
+                "alt": "TopNavigationDialog 控件截图",
+                "caption": "TopNavigationDialog"
+              }
+            ]
           },
           {
             "id": "IndeterminateProgressRingDialog",
@@ -3469,7 +3623,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "IndeterminateProgressRingDialog 示例",
-            "code": "from fluentkit import IndeterminateProgressRingDialog\n\nwidget = IndeterminateProgressRingDialog(parent=parent)\nwidget.show()"
+            "code": "from fluentkit import IndeterminateProgressRingDialog\n\nwidget = IndeterminateProgressRingDialog(parent=parent)\nwidget.show()",
+            "images": [
+              {
+                "src": "assets/widgets/dialogs/IndeterminateProgressRingDialog.png",
+                "alt": "IndeterminateProgressRingDialog 控件截图",
+                "caption": "IndeterminateProgressRingDialog"
+              }
+            ]
           },
           {
             "id": "ShortcutPicker",
@@ -3484,7 +3645,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ShortcutPicker 示例",
-            "code": "from fluentkit import ShortcutPicker\n\nwidget = ShortcutPicker(\"Ctrl+K\")"
+            "code": "from fluentkit import ShortcutPicker\n\nwidget = ShortcutPicker(\"Ctrl+K\")",
+            "images": [
+              {
+                "src": "assets/widgets/dialogs/ShortcutPicker.png",
+                "alt": "ShortcutPicker 控件截图",
+                "caption": "ShortcutPicker"
+              }
+            ]
           },
           {
             "id": "ShortcutDialog",
@@ -3499,7 +3667,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ShortcutDialog 示例",
-            "code": "from fluentkit import ShortcutDialog\n\nwidget = ShortcutDialog(parent=parent)\nwidget.show()"
+            "code": "from fluentkit import ShortcutDialog\n\nwidget = ShortcutDialog(parent=parent)\nwidget.show()",
+            "images": [
+              {
+                "src": "assets/widgets/dialogs/ShortcutDialog.png",
+                "alt": "ShortcutDialog 控件截图",
+                "caption": "ShortcutDialog"
+              }
+            ]
           }
         ]
       }
@@ -3579,9 +3754,9 @@ window.DOCS_OFFICIAL = [
         "code": "from fluentkit import MultiSelectionComboBoxSettingCard, ConfigItem, FluentIcon\n\nconfig = ConfigItem(\"Demo\", \"Option\", [])\nwidget = MultiSelectionComboBoxSettingCard(config, FluentIcon.SETTING, \"多选下拉框设置卡\", texts=[\"设计\", \"开发\"])",
         "images": [
           {
-            "src": "assets/ext/ext-settings.png",
-            "alt": "扩展设置卡片总览（6 个真实 Qt 渲染）",
-            "caption": "扩展设置卡片总览（6 个真实 Qt 渲染）"
+            "src": "assets/widgets/settings/MultiSelectionComboBoxSettingCard.png",
+            "alt": "MultiSelectionComboBoxSettingCard 控件截图",
+            "caption": "MultiSelectionComboBoxSettingCard"
           }
         ]
       },
@@ -3598,7 +3773,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "ShortcutSettingCard 示例",
-        "code": "from fluentkit import ShortcutSettingCard, ConfigItem, FluentIcon\n\nconfig = ConfigItem(\"Demo\", \"Option\", \"Ctrl+K\")\nwidget = ShortcutSettingCard(config, FluentIcon.SETTING, \"快捷键设置卡\")"
+        "code": "from fluentkit import ShortcutSettingCard, ConfigItem, FluentIcon\n\nconfig = ConfigItem(\"Demo\", \"Option\", \"Ctrl+K\")\nwidget = ShortcutSettingCard(config, FluentIcon.SETTING, \"快捷键设置卡\")",
+        "images": [
+          {
+            "src": "assets/widgets/settings/ShortcutSettingCard.png",
+            "alt": "ShortcutSettingCard 控件截图",
+            "caption": "ShortcutSettingCard"
+          }
+        ]
       },
       {
         "id": "ColorPaletteSettingCard",
@@ -3613,7 +3795,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "ColorPaletteSettingCard 示例",
-        "code": "from fluentkit import ColorPaletteSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = ColorPaletteSettingCard(config, FluentIcon.SETTING, \"下拉调色盘设置卡\")"
+        "code": "from fluentkit import ColorPaletteSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = ColorPaletteSettingCard(config, FluentIcon.SETTING, \"下拉调色盘设置卡\")",
+        "images": [
+          {
+            "src": "assets/widgets/settings/ColorPaletteSettingCard.png",
+            "alt": "ColorPaletteSettingCard 控件截图",
+            "caption": "ColorPaletteSettingCard"
+          }
+        ]
       },
       {
         "id": "CustomColorPaletteSettingCard",
@@ -3628,7 +3817,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "CustomColorPaletteSettingCard 示例",
-        "code": "from fluentkit import CustomColorPaletteSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = CustomColorPaletteSettingCard(config, FluentIcon.SETTING, \"自定义下拉调色盘设置卡\")"
+        "code": "from fluentkit import CustomColorPaletteSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = CustomColorPaletteSettingCard(config, FluentIcon.SETTING, \"自定义下拉调色盘设置卡\")",
+        "images": [
+          {
+            "src": "assets/widgets/settings/CustomColorPaletteSettingCard.png",
+            "alt": "CustomColorPaletteSettingCard 控件截图",
+            "caption": "CustomColorPaletteSettingCard"
+          }
+        ]
       },
       {
         "id": "ColorPickerSettingCard",
@@ -3643,7 +3839,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "ColorPickerSettingCard 示例",
-        "code": "from fluentkit import ColorPickerSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = ColorPickerSettingCard(config, FluentIcon.SETTING, \"下拉拾色器设置卡\")"
+        "code": "from fluentkit import ColorPickerSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = ColorPickerSettingCard(config, FluentIcon.SETTING, \"下拉拾色器设置卡\")",
+        "images": [
+          {
+            "src": "assets/widgets/settings/ColorPickerSettingCard.png",
+            "alt": "ColorPickerSettingCard 控件截图",
+            "caption": "ColorPickerSettingCard"
+          }
+        ]
       },
       {
         "id": "CustomColorPickerSettingCard",
@@ -3658,7 +3861,14 @@ window.DOCS_OFFICIAL = [
         },
         "codeKind": "snippet",
         "codeTitle": "CustomColorPickerSettingCard 示例",
-        "code": "from fluentkit import CustomColorPickerSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = CustomColorPickerSettingCard(config, FluentIcon.SETTING, \"自定义下拉拾色器设置卡\")"
+        "code": "from fluentkit import CustomColorPickerSettingCard, ColorConfigItem, FluentIcon\n\nconfig = ColorConfigItem(\"Demo\", \"Option\", \"#0078d4\")\nwidget = CustomColorPickerSettingCard(config, FluentIcon.SETTING, \"自定义下拉拾色器设置卡\")",
+        "images": [
+          {
+            "src": "assets/widgets/settings/CustomColorPickerSettingCard.png",
+            "alt": "CustomColorPickerSettingCard 控件截图",
+            "caption": "CustomColorPickerSettingCard"
+          }
+        ]
       },
       {
         "id": "ColorPickerButton",
@@ -3960,9 +4170,9 @@ window.DOCS_OFFICIAL = [
             "code": "from fluentkit import AvatarPicker\n\nwidget = AvatarPicker()",
             "images": [
               {
-                "src": "assets/ext/ext-media-drop.png",
-                "alt": "图像处理、水印、波形与拖放选择器总览（11 个真实 Qt 渲染）",
-                "caption": "图像处理、水印、波形与拖放选择器总览（11 个真实 Qt 渲染）"
+                "src": "assets/widgets/material-media/AvatarPicker.png",
+                "alt": "AvatarPicker 控件截图",
+                "caption": "AvatarPicker"
               }
             ]
           },
@@ -3979,7 +4189,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ImageCropper 示例",
-            "code": "from fluentkit import ImageCropper\n\nwidget = ImageCropper()"
+            "code": "from fluentkit import ImageCropper\n\nwidget = ImageCropper()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/ImageCropper.png",
+                "alt": "ImageCropper 控件截图",
+                "caption": "ImageCropper"
+              }
+            ]
           },
           {
             "id": "ImageComparisonSlider",
@@ -3994,7 +4211,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ImageComparisonSlider 示例",
-            "code": "from fluentkit import ImageComparisonSlider\n\nwidget = ImageComparisonSlider()"
+            "code": "from fluentkit import ImageComparisonSlider\n\nwidget = ImageComparisonSlider()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/ImageComparisonSlider.png",
+                "alt": "ImageComparisonSlider 控件截图",
+                "caption": "ImageComparisonSlider"
+              }
+            ]
           },
           {
             "id": "ImageMagnifierWidget",
@@ -4009,7 +4233,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ImageMagnifierWidget 示例",
-            "code": "from fluentkit import ImageMagnifierWidget\n\nwidget = ImageMagnifierWidget()"
+            "code": "from fluentkit import ImageMagnifierWidget\n\nwidget = ImageMagnifierWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/ImageMagnifierWidget.png",
+                "alt": "ImageMagnifierWidget 控件截图",
+                "caption": "ImageMagnifierWidget"
+              }
+            ]
           },
           {
             "id": "TextWatermarkWidget",
@@ -4024,7 +4255,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "TextWatermarkWidget 示例",
-            "code": "from fluentkit import TextWatermarkWidget\n\nwidget = TextWatermarkWidget()"
+            "code": "from fluentkit import TextWatermarkWidget\n\nwidget = TextWatermarkWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/TextWatermarkWidget.png",
+                "alt": "TextWatermarkWidget 控件截图",
+                "caption": "TextWatermarkWidget"
+              }
+            ]
           },
           {
             "id": "ImageWatermarkWidget",
@@ -4039,7 +4277,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "ImageWatermarkWidget 示例",
-            "code": "from fluentkit import ImageWatermarkWidget\n\nwidget = ImageWatermarkWidget()"
+            "code": "from fluentkit import ImageWatermarkWidget\n\nwidget = ImageWatermarkWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/ImageWatermarkWidget.png",
+                "alt": "ImageWatermarkWidget 控件截图",
+                "caption": "ImageWatermarkWidget"
+              }
+            ]
           },
           {
             "id": "AudiowaveformWidget",
@@ -4054,7 +4299,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "AudiowaveformWidget 示例",
-            "code": "from fluentkit import AudiowaveformWidget\n\nwidget = AudiowaveformWidget()"
+            "code": "from fluentkit import AudiowaveformWidget\n\nwidget = AudiowaveformWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/AudiowaveformWidget.png",
+                "alt": "AudiowaveformWidget 控件截图",
+                "caption": "AudiowaveformWidget"
+              }
+            ]
           },
           {
             "id": "DropSingleFileWidget",
@@ -4069,7 +4321,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "DropSingleFileWidget 示例",
-            "code": "from fluentkit import DropSingleFileWidget\n\nwidget = DropSingleFileWidget()"
+            "code": "from fluentkit import DropSingleFileWidget\n\nwidget = DropSingleFileWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/DropSingleFileWidget.png",
+                "alt": "DropSingleFileWidget 控件截图",
+                "caption": "DropSingleFileWidget"
+              }
+            ]
           },
           {
             "id": "DropMultiFilesWidget",
@@ -4084,7 +4343,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "DropMultiFilesWidget 示例",
-            "code": "from fluentkit import DropMultiFilesWidget\n\nwidget = DropMultiFilesWidget()"
+            "code": "from fluentkit import DropMultiFilesWidget\n\nwidget = DropMultiFilesWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/DropMultiFilesWidget.png",
+                "alt": "DropMultiFilesWidget 控件截图",
+                "caption": "DropMultiFilesWidget"
+              }
+            ]
           },
           {
             "id": "DropSingleFolderWidget",
@@ -4099,7 +4365,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "DropSingleFolderWidget 示例",
-            "code": "from fluentkit import DropSingleFolderWidget\n\nwidget = DropSingleFolderWidget()"
+            "code": "from fluentkit import DropSingleFolderWidget\n\nwidget = DropSingleFolderWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/DropSingleFolderWidget.png",
+                "alt": "DropSingleFolderWidget 控件截图",
+                "caption": "DropSingleFolderWidget"
+              }
+            ]
           },
           {
             "id": "DropMultiFoldersWidget",
@@ -4114,7 +4387,14 @@ window.DOCS_OFFICIAL = [
             },
             "codeKind": "snippet",
             "codeTitle": "DropMultiFoldersWidget 示例",
-            "code": "from fluentkit import DropMultiFoldersWidget\n\nwidget = DropMultiFoldersWidget()"
+            "code": "from fluentkit import DropMultiFoldersWidget\n\nwidget = DropMultiFoldersWidget()",
+            "images": [
+              {
+                "src": "assets/widgets/material-media/DropMultiFoldersWidget.png",
+                "alt": "DropMultiFoldersWidget 控件截图",
+                "caption": "DropMultiFoldersWidget"
+              }
+            ]
           }
         ]
       }
@@ -4198,6 +4478,13 @@ window.DOCS_OFFICIAL = [
         "code": "from fluentkit.common.material_surface import (\n    SurfaceRole, SurfaceState, control_state_spec, effective_material, is_high_contrast\n)\n\nmode = effective_material(widget)\nspec = control_state_spec(widget, SurfaceRole.CARD, SurfaceState.NORMAL)\nprint(mode, is_high_contrast(widget), spec.background.name())",
         "notes": [
           "Gallery 验收页入口：`drawer-window/window-material`，对应 `examples.liber_gallery.pages.window_material_page.WindowMaterialPage(parent=None, *, controller_factory=None, surface_resolver=None, effects_checker=None)`。"
+        ],
+        "images": [
+          {
+            "src": "assets/widgets/common-utils/WindowMaterialAPIs.png",
+            "alt": "Fluent 窗口材质与表面解析 API 控件截图",
+            "caption": "Fluent 窗口材质与表面解析 API"
+          }
         ]
       },
       {
@@ -4253,7 +4540,14 @@ window.DOCS_OFFICIAL = [
           "importPath": "from fluentkit import DesignTokensManager, SemanticColor, MotionToken, MOTION_DURATIONS, DENSITY_METRICS, semanticColor, designMetrics, designMetric, motionDuration, isReducedMotion, colorToQss, setSemanticColorOverride, clearSemanticColorOverride, setMetricOverride, clearMetricOverride, setMotionDurationOverride, clearMotionDurationOverride, setWidgetDensity, setWidgetReducedMotion, setWidgetSemanticColor, setWidgetMetric, setWidgetMotionDuration, clearWidgetDesignOverrides, widgetDensity, widgetReducedMotion\nfrom fluentkit import ThemeColor, FluentThemeColor, FluentSystemColor, ConfigSerializer, ConfigValidator, StyleSheetBase, StyleSheetCompose, getStyleSheet, applyThemeColor, renderQss, fontStyleSheet, TextWrap, exceptionHandler, getIconColor, drawSvgIcon, drawIcon, writeSvg"
         },
         "codeKind": "snippet",
-        "code": "from fluentkit import SemanticColor, MotionToken, semanticColor, motionDuration, setWidgetDensity, DensityMode\n\naccent = semanticColor(SemanticColor.ACCENT)\ndur_ms = motionDuration(MotionToken.FAST)\nsetWidgetDensity(panel, DensityMode.COMPACT)"
+        "code": "from fluentkit import SemanticColor, MotionToken, semanticColor, motionDuration, setWidgetDensity, DensityMode\n\naccent = semanticColor(SemanticColor.ACCENT)\ndur_ms = motionDuration(MotionToken.FAST)\nsetWidgetDensity(panel, DensityMode.COMPACT)",
+        "images": [
+          {
+            "src": "assets/widgets/common-utils/DesignTokensAndStyleHelpers.png",
+            "alt": "设计令牌、样式表与辅助工具全量 API 控件截图",
+            "caption": "设计令牌、样式表与辅助工具全量 API"
+          }
+        ]
       }
     ]
   }

@@ -214,8 +214,8 @@ class CustomMaskDialog(MaskDialogBase):
 <h3>FlyoutDialog</h3>
 <p>弹出对话框。可通过 <code>from fluentkit import FlyoutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-dialogs.png" alt="扩展弹窗与快捷键选择器总览（5 个真实 Qt 渲染）" loading="lazy">
-<figcaption>扩展弹窗与快捷键选择器总览（5 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/dialogs/FlyoutDialog.png" alt="FlyoutDialog 控件截图" loading="lazy">
+<figcaption>FlyoutDialog</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FlyoutDialog</code></td></tr><tr><th>构造签名</th><td><code>FlyoutDialog(title=&#39;&#39;, content=&#39;&#39;, icon=None, image=None, isClosable=True, parent=None, *, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;, showButtons=True, target=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setImage</code></td></tr><tr><th>常用信号</th><td><code>closed</code></td></tr></tbody></table></div>
@@ -227,6 +227,11 @@ widget.show()</code></pre>
       <section id="TopNavigationDialog" class="seo-widget">
 <h3>TopNavigationDialog</h3>
 <p>顶部导航对话框。可通过 <code>from fluentkit import TopNavigationDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/TopNavigationDialog.png" alt="TopNavigationDialog 控件截图" loading="lazy">
+<figcaption>TopNavigationDialog</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TopNavigationDialog</code></td></tr><tr><th>构造签名</th><td><code>TopNavigationDialog(title=&#39;&#39;, parent=None, *, showButtons=True, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>addSubInterface</code>, <code>removeInterface</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TopNavigationDialog
 
@@ -236,6 +241,11 @@ widget.show()</code></pre>
       <section id="IndeterminateProgressRingDialog" class="seo-widget">
 <h3>IndeterminateProgressRingDialog</h3>
 <p>等待对话框。可通过 <code>from fluentkit import IndeterminateProgressRingDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/IndeterminateProgressRingDialog.png" alt="IndeterminateProgressRingDialog 控件截图" loading="lazy">
+<figcaption>IndeterminateProgressRingDialog</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import IndeterminateProgressRingDialog</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressRingDialog(title=&#39;Please wait&#39;, content=&#39;&#39;, parent=None, cancelable=True, ringSize=48)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setCancelButtonVisible</code>, <code>setCancelButtonText</code></td></tr><tr><th>常用信号</th><td><code>canceled</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import IndeterminateProgressRingDialog
 
@@ -245,6 +255,11 @@ widget.show()</code></pre>
       <section id="ShortcutPicker" class="seo-widget">
 <h3>ShortcutPicker</h3>
 <p>快捷键选择器。可通过 <code>from fluentkit import ShortcutPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/ShortcutPicker.png" alt="ShortcutPicker 控件截图" loading="lazy">
+<figcaption>ShortcutPicker</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ShortcutPicker</code></td></tr><tr><th>构造签名</th><td><code>ShortcutPicker(shortcut=&#39;&#39;, parent=None, *, clearButtonVisible=True, requireModifier=False, validator=None)</code></td></tr><tr><th>常用方法</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code>, <code>startRecording</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code>, <code>keySequenceChanged</code>, <code>recordingChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ShortcutPicker
 
@@ -253,6 +268,11 @@ widget = ShortcutPicker(&quot;Ctrl+K&quot;)</code></pre>
       <section id="ShortcutDialog" class="seo-widget">
 <h3>ShortcutDialog</h3>
 <p>快捷键对话框。可通过 <code>from fluentkit import ShortcutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/ShortcutDialog.png" alt="ShortcutDialog 控件截图" loading="lazy">
+<figcaption>ShortcutDialog</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ShortcutDialog</code></td></tr><tr><th>构造签名</th><td><code>ShortcutDialog(title=&#39;Set Shortcut&#39;, content=&#39;Press the key combination you want to assign.&#39;, shortcut=&#39;&#39;, parent=None, *, requireModifier=False, validator=None)</code></td></tr><tr><th>常用方法</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ShortcutDialog
 

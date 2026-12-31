@@ -195,8 +195,8 @@ class CustomTimePicker(TimePickerBase):
 <h3>ProCalendarPicker</h3>
 <p>高级日历选择器。可通过 <code>from fluentkit import ProCalendarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-date-time.png" alt="高级日历与范围选择器总览（3 个真实 Qt 渲染）" loading="lazy">
-<figcaption>高级日历与范围选择器总览（3 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/date-time/ProCalendarPicker.png" alt="ProCalendarPicker 控件截图" loading="lazy">
+<figcaption>ProCalendarPicker</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProCalendarPicker</code></td></tr><tr><th>构造签名</th><td><code>ProCalendarPicker(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setDate</code>, <code>reset</code>, <code>setDateFormat</code>, <code>setResetEnabled</code></td></tr><tr><th>常用信号</th><td><code>dateChanged</code></td></tr></tbody></table></div>
@@ -208,6 +208,11 @@ widget.setDisabledWeekdays([6, 7])</code></pre>
       <section id="RangeCalendarPicker" class="seo-widget">
 <h3>RangeCalendarPicker</h3>
 <p>日历范围选择器。可通过 <code>from fluentkit import RangeCalendarPicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/date-time/RangeCalendarPicker.png" alt="RangeCalendarPicker 控件截图" loading="lazy">
+<figcaption>RangeCalendarPicker</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RangeCalendarPicker</code></td></tr><tr><th>构造签名</th><td><code>RangeCalendarPicker(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>startDate</code>, <code>setDateRangeValues</code>, <code>reset</code>, <code>setDateFormat</code></td></tr><tr><th>常用信号</th><td><code>rangeChanged</code>, <code>startDateChanged</code>, <code>endDateChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RangeCalendarPicker
 
@@ -216,6 +221,11 @@ widget = RangeCalendarPicker()</code></pre>
       <section id="CalendarTimePicker" class="seo-widget">
 <h3>CalendarTimePicker</h3>
 <p>日期时间选择器。可通过 <code>from fluentkit import CalendarTimePicker</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/date-time/CalendarTimePicker.png" alt="CalendarTimePicker 控件截图" loading="lazy">
+<figcaption>CalendarTimePicker</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CalendarTimePicker</code></td></tr><tr><th>构造签名</th><td><code>CalendarTimePicker(parent=None, *, show_seconds=False)</code></td></tr><tr><th>常用方法</th><td><code>setDateTime</code>, <code>setDate</code>, <code>setTime</code>, <code>setSecondVisible</code></td></tr><tr><th>常用信号</th><td><code>dateTimeChanged</code>, <code>dateChanged</code>, <code>timeChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import CalendarTimePicker
 
