@@ -67,7 +67,7 @@ CATALOG: List[Dict[str, object]] = [
         "methods": "value(), setValue(v), minimum(), maximum(), setRange(lo, hi), setStep(step), setDecimals(n)",
         "signals": "valueChanged(float), editingFinished(), validationErrorChanged(str)",
         "previewFactory": "number_box",
-        "screenshot": "assets/liber/number-box.png",
+        "screenshot": "assets/widgets/liber-input/number-box.png",
         "keywords": "input number spinbox 数值 输入 步进",
         "code": """from fluentkit import NumberBox
 
@@ -91,7 +91,7 @@ box.valueChanged.connect(lambda v: print("value:", v))
         "methods": "value(), baseValue(), unit(), setUnit(u, convert=True), unitFactors()",
         "signals": "valueChanged(float), unitChanged(str)",
         "previewFactory": "unit_spin_box",
-        "screenshot": "assets/liber/unit-spin-box.png",
+        "screenshot": "assets/widgets/liber-input/unit-spin-box.png",
         "keywords": "input unit spinbox 单位 换算 工程",
         "code": """from fluentkit import UnitSpinBox
 
@@ -121,7 +121,7 @@ spin.unitChanged.connect(lambda u: print("unit:", u, "base:", spin.baseValue()))
         "methods": "path(), setPath(p), validate(), setMode(mode), clear()",
         "signals": "pathChanged(str), pathSubmitted(str), validationErrorChanged(str)",
         "previewFactory": "path_picker",
-        "screenshot": "assets/liber/path-picker.png",
+        "screenshot": "assets/widgets/liber-input/path-picker.png",
         "keywords": "input path file folder 路径 文件 选择",
         "code": """from fluentkit import PathPicker, PathMode
 
@@ -149,7 +149,7 @@ picker.pathChanged.connect(lambda p: print("path:", p))
         "methods": "text(), setText(s), setStopping(bool), setShortcutMode(mode), clear()",
         "signals": "sendRequested(str), stopRequested()",
         "previewFactory": "chat_input",
-        "screenshot": "assets/liber/chat-input.png",
+        "screenshot": "assets/widgets/liber-input/chat-input.png",
         "keywords": "input chat ai prompt 对话 输入框 发送",
         "code": """from fluentkit import ChatInput, SendShortcutMode
 
@@ -178,7 +178,7 @@ inp.sendRequested.connect(lambda text: print("send:", text))
         "methods": "setPage(page), createRecord(name, category), setViewMode(state), setGridRowHeight(px)",
         "signals": "recordCountChanged(int), selectionSummaryChanged(str)",
         "previewFactory": "file_manager_page",
-        "screenshot": "assets/liber/file-manager-page.png",
+        "screenshot": "assets/widgets/liber-data/file-manager-page.png",
         "keywords": "data file manager composite pagination filter 文件管理 分页 组合页 3.1",
         "code": """from examples.liber_gallery.pages.file_manager_page import FileManagerPage
 
@@ -202,7 +202,7 @@ page.show()
         "methods": "setRowCount(n), setColumnCount(n), setItem(r, c, item), setUpdatesEnabled(bool), beginBatchUpdate()/endBatchUpdate()",
         "signals": "cellChanged(int, int), itemSelectionChanged()",
         "previewFactory": "sortable_table",
-        "screenshot": "assets/liber/sortable-table.png",
+        "screenshot": "assets/widgets/liber-data/sortable-table.png",
         "keywords": "data table sort userrole 可排序 表格 P0-01 优先控件",
         "code": """from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTableWidgetItem
@@ -233,7 +233,7 @@ table.setItem(0, 0, item)
         "methods": "setRecords(rows), setFilterText(q), setRowHeight(px), setAlternatingRowColors(bool), setShowHorizontalGridLines(bool), setShowVerticalGridLines(bool), showColumnConfigMenu()",
         "signals": "currentRecordChanged(object), checkedChanged(list), cellEdited(object, str, object, object)",
         "previewFactory": "fluent_data_grid",
-        "screenshot": "assets/liber/fluent-data-grid.png",
+        "screenshot": "assets/widgets/liber-data/fluent-data-grid.png",
         "keywords": "data grid model proxy filter sort 数据网格 表格 列设置",
         "code": """from fluentkit import FluentDataGrid, DataColumn, DataColumnType
 
@@ -262,7 +262,7 @@ grid.setAlternatingRowColors(True)
         "methods": "setProperties(specs), value(k), setValue(k, v), setDefault(k, v), resetProperty(k), resetAll(), setSearchText(q)",
         "signals": "valueChanged(str, object), unitChanged(str, str), propertyReset(str, object), modifiedChanged(str, bool)",
         "previewFactory": "property_grid",
-        "screenshot": "assets/liber/property-grid.png",
+        "screenshot": "assets/widgets/liber-data/property-grid.png",
         "keywords": "data property inspector grid 属性面板 编辑器",
         "code": """from fluentkit import PropertyGrid, PropertySpec, PropertyType
 
@@ -289,7 +289,7 @@ pg.valueChanged.connect(lambda k, v: print(k, v))
         "methods": "validate(focusFirstError=True), values(), setValues(d), reset()",
         "signals": "fieldChanged(str, object), valuesChanged(dict), validationChanged(bool)",
         "previewFactory": "fluent_form",
-        "screenshot": "assets/liber/fluent-form.png",
+        "screenshot": "assets/widgets/liber-data/fluent-form.png",
         "keywords": "data form validation 表单 校验 联动",
         "code": """from fluentkit import FluentForm, FormFieldSpec, FormFieldType
 
@@ -318,7 +318,7 @@ ok = form.validate(focusFirstError=True)
         "methods": "addItem(key, icon, text), setCurrentItem(key), setItemStyle('card'|'light'), setResponsiveWidth(hideW, showW), setTextVisible(bool)",
         "signals": "returnButton.clicked",
         "previewFactory": "top_navigation_bar",
-        "screenshot": "assets/liber/top-navigation-bar.png",
+        "screenshot": "assets/widgets/liber-navigation/top-navigation-bar.png",
         "keywords": "navigation topbar light responsive 顶部导航 轻量 响应 优先控件",
         "code": """from fluentkit import TopNavigationBar, FluentIcon
 
@@ -348,7 +348,7 @@ nav.setCurrentItem("home")
         "methods": "addAction(action), addSeparator(), addHiddenAction(action), setToolButtonStyle(style), setSpacing(px)",
         "signals": "action.triggered",
         "previewFactory": "command_bar",
-        "screenshot": "assets/liber/command-bar.png",
+        "screenshot": "assets/widgets/liber-command/command-bar.png",
         "keywords": "command bar toolbar overflow action 命令栏 溢出 优先控件",
         "code": """from fluentkit import CommandBar, Action, FluentIcon
 
@@ -375,7 +375,7 @@ bar.addHiddenAction(Action(FluentIcon.SETTING, "设置", triggered=lambda: print
         "methods": "registerAction(id, action, group=..., keywords=...), execute(id), openPalette(), showPalette(), executeCommand(id), executeCurrent()",
         "signals": "commandExecuted(str), recentChanged(list)",
         "previewFactory": "command_palette",
-        "screenshot": "assets/liber/command-palette.png",
+        "screenshot": "assets/widgets/liber-command/command-palette.png",
         "keywords": "command manager palette shortcut search 命令面板 快捷键",
         "code": """from PySide6.QtGui import QAction
 from fluentkit import CommandManager, CommandPalette
@@ -407,7 +407,7 @@ mgr.execute("theme.toggle")
         "methods": "addWidget(w), currentBreakpoint(), currentColumnCount(), columnCountForWidth(w)",
         "signals": "breakpointChanged(object), columnCountChanged(int)",
         "previewFactory": "adaptive_layout",
-        "screenshot": "assets/liber/adaptive-layout.png",
+        "screenshot": "assets/widgets/liber-layout/adaptive-layout.png",
         "keywords": "layout adaptive grid responsive 自适应 响应式 布局",
         "code": """from fluentkit import AdaptiveGridLayout, CardWidget
 
@@ -432,7 +432,7 @@ for i in range(6):
         "methods": "setListWidget(w), setDetailWidget(w), showDetail(), showList(), hasDetailOpen()",
         "signals": "breakpointChanged(object), detailOpened(object)",
         "previewFactory": "list_details_view",
-        "screenshot": "assets/liber/list-details-view.png",
+        "screenshot": "assets/widgets/liber-layout/list-details-view.png",
         "keywords": "layout list details master detail 列表 详情 主从",
         "code": """from PySide6.QtWidgets import QListWidget, QLabel
 from fluentkit import ListDetailsView
@@ -458,7 +458,7 @@ view.setDetailWidget(QLabel("详情内容"))
         "methods": "setWidget(w), setFloating(bool), toggleViewAction()",
         "signals": "dockLocationChanged(area), topLevelChanged(bool)",
         "previewFactory": "fluent_dock_widget",
-        "screenshot": "assets/liber/fluent-dock-widget.png",
+        "screenshot": "assets/widgets/liber-layout/fluent-dock-widget.png",
         "keywords": "layout dock panel float 停靠 浮动 工作区",
         "code": """from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMainWindow, QLabel
@@ -486,7 +486,7 @@ win.addDockWidget(Qt.RightDockWidgetArea, dock)
         "methods": "setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)",
         "signals": "stateChanged(object), retryRequested()",
         "previewFactory": "state_feedback",
-        "screenshot": "assets/liber/state-feedback.png",
+        "screenshot": "assets/widgets/liber-feedback/state-feedback.png",
         "keywords": "feedback state empty skeleton loading error 状态 空态 骨架屏 重试",
         "code": """from PySide6.QtWidgets import QLabel
 from fluentkit import StateView, ViewState
@@ -513,7 +513,7 @@ sv.setState(ViewState.ERROR)
         "methods": "setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)",
         "signals": "tag.closed(), tag.toggled(bool)",
         "previewFactory": "status_indicators",
-        "screenshot": "assets/liber/status-indicators.png",
+        "screenshot": "assets/widgets/liber-feedback/status-indicators.png",
         "keywords": "feedback badge tag statusbar 状态 徽标 标签 状态栏",
         "code": """from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar
 
@@ -540,7 +540,7 @@ bar.setPersistentMessage("就绪")
         "methods": "loadAllSamples(), resetSelectedMaterial(), runDemoMeasure(), cleanup()",
         "signals": "layersChanged, layerSelectionChanged(str)",
         "previewFactory": "scene_viewer_page",
-        "screenshot": "assets/liber/scene-viewer-page.png",
+        "screenshot": "assets/widgets/liber-drawing/scene-viewer-page.png",
         "keywords": "drawing 3d vispy scene viewer layer property measure 三维 查看器 组合页",
         "code": """from examples.liber_gallery.pages.scene_viewer_page import SceneViewerPage
 
@@ -564,7 +564,7 @@ viewer.show()
         "methods": "bindScene(scene), unbind_scene(), activeLayerId(), refresh(), resetTransform(), resetMaterial(), fitActiveLayer(), shutdown()",
         "signals": "boundLayerChanged(str), propertyApplied(str, str, object)",
         "previewFactory": "scene_property_panel",
-        "screenshot": "assets/liber/scene-property-panel.png",
+        "screenshot": "assets/widgets/liber-drawing/scene-property-panel.png",
         "keywords": "drawing vispy property inspector transform bounds 属性面板 联动 变换 包围盒",
         "code": """from fluentkit import VispySceneView, ScenePropertyPanel
 
@@ -589,7 +589,7 @@ panel.propertyApplied.connect(lambda lid, key, val: print(lid, key, val))
         "methods": "measureTool.add_point((x, y, z)), measureTool.clear(), layerPanel.unbind_scene()",
         "signals": "measureTool.measurementChanged(dict)",
         "previewFactory": "scene_overlays_measure",
-        "screenshot": "assets/liber/scene-overlays-measure.png",
+        "screenshot": "assets/widgets/liber-drawing/scene-overlays-measure.png",
         "keywords": "drawing vispy layer axis viewcube scalebar measure 图层 视角 比例尺 测距",
         "code": """from fluentkit import VispySceneView, AxisIndicator, ViewCube, ScaleBar, MeasureTool
 
@@ -619,7 +619,7 @@ measure.add_point((3, 4, 0))
         "methods": "setOption(opt), register_chart(id, chart, config, update_callback=None), update_chart(id, new_config), unregister_chart(id), reload_chart(id), get_chart_config(id)",
         "signals": "chartClicked(dict), pageReloaded(), chartReloaded(), dataUpdated(dict)",
         "previewFactory": "echarts_chart",
-        "screenshot": "assets/liber/echarts-chart.png",
+        "screenshot": "assets/widgets/liber-charts/echarts-chart.png",
         "keywords": "charts echarts webengine chartmanager echartswidgetstrict 图表 可视化",
         "code": """# 需要可选依赖：PySide6-Addons（提供 QtWebEngine）与 numpy
 from PySide6.QtWidgets import QVBoxLayout, QWidget
@@ -664,7 +664,7 @@ host.show()
         "methods": "beginStream(prompt=...), appendStream(delta, msg_id=...), endStream(msg_id=...), addToolCall(...), addDiff(...), addApproval(...)",
         "signals": "sendRequested(str), stopRequested(), retryRequested(str), citationClicked(object)",
         "previewFactory": "assistant_panel",
-        "screenshot": "assets/liber/assistant-panel.png",
+        "screenshot": "assets/widgets/liber-ai/assistant-panel.png",
         "keywords": "ai assistant streaming chat 助手 流式 对话",
         "code": """from fluentkit import AssistantPanel, SuggestionItem
 
@@ -693,7 +693,7 @@ panel.endStream(msg_id=msg_id)
         "methods": "toolCard.setStatus(st), diffView.setViewMode(mode), approvalCard.approve(), approvalCard.reject()",
         "signals": "approvalCard.decided(object, str), approvalCard.approved(), approvalCard.rejected(), citationView.citationActivated(int)",
         "previewFactory": "ai_cards_diff",
-        "screenshot": "assets/liber/ai-cards-diff.png",
+        "screenshot": "assets/widgets/liber-ai/ai-cards-diff.png",
         "keywords": "ai toolcall diff approval citation 工具调用 差异 审批 引用",
         "code": """from fluentkit import ToolCallCard, ToolCallStatus, DiffView, DiffViewMode, ApprovalCard, CitationView, CitationItem
 
@@ -727,7 +727,7 @@ cites = CitationView([CitationItem(1, "规划文档", "docs/项目分析与开�
         "methods": "setText(s), setRange(lo, hi), setValue(v), value()",
         "signals": "textChanged(str), valueChanged(int)",
         "previewFactory": "enhanced_inputs",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-input/enhanced-inputs.png",
         "keywords": "input enhanced labellineedit clickableslider tooltipslider 前缀 后缀 滑动条 提示",
         "code": """from PySide6.QtCore import Qt
 from fluentkit import LabelLineEdit, ClickableSlider, ToolTipSlider
@@ -754,7 +754,7 @@ s2 = ToolTipSlider(Qt.Horizontal)
         "methods": "setColor(c), color()",
         "signals": "colorChanged(QColor)",
         "previewFactory": "color_pickers",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-input/color-pickers.png",
         "keywords": "color picker circle screen palette button dropdown 颜色 选择器 吸管 调色板",
         "code": """from fluentkit import CircleColorPicker, ColorButton, ScreenColorPicker, ColorPalette, FluentIcon
 
@@ -779,7 +779,7 @@ circle.colorChanged.connect(lambda c: print("color:", c.name()))
         "methods": "addSubInterface(interface, icon, text, position=...)",
         "signals": "继承 FluentWindow",
         "previewFactory": "top_navigation_window",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-navigation/top-navigation-window.png",
         "keywords": "window top navigation fluent 顶部 导航 窗口",
         "code": """from PySide6.QtWidgets import QWidget
 from fluentkit import TopNavigationFluentWindow, FluentIcon
@@ -806,7 +806,7 @@ win.addSubInterface(page, FluentIcon.HOME, "首页")
         "methods": "addMenu(text, icon=None), addAction(action), addCheckableMenu(...)",
         "signals": "动作通过 RoundMenu / QAction triggered 触发",
         "previewFactory": "menu_bar",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-navigation/menu-bar.png",
         "keywords": "menu menubar roundmenu 菜单栏 下拉菜单",
         "code": """from fluentkit import MenuBar, Action, FluentIcon
 
@@ -831,7 +831,7 @@ file_menu.addAction(Action(FluentIcon.SAVE, "保存"))
         "methods": "addAction(action), addHiddenAction(action), addSeparator()",
         "signals": "通过 QAction triggered 触发",
         "previewFactory": "command_bar_variants",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-command/command-bar-variants.png",
         "keywords": "commandbar commandbarview vertical responsive movable 命令栏 垂直 响应式 可拖拽",
         "code": """from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, Action, FluentIcon
 
@@ -856,7 +856,7 @@ bar.addAction(Action(FluentIcon.SAVE, "保存"))
         "methods": "addTool(data_dict), addSeparator(), addWidget(widget)",
         "signals": "工具按钮 clicked()",
         "previewFactory": "tool_panel",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-command/tool-panel.png",
         "keywords": "tool panel vertical horizontal scrollable responsive 工具面板",
         "code": """from fluentkit import VerticalToolPanel, FluentIcon
 
@@ -881,7 +881,7 @@ panel.addTool({"icon": FluentIcon.ZOOM_IN, "tooltip": "放大"})
         "methods": "show_drawer(), hide_drawer()",
         "signals": "继承 QWidget / FluentWindow",
         "previewFactory": "drawer_window",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-windows/drawer-window.png",
         "keywords": "drawer window 抽屉 侧边 窗口",
         "code": """from PySide6.QtWidgets import QWidget
 from fluentkit import Drawer
@@ -907,7 +907,7 @@ drawer.show_drawer()
         "methods": "addSubInterface(...), show()",
         "signals": "继承 QWidget",
         "previewFactory": "hybrid_window",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-windows/hybrid-window.png",
         "keywords": "hybrid qml window splash 混合 窗口 启动页",
         "code": """from fluentkit.hybrid import FluentHybridWindow
 
@@ -932,7 +932,7 @@ win.show()
         "methods": "addWidget(w), setSizes(list), setOrientation(o)",
         "signals": "splitterMoved(int, int)",
         "previewFactory": "fluent_splitter",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-layout/fluent-splitter.png",
         "keywords": "splitter fluent dragonly layout 分割器 布局 折叠",
         "code": """from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget
@@ -959,7 +959,7 @@ sp.addWidget(QWidget())
         "methods": "icon(theme=Theme.AUTO), qicon(), render(painter, rect)",
         "signals": "ToolButton clicked() 复制枚举名",
         "previewFactory": "extra_icons",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-icons/extra-icons.png",
         "keywords": "icon antdesign drawicon fluenticon 图标 浏览器 搜索 600",
         "code": """from fluentkit import AntDesignIcon, DrawIcon, FluentIcon, ToolButton
 
@@ -984,7 +984,7 @@ b3 = ToolButton(FluentIcon.ADD)
         "methods": "add_line(pos, color='white', width=1.0), add_polygon(pos, color='white', border_color=None), addRectangle(pos, size, style=None), addCircle(center, radius, style=None), addStation(x, y, name=''), addPath(start_station_id, end_station_id, direction='forward'), setPathDirection(path_id, direction), getPathDirection(path_id), setCoordLabelVisible(visible), isCoordLabelVisible()",
         "signals": "VispyWidget2D/3D: visualAdded(str), visualRemoved(str); InteractiveDrawingWidget: primitiveAdded(str), primitiveRemoved(str), selectionChanged(list), interactionModeChanged(InteractionMode), primitiveMoved(list, float, float), changeSetCommitted(object), constraintConflict(object), deleteBlocked(object)",
         "previewFactory": "vispy_2d_3d_drawing",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-drawing/vispy-2d-3d-drawing.png",
         "keywords": "vispy 2d 3d drawing workbench blank zone station path direction camera interactive canvas 绘图 画布 工作台 空白画布 功能区域 站点 路径 方向 交互",
         "code": """import numpy as np
 from fluentkit import VispyWidget2D
@@ -1010,7 +1010,7 @@ w2d.add_line(np.column_stack([xs, np.sin(xs)]), color="#009faa", width=2.0)
         "methods": "appendMessage(...), beginStream(...), appendStream(...), endStream(...), clear()",
         "signals": "actionRequested, copyRequested",
         "previewFactory": "chat_streaming_web",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-ai/chat-streaming-web.png",
         "keywords": "chat streaming webengine markdown katex 流式 对话",
         "code": """from PySide6.QtWidgets import QWidget, QVBoxLayout
 from fluentkit.components.chat_web import StreamingChatView
@@ -1037,7 +1037,7 @@ view.appendMessage("user", "你好")
         "methods": "addMessage(role, text_or_segments, avatar=None, show_actions=False)",
         "signals": "代码块复制与动作回调",
         "previewFactory": "chat_native",
-        "screenshot": "",
+        "screenshot": "assets/widgets/liber-ai/chat-native.png",
         "keywords": "chat native conversation bubble codeblock 原生 对话 气泡 代码块",
         "code": """from fluentkit import ChatConversationView, ChatRole
 

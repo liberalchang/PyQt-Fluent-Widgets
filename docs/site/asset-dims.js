@@ -103,6 +103,150 @@ window.ASSET_DIMS = {
     1860,
     1080
   ],
+  "assets/en/widgets/liber-ai/ai-cards-diff.png": [
+    1611,
+    786
+  ],
+  "assets/en/widgets/liber-ai/assistant-panel.png": [
+    1620,
+    1080
+  ],
+  "assets/en/widgets/liber-ai/chat-native.png": [
+    1620,
+    933
+  ],
+  "assets/en/widgets/liber-ai/chat-streaming-web.png": [
+    1620,
+    1019
+  ],
+  "assets/en/widgets/liber-charts/echarts-chart.png": [
+    1620,
+    787
+  ],
+  "assets/en/widgets/liber-command/command-bar-variants.png": [
+    1920,
+    1080
+  ],
+  "assets/en/widgets/liber-command/command-bar.png": [
+    1620,
+    330
+  ],
+  "assets/en/widgets/liber-command/command-palette.png": [
+    1620,
+    330
+  ],
+  "assets/en/widgets/liber-command/tool-panel.png": [
+    1920,
+    1020
+  ],
+  "assets/en/widgets/liber-data/file-manager-page.png": [
+    2040,
+    1195
+  ],
+  "assets/en/widgets/liber-data/fluent-data-grid.png": [
+    1620,
+    958
+  ],
+  "assets/en/widgets/liber-data/fluent-form.png": [
+    1620,
+    958
+  ],
+  "assets/en/widgets/liber-data/property-grid.png": [
+    1620,
+    1050
+  ],
+  "assets/en/widgets/liber-data/sortable-table.png": [
+    1620,
+    960
+  ],
+  "assets/en/widgets/liber-drawing/scene-overlays-measure.png": [
+    1920,
+    1140
+  ],
+  "assets/en/widgets/liber-drawing/scene-property-panel.png": [
+    1800,
+    1080
+  ],
+  "assets/en/widgets/liber-drawing/scene-viewer-page.png": [
+    2040,
+    1200
+  ],
+  "assets/en/widgets/liber-drawing/vispy-2d-3d-drawing.png": [
+    1920,
+    1290
+  ],
+  "assets/en/widgets/liber-feedback/state-feedback.png": [
+    1609,
+    330
+  ],
+  "assets/en/widgets/liber-feedback/status-indicators.png": [
+    1620,
+    334
+  ],
+  "assets/en/widgets/liber-icons/extra-icons.png": [
+    1620,
+    1050
+  ],
+  "assets/en/widgets/liber-input/chat-input.png": [
+    1620,
+    410
+  ],
+  "assets/en/widgets/liber-input/color-pickers.png": [
+    1620,
+    1051
+  ],
+  "assets/en/widgets/liber-input/enhanced-inputs.png": [
+    1620,
+    415
+  ],
+  "assets/en/widgets/liber-input/number-box.png": [
+    1620,
+    330
+  ],
+  "assets/en/widgets/liber-input/path-picker.png": [
+    1620,
+    330
+  ],
+  "assets/en/widgets/liber-input/unit-spin-box.png": [
+    1620,
+    330
+  ],
+  "assets/en/widgets/liber-layout/adaptive-layout.png": [
+    1603,
+    330
+  ],
+  "assets/en/widgets/liber-layout/fluent-dock-widget.png": [
+    1620,
+    960
+  ],
+  "assets/en/widgets/liber-layout/fluent-splitter.png": [
+    1620,
+    1049
+  ],
+  "assets/en/widgets/liber-layout/list-details-view.png": [
+    1620,
+    960
+  ],
+  "assets/en/widgets/liber-navigation/menu-bar.png": [
+    1140,
+    330
+  ],
+  "assets/en/widgets/liber-navigation/top-navigation-bar.png": [
+    1620,
+    394
+  ],
+  "assets/en/widgets/liber-navigation/top-navigation-window.png": [
+    1680,
+    1020
+  ],
+  "assets/en/widgets/liber-windows/drawer-window.png": [
+    1620,
+    990
+  ],
+  "assets/en/widgets/liber-windows/hybrid-window.png": [
+    1680,
+    1050
+  ],
   "assets/ext/ext-buttons.png": [
     1680,
     1008
@@ -442,6 +586,150 @@ window.ASSET_DIMS = {
   "assets/vispy-drawing.png": [
     1680,
     990
+  ],
+  "assets/widgets/liber-ai/ai-cards-diff.png": [
+    1611,
+    792
+  ],
+  "assets/widgets/liber-ai/assistant-panel.png": [
+    1620,
+    1080
+  ],
+  "assets/widgets/liber-ai/chat-native.png": [
+    1620,
+    933
+  ],
+  "assets/widgets/liber-ai/chat-streaming-web.png": [
+    1620,
+    1020
+  ],
+  "assets/widgets/liber-charts/echarts-chart.png": [
+    1620,
+    788
+  ],
+  "assets/widgets/liber-command/command-bar-variants.png": [
+    1920,
+    1080
+  ],
+  "assets/widgets/liber-command/command-bar.png": [
+    1620,
+    330
+  ],
+  "assets/widgets/liber-command/command-palette.png": [
+    1620,
+    330
+  ],
+  "assets/widgets/liber-command/tool-panel.png": [
+    1920,
+    1020
+  ],
+  "assets/widgets/liber-data/file-manager-page.png": [
+    2040,
+    1195
+  ],
+  "assets/widgets/liber-data/fluent-data-grid.png": [
+    1620,
+    960
+  ],
+  "assets/widgets/liber-data/fluent-form.png": [
+    1620,
+    960
+  ],
+  "assets/widgets/liber-data/property-grid.png": [
+    1620,
+    1050
+  ],
+  "assets/widgets/liber-data/sortable-table.png": [
+    1620,
+    960
+  ],
+  "assets/widgets/liber-drawing/scene-overlays-measure.png": [
+    1920,
+    1140
+  ],
+  "assets/widgets/liber-drawing/scene-property-panel.png": [
+    1800,
+    1080
+  ],
+  "assets/widgets/liber-drawing/scene-viewer-page.png": [
+    2040,
+    1200
+  ],
+  "assets/widgets/liber-drawing/vispy-2d-3d-drawing.png": [
+    1920,
+    1290
+  ],
+  "assets/widgets/liber-feedback/state-feedback.png": [
+    1609,
+    330
+  ],
+  "assets/widgets/liber-feedback/status-indicators.png": [
+    1620,
+    334
+  ],
+  "assets/widgets/liber-icons/extra-icons.png": [
+    1620,
+    1050
+  ],
+  "assets/widgets/liber-input/chat-input.png": [
+    1620,
+    412
+  ],
+  "assets/widgets/liber-input/color-pickers.png": [
+    1620,
+    1056
+  ],
+  "assets/widgets/liber-input/enhanced-inputs.png": [
+    1620,
+    415
+  ],
+  "assets/widgets/liber-input/number-box.png": [
+    1620,
+    330
+  ],
+  "assets/widgets/liber-input/path-picker.png": [
+    1620,
+    330
+  ],
+  "assets/widgets/liber-input/unit-spin-box.png": [
+    1620,
+    330
+  ],
+  "assets/widgets/liber-layout/adaptive-layout.png": [
+    1603,
+    330
+  ],
+  "assets/widgets/liber-layout/fluent-dock-widget.png": [
+    1620,
+    960
+  ],
+  "assets/widgets/liber-layout/fluent-splitter.png": [
+    1620,
+    1050
+  ],
+  "assets/widgets/liber-layout/list-details-view.png": [
+    1620,
+    960
+  ],
+  "assets/widgets/liber-navigation/menu-bar.png": [
+    1140,
+    330
+  ],
+  "assets/widgets/liber-navigation/top-navigation-bar.png": [
+    1620,
+    395
+  ],
+  "assets/widgets/liber-navigation/top-navigation-window.png": [
+    1680,
+    1020
+  ],
+  "assets/widgets/liber-windows/drawer-window.png": [
+    1620,
+    990
+  ],
+  "assets/widgets/liber-windows/hybrid-window.png": [
+    1680,
+    1050
   ],
   "assets/windows-nav-preview.png": [
     600,

@@ -85,6 +85,7 @@ from fluentkit import (
     designTokens,
     semanticColor,
 )
+from .preview_i18n import is_english, t
 
 
 def _wrap_card(title: str, subtitle: str = "", parent: Optional[QWidget] = None):
@@ -260,9 +261,16 @@ def _preview_fluent_data_grid(parent=None) -> QWidget:
     lay = QVBoxLayout(outer)
     lay.setContentsMargins(16, 14, 16, 14)
     cols = [
-        DataColumn("name", "名称", DataColumnType.TEXT, stretch=True, editable=True),
-        DataColumn("size_kb", "大小", DataColumnType.NUMBER, width=100, unit="KB", decimals=1, editable=True),
-        DataColumn("status", "状态", DataColumnType.STATUS, width=96, statusMap={"ready": "已就绪", "syncing": "同步中", "error": "异常"}, statusLevelMap={"ready": StatusLevel.SUCCESS, "syncing": StatusLevel.INFO, "error": StatusLevel.ERROR}),
+        DataColumn("name", t("名称", "Name"), DataColumnType.TEXT, stretch=True, editable=True),
+        DataColumn("size_kb", t("大小", "Size"), DataColumnType.NUMBER, width=100, unit="KB", decimals=1, editable=True),
+        DataColumn(
+            "status",
+            t("状态", "Status"),
+            DataColumnType.STATUS,
+            width=96,
+            statusMap={"ready": t("已就绪", "Ready"), "syncing": t("同步中", "Syncing"), "error": t("异常", "Error")},
+            statusLevelMap={"ready": StatusLevel.SUCCESS, "syncing": StatusLevel.INFO, "error": StatusLevel.ERROR},
+        ),
     ]
     recs = [
         {"id": 1, "name": "config.json", "size_kb": 12.5, "status": "ready"},
@@ -420,24 +428,24 @@ def _preview_command_palette(parent=None) -> QWidget:
         parent,
     )
     mgr = CommandManager(outer)
-    log = CaptionLabel("已注册 4 条命令，点击下方按钮或直接搜索执行。", outer)
+    log = CaptionLabel(t("已注册 4 条命令，点击下方按钮或直接搜索执行。", "4 commands registered; click a button or search to execute."), outer)
     cmds = [
-        ("file.new", "新建工程", "文件", "Ctrl+N"),
-        ("file.open", "打开文件", "文件", "Ctrl+O"),
-        ("view.fit", "适配三维视角", "视图", "F"),
-        ("theme.toggle", "切换深浅主题", "外观", "Ctrl+T"),
+        ("file.new", t("新建工程", "New Project"), t("文件", "File"), "Ctrl+N"),
+        ("file.open", t("打开文件", "Open File"), t("文件", "File"), "Ctrl+O"),
+        ("view.fit", t("适配三维视角", "Fit 3D View"), t("视图", "View"), "F"),
+        ("theme.toggle", t("切换深浅主题", "Toggle Theme"), t("外观", "Appearance"), "Ctrl+T"),
     ]
     for cid, text, grp, shortcut in cmds:
         act = QAction(text, outer)
         if shortcut:
             act.setShortcut(shortcut)
-        act.triggered.connect(lambda _c=False, t=text, c=cid: log.setText(f"执行命令：{t} ({c})"))
+        act.triggered.connect(lambda _c=False, txt=text, c=cid: log.setText(f"执行命令：{txt} ({c})"))
         mgr.registerAction(cid, act, group=grp, keywords=[cid, text])
 
-    palette = CommandPalette(mgr, outer, closeOnDeactivate=False)
-    open_btn = PrimaryPushButton("打开命令面板", outer, FluentIcon.SEARCH)
+    palette = CommandPalette(mgr, outer, language="en" if is_english() else "zh", closeOnDeactivate=False)
+    open_btn = PrimaryPushButton(t("打开命令面板", "Open Command Palette"), outer, FluentIcon.SEARCH)
     open_btn.clicked.connect(lambda: palette.showPalette())
-    run_btn = PushButton("通过管理器执行「适配三维视角」", outer)
+    run_btn = PushButton(t("通过管理器执行「适配三维视角」", 'Run "Fit 3D View" via manager'), outer)
     run_btn.clicked.connect(lambda: mgr.execute("view.fit"))
     row = QHBoxLayout()
     row.addWidget(open_btn)
@@ -619,6 +627,8 @@ def _preview_scene_property_panel(parent=None) -> QWidget:
     lay.addWidget(scene, 1)
     lay.addWidget(panel, 1)
 
+    outer.sceneView = scene
+    outer.propertyPanel = panel
     outer._cleaned = False
 
     def _cleanup():
@@ -792,7 +802,7 @@ def _build_demo_echarts_option(is_dark: bool = False) -> dict:
     accent = "#2bd6e0" if is_dark else "#009faa"
     return {
         "title": {
-            "text": "Liber 组件月度示例趋势",
+            "text": t("Liber 组件月度示例趋势", "Liber Component Monthly Demo Trend"),
             "left": "center",
             "textStyle": {"color": fg, "fontSize": 14},
         },
@@ -811,7 +821,7 @@ def _build_demo_echarts_option(is_dark: bool = False) -> dict:
         },
         "series": [
             {
-                "name": "回归用例",
+                "name": t("回归用例", "Regression Cases"),
                 "type": "bar",
                 "data": [52, 70, 90, 103, 118, 122, 134],
                 "itemStyle": {"color": accent, "borderRadius": [4, 4, 0, 0]},

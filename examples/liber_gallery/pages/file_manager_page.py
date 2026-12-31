@@ -50,6 +50,34 @@ from examples.widgets.data_form_demo import (
     STATUS_LEVELS,
     build_sample_files,
 )
+from ..preview_i18n import is_english, t
+
+_CATEGORY_EN = {
+    "文档": "Document",
+    "配置": "Config",
+    "点云": "Point Cloud",
+    "图像": "Image",
+    "日志": "Log",
+    "文件夹": "Folder",
+}
+_STATUS_EN = {
+    "ready": "Ready",
+    "syncing": "Syncing",
+    "locked": "Locked",
+    "error": "Error",
+}
+
+
+def _type_label_display(label: str) -> str:
+    if is_english():
+        return _CATEGORY_EN.get(str(label), str(label))
+    return str(label)
+
+
+def _status_labels() -> Dict[str, str]:
+    if is_english():
+        return {str(k): _STATUS_EN.get(str(k), str(v)) for k, v in STATUS_LABELS.items()}
+    return STATUS_LABELS
 
 
 def build_paginated_files(total_items: int = 128) -> List[Dict[str, Any]]:
@@ -233,15 +261,15 @@ class FileManagerPage(QWidget):
         header = QHBoxLayout()
         header.setSpacing(10)
 
-        self.titleLabel = StrongBodyLabel("文件管理", self)
+        self.titleLabel = StrongBodyLabel(t("文件管理", "File Manager"), self)
         self.countLabel = CaptionLabel("", self)
-        self.countLabel.setAccessibleName("项目总数")
+        self.countLabel.setAccessibleName(t("项目总数", "Total items"))
         header.addWidget(self.titleLabel)
         header.addWidget(self.countLabel)
         header.addStretch(1)
 
-        self.newButton = PrimaryPushButton("新建", self, FluentIcon.ADD)
-        self.newButton.setAccessibleName("新建文件")
+        self.newButton = PrimaryPushButton(t("新建", "New"), self, FluentIcon.ADD)
+        self.newButton.setAccessibleName(t("新建文件", "Create file"))
         self.newButton.clicked.connect(self._toggle_create_bar)
         header.addWidget(self.newButton)
         root.addLayout(header)
@@ -252,16 +280,16 @@ class FileManagerPage(QWidget):
         cb_layout.setContentsMargins(10, 6, 10, 6)
         cb_layout.setSpacing(8)
         self.createNameEdit = LineEdit(self.createBar)
-        self.createNameEdit.setPlaceholderText("输入文件名或文件夹名，例如：lidar_scan.pcd")
+        self.createNameEdit.setPlaceholderText(t("输入文件名或文件夹名，例如：lidar_scan.pcd", "Enter a file or folder name, e.g. lidar_scan.pcd"))
         self.createTypeCombo = ComboBox(self.createBar)
         for cat in list(FileCategory) + ["文件夹"]:
             label = cat.value if isinstance(cat, FileCategory) else str(cat)
-            self.createTypeCombo.addItem(label, userData=label)
-        self.createConfirmBtn = PrimaryPushButton("确认添加", self.createBar)
+            self.createTypeCombo.addItem(_type_label_display(label), userData=label)
+        self.createConfirmBtn = PrimaryPushButton(t("确认添加", "Add"), self.createBar)
         self.createConfirmBtn.clicked.connect(self._on_confirm_create)
-        self.createCancelBtn = PushButton("取消", self.createBar)
+        self.createCancelBtn = PushButton(t("取消", "Cancel"), self.createBar)
         self.createCancelBtn.clicked.connect(lambda: self.createBar.hide())
-        cb_layout.addWidget(CaptionLabel("新建：", self.createBar))
+        cb_layout.addWidget(CaptionLabel(t("新建：", "New:"), self.createBar))
         cb_layout.addWidget(self.createNameEdit, 1)
         cb_layout.addWidget(self.createTypeCombo)
         cb_layout.addWidget(self.createConfirmBtn)
@@ -274,44 +302,44 @@ class FileManagerPage(QWidget):
         self.commandBar.setAttribute(Qt.WA_StyledBackground, True)
 
         self.searchEdit = SearchLineEdit(self.commandBar)
-        self.searchEdit.setPlaceholderText("搜索文件…")
+        self.searchEdit.setPlaceholderText(t("搜索文件…", "Search files…"))
         self.searchEdit.setClearButtonEnabled(True)
         self.searchEdit.setMinimumWidth(180)
         self.searchEdit.setMaximumWidth(280)
-        self.searchEdit.setAccessibleName("搜索文件")
+        self.searchEdit.setAccessibleName(t("搜索文件", "Search files"))
         self.searchEdit.textChanged.connect(self.setSearchText)
         self.commandBar.addWidget(self.searchEdit)
 
         self.typeFilterCombo = ComboBox(self.commandBar)
-        self.typeFilterCombo.addItem("全部类型", userData="ALL")
+        self.typeFilterCombo.addItem(t("全部类型", "All types"), userData="ALL")
         for label in [c.value for c in FileCategory] + ["文件夹"]:
-            self.typeFilterCombo.addItem(label, userData=label)
-        self.typeFilterCombo.setAccessibleName("按类型筛选")
+            self.typeFilterCombo.addItem(_type_label_display(label), userData=label)
+        self.typeFilterCombo.setAccessibleName(t("按类型筛选", "Filter by type"))
         self.typeFilterCombo.currentIndexChanged.connect(self._on_type_filter_changed)
         self.commandBar.addWidget(self.typeFilterCombo)
 
-        self.filterResetAction = Action(FluentIcon.FILTER, "重置筛选", triggered=self.resetFilters)
+        self.filterResetAction = Action(FluentIcon.FILTER, t("重置筛选", "Reset Filters"), triggered=self.resetFilters)
         self.commandBar.addAction(self.filterResetAction)
         self.commandBar.addSeparator()
 
         self.colSettingsAction = Action(
             FluentIcon.SETTING,
-            "列设置",
+            t("列设置", "Columns"),
             triggered=lambda: self.grid.showColumnConfigMenu(),
         )
         self.commandBar.addAction(self.colSettingsAction)
 
-        self.refreshAction = Action(FluentIcon.SYNC, "刷新", triggered=self.refresh)
+        self.refreshAction = Action(FluentIcon.SYNC, t("刷新", "Refresh"), triggered=self.refresh)
         self.commandBar.addAction(self.refreshAction)
 
         self.deleteCheckedAction = Action(
             FluentIcon.DELETE,
-            "删除已选",
+            t("删除已选", "Delete Selected"),
             triggered=self.deleteCheckedRecords,
         )
         self.commandBar.addHiddenAction(self.deleteCheckedAction)
         self.commandBar.addHiddenAction(
-            Action(FluentIcon.UPDATE, "恢复示例数据", triggered=self.restoreSampleData)
+            Action(FluentIcon.UPDATE, t("恢复示例数据", "Restore Sample Data"), triggered=self.restoreSampleData)
         )
         root.addWidget(self.commandBar)
 
@@ -319,40 +347,40 @@ class FileManagerPage(QWidget):
         opts_row = QHBoxLayout()
         opts_row.setSpacing(10)
 
-        opts_row.addWidget(CaptionLabel("行高：", self))
+        opts_row.addWidget(CaptionLabel(t("行高：", "Row height:"), self))
         self.rowHeightCombo = ComboBox(self)
-        for px, text in ((28, "28 px 紧凑"), (36, "36 px 标准"), (44, "44 px 宽松")):
-            self.rowHeightCombo.addItem(text, userData=px)
+        for px, zh, en in ((28, "28 px 紧凑", "28 px Compact"), (36, "36 px 标准", "36 px Standard"), (44, "44 px 宽松", "44 px Comfortable")):
+            self.rowHeightCombo.addItem(t(zh, en), userData=px)
         self.rowHeightCombo.setCurrentIndex(1)
         self.rowHeightCombo.currentIndexChanged.connect(self._on_row_height_changed)
         opts_row.addWidget(self.rowHeightCombo)
 
-        self.altRowCheck = CheckBox("交替背景", self)
+        self.altRowCheck = CheckBox(t("交替背景", "Alternating rows"), self)
         self.altRowCheck.setChecked(True)
         self.altRowCheck.toggled.connect(lambda on: self.grid.setAlternatingRowColors(on))
         opts_row.addWidget(self.altRowCheck)
 
-        self.hGridCheck = CheckBox("水平分隔线", self)
+        self.hGridCheck = CheckBox(t("水平分隔线", "Horizontal lines"), self)
         self.hGridCheck.setChecked(True)
         self.hGridCheck.toggled.connect(lambda on: self.grid.setShowHorizontalGridLines(on))
         opts_row.addWidget(self.hGridCheck)
 
-        self.vGridCheck = CheckBox("垂直分隔线", self)
+        self.vGridCheck = CheckBox(t("垂直分隔线", "Vertical lines"), self)
         self.vGridCheck.setChecked(False)
         self.vGridCheck.toggled.connect(lambda on: self.grid.setShowVerticalGridLines(on))
         opts_row.addWidget(self.vGridCheck)
 
         opts_row.addStretch(1)
-        opts_row.addWidget(CaptionLabel("状态：", self))
+        opts_row.addWidget(CaptionLabel(t("状态：", "State:"), self))
         self.stateCombo = ComboBox(self)
-        for st, label in (
-            (ViewState.CONTENT, "正常"),
-            (ViewState.EMPTY, "空态"),
-            (ViewState.LOADING, "加载中"),
-            (ViewState.ERROR, "错误"),
+        for st, zh, en in (
+            (ViewState.CONTENT, "正常", "Content"),
+            (ViewState.EMPTY, "空态", "Empty"),
+            (ViewState.LOADING, "加载中", "Loading"),
+            (ViewState.ERROR, "错误", "Error"),
         ):
-            self.stateCombo.addItem(label, userData=st)
-        self.stateCombo.setAccessibleName("切换页面状态")
+            self.stateCombo.addItem(t(zh, en), userData=st)
+        self.stateCombo.setAccessibleName(t("切换页面状态", "Switch page state"))
         self.stateCombo.currentIndexChanged.connect(self._on_state_combo_changed)
         opts_row.addWidget(self.stateCombo)
         root.addLayout(opts_row)
@@ -379,14 +407,14 @@ class FileManagerPage(QWidget):
         self.stateView = StateView(content=self.grid, state=ViewState.CONTENT, parent=self)
         self.stateView.configureState(
             ViewState.EMPTY,
-            title="暂无文件",
-            description="点击右上角「新建」或重置筛选条件以查看项目。",
+            title=t("暂无文件", "No files"),
+            description=t("点击右上角「新建」或重置筛选条件以查看项目。", "Click New in the top-right corner or reset filters to view items."),
             icon=FluentIcon.DOCUMENT,
         )
         self.stateView.configureState(
             ViewState.ERROR,
-            title="加载文件列表失败",
-            description="模拟网络或存储读取异常，请点击重试恢复。",
+            title=t("加载文件列表失败", "Failed to load files"),
+            description=t("模拟网络或存储读取异常，请点击重试恢复。", "Simulated storage/network read error; click retry to recover."),
             icon=FluentIcon.CANCEL,
         )
         self.stateView.setRetryCallback(self._on_retry_requested)
@@ -397,24 +425,24 @@ class FileManagerPage(QWidget):
         footer.setContentsMargins(2, 2, 2, 2)
         footer.setSpacing(8)
 
-        self.selectedLabel = CaptionLabel("已选 0 项", self)
-        self.selectedLabel.setAccessibleName("已选数量")
+        self.selectedLabel = CaptionLabel(t("已选 0 项", "Selected 0"), self)
+        self.selectedLabel.setAccessibleName(t("已选数量", "Selection summary"))
         footer.addWidget(self.selectedLabel)
         footer.addStretch(1)
 
         self.pageInfoLabel = CaptionLabel("", self)
-        self.pageInfoLabel.setAccessibleName("分页信息")
+        self.pageInfoLabel.setAccessibleName(t("分页信息", "Pagination info"))
         footer.addWidget(self.pageInfoLabel)
 
         self.prevPageBtn = TransparentToolButton(FluentIcon.LEFT_ARROW, self)
-        self.prevPageBtn.setToolTip("上一页")
-        self.prevPageBtn.setAccessibleName("上一页")
+        self.prevPageBtn.setToolTip(t("上一页", "Previous page"))
+        self.prevPageBtn.setAccessibleName(t("上一页", "Previous page"))
         self.prevPageBtn.clicked.connect(self.prevPage)
         footer.addWidget(self.prevPageBtn)
 
         self.nextPageBtn = TransparentToolButton(FluentIcon.RIGHT_ARROW, self)
-        self.nextPageBtn.setToolTip("下一页")
-        self.nextPageBtn.setAccessibleName("下一页")
+        self.nextPageBtn.setToolTip(t("下一页", "Next page"))
+        self.nextPageBtn.setAccessibleName(t("下一页", "Next page"))
         self.nextPageBtn.clicked.connect(self.nextPage)
         footer.addWidget(self.nextPageBtn)
 
@@ -434,14 +462,14 @@ class FileManagerPage(QWidget):
         return [
             DataColumn(
                 key="name",
-                title="名称",
+                title=t("名称", "Name"),
                 columnType=DataColumnType.TEXT,
                 editable=True,
                 stretch=True,
             ),
             DataColumn(
                 key="size_kb",
-                title="大小",
+                title=t("大小", "Size"),
                 columnType=DataColumnType.NUMBER,
                 width=110,
                 formatter=_format_size,
@@ -449,7 +477,7 @@ class FileManagerPage(QWidget):
             ),
             DataColumn(
                 key="mtime",
-                title="修改时间",
+                title=t("修改时间", "Modified"),
                 columnType=DataColumnType.DATE,
                 width=145,
                 dateFormat="%m-%d %H:%M",
@@ -457,21 +485,21 @@ class FileManagerPage(QWidget):
             ),
             DataColumn(
                 key="type_label",
-                title="类型",
+                title=t("类型", "Type"),
                 columnType=DataColumnType.TEXT,
                 width=96,
             ),
             DataColumn(
                 key="status",
-                title="状态",
+                title=t("状态", "Status"),
                 columnType=DataColumnType.STATUS,
                 width=96,
-                statusMap=STATUS_LABELS,
+                statusMap=_status_labels(),
                 statusLevelMap=STATUS_LEVELS,
             ),
             DataColumn(
                 key="owner",
-                title="负责人",
+                title=t("负责人", "Owner"),
                 columnType=DataColumnType.TEXT,
                 width=96,
                 visible=False,
@@ -880,7 +908,12 @@ class FileManagerPage(QWidget):
         # Push current page rows without letting proxy re-sort (global sort handled above)
         self._syncing_page_checks = True
         try:
-            self.grid.setRecords(page_rows, idField="id")
+            display_rows = (
+                [dict(r, type_label=_type_label_display(r.get("type_label", ""))) for r in page_rows]
+                if is_english()
+                else page_rows
+            )
+            self.grid.setRecords(display_rows, idField="id")
             page_checked = [r["id"] for r in page_rows if r["id"] in self._checked_ids]
             self.grid.setCheckedIds(page_checked)
         finally:
@@ -888,11 +921,11 @@ class FileManagerPage(QWidget):
 
         # Update header/footer labels
         if total_filtered == len(self._all_records):
-            self.countLabel.setText(f"{len(self._all_records)} 项")
+            self.countLabel.setText(t(f"{len(self._all_records)} 项", f"{len(self._all_records)} items"))
         else:
-            self.countLabel.setText(f"{total_filtered} / {len(self._all_records)} 项")
+            self.countLabel.setText(t(f"{total_filtered} / {len(self._all_records)} 项", f"{total_filtered} / {len(self._all_records)} items"))
 
-        sel_text = f"已选 {len(self._checked_ids)} 项"
+        sel_text = t(f"已选 {len(self._checked_ids)} 项", f"Selected {len(self._checked_ids)}")
         self.selectedLabel.setText(sel_text)
 
         if total_filtered == 0:
@@ -959,7 +992,7 @@ class FileManagerPage(QWidget):
                     visible_ids.add(rid)
         self._checked_ids.difference_update(visible_ids)
         self._checked_ids.update(checked_page_ids)
-        sel_text = f"已选 {len(self._checked_ids)} 项"
+        sel_text = t(f"已选 {len(self._checked_ids)} 项", f"Selected {len(self._checked_ids)}")
         self.selectedLabel.setText(sel_text)
         self.selectionSummaryChanged.emit(sel_text)
 

@@ -19,13 +19,13 @@
   <meta property="og:description" content="抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/liber-windows/drawer-window.png">
   <meta property="og:image:alt" content="窗口（M3–M9 扩展） — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="窗口（M3–M9 扩展） | PySide6-Fluent-Kit 文档">
   <meta name="twitter:description" content="抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。">
-  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"窗口（M3–M9 扩展） | PySide6-Fluent-Kit 文档","description":"抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 窗口（M3–M9 扩展）, 窗口与导航, DrawerWindow / Drawer, FluentHybridWindow / HybridSplashScreen","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"窗口（M3–M9 扩展）","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html"}]}]}</script>
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/liber-windows/drawer-window.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"窗口（M3–M9 扩展） | PySide6-Fluent-Kit 文档","description":"抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/widgets/liber-windows/drawer-window.png","keywords":"PySide6, Fluent Design, PySide6-Fluent-Kit, fluentkit, 窗口（M3–M9 扩展）, 窗口与导航, DrawerWindow / Drawer, FluentHybridWindow / HybridSplashScreen","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"窗口（M3–M9 扩展）","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -142,6 +142,11 @@
       <section id="drawer-window" class="seo-widget">
 <h3>DrawerWindow / Drawer</h3>
 <p>支持左/右滑出抽屉面板的窗口容器组件，提供内嵌 Drawer 实时交互演示与独立 DrawerWindow 启动入口。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-windows/drawer-window.png" alt="DrawerWindow / Drawer 统一桌面 Gallery 预览" loading="lazy">
+<figcaption>DrawerWindow / Drawer（统一桌面 Gallery 渲染）</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DrawerWindow, Drawer</code></td></tr><tr><th>构造签名</th><td><code>DrawerWindow(parent=None) / Drawer(parent_container, direction)</code></td></tr><tr><th>常用方法</th><td>show_drawer(), hide_drawer()</td></tr><tr><th>常用信号</th><td>继承 QWidget / FluentWindow</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtWidgets import QWidget
 from fluentkit import Drawer
@@ -153,6 +158,11 @@ drawer.show_drawer()</code></pre>
       <section id="hybrid-window" class="seo-widget">
 <h3>FluentHybridWindow / HybridSplashScreen</h3>
 <p>基于 QML 标题栏/动效启动屏与 QWidget 内容页混合的桌面窗口框架（缺 QtQuick 时优雅降级）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-windows/hybrid-window.png" alt="FluentHybridWindow / HybridSplashScreen 统一桌面 Gallery 预览" loading="lazy">
+<figcaption>FluentHybridWindow / HybridSplashScreen（统一桌面 Gallery 渲染）</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.hybrid import FluentHybridWindow, HybridSplashScreen</code></td></tr><tr><th>构造签名</th><td><code>FluentHybridWindow(parent=None) / HybridSplashScreen(parent=None)</code></td></tr><tr><th>常用方法</th><td>addSubInterface(...), show()</td></tr><tr><th>常用信号</th><td>继承 QWidget</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit.hybrid import FluentHybridWindow
 
