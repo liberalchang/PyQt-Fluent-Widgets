@@ -177,8 +177,8 @@ browser = TextBrowser()</code></pre>
 <h3>LabelLineEdit</h3>
 <p>二开新增的内联前缀/后缀标签输入框（继承 <code>LineEdit</code>），无需手写外层布局。</p>
 <div class="seo-images">
-<figure><img src="../assets/label-line-edit.png" alt="LabelLineEdit 前后缀标签输入框实拍" loading="lazy">
-<figcaption>LabelLineEdit：内联前缀 / 后缀标签</figcaption>
+<figure><img src="../assets/widgets/text-inputs/LabelLineEdit.png" alt="LabelLineEdit 控件截图" loading="lazy">
+<figcaption>LabelLineEdit</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import LabelLineEdit</code></td></tr><tr><th>构造签名</th><td><code>LabelLineEdit(parent=None, prefix: str=None, suffix: str=None)</code></td></tr><tr><th>常用方法</th><td><code>setLabel(...)</code>、<code>setPrefix(prefix)</code>、<code>setSuffix(suffix)</code></td></tr></tbody></table></div>
@@ -191,8 +191,8 @@ dist.setText(&quot;2.40&quot;)</code></pre>
 <h3>CodeEdit</h3>
 <p>代码编辑框。可通过 <code>from fluentkit import CodeEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-text-inputs.png" alt="扩展文本与代码输入总览（6 个真实 Qt 渲染）" loading="lazy">
-<figcaption>扩展文本与代码输入总览（6 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/text-inputs/CodeEdit.png" alt="CodeEdit 控件截图" loading="lazy">
+<figcaption>CodeEdit</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CodeEdit</code></td></tr><tr><th>构造签名</th><td><code>CodeEdit(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setLineNumbersVisible</code>, <code>setCurrentLineHighlighted</code>, <code>setTabSize</code>, <code>setUseSpaces</code></td></tr><tr><th>常用信号</th><td><code>lineCountChanged</code></td></tr></tbody></table></div>
@@ -203,6 +203,11 @@ widget = CodeEdit()</code></pre>
       <section id="PinBox" class="seo-widget">
 <h3>PinBox</h3>
 <p>PIN 码输入框。可通过 <code>from fluentkit import PinBox</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/text-inputs/PinBox.png" alt="PinBox 控件截图" loading="lazy">
+<figcaption>PinBox</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import PinBox</code></td></tr><tr><th>构造签名</th><td><code>PinBox(length=6, parent=None, *, numericOnly=True, masked=False, spacing=8)</code></td></tr><tr><th>常用方法</th><td><code>setLength</code>, <code>setNumericOnly</code>, <code>setAllowedPattern</code>, <code>setMasked</code></td></tr><tr><th>常用信号</th><td><code>textChanged</code>, <code>pinCompleted</code>, <code>completed</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import PinBox
 
@@ -211,6 +216,11 @@ widget = PinBox()</code></pre>
       <section id="TokenLineEdit" class="seo-widget">
 <h3>TokenLineEdit</h3>
 <p>标签输入框。可通过 <code>from fluentkit import TokenLineEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/text-inputs/TokenLineEdit.png" alt="TokenLineEdit 控件截图" loading="lazy">
+<figcaption>TokenLineEdit</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TokenLineEdit</code></td></tr><tr><th>构造签名</th><td><code>TokenLineEdit(parent=None, *, allowDuplicates=False, maxTokens=-1, delimiters=(&#39;,&#39;, &#39;;&#39;))</code></td></tr><tr><th>常用方法</th><td><code>setTokens</code>, <code>addToken</code>, <code>removeToken</code>, <code>clearTokens</code></td></tr><tr><th>常用信号</th><td><code>tokensChanged</code>, <code>tokenAdded</code>, <code>tokenRemoved</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import TokenLineEdit
 
@@ -220,6 +230,11 @@ widget.setTokens([&quot;设计&quot;, &quot;开发&quot;])</code></pre>
       <section id="OutlinedTextEdit" class="seo-widget">
 <h3>OutlinedTextEdit</h3>
 <p>描边富文本框。可通过 <code>from fluentkit import OutlinedTextEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/text-inputs/OutlinedTextEdit.png" alt="OutlinedTextEdit 控件截图" loading="lazy">
+<figcaption>OutlinedTextEdit</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import OutlinedTextEdit</code></td></tr><tr><th>构造签名</th><td><code>OutlinedTextEdit(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setError</code>, <code>setCustomFocusedBorderColor</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import OutlinedTextEdit
 
@@ -228,6 +243,11 @@ widget = OutlinedTextEdit()</code></pre>
       <section id="OutlinedPlainTextEdit" class="seo-widget">
 <h3>OutlinedPlainTextEdit</h3>
 <p>描边纯文本编辑框。可通过 <code>from fluentkit import OutlinedPlainTextEdit</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/text-inputs/OutlinedPlainTextEdit.png" alt="OutlinedPlainTextEdit 控件截图" loading="lazy">
+<figcaption>OutlinedPlainTextEdit</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import OutlinedPlainTextEdit</code></td></tr><tr><th>构造签名</th><td><code>OutlinedPlainTextEdit(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setError</code>, <code>setCustomFocusedBorderColor</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import OutlinedPlainTextEdit
 
@@ -236,6 +256,11 @@ widget = OutlinedPlainTextEdit()</code></pre>
       <section id="OutlinedTextBrowser" class="seo-widget">
 <h3>OutlinedTextBrowser</h3>
 <p>描边富文本浏览器。可通过 <code>from fluentkit import OutlinedTextBrowser</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/text-inputs/OutlinedTextBrowser.png" alt="OutlinedTextBrowser 控件截图" loading="lazy">
+<figcaption>OutlinedTextBrowser</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import OutlinedTextBrowser</code></td></tr><tr><th>构造签名</th><td><code>OutlinedTextBrowser(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setBorderRadius</code>, <code>setError</code>, <code>setCustomFocusedBorderColor</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import OutlinedTextBrowser
 

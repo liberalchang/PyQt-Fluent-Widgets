@@ -173,8 +173,8 @@ spinner = IndeterminateProgressRing()</code></pre>
 <h3>FilledProgressBar</h3>
 <p>填充进度条。可通过 <code>from fluentkit import FilledProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-progress.png" alt="扩展进度指示与仪表盘总览（6 个真实 Qt 渲染）" loading="lazy">
-<figcaption>扩展进度指示与仪表盘总览（6 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/progress/FilledProgressBar.png" alt="FilledProgressBar 控件截图" loading="lazy">
+<figcaption>FilledProgressBar</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FilledProgressBar</code></td></tr><tr><th>构造签名</th><td><code>FilledProgressBar(parent=None, useAni=True, height=18)</code></td></tr><tr><th>常用方法</th><td><code>setVal</code>, <code>setUseAni</code>, <code>setBorderRadius</code>, <code>setCustomBarColor</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code></td></tr></tbody></table></div>
@@ -185,6 +185,11 @@ widget = FilledProgressBar()</code></pre>
       <section id="ProgressPushButton" class="seo-widget">
 <h3>ProgressPushButton</h3>
 <p>进度按钮。可通过 <code>from fluentkit import ProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/ProgressPushButton.png" alt="ProgressPushButton 控件截图" loading="lazy">
+<figcaption>ProgressPushButton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressPushButton</code></td></tr><tr><th>构造签名</th><td><code>ProgressPushButton(text=&#39;&#39;, parent=None, icon=None, minimum=0, maximum=100, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setUseAni</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>progressChanged</code>, <code>finished</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ProgressPushButton
 
@@ -194,6 +199,11 @@ widget.setValue(60)</code></pre>
       <section id="IndeterminateProgressPushButton" class="seo-widget">
 <h3>IndeterminateProgressPushButton</h3>
 <p>加载状态按钮。可通过 <code>from fluentkit import IndeterminateProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/IndeterminateProgressPushButton.png" alt="IndeterminateProgressPushButton 控件截图" loading="lazy">
+<figcaption>IndeterminateProgressPushButton</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import IndeterminateProgressPushButton</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressPushButton(text=&#39;&#39;, parent=None, icon=None, loadingText=&#39;&#39;, disableWhileLoading=True)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setLoadingText</code>, <code>setLoading</code>, <code>start</code></td></tr><tr><th>常用信号</th><td><code>loadingChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import IndeterminateProgressPushButton
 
@@ -203,6 +213,11 @@ widget.start()</code></pre>
       <section id="StepProgressBar" class="seo-widget">
 <h3>StepProgressBar</h3>
 <p>步骤进度条。可通过 <code>from fluentkit import StepProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/StepProgressBar.png" alt="StepProgressBar 控件截图" loading="lazy">
+<figcaption>StepProgressBar</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StepProgressBar</code></td></tr><tr><th>构造签名</th><td><code>StepProgressBar(steps=None, parent=None, orientation=Qt.Horizontal)</code></td></tr><tr><th>常用方法</th><td><code>setSteps</code>, <code>addStep</code>, <code>setCurrentStep</code>, <code>nextStep</code></td></tr><tr><th>常用信号</th><td><code>currentStepChanged</code>, <code>stepClicked</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import StepProgressBar
 
@@ -212,6 +227,11 @@ widget.setCurrentStep(1)</code></pre>
       <section id="MultiSegmentProgressRing" class="seo-widget">
 <h3>MultiSegmentProgressRing</h3>
 <p>分段进度环。可通过 <code>from fluentkit import MultiSegmentProgressRing</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/MultiSegmentProgressRing.png" alt="MultiSegmentProgressRing 控件截图" loading="lazy">
+<figcaption>MultiSegmentProgressRing</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MultiSegmentProgressRing</code></td></tr><tr><th>构造签名</th><td><code>MultiSegmentProgressRing(parent=None, strokeWidth=10, gapAngle=2.0, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setSegments</code>, <code>addSegment</code>, <code>clearSegments</code>, <code>setTotal</code></td></tr><tr><th>常用信号</th><td><code>segmentsChanged</code>, <code>segmentClicked</code>, <code>segmentHovered</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import MultiSegmentProgressRing
 
@@ -220,6 +240,11 @@ widget = MultiSegmentProgressRing()</code></pre>
       <section id="RadialGauge" class="seo-widget">
 <h3>RadialGauge</h3>
 <p>仪表盘。可通过 <code>from fluentkit import RadialGauge</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/RadialGauge.png" alt="RadialGauge 控件截图" loading="lazy">
+<figcaption>RadialGauge</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RadialGauge</code></td></tr><tr><th>构造签名</th><td><code>RadialGauge(parent=None, minimum=0.0, maximum=100.0, unit=&#39;&#39;, title=&#39;&#39;, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setUnit</code>, <code>setTitle</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import RadialGauge
 

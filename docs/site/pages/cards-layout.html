@@ -195,8 +195,8 @@ layout.addWidgets([BodyLabel(&quot;第一行&quot;), BodyLabel(&quot;第二行&q
 <h3>WaterfallLayout</h3>
 <p>瀑布流布局。可通过 <code>from fluentkit import WaterfallLayout</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
 <div class="seo-images">
-<figure><img src="../assets/ext/ext-cards-layout.png" alt="瀑布流与仪表盘卡片总览（4 个真实 Qt 渲染）" loading="lazy">
-<figcaption>瀑布流与仪表盘卡片总览（4 个真实 Qt 渲染）</figcaption>
+<figure><img src="../assets/widgets/cards-layout/WaterfallLayout.png" alt="WaterfallLayout 控件截图" loading="lazy">
+<figcaption>WaterfallLayout</figcaption>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import WaterfallLayout</code></td></tr><tr><th>构造签名</th><td><code>WaterfallLayout(parent=None, *, column_width=200, column_count=0, horizontal_spacing=12, vertical_spacing=12, need_ani=False, is_tight=True)</code></td></tr><tr><th>常用方法</th><td><code>setColumnWidth</code>, <code>setColumnCount</code>, <code>setMinColumnCount</code>, <code>setMaxColumnCount</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
@@ -207,6 +207,11 @@ widget = WaterfallLayout()</code></pre>
       <section id="AccentCardWidget" class="seo-widget">
 <h3>AccentCardWidget</h3>
 <p>渐变背景卡片组件。可通过 <code>from fluentkit import AccentCardWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/cards-layout/AccentCardWidget.png" alt="AccentCardWidget 控件截图" loading="lazy">
+<figcaption>AccentCardWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import AccentCardWidget</code></td></tr><tr><th>构造签名</th><td><code>AccentCardWidget(parent=None, startColor=None, endColor=None, angle=135.0)</code></td></tr><tr><th>常用方法</th><td><code>setGradientColors</code>, <code>setAccentColor</code>, <code>clearCustomGradient</code>, <code>setGradientAngle</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import AccentCardWidget
 
@@ -215,6 +220,11 @@ widget = AccentCardWidget()</code></pre>
       <section id="DashboardCardWidget" class="seo-widget">
 <h3>DashboardCardWidget</h3>
 <p>仪表盘卡片。可通过 <code>from fluentkit import DashboardCardWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/cards-layout/DashboardCardWidget.png" alt="DashboardCardWidget 控件截图" loading="lazy">
+<figcaption>DashboardCardWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import DashboardCardWidget</code></td></tr><tr><th>构造签名</th><td><code>DashboardCardWidget(title=&#39;&#39;, value=&#39;&#39;, subtitle=&#39;&#39;, icon=None, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setValue</code>, <code>setSubtitle</code>, <code>setTrend</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import DashboardCardWidget
 
@@ -223,6 +233,11 @@ widget = DashboardCardWidget(&quot;项目&quot;, &quot;12&quot;)</code></pre>
       <section id="ContentDashboardCardWidget" class="seo-widget">
 <h3>ContentDashboardCardWidget</h3>
 <p>带内容区的仪表盘卡片。可通过 <code>from fluentkit import ContentDashboardCardWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/cards-layout/ContentDashboardCardWidget.png" alt="ContentDashboardCardWidget 控件截图" loading="lazy">
+<figcaption>ContentDashboardCardWidget</figcaption>
+</figure>
+</div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ContentDashboardCardWidget</code></td></tr><tr><th>构造签名</th><td><code>ContentDashboardCardWidget(title=&#39;&#39;, value=&#39;&#39;, subtitle=&#39;&#39;, icon=None, footerText=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addContentWidget</code>, <code>setContentWidget</code>, <code>setFooterText</code>, <code>addFooterWidget</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
 <pre class="seo-code"><code>from fluentkit import ContentDashboardCardWidget
 
