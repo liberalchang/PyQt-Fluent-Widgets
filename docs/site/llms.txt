@@ -27,52 +27,23 @@ Version: 2.1.2 (2026-12-31)
 - [Qt Designer 提升控件](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/designer.html): 面向使用 Qt Designer（.ui 文件）可视化排版的开发者，介绍如何将原生 Qt 控件提升（Promote）为 fluentkit 控件并配合 pyside6-uic 编译使用。
 - [国际化与翻译](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/i18n.html): 介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。
 - [常见问题 FAQ](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/faq.html): 汇总与 PySide6-Fluent-Widgets / qfluentwidgets 的关系与替代选择、安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频问题。
-- [按钮](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html): 提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。
-- [复选框与开关](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html): 涵盖三态复选框 CheckBox 与带滑动指示动画的 SwitchButton。
-- [下拉框](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html): 提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。
-- [滑动条与数值输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html): 官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。
-- [文本与标签输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html): 覆盖单行输入、搜索框、密码框、多行编辑（TextEdit、PlainTextEdit、TextBrowser）以及二开 LabelLineEdit。
-- [标签与图标](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html): 提供 Windows 11 字阶规范的排版标签、头像与图片标签及主题自适应图标控件。内置图标与自定义图标教程见 图标指南，扩展图标库见 AntDesignIcon 与 DrawIcon。
-- [卡片与布局](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html): 涵盖三层卡片、分组卡片、流式/自适应布局与分割线。
-- [Fluent 窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html): 提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。
-- [导航组件](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html): 涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。
-- [消息条与徽标](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html): 覆盖非阻塞通知消息条、数字/红点徽标与后台任务状态浮窗。
-- [提示、浮出与菜单](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html): 涵盖 ToolTip 与悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。
-- [进度指示](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html): 提供确定进度与不确定加载态两种线形与环形指示器。
-- [列表、树与表格](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html): 统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。
-- [标签页、翻页与滚动](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html): 提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。
-- [日期与时间](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html): 提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。
-- [弹窗与对话框](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html): 基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。
-- [设置卡片](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html): 面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。
-- [亚克力与多媒体](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html): 这两个子包默认不在顶层 fluentkit 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。
-- [主题、配置与路由](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html): 提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。
-- [顶部导航窗口与导航栏](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html): 在官方侧边导航之外新增水平顶部导航方案，支持响应式双阈值宽度折叠（hideWidth / showWidth）与返回按钮。
-- [抽屉窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html): 提供带半透明遮罩与平滑滑动动画的四方向抽屉容器，适合属性检查器、筛选面板与临时详情页。
-- [QML Hybrid 混合窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html): 结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。fluentkit.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突。
-- [分割器](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html): 扩展原生 QSplitter，提供带折叠按钮的 FluentSplitter 与极简仅拖拽 DragOnlySplitter（手柄类 FluentSplitterHandle / DragOnlySplitterHandle / CollapseButton 为内部子件）。
-- [菜单栏](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html): 贴合 Fluent 视觉样式的应用顶栏菜单，可直接嵌入 FluentWindow.setMenuBar。
-- [命令栏（官方与增强）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html): 包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。
-- [工具面板](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html): 面向绘图、标注、CAD 与图像编辑软件的紧凑工具面板，支持数据字典驱动、子工具弹出与互斥选中。
-- [扩展颜色选择器](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html): 在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。
-- [Vispy 2D/3D 与交互绘图](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html): 基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架，内置原生 Fluent 风格的 DrawingViewWorkbench 二维绘图工作台（支持功能区域工具 Z、空白画布从零绘制、路径自动建站与约束校验、正/反/双向路径方向、实时相机同步与 SVG 导出）。
-- [ECharts 图表](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html): 基于 FramelessWebEngineView 封装 ECharts 容器、全局图表管理器与 10+ 类图表预设。Windows 下创建 EChartsWidget 必须传入有效的 QWidget 父对象（底层会访问 parent.window）。
-- [流式对话 (WebEngine)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html): 基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 "dark" / "light"。
-- [原生对话 (纯 Qt)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html): 无需 WebEngine、零额外第三方依赖的纯 Qt Fluent 2 风格对话气泡与会话视图，已由顶层 fluentkit 直接导出。
-- [AntDesignIcon 与 DrawIcon](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html): 在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。
-- [数据工作区与业务组合 (M14 / M22 / M28)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html): 覆盖独立子包 fluentkit.components.data_workspace 全部 54 项惰性导出（PEP 562，零 QtWidgets 预加载、零重型依赖）及 examples.app_workflows 的 4 个可运行工作流示例（共 10 项导出：4 对 Page/Window。
-- [工作区与停靠外壳 (M5 / M14)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html): 覆盖独立子包 fluentkit.components.workspace 全部 38 项导出（多文档标签、工作区快照与预设、响应式三栏壳层、自动隐藏停靠、撤销重做、任务/日志/通知中心与多屏恢复工具），并补齐 FluentDockHost 与自适应布局/主从视图配套枚举。
-- [多会话 AI 协作工作台 (M8 / M16)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html): 覆盖独立子包 fluentkit.components.conversations 全部 60 项导出（多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 顶层配套枚举与卡片组。
-- [输入（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html): 数值、单位、路径、增强输入、颜色选择器与对话输入控件。
-- [数据（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html): 数据管理组合页、可排序表格、数据网格、属性表与表单。
-- [导航（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html): 顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。
-- [命令（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html): 共享 QAction 的命令栏、变体命令栏、工具面板与命令面板。
-- [窗口（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html): 抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。
-- [布局（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html): 自适应布局、列表详情、停靠面板与分割器。
-- [反馈（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html): 状态视图、空态、骨架屏、状态徽标、标签与状态栏。
-- [图标（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html): AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon 图标库浏览。
-- [绘图（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html): 三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。
-- [图表（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html): ECharts 可视化与图表管理器（缺依赖时优雅提示）。
-- [AI（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html): 原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。
+- [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html): 按钮、选择、下拉、文本输入、数值与滑动、日期与时间、颜色选择、路径与快捷键等输入控件。
+- [布局](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html): 布局容器、分栏与主从、停靠面板与滚动容器。
+- [卡片与设置](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-cards.html): 卡片容器、设置卡片与颜色设置卡片。
+- [数据与表单](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-data.html): 列表与树、表格、属性与表单、分页与翻页。
+- [导航](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html): 侧栏导航、顶部与分段导航、标签页与翻页、轻量筛选。
+- [菜单与命令](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html): 菜单、命令栏与工具面板。
+- [窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html): Fluent 窗口家族、顶部导航窗口、抽屉窗口、混合窗口与辅助窗口。
+- [反馈与弹窗](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html): 提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。
+- [图标](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-icons.html): 图标库与图标浏览指南。
+- [外观与标签](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-appearance.html): 文本标签、图标、头像与图片控件。
+- [多媒体](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-multimedia.html): 播放器、图片工具、音频与文件拖放、轮播与时间线及其他媒体控件。
+- [材质与主题](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html): 窗口材质、Acrylic 材质适配控件、主题与样式。
+- [数据工作区与业务组合](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html): 远程选择、异步表单向导、数据网格与虚拟化、过滤与属性绑定、异步请求治理与业务组合页。
+- [工作区与停靠外壳](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-workspace.html): 文档标签、工作区管理、停靠与自动隐藏、撤销重做、任务与通知。
+- [绘图与三维工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-drawing.html): 画布、工作台、三维场景、场景面板与辅助、数据模型与扩展协议。
+- [AI 协作工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html): 助手与流式对话、对话视图、AI 卡片、多会话工作区与宿主适配。
+- [图表管理](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html): ECharts 图表控件、图表管理与降级。
 
 ## English documentation pages
 
@@ -87,49 +58,69 @@ Version: 2.1.2 (2026-12-31)
 - [Qt Designer Promoted Widgets](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/designer.html): For developers laying out UIs visually with Qt Designer (.ui files): how to promote native Qt widgets to fluentkit widgets and compile them with.
 - [Internationalization & Translation](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/i18n.html): How to use FluentTranslator to load the library built-in multilingual translations, and how to combine it with your own .qm files for full.
 - [Frequently Asked Questions (FAQ)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/faq.html): Answers to common questions about the relationship to PySide6-Fluent-Widgets / qfluentwidgets and PySide6 Fluent UI alternatives, plus install conflicts.
-- [Buttons](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/buttons.html): Provides all user-facing button variants (corresponding to the 26 exports of button.py, where ToggleButton and SplitWidgetBase are internal base classes).
-- [Checkboxes and Switches](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/selection.html): Covers the tri-state CheckBox and the SwitchButton with an animated sliding indicator.
-- [Combo Boxes](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/combos.html): Provides the standard combo box, the editable combo box, and ModelComboBox, which binds directly to a Qt model.
-- [Sliders and Numeric Input](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/sliders.html): The official set provides Slider and the full SpinBox family; the extended edition adds ClickableSlider for click-to-seek and ToolTipSlider with a drag.
-- [Text and Label Input](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/text-inputs.html): Covers single-line input, search boxes, password boxes, multi-line editors (TextEdit, PlainTextEdit, TextBrowser), and the extended LabelLineEdit.
-- [Labels and Icons](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/labels-icons.html): Provides typography labels following the Windows 11 type ramp, avatar and image labels, and theme-adaptive icon widgets.
-- [Cards and Layouts](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/cards-layout.html): Covers the three card layers, grouped cards, flow/adaptive layouts, and separators.
-- [Fluent Windows](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/windows.html): Provides WinUI 3-style main windows with side navigation and a splash screen. For the extended horizontal top navigation, see "Top Navigation".
-- [Navigation Widgets](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/navigation-widgets.html): Covers the core side navigation pieces (NavigationInterface, NavigationBar, NavigationPanel), avatar and tree navigation items, in-page Pivot.
-- [Info Bars and Badges](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/feedback.html): Covers non-blocking notification info bars, numeric/dot badges, and background task status toasts.
-- [Tooltips, Flyouts, and Menus](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/flyout-menu.html): Covers ToolTip and the hover-tooltip filter, arrow-anchored teaching tips (TeachingTip, TeachingTipView, PopupTeachingTip), lightweight flyouts (Flyout.
-- [Progress Indicators](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/progress.html): Provides linear and circular indicators in both determinate and indeterminate loading states.
-- [Lists, Trees, and Tables](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-views.html): Fluent delegates and smooth scrolling for standard Qt view widgets; the extended edition adds a tri-state smart-sorting table solution.
-- [Tabs, Paging, and Scrolling](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tabs-scroll.html): Provides multi-document tab bars, carousel image views and delegates, page indicator dots, smooth scroll containers/delegates, and Fluent scrollbars.
-- [Date and Time](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/date-time.html): Provides drop-down calendar pickers and wheel-style date/time pickers with Chinese and English layouts.
-- [Pop-ups and Dialogs](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/dialogs.html): A Fluent modal dialog system built on an overlay mask. For extended color picker widgets (CircleColorPicker, ScreenColorPicker, etc.).
-- [Settings Cards](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/settings.html): Ready-to-use card groups for application settings pages, supporting direct binding to qconfig for automatic persistence.
-- [Acrylic and Multimedia](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/material-media.html): These two subpackages are not auto-exported from the top-level fluentkit by default; import them explicitly from the subpackages.
-- [Theme, Config, and Routing](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/common-utils.html): Provides global config persistence, theme switching and system light/dark monitoring, page routing, and i18n translation (non-visual APIs).
-- [Top Navigation Window and Navigation Bar](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/top-navigation.html): Adds a horizontal top-navigation option alongside the official sidebar navigation, with responsive two-threshold width collapsing (hideWidth / showWidth).
-- [Drawer Window](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/drawer-window.html): Provides a four-direction drawer container with a translucent overlay and smooth slide animation, suited to property inspectors, filter panels.
-- [QML Hybrid Window](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/hybrid-window.html): Combines Qt Widgets business pages with a QML motion shell (sidebar, title bar, splash screen).
-- [Splitters](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/splitter.html): Extends the native QSplitter with FluentSplitter (with collapse buttons) and the minimal drag-only DragOnlySplitter (handle classes FluentSplitterHandle /.
-- [Menu Bar](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/menu-bar.html): An application top menu bar styled to match Fluent visuals, embeddable directly via FluentWindow.setMenuBar.
-- [Command Bars (Official & Enhanced)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/command-bar.html): Covers the official horizontal CommandBar / CommandBarView plus the custom vertical, responsive auto-overflow.
-- [Tool Panels](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/tool-panel.html): Compact tool panels for drawing, annotation, CAD, and image-editing software, supporting data-dictionary-driven setup, sub-tool popups.
-- [Extended Color Pickers](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/color-pickers.html): Adds circular preset swatches, a global screen color picker, dropdown palettes, and four integrated color buttons on top of the official ColorDialog.
-- [Vispy 2D/3D and Interactive Drawing](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/vispy.html): Vispy-based GPU-accelerated 2D/3D visualization and interactive primitive-editing framework.
-- [ECharts Charts](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/echarts.html): Wraps an ECharts container, a global chart manager, and 10+ chart preset categories on top of FramelessWebEngineView.
-- [Streaming Chat (WebEngine)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-streaming.html): An AI streaming chat component built on QWebEngineView + marked + highlight.js + KaTeX.
-- [Native Chat (Pure Qt)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/chat-native.html): Pure Qt Fluent 2-style chat bubbles and conversation view with no WebEngine and no extra third-party dependencies.
-- [AntDesignIcon and DrawIcon](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/extra-icons.html): Adds two theme-adaptive SVG icon enums alongside the official FluentIcon: AntDesignIcon with 600 common icons, and DrawIcon with 9 drawing-specific icons.
-- [Data Workspace and Business Workflows (M14 / M22 / M28)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/data-workspace.html): Covers all 54 lazy exports of the standalone fluentkit.components.data_workspace subpackage (PEP 562, zero QtWidgets preloading.
-- [Workspace and Dock Shell (M5 / M14)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/workspace-tools.html): Covers all 38 exports of the standalone fluentkit.components.workspace subpackage (multi-document tabs, workspace snapshots and presets.
-- [Multi-Conversation AI Workspace (M8 / M16)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/ai-conversations.html): Covers all 60 exports of the standalone fluentkit.components.conversations subpackage ( multi-conversation AI workspace, virtualized long message list.
-- [Input (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-input.html): Numeric, unit, path, enhanced input, color picker, and chat input widgets.
-- [Data (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-data.html): Composite data management page, sortable table, data grid, property grid, and form.
-- [Navigation (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-navigation.html): Lightweight mode for the top horizontal navigation bar, the top navigation window, and the menu bar.
-- [Command (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-command.html): Command bar sharing QAction, command bar variants, tool panel, and command palette.
-- [Windows (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-windows.html): Drawer window, QML Hybrid window, and multi-form window framework.
-- [Layout (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-layout.html): Adaptive layout, list-details view, dock panel, and splitters.
-- [Feedback (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-feedback.html): State views, empty states, skeletons, status badges, tags, and status bar.
-- [Icons (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-icons.html): Browse the AntDesignIcon (600), DrawIcon (9), and FluentIcon icon libraries.
-- [Drawing (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-drawing.html): 3D scene viewer, layer and property linkage, view aids, measurement, and Vispy 2D/3D/drawing.
-- [Charts (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-charts.html): ECharts visualization and chart manager (graceful notice when dependencies are missing).
-- [AI (M3–M9 Extensions)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/liber-ai.html): Native streaming AI assistant, WebEngine streaming chat, native chat, tool calls, diffs, approvals, and citations.
+- [Input](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-input.html): Input controls: buttons, selection, combo boxes, text input, numeric and sliders, date and time, color pickers, and paths and shortcuts.
+- [Layout](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html): Layout containers, splitters and master-detail views, dock panels, and scrolling containers.
+- [Cards & Settings](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-cards.html): Card containers, setting cards, and color setting cards.
+- [Data & Forms](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-data.html): Lists and trees, tables, properties and forms, and pagination.
+- [Navigation](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-navigation.html): Sidebar navigation, top and segmented navigation, tabs and paging, and lite filters.
+- [Menus & Commands](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html): Menus, command bars, and tool panels.
+- [Windows](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-windows.html): Fluent window family, top navigation windows, drawer windows, hybrid windows, and auxiliary windows.
+- [Feedback & Dialogs](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html): Info bars and notifications, states and skeletons, status badges, progress and gauges, dialogs, and flyouts and tooltips.
+- [Icons](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-icons.html): Icon libraries and icon browser/guide.
+- [Appearance & Labels](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-appearance.html): Text labels, icons, avatars, and image widgets.
+- [Multimedia](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-multimedia.html): Media players, image tools, audio and file drop, carousels and timelines, and other media widgets.
+- [Materials & Theme](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/materials.html): Window materials, acrylic material-adapted controls, and themes and styling.
+- [Data Workspace & Business Composition](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-data.html): Remote selectors, async form wizard, data grids and virtualization, filtering and property binding, async request governance.
+- [Workspace & Docking Shell](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-workspace.html): Document tabs, workspace management, docking and auto-hide, undo and redo, and tasks and notifications.
+- [Drawing & 3D Workbench](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-drawing.html): Canvas, workbench, 3D scenes, scene panels and helpers, and data models and extension protocols.
+- [AI Collaboration Workbench](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-ai.html): Assistants and streaming chat, conversation views, AI cards, multi-session workspaces, and host adapters.
+- [Chart Management](https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/engineering-charts.html): ECharts chart widgets and chart management with fallback.
+
+## Legacy route redirects
+
+- [buttons](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [selection](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [combos](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [sliders](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [text-inputs](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [labels-icons](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html) -> [外观与标签](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-appearance.html)
+- [cards-layout](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html) -> [卡片与设置](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-cards.html)
+- [windows](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html) -> [窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html)
+- [navigation-widgets](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html) -> [导航](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html)
+- [feedback](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html) -> [反馈与弹窗](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html)
+- [flyout-menu](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html) -> [反馈与弹窗](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html)
+- [progress](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html) -> [反馈与弹窗](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html)
+- [data-views](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html) -> [数据与表单](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-data.html)
+- [tabs-scroll](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html) -> [导航](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-navigation.html)
+- [date-time](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [dialogs](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html) -> [反馈与弹窗](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html)
+- [settings](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html) -> [卡片与设置](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-cards.html)
+- [material-media](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html) -> [材质与主题](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html)
+- [common-utils](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html) -> [材质与主题](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/materials.html)
+- [top-navigation](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html) -> [窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html)
+- [drawer-window](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html) -> [窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html)
+- [hybrid-window](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html) -> [窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-windows.html)
+- [splitter](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html) -> [布局](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html)
+- [menu-bar](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html) -> [菜单与命令](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html)
+- [command-bar](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html) -> [菜单与命令](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html)
+- [tool-panel](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html) -> [菜单与命令](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html)
+- [color-pickers](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [vispy](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html) -> [绘图与三维工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-drawing.html)
+- [echarts](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html) -> [图表管理](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html)
+- [chat-streaming](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html) -> [AI 协作工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html)
+- [chat-native](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html) -> [AI 协作工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html)
+- [extra-icons](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [data-workspace](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html) -> [数据工作区与业务组合](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html)
+- [workspace-tools](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html) -> [工作区与停靠外壳](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-workspace.html)
+- [ai-conversations](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html) -> [AI 协作工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html)
+- [liber-input](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [liber-data](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html) -> [数据工作区与业务组合](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-data.html)
+- [liber-navigation](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [liber-command](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html) -> [菜单与命令](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html)
+- [liber-windows](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html) -> [输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-input.html)
+- [liber-layout](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html) -> [布局](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html)
+- [liber-feedback](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html) -> [反馈与弹窗](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html)
+- [liber-icons](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html) -> [图标](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-icons.html)
+- [liber-drawing](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html) -> [绘图与三维工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-drawing.html)
+- [liber-charts](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html) -> [图表管理](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-charts.html)
+- [liber-ai](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html) -> [AI 协作工作台](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/engineering-ai.html)

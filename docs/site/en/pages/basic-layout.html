@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Layout containers, splitters and master-detail views, dock panels, and scrolling containers.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Layout, Basic Controls, FlowLayout, AdaptiveFlowLayout, ExpandLayout, CardSeparator, VBoxLayout, WaterfallLayout, AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, FluentSplitter, DragOnlySplitter, ListDetailsView, FluentDockWidget, ScrollArea, SingleDirectionScrollArea">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-layout.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Layout | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Layout containers, splitters and master-detail views, dock panels, and scrolling containers.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/flow-layout-preview.png">
+  <meta property="og:image:alt" content="Layout — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Layout | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Layout containers, splitters and master-detail views, dock panels, and scrolling containers.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/flow-layout-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Layout | PySide6-Fluent-Kit Docs","description":"Layout containers, splitters and master-detail views, dock panels, and scrolling containers.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/flow-layout-preview.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Layout, Basic Controls, FlowLayout, AdaptiveFlowLayout, ExpandLayout, CardSeparator, VBoxLayout, WaterfallLayout, AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel, FluentSplitter, DragOnlySplitter, ListDetailsView, FluentDockWidget, ScrollArea, SingleDirectionScrollArea","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Layout","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-layout.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/basic-layout">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/basic-layout.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./basic-input.html">Input</a></li>
+<li><a href="./basic-layout.html" aria-current="page" class="is-active">Layout</a></li>
+<li><a href="./basic-cards.html">Cards &amp; Settings</a></li>
+<li><a href="./basic-data.html">Data &amp; Forms</a></li>
+<li><a href="./basic-navigation.html">Navigation</a></li>
+<li><a href="./basic-menu.html">Menus &amp; Commands</a></li>
+<li><a href="./basic-windows.html">Windows</a></li>
+<li><a href="./basic-feedback.html">Feedback &amp; Dialogs</a></li>
+<li><a href="./basic-icons.html">Icons</a></li>
+<li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
+<li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./materials.html">Materials &amp; Theme</a></li>
+<li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
+<li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
+<li><a href="./engineering-drawing.html">Drawing &amp; 3D Workbench</a></li>
+<li><a href="./engineering-ai.html">AI Collaboration Workbench</a></li>
+<li><a href="./engineering-charts.html">Chart Management</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Basic Controls</p>
+      <h1>Layout</h1>
+      <p>Layout containers, splitters and master-detail views, dock panels, and scrolling containers.</p>
+      <section class="seo-subcategory" id="layout-containers"><h2>Layout Containers</h2>
+      <section id="FlowLayout" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
+<h3>FlowLayout <span class="seo-tag">Official</span></h3>
+<p><code>FlowLayout</code> wraps items automatically; <code>AdaptiveFlowLayout</code> stretches row items to fill the container width; <code>ExpandLayout</code> grows and shrinks with expandable setting cards; <code>HorizontalSeparator</code> / <code>VerticalSeparator</code> provide thin separators.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flow-layout-preview.png" alt="FlowLayout widget preview" loading="lazy">
+<figcaption>FlowLayout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FlowLayout, AdaptiveFlowLayout, ExpandLayout, HorizontalSeparator, VerticalSeparator</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import AdaptiveFlowLayout, PushButton flow = AdaptiveFlowLayout
+flow.setHorizontalSpacing(12)
+flow.setVerticalSpacing(12)
+for i in range(6): flow.addWidget(PushButton(f&quot;Item {i + 1}&quot;))</code></pre>
+</section>
+      <section id="AdaptiveFlowLayout" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
+<h3>AdaptiveFlowLayout <span class="seo-tag">Official</span></h3>
+<p><code>FlowLayout</code> wraps items automatically; <code>AdaptiveFlowLayout</code> stretches row items to fill the container width; <code>ExpandLayout</code> grows and shrinks with expandable setting cards; <code>HorizontalSeparator</code> / <code>VerticalSeparator</code> provide thin separators.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flow-layout-preview.png" alt="AdaptiveFlowLayout widget preview" loading="lazy">
+<figcaption>AdaptiveFlowLayout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FlowLayout, AdaptiveFlowLayout, ExpandLayout, HorizontalSeparator, VerticalSeparator</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import AdaptiveFlowLayout, PushButton flow = AdaptiveFlowLayout
+flow.setHorizontalSpacing(12)
+flow.setVerticalSpacing(12)
+for i in range(6): flow.addWidget(PushButton(f&quot;Item {i + 1}&quot;))</code></pre>
+</section>
+      <section id="ExpandLayout" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
+<h3>ExpandLayout <span class="seo-tag">Official</span></h3>
+<p><code>FlowLayout</code> wraps items automatically; <code>AdaptiveFlowLayout</code> stretches row items to fill the container width; <code>ExpandLayout</code> grows and shrinks with expandable setting cards; <code>HorizontalSeparator</code> / <code>VerticalSeparator</code> provide thin separators.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/flow-layout-preview.png" alt="ExpandLayout widget preview" loading="lazy">
+<figcaption>ExpandLayout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FlowLayout, AdaptiveFlowLayout, ExpandLayout, HorizontalSeparator, VerticalSeparator</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import AdaptiveFlowLayout, PushButton flow = AdaptiveFlowLayout
+flow.setHorizontalSpacing(12)
+flow.setVerticalSpacing(12)
+for i in range(6): flow.addWidget(PushButton(f&quot;Item {i + 1}&quot;))</code></pre>
+</section>
+      <section id="CardSeparator" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
+<h3>CardSeparator <span class="seo-tag">Official</span></h3>
+<p>A 1px thin separator used between group rows inside <code>GroupHeaderCardWidget</code>; adapts automatically to light and dark themes.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.card_widget import CardSeparator</code></td></tr><tr><th>Signature</th><td><code>CardSeparator(parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit.components.widgets.card_widget import CardSeparator # parent is the card container QWidget
+sep = CardSeparator(parent)</code></pre>
+</section>
+      <section id="VBoxLayout" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
+<h3>VBoxLayout <span class="seo-tag">Official</span></h3>
+<p>A vertical layout helper inheriting <code>QVBoxLayout</code>, offering convenient methods to add widgets in bulk and safely remove/delete child widgets; top-aligned by default.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import VBoxLayout</code></td></tr><tr><th>Signature</th><td><code>VBoxLayout(parent)</code></td></tr><tr><th>Common methods</th><td><code>addWidget(widget, stretch=0, alignment=Qt.AlignTop)</code>, <code>addWidgets(widgets, stretch=0, alignment=Qt.AlignTop)</code>, <code>removeWidget(widget)</code>, <code>deleteWidget(widget)</code>, <code>removeAllWidget</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QWidget
+from fluentkit import VBoxLayout, BodyLabel box = QWidget
+layout = VBoxLayout(box)
+layout.addWidgets([BodyLabel(&quot;First row&quot;), BodyLabel(&quot;Second row&quot;)])</code></pre>
+</section>
+      <section id="WaterfallLayout" class="seo-widget" data-origin="pro" data-subcategory="layout-containers">
+<h3>WaterfallLayout <span class="seo-tag">PRO</span></h3>
+<p>A waterfall (masonry) layout. Can be imported directly via <code>from fluentkit import WaterfallLayout</code> (included in Liber Gallery interactive previews and regression tests).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/cards-layout/WaterfallLayout.png" alt="WaterfallLayout screenshot" loading="lazy">
+<figcaption>WaterfallLayout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import WaterfallLayout</code></td></tr><tr><th>Signature</th><td><code>WaterfallLayout(parent=None, *, column_width=200, column_count=0, horizontal_spacing=12, vertical_spacing=12, need_ani=False, is_tight=True)</code></td></tr><tr><th>Common methods</th><td><code>setColumnWidth</code>, <code>setColumnCount</code>, <code>setMinColumnCount</code>, <code>setMaxColumnCount</code></td></tr><tr><th>Common signals</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import WaterfallLayout widget = WaterfallLayout</code></pre>
+</section>
+      <section id="AdaptiveLayout" class="seo-widget" data-origin="custom" data-subcategory="layout-containers">
+<h3>AdaptiveLayout <span class="seo-tag">Custom</span></h3>
+<p>Automatically adjusts column count and arrangement across wide/medium/narrow breakpoints based on container width, suited to dashboard card grids and responsive workspaces.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-layout/adaptive-layout.png" alt="AdaptiveLayout widget preview" loading="lazy">
+<figcaption>AdaptiveLayout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel</code></td></tr><tr><th>Signature</th><td><code>AdaptiveGridLayout(parent=None, minItemWidth=200, maxItemWidth=None, breakpoints=None, equalRowHeight=True)</code></td></tr><tr><th>Common methods</th><td>addWidget(w), currentBreakpoint, currentColumnCount, columnCountForWidth(w)</td></tr><tr><th>Common signals</th><td>breakpointChanged(object), columnCountChanged(int)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import AdaptiveGridLayout, CardWidget grid = AdaptiveGridLayout(minItemWidth=160, equalRowHeight=True)
+for i in range(6): grid.addWidget(CardWidget)</code></pre>
+</section>
+      <section id="AdaptiveGridLayout" class="seo-widget" data-origin="custom" data-subcategory="layout-containers">
+<h3>AdaptiveGridLayout <span class="seo-tag">Custom</span></h3>
+<p>Automatically adjusts column count and arrangement across wide/medium/narrow breakpoints based on container width, suited to dashboard card grids and responsive workspaces.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-layout/adaptive-layout.png" alt="AdaptiveGridLayout widget preview" loading="lazy">
+<figcaption>AdaptiveGridLayout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import AdaptiveLayout, AdaptiveGridLayout, AdaptivePanel</code></td></tr><tr><th>Signature</th><td><code>AdaptiveGridLayout(parent=None, minItemWidth=200, maxItemWidth=None, breakpoints=None, equalRowHeight=True)</code></td></tr><tr><th>Common methods</th><td>addWidget(w), currentBreakpoint, currentColumnCount, columnCountForWidth(w)</td></tr><tr><th>Common signals</th><td>breakpointChanged(object), columnCountChanged(int)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import AdaptiveGridLayout, CardWidget grid = AdaptiveGridLayout(minItemWidth=160, equalRowHeight=True)
+for i in range(6): grid.addWidget(CardWidget)</code></pre>
+</section>
+      <section id="AdaptivePanel" class="seo-widget" data-origin="official" data-subcategory="layout-containers">
+<h3>AdaptivePanel <span class="seo-tag">Official</span></h3>
+<p>Container panel that adapts item layout to available width.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import AdaptivePanel</code></td></tr></tbody></table></div>
+</section>
+      </section>
+      <section class="seo-subcategory" id="layout-split-master"><h2>Split &amp; Master-Detail</h2>
+      <section id="FluentSplitter" class="seo-widget" data-origin="custom" data-subcategory="layout-split-master">
+<h3>FluentSplitter <span class="seo-tag">Custom</span></h3>
+<p>Uses splitter handles with a <code>CollapseButton</code> to collapse/expand adjacent panes in one click.</p>
+<p class="seo-muted">Choose <code>FluentSplitter</code> for collapsible sidebars or bottom consoles; choose <code>DragOnlySplitter</code> when you only need to resize panes and want to avoid accidental collapse clicks.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/splitter/FluentSplitter.png" alt="FluentSplitter screenshot" loading="lazy">
+<figcaption>FluentSplitter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentSplitter</code></td></tr><tr><th>Signature</th><td><code>FluentSplitter(orientation=Qt.Horizontal, parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QTextEdit
+from fluentkit import FluentSplitter splitter = FluentSplitter(Qt.Horizontal)
+splitter.addWidget(QTextEdit(&quot;Left navigation&quot;))
+splitter.addWidget(QTextEdit(&quot;Main workspace&quot;))</code></pre>
+</section>
+      <section id="DragOnlySplitter" class="seo-widget" data-origin="custom" data-subcategory="layout-split-master">
+<h3>DragOnlySplitter <span class="seo-tag">Custom</span></h3>
+<p>Removes the collapse buttons and keeps a clean drag-to-resize splitter experience.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/splitter/DragOnlySplitter.png" alt="DragOnlySplitter screenshot" loading="lazy">
+<figcaption>DragOnlySplitter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import DragOnlySplitter</code></td></tr><tr><th>Signature</th><td><code>DragOnlySplitter(orientation=Qt.Horizontal, parent=None)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QTextEdit
+from fluentkit import DragOnlySplitter drag_only = DragOnlySplitter(Qt.Vertical)
+drag_only.addWidget(QTextEdit(&quot;Top view&quot;))
+drag_only.addWidget(QTextEdit(&quot;Bottom logs&quot;))</code></pre>
+</section>
+      <section id="list-details-view" class="seo-widget" data-origin="custom" data-subcategory="layout-split-master">
+<h3>ListDetailsView <span class="seo-tag">Custom</span></h3>
+<p>Classic master-detail view: shows list and details side by side on wide screens, automatically switches to single-page drill-down on narrow screens, and preserves the current selection and scroll position.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-layout/list-details-view.png" alt="ListDetailsView screenshot" loading="lazy">
+<figcaption>ListDetailsView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ListDetailsView</code></td></tr><tr><th>Signature</th><td><code>ListDetailsView(parent=None, breakpoints=None, singlePaneMaxWidth=None, listWidth=None)</code></td></tr><tr><th>Common methods</th><td>setListWidget(w), setDetailWidget(w), showDetail, showList, hasDetailOpen</td></tr><tr><th>Common signals</th><td>breakpointChanged(object), detailOpened(object)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidget, QLabel
+from fluentkit import ListDetailsView view = ListDetailsView
+view.setListWidget(QListWidget)
+view.setDetailWidget(QLabel(&quot;Detail content&quot;))</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="layout-dock"><h2>Dock Panels</h2>
+      <section id="fluent-dock-widget" class="seo-widget" data-origin="custom" data-subcategory="layout-dock">
+<h3>FluentDockWidget <span class="seo-tag">Custom</span></h3>
+<p>A QDockWidget adapted to Fluent themes and design tokens, supporting four-direction docking, floating, tabbed grouping, and default layout restoration.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-layout/fluent-dock-widget.png" alt="FluentDockWidget screenshot" loading="lazy">
+<figcaption>FluentDockWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import FluentDockWidget</code></td></tr><tr><th>Signature</th><td><code>FluentDockWidget(title=&#39;&#39;, parent=None, objectName=None, widget=None, useCustomTitleBar=True)</code></td></tr><tr><th>Common methods</th><td>setWidget(w), setFloating(bool), toggleViewAction</td></tr><tr><th>Common signals</th><td>dockLocationChanged(area), topLevelChanged(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QMainWindow, QLabel
+from fluentkit import FluentDockWidget win = QMainWindow
+dock = FluentDockWidget(&quot;Properties&quot;, win, objectName=&quot;propDock&quot;, widget=QLabel(&quot;Dock content&quot;))
+win.addDockWidget(Qt.RightDockWidgetArea, dock)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="layout-scroll"><h2>Scrolling</h2>
+      <section id="ScrollArea" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>ScrollArea <span class="seo-tag">Official</span></h3>
+<p><code>ScrollArea</code> is a transparent Fluent scroll container; <code>SingleDirectionScrollArea</code> supports locking scrolling to one axis; <code>SmoothScrollArea</code> adds smooth wheel damping.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/tabs-scroll-preview.png" alt="ScrollArea widget preview" loading="lazy">
+<figcaption>ScrollArea</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SmoothScrollArea scroll = SmoothScrollArea</code></pre>
+</section>
+      <section id="SingleDirectionScrollArea" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>SingleDirectionScrollArea <span class="seo-tag">Official</span></h3>
+<p><code>ScrollArea</code> is a transparent Fluent scroll container; <code>SingleDirectionScrollArea</code> supports locking scrolling to one axis; <code>SmoothScrollArea</code> adds smooth wheel damping.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/tabs-scroll-preview.png" alt="SingleDirectionScrollArea widget preview" loading="lazy">
+<figcaption>SingleDirectionScrollArea</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SmoothScrollArea scroll = SmoothScrollArea</code></pre>
+</section>
+      <section id="SmoothScrollArea" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>SmoothScrollArea <span class="seo-tag">Official</span></h3>
+<p><code>ScrollArea</code> is a transparent Fluent scroll container; <code>SingleDirectionScrollArea</code> supports locking scrolling to one axis; <code>SmoothScrollArea</code> adds smooth wheel damping.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/tabs-scroll-preview.png" alt="SmoothScrollArea widget preview" loading="lazy">
+<figcaption>SmoothScrollArea</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ScrollArea, SingleDirectionScrollArea, SmoothScrollArea</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SmoothScrollArea scroll = SmoothScrollArea</code></pre>
+</section>
+      <section id="SmoothScroll" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>SmoothScroll <span class="seo-tag">Official</span></h3>
+<p>A smooth scrolling controller for <code>QScrollArea</code> that intercepts wheel events and drives the scroll bars with damped interpolation according to <code>SmoothMode</code>; supports enabling the dynamic frame-rate/easing engine.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SmoothScroll, SmoothMode</code></td></tr><tr><th>Signature</th><td><code>SmoothScroll(widget: QScrollArea, orient=Qt.Vertical, dynamicEngineEnabled=True)</code></td></tr><tr><th>Common methods</th><td><code>setSmoothMode(smoothMode)</code>, <code>setDynamicEngineEnabled(isEnabled)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QScrollArea
+from fluentkit import SmoothScroll, SmoothMode area = QScrollArea
+smooth = SmoothScroll(area, Qt.Vertical)
+smooth.setSmoothMode(SmoothMode.COSINE)</code></pre>
+</section>
+      <section id="SmoothScrollDelegate" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>SmoothScrollDelegate <span class="seo-tag">Official</span></h3>
+<p>A smooth-scrolling and Fluent scrollbar attachment delegate for any <code>QAbstractScrollArea</code> (such as <code>QListView</code>, <code>QTreeWidget</code>, <code>QTextEdit</code>), enabling smooth scrolling without changing the base class.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SmoothScrollDelegate</code></td></tr><tr><th>Signature</th><td><code>SmoothScrollDelegate(parent: QAbstractScrollArea, useAni=False)</code></td></tr><tr><th>Common methods</th><td><code>setVerticalScrollBarPolicy(policy)</code>, <code>setHorizontalScrollBarPolicy(policy)</code>, <code>eventFilter(obj, e)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidget
+from fluentkit import SmoothScrollDelegate lw = QListWidget
+lw.addItems([f&quot;Item {i}&quot; for i in range(50)])
+delegate = SmoothScrollDelegate(lw, useAni=True)</code></pre>
+</section>
+      <section id="ScrollBar" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>ScrollBar <span class="seo-tag">Official</span></h3>
+<p>An overlay Fluent scrollbar (inherits <code>QWidget</code>): shown as a narrow bar by default and expands automatically on hover, with customizable handle/arrow/track colors and display modes.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ScrollBar</code></td></tr><tr><th>Signature</th><td><code>ScrollBar(orient: Qt.Orientation, parent: QAbstractScrollArea)</code></td></tr><tr><th>Common methods</th><td><code>setValue(value)</code>, <code>setRange(min, max)</code>, <code>setPageStep(step)</code>, <code>setSingleStep(step)</code>, <code>setHandleColor(light, dark)</code>, <code>setArrowColor(light, dark)</code>, <code>setGrooveColor(light, dark)</code>, <code>setHandleDisplayMode(mode)</code>, <code>expand</code>, <code>collapse</code>, <code>setForceHidden(isHidden)</code></td></tr><tr><th>Common signals</th><td><code>rangeChanged(tuple)</code>, <code>valueChanged(int)</code>, <code>sliderPressed</code>, <code>sliderReleased</code>, <code>sliderMoved</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QScrollArea
+from fluentkit import ScrollBar area = QScrollArea
+bar = ScrollBar(Qt.Vertical, area)</code></pre>
+</section>
+      <section id="SmoothScrollBar" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>SmoothScrollBar <span class="seo-tag">Official</span></h3>
+<p>A smooth scrollbar inheriting <code>ScrollBar</code>, with built-in property animations implementing eased scrolling in <code>scrollValue</code> / <code>scrollTo</code>.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import SmoothScrollBar</code></td></tr><tr><th>Signature</th><td><code>SmoothScrollBar(orient: Qt.Orientation, parent)</code></td></tr><tr><th>Common methods</th><td><code>setValue(value, useAni=True)</code>, <code>scrollValue(value, useAni=True)</code>, <code>scrollTo(value, useAni=True)</code>, <code>resetValue(value)</code>, <code>setScrollAnimation(duration, easing=QEasingCurve.OutCubic)</code></td></tr><tr><th>Common signals</th><td>Inherits <code>ScrollBar</code> signals</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtCore import Qt, QEasingCurve
+from PySide6.QtWidgets import QScrollArea
+from fluentkit import SmoothScrollBar area = QScrollArea
+bar = SmoothScrollBar(Qt.Vertical, area)
+bar.setScrollAnimation(350, QEasingCurve.OutCubic)</code></pre>
+</section>
+      <section id="ScrollBarHandleDisplayMode" class="seo-widget" data-origin="official" data-subcategory="layout-scroll">
+<h3>ScrollBarHandleDisplayMode <span class="seo-tag">Official</span></h3>
+<p>Enums for scrollbar handle display modes (<code>ALWAYS</code> / <code>ON_HOVER</code>) and for the arrow-button display modes of the dot pager <code>PipsPager</code> (<code>ALWAYS</code> / <code>ON_HOVER</code> / <code>NEVER</code>).</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import ScrollBarHandleDisplayMode, PipsScrollButtonDisplayMode</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import PipsPager, PipsScrollButtonDisplayMode, ScrollBarHandleDisplayMode pager = PipsPager
+pager.setNextButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)
+pager.setPreviousButtonDisplayMode(PipsScrollButtonDisplayMode.ON_HOVER)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./basic-input.html">Previous: Input</a></div>
+        <div><a href="./basic-cards.html">Next: Cards &amp; Settings</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

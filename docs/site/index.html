@@ -125,13 +125,17 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>安装</span>
           </a>
-          <a href="#/buttons" data-top-group="official">
+          <a href="#/basic-input" data-top-group="basic">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span>官方控件</span>
+            <span>基础控件</span>
           </a>
-          <a href="#/vispy" data-top-group="custom">
+          <a href="#/materials" data-top-group="material">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>材质与主题</span>
+          </a>
+          <a href="#/engineering-data" data-top-group="engineering">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            <span>二开控件</span>
+            <span>工程化组件</span>
           </a>
           <a href="en/" hreflang="en" lang="en" class="ext-nav-link" title="English documentation" data-lang-switch="en">EN</a>
           <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer" class="ext-nav-link" title="GitHub 仓库">
@@ -158,8 +162,9 @@
       <div class="sidebar-mobile-nav">
         <a href="#/about" data-mobile-nav="guide">指南</a>
         <a href="#/quick-start" data-mobile-nav="install">安装</a>
-        <a href="#/buttons" data-mobile-nav="official">官方控件</a>
-        <a href="#/vispy" data-mobile-nav="custom">二开控件</a>
+        <a href="#/basic-input" data-mobile-nav="basic">基础控件</a>
+        <a href="#/materials" data-mobile-nav="material">材质与主题</a>
+        <a href="#/engineering-data" data-mobile-nav="engineering">工程化组件</a>
         <a href="en/" hreflang="en" lang="en" data-lang-switch="en">English</a>
       </div>
       <div class="sidebar-inner" id="sidebar-content"></div>
@@ -194,52 +199,23 @@
           <li><a href="pages/designer.html">Qt Designer 提升控件</a>（快速入门）</li>
           <li><a href="pages/i18n.html">国际化与翻译</a>（快速入门）</li>
           <li><a href="pages/faq.html">常见问题 FAQ</a>（快速入门）</li>
-          <li><a href="pages/buttons.html">按钮</a>（基本输入）</li>
-          <li><a href="pages/selection.html">复选框与开关</a>（基本输入）</li>
-          <li><a href="pages/combos.html">下拉框</a>（基本输入）</li>
-          <li><a href="pages/sliders.html">滑动条与数值输入</a>（基本输入）</li>
-          <li><a href="pages/text-inputs.html">文本与标签输入</a>（基本输入）</li>
-          <li><a href="pages/labels-icons.html">标签与图标</a>（基本输入）</li>
-          <li><a href="pages/cards-layout.html">卡片与布局</a>（布局与卡片）</li>
-          <li><a href="pages/windows.html">Fluent 窗口</a>（窗口与导航）</li>
-          <li><a href="pages/navigation-widgets.html">导航组件</a>（窗口与导航）</li>
-          <li><a href="pages/feedback.html">消息条与徽标</a>（反馈与浮层）</li>
-          <li><a href="pages/flyout-menu.html">提示、浮出与菜单</a>（反馈与浮层）</li>
-          <li><a href="pages/progress.html">进度指示</a>（反馈与浮层）</li>
-          <li><a href="pages/data-views.html">列表、树与表格</a>（数据视图与滚动）</li>
-          <li><a href="pages/tabs-scroll.html">标签页、翻页与滚动</a>（数据视图与滚动）</li>
-          <li><a href="pages/date-time.html">日期与时间</a>（日期与弹窗）</li>
-          <li><a href="pages/dialogs.html">弹窗与对话框</a>（日期与弹窗）</li>
-          <li><a href="pages/settings.html">设置卡片</a>（设置、材质与媒体）</li>
-          <li><a href="pages/material-media.html">亚克力与多媒体</a>（设置、材质与媒体）</li>
-          <li><a href="pages/common-utils.html">主题、配置与路由</a>（通用与扩展图标）</li>
-          <li><a href="pages/top-navigation.html">顶部导航窗口与导航栏</a>（窗口与导航）</li>
-          <li><a href="pages/drawer-window.html">抽屉窗口</a>（窗口与导航）</li>
-          <li><a href="pages/hybrid-window.html">QML Hybrid 混合窗口</a>（窗口与导航）</li>
-          <li><a href="pages/splitter.html">分割器</a>（布局与卡片）</li>
-          <li><a href="pages/menu-bar.html">菜单栏</a>（窗口与导航）</li>
-          <li><a href="pages/command-bar.html">命令栏（官方与增强）</a>（窗口与导航）</li>
-          <li><a href="pages/tool-panel.html">工具面板</a>（窗口与导航）</li>
-          <li><a href="pages/color-pickers.html">扩展颜色选择器</a>（日期与弹窗）</li>
-          <li><a href="pages/vispy.html">Vispy 2D/3D 与交互绘图</a>（图表与绘图）</li>
-          <li><a href="pages/echarts.html">ECharts 图表</a>（图表与绘图）</li>
-          <li><a href="pages/chat-streaming.html">流式对话 (WebEngine)</a>（聊天）</li>
-          <li><a href="pages/chat-native.html">原生对话 (纯 Qt)</a>（聊天）</li>
-          <li><a href="pages/extra-icons.html">AntDesignIcon 与 DrawIcon</a>（通用与扩展图标）</li>
-          <li><a href="pages/data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a>（数据视图、表格与表单）</li>
-          <li><a href="pages/workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a>（布局与卡片）</li>
-          <li><a href="pages/ai-conversations.html">多会话 AI 协作工作台 (M8 / M16)</a>（聊天与 AI）</li>
-          <li><a href="pages/liber-input.html">输入（M3–M9 扩展）</a>（基本输入）</li>
-          <li><a href="pages/liber-data.html">数据（M3–M9 扩展）</a>（数据视图、表格与表单）</li>
-          <li><a href="pages/liber-navigation.html">导航（M3–M9 扩展）</a>（窗口与导航）</li>
-          <li><a href="pages/liber-command.html">命令（M3–M9 扩展）</a>（窗口与导航）</li>
-          <li><a href="pages/liber-windows.html">窗口（M3–M9 扩展）</a>（窗口与导航）</li>
-          <li><a href="pages/liber-layout.html">布局（M3–M9 扩展）</a>（布局与卡片）</li>
-          <li><a href="pages/liber-feedback.html">反馈（M3–M9 扩展）</a>（反馈与浮层）</li>
-          <li><a href="pages/liber-icons.html">图标（M3–M9 扩展）</a>（通用与扩展图标）</li>
-          <li><a href="pages/liber-drawing.html">绘图（M3–M9 扩展）</a>（图表与绘图）</li>
-          <li><a href="pages/liber-charts.html">图表（M3–M9 扩展）</a>（图表与绘图）</li>
-          <li><a href="pages/liber-ai.html">AI（M3–M9 扩展）</a>（聊天与 AI）</li>
+          <li><a href="pages/basic-input.html">输入</a>（基础控件）</li>
+          <li><a href="pages/basic-layout.html">布局</a>（基础控件）</li>
+          <li><a href="pages/basic-cards.html">卡片与设置</a>（基础控件）</li>
+          <li><a href="pages/basic-data.html">数据与表单</a>（基础控件）</li>
+          <li><a href="pages/basic-navigation.html">导航</a>（基础控件）</li>
+          <li><a href="pages/basic-menu.html">菜单与命令</a>（基础控件）</li>
+          <li><a href="pages/basic-windows.html">窗口</a>（基础控件）</li>
+          <li><a href="pages/basic-feedback.html">反馈与弹窗</a>（基础控件）</li>
+          <li><a href="pages/basic-icons.html">图标</a>（基础控件）</li>
+          <li><a href="pages/basic-appearance.html">外观与标签</a>（基础控件）</li>
+          <li><a href="pages/basic-multimedia.html">多媒体</a>（基础控件）</li>
+          <li><a href="pages/materials.html">材质与主题</a>（材质与主题）</li>
+          <li><a href="pages/engineering-data.html">数据工作区与业务组合</a>（工程化组件）</li>
+          <li><a href="pages/engineering-workspace.html">工作区与停靠外壳</a>（工程化组件）</li>
+          <li><a href="pages/engineering-drawing.html">绘图与三维工作台</a>（工程化组件）</li>
+          <li><a href="pages/engineering-ai.html">AI 协作工作台</a>（工程化组件）</li>
+          <li><a href="pages/engineering-charts.html">图表管理</a>（工程化组件）</li>
           </ul>
           <p><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases">GitHub Releases</a> | <a href="https://github.com/liberalchang/PySide6-Fluent-Kit">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Kit/">PyPI</a> | <a href="en/">English overview</a> | <a href="llms.txt">llms.txt</a></p>
         </div>
@@ -262,52 +238,23 @@
           <li><a href="pages/designer.html">Qt Designer 提升控件</a></li>
           <li><a href="pages/i18n.html">国际化与翻译</a></li>
           <li><a href="pages/faq.html">常见问题 FAQ</a></li>
-          <li><a href="pages/buttons.html">按钮</a></li>
-          <li><a href="pages/selection.html">复选框与开关</a></li>
-          <li><a href="pages/combos.html">下拉框</a></li>
-          <li><a href="pages/sliders.html">滑动条与数值输入</a></li>
-          <li><a href="pages/text-inputs.html">文本与标签输入</a></li>
-          <li><a href="pages/labels-icons.html">标签与图标</a></li>
-          <li><a href="pages/cards-layout.html">卡片与布局</a></li>
-          <li><a href="pages/windows.html">Fluent 窗口</a></li>
-          <li><a href="pages/navigation-widgets.html">导航组件</a></li>
-          <li><a href="pages/feedback.html">消息条与徽标</a></li>
-          <li><a href="pages/flyout-menu.html">提示、浮出与菜单</a></li>
-          <li><a href="pages/progress.html">进度指示</a></li>
-          <li><a href="pages/data-views.html">列表、树与表格</a></li>
-          <li><a href="pages/tabs-scroll.html">标签页、翻页与滚动</a></li>
-          <li><a href="pages/date-time.html">日期与时间</a></li>
-          <li><a href="pages/dialogs.html">弹窗与对话框</a></li>
-          <li><a href="pages/settings.html">设置卡片</a></li>
-          <li><a href="pages/material-media.html">亚克力与多媒体</a></li>
-          <li><a href="pages/common-utils.html">主题、配置与路由</a></li>
-          <li><a href="pages/top-navigation.html">顶部导航窗口与导航栏</a></li>
-          <li><a href="pages/drawer-window.html">抽屉窗口</a></li>
-          <li><a href="pages/hybrid-window.html">QML Hybrid 混合窗口</a></li>
-          <li><a href="pages/splitter.html">分割器</a></li>
-          <li><a href="pages/menu-bar.html">菜单栏</a></li>
-          <li><a href="pages/command-bar.html">命令栏（官方与增强）</a></li>
-          <li><a href="pages/tool-panel.html">工具面板</a></li>
-          <li><a href="pages/color-pickers.html">扩展颜色选择器</a></li>
-          <li><a href="pages/vispy.html">Vispy 2D/3D 与交互绘图</a></li>
-          <li><a href="pages/echarts.html">ECharts 图表</a></li>
-          <li><a href="pages/chat-streaming.html">流式对话 (WebEngine)</a></li>
-          <li><a href="pages/chat-native.html">原生对话 (纯 Qt)</a></li>
-          <li><a href="pages/extra-icons.html">AntDesignIcon 与 DrawIcon</a></li>
-          <li><a href="pages/data-workspace.html">数据工作区与业务组合 (M14 / M22 / M28)</a></li>
-          <li><a href="pages/workspace-tools.html">工作区与停靠外壳 (M5 / M14)</a></li>
-          <li><a href="pages/ai-conversations.html">多会话 AI 协作工作台 (M8 / M16)</a></li>
-          <li><a href="pages/liber-input.html">输入（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-data.html">数据（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-navigation.html">导航（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-command.html">命令（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-windows.html">窗口（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-layout.html">布局（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-feedback.html">反馈（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-icons.html">图标（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-drawing.html">绘图（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-charts.html">图表（M3–M9 扩展）</a></li>
-          <li><a href="pages/liber-ai.html">AI（M3–M9 扩展）</a></li>
+          <li><a href="pages/basic-input.html">输入</a></li>
+          <li><a href="pages/basic-layout.html">布局</a></li>
+          <li><a href="pages/basic-cards.html">卡片与设置</a></li>
+          <li><a href="pages/basic-data.html">数据与表单</a></li>
+          <li><a href="pages/basic-navigation.html">导航</a></li>
+          <li><a href="pages/basic-menu.html">菜单与命令</a></li>
+          <li><a href="pages/basic-windows.html">窗口</a></li>
+          <li><a href="pages/basic-feedback.html">反馈与弹窗</a></li>
+          <li><a href="pages/basic-icons.html">图标</a></li>
+          <li><a href="pages/basic-appearance.html">外观与标签</a></li>
+          <li><a href="pages/basic-multimedia.html">多媒体</a></li>
+          <li><a href="pages/materials.html">材质与主题</a></li>
+          <li><a href="pages/engineering-data.html">数据工作区与业务组合</a></li>
+          <li><a href="pages/engineering-workspace.html">工作区与停靠外壳</a></li>
+          <li><a href="pages/engineering-drawing.html">绘图与三维工作台</a></li>
+          <li><a href="pages/engineering-ai.html">AI 协作工作台</a></li>
+          <li><a href="pages/engineering-charts.html">图表管理</a></li>
         </ul>
       </nav>
       <!-- SEO-FOOTER-END -->
@@ -354,9 +301,7 @@
 
   <script src="asset-dims.js"></script>
   <script src="data-guides.js"></script>
-  <script src="data-official.js"></script>
-  <script src="data-custom.js"></script>
-  <script src="data-liber.js"></script>
+  <script src="data-ia.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

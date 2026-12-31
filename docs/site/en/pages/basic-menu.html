@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menus &amp; Commands | PySide6-Fluent-Kit Docs</title>
+  <meta name="description" content="Menus, command bars, and tool panels.">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Menus &amp; Commands, Basic Controls, RoundMenu, CheckableMenu, SystemTrayMenu, CompleterMenu, TextEditMenu, MenuBar, MenuBarItem, CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit Releases" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="Menus &amp; Commands | PySide6-Fluent-Kit Docs">
+  <meta property="og:description" content="Menus, command bars, and tool panels.">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/round-menu-preview.png">
+  <meta property="og:image:alt" content="Menus &amp; Commands — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Menus &amp; Commands | PySide6-Fluent-Kit Docs">
+  <meta name="twitter:description" content="Menus, command bars, and tool panels.">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/round-menu-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Menus & Commands | PySide6-Fluent-Kit Docs","description":"Menus, command bars, and tool panels.","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html","inLanguage":"en","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/en/round-menu-preview.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, Menus & Commands, Basic Controls, RoundMenu, CheckableMenu, SystemTrayMenu, CompleterMenu, TextEditMenu, MenuBar, MenuBarItem, CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit Docs","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/"},{"@type":"ListItem","position":2,"name":"Menus & Commands","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 120px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="Quick links">
+        <a href="../#/about">Overview</a>
+        <a href="../#/basic-menu">Interactive docs</a>
+        <a href="./quick-start.html#download-gallery">Run Gallery</a>
+        <a href="../../pages/basic-menu.html" hreflang="zh-CN" lang="zh-CN">Chinese</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="All documentation pages">
+      <ul>
+        <li><a href="./about.html">Project Overview</a></li>
+<li><a href="./quick-start.html">Quick Start</a></li>
+<li><a href="./source-install.html">Install from Source</a></li>
+<li><a href="./changelog.html">Changelog</a></li>
+<li><a href="./differences.html">Differences &amp; Coverage</a></li>
+<li><a href="./icon.html">Icon Guide</a></li>
+<li><a href="./theme.html">Theme &amp; Styling</a></li>
+<li><a href="./config.html">QConfig Configuration</a></li>
+<li><a href="./designer.html">Qt Designer Promoted Widgets</a></li>
+<li><a href="./i18n.html">Internationalization &amp; Translation</a></li>
+<li><a href="./faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li><a href="./basic-input.html">Input</a></li>
+<li><a href="./basic-layout.html">Layout</a></li>
+<li><a href="./basic-cards.html">Cards &amp; Settings</a></li>
+<li><a href="./basic-data.html">Data &amp; Forms</a></li>
+<li><a href="./basic-navigation.html">Navigation</a></li>
+<li><a href="./basic-menu.html" aria-current="page" class="is-active">Menus &amp; Commands</a></li>
+<li><a href="./basic-windows.html">Windows</a></li>
+<li><a href="./basic-feedback.html">Feedback &amp; Dialogs</a></li>
+<li><a href="./basic-icons.html">Icons</a></li>
+<li><a href="./basic-appearance.html">Appearance &amp; Labels</a></li>
+<li><a href="./basic-multimedia.html">Multimedia</a></li>
+<li><a href="./materials.html">Materials &amp; Theme</a></li>
+<li><a href="./engineering-data.html">Data Workspace &amp; Business Composition</a></li>
+<li><a href="./engineering-workspace.html">Workspace &amp; Docking Shell</a></li>
+<li><a href="./engineering-drawing.html">Drawing &amp; 3D Workbench</a></li>
+<li><a href="./engineering-ai.html">AI Collaboration Workbench</a></li>
+<li><a href="./engineering-charts.html">Chart Management</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">Basic Controls</p>
+      <h1>Menus &amp; Commands</h1>
+      <p>Menus, command bars, and tool panels.</p>
+      <section class="seo-subcategory" id="menu-menu"><h2>Menus</h2>
+      <section id="RoundMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>RoundMenu <span class="seo-tag">Official</span></h3>
+<p>A menu with rounded corners, shadow, and entrance animation; also includes <code>CheckableSystemTrayMenu</code> and the line edit context menu <code>LineEditMenu</code> (<code>DWMMenu</code> is the internal Windows base class).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/round-menu-preview.png" alt="RoundMenu widget preview" loading="lazy">
+<figcaption>RoundMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundMenu, Action, FluentIcon # window is the parent QWidget
+menu = RoundMenu(parent=window)
+menu.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+menu.addAction(Action(FluentIcon.PASTE, &quot;Paste&quot;))</code></pre>
+</section>
+      <section id="CheckableMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>CheckableMenu <span class="seo-tag">Official</span></h3>
+<p>A menu with rounded corners, shadow, and entrance animation; also includes <code>CheckableSystemTrayMenu</code> and the line edit context menu <code>LineEditMenu</code> (<code>DWMMenu</code> is the internal Windows base class).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/round-menu-preview.png" alt="CheckableMenu widget preview" loading="lazy">
+<figcaption>CheckableMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundMenu, Action, FluentIcon # window is the parent QWidget
+menu = RoundMenu(parent=window)
+menu.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+menu.addAction(Action(FluentIcon.PASTE, &quot;Paste&quot;))</code></pre>
+</section>
+      <section id="SystemTrayMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>SystemTrayMenu <span class="seo-tag">Official</span></h3>
+<p>A menu with rounded corners, shadow, and entrance animation; also includes <code>CheckableSystemTrayMenu</code> and the line edit context menu <code>LineEditMenu</code> (<code>DWMMenu</code> is the internal Windows base class).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/round-menu-preview.png" alt="SystemTrayMenu widget preview" loading="lazy">
+<figcaption>SystemTrayMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundMenu, Action, FluentIcon # window is the parent QWidget
+menu = RoundMenu(parent=window)
+menu.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+menu.addAction(Action(FluentIcon.PASTE, &quot;Paste&quot;))</code></pre>
+</section>
+      <section id="CompleterMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>CompleterMenu <span class="seo-tag">Official</span></h3>
+<p>The auto-complete popup menu for <code>LineEdit</code> (inherits <code>RoundMenu</code>); can bind a <code>QAbstractItemModel</code> or a string list and responds to candidate activation.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.line_edit import CompleterMenu</code></td></tr><tr><th>Signature</th><td><code>CompleterMenu(lineEdit: LineEdit)</code></td></tr><tr><th>Common methods</th><td><code>setCompletion(model, column=0)</code>, <code>setItems(items)</code>, <code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code>, <code>popup</code></td></tr><tr><th>Common signals</th><td><code>activated(str)</code>, <code>indexActivated(QModelIndex)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import LineEdit
+from fluentkit.components.widgets.line_edit import CompleterMenu edit = LineEdit
+completer = CompleterMenu(edit)
+completer.setItems([&quot;Python&quot;, &quot;PySide6&quot;, &quot;PySide6-Fluent-Kit&quot;])</code></pre>
+</section>
+      <section id="TextEditMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>TextEditMenu <span class="seo-tag">Official</span></h3>
+<p>The Fluent context menu dedicated to the multi-line <code>QTextEdit</code> (inherits <code>EditMenu</code>), with built-in undo/cut/copy/paste/select-all actions.</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.menu import TextEditMenu</code></td></tr><tr><th>Signature</th><td><code>TextEditMenu(parent: QTextEdit)</code></td></tr><tr><th>Common methods</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TextEdit
+from fluentkit.components.widgets.menu import TextEditMenu editor = TextEdit
+menu = TextEditMenu(editor)</code></pre>
+</section>
+      <section id="MenuBar" class="seo-widget" data-origin="custom" data-subcategory="menu-menu">
+<h3>MenuBar <span class="seo-tag">Custom</span></h3>
+<p>Replaces the native <code>QMenuBar</code> with a unified light/dark background and rounded popup menus (used with <code>RoundMenu</code> / <code>CheckableMenu</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/menu-bar/MenuBar.png" alt="MenuBar widget preview" loading="lazy">
+<figcaption>MenuBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>MenuBar(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addMenu(text, menu)</code>, <code>addCheckableMenu(...)</code>, <code>insertMenu(...)</code>, <code>removeMenu(...)</code>, <code>menus</code>, <code>menuItemAt(i)</code>, <code>clear</code>, <code>count</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon bar = MenuBar
+file_menu = RoundMenu(&quot;File&quot;, bar)
+file_menu.addAction(Action(FluentIcon.FOLDER, &quot;Open Project&quot;))
+file_menu.addAction(Action(FluentIcon.SAVE, &quot;Save&quot;))
+bar.addMenu(&quot;File&quot;, file_menu)</code></pre>
+</section>
+      <section id="MenuBarItem" class="seo-widget" data-origin="custom" data-subcategory="menu-menu">
+<h3>MenuBarItem <span class="seo-tag">Custom</span></h3>
+<p>Replaces the native <code>QMenuBar</code> with a unified light/dark background and rounded popup menus (used with <code>RoundMenu</code> / <code>CheckableMenu</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/menu-bar/MenuBar.png" alt="MenuBarItem widget preview" loading="lazy">
+<figcaption>MenuBarItem</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>Signature</th><td><code>MenuBar(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addMenu(text, menu)</code>, <code>addCheckableMenu(...)</code>, <code>insertMenu(...)</code>, <code>removeMenu(...)</code>, <code>menus</code>, <code>menuItemAt(i)</code>, <code>clear</code>, <code>count</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon bar = MenuBar
+file_menu = RoundMenu(&quot;File&quot;, bar)
+file_menu.addAction(Action(FluentIcon.FOLDER, &quot;Open Project&quot;))
+file_menu.addAction(Action(FluentIcon.SAVE, &quot;Save&quot;))
+bar.addMenu(&quot;File&quot;, file_menu)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="menu-command-bar"><h2>Command Bars</h2>
+      <section id="CommandBar" class="seo-widget" data-origin="official" data-subcategory="menu-command-bar">
+<h3>CommandBar <span class="seo-tag">Official</span></h3>
+<p>Standard Fluent horizontal action bar and its <code>FlyoutViewBase</code> wrapper (child <code>CommandButton</code> is an internal helper class).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/command-bar.png" alt="CommandBar widget preview" loading="lazy">
+<figcaption>CommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>addAction(action)</code>, <code>addHiddenAction(action)</code>, <code>addSeparator</code>, <code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CommandBar, Action, FluentIcon bar = CommandBar
+bar.addAction(Action(FluentIcon.ADD, &quot;New&quot;))
+bar.addAction(Action(FluentIcon.SAVE, &quot;Save&quot;))</code></pre>
+</section>
+      <section id="CommandBarView" class="seo-widget" data-origin="official" data-subcategory="menu-command-bar">
+<h3>CommandBarView <span class="seo-tag">Official</span></h3>
+<p>Standard Fluent horizontal action bar and its <code>FlyoutViewBase</code> wrapper (child <code>CommandButton</code> is an internal helper class).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/command-bar.png" alt="CommandBarView widget preview" loading="lazy">
+<figcaption>CommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>addAction(action)</code>, <code>addHiddenAction(action)</code>, <code>addSeparator</code>, <code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CommandBar, Action, FluentIcon bar = CommandBar
+bar.addAction(Action(FluentIcon.ADD, &quot;New&quot;))
+bar.addAction(Action(FluentIcon.SAVE, &quot;Save&quot;))</code></pre>
+</section>
+      <section id="VerticalCommandBar" class="seo-widget" data-origin="enhanced" data-subcategory="menu-command-bar">
+<h3>VerticalCommandBar <span class="seo-tag">Enhanced</span></h3>
+<p><code>VerticalCommandBar</code> is suited to side action columns; <code>ResponsiveCommandBar</code> automatically collects overflowing actions into a &quot;More&quot; menu when space is tight; <code>MovableCommandBar</code> can be dragged to dock against any of the four edges of its parent container (used with the <code>DockPosition</code> enum).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/command-bar/VerticalCommandBar.png" alt="VerticalCommandBar widget preview" loading="lazy">
+<figcaption>VerticalCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>setResponsive(bool)</code>, <code>isResponsive</code>, <code>setDockPosition(DockPosition)</code>, <code>dockPosition</code></td></tr></tbody></table></div>
+<ul><li>Source note: the <code>CommandBar</code> base class spacing method keeps the historical spelling <code>setSpaing</code>; the View wrapper classes use the standard name <code>setSpacing</code>.</li></ul>
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon cmd = MovableCommandBar
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;New&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;Edit&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;Delete&quot;))</code></pre>
+</section>
+      <section id="ResponsiveCommandBar" class="seo-widget" data-origin="enhanced" data-subcategory="menu-command-bar">
+<h3>ResponsiveCommandBar <span class="seo-tag">Enhanced</span></h3>
+<p><code>VerticalCommandBar</code> is suited to side action columns; <code>ResponsiveCommandBar</code> automatically collects overflowing actions into a &quot;More&quot; menu when space is tight; <code>MovableCommandBar</code> can be dragged to dock against any of the four edges of its parent container (used with the <code>DockPosition</code> enum).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/command-bar/VerticalCommandBar.png" alt="ResponsiveCommandBar widget preview" loading="lazy">
+<figcaption>ResponsiveCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>setResponsive(bool)</code>, <code>isResponsive</code>, <code>setDockPosition(DockPosition)</code>, <code>dockPosition</code></td></tr></tbody></table></div>
+<ul><li>Source note: the <code>CommandBar</code> base class spacing method keeps the historical spelling <code>setSpaing</code>; the View wrapper classes use the standard name <code>setSpacing</code>.</li></ul>
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon cmd = MovableCommandBar
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;New&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;Edit&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;Delete&quot;))</code></pre>
+</section>
+      <section id="MovableCommandBar" class="seo-widget" data-origin="enhanced" data-subcategory="menu-command-bar">
+<h3>MovableCommandBar <span class="seo-tag">Enhanced</span></h3>
+<p><code>VerticalCommandBar</code> is suited to side action columns; <code>ResponsiveCommandBar</code> automatically collects overflowing actions into a &quot;More&quot; menu when space is tight; <code>MovableCommandBar</code> can be dragged to dock against any of the four edges of its parent container (used with the <code>DockPosition</code> enum).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/command-bar/VerticalCommandBar.png" alt="MovableCommandBar widget preview" loading="lazy">
+<figcaption>MovableCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>Common methods</th><td><code>setResponsive(bool)</code>, <code>isResponsive</code>, <code>setDockPosition(DockPosition)</code>, <code>dockPosition</code></td></tr></tbody></table></div>
+<ul><li>Source note: the <code>CommandBar</code> base class spacing method keeps the historical spelling <code>setSpaing</code>; the View wrapper classes use the standard name <code>setSpacing</code>.</li></ul>
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon cmd = MovableCommandBar
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;New&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;Edit&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;Delete&quot;))</code></pre>
+</section>
+      <section id="VerticalCommandBarView" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>VerticalCommandBarView <span class="seo-tag">Custom</span></h3>
+<p>Command bar view wrappers derived from <code>FlyoutViewBase</code>, not auto-exported from top-level <code>fluentkit</code>. They can be mounted directly in a layout or passed to <code>Flyout.make(view, target=btn, parent=window)</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/command-bar/VerticalCommandBarView.png" alt="VerticalCommandBarView widget preview" loading="lazy">
+<figcaption>VerticalCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>Common methods</th><td><code>setButtonTight(bool)</code>, <code>setSpacing(int)</code>, <code>resizeToSuitableWidth</code> / <code>resizeToSuitableHeight</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import ( VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+) app = QApplication(sys.argv)
+win = QWidget
+layout = QHBoxLayout(win) v_view = VerticalCommandBarView
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view) r_view = ResponsiveCommandBarView
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view) m_view = MovableCommandBarView
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view) win.resize(520, 140)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ResponsiveCommandBarView" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>ResponsiveCommandBarView <span class="seo-tag">Custom</span></h3>
+<p>Command bar view wrappers derived from <code>FlyoutViewBase</code>, not auto-exported from top-level <code>fluentkit</code>. They can be mounted directly in a layout or passed to <code>Flyout.make(view, target=btn, parent=window)</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/command-bar/VerticalCommandBarView.png" alt="ResponsiveCommandBarView widget preview" loading="lazy">
+<figcaption>ResponsiveCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>Common methods</th><td><code>setButtonTight(bool)</code>, <code>setSpacing(int)</code>, <code>resizeToSuitableWidth</code> / <code>resizeToSuitableHeight</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import ( VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+) app = QApplication(sys.argv)
+win = QWidget
+layout = QHBoxLayout(win) v_view = VerticalCommandBarView
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view) r_view = ResponsiveCommandBarView
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view) m_view = MovableCommandBarView
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view) win.resize(520, 140)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="MovableCommandBarView" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>MovableCommandBarView <span class="seo-tag">Custom</span></h3>
+<p>Command bar view wrappers derived from <code>FlyoutViewBase</code>, not auto-exported from top-level <code>fluentkit</code>. They can be mounted directly in a layout or passed to <code>Flyout.make(view, target=btn, parent=window)</code>.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/command-bar/VerticalCommandBarView.png" alt="MovableCommandBarView widget preview" loading="lazy">
+<figcaption>MovableCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>Common methods</th><td><code>setButtonTight(bool)</code>, <code>setSpacing(int)</code>, <code>resizeToSuitableWidth</code> / <code>resizeToSuitableHeight</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import ( VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+) app = QApplication(sys.argv)
+win = QWidget
+layout = QHBoxLayout(win) v_view = VerticalCommandBarView
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view) r_view = ResponsiveCommandBarView
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view) m_view = MovableCommandBarView
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view) win.resize(520, 140)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="CommandManager" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>CommandManager <span class="seo-tag">Custom</span></h3>
+<p>Keeps menus, toolbars, shortcuts, and search palette state in sync from a single real QAction; CommandPalette supports fuzzy search, recent commands, and live enabled-state mapping.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-command/command-palette.png" alt="CommandManager widget preview" loading="lazy">
+<figcaption>CommandManager</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CommandManager, CommandPalette</code></td></tr><tr><th>Signature</th><td><code>CommandManager(parent=None, *, maxRecent=10) / CommandPalette(commandManager=None, parent=None)</code></td></tr><tr><th>Common methods</th><td>registerAction(id, action, group=..., keywords=...), execute(id), openPalette, showPalette, executeCommand(id), executeCurrent</td></tr><tr><th>Common signals</th><td>commandExecuted(str), recentChanged(list)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QAction
+from fluentkit import CommandManager, CommandPalette mgr = CommandManager
+act = QAction(&quot;Toggle Theme&quot;)
+act.setShortcut(&quot;Ctrl+T&quot;)
+mgr.registerAction(&quot;theme.toggle&quot;, act, group=&quot;View&quot;, keywords=[&quot;theme&quot;, &quot;dark&quot;])
+palette = CommandPalette(mgr)
+palette.showPalette
+# Or execute directly through the manager/palette:
+mgr.execute(&quot;theme.toggle&quot;)</code></pre>
+</section>
+      <section id="CommandPalette" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>CommandPalette <span class="seo-tag">Custom</span></h3>
+<p>Keeps menus, toolbars, shortcuts, and search palette state in sync from a single real QAction; CommandPalette supports fuzzy search, recent commands, and live enabled-state mapping.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/liber-command/command-palette.png" alt="CommandPalette widget preview" loading="lazy">
+<figcaption>CommandPalette</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import CommandManager, CommandPalette</code></td></tr><tr><th>Signature</th><td><code>CommandManager(parent=None, *, maxRecent=10) / CommandPalette(commandManager=None, parent=None)</code></td></tr><tr><th>Common methods</th><td>registerAction(id, action, group=..., keywords=...), execute(id), openPalette, showPalette, executeCommand(id), executeCurrent</td></tr><tr><th>Common signals</th><td>commandExecuted(str), recentChanged(list)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QAction
+from fluentkit import CommandManager, CommandPalette mgr = CommandManager
+act = QAction(&quot;Toggle Theme&quot;)
+act.setShortcut(&quot;Ctrl+T&quot;)
+mgr.registerAction(&quot;theme.toggle&quot;, act, group=&quot;View&quot;, keywords=[&quot;theme&quot;, &quot;dark&quot;])
+palette = CommandPalette(mgr)
+palette.showPalette
+# Or execute directly through the manager/palette:
+mgr.execute(&quot;theme.toggle&quot;)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="menu-tool-panel"><h2>Tool Panels</h2>
+      <section id="VerticalToolPanel" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>VerticalToolPanel <span class="seo-tag">Custom</span></h3>
+<p>Built on <code>ToolPanel</code> and <code>ToolPanelButton</code> (supporting <code>subOptionChanged</code> sub-tool switching), suited to mutually exclusive tools such as brush, rectangle, distance measurement, and zoom.</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/tool-panel/VerticalToolPanel.png" alt="VerticalToolPanel screenshot" loading="lazy">
+<figcaption>VerticalToolPanel</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit import VerticalToolPanel, DrawIcon</code></td></tr><tr><th>Signature</th><td><code>VerticalToolPanel(parent=None)</code></td></tr><tr><th>Common methods</th><td><code>addTool(data: dict)</code>, <code>addTools(list)</code>, <code>setTools(list)</code>, <code>currentTool</code>, <code>setCurrentTool(btn)</code>, <code>clearTools</code></td></tr><tr><th>Common signals</th><td><code>toolClicked(ToolPanelButton)</code>, <code>toolChanged(ToolPanelButton)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VerticalToolPanel, DrawIcon panel = VerticalToolPanel
+panel.addTools([ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;Select&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;Line&quot;, &quot;id&quot;: &quot;line&quot;}, {&quot;icon&quot;: DrawIcon.RECTANGLE, &quot;text&quot;: &quot;Rectangle&quot;, &quot;id&quot;: &quot;rect&quot;},
+])
+panel.toolChanged.connect(lambda btn: print(&quot;active tool:&quot;, btn.toolData))</code></pre>
+</section>
+      <section id="VerticalToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>VerticalToolPanelView <span class="seo-tag">Custom</span></h3>
+<p>Designed respectively for vertical/horizontal Flyout mounting, fixed-viewport scrolling (<code>ScrollableToolPanelView</code>), and automatic scrolling when space is tight (<code>ResponsiveToolPanelView</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/tool-panel/VerticalToolPanelView.png" alt="VerticalToolPanelView widget preview" loading="lazy">
+<figcaption>VerticalToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;Select&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;Line&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="HorizontalToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>HorizontalToolPanelView <span class="seo-tag">Custom</span></h3>
+<p>Designed respectively for vertical/horizontal Flyout mounting, fixed-viewport scrolling (<code>ScrollableToolPanelView</code>), and automatic scrolling when space is tight (<code>ResponsiveToolPanelView</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/tool-panel/VerticalToolPanelView.png" alt="HorizontalToolPanelView widget preview" loading="lazy">
+<figcaption>HorizontalToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;Select&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;Line&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ScrollableToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>ScrollableToolPanelView <span class="seo-tag">Custom</span></h3>
+<p>Designed respectively for vertical/horizontal Flyout mounting, fixed-viewport scrolling (<code>ScrollableToolPanelView</code>), and automatic scrolling when space is tight (<code>ResponsiveToolPanelView</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/tool-panel/VerticalToolPanelView.png" alt="ScrollableToolPanelView widget preview" loading="lazy">
+<figcaption>ScrollableToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;Select&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;Line&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ResponsiveToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>ResponsiveToolPanelView <span class="seo-tag">Custom</span></h3>
+<p>Designed respectively for vertical/horizontal Flyout mounting, fixed-viewport scrolling (<code>ScrollableToolPanelView</code>), and automatic scrolling when space is tight (<code>ResponsiveToolPanelView</code>).</p>
+<div class="seo-images">
+<figure><img src="../../assets/en/widgets/tool-panel/VerticalToolPanelView.png" alt="ResponsiveToolPanelView widget preview" loading="lazy">
+<figcaption>ResponsiveToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>Import</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;Select&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;Line&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="Page navigation">
+        <div><a href="./basic-navigation.html">Previous: Navigation</a></div>
+        <div><a href="./basic-windows.html">Next: Windows</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

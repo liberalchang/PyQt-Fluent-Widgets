@@ -3,7 +3,7 @@
 window.DOCS_LIBER = [
   {
     "id": "liber-input",
-    "title": "输入（M3–M9 扩展）",
+    "title": "输入（扩展）",
     "category": "基本输入",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -11,7 +11,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "数值、单位、路径、增强输入、颜色选择器与对话输入控件。",
     "widgets": [
@@ -157,7 +157,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-data",
-    "title": "数据（M3–M9 扩展）",
+    "title": "数据（扩展）",
     "category": "数据视图、表格与表单",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -165,7 +165,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "数据管理组合页、可排序表格、数据网格、属性表与表单。",
     "widgets": [
@@ -288,7 +288,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-navigation",
-    "title": "导航（M3–M9 扩展）",
+    "title": "导航（扩展）",
     "category": "窗口与导航",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -296,7 +296,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。",
     "widgets": [
@@ -373,7 +373,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-command",
-    "title": "命令（M3–M9 扩展）",
+    "title": "命令（扩展）",
     "category": "窗口与导航",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -381,7 +381,7 @@ window.DOCS_LIBER = [
     "origin": "enhanced",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "共享 QAction 的命令栏、变体命令栏、工具面板与命令面板。",
     "widgets": [
@@ -481,7 +481,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-windows",
-    "title": "窗口（M3–M9 扩展）",
+    "title": "窗口（扩展）",
     "category": "窗口与导航",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -489,7 +489,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。",
     "widgets": [
@@ -544,7 +544,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-layout",
-    "title": "布局（M3–M9 扩展）",
+    "title": "布局（扩展）",
     "category": "布局与卡片",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -552,7 +552,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "自适应布局、列表详情、停靠面板与分割器。",
     "widgets": [
@@ -652,7 +652,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-feedback",
-    "title": "反馈（M3–M9 扩展）",
+    "title": "反馈（扩展）",
     "category": "反馈与浮层",
     "topGroup": "official",
     "module": "examples.liber_gallery.catalog",
@@ -660,7 +660,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "状态视图、空态、骨架屏、状态徽标、标签与状态栏。",
     "widgets": [
@@ -714,7 +714,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-icons",
-    "title": "图标（M3–M9 扩展）",
+    "title": "图标（扩展）",
     "category": "通用与扩展图标",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -722,7 +722,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon 图标库浏览。",
     "widgets": [
@@ -753,7 +753,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-drawing",
-    "title": "绘图（M3–M9 扩展）",
+    "title": "绘图（扩展）",
     "category": "图表与绘图",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -761,7 +761,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。",
     "widgets": [
@@ -865,7 +865,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-charts",
-    "title": "图表（M3–M9 扩展）",
+    "title": "图表（扩展）",
     "category": "图表与绘图",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -873,7 +873,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "ECharts 可视化与图表管理器（缺依赖时优雅提示）。",
     "widgets": [
@@ -905,7 +905,7 @@ window.DOCS_LIBER = [
   },
   {
     "id": "liber-ai",
-    "title": "AI（M3–M9 扩展）",
+    "title": "AI（扩展）",
     "category": "聊天与 AI",
     "topGroup": "custom",
     "module": "examples.liber_gallery.catalog",
@@ -913,7 +913,7 @@ window.DOCS_LIBER = [
     "origin": "custom",
     "callout": {
       "type": "info",
-      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及 M14–M16 扩展入口。版本新增清单见 [更新说明](#/changelog)。"
+      "text": "本页收录 Liber 新增与增强组件，均可从 `fluentkit` 或对应子包导入。统一桌面 Gallery 按 13 个功能类别与控件级入口导航，兼容 53 个原始演示（17 官方 + 5 增强 + 31 二开）及扩展入口。版本新增清单见 [更新说明](#/changelog)。"
     },
     "lead": "原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。",
     "widgets": [

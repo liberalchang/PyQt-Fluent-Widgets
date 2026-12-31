@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>菜单与命令 | PySide6-Fluent-Kit 文档</title>
+  <meta name="description" content="菜单、命令栏与工具面板。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 菜单与命令, 基础控件, RoundMenu, CheckableMenu, SystemTrayMenu, CompleterMenu, TextEditMenu, MenuBar, MenuBarItem, CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-menu.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="菜单与命令 | PySide6-Fluent-Kit 文档">
+  <meta property="og:description" content="菜单、命令栏与工具面板。">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/round-menu-preview.png">
+  <meta property="og:image:alt" content="菜单与命令 — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="菜单与命令 | PySide6-Fluent-Kit 文档">
+  <meta name="twitter:description" content="菜单、命令栏与工具面板。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/round-menu-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"菜单与命令 | PySide6-Fluent-Kit 文档","description":"菜单、命令栏与工具面板。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/round-menu-preview.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 菜单与命令, 基础控件, RoundMenu, CheckableMenu, SystemTrayMenu, CompleterMenu, TextEditMenu, MenuBar, MenuBarItem, CommandBar, CommandBarView, VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"菜单与命令","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-menu.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="./about.html">简介</a>
+        <a href="../#/basic-menu">交互式文档</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./basic-input.html">输入</a></li>
+<li><a href="./basic-layout.html">布局</a></li>
+<li><a href="./basic-cards.html">卡片与设置</a></li>
+<li><a href="./basic-data.html">数据与表单</a></li>
+<li><a href="./basic-navigation.html">导航</a></li>
+<li><a href="./basic-menu.html" aria-current="page" class="is-active">菜单与命令</a></li>
+<li><a href="./basic-windows.html">窗口</a></li>
+<li><a href="./basic-feedback.html">反馈与弹窗</a></li>
+<li><a href="./basic-icons.html">图标</a></li>
+<li><a href="./basic-appearance.html">外观与标签</a></li>
+<li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./materials.html">材质与主题</a></li>
+<li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
+<li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
+<li><a href="./engineering-drawing.html">绘图与三维工作台</a></li>
+<li><a href="./engineering-ai.html">AI 协作工作台</a></li>
+<li><a href="./engineering-charts.html">图表管理</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">基础控件</p>
+      <h1>菜单与命令</h1>
+      <p>菜单、命令栏与工具面板。</p>
+      <section class="seo-subcategory" id="menu-menu"><h2>菜单</h2>
+      <section id="RoundMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>RoundMenu <span class="seo-tag">官方</span></h3>
+<p>带圆角、阴影与入场动画的菜单，另含 <code>CheckableSystemTrayMenu</code> 与输入框右键菜单 <code>LineEditMenu</code>（<code>DWMMenu</code> 为 Windows 内部基类）。</p>
+<div class="seo-images">
+<figure><img src="../assets/round-menu-preview.png" alt="RoundMenu 控件预览" loading="lazy">
+<figcaption>RoundMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundMenu, Action, FluentIcon # window 为父级 QWidget
+menu = RoundMenu(parent=window)
+menu.addAction(Action(FluentIcon.COPY, &quot;复制&quot;))
+menu.addAction(Action(FluentIcon.PASTE, &quot;粘贴&quot;))</code></pre>
+</section>
+      <section id="CheckableMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>CheckableMenu <span class="seo-tag">官方</span></h3>
+<p>带圆角、阴影与入场动画的菜单，另含 <code>CheckableSystemTrayMenu</code> 与输入框右键菜单 <code>LineEditMenu</code>（<code>DWMMenu</code> 为 Windows 内部基类）。</p>
+<div class="seo-images">
+<figure><img src="../assets/round-menu-preview.png" alt="CheckableMenu 控件预览" loading="lazy">
+<figcaption>CheckableMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundMenu, Action, FluentIcon # window 为父级 QWidget
+menu = RoundMenu(parent=window)
+menu.addAction(Action(FluentIcon.COPY, &quot;复制&quot;))
+menu.addAction(Action(FluentIcon.PASTE, &quot;粘贴&quot;))</code></pre>
+</section>
+      <section id="SystemTrayMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>SystemTrayMenu <span class="seo-tag">官方</span></h3>
+<p>带圆角、阴影与入场动画的菜单，另含 <code>CheckableSystemTrayMenu</code> 与输入框右键菜单 <code>LineEditMenu</code>（<code>DWMMenu</code> 为 Windows 内部基类）。</p>
+<div class="seo-images">
+<figure><img src="../assets/round-menu-preview.png" alt="SystemTrayMenu 控件预览" loading="lazy">
+<figcaption>SystemTrayMenu</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundMenu, CheckableMenu, SystemTrayMenu, CheckableSystemTrayMenu, LineEditMenu, Action, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundMenu, Action, FluentIcon # window 为父级 QWidget
+menu = RoundMenu(parent=window)
+menu.addAction(Action(FluentIcon.COPY, &quot;复制&quot;))
+menu.addAction(Action(FluentIcon.PASTE, &quot;粘贴&quot;))</code></pre>
+</section>
+      <section id="CompleterMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>CompleterMenu <span class="seo-tag">官方</span></h3>
+<p><code>LineEdit</code> 自动补全弹出菜单（继承 <code>RoundMenu</code>），支持绑定 <code>QAbstractItemModel</code> 或字符串列表并响应候选激活。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.line_edit import CompleterMenu</code></td></tr><tr><th>构造签名</th><td><code>CompleterMenu(lineEdit: LineEdit)</code></td></tr><tr><th>常用方法</th><td><code>setCompletion(model, column=0)</code>、<code>setItems(items)</code>、<code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code>、<code>popup</code></td></tr><tr><th>常用信号</th><td><code>activated(str)</code>、<code>indexActivated(QModelIndex)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import LineEdit
+from fluentkit.components.widgets.line_edit import CompleterMenu edit = LineEdit
+completer = CompleterMenu(edit)
+completer.setItems([&quot;Python&quot;, &quot;PySide6&quot;, &quot;PySide6-Fluent-Kit&quot;])</code></pre>
+</section>
+      <section id="TextEditMenu" class="seo-widget" data-origin="official" data-subcategory="menu-menu">
+<h3>TextEditMenu <span class="seo-tag">官方</span></h3>
+<p>多行文本编辑框 <code>QTextEdit</code> 专用的 Fluent 右键菜单（继承 <code>EditMenu</code>），内置撤销/剪切/复制/粘贴/全选等动作。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.menu import TextEditMenu</code></td></tr><tr><th>构造签名</th><td><code>TextEditMenu(parent: QTextEdit)</code></td></tr><tr><th>常用方法</th><td><code>exec(pos, ani=True, aniType=MenuAnimationType.DROP_DOWN)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TextEdit
+from fluentkit.components.widgets.menu import TextEditMenu editor = TextEdit
+menu = TextEditMenu(editor)</code></pre>
+</section>
+      <section id="MenuBar" class="seo-widget" data-origin="custom" data-subcategory="menu-menu">
+<h3>MenuBar <span class="seo-tag">二开</span></h3>
+<p>替代原生 <code>QMenuBar</code>，统一亮暗色背景与圆角弹出菜单（配合 <code>RoundMenu</code> / <code>CheckableMenu</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/menu-bar/MenuBar.png" alt="MenuBar 控件预览" loading="lazy">
+<figcaption>MenuBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>MenuBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addMenu(text, menu)</code>、<code>addCheckableMenu(...)</code>、<code>insertMenu(...)</code>、<code>removeMenu(...)</code>、<code>menus</code>、<code>menuItemAt(i)</code>、<code>clear</code>、<code>count</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon bar = MenuBar
+file_menu = RoundMenu(&quot;文件&quot;, bar)
+file_menu.addAction(Action(FluentIcon.FOLDER, &quot;打开工程&quot;))
+file_menu.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))
+bar.addMenu(&quot;文件&quot;, file_menu)</code></pre>
+</section>
+      <section id="MenuBarItem" class="seo-widget" data-origin="custom" data-subcategory="menu-menu">
+<h3>MenuBarItem <span class="seo-tag">二开</span></h3>
+<p>替代原生 <code>QMenuBar</code>，统一亮暗色背景与圆角弹出菜单（配合 <code>RoundMenu</code> / <code>CheckableMenu</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/menu-bar/MenuBar.png" alt="MenuBarItem 控件预览" loading="lazy">
+<figcaption>MenuBarItem</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon</code></td></tr><tr><th>构造签名</th><td><code>MenuBar(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addMenu(text, menu)</code>、<code>addCheckableMenu(...)</code>、<code>insertMenu(...)</code>、<code>removeMenu(...)</code>、<code>menus</code>、<code>menuItemAt(i)</code>、<code>clear</code>、<code>count</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MenuBar, RoundMenu, Action, FluentIcon bar = MenuBar
+file_menu = RoundMenu(&quot;文件&quot;, bar)
+file_menu.addAction(Action(FluentIcon.FOLDER, &quot;打开工程&quot;))
+file_menu.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))
+bar.addMenu(&quot;文件&quot;, file_menu)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="menu-command-bar"><h2>命令栏</h2>
+      <section id="CommandBar" class="seo-widget" data-origin="official" data-subcategory="menu-command-bar">
+<h3>CommandBar <span class="seo-tag">官方</span></h3>
+<p>标准 Fluent 水平动作栏及其 <code>FlyoutViewBase</code> 封装（子项 <code>CommandButton</code> 为内部辅助类）。</p>
+<div class="seo-images">
+<figure><img src="../assets/command-bar.png" alt="CommandBar 控件预览" loading="lazy">
+<figcaption>CommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>addAction(action)</code>、<code>addHiddenAction(action)</code>、<code>addSeparator</code>、<code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CommandBar, Action, FluentIcon bar = CommandBar
+bar.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+bar.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))</code></pre>
+</section>
+      <section id="CommandBarView" class="seo-widget" data-origin="official" data-subcategory="menu-command-bar">
+<h3>CommandBarView <span class="seo-tag">官方</span></h3>
+<p>标准 Fluent 水平动作栏及其 <code>FlyoutViewBase</code> 封装（子项 <code>CommandButton</code> 为内部辅助类）。</p>
+<div class="seo-images">
+<figure><img src="../assets/command-bar.png" alt="CommandBarView 控件预览" loading="lazy">
+<figcaption>CommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CommandBar, CommandBarView, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>addAction(action)</code>、<code>addHiddenAction(action)</code>、<code>addSeparator</code>、<code>setToolButtonStyle(...)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CommandBar, Action, FluentIcon bar = CommandBar
+bar.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+bar.addAction(Action(FluentIcon.SAVE, &quot;保存&quot;))</code></pre>
+</section>
+      <section id="VerticalCommandBar" class="seo-widget" data-origin="enhanced" data-subcategory="menu-command-bar">
+<h3>VerticalCommandBar <span class="seo-tag">增强</span></h3>
+<p><code>VerticalCommandBar</code> 适合侧边动作列；<code>ResponsiveCommandBar</code> 在宽度不足时自动把溢出动作收纳进「更多」菜单；<code>MovableCommandBar</code> 支持拖拽停靠至父容器四边（配合 <code>DockPosition</code> 枚举）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBar.png" alt="VerticalCommandBar 控件预览" loading="lazy">
+<figcaption>VerticalCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition</code></td></tr></tbody></table></div>
+<ul><li>源码注意：<code>CommandBar</code> 基类间距方法存在历史拼写 <code>setSpaing</code>；使用 View 封装类时为标准命名 <code>setSpacing</code>。</li></ul>
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon cmd = MovableCommandBar
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;编辑&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;删除&quot;))</code></pre>
+</section>
+      <section id="ResponsiveCommandBar" class="seo-widget" data-origin="enhanced" data-subcategory="menu-command-bar">
+<h3>ResponsiveCommandBar <span class="seo-tag">增强</span></h3>
+<p><code>VerticalCommandBar</code> 适合侧边动作列；<code>ResponsiveCommandBar</code> 在宽度不足时自动把溢出动作收纳进「更多」菜单；<code>MovableCommandBar</code> 支持拖拽停靠至父容器四边（配合 <code>DockPosition</code> 枚举）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBar.png" alt="ResponsiveCommandBar 控件预览" loading="lazy">
+<figcaption>ResponsiveCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition</code></td></tr></tbody></table></div>
+<ul><li>源码注意：<code>CommandBar</code> 基类间距方法存在历史拼写 <code>setSpaing</code>；使用 View 封装类时为标准命名 <code>setSpacing</code>。</li></ul>
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon cmd = MovableCommandBar
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;编辑&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;删除&quot;))</code></pre>
+</section>
+      <section id="MovableCommandBar" class="seo-widget" data-origin="enhanced" data-subcategory="menu-command-bar">
+<h3>MovableCommandBar <span class="seo-tag">增强</span></h3>
+<p><code>VerticalCommandBar</code> 适合侧边动作列；<code>ResponsiveCommandBar</code> 在宽度不足时自动把溢出动作收纳进「更多」菜单；<code>MovableCommandBar</code> 支持拖拽停靠至父容器四边（配合 <code>DockPosition</code> 枚举）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBar.png" alt="MovableCommandBar 控件预览" loading="lazy">
+<figcaption>MovableCommandBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalCommandBar, ResponsiveCommandBar, MovableCommandBar, DockPosition, Action, FluentIcon</code></td></tr><tr><th>常用方法</th><td><code>setResponsive(bool)</code>、<code>isResponsive</code>、<code>setDockPosition(DockPosition)</code>、<code>dockPosition</code></td></tr></tbody></table></div>
+<ul><li>源码注意：<code>CommandBar</code> 基类间距方法存在历史拼写 <code>setSpaing</code>；使用 View 封装类时为标准命名 <code>setSpacing</code>。</li></ul>
+<pre class="seo-code"><code>from fluentkit import MovableCommandBar, DockPosition, Action, FluentIcon cmd = MovableCommandBar
+cmd.setResponsive(True)
+cmd.setDockPosition(DockPosition.TOP)
+cmd.addAction(Action(FluentIcon.ADD, &quot;新建&quot;))
+cmd.addAction(Action(FluentIcon.EDIT, &quot;编辑&quot;))
+cmd.addAction(Action(FluentIcon.DELETE, &quot;删除&quot;))</code></pre>
+</section>
+      <section id="VerticalCommandBarView" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>VerticalCommandBarView <span class="seo-tag">二开</span></h3>
+<p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>fluentkit</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBarView.png" alt="VerticalCommandBarView 控件预览" loading="lazy">
+<figcaption>VerticalCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth</code> / <code>resizeToSuitableHeight</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import ( VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+) app = QApplication(sys.argv)
+win = QWidget
+layout = QHBoxLayout(win) v_view = VerticalCommandBarView
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view) r_view = ResponsiveCommandBarView
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view) m_view = MovableCommandBarView
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view) win.resize(520, 140)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ResponsiveCommandBarView" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>ResponsiveCommandBarView <span class="seo-tag">二开</span></h3>
+<p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>fluentkit</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBarView.png" alt="ResponsiveCommandBarView 控件预览" loading="lazy">
+<figcaption>ResponsiveCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth</code> / <code>resizeToSuitableHeight</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import ( VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+) app = QApplication(sys.argv)
+win = QWidget
+layout = QHBoxLayout(win) v_view = VerticalCommandBarView
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view) r_view = ResponsiveCommandBarView
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view) m_view = MovableCommandBarView
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view) win.resize(520, 140)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="MovableCommandBarView" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>MovableCommandBarView <span class="seo-tag">二开</span></h3>
+<p>继承 <code>FlyoutViewBase</code> 的命令栏视图封装，未在顶层 <code>fluentkit</code> 自动导出。可直接挂载到布局或传入 <code>Flyout.make(view, target=btn, parent=window)</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/command-bar/VerticalCommandBarView.png" alt="MovableCommandBarView 控件预览" loading="lazy">
+<figcaption>MovableCommandBarView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.command_bar_views import VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView</code></td></tr><tr><th>常用方法</th><td><code>setButtonTight(bool)</code>、<code>setSpacing(int)</code>、<code>resizeToSuitableWidth</code> / <code>resizeToSuitableHeight</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import Action, FluentIcon, DockPosition
+from fluentkit.components.widgets.command_bar_views import ( VerticalCommandBarView, ResponsiveCommandBarView, MovableCommandBarView
+) app = QApplication(sys.argv)
+win = QWidget
+layout = QHBoxLayout(win) v_view = VerticalCommandBarView
+v_view.addAction(Action(FluentIcon.ADD, &quot;Add&quot;))
+layout.addWidget(v_view) r_view = ResponsiveCommandBarView
+r_view.setResponsive(True)
+r_view.addAction(Action(FluentIcon.COPY, &quot;Copy&quot;))
+layout.addWidget(r_view) m_view = MovableCommandBarView
+m_view.setDockPosition(DockPosition.TOP)
+m_view.addAction(Action(FluentIcon.MOVE, &quot;Move&quot;))
+layout.addWidget(m_view) win.resize(520, 140)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="CommandManager" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>CommandManager <span class="seo-tag">二开</span></h3>
+<p>基于单一真实 QAction 同步菜单、工具栏、快捷键与搜索面板状态；CommandPalette 支持模糊搜索、最近使用与可用状态实时映射。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-command/command-palette.png" alt="CommandManager 控件预览" loading="lazy">
+<figcaption>CommandManager</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CommandManager, CommandPalette</code></td></tr><tr><th>构造签名</th><td><code>CommandManager(parent=None, *, maxRecent=10) / CommandPalette(commandManager=None, parent=None)</code></td></tr><tr><th>常用方法</th><td>registerAction(id, action, group=..., keywords=...), execute(id), openPalette, showPalette, executeCommand(id), executeCurrent</td></tr><tr><th>常用信号</th><td>commandExecuted(str), recentChanged(list)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QAction
+from fluentkit import CommandManager, CommandPalette mgr = CommandManager
+act = QAction(&quot;切换主题&quot;)
+act.setShortcut(&quot;Ctrl+T&quot;)
+mgr.registerAction(&quot;theme.toggle&quot;, act, group=&quot;视图&quot;, keywords=[&quot;theme&quot;, &quot;dark&quot;])
+palette = CommandPalette(mgr)
+palette.showPalette
+# 或直接通过管理器/面板执行：
+mgr.execute(&quot;theme.toggle&quot;)</code></pre>
+</section>
+      <section id="CommandPalette" class="seo-widget" data-origin="custom" data-subcategory="menu-command-bar">
+<h3>CommandPalette <span class="seo-tag">二开</span></h3>
+<p>基于单一真实 QAction 同步菜单、工具栏、快捷键与搜索面板状态；CommandPalette 支持模糊搜索、最近使用与可用状态实时映射。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-command/command-palette.png" alt="CommandPalette 控件预览" loading="lazy">
+<figcaption>CommandPalette</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CommandManager, CommandPalette</code></td></tr><tr><th>构造签名</th><td><code>CommandManager(parent=None, *, maxRecent=10) / CommandPalette(commandManager=None, parent=None)</code></td></tr><tr><th>常用方法</th><td>registerAction(id, action, group=..., keywords=...), execute(id), openPalette, showPalette, executeCommand(id), executeCurrent</td></tr><tr><th>常用信号</th><td>commandExecuted(str), recentChanged(list)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QAction
+from fluentkit import CommandManager, CommandPalette mgr = CommandManager
+act = QAction(&quot;切换主题&quot;)
+act.setShortcut(&quot;Ctrl+T&quot;)
+mgr.registerAction(&quot;theme.toggle&quot;, act, group=&quot;视图&quot;, keywords=[&quot;theme&quot;, &quot;dark&quot;])
+palette = CommandPalette(mgr)
+palette.showPalette
+# 或直接通过管理器/面板执行：
+mgr.execute(&quot;theme.toggle&quot;)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="menu-tool-panel"><h2>工具面板</h2>
+      <section id="VerticalToolPanel" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>VerticalToolPanel <span class="seo-tag">二开</span></h3>
+<p>基于 <code>ToolPanel</code> 与 <code>ToolPanelButton</code>（支持 <code>subOptionChanged</code> 子工具切换），适合放置画笔、矩形、测距、放大等互斥工具。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tool-panel/VerticalToolPanel.png" alt="VerticalToolPanel 控件截图" loading="lazy">
+<figcaption>VerticalToolPanel</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import VerticalToolPanel, DrawIcon</code></td></tr><tr><th>构造签名</th><td><code>VerticalToolPanel(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>addTool(data: dict)</code>、<code>addTools(list)</code>、<code>setTools(list)</code>、<code>currentTool</code>、<code>setCurrentTool(btn)</code>、<code>clearTools</code></td></tr><tr><th>常用信号</th><td><code>toolClicked(ToolPanelButton)</code>、<code>toolChanged(ToolPanelButton)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import VerticalToolPanel, DrawIcon panel = VerticalToolPanel
+panel.addTools([ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;选择&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;直线&quot;, &quot;id&quot;: &quot;line&quot;}, {&quot;icon&quot;: DrawIcon.RECTANGLE, &quot;text&quot;: &quot;矩形&quot;, &quot;id&quot;: &quot;rect&quot;},
+])
+panel.toolChanged.connect(lambda btn: print(&quot;active tool:&quot;, btn.toolData))</code></pre>
+</section>
+      <section id="VerticalToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>VerticalToolPanelView <span class="seo-tag">二开</span></h3>
+<p>分别面向 Flyout 垂直/水平挂载、固定视口滚动（<code>ScrollableToolPanelView</code>）以及空间不足自动切换滚动（<code>ResponsiveToolPanelView</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tool-panel/VerticalToolPanelView.png" alt="VerticalToolPanelView 控件预览" loading="lazy">
+<figcaption>VerticalToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;选择&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;直线&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="HorizontalToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>HorizontalToolPanelView <span class="seo-tag">二开</span></h3>
+<p>分别面向 Flyout 垂直/水平挂载、固定视口滚动（<code>ScrollableToolPanelView</code>）以及空间不足自动切换滚动（<code>ResponsiveToolPanelView</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tool-panel/VerticalToolPanelView.png" alt="HorizontalToolPanelView 控件预览" loading="lazy">
+<figcaption>HorizontalToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;选择&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;直线&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ScrollableToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>ScrollableToolPanelView <span class="seo-tag">二开</span></h3>
+<p>分别面向 Flyout 垂直/水平挂载、固定视口滚动（<code>ScrollableToolPanelView</code>）以及空间不足自动切换滚动（<code>ResponsiveToolPanelView</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tool-panel/VerticalToolPanelView.png" alt="ScrollableToolPanelView 控件预览" loading="lazy">
+<figcaption>ScrollableToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;选择&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;直线&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ResponsiveToolPanelView" class="seo-widget" data-origin="custom" data-subcategory="menu-tool-panel">
+<h3>ResponsiveToolPanelView <span class="seo-tag">二开</span></h3>
+<p>分别面向 Flyout 垂直/水平挂载、固定视口滚动（<code>ScrollableToolPanelView</code>）以及空间不足自动切换滚动（<code>ResponsiveToolPanelView</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/tool-panel/VerticalToolPanelView.png" alt="ResponsiveToolPanelView 控件预览" loading="lazy">
+<figcaption>ResponsiveToolPanelView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit.components.widgets.tool_panel_views import VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QWidget, QHBoxLayout
+from fluentkit import DrawIcon
+from fluentkit.components.widgets.tool_panel_views import ( VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView, ResponsiveToolPanelView
+) tools = [ {&quot;icon&quot;: DrawIcon.CURSOR, &quot;text&quot;: &quot;选择&quot;, &quot;id&quot;: &quot;select&quot;}, {&quot;icon&quot;: DrawIcon.LINE, &quot;text&quot;: &quot;直线&quot;, &quot;id&quot;: &quot;line&quot;},
+] app = QApplication(sys.argv)
+win = QWidget
+lay = QHBoxLayout(win)
+for v in [ VerticalToolPanelView, HorizontalToolPanelView, ScrollableToolPanelView(Qt.Vertical), ResponsiveToolPanelView(Qt.Horizontal),
+]: v.addTools(tools) lay.addWidget(v)
+win.show
+sys.exit(app.exec)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./basic-navigation.html">上一页：导航</a></div>
+        <div><a href="./basic-windows.html">下一页：窗口</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

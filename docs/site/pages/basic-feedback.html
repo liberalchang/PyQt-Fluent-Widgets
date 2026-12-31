@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反馈与弹窗 | PySide6-Fluent-Kit 文档</title>
+  <meta name="description" content="提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。">
+  <meta name="keywords" content="PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 反馈与弹窗, 基础控件, InfoBar, InfoBadge, DotInfoBadge, IconInfoBadge, StateToolTip, Toast, ProgressToast, IndeterminateProgressToast, SimpleToastView, ProgressInfoBar, RoundProgressInfoBar, InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager">
+  <meta name="author" content="liber">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/pages/basic-feedback.html">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html">
+  <link rel="alternate" type="application/atom+xml" title="PySide6-Fluent-Kit 更新" href="https://liberalchang.github.io/PySide6-Fluent-Kit/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PySide6-Fluent-Kit">
+  <meta property="og:title" content="反馈与弹窗 | PySide6-Fluent-Kit 文档">
+  <meta property="og:description" content="提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。">
+  <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/official-feedback.png">
+  <meta property="og:image:alt" content="反馈与弹窗 — PySide6-Fluent-Kit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="反馈与弹窗 | PySide6-Fluent-Kit 文档">
+  <meta name="twitter:description" content="提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。">
+  <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/official-feedback.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"反馈与弹窗 | PySide6-Fluent-Kit 文档","description":"提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html","mainEntityOfPage":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html","inLanguage":"zh-CN","dateModified":"2026-12-31","image":"https://liberalchang.github.io/PySide6-Fluent-Kit/assets/official-feedback.png","keywords":"PySide6, PySide6 Fluent Widgets, PySide6 Fluent UI, PySide6-Fluent-Widgets, Fluent Design, PySide6-Fluent-Kit, fluentkit, 反馈与弹窗, 基础控件, InfoBar, InfoBadge, DotInfoBadge, IconInfoBadge, StateToolTip, Toast, ProgressToast, IndeterminateProgressToast, SimpleToastView, ProgressInfoBar, RoundProgressInfoBar, InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager","author":{"@type":"Person","name":"liber"},"isPartOf":{"@type":"WebSite","name":"PySide6-Fluent-Kit","url":"https://liberalchang.github.io/PySide6-Fluent-Kit/","inLanguage":["zh-CN","en"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PySide6-Fluent-Kit 文档","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/"},{"@type":"ListItem","position":2,"name":"反馈与弹窗","item":"https://liberalchang.github.io/PySide6-Fluent-Kit/pages/basic-feedback.html"}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d161b'/%3E%3Cpath d='M7 7h10v4H11v4h6v4h-6v6H7V7zm12 0h6l-3 18h-3V7z' fill='%231bc7d4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .seo-shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; }
+    .seo-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border, #1e2d33); background: var(--bg-header, #0b1114); }
+    .seo-top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seo-brand { font-weight: 700; color: var(--text-primary, #e6f1f5); text-decoration: none; }
+    .seo-actions { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+    .seo-actions a { color: var(--accent, #1bc7d4); text-decoration: none; }
+    .seo-nav ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+    .seo-nav a { color: var(--text-muted, #93a7b0); text-decoration: none; display: block; padding: 1px 0; }
+    .seo-nav a.is-active, .seo-nav a:hover { color: var(--accent, #1bc7d4); }
+    .seo-article h1 { margin-top: 0; font-size: 2rem; line-height: 1.25; }
+    .seo-article h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border, #1e2d33); }
+    .seo-article h3 { margin-top: 24px; color: var(--accent, #1bc7d4); }
+    .seo-article p, .seo-article li { line-height: 1.75; color: var(--text-secondary, #cbd8de); }
+    .seo-muted { color: var(--text-muted, #93a7b0); font-size: 14px; }
+    .seo-callout { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent, #1bc7d4); background: rgba(27, 199, 212, 0.08); }
+    .seo-code { padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #0f171b; border: 1px solid var(--border, #1e2d33); font-size: 13px; line-height: 1.6; color: #e2eef2; }
+    .seo-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+    .seo-images figure { margin: 0; }
+    .seo-images img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border, #1e2d33); background: #fff; }
+    .seo-images figcaption { font-size: 13px; color: var(--text-muted, #93a7b0); margin-top: 6px; }
+    .seo-api-table th { width: 108px; }
+    .seo-pager { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border, #1e2d33); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .seo-shell { grid-template-columns: 1fr; } .seo-nav { order: 2; border-top: 1px solid var(--border, #1e2d33); padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="seo-top">
+    <div class="seo-top-inner">
+      <a class="seo-brand" href="../">PySide6-Fluent-Kit</a>
+      <nav class="seo-actions" aria-label="快捷导航">
+        <a href="./about.html">简介</a>
+        <a href="../#/basic-feedback">交互式文档</a>
+        <a href="./quick-start.html#download-gallery">运行 Gallery</a>
+        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://pypi.org/project/PySide6-Fluent-Kit/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="seo-shell">
+    <aside class="seo-nav" aria-label="全部文档页面">
+      <ul>
+        <li><a href="./about.html">项目简介</a></li>
+<li><a href="./quick-start.html">快速使用</a></li>
+<li><a href="./source-install.html">源码安装</a></li>
+<li><a href="./changelog.html">更新说明</a></li>
+<li><a href="./differences.html">差异与覆盖清单</a></li>
+<li><a href="./icon.html">图标指南</a></li>
+<li><a href="./theme.html">主题与样式</a></li>
+<li><a href="./config.html">QConfig 配置</a></li>
+<li><a href="./designer.html">Qt Designer 提升控件</a></li>
+<li><a href="./i18n.html">国际化与翻译</a></li>
+<li><a href="./faq.html">常见问题 FAQ</a></li>
+<li><a href="./basic-input.html">输入</a></li>
+<li><a href="./basic-layout.html">布局</a></li>
+<li><a href="./basic-cards.html">卡片与设置</a></li>
+<li><a href="./basic-data.html">数据与表单</a></li>
+<li><a href="./basic-navigation.html">导航</a></li>
+<li><a href="./basic-menu.html">菜单与命令</a></li>
+<li><a href="./basic-windows.html">窗口</a></li>
+<li><a href="./basic-feedback.html" aria-current="page" class="is-active">反馈与弹窗</a></li>
+<li><a href="./basic-icons.html">图标</a></li>
+<li><a href="./basic-appearance.html">外观与标签</a></li>
+<li><a href="./basic-multimedia.html">多媒体</a></li>
+<li><a href="./materials.html">材质与主题</a></li>
+<li><a href="./engineering-data.html">数据工作区与业务组合</a></li>
+<li><a href="./engineering-workspace.html">工作区与停靠外壳</a></li>
+<li><a href="./engineering-drawing.html">绘图与三维工作台</a></li>
+<li><a href="./engineering-ai.html">AI 协作工作台</a></li>
+<li><a href="./engineering-charts.html">图表管理</a></li>
+      </ul>
+    </aside>
+    <main class="seo-article">
+      <p class="seo-muted">基础控件</p>
+      <h1>反馈与弹窗</h1>
+      <p>提示与通知、状态与骨架屏、状态标签、进度与仪表、对话框、浮出与提示。</p>
+      <section class="seo-subcategory" id="feedback-info"><h2>提示与通知</h2>
+      <section id="InfoBar" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBar <span class="seo-tag">官方</span></h3>
+<p>提供 <code>info</code>、<code>success</code>、<code>warning</code>、<code>error</code> 四个便捷类方法，支持自动消失、手动关闭与 6 个停靠方位（<code>InfoBarPosition</code>）。嵌入普通布局时使用 <code>position=InfoBarPosition.NONE</code>。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-feedback.png" alt="InfoBar 消息条与徽标预览" loading="lazy">
+<figcaption>上方两条为 InfoBar（Success / Warning），左下为 InfoBadge / DotInfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoBar, InfoBarPosition</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBar, InfoBarPosition # window 为有效的父级 QWidget
+InfoBar.success( title=&quot;保存成功&quot;, content=&quot;配置已写入本地文件&quot;, position=InfoBarPosition.TOP_RIGHT, duration=2500, parent=window
+)</code></pre>
+</section>
+      <section id="InfoBadge" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBadge <span class="seo-tag">官方</span></h3>
+<p>展示未读计数、状态标签或圆点提醒，可通过 <code>InfoBadge.make(...)</code> 贴合目标控件边角。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-feedback.png" alt="InfoBadge 控件预览" loading="lazy">
+<figcaption>InfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoBadge, DotInfoBadge, IconInfoBadge</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBadge, DotInfoBadge badge = InfoBadge.error(&quot;3&quot;)
+dot = DotInfoBadge.info</code></pre>
+</section>
+      <section id="DotInfoBadge" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>DotInfoBadge <span class="seo-tag">官方</span></h3>
+<p>展示未读计数、状态标签或圆点提醒，可通过 <code>InfoBadge.make(...)</code> 贴合目标控件边角。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-feedback.png" alt="DotInfoBadge 控件预览" loading="lazy">
+<figcaption>DotInfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoBadge, DotInfoBadge, IconInfoBadge</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBadge, DotInfoBadge badge = InfoBadge.error(&quot;3&quot;)
+dot = DotInfoBadge.info</code></pre>
+</section>
+      <section id="IconInfoBadge" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>IconInfoBadge <span class="seo-tag">官方</span></h3>
+<p>展示未读计数、状态标签或圆点提醒，可通过 <code>InfoBadge.make(...)</code> 贴合目标控件边角。</p>
+<div class="seo-images">
+<figure><img src="../assets/official-feedback.png" alt="IconInfoBadge 控件预览" loading="lazy">
+<figcaption>IconInfoBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoBadge, DotInfoBadge, IconInfoBadge</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoBadge, DotInfoBadge badge = InfoBadge.error(&quot;3&quot;)
+dot = DotInfoBadge.info</code></pre>
+</section>
+      <section id="StateToolTip" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>StateToolTip <span class="seo-tag">官方</span></h3>
+<p>悬浮在窗口角落展示耗时后台任务状态，完成后调用 <code>setState(True)</code> 自动切换勾选并退出。</p>
+<div class="seo-images">
+<figure><img src="../assets/flyout-menu-preview.png" alt="StateToolTip 实拍预览" loading="lazy">
+<figcaption>右侧为 StateToolTip 正在导出状态浮窗</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateToolTip</code></td></tr><tr><th>构造签名</th><td><code>StateToolTip(title, content, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle(t)</code>、<code>setContent(c)</code>、<code>setState(isDone)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StateToolTip # window 为有效的父级 QWidget
+tip = StateToolTip(&quot;正在导出&quot;, &quot;请稍候...&quot;, parent=window)
+tip.move(tip.getSuitablePos)
+tip.show</code></pre>
+</section>
+      <section id="Toast" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>Toast <span class="seo-tag">二开</span></h3>
+<p>吐司通知。可通过 <code>from fluentkit import Toast</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/Toast.png" alt="Toast 控件截图" loading="lazy">
+<figcaption>Toast</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import Toast</code></td></tr><tr><th>构造签名</th><td><code>Toast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, duration=3000, isClosable=True, pauseOnHover=True, position=InfoBarPosition.TOP_RIGHT, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setDuration</code></td></tr><tr><th>常用信号</th><td><code>closed</code>, <code>clicked</code>, <code>timedOut</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import Toast widget = Toast(&quot;文件校验&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="ProgressToast" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>ProgressToast <span class="seo-tag">二开</span></h3>
+<p>进度吐司通知。可通过 <code>from fluentkit import ProgressToast</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ProgressToast.png" alt="ProgressToast 控件截图" loading="lazy">
+<figcaption>ProgressToast</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressToast</code></td></tr><tr><th>构造签名</th><td><code>ProgressToast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, minimum=0, maximum=100, duration=-1, isClosable=True, autoCloseOnFinish=False, position=InfoBarPosition.TOP_RIGHT, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setPercentVisible</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>finished</code>, <code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressToast widget = ProgressToast(&quot;文件校验&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="IndeterminateProgressToast" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>IndeterminateProgressToast <span class="seo-tag">二开</span></h3>
+<p>不确定进度吐司通知。可通过 <code>from fluentkit import IndeterminateProgressToast</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/IndeterminateProgressToast.png" alt="IndeterminateProgressToast 控件截图" loading="lazy">
+<figcaption>IndeterminateProgressToast</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import IndeterminateProgressToast</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressToast(title, content=&#39;&#39;, icon=InfoBarIcon.INFORMATION, duration=-1, isClosable=True, position=InfoBarPosition.TOP_RIGHT, parent=None, start=True)</code></td></tr><tr><th>常用方法</th><td><code>start</code>, <code>setTitle</code>, <code>setContent</code>, <code>setIcon</code></td></tr><tr><th>常用信号</th><td><code>closed</code>, <code>clicked</code>, <code>timedOut</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressToast widget = IndeterminateProgressToast(&quot;文件校验&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="SimpleToastView" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>SimpleToastView <span class="seo-tag">二开</span></h3>
+<p>简易吐司通知视图。可通过 <code>from fluentkit import SimpleToastView</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/SimpleToastView.png" alt="SimpleToastView 控件截图" loading="lazy">
+<figcaption>SimpleToastView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SimpleToastView</code></td></tr><tr><th>构造签名</th><td><code>SimpleToastView(text=&#39;&#39;, icon=None, title=&#39;&#39;, isClosable=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setTitle</code>, <code>setClosable</code>, <code>setBorderRadius</code></td></tr><tr><th>常用信号</th><td><code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SimpleToastView widget = SimpleToastView(&quot;保存完成&quot;)</code></pre>
+</section>
+      <section id="ProgressInfoBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>ProgressInfoBar <span class="seo-tag">二开</span></h3>
+<p>进度消息条。可通过 <code>from fluentkit import ProgressInfoBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ProgressInfoBar.png" alt="ProgressInfoBar 控件截图" loading="lazy">
+<figcaption>ProgressInfoBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressInfoBar</code></td></tr><tr><th>构造签名</th><td><code>ProgressInfoBar(icon, title, content=&#39;&#39;, orient=Qt.Vertical, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setProgressTextVisible</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressInfoBar, InfoBarIcon widget = ProgressInfoBar(InfoBarIcon.INFORMATION, &quot;进度&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="RoundProgressInfoBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-info">
+<h3>RoundProgressInfoBar <span class="seo-tag">二开</span></h3>
+<p>圆角进度消息条。可通过 <code>from fluentkit import RoundProgressInfoBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/RoundProgressInfoBar.png" alt="RoundProgressInfoBar 控件截图" loading="lazy">
+<figcaption>RoundProgressInfoBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RoundProgressInfoBar</code></td></tr><tr><th>构造签名</th><td><code>RoundProgressInfoBar(icon, title, content=&#39;&#39;, orient=Qt.Horizontal, isClosable=True, duration=-1, position=InfoBarPosition.TOP_RIGHT, parent=None, minimum=0, maximum=100, autoCloseOnFinish=False)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>pause</code>, <code>setProgress</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RoundProgressInfoBar, InfoBarIcon widget = RoundProgressInfoBar(InfoBarIcon.INFORMATION, &quot;进度&quot;, parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="InfoLevel" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoLevel <span class="seo-tag">官方</span></h3>
+<p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      <section id="InfoBadgePosition" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBadgePosition <span class="seo-tag">官方</span></h3>
+<p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      <section id="InfoBadgeManager" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBadgeManager <span class="seo-tag">官方</span></h3>
+<p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      <section id="InfoBarManager" class="seo-widget" data-origin="official" data-subcategory="feedback-info">
+<h3>InfoBarManager <span class="seo-tag">官方</span></h3>
+<p>信息徽标与消息条配套的语义级别枚举、角标定位枚举及布局管理器（用于在目标控件四周自动排布多个 <code>InfoBadge</code> 或堆叠 <code>InfoBar</code>）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadgeManager, InfoBarManager</code></td></tr><tr><th>常用方法</th><td><code>InfoLevel</code>（<code>INFOAMTION</code> / <code>SUCCESS</code> / <code>ATTENTION</code> / <code>WARNING</code> / <code>ERROR</code>）；<code>InfoBadgePosition</code>（<code>TOP_RIGHT</code> / <code>BOTTOM_RIGHT</code> / <code>RIGHT</code> 等）；<code>InfoBadgeManager.make(position, target, badge)</code>；<code>InfoBarManager.make(position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import InfoLevel, InfoBadgePosition, InfoBadge, PushButton btn = PushButton(&quot;消息&quot;)
+badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePosition.TOP_RIGHT)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-state"><h2>状态与骨架屏</h2>
+      <section id="NoInternetStatusWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>NoInternetStatusWidget <span class="seo-tag">二开</span></h3>
+<p>无网络连接状态组件。可通过 <code>from fluentkit import NoInternetStatusWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/NoInternetStatusWidget.png" alt="NoInternetStatusWidget 控件截图" loading="lazy">
+<figcaption>NoInternetStatusWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import NoInternetStatusWidget</code></td></tr><tr><th>构造签名</th><td><code>NoInternetStatusWidget(title=&#39;无网络连接&#39;, description=&#39;无法连接到网络，请检查您的网络设置后重试。&#39;, retryText=&#39;重试&#39;, parent=None, *, showRetryButton=True, icon=None)</code></td></tr><tr><th>常用方法</th><td><code>setRetryText</code>, <code>setShowRetryButton</code></td></tr><tr><th>常用信号</th><td><code>retryRequested</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import NoInternetStatusWidget widget = NoInternetStatusWidget</code></pre>
+</section>
+      <section id="ArticleSkeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>ArticleSkeleton <span class="seo-tag">二开</span></h3>
+<p>文章信息骨架。可通过 <code>from fluentkit import ArticleSkeleton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/ArticleSkeleton.png" alt="ArticleSkeleton 控件截图" loading="lazy">
+<figcaption>ArticleSkeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ArticleSkeleton</code></td></tr><tr><th>构造签名</th><td><code>ArticleSkeleton(parent=None, showImage=True, showMeta=True, lineCount=3, animated=True)</code></td></tr><tr><th>常用方法</th><td><code>setShowImage</code>, <code>setShowMeta</code>, <code>setLineCount</code>, <code>setAnimated</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ArticleSkeleton widget = ArticleSkeleton</code></pre>
+</section>
+      <section id="CirclePersonaSkeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>CirclePersonaSkeleton <span class="seo-tag">二开</span></h3>
+<p>圆形用户信息骨架。可通过 <code>from fluentkit import CirclePersonaSkeleton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/CirclePersonaSkeleton.png" alt="CirclePersonaSkeleton 控件截图" loading="lazy">
+<figcaption>CirclePersonaSkeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import CirclePersonaSkeleton</code></td></tr><tr><th>构造签名</th><td><code>CirclePersonaSkeleton(parent=None, avatarSize=44, lineCount=2, showAction=False, animated=True)</code></td></tr><tr><th>常用方法</th><td><code>setAvatarSize</code>, <code>setLineCount</code>, <code>setShowAction</code>, <code>setAnimated</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import CirclePersonaSkeleton widget = CirclePersonaSkeleton</code></pre>
+</section>
+      <section id="SquarePersonaSkeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>SquarePersonaSkeleton <span class="seo-tag">二开</span></h3>
+<p>方形用户信息骨架。可通过 <code>from fluentkit import SquarePersonaSkeleton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/SquarePersonaSkeleton.png" alt="SquarePersonaSkeleton 控件截图" loading="lazy">
+<figcaption>SquarePersonaSkeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SquarePersonaSkeleton</code></td></tr><tr><th>构造签名</th><td><code>SquarePersonaSkeleton(parent=None, avatarSize=44, avatarRadius=8, lineCount=2, showAction=False, animated=True)</code></td></tr><tr><th>常用方法</th><td><code>setAvatarSize</code>, <code>setAvatarRadius</code>, <code>setLineCount</code>, <code>setShowAction</code></td></tr><tr><th>常用信号</th><td><code>objectNameChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SquarePersonaSkeleton widget = SquarePersonaSkeleton</code></pre>
+</section>
+      <section id="StateView" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>StateView <span class="seo-tag">二开</span></h3>
+<p>统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-feedback/state-feedback.png" alt="StateView 控件预览" loading="lazy">
+<figcaption>StateView</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>构造签名</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>常用方法</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>常用信号</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
+from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
+sv.setState(ViewState.LOADING)
+sv.setState(ViewState.EMPTY)
+sv.setState(ViewState.ERROR)</code></pre>
+</section>
+      <section id="EmptyState" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>EmptyState <span class="seo-tag">二开</span></h3>
+<p>统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-feedback/state-feedback.png" alt="EmptyState 控件预览" loading="lazy">
+<figcaption>EmptyState</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>构造签名</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>常用方法</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>常用信号</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
+from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
+sv.setState(ViewState.LOADING)
+sv.setState(ViewState.EMPTY)
+sv.setState(ViewState.ERROR)</code></pre>
+</section>
+      <section id="Skeleton" class="seo-widget" data-origin="custom" data-subcategory="feedback-state">
+<h3>Skeleton <span class="seo-tag">二开</span></h3>
+<p>统一的数据状态容器：支持正常、加载中（Skeleton）、空态（EmptyState）、错误、离线与无权限六种状态无缝切换与重试回调。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-feedback/state-feedback.png" alt="Skeleton 控件预览" loading="lazy">
+<figcaption>Skeleton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>构造签名</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>常用方法</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>常用信号</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
+from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
+sv.setState(ViewState.LOADING)
+sv.setState(ViewState.EMPTY)
+sv.setState(ViewState.ERROR)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-status"><h2>状态标签</h2>
+      <section id="StatusBadge" class="seo-widget" data-origin="custom" data-subcategory="feedback-status">
+<h3>StatusBadge <span class="seo-tag">二开</span></h3>
+<p>轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-feedback/status-indicators.png" alt="StatusBadge 控件预览" loading="lazy">
+<figcaption>StatusBadge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar</code></td></tr><tr><th>构造签名</th><td><code>StatusBadge(text=&#39;&#39;, level=StatusLevel.NEUTRAL) / Tag(text=&#39;&#39;, variant=TagVariant.NEUTRAL) / StatusBar(parent=None)</code></td></tr><tr><th>常用方法</th><td>setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)</td></tr><tr><th>常用信号</th><td>tag.closed, tag.toggled(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar badge = StatusBadge(&quot;就绪&quot;, level=StatusLevel.SUCCESS, showDot=True)
+tag = Tag(&quot;PCD&quot;, variant=TagVariant.INFO, closable=False)
+bar = StatusBar
+bar.setPersistentMessage(&quot;就绪&quot;)</code></pre>
+</section>
+      <section id="Tag" class="seo-widget" data-origin="custom" data-subcategory="feedback-status">
+<h3>Tag <span class="seo-tag">二开</span></h3>
+<p>轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-feedback/status-indicators.png" alt="Tag 控件预览" loading="lazy">
+<figcaption>Tag</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar</code></td></tr><tr><th>构造签名</th><td><code>StatusBadge(text=&#39;&#39;, level=StatusLevel.NEUTRAL) / Tag(text=&#39;&#39;, variant=TagVariant.NEUTRAL) / StatusBar(parent=None)</code></td></tr><tr><th>常用方法</th><td>setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)</td></tr><tr><th>常用信号</th><td>tag.closed, tag.toggled(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar badge = StatusBadge(&quot;就绪&quot;, level=StatusLevel.SUCCESS, showDot=True)
+tag = Tag(&quot;PCD&quot;, variant=TagVariant.INFO, closable=False)
+bar = StatusBar
+bar.setPersistentMessage(&quot;就绪&quot;)</code></pre>
+</section>
+      <section id="StatusBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-status">
+<h3>StatusBar <span class="seo-tag">二开</span></h3>
+<p>轻量语义状态组件：StatusBadge（带圆点语义色）、Tag（支持可关闭/可勾选）与底部 StatusBar（持久消息 + 临时通知 + 自定义控件区）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/liber-feedback/status-indicators.png" alt="StatusBar 控件预览" loading="lazy">
+<figcaption>StatusBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar</code></td></tr><tr><th>构造签名</th><td><code>StatusBadge(text=&#39;&#39;, level=StatusLevel.NEUTRAL) / Tag(text=&#39;&#39;, variant=TagVariant.NEUTRAL) / StatusBar(parent=None)</code></td></tr><tr><th>常用方法</th><td>setLevel(level), setVariant(v), showMessage(msg, timeoutMs), setPersistentMessage(msg), addWidget(w)</td></tr><tr><th>常用信号</th><td>tag.closed, tag.toggled(bool)</td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StatusBadge, StatusLevel, Tag, TagVariant, StatusBar badge = StatusBadge(&quot;就绪&quot;, level=StatusLevel.SUCCESS, showDot=True)
+tag = Tag(&quot;PCD&quot;, variant=TagVariant.INFO, closable=False)
+bar = StatusBar
+bar.setPersistentMessage(&quot;就绪&quot;)</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-progress"><h2>进度与仪表</h2>
+      <section id="StarWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>StarWidget <span class="seo-tag">二开</span></h3>
+<p>星型组件。可通过 <code>from fluentkit import StarWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/StarWidget.png" alt="StarWidget 控件截图" loading="lazy">
+<figcaption>StarWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StarWidget</code></td></tr><tr><th>构造签名</th><td><code>StarWidget(fillRatio=1.0, size=24, parent=None, interactive=False)</code></td></tr><tr><th>常用方法</th><td><code>setFillRatio</code>, <code>setStarSize</code>, <code>setActiveColor</code>, <code>setInactiveColor</code></td></tr><tr><th>常用信号</th><td><code>clicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StarWidget widget = StarWidget</code></pre>
+</section>
+      <section id="SingleScoreWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>SingleScoreWidget <span class="seo-tag">二开</span></h3>
+<p>评分组件。可通过 <code>from fluentkit import SingleScoreWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/SingleScoreWidget.png" alt="SingleScoreWidget 控件截图" loading="lazy">
+<figcaption>SingleScoreWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import SingleScoreWidget</code></td></tr><tr><th>构造签名</th><td><code>SingleScoreWidget(maxScore=5, score=0.0, allowHalf=True, readOnly=False, starSize=24, spacing=4, showValueText=False, allowClear=False, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setScore</code>, <code>setMaxScore</code>, <code>setReadOnly</code>, <code>setAllowHalf</code></td></tr><tr><th>常用信号</th><td><code>scoreChanged</code>, <code>hoverScoreChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import SingleScoreWidget widget = SingleScoreWidget</code></pre>
+</section>
+      <section id="MultiScoreWidget" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>MultiScoreWidget <span class="seo-tag">二开</span></h3>
+<p>可交互评分组件。可通过 <code>from fluentkit import MultiScoreWidget</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/feedback/MultiScoreWidget.png" alt="MultiScoreWidget 控件截图" loading="lazy">
+<figcaption>MultiScoreWidget</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MultiScoreWidget</code></td></tr><tr><th>构造签名</th><td><code>MultiScoreWidget(items=None, maxScore=5, allowHalf=True, readOnly=False, showAverage=True, starSize=20, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setItems</code>, <code>addItem</code>, <code>removeItem</code>, <code>setScore</code></td></tr><tr><th>常用信号</th><td><code>scoreChanged</code>, <code>scoresChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MultiScoreWidget widget = MultiScoreWidget([(&quot;体验&quot;, 4.5), (&quot;速度&quot;, 4)])</code></pre>
+</section>
+      <section id="ProgressBar" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>ProgressBar <span class="seo-tag">官方</span></h3>
+<p>线性进度条，支持 <code>pause</code>、<code>resume</code>、<code>error</code> 语义状态切换。</p>
+<div class="seo-images">
+<figure><img src="../assets/progress-preview.png" alt="ProgressBar 控件预览" loading="lazy">
+<figcaption>ProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressBar, IndeterminateProgressBar</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressBar, IndeterminateProgressBar bar = ProgressBar
+bar.setValue(68)
+loading = IndeterminateProgressBar</code></pre>
+</section>
+      <section id="IndeterminateProgressBar" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>IndeterminateProgressBar <span class="seo-tag">官方</span></h3>
+<p>线性进度条，支持 <code>pause</code>、<code>resume</code>、<code>error</code> 语义状态切换。</p>
+<div class="seo-images">
+<figure><img src="../assets/progress-preview.png" alt="IndeterminateProgressBar 控件预览" loading="lazy">
+<figcaption>IndeterminateProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressBar, IndeterminateProgressBar</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressBar, IndeterminateProgressBar bar = ProgressBar
+bar.setValue(68)
+loading = IndeterminateProgressBar</code></pre>
+</section>
+      <section id="ProgressRing" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>ProgressRing <span class="seo-tag">官方</span></h3>
+<p>环形进度指示器，<code>ProgressRing</code> 支持 <code>setTextVisible(True)</code> 显示百分比文本。</p>
+<div class="seo-images">
+<figure><img src="../assets/progress-preview.png" alt="ProgressRing 控件预览" loading="lazy">
+<figcaption>ProgressRing</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressRing, IndeterminateProgressRing</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressRing, IndeterminateProgressRing ring = ProgressRing
+ring.setValue(72)
+ring.setTextVisible(True)
+ring.setFixedSize(64, 64)
+spinner = IndeterminateProgressRing</code></pre>
+</section>
+      <section id="IndeterminateProgressRing" class="seo-widget" data-origin="official" data-subcategory="feedback-progress">
+<h3>IndeterminateProgressRing <span class="seo-tag">官方</span></h3>
+<p>环形进度指示器，<code>ProgressRing</code> 支持 <code>setTextVisible(True)</code> 显示百分比文本。</p>
+<div class="seo-images">
+<figure><img src="../assets/progress-preview.png" alt="IndeterminateProgressRing 控件预览" loading="lazy">
+<figcaption>IndeterminateProgressRing</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressRing, IndeterminateProgressRing</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressRing, IndeterminateProgressRing ring = ProgressRing
+ring.setValue(72)
+ring.setTextVisible(True)
+ring.setFixedSize(64, 64)
+spinner = IndeterminateProgressRing</code></pre>
+</section>
+      <section id="FilledProgressBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>FilledProgressBar <span class="seo-tag">二开</span></h3>
+<p>填充进度条。可通过 <code>from fluentkit import FilledProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/FilledProgressBar.png" alt="FilledProgressBar 控件截图" loading="lazy">
+<figcaption>FilledProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FilledProgressBar</code></td></tr><tr><th>构造签名</th><td><code>FilledProgressBar(parent=None, useAni=True, height=18)</code></td></tr><tr><th>常用方法</th><td><code>setVal</code>, <code>setUseAni</code>, <code>setBorderRadius</code>, <code>setCustomBarColor</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FilledProgressBar widget = FilledProgressBar</code></pre>
+</section>
+      <section id="ProgressPushButton" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>ProgressPushButton <span class="seo-tag">二开</span></h3>
+<p>进度按钮。可通过 <code>from fluentkit import ProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/ProgressPushButton.png" alt="ProgressPushButton 控件截图" loading="lazy">
+<figcaption>ProgressPushButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ProgressPushButton</code></td></tr><tr><th>构造签名</th><td><code>ProgressPushButton(text=&#39;&#39;, parent=None, icon=None, minimum=0, maximum=100, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setProgress</code>, <code>setUseAni</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code>, <code>progressChanged</code>, <code>finished</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ProgressPushButton widget = ProgressPushButton(&quot;保存&quot;)
+widget.setValue(60)</code></pre>
+</section>
+      <section id="IndeterminateProgressPushButton" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>IndeterminateProgressPushButton <span class="seo-tag">二开</span></h3>
+<p>加载状态按钮。可通过 <code>from fluentkit import IndeterminateProgressPushButton</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/IndeterminateProgressPushButton.png" alt="IndeterminateProgressPushButton 控件截图" loading="lazy">
+<figcaption>IndeterminateProgressPushButton</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import IndeterminateProgressPushButton</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressPushButton(text=&#39;&#39;, parent=None, icon=None, loadingText=&#39;&#39;, disableWhileLoading=True)</code></td></tr><tr><th>常用方法</th><td><code>setText</code>, <code>setLoadingText</code>, <code>setLoading</code>, <code>start</code></td></tr><tr><th>常用信号</th><td><code>loadingChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressPushButton widget = IndeterminateProgressPushButton(&quot;保存&quot;)
+widget.start</code></pre>
+</section>
+      <section id="StepProgressBar" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>StepProgressBar <span class="seo-tag">二开</span></h3>
+<p>步骤进度条。可通过 <code>from fluentkit import StepProgressBar</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/StepProgressBar.png" alt="StepProgressBar 控件截图" loading="lazy">
+<figcaption>StepProgressBar</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StepProgressBar</code></td></tr><tr><th>构造签名</th><td><code>StepProgressBar(steps=None, parent=None, orientation=Qt.Horizontal)</code></td></tr><tr><th>常用方法</th><td><code>setSteps</code>, <code>addStep</code>, <code>setCurrentStep</code>, <code>nextStep</code></td></tr><tr><th>常用信号</th><td><code>currentStepChanged</code>, <code>stepClicked</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import StepProgressBar widget = StepProgressBar([&quot;选择文件&quot;, &quot;校验&quot;, &quot;完成&quot;])
+widget.setCurrentStep(1)</code></pre>
+</section>
+      <section id="MultiSegmentProgressRing" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>MultiSegmentProgressRing <span class="seo-tag">二开</span></h3>
+<p>分段进度环。可通过 <code>from fluentkit import MultiSegmentProgressRing</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/MultiSegmentProgressRing.png" alt="MultiSegmentProgressRing 控件截图" loading="lazy">
+<figcaption>MultiSegmentProgressRing</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MultiSegmentProgressRing</code></td></tr><tr><th>构造签名</th><td><code>MultiSegmentProgressRing(parent=None, strokeWidth=10, gapAngle=2.0, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setSegments</code>, <code>addSegment</code>, <code>clearSegments</code>, <code>setTotal</code></td></tr><tr><th>常用信号</th><td><code>segmentsChanged</code>, <code>segmentClicked</code>, <code>segmentHovered</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import MultiSegmentProgressRing widget = MultiSegmentProgressRing</code></pre>
+</section>
+      <section id="RadialGauge" class="seo-widget" data-origin="custom" data-subcategory="feedback-progress">
+<h3>RadialGauge <span class="seo-tag">二开</span></h3>
+<p>仪表盘。可通过 <code>from fluentkit import RadialGauge</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/progress/RadialGauge.png" alt="RadialGauge 控件截图" loading="lazy">
+<figcaption>RadialGauge</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import RadialGauge</code></td></tr><tr><th>构造签名</th><td><code>RadialGauge(parent=None, minimum=0.0, maximum=100.0, unit=&#39;&#39;, title=&#39;&#39;, useAni=True)</code></td></tr><tr><th>常用方法</th><td><code>setRange</code>, <code>setValue</code>, <code>setUnit</code>, <code>setTitle</code></td></tr><tr><th>常用信号</th><td><code>valueChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import RadialGauge widget = RadialGauge</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-dialog"><h2>对话框</h2>
+      <section id="MessageBox" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MessageBox <span class="seo-tag">官方</span></h3>
+<p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/dialogs-preview.png" alt="MessageBox 控件预览" loading="lazy">
+<figcaption>MessageBox</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>常用方法</th><td><code>validate</code>、<code>exec</code>、<code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;重命名项目&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;输入新名称&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="Dialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>Dialog <span class="seo-tag">官方</span></h3>
+<p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/dialogs-preview.png" alt="Dialog 控件预览" loading="lazy">
+<figcaption>Dialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>常用方法</th><td><code>validate</code>、<code>exec</code>、<code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;重命名项目&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;输入新名称&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="MessageDialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MessageDialog <span class="seo-tag">官方</span></h3>
+<p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/dialogs-preview.png" alt="MessageDialog 控件预览" loading="lazy">
+<figcaption>MessageDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>常用方法</th><td><code>validate</code>、<code>exec</code>、<code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;重命名项目&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;输入新名称&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="MessageBoxBase" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MessageBoxBase <span class="seo-tag">官方</span></h3>
+<p><code>MessageBox</code> 在父窗口内弹出带遮罩提示框；<code>Dialog</code> 为独立无边框弹窗；<code>MessageDialog</code> 为简化消息框；自定义表单请继承 <code>MessageBoxBase</code>。注意 <code>MessageBoxBase</code> 构造时必须传入有效的 <code>parent</code>（内部调用 <code>parent.width</code>）。</p>
+<div class="seo-images">
+<figure><img src="../assets/dialogs-preview.png" alt="MessageBoxBase 控件预览" loading="lazy">
+<figcaption>MessageBoxBase</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MessageBox, Dialog, MessageDialog, MessageBoxBase, SubtitleLabel, LineEdit</code></td></tr><tr><th>常用方法</th><td><code>validate</code>、<code>exec</code>、<code>widget.setMinimumWidth(px)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget
+from fluentkit import MessageBoxBase, SubtitleLabel, LineEdit class RenameDialog(MessageBoxBase): def __init__(self, parent): super.__init__(parent) self.titleLabel = SubtitleLabel(&quot;重命名项目&quot;, self) self.nameEdit = LineEdit(self) self.nameEdit.setPlaceholderText(&quot;输入新名称&quot;) self.viewLayout.addWidget(self.titleLabel) self.viewLayout.addWidget(self.nameEdit) self.widget.setMinimumWidth(360) def validate(self): return bool(self.nameEdit.text.strip) if __name__ == &quot;__main__&quot;: app = QApplication(sys.argv) window = QWidget window.resize(640, 480) window.show dlg = RenameDialog(window) print(&quot;accepted:&quot;, dlg.exec)</code></pre>
+</section>
+      <section id="FolderListDialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>FolderListDialog <span class="seo-tag">官方</span></h3>
+<p><code>FolderListDialog</code> 管理目录列表；<code>ColorDialog</code> 提供 HSV 色盘、RGB/HEX 输入与透明通道调节（同样需传入有效父窗口）。</p>
+<div class="seo-images">
+<figure><img src="../assets/folder-list-dialog-preview.png" alt="FolderListDialog 控件预览" loading="lazy">
+<figcaption>FolderListDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FolderListDialog, ColorDialog</code></td></tr><tr><th>常用信号</th><td><code>ColorDialog.colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from fluentkit import ColorDialog # window 为有效的父级 QWidget
+dlg = ColorDialog(QColor(&quot;#009faa&quot;), &quot;选择主题色&quot;, window, enableAlpha=False)
+dlg.colorChanged.connect(lambda c: print(c.name))</code></pre>
+</section>
+      <section id="ColorDialog" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>ColorDialog <span class="seo-tag">官方</span></h3>
+<p><code>FolderListDialog</code> 管理目录列表；<code>ColorDialog</code> 提供 HSV 色盘、RGB/HEX 输入与透明通道调节（同样需传入有效父窗口）。</p>
+<div class="seo-images">
+<figure><img src="../assets/folder-color-dialog-preview.png" alt="ColorDialog 控件预览" loading="lazy">
+<figcaption>ColorDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FolderListDialog, ColorDialog</code></td></tr><tr><th>常用信号</th><td><code>ColorDialog.colorChanged(QColor)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtGui import QColor
+from fluentkit import ColorDialog # window 为有效的父级 QWidget
+dlg = ColorDialog(QColor(&quot;#009faa&quot;), &quot;选择主题色&quot;, window, enableAlpha=False)
+dlg.colorChanged.connect(lambda c: print(c.name))</code></pre>
+</section>
+      <section id="MaskDialogBase" class="seo-widget" data-origin="official" data-subcategory="feedback-dialog">
+<h3>MaskDialogBase <span class="seo-tag">官方</span></h3>
+<p>带半透明遮罩层与柔和阴影的对话框基类（继承 <code>QDialog</code>），<code>MessageBoxBase</code>、<code>ColorDialog</code>、<code>FolderListDialog</code> 均基于此类构建。支持拖拽移动与点击遮罩关闭。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import MaskDialogBase</code></td></tr><tr><th>构造签名</th><td><code>MaskDialogBase(parent=None)</code></td></tr><tr><th>常用方法</th><td><code>setShadowEffect(blurRadius=60, offset=(0, 10), color=...)</code>、<code>setMaskColor(color)</code>、<code>setClosableOnMaskClicked(isClosable)</code>、<code>isClosableOnMaskClicked</code>、<code>setDraggable(draggable)</code>、<code>isDraggable</code>、<code>done(code)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from PySide6.QtWidgets import QVBoxLayout
+from fluentkit import MaskDialogBase, BodyLabel, PrimaryPushButton class CustomMaskDialog(MaskDialogBase): def __init__(self, parent): super.__init__(parent) self.setClosableOnMaskClicked(True) self.setDraggable(True) lay = QVBoxLayout(self.widget) lay.addWidget(BodyLabel(&quot;自定义遮罩弹窗内容&quot;, self.widget)) ok = PrimaryPushButton(&quot;关闭&quot;, self.widget) ok.clicked.connect(self.accept) lay.addWidget(ok)</code></pre>
+</section>
+      <section id="FlyoutDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>FlyoutDialog <span class="seo-tag">PRO</span></h3>
+<p>弹出对话框。可通过 <code>from fluentkit import FlyoutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/FlyoutDialog.png" alt="FlyoutDialog 控件截图" loading="lazy">
+<figcaption>FlyoutDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FlyoutDialog</code></td></tr><tr><th>构造签名</th><td><code>FlyoutDialog(title=&#39;&#39;, content=&#39;&#39;, icon=None, image=None, isClosable=True, parent=None, *, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;, showButtons=True, target=None)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setIcon</code>, <code>setImage</code></td></tr><tr><th>常用信号</th><td><code>closed</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import FlyoutDialog widget = FlyoutDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="TopNavigationDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>TopNavigationDialog <span class="seo-tag">PRO</span></h3>
+<p>顶部导航对话框。可通过 <code>from fluentkit import TopNavigationDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/TopNavigationDialog.png" alt="TopNavigationDialog 控件截图" loading="lazy">
+<figcaption>TopNavigationDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TopNavigationDialog</code></td></tr><tr><th>构造签名</th><td><code>TopNavigationDialog(title=&#39;&#39;, parent=None, *, showButtons=True, yesText=&#39;确定&#39;, cancelText=&#39;取消&#39;)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>addSubInterface</code>, <code>removeInterface</code>, <code>setCurrentIndex</code></td></tr><tr><th>常用信号</th><td><code>currentChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TopNavigationDialog widget = TopNavigationDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="IndeterminateProgressRingDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>IndeterminateProgressRingDialog <span class="seo-tag">PRO</span></h3>
+<p>等待对话框。可通过 <code>from fluentkit import IndeterminateProgressRingDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/IndeterminateProgressRingDialog.png" alt="IndeterminateProgressRingDialog 控件截图" loading="lazy">
+<figcaption>IndeterminateProgressRingDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import IndeterminateProgressRingDialog</code></td></tr><tr><th>构造签名</th><td><code>IndeterminateProgressRingDialog(title=&#39;Please wait&#39;, content=&#39;&#39;, parent=None, cancelable=True, ringSize=48)</code></td></tr><tr><th>常用方法</th><td><code>setTitle</code>, <code>setContent</code>, <code>setCancelButtonVisible</code>, <code>setCancelButtonText</code></td></tr><tr><th>常用信号</th><td><code>canceled</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import IndeterminateProgressRingDialog widget = IndeterminateProgressRingDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      <section id="ShortcutDialog" class="seo-widget" data-origin="pro" data-subcategory="feedback-dialog">
+<h3>ShortcutDialog <span class="seo-tag">PRO</span></h3>
+<p>快捷键对话框。可通过 <code>from fluentkit import ShortcutDialog</code> 直接导入（已纳入 Liber Gallery 交互预览与回归测试）。</p>
+<div class="seo-images">
+<figure><img src="../assets/widgets/dialogs/ShortcutDialog.png" alt="ShortcutDialog 控件截图" loading="lazy">
+<figcaption>ShortcutDialog</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ShortcutDialog</code></td></tr><tr><th>构造签名</th><td><code>ShortcutDialog(title=&#39;Set Shortcut&#39;, content=&#39;Press the key combination you want to assign.&#39;, shortcut=&#39;&#39;, parent=None, *, requireModifier=False, validator=None)</code></td></tr><tr><th>常用方法</th><td><code>setShortcut</code>, <code>setKeySequence</code>, <code>clear</code></td></tr><tr><th>常用信号</th><td><code>shortcutChanged</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ShortcutDialog widget = ShortcutDialog(parent=parent)
+widget.show</code></pre>
+</section>
+      </section>
+      <section class="seo-subcategory" id="feedback-flyout"><h2>浮出与提示</h2>
+      <section id="ToolTipFilter" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>ToolTipFilter <span class="seo-tag">官方</span></h3>
+<p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
+<div class="seo-images">
+<figure><img src="../assets/flyout-menu-preview.png" alt="ToolTipFilter 控件预览" loading="lazy">
+<figcaption>ToolTipFilter</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon app = QApplication(sys.argv)
+window = QWidget
+window.resize(420, 260)
+btn = PushButton(&quot;点击提示&quot;, window)
+btn.setToolTip(&quot;打开高级设置&quot;)
+btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP)) layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create( icon=FluentIcon.INFO, title=&quot;提示&quot;, content=&quot;已自动保存草稿&quot;, target=btn, parent=window
+))
+window.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="TeachingTip" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>TeachingTip <span class="seo-tag">官方</span></h3>
+<p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
+<div class="seo-images">
+<figure><img src="../assets/flyout-menu-preview.png" alt="TeachingTip 控件预览" loading="lazy">
+<figcaption>TeachingTip</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon app = QApplication(sys.argv)
+window = QWidget
+window.resize(420, 260)
+btn = PushButton(&quot;点击提示&quot;, window)
+btn.setToolTip(&quot;打开高级设置&quot;)
+btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP)) layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create( icon=FluentIcon.INFO, title=&quot;提示&quot;, content=&quot;已自动保存草稿&quot;, target=btn, parent=window
+))
+window.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="Flyout" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>Flyout <span class="seo-tag">官方</span></h3>
+<p><code>ToolTipFilter</code> 通过事件过滤器启用 Fluent 悬停提示；<code>TeachingTip</code> / <code>PopupTeachingTip</code>（内容视图 <code>TeachingTipView</code>）带指向箭头；<code>Flyout</code>（内容视图 <code>FlyoutView</code>）适合轻量自定义交互面板。</p>
+<div class="seo-images">
+<figure><img src="../assets/flyout-menu-preview.png" alt="Flyout 控件预览" loading="lazy">
+<figcaption>Flyout</figcaption>
+</figure>
+</div>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolTipFilter, ToolTipPosition, TeachingTip, TeachingTipView, PopupTeachingTip, Flyout, FlyoutView, FluentIcon</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+from fluentkit import PushButton, ToolTipFilter, ToolTipPosition, Flyout, FluentIcon app = QApplication(sys.argv)
+window = QWidget
+window.resize(420, 260)
+btn = PushButton(&quot;点击提示&quot;, window)
+btn.setToolTip(&quot;打开高级设置&quot;)
+btn.installEventFilter(ToolTipFilter(btn, showDelay=200, position=ToolTipPosition.TOP)) layout = QVBoxLayout(window)
+layout.addWidget(btn)
+btn.clicked.connect(lambda: Flyout.create( icon=FluentIcon.INFO, title=&quot;提示&quot;, content=&quot;已自动保存草稿&quot;, target=btn, parent=window
+))
+window.show
+sys.exit(app.exec)</code></pre>
+</section>
+      <section id="ToolTip" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>ToolTip <span class="seo-tag">官方</span></h3>
+<p>Fluent 风格悬浮提示气泡本体（继承 <code>QFrame</code>），可单独创建并在指定目标控件旁定位显示；通常配合 <code>ToolTipFilter</code> 按延迟自动弹出与隐藏。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ToolTip, ToolTipPosition</code></td></tr><tr><th>构造签名</th><td><code>ToolTip(text=&#39;&#39;, parent=None)</code></td></tr><tr><th>常用方法</th><td><code>text</code>、<code>setText(text)</code>、<code>duration</code>、<code>setDuration(duration)</code>、<code>adjustPos(widget, position)</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import ToolTip, ToolTipPosition # window 为父级 QWidget，btn 为目标按钮
+tip = ToolTip(&quot;快捷键：Ctrl+K&quot;, parent=window)
+tip.setDuration(2000)
+tip.adjustPos(btn, ToolTipPosition.TOP)
+tip.show</code></pre>
+</section>
+      <section id="TeachingTipTailPosition" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>TeachingTipTailPosition <span class="seo-tag">官方</span></h3>
+<p>提示气泡尾巴方向、浮出与菜单动画策略以及 <code>RoundMenu</code> 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
+menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
+</section>
+      <section id="FlyoutAnimation" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>FlyoutAnimation* <span class="seo-tag">官方</span></h3>
+<p>提示气泡尾巴方向、浮出与菜单动画策略以及 <code>RoundMenu</code> 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
+menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
+</section>
+      <section id="MenuDelegate" class="seo-widget" data-origin="official" data-subcategory="feedback-flyout">
+<h3>Menu*Delegate <span class="seo-tag">官方</span></h3>
+<p>提示气泡尾巴方向、浮出与菜单动画策略以及 <code>RoundMenu</code> 三种菜单项绘制委托（标准 / 指示条 / 快捷键右对齐）。</p>
+<div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, FlyoutAnimationManager, MenuAnimationManager, MenuItemDelegate, IndicatorMenuItemDelegate, ShortcutMenuItemDelegate</code></td></tr></tbody></table></div>
+<pre class="seo-code"><code>from fluentkit import TeachingTipTailPosition, FlyoutAnimationType, RoundMenu, IndicatorMenuItemDelegate menu = RoundMenu
+menu.view.setItemDelegate(IndicatorMenuItemDelegate)</code></pre>
+</section>
+      </section>
+      <nav class="seo-pager" aria-label="页面翻页">
+        <div><a href="./basic-windows.html">上一页：窗口</a></div>
+        <div><a href="./basic-icons.html">下一页：图标</a></div>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

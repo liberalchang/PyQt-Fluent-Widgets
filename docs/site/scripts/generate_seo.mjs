@@ -26,8 +26,8 @@ function loadDocsData(lang = 'zh') {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
   const files = lang === 'en'
-    ? ['data-guides.en.js', 'data-official.en.js', 'data-custom.en.js', 'data-liber.en.js']
-    : ['data-guides.js', 'data-official.js', 'data-custom.js', 'data-liber.js'];
+    ? ['data-guides.en.js', 'data-ia.en.js']
+    : ['data-guides.js', 'data-ia.js'];
   for (const file of files) {
     const full = path.join(SITE_DIR, file);
     if (!fs.existsSync(full)) continue;
@@ -37,17 +37,24 @@ function loadDocsData(lang = 'zh') {
   if (lang === 'en') {
     return {
       guides: sandbox.window.DOCS_GUIDES_EN || [],
-      official: sandbox.window.DOCS_OFFICIAL_EN || [],
-      custom: sandbox.window.DOCS_CUSTOM_EN || [],
-      liber: sandbox.window.DOCS_LIBER_EN || []
+      ia: sandbox.window.DOCS_IA_EN || { pages: [], legacyRoutes: {} }
     };
   }
   return {
     guides: sandbox.window.DOCS_GUIDES || [],
-    official: sandbox.window.DOCS_OFFICIAL || [],
-    custom: sandbox.window.DOCS_CUSTOM || [],
-    liber: sandbox.window.DOCS_LIBER || []
+    ia: sandbox.window.DOCS_IA || { pages: [], legacyRoutes: {} }
   };
+}
+
+// Strip internal milestone codes from any user-visible title/heading.
+function stripMilestones(str) {
+  return String(str ?? '')
+    .replace(/\bM\d{1,2}(?:\s*[–—\-/]\s*M?\d{1,2})?\b/g, '')
+    .replace(/[（(]\s*[)）]/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s,，、;；:：/\-]+/, '')
+    .replace(/[\s,，、;；:：/\-]+$/, '')
+    .trim();
 }
 
 function esc(str) {
@@ -160,8 +167,8 @@ function enAssetRel(src) {
 function renderWidget(w, lang = 'zh') {
   const isEn = lang === 'en';
   const parts = [];
-  parts.push(`<section id="${esc(w.id)}" class="seo-widget">`);
-  parts.push(`<h3>${esc(w.name)}</h3>`);
+  parts.push(`<section id="${esc(w.id)}" class="seo-widget" data-origin="${esc(w.origin || '')}" data-subcategory="${esc(w.subcategory || '')}">`);
+  parts.push(`<h3>${esc(w.name)}${w.tag ? ` <span class="seo-tag">${esc(w.tag)}</span>` : ''}</h3>`);
   if (w.summary) parts.push(`<p>${inlineMd(w.summary)}</p>`);
   if (w.difference) parts.push(`<p class="seo-muted">${inlineMd(w.difference)}</p>`);
   if (Array.isArray(w.images) && w.images.length) {
@@ -244,8 +251,9 @@ function renderSection(sec) {
 function renderStaticPage(page, allPages, idx, enPageIds = new Set()) {
   const prev = idx > 0 ? allPages[idx - 1] : null;
   const next = idx < allPages.length - 1 ? allPages[idx + 1] : null;
-  const description = cleanMetaDescription(page.lead || `${page.title} - PySide6-Fluent-Kit 控件库文档。`);
-  const fullTitle = `${page.title} | PySide6-Fluent-Kit 文档`;
+  const pageTitle = stripMilestones(page.title);
+  const description = cleanMetaDescription(page.lead || `${pageTitle} - PySide6-Fluent-Kit 控件库文档。`);
+  const fullTitle = `${pageTitle} | PySide6-Fluent-Kit 文档`;
   const canonical = pageUrl(page.id);
   const interactiveUrl = `../#/${page.id}`;
 
@@ -270,7 +278,7 @@ function renderStaticPage(page, allPages, idx, enPageIds = new Set()) {
   }
   const firstAssetImage = pageImages.find(src => typeof src === 'string' && src.startsWith('assets/'));
   const pageImage = firstAssetImage ? `${BASE_URL}/${firstAssetImage}` : DEFAULT_OG_IMAGE;
-  const keywords = ['PySide6', 'PySide6 Fluent Widgets', 'PySide6 Fluent UI', 'PySide6-Fluent-Widgets', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 24).join(', ');
+  const keywords = ['PySide6', 'PySide6 Fluent Widgets', 'PySide6 Fluent UI', 'PySide6-Fluent-Widgets', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', pageTitle, page.category, ...widgetNames].filter(Boolean).slice(0, 24).join(', ');
 
   const bodyParts = [];
   if (page.module) bodyParts.push(`<p class="seo-muted">模块：<code>${esc(page.module)}</code></p>`);
@@ -281,8 +289,10 @@ function renderStaticPage(page, allPages, idx, enPageIds = new Set()) {
   }
   if (Array.isArray(page.widgetGroups)) {
     for (const grp of page.widgetGroups) {
-      bodyParts.push(`<h2>${esc(grp.title)}</h2>`);
+      const grpId = grp.id ? ` id="${esc(grp.id)}"` : '';
+      bodyParts.push(`<section class="seo-subcategory"${grpId}><h2>${esc(grp.title)}</h2>`);
       for (const w of grp.widgets || []) bodyParts.push(renderWidget(w));
+      bodyParts.push('</section>');
     }
   }
   if (Array.isArray(page.widgets) && page.widgets.length) {
@@ -291,7 +301,7 @@ function renderStaticPage(page, allPages, idx, enPageIds = new Set()) {
   }
 
   const tocLinks = allPages.map(p =>
-    `<li><a href="./${esc(p.id)}.html"${p.id === page.id ? ' aria-current="page" class="is-active"' : ''}>${esc(p.title)}</a></li>`
+    `<li><a href="./${esc(p.id)}.html"${p.id === page.id ? ' aria-current="page" class="is-active"' : ''}>${esc(stripMilestones(p.title))}</a></li>`
   ).join('\n');
 
   const jsonLdGraph = [
@@ -317,7 +327,7 @@ function renderStaticPage(page, allPages, idx, enPageIds = new Set()) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'PySide6-Fluent-Kit 文档', item: HOME_URL },
-        { '@type': 'ListItem', position: 2, name: page.title, item: canonical }
+        { '@type': 'ListItem', position: 2, name: pageTitle, item: canonical }
       ]
     }
   ];
@@ -368,7 +378,7 @@ ${enPageIds.has(page.id) ? `  <link rel="alternate" hreflang="en" href="${esc(en
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="${esc(pageImage)}">
-  <meta property="og:image:alt" content="${esc(page.title)} — PySide6-Fluent-Kit">
+  <meta property="og:image:alt" content="${esc(pageTitle || stripMilestones(page.title))} — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -425,7 +435,7 @@ ${enPageIds.has(page.id) ? `  <link rel="alternate" hreflang="en" href="${esc(en
     </aside>
     <main class="seo-article">
       <p class="seo-muted">${esc(page.category || '文档')}</p>
-      <h1>${esc(page.title)}</h1>
+      <h1>${esc(pageTitle || stripMilestones(page.title))}</h1>
       <p>${inlineMd(page.lead || '')}</p>
       ${bodyParts.join('\n      ')}
       <nav class="seo-pager" aria-label="页面翻页">
@@ -442,8 +452,9 @@ ${enPageIds.has(page.id) ? `  <link rel="alternate" hreflang="en" href="${esc(en
 function renderEnglishStaticPage(page, allEnPages, idx, zhPageIds) {
   const prev = idx > 0 ? allEnPages[idx - 1] : null;
   const next = idx < allEnPages.length - 1 ? allEnPages[idx + 1] : null;
-  const description = cleanMetaDescription(page.lead || `${page.title} - PySide6-Fluent-Kit documentation.`, 155, 'en');
-  const fullTitle = `${page.title} | PySide6-Fluent-Kit Docs`;
+  const pageTitle = stripMilestones(page.title);
+  const description = cleanMetaDescription(page.lead || `${pageTitle} - PySide6-Fluent-Kit documentation.`, 155, 'en');
+  const fullTitle = `${pageTitle} | PySide6-Fluent-Kit Docs`;
   const canonical = enPageUrl(page.id);
   const zhCanonical = pageUrl(page.id);
   const hasZh = zhPageIds.has(page.id);
@@ -470,7 +481,7 @@ function renderEnglishStaticPage(page, allEnPages, idx, zhPageIds) {
   }
   const firstAssetImage = pageImages.find(src => typeof src === 'string' && src.startsWith('assets/'));
   const pageImage = firstAssetImage ? `${BASE_URL}/${enAssetRel(firstAssetImage)}` : EN_DEFAULT_OG_IMAGE;
-  const keywords = ['PySide6', 'PySide6 Fluent Widgets', 'PySide6 Fluent UI', 'PySide6-Fluent-Widgets', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', page.title, page.category, ...widgetNames].filter(Boolean).slice(0, 24).join(', ');
+  const keywords = ['PySide6', 'PySide6 Fluent Widgets', 'PySide6 Fluent UI', 'PySide6-Fluent-Widgets', 'Fluent Design', 'PySide6-Fluent-Kit', 'fluentkit', pageTitle, page.category, ...widgetNames].filter(Boolean).slice(0, 24).join(', ');
 
   const bodyParts = [];
   if (page.module) bodyParts.push(`<p class="seo-muted">Module: <code>${esc(page.module)}</code></p>`);
@@ -481,8 +492,10 @@ function renderEnglishStaticPage(page, allEnPages, idx, zhPageIds) {
   }
   if (Array.isArray(page.widgetGroups)) {
     for (const grp of page.widgetGroups) {
-      bodyParts.push(`<h2>${esc(grp.title)}</h2>`);
+      const grpId = grp.id ? ` id="${esc(grp.id)}"` : '';
+      bodyParts.push(`<section class="seo-subcategory"${grpId}><h2>${esc(grp.title)}</h2>`);
       for (const w of grp.widgets || []) bodyParts.push(renderWidget(w, 'en'));
+      bodyParts.push('</section>');
     }
   }
   if (Array.isArray(page.widgets) && page.widgets.length) {
@@ -491,7 +504,7 @@ function renderEnglishStaticPage(page, allEnPages, idx, zhPageIds) {
   }
 
   const tocLinks = allEnPages.map(p =>
-    `<li><a href="./${esc(p.id)}.html"${p.id === page.id ? ' aria-current="page" class="is-active"' : ''}>${esc(p.title)}</a></li>`
+    `<li><a href="./${esc(p.id)}.html"${p.id === page.id ? ' aria-current="page" class="is-active"' : ''}>${esc(stripMilestones(p.title))}</a></li>`
   ).join('\n');
 
   const jsonLdGraph = [
@@ -517,7 +530,7 @@ function renderEnglishStaticPage(page, allEnPages, idx, zhPageIds) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'PySide6-Fluent-Kit Docs', item: EN_URL },
-        { '@type': 'ListItem', position: 2, name: page.title, item: canonical }
+        { '@type': 'ListItem', position: 2, name: pageTitle, item: canonical }
       ]
     }
   ];
@@ -569,7 +582,7 @@ ${hasZh ? `  <link rel="alternate" hreflang="zh-CN" href="${esc(zhCanonical)}">\
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:image" content="${esc(pageImage)}">
-  <meta property="og:image:alt" content="${esc(page.title)} — PySide6-Fluent-Kit">
+  <meta property="og:image:alt" content="${esc(pageTitle || stripMilestones(page.title))} — PySide6-Fluent-Kit">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -626,7 +639,7 @@ ${hasZh ? `  <link rel="alternate" hreflang="zh-CN" href="${esc(zhCanonical)}">\
     </aside>
     <main class="seo-article">
       <p class="seo-muted">${esc(page.category || 'Documentation')}</p>
-      <h1>${esc(page.title)}</h1>
+      <h1>${esc(pageTitle || stripMilestones(page.title))}</h1>
       <p>${inlineMd(page.lead || '')}</p>
       ${bodyParts.join('\n      ')}
       <nav class="seo-pager" aria-label="Page navigation">
@@ -642,7 +655,7 @@ ${hasZh ? `  <link rel="alternate" hreflang="zh-CN" href="${esc(zhCanonical)}">\
 
 function injectEnglishIndexDirectory(enIndexHtml, enPages) {
   const noscriptList = enPages.map(p =>
-    `            <li><a href="pages/${esc(p.id)}.html">${esc(p.title)}</a> (${esc(p.category || 'Documentation')})</li>`
+    `            <li><a href="pages/${esc(p.id)}.html">${esc(stripMilestones(p.title))}</a> (${esc(p.category || 'Documentation')})</li>`
   ).join('\n');
   const noscriptBlock = [
     '<!-- EN-SEO-NOSCRIPT-START -->',
@@ -663,7 +676,7 @@ function injectEnglishIndexDirectory(enIndexHtml, enPages) {
   ].join('\n');
 
   const footerItems = enPages.map(p =>
-    `          <li><a href="pages/${esc(p.id)}.html">${esc(p.title)}</a></li>`
+    `          <li><a href="pages/${esc(p.id)}.html">${esc(stripMilestones(p.title))}</a></li>`
   ).join('\n');
   const footerBlock = [
     '<!-- EN-SEO-FOOTER-START -->',
@@ -689,16 +702,57 @@ function injectEnglishIndexDirectory(enIndexHtml, enPages) {
   return enIndexHtml;
 }
 
+function renderLegacyRedirectPage(oldId, legacy, targetTitle, lang = 'zh') {
+  const isEn = lang === 'en';
+  const targetId = legacy.pageId;
+  const anchor = legacy.anchor || '';
+  const relTarget = `./${targetId}.html${anchor ? `#${anchor}` : ''}`;
+  const canonical = isEn ? enPageUrl(targetId) : pageUrl(targetId);
+  const title = isEn
+    ? `Page moved: ${targetTitle} | PySide6-Fluent-Kit Docs`
+    : `页面已迁移：${targetTitle} | PySide6-Fluent-Kit 文档`;
+  const description = isEn
+    ? `This legacy documentation URL has moved to ${targetTitle}.`
+    : `此旧版文档地址已迁移至 ${targetTitle}。`;
+  return `<!doctype html>
+<html lang="${isEn ? 'en' : 'zh-CN'}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="${esc(canonical)}">
+  <script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: stripMilestones(targetTitle),
+    url: canonical,
+    inLanguage: isEn ? 'en' : 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: 'PySide6-Fluent-Kit', url: HOME_URL }
+  })}</script>
+  <meta http-equiv="refresh" content="0; url=${esc(relTarget)}">
+  <script>location.replace(${JSON.stringify(relTarget)});</script>
+</head>
+<body>
+  <p>${isEn ? 'This page has moved to' : '此页面已迁移至'} <a href="${esc(relTarget)}">${esc(targetTitle)}</a>.</p>
+</body>
+</html>
+`;
+}
+
 function main() {
-  const { guides, official, custom, liber } = loadDocsData();
-  const allPages = [...guides, ...official, ...custom, ...liber];
+  const { guides, ia } = loadDocsData();
+  const allPages = [...guides, ...(ia.pages || [])];
   if (!allPages.length) {
     throw new Error('No pages found in data-*.js');
   }
   const enData = loadDocsData('en');
-  const enPages = [...enData.guides, ...enData.official, ...enData.custom, ...enData.liber];
+  const enPages = [...enData.guides, ...(enData.ia.pages || [])];
   const zhPageIds = new Set(allPages.map(p => p.id));
   const enPageIds = new Set(enPages.map(p => p.id));
+  const zhTitleById = new Map(allPages.map(p => [p.id, stripMilestones(p.title)]));
+  const enTitleById = new Map(enPages.map(p => [p.id, stripMilestones(p.title)]));
 
   fs.mkdirSync(PAGES_DIR, { recursive: true });
   for (const file of fs.readdirSync(PAGES_DIR)) {
@@ -709,6 +763,12 @@ function main() {
     const html = renderStaticPage(page, allPages, idx, enPageIds);
     fs.writeFileSync(path.join(PAGES_DIR, `${page.id}.html`), html, 'utf8');
   });
+  for (const [oldId, legacy] of Object.entries(ia.legacyRoutes || {})) {
+    if (zhPageIds.has(oldId)) continue;
+    const targetTitle = zhTitleById.get(legacy.pageId) || legacy.pageId;
+    const html = renderLegacyRedirectPage(oldId, legacy, targetTitle, 'zh');
+    fs.writeFileSync(path.join(PAGES_DIR, `${oldId}.html`), html, 'utf8');
+  }
 
   fs.mkdirSync(EN_PAGES_DIR, { recursive: true });
   for (const file of fs.readdirSync(EN_PAGES_DIR)) {
@@ -718,6 +778,12 @@ function main() {
     const html = renderEnglishStaticPage(page, enPages, idx, zhPageIds);
     fs.writeFileSync(path.join(EN_PAGES_DIR, `${page.id}.html`), html, 'utf8');
   });
+  for (const [oldId, legacy] of Object.entries(enData.ia.legacyRoutes || {})) {
+    if (enPageIds.has(oldId)) continue;
+    const targetTitle = enTitleById.get(legacy.pageId) || legacy.pageId;
+    const html = renderLegacyRedirectPage(oldId, legacy, targetTitle, 'en');
+    fs.writeFileSync(path.join(EN_PAGES_DIR, `${oldId}.html`), html, 'utf8');
+  }
 
   fs.mkdirSync(EN_DIR, { recursive: true });
   const enIndexPath = path.join(EN_DIR, 'index.html');
@@ -745,11 +811,18 @@ function main() {
     '',
     '## Documentation pages',
     '',
-    ...allPages.map(p => `- [${p.title}](${pageUrl(p.id)}): ${cleanMetaDescription(p.lead || `${p.title} - PySide6-Fluent-Kit`)}`),
+    ...allPages.map(p => `- [${stripMilestones(p.title)}](${pageUrl(p.id)}): ${cleanMetaDescription(p.lead || `${stripMilestones(p.title)} - PySide6-Fluent-Kit`)}`),
     '',
     '## English documentation pages',
     '',
-    ...enPages.map(p => `- [${p.title}](${enPageUrl(p.id)}): ${cleanMetaDescription(p.lead || `${p.title} - PySide6-Fluent-Kit`, 155, 'en')}`),
+    ...enPages.map(p => `- [${stripMilestones(p.title)}](${enPageUrl(p.id)}): ${cleanMetaDescription(p.lead || `${stripMilestones(p.title)} - PySide6-Fluent-Kit`, 155, 'en')}`),
+    '',
+    '## Legacy route redirects',
+    '',
+    ...Object.entries(ia.legacyRoutes || {}).map(([oldId, legacy]) => {
+      const target = zhTitleById.get(legacy.pageId) || legacy.pageId;
+      return `- [${oldId}](${pageUrl(oldId)}) -> [${target}](${pageUrl(legacy.pageId)})`;
+    }),
     ''
   ].join('\n');
   fs.writeFileSync(path.join(SITE_DIR, 'llms.txt'), llms, 'utf8');
@@ -830,6 +903,14 @@ function main() {
       alternates: zhPageIds.has(p.id)
         ? pageAlternates(p.id, p.id)
         : [{ hreflang: 'en', href: enPageUrl(p.id) }]
+    })),
+    ...Object.keys(ia.legacyRoutes || {}).filter(oldId => !zhPageIds.has(oldId)).map(oldId => ({
+      loc: pageUrl(oldId),
+      priority: '0.2'
+    })),
+    ...Object.keys(enData.ia.legacyRoutes || {}).filter(oldId => !enPageIds.has(oldId)).map(oldId => ({
+      loc: enPageUrl(oldId),
+      priority: '0.2'
     }))
   ];
   const sitemap = [
@@ -861,7 +942,7 @@ function main() {
   const startMarker = '<!-- SEO-NOSCRIPT-START -->';
   const endMarker = '<!-- SEO-NOSCRIPT-END -->';
   const listItems = allPages.map(p =>
-    `          <li><a href="pages/${esc(p.id)}.html">${esc(p.title)}</a>（${esc(p.category || '文档')}）</li>`
+    `          <li><a href="pages/${esc(p.id)}.html">${esc(stripMilestones(p.title))}</a>（${esc(p.category || '文档')}）</li>`
   ).join('\n');
   const noscriptBlock = [
     startMarker,
@@ -894,7 +975,7 @@ function main() {
   const footerStart = '<!-- SEO-FOOTER-START -->';
   const footerEnd = '<!-- SEO-FOOTER-END -->';
   const compactItems = allPages.map(p =>
-    `          <li><a href="pages/${esc(p.id)}.html">${esc(p.title)}</a></li>`
+    `          <li><a href="pages/${esc(p.id)}.html">${esc(stripMilestones(p.title))}</a></li>`
   ).join('\n');
   const footerBlock = [
     footerStart,
