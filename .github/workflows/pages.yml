@@ -41,3 +41,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Checkout for IndexNow submission
+        uses: actions/checkout@v4
+      - name: Submit updated URLs to IndexNow
+        continue-on-error: true
+        run: python3 scripts/submit_indexnow.py

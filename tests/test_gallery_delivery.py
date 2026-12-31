@@ -120,8 +120,15 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
                     Path("sitemap.xml"),
                     Path("robots.txt"),
                     Path("index.html"),
+                    Path("llms.txt"),
+                    Path("en/index.html"),
                 ]
                 rels.extend(p.relative_to(tmp_site) for p in sorted((tmp_site / "pages").glob("*.html")))
+                rels.extend(
+                    p.relative_to(tmp_site)
+                    for p in sorted(tmp_site.glob("*.txt"))
+                    if re.fullmatch(r"[0-9a-f]{32}", p.stem)
+                )
                 return _sha256_map(tmp_site, rels)
 
             pass1 = _run_once()
@@ -174,6 +181,70 @@ class TestGalleryDeliveryDocsAndSite(unittest.TestCase):
                     (pages_dir / f"{page_id}.html").exists(),
                     f"Broken hash route #/{page_id} in {js_name}",
                 )
+
+    def test_seo_discovery_artifacts(self):
+        site = DOCS_SITE_DIR
+        index_html = (site / "index.html").read_text(encoding="utf-8")
+        en_html = (site / "en" / "index.html").read_text(encoding="utf-8")
+        sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+        about_html = (site / "pages" / "about.html").read_text(encoding="utf-8")
+        faq_html = (site / "pages" / "faq.html").read_text(encoding="utf-8")
+        llms = (site / "llms.txt").read_text(encoding="utf-8")
+
+        for token in ('hreflang="en"', '"SoftwareApplication"', 'href="en/"', 'property="og:image"'):
+            self.assertIn(token, index_html)
+        self.assertIn("https://liberalchang.github.io/PySide6-Fluent-Kit/en/", sitemap)
+        self.assertIn("xhtml:link", sitemap)
+        self.assertIn('hreflang="x-default"', sitemap)
+        self.assertIn("BreadcrumbList", about_html)
+        self.assertIn('property="og:image"', about_html)
+        self.assertIn('"FAQPage"', faq_html)
+        self.assertIn('<html lang="en">', en_html)
+        self.assertIn('rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/"', en_html)
+        self.assertIn('hreflang="zh-CN"', en_html)
+        self.assertIn('"FAQPage"', en_html)
+
+        for rel in ("index.html", "en/index.html", "pages/about.html", "pages/faq.html", "pages/windows.html"):
+            text = (site / rel).read_text(encoding="utf-8")
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+            self.assertTrue(blocks, f"missing JSON-LD in {rel}")
+            for block in blocks:
+                json.loads(block)
+
+        attr_re = re.compile(r'(?:href|src)="([^"#?:]+)(?:#[^"]*)?"')
+        broken = []
+        for target in attr_re.findall(en_html):
+            if target.startswith(("http://", "https://", "mailto:", "data:")):
+                continue
+            resolved = (site / "en" / target).resolve()
+            if resolved == site.resolve():
+                continue
+            if not resolved.exists() or site.resolve() not in resolved.parents:
+                broken.append(target)
+        self.assertEqual(broken, [], f"Broken English landing links: {broken}")
+
+        key_files = sorted(p for p in site.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", p.stem))
+        self.assertEqual(len(key_files), 1)
+        key = key_files[0].stem
+        self.assertEqual(key_files[0].read_text(encoding="utf-8").strip(), key)
+        generator = (site / "scripts" / "generate_seo.mjs").read_text(encoding="utf-8")
+        self.assertIn(f"const INDEXNOW_KEY = '{key}';", generator)
+
+        self.assertTrue(llms.startswith("# PySide6-Fluent-Kit\n"))
+        self.assertIn("https://liberalchang.github.io/PySide6-Fluent-Kit/en/", llms)
+        self.assertIn("https://liberalchang.github.io/PySide6-Fluent-Kit/sitemap.xml", llms)
+        self.assertGreaterEqual(llms.count("/pages/"), 57)
+
+        spec = importlib.util.spec_from_file_location(
+            "submit_indexnow_tool", REPO_ROOT / "scripts" / "submit_indexnow.py"
+        )
+        assert spec is not None and spec.loader is not None
+        submit_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(submit_mod)
+        payload, key_file = submit_mod.build_payload(site)
+        self.assertEqual(payload["key"], key)
+        self.assertTrue(payload["keyLocation"].endswith(f"/{key_file.name}"))
+        self.assertGreaterEqual(len(payload["urlList"]), 59)
 
     def test_legacy_routes_groups_and_screenshots_preserved(self):
         index_html = (DOCS_SITE_DIR / "index.html").read_text(encoding="utf-8")

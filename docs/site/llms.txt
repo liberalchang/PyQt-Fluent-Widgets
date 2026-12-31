@@ -1,0 +1,74 @@
+# PySide6-Fluent-Kit
+
+> PySide6-Fluent-Kit (import name fluentkit) is a modern Fluent Design / WinUI 3 style widget library for PySide6 (Qt 6) desktop applications, with Windows 11 Mica / Mica Alt / Acrylic window materials, 131+ extended widgets, Theme Designer, ECharts, Vispy 2D/3D, DrawingView, AI chat views and data workspace components.
+
+Version: 2.1.0 (2026-12-31)
+
+## Key links
+
+- [Documentation (Chinese, static pages)](https://liberalchang.github.io/PySide6-Fluent-Kit/)
+- [English overview](https://liberalchang.github.io/PySide6-Fluent-Kit/en/)
+- [GitHub repository](https://github.com/liberalchang/PySide6-Fluent-Kit)
+- [PyPI package](https://pypi.org/project/PySide6-Fluent-Kit/)
+- [Releases](https://github.com/liberalchang/PySide6-Fluent-Kit/releases)
+- [Sitemap](https://liberalchang.github.io/PySide6-Fluent-Kit/sitemap.xml)
+
+## Documentation pages
+
+- [项目简介](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/about.html): PySide6-Fluent-Kit（Python 导入包名 fluentkit）是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 2.1.0（2026-12-31）。
+- [快速使用](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/quick-start.html): 两步接入 PySide6-Fluent-Kit：安装对应依赖，然后从 fluentkit 或对应子包导入控件。
+- [源码安装](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/source-install.html): 需要调试控件源码、验证最新提交或构建离线 wheel 包供其他桌面工程使用时，统一使用项目根目录 .venv。
+- [更新说明](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/changelog.html): 按版本倒序记录 PySide6-Fluent-Kit（当前版本 2.1.0，2026-12-31）及历史版本的主要变更。
+- [差异与覆盖清单](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/differences.html): 本页保留 历史基线相对上游 v1.11.3 的模块统计与文档覆盖分类；当前版本为 2.0.0（已完成 112 项 PRO 对标扩展控件与 3 个业务子包专页全量补齐，57 个静态页），各版本变更详情见 更新说明。
+- [图标指南](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/icon.html): 全面介绍内置 FluentIcon（174 个）、适配原生 Qt 控件、图标改色与 ColoredFluentIcon、自定义 SVG 枚举与图标字体以及 SVG 位图缓存。扩展图标库见 AntDesignIcon 与 DrawIcon，控件展示组件 IconWidget 见 标签与图标。
+- [主题与样式](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/theme.html): 系统说明亮/暗/跟随系统三种主题模式、主题强调色、Windows 原生标题栏暗色同步、自定义 QSS 样式表、全局字体与 主题设计器。基础 API 速览见 主题、配置与路由。
+- [QConfig 配置](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/config.html): 基于 QConfig、ConfigItem、校验器（Validator）与序列化器（Serializer）构建类型安全的应用配置模型，并直接绑定设置卡片自动持久化为 JSON。相关设置卡片见 设置卡片。
+- [Qt Designer 提升控件](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/designer.html): 面向使用 Qt Designer（.ui 文件）可视化排版的开发者，介绍如何将原生 Qt 控件提升（Promote）为 fluentkit 控件并配合 pyside6-uic 编译使用。
+- [国际化与翻译](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/i18n.html): 介绍如何使用 FluentTranslator 加载组件库内置多语言翻译，以及如何与业务自身的 .qm 文件配合实现完整国际化。
+- [常见问题 FAQ](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/faq.html): 汇总安装冲突、无边框/材质背景、高分屏缩放、可选依赖缺失、PyInstaller/打包与控件构造注意事项等高频排查问题。
+- [按钮](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/buttons.html): 提供全部面向用户的按钮变体（对应 button.py 的 26 个导出，其中 ToggleButton 与 SplitWidgetBase 为内部基类）。每个常用控件均可由类名锚点直达并查看对应预览图。
+- [复选框与开关](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/selection.html): 涵盖三态复选框 CheckBox 与带滑动指示动画的 SwitchButton。
+- [下拉框](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/combos.html): 提供常规下拉框、可编辑下拉框以及直接绑定 Qt Model 的 ModelComboBox。
+- [滑动条与数值输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/sliders.html): 官方提供 Slider 与全套 SpinBox 家族；二开版补充点击直达的 ClickableSlider 与拖动悬浮提示的 ToolTipSlider。
+- [文本与标签输入](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/text-inputs.html): 覆盖单行输入、搜索框、密码框、多行编辑（TextEdit、PlainTextEdit、TextBrowser）以及二开 LabelLineEdit。
+- [标签与图标](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/labels-icons.html): 提供 Windows 11 字阶规范的排版标签、头像与图片标签及主题自适应图标控件。内置图标与自定义图标教程见 图标指南，扩展图标库见 AntDesignIcon 与 DrawIcon。
+- [卡片与布局](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/cards-layout.html): 涵盖三层卡片、分组卡片、流式/自适应布局与分割线。
+- [Fluent 窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/windows.html): 提供 WinUI 3 风格的侧边导航主窗口与启动页。二开水平顶部导航请查阅「顶部导航」，四向抽屉请查阅「抽屉窗口」。
+- [导航组件](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/navigation-widgets.html): 涵盖侧边导航核心（NavigationInterface、NavigationBar、NavigationPanel）、头像与树状导航项、页内 Pivot、SegmentedWidget 与 BreadcrumbBar，并在文末附带子类与基类速查。
+- [消息条与徽标](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/feedback.html): 覆盖非阻塞通知消息条、数字/红点徽标与后台任务状态浮窗。
+- [提示、浮出与菜单](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/flyout-menu.html): 涵盖 ToolTip 与悬停提示过滤器、带箭头引导气泡（TeachingTip、TeachingTipView、PopupTeachingTip）、轻量浮窗（Flyout、FlyoutView）与圆角菜单家族。
+- [进度指示](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/progress.html): 提供确定进度与不确定加载态两种线形与环形指示器。
+- [列表、树与表格](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-views.html): 统一 Qt 视图控件的 Fluent 委托与平滑滚动；二开版新增三态智能排序表格方案。
+- [标签页、翻页与滚动](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tabs-scroll.html): 提供多文档标签栏、轮播图片视图与代理、页码点指示、平滑滚动容器/代理及 Fluent 滚动条。
+- [日期与时间](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/date-time.html): 提供下拉日历选择器以及中英文滚轮式日期/时间选择器，文末附带 DatePickerBase 与 TimePickerBase 基类速查。
+- [弹窗与对话框](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/dialogs.html): 基于遮罩层的 Fluent 模态对话框体系。扩展取色组件（CircleColorPicker、ScreenColorPicker 等）详见左侧「扩展颜色选择器」。
+- [设置卡片](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/settings.html): 面向软件设置页面的开箱即用卡片组，支持直接绑定 qconfig 实现自动持久化。
+- [亚克力与多媒体](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/material-media.html): 这两个子包默认不在顶层 fluentkit 自动导出，请显式从子包导入。文末附带亚克力菜单变体与多媒体基类速查表。
+- [主题、配置与路由](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/common-utils.html): 提供全局配置持久化、主题切换与系统深浅色监听、页面路由与国际化翻译（非视觉 API）。专题详解请分别查阅 图标指南、主题与样式、QConfig 配置 与 国际化与翻译。
+- [顶部导航窗口与导航栏](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/top-navigation.html): 在官方侧边导航之外新增水平顶部导航方案，支持响应式双阈值宽度折叠（hideWidth / showWidth）与返回按钮。
+- [抽屉窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/drawer-window.html): 提供带半透明遮罩与平滑滑动动画的四方向抽屉容器，适合属性检查器、筛选面板与临时详情页。
+- [QML Hybrid 混合窗口](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/hybrid-window.html): 结合 Qt Widgets 业务页面与 QML 动效壳层（侧栏、标题栏、启动页）。fluentkit.hybrid 包入口已自动导入 resource_qml（注册全部 4 个 QML 与 2 个 QSS 资源），并修复了 Qt 6.12+ Windows 下的 QRhi/OpenGL 冲突。
+- [分割器](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/splitter.html): 扩展原生 QSplitter，提供带折叠按钮的 FluentSplitter 与极简仅拖拽 DragOnlySplitter（手柄类 FluentSplitterHandle / DragOnlySplitterHandle / CollapseButton 为内部子件）。
+- [菜单栏](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/menu-bar.html): 贴合 Fluent 视觉样式的应用顶栏菜单，可直接嵌入 FluentWindow.setMenuBar。
+- [命令栏（官方与增强）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/command-bar.html): 包含官方水平 CommandBar / CommandBarView，以及二开新增的垂直、响应式自动溢出、四边拖拽停靠命令栏与对应 Flyout View 封装。
+- [工具面板](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/tool-panel.html): 面向绘图、标注、CAD 与图像编辑软件的紧凑工具面板，支持数据字典驱动、子工具弹出与互斥选中。
+- [扩展颜色选择器](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/color-pickers.html): 在官方 ColorDialog 基础上补充圆形预设色板、全局屏幕吸色器、下拉色板及四类一体化颜色按钮。
+- [Vispy 2D/3D 与交互绘图](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/vispy.html): 基于 Vispy 的 GPU 加速 2D/3D 可视化与交互式图元编辑框架，内置原生 Fluent 风格的 DrawingViewWorkbench 二维绘图工作台（支持功能区域工具 Z、空白画布从零绘制、路径自动建站与约束校验、正/反/双向路径方向、实时相机同步与 SVG 导出）。
+- [ECharts 图表](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/echarts.html): 基于 FramelessWebEngineView 封装 ECharts 容器、全局图表管理器与 10+ 类图表预设。Windows 下创建 EChartsWidget 必须传入有效的 QWidget 父对象（底层会访问 parent.window）。
+- [流式对话 (WebEngine)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-streaming.html): 基于 QWebEngineView + marked + highlight.js + KaTeX 构建的 AI 流式对话组件。注意 setTheme(dark: bool, accent: str=None) 第一个参数为布尔值，而非字符串 "dark" / "light"。
+- [原生对话 (纯 Qt)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/chat-native.html): 无需 WebEngine、零额外第三方依赖的纯 Qt Fluent 2 风格对话气泡与会话视图，已由顶层 fluentkit 直接导出。
+- [AntDesignIcon 与 DrawIcon](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/extra-icons.html): 在官方 FluentIcon 之外新增两套主题自适应 SVG 图标枚举：含 600 个常用图标的 AntDesignIcon，以及 9 个绘图专用图标的 DrawIcon。内置图标、SVG 自定义与图标改色详见 图标指南，IconWidget 用法见 标签与图标。
+- [数据工作区与业务组合 (M14 / M22 / M28)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/data-workspace.html): 覆盖独立子包 fluentkit.components.data_workspace 全部 54 项惰性导出（PEP 562，零 QtWidgets 预加载、零重型依赖）及 examples.app_workflows 的 4 个可运行工作流示例（共 10 项导出：4 对 Page/Window。
+- [工作区与停靠外壳 (M5 / M14)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/workspace-tools.html): 覆盖独立子包 fluentkit.components.workspace 全部 38 项导出（多文档标签、工作区快照与预设、响应式三栏壳层、自动隐藏停靠、撤销重做、任务/日志/通知中心与多屏恢复工具），并补齐 FluentDockHost 与自适应布局/主从视图配套枚举。
+- [多会话 AI 协作工作台 (M8 / M16)](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/ai-conversations.html): 覆盖独立子包 fluentkit.components.conversations 全部 60 项导出（多会话 AI 工作台、虚拟化长消息列表、可编辑审批、附件与三维场景引用、事件协调器与离线回放、Markdown 流式解析与多端适配器），并补齐 顶层配套枚举与卡片组。
+- [输入（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-input.html): 数值、单位、路径、增强输入、颜色选择器与对话输入控件。
+- [数据（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-data.html): 数据管理组合页、可排序表格、数据网格、属性表与表单。
+- [导航（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-navigation.html): 顶部水平导航栏轻量模式、顶部导航窗口与菜单栏。
+- [命令（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-command.html): 共享 QAction 的命令栏、变体命令栏、工具面板与命令面板。
+- [窗口（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-windows.html): 抽屉窗口、QML Hybrid 混合窗口与多形态窗口框架。
+- [布局（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-layout.html): 自适应布局、列表详情、停靠面板与分割器。
+- [反馈（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-feedback.html): 状态视图、空态、骨架屏、状态徽标、标签与状态栏。
+- [图标（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-icons.html): AntDesignIcon（600 个）、DrawIcon（9 个）与 FluentIcon 图标库浏览。
+- [绘图（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-drawing.html): 三维场景查看器、图层与属性联动、视角辅助、测量与 Vispy 2D/3D/绘图。
+- [图表（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-charts.html): ECharts 可视化与图表管理器（缺依赖时优雅提示）。
+- [AI（M3–M9 扩展）](https://liberalchang.github.io/PySide6-Fluent-Kit/pages/liber-ai.html): 原生流式 AI 助手、WebEngine 流式对话、原生对话、工具调用、Diff、审批与引用。

@@ -453,10 +453,17 @@ setuptools.setup(
     name="PySide6-Fluent-Kit",
     version=_read_version(),
     cmdclass=_make_cmdclass(),
-    keywords="pyside6 fluent widgets",
+    keywords=(
+        "pyside6, fluent design, fluent widgets, qt, qt6, python gui, desktop ui, "
+        "winui 3, mica, acrylic, frameless window, theme designer, echarts, vispy, "
+        "drawing, data grid, qml, ai chat"
+    ),
     author="liber",
     author_email="changxianglong@outlook.com",
-    description="A modern Fluent Design widgets library based on PySide6",
+    description=(
+        "Fluent Design / WinUI 3 widget library for PySide6 (Qt 6): 131+ widgets, "
+        "Mica/Acrylic windows, Theme Designer, ECharts, Vispy and AI chat"
+    ),
     long_description=long_description,
     long_description_content_type='text/markdown',
     license="GPLv3",
@@ -494,11 +501,24 @@ setuptools.setup(
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
-        'Operating System :: OS Independent'
+        'Operating System :: OS Independent',
+        'Development Status :: 5 - Production/Stable',
+        'Intended Audience :: Developers',
+        'Topic :: Software Development :: User Interfaces',
+        'Topic :: Software Development :: Libraries :: Python Modules',
+        'Environment :: Win32 (MS Windows)',
+        'Environment :: MacOS X',
+        'Environment :: X11 Applications',
+        'Natural Language :: Chinese (Simplified)',
+        'Natural Language :: English',
+        'Programming Language :: Python :: 3.13',
     ],
     project_urls={
         'Documentation': 'https://liberalchang.github.io/PySide6-Fluent-Kit/',
+        'English Documentation': 'https://liberalchang.github.io/PySide6-Fluent-Kit/en/',
         'Source Code': 'https://github.com/liberalchang/PySide6-Fluent-Kit',
         'Bug Tracker': 'https://github.com/liberalchang/PySide6-Fluent-Kit/issues',
+        'Changelog': 'https://github.com/liberalchang/PySide6-Fluent-Kit/blob/PySide6/CHANGELOG.md',
+        'Releases': 'https://github.com/liberalchang/PySide6-Fluent-Kit/releases',
     }
 )

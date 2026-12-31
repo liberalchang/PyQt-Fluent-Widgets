@@ -1,8 +1,14 @@
 # PySide6-Fluent-Kit
 
-A modern Fluent Design widget library for **PySide6** desktop applications. Published on PyPI as `PySide6-Fluent-Kit` with the Python import package `fluentkit`, paired with [PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit) (import name `framelesskit`).
+[![PyPI version](https://img.shields.io/pypi/v/PySide6-Fluent-Kit.svg)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/PySide6-Fluent-Kit.svg)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![GitHub release](https://img.shields.io/github/v/release/liberalchang/PySide6-Fluent-Kit)](https://github.com/liberalchang/PySide6-Fluent-Kit/releases)
+[![Docs](https://img.shields.io/badge/docs-online-1bc7d4)](https://liberalchang.github.io/PySide6-Fluent-Kit/)
+[![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-[简体中文](README.md) | [English](README.en.md) | [Docs](https://liberalchang.github.io/PySide6-Fluent-Kit/) | [Changelog](CHANGELOG.md)
+A modern **Fluent Design / WinUI 3 style** widget library for **PySide6 (Qt 6)** desktop applications with native Windows 11 Mica, Mica Alt and Acrylic window materials and frameless windows. Published on PyPI as `PySide6-Fluent-Kit` with the Python import package `fluentkit`, paired with [PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit) (import name `framelesskit`).
+
+[简体中文](README.md) | [English](README.en.md) | [Docs (English)](https://liberalchang.github.io/PySide6-Fluent-Kit/en/) | [Docs (中文)](https://liberalchang.github.io/PySide6-Fluent-Kit/) | [Changelog](CHANGELOG.md)
 
 ## Preview
 

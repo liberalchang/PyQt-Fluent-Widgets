@@ -1,8 +1,14 @@
 # PySide6-Fluent-Kit
 
-面向 **PySide6** 桌面应用的现代 Fluent Design 控件库。PyPI 分发包名为 `PySide6-Fluent-Kit`，Python 导入包名为 `fluentkit`，配套无边框窗口库为 [PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit)（导入名 `framelesskit`）。
+[![PyPI version](https://img.shields.io/pypi/v/PySide6-Fluent-Kit.svg)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/PySide6-Fluent-Kit.svg)](https://pypi.org/project/PySide6-Fluent-Kit/)
+[![GitHub release](https://img.shields.io/github/v/release/liberalchang/PySide6-Fluent-Kit)](https://github.com/liberalchang/PySide6-Fluent-Kit/releases)
+[![Docs](https://img.shields.io/badge/docs-online-1bc7d4)](https://liberalchang.github.io/PySide6-Fluent-Kit/)
+[![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
-[简体中文](README.md) | [English](README.en.md) | [在线文档](https://liberalchang.github.io/PySide6-Fluent-Kit/) | [更新日志](CHANGELOG.md)
+面向 **PySide6（Qt 6）** 桌面应用的现代 **Fluent Design / WinUI 3 风格**控件库，原生支持 Windows 11 Mica / Mica Alt / Acrylic 窗口材质与无边框窗口。PyPI 分发包名为 `PySide6-Fluent-Kit`，Python 导入包名为 `fluentkit`，配套无边框窗口库为 [PySide6-Frameless-Kit](https://github.com/liberalchang/PySide6-Frameless-Kit)（导入名 `framelesskit`）。
+
+[简体中文](README.md) | [English](README.en.md) | [English Docs](https://liberalchang.github.io/PySide6-Fluent-Kit/en/) | [在线文档](https://liberalchang.github.io/PySide6-Fluent-Kit/) | [更新日志](CHANGELOG.md)
 
 ## 界面预览
 

@@ -4,21 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PySide6-Fluent-Kit — PySide6 Fluent Design 控件库文档</title>
-  <meta name="description" content="PySide6-Fluent-Kit（fluentkit）v2.1.0 文档：覆盖全套 Fluent Design 基础与扩展控件、窗口材质与主题设计器、数据工作区与远程选择器、Vispy 2D/3D、DrawingView、ECharts 图表、AI 对话工作台与 Liber Gallery 桌面演示。">
-  <meta name="keywords" content="PySide6, PySide6-Fluent-Kit, fluentkit, Fluent Design, framelesskit, Vispy, ECharts, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, Theme Designer, Liber Gallery, QML Hybrid, Qt, Python GUI">
+  <meta name="description" content="PySide6-Fluent-Kit（fluentkit）v2.1.0 官方文档：面向 PySide6 / Qt 6 的现代 Fluent Design / WinUI 3 风格控件库，支持 Windows 11 Mica / Mica Alt / Acrylic 窗口材质、无边框窗口、主题设计器、ECharts、Vispy 2D/3D、DrawingView、AI 对话与数据工作区，内置 13 类 294 项入口的 Liber Gallery。">
+  <meta name="keywords" content="PySide6, PySide6-Fluent-Kit, fluentkit, Fluent Design, WinUI 3, Qt 6, 控件库, 桌面应用, Mica, 云母, Acrylic, 亚克力, 无边框窗口, framelesskit, Vispy, ECharts, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, Theme Designer, 主题设计器, Liber Gallery, QML Hybrid, DrawingView, Python GUI">
   <meta name="author" content="liber">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b1114">
   <link rel="canonical" href="https://liberalchang.github.io/PySide6-Fluent-Kit/">
+  <link rel="alternate" hreflang="zh-CN" href="https://liberalchang.github.io/PySide6-Fluent-Kit/">
+  <link rel="alternate" hreflang="en" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/">
+  <link rel="alternate" hreflang="x-default" href="https://liberalchang.github.io/PySide6-Fluent-Kit/en/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PySide6-Fluent-Kit">
   <meta property="og:title" content="PySide6-Fluent-Kit — PySide6 Fluent Design 控件库文档">
-  <meta property="og:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.0：全套 Fluent Design 控件、窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
+  <meta property="og:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.0：PySide6 / Qt 6 的 Fluent Design / WinUI 3 控件库，覆盖窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
   <meta property="og:url" content="https://liberalchang.github.io/PySide6-Fluent-Kit/">
   <meta property="og:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
+  <meta property="og:image:alt" content="PySide6-Fluent-Kit — Fluent Design 控件库文档">
   <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PySide6-Fluent-Kit — PySide6 Fluent Design 控件库文档">
-  <meta name="twitter:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.0：全套 Fluent Design 控件、窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
+  <meta name="twitter:description" content="PySide6-Fluent-Kit（fluentkit）v2.1.0：PySide6 / Qt 6 的 Fluent Design / WinUI 3 控件库，覆盖窗口材质、主题设计器、数据工作区、DrawingView、Vispy 2D/3D、ECharts 图表与 Liber Gallery 桌面演示。">
   <meta name="twitter:image" content="https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png">
   <script type="application/ld+json">
   {
@@ -27,18 +33,38 @@
       {
         "@type": "WebSite",
         "name": "PySide6-Fluent-Kit 文档",
+        "alternateName": ["PySide6-Fluent-Kit Docs", "fluentkit documentation"],
         "url": "https://liberalchang.github.io/PySide6-Fluent-Kit/",
-        "inLanguage": "zh-CN"
+        "inLanguage": ["zh-CN", "en"]
       },
       {
-        "@type": "SoftwareSourceCode",
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
         "name": "PySide6-Fluent-Kit",
-        "codeRepository": "https://github.com/liberalchang/PySide6-Fluent-Kit",
+        "alternateName": ["fluentkit", "PySide6 Fluent Design Widgets"],
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux, macOS",
         "programmingLanguage": "Python",
-        "runtimePlatform": "PySide6",
+        "runtimePlatform": "PySide6 (Qt 6)",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-        "version": "2.1.0",
-        "description": "PySide6-Fluent-Kit (fluentkit) v2.1.0: a modern Fluent Design widget library for PySide6 with window materials, Theme Designer, data workspaces, DrawingView, Vispy 2D/3D, ECharts, multi-session AI chat workspaces, and QML Hybrid windows.",
+        "codeRepository": "https://github.com/liberalchang/PySide6-Fluent-Kit",
+        "downloadUrl": "https://pypi.org/project/PySide6-Fluent-Kit/",
+        "installUrl": "https://liberalchang.github.io/PySide6-Fluent-Kit/pages/quick-start.html",
+        "url": "https://liberalchang.github.io/PySide6-Fluent-Kit/",
+        "image": "https://liberalchang.github.io/PySide6-Fluent-Kit/assets/top-navigation.png",
+        "softwareVersion": "2.1.0",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "PySide6-Fluent-Kit (fluentkit) 2.1.0: a modern Fluent Design / WinUI 3 widget library for PySide6 (Qt 6) with Mica/Acrylic window materials, 131+ extended widgets, Theme Designer, ECharts, Vispy 2D/3D, DrawingView, AI chat workspaces and data workspaces.",
+        "keywords": "PySide6, Fluent Design, WinUI 3, Qt 6, Python GUI, Mica, Acrylic, frameless window, Theme Designer, ECharts, Vispy, DrawingView, StreamingChatView, RemoteSearchSelector, AsyncFormWizard, QML Hybrid, Liber Gallery",
+        "featureList": [
+          "Fluent Design / WinUI 3 widgets for PySide6 and Qt 6",
+          "Windows 11 Mica, Mica Alt and Acrylic window materials",
+          "Adaptive sidebar navigation (autoExpandWidth, autoResizeNavigation, autoDetectContentMinimumWidth)",
+          "Theme Designer, light/dark/auto themes and three UI densities",
+          "EChartsWidget, ChartManager and Vispy 2D/3D engineering visualization",
+          "DrawingView 2D drawing workbench with SVG export",
+          "StreamingChatView, ChatConversationView, RemoteSearchSelector and AsyncFormWizard",
+          "Liber Gallery with 13 categories and 294 control-level entries"
+        ],
         "sameAs": [
           "https://pypi.org/project/PySide6-Fluent-Kit/",
           "https://github.com/liberalchang/PySide6-Fluent-Kit/releases",
@@ -105,6 +131,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             <span>二开控件</span>
           </a>
+          <a href="en/" hreflang="en" lang="en" class="ext-nav-link" title="English overview">EN</a>
           <a href="https://github.com/liberalchang/PySide6-Fluent-Kit" target="_blank" rel="noopener noreferrer" class="ext-nav-link" title="GitHub 仓库">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           </a>
@@ -131,6 +158,7 @@
         <a href="#/quick-start" data-mobile-nav="install">安装</a>
         <a href="#/buttons" data-mobile-nav="official">官方控件</a>
         <a href="#/vispy" data-mobile-nav="custom">二开控件</a>
+        <a href="en/" hreflang="en" lang="en">English</a>
       </div>
       <div class="sidebar-inner" id="sidebar-content"></div>
     </aside>
@@ -150,7 +178,7 @@
         <div style="max-width:780px;margin:0 auto;padding:24px 16px;line-height:1.7;">
           <h1>PySide6-Fluent-Kit 文档</h1>
           <p>PySide6-Fluent-Kit 是面向 PySide6 桌面应用的现代 Fluent Design 控件库，当前版本 2.1.0（2026-12-31），导入包名为 <code>fluentkit</code>，配套窗口库 <code>PySide6-Frameless-Kit</code>（<code>framelesskit</code>）。覆盖基础输入、导航、反馈、数据工作区、窗口材质、主题设计器、Vispy 2D/3D、DrawingView、ECharts 图表、AI 对话工作台与 QML Hybrid 混合窗口。基础控件无须 numpy：<code>pip install PySide6-Fluent-Kit==2.1.0</code>；完整依赖：<code>pip install &quot;PySide6-Fluent-Kit[full]==2.1.0&quot;</code>。</p>
-          <p><strong>Gallery 与发行页：</strong><a href="pages/quick-start.html#download-gallery">本地启动与打包说明</a> | <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases">GitHub Releases</a> | <a href="https://pypi.org/project/PySide6-Fluent-Kit/">PyPI（2.1.0）</a></p>
+          <p><strong>Gallery 与发行页：</strong><a href="pages/quick-start.html#download-gallery">本地启动与打包说明</a> | <a href="en/">English overview</a> | <a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases">GitHub Releases</a> | <a href="https://pypi.org/project/PySide6-Fluent-Kit/">PyPI（2.1.0）</a></p>
           <h2>全部文档页面</h2>
           <ul>
           <li><a href="pages/about.html">项目简介</a>（快速入门）</li>
@@ -211,7 +239,7 @@
           <li><a href="pages/liber-charts.html">图表（M3–M9 扩展）</a>（图表与绘图）</li>
           <li><a href="pages/liber-ai.html">AI（M3–M9 扩展）</a>（聊天与 AI）</li>
           </ul>
-          <p><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases">GitHub Releases</a> | <a href="https://github.com/liberalchang/PySide6-Fluent-Kit">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Kit/">PyPI</a></p>
+          <p><a href="https://github.com/liberalchang/PySide6-Fluent-Kit/releases">GitHub Releases</a> | <a href="https://github.com/liberalchang/PySide6-Fluent-Kit">GitHub 仓库</a> | <a href="https://pypi.org/project/PySide6-Fluent-Kit/">PyPI</a> | <a href="en/">English overview</a> | <a href="llms.txt">llms.txt</a></p>
         </div>
       </noscript>
       <!-- SEO-NOSCRIPT-END -->
@@ -219,7 +247,7 @@
       <footer class="doc-footer" id="doc-footer"></footer>
 <!-- SEO-FOOTER-START -->
       <nav class="seo-site-directory" aria-label="文档静态页面目录">
-        <div><strong>文档目录</strong></div>
+        <div><strong>文档目录</strong> · <a href="en/">English overview</a> · <a href="llms.txt">llms.txt</a></div>
         <ul class="seo-site-directory-list">
           <li><a href="pages/about.html">项目简介</a></li>
           <li><a href="pages/quick-start.html">快速使用</a></li>
