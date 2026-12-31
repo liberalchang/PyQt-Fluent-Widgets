@@ -248,10 +248,9 @@ drag_only.addWidget(QTextEdit(&quot;下部日志&quot;))</code></pre>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import ListDetailsView</code></td></tr><tr><th>构造签名</th><td><code>ListDetailsView(parent=None, breakpoints=None, singlePaneMaxWidth=None, listWidth=None)</code></td></tr><tr><th>常用方法</th><td>setListWidget(w), setDetailWidget(w), showDetail, showList, hasDetailOpen</td></tr><tr><th>常用信号</th><td>breakpointChanged(object), detailOpened(object)</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from PySide6.QtWidgets import QListWidget, QLabel
-from fluentkit import ListDetailsView view = ListDetailsView
-view.setListWidget(QListWidget)
-view.setDetailWidget(QLabel(&quot;详情内容&quot;))</code></pre>
+<pre class="seo-code"><code>from fluentkit import BodyLabel, ListDetailsView, ListWidget view = ListDetailsView
+view.setListWidget(ListWidget)
+view.setDetailWidget(BodyLabel(&quot;详情内容&quot;))</code></pre>
 </section>
       </section>
       <section class="seo-subcategory" id="layout-dock"><h2>停靠面板</h2>
@@ -265,9 +264,9 @@ view.setDetailWidget(QLabel(&quot;详情内容&quot;))</code></pre>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import FluentDockWidget</code></td></tr><tr><th>构造签名</th><td><code>FluentDockWidget(title=&#39;&#39;, parent=None, objectName=None, widget=None, useCustomTitleBar=True)</code></td></tr><tr><th>常用方法</th><td>setWidget(w), setFloating(bool), toggleViewAction</td></tr><tr><th>常用信号</th><td>dockLocationChanged(area), topLevelChanged(bool)</td></tr></tbody></table></div>
 <pre class="seo-code"><code>from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMainWindow, QLabel
-from fluentkit import FluentDockWidget win = QMainWindow
-dock = FluentDockWidget(&quot;属性&quot;, win, objectName=&quot;propDock&quot;, widget=QLabel(&quot;停靠内容&quot;))
+from PySide6.QtWidgets import QMainWindow
+from fluentkit import BodyLabel, FluentDockWidget win = QMainWindow
+dock = FluentDockWidget(&quot;属性&quot;, win, objectName=&quot;propDock&quot;, widget=BodyLabel(&quot;停靠内容&quot;))
 win.addDockWidget(Qt.RightDockWidgetArea, dock)</code></pre>
 </section>
       </section>

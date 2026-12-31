@@ -325,8 +325,7 @@ badge = InfoBadge.attension(3, parent=btn, target=btn, position=InfoBadgePositio
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>构造签名</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>常用方法</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>常用信号</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
-from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
+<pre class="seo-code"><code>from fluentkit import BodyLabel, StateView, ViewState sv = StateView(content=BodyLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
 sv.setState(ViewState.LOADING)
 sv.setState(ViewState.EMPTY)
 sv.setState(ViewState.ERROR)</code></pre>
@@ -340,8 +339,7 @@ sv.setState(ViewState.ERROR)</code></pre>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>构造签名</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>常用方法</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>常用信号</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
-from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
+<pre class="seo-code"><code>from fluentkit import BodyLabel, StateView, ViewState sv = StateView(content=BodyLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
 sv.setState(ViewState.LOADING)
 sv.setState(ViewState.EMPTY)
 sv.setState(ViewState.ERROR)</code></pre>
@@ -355,8 +353,7 @@ sv.setState(ViewState.ERROR)</code></pre>
 </figure>
 </div>
 <div class="table-wrap"><table class="seo-api-table"><tbody><tr><th>导入</th><td><code>from fluentkit import StateView, ViewState, EmptyState, Skeleton, SkeletonShape</code></td></tr><tr><th>构造签名</th><td><code>StateView(content=None, state=ViewState.CONTENT, parent=None)</code></td></tr><tr><th>常用方法</th><td>setState(state), configureState(state, title=..., description=...), setRetryCallback(fn)</td></tr><tr><th>常用信号</th><td>stateChanged(object), retryRequested</td></tr></tbody></table></div>
-<pre class="seo-code"><code>from PySide6.QtWidgets import QLabel
-from fluentkit import StateView, ViewState sv = StateView(content=QLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
+<pre class="seo-code"><code>from fluentkit import BodyLabel, StateView, ViewState sv = StateView(content=BodyLabel(&quot;数据内容&quot;), state=ViewState.CONTENT)
 sv.setState(ViewState.LOADING)
 sv.setState(ViewState.EMPTY)
 sv.setState(ViewState.ERROR)</code></pre>

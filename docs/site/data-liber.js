@@ -591,7 +591,7 @@ window.DOCS_LIBER = [
           "signals": "breakpointChanged(object), detailOpened(object)"
         },
         "keywords": "layout list details master detail 列表 详情 主从",
-        "code": "from PySide6.QtWidgets import QListWidget, QLabel\nfrom fluentkit import ListDetailsView\n\nview = ListDetailsView()\nview.setListWidget(QListWidget())\nview.setDetailWidget(QLabel(\"详情内容\"))",
+        "code": "from fluentkit import BodyLabel, ListDetailsView, ListWidget\n\nview = ListDetailsView()\nview.setListWidget(ListWidget())\nview.setDetailWidget(BodyLabel(\"详情内容\"))",
         "codeKind": "snippet",
         "codeTitle": "ListDetailsView 示例",
         "images": [
@@ -614,7 +614,7 @@ window.DOCS_LIBER = [
           "signals": "dockLocationChanged(area), topLevelChanged(bool)"
         },
         "keywords": "layout dock panel float 停靠 浮动 工作区",
-        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QMainWindow, QLabel\nfrom fluentkit import FluentDockWidget\n\nwin = QMainWindow()\ndock = FluentDockWidget(\"属性\", win, objectName=\"propDock\", widget=QLabel(\"停靠内容\"))\nwin.addDockWidget(Qt.RightDockWidgetArea, dock)",
+        "code": "from PySide6.QtCore import Qt\nfrom PySide6.QtWidgets import QMainWindow\nfrom fluentkit import BodyLabel, FluentDockWidget\n\nwin = QMainWindow()\ndock = FluentDockWidget(\"属性\", win, objectName=\"propDock\", widget=BodyLabel(\"停靠内容\"))\nwin.addDockWidget(Qt.RightDockWidgetArea, dock)",
         "codeKind": "snippet",
         "codeTitle": "FluentDockWidget 示例",
         "images": [
@@ -676,7 +676,7 @@ window.DOCS_LIBER = [
           "signals": "stateChanged(object), retryRequested()"
         },
         "keywords": "feedback state empty skeleton loading error 状态 空态 骨架屏 重试",
-        "code": "from PySide6.QtWidgets import QLabel\nfrom fluentkit import StateView, ViewState\n\nsv = StateView(content=QLabel(\"数据内容\"), state=ViewState.CONTENT)\nsv.setState(ViewState.LOADING)\nsv.setState(ViewState.EMPTY)\nsv.setState(ViewState.ERROR)",
+        "code": "from fluentkit import BodyLabel, StateView, ViewState\n\nsv = StateView(content=BodyLabel(\"数据内容\"), state=ViewState.CONTENT)\nsv.setState(ViewState.LOADING)\nsv.setState(ViewState.EMPTY)\nsv.setState(ViewState.ERROR)",
         "codeKind": "snippet",
         "codeTitle": "StateView / EmptyState / Skeleton 示例",
         "images": [
